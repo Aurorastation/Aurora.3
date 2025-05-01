@@ -71,7 +71,7 @@
 #define ITEM_FLAG_NO_BLUDGEON FLAG(0)
 /// Does not get contaminated by phoron.
 #define ITEM_FLAG_PHORON_GUARD FLAG(1)
-/// Prevents syringes, parapens and hyposprays if equiped to slot_suit or slot_head_str.
+/// Prevents syringes, parapens, hyposprays, and surgery if worn clothing has this flag.
 #define ITEM_FLAG_THICK_MATERIAL FLAG(2)
 /// Functions with internals
 #define ITEM_FLAG_AIRTIGHT FLAG(3)

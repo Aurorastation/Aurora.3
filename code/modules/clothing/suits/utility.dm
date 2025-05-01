@@ -38,6 +38,7 @@
 	max_heat_protection_temperature = FIRESUIT_MAX_HEAT_PROTECTION_TEMPERATURE
 	cold_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
 	min_cold_protection_temperature = ARMOR_MIN_COLD_PROTECTION_TEMPERATURE
+	item_flags = ITEM_FLAG_THICK_MATERIAL
 
 	///Initial name of the firesuit's emissive overlay. Will be changed based on [icon_supported_species_tags], above
 	var/initial_emissive_state = "firesuit_emissive"

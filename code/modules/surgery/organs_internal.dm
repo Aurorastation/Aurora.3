@@ -1,6 +1,5 @@
 // Internal surgeries.
-/singleton/surgery_step/internal
-	priority = 2
+ABSTRACT_TYPE(/singleton/surgery_step/internal)
 	can_infect = TRUE
 	blood_level = 1
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
@@ -181,7 +180,6 @@
 
 /singleton/surgery_step/internal/detach_organ
 	name = "Separate Organ"
-	priority = 1
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
