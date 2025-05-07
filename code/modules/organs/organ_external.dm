@@ -346,20 +346,27 @@
 
 	switch(stage)
 		if(0)
-			if(istype(attacking_item, /obj/item/surgery/scalpel))
+			if(attacking_item.sharp)
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cuts [src] open with [attacking_item]!"))
 				stage++
 				return
 		if(1)
-			if(istype(attacking_item, /obj/item/surgery/retractor))
+			if(istype(attacking_item, /obj/item/surgery/retractor) || attacking_item.iscrowbar())
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cracks [src] open like an egg with [attacking_item]!"))
 				stage++
 				return
 		if(2)
-			if(istype(attacking_item, /obj/item/surgery/hemostat))
+			if(istype(attacking_item, /obj/item/surgery/hemostat) || attacking_item.sharp || attacking_item.iswirecutter())
 				var/list/organs = get_contents_recursive()
 				if(length(organs))
-					var/obj/item/removing = pick(organs)
+					var/list/choices = list()
+					for(var/obj/item/organ_item as anything in organs)
+						var/image/choice = image(icon = organ_item.icon, icon_state = organ_item.icon_state)
+						choice.name = organ_item.name
+						choices[organ_item] = choice
+					var/obj/item/removing = show_radial_menu(user, src, choices, radius = 42, require_near = TRUE, use_labels = TRUE, tooltips = TRUE)
+					if(QDELETED(removing) || owner || !(removing in get_contents_recursive()))
+						return TRUE
 					var/obj/item/organ/external/current_child = removing.loc
 
 					current_child.implants.Remove(removing)
