@@ -345,5 +345,9 @@
 	var/list/usable_emotes = list()
 
 	var/thinking_enabled = FALSE
-	/// Whether this mob is registered with the fast AI processor.
+	/// Polaris-style detachable AI mind. Null while this mob is player controlled or has no configured AI.
+	var/datum/ai_holder/ai_holder
+	/// Type instantiated into ai_holder during simple mob initialization.
+	var/ai_holder_type
+	/// Whether this mob currently belongs to the combat-speed mob AI subsystem.
 	var/is_fast_processing = FALSE
