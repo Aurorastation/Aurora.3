@@ -51,6 +51,31 @@
 	glass_name = "glass of Hro'zamal Soda"
 	glass_desc = "A carbonated version of the herbal tea made with Hro'zamal Ras'Nifs powder."
 
+/singleton/reagent/alcohol/arclight
+	name = "ArcLight"
+	description = "A sour, caffeinated beer brewed with San'rhimy Shaan fruit."
+	color = "#687D84"
+	strength = 5
+	nutriment_factor = 1
+	caffeine = 0.4
+	taste_description = "sour fruit and toasted grain"
+	carbonated = TRUE
+
+	value = 0.15
+
+	// Temporary until ArcLight receives its own glass sprite.
+	glass_icon_state = "hrozamal_soda_glass"
+	glass_name = "glass of ArcLight"
+	glass_desc = "A cloudy blue-grey beer brewed with caffeinated San'rhimy Shaan fruit."
+
+/singleton/reagent/alcohol/arclight/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
+	..()
+	if(alien == IS_DIONA)
+		return
+	M.drowsiness = max(0, M.drowsiness - 2)
+	M.sleeping = max(0, M.sleeping - 1)
+	M.make_jittery(2)
+
 /singleton/reagent/drink/midynhr_water
 	name = "Midynhr Water"
 	description = "A soft drink made from honey and tree syrup."
