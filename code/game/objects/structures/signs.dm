@@ -340,6 +340,9 @@
 	desc = "A danger sign which reads \"DANGER: HIGH VOLTAGE\"."
 	icon_state = "shock"
 
+/obj/structure/sign/electricshock/above_fence
+	layer = ABOVE_ABOVE_HUMAN_LAYER
+
 /obj/structure/sign/electricshock/tesla
 	name = "\improper TESLA REACTOR - DANGER: HIGH VOLTAGE sign"
 	desc = "A danger sign which reads \"TESLA REACTOR - DANGER: HIGH VOLTAGE\" and \"HIGH POWER MAGNETIC FIELDS IN USE\"."
@@ -354,6 +357,11 @@
 	name = "\improper RADIATION HAZARD sign"
 	desc = "A hazard sign which reads \"RADIATION HAZARD\"."
 	icon_state = "radiation"
+
+/obj/structure/sign/radshield
+	name = "\improper RADIATION SHELTER sign"
+	desc = "A sign that gives directions towards radiation-shielded areas."
+	icon_state = "radshield_arrow"
 
 /obj/structure/sign/drop
 	name = "\improper DANGER: DROP HAZARD sign"

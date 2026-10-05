@@ -61,7 +61,6 @@
 	siemens_coefficient = 1.0 //thin latex gloves, much more conductive than fabric gloves (basically a capacitor for AC)
 	permeability_coefficient = 0.01
 	germ_level = 0
-	fingerprint_chance = 75
 	drop_sound = 'sound/items/drop/rubber.ogg'
 	pickup_sound = 'sound/items/pickup/rubber.ogg'
 	var/balloon = /obj/item/toy/balloon/latex
@@ -294,6 +293,8 @@
 	item_state = "starmittens"
 	build_from_parts = TRUE
 	worn_overlay = "over"
+	cold_protection = HANDS
+	min_cold_protection_temperature = MODERATE_MIN_COLD_PROTECTION_TEMPERATURE
 
 /obj/item/clothing/gloves/ballistic
 	name = "ballistic gauntlet"
