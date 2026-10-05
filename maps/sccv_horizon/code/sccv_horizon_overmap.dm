@@ -69,7 +69,7 @@
 	if(tethered_asteroid)
 		return FALSE
 
-	return connected_asteroid.connect_tether(src)
+	return connected_asteroid.connect_tether(src, connected_asteroid.tether_beacon)
 
 /obj/effect/overmap/visitable/ship/sccv_horizon/proc/disconnect_asteroid_tether()
 	if(!tethered_asteroid)

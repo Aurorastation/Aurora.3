@@ -10,6 +10,8 @@
 	var/obj/structure/machinery/supply_endpoint/linked_endpoint
 	var/busy = FALSE
 	var/max_teleport_range = 1
+	/// Deployable planetside endpoints carry an internal charge and ignore area power.
+	var/requires_external_power = TRUE
 
 /obj/structure/machinery/supply_endpoint/Initialize()
 	. = ..()
@@ -21,6 +23,16 @@
 	update_icon()
 
 /obj/structure/machinery/supply_endpoint/Destroy()
+	var/obj/structure/machinery/supply_endpoint/receiver/receiver
+	if(istype(src, /obj/structure/machinery/supply_endpoint/receiver))
+		receiver = src
+	else if(istype(linked_endpoint, /obj/structure/machinery/supply_endpoint/receiver))
+		receiver = linked_endpoint
+	if(receiver?.active_pod?.transit_destination == src)
+		receiver.active_pod.begin_recovery()
+	else if(receiver && receiver != src && receiver.active_pod?.pod_state == SUPPLY_POD_DOCKED && receiver.active_pod.current_endpoint == src)
+		receiver.active_pod.begin_emergency_recall(receiver)
+
 	disconnect_endpoint(FALSE)
 	unregister_supply_endpoint()
 	return ..()
@@ -39,7 +51,7 @@
 		return FALSE
 	if(stat & BROKEN)
 		return FALSE
-	if(stat & NOPOWER)
+	if(requires_external_power && (stat & NOPOWER))
 		return FALSE
 	return TRUE
 
@@ -47,33 +59,39 @@
 	return FALSE
 
 /obj/structure/machinery/supply_endpoint/proc/within_supply_range(obj/structure/machinery/supply_endpoint/target)
-	if(!target)
+	if(!target || QDELETED(target))
 		return FALSE
 
-	// In case of admin shenanigans
-	// if(ignore_distance)
-	// 	return TRUE
-
-	/*
-	 * Default implementation:
-	 * endpoints must be on different z-levels.
-	 *
-	 * Replace this proc with Aurora's shuttle/comms range check if required.
-	 */
-	// return get_z(src) != get_z(target)
-
-	var/turf/T = get_turf(target)
-	if(T)
-		if (AreConnectedZLevels(z, T.z))
-			return TRUE
-		else if(SSatlas.current_map.use_overmap)
-			var/my_sector = GLOB.map_sectors["[z]"]
-			var/target_sector = GLOB.map_sectors["[T.z]"]
-			if (istype(my_sector, /obj/effect/overmap/visitable) && istype(target_sector, /obj/effect/overmap/visitable))
-				if(!(get_dist(my_sector, target_sector) > max_teleport_range))
-					return TRUE
-	else
+	var/turf/our_turf = get_turf(src)
+	var/turf/target_turf = get_turf(target)
+	if(!our_turf || !target_turf)
 		return FALSE
+
+	if(SSatlas.current_map.allow_local_supply_transfers)
+		return TRUE
+
+	if(!SSatlas.current_map.use_overmap)
+		return our_turf.z != target_turf.z && AreConnectedZLevels(our_turf.z, target_turf.z)
+
+	var/obj/effect/overmap/visitable/our_sector = GLOB.map_sectors["[our_turf.z]"]
+	var/obj/effect/overmap/visitable/target_sector = GLOB.map_sectors["[target_turf.z]"]
+	if(!istype(our_sector) || !istype(target_sector) || our_sector == target_sector)
+		return FALSE
+	if(our_sector.z != target_sector.z)
+		return FALSE
+
+	return get_dist(our_sector, target_sector) <= max_teleport_range
+
+/obj/structure/machinery/supply_endpoint/proc/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint)
+	if(!target || QDELETED(target))
+		return FALSE
+	if(linked_endpoint != target || target.linked_endpoint != src)
+		return FALSE
+	if(!is_valid_endpoint_type(target) || !target.is_valid_endpoint_type(src))
+		return FALSE
+	if(!is_operational() || !target.is_operational())
+		return FALSE
+	return within_supply_range(target)
 
 /obj/structure/machinery/supply_endpoint/proc/can_connect_to(obj/structure/machinery/supply_endpoint/target, mob/user)
 	if(!target || QDELETED(target))
@@ -172,3 +190,50 @@
 			return FALSE
 
 	return TRUE
+
+/obj/structure/machinery/supply_endpoint/proc/can_accept_pod_arrival()
+	var/turf/docking_turf = get_docking_turf()
+	if(!docking_turf || docking_turf.density)
+		return FALSE
+
+	for(var/atom/movable/thing in docking_turf)
+		if(isliving(thing))
+			continue
+		if(thing.density)
+			return FALSE
+
+	return TRUE
+
+/obj/structure/machinery/supply_endpoint/proc/get_unloading_turfs()
+	var/list/usable_turfs = list()
+	for(var/turf/candidate in get_loading_turfs())
+		if(candidate.density)
+			continue
+
+		var/blocked = FALSE
+		for(var/atom/movable/thing in candidate)
+			if(istype(thing, /obj/structure/supply_pod))
+				continue
+			if(thing.density)
+				blocked = TRUE
+				break
+
+		if(!blocked)
+			usable_turfs += candidate
+
+	return usable_turfs
+
+/obj/structure/machinery/supply_endpoint/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "SupplyEndpoint", name, 520, 520)
+		ui.open()
+
+/obj/structure/machinery/supply_endpoint/ui_data(mob/user)
+	var/list/data = list()
+	data["network_id"] = network_id
+	data["operational"] = is_operational()
+	data["busy"] = busy
+	data["linked"] = !!linked_endpoint
+	data["linked_id"] = linked_endpoint?.network_id
+	return data

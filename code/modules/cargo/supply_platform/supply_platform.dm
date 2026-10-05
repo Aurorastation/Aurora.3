@@ -2,6 +2,9 @@
 	name = "planetside supply platform"
 	desc = "A deployable cargo platform designed to exchange supply pods with an orbital receiver."
 	icon_state = "platform"
+	use_power = POWER_USE_OFF
+	requires_external_power = FALSE
+	interact_offline = TRUE
 
 	var/list/platform_tiles = list()
 
@@ -43,77 +46,55 @@
 	. = ..()
 	if(.)
 		return
+	ui_interact(user)
+	return TRUE
 
-	if(!is_operational())
-		to_chat(user, SPAN_WARNING("[src] is not operational."))
-		return
-
-	var/list/options = list()
-
-	if(linked_endpoint)
-		options += "Disconnect"
-
-		var/obj/structure/machinery/supply_endpoint/receiver/receiver = linked_endpoint
-		if(receiver.active_pod && receiver.active_pod.current_endpoint == src)
-			options += "Load pod"
-			options += "Unload pod"
-			options += "Send pod to ship"
-	else
-		options += "Search for receiver"
-
-	options += "Status"
-
-	var/selection = tgui_input_list(
-		user,
-		"Select a platform operation.",
-		"Supply Platform",
-		options
-	)
-
-	switch(selection)
-		if("Search for receiver")
-			select_receiver(user)
-		if("Disconnect")
-			request_disconnect(user)
-		if("Load pod")
-			load_docked_pod(user)
-		if("Unload pod")
-			unload_docked_pod(user)
-		if("Send pod to ship")
-			send_pod_to_receiver(user)
-		if("Status")
-			show_status(user)
-
-/obj/structure/machinery/supply_endpoint/platform/proc/select_receiver(mob/user)
-	var/list/available_receivers = list()
+/obj/structure/machinery/supply_endpoint/platform/ui_data(mob/user)
+	. = ..()
+	.["endpoint_type"] = "platform"
+	.["receivers"] = list()
 
 	for(var/obj/structure/machinery/supply_endpoint/receiver/receiver in GLOB.supply_receivers)
-		if(!receiver.is_operational())
+		if(!receiver.is_operational() || receiver.linked_endpoint || !within_supply_range(receiver))
 			continue
-		if(receiver.linked_endpoint)
-			continue
-		if(!within_supply_range(receiver))
-			continue
+		.["receivers"] += list(list(
+			"name" = receiver.name,
+			"network_id" = receiver.network_id,
+			"ref" = REF(receiver)
+		))
 
-		available_receivers["[receiver.name] — [receiver.network_id]"] = receiver
+	var/obj/structure/supply_pod/pod = get_docked_pod()
+	.["pod_docked"] = !!pod
+	.["pod_state"] = pod?.get_state_name()
+	.["pod_open"] = pod?.open
+	.["pod_capacity"] = pod?.get_used_capacity() || 0
+	.["pod_max_capacity"] = pod?.max_capacity || SUPPLY_POD_MAX_CAPACITY
 
-	if(!length(available_receivers))
-		to_chat(user, SPAN_WARNING("No compatible supply receivers were detected."))
+/obj/structure/machinery/supply_endpoint/platform/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(!is_operational())
 		return
 
-	var/selection = tgui_input_list(
-		user,
-		"Select a supply receiver.",
-		"Receiver Search",
-		available_receivers
-	)
-
-	if(!selection)
-		return
-
-	var/obj/structure/machinery/supply_endpoint/receiver/selected_receiver = available_receivers[selection]
-	if(selected_receiver)
-		selected_receiver.begin_alignment(src, user)
+	switch(action)
+		if("connect")
+			var/obj/structure/machinery/supply_endpoint/receiver/receiver = locate(params["ref"])
+			if(receiver in GLOB.supply_receivers)
+				receiver.begin_alignment(src, ui.user)
+				return TRUE
+		if("disconnect")
+			request_disconnect(ui.user)
+			return TRUE
+		if("load")
+			load_docked_pod(ui.user)
+			return TRUE
+		if("unload")
+			unload_docked_pod(ui.user)
+			return TRUE
+		if("send")
+			send_pod_to_receiver(ui.user)
+			return TRUE
 
 /obj/structure/machinery/supply_endpoint/platform/proc/request_disconnect(mob/user)
 	if(!linked_endpoint)
@@ -122,11 +103,12 @@
 
 	var/obj/structure/machinery/supply_endpoint/receiver/receiver = linked_endpoint
 
-	if(receiver.active_pod && receiver.active_pod.pod_state == SUPPLY_POD_IN_TRANSIT)
+	if(receiver.active_pod && receiver.active_pod.pod_state != SUPPLY_POD_DOCKED)
 		to_chat(user, SPAN_WARNING("The connection cannot be broken while a pod is in transit."))
 		return
 
 	disconnect_endpoint()
+	log_game("[key_name(user)] disconnected [src] from [receiver] at [get_area(src)] ([x], [y], [z]).")
 	to_chat(user, SPAN_NOTICE("The supply connection has been terminated."))
 
 /obj/structure/machinery/supply_endpoint/platform/proc/get_docked_pod()
@@ -161,15 +143,6 @@
 
 	receiver.launch_pod(src, receiver, user)
 
-/obj/structure/machinery/supply_endpoint/platform/proc/show_status(mob/user)
-	to_chat(user, SPAN_NOTICE("<b>Platform ID:</b> [network_id]"))
-
-	if(linked_endpoint)
-		to_chat(user, SPAN_NOTICE("<b>Connected receiver:</b> [linked_endpoint.network_id]"))
-	else
-		to_chat(user, SPAN_WARNING("<b>Connection:</b> None"))
-
-
 /obj/structure/supply_platform_tile
 	name = "supply platform"
 	desc = "A reinforced section of a cargo transfer platform."
@@ -194,15 +167,15 @@
 /obj/item/supply_platform_kit
 	name = "folded supply platform"
 	desc = "A compact deployment kit containing a planetside cargo transfer platform."
-	// icon = 'icons/obj/items/supply_platform.dmi'
-	icon_state = "platform_kit"
+	icon = 'icons/obj/hoists.dmi'
+	icon_state = "hoist_case"
 	w_class = WEIGHT_CLASS_BULKY
 
 /obj/item/supply_platform_kit/attack_self(mob/user)
 	if(!isturf(user.loc))
 		return
 
-	var/turf/deployment_turf = get_turf(user)
+	var/turf/deployment_turf = get_step(user, user.dir)
 
 	if(!can_deploy_at(deployment_turf, user))
 		return
@@ -228,6 +201,8 @@
 			return FALSE
 
 		for(var/atom/movable/thing in T)
+			if(thing == user)
+				continue
 			if(thing.density)
 				to_chat(user, SPAN_WARNING("The deployment area is obstructed."))
 				return FALSE

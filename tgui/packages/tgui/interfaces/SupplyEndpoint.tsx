@@ -1,0 +1,184 @@
+import {
+  Button,
+  LabeledList,
+  NoticeBox,
+  ProgressBar,
+  Section,
+  Stack,
+} from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
+import { useBackend } from '../backend';
+import { Window } from '../layouts';
+
+type Receiver = {
+  name: string;
+  network_id: string;
+  ref: string;
+};
+
+type SupplyEndpointData = {
+  endpoint_type: 'platform' | 'receiver';
+  network_id: string;
+  operational: BooleanLike;
+  busy: BooleanLike;
+  linked: BooleanLike;
+  linked_id?: string;
+  receivers?: Receiver[];
+  stored_metal?: number;
+  pod_metal_cost?: number;
+  pod_exists?: BooleanLike;
+  pod_docked: BooleanLike;
+  pod_state?: string;
+  pod_open?: BooleanLike;
+  pod_capacity: number;
+  pod_max_capacity: number;
+};
+
+export const SupplyEndpoint = (props) => {
+  const { act, data } = useBackend<SupplyEndpointData>();
+  const disabled = !data.operational || !!data.busy;
+
+  return (
+    <Window theme="hephaestus">
+      <Window.Content scrollable>
+        {!data.operational && (
+          <NoticeBox danger>The endpoint is not operational.</NoticeBox>
+        )}
+        <Section title="Connection">
+          <LabeledList>
+            <LabeledList.Item label="Endpoint ID">
+              {data.network_id}
+            </LabeledList.Item>
+            <LabeledList.Item label="Status">
+              {data.busy
+                ? 'Busy'
+                : data.operational
+                  ? 'Operational'
+                  : 'Offline'}
+            </LabeledList.Item>
+            <LabeledList.Item label="Linked endpoint">
+              {data.linked_id || 'None'}
+            </LabeledList.Item>
+          </LabeledList>
+          {!!data.linked && (
+            <Button
+              mt={1}
+              color="bad"
+              content="Disconnect"
+              disabled={disabled}
+              icon="unlink"
+              onClick={() => act('disconnect')}
+            />
+          )}
+        </Section>
+
+        {data.endpoint_type === 'platform' && !data.linked && (
+          <Section title="Available Receivers">
+            {!data.receivers?.length && (
+              <NoticeBox>No receiver is currently in range.</NoticeBox>
+            )}
+            <Stack vertical>
+              {data.receivers?.map((receiver) => (
+                <Stack.Item key={receiver.ref}>
+                  <Button
+                    fluid
+                    content={`${receiver.name} — ${receiver.network_id}`}
+                    disabled={disabled}
+                    icon="satellite-dish"
+                    onClick={() => act('connect', { ref: receiver.ref })}
+                  />
+                </Stack.Item>
+              ))}
+            </Stack>
+          </Section>
+        )}
+
+        {data.endpoint_type === 'receiver' && (
+          <Section title="Pod Fabricator">
+            <LabeledList>
+              <LabeledList.Item label="Stored steel">
+                {data.stored_metal}/{data.pod_metal_cost}
+              </LabeledList.Item>
+            </LabeledList>
+            {!data.pod_exists && (
+              <Button
+                mt={1}
+                content="Manufacture Pod"
+                disabled={
+                  disabled ||
+                  (data.stored_metal || 0) < (data.pod_metal_cost || 0)
+                }
+                icon="hammer"
+                onClick={() => act('manufacture')}
+              />
+            )}
+          </Section>
+        )}
+
+        {(data.pod_exists || data.pod_docked) && (
+          <Section title="Supply Pod">
+            <LabeledList>
+              <LabeledList.Item label="State">
+                {data.pod_state || 'Unavailable'}
+              </LabeledList.Item>
+              <LabeledList.Item label="Capacity">
+                <ProgressBar
+                  value={data.pod_capacity}
+                  minValue={0}
+                  maxValue={data.pod_max_capacity}
+                  ranges={{
+                    good: [0, data.pod_max_capacity * 0.7],
+                    average: [
+                      data.pod_max_capacity * 0.7,
+                      data.pod_max_capacity * 0.9,
+                    ],
+                    bad: [data.pod_max_capacity * 0.9, data.pod_max_capacity],
+                  }}
+                >
+                  {data.pod_capacity} / {data.pod_max_capacity}
+                </ProgressBar>
+              </LabeledList.Item>
+            </LabeledList>
+            {!!data.pod_docked && (
+              <>
+                {!data.pod_open && (
+                  <NoticeBox mt={1}>
+                    Interact with the pod itself to open it for loading.
+                  </NoticeBox>
+                )}
+                <Stack mt={1}>
+                  <Stack.Item>
+                    <Button
+                      content="Load"
+                      disabled={disabled || !data.pod_open}
+                      icon="box"
+                      onClick={() => act('load')}
+                    />
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      content="Unload"
+                      disabled={disabled || !data.pod_open}
+                      icon="box-open"
+                      onClick={() => act('unload')}
+                    />
+                  </Stack.Item>
+                  <Stack.Item grow>
+                    <Button
+                      fluid
+                      color="good"
+                      content="Send Pod"
+                      disabled={disabled || !data.linked}
+                      icon="rocket"
+                      onClick={() => act('send')}
+                    />
+                  </Stack.Item>
+                </Stack>
+              </>
+            )}
+          </Section>
+        )}
+      </Window.Content>
+    </Window>
+  );
+};

@@ -112,6 +112,8 @@
 
 	/// If overmap should be used (including overmap space travel override)
 	var/use_overmap = FALSE
+	/// Allows supply pod endpoints to connect without sector or z-level range checks. Intended for test maps only.
+	var/allow_local_supply_transfers = FALSE
 	/// Dimensions of overmap zlevel if overmap is used.
 	var/overmap_size = 20
 	/// If 0 will generate overmap zlevel on init. Otherwise will populate the zlevel provided.

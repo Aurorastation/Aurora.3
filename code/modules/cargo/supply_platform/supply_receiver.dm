@@ -9,7 +9,13 @@
 
 /obj/structure/machinery/supply_endpoint/receiver/Destroy()
 	if(active_pod)
-		active_pod.owning_receiver = null
+		var/obj/structure/supply_pod/pod = active_pod
+		if(pod.pod_state != SUPPLY_POD_DOCKED)
+			pod.begin_recovery()
+			pod.owning_receiver = null
+		else
+			pod.owning_receiver = null
+			pod.emergency_decommission()
 	return ..()
 
 /obj/structure/machinery/supply_endpoint/receiver/is_valid_endpoint_type(obj/structure/machinery/supply_endpoint/target)
@@ -28,47 +34,46 @@
 	. = ..()
 	if(.)
 		return
+	ui_interact(user)
+	return TRUE
 
+/obj/structure/machinery/supply_endpoint/receiver/ui_data(mob/user)
+	. = ..()
+	.["endpoint_type"] = "receiver"
+	.["stored_metal"] = stored_metal
+	.["pod_metal_cost"] = pod_metal_cost
+	.["pod_exists"] = !!active_pod
+	.["pod_docked"] = active_pod?.current_endpoint == src
+	.["pod_state"] = active_pod?.get_state_name()
+	.["pod_open"] = active_pod?.open
+	.["pod_capacity"] = active_pod?.get_used_capacity() || 0
+	.["pod_max_capacity"] = active_pod?.max_capacity || SUPPLY_POD_MAX_CAPACITY
+
+/obj/structure/machinery/supply_endpoint/receiver/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
 	if(!is_operational())
-		to_chat(user, SPAN_WARNING("[src] is not operational."))
 		return
 
-	var/list/options = list()
-
-	if(!active_pod)
-		options += "Manufacture pod"
-	else if(active_pod.current_endpoint == src)
-		options += "Load pod"
-		options += "Unload pod"
-
-		if(linked_endpoint)
-			options += "Send pod planetside"
-
-	if(linked_endpoint)
-		options += "Disconnect"
-
-	options += "Status"
-
-	var/selection = tgui_input_list(
-		user,
-		"Select a receiver operation.",
-		"Supply Receiver",
-		options
-	)
-
-	switch(selection)
-		if("Manufacture pod")
-			manufacture_pod(user)
-		if("Load pod")
-			active_pod.load_from_endpoint(src, user)
-		if("Unload pod")
-			active_pod.unload_to_endpoint(src, user)
-		if("Send pod planetside")
-			send_pod_to_platform(user)
-		if("Disconnect")
-			request_disconnect(user)
-		if("Status")
-			show_status(user)
+	switch(action)
+		if("manufacture")
+			manufacture_pod(ui.user)
+			return TRUE
+		if("load")
+			if(active_pod)
+				active_pod.load_from_endpoint(src, ui.user)
+			return TRUE
+		if("unload")
+			if(active_pod)
+				active_pod.unload_to_endpoint(src, ui.user)
+			return TRUE
+		if("send")
+			send_pod_to_platform(ui.user)
+			return TRUE
+		if("disconnect")
+			request_disconnect(ui.user)
+			return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/begin_alignment(obj/structure/machinery/supply_endpoint/platform/platform, mob/user)
 	if(!can_connect_to(platform, user))
@@ -94,7 +99,10 @@
 	if(!can_connect_to(platform, user))
 		return FALSE
 
-	return connect_endpoint(platform, user)
+	if(!connect_endpoint(platform, user))
+		return FALSE
+	log_game("[key_name(user)] aligned [src] with [platform] at [get_area(platform)] ([platform.x], [platform.y], [platform.z]).")
+	return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/manufacture_pod(mob/user)
 	if(active_pod)
@@ -130,6 +138,7 @@
 	active_pod.update_icon()
 
 	visible_message(SPAN_NOTICE("[src] completes the construction of a supply pod."))
+	log_game("[key_name(user)] manufactured [active_pod] at [src] in [get_area(src)] ([x], [y], [z]).")
 	return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/send_pod_to_platform(mob/user)
@@ -160,7 +169,7 @@
 		to_chat(user, SPAN_WARNING("No pod is assigned to [src]."))
 		return FALSE
 
-	if(active_pod.pod_state == SUPPLY_POD_IN_TRANSIT)
+	if(active_pod.pod_state != SUPPLY_POD_DOCKED)
 		to_chat(user, SPAN_WARNING("The pod is already in transit."))
 		return FALSE
 
@@ -168,16 +177,8 @@
 		to_chat(user, SPAN_WARNING("The pod is not docked at the selected origin."))
 		return FALSE
 
-	if(origin.linked_endpoint != destination)
+	if(!origin.has_valid_connection(destination))
 		to_chat(user, SPAN_WARNING("The transfer connection is no longer valid."))
-		return FALSE
-
-	if(!origin.within_supply_range(destination))
-		to_chat(user, SPAN_WARNING("The destination is outside transfer range."))
-		return FALSE
-
-	if(!destination.has_clear_docking_area())
-		to_chat(user, SPAN_WARNING("The destination docking area is obstructed."))
 		return FALSE
 
 	if(active_pod.contains_living_mob())
@@ -188,69 +189,30 @@
 	origin.busy = TRUE
 	destination.busy = TRUE
 
-	active_pod.begin_transit(destination)
-	visible_message(SPAN_NOTICE("[src] launches its supply pod toward [destination]."))
+	if(!active_pod.begin_transit(origin, destination))
+		busy = FALSE
+		origin.busy = FALSE
+		destination.busy = FALSE
+		return FALSE
 
-	addtimer(CALLBACK(src, PROC_REF(complete_pod_transfer), origin, destination), SUPPLY_POD_TRAVEL_TIME)
+	visible_message(SPAN_NOTICE("[src] launches its supply pod toward [destination]."))
+	log_game("[key_name(user)] launched [active_pod] from [origin] toward [destination] at [get_area(origin)] ([origin.x], [origin.y], [origin.z]).")
 
 	return TRUE
-
-/obj/structure/machinery/supply_endpoint/receiver/proc/complete_pod_transfer(
-	obj/structure/machinery/supply_endpoint/origin,
-	obj/structure/machinery/supply_endpoint/destination
-)
-	busy = FALSE
-
-	if(origin)
-		origin.busy = FALSE
-	if(destination)
-		destination.busy = FALSE
-
-	if(!active_pod || QDELETED(active_pod))
-		return
-
-	if(!origin || !destination || QDELETED(origin) || QDELETED(destination))
-		active_pod.fail_transit()
-		return
-
-	if(origin.linked_endpoint != destination)
-		active_pod.fail_transit()
-		return
-
-	if(!destination.has_clear_docking_area())
-		active_pod.fail_transit()
-		destination.visible_message(SPAN_WARNING("[destination] reports that its docking area is obstructed."))
-		return
-
-	active_pod.finish_transit(destination)
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/request_disconnect(mob/user)
 	if(!linked_endpoint)
 		to_chat(user, SPAN_WARNING("[src] is not connected."))
 		return
 
-	if(active_pod && active_pod.pod_state == SUPPLY_POD_IN_TRANSIT)
+	if(active_pod && active_pod.pod_state != SUPPLY_POD_DOCKED)
 		to_chat(user, SPAN_WARNING("The connection cannot be broken while the pod is in transit."))
 		return
 
+	var/obj/structure/machinery/supply_endpoint/old_endpoint = linked_endpoint
 	disconnect_endpoint()
+	log_game("[key_name(user)] disconnected [src] from [old_endpoint] at [get_area(src)] ([x], [y], [z]).")
 	to_chat(user, SPAN_NOTICE("The supply connection has been terminated."))
-
-/obj/structure/machinery/supply_endpoint/receiver/proc/show_status(mob/user)
-	to_chat(user, SPAN_NOTICE("<b>Receiver ID:</b> [network_id]"))
-	to_chat(user, SPAN_NOTICE("<b>Stored steel:</b> [stored_metal]/[pod_metal_cost]"))
-
-	if(linked_endpoint)
-		to_chat(user, SPAN_NOTICE("<b>Connected platform:</b> [linked_endpoint.network_id]"))
-	else
-		to_chat(user, SPAN_WARNING("<b>Connection:</b> None"))
-
-	if(!active_pod)
-		to_chat(user, SPAN_WARNING("<b>Supply pod:</b> None"))
-	else if(active_pod.pod_state == SUPPLY_POD_IN_TRANSIT)
-		to_chat(user, SPAN_NOTICE("<b>Supply pod:</b> In transit"))
-	else
-		to_chat(user, SPAN_NOTICE("<b>Supply pod:</b> Docked"))
 
 /obj/structure/machinery/supply_endpoint/receiver/attackby(obj/item/attacking_item, mob/user, params)
 	if(istype(attacking_item, /obj/item/stack/material/steel))
