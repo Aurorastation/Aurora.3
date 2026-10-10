@@ -366,7 +366,8 @@ pixel_x = 10;
 
 /obj/structure/machinery/alarm/LateInitialize()
 	. = ..()
-	apply_mode()
+	if(buildstage == 2 && alarm_area)
+		apply_mode()
 
 /obj/structure/machinery/alarm/Initialize(mapload, var/dir, var/building = 0)
 	. = ..()
@@ -625,6 +626,9 @@ pixel_x = 10;
 	return 1
 
 /obj/structure/machinery/alarm/proc/apply_mode()
+	if(!alarm_area)
+		return
+
 	//propagate mode to other air alarms in the area
 	//TODO: make it so that players can choose between applying the new mode to the room they are in (related area) vs the entire alarm area
 	for (var/obj/structure/machinery/alarm/AA in alarm_area)
@@ -1008,6 +1012,7 @@ pixel_x = 10;
 					update_icon()
 					first_run()
 					radio_connection = SSradio.return_frequency(frequency)
+					apply_mode()
 				else
 					to_chat(user, SPAN_WARNING("You need 5 pieces of cable to do wire \the [src]."))
 				return TRUE

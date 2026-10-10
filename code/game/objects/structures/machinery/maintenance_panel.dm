@@ -219,10 +219,10 @@
 
 /obj/structure/machinery/maintenance_panel/wall
 	icon = 'icons/obj/machinery/wall_maintpanel.dmi'
-	icon_state = "alarm_b1"
+	icon_state = "transparent"
 
 /obj/structure/machinery/maintenance_panel/wall/update_icon()
-	icon_state = "alarm_b1"
+	icon_state = "transparent"
 	set_module_visibility(TRUE)
 
 /obj/structure/machinery/maintenance_panel/floor
