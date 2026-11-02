@@ -456,6 +456,15 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	render_relay_planes = list(RENDER_PLANE_GAME)
 
+/atom/movable/screen/plane_master/tree_canopy
+	name = "Tree canopy"
+	documentation = "Natural tree canopies draw above temporary roofs and remain visible when the roof plane fades."
+	plane = TREE_CANOPY_PLANE
+	appearance_flags = PLANE_MASTER
+	blend_mode = BLEND_OVERLAY
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	render_relay_planes = list(RENDER_PLANE_GAME)
+
 /atom/movable/screen/plane_master/weather_glow
 	name = "Weather Glow"
 	documentation = "Holds the glowing parts of the main tiling 32x32 sprites of weather."

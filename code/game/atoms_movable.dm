@@ -617,21 +617,19 @@
 		on_changed_z_level(old_turf, new_turf, same_z_layer)
 
 	/* START Spatial grid stuffs */
-	if(!HAS_SPATIAL_GRID_CONTENTS(src) || !SSspatial_grid.initialized)
-		return
+	if(HAS_SPATIAL_GRID_CONTENTS(src) && SSspatial_grid.initialized)
+		if(old_turf && new_turf && (old_turf.z != new_turf.z \
+			|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
+			|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
 
-	if(old_turf && new_turf && (old_turf.z != new_turf.z \
-		|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
-		|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
+			SSspatial_grid.exit_cell(src, old_turf)
+			SSspatial_grid.enter_cell(src, new_turf)
 
-		SSspatial_grid.exit_cell(src, old_turf)
-		SSspatial_grid.enter_cell(src, new_turf)
+		else if(old_turf && !new_turf)
+			SSspatial_grid.exit_cell(src, old_turf)
 
-	else if(old_turf && !new_turf)
-		SSspatial_grid.exit_cell(src, old_turf)
-
-	else if(new_turf && !old_turf)
-		SSspatial_grid.enter_cell(src, new_turf)
+		else if(new_turf && !old_turf)
+			SSspatial_grid.enter_cell(src, new_turf)
 	/* END Spatial grid stuffs */
 
 /atom/movable/proc/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
