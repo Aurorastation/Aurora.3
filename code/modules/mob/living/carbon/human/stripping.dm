@@ -90,6 +90,10 @@
 	var/obj/item/held = user.get_active_hand()
 
 	if(stripping)
+		if(istype(target_slot, /obj/item/storage/briefcase))
+			var/obj/item/storage/briefcase/briefcase = target_slot
+			if(briefcase.tether_wearer == src)
+				return briefcase.unlock_wrist_tether(user)
 		if(!target_slot.canremove)
 			to_chat(user, SPAN_WARNING("You cannot remove \the [src]'s [target_slot.name]."))
 			return 0
