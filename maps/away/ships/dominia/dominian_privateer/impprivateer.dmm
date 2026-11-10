@@ -11,6 +11,31 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"ak" = (
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "heph_shuttle_shutters"
+	},
+/obj/effect/landmark/entry_point/aft{
+	name = "fore"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
+/turf/simulated/floor,
+/area/space)
+"aN" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "aP" = (
 /obj/structure/table/rack,
 /obj/item/tank/emergency_oxygen/double,
@@ -54,6 +79,16 @@
 /obj/structure/bed/roller,
 /obj/effect/floor_decal/corner/blue/diagonal,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"bp" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 5
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 4
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor,
 /area/space)
 "bt" = (
 /obj/structure/table/wood,
@@ -139,6 +174,12 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"cw" = (
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "heph_shuttle_shutters"
+	},
+/turf/simulated/wall/shuttle/space_ship/mercenary,
+/area/space)
 "cD" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -208,6 +249,17 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"ft" = (
+/obj/random/dirt_75,
+/turf/simulated/floor/carpet/rubber,
+/area/space)
+"fz" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/structure/machinery/atmospherics/portables_connector/fuel,
+/obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
+/turf/simulated/floor,
+/area/space)
 "fK" = (
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "EVA Equipment";
@@ -220,7 +272,14 @@
 /obj/item/gun/projectile/recoilless_rifle,
 /obj/item/gun/projectile/recoilless_rifle,
 /obj/item/gun/projectile/shotgun/pump/rifle/dominia,
+/obj/item/gun/projectile/shotgun/pump,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"ge" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 10
+	},
+/turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/space)
 "gh" = (
 /obj/structure/machinery/appliance/cooker/oven,
@@ -293,11 +352,27 @@
 /obj/structure/machinery/atmospherics/unary/engine,
 /turf/simulated/floor/reinforced/airless,
 /area/space)
+"iC" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor,
+/area/space)
 "iD" = (
 /obj/structure/table/rack/folding_table,
 /obj/item/lore_radio,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"iO" = (
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 9
+	},
+/turf/simulated/floor/tiled,
 /area/space)
 "jd" = (
 /obj/structure/machinery/vending/dinnerware,
@@ -313,6 +388,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
+"jw" = (
+/obj/structure/bed/stool/chair/office/bridge/pilot{
+	dir = 1
+	},
+/turf/simulated/floor/carpet/rubber,
+/area/space)
 "jM" = (
 /obj/structure/toilet{
 	dir = 4
@@ -323,13 +404,45 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
+"jP" = (
+/obj/structure/machinery/power/terminal{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable/green{
+	icon_state = "0-8"
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor,
+/area/space)
 "kb" = (
 /obj/structure/bed/stool/chair/office/bridge/pilot,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"kh" = (
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
+/obj/effect/map_effect/marker_helper/airlock/out,
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/turf/simulated/floor,
+/area/space)
 "kk" = (
 /obj/structure/machinery/door/airlock/glass,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"kC" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/extinguisher_cabinet/north,
+/turf/simulated/floor,
 /area/space)
 "kH" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -419,10 +532,37 @@
 /obj/item/ship_ammunition/autocannon/frag,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"lN" = (
+/obj/structure/railing/mapped,
+/obj/structure/table/reinforced/steel,
+/obj/structure/machinery/button/alternate{
+	id = "heph_shuttle_shutters";
+	name = "Window Shutters";
+	pixel_y = 7
+	},
+/turf/simulated/floor/carpet/rubber,
+/area/space)
 "lO" = (
 /obj/structure/lattice,
 /obj/item/hullbeacon/red,
 /turf/template_noop,
+/area/space)
+"lY" = (
+/obj/structure/table/reinforced/steel,
+/obj/item/clothing/head/helmet/pilot{
+	pixel_y = 7;
+	pixel_x = 6
+	},
+/obj/structure/railing/mapped,
+/obj/item/clothing/head/helmet/pilot{
+	pixel_x = -6;
+	pixel_y = 7
+	},
+/obj/structure/machinery/alarm/west{
+	req_one_access = null;
+	req_access = list(216)
+	},
+/turf/simulated/floor/carpet/rubber,
 /area/space)
 "mk" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
@@ -449,6 +589,25 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"mD" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/red,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/landmark/entry_point/fore{
+	name = "aft"
+	},
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/obj/structure/machinery/access_button{
+	pixel_x = -28
+	},
+/turf/simulated/floor,
+/area/space)
 "mE" = (
 /turf/simulated/floor/wood,
 /area/space)
@@ -469,6 +628,28 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"na" = (
+/obj/structure/table/rack/folding_table,
+/obj/item/reagent_containers/food/snacks/maps{
+	pixel_y = 11;
+	pixel_x = 5
+	},
+/obj/item/material/knife/bayonet{
+	pixel_y = 1;
+	pixel_x = -4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"nq" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 6
+	},
+/obj/structure/closet/secure_closet/brig{
+	req_access = null
+	},
+/obj/effect/floor_decal/industrial/outline/yellow,
+/turf/simulated/floor/tiled,
+/area/space)
 "nu" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -479,6 +660,7 @@
 /area/space)
 "nx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/item/transfer_valve,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "nz" = (
@@ -491,6 +673,12 @@
 /obj/structure/reagent_dispensers/watertank,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"nT" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 10
+	},
+/turf/simulated/wall/shuttle/dark/cardinal/red,
+/area/space)
 "oK" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -499,16 +687,48 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "oL" = (
-/obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 8
 	},
+/obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"pd" = (
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 1;
+	frequency = 1337;
+	id_tag = "merchant_shuttle_dock_pump"
+	},
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/turf/simulated/floor,
 /area/space)
 "pi" = (
 /obj/structure/closet/secure_closet/engineering_welding{
 	req_access = list(212)
 	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"pm" = (
+/obj/item/material/stool/chair/folding,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
+/obj/item/material/stool/chair/folding/camping,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "pp" = (
@@ -523,6 +743,15 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"pH" = (
+/obj/effect/floor_decal/spline/plain/cee/black{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled/ramp,
+/area/space)
 "pM" = (
 /obj/structure/table/wood,
 /obj/item/versebook/tribunal,
@@ -534,6 +763,12 @@
 "pS" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/siphon/on/atmos,
 /turf/simulated/floor/reinforced/carbon_dioxide,
+/area/space)
+"pV" = (
+/obj/structure/machinery/atmospherics/unary/engine{
+	dir = 1
+	},
+/turf/simulated/floor,
 /area/space)
 "qe" = (
 /obj/structure/machinery/light{
@@ -571,6 +806,21 @@
 /obj/item/material/twohanded/pike/flag/hegemony,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"qY" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 1;
+	frequency = 1337;
+	id_tag = "merchant_shuttle_dock_pump"
+	},
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/turf/simulated/floor,
+/area/space)
 "rf" = (
 /obj/structure/table/wood,
 /obj/item/tray/tea,
@@ -599,6 +849,22 @@
 	id = "privateer_magazine"
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"rH" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
+/area/space)
+"rN" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 1
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 5
+	},
+/turf/simulated/floor/tiled,
 /area/space)
 "sh" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -697,10 +963,20 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"tl" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled,
+/area/space)
 "tD" = (
 /obj/item/reagent_containers/glass/bucket/wood,
 /obj/effect/decal/cleanable/blood/oil,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"tI" = (
+/obj/effect/floor_decal/spline/plain/black,
+/turf/simulated/floor/tiled/ramp,
 /area/space)
 "tU" = (
 /obj/structure/cable/green{
@@ -729,6 +1005,27 @@
 /area/space)
 "uO" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
+/turf/simulated/wall/shuttle/dark/cardinal/red,
+/area/space)
+"ve" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/turf/simulated/floor,
+/area/space)
+"vg" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
 	dir = 8
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
@@ -776,12 +1073,39 @@
 /area/space)
 "wa" = (
 /obj/structure/table/steel,
+/obj/effect/plastic_explosive/big{
+	desc = "A bundle of commercial-grade mining explosive charges used to put big holes in specific areas with a lot of extra hole.";
+	name = "bundled mining explosives";
+	desc_extended = "A (subjectively) elegant solution to a growing problem: Those who resist the Flotilla's will usually armor their ships with blast-doors and shutters. Yet the Flotilla's 'Sponsors' are usually unwilling to source military-grade explosives for breaching purposes. Be thankful in hear name that your ship was inventive enough to use mining explosives for such devices; many ships often resort to fertilizer bombs or even pure welding fuel to achieve the same effect!"
+	},
+/obj/effect/plastic_explosive/big{
+	desc = "A bundle of commercial-grade mining explosive charges used to put big holes in specific areas with a lot of extra hole.";
+	name = "bundled mining explosives";
+	desc_extended = "A (subjectively) elegant solution to a growing problem: Those who resist the Flotilla's will usually armor their ships with blast-doors and shutters. Yet the Flotilla's 'Sponsors' are usually unwilling to source military-grade explosives for breaching purposes. Be thankful in hear name that your ship was inventive enough to use mining explosives for such devices; many ships often resort to fertilizer bombs or even pure welding fuel to achieve the same effect!";
+	pixel_y = 10
+	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"wi" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
+	dir = 8
+	},
+/turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/space)
 "wm" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"wC" = (
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8;
+	level = 2
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "wG" = (
@@ -814,6 +1138,18 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"xq" = (
+/obj/structure/cable/green{
+	icon_state = "2-4"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/space)
 "xQ" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/tiled/gunmetal,
@@ -821,6 +1157,12 @@
 "xX" = (
 /obj/structure/bed/stool/chair/folding,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"yb" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
+	dir = 8
+	},
+/turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
 "yx" = (
 /obj/structure/table/rack,
@@ -833,6 +1175,10 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"yA" = (
+/obj/structure/machinery/computer/ship/engines,
+/turf/simulated/floor/carpet/rubber,
 /area/space)
 "yD" = (
 /obj/structure/bed/stool/chair/wood{
@@ -853,10 +1199,41 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor,
 /area/space)
+"zb" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 6
+	},
+/obj/structure/bed/handrail{
+	buckle_dir = 8;
+	dir = 8;
+	pixel_x = 5
+	},
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/random/dirt_75,
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/space)
 "zc" = (
 /obj/structure/machinery/power/apc/north,
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"zi" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/effect/decal/cleanable/dirt,
+/obj/random/dirt_75,
+/turf/simulated/floor,
+/area/space)
+"zw" = (
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor/carpet/rubber,
 /area/space)
 "zy" = (
 /obj/structure/machinery/computer/ship/sensors/terminal{
@@ -868,6 +1245,16 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
 	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"zI" = (
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1;
+	level = 2
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -890,6 +1277,17 @@
 	status = 2
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Ab" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 10
+	},
+/turf/simulated/floor,
 /area/space)
 "Ah" = (
 /obj/structure/bed/stool/chair/wood{
@@ -921,6 +1319,9 @@
 	},
 /turf/unsimulated/floor/wood,
 /area/space)
+"As" = (
+/turf/simulated/floor/tiled,
+/area/space)
 "Az" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -949,6 +1350,21 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"AK" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 9
+	},
+/turf/simulated/floor/tiled,
+/area/space)
+"AW" = (
+/obj/effect/floor_decal/corner_wide/orange/full{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/industrial/outline/firefighting_closet,
+/obj/structure/closet/firecloset/full,
+/turf/simulated/floor/tiled,
+/area/space)
 "Bn" = (
 /obj/structure/bed/stool/chair/folding{
 	dir = 1
@@ -968,6 +1384,12 @@
 /area/space)
 "BA" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
 "BK" = (
@@ -981,22 +1403,66 @@
 /obj/structure/curtain/open/bed,
 /turf/simulated/floor/wood,
 /area/space)
+"BQ" = (
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner_wide/orange/full,
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
+/area/space)
 "CF" = (
 /obj/item/material/sword/sabre/silver{
 	pixel_y = 31
 	},
 /turf/simulated/floor/wood,
 /area/space)
+"CK" = (
+/obj/structure/closet/walllocker{
+	pixel_x = -30
+	},
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/obj/item/clothing/accessory/poncho/dominia_cape/colorable,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"CL" = (
+/obj/effect/landmark/entry_point/starboard{
+	name = "port"
+	},
+/turf/simulated/wall/shuttle/space_ship/mercenary,
+/area/space)
+"Db" = (
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
+/obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 8;
+	pixel_x = 20;
+	pixel_y = 6
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 8;
+	pixel_x = 20;
+	pixel_y = -6
+	},
+/obj/effect/map_effect/marker_helper/airlock/out,
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/turf/simulated/floor,
+/area/space)
 "DG" = (
 /obj/structure/closet,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
-/obj/item/clothing/accessory/armband/red,
 /obj/item/clothing/accessory/storage/webbing,
 /obj/item/clothing/accessory/storage/webbing,
 /obj/item/clothing/accessory/storage/webbing,
@@ -1012,6 +1478,29 @@
 /obj/item/storage/belt/military,
 /obj/item/storage/belt/military,
 /obj/item/storage/belt/military,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/melee/energy/sword/knife/elyra,
+/obj/item/material/sword/dao,
+/obj/item/material/sword/dao,
+/obj/item/material/sword/dao,
+/obj/item/pickaxe,
+/obj/item/crowbar/rescue_axe/red,
+/obj/item/crowbar/rescue_axe/red,
+/obj/item/crowbar/rescue_axe/red,
+/obj/item/grenade/frag,
+/obj/item/grenade/frag,
+/obj/item/grenade/frag,
+/obj/item/grenade/frag,
+/obj/item/grenade/frag,
+/obj/item/grenade/empgrenade,
+/obj/item/grenade/dynamite,
+/obj/item/grenade/dynamite,
+/obj/item/grenade/dynamite,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "DN" = (
@@ -1060,9 +1549,34 @@
 /obj/structure/bed/stool/chair/office/bridge,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"FK" = (
+/obj/structure/machinery/computer/ship/sensors,
+/turf/simulated/floor/carpet/rubber,
+/area/space)
+"FN" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 4
+	},
+/obj/structure/fuel_port/hydrogen{
+	pixel_y = -32
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor,
+/area/space)
 "FU" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"Ga" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
 /area/space)
 "Gl" = (
 /obj/structure/machinery/computer/ship/navigation/terminal{
@@ -1072,6 +1586,13 @@
 /area/space)
 "Gu" = (
 /turf/simulated/floor/tiled/white,
+/area/space)
+"GI" = (
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor/carpet/rubber,
 /area/space)
 "GR" = (
 /obj/structure/machinery/power/apc/north,
@@ -1097,6 +1618,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
+"Hl" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 10
+	},
+/obj/structure/bed/handrail{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/space)
 "HL" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 4
@@ -1115,11 +1645,36 @@
 	},
 /turf/simulated/floor,
 /area/space)
+"HM" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 9
+	},
+/obj/structure/bed/handrail{
+	dir = 4
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
+/area/space)
 "HT" = (
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4
 	},
 /turf/unsimulated/floor/wood,
+/area/space)
+"Ic" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/space)
+"Ih" = (
+/obj/structure/machinery/portable_atmospherics/canister/air/airlock,
+/obj/effect/floor_decal/industrial/outline/emergency_closet,
+/obj/structure/machinery/atmospherics/portables_connector,
+/turf/simulated/floor,
 /area/space)
 "Iy" = (
 /obj/structure/machinery/suit_cycler/offship/dominia/voidsman{
@@ -1129,6 +1684,61 @@
 	mask = /obj/item/clothing/mask/gas/half
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"IA" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 6
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/obj/effect/map_effect/marker_helper/airlock/out,
+/obj/structure/bed/handrail{
+	buckle_dir = 4;
+	dir = 4;
+	pixel_x = -5
+	},
+/turf/simulated/floor/airless,
+/area/space)
+"IB" = (
+/obj/structure/machinery/computer/shuttle_control/explore/hephsec_shuttle{
+	req_access = list(216)
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor/carpet/rubber,
+/area/space)
+"IR" = (
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
+/area/space)
+"Jm" = (
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner_wide/orange/full{
+	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/corner/black{
+	dir = 1
+	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/space)
+"Jn" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel,
+/turf/simulated/floor,
 /area/space)
 "JC" = (
 /obj/structure/toilet{
@@ -1154,6 +1764,17 @@
 	id = "privateer_magazine"
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"JX" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 10
+	},
+/obj/structure/bed/handrail{
+	buckle_dir = 8;
+	dir = 8;
+	pixel_x = 5
+	},
+/turf/simulated/floor/airless,
 /area/space)
 "JY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
@@ -1220,6 +1841,21 @@
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
+"Lm" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/portables_connector/fuel,
+/obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
+/turf/simulated/floor,
+/area/space)
+"Lp" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "LN" = (
 /obj/structure/table/rack,
 /obj/item/ship_ammunition/autocannon,
@@ -1229,6 +1865,15 @@
 /obj/item/ship_ammunition/autocannon,
 /obj/item/ship_ammunition/autocannon,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"LP" = (
+/obj/structure/machinery/door/airlock/glass_security{
+	name = "Holding Cell";
+	dir = 1;
+	req_access = list(216)
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/turf/simulated/floor/tiled,
 /area/space)
 "LW" = (
 /obj/structure/table/steel,
@@ -1308,10 +1953,25 @@
 /obj/structure/curtain/open/privacy,
 /turf/simulated/floor/tiled/white,
 /area/space)
+"MG" = (
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/obj/item/material/folding_table,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "MN" = (
 /obj/structure/table/rack/folding_table,
 /obj/item/material/ashtray,
 /obj/structure/table/steel,
+/obj/item/trash/cigbutt/cigarbutt{
+	pixel_y = 3;
+	pixel_x = 3
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "MV" = (
@@ -1323,6 +1983,12 @@
 /area/space)
 "MX" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
 /turf/template_noop,
 /area/space)
 "Nc" = (
@@ -1358,6 +2024,31 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"NF" = (
+/obj/effect/floor_decal/corner_wide/orange/full{
+	dir = 1
+	},
+/obj/structure/table/reinforced/steel,
+/obj/item/binoculars,
+/obj/item/binoculars{
+	pixel_y = 5
+	},
+/obj/effect/floor_decal/spline/plain/corner/black{
+	dir = 4
+	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/space)
+"NO" = (
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
+	dir = 8
+	},
+/obj/random/dirt_75,
+/turf/simulated/floor,
+/area/space)
 "NX" = (
 /turf/simulated/floor/reinforced/carbon_dioxide,
 /area/space)
@@ -1380,14 +2071,64 @@
 	},
 /turf/simulated/floor/wood,
 /area/space)
+"Ol" = (
+/obj/random/dirt_75,
+/turf/simulated/floor,
+/area/space)
+"Op" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 6
+	},
+/obj/structure/bed/handrail{
+	buckle_dir = 8;
+	dir = 8;
+	pixel_x = 5
+	},
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
+/obj/structure/machinery/power/apc/east{
+	req_access = list(216)
+	},
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/space)
 "Or" = (
 /obj/structure/machinery/iv_drip,
 /obj/effect/floor_decal/corner/blue/diagonal,
 /turf/simulated/floor/tiled/white,
 /area/space)
+"Ot" = (
+/obj/structure/machinery/shipsensors/weak,
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 9
+	},
+/turf/simulated/floor/airless,
+/area/space)
+"OA" = (
+/obj/structure/machinery/atmospherics/binary/pump/fuel,
+/turf/simulated/floor,
+/area/space)
+"OP" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/unsimulated/floor/wood,
+/area/space)
 "PQ" = (
 /obj/structure/machinery/smartfridge/foodheater/buffet,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"Qi" = (
+/turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/space)
 "Qs" = (
 /obj/structure/closet/emcloset,
@@ -1408,13 +2149,52 @@
 /obj/item/gun/projectile/pistol/dominia,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"QC" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 10
+	},
+/obj/random/dirt_75,
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
+/area/space)
+"QT" = (
+/obj/effect/landmark/entry_point/port{
+	name = "starboard"
+	},
+/turf/simulated/wall/shuttle/space_ship/mercenary,
+/area/space)
 "QZ" = (
 /turf/unsimulated/floor/wood,
 /area/space)
 "Rb" = (
-/obj/structure/closet/firecloset,
-/obj/effect/floor_decal/industrial/hatch/firefighting_closet,
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 5
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Rz" = (
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/airlock/external,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 8
+	},
+/obj/structure/machinery/access_button{
+	dir = 1;
+	pixel_x = -28;
+	pixel_y = 12
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/shuttle{
+	master_tag = "airlock_heph_shuttle";
+	name = "airlock_heph_shuttle";
+	req_one_access = list(216);
+	shuttle_tag = "Hephaestus Security Shuttle";
+	cycle_to_external_air = 1
+	},
+/turf/simulated/floor,
 /area/space)
 "RB" = (
 /obj/structure/weapons_rack,
@@ -1434,6 +2214,18 @@
 /obj/item/storage/box/large/produce,
 /obj/item/storage/box/large/produce,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"RN" = (
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "heph_shuttle_shutters"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
+/turf/simulated/floor,
 /area/space)
 "RV" = (
 /obj/structure/table/standard,
@@ -1459,6 +2251,41 @@
 "Sh" = (
 /obj/structure/machinery/fabricator/autolathe/hacked,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Sp" = (
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/space)
+"Ss" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
+/turf/simulated/floor,
+/area/space)
+"Sx" = (
+/obj/effect/floor_decal/corner/blue/diagonal,
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
+/area/space)
+"Sy" = (
+/obj/structure/machinery/iff_beacon/name_change,
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 5
+	},
+/turf/simulated/floor/airless,
 /area/space)
 "SH" = (
 /obj/structure/reagent_dispensers/coolanttank,
@@ -1534,11 +2361,41 @@
 /obj/item/reagent_containers/food/snacks/fish,
 /turf/simulated/floor/tiled/white,
 /area/space)
+"TA" = (
+/obj/structure/machinery/power/smes/buildable/horizon_shuttle,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/space)
+"TE" = (
+/obj/structure/machinery/atmospherics/binary/pump/fuel,
+/obj/random/dirt_75,
+/turf/simulated/floor,
+/area/space)
 "TG" = (
 /obj/structure/table/rack/folding_table,
 /obj/item/deck/cards,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"TM" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 6
+	},
+/obj/structure/table/reinforced/steel,
+/obj/item/storage/toolbox/mechanical,
+/obj/item/storage/toolbox/electrical{
+	pixel_y = 10
+	},
+/obj/structure/sign/flag/dominia{
+	pixel_x = 30
+	},
+/turf/simulated/floor/tiled,
 /area/space)
 "Uu" = (
 /obj/structure/bed/stool/chair/office/bridge/pilot,
@@ -1553,6 +2410,16 @@
 /area/space)
 "Ux" = (
 /obj/structure/bed/stool/chair/office/bridge,
+/obj/structure/closet/walllocker{
+	pixel_x = -30
+	},
+/obj/item/gun/bang/revolver,
+/obj/item/ammo_magazine/a357,
+/obj/item/ammo_magazine/a357,
+/obj/item/ammo_magazine/a357,
+/obj/item/clothing/accessory/holster,
+/obj/item/clothing/under/dominia/imperial_suit/black,
+/obj/item/melee/chainsword,
 /turf/simulated/floor/wood,
 /area/space)
 "Uz" = (
@@ -1571,6 +2438,28 @@
 /obj/item/storage/toolbox,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"UQ" = (
+/obj/structure/machinery/hologram/holopad/long_range{
+	pixel_x = 16
+	},
+/obj/effect/overmap/visitable/ship/landable/hephsec_shuttle,
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
+/area/space)
+"UZ" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 6
+	},
+/obj/structure/bed/handrail{
+	buckle_dir = 8;
+	dir = 8;
+	pixel_x = 5
+	},
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/space)
 "Vf" = (
 /obj/structure/closet,
 /obj/item/clothing/suit/armor/carrier/dominia,
@@ -1587,6 +2476,51 @@
 /obj/item/clothing/head/helmet,
 /obj/item/clothing/head/helmet,
 /obj/item/clothing/head/helmet,
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/accessory/armband/red{
+	name = "Imperial Privateer Brassard";
+	desc = "A red armband with the crossed-saber sigil of the Goddess's Flotilla etched in the center.";
+	desc_extended = "In spite of it's ragtag and somewhat disorganized nature, armbands and brassards such as this are a nearly ubiquitous measure taken on by all the Captains of the Flotilla. No matter their experince or their past, all remeber or are taught the harrowing pains of close combat in the Flotilla's early days, where one cannot define friend for foe at a glance."
+	},
+/obj/item/clothing/suit/armor/carrier/dominia,
+/obj/item/clothing/suit/armor/carrier/dominia,
+/obj/item/clothing/suit/armor/carrier/dominia,
+/obj/item/clothing/suit/armor/carrier/dominia,
+/obj/item/clothing/suit/armor/carrier/dominia,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Vp" = (
@@ -1595,6 +2529,15 @@
 "Vu" = (
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"VC" = (
+/obj/effect/floor_decal/corner_wide/orange{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 9
+	},
+/turf/simulated/floor/tiled,
 /area/space)
 "VG" = (
 /obj/structure/machinery/light{
@@ -1607,7 +2550,7 @@
 /area/space)
 "VS" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/binary/pump,
+/obj/item/transfer_valve,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "VZ" = (
@@ -1616,10 +2559,21 @@
 	},
 /turf/unsimulated/floor/wood,
 /area/space)
+"Wb" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1;
+	level = 2
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Ws" = (
 /obj/structure/bunk_bed,
 /obj/structure/curtain/open/bed,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Wx" = (
+/obj/random/dirt_75,
+/turf/simulated/floor/tiled,
 /area/space)
 "WA" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
@@ -1653,6 +2607,12 @@
 /obj/structure/machinery/ship_weapon/lammergeier,
 /turf/template_noop,
 /area/space)
+"XM" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "XP" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -1660,6 +2620,14 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"XQ" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor,
 /area/space)
 "XW" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
@@ -1670,7 +2638,16 @@
 /obj/structure/television{
 	pixel_x = -32
 	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Yf" = (
+/obj/item/sticker/flagpole/dominia/frontier{
+	pixel_x = 28
+	},
+/turf/template_noop,
 /area/space)
 "Yo" = (
 /obj/structure/table/rack,
@@ -1678,6 +2655,13 @@
 /obj/item/ship_ammunition/autocannon/he,
 /obj/item/ship_ammunition/autocannon/he,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Yx" = (
+/obj/effect/floor_decal/corner_wide/orange/full,
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/industrial/outline/emergency_closet,
+/obj/structure/closet/emcloset/communal,
+/turf/simulated/floor/tiled,
 /area/space)
 "YE" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1719,6 +2703,12 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"YI" = (
+/obj/structure/machinery/computer/ship/helm{
+	req_access = list(216)
+	},
+/turf/simulated/floor/carpet/rubber,
+/area/space)
 "YW" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -1734,6 +2724,17 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
+/turf/simulated/floor,
+/area/space)
+"Zo" = (
+/obj/structure/closet/crate{
+	name = "Emergency Fuel"
+	},
+/obj/item/tank/hydrogen/shuttle,
+/obj/item/tank/hydrogen/shuttle,
+/obj/item/tank/hydrogen/shuttle,
+/obj/item/tank/hydrogen/shuttle,
+/obj/random/dirt_75,
 /turf/simulated/floor,
 /area/space)
 "Zr" = (
@@ -1788,6 +2789,8 @@
 /obj/item/ammo_magazine/boltaction,
 /obj/item/ammo_magazine/boltaction,
 /obj/item/ammo_magazine/boltaction,
+/obj/item/storage/box/shells,
+/obj/item/storage/box/shells/slugs,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Zv" = (
@@ -1830,6 +2833,13 @@
 "ZV" = (
 /obj/structure/machinery/power/smes/buildable/third_party_shuttle,
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"ZY" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1;
+	level = 2
+	},
+/turf/simulated/floor/tiled/white,
 /area/space)
 
 (1,1,1) = {"
@@ -29462,7 +30472,7 @@ mY
 id
 Tf
 ms
-Qs
+xQ
 KZ
 NX
 NX
@@ -30237,7 +31247,7 @@ lh
 mZ
 nx
 dQ
-td
+zI
 Xw
 KZ
 RJ
@@ -30248,7 +31258,7 @@ jd
 Yd
 ez
 fK
-ez
+CK
 td
 KZ
 jM
@@ -30510,7 +31520,7 @@ ez
 kk
 Gu
 sN
-Gu
+ZY
 Gu
 KZ
 mY
@@ -30520,7 +31530,7 @@ mY
 mY
 KZ
 GR
-ez
+Lp
 ez
 ez
 ez
@@ -30995,12 +32005,12 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
+KZ
+Qi
+KZ
+Qi
+KZ
+KZ
 mY
 KZ
 hB
@@ -31243,21 +32253,21 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+Yf
+Ot
+KZ
+Qi
+KZ
+Qi
+KZ
+CL
+KZ
+Qi
+Lm
+NO
+OA
+wi
+pV
 mY
 KZ
 KZ
@@ -31277,7 +32287,7 @@ iD
 ps
 KZ
 KZ
-eh
+wC
 KZ
 KZ
 pM
@@ -31499,23 +32509,23 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+KZ
+Qi
+KZ
+Qi
+Jm
+iO
+BQ
+Ss
+As
+Sp
+KZ
+fz
+Jn
+Ol
+nT
+pV
+JX
 mY
 mY
 KZ
@@ -31541,7 +32551,7 @@ ep
 QZ
 yD
 KZ
-ez
+aN
 ez
 ez
 ez
@@ -31756,23 +32766,23 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+cw
+FK
+GI
+lY
+rN
+As
+QC
+LP
+Wx
+As
+KZ
+Ih
+bp
+KZ
+Qi
+KZ
+KZ
 KZ
 KZ
 KZ
@@ -31795,7 +32805,7 @@ KZ
 KZ
 KZ
 Ah
-QZ
+OP
 VZ
 KZ
 pp
@@ -32013,23 +33023,23 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+RN
+YI
+jw
+ft
+tI
+UQ
+Hl
+KZ
+Ss
+Ss
+KZ
+kC
+xq
+Rz
+pd
+kh
+KZ
 KZ
 HL
 ZF
@@ -32038,18 +33048,18 @@ ZV
 ez
 ez
 ez
-ez
+Wb
 ez
 td
 fK
 ez
 ez
 td
-ez
+Wb
 ez
 td
 ez
-ez
+pm
 KZ
 sB
 QZ
@@ -32063,9 +33073,9 @@ KZ
 KZ
 Qs
 ez
-ez
-ez
-ez
+xX
+na
+Qu
 Oc
 Oc
 KZ
@@ -32270,23 +33280,23 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+ak
+IB
+jw
+ft
+tI
+Wx
+Ga
+HM
+AK
+AK
+Yx
+zi
+Ic
+ve
+qY
+Db
+mD
 bZ
 yI
 tU
@@ -32306,7 +33316,7 @@ ez
 ez
 ez
 ez
-ez
+MG
 KZ
 KZ
 HT
@@ -32527,23 +33537,23 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+cw
+yA
+zw
+lN
+VC
+Wx
+As
+IR
+tl
+rH
+pH
+iC
+FN
+KZ
+Qi
+KZ
+vg
 KZ
 Zd
 Tn
@@ -32567,7 +33577,7 @@ ez
 fK
 ez
 ez
-ez
+Wb
 KZ
 oK
 cD
@@ -32784,23 +33794,23 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+KZ
+Qi
+KZ
+Qi
+NF
+TM
+nq
+Op
+zb
+UZ
+AW
+XQ
+Ab
+TE
+yb
+pV
+IA
 KZ
 KZ
 KZ
@@ -32835,7 +33845,7 @@ fK
 ez
 ez
 ez
-ez
+Wb
 ez
 Oc
 Oc
@@ -33043,20 +34053,20 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
-mY
+Sy
+KZ
+Qi
+KZ
+Qi
+KZ
+QT
+KZ
+Qi
+TA
+jP
+Zo
+ge
+pV
 mY
 mY
 mY
@@ -33308,12 +34318,12 @@ mY
 mY
 mY
 mY
-mY
-mY
-mY
-mY
-mY
-mY
+KZ
+Qi
+KZ
+Qi
+KZ
+KZ
 mY
 KZ
 KZ
@@ -33598,7 +34608,7 @@ Qy
 ez
 KZ
 bj
-FU
+Sx
 bj
 KZ
 Ee
@@ -33851,7 +34861,7 @@ ez
 KZ
 dM
 ez
-ez
+aN
 ez
 KZ
 Or
@@ -34102,7 +35112,7 @@ Gu
 JC
 KZ
 zy
-ez
+XM
 ez
 uj
 KZ
@@ -34633,7 +35643,7 @@ mY
 KZ
 GR
 ez
-ez
+XM
 ez
 ez
 Oc
