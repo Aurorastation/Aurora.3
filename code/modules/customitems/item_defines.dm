@@ -1523,19 +1523,17 @@ All custom items with worn sprites must follow the contained sprite system: http
 	override_robotize_painted = FALSE
 	robotize_children = FALSE
 
-/obj/item/storage/briefcase/document_case
+/obj/item/storage/briefcase/document_case // document case - Kathira El-Hashem
 	name = "document case"
-	desc = "A portable case for keeping documents and investigative materials organized and secure."
+	desc = "A well-used document case for carrying papers and related writing equipment. \
+	Several smaller repairs on it indicates its age and use. \
+	It has been modified to have extra space for equipment, \
+	with the fittings having been reinforced alongside \
+	with the newer addition of a lock on the front to secure the case."
 	icon = 'icons/obj/custom_items/kathira_case.dmi'
 	icon_state = "case_closed"
 	item_state = "case_empty"
 	contained_sprite = TRUE
-	obj_flags = OBJ_FLAG_CONDUCTABLE
-	force = 6
-	throw_speed = 1
-	throw_range = 4
-	w_class = WEIGHT_CLASS_NORMAL
-	max_w_class = WEIGHT_CLASS_NORMAL
 	// Equal to a crime scene kit
 	max_storage_space = DEFAULT_DUFFELBAG_STORAGE
 	use_sound = 'sound/items/storage/briefcase.ogg'
