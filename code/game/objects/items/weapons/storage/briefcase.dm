@@ -267,8 +267,8 @@
 	item_state = "briefcase_corpnt"
 
 /obj/item/storage/briefcase/drawing
-	name = "drawing kit"
-	desc = "A kit containing drawing implements."
+	name = "document case"
+	desc = "A portable case for keeping documents and investigative materials organized and secure."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "case_closed"
 	item_state = "case_empty"
