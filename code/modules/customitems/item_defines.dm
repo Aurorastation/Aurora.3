@@ -1566,7 +1566,6 @@ All custom items with worn sprites must follow the contained sprite system: http
 	. += ..()
 	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
 	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
-	. += "Middle-click an open case to access its contents while it is tethered."
 	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
 	. += "A suitable improvised tool can be used to pick the lock without damaging it."
 
@@ -1645,8 +1644,6 @@ All custom items with worn sprites must follow the contained sprite system: http
 	return ..()
 
 /obj/item/storage/briefcase/document_case/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/handcuffs) || (istype(tether_cuffs, /obj/item/handcuffs/cable) && attacking_item.tool_behaviour == TOOL_WIRECUTTER))
-		return ..()
 	if(istype(attacking_item, /obj/item/key) && !is_open)
 		if(!case_lock.isLocked() && has_matching_key_inside())
 			to_chat(user, SPAN_WARNING("You cannot lock \the [src] while its key is inside."))
