@@ -1526,7 +1526,7 @@ All custom items with worn sprites must follow the contained sprite system: http
 /obj/item/storage/briefcase/document_case
 	name = "document case"
 	desc = "A portable case for keeping documents and investigative materials organized and secure."
-	icon = 'icons/obj/library.dmi'
+	icon = 'icons/obj/custom_items/kathira_case.dmi'
 	icon_state = "case_closed"
 	item_state = "case_empty"
 	contained_sprite = TRUE
