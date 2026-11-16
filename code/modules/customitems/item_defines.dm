@@ -1522,3 +1522,177 @@ All custom items with worn sprites must follow the contained sprite system: http
 	override_robotize_force_icon = 'icons/mob/human_races/unathi/r_autakh.dmi'
 	override_robotize_painted = FALSE
 	robotize_children = FALSE
+
+/obj/item/storage/briefcase/document_case
+	name = "document case"
+	desc = "A portable case for keeping documents and investigative materials organized and secure."
+	icon = 'icons/obj/library.dmi'
+	icon_state = "case_closed"
+	item_state = "case_empty"
+	contained_sprite = TRUE
+	obj_flags = OBJ_FLAG_CONDUCTABLE
+	force = 6
+	throw_speed = 1
+	throw_range = 4
+	w_class = WEIGHT_CLASS_NORMAL
+	max_w_class = WEIGHT_CLASS_NORMAL
+	// Equal to a crime scene kit
+	max_storage_space = DEFAULT_DUFFELBAG_STORAGE
+	use_sound = 'sound/items/storage/briefcase.ogg'
+	drop_sound = 'sound/items/drop/backpack.ogg'
+	pickup_sound = 'sound/items/pickup/backpack.ogg'
+	var/is_open = FALSE
+	var/legs_extended = FALSE
+	var/datum/lock/case_lock
+
+/obj/item/storage/briefcase/document_case/Initialize()
+	. = ..()
+	case_lock = new(src, 3)
+	case_lock.status = 0
+	new /obj/item/key/document_case(src, case_lock.lock_data)
+	update_icon()
+
+/obj/item/storage/briefcase/document_case/Destroy()
+	QDEL_NULL(case_lock)
+	return ..()
+
+/obj/item/storage/briefcase/document_case/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(legs_extended && !isturf(loc))
+		legs_extended = FALSE
+		update_icon()
+
+/obj/item/storage/briefcase/document_case/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
+	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
+	. += "Middle-click an open case to access its contents while it is tethered."
+	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
+	. += "A suitable improvised tool can be used to pick the lock without damaging it."
+
+/obj/item/storage/briefcase/document_case/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(distance <= 1)
+		if(case_lock?.isLocked())
+			. += "It is closed and locked."
+		else
+			. += "It is [is_open ? "open" : "closed and unlocked"]."
+		. += "Its folding legs are [legs_extended ? "extended" : "folded"]."
+
+/obj/item/storage/briefcase/document_case/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+	return toggle_case(user)
+
+/obj/item/storage/briefcase/document_case/AltClick(mob/user)
+	if(!use_check_and_message(user))
+		add_fingerprint(user)
+		return toggle_case(user)
+	return TRUE
+
+/obj/item/storage/briefcase/document_case/CtrlClick(mob/user)
+	if(!isturf(loc))
+		return ..()
+	if(use_check_and_message(user))
+		return TRUE
+	add_fingerprint(user)
+	return toggle_legs(user)
+
+/obj/item/storage/briefcase/document_case/proc/toggle_legs(mob/user)
+	if(!isturf(loc))
+		to_chat(user, SPAN_WARNING("You must set \the [src] down before adjusting its legs."))
+		return TRUE
+	legs_extended = !legs_extended
+	user.visible_message(SPAN_NOTICE("\The [user] [legs_extended ? "extends" : "folds"] the legs beneath \the [src]."), SPAN_NOTICE("You [legs_extended ? "extend" : "fold"] the legs beneath \the [src]."))
+	playsound(src, 'sound/items/Ratchet.ogg', 30, TRUE)
+	update_icon()
+	return TRUE
+
+/obj/item/storage/briefcase/document_case/proc/toggle_case(mob/user)
+	if(is_open)
+		close_all()
+		is_open = FALSE
+	else
+		if(case_lock?.isLocked())
+			to_chat(user, SPAN_WARNING("\The [src] is locked."))
+			return TRUE
+		is_open = TRUE
+	user.visible_message(SPAN_NOTICE("\The [user] [is_open ? "opens" : "closes"] \the [src]."), SPAN_NOTICE("You [is_open ? "open" : "close"] \the [src]."))
+	playsound(src, use_sound, 50, FALSE)
+	update_icon()
+	return TRUE
+
+/obj/item/storage/briefcase/document_case/open(mob/user)
+	if(!is_open)
+		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
+		return
+	if(case_lock?.isLocked())
+		to_chat(user, SPAN_WARNING("\The [src] is locked."))
+		return
+	return ..()
+
+/obj/item/storage/briefcase/document_case/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE)
+	if(!is_open)
+		if(!stop_messages && usr)
+			to_chat(usr, SPAN_WARNING("You must open \the [src] first."))
+		return FALSE
+	return ..()
+
+/obj/item/storage/briefcase/document_case/do_additional_pickup_checks(mob/user)
+	if(legs_extended)
+		to_chat(user, SPAN_WARNING("You must fold the legs beneath \the [src] before picking it up."))
+		return FALSE
+	return ..()
+
+/obj/item/storage/briefcase/document_case/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/handcuffs) || (istype(tether_cuffs, /obj/item/handcuffs/cable) && attacking_item.tool_behaviour == TOOL_WIRECUTTER))
+		return ..()
+	if(istype(attacking_item, /obj/item/key) && !is_open)
+		if(!case_lock.isLocked() && has_matching_key_inside())
+			to_chat(user, SPAN_WARNING("You cannot lock \the [src] while its key is inside."))
+			return TRUE
+		if(!case_lock.toggle(attacking_item, user))
+			to_chat(user, SPAN_WARNING("\The [attacking_item] does not fit \the [src]."))
+		return TRUE
+	if(!is_open && case_lock?.isLocked() && attacking_item.lock_picking_level)
+		case_lock.pick_lock(attacking_item, user, FALSE, 15 SECONDS)
+		return TRUE
+	if(!is_open)
+		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
+		return TRUE
+	return ..()
+
+/obj/item/storage/briefcase/document_case/update_icon()
+	ClearOverlays()
+	underlays.Cut()
+	if(legs_extended)
+		underlays += mutable_appearance(icon, "case_legs")
+	if(!is_open)
+		icon_state = "case_closed"
+		return ..()
+	icon_state = "case_empty"
+	var/list/added_overlays = list()
+	for(var/obj/item/I in contents)
+		var/overlay_state = get_case_overlay_state(I)
+		if(overlay_state && !(overlay_state in added_overlays))
+			AddOverlays(mutable_appearance(icon, overlay_state))
+			added_overlays += overlay_state
+	..()
+
+/obj/item/storage/briefcase/document_case/proc/get_case_overlay_state(var/obj/item/I)
+	if(istype(I, /obj/item/stamp/investigations))
+		return "case_stamp-investigator"
+	if(istype(I, /obj/item/pen) && !istype(I, /obj/item/pen/crayon))
+		return "case_pen"
+	if(istype(I, /obj/item/paper))
+		return "case_paper"
+	if(istype(I, /obj/item/journal/fluff/kathira))
+		return "case_kath_journal_closed"
+	if(istype(I, /obj/item/journal/notepad))
+		return "case_notepad"
+
+/obj/item/storage/briefcase/document_case/proc/has_matching_key_inside()
+	for(var/obj/item/key/stored_key in contents)
+		if(cmptext(case_lock.lock_data, stored_key.key_data))
+			return TRUE
+	return FALSE
