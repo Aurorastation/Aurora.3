@@ -279,11 +279,13 @@
 	throw_range = 4
 	w_class = WEIGHT_CLASS_NORMAL
 	max_w_class = WEIGHT_CLASS_NORMAL
-	max_storage_space = DEFAULT_LARGEBOX_STORAGE
+	// Equal to a crime scene kit
+	max_storage_space = DEFAULT_DUFFELBAG_STORAGE
 	use_sound = 'sound/items/storage/briefcase.ogg'
 	drop_sound = 'sound/items/drop/backpack.ogg'
 	pickup_sound = 'sound/items/pickup/backpack.ogg'
 	var/is_open = FALSE
+	var/legs_extended = FALSE
 	var/datum/lock/case_lock
 
 /obj/item/storage/briefcase/drawing/Initialize()
@@ -297,11 +299,19 @@
 	QDEL_NULL(case_lock)
 	return ..()
 
+/obj/item/storage/briefcase/drawing/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(legs_extended && !isturf(loc))
+		legs_extended = FALSE
+		update_icon()
+
 /obj/item/storage/briefcase/drawing/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
+	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
 	. += "Middle-click an open case to access its contents while it is tethered."
 	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
+	. += "A suitable improvised tool can be used to pick the lock without damaging it."
 
 /obj/item/storage/briefcase/drawing/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -310,6 +320,7 @@
 			. += "It is closed and locked."
 		else
 			. += "It is [is_open ? "open" : "closed and unlocked"]."
+		. += "Its folding legs are [legs_extended ? "extended" : "folded"]."
 
 /obj/item/storage/briefcase/drawing/attack_self(mob/user)
 	if(user.get_active_hand() != src)
@@ -320,6 +331,24 @@
 	if(!use_check_and_message(user))
 		add_fingerprint(user)
 		return toggle_case(user)
+	return TRUE
+
+/obj/item/storage/briefcase/drawing/CtrlClick(mob/user)
+	if(!isturf(loc))
+		return ..()
+	if(use_check_and_message(user))
+		return TRUE
+	add_fingerprint(user)
+	return toggle_legs(user)
+
+/obj/item/storage/briefcase/drawing/proc/toggle_legs(mob/user)
+	if(!isturf(loc))
+		to_chat(user, SPAN_WARNING("You must set \the [src] down before adjusting its legs."))
+		return TRUE
+	legs_extended = !legs_extended
+	user.visible_message(SPAN_NOTICE("\The [user] [legs_extended ? "extends" : "folds"] the legs beneath \the [src]."), SPAN_NOTICE("You [legs_extended ? "extend" : "fold"] the legs beneath \the [src]."))
+	playsound(src, 'sound/items/Ratchet.ogg', 30, TRUE)
+	update_icon()
 	return TRUE
 
 /obj/item/storage/briefcase/drawing/proc/toggle_case(mob/user)
@@ -352,18 +381,24 @@
 		return FALSE
 	return ..()
 
+/obj/item/storage/briefcase/drawing/do_additional_pickup_checks(mob/user)
+	if(legs_extended)
+		to_chat(user, SPAN_WARNING("You must fold the legs beneath \the [src] before picking it up."))
+		return FALSE
+	return ..()
+
 /obj/item/storage/briefcase/drawing/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/handcuffs) || (istype(tether_cuffs, /obj/item/handcuffs/cable) && attacking_item.tool_behaviour == TOOL_WIRECUTTER))
 		return ..()
-	if(istype(attacking_item, /obj/item/key))
-		if(is_open)
-			to_chat(user, SPAN_WARNING("You must close \the [src] before locking it."))
-			return TRUE
+	if(istype(attacking_item, /obj/item/key) && !is_open)
 		if(!case_lock.isLocked() && has_matching_key_inside())
 			to_chat(user, SPAN_WARNING("You cannot lock \the [src] while its key is inside."))
 			return TRUE
 		if(!case_lock.toggle(attacking_item, user))
 			to_chat(user, SPAN_WARNING("\The [attacking_item] does not fit \the [src]."))
+		return TRUE
+	if(!is_open && case_lock?.isLocked() && attacking_item.lock_picking_level)
+		case_lock.pick_lock(attacking_item, user, FALSE, 15 SECONDS)
 		return TRUE
 	if(!is_open)
 		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
@@ -372,6 +407,9 @@
 
 /obj/item/storage/briefcase/drawing/update_icon()
 	ClearOverlays()
+	underlays.Cut()
+	if(legs_extended)
+		underlays += mutable_appearance(icon, "case_legs")
 	if(!is_open)
 		icon_state = "case_closed"
 		return ..()
