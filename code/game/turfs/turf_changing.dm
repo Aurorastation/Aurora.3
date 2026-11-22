@@ -57,8 +57,10 @@
 	var/list/post_change_callbacks = list()
 	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, null, null, post_change_callbacks)
 
-	//tg lighting
-	var/atom/movable/lighting_object/old_lighting_object = lighting_object
+	// Canonical lighting
+	var/datum/static_lighting_object/old_lighting_object = static_lighting_object
+	var/list/old_hybrid_lights = hybrid_lights_affecting?.Copy()
+	var/old_corners_initialised = lighting_corners_initialised
 	var/old_lighting_corner_NE = lighting_corner_NE
 	var/old_lighting_corner_SE = lighting_corner_SE
 	var/old_lighting_corner_SW = lighting_corner_SW
@@ -102,6 +104,12 @@
 
 	new_turf.dynamic_lumcount = dynamic_lumcount
 
+	new_turf.lighting_corners_initialised = old_corners_initialised
+	new_turf.hybrid_lights_affecting = old_hybrid_lights
+	for(var/atom/movable/lighting_mask/mask as anything in old_hybrid_lights)
+		LAZYOR(mask.affecting_turfs, new_turf)
+		mask.queue_mask_update()
+
 	new_turf.lighting_corner_NE = old_lighting_corner_NE
 	new_turf.lighting_corner_SE = old_lighting_corner_SE
 	new_turf.lighting_corner_SW = old_lighting_corner_SW
@@ -111,23 +119,21 @@
 	// Particularly necessary so shuttles don't leave dark patches after undocking with starlit turfs.
 	new_turf.update_starlight()
 
-	//tg lighting update
+	// Rebind canonical lighting without disturbing Plane Cube turf/decal linkage.
 	if(SSlighting.initialized)
-		if(!new_turf.space_lit)
+		var/area/lighting_area = get_area(new_turf)
+		if(lighting_area.static_lighting)
 			if(old_lighting_object)
-				new_turf.lighting_object = old_lighting_object
-				old_lighting_object.affected_turf = new_turf
-				new_turf.vis_contents += old_lighting_object
-			else
-				new /atom/movable/lighting_object(null, new_turf)
+				if(new_turf.static_lighting_object && new_turf.static_lighting_object != old_lighting_object)
+					qdel(new_turf.static_lighting_object, force = TRUE)
+				old_lighting_object.rebind(new_turf)
+			else if(!new_turf.static_lighting_object)
+				new_turf.static_lighting_build_overlay()
 		else if(old_lighting_object)
 			qdel(old_lighting_object, force = TRUE)
-
 		new_turf.directional_opacity = old_directional_opacity
 		new_turf.recalculate_directional_opacity()
-
-		if(new_turf.lighting_object && !new_turf.lighting_object.needs_update)
-			new_turf.lighting_object.update()
+		new_turf.reconsider_lights()
 
 	var/area/thisarea = get_area(new_turf)
 	var/offset = GET_TURF_PLANE_OFFSET(new_turf)
@@ -206,6 +212,9 @@
 	CutOverlays(lighting_overlay, ATOM_ICON_CACHE_ALL)
 
 /turf/proc/refresh_turf_lighting_overlays(area/old_lighting_area)
+	static_lighting_object?.rebind(src)
+	for(var/atom/movable/lighting_mask/mask as anything in hybrid_lights_affecting)
+		mask.queue_mask_update()
 	var/area/current_area = get_area(src)
 	if(old_lighting_area?.lighting_effects)
 		for(var/mutable_appearance/lighting_overlay as anything in old_lighting_area.lighting_effects)

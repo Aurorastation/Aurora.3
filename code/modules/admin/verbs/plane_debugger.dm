@@ -333,37 +333,12 @@
 
 	lines += ""
 	lines += "Lighting object plane checks:"
-	var/found_lighting_object = FALSE
-	if(istype(target, /atom/movable/lighting_object))
-		found_lighting_object = TRUE
-		var/atom/movable/lighting_object/target_lighting_object = target
-		lines += plane_probe_lighting_object_lines(target_lighting_object, target_turf, "clicked lighting object")
-
-	if(target_turf?.lighting_object)
-		found_lighting_object = TRUE
-		lines += plane_probe_lighting_object_lines(target_turf.lighting_object, target_turf, "target turf lighting_object")
-
-	for(var/atom/movable/vis_content as anything in plane_probe_vis_contents(target))
-		if(!istype(vis_content, /atom/movable/lighting_object))
-			continue
-		var/atom/movable/lighting_object/lighting_object = vis_content
-		if(lighting_object == target_turf?.lighting_object)
-			continue
-		found_lighting_object = TRUE
-		lines += plane_probe_lighting_object_lines(lighting_object, target_turf, "target vis_contents lighting object")
-
-	if(target_turf && target_turf != target)
-		for(var/atom/movable/vis_content as anything in target_turf.vis_contents)
-			if(!istype(vis_content, /atom/movable/lighting_object))
-				continue
-			var/atom/movable/lighting_object/lighting_object = vis_content
-			if(lighting_object == target_turf.lighting_object)
-				continue
-			found_lighting_object = TRUE
-			lines += plane_probe_lighting_object_lines(lighting_object, target_turf, "turf vis_contents lighting object")
-
-	if(!found_lighting_object)
-		lines += "  none found on the clicked atom/turf context"
+	if(target_turf?.static_lighting_object)
+		lines += plane_probe_lighting_object_lines(target_turf.static_lighting_object, target_turf, "static underlay")
+	else
+		lines += "  no static lighting object on target turf"
+	for(var/atom/movable/lighting_mask/mask as anything in target_turf?.hybrid_lights_affecting)
+		lines += plane_probe_hybrid_mask_summary(mask)
 
 	var/output = "<b>Plane Atom/Turf Probe</b><hr><pre>[html_encode(jointext(lines, "\n"))]</pre>"
 	src << browse(HTML_SKELETON(output), "window=plane_atom_probe;size=1000x800")
@@ -559,14 +534,16 @@
 	lines += "  loc=[target.loc] loc_type=[target.loc?.type] coords=[plane_probe_atom_coords(target)] turf=[plane_probe_atom_coords(target_turf)]"
 	lines += "  plane=[target.plane] true=[true_plane] offset=[PLANE_TO_OFFSET(target.plane)] expected_for_turf=[expected_turf_plane] matches_expected_for_turf=[target.plane == expected_turf_plane]"
 	lines += "  layer=[target.layer] alpha=[target.alpha] color=[plane_probe_value_to_text(target.color)]"
-	lines += "  light=[plane_probe_light_source_summary(target.light)]"
-	lines += "  light_sources:"
-	lines += plane_probe_light_sources_summary(target.light_sources, 6, "    ")
+	lines += "  light=[plane_probe_light_source_summary(target.static_light)] hybrid=[plane_probe_light_source_summary(target.light)]"
+	lines += "  static_light_sources:"
+	lines += plane_probe_light_sources_summary(target.static_light_sources, 6, "    ")
+	lines += "  hybrid_light_sources:"
+	lines += plane_probe_light_sources_summary(target.hybrid_light_sources, 6, "    ")
 	if(isturf(target))
 		var/turf/probed_turf = target
-		lines += "  lighting_object=[plane_probe_visual_entry(probed_turf.lighting_object)]"
+		lines += "  lighting_object=[plane_probe_visual_entry(probed_turf.static_lighting_object?.current_underlay)]"
 	else if(target_turf)
-		lines += "  turf_lighting_object=[plane_probe_visual_entry(target_turf.lighting_object)]"
+		lines += "  turf_lighting_object=[plane_probe_visual_entry(target_turf.static_lighting_object?.current_underlay)]"
 	else
 		lines += "  turf_lighting_object=null"
 	lines += "  overlays:"
@@ -581,21 +558,17 @@
 	lines += plane_probe_visual_list_summary(plane_probe_vis_contents(target), 12, "    ")
 	return lines
 
-/proc/plane_probe_lighting_object_lines(atom/movable/lighting_object/lighting_object, turf/reference_turf, label)
+/proc/plane_probe_lighting_object_lines(datum/static_lighting_object/lighting_object, turf/reference_turf, label)
 	var/list/lines = list()
-	if(!lighting_object)
-		lines += "  [label]: null"
-		return lines
-
-	var/turf/affected_turf = lighting_object.affected_turf
-	if(!affected_turf)
-		affected_turf = reference_turf
+	var/turf/affected_turf = lighting_object.affected_turf || reference_turf
+	var/mutable_appearance/underlay = lighting_object.current_underlay
 	var/expected_plane = plane_probe_expected_lighting_plane(affected_turf)
-	var/matches_expected = isnull(expected_plane) ? "unknown" : (lighting_object.plane == expected_plane ? "TRUE" : "FALSE")
-	var/in_affected_vis_contents = affected_turf && affected_turf.vis_contents.Find(lighting_object)
-	lines += "  [label]: [plane_probe_visual_entry(lighting_object)]"
-	lines += "    affected_turf=[plane_probe_atom_coords(affected_turf)] expected_lighting_plane=[expected_plane] matches_expected=[matches_expected] in_affected_vis_contents=[in_affected_vis_contents ? TRUE : FALSE] needs_update=[lighting_object.needs_update]"
+	lines += "  [label]: [plane_probe_visual_entry(underlay)]"
+	lines += "    affected_turf=[plane_probe_atom_coords(affected_turf)] expected_lighting_plane=[expected_plane] matches_expected=[underlay.plane == expected_plane] applied=[underlay in affected_turf.underlays] needs_update=[lighting_object.needs_update]"
 	return lines
+
+/proc/plane_probe_hybrid_mask_summary(atom/movable/lighting_mask/mask)
+	return "  hybrid mask=[plane_probe_visual_entry(mask)] holder=[plane_probe_visual_entry(mask.mask_holder)] expected_plane=[plane_probe_expected_lighting_plane(get_turf(mask.attached_atom))] offset=[PLANE_TO_OFFSET(mask.plane)] shadow_target=[mask.shadow_target] queued=[mask in SSlighting.mask_queue] affecting_turfs=[length(mask.affecting_turfs)] calculations=[mask.times_calculated]"
 
 /proc/plane_probe_visual_list_summary(list/things, max_entries = 10, prefix = "")
 	var/list/lines = list()
@@ -645,10 +618,14 @@
 		return "[datum_entry] ([datum_entry.type], ref=[REF(datum_entry)])"
 	return "[entry]"
 
-/proc/plane_probe_light_source_summary(datum/light_source/light_source)
-	if(!light_source)
-		return "null"
-	return "[light_source] ([light_source.type], ref=[REF(light_source)]) source=[plane_probe_visual_entry(light_source.source_atom)] top=[plane_probe_visual_entry(light_source.top_atom)] source_turf=[plane_probe_atom_coords(light_source.source_turf)] range=[light_source.light_range] power=[light_source.light_power] color=[light_source.light_color] height=[light_source.light_height] dir=[light_source.light_dir] angle=[light_source.light_angle] applied=[light_source.applied] needs_update=[light_source.needs_update]"
+/proc/plane_probe_light_source_summary(datum/source)
+	if(istype(source, /datum/static_light_source))
+		var/datum/static_light_source/light_source = source
+		return "static source=[plane_probe_visual_entry(light_source.source_atom)] top=[plane_probe_visual_entry(light_source.top_atom)] turf=[plane_probe_atom_coords(light_source.source_turf)] range=[light_source.light_range] power=[light_source.light_power] color=[light_source.light_color] applied=[light_source.applied] queued=[light_source in SSlighting.static_sources_queue]"
+	if(istype(source, /datum/dynamic_light_source))
+		var/datum/dynamic_light_source/light_source = source
+		return "hybrid source=[plane_probe_visual_entry(light_source.source_atom)] holder=[plane_probe_visual_entry(light_source.contained_atom)] turf=[plane_probe_atom_coords(light_source.source_turf)] range=[light_source.light_range] power=[light_source.light_power] color=[light_source.light_color] [plane_probe_hybrid_mask_summary(light_source.our_mask)]"
+	return "null"
 
 /proc/plane_probe_value_to_text(value)
 	if(isnull(value))

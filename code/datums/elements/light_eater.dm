@@ -53,7 +53,9 @@
 /datum/element/light_eater/proc/table_buffet(atom/commissary, datum/devourer)
 	. = list()
 	SEND_SIGNAL(commissary, COMSIG_LIGHT_EATER_QUEUE, ., devourer)
-	for(var/datum/light_source/morsel as anything in commissary.light_sources)
+	for(var/datum/static_light_source/morsel as anything in commissary.static_light_sources)
+		.[morsel.source_atom] = TRUE
+	for(var/datum/dynamic_light_source/morsel as anything in commissary.hybrid_light_sources)
 		.[morsel.source_atom] = TRUE
 
 /**
@@ -64,7 +66,7 @@
 		return FALSE
 	if(istransparentturf(morsel))
 		return FALSE
-	if(morsel.light_power <= 0 || morsel.light_range <= 0 || !morsel.light_on)
+	if(morsel.light_power <= 0 || morsel.light_range <= 0 || (IS_OVERLAY_LIGHT_SYSTEM(morsel.light_system) && !morsel.light_on))
 		return FALSE
 	if(SEND_SIGNAL(morsel, COMSIG_LIGHT_EATER_ACT, eater) & COMPONENT_BLOCK_LIGHT_EATER)
 		return FALSE

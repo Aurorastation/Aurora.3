@@ -10,7 +10,7 @@
 	icon = 'icons/obj/assemblies/electronic_setups.dmi'
 	icon_state = "setup_small"
 	item_flags = ITEM_FLAG_NO_BLUDGEON
-	light_system = OVERLAY_LIGHT
+	light_system = MOVABLE_LIGHT
 	recyclable = FALSE
 	charge_failure_message = " is missing a powercell."
 

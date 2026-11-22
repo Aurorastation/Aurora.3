@@ -55,7 +55,7 @@
 	//light stuff
 
 	///Light systems, only one should be active at a time.
-	var/light_system = COMPLEX_LIGHT
+	var/light_system = STATIC_LIGHT
 	///Range of the light in tiles. Zero means no light.
 	var/light_range = 0
 	///Intensity of the light. The stronger, the less shadows you will see on the lit area.
@@ -63,21 +63,21 @@
 	///Hexadecimal RGB string representing the colour of the light. White by default.
 	var/light_color = COLOR_WHITE
 	///Boolean variable for toggleable lights. Has no effect without the proper light_system, light_range and light_power values.
-	var/light_on = TRUE
+	var/light_on = FALSE
 	///Bitflags to determine lighting-related atom properties.
 	var/light_flags = NONE
-	/// An optional render_source to apply to this atom's overlay light.
-	var/light_render_source = ""
-	/// Angle of light to show in light_dir.
-	var/light_angle = 360
-	/// What angle to project light in.
-	var/light_dir = NORTH
-	/// Height of this atom's light source for tg-style lighting math.
-	var/light_height = LIGHTING_HEIGHT
-	///Our light source. Don't touch this directly unless you have a good reason.
-	var/tmp/datum/light_source/light
-	///Any light sources that are "inside" of us, for example a mob carrying a flashlight.
-	var/tmp/list/light_sources
+	/// Owned hybrid mask source.
+	var/tmp/datum/dynamic_light_source/light
+	/// Hybrid sources owned by or contained in this atom.
+	var/tmp/list/hybrid_light_sources
+	/// Owned static source.
+	var/tmp/datum/static_light_source/static_light
+	/// Static sources owned by or contained in this atom.
+	var/tmp/list/static_light_sources
+	/// Optional hybrid mask subtype; null selects the normal mask.
+	var/light_mask_type
+	/// Batch aggregate setters so producer work runs once after all fields change.
+	var/tmp/light_update_in_progress = FALSE
 
 	//Values should avoid being close to -16, 16, -48, 48 etc.
 	//Best keep them within 10 units of a multiple of 32, as when the light is closer to a wall, the probability
@@ -154,7 +154,9 @@
 		underlays.Cut()
 
 	QDEL_NULL(light)
-	LAZYNULL(light_sources)
+	QDEL_NULL(static_light)
+	LAZYNULL(static_light_sources)
+	LAZYNULL(hybrid_light_sources)
 
 	if(smoothing_flags & SMOOTH_QUEUED)
 		SSicon_smooth.remove_from_queues(src)

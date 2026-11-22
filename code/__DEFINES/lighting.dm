@@ -105,32 +105,28 @@
 #define L_PROF(O,T) if (GLOB.lighting_profiling) {lprof_write(O,T);}
 
 #define MINIMUM_USEFUL_LIGHT_RANGE 1.4
-/// Excessive range causes exponential growth in falloff_at_coord() and generate_sheet(). Exceeding this WILL lag and crash the server.
+/// Bound visibility/shadow work for both static and hybrid sources.
 #define LIGHT_MAXIMUM_RANGE 12
 
 /// Object doesn't use any of the light systems. Should be changed to add a light source to the object.
 #define NO_LIGHT_SUPPORT 0
 /// Light made with the lighting datums, applying a matrix.
-#define COMPLEX_LIGHT 1
+#define STATIC_LIGHT 1
 /// Light made by masking the lighting darkness plane.
-#define OVERLAY_LIGHT 2
+#define MOVABLE_LIGHT 2
 /// Light made by masking the lighting darkness plane, and is directional.
-#define OVERLAY_LIGHT_DIRECTIONAL 3
-/// Light made by masking the lighting darkness plane, and is a directionally focused beam.
-#define OVERLAY_LIGHT_BEAM 4
+#define DIRECTIONAL_LIGHT 4
+/// Shadow-casting mask light. Content must opt in explicitly.
+#define HYBRID_LIGHT 3
 /// Nonsensical value for light color, used for null checks.
 #define NONSENSICAL_VALUE -99999
 
 // Light systems that use the overlay light component.
-#define IS_OVERLAY_LIGHT_SYSTEM(system) (system == OVERLAY_LIGHT || system == OVERLAY_LIGHT_DIRECTIONAL || system == OVERLAY_LIGHT_BEAM)
+#define IS_OVERLAY_LIGHT_SYSTEM(system) (system == MOVABLE_LIGHT || system == DIRECTIONAL_LIGHT)
 // Light systems that use the cone image of the overlay light component.
-#define IS_OVERLAY_CONE_LIGHT_SYSTEM(system) (system == OVERLAY_LIGHT_DIRECTIONAL || system == OVERLAY_LIGHT_BEAM)
+#define IS_OVERLAY_CONE_LIGHT_SYSTEM(system) (system == DIRECTIONAL_LIGHT)
 
 #define LIGHT_ATTACHED (1<<0)
-/// Freezes a light in its current state, blocking any attempts at modification.
-#define LIGHT_FROZEN (1<<1)
-/// Does this light ignore inherent offsets? (Pixels, transforms, etc.)
-#define LIGHT_IGNORE_OFFSET (1<<2)
 
 /// Icon used for lighting shading effects.
 #define LIGHTING_ICON 'icons/effects/lighting_object.dmi'

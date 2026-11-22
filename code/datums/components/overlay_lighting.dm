@@ -52,8 +52,6 @@
 	var/atom/movable/parent_attached_to
 	/// Whether this is a directional light.
 	var/directional = FALSE
-	/// Whether this is a focused beam light.
-	var/beam = FALSE
 	/// Cone overlay for directional light.
 	var/image/cone
 	/// Are we currently displaying light on our holder?
@@ -67,13 +65,13 @@
 	/// Cast range for the directional cast.
 	var/cast_range = 2
 
-/datum/component/overlay_lighting/Initialize(_range, _power, _color, starts_on, is_directional, is_beam, force)
+/datum/component/overlay_lighting/Initialize(_range, _power, _color, starts_on, is_directional)
 	if(!ismovable(parent))
 		return COMPONENT_INCOMPATIBLE
 
 	var/atom/movable/movable_parent = parent
-	if(!force && !IS_OVERLAY_LIGHT_SYSTEM(movable_parent.light_system))
-		stack_trace("[type] added to [parent], with [movable_parent.light_system] value for the light_system var. Use [OVERLAY_LIGHT], [OVERLAY_LIGHT_DIRECTIONAL] or [OVERLAY_LIGHT_BEAM] instead.")
+	if(!IS_OVERLAY_LIGHT_SYSTEM(movable_parent.light_system))
+		stack_trace("[type] added to [parent], with [movable_parent.light_system] value for the light_system var. Use [MOVABLE_LIGHT], [DIRECTIONAL_LIGHT] instead.")
 		return COMPONENT_INCOMPATIBLE
 
 	. = ..()
@@ -92,8 +90,6 @@
 		cone.blend_mode = BLEND_ADD
 		cone.transform = cone.transform.Translate(-32, -32)
 		set_direction(movable_parent.dir)
-	if(is_beam)
-		beam = TRUE
 	if(!isnull(_range))
 		movable_parent.set_light_range(_range)
 	set_range(parent, movable_parent.light_range)
@@ -105,7 +101,6 @@
 	set_color(parent, movable_parent.light_color)
 	if(!isnull(starts_on))
 		movable_parent.set_light_on(starts_on)
-	set_light_render_source(parent, "")
 
 /datum/component/overlay_lighting/RegisterWithParent()
 	. = ..()
@@ -116,7 +111,6 @@
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_COLOR, PROC_REF(set_color))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_ON, PROC_REF(on_toggle))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_FLAGS, PROC_REF(on_light_flags_change))
-	RegisterSignal(parent, COMSIG_ATOM_SET_LIGHT_RENDER_SOURCE, PROC_REF(set_light_render_source))
 	RegisterSignal(parent, COMSIG_LIGHT_EATER_QUEUE, PROC_REF(on_light_eater))
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_parent_moved))
 	RegisterSignal(parent, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_move))
@@ -143,7 +137,6 @@
 		COMSIG_ATOM_UPDATE_LIGHT_COLOR,
 		COMSIG_ATOM_UPDATE_LIGHT_ON,
 		COMSIG_ATOM_UPDATE_LIGHT_FLAGS,
-		COMSIG_ATOM_SET_LIGHT_RENDER_SOURCE,
 		COMSIG_LIGHT_EATER_QUEUE,
 	))
 	if(directional)
@@ -394,10 +387,7 @@
 
 	show_to_holder()
 	if(directional)
-		if(beam)
-			cast_range = max(round(new_range * 0.5), 1)
-		else
-			cast_range = clamp(round(new_range * 0.5), 1, 3)
+		cast_range = clamp(round(new_range * 0.5), 1, 3)
 	sync_light_state()
 	if(overlay_lighting_flags & LIGHTING_ON)
 		make_luminosity_update()
@@ -462,19 +452,6 @@
 		overlay_lighting_flags &= ~LIGHTING_ATTACHED
 		set_parent_attached_to(null)
 
-/// Changes the render source applied to this overlay light.
-/datum/component/overlay_lighting/proc/set_light_render_source(atom/source, old_render_source)
-	SIGNAL_HANDLER
-	var/new_source = source.light_render_source
-	hide_from_holder()
-	visible_mask.render_source = new_source
-	if(directional)
-		var/new_cone_source = ""
-		if(new_source)
-			new_cone_source = "[new_source]_cone"
-		cone.render_source = new_cone_source
-	show_to_holder()
-
 /datum/component/overlay_lighting/proc/turn_on()
 	if(!has_effective_light())
 		if(overlay_lighting_flags & LIGHTING_ON)
@@ -526,32 +503,20 @@
 
 	var/translate_x = -((range - 1) * 32)
 	var/translate_y = translate_x
-	var/scale_x = 1
-	var/scale_y = 1
 	switch(current_direction)
 		if(NORTH)
 			translate_y += 32 * final_distance
-			if(beam && range > 1)
-				scale_x = 1 / (range - (range / 5))
 		if(SOUTH)
 			translate_y -= 32 * final_distance
-			if(beam && range > 1)
-				scale_x = 1 / (range - (range / 5))
 		if(EAST)
 			translate_x += 32 * final_distance
-			if(beam && range > 1)
-				scale_y = 1 / (range - (range / 5))
 		if(WEST)
 			translate_x -= 32 * final_distance
-			if(beam && range > 1)
-				scale_y = 1 / (range - (range / 5))
 
 	if((directional_offset_x != translate_x) || (directional_offset_y != translate_y))
 		directional_offset_x = translate_x
 		directional_offset_y = translate_y
 		var/matrix/transform = matrix()
-		if(beam && range > 1)
-			transform.Scale(scale_x, scale_y)
 		transform.Translate(translate_x, translate_y)
 		visible_mask.transform = transform
 
@@ -574,7 +539,7 @@
 	if(overlay_lighting_flags & LIGHTING_ON)
 		make_luminosity_update()
 
-/// Handles putting overlay lights into the light eater queue because they are not tracked by /atom/var/light_sources.
+/// Handles putting overlay lights into the light eater queue because they are not tracked in the canonical static/hybrid source lists.
 /datum/component/overlay_lighting/proc/on_light_eater(datum/source, list/light_queue, datum/light_eater)
 	SIGNAL_HANDLER
 	light_queue[parent] = TRUE

@@ -722,7 +722,7 @@
 	The implant is known to cause the sensation of heat behind the eyes, \
 	and may be painful for other individuals to look at directly."
 	icon_state = "sightlights"
-	light_system = OVERLAY_LIGHT_DIRECTIONAL
+	light_system = DIRECTIONAL_LIGHT
 	action_button_name = "Toggle Ocular Arc-Light"
 	action_button_icon = "sightlights"
 	organ_tag = BP_AUG_TESLA_LIGHT

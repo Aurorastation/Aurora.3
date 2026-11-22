@@ -1,74 +1,55 @@
-# The Lighting Systems
-## Introduction
+# Lighting producers and Plane Cube
 
-Hello reader, and welcome to the coders guide to lighting. TGMC uses three different lighting systems: Static Lighting, Movable Lighting and Hybrid Lighting
-These all have their pros and cons, and are explained later in this file.
-For now we will look at the frameworks we have pertaining to lighting.
+The canonical TGMC producer systems feed the existing Plane Cube compositor:
 
-```dm
-//Our vars:
-//The "intensity" of our light to determine how much it actually lights up
-var/light_power
-// The range of our light, aka how many turfs are actually lit up
-var/light_range
-//the color of our light
-var/light_color
-///whether the light is actually on or not, use /atom/proc/turn_on() to set this
-var/light_on
-```
+| System | Producer | Visual destination |
+| --- | --- | --- |
+| `STATIC_LIGHT` (default) | `datum/static_light_source`, corners, `datum/static_lighting_object` underlay | Affected turf's offset `LIGHTING_PLANE` |
+| `HYBRID_LIGHT` | `datum/dynamic_light_source`, holder, mask and shadows | Source turf's offset `LIGHTING_PLANE` |
+| `MOVABLE_LIGHT` | Plane Cube-aware `overlay_lighting` component | Holder's offset `O_LIGHTING_VISUAL_PLANE` |
+| `DIRECTIONAL_LIGHT` | Same component, with a directional cone | Holder's offset `O_LIGHTING_VISUAL_PLANE` |
 
-Additionally, we have SSlighting, the lighting subsystem which handles lighting updates for Static and Hybrid lighting.
-This subsystems processes enqueued lighting object, corner and source updates, as well as taking enqueued hybrid lighting updates.
-You shouldnt really be touching this as it primarily just stops too many updates from happening at once.
+Use `set_light(range, power, color, mask_type)` to update a producer. Null range or
+power preserves its value; omitted color preserves its value. A zero range or
+power deletes static/hybrid sources and hides overlay lights. Static and hybrid
+emission is controlled by range/power, as in TGMC. `light_on` defaults to false
+and controls movable/directional lights; use `set_light_on()` to toggle those.
+Individual range, power and color setters refresh all producer systems.
 
-## The Lighting systems
-As mentioned previously,lighting is split into three seperate systems who's functionality, benefits and downsides will be discussed below
+`HYBRID_LIGHT` is opt-in, never inferred from mobility. `light_mask_type` (or
+`mask_type` in `set_light`) selects normal, flicker, conical, rotating or rotating
+conical masks. Current gameplay classifications remain static, movable or
+directional; industrial floodlights and vehicles are directional, radial
+floodlights are movable. There is no beam enum or TG source-sheet angle API.
 
-Seperate from these systems we also have a system to update the base lighting of an area, we do this using "Base lighting"
+Each setter sends a blockable `COMSIG_ATOM_SET_LIGHT_*` before mutation and a
+`COMSIG_ATOM_UPDATE_LIGHT_*` after mutation. Components consume only the post
+phase. The light-eaten element blocks the pre phase and zeroes range/power,
+preventing every producer type from relighting. `COMSIG_ATOM_SET_LIGHT` is the
+blockable pre phase for the aggregate setter.
 
-```dm
-/area/proc/set_base_lighting(new_base_lighting_color = -1, new_alpha = -1)
-```
-Use this to set areas as required to luminosity. This is expensive-ish to apply/update but is very cheap to maintain. It also enables area specific light intensity and color changes.
+Static underlays rebind to their affected turf on turf replacement and refresh.
+Hybrid holders and masks replane on movement; shadow targets are unique per mask
+so separate lights never share a shadow filter input, including across offsets.
+Direction callbacks belong to the actual containing atom and rebind when that
+container changes. Every enclosing movable tracks contained sources, and their
+movement refresh occurs before spatial-grid checks. Nullspace and destruction
+remove mask/turf reverse links and queued work.
 
-### Static Lighting
-Static lighting consists of a single, static_lighting_source light source which gets all turfs in view, then tells their /datum/static_lighting_objects to update themselves. These lighting objects manage two things: lighting corners, and an underlay. The lighting corners hold data for the edges of turfs next to darkness to allow a smooth transition from dark to light, and the actual lighting is done using an underlay which is layered over the darkness layer in order to create light. Color is changed using a color matrix.
-The advantage of this system, is that it is cheap, as long as it does not need to actively update opacity changes or a moving light target.
-This system can also be used for as large lights as you want.
-The disadvantage however is that updating this type of light, such as when it moves is relatively expensive, and colors are not always the prettiest. Additionally, lighting corners are known to be a large source of RAM usage and thus you should only load lighting objects in areas hat it is needed using /area/var/static_lighting.
-Thus this should be your go to choice for large, frequent, immobile lights.
+`SSlighting` drains static source, corner, object and hybrid mask queues in that
+order. Template setup uses the same static-area policy as world setup. Area base
+lighting, starlight appearances, emissive masks and render plates retain their
+Plane Cube offsets. Use the Plane Atom/Turf Probe to inspect canonical sources,
+underlays, hybrid masks, shadow targets and queue state.
 
-To update lights using this system use
-```dm
-/atom/proc/set_light(l_range, l_power, l_color, mask_type)
-```
-Note that the use of mask_type only is applicable to Hybrid lights.
+Implementation authority: Aurora master `5890ab0cc1` (TGMC-derived producer core),
+adapted at the lifecycle and Plane Cube boundaries. Visual client verification
+must cover shadows from two masks on one offset and two simultaneously visible
+offsets; server-side lumcounts alone cannot validate GPU filter composition.
 
-### Movable lighting
-Movable lighting is extremely simple and cheap as it requires no updates. This is done by replacing a large amount of updating objects with one single, large vis_contents overlay, which we apply and manage through a component (/datum/component/overlay_lighting). This means that it will move smoothly when the owner moves and requires no updating, but also means that rendering issues might occur, where the overlay will seemingly "pop in" to existence as it suddenly renders when someone walks around a corner or into the 1/2-tile render buffer around the edges of the viewport.
-Thus this should be your go to ideal cheap light for small and mobile lights (NOT turfs or anchored objects!). This light also typically has more saturated colors than static lighting.
-
-Note that this lighting type utilises special update procs from the other two lighting types, specifically
-```dm
-//update light variables
-/atom/movable/proc/set_light_range_power_color(range, power, color)
-	set_light_range(range)
-	set_light_power(power)
-	set_light_color(color)
-
-//turn the light on and off without changing any variables
-/atom/proc/set_light_on(new_value)
-```
-
-### Overlay lighting
-Overlay lighting is the movable client-side light path. It uses generated overlay visuals instead of the old Aurora mask objects, which were removed during the tg lighting port. As a result, it has a higher drain on player GPU and you should avoid using many large overlay lights around players on weaker computers. Most items will be fine using this except for light fixtures, as lag mostly seems to crop up from multiple large lighting sources.
-Using lights for turf based fires and large floodlights is thus fine, but be careful with frequent use.
-This system also supports non-round lights, such as light cones, rotating lights, and shimmering lights through vars like
-```dm
-var/light_angle
-var/light_dir
-var/light_render_source
-```
-and through `/datum/light_middleman` when a caller needs to intercept and animate overlay light appearances.
-
-Actual updates are handled through the same light setter procs as complex lighting.
+`python tools/lighting/run_smoke.py` prepares an isolated smoke-test project and
+does not launch BYOND. In an environment with BYOND's data directory already
+configured, `--execute` compiles and runs its lifecycle, containment, direction,
+offset, queue, turf replacement, light-eater and debugger checks without starting
+the game services. It removes generated test files afterward. This suite does
+not measure client GPU performance or replace the two-offset visual checks.

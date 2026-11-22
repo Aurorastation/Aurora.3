@@ -46,9 +46,7 @@ GLOBAL_LIST_INIT_TYPED(starlight_overlays, /obj, list(starlight_overlay(0)))
 /area/proc/create_area_lighting_objects()
 	for(var/list/zlevel_turfs as anything in get_zlevel_turf_lists())
 		for(var/turf/T as anything in zlevel_turfs)
-			if(T.space_lit)
-				continue
-			T.lighting_build_overlay()
+			T.static_lighting_build_overlay()
 		CHECK_TICK
 	CHECK_TICK
 
@@ -56,8 +54,6 @@ GLOBAL_LIST_INIT_TYPED(starlight_overlays, /obj, list(starlight_overlay(0)))
 /area/proc/remove_area_lighting_objects()
 	for(var/list/zlevel_turfs as anything in get_zlevel_turf_lists())
 		for(var/turf/T as anything in zlevel_turfs)
-			if(T.space_lit)
-				continue
-			T.lighting_clear_overlay()
+			T.static_lighting_clear_overlay()
 		CHECK_TICK
 	CHECK_TICK

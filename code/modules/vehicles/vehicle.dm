@@ -60,7 +60,7 @@
 	/// Tracks the steps needed to make a broken mechanical vehicle operational again.
 	var/repair_stage = VEHICLE_REPAIR_NONE
 
-	light_system = OVERLAY_LIGHT
+	light_system = DIRECTIONAL_LIGHT
 
 //-------------------------------------------
 // Standard procs

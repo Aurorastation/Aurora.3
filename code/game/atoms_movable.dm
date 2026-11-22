@@ -133,12 +133,10 @@
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
 	switch(light_system)
-		if(OVERLAY_LIGHT)
+		if(MOVABLE_LIGHT)
 			AddComponent(/datum/component/overlay_lighting)
-		if(OVERLAY_LIGHT_DIRECTIONAL)
+		if(DIRECTIONAL_LIGHT)
 			AddComponent(/datum/component/overlay_lighting, is_directional = TRUE)
-		if(OVERLAY_LIGHT_BEAM)
-			AddComponent(/datum/component/overlay_lighting, is_directional = TRUE, is_beam = TRUE)
 
 /// Atoms, on init, need to understand what z-level they're on and therefore what plane to live on (or appear to live on).
 /atom/movable/proc/update_plane_from_z()
@@ -234,6 +232,9 @@
 			old_area.Exited(src, NONE)
 
 	RESOLVE_ACTIVE_MOVEMENT
+
+	if(oldloc)
+		Moved(oldloc, NONE, TRUE)
 
 // Make sure you know what you're doing if you call this
 // You probably want CanPass()
@@ -615,6 +616,12 @@
 	if(old_turf?.z != new_turf?.z)
 		var/same_z_layer = (GET_TURF_PLANE_OFFSET(old_turf) == GET_TURF_PLANE_OFFSET(new_turf))
 		on_changed_z_level(old_turf, new_turf, same_z_layer)
+
+	// Lighting refresh must run even on movables without spatial-grid contents.
+	for(var/datum/dynamic_light_source/source as anything in hybrid_light_sources?.Copy())
+		source.source_atom?.update_light()
+	for(var/datum/static_light_source/source as anything in static_light_sources?.Copy())
+		source.source_atom?.static_update_light()
 
 	/* START Spatial grid stuffs */
 	if(HAS_SPATIAL_GRID_CONTENTS(src) && SSspatial_grid.initialized)

@@ -2,7 +2,6 @@
 	icon = 'icons/turf/floors.dmi'
 	level = 1
 	luminosity = 1
-	light_height = LIGHTING_HEIGHT_FLOOR
 
 	layer = TURF_LAYER
 	vis_flags = VIS_INHERIT_ID // Important for interaction with and visualization of openspace.
@@ -81,17 +80,8 @@
 	///Lumcount added by sources other than lighting datum objects, such as the overlay lighting component.
 	var/dynamic_lumcount = 0
 
-	/// Whether this turf is always illuminated no matter what area it is in.
-	var/space_lit = FALSE
-	/// Whether the tg-style lighting corners for this turf have been generated.
-	var/tmp/lighting_corners_initialised = FALSE
-	/// Our lighting object.
-	var/tmp/atom/movable/lighting_object/lighting_object
-	/// Lighting corner datums.
-	var/tmp/datum/lighting_corner/lighting_corner_NE
-	var/tmp/datum/lighting_corner/lighting_corner_SE
-	var/tmp/datum/lighting_corner/lighting_corner_SW
-	var/tmp/datum/lighting_corner/lighting_corner_NW
+	/// Hybrid masks affecting this turf; each mask holds a reverse link.
+	var/tmp/list/hybrid_lights_affecting
 
 	///List of light sources affecting this turf.
 	///Which directions does this turf block the vision of, taking into account both the turf's opacity and the movable opacity_sources.
@@ -211,6 +201,10 @@
 	return INITIALIZE_HINT_NORMAL
 
 /turf/Destroy()
+	for(var/atom/movable/lighting_mask/mask as anything in hybrid_lights_affecting?.Copy())
+		mask.unlink_turf_from_light(src)
+		mask.queue_mask_update()
+	hybrid_lights_affecting = null
 	if (!changing_turf)
 		crash_with("Improper turf qdeletion.")
 

@@ -4,7 +4,7 @@
 	icon = 'icons/obj/atmos.dmi'
 	icon_state = "yellow"
 	density = TRUE
-	light_system = OVERLAY_LIGHT
+	light_system = MOVABLE_LIGHT
 	maxhealth = OBJECT_HEALTH_LOW
 	should_use_health = FALSE
 	obj_flags = OBJ_FLAG_SIGNALER | OBJ_FLAG_CONDUCTABLE

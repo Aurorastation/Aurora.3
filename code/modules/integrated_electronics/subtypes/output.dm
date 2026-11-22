@@ -174,7 +174,7 @@
 	var/light_rgb = COLOR_WHITE
 	power_draw_idle = 0 // Adjusted based on brightness.
 
-	light_system = OVERLAY_LIGHT
+	light_system = MOVABLE_LIGHT
 
 /obj/item/integrated_circuit/output/light/do_work()
 	light_toggled = !light_toggled

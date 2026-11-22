@@ -231,7 +231,7 @@
 
 	attack_verb = list("hit", "bludgeoned", "whacked")
 
-	light_system = OVERLAY_LIGHT
+	light_system = MOVABLE_LIGHT
 	light_range = 1
 	light_color = LIGHT_COLOR_LAVA
 	light_on = FALSE

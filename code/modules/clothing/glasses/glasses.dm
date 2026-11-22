@@ -16,7 +16,7 @@ BLIND     // can't see anything
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = SLOT_EYES
 	body_parts_covered = EYES
-	light_system = OVERLAY_LIGHT
+	light_system = MOVABLE_LIGHT
 	var/vision_flags = 0
 	var/prescription = 0
 	/// tg-style lighting cutoff. Null means these glasses do not alter lighting cutoff.
