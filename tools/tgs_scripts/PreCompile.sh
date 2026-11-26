@@ -40,6 +40,10 @@ if test -d $1/rust/bapi; then
 	cd ..
 fi
 
+echo "Deploying MILLA..."
+~/.cargo/bin/cargo build --locked --release --manifest-path "$1/rust/milla/Cargo.toml" --target i686-unknown-linux-gnu
+cp "$1/rust/milla/target/i686-unknown-linux-gnu/release/libaurora_milla.so" "$1/libaurora_milla.so"
+
 # compile tgui
 echo "Compiling tgui..."
 cd "$1"

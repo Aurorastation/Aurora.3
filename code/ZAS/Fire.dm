@@ -62,29 +62,6 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 	return igniting
 
-/zone/proc/process_fire()
-	var/datum/gas_mixture/burn_gas = air.remove_ratio(GLOB.vsc.fire_consuption_rate, LAZYLEN(fire_tiles))
-
-	var/firelevel = burn_gas.react(src, fire_tiles, force_burn = TRUE, no_check = TRUE)
-
-	air.merge(burn_gas)
-
-	if(firelevel)
-		for(var/turf/T in fire_tiles)
-			if(T.hotspot)
-				T.hotspot.firelevel = firelevel
-			else
-				LAZYREMOVE(fire_tiles, T)
-	else
-		for(var/turf/simulated/T in fire_tiles)
-			if(istype(T.hotspot))
-				qdel(T.hotspot)
-		LAZYCLEARLIST(fire_tiles)
-		UNSETEMPTY(fire_tiles)
-
-	if(!LAZYLEN(fire_tiles))
-		SSair.active_fire_zones.Remove(src)
-
 /turf/proc/create_fire(fl)
 	return FALSE
 
@@ -94,18 +71,16 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		hotspot.firelevel = max(fl, hotspot.firelevel)
 		return TRUE
 
-	if(!zone)
+	if(blocks_air & AIR_BLOCKED)
 		return TRUE
 
 	hotspot = new(src, fl)
-	SSair.active_fire_zones |= zone
 
 	var/obj/effect/decal/cleanable/foam/extinguisher_foam = locate() in src
 	if(extinguisher_foam && extinguisher_foam.reagents)
 		hotspot.firelevel *= max(0,1 - (extinguisher_foam.reagents.total_volume*0.04))
 		//25 units will eliminate the fire completely
 
-	LAZYOR(zone.fire_tiles, src)
 
 	return FALSE
 
@@ -136,13 +111,20 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	. = 1
 
 	var/turf/simulated/my_tile = loc
-	if(!istype(my_tile) || !my_tile.zone)
+	if(!istype(my_tile) || (my_tile.blocks_air & AIR_BLOCKED))
 		if(my_tile && my_tile.hotspot == src)
 			my_tile.hotspot = null
 		qdel(src)
 		return PROCESS_KILL
 
 	var/datum/gas_mixture/air_contents = my_tile.return_air()
+
+	var/datum/gas_mixture/burning = air_contents.remove_ratio(GLOB.vsc.fire_consuption_rate)
+	firelevel = burning?.react(1, TRUE)
+	air_contents.merge(burning)
+	if(!firelevel)
+		qdel(src)
+		return PROCESS_KILL
 
 	if(firelevel > 6)
 		set_light(9, FIRE_LIGHT_3)	// We set color later in the proc, that should trigger an update.
@@ -163,10 +145,9 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 		if(istype(enemy_tile))
 			if(my_tile.open_directions & direction) //Grab all valid bordering tiles
-				if(!enemy_tile.zone || enemy_tile.hotspot)
+				if(enemy_tile.blocks_air & AIR_BLOCKED || enemy_tile.hotspot)
 					continue
 
-				//if(!enemy_tile.zone.fire_tiles.len) TODO - optimize
 				var/datum/gas_mixture/acs = enemy_tile.return_air()
 				if(!acs)
 					continue
@@ -239,7 +220,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	fire_protection = world.time
 
 //Returns the firelevel
-/datum/gas_mixture/proc/react(zone/zone, force_burn, no_check = 0)
+/datum/gas_mixture/proc/react(burning_tiles, force_burn, no_check = 0)
 	. = 0
 	var/is_cmb = no_check ? TRUE : 0
 	if(!is_cmb)
@@ -248,7 +229,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 		#ifdef ZASDBG
 		log_subsystem_zas_debug("***************** FIREDBG *****************")
-		log_subsystem_zas_debug("Burning [zone? zone.name : "zoneless gas_mixture"]!")
+		log_subsystem_zas_debug("Burning [burning_tiles ? "tile" : "container"]!")
 		#endif
 
 		var/gas_fuel = 0
@@ -298,8 +279,8 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		#endif
 
 		//if the reaction is progressing too slow then it isn't self-sustaining anymore and burns out
-		if(zone) //be less restrictive with canister and tank reactions
-			if((!gas_fuel || used_fuel <= FIRE_GAS_MIN_BURNRATE*length(zone.contents)))
+		if(burning_tiles) //be less restrictive with canister and tank reactions
+			if((!gas_fuel || used_fuel <= FIRE_GAS_MIN_BURNRATE*burning_tiles))
 				return 0
 
 

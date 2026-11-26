@@ -1,0 +1,285 @@
+//! Aurora port of Paradise MILLA's pressure-bias wind and implicit gas-flow equations.
+//! Upstream: ParadiseSS13/Paradise, rust/src/milla/{simulate,constants}.rs (AGPL-3.0).
+//! Faces are supplied by the map, including vertical links between reservation decks.
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::fmt::Write;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+pub struct Position(pub u16, pub u16, pub u16);
+
+// BYOND direction bits in opposite pairs.
+const DIR: [u8; 6] = [1, 2, 4, 8, 16, 32];
+const R_OVER_VOLUME: f64 = 8.31 / 2500.0;
+const DIFFUSION: f64 = 0.2;
+const MIN_WIND: f64 = 0.001;
+
+#[derive(Clone)]
+pub struct Cell {
+    pub neighbors: [Option<Position>; 6],
+    pub fixed: bool,
+    // Moles of each registered gas followed by thermal energy (joules).
+    pub amounts: Vec<f64>,
+}
+
+pub struct World {
+    pub heats: Vec<f64>,
+    pub cells: HashMap<Position, Cell>,
+    active: BTreeSet<Position>,
+    winds: HashMap<(Position, Position), f64>,
+}
+
+impl World {
+    pub fn new(heats: Vec<f64>) -> Self {
+        Self {
+            heats,
+            cells: HashMap::new(),
+            active: BTreeSet::new(),
+            winds: HashMap::new(),
+        }
+    }
+
+    fn capacity(&self, amounts: &[f64]) -> f64 {
+        self.heats
+            .iter()
+            .zip(amounts)
+            .map(|(heat, moles)| heat * moles)
+            .sum()
+    }
+
+    pub fn temperature(&self, amounts: &[f64]) -> f64 {
+        let capacity = self.capacity(amounts);
+        if capacity > 0.0 {
+            amounts[self.heats.len()] / capacity
+        } else {
+            2.725
+        }
+    }
+
+    fn pressure(&self, cell: &Cell) -> f64 {
+        cell.amounts[..self.heats.len()].iter().sum::<f64>()
+            * self.temperature(&cell.amounts)
+            * R_OVER_VOLUME
+    }
+
+    pub fn remove(&mut self, pos: Position) {
+        if let Some(old) = self.cells.remove(&pos) {
+            for peer in old.neighbors.into_iter().flatten() {
+                self.winds.remove(&(pos.min(peer), pos.max(peer)));
+                self.active.insert(peer);
+            }
+        }
+        self.active.remove(&pos);
+    }
+
+    pub fn set(&mut self, pos: Position, cell: Cell) {
+        if let Some(old) = self.cells.get(&pos) {
+            if old.neighbors == cell.neighbors
+                && old.fixed == cell.fixed
+                && old.amounts == cell.amounts
+            {
+                return;
+            }
+            // Reservoirs do not have outgoing ports. A change to their boundary
+            // condition must wake even a previously equilibrated neighbor.
+            if old.fixed && old.amounts != cell.amounts {
+                self.active.extend(
+                    self.cells
+                        .iter()
+                        .filter_map(|(peer, c)| c.neighbors.contains(&Some(pos)).then_some(*peer)),
+                );
+            }
+            for (before, after) in old.neighbors.iter().zip(&cell.neighbors) {
+                if before != after {
+                    if let Some(peer) = before {
+                        self.winds.remove(&(pos.min(*peer), pos.max(*peer)));
+                        self.active.insert(*peer);
+                    }
+                }
+            }
+        }
+        self.active.extend(cell.neighbors.iter().flatten().copied());
+        self.active.insert(pos);
+        self.cells.insert(pos, cell);
+    }
+
+    pub fn step(&mut self) -> Vec<String> {
+        // Only inspect faces incident to disturbed cells. Fixed reservoirs never initiate flow.
+        let mut faces = BTreeMap::new();
+        for p in std::mem::take(&mut self.active) {
+            let Some(c) = self.cells.get(&p) else {
+                continue;
+            };
+            if c.fixed {
+                continue;
+            }
+            for (d, peer) in c.neighbors.iter().enumerate() {
+                let Some(q) = *peer else { continue };
+                let Some(other) = self.cells.get(&q) else {
+                    continue;
+                };
+                if !other.fixed && other.neighbors[d ^ 1] != Some(p) {
+                    continue;
+                }
+                let (key, dir) = if p < q { ((p, q), d) } else { ((q, p), d ^ 1) };
+                faces.entry(key).or_insert(dir);
+            }
+        }
+
+        let mut nodes = Vec::new();
+        let mut indices = HashMap::new();
+        let mut transfers = Vec::new();
+        for ((p, q), dir) in faces {
+            let a = &self.cells[&p];
+            let b = &self.cells[&q];
+            let pa = self.pressure(a);
+            let pb = self.pressure(b);
+            let last = self.winds.get(&(p, q)).copied().unwrap_or_default();
+            let bias = if pa + pb > 0.0 {
+                (pa - pb) / (pa + pb)
+            } else {
+                0.0
+            };
+            let wind = last + 0.05 * (8.0 * bias - last);
+            if wind.abs() < MIN_WIND
+                && (pa - pb).abs() < 0.002
+                && (self.temperature(&a.amounts) - self.temperature(&b.amounts)).abs() < 0.02
+                && a.amounts[..self.heats.len()]
+                    .iter()
+                    .zip(&b.amounts)
+                    .all(|(a, b)| (a - b).abs() < 0.0001)
+            {
+                self.winds.remove(&(p, q));
+                continue;
+            }
+            // Leave sub-micromole vacuum tails in place until a face wakes.
+            if pa + pb < 1e-7
+                && a.amounts[..self.heats.len()]
+                    .iter()
+                    .chain(&b.amounts[..self.heats.len()])
+                    .all(|n| *n < 1e-6)
+            {
+                self.winds.remove(&(p, q));
+                continue;
+            }
+            self.winds.insert((p, q), wind);
+            self.active.extend([p, q]);
+            let mut index = |pos| {
+                *indices.entry(pos).or_insert_with(|| {
+                    nodes.push(pos);
+                    nodes.len() - 1
+                })
+            };
+            let i = index(p);
+            let j = index(q);
+            let advect = 1.5_f64.powf(wind.abs()) - 1.0;
+            let forward = DIFFUSION + if wind > 0.0 { advect } else { 0.0 };
+            let reverse = DIFFUSION + if wind < 0.0 { advect } else { 0.0 };
+            transfers.push((i, j, dir, forward, reverse));
+        }
+        let width = self.heats.len() + 1;
+        let mut remaining = Vec::with_capacity(nodes.len() * width);
+        let mut outgoing = vec![1.0; nodes.len()];
+        let mut velocity = vec![[0.0; 3]; nodes.len()];
+        for p in &nodes {
+            remaining.extend_from_slice(&self.cells[p].amounts)
+        }
+        for &(i, j, dir, f, r) in &transfers {
+            outgoing[i] += f;
+            outgoing[j] += r;
+            // A fresh breach imparts a pressure impulse before the wind has
+            // accelerated. The advective term continues to push as pressures settle.
+            let pa = self.pressure(&self.cells[&nodes[i]]);
+            let pb = self.pressure(&self.cells[&nodes[j]]);
+            let gradient = pa - pb;
+            let flux = f * pa - r * pb;
+            let impulse = if gradient.abs() > flux.abs() {
+                gradient
+            } else {
+                flux
+            };
+            let net = impulse * if dir % 2 == 0 { 1.0 } else { -1.0 };
+            velocity[i][dir / 2] += net;
+            velocity[j][dir / 2] += net;
+        }
+
+        // Solve (1 + out) * new = old + incoming * new by distributing the
+        // undelivered part of each parcel. Keep the final residual on its tile.
+        // Thus truncation cannot create/destroy gas or energy, even at a three-deck junction.
+        let fixed: Vec<_> = nodes.iter().map(|p| self.cells[p].fixed).collect();
+        for &(i, j, _, f, r) in &transfers {
+            for (from, to, rate) in [(i, j, f), (j, i, r)] {
+                if fixed[from] && !fixed[to] {
+                    let source = &self.cells[&nodes[from]].amounts;
+                    for k in 0..width {
+                        remaining[to * width + k] += rate * source[k]
+                    }
+                }
+            }
+        }
+        let mut result = vec![0.0; remaining.len()];
+        let mut next = vec![0.0; remaining.len()];
+        for _ in 0..100 {
+            let mut max_remaining = 0.0_f64;
+            for i in 0..nodes.len() {
+                if fixed[i] {
+                    continue;
+                }
+                for k in 0..width {
+                    let n = i * width + k;
+                    max_remaining = max_remaining.max(remaining[n].abs());
+                    remaining[n] /= outgoing[i];
+                    result[n] += remaining[n];
+                }
+            }
+            next.fill(0.0);
+            for &(i, j, _, f, r) in &transfers {
+                if fixed[i] || fixed[j] {
+                    continue;
+                }
+                for k in 0..width {
+                    next[j * width + k] += remaining[i * width + k] * f;
+                    next[i * width + k] += remaining[j * width + k] * r;
+                }
+            }
+            std::mem::swap(&mut remaining, &mut next);
+            if max_remaining < 0.000001 {
+                break;
+            }
+        }
+        let mut output = Vec::new();
+        for (i, p) in nodes.into_iter().enumerate() {
+            if fixed[i] {
+                continue;
+            }
+            let values = &mut result[i * width..(i + 1) * width];
+            for k in 0..width {
+                values[k] += remaining[i * width + k]
+            }
+            let temp = self.temperature(values);
+            let cell = self.cells.get_mut(&p).unwrap();
+            cell.amounts.copy_from_slice(values);
+            let (axis, force) = velocity[i]
+                .iter()
+                .enumerate()
+                .max_by(|a, b| a.1.abs().total_cmp(&b.1.abs()))
+                .unwrap();
+            let direction = DIR[axis * 2 + usize::from(*force < 0.0)];
+            let mut line = format!(
+                "{},{},{} {:.9e} {} {:.9e}",
+                p.0,
+                p.1,
+                p.2,
+                temp,
+                direction,
+                force.abs()
+            );
+            for (k, moles) in values[..width - 1].iter().enumerate() {
+                if *moles > 0.0 {
+                    write!(line, " {}:{:.9e}", k, moles).unwrap()
+                }
+            }
+            output.push(line);
+        }
+        output
+    }
+}

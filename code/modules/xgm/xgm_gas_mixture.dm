@@ -360,20 +360,20 @@
 				LAZYADD(graphic_add, tile_overlay)
 	. = 0
 
-	var/heat_overlay = get_tile_overlay(GAS_HEAT)
+	var/heat_overlay = LAZYACCESS(tile_overlay_cache, GAS_HEAT)
 	//If it's hot add something
 	if(temperature >= CARBON_LIFEFORM_FIRE_RESISTANCE)
 		if(!(heat_overlay in graphic))
-			LAZYADD(graphic_add, heat_overlay)
+			LAZYADD(graphic_add, get_tile_overlay(GAS_HEAT))
 	else if (heat_overlay in graphic)
 		LAZYADD(graphic_remove, heat_overlay)
 
 	var/pressure = XGM_PRESSURE(src)
 
-	var/cold_overlay = get_tile_overlay(GAS_COLD)
+	var/cold_overlay = LAZYACCESS(tile_overlay_cache, GAS_COLD)
 	if(temperature <= FOGGING_TEMPERATURE && (pressure >= (ONE_ATMOSPHERE / 4)))
 		if(!(cold_overlay in graphic))
-			LAZYADD(graphic_add, cold_overlay)
+			LAZYADD(graphic_add, get_tile_overlay(GAS_COLD))
 	else if (cold_overlay in graphic)
 		LAZYADD(graphic_remove, cold_overlay)
 
