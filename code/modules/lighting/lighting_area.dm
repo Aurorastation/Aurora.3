@@ -29,7 +29,7 @@
 			set_base_lighting(new_alpha = var_value)
 			return TRUE
 		if(NAMEOF(src, static_lighting))
-			if(!static_lighting)
+			if(static_lighting)
 				create_area_lighting_objects()
 			else
 				remove_area_lighting_objects()
@@ -51,14 +51,15 @@
 	UnregisterSignal(SSdcs, COMSIG_STARLIGHT_COLOR_CHANGED)
 	if(!lighting_effects)
 		return
+	area_has_base_lighting = FALSE
 	if(length(lighting_effects))
 		CutOverlays(lighting_effects[1])
 		for(var/turf/T in src)
+			T.refresh_lighting_luminosity()
 			var/offset = GET_TURF_PLANE_OFFSET(T)
 			if(offset && length(lighting_effects) >= offset + 1)
 				T.CutOverlays(lighting_effects[offset + 1])
 	lighting_effects = null
-	area_has_base_lighting = FALSE
 
 /area/proc/add_base_lighting()
 	lighting_effects = list()

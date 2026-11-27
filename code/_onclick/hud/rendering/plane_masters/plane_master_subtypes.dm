@@ -580,7 +580,7 @@
 
 /atom/movable/screen/plane_master/runechat
 	name = "Runechat"
-	documentation = "Holds runechat images, that text that pops up when someone say something. Uses a dropshadow to well, look nice."
+	documentation = "Displays outlined speech above the speaker."
 	plane = RUNECHAT_PLANE
 	render_relay_planes = list(RENDER_PLANE_NON_GAME)
 
@@ -590,7 +590,7 @@
 		return
 	remove_filter("AO")
 	if(istype(mymob))
-		add_filter("AO", 1, drop_shadow_filter(x = 0, y = -2, size = 4, color = "#04080F20"))
+		add_filter("AO", 1, outline_filter(size = 2, color = "#04080F20", flags = OUTLINE_SQUARE))
 
 /atom/movable/screen/plane_master/balloon_chat
 	name = "Balloon chat"

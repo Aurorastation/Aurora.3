@@ -123,6 +123,19 @@
 	if(!isnull(space))
 		.["space"] = space
 
+/proc/displacement_map_filter(icon, render_source, x, y, size = ICON_SIZE_ALL)
+	. = list("type" = "displace")
+	if(!isnull(icon))
+		.["icon"] = icon
+	if(!isnull(render_source))
+		.["render_source"] = render_source
+	if(!isnull(x))
+		.["x"] = x
+	if(!isnull(y))
+		.["y"] = y
+	if(!isnull(size))
+		.["size"] = size
+
 /proc/drop_shadow_filter(x, y, size, offset, color)
 	. = list("type" = "drop_shadow")
 	if(!isnull(x))
@@ -152,19 +165,6 @@
 	if(!isnull(alpha))
 		.["alpha"] = alpha
 
-/proc/displacement_map_filter(icon, render_source, x, y, size = 32)
-	. = list("type" = "displace")
-	if(!isnull(icon))
-		.["icon"] = icon
-	if(!isnull(render_source))
-		.["render_source"] = render_source
-	if(!isnull(x))
-		.["x"] = x
-	if(!isnull(y))
-		.["y"] = y
-	if(!isnull(size))
-		.["size"] = size
-
 /proc/layering_filter(icon, render_source, x, y, flags, color, transform, blend_mode)
 	. = list("type" = "layer")
 	if(!isnull(icon))
@@ -175,10 +175,10 @@
 		.["x"] = x
 	if(!isnull(y))
 		.["y"] = y
-	if(!isnull(flags))
-		.["flags"] = flags
 	if(!isnull(color))
 		.["color"] = color
+	if(!isnull(flags))
+		.["flags"] = flags
 	if(!isnull(transform))
 		.["transform"] = transform
 	if(!isnull(blend_mode))
@@ -249,12 +249,12 @@
 
 /proc/wave_filter(x, y, size, offset, flags)
 	. = list("type" = "wave")
+	if(!isnull(size))
+		.["size"] = size
 	if(!isnull(x))
 		.["x"] = x
 	if(!isnull(y))
 		.["y"] = y
-	if(!isnull(size))
-		.["size"] = size
 	if(!isnull(offset))
 		.["offset"] = offset
 	if(!isnull(flags))

@@ -75,7 +75,7 @@ SUBSYSTEM_DEF(parallax)
 		var/list/layer_data = build_skybox_layer_data(z)
 		skybox_layer_cache[z_key] = layer_data
 		if(SSatlas.current_map.use_overmap)
-			var/obj/effect/overmap/visitable/O = GLOB.map_sectors[z_key]
+			var/obj/effect/overmap/visitable/O = get_map_sector(z)
 			if(istype(O))
 				for(var/zlevel in O.map_z)
 					skybox_layer_cache["[zlevel]"] = layer_data
@@ -88,7 +88,7 @@ SUBSYSTEM_DEF(parallax)
 	layer_data["use_stars"] = use_stars
 
 	if(SSatlas.current_map.use_overmap && use_overmap_details)
-		var/obj/effect/overmap/visitable/O = GLOB.map_sectors["[z]"]
+		var/obj/effect/overmap/visitable/O = get_map_sector(z)
 		if(istype(O))
 			append_skybox_layer_entry(layer_data, O.generate_skybox(), get_overmap_skybox_layer_type(O))
 			for(var/obj/effect/overmap/visitable/other in O.loc)
@@ -150,7 +150,7 @@ SUBSYSTEM_DEF(parallax)
 	for(var/z in zlevels)
 		var/list/affected_z = list(z)
 		if(SSatlas.current_map.use_overmap)
-			var/obj/effect/overmap/visitable/O = GLOB.map_sectors["[z]"]
+			var/obj/effect/overmap/visitable/O = get_map_sector(z)
 			if(istype(O))
 				affected_z |= O.map_z
 		for(var/zlevel in affected_z)

@@ -17,10 +17,10 @@ if not args.execute:
     sys.exit(0)
 result.unlink(missing_ok=True)
 try:
-    subprocess.run([str(args.byond_bin / 'dm.exe'), '-DCBT', project.name], cwd=root, check=True, timeout=180)
-    run = subprocess.run([str(args.byond_bin / 'dreamdaemon.exe'), project.with_suffix('.dmb').name, '-invisible', '-trusted', '-close'], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120)
+    subprocess.run([str(args.byond_bin / 'dm.exe'), '-DCBT', project.name], cwd=root, check=True, timeout=600)
+    run = subprocess.run([str(args.byond_bin / 'dd.exe'), project.with_suffix('.dmb').name, '-invisible', '-trusted', '-close'], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120)
     print(run.stdout)
-    if not result.exists() or 'failures=0' not in result.read_text() or 'runtime error:' in run.stdout.lower():
+    if run.returncode or not result.exists() or 'failures=0' not in result.read_text() or 'runtime error:' in run.stdout.lower():
         sys.exit(1)
 finally:
     for suffix in ('.dme', '.dmb', '.rsc', '.result'):

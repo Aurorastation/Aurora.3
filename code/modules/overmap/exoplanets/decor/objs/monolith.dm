@@ -22,9 +22,9 @@
 		var/image/I = image(icon,"[icon_state]decor")
 		I.appearance_flags = RESET_COLOR
 		I.color = get_random_colour(0, 150, 255)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		AddOverlays(I)
-		set_light(0.3, 0.1, 2, l_color = I.color)
+		set_light(0.3, 0.1, I.color)
 
 	var/turf/simulated/floor/exoplanet/T = get_turf(src)
 	if(istype(T))

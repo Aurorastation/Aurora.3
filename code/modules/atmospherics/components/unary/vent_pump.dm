@@ -168,19 +168,20 @@
 	if(!node)
 		update_use_power(POWER_USE_OFF)
 
-	if(welded)
-		icon_state = "weld"
-		set_light(FALSE)
-		light_range = null
-	else if(!powered() || !use_power)
-		icon_state = "off"
-		set_light(FALSE)
-		light_range = null
-	else
-		icon_state = "[pump_direction ? "out" : "in"]"
-		AddOverlays(emissive_appearance(icon, "[pump_direction ? "out-e" : "in-e"]", src))
-		if(!light_range)
-			set_light(2, 0.4, pump_direction ? "#3378F6" : "#FF0001")
+	icon_state = welded ? "weld" : "off"
+	var/active_color
+	if(!welded && powered())
+		if(use_power)
+			icon_state = pump_direction ? "out" : "in"
+		var/light_state = use_power ? "light_[icon_state]" : "light_standby"
+		AddOverlays(list(mutable_appearance(icon, light_state), emissive_appearance(icon, "light-emissive", src)))
+		if(use_power)
+			active_color = pump_direction ? "#3378F6" : "#FF0001"
+	if(active_color)
+		if(!light_range || light_color != active_color)
+			set_light(2, 0.4, active_color)
+	else if(light_range)
+		set_light(0)
 
 	update_underlays()
 

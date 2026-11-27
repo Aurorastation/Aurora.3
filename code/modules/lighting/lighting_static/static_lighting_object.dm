@@ -15,10 +15,7 @@
 		return
 	..()
 
-	current_underlay = mutable_appearance(LIGHTING_ICON, "lighting_dark", FLOAT_LAYER, LIGHTING_PLANE, 255, RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
-
-	SET_PLANE_EXPLICIT(current_underlay, LIGHTING_PLANE, source)
-	current_underlay.layer = LIGHTING_PRIMARY_LAYER
+	current_underlay = mutable_appearance(LIGHTING_ICON, "lighting_dark", LIGHTING_PRIMARY_LAYER, source, LIGHTING_PLANE, appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
 	current_underlay.blend_mode = BLEND_ADD
 
 	affected_turf = source
