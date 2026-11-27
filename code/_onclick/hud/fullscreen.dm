@@ -214,12 +214,23 @@
 /atom/movable/screen/fullscreen/lighting_backdrop
 	icon = 'icons/hud/mob/white.dmi'
 	icon_state = "flash"
-	screen_loc = ui_entire_screen
+	screen_loc = "WEST,SOUTH"
+	view = null
 	plane = LIGHTING_PLANE
 	layer = LIGHTING_ABOVE_ALL
 	blend_mode = BLEND_OVERLAY
 	allstate = 1
 	needs_offsetting = FALSE
+
+/atom/movable/screen/fullscreen/lighting_backdrop/update_for_view(client_view)
+	if(view == client_view)
+		return
+	view = client_view
+	var/list/size = getviewsize(client_view)
+	// The sprite is solid. Stretch one instance around the viewport midpoint
+	// instead of drawing a copy on every tile on every deck.
+	screen_loc = "WEST:[(size[1] - 1) * world.icon_size / 2],SOUTH:[(size[2] - 1) * world.icon_size / 2]"
+	transform = matrix().Scale(size[1], size[2])
 
 //Provides darkness to the back of the lighting plane
 /atom/movable/screen/fullscreen/lighting_backdrop/lit_secondary

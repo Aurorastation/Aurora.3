@@ -330,17 +330,18 @@
 		enable_alpha()
 
 /atom/movable/screen/plane_master/rendering_plate/lighting/proc/set_light_cutoff(light_cutoff, list/color_cutoffs)
-	var/list/new_cutoffs = list(light_cutoff)
-	new_cutoffs += color_cutoffs
-	if(new_cutoffs ~= light_cutoffs)
-		return
-
-	remove_filter(list("light_cutdown", "light_cutup"))
-
-	var/ratio = light_cutoff/100
 	if(!color_cutoffs)
 		color_cutoffs = list(0, 0, 0)
+	var/list/new_cutoffs = list(light_cutoff) + color_cutoffs
+	if(new_cutoffs ~= light_cutoffs)
+		return
+	light_cutoffs = new_cutoffs
 
+	remove_filter(list("light_cutdown", "light_cutup"))
+	if(!light_cutoff && !color_cutoffs[1] && !color_cutoffs[2] && !color_cutoffs[3])
+		return
+
+	var/ratio = light_cutoff/100
 	var/red = color_cutoffs[1] / 100
 	var/green = color_cutoffs[2] / 100
 	var/blue = color_cutoffs[3] / 100

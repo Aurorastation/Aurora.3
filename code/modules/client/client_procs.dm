@@ -530,6 +530,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	if(view == new_size)
 		return
 	view = new_size
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop in screen)
+		backdrop.update_for_view(new_size)
 	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
 
 /client/proc/set_view(new_view)

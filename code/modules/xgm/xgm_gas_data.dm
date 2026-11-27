@@ -114,7 +114,7 @@ var/global/datum/xgm_gas_data/gas_data
 
 /obj/gas_overlay/heat/apply_offset_context()
 	. = ..()
-	render_source = OFFSET_RENDER_TARGET(HEAT_EFFECT_PLATE_RENDER_TARGET, plane_offset)
+	render_source = OFFSET_RENDER_TARGET(HEAT_EFFECT_PLATE_RENDER_TARGET, 0)
 
 /obj/effect/gas_cold_back
 	plane = GAME_PLANE
@@ -126,7 +126,7 @@ var/global/datum/xgm_gas_data/gas_data
 	. = ..()
 	plane_offset = offset
 	SET_PLANE_W_SCALAR(src, initial(plane), plane_offset)
-	render_source = OFFSET_RENDER_TARGET(COLD_EFFECT_BACK_PLATE_RENDER_TARGET, plane_offset)
+	render_source = OFFSET_RENDER_TARGET(COLD_EFFECT_BACK_PLATE_RENDER_TARGET, 0)
 
 /obj/gas_overlay/cold
 	name = "gas"
@@ -148,4 +148,4 @@ var/global/datum/xgm_gas_data/gas_data
 
 /obj/gas_overlay/cold/apply_offset_context()
 	. = ..()
-	render_source = OFFSET_RENDER_TARGET(COLD_EFFECT_PLATE_RENDER_TARGET, plane_offset)
+	render_source = OFFSET_RENDER_TARGET(COLD_EFFECT_PLATE_RENDER_TARGET, 0)

@@ -261,24 +261,20 @@
 	var/obj/particle_emitter/mist/gas/gas_cold_object
 
 /atom/movable/screen/plane_master/heat_haze/Initialize(mapload, datum/hud/hud_owner, datum/plane_master_group/home, offset)
+	// All decks sample the same three particle textures. The displacement mask
+	// stays on each deck, so hot gas only distorts the deck that contains it.
+	if(!offset)
+		critical |= PLANE_CRITICAL_DISPLAY
 	. = ..()
-	setup_sources()
+	if(!offset)
+		gas_heat_object = new /obj/particle_emitter/heat/high(null)
+		gas_cold_object = new /obj/particle_emitter/mist/gas(null)
+		add_vis_contents(list(gas_heat_object, gas_cold_object))
 
 /atom/movable/screen/plane_master/heat_haze/Destroy()
 	QDEL_NULL(gas_heat_object)
 	QDEL_NULL(gas_cold_object)
 	return ..()
-
-/atom/movable/screen/plane_master/heat_haze/proc/setup_sources()
-	if(gas_heat_object)
-		remove_vis_contents(gas_heat_object)
-		QDEL_NULL(gas_heat_object)
-	if(gas_cold_object)
-		remove_vis_contents(gas_cold_object)
-		QDEL_NULL(gas_cold_object)
-	gas_heat_object = new /obj/particle_emitter/heat/high(null, 0, null, offset)
-	gas_cold_object = new /obj/particle_emitter/mist/gas(null, 0, null, offset)
-	add_vis_contents(list(gas_heat_object, gas_cold_object))
 
 /// Contains just the floor
 /atom/movable/screen/plane_master/floor
