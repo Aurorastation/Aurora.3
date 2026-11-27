@@ -465,12 +465,15 @@ GLOBAL_LIST(click_catchers)
 	return QDEL_HINT_LETMELIVE
 
 /proc/create_click_catcher()
-	. = list()
-	for(var/i = 0, i<15, i++)
-		for(var/j = 0, j<15, j++)
-			var/atom/movable/screen/click_catcher/CC = new()
-			CC.screen_loc = "NORTH-[i],EAST-[j]"
-			. += CC
+	// Hit testing covers the same 15 tiles inward from the northeast corner.
+	// Click() obtains the target turf and its icon pixels from screen-loc.
+	var/atom/movable/screen/click_catcher/catcher = new()
+	var/icon/hit_area = icon('icons/effects/lighting_overlay.dmi', "transparent")
+	hit_area.Scale(15 * world.icon_size, 15 * world.icon_size)
+	catcher.icon = hit_area
+	catcher.icon_state = ""
+	catcher.screen_loc = "EAST-14,NORTH-14"
+	return list(catcher)
 
 /atom/movable/screen/click_catcher/Click(location, control, params)
 	var/list/modifiers = params2list(params)
