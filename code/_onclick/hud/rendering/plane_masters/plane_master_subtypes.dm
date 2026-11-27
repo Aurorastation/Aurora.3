@@ -402,11 +402,13 @@
 	home.AddComponent(/datum/component/hide_weather_planes, src)
 
 /atom/movable/screen/plane_master/massive_obj
+	start_hidden = TRUE // Aurora has no producers for MASSIVE_OBJ_PLANE.
 	name = "Massive object"
 	documentation = "Huge objects need to render above everything else on the game plane, otherwise they'd well, get clipped and look not that huge. This does that."
 	plane = MASSIVE_OBJ_PLANE
 
 /atom/movable/screen/plane_master/point
+	start_hidden = TRUE // Aurora's pointing effect uses the normal game planes.
 	name = "Point"
 	documentation = "I mean like, what do you want me to say? Points draw over pretty much everything else, so they get their own plane. Remember we layer render relays to draw planes in their proper order on render plates."
 	plane = POINT_PLANE
@@ -550,6 +552,7 @@
 		hide_plane(source.mymob)
 
 /atom/movable/screen/plane_master/high_game
+	start_hidden = TRUE // Aurora has no producers for HIGH_GAME_PLANE.
 	name = "High Game"
 	documentation = "Holds anything that wants to be displayed above the rest of the game plane, and doesn't want to be clickable. \
 		<br>This includes atmos debug overlays, blind sound images, and mining scanners. \
