@@ -1647,3 +1647,37 @@
 	qdel(offered)
 	TEST_PASS("Robot hand placement checks all distinct grippers and preserves their existing contents.")
 	return TRUE
+
+/datum/unit_test/vaurca_extra_hands
+	name = "MOB: Vaurca have four anatomical hands and independent support pairs"
+	groups = list("mob")
+
+/datum/unit_test/vaurca_extra_hands/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	for(var/species_name in list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR))
+		var/mob/living/carbon/human/user = new(T, species_name)
+		TEST_ASSERT_EQUAL(length(user.held_item_slots), 4, "[species_name] did not create four hand slots.")
+		var/list/locations = list()
+		for(var/slot in list(BP_L_HAND, BP_R_HAND, BP_L_HAND_UPPER, BP_R_HAND_UPPER))
+			var/obj/item/organ/external/hand = user.organs_by_name[slot]
+			var/datum/inventory_slot/inv_slot = user.held_item_slots[slot]
+			TEST_ASSERT(hand && inv_slot && user.has_organ_for_slot(slot), "[species_name] has no usable anatomical slot for [slot].")
+			TEST_ASSERT(icon_exists(user.species.icobase, hand.icon_name), "[slot] refers to missing body artwork.")
+			TEST_ASSERT(!(inv_slot.ui_loc in locations), "[species_name] has overlapping hand HUD locations.")
+			locations += inv_slot.ui_loc
+		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_L_HAND_UPPER), BP_L_HAND, "The upper left grasper is not mapped to left-hand sprites.")
+		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_R_HAND_UPPER), BP_R_HAND, "The upper right grasper is not mapped to right-hand sprites.")
+		var/obj/item/reservation_test/first = new(T)
+		var/obj/item/reservation_test/second = new(T)
+		TEST_ASSERT(user.equip_to_slot_if_possible(first, BP_L_HAND) && first.reserve_support_hand(user), "Could not reserve the ordinary pair of hands.")
+		TEST_ASSERT(user.equip_to_slot_if_possible(second, BP_L_HAND_UPPER) && second.reserve_support_hand(user), "Could not reserve the upper pair of hands.")
+		TEST_ASSERT_EQUAL(length(user.get_held_items()), 4, "Two supported items did not occupy all four hands.")
+		user.remove_held_item_slot(BP_R_HAND_UPPER)
+		TEST_ASSERT_NULL(second.hand_reservation, "Removing an upper support hand retained its reservation.")
+		TEST_ASSERT(first.hand_reservation && first.hand_reservation.validate(), "Losing an upper hand released the ordinary supporting pair.")
+		qdel(first)
+		qdel(second)
+		qdel(user)
+	TEST_PASS("Vaurca anatomy supplies four mapped hands with distinct HUD slots and independent support reservations.")
+	return TRUE

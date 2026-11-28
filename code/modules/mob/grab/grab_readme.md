@@ -40,8 +40,7 @@ the holder's other hands.
 Cargo picked up from the floor may reserve its support before equipping the
 primary item. That pending reservation must occupy the recorded primary slot
 within the next tick or it is released. Removing either hand, moving the primary
-item, and deleting either participant also invalidate the reservation. Extra
-playable hands remain disabled.
+item, and deleting either participant also invalidate the reservation. Vaurca have four playable hand slots.
 
 A fireman carry has one `/obj/item/grab` and one `/obj/item/offhand/carry` support
 owned by its reservation. `get_active_grabs()` reports only the primary grip, so
@@ -119,8 +118,9 @@ Before release, validate these scenarios in game:
 - Compare resistance and lifting for different sizes, species, incapacitation,
   body weights, and conditioning levels.
 
-Extra playable hands remain an optional follow-up. The four-hand fixtures test
-ownership and rendering without changing species anatomy. Vaurca's extra limb
-entries stay disabled until dedicated limb/in-hand art, HUD positions, equipment
-compatibility, and the runtime scenarios above have been validated. Dragging
+Vaurca species inheriting `/datum/species/bug` have four playable hands. The upper
+graspers share their side's arm parent and existing hand artwork, with distinct
+organ tags, inventory slots, and HUD buttons above the swap/gun-control row.
+Left/right limb mappings include both graspers on each side. Dedicated upper-hand
+art remains a visual follow-up; runtime validation is still required. Dragging
 injuries remain a separate gameplay change; this implementation adds no damage.
