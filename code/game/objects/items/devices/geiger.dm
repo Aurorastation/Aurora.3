@@ -85,7 +85,7 @@
 	update_icon()
 
 /obj/item/geiger/get_cell()
-	return power_supply?.cell
+	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/geiger/attack_hand(mob/user)
 	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)

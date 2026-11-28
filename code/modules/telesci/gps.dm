@@ -118,7 +118,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	return ..()
 
 /obj/item/gps/get_cell()
-	return power_supply?.cell
+	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/gps/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()

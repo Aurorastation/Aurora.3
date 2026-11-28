@@ -273,7 +273,7 @@ var/global/list/default_interrogation_channels = list(
 	SStgui.update_uis(src)
 
 /obj/item/radio/get_cell()
-	return power_supply?.cell
+	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/radio/process(seconds_per_tick)
 	validate_audio_accessory_distance()
