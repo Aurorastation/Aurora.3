@@ -113,7 +113,10 @@ There are several things that need to be remembered:
 	if(cloaked)
 		icon = 'icons/mob/human.dmi'
 		icon_state = "body_cloaked"
-		SetOverlays(list(overlays_raw[L_HAND_LAYER], overlays_raw[R_HAND_LAYER]))
+		var/list/hand_overlays = list()
+		hand_overlays += overlays_raw[L_HAND_LAYER] || list()
+		hand_overlays += overlays_raw[R_HAND_LAYER] || list()
+		SetOverlays(hand_overlays)
 	else
 		var/list/ovr = list()
 		if (icon != stand_icon)
@@ -1174,18 +1177,22 @@ There are several things that need to be remembered:
 	if (QDELETED(src))
 		return
 
+	// Clear each side once; empty or additional slots must not erase other hands.
+	overlays_raw[L_HAND_LAYER] = list()
+	overlays_raw[R_HAND_LAYER] = list()
 	for(var/bp in held_item_slots)
 		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
 		var/obj/item/held = inv_slot?.holding
-		var/mode = (bp == BP_L_HAND) ? BP_L_HAND : (bp == BP_R_HAND) ? BP_R_HAND : (bp in species.limb_mapping[BP_L_HAND]) ? BP_L_HAND : BP_R_HAND
+		var/mode = get_held_item_slot_side(bp)
+		var/sprite_slot = inv_slot?.overlay_slot || mode
 		var/wornflag = mode == BP_L_HAND ? WORN_LHAND : WORN_RHAND
 		var/layer = mode == BP_L_HAND ? L_HAND_LAYER : R_HAND_LAYER
 
-		overlays_raw[layer] = null
 		if(istype(held))
 			var/mob_icon
 			var/mob_state = held.item_state || held.icon_state
 
+			var/custom_state = LAZYACCESS(held.item_state_slots, sprite_slot) || LAZYACCESS(held.item_state_slots, mode)
 			if(held.contained_sprite)
 				if(held.icon_override)
 					mob_icon = held.icon_override
@@ -1194,23 +1201,25 @@ There are several things that need to be remembered:
 				else
 					mob_icon = held.icon
 				held.auto_adapt_species(src)
-				if(held.item_state_slots && held.item_state_slots[mode])
-					mob_state = "[held.item_state_slots[mode]][wornflag]"
+				if(custom_state)
+					mob_state = "[custom_state][wornflag]"
 				else
 					mob_state = "[UNDERSCORE_OR_NULL(held.icon_species_in_hand ? held.icon_species_tag : null)][held.item_state][wornflag]"
 			else
-				if(held.item_state_slots && held.item_state_slots[mode])
-					mob_state = held.item_state_slots[mode]
+				if(custom_state)
+					mob_state = custom_state
 
-				if(held.item_icons && (mode in held.item_icons))
-					mob_icon = held.item_icons[mode]
+				if(LAZYACCESS(held.item_icons, sprite_slot) || LAZYACCESS(held.item_icons, mode))
+					mob_icon = LAZYACCESS(held.item_icons, sprite_slot) || held.item_icons[mode]
 				else if(held.icon_override)
 					mob_icon = held.icon_override
 					mob_state += wornflag
 				else
 					mob_icon = mode == BP_L_HAND ? INV_L_HAND_DEF_ICON : INV_R_HAND_DEF_ICON
 
-			overlays_raw[layer] = held.get_mob_overlay(src, mob_icon, mob_state, mode)
+			var/hand_overlay = held.get_mob_overlay(src, mob_icon, mob_state, mode)
+			if(hand_overlay)
+				overlays_raw[layer] += hand_overlay
 
 	if(update_icons)
 		update_icon(TRUE)

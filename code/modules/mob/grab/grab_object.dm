@@ -151,10 +151,6 @@
 	if(grabbed_mob && grabber?.a_intent == I_HURT)
 		upgrade(TRUE)
 
-	var/bp = grabber.get_bp_holding(src)
-	var/mob/living/carbon/human/H = astype(grabber)
-	icon_hand = (bp == BP_L_HAND) ? BP_L_HAND : (bp == BP_R_HAND) ? BP_R_HAND : (H && H.species && (bp in H.species.limb_mapping[BP_L_HAND])) ? BP_L_HAND : BP_R_HAND
-
 	update_icon()
 	refresh_grab_effects()
 	if(!QDELETED(src) && !state_version)
@@ -172,7 +168,9 @@
 	var/grab_descriptor = current_grab.action_verb
 	var/is_passive = !has_grab_flags(GRAB_FORCE_HARM|GRAB_RESTRAINS)
 	var/line = "[user == grabber ? "You are" : "[grabber] is"] [grab_descriptor] [user == grabbed ? "you" : "this"][is_passive ? "." : "!"]"
-	return grabbed?.get_examine_text(user, distance, is_adjacent, infix, suffix, get_extended) + (is_passive ? FONT_SMALL(line) : SPAN_DANGER(line))
+	. = grabbed?.get_examine_text(user, distance, is_adjacent, infix, suffix, get_extended) + (is_passive ? FONT_SMALL(line) : SPAN_DANGER(line))
+	if(user == grabber && current_grab.desc)
+		. += SPAN_NOTICE("[current_grab.name]: [current_grab.desc]")
 
 /obj/item/grab/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
 	return dropping
@@ -386,7 +384,10 @@
 		grabber.update_equipment_speed_mods()
 
 /obj/item/grab/proc/upgrade(bypass_cooldown = FALSE)
-	if(!validate_grab() || (!bypass_cooldown && !check_upgrade_cooldown()))
+	if(!validate_grab())
+		return FALSE
+	if(!bypass_cooldown && !check_upgrade_cooldown())
+		to_chat(grabber, SPAN_WARNING("You need to wait before tightening your grip again."))
 		return FALSE
 	var/singleton/grab/new_grab = current_grab.upgrade(src)
 	return new_grab && change_grab_state(new_grab, TRUE)
@@ -403,6 +404,11 @@
 
 /obj/item/grab/update_icon()
 	. = ..()
+	if(!current_grab || QDELETED(grabbed))
+		return
+	var/mob/living/holder = astype(grabber)
+	if(holder)
+		icon_hand = holder.get_held_item_slot_side(holder.get_bp_holding(src)) || BP_L_HAND
 	if(current_grab.grab_icon)
 		icon = current_grab.grab_icon
 	if(current_grab.grab_icon_state)
@@ -482,7 +488,7 @@
 		qdel(src)
 		return FALSE
 
-	if(!(current_grab.grab_flags & GRAB_WALK_FORWARD))
+	if(grabber.loc != grabbed.loc && !(current_grab.grab_flags & GRAB_WALK_FORWARD))
 		grabber.set_dir(get_dir(grabber, grabbed))
 	if(current_grab.grab_flags & GRAB_SHARE_TILE)
 		if(grabbed.loc != grabber.loc)

@@ -743,7 +743,7 @@
 	var/mob/living/carbon/human/H = astype(src)
 	var/incapacitated = (stat == DEAD) || MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) || (weakened && !recently_slept)
 	lying = incapacitated || resting
-	lying_is_intentional = !incapacitated
+	var/lying_is_intentional = !incapacitated
 	canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
 	if(!resting && MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && H?.can_stand_overridden())
 		lying = FALSE

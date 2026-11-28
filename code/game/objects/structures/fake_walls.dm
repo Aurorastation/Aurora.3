@@ -67,6 +67,8 @@
 	T.mouse_opacity = MOUSE_OPACITY_TRANSPARENT // so the turf doesn't appear in the right click menu, no power gaming allowed
 
 /obj/structure/fake_wall/attack_hand(mob/user)
+	if(..())
+		return TRUE
 	if(user.a_intent != I_HELP)
 		add_fingerprint(user)
 		toggle_fake_wall(user)

@@ -1400,7 +1400,7 @@
 	return TRUE
 
 /datum/unit_test/grab_ladder_object
-	name = "MOB: Ladder grip checks accept objects and preserve mob strength limits"
+	name = "MOB: Ladder grip checks use the same lift capacity for objects and mobs"
 	groups = list("mob")
 
 /datum/unit_test/grab_ladder_object/start_test()
@@ -1411,16 +1411,239 @@
 	var/obj/item/target = new(T)
 	var/obj/item/grab/grip = user.make_grab(target, /singleton/grab/simple)
 	TEST_ASSERT(!QDELETED(grip), "Could not establish the object grip.")
-	TEST_ASSERT(user.may_climb_ladders(ladder_marker), "An object grip failed the ladder eligibility check.")
+	target.mass = user.get_lift_capacity() / 2
+	TEST_ASSERT(user.may_climb_ladders(ladder_marker), "An object within lift capacity failed the ladder check.")
+	target.mass = user.get_lift_capacity() + 1
+	TEST_ASSERT(!user.may_climb_ladders(ladder_marker), "An object above lift capacity passed the ladder check.")
 	qdel(grip)
 	var/mob/living/carbon/human/victim = new(T)
-	victim.mob_weight = user.mob_strength + 1
+	victim.mass = user.get_lift_capacity() + 1
 	grip = user.make_grab(victim, /singleton/grab/normal/passive)
 	TEST_ASSERT(!QDELETED(grip), "Could not establish the heavy-mob grip.")
-	TEST_ASSERT(!user.may_climb_ladders(ladder_marker), "The ladder ignored its existing mob strength limit.")
+	TEST_ASSERT(!user.may_climb_ladders(ladder_marker), "A mob above lift capacity passed the ladder check.")
 	qdel(user)
 	qdel(victim)
 	qdel(target)
 	qdel(ladder_marker)
-	TEST_PASS("Ladder eligibility safely handles grabbed objects and retains the mob strength check.")
+	TEST_PASS("Ladder eligibility applies the same mass-based lift capacity to objects and mobs.")
+	return TRUE
+
+/obj/item/hand_overlay_test
+	item_state = "blank"
+	item_icons = list(BP_L_HAND = 'icons/mob/human.dmi', BP_R_HAND = 'icons/mob/human.dmi')
+
+/datum/unit_test/hand_rendering_and_hud
+	name = "MOB: Hand HUD rebuilds and extra slots preserve sprites and selection"
+	groups = list("mob")
+
+/datum/unit_test/hand_rendering_and_hud/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/reservation_test/user = new(T)
+	TEST_ASSERT(user.select_held_item_slot(BP_L_HAND), "Could not select the empty left hand.")
+	user.add_held_item_slot("test_hand_3", ui_lhand, BP_L_HAND, "3")
+	user.add_held_item_slot("test_hand_4", ui_rhand, BP_R_HAND, "4")
+	TEST_ASSERT_EQUAL(user.get_active_held_item_slot(), BP_L_HAND, "Registering extra hands changed an existing empty-hand selection.")
+	var/obj/item/hand_overlay_test/first = new(T)
+	var/obj/item/hand_overlay_test/second = new(T)
+	TEST_ASSERT(user.equip_to_slot_if_possible(first, BP_L_HAND), "Could not equip the ordinary left hand.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(second, "test_hand_3"), "Could not equip the additional left hand.")
+	user.update_inv_hands(FALSE)
+	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 2, "Two left hands overwrote each other's sprites.")
+	TEST_ASSERT_EQUAL(length(user.overlays_raw[R_HAND_LAYER]), 0, "Empty right hands retained an item sprite.")
+	user.drop_from_inventory(second)
+	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 1, "An empty extra hand erased the ordinary hand sprite.")
+
+	var/datum/hud/HUD = new(user)
+	user.hud_used = HUD
+	HUD.rebuild_hands()
+	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 4, "The HUD did not create one button for each hand.")
+	HUD.rebuild_hands(list("test_hand_3"), list())
+	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 4, "Rebuilding a registered hand duplicated its button.")
+	var/atom/movable/screen/inventory/hand/extra_button
+	for(var/atom/movable/screen/inventory/hand/button in HUD.hand_hud_objects)
+		var/is_left = button.slot_id == BP_L_HAND || button.slot_id == "test_hand_3"
+		TEST_ASSERT_EQUAL(button.disabled_hand_overlay.icon_state, is_left ? "l_hand_disabled" : "r_hand_disabled", "A HUD button used the wrong hand's status overlay.")
+		if(button.slot_id == "test_hand_3")
+			extra_button = button
+	TEST_ASSERT(user.select_held_item_slot("test_hand_3"), "Could not select the extra hand.")
+	TEST_ASSERT(!user.select_held_item_slot("missing_hand"), "An unregistered hand could be selected.")
+	TEST_ASSERT_EQUAL(user.get_active_held_item_slot(), "test_hand_3", "An invalid selection changed the active hand.")
+	user.remove_held_item_slot("test_hand_3")
+	TEST_ASSERT(QDELETED(extra_button), "Removing a hand left its HUD button alive.")
+	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 3, "Removing a hand left a duplicate or missing HUD button.")
+	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 1, "Removing the extra hand erased another hand's sprite.")
+	var/list/buttons = HUD.hand_hud_objects.Copy()
+	user.hud_used = null
+	qdel(HUD)
+	for(var/atom/movable/screen/inventory/hand/button as anything in buttons)
+		TEST_ASSERT(QDELETED(button), "Deleting the HUD left an orphaned hand button.")
+	user.remove_held_item_slot(BP_L_HAND)
+	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 0, "Removing the last left hand left a stale sprite.")
+	qdel(first)
+	qdel(second)
+	qdel(user)
+	TEST_PASS("Extra hand slots preserve held sprites and selection, use correct status overlays, and clean up HUD buttons.")
+	return TRUE
+
+/datum/unit_test/grab_visual_ownership
+	name = "MOB: Multiple grips use one pose and carried passengers follow turns"
+	groups = list("mob")
+
+/datum/unit_test/grab_visual_ownership/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/turf/adjacent = get_step(T, EAST)
+	TEST_ASSERT(adjacent, "No adjacent turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/victim = new(adjacent)
+	var/obj/item/grab/first = new(user, victim, /singleton/grab/normal/passive)
+	var/obj/item/grab/second = new(user, victim, /singleton/grab/normal/aggressive, TRUE)
+	TEST_ASSERT(!QDELETED(first) && !QDELETED(second), "Could not construct the multiple-grip fixture.")
+	victim.reset_offsets(0)
+	TEST_ASSERT_EQUAL(victim.get_visual_grab(), second, "The stronger grip did not own the pose.")
+	TEST_ASSERT_EQUAL(victim.pixel_x, victim.default_pixel_x - second.current_grab.shift, "Multiple grips stacked their offsets.")
+	victim.grabbed_by.Swap(1, 2)
+	victim.reset_offsets(0)
+	TEST_ASSERT_EQUAL(victim.pixel_x, victim.default_pixel_x - second.current_grab.shift, "Changing grip traversal order changed the pose.")
+	qdel(second)
+	victim.reset_offsets(0)
+	TEST_ASSERT_EQUAL(victim.pixel_x, victim.default_pixel_x - first.current_grab.shift, "Releasing the stronger grip did not restore the remaining pose.")
+	qdel(first)
+	victim.forceMove(T)
+	victim.mass = 1
+	first = user.make_grab(victim, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(first) && first.complete_fireman_carry(), "Could not establish the carrying pose.")
+	for(var/facing in list(NORTH, EAST, SOUTH, WEST))
+		user.set_dir(facing)
+		victim.reset_offsets(0)
+		victim.reset_plane_and_layer()
+		TEST_ASSERT_EQUAL(victim.dir, facing, "The carried passenger did not turn with the carrier.")
+		TEST_ASSERT_EQUAL(victim.plane, user.plane, "The carried passenger used the wrong plane.")
+		TEST_ASSERT_EQUAL(victim.layer, user.layer + 0.1, "Position updates lost the carry's buckle layer.")
+		var/expected_y = victim.default_pixel_y + first.current_grab.shift_y
+		if(facing == NORTH)
+			expected_y -= first.current_grab.shift
+		else if(facing == SOUTH)
+			expected_y += first.current_grab.shift
+		TEST_ASSERT_EQUAL(victim.pixel_y, expected_y, "The carried passenger used a stale directional offset.")
+	qdel(first)
+	victim.reset_offsets(0)
+	TEST_ASSERT_EQUAL(victim.pixel_x, victim.default_pixel_x, "Releasing the carry left a horizontal offset.")
+	TEST_ASSERT_EQUAL(victim.pixel_y, victim.default_pixel_y, "Releasing the carry left a vertical offset.")
+	TEST_ASSERT_EQUAL(victim.layer, initial(victim.layer), "Releasing the carry left a raised layer.")
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("One grip owns each pose, carried passengers follow turns, and release restores offsets and layers.")
+	return TRUE
+
+/datum/unit_test/grab_resistance_arithmetic
+	name = "MOB: Resistance safely handles fractional strength and unequal sizes"
+	groups = list("mob")
+
+/datum/unit_test/grab_resistance_arithmetic/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/test/user = new(T)
+	var/mob/living/test/victim = new(T)
+	user.mob_strength = 1.25
+	victim.mob_strength = 1.8
+	user.mob_size = MOB_MEDIUM
+	victim.mob_size = MOB_MEDIUM
+	var/obj/item/grab/grip = new(user, victim, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the resistance fixture.")
+	var/equal_size = grip.current_grab.get_break_chance(grip)
+	TEST_ASSERT_EQUAL(equal_size, grip.current_grab.break_chance_table[2], "Fractional strength did not resolve to a whole table index.")
+	victim.mob_size = MOB_MEDIUM * 2
+	var/larger = grip.current_grab.get_break_chance(grip)
+	victim.mob_size = MOB_SMALL
+	var/smaller = grip.current_grab.get_break_chance(grip)
+	TEST_ASSERT(larger >= equal_size && smaller <= equal_size, "Victim size advantage was reversed.")
+	TEST_ASSERT(larger <= 100 && smaller >= 0, "Resistance escaped its probability bounds.")
+	victim.mob_size = MOB_MEDIUM
+	victim.confused = 1
+	TEST_ASSERT(grip.current_grab.get_break_chance(grip) < equal_size, "Confusion did not reduce resistance.")
+	victim.confused = 0
+	victim.mob_strength = 100
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 100, "High strength did not clamp to the final chance entry.")
+	qdel(user)
+	qdel(victim)
+	TEST_PASS("Resistance produces bounded probabilities for fractional strength and signed size differences.")
+	return TRUE
+
+/datum/unit_test/grab_load_accounting
+	name = "MOB: Several grips count each physical load once"
+	groups = list("mob")
+
+/datum/unit_test/grab_load_accounting/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/reservation_test/user = new(T)
+	user.add_held_item_slot("test_hand_3", ui_lhand, BP_L_HAND, "3")
+	user.add_held_item_slot("test_hand_4", ui_rhand, BP_R_HAND, "4")
+	var/obj/item/first_target = new(T)
+	var/obj/item/second_target = new(T)
+	first_target.mass = user.get_lift_capacity() * 2
+	second_target.mass = user.get_lift_capacity() * 3
+	var/obj/item/grab/first = new(user, first_target, /singleton/grab/simple)
+	var/obj/item/grab/duplicate = new(user, first_target, /singleton/grab/simple, TRUE)
+	var/obj/item/grab/second = new(user, second_target, /singleton/grab/simple, TRUE)
+	var/obj/item/grab/self = new(user, user, /singleton/grab/simple, TRUE)
+	TEST_ASSERT(!QDELETED(first) && !QDELETED(duplicate) && !QDELETED(second) && !QDELETED(self), "Could not establish the load fixtures.")
+	var/expected = user.get_load_movement_delay(first_target) + user.get_load_movement_delay(second_target)
+	TEST_ASSERT_EQUAL(user.get_grab_load_movement_delay(), expected, "Multiple grips or a self-grip counted a physical load twice.")
+	qdel(duplicate)
+	TEST_ASSERT_EQUAL(user.get_grab_load_movement_delay(), expected, "Releasing one duplicate changed the physical load delay.")
+	user.mob_strength = 0
+	TEST_ASSERT(user.get_load_movement_delay(first_target) > 0, "Zero lift capacity produced an invalid load delay.")
+	qdel(user)
+	qdel(first_target)
+	qdel(second_target)
+	TEST_PASS("Mass delay counts distinct targets once, ignores self-grips, and handles zero lift capacity.")
+	return TRUE
+
+/datum/unit_test/prosthetic_hand_selection
+	name = "MOB: Detaching the selected prosthetic uses a remaining hand"
+	groups = list("mob")
+
+/datum/unit_test/prosthetic_hand_selection/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/item/organ/external/hand = user.organs_by_name[BP_L_HAND]
+	TEST_ASSERT(hand && user.select_held_item_slot(BP_L_HAND), "Could not select the detachment fixture.")
+	hand.robotize()
+	TEST_ASSERT(user.manually_detach_prosthetic(hand, 0), "Could not detach the prosthetic hand.")
+	TEST_ASSERT_EQUAL(user.get_active_held_item_slot(), BP_R_HAND, "Detachment left the removed hand selected.")
+	TEST_ASSERT_EQUAL(user.get_active_hand(), hand, "The detached prosthetic was not placed in the remaining hand.")
+	TEST_ASSERT(!LAZYACCESS(user.held_item_slots, BP_L_HAND), "The detached hand retained an inventory slot.")
+	qdel(user)
+	qdel(hand)
+	TEST_PASS("Detaching an active prosthetic updates selection and equips the detached part in a remaining hand.")
+	return TRUE
+
+/datum/unit_test/robot_gripper_fallback
+	name = "MOB: An occupied robot gripper does not hide another free gripper"
+	groups = list("mob")
+
+/datum/unit_test/robot_gripper_fallback/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/silicon/robot/user = new(T)
+	var/obj/item/gripper/first = new(user)
+	var/obj/item/gripper/second = new(user)
+	var/obj/item/cell/held = new(T)
+	var/obj/item/cell/offered = new(T)
+	user.module_state_1 = first
+	user.module_state_2 = second
+	TEST_ASSERT(first.grip_item(held, user, FALSE), "Could not fill the first gripper.")
+	TEST_ASSERT(user.put_in_hands(offered), "An occupied first gripper prevented using the second gripper.")
+	TEST_ASSERT_EQUAL(first.wrapped, held, "Fallback replaced the item in the occupied gripper.")
+	TEST_ASSERT_EQUAL(second.wrapped, offered, "Fallback did not use the free gripper.")
+	qdel(user)
+	qdel(first)
+	qdel(second)
+	qdel(held)
+	qdel(offered)
+	TEST_PASS("Robot hand placement checks all distinct grippers and preserves their existing contents.")
 	return TRUE

@@ -69,3 +69,58 @@ The client movement hook handles ordinary horizontal dragging only.
 Stair ascents use the opening above the lower step and the stair exit, so a solid
 floor beside the opening does not prevent following the staircase. Stairs do not
 run a second independent grab-moving loop.
+
+Hand rendering resolves handedness from the slot's sprite mapping or the species'
+limb mapping. All occupied slots on a side contribute overlays; an empty or
+removed slot cannot erase another hand's sprite. Slot-specific item icons and
+states fall back to the ordinary left/right assets. HUD selection uses slot IDs,
+uses readable labels, and refreshes status and gun controls without attacking the
+item in the newly selected hand. Rebuilds preserve one button per slot; deleting
+the HUD deletes its hand buttons.
+
+A mob has one visual grip at a time. Its carrier takes priority, then a same-tile
+hold, then the greatest total shift; the oldest grip wins ties. Other grips still
+apply their gameplay restrictions. Turning a same-tile holder refreshes the
+victim's direction and offsets. Same-tile grips honor their plane/layer settings;
+a carried passenger keeps its buckle layer. Releasing a grip recalculates the
+pose from any remaining grips and restores defaults when none remain.
+
+Carrying, throwing a grabbed mob, and taking a grabbed load up a ladder use
+`get_lift_capacity()` against the target's effective mass. Dragging may exceed
+that capacity and adds mass-based delay once per distinct target, regardless of
+how many hands grip it. Per-grip effort slowdown is separate. Resistance uses
+categorical mob strength and weight, the existing species grab modifier, and a
+signed size advantage: a larger victim is harder to hold. Fractional results use
+a whole-number chance-table index, clamped to the table and 0-100 percent. Grip
+examination describes its available actions, and tightening during cooldown gives
+feedback. These rules require gameplay balance validation before release.
+
+The implementation stages for lifecycle, owned supporting hands, movement,
+rendering/HUD, and player feedback are in place. The remaining validation is a
+BYOND compile and runtime tests, followed by multiplayer gameplay checks. The
+repository's Dreamchecker can check syntax and types without compiling the game.
+The mob unit-test group includes regression cases for hand slots, reservations,
+carry cleanup and rollback, movement across decks and stairs, HUD rebuilding,
+visual grip ownership, resistance arithmetic, physical loads, prosthetic removal,
+and robot gripper fallback.
+
+Before release, validate these scenarios in game:
+
+- Pick up, wield, swap selection, drop either hand, and lose a supporting limb
+  with each weapon, package, ammunition item, and defibrillator.
+- Carry a passenger while walking, turning, climbing ladders/stairs, changing
+  decks, falling, entering a container, being unbuckled, and deleting either mob.
+- Drag an object, a buckled passenger's chair, and a chain of mobs through open
+  crossings and crossings blocked by floors, catwalks, doors, or anchored objects.
+- Retarget or release a grip during an upgrade, struggle, choke, weapon action,
+  or disposal insertion; the pending action must not affect a later grip.
+- Regenerate or remove a hand with its HUD open; verify selection, icons, cuffs,
+  unusable-limb indicators, gun controls, cloak rendering, and HUD visibility.
+- Compare resistance and lifting for different sizes, species, incapacitation,
+  body weights, and conditioning levels.
+
+Extra playable hands remain an optional follow-up. The four-hand fixtures test
+ownership and rendering without changing species anatomy. Vaurca's extra limb
+entries stay disabled until dedicated limb/in-hand art, HUD positions, equipment
+compatibility, and the runtime scenarios above have been validated. Dragging
+injuries remain a separate gameplay change; this implementation adds no damage.

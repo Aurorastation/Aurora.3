@@ -1,4 +1,5 @@
 /singleton/grab/normal/passive
+	desc = "A loose hold allows the target to move. Click the grip to start tightening it."
 	name = "passive hold"
 	upgrade = /singleton/grab/normal/struggle
 	shift = 8

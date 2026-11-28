@@ -108,3 +108,26 @@
 		if(R && R.holder == src && R.primary == G && istype(R.support, /obj/item/offhand/carry) && R.validate())
 			return TRUE
 	return FALSE
+
+/// Account for a physical load once even when several hands grip different body parts.
+/mob/living/proc/get_grab_load_movement_delay()
+	. = 0
+	var/list/loads = list()
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(QDELETED(G.grabbed) || G.grabbed == src || (G.grabbed in loads))
+			continue
+		loads += G.grabbed
+		. += get_load_movement_delay(G.grabbed)
+
+/mob/living/set_dir(ndir)
+	var/old_dir = dir
+	. = ..()
+	if(old_dir == dir)
+		return
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(QDELETED(G) || QDELETED(G.grabbed) || !G.has_grab_flags(GRAB_SHARE_TILE))
+			continue
+		G.grabbed.set_dir(dir)
+		if(!G.bench_pressing)
+			G.grabbed.reset_offsets()
+		G.grabbed.reset_plane_and_layer()

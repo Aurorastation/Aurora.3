@@ -306,11 +306,11 @@
 			bundle.worth = cents_out / 100.0
 			bundle.update_icon()
 			transfer_forensics_to(bundle)
-			user.put_in_any_hand_if_possible(bundle)
+			user.put_in_hands(bundle)
 		else
 			var/obj/item/currency/cash = new cashtype(user.loc)
 			transfer_forensics_to(cash)
-			user.put_in_any_hand_if_possible(cash)
+			user.put_in_hands(cash)
 
 	// coin denominations
 	else if(cents_out in list(25, 10, 5, 1))
@@ -320,11 +320,11 @@
 			bundle.worth = cents_out / 100.0
 			bundle.update_icon()
 			transfer_forensics_to(bundle)
-			user.put_in_any_hand_if_possible(bundle)
+			user.put_in_hands(bundle)
 		else
 			var/obj/item/currency/cash = new cashtype(user.loc)
 			transfer_forensics_to(cash)
-			user.put_in_any_hand_if_possible(cash)
+			user.put_in_hands(cash)
 
 	// fallback for weird edge cases
 	else
@@ -332,7 +332,7 @@
 		bundle.worth = cents_out / 100.0
 		bundle.update_icon()
 		transfer_forensics_to(bundle)
-		user.put_in_any_hand_if_possible(bundle)
+		user.put_in_hands(bundle)
 
 	if(!src.worth)
 		qdel(src)
@@ -520,7 +520,7 @@
 	update_icon()
 	var/obj/item/currency/split_currency = spawn_adhomian_knuckles(amount, user.loc)
 	transfer_forensics_to(split_currency)
-	user.put_in_any_hand_if_possible(split_currency)
+	user.put_in_hands(split_currency)
 	if(worth <= 0)
 		user.drop_from_inventory(src)
 		qdel(src)

@@ -1,4 +1,5 @@
 /singleton/grab/normal/kill
+	desc = "A stranglehold chokes the target. Moving or performing an action relaxes this grip."
 	name = "strangle"
 	downgrade = /singleton/grab/normal/neck
 	shift = 0

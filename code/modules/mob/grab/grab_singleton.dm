@@ -24,9 +24,9 @@ ABSTRACT_TYPE(/singleton/grab)
 	/// Additional forced y-shift for grabs such as fireman carry.
 	var/shift_y = 0
 
-	/// If this grab should adjust the plane of the mob, currently unused.
+	/// Whether a same-tile hold uses the grabber's plane.
 	var/adjust_plane = TRUE
-	/// If this grab should adjust the layer of the mob, currently unused.
+	/// Whether a same-tile hold places its target relative to the grabber.
 	var/adjust_layer = TRUE
 
 	/// Flavour message for success on grab upgrade.
@@ -230,23 +230,11 @@ ABSTRACT_TYPE(/singleton/grab)
 		to_chat(G.grabbed, SPAN_WARNING("You can't resist in your current state!"))
 		return
 
-	var/mob/living/carbon/human/grabbed_human = astype(grabbed)
-	var/grab_mod = grabbed_human?.species ? error_correct_round(grabbed_human.species.grab_mod) : 1
-
-	var/resist_strength = (grabbed.get_mob_strength() * grab_mod) - grabber.get_mob_strength()
-	var/strength_if_equal = grabber.mob_size == grabbed.mob_size ? 0 : MOB_SIZE_DIFF(grabber, grabbed) //log(2, 0) will runtime
-	var/break_strength = breakability + strength_if_equal + resist_strength
-
-	if(grabbed.incapacitated(INCAPACITATION_ALL))
-		break_strength--
-	if(grabbed.confused)
-		break_strength--
-
-	if(break_strength < 1)
-		to_chat(G.grabbed, SPAN_WARNING("You try and break free, but unless something changes, you'll never escape!"))
+	var/break_chance = get_break_chance(G)
+	if(break_chance <= 0)
+		to_chat(G.grabbed, SPAN_WARNING("You try to break free, but cannot escape without a change in your situation!"))
 		return
 
-	var/break_chance = break_chance_table[clamp(break_strength, 1, break_chance_table.len)]
 	if(prob(break_chance))
 		if(!(grab_flags & GRAB_BLOCK_RESIST) && !prob((break_chance + 100) / 2))
 			grabbed.visible_message(SPAN_WARNING("\The [grabbed] has loosened \the [grabber]'s grip!"))
@@ -254,6 +242,30 @@ ABSTRACT_TYPE(/singleton/grab)
 			return
 		grabbed.visible_message(SPAN_WARNING("\The [grabbed] has broken free of \the [grabber]'s grip!"))
 		let_go(G)
+
+/// Lifting uses kilograms; resisting uses mob strength, size and the state's chance table.
+/singleton/grab/proc/get_break_chance(obj/item/grab/G)
+	var/mob/living/grabbed = G.get_grabbed_mob()
+	var/mob/living/grabber = astype(G.grabber)
+	if(QDELETED(grabbed) || QDELETED(grabber) || !length(break_chance_table))
+		return 0
+	var/mob/living/carbon/human/grabbed_human = astype(grabbed)
+	var/grab_mod = grabbed_human?.species ? error_correct_round(grabbed_human.species.grab_mod) : 1
+	var/resist_strength = (grabbed.get_mob_strength() * grab_mod) - grabber.get_mob_strength()
+	// A larger victim gains an advantage; never take the logarithm of a negative size gap.
+	var/size_gap = grabbed.mob_size - grabber.mob_size
+	var/size_advantage = 0
+	if(size_gap)
+		size_advantage = round(log(2, max(abs(size_gap), 1)), 1) * (size_gap > 0 ? 1 : -1)
+	var/break_strength = breakability + size_advantage + resist_strength
+	if(grabbed.incapacitated(INCAPACITATION_ALL))
+		break_strength--
+	if(grabbed.confused)
+		break_strength--
+	if(break_strength < 1)
+		return 0
+	// Species strength can be fractional. BYOND list indices must be whole numbers.
+	return clamp(break_chance_table[clamp(round(break_strength), 1, length(break_chance_table))], 0, 100)
 
 /singleton/grab/proc/moved_effect(obj/item/grab/G)
 	return

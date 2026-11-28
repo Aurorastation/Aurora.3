@@ -1,5 +1,6 @@
 /singleton/grab/simple/control
 	name = "controlling grab"
+	desc = "This grip controls the mount or vehicle you are riding. Drop it to release control."
 	shift = 0
 	adjust_plane = FALSE
 	adjust_layer = FALSE

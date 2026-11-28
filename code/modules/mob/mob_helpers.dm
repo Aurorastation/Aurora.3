@@ -307,6 +307,18 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		var/mob/Buckled = buckled_to
 		. = Buckled.lowest_buckled_mob()
 
+/// Human-readable names for selectors and character setup, including optional hand tags.
+/proc/parse_zone(zone)
+	var/static/list/zone_names = list(
+		BP_L_HAND = "left hand", BP_R_HAND = "right hand",
+		BP_L_ARM = "left arm", BP_R_ARM = "right arm",
+		BP_L_FOOT = "left foot", BP_R_FOOT = "right foot",
+		BP_L_LEG = "left leg", BP_R_LEG = "right leg",
+		BP_L_HAND_UPPER = "upper left grasper", BP_R_HAND_UPPER = "upper right grasper",
+		BP_M_HAND = "middle hand"
+	)
+	return zone_names[zone] || replacetext(zone || BP_CHEST, "_", " ")
+
 /proc/check_zone(zone, mob/target, var/base_zone_only)
 	. = zone || BP_CHEST
 	if (. == BP_EYES || . == BP_MOUTH)
@@ -1397,6 +1409,37 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 /mob/proc/get_mob_strength()
 	return mob_weight + mob_strength
 
+/// Choose a single pose so several grips cannot stack offsets or overwrite a carry.
+/mob/proc/get_visual_grab()
+	var/obj/item/grab/selected
+	var/selected_priority = 0
+	var/selected_shift = -1
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(QDELETED(G) || QDELETED(G.grabber) || !G.current_grab || G.grabber == src || G.grabbed != src || !isturf(G.grabber.loc))
+			continue
+		var/priority = G.grabber == buckled_to ? 3 : G.has_grab_flags(GRAB_SHARE_TILE) ? 2 : 1
+		var/shift = abs(G.current_grab.shift) + abs(G.current_grab.shift_y)
+		if(priority > selected_priority || (priority == selected_priority && shift > selected_shift))
+			selected = G
+			selected_priority = priority
+			selected_shift = shift
+	return selected
+
+/mob/reset_plane_and_layer()
+	. = ..()
+	var/obj/item/grab/G = get_visual_grab()
+	if(!isturf(loc) || !G || !G.has_grab_flags(GRAB_SHARE_TILE))
+		return
+	if(istype(G.current_grab, /singleton/grab/fireman) && buckled_to != G.grabber)
+		return
+	if(G.current_grab.adjust_plane)
+		plane = G.grabber.plane
+	if(G.current_grab.adjust_layer)
+		if(buckled_to == G.grabber)
+			layer = G.grabber.layer + 0.1
+		else
+			layer = G.grabber.layer + (G.grabber.dir == NORTH ? -0.01 : 0.01)
+
 /**
  * If you ever want to change how a mob offsets by default, you MUST add the offset
  * changes to this proc and call it from your new feature code. This prevents conflicting
@@ -1412,23 +1455,19 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	var/new_pixel_z =  default_pixel_z
 
 	if(isturf(loc))
-		// Update offsets from grabs.
-		for(var/obj/item/grab/grab as anything in grabbed_by)
-			if(grab.grabber == src || !grab.current_grab)
-				continue // Self-grabs must not shift our sprite.
-			// forcing same tile means get_dir(grabber, grabbee) == 0
-			var/grab_dir = HAS_GRAB_FLAGS(grab, GRAB_SHARE_TILE) ? grab.grabber.dir : get_dir(grab.grabber, src)
-			if(grab_dir && grab.current_grab.shift != 0)
-				if(grab_dir & WEST)
-					new_pixel_x = min(new_pixel_x+grab.current_grab.shift, default_pixel_x+grab.current_grab.shift)
-				else if(grab_dir & EAST)
-					new_pixel_x = max(new_pixel_x-grab.current_grab.shift, default_pixel_x-grab.current_grab.shift)
-				if(grab_dir & NORTH)
-					new_pixel_y = max(new_pixel_y-grab.current_grab.shift, default_pixel_y-grab.current_grab.shift)
-				else if(grab_dir & SOUTH)
-					new_pixel_y = min(new_pixel_y+grab.current_grab.shift, default_pixel_y+grab.current_grab.shift)
-				if(grab.current_grab.shift_y != 0)
-					new_pixel_y += grab.current_grab.shift_y
+		// One grip owns the pose: carry, then same-tile hold, then strongest shift.
+		var/obj/item/grab/grab = get_visual_grab()
+		if(grab)
+			var/grab_dir = grab.has_grab_flags(GRAB_SHARE_TILE) ? grab.grabber.dir : get_dir(grab.grabber, src)
+			if(grab_dir & WEST)
+				new_pixel_x += grab.current_grab.shift
+			else if(grab_dir & EAST)
+				new_pixel_x -= grab.current_grab.shift
+			if(grab_dir & NORTH)
+				new_pixel_y -= grab.current_grab.shift
+			else if(grab_dir & SOUTH)
+				new_pixel_y += grab.current_grab.shift
+			new_pixel_y += grab.current_grab.shift_y
 
 	if(last_pixel_x != new_pixel_x || last_pixel_y != new_pixel_y || last_pixel_z != new_pixel_z)
 		if(anim_time > 0)
@@ -1457,4 +1496,4 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	var/load_mass = load.get_effective_mass()
 	if(load_mass <= lift_capacity)
 		return 0
-	return load_mass / lift_capacity
+	return load_mass / max(lift_capacity, 1)

@@ -1,4 +1,5 @@
 /singleton/grab/normal/struggle
+	desc = "A contested grip stops movement while you struggle for control."
 	name = "struggle grab"
 	upgrade = /singleton/grab/normal/aggressive
 	downgrade = /singleton/grab/normal/passive

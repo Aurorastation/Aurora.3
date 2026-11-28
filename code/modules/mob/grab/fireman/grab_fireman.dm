@@ -1,4 +1,5 @@
 /singleton/grab/fireman
+	desc = "Carrying uses both hands. Releasing either grip puts the passenger down."
 	name = "fireman carry"
 	action_cooldown = 0
 

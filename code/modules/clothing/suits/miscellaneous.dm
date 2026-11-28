@@ -265,7 +265,7 @@
 
 /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/get_mob_overlay(var/mob/living/carbon/human/human, var/mob_icon, var/mob_state, var/slot)
 	var/image/I = ..()
-	if(equip_slot == slot_wear_suit)
+	if(equip_slot == slot_wear_suit_str)
 		if(decal)
 			var/image/decal_overlay = overlay_image(icon, decal, flags = RESET_COLOR)
 			I.AddOverlays(decal_overlay)

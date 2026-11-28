@@ -924,7 +924,7 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	display_name = "republic of biesel bodyguard accessories selection"
 	description = "A choice of either BSSB or TCAF accessories."
 	path = /obj/item/clothing/accessory/badge/bssb/bodyguard
-	slot = slot_tie
+	slot = slot_tie_str
 	faction = "Independent"
 	allowed_roles = list("Diplomatic Bodyguard")
 	flags = null
@@ -940,7 +940,7 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	display_name = "TCAF pants"
 	description = "A pair of two-tone trousers, blue on the inside and black on the outside, issued to Tau Ceti Armed Forces service members."
 	path = /obj/item/clothing/pants/tcaf
-	slot = slot_pants
+	slot = slot_pants_str
 	faction = "Independent"
 	allowed_roles = list("Diplomatic Bodyguard")
 	origin_restriction = ORIGINS_BIESEL
@@ -950,7 +950,7 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	display_name = "TCAF espatier shirt"
 	description = "A black longsleeved shirt issued to the espatiers of the TCAF's Republic Astroforce."
 	path = /obj/item/clothing/under/dressshirt/tcaf/espatier
-	slot = slot_w_uniform
+	slot = slot_w_uniform_str
 	faction = "Independent"
 	allowed_roles = list("Diplomatic Bodyguard")
 	origin_restriction = ORIGINS_BIESEL
@@ -960,7 +960,7 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	display_name = "BSSB uniform"
 	description = "A formal uniform used by Biesel Security Services Bureau agents."
 	path = /obj/item/clothing/under/rank/bssb
-	slot = slot_w_uniform
+	slot = slot_w_uniform_str
 	faction = "Independent"
 	allowed_roles = list("Diplomatic Bodyguard")
 	flags = null
@@ -969,7 +969,7 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	display_name = "BSSB close protection officer coat"
 	description = "A jacket used by Biesel Security Services Bureau close protection officers."
 	path = /obj/item/clothing/suit/storage/toggle/bssb/bodyguard
-	slot = slot_wear_suit
+	slot = slot_wear_suit_str
 	faction = "Independent"
 	allowed_roles = list("Diplomatic Bodyguard")
 	flags = null

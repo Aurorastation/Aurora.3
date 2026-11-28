@@ -46,14 +46,14 @@ ABSTRACT_TYPE(/datum/gear/religion/trinary)
 	display_name = "trinary mictlan robes"
 	description = "A selection of colorful robes worn by the Mictlani clergy of the Trinary Perfection."
 	path = /obj/item/clothing/suit/storage/mictlan_robes
-	slot = slot_wear_suit
+	slot = slot_wear_suit_str
 	origin_restriction = list(/singleton/origin_item/origin/ipc_mictlan, /singleton/origin_item/origin/mictlan)
 
 /datum/gear/religion/trinary/tunic
 	display_name = "axiomite tunic selection"
 	description = "A selection of tunics worn by the people of Axiom, and their fellow interstellar Trinarists. An emulation of a clerical style."
 	path = /obj/item/clothing/under/dressshirt/axiom_tunic
-	slot = slot_w_uniform
+	slot = slot_w_uniform_str
 
 /datum/gear/religion/trinary/tunic/New()
 	..()
@@ -86,7 +86,7 @@ ABSTRACT_TYPE(/datum/gear/religion/trinary)
 	display_name = "trinary mictlan cape selection"
 	description = "A selection of capes worn by Mictlani adherents to the Trinary Perfection."
 	path = /obj/item/clothing/accessory/poncho/trinary/mictlan
-	slot = slot_tie
+	slot = slot_tie_str
 	origin_restriction = list(/singleton/origin_item/origin/ipc_mictlan, /singleton/origin_item/origin/mictlan)
 
 /datum/gear/religion/trinary/cape_mictlan/New()

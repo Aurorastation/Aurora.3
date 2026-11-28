@@ -52,8 +52,7 @@
 	if((mutations & mRun))
 		tally = 0
 
-	for(var/obj/item/grab/grab as anything in get_active_grabs())
-		tally += get_load_movement_delay(grab.grabbed)
+	tally += get_grab_load_movement_delay()
 
 	var/turf/T = get_turf(src)
 	if(T) // changelings don't get movement costs

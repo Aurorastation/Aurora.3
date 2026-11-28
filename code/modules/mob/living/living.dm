@@ -120,6 +120,7 @@ default behaviour is:
 					now_pushing = FALSE
 					return
 
+			var/atom/old_location = target_movable_atom.loc
 			step(target_movable_atom, target_direction)
 			if(pushed_object && pushed_object.loc != old_location)
 				setMoveCooldown(get_load_movement_delay(pushed_object))

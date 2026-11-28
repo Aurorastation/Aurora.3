@@ -194,7 +194,7 @@
 			physical_funds = charge_card
 
 	if(physical_funds)
-		H.equip_or_collect(physical_funds, slot_in_backpack)
+		H.equip_or_collect(physical_funds, slot_in_backpack_str)
 
 // overrideable separately so AIs/borgs can have cardborg hats without unneccessary new()/del()
 /datum/job/proc/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override)

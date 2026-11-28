@@ -183,6 +183,9 @@ GLOBAL_LIST(global_huds)
 	if(mymob?.client)
 		mymob.client.screen -= gun_actions
 	QDEL_LIST(gun_actions)
+	if(mymob?.client)
+		mymob.client.screen -= hand_hud_objects
+	QDEL_NULL_LIST(hand_hud_objects)
 	mymob = null
 	QDEL_NULL(blobpwrdisplay)
 	QDEL_NULL(blobhealthdisplay)
@@ -387,6 +390,9 @@ GLOBAL_LIST(global_huds)
 	var/ui_color = mymob.client?.prefs?.UI_style_color
 	var/ui_alpha = mymob.client?.prefs?.UI_style_alpha || 255
 	for(var/bp in adding)
+		var/datum/inventory_slot/inv_slot = target.held_item_slots[bp]
+		if(!inv_slot)
+			continue
 		var/atom/movable/screen/inventory/hand/inv_box
 		for(var/atom/movable/screen/inventory/hand/existing_box in hand_hud_objects)
 			if(existing_box.slot_id == bp)
@@ -396,22 +402,15 @@ GLOBAL_LIST(global_huds)
 			inv_box = new /atom/movable/screen/inventory/hand()
 			inv_box.hud = src
 
-		var/datum/inventory_slot/inv_slot = target.held_item_slots[bp]
-		inv_box.name = bp
+		inv_box.name = parse_zone(bp)
 		inv_box.icon = ui_style
 		inv_box.icon_state = "hand_base"
-
-		inv_box.ClearOverlays()
-		var/list/overlays_to_add = list("hand_[bp]", "hand_[inv_slot.ui_label]")
-		if(target.get_active_held_item_slot() == bp)
-			overlays_to_add += "hand_selected"
-		inv_box.AddOverlays(overlays_to_add)
-		inv_box.UpdateOverlays()
 
 		inv_box.screen_loc = inv_slot.ui_loc
 		inv_box.slot_id = bp
 		inv_box.color = ui_color
 		inv_box.alpha = ui_alpha
+		inv_box.update_icon()
 		inv_box.appearance_flags |= KEEP_TOGETHER
 
 		LAZYADD(hand_hud_objects, inv_box)

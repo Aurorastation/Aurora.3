@@ -253,14 +253,18 @@
 		to_chat(user, SPAN_NOTICE("\The [victim] won't fit in \the [src]!"))
 		return FALSE
 
-	visible_message("[user] starts putting [victim] into \the [src].", range = 3)
+	visible_message("[user] starts putting [victim] into \the [src].", vision_distance = 3)
 
+	var/version = G.state_version
+	var/zone = G.target_zone
 	if(do_mob(user, victim, 2 SECONDS, needhand = FALSE))
+		if(QDELETED(src) || QDELETED(G) || !G.action_is_valid(user, victim, version, zone) || !Adjacent(user) || !check_mob_size(victim))
+			return FALSE
 		if(victim.client)
 			victim.client.perspective = EYE_PERSPECTIVE
 			victim.client.eye = src
 		victim.forceMove(src)
-		visible_message(SPAN_WARNING("[victim] has been placed in \the [src] by [user]!"), range = 3)
+		visible_message(SPAN_WARNING("[victim] has been placed in \the [src] by [user]!"), vision_distance = 3)
 		qdel(G)
 		user.attack_log += "\[[time_stamp()]\] <span class='warning'>Has placed [victim.name] ([victim.ckey]) in disposals.</span>"
 		victim.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [user.name] ([user.ckey])</font>"

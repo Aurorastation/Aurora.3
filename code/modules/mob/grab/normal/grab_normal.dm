@@ -87,7 +87,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		to_chat(grabber, SPAN_WARNING("\The [grabbed] is missing that body part!"))
 		return FALSE
 
-	if(!ORGAN_IS_DISLOCATED(limb) && limb.dislocated != -1) // mfw
+	if(!ORGAN_IS_DISLOCATED(limb) && LIMB_GET_DISLOCATED(limb) != -1) // mfw
 		grabber.visible_message(SPAN_DANGER("\The [grabber] begins to dislocate \the [grabbed]'s [limb.joint]!"))
 		var/version = G.state_version
 		var/zone = G.target_zone

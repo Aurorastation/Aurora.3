@@ -1,4 +1,5 @@
 /singleton/grab/normal/neck
+	desc = "A chokehold restrains the target and allows throwing. Click to begin strangling."
 	name = "chokehold"
 	upgrade = /singleton/grab/normal/kill
 	downgrade = /singleton/grab/normal/aggressive

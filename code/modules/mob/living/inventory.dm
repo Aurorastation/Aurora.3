@@ -29,7 +29,7 @@
  * You can have more than two hands on a species. Define the extra hands with unique slot, ui_loc, overlay_slot, and label, and add them to has_limbs on the species.
  * Then map the extra limbs to the limbs they should be able to act as in limb_mapping. Extra left hands should map to BP_L_HAND, extra right hands to BP_R_HAND, for example.
  * Middle hands can probably map to both? Not tested.
- * DO NOT IMPLEMENT THIS WITHOUT UPDATING WIELDING CODE FIRST, AND EXTENSIVE TESTING BESIDES. THE FRAMEWORK WAS ADDED AS A "WHILE I'M HERE" THING.
+ * Wielding reserves an explicit primary/support pair. Additional playable hands still require sprite assets, limb definitions, and gameplay validation before enabling them.
  * */
 
 /mob/living/proc/add_held_item_slot(var/slot, var/new_ui_loc, var/new_overlay_slot, var/new_label)
@@ -38,7 +38,7 @@
 	has_had_gripper = TRUE
 	LAZYSET(held_item_slots, slot, new /datum/inventory_slot(slot, new_ui_loc, new_overlay_slot, new_label))
 	hud_used?.rebuild_hands(list(slot), FALSE)
-	if(!get_active_hand())
+	if(!LAZYACCESS(held_item_slots, get_active_held_item_slot()))
 		select_held_item_slot(slot)
 
 /mob/living/proc/remove_held_item_slot(var/slot)
@@ -53,16 +53,35 @@
 			held_item_slot_selected = null
 			if(length(held_item_slots))
 				select_held_item_slot(held_item_slots[1])
+		update_inv_hands()
+
+/// Resolve sprite/HUD handedness independently of a slot's unique organ identifier.
+/mob/living/proc/get_held_item_slot_side(slot)
+	var/datum/inventory_slot/inv_slot = LAZYACCESS(held_item_slots, slot)
+	if(!inv_slot)
+		return null
+	if(slot == BP_L_HAND || inv_slot.overlay_slot == BP_L_HAND)
+		return BP_L_HAND
+	return BP_R_HAND
+
+/mob/living/carbon/human/get_held_item_slot_side(slot)
+	if(LAZYACCESS(held_item_slots, slot) && (slot in LAZYACCESS(species?.limb_mapping, BP_L_HAND)))
+		return BP_L_HAND
+	return ..()
 
 /mob/living/proc/select_held_item_slot(var/slot)
-	var/last_slot = get_active_held_item_slot()
-	if(slot != last_slot && LAZYACCESS(held_item_slots, slot))
-		var/obj/item/held = get_active_hand()
-		if(held && !istype(held, /obj/item/grab) && !held.can_swap_hands(src))
-			return FALSE
-		held_item_slot_selected = slot
-		for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
-			hand.update_icon()
+	if(!LAZYACCESS(held_item_slots, slot))
+		return FALSE
+	if(slot == get_active_held_item_slot())
+		return TRUE
+	var/obj/item/held = get_active_hand()
+	if(held && !istype(held, /obj/item/grab) && !held.can_swap_hands(src))
+		return FALSE
+	held_item_slot_selected = slot
+	for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
+		hand.update_icon()
+	hud_used?.update_gun_actions()
+	return TRUE
 
 /mob/living/get_active_hand()
 	var/datum/inventory_slot/inv_slot = LAZYACCESS(held_item_slots, get_active_held_item_slot())

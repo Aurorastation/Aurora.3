@@ -1,4 +1,5 @@
 /singleton/grab/simple
+	desc = "A loose grip lets you drag the target. Drop the grip to let go."
 	name = "simple grab"
 	shift = 8
 	point_blank_mult = 1

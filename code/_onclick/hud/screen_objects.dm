@@ -458,8 +458,9 @@
 		return TRUE
 
 	var/mob/living/L = astype(usr)
-	if(L && (name in L.held_item_slots))
-		L.select_held_item_slot(name)
+	if(L && (slot_id in L.held_item_slots))
+		L.select_held_item_slot(slot_id)
+		return TRUE
 	switch(name)
 		if("swap")
 			usr.swap_hand()
@@ -543,36 +544,40 @@
 	var/image/handcuff_overlay
 	var/image/disabled_hand_overlay
 	var/image/removed_hand_overlay
+	var/status_hand_side
 
 /atom/movable/screen/inventory/hand/update_icon()
 	..()
-	if(!hud)
+	var/mob/living/L = hud?.mymob
+	if(!istype(L))
 		return
-
-	var/is_left = slot_id == BP_L_HAND ? BP_L_HAND : slot_id == BP_R_HAND ? BP_R_HAND : null
-	var/mob/living/L = hud.mymob
-	var/mob/living/carbon/human/H = L
-
-	if(istype(H) && !is_left)
-		is_left = LAZYACCESSASSOC(H.species.limb_mapping, BP_L_HAND, slot_id) ? BP_L_HAND : BP_R_HAND
-
-	if(!handcuff_overlay)
-		var/state = is_left ? "l_hand_hud_handcuffs" : "r_hand_hud_handcuffs"
-		handcuff_overlay = image("icon"='icons/hud/mob/screen_gen.dmi', "icon_state" = state)
-	if(!disabled_hand_overlay)
-		var/state = is_left ? "l_hand_disabled" : "r_hand_disabled"
-		disabled_hand_overlay = image("icon" = 'icons/hud/mob/screen_gen.dmi', "icon_state" = state)
-	if(!removed_hand_overlay)
-		var/state = is_left ? "l_hand_removed" : "r_hand_removed"
-		removed_hand_overlay = image("icon" = 'icons/hud/mob/screen_gen.dmi', "icon_state" = state)
-	CutOverlays(list("hand_selected", handcuff_overlay, disabled_hand_overlay, removed_hand_overlay))
-	if(istype(L) && slot_id == L.get_active_held_item_slot())
+	var/datum/inventory_slot/inv_slot = LAZYACCESS(L.held_item_slots, slot_id)
+	if(!inv_slot)
+		return
+	var/is_left = L.get_held_item_slot_side(slot_id) == BP_L_HAND
+	var/mob/living/carbon/human/H = astype(L)
+	var/side_state = "hand_[inv_slot.overlay_slot]"
+	if(!icon_exists(icon, side_state))
+		side_state = "hand_[is_left ? BP_L_HAND : BP_R_HAND]"
+	ClearOverlays()
+	AddOverlays(side_state)
+	if(inv_slot.ui_label && icon_exists(icon, "hand_[inv_slot.ui_label]"))
+		AddOverlays("hand_[inv_slot.ui_label]")
+	if(slot_id == L.get_active_held_item_slot())
 		AddOverlays("hand_selected")
-	if(istype(H))
+
+	// Rebuild status images only when this button's handedness changes.
+	var/side = is_left ? BP_L_HAND : BP_R_HAND
+	if(status_hand_side != side)
+		status_hand_side = side
+		handcuff_overlay = image('icons/hud/mob/screen_gen.dmi', icon_state = is_left ? "l_hand_hud_handcuffs" : "r_hand_hud_handcuffs")
+		disabled_hand_overlay = image('icons/hud/mob/screen_gen.dmi', icon_state = is_left ? "l_hand_disabled" : "r_hand_disabled")
+		removed_hand_overlay = image('icons/hud/mob/screen_gen.dmi', icon_state = is_left ? "l_hand_removed" : "r_hand_removed")
+	if(H)
 		var/obj/item/organ/external/O = H.organs_by_name[slot_id]
 		if(!O || O.is_stump())
 			AddOverlays(removed_hand_overlay)
-		else if(O && (!O.is_usable() || O.is_malfunctioning()))
+		else if(!O.is_usable() || O.is_malfunctioning())
 			AddOverlays(disabled_hand_overlay)
 		if(H.handcuffed)
 			AddOverlays(handcuff_overlay)

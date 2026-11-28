@@ -1,4 +1,5 @@
 /singleton/grab/normal/aggressive
+	desc = "A firm grip stops movement and allows pinning, jointlocks, and dislocation. Click to tighten it further."
 	name = "aggressive grab"
 	upgrade = /singleton/grab/normal/neck
 	downgrade = /singleton/grab/normal/passive

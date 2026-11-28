@@ -118,7 +118,7 @@
 /obj/item/organ/external/proc/get_injury_status(include_pain = TRUE, include_visible = TRUE)
 	. = list()
 	if(include_pain && ORGAN_CAN_FEEL_PAIN(src))
-		var/feels = 1 + round(get_pain()/100, 0.1)
+		var/feels = 1 + round(LIMB_GET_PAIN(src)/100, 0.1)
 		var/feels_brute = brute_dam * feels
 		if(feels_brute > 0)
 			switch(feels_brute / max_damage)
