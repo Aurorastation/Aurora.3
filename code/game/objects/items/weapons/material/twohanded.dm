@@ -44,7 +44,11 @@
 	if(src.wield_sound)
 		playsound(src.loc, wield_sound, 25, 1)
 
+/obj/item/material/twohanded/on_support_lost()
+	unwield()
+
 /obj/item/material/twohanded/proc/unwield()
+	release_support_hand()
 	wielded = 0
 	force = force_unwielded
 	name = "[base_name]"
@@ -67,30 +71,14 @@
 	. = ..()
 	update_icon()
 
-/obj/item/material/twohanded/mob_can_equip(var/mob/user, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
-	if(!is_overlay_check)
-		if(wielded)
-			unwield()
-			for(var/obj/item/material/twohanded/offhand/O in user.get_inactive_held_items())
-				if(istype(O))
-					O.unwield()
-	return ..()
-
 /obj/item/material/twohanded/can_swap_hands(mob/user)
 	if(wielded)
 		unwield()
-		for(var/obj/item/material/twohanded/offhand/O in user.get_inactive_held_items())
-			if(istype(O))
-				O.unwield()
 	return ..()
 
 /obj/item/material/twohanded/dropped(mob/user)
 	. = ..()
 	//handles unwielding a twohanded weapon when dropped as well as clearing up the offhand
-	if(user)
-		for(var/obj/item/material/twohanded/O in user.get_inactive_held_items())
-			if(istype(O))
-				O.unwield()
 	return unwield()
 
 //Allow a small chance of parrying melee attacks when wielded - maybe generalize this to other weapons someday
@@ -121,7 +109,7 @@
 	else
 		return
 
-	if(!istype(user.get_active_hand(), src))
+	if(user.get_active_hand() != src)
 		to_chat(user, SPAN_WARNING("You need to be holding the [name] in your active hand."))
 		return
 
@@ -129,21 +117,12 @@
 		unwield()
 		to_chat(user, SPAN_NOTICE("You are now carrying the [name] with one hand."))
 
-		for(var/obj/item/material/twohanded/offhand/O in user.get_inactive_held_items())
-			if(istype(O))
-				O.unwield()
-
 	else //Trying to wield it
-		if(!user.get_empty_hand_slot())
+		if(!reserve_support_hand(user))
 			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
 			return
 		wield()
 		to_chat(user, SPAN_NOTICE("You grip the [base_name] with both hands."))
-
-		var/obj/item/material/twohanded/offhand/O = new /obj/item/material/twohanded/offhand(user) ////Let's reserve his other hand~
-		O.name = "[base_name] - offhand"
-		O.desc = "Your second grip on the [base_name]."
-		user.put_in_inactive_hand(O)
 
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
@@ -162,33 +141,9 @@
 
 	attack_self(usr)
 
-///////////OFFHAND///////////////
+// Retain the old path for compatibility; ownership now lives in the shared reservation.
 /obj/item/material/twohanded/offhand
-	w_class = WEIGHT_CLASS_HUGE
-	icon_state = "offhand"
-	name = "offhand"
-	default_material = MATERIAL_STEEL
-	drop_sound = null
-	pickup_sound = null
-	equip_sound = null
-	use_material_sound = FALSE
-
-/obj/item/material/twohanded/offhand/unwield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/material/twohanded/offhand/wield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/material/twohanded/offhand/update_icon()
-	return
+	parent_type = /obj/item/offhand
 
 /*
  * Fireaxe

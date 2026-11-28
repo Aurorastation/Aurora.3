@@ -160,4 +160,114 @@
 				. = TRUE
 				break
 		if(.)
+			var/obj/item/item = W
+			if(istype(item))
+				item.hand_reservation?.release()
 			update_inv_hands()
+
+/// Ownership of a primary hand and its supporting hand. Stored on the primary item.
+/datum/hand_reservation
+	var/mob/living/holder
+	var/obj/item/primary
+	var/primary_slot
+	var/support_slot
+	var/obj/item/offhand/support
+	var/pending_pickup = FALSE
+
+/datum/hand_reservation/proc/validate()
+	if(QDELETED(holder) || QDELETED(primary) || QDELETED(support))
+		release()
+		return FALSE
+	if(holder.get_equipped_item(primary_slot) != primary || holder.get_equipped_item(support_slot) != support)
+		release()
+		return FALSE
+	pending_pickup = FALSE
+	return TRUE
+
+/datum/hand_reservation/proc/on_primary_moved()
+	SIGNAL_HANDLER
+	if(primary.loc == holder)
+		pending_pickup = FALSE
+	else if(!pending_pickup)
+		release()
+
+/datum/hand_reservation/proc/on_support_moved()
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(validate)), 1)
+
+/datum/hand_reservation/proc/on_participant_deleted()
+	SIGNAL_HANDLER
+	release(FALSE)
+
+/datum/hand_reservation/proc/release(notify = TRUE)
+	if(QDELETED(src))
+		return
+	var/obj/item/item = primary
+	qdel(src)
+	if(notify && !QDELETED(item))
+		item.on_support_lost()
+
+/datum/hand_reservation/Destroy()
+	if(primary)
+		UnregisterSignal(primary, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+		if(primary.hand_reservation == src)
+			primary.hand_reservation = null
+	if(holder)
+		UnregisterSignal(holder, COMSIG_QDELETING)
+	if(support)
+		UnregisterSignal(support, COMSIG_MOVABLE_MOVED)
+		support.reservation = null
+		QDEL_NULL(support)
+	primary = null
+	holder = null
+	return ..()
+
+/obj/item
+	var/datum/hand_reservation/hand_reservation
+
+/// Reserve a specific free hand; pending pickup must subsequently occupy the active hand.
+/obj/item/proc/reserve_support_hand(mob/living/user, allow_unheld = FALSE, support_type = /obj/item/offhand)
+	if(!ishuman(user) || QDELETED(src) || !ispath(support_type, /obj/item/offhand))
+		return FALSE
+	if(hand_reservation)
+		return hand_reservation.holder == user && istype(hand_reservation.support, support_type) && hand_reservation.validate()
+	var/main_slot = user.get_bp_holding(src)
+	var/pending = !main_slot
+	if(pending)
+		main_slot = user.get_active_held_item_slot()
+		if(!allow_unheld || !user.Adjacent(src) || !main_slot || user.get_equipped_item(main_slot))
+			return FALSE
+	var/free_slot
+	for(var/slot in user.get_empty_hand_slots())
+		if(slot != main_slot)
+			free_slot = slot
+			break
+	if(!free_slot)
+		return FALSE
+	var/datum/hand_reservation/R = new
+	R.holder = user
+	R.primary = src
+	R.primary_slot = main_slot
+	R.support_slot = free_slot
+	R.pending_pickup = pending
+	hand_reservation = R
+	var/obj/item/offhand/O = new support_type(get_turf(user))
+	R.support = O
+	O.reservation = R
+	O.name = "[initial(name)] - offhand"
+	O.desc = "Your supporting grip on \the [src]."
+	if(!user.equip_to_slot_if_possible(O, free_slot, disable_warning = TRUE) || user.get_equipped_item(free_slot) != O)
+		R.release(FALSE)
+		return FALSE
+	R.RegisterSignal(O, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/hand_reservation, on_support_moved))
+	R.RegisterSignal(src, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/hand_reservation, on_primary_moved))
+	R.RegisterSignal(src, COMSIG_QDELETING, TYPE_PROC_REF(/datum/hand_reservation, on_participant_deleted))
+	R.RegisterSignal(user, COMSIG_QDELETING, TYPE_PROC_REF(/datum/hand_reservation, on_participant_deleted))
+	addtimer(CALLBACK(R, TYPE_PROC_REF(/datum/hand_reservation, validate)), 1)
+	return TRUE
+
+/obj/item/proc/release_support_hand()
+	hand_reservation?.release(FALSE)
+
+/obj/item/proc/on_support_lost()
+	return

@@ -8,8 +8,6 @@ Exercise Verbs
 	set category = "IC.Maneuver"
 
 	for(var/obj/item/grab/grab in get_active_grabs())
-		if(istype(grab, /obj/item/grab/offhand))
-			continue
 		if(grab.has_grab_flags(GRAB_WIELDED) && grab.grabbed?.buckled_to == src)
 			grab.bench_press_carried_person(src)
 			return

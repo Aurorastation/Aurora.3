@@ -335,7 +335,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	var/obj/item/I = get_active_hand()
 	if(!istype(I))
 		. = FALSE
-		for(var/obj/item/grab/G as anything in get_active_grabs(TRUE))
+		for(var/obj/item/grab/G as anything in get_active_grabs())
 			qdel(G)
 			. = TRUE
 		return

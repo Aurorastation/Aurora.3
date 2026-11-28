@@ -253,34 +253,27 @@
 
 /obj/item/shockpaddles/proc/wield()
 	var/mob/living/carbon/human/M = loc
-	if(istype(M))
-		if(!M.get_empty_hand_slot())
-			to_chat(M, SPAN_WARNING("You need a free hand for this!"))
-			return
-		if(!wielded)
-			wielded = TRUE
-			name = "[initial(name)] (wielded)"
-			var/obj/item/offhand/O = new(M)
-			O.name = "[initial(name)] - offhand"
-			O.desc = "The second set of paddles."
-			M.put_in_inactive_hand(O)
-			update_icon()
+	if(!istype(M) || wielded)
+		return
+	if(!reserve_support_hand(M))
+		to_chat(M, SPAN_WARNING("You need a free hand for this!"))
+		return
+	wielded = TRUE
+	name = "[initial(name)] (wielded)"
+	update_icon()
 
 /obj/item/shockpaddles/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
-	if(ismob(loc))
-		var/mob/living/M = loc
-		for (var/obj/item/offhand/O in M.get_inactive_held_items())
-			O.unwield()
 	name = initial(name)
 	update_icon()
 
+/obj/item/shockpaddles/on_support_lost()
+	unwield()
+
 /obj/item/shockpaddles/dropped(mob/user)
 	..()
-	if(user)
-		for (var/obj/item/offhand/O in user.get_inactive_held_items())
-			O.unwield()
-		return unwield()
+	unwield()
 
 /obj/item/shockpaddles/can_swap_hands(var/mob/user)
 	if(wielded)

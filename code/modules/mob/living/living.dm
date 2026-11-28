@@ -595,9 +595,6 @@ default behaviour is:
 			if(QDELETED(G) || QDELETED(G.grabbed))
 				my_grabs -= G
 			continue
-	for(var/mob/living/grabbed_mob in my_grabs_tgts)
-		if(src in grabbed_mob.grabbed_by)
-			grabbed_mob.handle_grab_damage()
 
 /mob/living/Move(atom/newloc, direct)
 	if(buckled_to)

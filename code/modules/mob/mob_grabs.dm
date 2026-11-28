@@ -24,21 +24,24 @@
 			to_chat(grabber, SPAN_WARNING("\The [src] is too large for you to move!"))
 			return FALSE
 
-/mob/proc/get_grab_targets(list/L = list(), list/grabs = null)
-	if(!LAZYLEN(grabs))
+/// Collect each target once, even when multiple grips or buckle relationships form a cycle.
+/mob/proc/get_grab_targets(list/L = null, list/grabs = null, list/visited = null)
+	if(isnull(L))
+		L = list()
+	if(isnull(visited))
+		visited = list()
+	if(src in visited)
+		return L
+	visited += src
+	if(isnull(grabs))
 		grabs = get_active_grabs()
-		if(!length(grabs))
-			return L
 	for(var/obj/item/grab/grab as anything in grabs)
-		if(grab.grabbed)
-			L |= grab.grabbed
-			if(grab.grabbed != src)
-				var/mob/living/grabbed_mob = astype(grab.get_grabbed_mob())
-				grabbed_mob?.get_grab_targets(L)
+		if(QDELETED(grab) || QDELETED(grab.grabbed))
+			continue
+		L |= grab.grabbed
+		var/mob/living/grabbed_mob = grab.get_grabbed_mob()
+		grabbed_mob?.get_grab_targets(L, visited = visited)
 	return L
-
-/mob/proc/handle_grab_damage()
-	set waitfor = FALSE
 
 /mob/proc/handle_grabs_after_move(turf/old_loc, direction, new_glide_size)
 	set waitfor = FALSE
@@ -46,13 +49,10 @@
 /mob/proc/add_grab(obj/item/grab/G, defer_hand = FALSE)
 	return FALSE
 
-/mob/proc/ProcessGrabs()
-	return
-
-/mob/proc/get_active_grabs(include_offhand = FALSE)
+/mob/proc/get_active_grabs()
 	. = list()
 	for(var/obj/item/grab/G in contents)
-		if(!include_offhand && istype(G, /obj/item/grab/offhand))
+		if(QDELETED(G))
 			continue
 		. += G
 

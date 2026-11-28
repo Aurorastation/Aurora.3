@@ -287,9 +287,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/can_swap_hands(mob/user)
 	if(wielded)
 		unwield()
-		for(var/obj/item/offhand/O in user.get_inactive_held_items())
-			if(istype(O))
-				O.unwield()
 	return ..()
 
 /obj/item/gun/proc/unique_action(var/mob/user)
@@ -830,7 +827,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/proc/toggle_wield(mob/user as mob)
 	if(!is_wieldable)
 		return
-	if(!istype(user.get_active_hand(), /obj/item/gun))
+	if(user.get_active_hand() != src)
 		to_chat(user, SPAN_WARNING("You need to be holding \the [name] in your active hand."))
 		return
 	if(!ishuman(user))
@@ -846,24 +843,20 @@ ABSTRACT_TYPE(/obj/item/gun)
 		unwield()
 		to_chat(user, SPAN_NOTICE("You are no longer stabilizing \the [name] with two hands."))
 
-		for(var/obj/item/offhand/O in user.get_inactive_held_items())
-			if(istype(O))
-				O.unwield()
 	else
-		if(!user.get_empty_hand_slot())
+		if(!reserve_support_hand(M))
 			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
 			return
 		wield()
 		to_chat(user, SPAN_NOTICE("You stabilize \the [initial(name)] with two hands."))
 
-		var/obj/item/offhand/O = new(user)
-		O.name = "[initial(name)] - offhand"
-		O.desc = "Your second grip on \the [initial(name)]."
-		user.put_in_inactive_hand(O)
-
 	return
 
+/obj/item/gun/on_support_lost()
+	unwield()
+
 /obj/item/gun/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
 	update_firing_delays()
 
@@ -906,16 +899,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 		if(!isnull(accuracy_wielded))
 			accuracy = initial(accuracy)
 
-/obj/item/gun/mob_can_equip(mob/user, slot, disable_warning, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
-	//Cannot equip wielded items.
-	if(!is_overlay_check)
-		if(wielded)
-			unwield()
-			for(var/obj/item/offhand/O in user.get_inactive_held_items())
-				if(istype(O))
-					O.unwield()
-	return ..()
-
 /obj/item/gun/throw_at()
 	..()
 	update_maptext()
@@ -938,10 +921,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 	//Unwields the item when dropped, deletes the offhand
 	update_maptext()
 	if(is_wieldable)
-		if(user)
-			for(var/obj/item/offhand/O in user.get_inactive_held_items())
-				if(istype(O))
-					O.unwield()
 		return unwield()
 
 /obj/item/gun/pickup(mob/user)
@@ -964,37 +943,31 @@ ABSTRACT_TYPE(/obj/item/gun)
 	pickup_sound = null
 	equip_sound = null
 
+/obj/item/offhand
+	var/datum/hand_reservation/reservation
+
 /obj/item/offhand/proc/unwield()
-	if(ismob(loc))
-		var/mob/the_mob = loc
-		the_mob.drop_from_inventory(src)
+	if(reservation)
+		reservation.release()
 	else
 		qdel(src)
 
 /obj/item/offhand/proc/wield()
-	if(ismob(loc))
-		var/mob/the_mob = loc
-		the_mob.drop_from_inventory(src)
-	else
-		qdel(src)
+	unwield()
 
 /obj/item/offhand/dropped(mob/user)
 	. = ..()
-	if(user)
-		for(var/obj/item/gun/O in user.get_inactive_held_items())
-			if(istype(O))
-				to_chat(user, SPAN_NOTICE("You are no longer stabilizing \the [O] with both hands."))
-				O.unwield()
-				unwield()
+	unwield()
 
-	if (!QDELETED(src))
-		qdel(src)
+/obj/item/offhand/Destroy()
+	if(reservation)
+		reservation.release()
+	return ..()
 
-/obj/item/offhand/mob_can_equip(var/mob/M, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
-	var/mob/living/carbon/human/H = M
-	if(istype(H) && (slot in H.held_item_slots))
-		return TRUE
-	return FALSE
+/obj/item/offhand/mob_can_equip(mob/M, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
+	if(!reservation || M != reservation.holder || slot != reservation.support_slot)
+		return FALSE
+	return ..()
 
 /obj/item/gun/Destroy()
 	if (istype(pin))

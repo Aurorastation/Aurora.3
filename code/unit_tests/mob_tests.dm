@@ -838,3 +838,344 @@
 	qdel(second_user)
 	TEST_PASS("Concurrent grips and unconscious victims do not share or latch choking state.")
 	return TRUE
+
+/datum/unit_test/grab_state_lifecycle
+	name = "MOB: Grab transitions refresh movement and restraint immediately"
+	groups = list("mob")
+
+/datum/unit_test/grab_state_lifecycle/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the passive grip.")
+	victim.weakened = 2
+	victim.update_canmove()
+	TEST_ASSERT(!victim.canmove && victim.lying, "A passive grip bypassed knockdown and movement restrictions.")
+	victim.weakened = 0
+	victim.resting = FALSE
+	victim.update_canmove()
+	TEST_ASSERT(victim.canmove && !victim.lying, "A passive grip preserved stale knockdown effects.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/neck), "Could not enter a chokehold.")
+	TEST_ASSERT(victim.restrained() && !victim.canmove, "A chokehold did not immediately restrain the victim.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the grip.")
+	TEST_ASSERT(!victim.restrained() && victim.canmove, "Relaxing the grip left stale restraint or movement restrictions.")
+	grip.transfer(/singleton/grab/normal/aggressive)
+	TEST_ASSERT(!victim.canmove, "An aggressive grip did not stop movement immediately.")
+	qdel(grip)
+	TEST_ASSERT(victim.canmove && !victim.restrained(), "Releasing the grip did not immediately restore movement.")
+	TEST_ASSERT(!length(victim.grabbed_by), "The released grip remained in the victim's incoming grips.")
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("Passive grips preserve natural posture and restrictive grips update immediately on entry and exit.")
+	return TRUE
+
+/datum/unit_test/grab_chain_cycles
+	name = "MOB: Grab target traversal handles cycles and explicit empty lists"
+	groups = list("mob")
+
+/datum/unit_test/grab_chain_cycles/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/test/first = new(T)
+	var/mob/living/test/second = new(T)
+	// Construct the malformed cycle directly: normal interaction checks reject reciprocal grappling.
+	var/obj/item/grab/first_grip = new(first, second, /singleton/grab/simple)
+	var/obj/item/grab/second_grip = new(second, first, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(first_grip) && !QDELETED(second_grip), "Could not construct the cyclic fixture.")
+	var/list/targets = first.get_grab_targets()
+	TEST_ASSERT_EQUAL(length(targets), 2, "Cyclic traversal failed to return each target exactly once.")
+	TEST_ASSERT((first in targets) && (second in targets), "Cyclic traversal missed a target.")
+	targets = first.get_grab_targets(grabs = list())
+	TEST_ASSERT(!length(targets), "An explicitly empty grip list was replaced with active grips.")
+	qdel(first_grip)
+	qdel(second_grip)
+	qdel(first)
+	qdel(second)
+	TEST_PASS("Grab target traversal terminates at cycles and respects an explicit empty grip list.")
+	return TRUE
+
+/datum/unit_test/grab_participant_deletion
+	name = "MOB: Deleting a grabbed participant releases the occupied hand"
+	groups = list("mob")
+
+/datum/unit_test/grab_participant_deletion/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/item/target = new(T)
+	var/obj/item/grab/grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not grab the test item.")
+	qdel(target)
+	TEST_ASSERT(QDELETED(grip), "Deleting the target left its grip alive until a later life tick.")
+	TEST_ASSERT_NULL(user.get_active_hand(), "Deleting the target left a phantom grip in the hand.")
+	TEST_ASSERT(!length(user.get_active_grabs()), "The deleted grip was still reported as active.")
+	target = new(T)
+	grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the owner-deletion fixture.")
+	qdel(user)
+	TEST_ASSERT(QDELETED(grip), "Deleting the grabber left the grip alive.")
+	TEST_ASSERT(!QDELETED(target) && !length(target.grabbed_by), "Deleting the grabber destroyed its target or left a stale incoming grip.")
+	qdel(target)
+	TEST_PASS("Participant deletion immediately releases the hand and removes the active grip.")
+	return TRUE
+
+/datum/unit_test/grab_stale_resistance
+	name = "MOB: Old resistance callbacks cannot break a retargeted grip"
+	groups = list("mob")
+
+/datum/unit_test/grab_stale_resistance/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the passive grip.")
+	var/version = grip.state_version
+	var/zone = grip.target_zone
+	grip.on_target_change(null, zone, BP_HEAD)
+	grip.on_target_change(null, BP_HEAD, zone)
+	victim.mob_strength = 100 // Ensure a current resistance attempt succeeds deterministically.
+	grip.handle_resist(version)
+	TEST_ASSERT(!QDELETED(grip), "A stale resistance callback affected the retargeted grip.")
+	TEST_ASSERT(!grip.action_is_valid(user, victim, version, zone), "Returning to the old body part revived a stale action.")
+	grip.handle_resist()
+	TEST_ASSERT(QDELETED(grip), "A current resistance attempt did not release the grip.")
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("Retargeting invalidates old callbacks without preventing current resistance attempts.")
+	return TRUE
+
+/datum/unit_test/grab_carry_lifecycle
+	name = "MOB: Carry entry and exit own both grips and buckle links"
+	groups = list("mob")
+
+/datum/unit_test/grab_carry_lifecycle/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	victim.mass = 1
+	TEST_ASSERT(!user.buckle(victim), "An ordinary mob could buckle a passenger without carry grips.")
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the aggressive grip.")
+	TEST_ASSERT(grip.complete_fireman_carry(), "A valid two-hand carry failed its buckle permission check.")
+	TEST_ASSERT_EQUAL(victim.buckled_to, user, "The passenger did not buckle to the carrier.")
+	TEST_ASSERT_EQUAL(user.buckled, victim, "The carrier did not record the passenger.")
+	TEST_ASSERT_EQUAL(length(user.get_held_items()), 2, "The carry did not occupy both hands.")
+	TEST_ASSERT_EQUAL(length(user.get_active_grabs()), 1, "The supporting hand was counted as a separate grab.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the carry grip.")
+	TEST_ASSERT_NULL(victim.buckled_to, "Leaving the carry left the passenger buckled.")
+	TEST_ASSERT_NULL(user.buckled, "Leaving the carry left a phantom passenger on the carrier.")
+	TEST_ASSERT_EQUAL(length(user.get_active_grabs()), 1, "Leaving the carry did not release its support hand.")
+	TEST_ASSERT(user.is_holding(grip) && victim.canmove, "Leaving the carry destroyed the main grip or retained movement restrictions.")
+	qdel(grip)
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("A carry requires both hand grips and releases its support grip and buckle when relaxed.")
+	return TRUE
+
+// Extra slots exist only in this fixture; playable species keep their current hand counts.
+/mob/living/carbon/human/reservation_test/has_organ_for_slot(slot)
+	if(slot == "test_hand_3" || slot == "test_hand_4")
+		return TRUE
+	return ..()
+
+/obj/item/reservation_test
+	var/support_losses = 0
+
+/obj/item/reservation_test/on_support_lost()
+	support_losses++
+
+/datum/unit_test/hand_reservation_isolation
+	name = "MOB: Supporting hands release only their own item"
+	groups = list("mob")
+
+/datum/unit_test/hand_reservation_isolation/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/reservation_test/user = new(T)
+	user.add_held_item_slot("test_hand_3", ui_lhand, BP_L_HAND, "3")
+	user.add_held_item_slot("test_hand_4", ui_rhand, BP_R_HAND, "4")
+	var/obj/item/reservation_test/first = new(T)
+	var/obj/item/reservation_test/second = new(T)
+	TEST_ASSERT(user.put_in_active_hand(first), "Could not hold the first item.")
+	TEST_ASSERT(first.reserve_support_hand(user), "Could not reserve the first support hand.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(second, "test_hand_3"), "Could not hold the second item.")
+	TEST_ASSERT(second.reserve_support_hand(user), "Could not reserve the second support hand.")
+	var/obj/item/offhand/second_support = second.hand_reservation.support
+	user.drop_from_inventory(first.hand_reservation.support)
+	TEST_ASSERT_NULL(first.hand_reservation, "Dropping the support left the first reservation active.")
+	TEST_ASSERT_EQUAL(first.support_losses, 1, "Support loss did not notify exactly its owning item.")
+	TEST_ASSERT(second.hand_reservation && user.is_holding(second_support), "Dropping one support released the other item's hand.")
+	TEST_ASSERT_EQUAL(second.support_losses, 0, "The unrelated item was notified about support loss.")
+	var/second_support_slot = second.hand_reservation.support_slot
+	user.remove_held_item_slot(second_support_slot)
+	TEST_ASSERT_NULL(second.hand_reservation, "Losing the supporting hand left its reservation active.")
+	TEST_ASSERT_EQUAL(second.support_losses, 1, "Losing the supporting hand did not notify its owner.")
+	qdel(first)
+	qdel(second)
+	qdel(user)
+	TEST_PASS("Each support belongs to one item, including when the supporting limb is removed.")
+	return TRUE
+
+/datum/unit_test/hand_reservation_failure
+	name = "MOB: Failed support reservations preserve inventory"
+	groups = list("mob")
+
+/datum/unit_test/hand_reservation_failure/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/item/reservation_test/item = new(T)
+	var/obj/item/blocker = new(T)
+	TEST_ASSERT(user.put_in_active_hand(item) && user.put_in_inactive_hand(blocker), "Could not fill the hands.")
+	TEST_ASSERT(!item.reserve_support_hand(user), "A reservation succeeded without a free hand.")
+	TEST_ASSERT_NULL(item.hand_reservation, "A failed reservation left ownership behind.")
+	TEST_ASSERT(user.is_holding(item) && user.is_holding(blocker), "A failed reservation changed held items.")
+	TEST_ASSERT_EQUAL(item.support_losses, 0, "A failed reservation invoked support-loss behavior.")
+	qdel(blocker)
+	TEST_ASSERT(item.reserve_support_hand(user), "A reservation failed after freeing the supporting hand.")
+	var/obj/item/offhand/support = item.hand_reservation.support
+	qdel(item)
+	TEST_ASSERT(QDELETED(support), "Deleting the main item left a supporting grip behind.")
+	TEST_ASSERT(!length(user.get_held_items()), "Deleting the main item left a phantom held item.")
+	var/obj/item/reservation_test/pending = new(T)
+	TEST_ASSERT(pending.reserve_support_hand(user, allow_unheld = TRUE), "Could not reserve a pending pickup.")
+	TEST_ASSERT(!pending.hand_reservation.validate(), "An abandoned pickup retained its supporting hand.")
+	TEST_ASSERT_NULL(pending.hand_reservation, "An abandoned pickup left ownership behind.")
+	TEST_ASSERT(!length(user.get_held_items()), "An abandoned pickup left a phantom support item.")
+	qdel(pending)
+	qdel(user)
+	TEST_PASS("Failed reservations preserve inventory, aborted pickups roll back, and primary deletion releases support.")
+	return TRUE
+
+/datum/unit_test/package_support_loss
+	name = "MOB: Losing package support drops the package"
+	groups = list("mob")
+
+/datum/unit_test/package_support_loss/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/item/package/delivery/package = new(T)
+	TEST_ASSERT(user.put_in_active_hand(package) && package.wield(user), "Could not wield the held package.")
+	user.drop_from_inventory(package.hand_reservation.support)
+	TEST_ASSERT_EQUAL(package.loc, T, "An unsupported package remained held in one hand.")
+	TEST_ASSERT_NULL(package.hand_reservation, "The dropped package retained a reservation.")
+	TEST_ASSERT(!length(user.get_held_items()), "Dropping package support left a phantom hand item.")
+	qdel(package)
+	qdel(user)
+	TEST_PASS("Packages cannot remain held after their supporting grip is lost.")
+	return TRUE
+
+/datum/unit_test/carry_reservation_cleanup
+	name = "MOB: Carry cleanup releases both hands and the passenger"
+	groups = list("mob")
+
+/datum/unit_test/carry_reservation_cleanup/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	for(var/release_mode in list("drop_main", "drop_support", "lose_main_hand", "lose_support_hand", "delete_support", "delete_passenger", "delete_carrier", "unbuckle"))
+		var/mob/living/carbon/human/user = new(T)
+		var/mob/living/carbon/human/victim = new(T)
+		victim.mass = 1
+		var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/aggressive)
+		TEST_ASSERT(!QDELETED(grip) && grip.complete_fireman_carry(), "Could not establish the [release_mode] carry fixture.")
+		var/datum/hand_reservation/R = grip.hand_reservation
+		var/obj/item/offhand/support = R.support
+		TEST_ASSERT(grip.complete_fireman_carry(), "Rechecking an established carry failed.")
+		TEST_ASSERT_EQUAL(grip.hand_reservation, R, "Rechecking the carry replaced its reservation.")
+		switch(release_mode)
+			if("drop_main")
+				user.drop_from_inventory(grip)
+			if("drop_support")
+				user.drop_from_inventory(support)
+			if("lose_main_hand")
+				user.remove_held_item_slot(R.primary_slot)
+			if("lose_support_hand")
+				user.remove_held_item_slot(R.support_slot)
+			if("delete_support")
+				qdel(support)
+			if("delete_passenger")
+				qdel(victim)
+			if("delete_carrier")
+				qdel(user)
+			if("unbuckle")
+				user.unbuckle()
+				grip.process()
+		TEST_ASSERT(QDELETED(grip) && QDELETED(support) && QDELETED(R), "[release_mode] left a grip or reservation alive.")
+		TEST_ASSERT(isnull(grip?.loc) && isnull(support?.loc), "[release_mode] moved a deleted grip back into the world.")
+		if(!QDELETED(user))
+			TEST_ASSERT_NULL(user.buckled, "[release_mode] left a phantom passenger.")
+			TEST_ASSERT(!length(user.get_held_items()), "[release_mode] left a phantom hand item.")
+		if(!QDELETED(victim))
+			TEST_ASSERT_NULL(victim.buckled_to, "[release_mode] left the passenger buckled.")
+			TEST_ASSERT(!length(victim.grabbed_by) && victim.canmove, "[release_mode] left stale restraint or movement effects.")
+		qdel(user)
+		qdel(victim)
+	TEST_PASS("Carry grips, reservations, and buckle links clean up after drops, limb loss, deletion, or unbuckling.")
+	return TRUE
+
+/mob/living/carbon/human/carry_buckle_failure/buckle(atom/movable/buckling_atom, mob/user)
+	return FALSE
+
+/datum/unit_test/carry_reservation_rollback
+	name = "MOB: Failed carries preserve the previous grip and inventory"
+	groups = list("mob")
+
+/datum/unit_test/carry_reservation_rollback/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/carry_buckle_failure/user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	victim.mass = 1
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/aggressive)
+	var/obj/item/blocker = new(T)
+	TEST_ASSERT(!QDELETED(grip) && user.put_in_inactive_hand(blocker), "Could not establish the blocked carry fixture.")
+	var/singleton/grab/original_state = grip.current_grab
+	var/version = grip.state_version
+	TEST_ASSERT(!grip.complete_fireman_carry(), "A carry succeeded with both hands occupied.")
+	TEST_ASSERT_EQUAL(grip.state_version, version, "A failed hand reservation changed the grab state.")
+	TEST_ASSERT(user.is_holding(grip) && user.is_holding(blocker), "A failed carry changed the held items.")
+	qdel(blocker)
+	TEST_ASSERT(!grip.complete_fireman_carry(), "The forced buckle failure unexpectedly succeeded.")
+	TEST_ASSERT_EQUAL(grip.current_grab, original_state, "A buckle failure did not restore the original grip.")
+	TEST_ASSERT_NULL(grip.hand_reservation, "A buckle failure left the supporting hand reserved.")
+	TEST_ASSERT_EQUAL(length(user.get_held_items()), 1, "A buckle failure lost the main grip or left a support item.")
+	TEST_ASSERT_NULL(victim.buckled_to, "A failed carry left the passenger buckled.")
+	TEST_ASSERT(!victim.lying, "A failed carry left the passenger in a forced carrying pose.")
+	qdel(grip)
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("Failed reservations preserve the original grip and failed buckling rolls back the carry state.")
+	return TRUE
+
+/datum/unit_test/carry_reservation_isolation
+	name = "MOB: Releasing a carry preserves unrelated item reservations"
+	groups = list("mob")
+
+/datum/unit_test/carry_reservation_isolation/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/reservation_test/user = new(T)
+	user.add_held_item_slot("test_hand_3", ui_lhand, BP_L_HAND, "3")
+	user.add_held_item_slot("test_hand_4", ui_rhand, BP_R_HAND, "4")
+	var/mob/living/carbon/human/victim = new(T)
+	victim.mass = 1
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(grip) && grip.complete_fireman_carry(), "Could not establish the carry fixture.")
+	var/obj/item/reservation_test/item = new(T)
+	TEST_ASSERT(user.equip_to_slot_if_possible(item, user.get_empty_hand_slot()), "Could not equip the independent item.")
+	TEST_ASSERT(item.reserve_support_hand(user), "Could not reserve the independent item's supporting hand.")
+	var/obj/item/offhand/other_support = item.hand_reservation.support
+	user.drop_from_inventory(grip.hand_reservation.support)
+	TEST_ASSERT(QDELETED(grip) && !victim.buckled_to, "Releasing carry support left the passenger carried.")
+	TEST_ASSERT(item.hand_reservation && user.is_holding(item) && user.is_holding(other_support), "Releasing the carry changed the unrelated reservation.")
+	TEST_ASSERT_EQUAL(item.support_losses, 0, "The unrelated item received a support-loss callback.")
+	qdel(item)
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("Carry cleanup releases only the supporting hand owned by that carry.")
+	return TRUE

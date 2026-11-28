@@ -325,12 +325,15 @@
  * * buckling_atom - The `/atom/movable` to buckle
  * * user - The `/mob` that performs the buclking action
  */
+/atom/movable/proc/can_buckle_target(atom/movable/buckling_atom)
+	return is_type_in_list(buckling_atom, can_buckle)
+
 /atom/movable/proc/buckle(atom/movable/buckling_atom, mob/user)
 
 	if(!buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
 		return FALSE
 
-	if(!is_type_in_list(buckling_atom, can_buckle))
+	if(!can_buckle_target(buckling_atom))
 		return FALSE
 
 	if(buckling_atom.loc != loc)

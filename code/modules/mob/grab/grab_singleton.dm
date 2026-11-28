@@ -130,6 +130,7 @@ ABSTRACT_TYPE(/singleton/grab)
 		to_chat(G.grabber, SPAN_WARNING("You have to wait before manipulating \the [G.grabbed] again!"))
 		return FALSE
 
+	var/version = G.state_version
 	G.resolving_hit = TRUE
 
 	switch(G.grabber.a_intent)
@@ -146,7 +147,7 @@ ABSTRACT_TYPE(/singleton/grab)
 			if(on_hit_harm(G, A, proximity_flag))
 				. = harm_action || TRUE
 
-	if(!QDELETED(G))
+	if(!QDELETED(G) && G.state_version == version)
 		G.resolving_hit = FALSE
 		if(.)
 			G.action_used()
@@ -208,6 +209,9 @@ ABSTRACT_TYPE(/singleton/grab)
 
 /singleton/grab/proc/resolve_openhand_attack(obj/item/grab/G)
 	return 0
+
+/singleton/grab/proc/on_exit(obj/item/grab/G, singleton/grab/next_grab)
+	return
 
 /singleton/grab/proc/enter_as_up(obj/item/grab/G)
 

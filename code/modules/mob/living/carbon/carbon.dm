@@ -205,7 +205,7 @@
 /mob/living/carbon/restrained()
 	if (handcuffed)
 		return 1
-	return
+	return ..()
 
 //			output for machines^	^^^^^^^output for people^^^^^^^^^
 

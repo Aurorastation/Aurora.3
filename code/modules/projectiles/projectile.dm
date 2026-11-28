@@ -387,7 +387,7 @@
 	if(point_blank || !(M.dir & get_dir(M, starting))) //Don't use the shield if the shot is at point blank, or the shot comes from behind or the sides.
 		return FALSE
 
-	for(var/obj/item/grab/G in M.get_active_grabs(TRUE))
+	for(var/obj/item/grab/G in M.get_active_grabs())
 		var/obj/item/organ/external/active_hand = M.get_active_hand_organ()
 		if(!M)
 			return FALSE //???

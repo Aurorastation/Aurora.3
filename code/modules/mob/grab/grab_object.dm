@@ -21,42 +21,12 @@
 	var/choking = FALSE
 	var/state_version = 0
 	var/bench_pressing = FALSE
+	var/mob/living/organ_signal_target
 	var/done_struggle
 
-/// This whole thing is basically a hack to get fireman carrying working. It will be ripped out when two-handing is better done.
-/obj/item/grab/offhand
-	var/obj/item/grab/linked_grab = null
-
-/obj/item/grab/offhand/Destroy()
-	UnregisterSignal(linked_grab, COMSIG_QDELETING)
-	linked_grab = null
-	. = ..()
-
-/obj/item/grab/offhand/setup_grab(atom/movable/target, use_grab_state, defer_hand)
-	current_grab = GET_SINGLETON(use_grab_state)
-	if(!istype(current_grab))
-		return INITIALIZE_HINT_QDEL
-	grabber = loc
-	if(!ismob(grabber) || !grabber.add_grab(src, defer_hand = defer_hand))
-		return INITIALIZE_HINT_QDEL
-	for(var/obj/item/grab/G as anything in grabber.get_active_grabs())
-		if(G.grabbed == target)
-			grabbed = target
-	if(!ishuman(grabbed) || grabbed.buckled_to)
-		return INITIALIZE_HINT_QDEL
-
-	playsound(grabbed.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
-
-	name = "[name] off-hand (\the [grabbed])"
-	visible_message(SPAN_NOTICE("\The [grabber] lifts \the [grabbed] onto [grabber.get_pronoun("his")] shoulders!"), SPAN_NOTICE("You lift \the [grabbed] onto your shoulders!"))
-
-	if(!grabber.buckle(grabbed))
-		return INITIALIZE_HINT_QDEL
-	adjust_position()
-
-	update_icon()
-
 /obj/item/grab/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
+	if(user != grabber || !validate_grab())
+		return
 	if(istype(current_grab, /singleton/grab/fireman))
 		return
 	if(!check_upgrade_cooldown())
@@ -84,18 +54,45 @@
 		SPAN_NOTICE("You start lifting \the [grabbed] onto your shoulders...")
 	)
 
+	var/version = state_version
+	var/zone = target_zone
 	if(do_mob(grabber_human, grabbed_human, 3 SECONDS, TRUE))
-		if(QDELETED(src) || grabbed != grabbed_human || !grabber_human.get_empty_hand_slot() || !has_grab_flags(GRAB_STOP_MOVE))
+		if(QDELETED(src) || !action_is_valid(grabber_human, grabbed_human, version, zone))
 			return
-		var/original_tag = current_grab
-		transfer(/singleton/grab/fireman)
-		var/obj/item/grab/offhand/OH = grabber_human.make_grab(grabbed_human, /singleton/grab/fireman/offhand, TRUE, /obj/item/grab/offhand)
-		if(!QDELETED(OH))
-			OH.linked_grab = src
-			RegisterSignal(OH, COMSIG_QDELETING, PROC_REF(force_drop))
-			OH.RegisterSignal(src, COMSIG_QDELETING, TYPE_PROC_REF(/obj/item/grab, force_drop))
-		else
+		complete_fireman_carry()
+
+/// Reserve the supporting hand before changing posture or buckling the passenger.
+/obj/item/grab/proc/complete_fireman_carry()
+	if(!validate_grab() || !ishuman(grabber) || !ishuman(grabbed) || grabbed == grabber || !has_grab_flags(GRAB_STOP_MOVE))
+		return FALSE
+	var/mob/living/carbon/human/carrier = grabber
+	var/mob/living/carbon/human/passenger = grabbed
+	if(istype(current_grab, /singleton/grab/fireman))
+		return hand_reservation && hand_reservation.validate() && passenger.buckled_to == carrier
+	if(carrier.incapacitated() || carrier.buckled || passenger.buckled_to || !passenger.can_be_buckled || length(passenger.pinned) || carrier.get_lift_capacity() < passenger.get_effective_mass())
+		return FALSE
+	if(!reserve_support_hand(carrier, support_type = /obj/item/offhand/carry))
+		return FALSE
+	var/singleton/grab/original_tag = current_grab
+	if(!transfer(/singleton/grab/fireman))
+		release_support_hand()
+		return FALSE
+	if(!carrier.buckle(passenger))
+		if(!QDELETED(src))
 			transfer(original_tag)
+		return FALSE
+	if(QDELETED(src) || !validate_grab())
+		return FALSE
+	hand_reservation.support.name = "supporting carry grip (\the [passenger])"
+	hand_reservation.support.desc = "Your second grip on \the [passenger]. Releasing it puts them down."
+	playsound(passenger.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
+	carrier.visible_message(SPAN_NOTICE("\The [carrier] lifts \the [passenger] onto [carrier.get_pronoun("his")] shoulders!"), SPAN_NOTICE("You lift \the [passenger] onto your shoulders!"))
+	return TRUE
+
+/obj/item/grab/on_support_lost()
+	// Primary-hand removal has already started its own drop operation; do not re-enter it.
+	if(!QDELETED(src) && istype(current_grab, /singleton/grab/fireman) && grabber?.is_holding(src))
+		force_drop()
 
 /obj/item/grab/proc/setup_grab(atom/movable/target, use_grab_state, defer_hand)
 	current_grab = GET_SINGLETON(use_grab_state)
@@ -128,6 +125,9 @@
 	playsound(grabbed.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 
 	RegisterSignal(grabbed, COMSIG_MOVABLE_MOVED, PROC_REF(on_grabbed_move))
+	RegisterSignal(grabbed, COMSIG_QDELETING, PROC_REF(on_participant_deleted))
+	if(grabber != grabbed)
+		RegisterSignal(grabber, COMSIG_QDELETING, PROC_REF(on_participant_deleted))
 	var/atom/movable/screen/zone_sel/zone_sel = grabber.zone_sel
 	if(istype(zone_sel))
 		RegisterSignal(grabber, COMSIG_MOB_ZONE_SEL_CHANGE, PROC_REF(on_target_change))
@@ -135,7 +135,8 @@
 	var/obj/item/organ/O = get_targeted_organ()
 	if(grabbed_mob && O)
 		name = "[name] (\the [grabbed_mob]'s [O.name])"
-		RegisterSignal(grabbed_mob, COMSIG_ORGAN_DISMEMBERED, PROC_REF(on_organ_loss))
+		organ_signal_target = grabbed_mob
+		RegisterSignal(organ_signal_target, COMSIG_ORGAN_DISMEMBERED, PROC_REF(on_organ_loss))
 		if(grabbed_mob != grabber)
 			visible_message(SPAN_DANGER("\The [grabber] grabs [grabbed_mob]'s [O.name]!"))
 		else
@@ -155,6 +156,9 @@
 	icon_hand = (bp == BP_L_HAND) ? BP_L_HAND : (bp == BP_R_HAND) ? BP_R_HAND : (H && H.species && (bp in H.species.limb_mapping[BP_L_HAND])) ? BP_L_HAND : BP_R_HAND
 
 	update_icon()
+	refresh_grab_effects()
+	if(!QDELETED(src) && !state_version)
+		current_grab.enter_as_up(src)
 
 /obj/item/grab/Initialize(mapload, atom/movable/target, use_grab_state, defer_hand)
 	. = ..(mapload)
@@ -176,10 +180,34 @@
 /obj/item/grab/can_swap_hands(mob/user)
 	return FALSE
 
+/// Check ownership and range before processing a grab or executing an action.
+/obj/item/grab/proc/validate_grab(check_carry = TRUE)
+	if(QDELETED(src))
+		return FALSE
+	if(!current_grab || QDELETED(grabber) || QDELETED(grabbed) || loc != grabber || !isturf(grabber.loc) || !isturf(grabbed.loc) || !grabber.IsMultiZAdjacent(grabbed))
+		qdel(src)
+		return FALSE
+	var/mob/living/living_grabber = astype(grabber)
+	if(living_grabber?.has_had_gripper && !living_grabber.is_holding(src))
+		qdel(src)
+		return FALSE
+	if(check_carry && istype(current_grab, /singleton/grab/fireman))
+		if(!hand_reservation || !hand_reservation.validate())
+			if(!QDELETED(src))
+				qdel(src)
+			return FALSE
+		if(grabbed.buckled_to != grabber || grabber.buckled != grabbed)
+			qdel(src)
+			return FALSE
+	return TRUE
+
 /obj/item/grab/process()
-	current_grab.do_process(src)
+	if(validate_grab())
+		current_grab.do_process(src)
 
 /obj/item/grab/attack_self()
+	if(!validate_grab())
+		return TRUE
 	if(current_grab.upgrade)
 		upgrade()
 		return TRUE
@@ -193,7 +221,7 @@
 	. = ..()
 
 /obj/item/grab/resolve_attackby(atom/A, mob/user, click_parameters)
-	if(QDELETED(src) || !current_grab || !grabber)
+	if(!validate_grab())
 		return TRUE
 	if(A.grab_attack(src, user) || current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))
 		return TRUE
@@ -205,29 +233,50 @@
 		qdel(src)
 
 /obj/item/grab/Destroy()
-	var/atom/old_grabbed = grabbed
+	var/atom/movable/old_grabbed = grabbed
+	var/mob/old_grabber = grabber
+	var/mob/living/old_victim = get_grabbed_mob()
+	state_version++
+	choking = FALSE
+	resolving_hit = FALSE
+	if(current_grab)
+		current_grab.on_exit(src, null)
+	if(organ_signal_target)
+		UnregisterSignal(organ_signal_target, COMSIG_ORGAN_DISMEMBERED)
+		organ_signal_target = null
 	if(grabbed)
-		UnregisterSignal(grabbed, COMSIG_ORGAN_DISMEMBERED)
+		UnregisterSignal(grabbed, COMSIG_QDELETING)
 		UnregisterSignal(grabbed, COMSIG_MOVABLE_MOVED)
 		LAZYREMOVE(grabbed.grabbed_by, src)
-		grabbed.reset_plane_and_layer()
-		if(grabber && grabbed.buckled_to == grabber)
+		if(!QDELETED(grabbed) && grabber && grabbed.buckled_to == grabber)
 			grabber.unbuckle()
 		grabbed = null
 	if(grabber)
-		if(grabber.zone_sel)
-			UnregisterSignal(grabber, COMSIG_MOB_ZONE_SEL_CHANGE)
+		if(grabber != old_grabbed)
+			UnregisterSignal(grabber, COMSIG_QDELETING)
+		UnregisterSignal(grabber, COMSIG_MOB_ZONE_SEL_CHANGE)
 		grabber = null
+	current_grab = null
 	. = ..()
 	if(!QDELETED(old_grabbed))
 		old_grabbed.reset_offsets(5)
 		old_grabbed.reset_plane_and_layer()
-	current_grab = null
+	if(!QDELETED(old_victim))
+		old_victim.update_canmove()
+	if(!QDELETED(old_grabber))
+		old_grabber.update_equipment_speed_mods()
+
+/obj/item/grab/proc/on_participant_deleted(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
 
 /obj/item/grab/proc/on_target_change(atom/movable/screen/zone_sel/zone, old_sel, new_sel)
 	if(target_zone == new_sel)
 		return
 	var/old_zone = target_zone
+	state_version++
+	choking = FALSE
+	resolving_hit = FALSE
 	target_zone = new_sel
 	if(ishuman(get_grabbed_mob()) && !istype(get_targeted_organ(), /obj/item/organ))
 		current_grab.let_go(src)
@@ -235,7 +284,7 @@
 	current_grab.on_target_change(src, old_zone, new_sel)
 
 /obj/item/grab/proc/on_organ_loss(mob/victim, obj/item/organ/lost)
-	if(grabbed != victim)
+	if(organ_signal_target != victim)
 		stack_trace("A grab switched affecting targets without re-registering properly.")
 		return
 	var/obj/item/organ/O = get_targeted_organ()
@@ -274,7 +323,7 @@
 	return 0
 
 /obj/item/grab/proc/action_is_valid(mob/user, mob/victim, version, zone)
-	return !QDELETED(src) && !QDELETED(victim) && grabber == user && grabbed == victim && state_version == version && target_zone == zone && user.Adjacent(victim)
+	return !QDELETED(src) && !QDELETED(victim) && !QDELETED(user) && loc == user && grabber == user && grabbed == victim && state_version == version && target_zone == zone && user.Adjacent(victim)
 
 /obj/item/grab/proc/action_used()
 	last_action = world.time
@@ -299,48 +348,58 @@
 			if(istype(I))
 				I.add_fingerprint(grabber)
 
-/obj/item/grab/proc/upgrade(bypass_cooldown = FALSE)
-	if(!check_upgrade_cooldown() && !bypass_cooldown)
-		return
-	var/singleton/grab/upgrade = current_grab.upgrade(src)
-	if(upgrade)
-		state_version++
-		choking = FALSE
-		current_grab = upgrade
-		last_upgrade = world.time
-		adjust_position()
-		if(QDELETED(src))
-			return
-		update_icon()
-		leave_forensic_traces()
+/// One transition path owns invalidation, state hooks, positioning, and movement effects.
+/obj/item/grab/proc/change_grab_state(singleton/grab/new_grab, enter_as_up = FALSE)
+	if(!istype(new_grab) || !validate_grab(check_carry = FALSE))
+		return FALSE
+	if(istype(new_grab, /singleton/grab/fireman))
+		if(!hand_reservation || !istype(hand_reservation.support, /obj/item/offhand/carry) || !hand_reservation.validate())
+			return FALSE
+	var/singleton/grab/old_grab = current_grab
+	state_version++
+	choking = FALSE
+	resolving_hit = FALSE
+	done_struggle = FALSE
+	old_grab.on_exit(src, new_grab)
+	if(QDELETED(src))
+		return FALSE
+	current_grab = new_grab
+	last_upgrade = world.time
+	special_target_functional = current_grab.check_special_target(src)
+	adjust_position()
+	if(QDELETED(src))
+		return FALSE
+	update_icon()
+	leave_forensic_traces()
+	refresh_grab_effects()
+	if(QDELETED(src))
+		return FALSE
+	if(enter_as_up)
 		current_grab.enter_as_up(src)
+	return !QDELETED(src)
+
+/obj/item/grab/proc/refresh_grab_effects()
+	var/mob/living/victim = get_grabbed_mob()
+	if(!QDELETED(victim))
+		victim.update_canmove()
+	if(!QDELETED(grabber))
+		grabber.update_equipment_speed_mods()
+
+/obj/item/grab/proc/upgrade(bypass_cooldown = FALSE)
+	if(!validate_grab() || (!bypass_cooldown && !check_upgrade_cooldown()))
+		return FALSE
+	var/singleton/grab/new_grab = current_grab.upgrade(src)
+	return new_grab && change_grab_state(new_grab, TRUE)
 
 /obj/item/grab/proc/transfer(grab_tag)
 	var/singleton/grab/new_grab = GET_SINGLETON(grab_tag)
-	if(!istype(new_grab))
-		return
-	state_version++
-	choking = FALSE
-	current_grab = new_grab
-	last_upgrade = world.time
-	adjust_position()
-	if(QDELETED(src))
-		return
-	update_icon()
-	leave_forensic_traces()
-	current_grab.enter_as_up(src)
+	return change_grab_state(new_grab, TRUE)
 
 /obj/item/grab/proc/downgrade()
-	var/singleton/grab/downgrade = current_grab.downgrade(src)
-	if(downgrade)
-		state_version++
-		choking = FALSE
-		current_grab = downgrade
-		last_upgrade = world.time
-		adjust_position()
-		if(QDELETED(src))
-			return
-		update_icon()
+	if(!validate_grab())
+		return FALSE
+	var/singleton/grab/new_grab = current_grab.downgrade(src)
+	return !QDELETED(src) && new_grab && change_grab_state(new_grab)
 
 /obj/item/grab/update_icon()
 	. = ..()
@@ -352,6 +411,7 @@
 		color = current_grab.grab_color
 	ClearOverlays()
 	QDEL_LIST(vis_contents)
+	remove_filter("grab_effect")
 	var/mutable_appearance/item_overlay = new(grabbed.appearance)
 	item_overlay.alpha = 170
 	item_overlay.plane = plane
@@ -402,8 +462,11 @@
 /obj/item/grab/proc/throw_held()
 	return current_grab.throw_held(src)
 
-/obj/item/grab/proc/handle_resist()
-	current_grab.handle_resist(src)
+/obj/item/grab/proc/handle_resist(expected_version = null)
+	if(!isnull(expected_version) && expected_version != state_version)
+		return
+	if(validate_grab())
+		current_grab.handle_resist(src)
 
 /obj/item/grab/proc/adjust_position(force = FALSE)
 	if(!QDELETED(grabber) && force)
@@ -448,7 +511,7 @@
 	return current_grab.resolve_openhand_attack(src)
 
 /obj/item/grab/proc/has_grab_flags(var/flags)
-	return (current_grab.grab_flags & flags)
+	return current_grab && (current_grab.grab_flags & flags)
 
 /obj/item/grab/proc/bench_press_carried_person(mob/living/carbon/human/user)
 	if(bench_pressing || !has_grab_flags(GRAB_WIELDED) || !grabbed || grabber != user || grabbed.buckled_to != user)

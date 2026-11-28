@@ -41,8 +41,13 @@
 	else
 		grabbed.visible_message(SPAN_WARNING("[grabbed] struggles against [grabber]!"))
 		G.done_struggle = FALSE
-		addtimer(CALLBACK(G, PROC_REF(handle_resist)), 1 SECOND)
+		addtimer(CALLBACK(G, TYPE_PROC_REF(/obj/item/grab, handle_resist), G.state_version), 1 SECOND)
 		resolve_struggle(G)
+
+/singleton/grab/normal/struggle/on_target_change(obj/item/grab/G, old_zone, new_zone)
+	. = ..()
+	if(!QDELETED(G) && G.current_grab == src)
+		enter_as_up(G)
 
 /singleton/grab/normal/struggle/proc/resolve_struggle(var/obj/item/grab/G)
 	set waitfor = FALSE

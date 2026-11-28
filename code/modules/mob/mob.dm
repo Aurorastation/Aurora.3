@@ -300,7 +300,10 @@
 	return 0
 
 /mob/proc/restrained()
-	return
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(!QDELETED(G) && G.current_grab && G.grabber != src && HAS_GRAB_FLAGS(G, GRAB_RESTRAINS))
+			return TRUE
+	return FALSE
 
 /mob/proc/reset_view(atom/A)
 	if (client)
@@ -738,44 +741,46 @@
 /// Updates canmove, lying and icons. Could perhaps do with a rename but I can't think of anything to describe it.
 /mob/proc/update_canmove()
 	var/mob/living/carbon/human/H = astype(src)
-	if(LAZYLEN(grabbed_by)) // strictly speaking this is unnecessary but it allows the conditional logic below
-		for(var/obj/item/grab/G as anything in grabbed_by)
-			if(G.grabber != src && (MOB_IS_INCAPACITATED(INCAPACITATION_RESTRAINED) || HAS_GRAB_FLAGS(G, GRAB_STOP_MOVE)))
-				ProcessGrabs()
-				canmove = FALSE
-			if(HAS_GRAB_FLAGS(G, GRAB_FORCE_STAND))
-				lying = FALSE
-				lying_is_intentional = FALSE
-			else if(HAS_GRAB_FLAGS(G, GRAB_FORCE_LYING))
-				lying = TRUE
-				lying_is_intentional = FALSE
-	else if(!resting && MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && H?.can_stand_overridden())
+	var/incapacitated = (stat == DEAD) || MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) || (weakened && !recently_slept)
+	lying = incapacitated || resting
+	lying_is_intentional = !incapacitated
+	canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
+	if(!resting && MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && H?.can_stand_overridden())
 		lying = FALSE
 		lying_is_intentional = FALSE
 		canmove = TRUE
-	else
-		if(buckled_to)
-			if(istype(buckled_to, /obj/vehicle))
-				var/obj/vehicle/V = buckled_to
-				if(MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
-					lying = TRUE
-					lying_is_intentional = FALSE
-					canmove = FALSE
-					pixel_y = V.mob_offset_y - 5
-				else
-					if(buckled_to.buckle_lying != -1) lying = buckled_to.buckle_lying
-					lying_is_intentional = FALSE
-					canmove = TRUE
-					pixel_y = V.mob_offset_y
-		else if(sleeping)
-			lying = resting || (stat == DEAD) || (MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && !(H?.species?.sleeps_upright))
+	else if(sleeping)
+		lying = resting || (stat == DEAD) || (MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && !(H?.species?.sleeps_upright))
+		lying_is_intentional = FALSE
+
+	if(buckled_to)
+		if(buckled_to.buckle_lying != -1)
+			lying = buckled_to.buckle_lying
 			lying_is_intentional = FALSE
-			canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
-		else
-			var/incapacitated = (stat == DEAD) || MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) || weakened && !recently_slept
-			lying = incapacitated || resting
-			lying_is_intentional = !incapacitated
-			canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
+		if(istype(buckled_to, /obj/vehicle))
+			var/obj/vehicle/V = buckled_to
+			if(MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
+				lying = TRUE
+				lying_is_intentional = FALSE
+				canmove = FALSE
+				pixel_y = V.mob_offset_y - 5
+			else
+				canmove = TRUE
+				pixel_y = V.mob_offset_y
+
+	var/force_stand = FALSE
+	var/force_lying = FALSE
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(QDELETED(G) || !G.current_grab || G.grabber == src)
+			continue
+		if(restrained() || HAS_GRAB_FLAGS(G, GRAB_STOP_MOVE))
+			canmove = FALSE
+		force_stand |= !!HAS_GRAB_FLAGS(G, GRAB_FORCE_STAND)
+		force_lying |= !!HAS_GRAB_FLAGS(G, GRAB_FORCE_LYING)
+	// A carry keeps the victim prone even if another grip tries to hold them upright.
+	if(force_lying || force_stand)
+		lying = force_lying
+		lying_is_intentional = FALSE
 
 	if(lying)
 		ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_LYING_DOWN)

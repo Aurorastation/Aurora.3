@@ -89,3 +89,22 @@
 
 /mob/living/give_control_grab(mob/living/M)
 	return(isliving(M) && M == buckled) ? M.make_grab(src, /singleton/grab/simple/control) : ..()
+
+/mob/living/proc/process_grabs()
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(!QDELETED(G) && G.validate_grab())
+			INVOKE_ASYNC(G, TYPE_PROC_REF(/obj/item/grab, process))
+
+/// Both occupied slots must belong to this passenger's primary grab reservation.
+/mob/living/can_buckle_target(atom/movable/buckling_atom)
+	if(..())
+		return TRUE
+	if(!ishuman(buckling_atom))
+		return FALSE
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(G.grabber != src || G.grabbed != buckling_atom || !istype(G.current_grab, /singleton/grab/fireman))
+			continue
+		var/datum/hand_reservation/R = G.hand_reservation
+		if(R && R.holder == src && R.primary == G && istype(R.support, /obj/item/offhand/carry) && R.validate())
+			return TRUE
+	return FALSE

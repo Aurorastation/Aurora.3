@@ -12,6 +12,15 @@
 
 	action_verb = "carrying"
 
-/singleton/grab/fireman/offhand
-	name = "fireman carry (offhand)"
-	grab_text_state = "wielded"
+/// Carries use the same reservation owner and cleanup as other two-handed items.
+/obj/item/offhand/carry
+	icon = 'icons/mob/screen/grab.dmi'
+	icon_state = "grab_base"
+	color = "#00DD00"
+
+/singleton/grab/fireman/on_exit(obj/item/grab/G, singleton/grab/next_grab)
+	if(istype(next_grab, /singleton/grab/fireman))
+		return
+	G.release_support_hand()
+	if(G.grabber && !QDELETED(G.grabbed) && G.grabbed.buckled_to == G.grabber)
+		G.grabber.unbuckle()
