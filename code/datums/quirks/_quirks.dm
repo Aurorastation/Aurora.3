@@ -130,6 +130,7 @@
 			skill_comp.skill_level += delta
 
 /singleton/quirk/nearsighted
+	slot_cost = 0
 	name = "Nearsightedness"
 	description = "Without prescription glasses your vision is impaired."
 	category = /singleton/quirk_category/sensory
@@ -149,6 +150,7 @@
 		character.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(character), slot_glasses, TRUE)
 
 /singleton/quirk/stutter
+	slot_cost = 0
 	name = "Stuttering"
 	description = "You have a chronic stutter and involuntarily repeat sounds."
 	category = /singleton/quirk_category/mental
@@ -158,6 +160,7 @@
 	character.disabilities |= STUTTERING
 
 /singleton/quirk/deuteranopia
+	slot_cost = 0
 	name = "Deuteranopia"
 	description = "You have difficulty perceiving green."
 	category = /singleton/quirk_category/sensory
@@ -167,6 +170,7 @@
 	character.add_client_color(/datum/client_color/deuteranopia, TRUE)
 
 /singleton/quirk/protanopia
+	slot_cost = 0
 	name = "Protanopia"
 	description = "You have difficulty perceiving red."
 	category = /singleton/quirk_category/sensory
@@ -176,6 +180,7 @@
 	character.add_client_color(/datum/client_color/protanopia, TRUE)
 
 /singleton/quirk/tritanopia
+	slot_cost = 0
 	name = "Tritanopia"
 	description = "You have difficulty perceiving blue and yellow."
 	category = /singleton/quirk_category/sensory
@@ -185,6 +190,7 @@
 	character.add_client_color(/datum/client_color/tritanopia, TRUE)
 
 /singleton/quirk/total_colorblind
+	slot_cost = 0
 	name = "Total Colorblindness"
 	description = "You cannot see color, only black, white, and shades of gray."
 	category = /singleton/quirk_category/sensory
@@ -194,6 +200,7 @@
 	character.add_client_color(/datum/client_color/monochrome, TRUE)
 
 /singleton/quirk/deaf
+	slot_cost = 0
 	name = "Deafness"
 	description = "You are unable to perceive sound."
 	category = /singleton/quirk_category/sensory
@@ -203,6 +210,7 @@
 	character.sdisabilities |= DEAF
 
 /singleton/quirk/asthma
+	slot_cost = 0
 	name = "Asthma"
 	description = "You are prone to inflammation in the lungs."
 	legacy_names = list("Asthma")
@@ -214,6 +222,7 @@
 		character.stamina = character.max_stamina
 
 /singleton/quirk/hemophilia
+	slot_cost = 0
 	name = "Hemophilia"
 	description = "Your blood lacks clotting factors, causing wounds to take twice as long to stop bleeding."
 	element_type = /datum/element/hemophilia
@@ -233,6 +242,7 @@
 
 ABSTRACT_TYPE(/singleton/quirk/organ_scarring)
 	name = "Organ Scarring"
+	slot_cost = 0
 	var/affected_organ
 
 /singleton/quirk/organ_scarring/on_post_spawn(mob/living/carbon/human/character, selection)
@@ -251,6 +261,7 @@ ABSTRACT_TYPE(/singleton/quirk/organ_scarring)
 ORGAN_QUIRK(brain, "Brain", BP_BRAIN, "Your Brain is permanently scarred, halving its health and imposing a -0.5 rank penalty to all mental skills.")
 /singleton/quirk/organ_scarring/brain
 	point_cost = -2
+	slot_cost = 1
 
 /singleton/quirk/organ_scarring/brain/on_post_spawn(mob/living/carbon/human/character, selection)
 	..()
@@ -259,6 +270,7 @@ ORGAN_QUIRK(eyes, "Eyes", BP_EYES, "Your Eyes are permanently scarred and have r
 ORGAN_QUIRK(heart, "Heart", BP_HEART, "Your Heart is permanently scarred, reducing its health, pumping efficiency, blood regeneration, and resistance to fibrillation.")
 /singleton/quirk/organ_scarring/heart
 	point_cost = -1
+	slot_cost = 1
 
 /singleton/quirk/organ_scarring/heart/on_post_spawn(mob/living/carbon/human/character, selection)
 	..()
@@ -281,6 +293,7 @@ ORGAN_QUIRK(appendix, "Appendix", BP_APPENDIX, "Your Appendix is permanently sca
 
 ABSTRACT_TYPE(/singleton/quirk/broken)
 	name = "Broken Limb"
+	slot_cost = 0
 	var/affected_limb
 
 #define BROKEN_QUIRK(LIMB_PATH, LIMB_NAME, LIMB_TAG, ELEMENT_TYPE) \
@@ -317,6 +330,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 		character.AddComponent(LOW_PSI_SENSITIVITY_COMPONENT)
 
 /singleton/quirk/photosensitivity
+	slot_cost = 0
 	name = "Photosensitivity"
 	description = "Bright light causes pain and degraded vision without eye protection."
 	category = /singleton/quirk_category/sensory
@@ -324,6 +338,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	legacy_names = list("Photosensitivity")
 
 /singleton/quirk/nyctophobia
+	slot_cost = 0
 	name = "Nyctophobia"
 	description = "You have a fear of the dark."
 	category = /singleton/quirk_category/mental
@@ -331,6 +346,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	legacy_names = list("Nyctophobia")
 
 /singleton/quirk/frail
+	slot_cost = 0
 	name = "Frail"
 	description = "You have a weaker physical build, reducing your carrying capacity, melee impact, and resistance to being overpowered."
 	category = /singleton/quirk_category/physical
