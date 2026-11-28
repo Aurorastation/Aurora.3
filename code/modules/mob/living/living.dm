@@ -528,73 +528,111 @@ default behaviour is:
 /mob/living/proc/UpdateDamageIcon()
 	return
 
+/// Carries follow every movement path, including zMove(), falls, and scripted relocations.
+/mob/living/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(QDELETED(src) || old_loc == loc)
+		return
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(istype(G.current_grab, /singleton/grab/fireman) && G.validate_grab(check_range = FALSE))
+			G.adjust_position(TRUE)
+
+	if(isturf(old_loc) && isturf(loc) && old_loc.z != z && abs(old_loc.z - z) == 1 && abs(old_loc.x - x) <= 1 && abs(old_loc.y - y) <= 1)
+		handle_grabs_after_move(old_loc, z > old_loc.z ? UP : DOWN, glide_size)
+	else if(forced)
+		// Ordinary grips do not teleport their targets with the holder.
+		for(var/obj/item/grab/G as anything in get_active_grabs())
+			G.validate_grab()
+
+/// Check both sides of a vertical crossing before bypassing ordinary Move().
+/mob/living/proc/move_grab_target_z(atom/movable/target, direction, turf/destination = null, turf/crossing = null)
+	if(QDELETED(target) || target.anchored || target.buckled_to || !isturf(target.loc))
+		return FALSE
+	var/turf/start = target.loc
+	if(!destination)
+		destination = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	if(!destination)
+		return FALSE
+	if(!start.CanZPass(target, direction))
+		to_chat(src, SPAN_WARNING("\The [start.GetZPassBlocker()] blocks you from pulling [target]!"))
+		return FALSE
+	if(!crossing)
+		crossing = destination
+	if(!crossing.CanZPass(target, direction) || !crossing.CanMoveOnto(target, start, 1.5, direction) || !destination.CanMoveOnto(target, start, 1.5, direction))
+		to_chat(src, SPAN_WARNING("\The [crossing.GetZPassBlocker()] blocks you from pulling [target]!"))
+		return FALSE
+	var/list/path = list(crossing)
+	path |= destination
+	for(var/turf/path_turf as anything in path)
+		for(var/atom/A in path_turf)
+			// A stair exit shares the holder's tile, just as a same-tile grip does.
+			if(A != target && A != src && !A.CanMoveOnto(target, start, 1.5, direction))
+				to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [target]!"))
+				return FALSE
+	target.forceMove(destination)
+	return !QDELETED(target) && target.loc == destination
+
 /mob/living/handle_grabs_after_move(turf/old_loc, direction, new_glide_size)
-	..()
-
+	set waitfor = TRUE
 	var/list/my_grabs = get_active_grabs()
-	var/list/my_grabs_tgts = get_grab_targets(null, my_grabs)
-
 	if(!isturf(loc))
 		QDEL_LIST(my_grabs)
 		return
 
+	var/moving_z = isturf(old_loc) && old_loc.z != z
+	var/turf/stair_crossing
+	var/turf/stair_destination
+	if(moving_z && direction == UP)
+		var/obj/structure/stairs/staircase = locate() in old_loc
+		if(staircase && get_step(GET_TURF_ABOVE(old_loc), staircase.dir) == loc)
+			// Stairs cross above their lower step, then exit sideways onto a floor.
+			stair_crossing = GET_TURF_ABOVE(old_loc)
+			stair_destination = loc
+	var/list/my_grabs_tgts = list()
+	if(moving_z)
+		// A moved living target follows its own grips from Moved(). Each level moves once.
+		for(var/obj/item/grab/G as anything in my_grabs)
+			if(!QDELETED(G.grabbed))
+				my_grabs_tgts |= G.grabbed
+	else
+		my_grabs_tgts = get_grab_targets(null, my_grabs)
+
 	if(isturf(old_loc))
 		for(var/atom/movable/AM as anything in my_grabs_tgts)
-			if(AM != src && AM.loc != loc && !AM.anchored && old_loc.Adjacent(AM))
-				if(GET_Z(AM) <= GET_Z(src))
-					AM.glide_size = glide_size
+			if(QDELETED(AM) || AM == src || AM.loc == loc)
+				continue
+			AM.set_glide_size(new_glide_size)
+			if(moving_z)
+				// Carries and targets shared by several grips may already have arrived.
+				if(AM.z == z)
+					continue
+				if(AM.z != old_loc.z || !old_loc.Adjacent(AM) || !move_grab_target_z(AM, direction, stair_destination, stair_crossing))
+					for(var/obj/item/grab/G as anything in my_grabs)
+						if(!QDELETED(G) && G.grabbed == AM)
+							qdel(G)
+			else if(!AM.anchored && !AM.buckled_to && old_loc.Adjacent(AM))
+				if(AM.z > z)
+					move_grab_target_z(AM, DOWN)
+				else if(AM.z == z)
 					step(AM, get_dir(get_turf(AM), old_loc))
-				else
-					AM.dropInto(get_turf(src))
 
+	// Range and state effects are checked only after targets have finished following.
 	for(var/obj/item/grab/G as anything in my_grabs)
+		if(QDELETED(G) || !G.validate_grab())
+			continue
 		if(HAS_GRAB_FLAGS(G, GRAB_REVERSE_FACING))
 			set_dir(REVERSE_DIR(direction))
 		G.grabbed.set_glide_size(new_glide_size)
 		G.grabber_moved()
-		if(QDELETED(G) || QDELETED(G.grabbed))
-			my_grabs -= G
 
 	if(LAZYLEN(grabbed_by))
-		for(var/obj/item/grab/G as anything in grabbed_by)
+		for(var/obj/item/grab/G as anything in grabbed_by.Copy())
+			if(QDELETED(G) || QDELETED(G.grabbed))
+				continue
 			G.grabbed.set_glide_size(new_glide_size)
 			G.adjust_position()
 		reset_offsets()
 		reset_plane_and_layer()
-
-	if(!LAZYLEN(my_grabs))
-		return
-
-	if(direction & (UP|DOWN))
-		var/txt_dir = (direction & UP) ? "upwards" : "downwards"
-		if(old_loc)
-			old_loc.visible_message(SPAN_NOTICE("\The [src] moves [txt_dir]."))
-		for(var/obj/item/grab/G as anything in my_grabs)
-			var/turf/start = G.grabbed.loc
-			if(!isturf(start))
-				continue
-			var/turf/destination = (direction == UP) ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
-			if(!start.CanZPass(G.grabbed, direction))
-				to_chat(src, SPAN_WARNING("\The [start] blocks you from pulling [G.grabbed]!"))
-				my_grabs -= G
-				qdel(G)
-				continue
-			if(!destination)
-				qdel(G)
-				continue
-			var/blocked = FALSE
-			for(var/atom/A in destination)
-				if(!A.CanMoveOnto(G.grabbed, start, 1.5, direction))
-					to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [G.grabbed]!"))
-					blocked = TRUE
-					break
-			if(blocked)
-				qdel(G)
-				continue
-			G.grabbed.forceMove(destination)
-			if(QDELETED(G) || QDELETED(G.grabbed))
-				my_grabs -= G
-			continue
 
 /mob/living/Move(atom/newloc, direct)
 	if(buckled_to)

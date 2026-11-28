@@ -307,7 +307,7 @@
 			mob.set_glide_size(cart_glide_size)
 			return S.relaymove(mob, direct)
 
-		var/old_loc = mob.loc
+		var/atom/old_loc = mob.loc
 
 		moving = TRUE
 		if(mob.confused && prob(25) && mob.m_intent == M_RUN)
@@ -317,7 +317,9 @@
 
 		if(mob.loc != old_loc) // don't bother handling grabs if we didn't actually move
 			var/grab_glide_size = mob.recalculate_glide_size(old_move_delay, move_delay, direct)
-			mob.handle_grabs_after_move(old_loc, direct, grab_glide_size)
+			// Vertical following already ran from living/Moved(), including zMove() verbs.
+			if(!isturf(old_loc) || !isturf(mob.loc) || old_loc.z == mob.z)
+				mob.handle_grabs_after_move(old_loc, direct, grab_glide_size)
 
 		moving = FALSE
 

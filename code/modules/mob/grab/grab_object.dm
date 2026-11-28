@@ -181,10 +181,10 @@
 	return FALSE
 
 /// Check ownership and range before processing a grab or executing an action.
-/obj/item/grab/proc/validate_grab(check_carry = TRUE)
+/obj/item/grab/proc/validate_grab(check_carry = TRUE, check_range = TRUE)
 	if(QDELETED(src))
 		return FALSE
-	if(!current_grab || QDELETED(grabber) || QDELETED(grabbed) || loc != grabber || !isturf(grabber.loc) || !isturf(grabbed.loc) || !grabber.IsMultiZAdjacent(grabbed))
+	if(!current_grab || QDELETED(grabber) || QDELETED(grabbed) || loc != grabber || !isturf(grabber.loc) || !isturf(grabbed.loc) || (check_range && !grabber.IsMultiZAdjacent(grabbed)))
 		qdel(src)
 		return FALSE
 	var/mob/living/living_grabber = astype(grabber)
@@ -469,21 +469,31 @@
 		current_grab.handle_resist(src)
 
 /obj/item/grab/proc/adjust_position(force = FALSE)
-	if(!QDELETED(grabber) && force)
+	if(QDELETED(src))
+		return FALSE
+	if(QDELETED(grabber) || QDELETED(grabbed) || !current_grab || !isturf(grabber.loc) || !isturf(grabbed.loc))
+		qdel(src)
+		return FALSE
+	if(force && grabbed.loc != grabber.loc)
 		grabbed.forceMove(grabber.loc)
-
+	if(QDELETED(src))
+		return FALSE
 	if(QDELETED(grabber) || QDELETED(grabbed) || !grabber.IsMultiZAdjacent(grabbed))
 		qdel(src)
 		return FALSE
 
-	if(grabber && !(current_grab.grab_flags & GRAB_WALK_FORWARD))
+	if(!(current_grab.grab_flags & GRAB_WALK_FORWARD))
 		grabber.set_dir(get_dir(grabber, grabbed))
 	if(current_grab.grab_flags & GRAB_SHARE_TILE)
-		grabbed.forceMove(get_turf(grabber))
+		if(grabbed.loc != grabber.loc)
+			grabbed.forceMove(grabber.loc)
+		if(QDELETED(src) || QDELETED(grabbed))
+			return FALSE
 		grabbed.set_dir(grabber.dir)
 	if(!bench_pressing)
 		grabbed.reset_offsets(5)
 	grabbed.reset_plane_and_layer()
+	return TRUE
 
 /obj/item/grab/attackby(obj/item/attacking_item, mob/user, params)
 	if(user == grabber)

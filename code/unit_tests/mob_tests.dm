@@ -1179,3 +1179,248 @@
 	qdel(user)
 	TEST_PASS("Carry cleanup releases only the supporting hand owned by that carry.")
 	return TRUE
+
+/mob/living/carbon/human/carry_movement_test
+	var/carry_moves = 0
+
+/mob/living/carbon/human/carry_movement_test/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(old_loc != loc)
+		carry_moves++
+
+/datum/unit_test/carry_scripted_movement
+	name = "MOB: Carries follow scripted relocation once and release on container entry"
+	groups = list("mob")
+
+/datum/unit_test/carry_scripted_movement/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/turf/destination = get_step(get_step(T, EAST), EAST)
+	TEST_ASSERT(destination, "No destination is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/carry_movement_test/victim = new(T)
+	victim.mass = 1
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(grip) && grip.complete_fireman_carry(), "Could not establish the movement fixture.")
+	victim.carry_moves = 0
+	user.forceMove(destination)
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "A scripted relocation broke the carry.")
+	TEST_ASSERT_EQUAL(victim.loc, destination, "The passenger stayed behind after a scripted relocation.")
+	TEST_ASSERT_EQUAL(victim.carry_moves, 1, "The passenger was moved more than once.")
+	user.handle_grabs_after_move(T, EAST, user.glide_size)
+	TEST_ASSERT_EQUAL(victim.carry_moves, 1, "Client follow-up moved an already attached passenger again.")
+	var/obj/container = new(destination)
+	user.forceMove(container)
+	TEST_ASSERT(QDELETED(grip) && !length(user.get_held_items()), "Entering a container left the carry or supporting hand active.")
+	TEST_ASSERT_NULL(victim.buckled_to, "Entering a container left the passenger buckled.")
+	TEST_ASSERT_EQUAL(victim.loc, destination, "The passenger was moved into the carrier's container.")
+	qdel(victim)
+	qdel(user)
+	qdel(container)
+	TEST_PASS("Scripted movement keeps the passenger attached once, and container entry releases both hands.")
+	return TRUE
+
+/obj/item/grab_movement_test
+	var/follow_moves = 0
+
+/obj/item/grab_movement_test/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(old_loc != loc)
+		follow_moves++
+
+/obj/grab_movement_blocker
+	density = TRUE
+	anchored = TRUE
+
+/datum/unit_test/grab_vertical_movement
+	name = "MOB: Vertical grabs follow once, respect obstacles, and handle chains"
+	groups = list("mob")
+	map_path = list("runtime")
+	var/list/movement_test_atoms
+
+/datum/unit_test/grab_vertical_movement/start_test()
+	var/turf/lower
+	var/turf/upper
+	for(var/z_level in 1 to world.maxz)
+		lower = locate(world.maxx - 3, world.maxy - 3, z_level)
+		upper = GET_TURF_ABOVE(lower)
+		if(upper)
+			break
+	TEST_ASSERT(upper, "No connected decks are available.")
+	var/turf/side_lower = get_step(lower, EAST)
+	var/turf/side_upper = GET_TURF_ABOVE(side_lower)
+	TEST_ASSERT(side_upper, "No neighboring vertical crossing is available.")
+	// East-facing stairs also open the tile above their western bound.
+	var/turf/west_upper = GET_TURF_ABOVE(get_step(lower, WEST))
+	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type)
+	lower = lower.ChangeTurf(/turf/space)
+	upper = upper.ChangeTurf(/turf/space)
+	side_lower = side_lower.ChangeTurf(/turf/space)
+	side_upper = side_upper.ChangeTurf(/turf/space)
+	movement_test_atoms = list()
+	// Always clean up and restore the test turfs, even when an assertion fails.
+	var/result = check_movement(lower, upper, side_lower, side_upper)
+	for(var/atom/movable/AM as anything in movement_test_atoms)
+		if(!QDELETED(AM))
+			qdel(AM)
+	movement_test_atoms = null
+	lower.ChangeTurf(original_types[1])
+	upper.ChangeTurf(original_types[2])
+	side_lower.ChangeTurf(original_types[3])
+	side_upper.ChangeTurf(original_types[4])
+	west_upper.ChangeTurf(original_types[5])
+	if(result)
+		TEST_PASS("Vertical following runs once per target, respects both turfs and obstacles, and terminates at cycles.")
+	return result
+
+/datum/unit_test/grab_vertical_movement/proc/check_movement(turf/lower, turf/upper, turf/side_lower, turf/side_upper)
+	var/mob/living/carbon/human/user = new(lower)
+	var/obj/item/grab_movement_test/target = new(side_lower)
+	movement_test_atoms += list(user, target)
+	var/obj/item/grab/grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the vertical grip.")
+	// Raw construction permits two grips on one target to exercise movement deduplication.
+	var/obj/item/grab/other_grip = new(user, target, /singleton/grab/simple, TRUE)
+	TEST_ASSERT(!QDELETED(other_grip), "Could not construct the duplicate-target fixture.")
+	target.follow_moves = 0
+	TEST_ASSERT(user.Move(upper, UP), "The ordinary upward Move() failed.")
+	TEST_ASSERT_EQUAL(target.loc, side_upper, "The dragged target did not follow upwards.")
+	TEST_ASSERT_EQUAL(target.follow_moves, 1, "Two grips moved their shared target twice.")
+	TEST_ASSERT(!QDELETED(grip) && !QDELETED(other_grip), "Vertical following released a valid grip before its target arrived.")
+	user.forceMove(lower)
+	TEST_ASSERT_EQUAL(target.loc, side_lower, "The dragged target did not follow downwards.")
+	TEST_ASSERT_EQUAL(target.follow_moves, 2, "The downward crossing moved its target more than once.")
+	qdel(other_grip)
+
+	side_upper = side_upper.ChangeTurf(/turf/simulated/floor)
+	user.forceMove(upper)
+	TEST_ASSERT_EQUAL(target.loc, side_lower, "The target passed through a solid destination floor.")
+	TEST_ASSERT(QDELETED(grip) && !length(user.get_held_items()), "A blocked destination did not release the grip.")
+	target.forceMove(side_upper)
+	grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the blocked-source fixture.")
+	user.forceMove(lower)
+	TEST_ASSERT_EQUAL(target.loc, side_upper, "The target passed down through its solid source floor.")
+	TEST_ASSERT(QDELETED(grip), "A blocked source did not release the grip.")
+
+	side_upper = side_upper.ChangeTurf(/turf/space)
+	target.forceMove(side_lower)
+	grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the obstacle fixture.")
+	var/obj/grab_movement_blocker/blocker = new(side_upper)
+	movement_test_atoms += blocker
+	user.forceMove(upper)
+	TEST_ASSERT_EQUAL(target.loc, side_lower, "The target passed through a destination obstacle.")
+	TEST_ASSERT(QDELETED(grip), "A destination obstacle left the blocked grip active.")
+	qdel(blocker)
+	user.forceMove(lower)
+	grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the anchored-target fixture.")
+	target.anchored = TRUE
+	user.forceMove(upper)
+	TEST_ASSERT_EQUAL(target.loc, side_lower, "An anchored target followed the holder.")
+	TEST_ASSERT(QDELETED(grip), "Anchoring the target did not release the blocked grip.")
+	qdel(target)
+	qdel(user)
+
+	var/mob/living/test/first = new(lower)
+	var/mob/living/test/second = new(side_lower)
+	var/obj/item/grab_movement_test/last = new(side_lower)
+	movement_test_atoms += list(first, second, last)
+	grip = new(first, second, /singleton/grab/simple)
+	other_grip = new(second, last, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip) && !QDELETED(other_grip), "Could not establish the chained grips.")
+	last.follow_moves = 0
+	first.forceMove(upper)
+	TEST_ASSERT_EQUAL(second.loc, side_upper, "The middle of the chain did not follow.")
+	TEST_ASSERT_EQUAL(last.loc, side_upper, "The end of the chain did not follow.")
+	TEST_ASSERT_EQUAL(last.follow_moves, 1, "The end of the chain moved twice.")
+	TEST_ASSERT(!QDELETED(grip) && !QDELETED(other_grip), "Moving a chain released an otherwise valid grip.")
+	qdel(other_grip)
+	// Construct a reciprocal grip directly; normal interactions prohibit this cycle.
+	other_grip = new(second, first, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(other_grip), "Could not establish the cyclic movement fixture.")
+	first.forceMove(lower)
+	TEST_ASSERT_EQUAL(second.loc, side_lower, "The cyclic target did not follow downwards.")
+	TEST_ASSERT_EQUAL(first.loc, lower, "The cyclic target moved its original holder a second time.")
+	TEST_ASSERT(!QDELETED(grip) && !QDELETED(other_grip), "Cycle handling released a valid adjacent grip.")
+	qdel(first)
+	qdel(second)
+	qdel(last)
+
+	user = new(lower)
+	var/mob/living/carbon/human/carry_movement_test/passenger = new(lower)
+	movement_test_atoms += list(user, passenger)
+	passenger.mass = 1
+	grip = user.make_grab(passenger, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(grip) && grip.complete_fireman_carry(), "Could not establish the vertical carry.")
+	passenger.carry_moves = 0
+	user.forceMove(upper)
+	TEST_ASSERT_EQUAL(passenger.loc, upper, "The carried passenger did not follow upwards.")
+	TEST_ASSERT_EQUAL(passenger.carry_moves, 1, "The passenger moved twice during one upward crossing.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "An upward crossing broke the carry.")
+	user.forceMove(lower)
+	TEST_ASSERT_EQUAL(passenger.loc, lower, "The carried passenger did not follow downwards.")
+	TEST_ASSERT_EQUAL(passenger.carry_moves, 2, "The passenger moved twice during one downward crossing.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "A downward crossing broke the carry.")
+	qdel(user)
+	qdel(passenger)
+
+	// A stair exits onto the floor beside its opening rather than straight above each target.
+	var/obj/structure/stairs/east/staircase = new(lower)
+	side_upper = side_upper.ChangeTurf(/turf/simulated/floor)
+	user = new(lower)
+	target = new(lower)
+	movement_test_atoms += list(staircase, user, target)
+	grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(staircase) && !QDELETED(grip), "Could not establish the stair fixture.")
+	target.follow_moves = 0
+	user.set_dir(EAST)
+	staircase.CollidedWith(user)
+	TEST_ASSERT_EQUAL(user.loc, side_upper, "The holder did not ascend the stairs.")
+	TEST_ASSERT_EQUAL(target.loc, side_upper, "The target did not follow through the stair opening to its exit.")
+	TEST_ASSERT_EQUAL(target.follow_moves, 1, "The staircase moved its target twice.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The stair ascent broke a valid grip.")
+	qdel(user)
+	qdel(target)
+
+	user = new(lower)
+	passenger = new(lower)
+	movement_test_atoms += list(user, passenger)
+	passenger.mass = 1
+	grip = user.make_grab(passenger, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(grip) && grip.complete_fireman_carry(), "Could not establish the stair carry.")
+	passenger.carry_moves = 0
+	user.set_dir(EAST)
+	staircase.CollidedWith(user)
+	TEST_ASSERT_EQUAL(user.loc, side_upper, "The carrier did not ascend the stairs.")
+	TEST_ASSERT_EQUAL(passenger.loc, side_upper, "The carried passenger did not reach the stair exit.")
+	TEST_ASSERT_EQUAL(passenger.carry_moves, 1, "The staircase moved an attached passenger again.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The stair ascent broke the carry.")
+	return TRUE
+
+/datum/unit_test/grab_ladder_object
+	name = "MOB: Ladder grip checks accept objects and preserve mob strength limits"
+	groups = list("mob")
+
+/datum/unit_test/grab_ladder_object/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/ladder_marker = new(T)
+	var/obj/item/target = new(T)
+	var/obj/item/grab/grip = user.make_grab(target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the object grip.")
+	TEST_ASSERT(user.may_climb_ladders(ladder_marker), "An object grip failed the ladder eligibility check.")
+	qdel(grip)
+	var/mob/living/carbon/human/victim = new(T)
+	victim.mob_weight = user.mob_strength + 1
+	grip = user.make_grab(victim, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the heavy-mob grip.")
+	TEST_ASSERT(!user.may_climb_ladders(ladder_marker), "The ladder ignored its existing mob strength limit.")
+	qdel(user)
+	qdel(victim)
+	qdel(target)
+	qdel(ladder_marker)
+	TEST_PASS("Ladder eligibility safely handles grabbed objects and retains the mob strength check.")
+	return TRUE

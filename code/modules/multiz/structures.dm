@@ -135,7 +135,7 @@
 		return FALSE
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		var/mob/grabbed = astype(G.grabbed)
-		if(grabbed.mob_weight > mob_strength)
+		if(grabbed && grabbed.mob_weight > mob_strength)
 			to_chat(src, SPAN_WARNING("[grabbed] is too heavy for you to lift up \the [ladder]!"))
 			return FALSE
 	return TRUE
@@ -285,13 +285,9 @@
 		return
 	if(target.Enter(AM) && AM.dir == dir)
 		AM.forceMove(target)
-		if(isliving(AM))
-			var/mob/living/living_mob = AM
-			for(var/obj/item/grab/G as anything in living_mob.get_active_grabs())
-				G.grabbed.forceMove(target)
-			if(ishuman(living_mob))
-				playsound(src, 'sound/effects/stairs_step.ogg', 50)
-				playsound(target, 'sound/effects/stairs_step.ogg', 50)
+		if(ishuman(AM))
+			playsound(src, 'sound/effects/stairs_step.ogg', 50)
+			playsound(target, 'sound/effects/stairs_step.ogg', 50)
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)
 	return (T == loc)

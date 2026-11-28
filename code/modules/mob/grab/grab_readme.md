@@ -54,3 +54,18 @@ type, and both recorded hand slots. Releasing support puts the passenger down an
 ends the primary grab. An explicit transition to an ordinary grab releases the
 reservation and unbuckles the passenger while preserving the primary grab.
 Carry validation also detects external unbuckling on the next processing pass.
+
+Carried passengers synchronize from `/mob/living/Moved()` after reservation and
+buckle validation, before checking range. This covers scripted relocations and
+vertical movement as well as client steps. Entering a container releases the
+carry. Positioning does not force-move a passenger already on the holder's turf.
+
+Vertical following also runs from `Moved()`, before grip range/state effects.
+Each direct target crosses once; a living target follows its own grabs, and
+already-arrived targets are skipped to terminate cycles and avoid duplicate
+movement. Both turfs' `CanZPass()` and destination collision checks must allow
+the crossing. Blocked or anchored targets stay behind and their grips release.
+The client movement hook handles ordinary horizontal dragging only.
+Stair ascents use the opening above the lower step and the stair exit, so a solid
+floor beside the opening does not prevent following the staircase. Stairs do not
+run a second independent grab-moving loop.
