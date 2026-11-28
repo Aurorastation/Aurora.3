@@ -82,6 +82,11 @@
 	if(!buckled_to)
 		set_dir(angle2dir(dir2angle(dir) + rotation))
 
+/obj/structure/bed/handrail/shuttleRotate(rotation)
+	. = ..()
+	if(buckled)
+		buckled.set_dir(dir)
+
 // Wide doors always occupy tiles north/east of their origin. Rotate that
 // footprint by moving the origin to its new southwest corner, rather than
 // using negative bound offsets (which are rendering offsets in BYOND 516).
