@@ -214,7 +214,7 @@
 /obj/structure/window/reinforced/holowindow/shatter(var/display_message = 1)
 	playsound(src, SFX_BREAK_GLASS, 70, 1)
 	if(display_message)
-		visible_message("[src] fades away as it shatters!")
+		visible_message("[src] fades away as it shatters!", visible_message_flags = LOCAL_MESSAGE)
 	qdel(src)
 	return
 
@@ -232,7 +232,7 @@
 	if(src.density && istype(attacking_item, /obj/item) && !istype(attacking_item, /obj/item/card))
 		var/aforce = attacking_item.force
 		playsound(src.loc, 'sound/effects/glass_hit.ogg', 75, 1)
-		visible_message(SPAN_DANGER("[src] was hit by [attacking_item]."))
+		visible_message(SPAN_DANGER("[src] was hit by [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.damtype == DAMAGE_BRUTE || attacking_item.damtype == DAMAGE_BURN)
 			add_damage(aforce)
 		return
@@ -256,7 +256,7 @@
 	density = FALSE
 	playsound(src, SFX_BREAK_GLASS, 70, 1)
 	if(display_message)
-		visible_message(SPAN_WARNING("[src] fades away as it shatters!"))
+		visible_message(SPAN_WARNING("[src] fades away as it shatters!"), visible_message_flags = LOCAL_MESSAGE)
 	. = ..()
 
 /obj/structure/bed/stool/chair/holochair
@@ -403,14 +403,14 @@
 
 	L.forceMove(src.loc)
 	L.Weaken(5)
-	visible_message(SPAN_WARNING("[G.grabber] dunks [L] into \the [src]!"), range = 3)
+	visible_message(SPAN_WARNING("[G.grabber] dunks [L] into \the [src]!"), vision_distance = 3)
 	qdel(G)
 	return TRUE
 
 /obj/structure/holohoop/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item) && get_dist(src,user)<2)
 		user.drop_from_inventory(attacking_item, get_turf(src))
-		visible_message(SPAN_NOTICE("[user] dunks [attacking_item] into the [src]!"), range = 3)
+		visible_message(SPAN_NOTICE("[user] dunks [attacking_item] into the [src]!"), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
 		return
 
 /obj/structure/holohoop/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
@@ -420,9 +420,9 @@
 			return
 		if(prob(50))
 			I.forceMove(src.loc)
-			visible_message(SPAN_NOTICE("Swish! \the [I] lands in \the [src]."), range = 3)
+			visible_message(SPAN_NOTICE("Swish! \the [I] lands in \the [src]."), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message(SPAN_WARNING("\The [I] bounces off of \the [src]'s rim!"), range = 3)
+			visible_message(SPAN_WARNING("\The [I] bounces off of \the [src]'s rim!"), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
 		return 0
 	else
 		return ..()
@@ -506,7 +506,6 @@
 	meat_amount = 0
 	meat_type = null
 	light_range = 2
-	smart_melee = TRUE
 	blood_overlay_icon = null
 	blood_type = null
 

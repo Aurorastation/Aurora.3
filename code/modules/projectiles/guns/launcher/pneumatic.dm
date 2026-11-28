@@ -7,10 +7,10 @@
 	slot_flags = SLOT_BELT
 	w_class = WEIGHT_CLASS_HUGE
 	obj_flags = OBJ_FLAG_CONDUCTABLE
-	fire_sound_text = "a loud whoosh of moving air"
 	fire_delay = 50
 	fire_sound = 'sound/weapons/tablehit1.ogg'
 	needspin = FALSE
+	has_unique_gun_action = TRUE
 
 	var/fire_pressure                                   // Used in fire checks/pressure checks.
 	var/max_w_class = WEIGHT_CLASS_NORMAL                                 // Hopper intake size.
@@ -119,7 +119,7 @@
 	else
 		release_force = 0
 
-/obj/item/gun/launcher/pneumatic/handle_post_fire()
+/obj/item/gun/launcher/pneumatic/post_fire()
 	if(tank)
 		var/lost_gas_amount = tank.air_contents.total_moles*(pressure_setting/100)
 		var/datum/gas_mixture/removed = tank.air_contents.remove(lost_gas_amount)
@@ -177,9 +177,13 @@
 			buildstate++
 			update_icon()
 			return
-	else if(istype(attacking_item, /obj/item/stack/material) && attacking_item.get_material_name() == DEFAULT_WALL_MATERIAL)
+	else if(istype(attacking_item, /obj/item/stack/material))
+		var/obj/item/stack/material/material_stack = attacking_item
+		var/singleton/material/stack_material = material_stack.get_material()
+		if(stack_material?.type != MATERIAL_STEEL)
+			return ..()
 		if(buildstate == 2)
-			var/obj/item/stack/material/M = attacking_item
+			var/obj/item/stack/material/M = material_stack
 			if(M.use(5))
 				to_chat(user, SPAN_NOTICE("You assemble a chassis around the cannon frame."))
 				buildstate++

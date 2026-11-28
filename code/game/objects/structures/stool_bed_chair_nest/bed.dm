@@ -24,20 +24,22 @@
 	buckle_dir = SOUTH
 	buckle_lying = 1
 	build_amt = 2
+	supports_painting = TRUE
 	pass_flags_self = PASSTABLE
-	var/material/padding_material
+	var/singleton/material/padding_material
 
 	var/base_icon = "bed"
 	var/buckling_sound = 'sound/effects/buckle.ogg'
 
-	var/painted_colour // Used for paint gun and preset colours. I know this name sucks.
+	/// Used for paint gun and preset colours. I know this name sucks.
+	var/painted_colour
 
 	var/can_dismantle = TRUE
 	var/can_pad = TRUE
 
-	gfi_layer_rotation = GFI_ROTATION_DEFDIR
 	var/makes_rolling_sound = FALSE
-	var/held_item = null // Set to null if you don't want people to pick this up.
+	/// Set to null if you don't want people to pick this up.
+	var/held_item = null
 	slowdown = 2.5
 
 	var/driving = FALSE // Shit for wheelchairs. Doesn't really get used here, but it's for code cleanliness.
@@ -76,12 +78,12 @@
 
 /obj/structure/bed/New(newloc, new_material = MATERIAL_STEEL, new_padding_material, new_painted_colour)
 	..(newloc)
-	material = SSmaterials.get_material_by_name(new_material)
+	material = SSmaterials.get_material_by_id(new_material)
 	if(!istype(material))
 		qdel(src)
 		return
 	if(new_padding_material)
-		padding_material = SSmaterials.get_material_by_name(new_padding_material)
+		padding_material = SSmaterials.get_material_by_id(new_padding_material)
 	if(new_painted_colour)
 		painted_colour = new_painted_colour
 	update_icon()
@@ -104,7 +106,7 @@
 		generate_overlay_cache(padding_material, CACHE_TYPE_PADDING, apply_painted_colour = TRUE)
 
 /obj/structure/bed/proc/generate_overlay_cache(var/new_material, var/cache_type, var/cache_layer = layer, var/apply_painted_colour = FALSE) // Cache type refers to what cache we're making. Material type refers if we're taking from the padding or the chair material itself.
-	var/material/overlay_material = new_material
+	var/singleton/material/overlay_material = new_material
 	var/list/furniture_cache = SSicon_cache.furniture_cache
 	var/cache_key = "[base_icon]-[overlay_material.name]" // Basically, generates a cache key for an overlay.
 	if(cache_type)
@@ -199,7 +201,7 @@
 		else if(istype(attacking_item,/obj/item/stack/material))
 			var/obj/item/stack/material/M = attacking_item
 			if(M.material && (M.material.flags & MATERIAL_PADDING))
-				padding_type = "[M.material.name]"
+				padding_type = M.material.type
 		if(!padding_type)
 			to_chat(user, "You cannot pad \the [src] with that.")
 			return
@@ -254,8 +256,8 @@
 		generate_strings(TRUE)
 	update_icon()
 
-/obj/structure/bed/proc/add_padding(padding_type)
-	padding_material = SSmaterials.get_material_by_name(padding_type)
+/obj/structure/bed/proc/add_padding(var/padding_type)
+	padding_material = SSmaterials.get_material_by_id(padding_type)
 	generate_strings(TRUE)
 	update_icon()
 
@@ -277,9 +279,12 @@
 	if(buckled && !istype(src, /obj/structure/bed/roller))
 		var/mob/living/occupant = buckled
 		if(!driving)
+			var/footfall_trait_source = REF(src)
+			ADD_TRAIT(occupant, TRAIT_NO_FOOTFALL, footfall_trait_source)
 			occupant.buckled_to = null
 			occupant.Move(src.loc)
 			occupant.buckled_to = src
+			REMOVE_TRAIT(occupant, TRAIT_NO_FOOTFALL, footfall_trait_source)
 			if (occupant && (src.loc != occupant.loc))
 				if (propelled)
 					for (var/mob/O in src.loc)
@@ -418,6 +423,8 @@
 		/obj/item/reagent_containers/glass/bottle)
 	var/patient_shift = 9 //How much are mobs moved up when they are buckled_to.
 	slowdown = 0
+	surgery_surface = TRUE
+	surgery_odds_modifier = -20
 
 /obj/structure/bed/roller/Initialize()
 	. = ..()

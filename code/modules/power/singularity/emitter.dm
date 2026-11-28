@@ -11,7 +11,7 @@
 	icon_state = "emitter"
 	anchored = FALSE
 	density = TRUE
-	req_access = list(ACCESS_ENGINE_EQUIP)
+	req_access = list(/datum/access/horizon/engine_equip::id)
 	obj_flags = OBJ_FLAG_ROTATABLE | OBJ_FLAG_SIGNALER
 	var/id
 	/// Uses powernet power, not APC power.
@@ -114,7 +114,7 @@
 		activate(user)
 		return TRUE
 
-	if(max_engineering_skill <= SKILL_LEVEL_TRAINED)
+	if(max_engineering_skill && max_engineering_skill <= SKILL_LEVEL_TRAINED)
 		to_chat(user, SPAN_WARNING("You try to find the switch on \the [src]... How do you even turn this thing on?"))
 		if(!do_after(user, 3 SECONDS + 1.5 SECONDS * (SKILL_LEVEL_TRAINED - max_engineering_skill)))
 			return
@@ -317,7 +317,7 @@
 	if(!locked)
 		activate(null)
 	else
-		visible_message("[icon2html(src, viewers(get_turf(src)))] [src] whines, \"Access denied!\"")
+		visible_message("[icon2html(src, viewers(get_turf(src)))] [src] whines, \"Access denied!\"", visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/power/emitter/proc/get_initial_fire_delay()
 	return 10 SECONDS

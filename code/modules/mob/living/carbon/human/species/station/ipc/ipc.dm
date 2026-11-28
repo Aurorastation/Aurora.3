@@ -142,6 +142,7 @@
 		/singleton/origin_item/culture/ipc_elyra,
 		/singleton/origin_item/culture/ipc_coalition,
 		/singleton/origin_item/culture/ipc_tau_ceti,
+		/singleton/origin_item/culture/axiom,
 		/singleton/origin_item/culture/golden_deep,
 		/singleton/origin_item/culture/megacorporate,
 		/singleton/origin_item/culture/scrapper
@@ -163,6 +164,7 @@
 	)
 
 	species_components = list(/datum/component/synthetic_endoskeleton)
+	mass_modifier = REFERENCE_MASS_IPC / REFERENCE_MASS_HUMAN
 
 	// Special snowflake machine vars.
 	var/sprint_temperature_factor = 1.05
@@ -180,7 +182,10 @@
 	var/obj/item/organ/internal/machine/cooling_unit/cooling = human.internal_organs_by_name[BP_COOLING_UNIT]
 	if(!cooling || (cooling?.status & ORGAN_DEAD))
 		base_heat_gain *= 4 //uh oh
-	human.bodytemperature += base_heat_gain
+	// Internal heat generation should remain dangerous without increasing forever. External
+	// sources such as fire and hot atmospheres can still raise body temperature above this.
+	if(human.bodytemperature < heat_level_2)
+		human.bodytemperature = min(human.bodytemperature + base_heat_gain, heat_level_2)
 
 /datum/species/machine/handle_stance_damage(mob/living/carbon/human/H, damage_only)
 	var/stance_damage = 0
@@ -298,6 +303,9 @@
 		new_machine.internal_organs_by_name -= BP_IPCTAG
 		new_machine.internal_organs -= tag
 		qdel(tag)
+	if(player.prefs.machine_custom_model) // In check_tag() because why bother making a new proc for ONE assignment
+		var/obj/item/organ/internal/machine/posibrain/ipcbrain = new_machine.internal_organs_by_name[BP_BRAIN]
+		ipcbrain.custom_model = player.prefs.machine_custom_model
 
 /datum/species/machine/proc/update_tag(var/mob/living/carbon/human/target, var/client/player)
 	if (!target || !player)
@@ -504,5 +512,5 @@
 	if(istype(voice_synth))
 		if(voice_synth.is_bruised())
 			// at most, 30 * 2 + 10 = 70, which is the maximum value we can use for Gibberish
-			message = Gibberish(message, voice_synth.damage * 2 + (voice_synth.is_broken() ? 10 : 0))
+			message = Gibberish(message, voice_synth.get_damage() * 2 + (voice_synth.is_broken() ? 10 : 0))
 			return list(HSP_MSG = message, HSP_VERB = pick(list("crackles", "buzzes")))

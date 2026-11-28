@@ -199,12 +199,12 @@
 		return FALSE
 
 	if(zoom)
-		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", range = 3)
+		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", vision_distance = 3)
 	else
-		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", range = 3)
+		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", vision_distance = 3)
 		if(!do_after(user, 1.5 SECONDS))
 			return
-		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", range = 3)
+		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", vision_distance = 3)
 
 	zoom(owner, 6, 7, FALSE, FALSE)
 
@@ -407,7 +407,8 @@
 
 /obj/item/organ/external/hand/right/autakh/security
 	name = "security grasper"
-	action_button_name = "Activate Integrated Electroshock Weapon"
+	action_button_name = "Deploy Integrated Stun Baton"
+	var/augment_type = /obj/item/melee/baton/autakh
 
 /obj/item/organ/external/hand/right/autakh/security/refresh_action_button()
 	. = ..()
@@ -433,27 +434,86 @@
 		to_chat(owner, SPAN_DANGER("Your energy reserves are too low to use your [src]!"))
 		return FALSE
 
+	if(owner.get_active_hand())
+		to_chat(owner, SPAN_DANGER("You must empty your active hand before enabling your [src]!"))
+		return FALSE
+
 	if(is_bruised())
 		spark(get_turf(owner), 3)
 
 	return TRUE
 
 /obj/item/organ/external/hand/right/autakh/security/activate(atom/target)
-	if(!ishuman(target))
-		return FALSE
-	var/mob/living/carbon/human/H = target
-	var/target_zone = check_zone(owner.zone_sel.selecting, H)
+	var/obj/item/M = new augment_type(owner)
+	owner.put_in_active_hand(M)
+	owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [owner]'s [src]."),
+							SPAN_NOTICE("You deploy \the [M]!"))
 
-	owner.last_special = world.time + (10 SECONDS)
-	owner.adjustNutritionLoss(50)
+/obj/item/melee/baton/autakh
+	name = "integrated stun baton"
+	desc = "An electroshock baton integrated into an Aut'akh security grasper. It retracts when released."
+	icon = 'icons/obj/item/autakh_baton.dmi'
+	icon_state = "autakh_baton"
+	item_state = "autakh_baton"
+	contained_sprite = TRUE
+	force = 5
+	agonyforce = 50
+	status = TRUE
+	sheathed = TRUE
 
-	if(owner.a_intent == I_HURT)
-		H.electrocute_act(10, owner, def_zone = target_zone)
+/obj/item/melee/baton/autakh/mechanics_hints(mob/user, distance, is_adjacent)
+	. = list()
+	. += "Left-click the baton in-hand to toggle its electroshock function."
+	. += "On Harm intent, it inflicts damage whether or not the electroshock function is on."
+	. += "The baton draws power from its user's energy reserves and retracts when dropped."
+
+/obj/item/melee/baton/autakh/feedback_hints(mob/user, distance, is_adjacent)
+	. = list()
+	if(distance > 1)
+		return
+	. += "The baton is powered by its user's energy reserves."
+
+/obj/item/melee/baton/autakh/update_icon()
+	icon_state = status ? "[initial(icon_state)]_active" : initial(icon_state)
+	if(status)
+		set_light(1.3, 1, baton_color)
 	else
-		H.stun_effect_act(0, 50, target_zone, owner)
+		set_light(0)
 
-	owner.visible_message(SPAN_DANGER("[H] has been prodded with [src] by [owner]!"))
-	playsound(get_turf(owner), 'sound/weapons/Egloves.ogg', 50, 1, -1)
+/obj/item/melee/baton/autakh/attack_self(mob/user)
+	status = !status
+	to_chat(user, SPAN_NOTICE("[src] is now [status ? "on" : "off"]."))
+	playsound(loc, SFX_SPARKS, 75, 1, -1)
+	update_icon()
+	add_fingerprint(user)
+
+/obj/item/melee/baton/autakh/attack(mob/living/target_mob, mob/living/user, target_zone)
+	if(status)
+		if(user.last_special > world.time)
+			to_chat(user, SPAN_DANGER("\The [src] is still recharging!"))
+			return FALSE
+		if(user.nutrition <= 200)
+			to_chat(user, SPAN_DANGER("Your energy reserves are too low to use \the [src]!"))
+			return FALSE
+
+	. = ..()
+	if(. && status)
+		user.last_special = world.time + 10 SECONDS
+		user.adjustNutritionLoss(50)
+
+/obj/item/melee/baton/autakh/deductcharge(chrgdeductamt)
+	return TRUE
+
+/obj/item/melee/baton/autakh/attackby(obj/item/attacking_item, mob/user)
+	return
+
+/obj/item/melee/baton/autakh/throw_at()
+	usr.drop_from_inventory(src)
+
+/obj/item/melee/baton/autakh/dropped()
+	. = ..()
+	loc = null
+	qdel(src)
 
 /obj/item/organ/external/hand/right/autakh/tool/nullrod
 	name = "blessed prosthesis"

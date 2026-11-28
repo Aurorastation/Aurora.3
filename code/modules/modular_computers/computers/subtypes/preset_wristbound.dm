@@ -14,7 +14,7 @@
 /obj/item/modular_computer/handheld/wristbound/preset/advanced/install_default_hardware()
 	..()
 	processor_unit = new /obj/item/computer_hardware/processor_unit/small(src)
-	hard_drive = new /obj/item/computer_hardware/hard_drive/small(src)
+	hard_drive = new default_hard_drive_type(src)
 	network_card = new /obj/item/computer_hardware/network_card(src)
 	nano_printer = new /obj/item/computer_hardware/nano_printer(src)
 	card_slot = new /obj/item/computer_hardware/card_slot(src)
@@ -61,6 +61,7 @@
 /obj/item/modular_computer/handheld/wristbound/preset/advanced/command
 	_app_preset_type = /datum/modular_computer_app_presets/command
 	icon_state = "wristbound-h"
+	default_hard_drive_type = /obj/item/computer_hardware/hard_drive
 
 /obj/item/modular_computer/handheld/wristbound/preset/advanced/command/ce
 	_app_preset_type = /datum/modular_computer_app_presets/engineering/ce
@@ -103,7 +104,7 @@
 /obj/item/modular_computer/handheld/wristbound/preset/pda/install_default_hardware()
 	..()
 	processor_unit = new /obj/item/computer_hardware/processor_unit/small(src)
-	hard_drive = new /obj/item/computer_hardware/hard_drive/small(src)
+	hard_drive = new default_hard_drive_type(src)
 	network_card = new /obj/item/computer_hardware/network_card(src)
 	battery_module = new /obj/item/computer_hardware/battery_module(src)
 	card_slot = new /obj/item/computer_hardware/card_slot(src)
@@ -115,9 +116,15 @@
 /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian
 	_app_preset_type = /datum/modular_computer_app_presets/civilian
 
+/obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/bartender
+	_app_preset_type = /datum/modular_computer_app_presets/civilian/bartender
+
 /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/bartender/Initialize()
 	. = ..()
 	card_slot.stored_item = new /obj/item/pen/fountain
+
+/obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/chef
+	_app_preset_type = /datum/modular_computer_app_presets/civilian/chef
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/librarian/Initialize()
 	. = ..()
@@ -148,12 +155,21 @@
 	. = ..()
 	card_slot.stored_item = new /obj/item/pen/silver
 
+/obj/item/modular_computer/handheld/wristbound/preset/pda/engineering/install_default_hardware()
+	..()
+	network_card = new /obj/item/computer_hardware/network_card/signaler(src)
+
 /obj/item/modular_computer/handheld/wristbound/preset/pda/engineering/atmos
 	_app_preset_type = /datum/modular_computer_app_presets/engineering/atmos
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/engineering/ce
 	_app_preset_type = /datum/modular_computer_app_presets/engineering/ce
+	default_hard_drive_type = /obj/item/computer_hardware/hard_drive
 	icon_add = "ce"
+
+/obj/item/modular_computer/handheld/wristbound/preset/pda/engineering/ce/Initialize()
+	. = ..()
+	card_slot.stored_item = new /obj/item/pen/fountain
 
 // Supply
 /obj/item/modular_computer/handheld/wristbound/preset/pda/supply
@@ -177,6 +193,10 @@
 /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/machinist
 	_app_preset_type = /datum/modular_computer_app_presets/supply/machinist
 
+/obj/item/modular_computer/handheld/wristbound/preset/pda/supply/machinist/install_default_hardware()
+	..()
+	network_card = new /obj/item/computer_hardware/network_card/signaler(src)
+
 // Medical
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/medical
@@ -193,7 +213,12 @@
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/medical/cmo
 	_app_preset_type = /datum/modular_computer_app_presets/medical/cmo
+	default_hard_drive_type = /obj/item/computer_hardware/hard_drive
 	icon_add = "cmo"
+
+/obj/item/modular_computer/handheld/wristbound/preset/pda/medical/cmo/Initialize()
+	. = ..()
+	card_slot.stored_item = new /obj/item/pen/fountain
 
 // Science
 
@@ -205,9 +230,18 @@
 	. = ..()
 	card_slot.stored_item = new /obj/item/pen/white
 
+/obj/item/modular_computer/handheld/wristbound/preset/pda/research/install_default_hardware()
+	..()
+	network_card = new /obj/item/computer_hardware/network_card/signaler(src)
+
 /obj/item/modular_computer/handheld/wristbound/preset/pda/research/rd
 	_app_preset_type = /datum/modular_computer_app_presets/research/rd
+	default_hard_drive_type = /obj/item/computer_hardware/hard_drive
 	icon_add = "rd"
+
+/obj/item/modular_computer/handheld/wristbound/preset/pda/research/rd/Initialize()
+	. = ..()
+	card_slot.stored_item = new /obj/item/pen/fountain
 
 // Security
 
@@ -217,9 +251,18 @@
 /obj/item/modular_computer/handheld/wristbound/preset/pda/security/detective
 	_app_preset_type = /datum/modular_computer_app_presets/security/investigations
 
+/obj/item/modular_computer/handheld/wristbound/preset/pda/security/detective/Initialize()
+	. = ..()
+	card_slot.stored_item = new /obj/item/pen/fountain
+
 /obj/item/modular_computer/handheld/wristbound/preset/pda/security/hos
 	_app_preset_type = /datum/modular_computer_app_presets/security/hos
 	icon_add = "hos"
+	default_hard_drive_type = /obj/item/computer_hardware/hard_drive
+
+/obj/item/modular_computer/handheld/wristbound/preset/pda/security/hos/Initialize()
+	. = ..()
+	card_slot.stored_item = new /obj/item/pen/fountain
 
 // Command / Misc
 
@@ -229,6 +272,7 @@
 /obj/item/modular_computer/handheld/wristbound/preset/pda/command
 	_app_preset_type = /datum/modular_computer_app_presets/command
 	icon_add = "h"
+	default_hard_drive_type = /obj/item/computer_hardware/hard_drive
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/command/Initialize()
 	. = ..()

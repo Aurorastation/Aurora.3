@@ -3,6 +3,9 @@
 		return FALSE
 	..(prob_slip)
 
+/mob/living/silicon/robot/can_make_footfall()
+	return FALSE
+
 /mob/living/silicon/robot/Allow_Spacemove()
 	if(module)
 		for(var/obj/item/tank/jetpack/J in module.modules)
@@ -38,7 +41,8 @@
 				for(var/A in tile)
 					if(istype(A, /obj/effect))
 						if(istype(A, /obj/effect/decal/cleanable))
-							qdel(A)
+							var/obj/effect/decal/cleanable/cleanable = A
+							cleanable.clean_with_basic_cleaner()
 						if(istype(A, /obj/effect/overlay))
 							var/obj/effect/overlay/O = A
 							if(O.no_clean)

@@ -37,9 +37,12 @@
 
 	// move occupant
 	if(buckled)
+		var/footfall_trait_source = REF(src)
+		ADD_TRAIT(buckled, TRAIT_NO_FOOTFALL, footfall_trait_source)
 		buckled.buckled_to = null
 		step(buckled, direction)
-		buckled.buckled_to = src // what the fuck?
+		buckled.buckled_to = src
+		REMOVE_TRAIT(buckled, TRAIT_NO_FOOTFALL, footfall_trait_source)
 
 
 	// move driver
@@ -101,4 +104,3 @@
 
 /obj/item/material/stool/chair/wheelchair/New(var/newloc)
 	..(newloc, MATERIAL_STEEL, MATERIAL_CLOTH)
-

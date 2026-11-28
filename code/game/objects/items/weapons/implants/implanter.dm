@@ -6,7 +6,7 @@
 	throw_speed = 1
 	throw_range = 5
 	w_class = WEIGHT_CLASS_SMALL
-	matter = list(DEFAULT_WALL_MATERIAL = 320, MATERIAL_GLASS = 800)
+	matter = list(MATERIAL_STEEL = 320, MATERIAL_GLASS = 800)
 	var/obj/item/implant/imp = null
 
 /obj/item/implanter/New()
@@ -96,7 +96,7 @@
 		to_chat(user, SPAN_WARNING("\The [H] is already tagged!"))
 		return
 
-	user.visible_message(SPAN_WARNING("\The [user] tags \the [target_mob] with \the [src]!"), SPAN_NOTICE("You tag \the [target_mob] with \the [src]."), range = 3)
+	user.visible_message(SPAN_WARNING("\The [user] tags \the [target_mob] with \the [src]!"), SPAN_NOTICE("You tag \the [target_mob] with \the [src]."), vision_distance = 3)
 
 	target_mob.attack_log += "\[[time_stamp()]\] <font color='orange'> Implanted with [name] ([ipc_tag.name])  by [user.name] ([user.ckey])</font>"
 	user.attack_log += "\[[time_stamp()]\] <span class='warning'>Used the [name] ([ipc_tag.name]) to implant [target_mob.name] ([target_mob.ckey])</span>"

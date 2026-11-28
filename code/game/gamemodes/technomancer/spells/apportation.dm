@@ -12,6 +12,7 @@
 	name = "apportation"
 	icon_state = "apportation"
 	desc = "Allows you to reach through Bluespace with your hand, and grab something, bringing it to you instantly."
+	cooldown = 50
 	cast_methods = CAST_RANGED
 	aspect = ASPECT_TELE
 
@@ -36,7 +37,7 @@
 
 			spark(I, 5, GLOB.cardinals)
 			spark(user, 5, GLOB.cardinals)
-			I.visible_message(SPAN_DANGER("\The [I] vanishes into thin air!"))
+			I.visible_message(SPAN_DANGER("\The [I] vanishes into thin air!"), visible_message_flags = LOCAL_MESSAGE)
 			I.forceMove(get_turf(user))
 			user.drop_item(src)
 			src.loc = null
@@ -50,23 +51,20 @@
 			to_chat(L, SPAN_DANGER("You are teleported towards \the [user]!"))
 			spark(L, 5, GLOB.cardinals)
 			spark(user, 5, GLOB.cardinals)
-			L.throw_at(get_step(get_turf(src), get_dir(src, L)), 4, 1, src)
-			addtimer(CALLBACK(src, PROC_REF(seize_mob), L, user), 1 SECOND)
-			user.drop_item(src)
-			src.loc = null
+			L.throw_at(get_step(get_turf(src), get_dir(src, L)), 4, 2, user)
+			addtimer(CALLBACK(src, PROC_REF(seize_mob), L, user), 5, TIMER_UNIQUE|TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /obj/item/spell/apportation/proc/seize_mob(var/mob/living/L, var/mob/user)
 	if(!user.Adjacent(L) || !isliving(user))
 		to_chat(user, SPAN_WARNING("\The [L] is out of your reach."))
-		qdel(src)
 		return
 
 	var/mob/living/living_user = user
 
 	L.Weaken(3)
-	user.visible_message(SPAN_WARNING("<b>\The [user]</b> seizes [L]!"))
 
+	user.visible_message(SPAN_WARNING("<b>\The [user]</b> seizes [L]!"))
+	user.drop_item(src)
 	living_user.make_grab(L, defer_hand = TRUE)
 
 	qdel(src)
-

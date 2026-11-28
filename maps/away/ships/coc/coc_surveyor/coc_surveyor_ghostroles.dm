@@ -47,7 +47,7 @@
 
 
 /obj/outfit/admin/coc_surveyor_crew/get_id_access()
-	return list(ACCESS_EXTERNAL_AIRLOCKS, ACCESS_COALITION)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id)
 
 /datum/ghostspawner/human/coc_surveyor/captain
 	name = "Coalition Head Surveyor"

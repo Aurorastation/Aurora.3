@@ -213,6 +213,10 @@
 
 	if(isobj(mob.loc) || ismob(mob.loc))	//Inside an object, tell it we are moving out
 		var/atom/movable/O = mob.loc
+		if(istype(O, /mob/living/heavy_vehicle))
+			var/mob/living/heavy_vehicle/mech = O
+			if(mob in mech.pilots)
+				return O.relaymove(mob, direct)
 		move_delay += (mob.movement_delay() + GLOB.config.walk_speed) * GLOB.config.walk_delay_multiplier
 		O.recalculate_glide_size(old_move_delay, move_delay, direct)
 		return O.relaymove(mob, direct)
@@ -468,7 +472,7 @@
 	return TRUE
 
 
-/mob/proc/Check_Dense_Object() //checks for anything to push off in the vicinity. also handles magboots on gravity-less floors tiles
+/mob/proc/Check_Dense_Object(include_gravity = TRUE) //checks for anything to push off in the vicinity. also handles magboots on gravity-less floors tiles
 	var/shoegrip = Check_Shoegrip()
 
 	for(var/turf/simulated/T in RANGE_TURFS(1,src)) //we only care for non-space turfs
@@ -476,7 +480,7 @@
 			return TRUE
 		else
 			var/area/A = T.loc
-			if(A.has_gravity() || shoegrip)
+			if((include_gravity && A.has_gravity()) || shoegrip)
 				return TRUE
 
 	for(var/obj/O in orange(1, src))

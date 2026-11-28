@@ -69,15 +69,15 @@
 	..()
 
 /obj/item/laser_components/capacitor/reinforced/medium_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_DANGER("\The [src] powering \the [prototype] mostly contains the sparks as it overloads!"), range = 3)
+	visible_message(SPAN_DANGER("\The [src] powering \the [prototype] mostly contains the sparks as it overloads!"), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
 	..()
 
 /obj/item/laser_components/capacitor/reinforced/critical_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical but contains the worst of the sparks!"), range = 4)
+	visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical but contains the worst of the sparks!"), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
 	..()
 
 /obj/item/laser_components/capacitor/nuclear/small_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks and briefly glows a sickly yellow."), range = 4)
+	visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks and briefly glows a sickly yellow."), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
 	var/turf/T = get_turf(src)
 	for (var/mob/living/M in range(0, T))
 		to_chat(M, SPAN_WARNING("You feel a warm sensation."))
@@ -85,7 +85,7 @@
 	..()
 
 /obj/item/laser_components/capacitor/nuclear/medium_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_DANGER("\The [src] in \the [prototype] glows ominously as it overloads!"), range = 6)
+	visible_message(SPAN_DANGER("\The [src] in \the [prototype] glows ominously as it overloads!"), vision_distance = 6, visible_message_flags = LOCAL_MESSAGE)
 	var/turf/T = get_turf(src)
 	for (var/mob/living/M in range(round(max(prototype.criticality, 1)),T))
 		to_chat(M, SPAN_WARNING("You feel a warm sensation."))
@@ -93,7 +93,7 @@
 	..()
 
 /obj/item/laser_components/capacitor/nuclear/critical_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_DANGER("\The [src] in \the [prototype] goes critical and explodes in a burst of radiation!"), range = 6)
+	visible_message(SPAN_DANGER("\The [src] in \the [prototype] goes critical and explodes in a burst of radiation!"), vision_distance = 6, visible_message_flags = LOCAL_MESSAGE)
 	var/turf/T = get_turf(src)
 	for (var/mob/living/M in range(rand(2,6)*max(prototype.criticality, 1),T))
 		to_chat(M, SPAN_WARNING("You feel a wave of heat wash over you."))
@@ -112,17 +112,17 @@
 	reliability = 55
 
 /obj/item/laser_components/capacitor/teranium/small_fail(var/mob/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_WARNING("\The [src] in \the [prototype] spits angry sparks!"))
+	visible_message(SPAN_WARNING("\The [src] in \the [prototype] spits angry sparks!"), visible_message_flags = LOCAL_MESSAGE)
 	tesla_zap(prototype, 2, 1000*max(prototype.criticality, 1))
 	return
 
 /obj/item/laser_components/capacitor/teranium/medium_fail(var/mob/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_WARNING("\The [src] in \the [prototype] shoots random arcs of electricity as it overloads!"))
+	visible_message(SPAN_WARNING("\The [src] in \the [prototype] shoots random arcs of electricity as it overloads!"), visible_message_flags = LOCAL_MESSAGE)
 	tesla_zap(prototype, round(max(prototype.criticality, 1)*2,1), 2000*prototype.criticality)
 	return
 
 /obj/item/laser_components/capacitor/teranium/critical_fail(var/mob/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_DANGER("\The [src] in \the [prototype] blasts huge lightning bolts in all directions as it goes critical!"))
+	visible_message(SPAN_DANGER("\The [src] in \the [prototype] blasts huge lightning bolts in all directions as it goes critical!"), visible_message_flags = LOCAL_MESSAGE)
 	tesla_zap(prototype, round(max(prototype.criticality, 1)*2,1), 4000*prototype.criticality, TRUE)
 	..()
 
@@ -136,36 +136,34 @@
 
 /obj/item/laser_components/capacitor/phoron/small_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
 	if (user)
-		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks in \the [user]'s hand and briefly glows a sickly yellow."), range = 4)
+		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks in \the [user]'s hand and briefly glows a sickly yellow."), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
 		user.apply_damage(rand(50,100)*max(prototype.criticality, 1), DAMAGE_RADIATION)
 	else
-		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks and briefly glows a sickly yellow."), range = 4)
+		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks and briefly glows a sickly yellow."), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
 		SSradiation.radiate(src, 10*max(prototype.criticality, 1))
 	..()
 
 /obj/item/laser_components/capacitor/phoron/medium_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
 	if (user)
-		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] hisses in \the [user]'s hand and explosively vents hot phoron!"))
-		if (prototype in user.get_active_hand())
-			user.apply_damage(25*max(prototype.criticality, 1), DAMAGE_BRUTE, BP_L_HAND, prototype, DAMAGE_FLAG_EXPLODE)
-		else if (prototype in user.get_inactive_held_items())
-			user.apply_damage(25*max(prototype.criticality, 1), DAMAGE_BRUTE, BP_R_HAND, prototype, DAMAGE_FLAG_EXPLODE)
+		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] hisses in \the [user]'s hand and explosively vents hot phoron!"), visible_message_flags = LOCAL_MESSAGE)
+		var/holding_hand = user.get_bp_holding(prototype)
+		if(holding_hand)
+			user.apply_damage(25*max(prototype.criticality, 1), DAMAGE_BRUTE, holding_hand, prototype, DAMAGE_FLAG_EXPLODE)
 	else
-		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] hisses and explosively vents hot phoron!"))
-	explosion(get_turf(prototype), 0, 0, round(max(prototype.criticality, 1)*2,1))
+		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] hisses and explosively vents hot phoron!"), visible_message_flags = LOCAL_MESSAGE)
+	explosion(get_turf(prototype), 0, 0, round(max(prototype.criticality, 1) * 2, 1), spreading = TRUE)
 	..()
 
 /obj/item/laser_components/capacitor/phoron/critical_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
 	if (user)
-		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical in \the [user]'s hand causing a massive explosion!"))
-		if (prototype in user.get_active_hand())
-			user.apply_damage(40*max(prototype.criticality, 1), DAMAGE_BRUTE, BP_L_HAND, prototype, DAMAGE_FLAG_EXPLODE)
-		else if (prototype in user.get_inactive_held_items())
-			user.apply_damage(40*max(prototype.criticality, 1), DAMAGE_BRUTE, BP_R_HAND, prototype, DAMAGE_FLAG_EXPLODE)
+		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical in \the [user]'s hand causing a massive explosion!"), visible_message_flags = LOCAL_MESSAGE)
+		var/holding_hand = user.get_bp_holding(prototype)
+		if(holding_hand)
+			user.apply_damage(40*max(prototype.criticality, 1), DAMAGE_BRUTE, holding_hand, prototype, DAMAGE_FLAG_EXPLODE)
 	else
-		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical causing a massive explosion!"))
+		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical causing a massive explosion!"), visible_message_flags = LOCAL_MESSAGE)
 	empulse(get_turf(src), round(max(prototype.criticality, 1),1), round(max(prototype.criticality, 1)*4,1))
-	explosion(get_turf(prototype), 0, round(max(prototype.criticality, 1),1), round(max(prototype.criticality, 1)*3,1))
+	explosion(get_turf(prototype), 0, round(max(prototype.criticality, 1), 1), round(max(prototype.criticality, 1) * 3, 1), spreading = TRUE)
 	..()
 
 /obj/item/laser_components/capacitor/bluespace
@@ -177,25 +175,25 @@
 	reliability = 45
 
 /obj/item/laser_components/capacitor/bluespace/small_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_WARNING("\The [src] in \the [prototype] sparks and everything touching it teleports a short distance!"))
+	visible_message(SPAN_WARNING("\The [src] in \the [prototype] sparks and everything touching it teleports a short distance!"), visible_message_flags = LOCAL_MESSAGE)
 	var/turf/T = get_turf(src)
 	for (var/mob/living/M in range(round(max(prototype.criticality, 1),1),T))
 		do_teleport(M, get_turf(M), rand(1,3)*round(max(prototype.criticality, 1),1), asoundin = 'sound/effects/phasein.ogg')
 	..()
 
 /obj/item/laser_components/capacitor/bluespace/medium_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_WARNING("\The [src] in \the [prototype] flickers then vanishes along with everything around it!"))
+	visible_message(SPAN_WARNING("\The [src] in \the [prototype] flickers then vanishes along with everything around it!"), visible_message_flags = LOCAL_MESSAGE)
 	var/turf/T = get_turf(src)
 	for (var/mob/living/M in range(round(3*max(prototype.criticality, 1),1),T))
-		empulse(get_turf(M), 0, round(max(prototype.criticality, 1)*2,1))
-		do_teleport(M, get_turf(M), rand(2,6)*round(max(prototype.criticality, 1),1), asoundin = 'sound/effects/phasein.ogg')
+		do_teleport(M, get_turf(M), rand(2,4)*round(max(prototype.criticality, 1),1), asoundin = 'sound/effects/phasein.ogg')
+		empulse(T, 0, round(max(prototype.criticality, 1)*2,1))
 	..()
 /obj/item/laser_components/capacitor/bluespace/critical_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
-	visible_message(SPAN_DANGER("\The [src] in \the [prototype] implodes in a catastrophic spatial anomaly, teleporting everything around it!"))
+	visible_message(SPAN_DANGER("\The [src] in \the [prototype] implodes in a catastrophic spatial anomaly, teleporting everything around it!"), visible_message_flags = LOCAL_MESSAGE)
 	var/turf/T = get_turf(src)
 	for (var/mob/living/M in range(round(6*max(prototype.criticality, 1),1),T))
-		empulse(get_turf(M), 0, round(max(prototype.criticality, 1)*4,1))
-		do_teleport(M, get_turf(M), rand(4,12)*round(max(prototype.criticality, 1),1), asoundin = 'sound/effects/phasein.ogg')
+		do_teleport(M, get_turf(M), rand(3,6)*round(max(prototype.criticality, 1),1), asoundin = 'sound/effects/phasein.ogg')
+		empulse(T, 0, round(max(prototype.criticality, 1)*4,1))
 	..()
 
 //Lenses
@@ -302,7 +300,7 @@
 	burst = 10
 	damage = 2 //With the way armour works, splitting the damage across multiple shots actually reduces the overall damage, so we compensate by increasing it.
 	fire_delay = 10
-	chargetime = 3
+	chargetime = 2
 	accuracy = -1
 	icon_state = "rotating_lens"
 	increasable_stats = list()
@@ -443,6 +441,7 @@
 	projectile = /obj/projectile/energy/floramut
 	icon_state = "somatoray"
 	firing_sound = 'sound/effects/stealthoff.ogg'
+	damage = 0.1 //This deals toxin damage. Very strong unless it has a big damage malus.
 
 /obj/item/laser_components/modulator/floramut2
 	name = "betaray modulator"
@@ -450,6 +449,7 @@
 	projectile = /obj/projectile/energy/florayield
 	icon_state = "betaray"
 	firing_sound = 'sound/effects/stealthoff.ogg'
+	damage = 0.1 //This deals toxin damage. Very strong unless it has a big damage malus.
 
 /obj/item/laser_components/modulator/xenovermin
 	name = "xenovermin modulator"
@@ -470,7 +470,7 @@
 	name = "decloner modulator"
 	desc = "Modulates the beam into firing highly radioactive particulates."
 	projectile = /obj/projectile/energy/declone
-	damage = 0.5
+	damage = 0.4
 	icon_state = "decloner"
 	firing_sound = 'sound/weapons/pulse3.ogg'
 	origin_tech = list(TECH_COMBAT = 4, TECH_MATERIAL = 4, TECH_POWER = 3)
@@ -504,6 +504,7 @@
 	name = "phoron bolt modulator"
 	desc = "Modulates the beam into firing toxic phoron bolts."
 	projectile = /obj/projectile/energy/phoron
+	damage = 0.5
 	icon_state = "tox"
 	firing_sound = 'sound/effects/stealthoff.ogg'
 	origin_tech = list(TECH_COMBAT = 4, TECH_PHORON = 4)

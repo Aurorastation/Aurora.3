@@ -13,7 +13,7 @@
 	if(stat == DEAD)
 		var/genetic_damage = getCloneLoss()
 		if(genetic_damage > 100 && !(mutations & SKELETON)) //They need flesh to slough off
-			visible_message(SPAN_WARNING("\The [src]'s flesh sloughs off [get_pronoun("his")] body into a puddle of viscera and goop."), SPAN_WARNING("Your flesh sloughs off your body into a puddle of viscera and goop."), range = 5)
+			visible_message(SPAN_WARNING("\The [src]'s flesh sloughs off [get_pronoun("his")] body into a puddle of viscera and goop."), SPAN_WARNING("Your flesh sloughs off your body into a puddle of viscera and goop."), vision_distance = 5)
 			ChangeToSkeleton(FALSE)
 		else
 			var/fire_dmg = getFireLoss()
@@ -44,7 +44,7 @@
 	if(should_have_organ(BP_BRAIN) && internal_organs_by_name)
 		var/obj/item/organ/internal/brain/sponge = internal_organs_by_name[BP_BRAIN]
 		if(sponge)
-			sponge.damage = min(max(amount, 0),sponge.species.total_health)
+			sponge.set_damage(min(max(amount, 0),sponge.species.total_health))
 			updatehealth()
 
 /mob/living/carbon/human/getBrainLoss()
@@ -63,7 +63,7 @@
 			if(sponge.status & ORGAN_DEAD)
 				return sponge.species.total_health
 			else
-				return sponge.damage
+				return sponge.get_damage()
 		else
 			return species.total_health
 	return 0
@@ -72,7 +72,7 @@
 /mob/living/carbon/human/getHalLoss()
 	var/amount = 0
 	for(var/obj/item/organ/external/E in organs)
-		amount += E.get_pain()
+		amount += LIMB_GET_PAIN(E)
 	return amount
 
 ///These procs fetch a cumulative total damage from all organs
@@ -81,7 +81,7 @@
 	for(var/obj/item/organ/external/O in organs)
 		if(BP_IS_ROBOTIC(O) && !O.vital)
 			continue //robot limbs don't count towards shock and crit
-		amount += O.brute_dam
+		amount += LIMB_GET_BRUTE_DAMAGE(O)
 	return amount
 
 /mob/living/carbon/human/getFireLoss()
@@ -89,7 +89,7 @@
 	for(var/obj/item/organ/external/O in organs)
 		if(BP_IS_ROBOTIC(O) && !O.vital)
 			continue //robot limbs don't count towards shock and crit
-		amount += O.burn_dam
+		amount += LIMB_GET_BURN_DAMAGE(O)
 	return amount
 
 /mob/living/carbon/human/adjustBruteLoss(var/amount)
@@ -125,6 +125,11 @@
 	..()
 
 /mob/living/carbon/human/update_canmove()
+	if(crawling_under_table)
+		if(get_crawlable_table() && mob_size < TABLE_CRAWL_MAX_MOB_SIZE)
+			resting = TRUE
+		else
+			stop_crawling_under_table()
 	var/old_lying = lying
 	. = ..()
 	if(lying && !old_lying && !resting && !buckled_to && isturf(loc)) // fell down
@@ -133,7 +138,7 @@
 /mob/living/carbon/human/getCloneLoss()
 	var/amount = 0
 	for(var/obj/item/organ/external/E in organs)
-		amount += E.get_genetic_damage()
+		amount += LIMB_GET_GENETIC_DAMAGE(E)
 	return amount
 
 /mob/living/carbon/human/setCloneLoss(var/amount)
@@ -223,6 +228,9 @@
 		if(kidneys)
 			pick_organs -= kidneys
 			pick_organs.Insert(1, kidneys)
+			if (!heal)
+				// Kindly inform the kidneys that there's going to be poison to remove. :)
+				START_PROCESSING(SSprocessing, kidneys)
 
 
 	var/obj/item/organ/internal/liver/liver = null
@@ -247,15 +255,16 @@
 			break
 		if(BP_IS_ROBOTIC(I))
 			continue //Chems won't help, you need surgery to fix robot organs
+		var/organ_damage = I.get_damage()
 		if(heal)
-			if(I.damage < amount)
-				amount -= I.damage
-				I.damage = 0
+			if(organ_damage < amount)
+				amount -= organ_damage
+				I.set_damage(0)
 			else
-				I.damage -= amount
+				I.add_damage(-amount)
 				amount = 0
 		else
-			var/cap_dam = I.max_damage - I.damage
+			var/cap_dam = I.max_damage - organ_damage
 			if(amount >= cap_dam)
 				I.take_internal_damage(cap_dam, silent=TRUE)
 				amount -= cap_dam
@@ -282,7 +291,7 @@
 			continue
 
 		if(heal)
-			if(E.get_pain() > 0)
+			if(LIMB_GET_PAIN(E) > 0)
 				amount -= E.remove_pain(amount)
 		else
 			amount -= E.add_pain(amount)
@@ -305,7 +314,7 @@
 	for(var/obj/item/organ/external/O in organs)
 		if(!prosthetic && BP_IS_ROBOTIC(O))
 			continue
-		if((brute && O.brute_dam) || (burn && O.burn_dam))
+		if((brute && LIMB_GET_BRUTE_DAMAGE(O)) || (burn && LIMB_GET_BURN_DAMAGE(O)))
 			parts += O
 	return parts
 
@@ -356,13 +365,13 @@ In most cases it makes more sense to use apply_damage() instead! And make sure t
 	while(parts.len && (brute>0 || burn>0) )
 		var/obj/item/organ/external/picked = pick(parts)
 
-		var/brute_was = picked.brute_dam
-		var/burn_was = picked.burn_dam
+		var/brute_was = LIMB_GET_BRUTE_DAMAGE(picked)
+		var/burn_was = LIMB_GET_BURN_DAMAGE(picked)
 
 		update |= picked.heal_damage(brute,burn)
 
-		brute -= (brute_was-picked.brute_dam)
-		burn -= (burn_was-picked.burn_dam)
+		brute -= (brute_was - LIMB_GET_BRUTE_DAMAGE(picked))
+		burn -= (burn_was - LIMB_GET_BURN_DAMAGE(picked))
 
 		parts -= picked
 	updatehealth()
@@ -379,12 +388,12 @@ In most cases it makes more sense to use apply_damage() instead! And make sure t
 	while(parts.len && (brute>0 || burn>0) )
 		var/obj/item/organ/external/picked = pick(parts)
 
-		var/brute_was = picked.brute_dam
-		var/burn_was = picked.burn_dam
+		var/brute_was = LIMB_GET_BRUTE_DAMAGE(picked)
+		var/burn_was = LIMB_GET_BURN_DAMAGE(picked)
 
 		update = picked.take_damage(brute, burn, damage_flags, used_weapon) ? TRUE : FALSE
-		brute	-= (picked.brute_dam - brute_was)
-		burn	-= (picked.burn_dam - burn_was)
+		brute	-= (LIMB_GET_BRUTE_DAMAGE(picked) - brute_was)
+		burn	-= (LIMB_GET_BURN_DAMAGE(picked) - burn_was)
 
 		parts -= picked
 	updatehealth()
@@ -451,7 +460,7 @@ This function restores all organs.
 		if (!expected_type || istype(organ, expected_type))
 			return organ
 
-/mob/living/carbon/human/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE)
+/mob/living/carbon/human/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE, check_armor)
 	if (invisibility == INVISIBILITY_LEVEL_TWO && back && (istype(back, /obj/item/rig)))
 		if(damage > 0)
 			to_chat(src, SPAN_DANGER("You are now visible."))
@@ -490,12 +499,13 @@ This function restores all organs.
 
 	//Handle other types of damage
 	if(!(damagetype in list(DAMAGE_BRUTE, DAMAGE_BURN, DAMAGE_PAIN, DAMAGE_CLONE)))
-		if(!stat && damagetype == DAMAGE_PAIN)
-			if((damage > 25) || (damage > 50))
-				force_say()
-				if((damage > 25 && prob(20) || (damage > 50 && prob(60))))
-					emote("scream")
 		return ..()
+
+	if(!stat && damagetype == DAMAGE_PAIN)
+		if((damage > 25))
+			force_say()
+		if((damage > 25 && prob(20) || (damage > 50 && prob(60))))
+			emote("scream")
 
 	if(!organ)
 		return FALSE
@@ -506,6 +516,9 @@ This function restores all organs.
 	damage = after_armor[1]
 	damagetype = after_armor[2]
 	damage_flags = after_armor[3]
+	if(isprojectile(used_weapon)) //Set the flags so that embed and penetration checks can use the modified flags.
+		var/obj/projectile/P = used_weapon
+		P.damage_flags = damage_flags //If a bullet has gone through one person AND been blocked by armor it should have less chance to and hit embed and hit organs anyway.
 	if(!damage)
 		return FALSE
 

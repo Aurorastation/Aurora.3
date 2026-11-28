@@ -78,7 +78,7 @@
 			break
 	if(!organ)
 		return
-	if(organ.damage > organ.max_damage)
+	if(organ.get_damage() > organ.max_damage)
 		to_chat(user, SPAN_WARNING("\The [organ] is too damaged. Repair it first."))
 		return 0
 
@@ -295,14 +295,14 @@
 			return FALSE
 
 	if(affected.limb_flags & ORGAN_CAN_AMPUTATE)
-		var/confirmation = alert("You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", "Yes", "No")
+		var/confirmation = tgui_alert(usr, "You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", list("Yes", "No"))
 		return confirmation == "Yes"
 
 /singleton/surgery_step/amputate/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(SPAN_DANGER("[user] is beginning to amputate [target]'s [affected.name] with \the [tool].") , \
 		SPAN_DANGER("You begin to cut through [target]'s [affected.amputation_point] with \the [tool]."))
-	target.custom_pain("Your [affected.amputation_point] is being ripped apart!", 75)
+	target.custom_pain("Your [affected.amputation_point] is being ripped apart!", 75, affecting = affected)
 	..()
 
 /singleton/surgery_step/amputate/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

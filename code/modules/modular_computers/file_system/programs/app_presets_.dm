@@ -40,8 +40,8 @@ ABSTRACT_TYPE(/datum/modular_computer_app_presets)
 #define COMPUTER_APP_PRESET_SYSTEM list(/datum/computer_file/program/ntnetdownload, /datum/computer_file/program/filemanager)
 
 #define COMPUTER_APP_PRESET_HORIZON_CIVILIAN list(\
-	/datum/computer_file/program/newsbrowser,\
 	/datum/computer_file/program/manifest,\
+	/datum/computer_file/program/report_editor,\
 	/datum/computer_file/program/chat_client,\
 	/datum/computer_file/program/civilian/cargoorder,\
 	/datum/computer_file/program/map,\
@@ -55,6 +55,7 @@ ABSTRACT_TYPE(/datum/modular_computer_app_presets)
 	/datum/computer_file/program/camera_monitor,\
 	/datum/computer_file/program/lighting_control,\
 	/datum/computer_file/program/fusion_codex,\
+	/datum/computer_file/program/signaler,\
 )
 
 #define COMPUTER_APP_PRESET_HORIZON_MEDICAL list(\
@@ -71,6 +72,7 @@ ABSTRACT_TYPE(/datum/modular_computer_app_presets)
 	/datum/computer_file/program/scanner/science,\
 	/datum/computer_file/program/scanner/gas,\
 	/datum/computer_file/program/away_manifest,\
+	/datum/computer_file/program/signaler,\
 )
 
 #define COMPUTER_APP_PRESET_HORIZON_SECURITY list(\
@@ -79,5 +81,4 @@ ABSTRACT_TYPE(/datum/modular_computer_app_presets)
 	/datum/computer_file/program/digitalwarrant,\
 	/datum/computer_file/program/records/security,\
 	/datum/computer_file/program/case_dossier,\
-	/datum/computer_file/program/guntracker,\
 )

@@ -10,7 +10,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 	force = 11
 	origin_tech = list(TECH_COMBAT = 2, TECH_MAGNET = 2)
-	matter = list(DEFAULT_WALL_MATERIAL = 2000)
+	matter = list(MATERIAL_STEEL = 2000)
 	offhand_accuracy = 1
 	projectile_type = /obj/projectile/energy/blaster
 	max_shots = 12
@@ -48,6 +48,7 @@
 	projectile_type = /obj/projectile/energy/blaster
 	max_shots = 8
 	w_class = WEIGHT_CLASS_SMALL
+	has_unique_gun_action = TRUE
 
 /obj/item/gun/energy/blaster/revolver/unique_action(mob/living/user)
 	user.visible_message(SPAN_WARNING("\The [user] spins the cylinder of \the [src]!"), SPAN_WARNING("You spin the cylinder of \the [src]!"), SPAN_NOTICE("You hear something metallic spin and click."))
@@ -98,6 +99,10 @@
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))

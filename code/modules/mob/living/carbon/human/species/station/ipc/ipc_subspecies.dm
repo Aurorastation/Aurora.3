@@ -77,6 +77,7 @@
 
 	bodyfall_sound = SFX_BODYFALL
 	use_alt_hair_layer = FALSE
+	mass_modifier = REFERENCE_MASS_IPC_SHELL / REFERENCE_MASS_HUMAN
 
 /datum/species/machine/shell/get_species(var/reference, var/mob/living/carbon/human/H, var/records)
 	if(reference)
@@ -122,6 +123,8 @@
 		/datum/unarmed_attack/terminator,
 		/datum/unarmed_attack/bite/strong)
 
+	mass_modifier = REFERENCE_MASS_IPC_SHELL / REFERENCE_MASS_HUMAN
+
 /datum/species/machine/shell/rogue/check_tag(var/mob/living/carbon/human/new_machine, var/client/player)
 	return
 
@@ -142,15 +145,15 @@
 
 	grab_mod = 0.8 // Big, easy to grab onto
 
-	slowdown = 3
+	slowdown = 2
 
 	blurb = "The first commercialized attempt Hephaestus Industries made at an industrial-type IPC. Designed for extra durability and increased weight loads, the first generation Industrial was considered a success, though it possessed some issues. A limited power cell and actuators designed for heavy lifting and not locomotion resulted in a slow and frequently charging machine. A special addition to the chassis makes up for these drawbacks - the ability to simply slot a suit cooling unit onto the model's back and make use of its built-in heat transferal conduits, allowing the Industrial to perform EVA without any extra peripherals such as a voidsuit."
 
-	icobase = 'icons/mob/human_races/ipc/r_industrial.dmi'
-	deform = 'icons/mob/human_races/ipc/r_industrial.dmi'
-	preview_icon = 'icons/mob/human_races/ipc/industrial_preview.dmi'
+	icobase = 'icons/mob/human_races/ipc/r_g1_industrial.dmi'
+	deform = 'icons/mob/human_races/ipc/r_g1_industrial.dmi'
+	preview_icon = 'icons/mob/human_races/ipc/g1_industrial_preview.dmi'
 
-	eyes = "eyes_industry"
+	eyes = "g1_eyes"
 	show_ssd = "completely quiescent"
 
 	has_limbs = list(
@@ -171,7 +174,8 @@
 	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 
 	maneuvers = list(
-		/singleton/maneuver/leap/industrial
+		/singleton/maneuver/leap/industrial,
+		/singleton/maneuver/kick
 	)
 
 	heat_level_1 = 800
@@ -204,6 +208,7 @@
 	)
 
 	machine_ui_theme = "hephaestus"
+	mass_modifier = REFERENCE_MASS_IPC_INDUSTRIAL / REFERENCE_MASS_HUMAN
 
 /datum/species/machine/industrial/get_light_color()
 	return LIGHT_COLOR_TUNGSTEN
@@ -334,15 +339,15 @@
 	short_name = "hif"
 	bodytype = BODYTYPE_IPC_INDUSTRIAL
 
-	icobase = 'icons/mob/human_races/ipc/r_ind_hephaestus.dmi'
-	deform = 'icons/mob/human_races/ipc/r_ind_hephaestus.dmi'
-	preview_icon = 'icons/mob/human_races/ipc/ind_hephaestus_preview.dmi'
+	icobase = 'icons/mob/human_races/ipc/r_g2_industrial.dmi'
+	deform = 'icons/mob/human_races/ipc/r_g2_industrial.dmi'
+	preview_icon = 'icons/mob/human_races/ipc/g2_industrial_preview.dmi'
 
-	eyes = "heph_eyes"
+	eyes = "g2_eyes"
 
 	unarmed_types = list(/datum/unarmed_attack/industrial/heavy, /datum/unarmed_attack/palm/industrial)
 
-	slowdown = 2
+	slowdown = 1
 	brute_mod = 0.9
 	grab_mod = 0.7 // Bulkier and bigger than the G1
 
@@ -402,6 +407,8 @@
 		ballistic = ARMOR_BALLISTIC_PISTOL,
 		melee = ARMOR_MELEE_KEVLAR
 	)
+
+	mass_modifier = REFERENCE_MASS_IPC_INDUSTRIAL / REFERENCE_MASS_HUMAN
 
 /mob/living/carbon/human/proc/discard_limb()
 	set name = "Discard Limb"
@@ -503,7 +510,7 @@
 	heat_level_3 = 2800  //RaceDefault 2400 Default 2800
 
 	heat_discomfort_level = 600
-	slowdown = 3
+	slowdown = 2
 
 	eyes = "xion_eyes"
 	flags = IS_IPC
@@ -628,7 +635,8 @@
 		/mob/living/carbon/human/proc/check_tag
 		)
 	maneuvers = list(
-		/singleton/maneuver/leap/zenghu
+		/singleton/maneuver/leap/zenghu,
+		/singleton/maneuver/kick
 	)
 
 	machine_ui_theme = "zenghu"

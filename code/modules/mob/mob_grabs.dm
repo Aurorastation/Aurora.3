@@ -1,8 +1,8 @@
 // Casting stubs for grabs, check /mob/living for full definition.
-/mob/proc/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE)
+/mob/proc/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE, check_armor = null)
 	SHOULD_NOT_SLEEP(TRUE)
 	return
-/mob/proc/get_blocked_ratio(def_zone, damage_type, damage_flags, armor_pen, damage)
+/mob/proc/get_blocked_ratio(def_zone, damage_type, damage_flags, armor_pen, damage, check_armor)
 	return
 /mob/proc/standard_weapon_hit_effects(obj/item/I, mob/living/user, effective_force, hit_zone)
 	return

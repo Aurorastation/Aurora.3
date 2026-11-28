@@ -31,8 +31,6 @@
 			O.show_message("[user.name] appears from thin air!",1)
 		playsound(get_turf(user), 'sound/effects/stealthoff.ogg', 75, 1)
 
-	if(user.a_intent == I_GRAB)
-		return
 
 	for(var/obj/item/grab/G as anything in user.get_active_grabs())
 		if(G.grabber == user && G.grabbed == src && G.resolve_openhand_attack())
@@ -42,6 +40,9 @@
 		return TRUE
 
 /mob/living/carbon/human/default_help_interaction(mob/user)
+	var/obj/item/organ/external/selected_organ = get_organ(user.zone_sel.selecting)
+	if(selected_organ?.robotic && selected_organ.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_ANCHORS_RELEASED)
+		return manually_detach_prosthetic(selected_organ, user = user)
 	var/user_target_zone = user.zone_sel.selecting
 	if(apply_pressure(user, user_target_zone))
 		return TRUE
@@ -66,6 +67,13 @@
 	return . || ..()
 
 /mob/living/carbon/human/default_grab_interaction(mob/user)
+	var/obj/item/organ/external/selected_organ = get_organ(user.zone_sel.selecting)
+	if(user == src && selected_organ?.robotic)
+		return manually_detach_prosthetic(selected_organ)
+	if(crawling_under_table && ishuman(user))
+		var/obj/structure/table/table = get_crawlable_table()
+		if(table?.pull_crawler_out(user, src))
+			return TRUE
 	var/mob/living/carbon/human/H = user
 	if(istype(H))
 		var/datum/martial_art/attacker_style = H.primary_martial_art
@@ -447,8 +455,8 @@
 		var/painful_check = FALSE
 		for(var/obj/item/organ/external/org in organs)
 			var/list/status = list()
-			var/brutedamage = org.brute_dam
-			var/burndamage = org.burn_dam
+			var/brutedamage = LIMB_GET_BRUTE_DAMAGE(org)
+			var/burndamage = LIMB_GET_BURN_DAMAGE(org)
 
 			// Basic Anatomy 1: All the obvious stuff
 			// Damaged and missing limbs
@@ -493,7 +501,7 @@
 			// Broken limbs
 			// Regular and arterial bleeding are vague
 			// Necrotic is vague
-			if(org.dislocated == 2)
+			if(LIMB_GET_DISLOCATED(org) == 2)
 				status += (anatomy >= 2 ? "dislocated" : "hanging oddly")
 			if(org.status & ORGAN_BROKEN)
 				status += (anatomy < 3 ? "hurts when touched" : "broken")

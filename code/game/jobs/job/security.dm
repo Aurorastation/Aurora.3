@@ -18,10 +18,10 @@
 	)
 
 	job_access = list(
-		ACCESS_SECURITY, ACCESS_EVA, ACCESS_SEC_DOORS, ACCESS_BRIG, ACCESS_ARMORY, ACCESS_FORENSICS_LOCKERS, ACCESS_MORGUE,
-		ACCESS_MAINT_TUNNELS, ACCESS_ALL_PERSONAL_LOCKERS, ACCESS_RESEARCH, ACCESS_ENGINE, ACCESS_SHIP_WEAPONS, ACCESS_MINING,
-		ACCESS_MEDICAL, ACCESS_CONSTRUCTION, ACCESS_MAILSORTING, ACCESS_HEADS, ACCESS_HOS, ACCESS_RC_ANNOUNCE, ACCESS_KEYCARD_AUTH,
-		ACCESS_GATEWAY, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_WEAPONS, ACCESS_INTREPID, ACCESS_SPARK, ACCESS_QUARK, ACCESS_CANARY, ACCESS_TELEPORTER
+		/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/armory::id, /datum/access/horizon/forensics_lockers::id, /datum/access/horizon/morgue::id,
+		/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/all_personal_lockers::id, /datum/access/horizon/research::id, /datum/access/horizon/engine::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mining::id,
+		/datum/access/horizon/medical::id, /datum/access/horizon/construction::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/heads::id, /datum/access/horizon/hos::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/keycard_auth::id,
+		/datum/access/horizon/gateway::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id, /datum/access/horizon/teleporter::id
 	)
 	minimal_player_age = 14
 	outfit = /obj/outfit/job/hos
@@ -87,7 +87,7 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(ACCESS_SECURITY, ACCESS_EVA, ACCESS_SEC_DOORS, ACCESS_BRIG, ACCESS_ARMORY, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_WEAPONS)
+	job_access = list(/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/armory::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id)
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/warden
 
@@ -148,7 +148,7 @@
 	)
 
 	job_access = list(
-		ACCESS_SECURITY, ACCESS_SEC_DOORS, ACCESS_FORENSICS_LOCKERS, ACCESS_MORGUE, ACCESS_WEAPONS
+		/datum/access/horizon/security::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/forensics_lockers::id, /datum/access/horizon/morgue::id, /datum/access/horizon/weapons::id
 	)
 	minimal_player_age = 3
 	outfit = /obj/outfit/job/forensics
@@ -206,7 +206,7 @@
 	)
 
 	job_access = list(
-		ACCESS_SECURITY, ACCESS_EVA, ACCESS_SEC_DOORS, ACCESS_BRIG, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_WEAPONS
+		/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id
 	)
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/officer
@@ -270,7 +270,7 @@
 	supervisors = "the Head of Security"
 	selection_color = "#991818"
 
-	job_access = list(ACCESS_SECURITY, ACCESS_SEC_DOORS)
+	job_access = list(/datum/access/horizon/security::id, /datum/access/horizon/sec_doors::id)
 	outfit = /obj/outfit/job/intern_sec/officer
 	minimum_character_age = list(
 		SPECIES_HUMAN = 18,

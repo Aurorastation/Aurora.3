@@ -12,30 +12,34 @@
 	throw_speed = 1
 	throw_range = 2
 
-	matter = list(DEFAULT_WALL_MATERIAL = 750)
+	matter = list(MATERIAL_STEEL = 750)
 
 	origin_tech = list(TECH_POWER = 3, TECH_ILLEGAL = 5)
 
-	///Amount of power to drain per second, in watts
+	/// Amount of power to drain per second, in watts
 	var/drain_rate = 1.5 MEGA WATTS
 
-	///Maximum amount of power to drain from a single APW, in watts
+	/// Maximum amount of power to drain from a single APW, in watts
 	var/apc_drain_rate = 50 KILO WATTS
 
-	///Passive dissipation of drained power in Watts
+	/// Passive dissipation of drained power in Watts
 	var/dissipation_rate = 20000
 
-	///Amount of power drained, in watts
+	/// Amount of power drained, in watts
 	var/power_drained = 04
 
-	///Power at which the sink will explode (after having absorbed that), in watts
+	/// Power at which the sink will explode (after having absorbed that), in watts
 	var/max_power = 800 MEGA WATTS
 
-	var/mode = 0					// 0 = off, 1=clamped (off), 2=operating
-	var/drained_this_tick = 0		// This is unfortunately necessary to ensure we process powersinks BEFORE other machinery such as APCs.
+	/// 0 = off, 1=clamped (off), 2=operating
+	var/mode = 0
+	/// This is unfortunately necessary to ensure we process powersinks BEFORE other machinery such as APCs.
+	var/drained_this_tick = 0
 
-	var/datum/powernet/PN			// Our powernet
-	var/obj/structure/cable/attached		// the attached cable
+	/// Our powernet
+	var/datum/powernet/PN
+	/// the attached cable
+	var/obj/structure/cable/attached
 
 /obj/item/powersink/antagonist_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -58,7 +62,7 @@
 				else
 					anchored = 1
 					mode = 1
-					visible_message(SPAN_NOTICE("\The [user] attaches \the [src] to the cable!"))
+					visible_message(SPAN_NOTICE("\The [user] attaches \the [src] to the cable!"), visible_message_flags = LOCAL_MESSAGE)
 			else
 				to_chat(user, SPAN_WARNING("\The [src] must be placed over an exposed cable to attach to it."))
 			return TRUE
@@ -67,7 +71,7 @@
 				STOP_PROCESSING(SSprocessing, src)
 			anchored = 0
 			mode = 0
-			visible_message(SPAN_NOTICE("\The [user] detaches \the [src] from the cable!"))
+			visible_message(SPAN_NOTICE("\The [user] detaches \the [src] from the cable!"), visible_message_flags = LOCAL_MESSAGE)
 			set_light(0)
 			icon_state = "powersink0"
 			item_state = "powersink0"
@@ -90,18 +94,18 @@
 	switch(mode)
 		if(1)
 			if(user)
-				visible_message(SPAN_NOTICE("\The [user] activates \the [src]!"))
+				visible_message(SPAN_NOTICE("\The [user] activates \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			else
-				visible_message(SPAN_NOTICE("\The [src] suddenly starts to hum!"))
+				visible_message(SPAN_NOTICE("\The [src] suddenly starts to hum!"), visible_message_flags = LOCAL_MESSAGE)
 			mode = 2
 			icon_state = "powersink1"
 			item_state = "powersink1"
 			START_PROCESSING(SSprocessing, src)
 		if(2)
 			if(user)
-				visible_message(SPAN_NOTICE("\The [user] deactivates \the [src]!"))
+				visible_message(SPAN_NOTICE("\The [user] deactivates \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			else
-				visible_message(SPAN_NOTICE("\The [src] suddenly goes quiet!"))
+				visible_message(SPAN_NOTICE("\The [src] suddenly goes quiet!"), visible_message_flags = LOCAL_MESSAGE)
 			mode = 1
 			set_light(0)
 			icon_state = "powersink0"
@@ -167,7 +171,7 @@
 
 	// No attached node, or no powernet.
 	if (!PN)
-		explosion(src.loc, 0, 1, 3, 6)
+		explosion(src.loc, 0, 1, 3, 6, spreading = TRUE)
 		return
 
 	// Propagate the power surge through the powernet nodes.
@@ -202,7 +206,7 @@
 		aa.emp_act(EMP_LIGHT)
 
 		if (prob(15 * dist))
-			explosion(aa.loc, 0, 0, 3, 4)
+			explosion(aa.loc, 0, 0, 3, 4, spreading = TRUE)
 
 	// Also destroy the source.
-	explosion(src.loc, 0, 0, 1, 2)
+	explosion(src.loc, 0, 0, 1, 2, spreading = TRUE)

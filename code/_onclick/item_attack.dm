@@ -55,6 +55,14 @@ This calls [atom/proc/tool_act], among others.
 		return TRUE
 	return FALSE
 
+/**
+ * Handles HARM intent attackbys, handling click cooldown, attack anim, visible messaging, and any sounds.
+ *
+ * When executed without the HARM intent, it calls base_item_interaction(), which generally handles tool use.
+ *
+ * This proc will always return FALSE, letting us proceed to execute child attackby code, except in the case of
+ * an ITEM_INTERACT_SUCCESS result. That is to say, if we successfully used a tool, we don't do anything else.
+ */
 /atom/movable/attackby(obj/item/attacking_item, mob/user, params)
 	if(..())
 		return TRUE
@@ -63,7 +71,7 @@ This calls [atom/proc/tool_act], among others.
 		if(attacking_item.force && should_use_health && maxhealth)
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			user.do_attack_animation(src)
-			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"))
+			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			add_damage(attacking_item.force, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 			if(hitsound)
 				playsound(src, hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)
@@ -77,6 +85,7 @@ This calls [atom/proc/tool_act], among others.
 	if(item_interact_result & ITEM_INTERACT_BLOCKING)
 		return FALSE
 
+/// Handles surgery behaviors.
 /mob/living/attackby(obj/item/attacking_item, mob/user, params)
 	if(..())
 		return TRUE
@@ -85,21 +94,20 @@ This calls [atom/proc/tool_act], among others.
 		return FALSE
 
 	var/selected_zone = user.zone_sel ? user.zone_sel.selecting : BP_CHEST
-	var/operating = can_operate(src)
-	if(operating == SURGERY_SUCCESS)
-		if(do_surgery(src, user, attacking_item))
-			return TRUE
-		else
-			return attacking_item.attack(src, user, selected_zone) //This is necessary to make things like health analyzers work. -mattatlas
-	if(operating == SURGERY_FAIL)
-		if(do_surgery(src, user, attacking_item, TRUE))
-			return TRUE
-		else
-			return attacking_item.attack(src, user, selected_zone)
-	else
-		return attacking_item.attack(src, user, selected_zone)
+	if(can_operate(src) && do_surgery(src, user, attacking_item))
+		return TRUE
+	return attacking_item.attack(src, user, selected_zone) //This is necessary to make things like health analyzers work. -mattatlas
 
+/// Handles DEVOURING THINGS! Used when on Grab intent and targeting your own mouth!
 /mob/living/carbon/human/attackby(obj/item/attacking_item, mob/user, params)
+	if(user == src && !lying && do_surgery(src, user, attacking_item, standing_self_surgery_only = TRUE))
+		return TRUE
+
+	if(user == src && user.a_intent == I_HELP && istype(attacking_item, /obj/item/organ/external))
+		var/obj/item/organ/external/prosthetic = attacking_item
+		if(prosthetic.robotic)
+			return manually_attach_prosthetic(prosthetic)
+
 	if(user == src && user.a_intent == I_GRAB && zone_sel?.selecting == BP_MOUTH && can_devour(attacking_item, silent = TRUE))
 		var/obj/item/blocked = src.check_mouth_coverage()
 		if(blocked)
@@ -109,8 +117,8 @@ This calls [atom/proc/tool_act], among others.
 			return TRUE
 	return ..()
 
-// Proximity_flag is 1 if this afterattack was called on something adjacent, in your square, or on your person.
-// Click parameters is the params string from byond Click() code, see that documentation.
+/// Proximity_flag is 1 if this afterattack was called on something adjacent, in your square, or on your person.
+/// Click parameters is the params string from byond Click() code, see that documentation.
 /obj/item/proc/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	return
 

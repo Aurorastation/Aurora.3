@@ -71,7 +71,7 @@
 /area/ship/dominian_science_vessel/armory)
 "alp" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "portext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -467,7 +467,7 @@
 /turf/simulated/wall/shuttle,
 /area/ship/dominian_science_vessel/mess)
 "aZo" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "portext"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
@@ -697,7 +697,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/port_hall)
 "bRh" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "starboardext"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -1205,7 +1205,7 @@
 /area/ship/dominian_science_vessel/quarters)
 "dnN" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "portext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -1224,7 +1224,7 @@
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "starboardext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -1393,13 +1393,12 @@
 "dKg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/alarm/east{
-	req_access = list(226)
-	},
+/obj/structure/machinery/alarm/east,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_science_vessel/starboard_hall)
 "dMj" = (
@@ -1605,7 +1604,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "shipexterior"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
@@ -2175,9 +2174,8 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 10
 	},
-/obj/structure/machinery/computer/ship/targeting{
-	req_access = list(226)
-	},
+/obj/structure/machinery/computer/ship/targeting,
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_science_vessel/bridge)
 "fUz" = (
@@ -2446,7 +2444,7 @@
 /area/ship/dominian_science_vessel/officer)
 "hcG" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "portext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -2473,7 +2471,7 @@
 "hhf" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "shipexterior"
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2773,7 +2771,7 @@
 /turf/simulated/floor/plating,
 /area/ship/dominian_science_vessel/aft_dock)
 "hOQ" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "portext"
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2886,7 +2884,7 @@
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "starboardext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -3202,7 +3200,7 @@
 /turf/simulated/floor/tiled/white,
 /area/ship/dominian_science_vessel/research)
 "iZU" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "starboardext"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
@@ -3842,7 +3840,6 @@
 /area/ship/dominian_science_vessel/port_propulsion)
 "liI" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(226);
 	dir = 4;
 	name = "Captain's Quarters"
 	},
@@ -3858,6 +3855,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/officer)
 "lkY" = (
@@ -3980,7 +3978,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "shipexterior"
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -4391,7 +4389,7 @@
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "starboardext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4521,9 +4519,9 @@
 "nke" = (
 /obj/structure/machinery/computer/ship/helm{
 	dir = 8;
-	accellimit = 0.005;
-	req_access = list(226)
+	accellimit = 0.005
 	},
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/dominian_science_shuttle)
 "noq" = (
@@ -4956,7 +4954,7 @@
 /area/ship/dominian_science_vessel/showers)
 "oCX" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "shipexterior"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4972,7 +4970,6 @@
 "oDy" = (
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge";
-	req_access = list(226);
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4981,6 +4978,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/bridge)
 "oEd" = (
@@ -5022,10 +5020,10 @@
 "oNi" = (
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge";
-	req_access = list(226);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/bridge)
 "oNj" = (
@@ -5213,7 +5211,7 @@
 /area/ship/dominian_science_vessel/research)
 "pub" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "shipexterior"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5285,7 +5283,7 @@
 /area/ship/dominian_science_vessel/research)
 "pDc" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "shipexterior"
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -6101,9 +6099,8 @@
 /turf/simulated/floor/plating,
 /area/ship/dominian_science_vessel/port_hall)
 "sBA" = (
-/obj/structure/machinery/computer/ship/targeting{
-	req_access = list(226)
-	},
+/obj/structure/machinery/computer/ship/targeting,
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/dominian_science_vessel/bridge)
 "sBG" = (
@@ -6495,9 +6492,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_science_vessel/engineering)
 "tCH" = (
-/obj/structure/machinery/computer/ship/helm{
-	req_access = list(226)
-	},
+/obj/structure/machinery/computer/ship/helm,
+/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/dominian_science_vessel/bridge)
 "tEo" = (
@@ -6792,7 +6788,7 @@
 /area/ship/dominian_science_vessel/aft_dock)
 "uDy" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "portext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -6844,7 +6840,7 @@
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "starboardext"
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,

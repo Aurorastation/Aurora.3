@@ -86,6 +86,56 @@
 		TEST_FAIL("speaker did not say the words \"[message]\"")
 		return 0
 
+/mob/living/test/langchat
+	var/list/overhead_listeners
+
+/mob/living/test/langchat/langchat_say_message(datum/say_message/msg, list/mob/listeners, override_color, animation_style, list/additional_styles)
+	overhead_listeners = listeners.Copy()
+
+/datum/unit_test/langchat_hearing
+	name = "MOB: Overhead speech respects hearing eligibility"
+	groups = list("mob")
+
+/datum/unit_test/langchat_hearing/start_test()
+	var/turf/T = locate(/turf/space)
+	var/turf/distant = T ? locate(T.x + 2, T.y, T.z) : null
+	if(!T || !istype(distant, /turf/space))
+		TEST_FAIL("Unable to find space turfs for the speech hearing test.")
+		return TRUE
+
+	var/mob/living/test/langchat/speaker = new(T)
+	var/mob/living/test/listener = new(distant)
+	var/datum/say_message/msg = speaker.build_say_message("Can you hear me?")
+	var/list/mob/heard_mobs = speaker.deliver_say_message(msg, list(listener))
+	if(listener.heard || (listener in heard_mobs))
+		TEST_FAIL("A listener more than one tile away in vacuum was marked as hearing speech.")
+
+	listener.forceMove(T)
+	heard_mobs = speaker.deliver_say_message(msg, list(listener))
+	if(!listener.heard || !(listener in heard_mobs))
+		TEST_FAIL("Contact speech in vacuum was not delivered.")
+
+	listener.heard = FALSE
+	listener.ear_deaf = 1
+	speaker.say("Can you hear me?")
+	if(listener.heard || (listener in speaker.overhead_listeners))
+		TEST_FAIL("A deaf listener received spoken text or was included in overhead speech.")
+	if(!(speaker in speaker.overhead_listeners))
+		TEST_FAIL("The speaker did not receive their own overhead speech.")
+
+	speaker.whisper("Can you hear me?")
+	if(listener.heard || (listener in speaker.overhead_listeners))
+		TEST_FAIL("A deaf listener received whispered text or was included in overhead speech.")
+	if(!(speaker in speaker.overhead_listeners))
+		TEST_FAIL("The speaker did not receive their own overhead whisper.")
+
+	qdel(msg)
+	qdel(listener)
+	qdel(speaker)
+	if(!reported)
+		TEST_PASS("Vacuum blocks distant speech, contact speech works, and overhead text excludes listeners who cannot hear.")
+	return TRUE
+
 /datum/unit_test/human_breath
 	name = "MOB: Human Suffocates in Space"
 	groups = list("mob")
@@ -121,6 +171,95 @@
 		TEST_FAIL("Mob is not taking oxygen damage.  Damange is [ending_oxyloss]")
 
 	return 1	// return 1 to show we're done and don't want to recheck the result.
+
+/datum/unit_test/closed_eyes
+	name = "MOB: Closing eyes blinds and protects from flashes"
+	groups = list("mob")
+
+/datum/unit_test/closed_eyes/start_test()
+	var/mob/living/carbon/human/H = new(pick(GLOB.tdome1))
+	var/obj/item/organ/internal/eyes/eyes = H.get_eyes()
+
+	if(!eyes)
+		TEST_FAIL("Test human spawned without an eye organ.")
+		qdel(H)
+		return TRUE
+
+	H.resting = TRUE
+	if(!eyes.can_toggle_eyes())
+		TEST_FAIL("A resting human could not toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.resting = FALSE
+	H.SetWeakened(1)
+	if(!eyes.can_toggle_eyes())
+		TEST_FAIL("A weakened human could not toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.SetWeakened(0)
+	H.SetStunned(1)
+	if(eyes.can_toggle_eyes())
+		TEST_FAIL("A stunned human could toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.SetStunned(0)
+	H.set_stat(UNCONSCIOUS)
+	if(eyes.can_toggle_eyes())
+		TEST_FAIL("An unconscious human could toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.set_stat(CONSCIOUS)
+	H.SetParalysis(1)
+	if(eyes.can_toggle_eyes())
+		TEST_FAIL("A paralyzed human could toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.SetParalysis(0)
+	H.SetSleeping(1)
+	if(eyes.can_toggle_eyes())
+		TEST_FAIL("A sleeping human could toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.SetSleeping(0)
+	H.set_stat(DEAD)
+	if(eyes.can_toggle_eyes())
+		TEST_FAIL("A dead human could toggle their eyes.")
+		qdel(H)
+		return TRUE
+
+	H.set_stat(CONSCIOUS)
+
+	eyes.eyes_closed = TRUE
+	if(!H.is_blind())
+		TEST_FAIL("A human with closed eyes was not considered blind.")
+		qdel(H)
+		return TRUE
+
+	if(H.flash_act(affect_silicon = TRUE, ignore_inherent = TRUE))
+		TEST_FAIL("A flash affected a human with closed eyes.")
+		qdel(H)
+		return TRUE
+
+	eyes.eyes_closed = FALSE
+	if(H.is_blind())
+		TEST_FAIL("Opening healthy eyes did not restore the human's vision.")
+		qdel(H)
+		return TRUE
+
+	if(!H.flash_act(ignore_inherent = TRUE))
+		TEST_FAIL("A flash did not affect a human with open, unprotected eyes.")
+		qdel(H)
+		return TRUE
+
+	TEST_PASS("Closed eyes blind their owner and prevent flash effects.")
+	qdel(H)
+	return TRUE
 
 // ============================================================================
 
@@ -346,6 +485,7 @@
 /datum/unit_test/mob_damage/unathi/halloss
 	name = "MOB: Unathi Halloss Damage Check"
 	damagetype = DAMAGE_PAIN
+	expected_vulnerability = ARMORED
 
 // =================================================================
 // SpessKahjit aka Tajaran
@@ -554,6 +694,30 @@
 		TEST_PASS("All modules had valid icon states")
 
 	return 1
+
+/datum/unit_test/brain_traumatic_damage_limits
+	name = "ORGANS: Brain traumatic damage limits"
+	groups = list("mob")
+
+/datum/unit_test/brain_traumatic_damage_limits/start_test()
+	var/obj/item/organ/internal/brain/brain = new(null)
+	brain.set_max_damage(200)
+
+	TEST_ASSERT_EQUAL(brain.damage_reduction, 0.5, "The brain did not use the standard internal organ damage reduction.")
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(100), 20, "A traumatic hit exceeded ten percent of the brain's maximum health.")
+
+	brain.set_damage(90)
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 10, "Traumatic damage was not limited by the fifty percent total ceiling.")
+
+	brain.set_damage(100)
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 0, "Traumatic damage exceeded the fifty percent total ceiling.")
+
+	brain.take_internal_damage(20)
+	TEST_ASSERT_EQUAL(brain.get_damage(), 120, "Direct internal brain damage was incorrectly limited by the traumatic damage ceiling.")
+
+	qdel(brain)
+	TEST_PASS("Brain trauma is reduced, limited per hit, and capped without limiting direct internal damage.")
+	return TRUE
 
 #undef IMMUNE
 #undef SUCCESS

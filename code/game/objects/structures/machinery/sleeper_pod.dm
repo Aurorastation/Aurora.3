@@ -246,7 +246,7 @@
 		return FALSE
 
 	if(display_loading_message)
-		user.visible_message(SPAN_NOTICE("[user] starts putting [victim] into \the [src]."), SPAN_NOTICE("You start putting [victim] into \the [src]."), range = 3)
+		user.visible_message(SPAN_NOTICE("[user] starts putting [victim] into \the [src]."), SPAN_NOTICE("You start putting [victim] into \the [src]."), vision_distance = 3)
 
 	if(do_mob(user, victim, 2 SECONDS, needhand = FALSE))
 		if(occupant)
@@ -350,9 +350,9 @@
 
 	if(display_loading_message)
 		if(M == user)
-			visible_message("\The [user] starts climbing into \the [src].")
+			visible_message("\The [user] starts climbing into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("\The [user] starts putting [M] into \the [src].")
+			visible_message("\The [user] starts putting [M] into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(occupant)

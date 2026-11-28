@@ -306,6 +306,19 @@
 	greatcoat["greatcoat, brown"] = /obj/item/clothing/suit/storage/toggle/greatcoat/brown
 	gear_tweaks += new /datum/gear_tweak/path(greatcoat)
 
+/datum/gear/suit/greatcoat_recolors
+	display_name = "colorable greatcoats selection"
+	description = "A greatcoat capable of being recolored."
+	path = /obj/item/clothing/suit/storage/toggle/greatcoat/recolor
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
+/datum/gear/suit/greatcoat_recolors/New()
+	..()
+	var/list/greatcoat = list()
+	greatcoat["greatcoat"] = /obj/item/clothing/suit/storage/toggle/greatcoat/recolor
+	greatcoat["greatcoat, alt"] = /obj/item/clothing/suit/storage/toggle/greatcoat/recolor/alt
+	gear_tweaks += new /datum/gear_tweak/path(greatcoat)
+
 /datum/gear/suit/ian
 	display_name = "worn shirt"
 	description = "A worn out, curiously comfortable t-shirt with a picture of Ian."
@@ -313,7 +326,7 @@
 
 
 /datum/gear/suit/winter
-	display_name = "winter coat selection"
+	display_name = "departmental winter coat selection"
 	description = "A selection of coats for the thermally challenged."
 	path = /obj/item/clothing/suit/storage/hooded/wintercoat
 
@@ -332,13 +345,23 @@
 	wintercoat["winter coat, hydroponics"] = /obj/item/clothing/suit/storage/hooded/wintercoat/hydro
 	wintercoat["winter coat, operations"] = /obj/item/clothing/suit/storage/hooded/wintercoat/cargo
 	wintercoat["winter coat, mining"] = /obj/item/clothing/suit/storage/hooded/wintercoat/miner
+	wintercoat["parka, vintage"] = /obj/item/clothing/suit/storage/hooded/wintercoat/parka/vintage
+	wintercoat["winter jacket"] = /obj/item/clothing/suit/storage/hooded/wintercoat/jacket
 	gear_tweaks += new /datum/gear_tweak/path(wintercoat)
 
 /datum/gear/suit/winter_colorable
-	display_name = "colorable winter coat"
+	display_name = "colorable winter coat selection"
 	description = "A colorable winter coat for the thermally challenged."
 	path = /obj/item/clothing/suit/storage/hooded/wintercoat/colorable
-	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
+/datum/gear/suit/winter_colorable/New()
+	..()
+	var/list/wintercoat_colorable = list()
+	wintercoat_colorable["winter coat"] = /obj/item/clothing/suit/storage/hooded/wintercoat/colorable
+	wintercoat_colorable["parka"] = /obj/item/clothing/suit/storage/hooded/wintercoat/parka/colorable
+	wintercoat_colorable["winter jacket"] = /obj/item/clothing/suit/storage/hooded/wintercoat/jacket/colorable
+	gear_tweaks += new /datum/gear_tweak/path(wintercoat_colorable)
 
 /datum/gear/suit/highloft_colorable
 	display_name = "colorable high loft jacket"
@@ -660,3 +683,26 @@ ABSTRACT_TYPE(/datum/gear/suit/miscellaneous)
 	description = "A heavy threaded tweed gray jacket. For a different sort of Gentleman."
 	path = /obj/item/clothing/suit/storage/toggle/wizrobe/gentlecoat
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
+
+/datum/gear/suit/reade_racing_jacket
+	display_name = "reade extreme racing jackets selection"
+	description = "A selection of racing jackets often seen on those at once involved in the underground racing scenes of Reade."
+	path = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+	origin_restriction = list(/singleton/origin_item/origin/reade, /singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel, /singleton/origin_item/origin/ipc_tau_ceti)
+
+/datum/gear/suit/reade_racing_jacket/New()
+	..()
+	var/list/jackets = list()
+	jackets["racing jacket, no decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing
+	jackets["racing jacket, black-and-white checkers decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/checker
+	jackets["racing jacket, eagle decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/eagle
+	jackets["racing jacket, eagle decal variant"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/eagle2
+	jackets["racing jacket, skull decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/skull
+	jackets["racing jacket, flame decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/flames
+	jackets["racing jacket, knife decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/knife
+	jackets["racing jacket, crown decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/crown
+	jackets["racing jacket, zombie decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/zombie
+	jackets["racing jacket, cat decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/cat
+
+	gear_tweaks += new /datum/gear_tweak/path(jackets)

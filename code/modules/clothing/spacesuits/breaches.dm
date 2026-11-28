@@ -115,9 +115,9 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 				amount -= needs
 
 			if(existing.damtype == DAMAGE_BRUTE)
-				T.visible_message("<span class = 'warning'>\The [existing.descriptor] on [src] gapes wider!</span>")
+				T.visible_message("<span class = 'warning'>\The [existing.descriptor] on [src] gapes wider!</span>", visible_message_flags = LOCAL_MESSAGE)
 			else if(existing.damtype == DAMAGE_BURN)
-				T.visible_message("<span class = 'warning'>\The [existing.descriptor] on [src] widens!</span>")
+				T.visible_message("<span class = 'warning'>\The [existing.descriptor] on [src] widens!</span>", visible_message_flags = LOCAL_MESSAGE)
 
 	if (amount)
 		//Spawn a new breach.
@@ -131,9 +131,9 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 		B.holder = src
 
 		if(B.damtype == DAMAGE_BRUTE)
-			T.visible_message("<span class = 'warning'>\A [B.descriptor] opens up on [src]!</span>")
+			T.visible_message("<span class = 'warning'>\A [B.descriptor] opens up on [src]!</span>", visible_message_flags = LOCAL_MESSAGE)
 		else if(B.damtype == DAMAGE_BURN)
-			T.visible_message("<span class = 'warning'>\A [B.descriptor] marks the surface of [src]!</span>")
+			T.visible_message("<span class = 'warning'>\A [B.descriptor] marks the surface of [src]!</span>", visible_message_flags = LOCAL_MESSAGE)
 
 	calc_breach_damage()
 
@@ -176,11 +176,12 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 /obj/item/clothing/suit/space/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/stack/material))
 		var/repair_power = 0
-		switch(attacking_item.get_material_name())
-			if(DEFAULT_WALL_MATERIAL)
-				repair_power = 2
-			if("plastic")
-				repair_power = 1
+		var/obj/item/stack/material/repair_stack = attacking_item
+		var/singleton/material/repair_material = repair_stack.get_material()
+		if(repair_material?.type == MATERIAL_STEEL)
+			repair_power = 2
+		else if(repair_material?.type == MATERIAL_PLASTIC)
+			repair_power = 1
 
 		if(!repair_power)
 			return

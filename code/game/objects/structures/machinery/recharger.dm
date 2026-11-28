@@ -30,7 +30,8 @@
 		/obj/item/clothing/mask/smokable/ecig,
 		/obj/item/inductive_charger/handheld,
 		/obj/item/auto_cpr,
-		/obj/item/personal_shield
+		/obj/item/personal_shield,
+		/obj/item/electronic_assembly
 	)
 	var/icon_state_charged = "recharger100"
 	var/icon_state_charging = "recharger"
@@ -192,7 +193,7 @@
 		else if (cell == DEVICE_NO_CELL)
 			LOG_DEBUG("recharger: Item [DEBUG_REF(charging)] was in charger, but claims to have no internal cell slot; booting item.")
 			charging.forceMove(loc)
-			charging.visible_message("\The [charging] falls out of [src].")
+			charging.visible_message("\The [charging] falls out of [src].", visible_message_flags = (ismob(charging) ? NONE : LOCAL_MESSAGE))
 			charging = null
 
 /obj/structure/machinery/recharger/emp_act(severity)

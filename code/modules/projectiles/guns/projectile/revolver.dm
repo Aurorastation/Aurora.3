@@ -81,7 +81,7 @@
 	. += ..()
 	. += "In order to accurately fire this revolver, it must be wielded with both hands. Additionally, if you fire this revolver unwielded and you are not a G2 or Unathi, you will drop it."
 
-/obj/item/gun/projectile/revolver/mateba/captain/handle_post_fire(mob/user)
+/obj/item/gun/projectile/revolver/mateba/captain/post_fire(mob/user)
 	..()
 	if(wielded)
 		return
@@ -187,6 +187,7 @@
 	var/list/secondary_loaded = list()
 	var/list/tertiary_loaded = list()
 	fire_delay = ROF_INTERMEDIATE
+	has_unique_gun_action = TRUE
 
 /obj/item/gun/projectile/revolver/lemat/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -248,7 +249,7 @@
 
 	chamber_offset = 0
 	visible_message(SPAN_WARNING("\The [usr] spins the cylinder of \the [src]!"), \
-	SPAN_NOTICE("You hear something metallic spin and click."))
+	blind_message = SPAN_NOTICE("You hear something metallic spin and click."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(src.loc, 'sound/weapons/revolver_spin.ogg', 100, 1)
 	if(!flipped_firing)
 		loaded = shuffle(loaded)

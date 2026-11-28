@@ -20,14 +20,14 @@ Protectiveness | Armor %
 			80 = 80%
 */
 
-/obj/item/clothing/suit/armor/material
+ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	name = "armor"
-	default_material = DEFAULT_WALL_MATERIAL
+	default_material = MATERIAL_STEEL
 
 /obj/item/clothing/suit/armor/material/makeshift
 	name = "sheet armor"
 	desc = "This appears to be two 'sheets' of a material held together by cable."
-	icon = 'icons/obj/clothing/material_armor.dmi'
+	icon = 'icons/obj/item/clothing/material_armor.dmi'
 	icon_state = "material_armor"
 	item_state = "material_armor"
 	contained_sprite = 1
@@ -37,15 +37,15 @@ Protectiveness | Armor %
 	pocket_slots = 1
 
 /obj/item/clothing/suit/armor/material/makeshift/plasteel
-	default_material = "plasteel"
+	default_material = MATERIAL_PLASTEEL
 
 /obj/item/clothing/suit/armor/material/makeshift/glass
-	default_material = "glass"
+	default_material = MATERIAL_GLASS
 
 /obj/item/material/armor_plating
 	name = "armor plating"
 	desc = "A sheet designed to protect something."
-	icon = 'icons/obj/clothing/material_armor.dmi'
+	icon = 'icons/obj/item/clothing/material_armor.dmi'
 	icon_state = "armor_plate"
 	unbreakable = TRUE
 	force_divisor = 0.05
@@ -75,7 +75,7 @@ Protectiveness | Armor %
 			to_chat(user, SPAN_WARNING("Both plates need to be the same type of material."))
 			return
 		//TODO: Possible better animations
-		var/obj/item/clothing/suit/armor/material/makeshift/new_armor = new(src.loc, src.material.name)
+		var/obj/item/clothing/suit/armor/material/makeshift/new_armor = new(src.loc, src.material)
 		user.drop_from_inventory(src,new_armor)
 		user.drop_from_inventory(second_plate,new_armor)
 		user.put_in_hands(new_armor)
@@ -90,7 +90,7 @@ Protectiveness | Armor %
 	name = "bucket helmet"
 	desc = "It's a bucket with a large hole cut into it.  You could wear it on your head."
 	flags_inv = HIDEEARS|HIDEEYES|BLOCKHAIR
-	icon = 'icons/obj/clothing/material_armor.dmi'
+	icon = 'icons/obj/item/clothing/material_armor.dmi'
 	item_icons = list(
 		BP_L_HAND = 'icons/mob/items/lefthand_janitor.dmi',
 		BP_R_HAND = 'icons/mob/items/righthand_janitor.dmi',
@@ -106,7 +106,7 @@ Protectiveness | Armor %
 
 /obj/item/clothing/head/helmet/bucket/wood
 	name = "wooden bucket helmet"
-	icon = 'icons/obj/clothing/material_armor.dmi'
+	icon = 'icons/obj/item/clothing/material_armor.dmi'
 	icon_state = "woodbucket"
 	item_state = "woodbucket"
 	contained_sprite = 1
@@ -116,7 +116,7 @@ Protectiveness | Armor %
 		var/obj/item/stack/material/S = attacking_item
 		if(S.use(2))
 			to_chat(user, SPAN_NOTICE("You apply some [S.material.use_name] to \the [src]. "))
-			var/obj/item/clothing/head/helmet/material/makeshift/helmet = new(null, S.material.name)
+			var/obj/item/clothing/head/helmet/material/makeshift/helmet = new(null, S.material.type)
 			user.put_in_hands(helmet)
 			user.drop_from_inventory(src)
 			qdel(src)
@@ -129,19 +129,19 @@ Protectiveness | Armor %
 /obj/item/clothing/head/helmet/material
 	name = "helmet"
 	flags_inv = HIDEEARS|HIDEEYES|BLOCKHAIR
-	default_material = DEFAULT_WALL_MATERIAL
+	default_material = MATERIAL_STEEL
 	has_storage = FALSE
 
 /obj/item/clothing/head/helmet/material/makeshift
 	name = "bucket helmet"
 	desc = "A bucket with plating applied to the outside."
-	icon = 'icons/obj/clothing/material_armor.dmi'
+	icon = 'icons/obj/item/clothing/material_armor.dmi'
 	icon_state = "material_helmet"
 	item_state = "material_helmet"
 	contained_sprite = 1
 
 /obj/item/clothing/head/helmet/material/makeshift/plasteel
-	default_material = "plasteel"
+	default_material = MATERIAL_PLASTEEL
 
 /obj/item/clothing/suit/armor/material/makeshift/trenchcoat
 	name = "armored trenchcoat"
@@ -156,7 +156,7 @@ Protectiveness | Armor %
 		var/obj/item/clothing/suit/storage/toggle/trench/kelly = attacking_item
 		user.drop_from_inventory(src)
 		user.drop_from_inventory(kelly)
-		var/obj/item/clothing/suit/armor/material/makeshift/trenchcoat/new_armor = new(null, src.material.name)
+		var/obj/item/clothing/suit/armor/material/makeshift/trenchcoat/new_armor = new(null, src.material.type)
 		user.put_in_hands(new_armor)
 		qdel(src)
 		qdel(kelly)

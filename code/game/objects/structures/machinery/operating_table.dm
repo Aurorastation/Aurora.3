@@ -26,8 +26,7 @@
 	///The connected surgery computer
 	var/obj/structure/machinery/computer/operating/computer = null
 
-	/// If the patient must be lying on this surgery table for it to set the patient as occupant.
-	var/occupant_must_be_lying = TRUE
+	surgery_surface = TRUE
 
 /obj/structure/machinery/optable/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -43,8 +42,11 @@
 	LAZYADD(can_buckle, /mob/living)
 	buckle_delay = 30
 
-	RegisterSignal(loc, COMSIG_ATOM_ENTERED, PROC_REF(mark_patient))
-	RegisterSignal(loc, COMSIG_ATOM_EXITED, PROC_REF(unmark_patient))
+	var/static/list/loc_connections = list(
+		COMSIG_ATOM_ENTERED = PROC_REF(mark_patient),
+		COMSIG_ATOM_EXITED = PROC_REF(unmark_patient),
+	)
+	AddElement(/datum/element/connect_loc, loc_connections)
 
 	return INITIALIZE_HINT_LATELOAD
 
@@ -58,8 +60,6 @@
 
 /obj/structure/machinery/optable/Destroy()
 	STOP_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
-	UnregisterSignal(loc, COMSIG_ATOM_ENTERED)
-	UnregisterSignal(loc, COMSIG_ATOM_EXITED)
 
 	//If we have a computer, ask it to unhook us, clear the reference anyways just to be sure
 	if(computer)
@@ -67,10 +67,8 @@
 	computer = null
 
 	//If there's an occupant, ensure to release the view before dropping the weakref
-	var/occupant_resolved = occupant?.resolve()
-	if(occupant_resolved)
-		release_view(occupant_resolved)
-	occupant = null
+	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
+	clear_occupant(occupant_resolved)
 
 	. = ..()
 
@@ -89,15 +87,13 @@
 		return
 
 	//Stop processing only if it's not the occupant, or the occupant doesn't exist
-	var/occupant_resolved = occupant?.resolve()
+	var/mob/living/carbon/human/occupant_resolved = get_valid_occupant()
 	if(isnull(occupant_resolved) || potential_patient == occupant_resolved)
 		STOP_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 
 		//If it was the occupant, clear the var and give him back the view, and turn off the suppressor
 		if(potential_patient == occupant_resolved)
-			suppressing = FALSE
-			occupant = null //Null the weakref
-			release_view(potential_patient)
+			clear_occupant(occupant_resolved)
 
 		//Reprocess the icon state at the end
 		refresh_icon_state()
@@ -128,6 +124,28 @@
 
 	patient.reset_view(null)
 
+/**
+ * Clears the current occupant state and releases their view.
+ */
+/obj/structure/machinery/optable/proc/clear_occupant(mob/living/carbon/human/occupant_resolved)
+	suppressing = FALSE
+	occupant = null
+	if(occupant_resolved)
+		release_view(occupant_resolved)
+
+/**
+ * Resolves the occupant weakref and clears it if the patient is no longer valid for this table.
+ */
+/obj/structure/machinery/optable/proc/get_valid_occupant()
+	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
+	if(occupant_resolved && occupant_resolved.loc == loc && (!occupant_must_be_lying || occupant_resolved.lying))
+		return occupant_resolved
+
+	if(occupant || suppressing)
+		clear_occupant(occupant_resolved)
+
+	return null
+
 /obj/structure/machinery/optable/ex_act(severity)
 	switch(severity)
 		if(1.0)
@@ -145,12 +163,12 @@
 /obj/structure/machinery/optable/attack_hand(mob/user)
 	. = ..()
 	if((user.mutations & HULK))
-		visible_message(SPAN_DANGER("\The [user] destroys \the [src]!"))
+		visible_message(SPAN_DANGER("\The [user] destroys \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		density = FALSE
 		qdel(src)
 		return
 
-	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
+	var/mob/living/carbon/human/occupant_resolved = get_valid_occupant()
 	if(!occupant_resolved)
 		to_chat(user, SPAN_WARNING("There is nobody on \the [src]. It would be pointless to turn the suppressor on."))
 		return TRUE
@@ -163,8 +181,10 @@
 		user.visible_message(SPAN_WARNING("\The [user] begins switching [suppressing ? "off" : "on"] \the [src]'s neural suppressor."))
 		if(!do_after(user, 3 SECONDS, src, DO_UNIQUE))
 			return
+		occupant_resolved = get_valid_occupant()
 		if(!occupant_resolved)
 			to_chat(user, SPAN_WARNING("There is nobody on \the [src]. It would be pointless to turn the suppressor on."))
+			return TRUE
 
 		suppressing = !suppressing
 		user.visible_message(SPAN_NOTICE("\The [user] switches [suppressing ? "on" : "off"] \the [src]'s neural suppressor."), intent_message = BUTTON_FLICK)
@@ -176,7 +196,7 @@
 /obj/structure/machinery/optable/proc/refresh_icon_state()
 	SHOULD_NOT_SLEEP(TRUE)
 
-	var/mob/living/carbon/human/human_occupant = occupant?.resolve()
+	var/mob/living/carbon/human/human_occupant = get_valid_occupant()
 
 	if(istype(human_occupant) && human_occupant.lying && !(human_occupant.isSynthetic()))
 		//If there's a bad condition, set the critical table icon
@@ -194,8 +214,8 @@
 /obj/structure/machinery/optable/proc/check_occupant(seconds_per_tick)
 	SHOULD_NOT_SLEEP(TRUE)
 
+	var/mob/living/carbon/human/occupant_resolved = get_valid_occupant()
 	refresh_icon_state()
-	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
 
 	//If the occupant is not set
 	if(!occupant_resolved)
@@ -241,21 +261,19 @@
  * Returns `TRUE` if the patient was taken, `FALSE` otherwise
  */
 /obj/structure/machinery/optable/proc/take_occupant(mob/living/carbon/patient, mob/living/carbon/giver)
-	SHOULD_NOT_SLEEP(TRUE)
-
 	//No point if there's no patient
 	if(!istype(patient))
 		return FALSE
 
 	//Someone is already on the table
-	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
+	var/mob/living/carbon/human/occupant_resolved = get_valid_occupant()
 	if(occupant_resolved)
 		return FALSE
 
 	if(patient == giver) //Putting yourself on the table
 		giver.visible_message("\The [giver] climbs on \the [src].", "You climb on \the [src].")
 	else //Putting someone else on the table, or noone
-		visible_message(SPAN_NOTICE("\The [patient] has been laid on \the [src] by \the [giver]."))
+		visible_message(SPAN_NOTICE("\The [patient] has been laid on \the [src] by \the [giver]."), visible_message_flags = LOCAL_MESSAGE)
 
 	//Add the fingerprints and fibers of both the giver and the patient
 	add_fingerprint(giver)
@@ -292,7 +310,7 @@
 		return
 
 	//It's already occupied, spessbro
-	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
+	var/mob/living/carbon/human/occupant_resolved = get_valid_occupant()
 	if(occupant_resolved)
 		to_chat(usr, SPAN_NOTICE(SPAN_BOLD("\The [src] is already occupied!")))
 		return
@@ -303,9 +321,9 @@
 			return
 
 		if(patient == user)
-			user.visible_message(SPAN_NOTICE("\The [user] starts climbing onto \the [src]."), SPAN_NOTICE("You start climbing onto \the [src]."), range = 3)
+			user.visible_message(SPAN_NOTICE("\The [user] starts climbing onto \the [src]."), SPAN_NOTICE("You start climbing onto \the [src]."), vision_distance = 3)
 		else
-			user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [patient] onto \the [src]."), SPAN_NOTICE("You start putting \the [patient] onto \the [src]."), range = 3)
+			user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [patient] onto \the [src]."), SPAN_NOTICE("You start putting \the [patient] onto \the [src]."), vision_distance = 3)
 
 		//Move the patient on the table after a short delay and buckle him
 		if(do_mob(user, patient, 1 SECOND, needhand = FALSE))
@@ -320,7 +338,7 @@
 /obj/structure/machinery/optable/proc/check_table(mob/living/patient, mob/user)
 	check_occupant()
 	var/mob/living/carbon/human/occupant_resolved = occupant?.resolve()
-	if(patient.bucklecheck(user))
+	if(!patient.bucklecheck(user))
 		return FALSE
 	if(occupant_resolved && get_turf(occupant_resolved) == get_turf(src) && occupant_resolved.lying)
 		to_chat(user, SPAN_WARNING("\The [src] is already occupied!"))
@@ -334,11 +352,11 @@
 
 
 /obj/structure/machinery/optable/grab_attack(obj/item/grab/G, mob/user)
-	if(isliving(G.grabbed) && check_table(G.grabbed))
+	if(isliving(G.grabbed) && check_table(G.grabbed, user))
 		if(G.grabbed == user)
-			user.visible_message(SPAN_NOTICE("\The [user] starts climbing onto \the [src]."), SPAN_NOTICE("You start climbing onto \the [src]."), range = 3)
+			user.visible_message(SPAN_NOTICE("\The [user] starts climbing onto \the [src]."), SPAN_NOTICE("You start climbing onto \the [src]."), vision_distance = 3)
 		else
-			user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [G.grabbed] onto \the [src]."), SPAN_NOTICE("You start putting \the [G.grabbed] onto \the [src]."), range = 3)
+			user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [G.grabbed] onto \the [src]."), SPAN_NOTICE("You start putting \the [G.grabbed] onto \the [src]."), vision_distance = 3)
 		if(do_mob(user, G.grabbed, 1 SECOND, needhand = FALSE))
 			take_occupant(G.grabbed, user)
 			qdel(G)
@@ -371,7 +389,7 @@
 
 /obj/structure/machinery/optable/robotics/move_patient_to_table(mob/living/carbon/patient, mob/living/carbon/giver)
 	buckle(patient, giver)
-	visible_message(SPAN_NOTICE("[giver] buckles [patient] to \the [src]."))
+	visible_message(SPAN_NOTICE("[giver] buckles [patient] to \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/optable/robotics/buckle(atom/movable/buckling_atom, mob/user)
 	. = ..()

@@ -256,16 +256,16 @@ and some alternative things that are toxic to other life, such as radium and mut
 	if (life_tick % LIFETICK_INTERVAL_LESS == 0)
 		if (bad_internal_organs.len)
 			for (var/obj/item/organ/O in bad_internal_organs)
-				var/CL = O.damage
+				var/CL = O.get_damage()
 				var/value
 				if(total_radiation > 0)
 					value = min(CL, total_radiation, 2 * DS.healing_factor * LIFETICK_INTERVAL_LESS)
-					O.damage += value/-1.5
+					O.add_damage(value/-1.5)
 					total_radiation -= value
 					CL = getCloneLoss()
 
 				value = min(CL, DS.stored_energy, 1 * DS.healing_factor * LIFETICK_INTERVAL_LESS)
-				O.damage += value/-3
+				O.add_damage(value/-3)
 				DS.stored_energy -= value
 
 	//Last up, growing brand new limbs and organs to replace those lost or removed.
@@ -557,7 +557,7 @@ The nymph has a chance to inherit each language. */
 	else if(gestalt.stat == DEAD)
 		to_chat(src, SPAN_DANGER("Your Gestalt is not responding! Something might have happened to it!"))
 	else
-		gestalt.key = key
+		client.transfer_key_to_mob(gestalt)
 		remove_verb(gestalt, /mob/living/carbon/alien/diona/proc/switch_to_gestalt)
 		add_verb(gestalt, /mob/living/carbon/human/proc/switch_to_nymph)
 		gestalt.client.init_verbs()
@@ -578,7 +578,7 @@ The nymph has a chance to inherit each language. */
 		if(C == gestalt)
 			C.nutrition += REGROW_FOOD_REQ * 0.75
 			C.DS.stored_energy += REGROW_ENERGY_REQ * 0.75
-			C.key = src.key
+			src.client.transfer_key_to_mob(C)
 			if(C.DS.regen_limb)
 				C.DS.regen_limb.Invoke()
 				if(C.DS.regen_extra)

@@ -56,7 +56,7 @@
 			to_chat(user, SPAN_WARNING("You need to set a destination first!"))
 
 	else if(attacking_item.tool_behaviour == TOOL_PEN)
-		switch(alert("What would you like to alter?",,"Title","Description", "Cancel"))
+		switch(tgui_alert(usr, "What would you like to alter?", , list("Title", "Description", "Cancel")))
 			if("Title")
 				var/str = sanitizeSafe(input(usr,"Label text?","Set label",""), MAX_NAME_LEN)
 				if(!str || !length(str))
@@ -256,7 +256,7 @@
 	item_state = "dest_tagger"
 	contained_sprite = TRUE
 	var/currTag = 0
-	matter = list(DEFAULT_WALL_MATERIAL = 250, MATERIAL_GLASS = 140)
+	matter = list(MATERIAL_STEEL = 250, MATERIAL_GLASS = 140)
 	w_class = WEIGHT_CLASS_SMALL
 	obj_flags = OBJ_FLAG_CONDUCTABLE
 	slot_flags = SLOT_BELT

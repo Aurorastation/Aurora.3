@@ -10,6 +10,7 @@
 	explosion_resistance = 1
 	layer = BELOW_WINDOW_LAYER
 	maxhealth = OBJECT_HEALTH_FRAGILE
+	supports_painting = TRUE
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
 		LASER = ARMOR_LASER_SMALL,
@@ -18,9 +19,9 @@
 	var/destroyed = 0
 
 /obj/structure/grille/get_damage_condition_hints(mob/user, distance, is_adjacent)
-	if(health < initial(health))
+	if(health < maxhealth)
 		var/state
-		var/current_damage = health / initial(health)
+		var/current_damage = health / maxhealth
 		switch(current_damage)
 			if(0 to 0.3)
 				state = SPAN_DANGER("The grille is barely in one piece!")
@@ -191,6 +192,11 @@
 	add_damage(damage * 0.2)
 
 /obj/structure/grille/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return TRUE
+
 	if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 		if(!shock(user, 100))
 			playsound(loc, 'sound/items/Wirecutter.ogg', 100, 1)

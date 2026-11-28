@@ -193,8 +193,7 @@
 	pixel_x = -22;
 	name = "Cargo Hold #4 Shutters";
 	id = "lone_spacer_cargo3";
-	pixel_y = 5;
-	req_access = list(243)
+	pixel_y = 5
 	},
 /obj/effect/floor_decal/industrial/outline/research,
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -202,6 +201,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/anomaly_container,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "be" = (
@@ -212,7 +212,7 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/lone_spacer,
+/obj/effect/map_effect/marker/airlock/external/lone_spacer,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = -27;
 	dir = 4
@@ -547,11 +547,11 @@
 	pixel_x = 22;
 	name = "Cargo Hold #2 Shutters";
 	id = "lone_spacer_cargo2";
-	pixel_y = 5;
-	req_access = list(243)
+	pixel_y = 5
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/portable_atmospherics/canister/empty,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "gi" = (
@@ -567,10 +567,10 @@
 	pixel_x = -22;
 	name = "Cargo Hold #1 Shutters";
 	id = "lone_spacer_cargo1";
-	pixel_y = -1;
-	req_access = list(243)
+	pixel_y = -1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "go" = (
@@ -661,9 +661,8 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "hf" = (
-/turf/simulated/wall/shuttle/space_ship/mercenary{
-	can_open = 1
-	},
+/obj/effect/map_effect/marker/fake_wall,
+/turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/shuttle/lone_spacer/fore_hall)
 "hh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -850,10 +849,10 @@
 	pixel_x = 22;
 	name = "Cargo Hold #4 Shutters";
 	id = "lone_spacer_cargo3";
-	pixel_y = 5;
-	req_access = list(243)
+	pixel_y = 5
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "jl" = (
@@ -1049,10 +1048,10 @@
 	pixel_x = 22;
 	name = "Cargo Hold #3 Shutters";
 	id = "lone_spacer_cargo4";
-	pixel_y = -1;
-	req_access = list(243)
+	pixel_y = -1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "nQ" = (
@@ -1077,7 +1076,7 @@
 "oZ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/airlock/lone_spacer,
+/obj/effect/map_effect/marker/airlock/external/lone_spacer,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = -29;
@@ -1385,8 +1384,7 @@
 "tA" = (
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
-	name = "Bridge";
-	req_access = list(243)
+	name = "Bridge"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -1398,6 +1396,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/disposalpipe/segment,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/bridge)
 "tQ" = (
@@ -1738,7 +1737,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/effect/map_effect/marker/airlock/lone_spacer,
+/obj/effect/map_effect/marker/airlock/external/lone_spacer,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
@@ -1749,13 +1748,13 @@
 /area/shuttle/lone_spacer/starboard_nacelle)
 "zJ" = (
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/lone_spacer{
-	dir = 4;
-	req_access = list(243)
+	dir = 4
 	},
 /obj/item/radio/intercom/expedition/hailing/north{
 	pixel_y = 19
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "zV" = (
@@ -1877,8 +1876,7 @@
 	name = "Cargo Hold #2 Window Shutters";
 	id = "lone_spacer_harvesting_shutters";
 	dir = 1;
-	pixel_y = 28;
-	req_access = list(243)
+	pixel_y = 28
 	},
 /obj/structure/table/rack/folding_table,
 /obj/item/toy/comic/inspector{
@@ -1890,6 +1888,7 @@
 	pixel_x = -8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor,
 /area/shuttle/lone_spacer/storage)
 "CC" = (
@@ -2148,10 +2147,10 @@
 /area/shuttle/lone_spacer/bridge)
 "Ha" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 1;
-	req_access = list(243)
+	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "Hb" = (
@@ -2183,13 +2182,13 @@
 /area/space)
 "HF" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 8;
-	req_access = list(243)
+	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/noticeboard{
 	pixel_y = 32
 	},
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "Ie" = (
@@ -2212,9 +2211,9 @@
 /turf/simulated/floor/marble,
 /area/shuttle/lone_spacer/washroom)
 "IA" = (
+/obj/effect/map_effect/marker/fake_wall,
 /turf/simulated/wall/shuttle/space_ship/mercenary{
-	color = "#565454";
-	can_open = 1
+	color = "#565454"
 	},
 /area/shuttle/lone_spacer/fore_hall)
 "IB" = (
@@ -2496,10 +2495,10 @@
 	pixel_x = -22;
 	name = "Cargo Hold #2 Shutters";
 	id = "lone_spacer_cargo2";
-	pixel_y = 5;
-	req_access = list(243)
+	pixel_y = 5
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "Ok" = (

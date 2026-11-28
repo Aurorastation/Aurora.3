@@ -30,11 +30,12 @@
 		armor_flags = armor_type
 	if(hidden)
 		hidden = TRUE
-
-// Takes in incoming damage value
-// Applies state changes to self, holder, and whatever else caused by damage mitigation
-// Returns modified damage, a list to allow for flag modification or damage conversion, in the same format as the arguments.
-/datum/component/armor/proc/apply_damage_modifications(damage, damage_type, damage_flags, mob/living/victim, armor_pen, silent = FALSE)
+/**
+ * Takes in incoming damage value
+ * Applies state changes to self, holder, and whatever else caused by damage mitigation
+ * Returns modified damage, a list to allow for flag modification or damage conversion, in the same format as the arguments.
+ */
+/datum/component/armor/proc/apply_damage_modifications(damage, damage_type, damage_flags, mob/living/victim, armor_pen, silent = FALSE, check_armor)
 	if(armor_flags & ARMOR_TYPE_EXOSUIT)
 		if(prob(get_blocked(damage_type, damage_flags, armor_pen) * 100)) //extra removal of sharp and edge on account of us being big robots
 			damage_flags &= ~(DAMAGE_FLAG_SHARP | DAMAGE_FLAG_EDGE)
@@ -42,16 +43,15 @@
 	if(damage <= 0)
 		return args.Copy()
 
-
-	var/blocked = get_blocked(damage_type, damage_flags, armor_pen, damage)
-	on_blocking(damage, damage_type, damage_flags, armor_pen, blocked)
+	var/blocked = get_blocked(damage_type, damage_flags, armor_pen, damage, check_armor)
+	on_blocking(damage, damage_type, damage_flags, armor_pen, blocked, victim)
 
 	// Blocking values that mean the damage was under armor, so all dangerous flags are removed (edge/sharp)
 	var/armor_border_blocking = 1 - (under_armor_mult * 1/armor_range_mult)
 	if(blocked >= armor_border_blocking)
 		if(damage_flags & DAMAGE_FLAG_LASER)
 			damage *= FLUIDLOSS_CONC_BURN/FLUIDLOSS_WIDE_BURN
-		damage_flags &= ~(DAMAGE_FLAG_SHARP | DAMAGE_FLAG_EDGE | DAMAGE_FLAG_LASER)
+		damage_flags &= ~(DAMAGE_FLAG_SHARP | DAMAGE_FLAG_EDGE | DAMAGE_FLAG_LASER | DAMAGE_FLAG_BULLET)
 	if(damage_type == DAMAGE_RADIATION)
 		damage = max(0, damage - 100 * blocked)
 		silent = TRUE
@@ -64,19 +64,30 @@
 			to_chat(victim, SPAN_NOTICE(partial_block_message))
 	return args.Copy()
 
-/datum/component/armor/proc/on_blocking(damage, damage_type, damage_flags, armor_pen, blocked)
+/datum/component/armor/proc/on_blocking(damage, damage_type, damage_flags, armor_pen, blocked, mob/living/victim)
 
-// A simpler proc used as a helper for above but can also be used externally. Does not modify state.
-/datum/component/armor/proc/get_blocked(damage_type, damage_flags, armor_pen = 0, damage = 5)
-	var/key = get_armor_key(damage_type, damage_flags)
+/**
+ * A simpler proc used as a helper for above but can also be used externally. Does not modify state.
+ * Returns a value between 0 and 1, representing the percentage of damage blocked by this armor component.
+ * armor_pen is subtracted from the armor value before calculating the percentage blocked.
+ * armor_range_mult is used to determine the range of damage that is mitigated by this armor
+ * under_armor_mult is used to determine how much damage is mitigated when the incoming damage is less than or equal to the armor value
+ * over_armor_mult is used to determine how much damage is mitigated when the incoming damage is greater than the armor value
+ */
+/datum/component/armor/proc/get_blocked(damage_type, damage_flags, armor_pen = 0, damage = 5, check_armor)
+	var/key = check_armor
+	if(!key)
+		key = get_armor_key(damage_type, damage_flags)
 	if(!key)
 		return 0
-
-	var/armor = max(0, get_value(key) - armor_pen)
+	var/armor = max(0, get_value(key))
 	if(!armor)
 		return 0
-	var/efficiency = min(damage / (armor_range_mult * armor), 1)
-	var/coef = damage <= armor ? under_armor_mult : over_armor_mult
+	var/armor_after_pen = max(0, armor - armor_pen)
+	if(!armor_after_pen)
+		return 0
+	var/efficiency = min(damage / (armor_range_mult * armor_after_pen), 1)
+	var/coef = damage <= armor_after_pen ? under_armor_mult : over_armor_mult
 	return max(1 - coef * efficiency, 0)
 
 /datum/component/armor/proc/get_value(key)

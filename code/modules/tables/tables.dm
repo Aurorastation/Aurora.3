@@ -7,8 +7,11 @@
 	anchored = TRUE
 	pass_flags_self = PASSTABLE | LETPASSTHROW
 	climbable = TRUE
+	supports_painting = TRUE
 	layer = TABLE_LAYER
 	build_amt = 1
+	surgery_surface = TRUE
+	surgery_odds_modifier = -34
 
 	//Preset shit
 	var/table_mat
@@ -23,7 +26,7 @@
 	var/can_plate = 1
 
 	var/manipulating = 0
-	var/material/reinforced = null
+	var/singleton/material/reinforced = null
 	var/obj/item/stack/dismantle_mat = /obj/item/stack/rods
 
 	// Gambling tables. I'd prefer reinforced with carpet/felt/cloth/whatever, but AFAIK it's either harder or impossible to get /obj/item/stack/material of those.
@@ -31,6 +34,14 @@
 	var/carpeted = 0
 
 	var/list/connections = list("nw0", "ne0", "sw0", "se0")
+
+/obj/structure/table/proc/can_crawl_under()
+	return !flipped && (pass_flags_self & PASSTABLE) && !reinforced
+
+/obj/structure/table/proc/clear_table_crawlers()
+	for(var/mob/living/carbon/human/human in get_turf(src))
+		if(human.crawling_under_table)
+			human.stop_crawling_under_table()
 
 /obj/structure/table/get_damage_condition_hints(mob/user, distance, is_adjacent)
 	if(health < maxhealth)
@@ -110,14 +121,14 @@
 	health -= amount
 	if(health <= 0)
 		if(msg)
-			visible_message(SPAN_WARNING("\The [src] breaks down!"), intent_message = THUNK_SOUND)
+			visible_message(SPAN_WARNING("\The [src] breaks down!"), intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 		return break_to_parts() // if we break and form shards, return them to the caller to do !FUN! things with
 
 /obj/structure/table/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(!damage || !environment_smash)
 		return
 	user.do_attack_animation(src)
-	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"))
+	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	take_damage(damage)
 	return TRUE
 
@@ -133,9 +144,9 @@
 
 /obj/structure/table/Initialize()
 	if(table_mat)
-		material = SSmaterials.get_material_by_name(table_mat)
+		material = SSmaterials.get_material_by_id(table_mat)
 	if(table_reinf)
-		reinforced = SSmaterials.get_material_by_name(table_reinf)
+		reinforced = SSmaterials.get_material_by_id(table_reinf)
 		AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_KNIVES, BULLET = ARMOR_BALLISTIC_MINOR))
 
 	. = ..()
@@ -164,6 +175,7 @@
 	AddElement(/datum/element/connect_loc, loc_connections)
 
 /obj/structure/table/Destroy()
+	clear_table_crawlers()
 	material = null
 	reinforced = null
 	update_connections(1) // Update tables around us to ignore us (material=null forces no connections)
@@ -190,6 +202,8 @@
 
 	reinforced = common_material_add(S, user, "reinforc")
 	if(reinforced)
+		if(!can_crawl_under())
+			clear_table_crawlers()
 		update_desc()
 		queue_icon_update()
 		update_material()
@@ -210,7 +224,7 @@
 
 // Returns the material to set the table to.
 /obj/structure/table/proc/common_material_add(obj/item/stack/material/S, mob/user, verb) // Verb is actually verb without 'e' or 'ing', which is added. Works for 'plate'/'plating' and 'reinforce'/'reinforcing'.
-	var/material/M = S.get_material()
+	var/singleton/material/M = S.get_material()
 	if(!istype(M))
 		to_chat(user, SPAN_WARNING("You cannot [verb]e \the [src] with \the [S]."))
 		return null
@@ -228,7 +242,7 @@
 	return M
 
 // Returns the material to set the table to.
-/obj/structure/table/proc/common_material_remove(mob/user, material/M, delay, what, type_holding, sound)
+/obj/structure/table/proc/common_material_remove(mob/user, singleton/material/M, delay, what, type_holding, sound)
 	if(!M.stack_type)
 		to_chat(user, SPAN_WARNING("You are unable to remove the [what] from this table!"))
 		return M
@@ -258,13 +272,14 @@
 	if(manipulating)
 		return
 	manipulating = TRUE
-	user.visible_message("<b>[user]</b> begins dismantling \the [src].",
-						SPAN_NOTICE("You begin dismantling \the [src]."))
-	if(!W.use_tool(src, user, 20, volume = 50))
-		manipulating = FALSE
-		return
-	user.visible_message("\The [user] dismantles \the [src].",
-						SPAN_NOTICE("You dismantle \the [src]."))
+	if(W && user)
+		user.visible_message("<b>[user]</b> begins dismantling \the [src].",
+							SPAN_NOTICE("You begin dismantling \the [src]."))
+		if(!W.use_tool(src, user, 20, volume = 50))
+			manipulating = FALSE
+			return
+		user.visible_message("\The [user] dismantles \the [src].",
+							SPAN_NOTICE("You dismantle \the [src]."))
 	new dismantle_mat(src.loc)
 	qdel(src)
 
@@ -286,7 +301,7 @@
 			S = reinforced.place_shard(loc)
 			if(S) shards += S
 	if(material)
-		if(material.stack_type && (full_return || prob(20)))
+		if(material?.stack_type && (full_return || prob(20)))
 			material.place_sheet(loc)
 		else
 			S = material.place_shard(loc)
@@ -343,7 +358,7 @@
 		var/tabledirs = 0
 		for(var/direction in list(turn(dir,90), turn(dir,-90)) )
 			var/obj/structure/table/T = locate(/obj/structure/table ,get_step(src,direction))
-			if(T && T.flipped == 1 && T.dir == src.dir && material && T.material && T.material.name == material.name)
+			if(T && T.flipped == 1 && T.dir == src.dir && material && T.material && T.material.type == material.type)
 				type++
 				tabledirs |= direction
 
@@ -436,7 +451,7 @@
 	for(var/obj/structure/table/T in orange(src, 1))
 		var/T_dir = get_dir(src, T)
 		if(T_dir in blocked_dirs) continue
-		if(material && T.material && material.name == T.material.name && flipped == T.flipped)
+		if(material && T.material && material.type == T.material.type && flipped == T.flipped)
 			connection_dirs |= T_dir
 		if(propagate)
 			INVOKE_ASYNC(T, PROC_REF(update_connections))

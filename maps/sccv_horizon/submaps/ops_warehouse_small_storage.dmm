@@ -198,10 +198,6 @@
 /obj/structure/closet/crate/tool,
 /turf/template_noop,
 /area/template_noop)
-"dY" = (
-/obj/structure/reagent_dispensers/extinguisher,
-/turf/template_noop,
-/area/template_noop)
 "eg" = (
 /obj/structure/machinery/portable_atmospherics/canister/chlorine,
 /turf/template_noop,
@@ -322,10 +318,6 @@
 /area/template_noop)
 "hu" = (
 /obj/vehicle/bike/motor/brown,
-/turf/template_noop,
-/area/template_noop)
-"hD" = (
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
 /turf/template_noop,
 /area/template_noop)
 "hY" = (
@@ -463,20 +455,6 @@
 /obj/item/reagent_containers/food/condiment/shaker/spacespice,
 /turf/template_noop,
 /area/template_noop)
-"kO" = (
-/obj/item/reagent_containers/chem_disp_cartridge/espresso,
-/obj/item/reagent_containers/chem_disp_cartridge/espresso,
-/obj/item/reagent_containers/chem_disp_cartridge/espresso,
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
-/obj/item/reagent_containers/chem_disp_cartridge/milk,
-/obj/item/reagent_containers/chem_disp_cartridge/cream,
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
-/obj/item/reagent_containers/chem_disp_cartridge/coffee,
-/turf/template_noop,
-/area/template_noop)
 "kY" = (
 /obj/effect/map_effect/marker/mapmanip/submap/extract/sccv_horizon/ops_warehouse_small_storage,
 /obj/structure/machinery/icecream_vat,
@@ -513,10 +491,6 @@
 "lG" = (
 /obj/structure/table/rack/no_cargo,
 /obj/random/contraband,
-/turf/template_noop,
-/area/template_noop)
-"lI" = (
-/obj/random/cookingoil,
 /turf/template_noop,
 /area/template_noop)
 "lJ" = (
@@ -681,10 +655,6 @@
 /obj/structure/machinery/vending/cigarette{
 	anchored = 0
 	},
-/turf/template_noop,
-/area/template_noop)
-"oz" = (
-/obj/structure/reagent_dispensers/fueltank,
 /turf/template_noop,
 /area/template_noop)
 "oD" = (
@@ -966,11 +936,6 @@
 /obj/effect/decal/cleanable/liquid_fuel,
 /turf/template_noop,
 /area/template_noop)
-"vl" = (
-/obj/effect/map_effect/marker/mapmanip/submap/extract/sccv_horizon/ops_warehouse_small_storage,
-/obj/structure/reagent_dispensers/fueltank,
-/turf/template_noop,
-/area/template_noop)
 "vm" = (
 /obj/effect/map_effect/marker/mapmanip/submap/extract/sccv_horizon/ops_warehouse_small_storage,
 /obj/structure/table/rack/no_cargo,
@@ -1101,11 +1066,6 @@
 /obj/item/organ/internal/eyes/optical_sensor,
 /turf/template_noop,
 /area/template_noop)
-"xF" = (
-/obj/effect/map_effect/marker/mapmanip/submap/extract/sccv_horizon/ops_warehouse_small_storage,
-/obj/structure/reagent_dispensers/extinguisher,
-/turf/template_noop,
-/area/template_noop)
 "xI" = (
 /obj/structure/closet/crate/autakh,
 /turf/template_noop,
@@ -1129,11 +1089,6 @@
 /obj/item/stack/tile/carpet/red,
 /turf/template_noop,
 /area/template_noop)
-"yo" = (
-/obj/structure/reagent_dispensers/fueltank,
-/obj/effect/decal/cleanable/liquid_fuel,
-/turf/template_noop,
-/area/template_noop)
 "yz" = (
 /obj/item/toy/figure/corgi,
 /turf/template_noop,
@@ -1153,11 +1108,6 @@
 /obj/item/circuitboard/destructive_analyzer,
 /obj/item/circuitboard/protolathe,
 /obj/item/circuitboard/rdconsole,
-/turf/template_noop,
-/area/template_noop)
-"zd" = (
-/obj/effect/map_effect/marker/mapmanip/submap/extract/sccv_horizon/ops_warehouse_small_storage,
-/obj/structure/reagent_dispensers/watertank,
 /turf/template_noop,
 /area/template_noop)
 "zi" = (
@@ -1651,10 +1601,6 @@
 /obj/random/dirt_75,
 /turf/template_noop,
 /area/template_noop)
-"NU" = (
-/obj/structure/reagent_dispensers/watertank,
-/turf/template_noop,
-/area/template_noop)
 "Oc" = (
 /obj/effect/map_effect/marker/mapmanip/submap/extract/sccv_horizon/ops_warehouse_small_storage,
 /obj/structure/table/rack/no_cargo,
@@ -1873,12 +1819,6 @@
 /obj/item/clothing/suit/wizrobe/black,
 /obj/item/clothing/suit/wizrobe/black,
 /obj/item/clothing/suit/wizrobe/black,
-/obj/item/clothing/suit/wizrobe/magusblue,
-/obj/item/clothing/suit/wizrobe/magusblue,
-/obj/item/clothing/suit/wizrobe/magusblue,
-/obj/item/clothing/suit/wizrobe/magusred,
-/obj/item/clothing/suit/wizrobe/magusred,
-/obj/item/clothing/suit/wizrobe/magusred,
 /obj/item/clothing/suit/wizrobe/nature,
 /obj/item/clothing/suit/wizrobe/nature,
 /obj/item/clothing/suit/wizrobe/nature,
@@ -3475,13 +3415,13 @@ sW
 Tf
 Gz
 Gz
-lI
+Gz
 xg
 Gz
 Gz
 Gz
 sW
-dY
+Gz
 Gz
 Gz
 ZM
@@ -3492,7 +3432,7 @@ Gt
 Gt
 Gz
 Gz
-xF
+tG
 Gz
 Gz
 Gz
@@ -3551,7 +3491,7 @@ Qb
 sX
 Gz
 lu
-kO
+Gz
 nn
 Gz
 Gz
@@ -3577,7 +3517,7 @@ Sl
 Gz
 Gz
 Vh
-oz
+Gz
 nn
 sW
 iM
@@ -4009,9 +3949,9 @@ Gz
 sW
 vk
 sk
-oz
-yo
-vl
+Gz
+Rn
+tG
 Gz
 Gz
 Gz
@@ -4053,8 +3993,8 @@ Gz
 Gz
 Gz
 Gz
-yo
-oz
+Rn
+Gz
 Rn
 Rn
 uz
@@ -4063,7 +4003,7 @@ Gz
 Gz
 Gz
 AW
-NU
+Gz
 Gz
 Gz
 cm
@@ -4099,11 +4039,11 @@ Gz
 Gz
 Gz
 sW
-yo
+Rn
 Gz
 Rn
 Rn
-yo
+Rn
 nn
 Gz
 Gz
@@ -4292,7 +4232,7 @@ Gz
 Gz
 Gz
 sW
-NU
+Gz
 cU
 Gz
 WG
@@ -5423,8 +5363,8 @@ sW
 Vi
 Gz
 Gz
-NU
-zd
+Gz
+tG
 Gz
 Gz
 Gz
@@ -5470,7 +5410,7 @@ RB
 Gz
 Gz
 Gz
-NU
+Gz
 Gz
 Gz
 Gz
@@ -5516,7 +5456,7 @@ ip
 Gz
 Gz
 Gz
-NU
+Gz
 nn
 Gz
 Gz
@@ -5711,7 +5651,7 @@ Gz
 Gz
 jB
 Gz
-hD
+Gz
 Gz
 iR
 Gz
@@ -5759,7 +5699,7 @@ Ao
 OL
 lu
 lu
-kO
+Gz
 nn
 Gz
 Gz

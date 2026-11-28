@@ -24,8 +24,22 @@
 	var/datum/thrownthing/throwing = null
 	var/throw_speed = 2
 	var/throw_range = 7
+	/// Whether this movable can be thrown while its holder is on harm intent.
+	var/can_throw_on_harm = TRUE
+	/// The alert shown when attempting to throw this movable on harm intent while can_throw_on_harm is FALSE.
+	var/throw_on_harm_alert = "can't throw this on harm intent!"
 	var/moved_recently = 0
 	var/list/grabbed_by
+
+	/// Default speech attribution; punctuation and language may override it.
+	var/verb_say = "says"
+	var/verb_ask = "asks"
+	var/verb_exclaim = "exclaims"
+	var/verb_whisper = "whispers"
+	var/verb_sing = "sings"
+	var/verb_yell = "yells"
+	/// Default language for non-mob speech. Override for configured devices.
+	var/speech_language = LANGUAGE_TCB
 
 	///Base name of the image used for when the item is in someone's hand. Suffixes are added to this. Doubles as legacy overlay_state.
 	var/item_state = null
@@ -130,8 +144,22 @@
 
 	var/atmos_canpass = CANPASS_ALWAYS
 
+	/**
+	 * Mass of an object in Kilograms (Kg) to be used for physics systems and kinematics.
+	 * EG: Linear Impulse (m/s) = Momentum (kg m/s) / Mass (kg)
+	 * Acceleration (m/s^2) = Force (kg m/s^2) / Mass (kg)
+	 *
+	 * This is ASSERTED to ALWAYS be a POSITIVE, NONZERO number. It is therefore always safe to divide by.
+	 *
+	 * For the love of god don't spam #define for each and every single object.
+	 * It's perfectly reasonable to set crowbar/mass = 5.0 and voidsuit/mass = 68.0
+	 * And leave it at that. It's a float. You're going to go insane if you make 10 million defines for it.
+	 **/
+	var/mass = 1.0 //kg
+
 /atom/movable/Initialize(mapload, ...)
 	. = ..()
+	ENFORCE_POSITIVE_MASS(mass)
 	update_emissive_blocker()
 
 	if(opacity)
@@ -447,6 +475,15 @@
 	if(SEND_SIGNAL(hit_atom, COMSIG_ATOM_PREHITBY, src, throwingdatum) & COMSIG_HIT_PREVENTED)
 		return
 	SEND_SIGNAL(src, COMSIG_MOVABLE_IMPACT, hit_atom, throwingdatum)
+	if(isliving(src) && isobj(hit_atom))
+		var/obj/obstacle = hit_atom
+		if(obstacle.density && obstacle.anchored)
+			var/mob/living/thrown_mob = src
+			var/impact_speed = throwingdatum ? throwingdatum.speed : THROWFORCE_SPEED_DIVISOR
+			if(istype(obstacle, /obj/structure/window))
+				thrown_mob.turf_collision(obstacle, impact_speed, SFX_GLASS_CRACK)
+			else
+				thrown_mob.turf_collision(obstacle, impact_speed)
 	return hit_atom.hitby(src, throwingdatum=throwingdatum, hitpush=hitpush)
 
 //decided whether a movable atom being thrown can pass through the turf it is in.
@@ -743,24 +780,22 @@
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
 	/* START Spatial grid stuffs */
-	if(!HAS_SPATIAL_GRID_CONTENTS(src) || !SSspatial_grid.initialized)
-		return
+	if(HAS_SPATIAL_GRID_CONTENTS(src) && SSspatial_grid.initialized)
+		var/turf/old_turf = get_turf(old_loc)
+		var/turf/new_turf = get_turf(src)
 
-	var/turf/old_turf = get_turf(old_loc)
-	var/turf/new_turf = get_turf(src)
+		if(old_turf && new_turf && (old_turf.z != new_turf.z \
+			|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
+			|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
 
-	if(old_turf && new_turf && (old_turf.z != new_turf.z \
-		|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
-		|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
+			SSspatial_grid.exit_cell(src, old_turf)
+			SSspatial_grid.enter_cell(src, new_turf)
 
-		SSspatial_grid.exit_cell(src, old_turf)
-		SSspatial_grid.enter_cell(src, new_turf)
+		else if(old_turf && !new_turf)
+			SSspatial_grid.exit_cell(src, old_turf)
 
-	else if(old_turf && !new_turf)
-		SSspatial_grid.exit_cell(src, old_turf)
-
-	else if(new_turf && !old_turf)
-		SSspatial_grid.enter_cell(src, new_turf)
+		else if(new_turf && !old_turf)
+			SSspatial_grid.enter_cell(src, new_turf)
 	/* END Spatial grid stuffs */
 
 	for(var/datum/dynamic_light_source/light as anything in hybrid_light_sources)
@@ -770,6 +805,8 @@
 		if(!light.source_atom)
 			continue
 		light.source_atom.update_light()
+		if(QDELETED(light))
+			continue
 		if(!isturf(loc))
 			light.find_containing_atom()
 	for(var/datum/static_light_source/L as anything in static_light_sources) // Cycle through the light sources on this atom and tell them to update.
@@ -1215,7 +1252,7 @@
 /atom/movable/proc/begin_falling(var/lastloc, var/below)
 	return
 
-/atom/movable/proc/show_message(msg, type, alt, alt_type) //Message, type of message (1 or 2), alternative message, alt message type (1 or 2)
+/atom/movable/proc/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	return
 
 /**
@@ -1445,9 +1482,11 @@
 	set_light_color(color)
 
 /**
- * Called when a movable is moved by a shuttle. Eventually, God willing, replace this with the TG shuttle version.
+ * Called when a movable is moved by a shuttle.
  */
-/atom/movable/proc/afterShuttleMove(obj/effect/shuttle_landmark/destination)
+/atom/movable/proc/afterShuttleMove(obj/effect/shuttle_landmark/destination, rotation = 0)
+	if(rotation && isturf(loc))
+		shuttleRotate(rotation)
 	if(light)
 		update_light()
 
@@ -1460,3 +1499,19 @@
 
 /atom/movable/proc/get_object_size()
 	return WEIGHT_CLASS_NORMAL
+
+/**
+ * Returns the "effective mass" of a kinematic (movable) object with signal modifiers.
+ * Which is useful for "Strength" calculations, or for representing an object as being "Unwieldy".
+ *
+ * This will ALWAYS return a POSITIVE, NONZERO number. Meaning it is safe to divide by.
+ */
+/atom/movable/proc/get_effective_mass()
+	ENFORCE_POSITIVE_MASS(mass)
+
+	var/effective_mass = mass
+	SEND_SIGNAL(src, COMSIG_GET_EFFECTIVE_MASS, &effective_mass)
+	if (effective_mass <= 0)
+		stack_trace("[caller.name] requested an Effective Mass and got a non-positive number")
+		return 1.0
+	return effective_mass

@@ -48,8 +48,6 @@
 	var/atom/movable/screen/gun/radio/radio_use_icon = null
 	var/atom/movable/screen/gun/move/gun_move_icon = null
 	var/atom/movable/screen/gun/mode/gun_setting_icon = null
-	var/atom/movable/screen/gun/unique_action_icon = null
-	var/atom/movable/screen/gun/toggle_firing_mode = null
 	var/atom/movable/screen/energy/energy_display = null
 	var/atom/movable/screen/instability/instability_display = null
 	var/atom/movable/screen/up_hint = null
@@ -87,19 +85,14 @@
 	var/slurring = null
 	var/brokejaw = null
 	var/real_name = null
+	/// Not actually shown or set normally, the flavor text you actually see in-game is var/list/flavor_texts in human_defines.dm
 	var/flavor_text = ""
-	var/med_record = ""
-	var/sec_record = ""
-	var/list/incidents = list()
 	var/list/additional_vision_handlers = list()
-	var/gen_record = ""
-	var/ccia_record = ""
-	var/list/ccia_actions = list()
-	var/exploit_record = ""
 	var/blinded = null
-	var/bhunger = 0						//Carbon
+	/// Used by cult ghost mode
 	var/ajourn = 0
 	var/druggy = 0						//Carbon
+	/// Gives chance to walk in a random direction
 	var/confused = 0					//Carbon
 	var/antitoxs = null
 	var/phoron = null
@@ -111,7 +104,6 @@
 	var/resting = 0						//Carbon
 	var/lying = 0	// Is the mob lying down?
 	var/lying_prev = 0	// Was the mob lying down before?
-	var/lying_is_intentional = FALSE	// Is the mob lying down intentionally? (eg. a manouver)
 	var/canmove = 1
 	//Allows mobs to move through dense areas without restriction. For instance, in space or out of holder objects.
 	var/incorporeal_move = INCORPOREAL_DISABLE
@@ -149,24 +141,26 @@
 	var/overeatduration = 0		// How long this guy is overeating //Carbon
 	var/overdrinkduration = 0	// How long this guy is overdrinking //Carbon
 
+	/// Exact effect is handled by mob's /Life() proc
 	var/paralysis = 0
+	/// Prevents mob from picking up items or generally interacting w/ clicks
 	var/stunned = 0
+	/// Makes and keeps mob lying down
 	var/weakened = 0
 	var/losebreath = 0 //Carbon
-	var/shakecamera = 0
+	/// Current, active intent
 	var/a_intent = I_HELP//Living
 	var/m_intent = M_WALK //Living
 	var/lastKnownIP = null
 	var/obj/item/back = null//Human/Monkey
 	var/obj/item/tank/internal = null//Human/Monkey
+	/// Active storage HUD
 	var/obj/item/storage/s_active = null//Carbon
 	var/obj/item/clothing/mask/wear_mask = null//Carbon
 
 	/// contains [/atom/movable/screen/alert only] // On /mob so clientless mobs will throw alerts properly
 	var/list/alerts = list()
 	var/list/screens = list()
-
-	var/seer = 0 //for cult//Carbon, probably Human
 
 	var/datum/hud/hud_used = null
 
@@ -253,7 +247,6 @@
 
 	var/frozen = FALSE //related to wizard statues, if set to true, life won't process
 
-	gfi_layer_rotation = GFI_ROTATION_DEFDIR
 	var/disconnect_time = null//Time of client loss, set by Logout(), for timekeeping
 
 	var/mob_thinks = TRUE
@@ -307,9 +300,6 @@
 	//handles up-down floaty effect in space and zero-gravity
 	var/is_floating = FALSE
 
-	// Used by the Nano UI Manager (/datum/SSnanoui) to track UIs opened by this mob
-	var/list/open_nanouis = list()
-
 	var/last_pain_message = ""
 	var/next_pain_time = 0
 
@@ -346,7 +336,5 @@
 	var/list/usable_emotes = list()
 
 	var/client/my_client // Need to keep track of this ourselves, since by the time Logout() is called the client has already been nulled
-
-	var/get_rig_stats = 0
 
 	var/thinking_enabled = FALSE

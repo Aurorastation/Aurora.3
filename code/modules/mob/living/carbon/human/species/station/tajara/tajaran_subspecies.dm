@@ -24,7 +24,8 @@
 	climb_coeff = 1.1
 
 	maneuvers = list(
-		/singleton/maneuver/leap
+		/singleton/maneuver/leap,
+		/singleton/maneuver/kick
 	)
 
 	cold_level_1 = 160 //RaceDefault 200 Default 260
@@ -48,6 +49,8 @@
 		/singleton/origin_item/culture/offworld_tajara/zhan
 	)
 
+	mass_modifier = REFERENCE_MASS_TAJARA_ZHAN / REFERENCE_MASS_HUMAN
+
 /datum/species/tajaran/m_sai
 	name = SPECIES_TAJARA_MSAI
 	name_plural = "M'sai Tajara"
@@ -70,7 +73,8 @@
 	ethanol_resistance = 0.7 // Species Default 0.9
 
 	maneuvers = list(
-		/singleton/maneuver/leap/tajara/msai
+		/singleton/maneuver/leap/tajara/msai,
+		/singleton/maneuver/kick
 	)
 
 	cold_level_1 = 220 //RaceDefault 200 Default 260
@@ -97,6 +101,8 @@
 		/singleton/origin_item/culture/adhomian/msai,
 		/singleton/origin_item/culture/offworld_tajara/msai
 	)
+
+	mass_modifier = REFERENCE_MASS_TAJARA_MSAI / REFERENCE_MASS_HUMAN
 
 /datum/species/tajaran/tesla_body
 	name = SPECIES_TAJARA_TESLA_BODY
@@ -146,7 +152,8 @@
 	)
 
 	maneuvers = list(
-		/singleton/maneuver/leap/tesla_body
+		/singleton/maneuver/leap/tesla_body,
+		/singleton/maneuver/kick
 	)
 
 	damage_overlays = 'icons/mob/human_races/masks/dam_mask_tesla_body.dmi'
@@ -196,6 +203,7 @@
 	push_flags = (~HEAVY) ^ ROBOT
 	possible_external_organs_modifications = list("Normal", "Amputated") //We don't have any alternate limbs for Tesla suits
 	valid_prosthetics = null
+	mass_modifier = REFERENCE_MASS_TAJARA_TESLA / REFERENCE_MASS_HUMAN
 
 /datum/species/tajaran/tesla_body/New()
 	..()

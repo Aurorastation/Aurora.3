@@ -2,6 +2,8 @@
 	proper_name = "Nuclear Fission Device"
 	holder_type = /obj/structure/machinery/nuclearbomb
 	random = 1
+	// If we ever get an explosives or similar skill... well, probably not even then.
+	associated_skill = null
 
 /datum/wires/nuclearbomb/New()
 	wires = list(
@@ -44,10 +46,10 @@
 			spawn(100)
 				N.safety = !N.safety
 				if(N.safety == 1)
-					N.visible_message(SPAN_NOTICE("\The [N] quiets down."))
+					N.visible_message(SPAN_NOTICE("\The [N] quiets down."), visible_message_flags = LOCAL_MESSAGE)
 					N.secure_device()
 				else
-					N.visible_message(SPAN_NOTICE("\The [N] emits a quiet whirling noise!"))
+					N.visible_message(SPAN_NOTICE("\The [N] emits a quiet whirling noise!"), visible_message_flags = LOCAL_MESSAGE)
 
 /datum/wires/nuclearbomb/on_cut(wire, mend, source)
 	var/obj/structure/machinery/nuclearbomb/N = holder

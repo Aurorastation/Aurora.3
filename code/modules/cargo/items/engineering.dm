@@ -7,7 +7,6 @@
 	items = list(
 		/obj/item/stack/material/glass/full
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 
@@ -20,7 +19,6 @@
 	items = list(
 		/obj/item/stack/material/plasteel/full
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -34,7 +32,6 @@
 	items = list(
 		/obj/item/stack/material/plastic/full
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -48,7 +45,6 @@
 	items = list(
 		/obj/item/stack/material/steel/full
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -62,7 +58,6 @@
 	items = list(
 		/obj/item/stack/material/wood/full
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -76,7 +71,7 @@
 	items = list(
 		/obj/item/stack/material/phoron/full
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 
@@ -89,7 +84,6 @@
 	items = list(
 		/obj/item/stack/material/cardboard/full
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -103,7 +97,6 @@
 	items = list(
 		/obj/item/stack/tile/carpet
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 10
@@ -117,21 +110,7 @@
 	items = list(
 		/obj/item/grenade/chem_grenade/antifuel
 	)
-	access = ACCESS_ENGINE
-	container_type = "crate"
-	groupable = TRUE
-	spawn_amount = 1
-
-/singleton/cargo_item/brownwebbingvest
-	category = "engineering"
-	name = "brown webbing vest"
-	supplier = "hephaestus"
-	description = "Worn brownish synthcotton vest with lots of pockets to unload your hands."
-	price = 15
-	items = list(
-		/obj/item/clothing/accessory/storage/brown_vest
-	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -145,7 +124,6 @@
 	items = list(
 		/obj/item/circuitboard/shield_gen
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -159,7 +137,6 @@
 	items = list(
 		/obj/item/circuitboard/shield_gen_ex
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -173,7 +150,6 @@
 	items = list(
 		/obj/item/circuitboard/shield_cap
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -187,7 +163,6 @@
 	items = list(
 		/obj/item/circuitboard/solar_control
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -201,7 +176,7 @@
 	items = list(
 		/obj/structure/reagent_dispensers/coolanttank
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "box"
 	groupable = TRUE
 	spawn_amount = 1
@@ -215,7 +190,7 @@
 	items = list(
 		/obj/structure/machinery/pipedispenser/disposal/orderable
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "box"
 	groupable = FALSE
 	spawn_amount = 1
@@ -229,7 +204,7 @@
 	items = list(
 		/obj/item/storage/toolbox/mechanical
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -243,7 +218,7 @@
 	items = list(
 		/obj/item/storage/toolbox/electrical
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -257,7 +232,7 @@
 	items = list(
 		/obj/item/storage/toolbox/emergency
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -271,7 +246,7 @@
 	items = list(
 		/obj/structure/particle_accelerator/fuel_chamber
 	)
-	access = ACCESS_CE
+	access = list(/datum/access/horizon/ce::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -285,7 +260,7 @@
 	items = list(
 		/obj/structure/particle_accelerator/particle_emitter/center
 	)
-	access = ACCESS_CE
+	access = list(/datum/access/horizon/ce::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -299,7 +274,7 @@
 	items = list(
 		/obj/structure/particle_accelerator/particle_emitter/left
 	)
-	access = ACCESS_CE
+	access = list(/datum/access/horizon/ce::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -313,7 +288,7 @@
 	items = list(
 		/obj/structure/particle_accelerator/particle_emitter/right
 	)
-	access = ACCESS_CE
+	access = list(/datum/access/horizon/ce::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -327,7 +302,7 @@
 	items = list(
 		/obj/item/circuitboard/bluespacerelay
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -341,7 +316,7 @@
 	items = list(
 		/obj/structure/machinery/power/emitter
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -355,7 +330,7 @@
 	items = list(
 		/obj/item/magnetic_lock/engineering
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -369,7 +344,7 @@
 	items = list(
 		/obj/item/clothing/suit/space/void/engineering
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -383,7 +358,7 @@
 	items = list(
 		/obj/item/clothing/head/helmet/space/void/engineering
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -397,7 +372,7 @@
 	items = list(
 		/obj/structure/machinery/field_generator
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -411,7 +386,47 @@
 	items = list(
 		/obj/item/material/twohanded/fireaxe
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/fireextinguisher
+	category = "engineering"
+	name = "fire extinguisher"
+	supplier = "hephaestus"
+	description = "A handheld fire extinguisher for controlling fires and cooling overheated equipment."
+	price = 50
+	items = list(
+		/obj/item/extinguisher
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/extinguisherrefill
+	category = "engineering"
+	name = "extinguisher refill"
+	supplier = "hephaestus"
+	description = "A single-use extinguisher refill containing monoammonium phosphate."
+	price = 40
+	items = list(
+		/obj/item/reagent_containers/extinguisher_refill/filled
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/weldingbackpack
+	category = "engineering"
+	name = "welding backpack"
+	supplier = "hephaestus"
+	description = "An empty heavy-duty backpack with a capacity of 350 units of welding fuel."
+	price = 120
+	items = list(
+		/obj/item/reagent_containers/weldpack/empty
+	)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -421,29 +436,40 @@
 	name = "fuel tank"
 	supplier = "hephaestus"
 	description = "A tank filled with welding fuel."
-	price = 10
+	price = 600
 	items = list(
 		/obj/structure/reagent_dispensers/fueltank
 	)
-	access = ACCESS_ENGINE
 	container_type = "box"
 	groupable = TRUE
 	spawn_amount = 1
 
-/singleton/cargo_item/gasmask
+/singleton/cargo_item/extinguishertank
 	category = "engineering"
-	name = "gas mask"
+	name = "extinguisher tank"
 	supplier = "hephaestus"
-	description = "A face-covering mask that can be connected to an air supply. Filters harmful gases from the air."
-	price = 15
+	description = "A tank filled with extinguisher fluid."
+	price = 600
 	items = list(
-		/obj/item/clothing/mask/gas
+		/obj/structure/reagent_dispensers/extinguisher
 	)
-	access = 0
-	container_type = "crate"
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "box"
 	groupable = TRUE
 	spawn_amount = 1
 
+/singleton/cargo_item/dosimeter
+	category = "engineering"
+	name = "combination dosimeter"
+	supplier = "hephaestus"
+	description = "A wrist-worn radiation monitor that measures both the current dose rate and accumulated exposure."
+	price = 350
+	items = list(
+		/obj/item/geiger/dosimeter
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
 	spawn_amount = 1
 
 /singleton/cargo_item/hardhat
@@ -455,7 +481,7 @@
 	items = list(
 		/obj/item/clothing/head/hardhat
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -469,7 +495,6 @@
 	items = list(
 		/obj/item/clothing/suit/storage/hazardvest
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -483,7 +508,7 @@
 	items = list(
 		/obj/item/storage/belt/utility/full
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -497,7 +522,6 @@
 	items = list(
 		/obj/item/cell/high
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -511,7 +535,6 @@
 	items = list(
 		/obj/item/cell
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -525,7 +548,7 @@
 	items = list(
 		/obj/item/hoist_kit
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -539,7 +562,7 @@
 	items = list(
 		/obj/item/storage/bag/inflatable
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -553,7 +576,7 @@
 	items = list(
 		/obj/item/clothing/gloves/yellow
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -567,7 +590,7 @@
 	items = list(
 		/obj/item/clothing/gloves/yellow/specialt
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -581,7 +604,7 @@
 	items = list(
 		/obj/item/clothing/gloves/yellow/specialu
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -595,7 +618,7 @@
 	items = list(
 		/obj/item/debugger
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 2
@@ -609,7 +632,7 @@
 	items = list(
 		/obj/item/powerdrill
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -623,7 +646,7 @@
 	items = list(
 		/obj/item/paint_sprayer
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -637,7 +660,7 @@
 	items = list(
 		/obj/structure/machinery/particle_accelerator/control_box
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -651,7 +674,7 @@
 	items = list(
 		/obj/structure/particle_accelerator/power_box
 	)
-	access = ACCESS_CE
+	access = list(/datum/access/horizon/ce::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -665,7 +688,7 @@
 	items = list(
 		/obj/item/ladder_mobile
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -679,7 +702,7 @@
 	items = list(
 		/obj/item/clothing/head/radiation
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -693,21 +716,7 @@
 	items = list(
 		/obj/item/clothing/suit/radiation
 	)
-	access = ACCESS_ENGINE
-	container_type = "crate"
-	groupable = TRUE
-	spawn_amount = 1
-
-/singleton/cargo_item/researchshuttleconsoleboard
-	category = "engineering"
-	name = "research shuttle console board"
-	supplier = "hephaestus"
-	description = "A replacement board for the research shuttle console, in case the original console is destroyed."
-	price = 125
-	items = list(
-		/obj/item/circuitboard/research_shuttle
-	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -721,7 +730,7 @@
 	items = list(
 		/obj/structure/machinery/the_singularitygen
 	)
-	access = ACCESS_HEADS
+	access = list(/datum/access/horizon/heads::id)
 	container_type = "box"
 	groupable = FALSE
 	spawn_amount = 1
@@ -735,7 +744,6 @@
 	items = list(
 		/obj/item/smes_coil
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -749,7 +757,7 @@
 	items = list(
 		/obj/structure/machinery/power/supermatter
 	)
-	access = ACCESS_CAPTAIN
+	access = list(/datum/access/horizon/captain::id)
 	container_type = "box"
 	groupable = FALSE
 	spawn_amount = 1
@@ -765,7 +773,7 @@
 		/obj/structure/machinery/atmospherics/binary/circulator,
 		/obj/structure/machinery/atmospherics/binary/circulator
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "box"
 	groupable = FALSE
 	spawn_amount = 1
@@ -779,7 +787,7 @@
 	items = list(
 		/obj/item/solar_assembly
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 5
@@ -793,22 +801,7 @@
 	items = list(
 		/obj/item/tracker_electronics
 	)
-	access = 0
 	container_type = "crate"
-	groupable = TRUE
-	spawn_amount = 1
-
-/singleton/cargo_item/watertank
-	category = "engineering"
-	name = "watertank"
-	supplier = "hephaestus"
-	description = "A tank filled with water."
-	price = 10
-	items = list(
-		/obj/structure/reagent_dispensers/watertank
-	)
-	access = ACCESS_ENGINE
-	container_type = "box"
 	groupable = TRUE
 	spawn_amount = 1
 
@@ -821,7 +814,6 @@
 	items = list(
 		/obj/item/clothing/head/welding
 	)
-	access = 0
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -835,7 +827,7 @@
 	items = list(
 		/obj/structure/particle_accelerator/end_cap
 	)
-	access = ACCESS_CE
+	access = list(/datum/access/horizon/ce::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -849,7 +841,7 @@
 	items = list(
 		/obj/structure/machinery/power/rad_collector
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
 	container_type = "crate"
 	groupable = FALSE
 	spawn_amount = 1
@@ -863,7 +855,198 @@
 	items = list(
 		/obj/structure/cart/storage/engineeringcart
 	)
-	access = ACCESS_ENGINE
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/weldingtool
+	category = "engineering"
+	name = "welding tool"
+	supplier = "hephaestus"
+	description = "A welding tool with a small fuel tank, for cutting and joining metal."
+	price = 25
+	items = list(
+		/obj/item/weldingtool
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/wrench
+	category = "engineering"
+	name = "wrench"
+	supplier = "hephaestus"
+	description = "A steel wrench for tightening and loosening bolts."
+	price = 10
+	items = list(
+		/obj/item/wrench
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/crowbar
+	category = "engineering"
+	name = "crowbar"
+	supplier = "hephaestus"
+	description = "A steel crowbar, for prying things open."
+	price = 8
+	items = list(
+		/obj/item/crowbar
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/screwdriver
+	category = "engineering"
+	name = "screwdriver"
+	supplier = "hephaestus"
+	description = "A screwdriver with a changeable head, for driving screws."
+	price = 6
+	items = list(
+		/obj/item/screwdriver
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/wirecutters
+	category = "engineering"
+	name = "wirecutters"
+	supplier = "hephaestus"
+	description = "A pair of wirecutters, for cutting cables and wires."
+	price = 8
+	items = list(
+		/obj/item/wirecutters
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/multitool
+	category = "engineering"
+	name = "multitool"
+	supplier = "hephaestus"
+	description = "A handheld device for interfacing with and configuring machinery."
+	price = 25
+	items = list(
+		/obj/item/multitool
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/cablecoil
+	category = "engineering"
+	name = "cable coil"
+	supplier = "hephaestus"
+	description = "A coil of insulated power cable."
+	price = 12
+	items = list(
+		/obj/item/stack/cable_coil
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/steelrods
+	category = "engineering"
+	name = "steel rods"
+	supplier = "hephaestus"
+	description = "60 steel rods, for reinforcing structures and repairing damaged floors."
+	price = 30
+	items = list(
+		/obj/item/stack/rods/full
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/floortiles
+	category = "engineering"
+	name = "floor tiles"
+	supplier = "hephaestus"
+	description = "60 standard floor tiles, for repairing or replacing flooring."
+	price = 35
+	items = list(
+		/obj/item/stack/tile/floor/full_stack
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/airlockelectronics
+	category = "engineering"
+	name = "airlock electronics"
+	supplier = "hephaestus"
+	description = "A circuit board that controls an airlock's access settings."
+	price = 15
+	items = list(
+		/obj/item/airlock_electronics
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/airlockelectronics_secure
+	category = "engineering"
+	name = "secure airlock electronics"
+	supplier = "hephaestus"
+	description = "A tamper-resistant circuit board for airlocks, with more robust access controls."
+	price = 40
+	items = list(
+		/obj/item/airlock_electronics/secure
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/apccontrolmodule
+	category = "engineering"
+	name = "APC control module"
+	supplier = "hephaestus"
+	description = "A power control module, for building or repairing an area power controller."
+	price = 30
+	items = list(
+		/obj/item/module/power_control
+	)
+	access = list(/datum/access/horizon/engine::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/watertank
+	category = "engineering"
+	name = "water tank"
+	supplier = "orion"
+	description = "A tank filled with water."
+	price = 350
+	items = list(
+		/obj/structure/reagent_dispensers/watertank
+	)
+	container_type = "box"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/flare
+	category = "engineering"
+	name = "flare"
+	supplier = "hephaestus"
+	description = "Good for illuminating dark areas or burning someones face off."
+	price = 8
+	items = list(
+		/obj/item/flashlight/flare
+	)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1

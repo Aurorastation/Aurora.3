@@ -161,7 +161,7 @@
 	affect_ingest(M, alien, removed, holder)
 
 /singleton/reagent/uranium/affect_blood(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
-	M.apply_damage(5 * removed, DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED)
+	M.apply_damage(5 * removed, DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED, armor_pen = 100) //Radiation in the blood shouldn't check your radsuit.
 
 /singleton/reagent/uranium/touch_turf(var/turf/T, var/amount, var/datum/reagents/holder)
 	if(amount >= 3)
@@ -186,7 +186,7 @@
 
 /singleton/reagent/radioactive_waste/affect_blood(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	var/rad_damage = min(75, 40 * removed)
-	M.apply_effect(rad_damage, DAMAGE_RADIATION, blocked = 0)
+	M.apply_damage(rad_damage, DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED, armor_pen = 100)
 
 /singleton/reagent/radioactive_waste/touch_turf(var/turf/T, var/amount, var/datum/reagents/holder)
 	if(amount >= 3)
@@ -267,6 +267,7 @@
 	name = "Diethylamine"
 	description = "A secondary amine, mildly corrosive."
 	reagent_state = LIQUID
+	pharmacology_skill_required = SKILL_LEVEL_TRAINED
 	color = "#604030"
 	taste_description = "iron"
 	value = 0.9
@@ -317,6 +318,7 @@
 	name = "Space Cleaner"
 	description = "A compound used to clean things. Now with 50% more sodium hypochlorite!"
 	reagent_state = LIQUID
+	pharmacology_skill_required = SKILL_LEVEL_FAMILIAR
 	color = "#A5F0EE"
 	touch_met = REM * 10
 	taste_description = "sourness"
@@ -403,9 +405,24 @@
 	description = "This compound is very specifically designed to react with and break up common combustible fuels."
 	taste_description = "varnish"
 
+/singleton/reagent/antifuel/proc/neutralize_fuel_spill(var/obj/O)
+	if(istype(O, /obj/effect/decal/cleanable/liquid_fuel) || istype(O, /obj/effect/decal/cleanable/napalm))
+		qdel(O)
+		return TRUE
+	return FALSE
+
+/singleton/reagent/antifuel/touch_turf(var/turf/T, var/amount, var/datum/reagents/holder)
+	if(!istype(T))
+		return
+
+	for(var/obj/effect/decal/cleanable/liquid_fuel/fuel in T)
+		neutralize_fuel_spill(fuel)
+
+	for(var/obj/effect/decal/cleanable/napalm/napalm in T)
+		neutralize_fuel_spill(napalm)
+
 /singleton/reagent/antifuel/touch_obj(var/obj/O, var/amount, var/datum/reagents/holder)
-	if (istype(O, /obj/effect/decal/cleanable/liquid_fuel))
-		O.clean_blood()
+	neutralize_fuel_spill(O)
 
 /singleton/reagent/antifuel/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	if(REAGENT_VOLUME(holder, type) > 15)
@@ -481,6 +498,7 @@
 	name = "Glycerol"
 	description = "Glycerol is a simple polyol compound. Glycerol is sweet-tasting and of low toxicity."
 	reagent_state = LIQUID
+	pharmacology_skill_required = SKILL_LEVEL_TRAINED
 	color = COLOR_GRAY
 	taste_description = "sweetness"
 	value = 8
@@ -827,7 +845,7 @@
 		I.canremove = 0
 		I.desc += " It appears to glisten with some gluey substance."
 		remove_self(10*I.w_class, holder)
-		I.visible_message(SPAN_NOTICE("[I] begins to glisten with some gluey substance."))
+		I.visible_message(SPAN_NOTICE("[I] begins to glisten with some gluey substance."), visible_message_flags = LOCAL_MESSAGE)
 
 /singleton/reagent/usolve
 	name = "Universal Solvent"
@@ -842,7 +860,7 @@
 		var/obj/item/I = O
 		I.canremove = initial(I.canremove)
 		I.desc = initial(I.desc)
-		I.visible_message(SPAN_NOTICE("A thin shell of glue cracks off of [I]."))
+		I.visible_message(SPAN_NOTICE("A thin shell of glue cracks off of [I]."), visible_message_flags = LOCAL_MESSAGE)
 		remove_self(10*I.w_class, holder)
 
 /singleton/reagent/shapesand
@@ -863,7 +881,7 @@
 		mimic.item_state = O.item_state
 		mimic.overlays = O.overlays
 		remove_self(10*O.w_class, holder)
-		mimic.visible_message(SPAN_NOTICE("The sand forms into an exact duplicate of [O]."))
+		mimic.visible_message(SPAN_NOTICE("The sand forms into an exact duplicate of [O]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/shapesand
 	name = "shapesand"

@@ -5,7 +5,7 @@
 		SCCV Horizon, one of the few vessels within the perimeter capable of responding, was dispatched to investigate further. \
 		"
 
-	possible_scenario_types = list(SCENARIO_TYPE_NONCANON, SCENARIO_TYPE_CANON)
+	possible_scenario_canonicity_types = list(/singleton/canonicity/odyssey, /singleton/canonicity/limited)
 
 	scenario_site_id = "decrepit_shipyard"
 
@@ -22,7 +22,7 @@
 		/singleton/role/generic_business,
 	)
 	default_outfit = /obj/outfit/admin/generic
-	actor_accesses = list(/datum/access/decrepit_shipyard_staff)
+	actor_accesses = list(/datum/access/away/decrepit_shipyard_staff)
 	radio_frequency_name = "Shipyard #117-B"
 
 	base_area = /area/decrepit_shipyard

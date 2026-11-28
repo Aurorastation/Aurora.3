@@ -1,6 +1,7 @@
 /datum/wires/particle_acc/control_box
 	proper_name = "Particle Accelerator"
 	holder_type = /obj/structure/machinery/particle_accelerator/control_box
+	associated_skill = REACTOR_SYSTEMS_SKILL_COMPONENT
 
 /datum/wires/particle_acc/control_box/New()
 	wires = list(
@@ -36,7 +37,7 @@
 			C.add_strength()
 
 		if(WIRE_POWER_LIMIT)
-			C.visible_message("[icon2html(C, viewers(get_turf(C)))]<b>[C]</b> makes a large whirring noise.")
+			C.visible_message("[icon2html(C, viewers(get_turf(C)))]<b>[C]</b> makes a large whirring noise.", visible_message_flags = LOCAL_MESSAGE)
 
 /datum/wires/particle_acc/control_box/on_cut(wire, mend, source)
 	var/obj/structure/machinery/particle_accelerator/control_box/C = holder

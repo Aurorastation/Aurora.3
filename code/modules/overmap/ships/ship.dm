@@ -22,6 +22,9 @@
 	generic_object = FALSE
 	var/moving_state = "ship_moving"
 
+	/*For Pilot: Spacecraft skill. Denotes SHUTTLE for landables, CLASS_TWO for standard "overmap-only" ships, or CLASS_MAX for massive
+	ones which is just the Horizon/main player ship. When null, the skill only cares for being Unfamiliar; stations are null.*/
+	var/pilot_class = PILOTING_CLASS_TWO
 	layer = OVERMAP_SHIP_LAYER
 
 //RP fluff details to appear on scan readouts for mobile objects.
@@ -81,6 +84,7 @@
 	obfuscated_name = "unidentified stationary object"
 	unknown_id = "Unknown artificial structure"
 	static_vessel = TRUE
+	pilot_class = null
 	propulsion = "None equipped, flight incapable"
 	halted = TRUE // Cannot fly under any circumstances
 
@@ -97,6 +101,16 @@
 			C.linked = null
 
 	. = ..()
+
+/obj/effect/overmap/visitable/ship/Move(atom/newloc, direction, glide_size_override = 0, update_dir = TRUE)
+	. = ..()
+	if(.)
+		overmap_event_handler.update_ship_hazards(src)
+
+/obj/effect/overmap/visitable/ship/forceMove(atom/destination)
+	. = ..()
+	if(.)
+		overmap_event_handler.update_ship_hazards(src)
 
 /obj/effect/overmap/visitable/ship/relaymove(mob/living/user, direction, accel_limit)
 	. = ..()
@@ -408,7 +422,7 @@
 
 /obj/effect/overmap/visitable/ship/signal_hit(var/list/hit_data)
 	for(var/obj/structure/machinery/computer/ship/targeting/TR in consoles)
-		TR.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(TR)))] Hit confirmed on [hit_data["target_name"]] in [hit_data["target_area"]] at coordinates [hit_data["coordinates"]]."), range = 2)
+		TR.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(TR)))] Hit confirmed on [hit_data["target_name"]] in [hit_data["target_area"]] at coordinates [hit_data["coordinates"]]."), vision_distance = 2, visible_message_flags = LOCAL_MESSAGE)
 
 /obj/effect/overmap/visitable/ship/proc/get_speed_sensor_increase()
 	return min(get_speed() * 1000, 50) //Engines should never increase sensor visibility by more than 50.

@@ -42,7 +42,7 @@
 		if(prints_prosthetics)
 			O.robotic = ROBOTIC_MECHANICAL
 		else if(loaded_dna)
-			visible_message("<span class='notice'>The printer injects the stored DNA into the biomass.</span>.")
+			visible_message("<span class='notice'>The printer injects the stored DNA into the biomass.</span>.", visible_message_flags = LOCAL_MESSAGE)
 			O.transplant_data = list()
 			var/datum/weakref/W = loaded_dna["donor"]
 			var/mob/living/carbon/C = W.resolve()
@@ -51,7 +51,7 @@
 				O.transplant_data["blood_type"] = loaded_dna["blood_type"]
 				O.transplant_data["blood_DNA"] =  loaded_dna["blood_DNA"]
 
-		visible_message("<span class='info'>The bioprinter spits out a new organ.</span>")
+		visible_message("<span class='info'>The bioprinter spits out a new organ.</span>", visible_message_flags = LOCAL_MESSAGE)
 
 	else
 		to_chat(user, SPAN_WARNING("There is not enough matter in the printer."))
@@ -74,8 +74,10 @@
 		qdel(attacking_item)
 		return TRUE
 	// Steel for matter.
-	if(prints_prosthetics && istype(attacking_item, /obj/item/stack/material) && attacking_item.get_material_name() == DEFAULT_WALL_MATERIAL)
-		var/obj/item/stack/S = attacking_item
+	var/obj/item/stack/material/metal_stack = attacking_item
+	var/singleton/material/metal_material = metal_stack?.get_material()
+	if(prints_prosthetics && istype(metal_stack) && metal_material?.type == MATERIAL_STEEL)
+		var/obj/item/stack/S = metal_stack
 		stored_matter += S.amount * 10
 		user.drop_from_inventory(attacking_item, src)
 		to_chat(user, "<span class='info'>\The [src] processes \the [attacking_item]. Levels of stored matter now: [stored_matter]</span>")

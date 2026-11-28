@@ -270,7 +270,7 @@
 		src.unset_machine()
 		src.reset_view(null)
 		return 0
-	if (stat == 2 || !C.status || !(src.network in C.network)) return 0
+	if (stat == 2 || !C.can_use() || !(src.network in C.network)) return 0
 
 	// ok, we're alive, camera is good and in our network...
 
@@ -350,7 +350,7 @@
 
 	var/turf/T = get_turf(src)
 	if(loud && istype(T))
-		T.visible_message(SPAN_NOTICE("<b>[src]</b> folds outwards, expanding into a mobile form."))
+		T.visible_message(SPAN_NOTICE("<b>[src]</b> folds outwards, expanding into a mobile form."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/items/rped.ogg', 40, TRUE)
 	canmove = TRUE
 	resting = FALSE
@@ -470,7 +470,7 @@
 
 	var/turf/T = get_turf(src)
 	if(istype(T))
-		T.visible_message("<b>[src]</b> neatly folds inwards, compacting down to a rectangular card.")
+		T.visible_message("<b>[src]</b> neatly folds inwards, compacting down to a rectangular card.", visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/items/rped.ogg', 40, TRUE)
 
 	if (client)
@@ -537,4 +537,5 @@
 	set_death_time(MINISYNTH, world.time)
 
 /obj/item/radio/pai
+	shortwave_overlays = FALSE
 	canhear_range = 0 // only people on their tile

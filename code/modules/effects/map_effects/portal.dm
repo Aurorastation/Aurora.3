@@ -166,8 +166,15 @@ when portals are shortly lived, or when portals are made to be obvious with spec
 
 // Connects both sides of a portal together.
 /obj/effect/map_effect/portal/master/proc/find_counterparts()
+	var/list/invalid_portal_masters
 	for(var/thing in GLOB.all_portal_masters)
+		if(!istype(thing, /obj/effect/map_effect/portal/master))
+			LAZYADD(invalid_portal_masters, thing)
+			continue
 		var/obj/effect/map_effect/portal/master/M = thing
+		if(QDELETED(M))
+			LAZYADD(invalid_portal_masters, thing)
+			continue
 		if(M == src)
 			continue
 		if(M.counterpart)
@@ -183,6 +190,9 @@ when portals are shortly lived, or when portals are made to be obvious with spec
 					our_line.counterpart = their_line
 					their_line.counterpart = our_line
 			break
+
+	if(invalid_portal_masters)
+		GLOB.all_portal_masters -= invalid_portal_masters
 
 	if(!counterpart)
 		crash_with("Portal master [type] ([x],[y],[z]) could not find another portal master with a matching portal_id ([portal_id]).")
@@ -223,7 +233,7 @@ when portals are shortly lived, or when portals are made to be obvious with spec
 
 // Allows portals to transfer emotes.
 // Only portal masters do this to avoid flooding the other side with duplicate messages.
-/obj/effect/map_effect/portal/master/see_emote(mob/M, text)
+/obj/effect/map_effect/portal/master/see_emote(mob/M, text, emote_type = VISIBLE_MESSAGE)
 	if(!counterpart)
 		return
 	var/turf/T = counterpart.get_focused_turf()
@@ -231,12 +241,12 @@ when portals are shortly lived, or when portals are made to be obvious with spec
 
 	for(var/mob/mob in mobs_to_relay)
 		var/rendered = span("message", "[text]")
-		mob.show_message(rendered)
+		mob.show_message(rendered, emote_type, null, emote_type == VISIBLE_MESSAGE ? AUDIBLE_MESSAGE : VISIBLE_MESSAGE)
 
 	..()
 
 // Allows portals to transfer visible messages.
-/obj/effect/map_effect/portal/master/show_message(msg, type, alt, alt_type)
+/obj/effect/map_effect/portal/master/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	if(!counterpart)
 		return
 	var/rendered = span("message", "[msg]")
@@ -244,12 +254,12 @@ when portals are shortly lived, or when portals are made to be obvious with spec
 	var/list/mobs_to_relay = get_hearers_in_view(world.view, T)
 
 	for(var/mob/mob in mobs_to_relay)
-		mob.show_message(rendered)
+		mob.show_message(rendered, type, alt, alt_type, avoid_highlighting)
 
 	..()
 
 // Allows portals to transfer speech.
-/obj/effect/map_effect/portal/master/hear_talk(mob/M, text, verb, datum/language/speaking)
+/obj/effect/map_effect/portal/master/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
 	if(!counterpart)
 		return
 	var/turf/T = counterpart.get_focused_turf()

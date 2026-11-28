@@ -25,6 +25,8 @@
 		SPECIES_SKRELL,
 		SPECIES_SKRELL_AXIORI,
 		SPECIES_UNATHI,
+		SPECIES_UNATHI_URAWANI,
+		SPECIES_UNATHI_ZIRALIXI,
 		SPECIES_TAJARA,
 		SPECIES_TAJARA_MSAI,
 		SPECIES_TAJARA_ZHAN,
@@ -151,7 +153,7 @@
 			return ..()
 		if(!victim.bucklecheck(user))
 			return ..()
-		user.visible_message(SPAN_NOTICE("\The [user] begins putting \the [victim] into \the [src]."), SPAN_NOTICE("You start putting \the [victim] into \the [src]."), range = 3)
+		user.visible_message(SPAN_NOTICE("\The [user] begins putting \the [victim] into \the [src]."), SPAN_NOTICE("You start putting \the [victim] into \the [src]."), vision_distance = 3)
 		if (do_mob(user, victim, 3 SECONDS, needhand = FALSE))
 			if (victim.client)
 				victim.client.perspective = EYE_PERSPECTIVE
@@ -182,9 +184,9 @@
 		return
 
 	if(L == user)
-		user.visible_message("\The <b>[user]</b> starts climbing into \the [src].", SPAN_NOTICE("You start climbing into \the [src]."), range = 3)
+		user.visible_message("\The <b>[user]</b> starts climbing into \the [src].", SPAN_NOTICE("You start climbing into \the [src]."), vision_distance = 3)
 	else
-		user.visible_message("\The <b>[user]</b> starts putting \the [L] into \the [src].", SPAN_NOTICE("You start putting \the [L] into \the [src]."), range = 3)
+		user.visible_message("\The <b>[user]</b> starts putting \the [L] into \the [src].", SPAN_NOTICE("You start putting \the [L] into \the [src]."), vision_distance = 3)
 
 	if (do_mob(user, L, 30, needhand = 0))
 		if (bucklestatus == 2)
@@ -308,9 +310,9 @@
 	unlink_scanner()
 
 /obj/structure/machinery/body_scanconsole/proc/unlink_scanner()
-	connected = null
 	UnregisterSignal(connected, COMSIG_QDELETING)
 	update_icon()
+	connected = null
 
 /obj/structure/machinery/body_scanconsole/attack_ai(var/mob/user)
 	if(!ai_can_interact(user))
@@ -530,15 +532,17 @@
 	for(var/obj/item/organ/external/O in H.organs)
 		var/list/data = list()
 		data["name"] = capitalize_first_letters(O.name)
-		var/burn_damage = get_wound_severity(O.burn_dam, (O.limb_flags & ORGAN_HEALS_OVERKILL), TRUE)
+		var/burn_damage = get_wound_severity(LIMB_GET_BURN_DAMAGE(O), (O.limb_flags & ORGAN_HEALS_OVERKILL), TRUE)
 		data["burn_damage"] = burn_damage
-		var/brute_damage = get_wound_severity(O.brute_dam, (O.limb_flags & ORGAN_HEALS_OVERKILL), TRUE)
+		var/brute_damage = get_wound_severity(LIMB_GET_BRUTE_DAMAGE(O), (O.limb_flags & ORGAN_HEALS_OVERKILL), TRUE)
 		data["brute_damage"] = brute_damage
 
 		var/list/wounds = list()
 
 		if(O.status & ORGAN_ROBOT)
 			wounds += "inorganic"
+		if(O.status & ORGAN_DEAD)
+			wounds += "necrotic"
 		if(O.status & ORGAN_ARTERY_CUT)
 			wounds += "severed [O.artery_name]"
 		if(O.tendon_status() & TENDON_CUT)
@@ -926,11 +930,7 @@
 
 /obj/structure/machinery/body_scanconsole/embedded/get_occupant()
 	if(monitor_console?.table)
-
-		if(istype(monitor_console.table.occupant, /datum/weakref))
-			return monitor_console.table.occupant.resolve()
-		else
-			return monitor_console.table.occupant
+		return monitor_console?.table?.get_valid_occupant()
 
 	return null
 
