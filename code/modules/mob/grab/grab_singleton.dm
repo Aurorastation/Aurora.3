@@ -120,11 +120,7 @@ ABSTRACT_TYPE(/singleton/grab)
 	if(G.grabber == G.grabbed)
 		return
 	if(grab_flags & GRAB_CAN_THROW)
-		. = G.grabbed
-		var/mob/thrower = G.loc
-		qdel(G)
-		for(var/obj/item/grab/inactive_grab as anything in thrower.get_inactive_held_items())
-			qdel(inactive_grab)
+		return G.grabbed
 
 /singleton/grab/proc/hit_with_grab(obj/item/grab/G, atom/A, proximity_flag = TRUE)
 	if(QDELETED(G) || !istype(G) || G.resolving_hit)
@@ -163,6 +159,8 @@ ABSTRACT_TYPE(/singleton/grab)
 
 /singleton/grab/proc/grabber_moved(obj/item/grab/G)
 	G.adjust_position()
+	if(QDELETED(G))
+		return
 	moved_effect(G)
 	if(grab_flags & GRAB_DOWNGRADE_MOVE)
 		G.downgrade()

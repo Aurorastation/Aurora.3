@@ -458,7 +458,7 @@
 	if(!ORGAN_CAN_FEEL_PAIN(src))
 		return
 
-	var/armor = 100 * owner.get_blocked_ratio(owner, DAMAGE_BRUTE, lockdamage)
+	var/armor = 100 * owner.get_blocked_ratio(limb_name, DAMAGE_BRUTE, damage = lockdamage)
 	if(armor < (100 - lockdamage))
 		to_chat(owner, SPAN_DANGER("You feel extreme pain!"))
 

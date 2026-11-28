@@ -27,7 +27,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	if(grabbed && A && A == grabbed && !grabbed.lying && istype(grabber))
 		grabbed.visible_message(SPAN_DANGER("\The [grabber] is trying to pin \the [grabbed] to the ground!"))
-		if(do_mob(grabber, grabbed, action_cooldown - 1))
+		var/version = G.state_version
+		var/zone = G.target_zone
+		if(do_mob(grabber, grabbed, action_cooldown - 1) && !QDELETED(G) && G.action_is_valid(grabber, grabbed, version, zone))
 			G.action_used()
 			grabbed.Weaken(2)
 			grabbed.visible_message(SPAN_DANGER("\The [grabber] pins \the [grabbed] to the ground!"))
@@ -56,7 +58,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		return FALSE
 
 	grabber.visible_message(SPAN_DANGER("\The [grabber] begins to [pick("bend", "twist")] \the [grabbed]'s [limb.joint] into a jointlock!"))
-	if(do_mob(grabber, grabbed, action_cooldown - 1))
+	var/version = G.state_version
+	var/zone = G.target_zone
+	if(do_mob(grabber, grabbed, action_cooldown - 1) && !QDELETED(G) && G.action_is_valid(grabber, grabbed, version, zone))
 		G.action_used()
 		limb.jointlock(grabber)
 		grabber.visible_message(SPAN_DANGER("\The [grabbed]'s [limb.joint] is twisted!"))
@@ -85,7 +89,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	if(!ORGAN_IS_DISLOCATED(limb) && limb.dislocated != -1) // mfw
 		grabber.visible_message(SPAN_DANGER("\The [grabber] begins to dislocate \the [grabbed]'s [limb.joint]!"))
-		if(do_mob(grabber, grabbed, action_cooldown - 1))
+		var/version = G.state_version
+		var/zone = G.target_zone
+		if(do_mob(grabber, grabbed, action_cooldown - 1) && !QDELETED(G) && G.action_is_valid(grabber, grabbed, version, zone))
 			G.action_used()
 			limb.dislocate(TRUE)
 			grabber.visible_message(SPAN_DANGER("\The [grabbed]'s [limb.joint] [pick("gives way", "caves in", "crumbles", "collapses")]!"))
@@ -101,7 +107,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	return FALSE
 
 /singleton/grab/normal/resolve_openhand_attack(obj/item/grab/G)
-	if(G.grabber.a_intent != I_HELP && G.target_zone == BP_HEAD)
+	if(G.grabber.a_intent != I_HELP && check_zone(G.target_zone) == BP_HEAD)
 		if(G.grabber.get_target_zone() == BP_EYES && attack_eye(G))
 			return TRUE
 		else if(headbutt(G) && drop_headbutt)
@@ -121,7 +127,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	for(var/slot in GLOB.standard_headgear_slots)
 		var/obj/item/protection = target.get_equipped_item(slot)
-		if(istype(protection) && (protection.body_parts_covered & SLOT_EYES))
+		if(istype(protection) && (protection.body_parts_covered & EYES))
 			to_chat(attacker, SPAN_DANGER("You're going to need to remove the eye covering first!"))
 			return
 	if(!target.check_has_eyes())
@@ -156,7 +162,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		attacker.visible_message(SPAN_DANGER("\The [attacker] thrusts [attacker.get_pronoun("his")] head into \the [target]'s skull!"))
 
 	var/armor = target.get_blocked_ratio(BP_HEAD, DAMAGE_BRUTE, damage = 10)
-	target.apply_damage(damage, DAMAGE_BRUTE, BP_HEAD, damage_flags)
+	target.apply_damage(damage, DAMAGE_BRUTE, BP_HEAD, damage_flags = damage_flags)
 	attacker.apply_damage(10, DAMAGE_BRUTE, BP_HEAD)
 
 	if(armor < 0.5 && target.headcheck(BP_HEAD) && prob(damage))
@@ -175,9 +181,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	if(istype(grabbed_mob) && G.special_target_functional)
 		switch(G.target_zone)
 			if(BP_MOUTH)
-				grabbed_mob.silent += (2 SECONDS)
+				grabbed_mob.silent = max(grabbed_mob.silent, 2 SECONDS)
 			if(BP_EYES)
-				grabbed_mob.blind += (2 SECONDS)
+				grabbed_mob.eye_blind = max(grabbed_mob.eye_blind, 2 SECONDS)
 
 // Handles when they change targeted areas and something is supposed to happen.
 /singleton/grab/normal/special_target_change(var/obj/item/grab/G, old_zone, new_zone)
@@ -222,9 +228,11 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	user.visible_message(SPAN_DANGER("\The [user] begins to slit [grabbed]'s throat with \the [W]!"))
 
 	user.next_move = world.time + 20 //also should prevent user from triggering this repeatedly
-	if(!W.use_tool(user, grabbed, 20, volume = 50))
+	var/version = G.state_version
+	var/zone = G.target_zone
+	if(!W.use_tool(grabbed, user, 20, volume = 50))
 		return 0
-	if(!(G && G.grabber == user && G.grabbed == grabbed)) //check that we still have a grab
+	if(QDELETED(G) || !G.action_is_valid(user, grabbed, version, zone))
 		return 0
 
 	var/damage_mod = 1
@@ -238,7 +246,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	var/total_damage = 0
 	for(var/i in 1 to 3)
 		var/damage = min(W.force*1.5, 20)*damage_mod
-		grabbed.apply_damage(damage, W.damtype, BP_HEAD, 0, used_weapon = W, damage_flags = damage_flags)
+		grabbed.apply_damage(damage, W.damtype, BP_HEAD, used_weapon = W, damage_flags = damage_flags)
 		total_damage += damage
 
 	var/oxyloss = total_damage
@@ -256,8 +264,8 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		if(W.hitsound)
 			playsound(user.loc, W.hitsound, W.get_clamped_volume(), 1, -1)
 
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
+	if(ishuman(grabbed))
+		var/mob/living/carbon/human/H = grabbed
 		var/obj/item/organ/external/head = H.get_organ(BP_HEAD)
 		if(head)
 			head.sever_artery()
@@ -279,13 +287,15 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	if(!(damage_flags & (DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)) || used_item.damtype != DAMAGE_BRUTE)
 		return FALSE //unsuitable weapon
 	var/obj/item/organ/external/O = G.get_targeted_organ()
-	if(!O || !(O.limb_flags & ORGAN_HAS_TENDON) || (O.status & TENDON_CUT))
+	if(!O || !(O.limb_flags & ORGAN_HAS_TENDON) || (O.tendon_status() & TENDON_CUT))
 		return FALSE
 	user.visible_message(SPAN_DANGER("\The [user] begins to cut \the [grabbed]'s [O.tendon_name] with \the [used_item]!"))
 	user.next_move = world.time + 20
-	if(!used_item.use_tool(user, grabbed, 20, volume = 50))
+	var/version = G.state_version
+	var/zone = G.target_zone
+	if(!used_item.use_tool(grabbed, user, 20, volume = 50))
 		return 0
-	if(!(G && G.grabbed == grabbed)) //check that we still have a grab
+	if(QDELETED(G) || !G.action_is_valid(user, grabbed, version, zone))
 		return 0
 	if(!O || !O.tendon?.sever())
 		return 0

@@ -97,13 +97,15 @@
 		return ..()
 
 	var/obj/item/package/delivery/package = contained_packages[1]
-	if(package.requires_two_hands(user) && !user.get_empty_hand_slot())
+	if(length(user.get_empty_hand_slots()) < (package.requires_two_hands(user) ? 2 : 1))
 		to_chat(user, SPAN_WARNING("You need a free hand!"))
 		return
 
 	user.visible_message("<b>[user]</b> starts unloading a package from \the [src]...", SPAN_NOTICE("You start unloading a package from \the [src]..."))
 	if(do_after(user, 1 SECONDS, src, DO_UNIQUE))
-		if(package.requires_two_hands(user) && !user.get_empty_hand_slot())
+		if(QDELETED(package) || !(package in contained_packages))
+			return
+		if(length(user.get_empty_hand_slots()) < (package.requires_two_hands(user) ? 2 : 1))
 			to_chat(user, SPAN_WARNING("You need a free hand!"))
 			return
 		user.visible_message("<b>[user]</b> unloads a package from \the [src]!", SPAN_NOTICE("You unload a package from \the [src]!"))

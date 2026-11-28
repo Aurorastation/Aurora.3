@@ -119,29 +119,16 @@
 	if(user.is_pacified())
 		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
 		return TRUE
-	if(!target.attempt_grab(user))
+	if(!user.can_grab(target, user.get_target_zone()) || !target.can_be_grabbed(user, user.get_target_zone()))
 		return TRUE
-	for(var/obj/item/grab/existing_grab in target.grabbed_by)
-		if(existing_grab.assailant == user)
-			to_chat(user, SPAN_NOTICE("You already have hold of [target]."))
-			return TRUE
-
+	var/obj/item/grab/grab = user.make_grab(target, /singleton/grab/normal/aggressive)
+	if(QDELETED(grab))
+		return TRUE
 	user.visible_message(
 		SPAN_WARNING("[user] reaches beneath \the [src] and pulls [target] out from under it!"),
 		SPAN_WARNING("You reach beneath \the [src] and pull [target] out from under it!")
 	)
 	target.forceMove(get_turf(user))
-	var/obj/item/grab/grab = new /obj/item/grab(user, user, target)
-	if(QDELETED(grab))
-		return TRUE
-	user.put_in_active_hand(grab)
-	grab.state = GRAB_AGGRESSIVE
-	grab.icon_state = "grabbed1"
-	grab.hud.icon_state = "reinforce1"
-	grab.last_action = world.time
-	grab.synch()
-	target.LAssailant = WEAKREF(user)
-	playsound(user, SFX_GRAB, 50, FALSE, -1)
 	return TRUE
 
 /obj/structure/table/proc/throw_things(var/mob/living/user)

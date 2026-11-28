@@ -46,7 +46,11 @@
 
 /singleton/grab/normal/struggle/proc/resolve_struggle(var/obj/item/grab/G)
 	set waitfor = FALSE
-	if(do_after(G.grabber, upgrade_cooldown, G, DO_USER_CAN_MOVE))
+	var/version = G.state_version
+	var/completed = do_after(G.grabber, upgrade_cooldown, G, DO_USER_CAN_MOVE)
+	if(QDELETED(G) || G.current_grab != src || G.state_version != version)
+		return
+	if(completed)
 		G.done_struggle = TRUE
 		G.upgrade(TRUE)
 	else

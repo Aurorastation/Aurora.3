@@ -370,7 +370,7 @@
 
 /obj/item/organ/internal/augment/tool/tesla/arc_welder/left
 	parent_organ = BP_L_HAND
-	aug_slot = slot_l_hand
+	aug_slot = BP_L_HAND
 
 /obj/item/organ/internal/augment/tool/tesla/arc_welder/process_initialize()
 	last_charge_generation = world.time
@@ -543,7 +543,7 @@
 
 /obj/item/organ/internal/augment/tool/tesla/lighter/left
 	parent_organ = BP_L_HAND
-	aug_slot = slot_l_hand
+	aug_slot = BP_L_HAND
 
 /obj/item/tesla_arc_lighter
 	name = "tesla arc lighter"
@@ -1016,14 +1016,14 @@
 	parent_organ = BP_R_HAND
 	activable = TRUE
 	cooldown = 10
-	var/hand_slot = slot_r_hand
+	var/hand_slot = BP_R_HAND
 	var/charging_load = 2700
 	var/obj/item/charging_target
 	var/obj/item/cell/device/charging_cell
 
 /obj/item/organ/internal/augment/tesla_device/charging_lead/left
 	parent_organ = BP_L_HAND
-	hand_slot = slot_l_hand
+	hand_slot = BP_L_HAND
 
 /obj/item/organ/internal/augment/tesla_device/charging_lead/Destroy()
 	stop_charging()

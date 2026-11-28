@@ -722,3 +722,119 @@
 #undef IMMUNE
 #undef SUCCESS
 #undef FAILURE
+
+/datum/unit_test/hand_slot_lifecycle
+	name = "MOB: Hand slots preserve equipment and survive removal"
+	groups = list("mob")
+
+/datum/unit_test/hand_slot_lifecycle/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/item/item = new(T)
+	TEST_ASSERT(user.put_in_active_hand(item), "Could not equip the test item.")
+	var/slot = user.get_active_held_item_slot()
+	var/datum/inventory_slot/original_slot = user.held_item_slots[slot]
+	user.add_held_item_slot(slot, original_slot.ui_loc, original_slot.overlay_slot, original_slot.ui_label)
+	TEST_ASSERT_EQUAL(user.held_item_slots[slot], original_slot, "Registering a hand twice replaced its inventory datum.")
+	TEST_ASSERT_EQUAL(user.get_active_hand(), item, "Registering a hand twice lost the held item.")
+	TEST_ASSERT_NULL(user.get_bp_holding(null), "An empty hand lookup matched a real hand.")
+	TEST_ASSERT_NULL(user.get_inventory_slot(null), "An empty inventory lookup returned a real slot.")
+
+	user.remove_held_item_slot(slot)
+	TEST_ASSERT_EQUAL(item.loc, T, "Removing an occupied hand did not drop its item.")
+	TEST_ASSERT_NOTEQUAL(user.get_active_held_item_slot(), slot, "The removed hand remained selected.")
+	for(var/remaining_slot in user.held_item_slots.Copy())
+		user.remove_held_item_slot(remaining_slot)
+	user.swap_hand()
+	TEST_ASSERT_NULL(user.get_active_held_item_slot(), "A handless mob retained a selected hand.")
+	TEST_ASSERT(!length(user.get_held_items()), "A removed hand still held an item.")
+	qdel(item)
+	qdel(user)
+	TEST_PASS("Duplicate registration and removing the final hand preserve inventory invariants.")
+	return TRUE
+
+/datum/unit_test/grab_failed_throw
+	name = "MOB: Failed grab throws preserve both grips"
+	groups = list("mob")
+
+/datum/unit_test/grab_failed_throw/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	var/obj/item/other_target = new(T)
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/neck)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the first grip.")
+	var/obj/item/grab/other_grip = user.make_grab(other_target, /singleton/grab/simple, defer_hand = TRUE)
+	TEST_ASSERT(!QDELETED(other_grip), "An occupied active hand prevented using a free inactive hand.")
+	victim.mass = user.get_lift_capacity() * 100
+	user.throw_item(T)
+	TEST_ASSERT(!QDELETED(grip) && user.is_holding(grip), "A failed throw released the victim.")
+	TEST_ASSERT(!QDELETED(other_grip) && user.is_holding(other_grip), "A failed throw released an unrelated grip.")
+	qdel(grip)
+	qdel(other_grip)
+	qdel(other_target)
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("A victim exceeding lift capacity is kept in the original grip.")
+	return TRUE
+
+/datum/unit_test/grab_action_ownership
+	name = "MOB: Grab actions require ownership and the original target"
+	groups = list("mob")
+
+/datum/unit_test/grab_action_ownership/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	var/mob/living/carbon/human/bystander = new(T)
+	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/aggressive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the test grip.")
+	var/version = grip.state_version
+	var/zone = grip.target_zone
+	TEST_ASSERT(grip.action_is_valid(user, victim, version, zone), "The original grip was invalid.")
+	TEST_ASSERT(!grip.action_is_valid(bystander, victim, version, zone), "A bystander could use someone else's grip.")
+	grip.target_zone = BP_HEAD
+	TEST_ASSERT(!grip.action_is_valid(user, victim, version, zone), "Changing body parts did not invalidate the pending action.")
+	grip.target_zone = zone
+	grip.transfer(/singleton/grab/normal/passive)
+	grip.transfer(/singleton/grab/normal/aggressive)
+	TEST_ASSERT(!grip.action_is_valid(user, victim, version, zone), "Leaving and returning to a grab state revived a stale action.")
+	qdel(grip)
+	qdel(bystander)
+	qdel(victim)
+	qdel(user)
+	TEST_PASS("Grab ownership, target changes, and state transitions invalidate stale actions.")
+	return TRUE
+
+/datum/unit_test/grab_choking_isolation
+	name = "MOB: Choking state is isolated between grabs"
+	groups = list("mob")
+
+/datum/unit_test/grab_choking_isolation/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/first_user = new(T)
+	var/mob/living/carbon/human/first_victim = new(T)
+	var/mob/living/carbon/human/second_user = new(T)
+	var/mob/living/carbon/human/second_victim = new(T)
+	var/obj/item/grab/first = first_user.make_grab(first_victim, /singleton/grab/normal/kill)
+	var/obj/item/grab/second = second_user.make_grab(second_victim, /singleton/grab/normal/kill)
+	TEST_ASSERT(!QDELETED(first) && !QDELETED(second), "Could not establish both choking grips.")
+	first_victim.set_stat(UNCONSCIOUS)
+	second_victim.set_stat(UNCONSCIOUS)
+	first.process()
+	second.process()
+	TEST_ASSERT(first_victim.getOxyLoss() > 0, "The first grip did not apply choking damage.")
+	TEST_ASSERT(second_victim.getOxyLoss() > 0, "The first grip prevented the second grip from applying choking damage.")
+	TEST_ASSERT(!first.choking && !second.choking, "An unconscious victim permanently locked the choking timer.")
+	qdel(first)
+	qdel(second)
+	qdel(first_victim)
+	qdel(second_victim)
+	qdel(first_user)
+	qdel(second_user)
+	TEST_PASS("Concurrent grips and unconscious victims do not share or latch choking state.")
+	return TRUE

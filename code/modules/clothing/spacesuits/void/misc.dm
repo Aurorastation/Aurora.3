@@ -1215,8 +1215,8 @@
 	icon_state = "newgibson_helm"
 	item_state = "newgibson_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "mining_helm",
-		slot_r_hand_str = "mining_helm"
+		BP_L_HAND = "mining_helm",
+		BP_R_HAND = "mining_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -1234,8 +1234,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "mining",
-		slot_r_hand_str = "mining"
+		BP_L_HAND = "mining",
+		BP_R_HAND = "mining"
 		)
 	species_restricted = list(BODYTYPE_HUMAN)
 	icon_supported_species_tags = list("taj", "skr")
@@ -1251,8 +1251,8 @@
 	icon_state = "newgibson_helm"
 	light_overlay = "helmet_light_dual"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering_helm",
-		slot_r_hand_str = "engineering_helm"
+		BP_L_HAND = "engineering_helm",
+		BP_R_HAND = "engineering_helm"
 		)
 	species_restricted = list(BODYTYPE_HUMAN)
 	icon_supported_species_tags = list("taj", "skr")
@@ -1267,8 +1267,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering",
-		slot_r_hand_str = "engineering"
+		BP_L_HAND = "engineering",
+		BP_R_HAND = "engineering"
 		)
 	species_restricted = list(BODYTYPE_HUMAN)
 	icon_supported_species_tags = list("taj", "skr")
@@ -1283,8 +1283,8 @@
 	item_state = "newgibson_helm"
 	icon_state = "newgibson_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos_helm",
-		slot_r_hand_str = "atmos_helm"
+		BP_L_HAND = "atmos_helm",
+		BP_R_HAND = "atmos_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -1300,8 +1300,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos",
-		slot_r_hand_str = "atmos"
+		BP_L_HAND = "atmos",
+		BP_R_HAND = "atmos"
 		)
 
 	species_restricted = list(BODYTYPE_HUMAN)
@@ -1317,8 +1317,8 @@
 	item_state = "newgibson_helm"
 	icon_state = "newgibson_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "hangartech_helm",
-		slot_r_hand_str = "hangartech_helm"
+		BP_L_HAND = "hangartech_helm",
+		BP_R_HAND = "hangartech_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -1334,8 +1334,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "hangartech",
-		slot_r_hand_str = "hangartech"
+		BP_L_HAND = "hangartech",
+		BP_R_HAND = "hangartech"
 		)
 
 	species_restricted = list(BODYTYPE_HUMAN)

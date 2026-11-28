@@ -394,6 +394,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	return I.mob_can_unequip(src, slot)
 
 /mob/proc/get_inventory_slot(obj/item/I)
+	if(!I)
+		return
 	for(var/s in GLOB.all_inventory_slots) //kind of worries me
 		if(get_equipped_item(s) == I)
 			return s
@@ -505,6 +507,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 				to_chat(src, SPAN_NOTICE("You gently let go of [M]."))
 				src.remove_from_mob(item)
 				item.loc = src.loc
+				qdel(G)
 				return TRUE
 			var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [get_area(start_T)]</font>"
 			var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [get_area(end_T)]</font>"
@@ -513,7 +516,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 			usr.attack_log += "\[[time_stamp()]\] <span class='warning'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</span>"
 			msg_admin_attack("[usr.name] ([usr.ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)",ckey=key_name(usr),ckey_target=key_name(M))
 
-			qdel(G)
+		qdel(G)
 
 	else if(istype(item, /obj/item))
 		var/obj/item/I = item

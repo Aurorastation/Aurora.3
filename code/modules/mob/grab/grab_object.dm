@@ -18,6 +18,9 @@
 	var/special_target_functional
 	var/resolving_hit
 	var/target_zone
+	var/choking = FALSE
+	var/state_version = 0
+	var/bench_pressing = FALSE
 	var/done_struggle
 
 /// This whole thing is basically a hack to get fireman carrying working. It will be ripped out when two-handing is better done.
@@ -47,7 +50,8 @@
 	name = "[name] off-hand (\the [grabbed])"
 	visible_message(SPAN_NOTICE("\The [grabber] lifts \the [grabbed] onto [grabber.get_pronoun("his")] shoulders!"), SPAN_NOTICE("You lift \the [grabbed] onto your shoulders!"))
 
-	grabber.buckle(grabbed, grabber)
+	if(!grabber.buckle(grabbed))
+		return INITIALIZE_HINT_QDEL
 	adjust_position()
 
 	update_icon()
@@ -65,7 +69,7 @@
 	if(!grabbed_human)
 		to_chat(grabber_human, SPAN_WARNING("You can only fireman carry humanoids!"))
 		return
-	if(grabber_human.get_mob_strength() < grabbed_human.mob_weight)
+	if(grabber_human.get_lift_capacity() < grabbed_human.get_effective_mass())
 		to_chat(grabber_human, SPAN_WARNING("\The [grabbed_human] weighs too much for you to fireman carry!"))
 		return
 	if(!has_grab_flags(GRAB_STOP_MOVE))
@@ -81,6 +85,8 @@
 	)
 
 	if(do_mob(grabber_human, grabbed_human, 3 SECONDS, TRUE))
+		if(QDELETED(src) || grabbed != grabbed_human || !grabber_human.get_empty_hand_slot() || !has_grab_flags(GRAB_STOP_MOVE))
+			return
 		var/original_tag = current_grab
 		transfer(/singleton/grab/fireman)
 		var/obj/item/grab/offhand/OH = grabber_human.make_grab(grabbed_human, /singleton/grab/fireman/offhand, TRUE, /obj/item/grab/offhand)
@@ -102,6 +108,7 @@
 	if(!ismovable(grabbed))
 		return INITIALIZE_HINT_QDEL
 	target_zone = grabber.get_target_zone()
+	special_target_functional = current_grab.check_special_target(src)
 
 	var/mob/living/grabbed_mob = get_grabbed_mob()
 	if(grabbed_mob)
@@ -110,10 +117,12 @@
 		if(istype(H))
 			var/obj/item/uniform = H.get_equipped_item(slot_w_uniform_str)
 			if(uniform)
-				uniform.add_fingerprint(grabbed_mob)
+				uniform.add_fingerprint(grabber)
 
 	LAZYADD(grabbed.grabbed_by, src)
 	adjust_position()
+	if(QDELETED(src))
+		return INITIALIZE_HINT_QDEL
 	action_used()
 	INVOKE_ASYNC(grabber, TYPE_PROC_REF(/atom/movable, do_attack_animation), grabbed)
 	playsound(grabbed.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
@@ -208,11 +217,9 @@
 	if(grabber)
 		if(grabber.zone_sel)
 			UnregisterSignal(grabber, COMSIG_MOB_ZONE_SEL_CHANGE)
-		for(var/obj/item/grab/offhand/OH in grabber.get_active_grabs(TRUE))
-			UnregisterSignal(OH, COMSIG_QDELETING)
 		grabber = null
 	. = ..()
-	if(old_grabbed)
+	if(!QDELETED(old_grabbed))
 		old_grabbed.reset_offsets(5)
 		old_grabbed.reset_plane_and_layer()
 	current_grab = null
@@ -221,8 +228,8 @@
 	if(target_zone == new_sel)
 		return
 	var/old_zone = target_zone
-	target_zone = check_zone(new_sel, grabbed)
-	if(!istype(get_targeted_organ(), /obj/item/organ))
+	target_zone = new_sel
+	if(ishuman(get_grabbed_mob()) && !istype(get_targeted_organ(), /obj/item/organ))
 		current_grab.let_go(src)
 		return
 	current_grab.on_target_change(src, old_zone, new_sel)
@@ -244,7 +251,10 @@
 		force_drop()
 
 /obj/item/grab/proc/force_drop()
-	grabber.drop_from_inventory(src)
+	if(grabber)
+		grabber.drop_from_inventory(src)
+	else
+		qdel(src)
 
 /// This actually returns only if the mob is mob/living. I hate life
 /obj/item/grab/proc/get_grabbed_mob()
@@ -257,9 +267,14 @@
 		. = GET_EXTERNAL_ORGAN(H, check_zone(target_zone, H))
 
 /obj/item/grab/proc/resolve_item_attack(mob/living/M, obj/item/I, target_zone)
-	if(M && ishuman(M) && I)
-		return current_grab.resolve_item_attack(src, M, I, target_zone)
+	if(M == grabber && ishuman(M) && I && M.a_intent == I_HURT && has_grab_flags(GRAB_FORCE_HARM))
+		var/mob/living/victim = get_grabbed_mob()
+		if(check_zone(target_zone, victim) == check_zone(src.target_zone, victim))
+			return current_grab.resolve_item_attack(src, M, I, target_zone)
 	return 0
+
+/obj/item/grab/proc/action_is_valid(mob/user, mob/victim, version, zone)
+	return !QDELETED(src) && !QDELETED(victim) && grabber == user && grabbed == victim && state_version == version && target_zone == zone && user.Adjacent(victim)
 
 /obj/item/grab/proc/action_used()
 	last_action = world.time
@@ -289,9 +304,13 @@
 		return
 	var/singleton/grab/upgrade = current_grab.upgrade(src)
 	if(upgrade)
+		state_version++
+		choking = FALSE
 		current_grab = upgrade
 		last_upgrade = world.time
 		adjust_position()
+		if(QDELETED(src))
+			return
 		update_icon()
 		leave_forensic_traces()
 		current_grab.enter_as_up(src)
@@ -300,9 +319,13 @@
 	var/singleton/grab/new_grab = GET_SINGLETON(grab_tag)
 	if(!istype(new_grab))
 		return
+	state_version++
+	choking = FALSE
 	current_grab = new_grab
 	last_upgrade = world.time
 	adjust_position()
+	if(QDELETED(src))
+		return
 	update_icon()
 	leave_forensic_traces()
 	current_grab.enter_as_up(src)
@@ -310,9 +333,13 @@
 /obj/item/grab/proc/downgrade()
 	var/singleton/grab/downgrade = current_grab.downgrade(src)
 	if(downgrade)
+		state_version++
+		choking = FALSE
 		current_grab = downgrade
 		last_upgrade = world.time
 		adjust_position()
+		if(QDELETED(src))
+			return
 		update_icon()
 
 /obj/item/grab/update_icon()
@@ -391,7 +418,8 @@
 	if(current_grab.grab_flags & GRAB_SHARE_TILE)
 		grabbed.forceMove(get_turf(grabber))
 		grabbed.set_dir(grabber.dir)
-	grabbed.reset_offsets(5)
+	if(!bench_pressing)
+		grabbed.reset_offsets(5)
 	grabbed.reset_plane_and_layer()
 
 /obj/item/grab/attackby(obj/item/attacking_item, mob/user, params)
@@ -411,6 +439,8 @@
 	. = max(., 1)
 
 /obj/item/grab/proc/grabber_moved()
+	if(QDELETED(grabbed) || QDELETED(grabber) || !current_grab)
+		return
 	grabbed.glide_size = grabber.glide_size
 	current_grab.grabber_moved(src)
 
@@ -419,3 +449,77 @@
 
 /obj/item/grab/proc/has_grab_flags(var/flags)
 	return (current_grab.grab_flags & flags)
+
+/obj/item/grab/proc/bench_press_carried_person(mob/living/carbon/human/user)
+	if(bench_pressing || !has_grab_flags(GRAB_WIELDED) || !grabbed || grabber != user || grabbed.buckled_to != user)
+		return FALSE
+	if(user.incapacitated())
+		return FALSE
+	if(!user.isSynthetic() && user.nutrition < 50)
+		to_chat(user, SPAN_WARNING("You need more energy before you can bench press someone."))
+		return FALSE
+
+	var/lift_capacity = user.get_lift_capacity()
+	var/carried_mass = grabbed.mass
+	var/starting_pixel_y = grabbed.pixel_y
+	var/lift_height = lift_capacity >= carried_mass ? 10 : 3
+	bench_pressing = TRUE
+
+	user.visible_message(
+		SPAN_NOTICE("\The [user] braces and starts bench pressing \the [grabbed]!"),
+		SPAN_NOTICE("You brace and start bench pressing \the [grabbed]!")
+	)
+	animate(grabbed, pixel_y = starting_pixel_y + lift_height, time = 0.5 SECONDS, easing = QUAD_EASING | EASE_OUT)
+	if(!do_after(user, 0.5 SECONDS, grabbed, DO_EXERCISE))
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+	if(QDELETED(src) || !grabbed || grabbed.buckled_to != user)
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+
+	animate(grabbed, pixel_y = starting_pixel_y, time = 0.5 SECONDS, easing = QUAD_EASING | EASE_IN)
+	if(!do_after(user, 0.5 SECONDS, grabbed, DO_EXERCISE))
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+
+	if(QDELETED(src) || !grabbed || grabbed.buckled_to != user)
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+	bench_pressing = FALSE
+	adjust_position()
+
+	if(lift_capacity < carried_mass)
+		user.visible_message(
+			SPAN_NOTICE("\The [user] only manages to lift \the [grabbed] part of the way before lowering them again."),
+			SPAN_NOTICE("You only manage to lift \the [grabbed] part of the way before lowering them again.")
+		)
+		return FALSE
+
+	var/effort_ratio = carried_mass / lift_capacity
+	var/effort_message
+	if(effort_ratio >= 0.9)
+		effort_message = "with great effort"
+	else if(effort_ratio >= 0.7)
+		effort_message = "while straining"
+	else if(effort_ratio >= 0.5)
+		effort_message = "without much trouble"
+	else
+		effort_message = "with ease"
+
+	if(!user.isSynthetic())
+		var/exertion_level = clamp(ceil(carried_mass / 40), 1, 5)
+		user.adjustNutritionLoss(exertion_level * 5 * HUNGER_FACTOR)
+		user.adjustHydrationLoss(exertion_level * 5 * THIRST_FACTOR)
+	user.visible_message(
+		SPAN_NOTICE("\The [user] bench presses \the [grabbed] [effort_message]!"),
+		SPAN_NOTICE("You bench press \the [grabbed] [effort_message]!")
+	)
+	return TRUE

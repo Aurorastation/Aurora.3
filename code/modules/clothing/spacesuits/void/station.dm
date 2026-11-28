@@ -345,8 +345,8 @@
 	icon_state = "hangartech_helm"
 	item_state = "hangartech_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "hangartech_helm",
-		slot_l_hand_str = "hangartech_helm"
+		BP_R_HAND = "hangartech_helm",
+		BP_L_HAND = "hangartech_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -367,8 +367,8 @@
 	icon_state = "hangartech"
 	item_state = "hangartech"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "hangartech",
-		slot_l_hand_str = "hangartech"
+		BP_R_HAND = "hangartech",
+		BP_L_HAND = "hangartech"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")

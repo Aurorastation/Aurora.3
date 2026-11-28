@@ -533,7 +533,10 @@
 
 	reverse_limb_mapping = list()
 	for(var/limb_name in limb_mapping)
-		reverse_limb_mapping[limb_mapping[limb_name]] += list(limb_name)
+		for(var/mapped_limb in limb_mapping[limb_name])
+			if(!reverse_limb_mapping[mapped_limb])
+				reverse_limb_mapping[mapped_limb] = list()
+			reverse_limb_mapping[mapped_limb] |= limb_name
 
 /datum/species/proc/get_station_variant()
 	return name

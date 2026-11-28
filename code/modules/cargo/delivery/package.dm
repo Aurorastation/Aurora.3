@@ -57,7 +57,8 @@ ABSTRACT_TYPE(/obj/item/package)
 	return FALSE
 
 /obj/item/package/proc/wield(var/mob/living/carbon/human/user)
-	if(length(user.get_empty_hand_slots()) <= 1)
+	var/required_free_hands = user.is_holding(src) ? 1 : 2
+	if(length(user.get_empty_hand_slots()) < required_free_hands)
 		to_chat(user, SPAN_WARNING("You need a free hand!"))
 		return
 	item_state += "_wielded"

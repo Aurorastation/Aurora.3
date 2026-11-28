@@ -149,7 +149,7 @@
 	..()
 	if(!on)
 		return
-	if(attacking || pulledby)
+	if(attacking || LAZYLEN(grabbed_by))
 		return
 
 	if(target)

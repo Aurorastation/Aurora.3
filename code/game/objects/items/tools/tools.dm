@@ -335,9 +335,9 @@
 			var/burn_zone
 			if(ishuman(user))
 				switch(get_equip_slot())
-					if(slot_l_hand)
+					if(BP_L_HAND)
 						burn_zone = BP_L_HAND
-					if(slot_r_hand)
+					if(BP_R_HAND)
 						burn_zone = BP_R_HAND
 					else
 						burn_zone = pick(BP_L_HAND, BP_R_HAND)

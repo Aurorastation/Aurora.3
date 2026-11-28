@@ -579,12 +579,18 @@ default behaviour is:
 				my_grabs -= G
 				qdel(G)
 				continue
+			if(!destination)
+				qdel(G)
+				continue
+			var/blocked = FALSE
 			for(var/atom/A in destination)
 				if(!A.CanMoveOnto(G.grabbed, start, 1.5, direction))
-					to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [G.grabbed]"))
-					my_grabs -= G
-					qdel(G)
-					continue
+					to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [G.grabbed]!"))
+					blocked = TRUE
+					break
+			if(blocked)
+				qdel(G)
+				continue
 			G.grabbed.forceMove(destination)
 			if(QDELETED(G) || QDELETED(G.grabbed))
 				my_grabs -= G
@@ -830,6 +836,10 @@ default behaviour is:
 		SEND_SIGNAL(src, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, footstep_sound)
 
 /mob/living/Destroy()
+	for(var/slot in held_item_slots)
+		var/datum/inventory_slot/inv_slot = held_item_slots[slot]
+		inv_slot.holding = null // Contents are cleaned up by the mob deletion path.
+	QDEL_LIST_ASSOC_VAL(held_item_slots)
 	cameraFollow = null
 	if(camera_view_cancel_action)
 		camera_view_cancel_action.Remove(src)

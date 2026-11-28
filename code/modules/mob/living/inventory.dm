@@ -33,6 +33,8 @@
  * */
 
 /mob/living/proc/add_held_item_slot(var/slot, var/new_ui_loc, var/new_overlay_slot, var/new_label)
+	if(LAZYACCESS(held_item_slots, slot))
+		return
 	has_had_gripper = TRUE
 	LAZYSET(held_item_slots, slot, new /datum/inventory_slot(slot, new_ui_loc, new_overlay_slot, new_label))
 	hud_used?.rebuild_hands(list(slot), FALSE)
@@ -48,11 +50,16 @@
 		qdel(inv_slot)
 		hud_used?.rebuild_hands(FALSE, list(slot))
 		if(get_active_held_item_slot() == slot)
-			select_held_item_slot(held_item_slots[1])
+			held_item_slot_selected = null
+			if(length(held_item_slots))
+				select_held_item_slot(held_item_slots[1])
 
 /mob/living/proc/select_held_item_slot(var/slot)
 	var/last_slot = get_active_held_item_slot()
 	if(slot != last_slot && LAZYACCESS(held_item_slots, slot))
+		var/obj/item/held = get_active_hand()
+		if(held && !istype(held, /obj/item/grab) && !held.can_swap_hands(src))
+			return FALSE
 		held_item_slot_selected = slot
 		for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
 			hand.update_icon()
@@ -77,6 +84,8 @@
 	. = (thing in get_inactive_held_items())
 
 /mob/living/get_bp_holding(var/thing)
+	if(!thing)
+		return
 	for(var/bp in held_item_slots)
 		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
 		if(inv_slot && inv_slot.holding == thing)
@@ -84,6 +93,8 @@
 
 /mob/living/swap_hand()
 	. = ..()
+	if(!length(held_item_slots))
+		return
 	select_held_item_slot(next_in_list(get_active_held_item_slot(), held_item_slots))
 
 /mob/living/get_empty_hand_slot()
@@ -97,6 +108,11 @@
 		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
 		if(!inv_slot?.holding)
 			LAZYADD(., bp)
+
+/mob/living/get_inventory_slot(obj/item/I)
+	if(!I)
+		return
+	return get_bp_holding(I) || ..()
 
 /mob/living/get_equipped_item(var/slot)
 	. = ..()
@@ -116,7 +132,7 @@
 		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
 		if(inv_slot?.holding)
 			. &= drop_from_inventory(inv_slot.holding, target)
-	. = ..()
+	return .
 
 /mob/living/carbon/human/proc/slot_to_organ(var/slot)
 	return GET_EXTERNAL_ORGAN(src, slot)

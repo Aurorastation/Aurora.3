@@ -12,14 +12,12 @@
 
 	action_verb = "strangling"
 
-	var/strangling = FALSE
 
 /singleton/grab/normal/kill/process_effect(var/obj/item/grab/G)
 	var/mob/living/grabbed = G.get_grabbed_mob()
 	if(!istype(grabbed))
-		strangling = FALSE
 		return
-	if(strangling)
+	if(G.choking)
 		return
 
 	grabbed.drop_held_items()
@@ -27,12 +25,16 @@
 	grabbed.stuttering = max(grabbed.stuttering, 5)
 	grabbed.Weaken(7)
 	var/datum/species/grabbed_species = grabbed.get_species(TRUE)
-	if(!HAS_TRAIT(grabbed, TRAIT_NO_BREATHE) || (grabbed_species && !(grabbed_species.flags & NO_BREATHE)))
-		grabbed.losebreath += max(grabbed.losebreath + 3, 5)
+	if(!HAS_TRAIT(grabbed, TRAIT_NO_BREATHE) && (!grabbed_species || !(grabbed_species.flags & NO_BREATHE)))
+		grabbed.losebreath = max(grabbed.losebreath + 3, 5)
 		grabbed.adjustOxyLoss(3)
-		strangling = TRUE
-		if(grabbed.stat == CONSCIOUS && do_mob(G.grabber, grabbed, 15 SECONDS))
-			strangling = FALSE
+		G.choking = TRUE
+		var/version = G.state_version
+		var/completed = grabbed.stat == CONSCIOUS && do_mob(G.grabber, grabbed, 15 SECONDS)
+		if(QDELETED(G) || G.current_grab != src || G.state_version != version)
+			return
+		G.choking = FALSE
+		if(completed)
 			grabbed.visible_message(SPAN_WARNING("[grabbed] falls unconscious..."), FONT_LARGE(SPAN_DANGER("The world goes dark as you fall unconscious...")))
 			grabbed.Paralyse(20)
 	else if(istype(grabbed, /mob/living/simple_animal) && grabbed.stat != DEAD)

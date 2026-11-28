@@ -95,14 +95,14 @@
 		var/holding = inv_slot?.holding
 		if(holding)
 			var/obj/item/organ/external/E = organs_by_name[bp]
-			if((!E || !E.is_usable() || ORGAN_IS_DISLOCATED(E)) && unEquip(holding))
+			if(!E || !E.is_usable() || ORGAN_IS_DISLOCATED(E))
 				grasp_damage_disarm(inv_slot)
 
 /mob/living/carbon/human/proc/grasp_damage_disarm(var/obj/item/organ/external/affected)
 	var/list/drop_held_item_slots
 	if(istype(affected))
-		for(var/bp in (list(affected.limb_name) | affected.children))
-			var/datum/inventory_slot/inv_slot = LAZYACCESS(held_item_slots, bp)
+		for(var/obj/item/organ/external/limb in affected.get_external_organs_recursive())
+			var/datum/inventory_slot/inv_slot = LAZYACCESS(held_item_slots, limb.limb_name)
 			if(inv_slot?.holding)
 				LAZYDISTINCTADD(drop_held_item_slots, inv_slot)
 	else if(istype(affected, /datum/inventory_slot))
@@ -118,7 +118,7 @@
 		if(!E)
 			continue
 		if(BP_IS_ROBOTIC(E))
-			visible_message("<B>\The [src]</B> drops what they were holding, [get_pronoun("his")] [affected.name] malfunctioning!")
+			visible_message("<B>\The [src]</B> drops what they were holding, [get_pronoun("his")] [E.name] malfunctioning!")
 			spark(5)
 			continue
 

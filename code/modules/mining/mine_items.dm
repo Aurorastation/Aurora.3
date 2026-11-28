@@ -1479,7 +1479,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 /obj/item/gym_dumbbell/attack_self(mob/living/carbon/human/user)
 	if(!istype(user))
 		return
-	if(user.get_active_hand() != src && user.get_inactive_hand() != src)
+	if(!user.is_holding(src))
 		to_chat(user, SPAN_WARNING("You need to hold \the [src] to lift it."))
 		return
 	if(user.incapacitated())
@@ -1537,14 +1537,12 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 		return FALSE
 
 	var/image/held_overlay
-	if(user.l_hand == src)
-		user.update_inv_l_hand(FALSE)
-		held_overlay = user.overlays_raw[L_HAND_LAYER]
-	else if(user.r_hand == src)
-		user.update_inv_r_hand(FALSE)
-		held_overlay = user.overlays_raw[R_HAND_LAYER]
-	else
+	var/hand_slot = user.get_bp_holding(src)
+	if(!hand_slot)
 		return FALSE
+	user.update_inv_hands(FALSE)
+	var/is_left = hand_slot in user.species.limb_mapping[BP_L_HAND]
+	held_overlay = user.overlays_raw[is_left ? L_HAND_LAYER : R_HAND_LAYER]
 
 	if(!held_overlay)
 		return FALSE
@@ -1556,10 +1554,8 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	being_lifted = FALSE
 	if(!user || QDELETED(user))
 		return
-	if(user.l_hand == src)
-		user.update_inv_l_hand()
-	else if(user.r_hand == src)
-		user.update_inv_r_hand()
+	if(user.is_holding(src))
+		user.update_inv_hands()
 
 /obj/structure/weightlifter
 	name = "weight machine"

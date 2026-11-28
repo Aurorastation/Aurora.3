@@ -36,7 +36,7 @@
 	return TRUE
 
 /mob/try_make_grab(mob/living/user, grab_tag = /singleton/grab/normal/passive, defer_hand = FALSE)
-	return ..(user, /singleton/grab/normal/passive, FALSE)
+	return ..(user, grab_tag, defer_hand)
 
 /mob/living/proc/make_grab(atom/movable/target, grab_tag = null, defer_hand = FALSE, grab_type = /obj/item/grab)
 	var/atom/movable/original_target = target
@@ -47,7 +47,7 @@
 		target = grabbing_mob
 		to_chat(src, SPAN_WARNING("As \the [original_target] is buckled to \the [target], you try to grab that instead!"))
 
-	if(!istype(target))
+	if(!istype(target) || !Adjacent(target))
 		return
 
 	if(!grab_tag && ismob(target))
@@ -55,14 +55,17 @@
 		if(istype(my_species) && my_species.grab_type)
 			grab_tag = my_species.grab_type
 
+	if(!grab_tag)
+		grab_tag = /singleton/grab/simple
+
 	if(HAS_TRAIT(src, TRAIT_AGGRESSIVE_GRAB) && grab_tag == /singleton/grab/normal/passive)
 		grab_tag = /singleton/grab/normal/aggressive
 
 	face_atom(target)
 	var/obj/item/grab/G
-	if(ispath(grab_tag, /singleton/grab) && can_grab(target, zone_sel.selecting, defer_hand = defer_hand) && target.can_be_grabbed(src, zone_sel.selecting, defer_hand))
+	if(ispath(grab_tag, /singleton/grab) && can_grab(target, get_target_zone(), defer_hand = defer_hand) && target.can_be_grabbed(src, get_target_zone(), defer_hand))
 		G = new grab_type(src, target, grab_tag, defer_hand)
-		if(grabbing_mob)
+		if(!QDELETED(G) && grabbing_mob)
 			grabbing_mob.LAssailant = WEAKREF(src)
 
 	if(QDELETED(G))

@@ -415,8 +415,8 @@ Bulwarks are much larger and have significantly thicker carapaces than most Vaur
 	equip_adjust = list(
 		slot_head_str    = list(                                     "[EAST]" = list("x" = 15, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_glasses_str = list(                                     "[EAST]" = list("x" = 14, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
-		slot_l_hand_str  = list("[NORTH]" = list("x" = 5, "y" = 0),  "[EAST]" = list("x" = 8, "y" = 2),  "[SOUTH]" = list("x" = 11, "y" = 0), "[WEST]" = list("x" = 3, "y" = 0)),
-		slot_r_hand_str  = list("[NORTH]" = list("x" = 11, "y" = 0), "[EAST]" = list("x" = 11, "y" = 0), "[SOUTH]" = list("x" = 5, "y" = 0),  "[WEST]" = list("x" = 6, "y" = 2)),
+		BP_L_HAND  = list("[NORTH]" = list("x" = 5, "y" = 0),  "[EAST]" = list("x" = 8, "y" = 2),  "[SOUTH]" = list("x" = 11, "y" = 0), "[WEST]" = list("x" = 3, "y" = 0)),
+		BP_R_HAND  = list("[NORTH]" = list("x" = 11, "y" = 0), "[EAST]" = list("x" = 11, "y" = 0), "[SOUTH]" = list("x" = 5, "y" = 0),  "[WEST]" = list("x" = 6, "y" = 2)),
 		slot_l_ear_str   = list(                                     "[EAST]" = list("x" = 0, "y" = 0),  "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_r_ear_str   = list(                                     "[EAST]" = list("x" = 15, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_belt_str    = list("[NORTH]" = list("x" = 8, "y" = 2),  "[EAST]" = list("x" = 9, "y" = 1),  "[SOUTH]" = list("x" = 8, "y" = 2),  "[WEST]" = list("x" = 5, "y" = 1)),

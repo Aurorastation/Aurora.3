@@ -193,6 +193,15 @@
 	. = ..()
 	owner?.add_held_item_slot(limb_name, gripper_ui_loc, overlay_slot_id, gripper_ui_label)
 
+/obj/item/organ/external/hand/replaced(mob/living/carbon/human/target)
+	. = ..()
+	owner?.add_held_item_slot(limb_name, gripper_ui_loc, overlay_slot_id, gripper_ui_label)
+
+/obj/item/organ/external/hand/Destroy()
+	if(owner && !QDELETED(owner))
+		owner.remove_held_item_slot(limb_name)
+	return ..()
+
 /obj/item/organ/external/hand/body_part_class()
 	return ARMS
 
@@ -213,12 +222,11 @@
 		owner.update_hud_hands()
 
 /obj/item/organ/external/hand/removed()
-	var/held = owner?.get_equipped_item(limb_name)
-	if(held)
-		owner.drop_from_inventory(held)
-	owner.drop_from_inventory(owner.gloves)
-	owner.update_hud_hands()
-	..()
+	if(owner)
+		owner.remove_held_item_slot(limb_name)
+		owner.drop_from_inventory(owner.gloves)
+		owner.update_hud_hands()
+	return ..()
 
 /obj/item/organ/external/hand/right
 	limb_name = BP_R_HAND

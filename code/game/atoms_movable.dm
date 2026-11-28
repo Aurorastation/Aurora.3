@@ -327,7 +327,7 @@
  */
 /atom/movable/proc/buckle(atom/movable/buckling_atom, mob/user)
 
-	if(!buckling_atom.can_be_buckled || buckling_atom.buckled_to)
+	if(!buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
 		return FALSE
 
 	if(!is_type_in_list(buckling_atom, can_buckle))
@@ -347,14 +347,15 @@
 		if(!buckling_mob.lying && !isnull(user) && !do_mob(user, buckling_mob, 3 SECONDS))
 			return FALSE
 
+	if(isliving(buckling_atom))
+		var/mob/living/buckling_mob = buckling_atom
+		if(length(buckling_mob.pinned) || (buckle_require_restraints && !buckling_mob.restrained()))
+			return FALSE
 	buckling_atom.buckled_to = src
 	buckled = buckling_atom
 
 	if(istype(buckling_atom, /mob/living))
 		var/mob/living/buckling_mob = buckling_atom
-
-		if(length(buckling_mob.pinned) || (buckle_require_restraints && !buckling_mob.restrained()))
-			return FALSE
 
 		buckling_mob.set_dir(buckle_dir ? buckle_dir : dir)
 		buckling_mob.facing_dir = null
