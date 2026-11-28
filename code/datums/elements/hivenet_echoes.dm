@@ -23,9 +23,9 @@
 		return ELEMENT_INCOMPATIBLE
 	targets += target
 	if(SSatlas.current_sector.hivenet_echoes)
-		// Start echo timers if they're not already set.
+		// Start echo timers if they're not already set. Don't want it the next echoes to get delayed with each new vaurca.
 		next_projectionEcho = world.time > next_projectionEcho ? world.time + rand(240, 480) SECONDS : next_projectionEcho
-		next_broadcastEcho = world.time > next_broadcastEcho || world.time ? world.time + rand(180, 300) SECONDS : next_broadcastEcho
+		next_broadcastEcho = world.time > next_broadcastEcho ? world.time + rand(180, 300) SECONDS : next_broadcastEcho
 		START_PROCESSING(SSprocessing, src)
 
 /datum/element/HiveEchoes/Detach(datum/target)
