@@ -18,5 +18,3 @@
 
 /singleton/origin_item/origin/queendom/on_remove(mob/living/carbon/human/H)
 	. = ..()
-	var/datum/component/armor/armor_component = H.GetComponent(/datum/component/armor)
-	qdel(armor_component)

@@ -1,4 +1,4 @@
-/obj/item/clothing
+ABSTRACT_TYPE(/obj/item/clothing)
 	name = "clothing"
 	siemens_coefficient = 0.9
 	drop_sound = 'sound/items/drop/clothing.ogg'
@@ -12,6 +12,8 @@
 	var/list/valid_accessory_slots
 	var/list/restricted_accessory_slots
 	var/list/starting_accessories
+	/// A clip-on radio attached directly to this piece of clothing.
+	var/obj/item/radio/headset/wrist/clip/attached_radio
 	/*
 		Sprites used when the clothing item is refit. This is done by setting icon_override.
 		For best results, if this is set then sprite_sheets should be null and vice versa, but that is by no means necessary.
@@ -65,6 +67,8 @@
 	. += ..()
 	. += "You can <b>Alt-Click</b> to adjust \the [src]'s layer, if it's applicable to this item."
 	. += "You can <b>Alt-Shift-Click</b> to remove any attached accessories."
+	if(ACCESSORY_SLOT_RADIO in valid_accessory_slots)
+		. += "A clip-on radio can be attached to this item and removed or configured through the Object.Equipped verbs."
 
 /obj/item/clothing/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
@@ -74,8 +78,12 @@
 		action_circuit = null // Will get deleted by qdel-ing the IC assembly.
 		qdel(IC)
 
+	QDEL_NULL(attached_radio)
 	QDEL_LIST(accessories)
 	return ..()
+
+/obj/item/clothing/get_equipped_flash_protection(mob/living/carbon/human/wearer)
+	return flash_protection
 
 /obj/item/clothing/examine_descriptor(mob/user)
 	return "clothing"
@@ -155,12 +163,14 @@
 
 	for(var/obj/item/clothing/accessory/bling in accessories)
 		bling.on_clothing_change(user)
+	attached_radio?.possibly_deactivate_in_loc()
 
 // taking off
 /obj/item/clothing/dropped(mob/user)
 	. = ..()
 	if(tint)
 		user.handle_vision()
+	attached_radio?.possibly_deactivate_in_loc()
 
 /obj/item/clothing/handle_middle_mouse_click(mob/user)
 	if(Adjacent(user))
@@ -327,7 +337,7 @@
 	if(!material)
 		return
 	var/turf/T = get_turf(src)
-	T.visible_message(SPAN_DANGER("\The [src] [material.destruction_desc]!"))
+	T.visible_message(SPAN_DANGER("\The [src] [material.destruction_desc]!"), visible_message_flags = LOCAL_MESSAGE)
 	if(istype(loc, /mob/living))
 		var/mob/living/M = loc
 		if(material.shard_type == SHARD_SHARD) // Wearing glass armor is a bad idea.
@@ -349,7 +359,7 @@
 			if(!(def_zone in list(BP_CHEST, BP_GROIN)))
 				reflectchance /= 2
 			if(P.starting && prob(reflectchance))
-				visible_message(SPAN_DANGER("\The [user]'s [src.name] reflects [attack_text]!"))
+				visible_message(SPAN_DANGER("\The [user]'s [src.name] reflects [attack_text]!"), visible_message_flags = LOCAL_MESSAGE)
 
 				// Find a turf near or on the original location to bounce to
 				var/new_x = P.starting.x + pick(0, 0, 0, 0, 0, -1, 1, -2, 2)
@@ -361,7 +371,7 @@
 
 				return BULLET_ACT_FORCE_PIERCE // complete projectile permutation
 
-		return BULLET_ACT_HIT
+	return BULLET_ACT_HIT
 
 /proc/calculate_material_armor(amount)
 	var/result = 1 - MATERIAL_ARMOR_COEFFICENT * amount / (1 + MATERIAL_ARMOR_COEFFICENT * abs(amount))
@@ -425,16 +435,16 @@
 		body_temperature_change += accessory.body_temperature_change
 
 /obj/item/clothing/CtrlClick(var/mob/user)
-	if(loc == user && LAZYLEN(accessories))
+	if(loc == user && (LAZYLEN(accessories) || attached_radio))
 		remove_accessory_handler(user, TRUE)
 		return
 	return ..()
 
 ///////////////////////////////////////////////////////////////////////
 // Ears: headsets, earmuffs and tiny objects
-/obj/item/clothing/ears
+ABSTRACT_TYPE(/obj/item/clothing/ears)
 	name = "ears"
-	icon = 'icons/obj/clothing/ears.dmi'
+	icon = 'icons/obj/item/clothing/ears.dmi'
 	species_sprite_adaption_type = WORN_LEAR
 	w_class = WEIGHT_CLASS_TINY
 	throwforce = 2
@@ -505,7 +515,9 @@
 	name = "gloves"
 	gender = PLURAL //Carn: for grammarically correct text-parsing
 	w_class = WEIGHT_CLASS_SMALL
-	icon = 'icons/obj/clothing/gloves.dmi'
+	icon = 'icons/obj/item/clothing/gloves/color_gloves.dmi'
+	icon_state = "black"
+	item_state = "black"
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_gloves.dmi',
 		slot_r_hand_str = 'icons/mob/items/clothing/righthand_gloves.dmi'
@@ -610,9 +622,9 @@
 
 ///////////////////////////////////////////////////////////////////////
 //Head
-/obj/item/clothing/head
+ABSTRACT_TYPE(/obj/item/clothing/head)
 	name = "head"
-	icon = 'icons/obj/clothing/hats.dmi'
+	icon = 'icons/obj/item/clothing/hats.dmi'
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_hats.dmi',
 		slot_r_hand_str = 'icons/mob/items/clothing/righthand_hats.dmi'
@@ -711,7 +723,7 @@
 	if(istype(user, /mob/living/silicon/robot/drone))
 		var/mob/living/silicon/robot/drone/D = user
 		if(D.hat)
-			if(alert("You are already wearing a [D.hat]. Swap with [src]?",,"Yes","No") == "Yes")
+			if(tgui_alert(usr, "You are already wearing a [D.hat]. Swap with [src]?", , list("Yes", "No")) == "Yes")
 				D.hat.forceMove(get_turf(src))
 				D.hat = null
 				D.CutOverlays(D.hat_overlay)
@@ -818,9 +830,9 @@
 
 ///////////////////////////////////////////////////////////////////////
 //Mask
-/obj/item/clothing/mask
+ABSTRACT_TYPE(/obj/item/clothing/mask)
 	name = "mask"
-	icon = 'icons/obj/clothing/masks.dmi'
+	icon = 'icons/obj/item/clothing/masks.dmi'
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_masks.dmi',
 		slot_r_hand_str = 'icons/mob/items/clothing/righthand_masks.dmi'
@@ -928,7 +940,7 @@
 
 ///////////////////////////////////////////////////////////////////////
 //Shoes
-/obj/item/clothing/shoes
+ABSTRACT_TYPE(/obj/item/clothing/shoes)
 	name = "shoes"
 	desc = "Comfortable-looking shoes."
 	species_sprite_adaption_type = WORN_SHOES
@@ -1074,8 +1086,8 @@
 
 ///////////////////////////////////////////////////////////////////////
 //Suit
-/obj/item/clothing/suit
-	icon = 'icons/obj/clothing/suits.dmi'
+ABSTRACT_TYPE(/obj/item/clothing/suit)
+	icon = 'icons/obj/item/clothing/suits.dmi'
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_suit.dmi',
 		slot_r_hand_str = 'icons/mob/items/clothing/righthand_suit.dmi'
@@ -1092,7 +1104,7 @@
 	siemens_coefficient = 0.9
 	w_class = WEIGHT_CLASS_NORMAL
 	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
-	valid_accessory_slots = list(ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_UTILITY_MINOR)
+	valid_accessory_slots = list(ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_UTILITY_MINOR, ACCESSORY_SLOT_RADIO)
 
 	var/fire_resist = T0C+100
 	var/blood_overlay_type = "suit"
@@ -1122,6 +1134,9 @@
 		for(var/obj/item/clothing/accessory/A in accessories)
 			var/image/accessory_image = A.get_accessory_mob_overlay(H, FALSE)
 			I.AddOverlays(accessory_image)
+		if(attached_radio)
+			var/radio_state = attached_radio.item_state ? attached_radio.item_state : attached_radio.icon_state
+			I.AddOverlays(attached_radio.get_mob_overlay(H, attached_radio.icon, "[radio_state][WORN_WRISTS]", slot_wrists_str))
 
 	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
 		var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "[blood_overlay_type]blood")
@@ -1139,8 +1154,8 @@
 
 ///////////////////////////////////////////////////////////////////////
 //Under clothing
-/obj/item/clothing/under
-	icon = 'icons/obj/clothing/uniforms.dmi'
+ABSTRACT_TYPE(/obj/item/clothing/under)
+	icon = 'icons/obj/item/clothing/uniforms.dmi'
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_uniforms.dmi',
 		slot_r_hand_str = 'icons/mob/items/clothing/righthand_uniforms.dmi'
@@ -1178,7 +1193,7 @@
 	///Convenience var for defining the icon state for the overlay used when the clothing is worn. Also used by rolling/unrolling.
 	var/worn_state = null
 
-	valid_accessory_slots = list(ACCESSORY_SLOT_UTILITY, ACCESSORY_SLOT_UTILITY_MINOR, ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_PANTS)
+	valid_accessory_slots = list(ACCESSORY_SLOT_UTILITY, ACCESSORY_SLOT_UTILITY_MINOR, ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_PANTS, ACCESSORY_SLOT_RADIO)
 	restricted_accessory_slots = list(ACCESSORY_SLOT_UTILITY)
 
 /obj/item/clothing/under/feedback_hints(mob/user, distance, is_adjacent)
@@ -1239,6 +1254,9 @@
 		for(var/obj/item/clothing/accessory/A in accessories)
 			var/image/accessory_image = A.get_accessory_mob_overlay(H, FALSE)
 			I.AddOverlays(accessory_image)
+		if(attached_radio)
+			var/radio_state = attached_radio.item_state ? attached_radio.item_state : attached_radio.icon_state
+			I.AddOverlays(attached_radio.get_mob_overlay(H, attached_radio.icon, "[radio_state][WORN_WRISTS]", slot_wrists_str))
 
 	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
 		var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "uniformblood")
@@ -1458,10 +1476,11 @@
 
 //Rings
 
-/obj/item/clothing/ring
+ABSTRACT_TYPE(/obj/item/clothing/ring)
 	name = "ring"
 	w_class = WEIGHT_CLASS_TINY
-	icon = 'icons/obj/clothing/rings.dmi'
+	icon = 'icons/obj/item/clothing/gloves/rings.dmi'
+	contained_sprite = TRUE
 	species_sprite_adaption_type = WORN_GLOVES
 	slot_flags = SLOT_GLOVES
 	gender = NEUTER
