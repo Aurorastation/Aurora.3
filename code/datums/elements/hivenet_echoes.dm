@@ -79,8 +79,12 @@
 
 /datum/element/HiveEchoes/proc/GetProjectionEcho()
 	var/list/echo_projections = file2list("config/hivenet_echoes/echo_projections.txt")
+	if(!length(echo_projections))
+		STOP_PROCESSING(SSprocessing, src)
+		return
 	projection_string = "[pick(echo_projections)]"
 	var/echo_adj = pick(ECHO_ADJECTIVES)
+
 	for(var/mob/living/carbon/human/H in targets)
 		if(H.stat != CONSCIOUS || !H.internal_organs_by_name[BP_NEURAL_SOCKET] || within_jamming_range(H))
 			continue
