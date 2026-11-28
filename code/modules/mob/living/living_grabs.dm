@@ -93,7 +93,7 @@
 /mob/living/proc/process_grabs()
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		if(!QDELETED(G) && G.validate_grab())
-			INVOKE_ASYNC(G, TYPE_PROC_REF(/obj/item/grab, process))
+			INVOKE_ASYNC(G, TYPE_PROC_REF(/datum, process))
 
 /// Both occupied slots must belong to this passenger's primary grab reservation.
 /mob/living/can_buckle_target(atom/movable/buckling_atom)

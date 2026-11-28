@@ -1681,3 +1681,66 @@
 		qdel(user)
 	TEST_PASS("Vaurca anatomy supplies four mapped hands with distinct HUD slots and independent support reservations.")
 	return TRUE
+
+/obj/item/grab/processing_test
+	var/process_calls = 0
+
+/obj/item/grab/processing_test/process()
+	process_calls++
+	return ..()
+
+/datum/unit_test/grab_processing_dispatch
+	name = "MOB: Grab life processing dispatches the overridden process proc"
+	groups = list("mob")
+
+/datum/unit_test/grab_processing_dispatch/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/test/user = new(T)
+	var/obj/item/target = new(T)
+	var/obj/item/grab/processing_test/grip = new(user, target, /singleton/grab/simple)
+	TEST_ASSERT(!QDELETED(grip), "Could not create the processing fixture.")
+	user.process_grabs()
+	TEST_ASSERT_EQUAL(grip.process_calls, 1, "The process reference did not dispatch to the grab override.")
+	qdel(user)
+	qdel(target)
+	TEST_PASS("The datum process reference dispatches to the grab's overridden implementation.")
+	return TRUE
+
+/datum/unit_test/dumbbell_hand_overlay_isolation
+	name = "MOB: Dumbbell lifts affect one hand and survive sprite rebuilds"
+	groups = list("mob")
+
+/datum/unit_test/dumbbell_hand_overlay_isolation/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/reservation_test/user = new(T)
+	user.add_held_item_slot("test_hand_3", ui_lhand, BP_L_HAND, "3")
+	var/obj/item/gym_dumbbell/first = new(T)
+	var/obj/item/gym_dumbbell/second = new(T)
+	TEST_ASSERT(user.equip_to_slot_if_possible(first, BP_L_HAND), "Could not hold the ordinary-hand dumbbell.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(second, "test_hand_3"), "Could not hold the additional-hand dumbbell.")
+	user.update_inv_hands(FALSE)
+	var/image/first_overlay = user.held_item_overlays[BP_L_HAND]
+	var/image/second_overlay = user.held_item_overlays["test_hand_3"]
+	TEST_ASSERT(first_overlay && second_overlay, "The held items have no individual images.")
+	var/first_y = first_overlay.pixel_y
+	var/second_y = second_overlay.pixel_y
+	TEST_ASSERT(first.set_lift_height(user, 8), "Could not raise the first dumbbell.")
+	user.update_inv_hands(FALSE)
+	first_overlay = user.held_item_overlays[BP_L_HAND]
+	second_overlay = user.held_item_overlays["test_hand_3"]
+	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y + 8, "A sprite rebuild erased the lift height.")
+	TEST_ASSERT_EQUAL(second_overlay.pixel_y, second_y, "Lifting one dumbbell moved another hand's image.")
+	first.finish_lift(user)
+	first_overlay = user.held_item_overlays[BP_L_HAND]
+	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y, "Finishing the lift retained its offset.")
+	TEST_ASSERT(second.set_lift_height(user, 3), "Could not raise the additional-hand dumbbell.")
+	user.drop_from_inventory(second)
+	TEST_ASSERT_EQUAL(second.held_lift_height, 0, "Dropping a dumbbell retained its lift offset.")
+	TEST_ASSERT(!LAZYACCESS(user.held_item_overlays, "test_hand_3"), "Dropping a dumbbell retained its hand image.")
+	qdel(first)
+	qdel(second)
+	qdel(user)
+	TEST_PASS("Dumbbell images animate independently, survive redraws, and reset when lifting ends or the item drops.")
+	return TRUE

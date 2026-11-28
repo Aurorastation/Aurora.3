@@ -1177,6 +1177,7 @@ There are several things that need to be remembered:
 	if (QDELETED(src))
 		return
 
+	held_item_overlays = list()
 	// Clear each side once; empty or additional slots must not erase other hands.
 	overlays_raw[L_HAND_LAYER] = list()
 	overlays_raw[R_HAND_LAYER] = list()
@@ -1219,6 +1220,7 @@ There are several things that need to be remembered:
 
 			var/hand_overlay = held.get_mob_overlay(src, mob_icon, mob_state, mode)
 			if(hand_overlay)
+				held_item_overlays[bp] = hand_overlay
 				overlays_raw[layer] += hand_overlay
 
 	if(update_icons)

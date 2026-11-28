@@ -1409,6 +1409,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 
 	/// Prevents a second repetition from starting while this dumbbell is already being lifted.
 	var/being_lifted = FALSE
+	var/held_lift_height = 0
 
 /obj/item/gym_dumbbell/twenty
 	name = "20 kg dumbbell"
@@ -1531,27 +1532,28 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 		effort_message = "with ease"
 	user.visible_message(SPAN_NOTICE("\The [user] completes a repetition with \the [src] [effort_message]."), SPAN_NOTICE("You complete the repetition [effort_message]."))
 
-/// Moves the dumbbell's held overlay without moving the user or their other equipment.
+/// Keep the lift on this item's image, including redraws for scaled or prone mobs.
+/obj/item/gym_dumbbell/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
+	var/image/held_overlay = ..()
+	if(held_overlay && H.is_holding(src))
+		held_overlay.pixel_y += held_lift_height
+	return held_overlay
+
+/obj/item/gym_dumbbell/dropped(mob/user)
+	held_lift_height = 0
+	return ..()
+
+/// Moves this dumbbell without shifting other items on the same side.
 /obj/item/gym_dumbbell/proc/set_lift_height(mob/living/carbon/human/user, height)
-	if(loc != user)
+	if(!user || !user.is_holding(src))
 		return FALSE
-
-	var/image/held_overlay
-	var/hand_slot = user.get_bp_holding(src)
-	if(!hand_slot)
-		return FALSE
-	user.update_inv_hands(FALSE)
-	var/is_left = hand_slot in user.species.limb_mapping[BP_L_HAND]
-	held_overlay = user.overlays_raw[is_left ? L_HAND_LAYER : R_HAND_LAYER]
-
-	if(!held_overlay)
-		return FALSE
-	held_overlay.pixel_y += height
-	user.update_icon()
+	held_lift_height = height
+	user.update_inv_hands()
 	return TRUE
 
 /obj/item/gym_dumbbell/proc/finish_lift(mob/living/carbon/human/user)
 	being_lifted = FALSE
+	held_lift_height = 0
 	if(!user || QDELETED(user))
 		return
 	if(user.is_holding(src))

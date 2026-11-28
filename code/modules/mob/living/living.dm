@@ -574,7 +574,6 @@ default behaviour is:
 	return !QDELETED(target) && target.loc == destination
 
 /mob/living/handle_grabs_after_move(turf/old_loc, direction, new_glide_size)
-	set waitfor = TRUE
 	var/list/my_grabs = get_active_grabs()
 	if(!isturf(loc))
 		QDEL_LIST(my_grabs)
