@@ -4,4 +4,4 @@ delete-after: True
 
 changes:
   - rscadd: "The memory wiper was updated to a TGUI with several improvements, including working on positronic brains."
-  - rscadd: "The memory wiper was moved to the machinist's workshop, in a special locker"
+  - rscadd: "The memory wiper was moved to the machinist's workshop, in a special locker instead of being in the OM's locker."
