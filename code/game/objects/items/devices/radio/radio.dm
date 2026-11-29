@@ -207,6 +207,12 @@ var/global/list/default_interrogation_channels = list(
 /obj/item/radio/proc/get_frequency()
 	return frequency
 
+/// Resolve the holder or wearer; clip-ons also resolve through their worn clothing.
+/obj/item/radio/proc/get_radio_wearer()
+	if(ismob(loc))
+		return loc
+	return null
+
 /obj/item/radio/proc/get_broadcasting()
 	return broadcasting
 
@@ -217,11 +223,15 @@ var/global/list/default_interrogation_channels = list(
 	if(!validate_audio_accessory_distance())
 		return
 	var/obj/item/radio/headset/accessory = connected_audio_accessory?.resolve()
-	if(!istype(accessory) || !ishuman(accessory.loc))
+	if(!istype(accessory))
 		return
-	var/mob/living/carbon/human/wearer = accessory.loc
+	var/mob/living/carbon/human/wearer = accessory.get_radio_wearer()
+	if(!istype(wearer))
+		return
 	if(wearer.l_ear != accessory && wearer.r_ear != accessory && wearer.wrists != accessory)
-		return
+		var/obj/item/radio/headset/wrist/clip/clip = accessory
+		if(!istype(clip) || !clip.attached_clothing || clip.attached_clothing.attached_radio != clip || clip.loc != clip.attached_clothing)
+			return
 	if(get_atom_on_turf(src) != wearer)
 		return
 	return wearer
@@ -627,9 +637,6 @@ var/global/list/default_interrogation_channels = list(
 	if(!radio_connection)
 		set_frequency(frequency)
 
-	if(loc == M)
-		playsound(loc, 'sound/effects/walkietalkie.ogg', 5, 0, -1, required_asfx_toggles = ASFX_RADIO)
-
 	/*
 		Roughly speaking, radios attempt to make a subspace transmission (which
 		is received, processed, and rebroadcast by the telecomms satellite) and
@@ -646,6 +653,9 @@ var/global/list/default_interrogation_channels = list(
 	if(uses_device_cell && !power_supply.use(transmit_power_cost))
 		return FALSE
 
+	if(get_radio_wearer() == M || (route_audio_to_accessory && get_connected_audio_wearer() == M))
+		play_transmit_sound(M)
+
 	// Determine the identify information attached to the signal
 	var/datum/weakref/speaker_weakref = WEAKREF(M)
 	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, speaker_weakref, speaking, message, say_verb, say_message)
@@ -659,6 +669,10 @@ var/global/list/default_interrogation_channels = list(
 
 	// Non-subspace radios will check in a couple of seconds, and if the signal was never received, we send a mundane broadcast
 	addtimer(CALLBACK(src, PROC_REF(backup_transmission), signal), 2 SECONDS)
+
+/// Play activation feedback at the speaker, including when an accessory operates a carried shortwave.
+/obj/item/radio/proc/play_transmit_sound(atom/movable/speaker)
+	playsound(speaker, 'sound/effects/walkietalkie.ogg', 5, 0, -1, required_asfx_toggles = ASFX_RADIO)
 
 /obj/item/radio/proc/backup_transmission(datum/signal/subspace/vocal/signal)
 	if(!on)

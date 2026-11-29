@@ -40,11 +40,6 @@
 	recalculateChannels(TRUE)
 	possibly_deactivate_in_loc()
 
-/obj/item/radio/headset/proc/get_radio_wearer()
-	if(ismob(loc))
-		return loc
-	return null
-
 /obj/item/radio/headset/proc/possibly_deactivate_in_loc()
 	if(get_radio_wearer())
 		set_listening(should_be_listening)
