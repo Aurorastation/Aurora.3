@@ -362,7 +362,7 @@
 	name = "Reactor";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/reinforced,
 /area/merchants_guild/portengine)
 "eZ" = (
@@ -398,7 +398,7 @@
 	name = "Crew Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/crew)
 "fm" = (
@@ -434,7 +434,7 @@
 	name = "Cargo Office";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/office)
 "fy" = (
@@ -698,7 +698,7 @@
 	name = "Warehouse";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/hangar)
 "jk" = (
@@ -864,7 +864,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchants_guild)
 "kN" = (
@@ -1003,7 +1003,7 @@
 	name = "Cargo Office";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/office)
 "nX" = (
@@ -1039,7 +1039,7 @@
 	name = "Captain's Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/eva)
 "ol" = (
@@ -1204,7 +1204,7 @@
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/railing/mapped,
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/bridge)
 "qN" = (
@@ -1761,7 +1761,7 @@
 	name = "Starboard Engineering";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/starboardengine)
 "yh" = (
@@ -2619,7 +2619,7 @@
 	name = "Starboard Engineering";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/portengine)
 "IO" = (
@@ -2651,7 +2651,7 @@
 	name = "Crew Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/canteen)
 "IY" = (
@@ -3010,7 +3010,7 @@
 	name = "Reactor";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/armory)
 "ND" = (
@@ -3221,7 +3221,7 @@
 	name = "Bridge";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/bridge)
 "ST" = (
@@ -3497,7 +3497,7 @@
 	name = "Captain's Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/captain)
 "Wi" = (
@@ -3648,7 +3648,7 @@
 	name = "Warehouse";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/merchants_guild,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/warehouse)
 "ZH" = (

@@ -23,7 +23,7 @@
 	name = "Outpost";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -209,7 +209,7 @@
 /obj/item/clothing/under/color/orange,
 /obj/item/clothing/under/color/orange,
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -343,7 +343,7 @@
 	name = "Cells";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -382,7 +382,7 @@
 	name = "Entry";
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -518,7 +518,7 @@
 /obj/structure/machinery/door/blast/shutters{
 	id = "psis_outpost_shutter"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -855,7 +855,7 @@
 	name = "Office";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -872,7 +872,7 @@
 /obj/structure/machinery/light/small/red{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/reinforced{
 	temperature = 268.15
 	},
@@ -882,7 +882,7 @@
 	name = "Interrogation";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},
@@ -1021,7 +1021,7 @@
 /obj/structure/closet/secure_closet,
 /obj/item/clothing/under/color/orange,
 /obj/item/clothing/under/color/orange,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 268.15
 	},

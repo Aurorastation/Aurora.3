@@ -77,7 +77,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/starboardwep)
 "ax" = (
@@ -801,7 +801,7 @@
 	dir = 4;
 	id = "kasf_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/cic)
 "eS" = (
@@ -939,7 +939,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/portwep)
 "fK" = (
@@ -1324,7 +1324,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/atmos)
 "hL" = (
@@ -1613,7 +1613,7 @@
 /obj/structure/machinery/door/firedoor/multi_tile{
 	req_one_access = null
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "jJ" = (
@@ -1744,7 +1744,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/cic)
 "kT" = (
@@ -2053,7 +2053,7 @@
 	dir = 4;
 	name = "Captain's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/captain)
 "mx" = (
@@ -2093,7 +2093,7 @@
 /obj/item/stack/material/lead/full,
 /obj/item/stack/material/aluminium/full,
 /obj/item/stack/material/plastic/full,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/engie)
 "mG" = (
@@ -2148,7 +2148,7 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/portthrust)
 "mZ" = (
@@ -2314,7 +2314,7 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/starboardthrust)
 "nP" = (
@@ -2351,7 +2351,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/portwep)
 "nU" = (
@@ -2382,7 +2382,7 @@
 	name = "Port Thruster Pod Access";
 	open_duration = 20
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/porthangarfoyer)
 "od" = (
@@ -2469,7 +2469,7 @@
 	name = "Port Thruster Pod Access";
 	open_duration = 20
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/portthrust)
 "oC" = (
@@ -2756,7 +2756,7 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/warning/corner,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "qD" = (
@@ -2807,7 +2807,7 @@
 /obj/structure/machinery/door/firedoor/multi_tile{
 	req_one_access = null
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/porthangarfoyer)
 "qN" = (
@@ -3085,7 +3085,7 @@
 	name = "Starboard Thruster Pod Access"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardthrust)
 "rZ" = (
@@ -3133,7 +3133,7 @@
 	open_duration = 20;
 	name = "Starboard Thruster Pod Access"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "sq" = (
@@ -3379,7 +3379,7 @@
 /obj/structure/sign/securearea{
 	pixel_y = -32
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardwep)
 "tT" = (
@@ -3402,7 +3402,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/portthrust)
 "ub" = (
@@ -3425,7 +3425,7 @@
 	name = "Port Warehouse Shutters"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
 "uc" = (
@@ -3521,7 +3521,7 @@
 	dir = 4;
 	name = "Armory"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/armory)
 "uI" = (
@@ -3711,7 +3711,7 @@
 	name = "Port Thruster Pod Access";
 	open_duration = 20
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/portthrust)
 "vL" = (
@@ -3834,7 +3834,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardwep)
 "wK" = (
@@ -3979,7 +3979,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/portwep)
 "xQ" = (
@@ -4006,7 +4006,7 @@
 	name = "Port Thruster Pod Access";
 	open_duration = 20
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/porthangarfoyer)
 "xW" = (
@@ -4293,7 +4293,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/medbay)
 "yY" = (
@@ -4804,7 +4804,7 @@
 	open_duration = 20;
 	name = "Starboard Thruster Pod Access"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "BG" = (
@@ -4838,7 +4838,7 @@
 /obj/structure/machinery/door/airlock/security/gold{
 	name = "EVA"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/armory)
 "BQ" = (
@@ -4953,7 +4953,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/starboardthrust)
 "Cr" = (
@@ -5144,7 +5144,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/cic)
 "DH" = (
@@ -5641,7 +5641,7 @@
 	open_duration = 20;
 	name = "Starboard Thruster Pod Access"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardthrust)
 "FW" = (
@@ -5744,7 +5744,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/computer/ship/helm/terminal,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/kasf_shuttle)
 "GD" = (
@@ -6174,7 +6174,7 @@
 	name = "trashbin";
 	pixel_y = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
 "IM" = (
@@ -6318,7 +6318,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "kasf_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/cic)
 "Jz" = (
@@ -6394,7 +6394,7 @@
 	dir = 4;
 	id = "kasf_brig_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/brig)
 "Ke" = (
@@ -6577,7 +6577,7 @@
 	name = "trashbin";
 	pixel_y = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "Lj" = (
@@ -6625,7 +6625,7 @@
 	name = "Reactor Blast Doors"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/engie)
 "Lw" = (
@@ -6793,7 +6793,7 @@
 /obj/structure/machinery/door/airlock/command{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/dorm)
 "Ml" = (
@@ -6830,7 +6830,7 @@
 	dir = 4;
 	id = "reactor_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/engie)
 "Mx" = (
@@ -6912,7 +6912,7 @@
 	req_one_access = null;
 	dir = 2
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/hangar)
 "MZ" = (
@@ -7545,7 +7545,7 @@
 	req_one_access = null;
 	dir = 2
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/hangar)
 "QL" = (
@@ -7950,7 +7950,7 @@
 	dir = 4;
 	name = "Armory"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/armory)
 "SU" = (
@@ -8037,7 +8037,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/atmos)
 "Tt" = (
@@ -8352,7 +8352,7 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/plating,
 /area/shuttle/kasf_shuttle)
 "VP" = (
@@ -8402,7 +8402,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/starboardwep)
 "Wa" = (
@@ -8429,7 +8429,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/engie)
 "Wz" = (
@@ -8815,7 +8815,7 @@
 	dir = 4;
 	id = "kasf_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/cic)
 "Yu" = (
@@ -8931,7 +8931,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/brig)
 "Za" = (
@@ -8944,7 +8944,7 @@
 /obj/structure/sign/securearea{
 	pixel_y = -32
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardwep)
 "Zc" = (
@@ -8971,7 +8971,7 @@
 /obj/item/ship_ammunition/grauwolf_bundle,
 /obj/structure/machinery/door/window/eastleft,
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardwep)
 "Zf" = (
@@ -9086,7 +9086,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_one/portofcall_police,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/starboardwep)
 "ZH" = (

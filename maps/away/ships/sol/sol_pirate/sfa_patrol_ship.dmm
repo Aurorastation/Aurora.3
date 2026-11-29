@@ -142,7 +142,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/floor_damage/random_wood_broken,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/wood,
 /area/ship/sfa_patrol_ship/Quarters)
 "ard" = (
@@ -245,7 +245,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engine1)
 "ayx" = (
@@ -312,7 +312,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "aEm" = (
@@ -702,7 +702,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Bridge)
 "bFQ" = (
@@ -822,7 +822,7 @@
 	},
 /obj/structure/machinery/alarm/west,
 /obj/effect/floor_decal/corner/dark_blue/full,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Brig)
 "cia" = (
@@ -1037,7 +1037,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
 "cYP" = (
@@ -1046,7 +1046,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/TreasureRoom)
 "cZV" = (
@@ -1275,7 +1275,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/alarm/south,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/atmos)
 "dLj" = (
@@ -1436,7 +1436,7 @@
 "ejH" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
 /obj/structure/machinery/alarm/west,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
 "ekC" = (
@@ -1702,7 +1702,7 @@
 	master_tag = "airlock_sfa_port_airlock";
 	name = "airlock_sfa_port_airlock"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/docking)
 "eXO" = (
@@ -1773,7 +1773,7 @@
 /area/ship/sfa_patrol_ship/Officer)
 "fcC" = (
 /obj/structure/machinery/alarm/east,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/carpet/art,
 /area/ship/sfa_patrol_ship/Officer)
 "fdq" = (
@@ -2057,7 +2057,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/alarm/west,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/sfa_shuttle)
 "fRF" = (
@@ -2143,7 +2143,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engine1)
 "gkM" = (
@@ -2207,7 +2207,7 @@
 /obj/structure/plasticflaps/airtight{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
 "gsQ" = (
@@ -2387,7 +2387,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "gJf" = (
@@ -2479,7 +2479,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/Suit_Storage)
 "hcW" = (
@@ -2662,7 +2662,7 @@
 	pixel_y = 2
 	},
 /obj/structure/machinery/alarm/west,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/reinforced/airless,
 /area/ship/sfa_patrol_ship/destroyedammo)
 "hKh" = (
@@ -2837,7 +2837,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship)
 "ios" = (
@@ -3220,7 +3220,7 @@
 	pixel_x = -6;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "jqA" = (
@@ -3407,7 +3407,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/Bridge)
 "jMJ" = (
@@ -3580,7 +3580,7 @@
 	dir = 1
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Bridge)
 "koL" = (
@@ -3688,7 +3688,7 @@
 	name = "EVA";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Suit_Storage)
 "kJX" = (
@@ -3761,7 +3761,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/Officer)
 "lcg" = (
@@ -3817,7 +3817,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
 "liS" = (
@@ -3825,7 +3825,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
 "llg" = (
@@ -3848,14 +3848,14 @@
 	dir = 5
 	},
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/sfa_shuttle)
 "lmO" = (
 /obj/structure/machinery/computer/ship/helm{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/cooled,
 /area/ship/sfa_patrol_ship/Telecomms)
 "lnd" = (
@@ -4085,7 +4085,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/head)
 "lYx" = (
@@ -4114,7 +4114,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engineering)
 "mgf" = (
@@ -4340,7 +4340,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/TreasureRoom)
 "mJD" = (
@@ -4558,7 +4558,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/custodialammo)
 "nny" = (
@@ -4775,7 +4775,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "okW" = (
@@ -4874,7 +4874,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/Brig)
 "oEi" = (
@@ -5154,7 +5154,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/docking)
 "pBY" = (
@@ -5182,7 +5182,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/atmos)
 "pGT" = (
@@ -5289,7 +5289,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship)
 "pQU" = (
@@ -5349,7 +5349,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/Quarters)
 "pXd" = (
@@ -5568,7 +5568,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full/airless,
 /area/ship/sfa_patrol_ship/destroyedammo)
 "qDV" = (
@@ -5590,7 +5590,7 @@
 /obj/structure/machinery/computer/ship/helm{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/sfa_shuttle)
 "qHm" = (
@@ -5845,7 +5845,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/computer/ship/targeting,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "rDx" = (
@@ -6026,7 +6026,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engineering)
 "rYR" = (
@@ -6363,7 +6363,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "tEe" = (
@@ -6430,7 +6430,7 @@
 "tNe" = (
 /obj/structure/machinery/alarm/west,
 /obj/effect/floor_decal/corner/green/diagonal,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "tOc" = (
@@ -6456,7 +6456,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship)
 "tRB" = (
@@ -6681,7 +6681,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/head)
 "uNE" = (
@@ -6964,7 +6964,7 @@
 	master_tag = "airlock_sfa_port_airlock";
 	name = "airlock_sfa_port_airlock"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/docking)
 "wbH" = (
@@ -6984,7 +6984,7 @@
 	name = "Mess Hall"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
 "wfI" = (
@@ -6993,7 +6993,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark/cooled,
 /area/ship/sfa_patrol_ship/Telecomms)
 "wgm" = (
@@ -7186,7 +7186,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engine2)
 "wNH" = (
@@ -7281,7 +7281,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "xjP" = (

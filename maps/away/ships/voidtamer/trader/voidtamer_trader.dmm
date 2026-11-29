@@ -26,7 +26,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/spline/plain/grey,
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/voidtamer/trader/bridge)
 "at" = (
@@ -484,7 +484,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/voidtamer_trade_ship_shuttle)
 "dz" = (
@@ -2025,7 +2025,7 @@
 /obj/structure/sign/flag/voidtamer_star{
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/voidtamer/trader/bridge)
 "qf" = (
@@ -2192,7 +2192,7 @@
 	},
 /obj/structure/diona/bulb,
 /obj/effect/floor_decal/spline/plain/grey,
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/voidtamer/trader/bridge)
 "rE" = (
@@ -2853,7 +2853,7 @@
 /obj/structure/sign/flag/voidtamer_star{
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/voidtamer/trader/bridge)
 "wI" = (
@@ -2952,7 +2952,7 @@
 	icon_state = "1-2";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/dark,
 /area/voidtamer/trader/armory)
 "xp" = (
@@ -3380,7 +3380,7 @@
 	icon_state = "1-2";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/diona,
 /area/voidtamer/trader/temple)
 "Bv" = (
@@ -3872,7 +3872,7 @@
 	icon_state = "1-2";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/diona,
 /area/voidtamer/trader/temple)
 "Ft" = (
@@ -3954,7 +3954,7 @@
 /obj/structure/machinery/computer/ship/engines/terminal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/voidtamer_trade_ship_shuttle)
 "Gm" = (
@@ -4213,7 +4213,7 @@
 /obj/structure/diona/bulb,
 /obj/structure/machinery/vending/hydronutrients/hydroponics,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/diona,
 /area/voidtamer/trader/kitchen)
 "If" = (
@@ -4699,7 +4699,7 @@
 /obj/structure/machinery/computer/ship/sensors/terminal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/voidtamer_trade_ship_shuttle)
 "Mr" = (
@@ -5267,7 +5267,7 @@
 /obj/structure/machinery/light/voidtamer{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/voidtamer_trade_ship_shuttle)
 "QU" = (
@@ -5812,7 +5812,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/spline/plain/grey,
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/voidtamer/trader/bridge)
 "Ws" = (
@@ -5921,7 +5921,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/seed_storage/garden/xenobotany,
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/diona,
 /area/voidtamer/trader/kitchen)
 "WR" = (
@@ -6049,7 +6049,7 @@
 	icon_state = "1-2";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship,
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship,
 /turf/simulated/floor/diona,
 /area/voidtamer/trader/supermatter)
 "XV" = (

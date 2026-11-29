@@ -552,8 +552,8 @@
 	name = "Secondary Checkpoint"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/checkpoint)
 "bt" = (
@@ -651,8 +651,8 @@
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "bF" = (
@@ -1183,8 +1183,8 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor,
 /area/nuclear_silo/lower_level/engineering)
 "cQ" = (
@@ -1209,8 +1209,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "cS" = (
@@ -1395,8 +1395,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/north)
 "dl" = (
@@ -2624,8 +2624,8 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/medbay)
 "fS" = (
@@ -3416,8 +3416,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/checkpoint)
 "hD" = (
@@ -3448,8 +3448,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level_lift)
 "hF" = (
@@ -3693,8 +3693,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/medbay)
 "ii" = (
@@ -3952,8 +3952,8 @@
 	dir = 4;
 	pixel_x = 21
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "iM" = (
@@ -4055,8 +4055,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/south)
 "ja" = (
@@ -4109,8 +4109,8 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/dark,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "jf" = (
@@ -4617,8 +4617,8 @@
 "km" = (
 /obj/structure/machinery/door/airlock/maintenance_hatch,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/medbay)
 "kn" = (
@@ -4695,8 +4695,8 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/south)
 "kt" = (
@@ -4728,8 +4728,8 @@
 	pixel_x = 21
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/outside/cave/bunker)
 "kv" = (
@@ -5312,8 +5312,8 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/medbay)
 "lJ" = (
@@ -5417,8 +5417,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/north)
 "lU" = (
@@ -5727,8 +5727,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/civilian/messhall)
 "mD" = (
@@ -7032,8 +7032,8 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/outside/cave/bunker)
 "pA" = (
@@ -8144,8 +8144,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/brig)
 "se" = (
@@ -8298,8 +8298,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/dark,
 /area/nuclear_silo/lower_level/medbay)
 "sx" = (
@@ -8764,8 +8764,8 @@
 	pixel_x = 7
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/outside/cave/bunker)
 "tw" = (
@@ -8794,8 +8794,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "tz" = (
@@ -8909,8 +8909,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "tK" = (
@@ -9087,8 +9087,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "uf" = (
@@ -9285,7 +9285,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_all/away/nuclear_missile_silo_access,
 /turf/simulated/floor/wood/ebony,
 /area/nuclear_silo/lower_level/civilian/crew_quarters)
 "uA" = (
@@ -9518,8 +9518,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/medbay)
 "uX" = (
@@ -9833,7 +9833,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_all/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/nuclear_silo/lower_level/security)
 "vJ" = (
@@ -9995,8 +9995,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/engimed)
 "wb" = (
@@ -10550,8 +10550,8 @@
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Security"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "xn" = (
@@ -10984,7 +10984,7 @@
 	pixel_y = 6
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "yj" = (
@@ -11117,8 +11117,8 @@
 	id = "bunker_lower_checkpoint";
 	name = "Checkpoint Shutters"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "yA" = (
@@ -11162,8 +11162,8 @@
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/medbay)
 "yG" = (
@@ -11264,8 +11264,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "yO" = (
@@ -11821,8 +11821,8 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/outside/cave/bunker)
 "Ab" = (
@@ -11903,8 +11903,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Am" = (
@@ -11980,8 +11980,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Aw" = (
@@ -12415,8 +12415,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "Bq" = (
@@ -12630,8 +12630,8 @@
 /area/nuclear_silo/lower_level/engineering)
 "BN" = (
 /obj/structure/machinery/door/airlock/highsecurity,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/exoplanet/plating,
 /area/nuclear_silo/upper_level_lift)
 "BO" = (
@@ -12746,8 +12746,8 @@
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "Cc" = (
@@ -14296,8 +14296,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/engimed)
 "Fy" = (
@@ -14370,8 +14370,8 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/red,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "FH" = (
@@ -14555,8 +14555,8 @@
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/outside/cave/bunker)
 "Gc" = (
@@ -14957,8 +14957,8 @@
 	},
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "GU" = (
@@ -15624,8 +15624,8 @@
 "Ix" = (
 /obj/structure/machinery/door/airlock/highsecurity,
 /obj/effect/floor_decal/industrial/hatch_door/red,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/full,
 /area/nuclear_silo/outside/cave/bunker)
 "Iy" = (
@@ -16242,8 +16242,8 @@
 "JM" = (
 /obj/structure/machinery/door/airlock/maintenance_hatch,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/engimed)
 "JN" = (
@@ -16312,8 +16312,8 @@
 /obj/structure/machinery/door/airlock/glass_engineering{
 	name = "Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "JV" = (
@@ -16751,8 +16751,8 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/security)
 "KR" = (
@@ -17426,8 +17426,8 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/engineering)
 "Mv" = (
@@ -17672,8 +17672,8 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/checkpoint)
 "MZ" = (
@@ -17918,8 +17918,8 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "NE" = (
@@ -18296,8 +18296,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "Ow" = (
@@ -18610,8 +18610,8 @@
 	name = "Medbay Office"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/medbay)
 "Pj" = (
@@ -18728,8 +18728,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Pv" = (
@@ -18988,8 +18988,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "Qa" = (
@@ -19520,7 +19520,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_all/away/nuclear_missile_silo_access,
 /turf/simulated/floor/wood/maple,
 /area/nuclear_silo/lower_level/civilian/crew_quarters)
 "Rm" = (
@@ -19621,8 +19621,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/civilian/freezer)
 "Ru" = (
@@ -19970,8 +19970,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/medbay)
 "Sj" = (
@@ -20183,8 +20183,8 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/red,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/full,
 /area/nuclear_silo/lower_level/security)
 "SG" = (
@@ -21097,8 +21097,8 @@
 	name = "HIGH SECURITY - Monitoring Sector"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/steel,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "UI" = (
@@ -21129,8 +21129,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "UL" = (
@@ -22121,8 +22121,8 @@
 	pixel_y = 9
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/civilian/messhall)
 "WM" = (
@@ -22240,8 +22240,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/engineering)
 "WY" = (
@@ -22424,8 +22424,8 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/civilian/messhall)
 "Xq" = (
@@ -22554,8 +22554,8 @@
 	name = "Pharmacy"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/medbay)
 "XF" = (
@@ -22685,8 +22685,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/lower_level/medbay)
 "XT" = (
@@ -22711,8 +22711,8 @@
 /obj/structure/machinery/door/airlock/highsecurity,
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
 /turf/simulated/floor/exoplanet/plating,
 /area/nuclear_silo/outside/cave/bunker)
 "XV" = (
