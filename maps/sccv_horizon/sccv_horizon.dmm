@@ -99324,7 +99324,7 @@
 	name = "sink";
 	pixel_x = -21
 	},
-/obj/structure/closet/walllocker/memorywiper{
+/obj/structure/closet/walllocker/warning/memorywiper{
 	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/white,
