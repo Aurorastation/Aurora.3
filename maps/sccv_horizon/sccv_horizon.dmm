@@ -6647,6 +6647,16 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_2/main/starboard)
+"aSD" = (
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plating,
+/area/horizon/maintenance/deck_2/service/starboard)
 "aSE" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/magnetic_lock,
@@ -21309,16 +21319,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/starboard)
-"cLc" = (
-/obj/structure/railing/mapped,
-/obj/structure/platform_stairs/full/east_west_cap{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/horizon/operations/machinist/surgicalbay)
 "cLd" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 4;
@@ -62963,6 +62963,22 @@
 "icP" = (
 /turf/simulated/wall/r_wall,
 /area/horizon/security/lobby)
+"icQ" = (
+/obj/effect/floor_decal/industrial/outline/operations,
+/obj/structure/closet/crate/medical,
+/obj/item/deployable_kit/iv_drip,
+/obj/item/storage/firstaid/regular,
+/obj/item/clothing/mask/breath/medical,
+/obj/item/reagent_containers/blood/sbs,
+/obj/item/reagent_containers/blood/OMinus,
+/obj/item/tank/oxygen,
+/obj/item/cane/crutch,
+/obj/item/cane/crutch,
+/obj/item/suit_cooling_unit,
+/obj/item/suit_cooling_unit,
+/obj/structure/machinery/light,
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/operations/machinist/surgicalbay)
 "icR" = (
 /obj/random/dirt_75,
 /obj/random/maintenance_junk_or_loot,
@@ -69700,6 +69716,16 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/starboard_nacelle)
+"iVo" = (
+/obj/structure/railing/mapped,
+/obj/structure/platform_stairs/full/east_west_cap{
+	dir = 1
+	},
+/obj/structure/platform{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/operations/machinist/surgicalbay)
 "iVr" = (
 /obj/effect/floor_decal/industrial/hatch/service,
 /obj/structure/machinery/vending/dinnerware/metal,
@@ -82340,6 +82366,9 @@
 	},
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/effect/floor_decal/spline/plain/red,
+/obj/structure/machinery/light/floor{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "kBC" = (
@@ -97618,9 +97647,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/obj/structure/machinery/light/floor{
-	dir = 1
-	},
 /obj/effect/floor_decal/spline/plain/corner/red,
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 8
@@ -100980,16 +101006,6 @@
 	},
 /turf/simulated/floor/holofloor/tiled,
 /area/horizon/holodeck/source_battlemonsters)
-"mUb" = (
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plating,
-/area/horizon/maintenance/deck_2/service/starboard)
 "mUe" = (
 /obj/structure/bed/stool/chair/office/dark,
 /obj/structure/machinery/button/remote/blast_door{
@@ -116891,6 +116907,17 @@
 	},
 /turf/simulated/floor,
 /area/horizon/command/heads/captain)
+"oWC" = (
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
+	},
+/obj/structure/extinguisher_cabinet/south,
+/turf/simulated/floor/tiled/white,
+/area/horizon/operations/machinist/surgicalbay)
 "oWD" = (
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 6
@@ -135551,22 +135578,6 @@
 /obj/random/pottedplant,
 /turf/simulated/floor/wood,
 /area/horizon/command/bridge/meeting_room)
-"rnP" = (
-/obj/effect/floor_decal/industrial/outline/operations,
-/obj/structure/closet/crate/medical,
-/obj/item/deployable_kit/iv_drip,
-/obj/item/storage/firstaid/regular,
-/obj/item/clothing/mask/breath/medical,
-/obj/item/reagent_containers/blood/sbs,
-/obj/item/reagent_containers/blood/OMinus,
-/obj/item/tank/oxygen,
-/obj/item/cane/crutch,
-/obj/item/cane/crutch,
-/obj/item/suit_cooling_unit,
-/obj/item/suit_cooling_unit,
-/obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark/full,
-/area/horizon/operations/machinist/surgicalbay)
 "rnR" = (
 /obj/structure/machinery/chem_master,
 /obj/effect/floor_decal/spline/plain{
@@ -155658,17 +155669,6 @@
 	},
 /turf/simulated/wall/r_wall,
 /area/horizon/engineering/gravity_gen)
-"tRe" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 4
-	},
-/obj/structure/extinguisher_cabinet/south,
-/turf/simulated/floor/tiled/white,
-/area/horizon/operations/machinist/surgicalbay)
 "tRg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
@@ -284013,9 +284013,9 @@ cTs
 nYl
 svy
 orJ
-cLc
+iVo
 bUM
-rnP
+icQ
 vgT
 uYQ
 eSV
@@ -284272,7 +284272,7 @@ oQX
 mwp
 mSD
 gOo
-tRe
+oWC
 vgT
 uYQ
 eSV
@@ -285296,7 +285296,7 @@ gMj
 nyl
 uCc
 kxR
-mUb
+aSD
 bNA
 xdH
 kJk
