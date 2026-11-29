@@ -118,6 +118,9 @@
 		<br><span class='danger'>WARNING: Command authorization required for use.\
 		<br>Improper use may constitute automacide or sabotage charges.</span>"
 	icon_state = "wiper"
+	locked = TRUE
+	secure = TRUE
+	req_access = list(/datum/access/horizon/robotics::id)
 
 /obj/structure/closet/walllocker/memorywiper/fill()
 	new /obj/item/memorywiper(src)

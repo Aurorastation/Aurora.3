@@ -152,7 +152,6 @@
 		return
 	operation_id++
 	status = "Cable extended. Use the connector on an adjacent IPC or positronic brain."
-	// Held connectors have zero map coordinates; resolve the beam endpoints through their turfs.
 	cable_beam = Beam(cable, "cable", 'icons/effects/beam.dmi', -1, 2, beam_datum_type = /datum/beam/held)
 	START_PROCESSING(SSprocessing, src)
 	playsound(loc, 'sound/machines/id_swipe.ogg', 25, TRUE)
@@ -251,7 +250,7 @@
 		wipe_timer = null
 	operation_id++
 	if(wiping)
-		visible_message(SPAN_WARNING("\The [src] buzzes, \"Memory wipe aborted.\""), visible_message_flags = LOCAL_MESSAGE)
+		say("Memory wipe aborted.", message_mods = list(SAY_MOD_VERB = "buzzes"))
 		if(!QDELETED(wipe_subject))
 			to_chat(wipe_subject, SPAN_NOTICE("The memory wipe stops before completion."))
 		playsound(loc, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
@@ -275,7 +274,7 @@
 	status = "Memory wipe complete."
 	update_icon()
 	SStgui.update_uis(src)
-	visible_message(SPAN_NOTICE("\The [src] pings, \"Memory wipe protocols complete.\""), visible_message_flags = LOCAL_MESSAGE)
+	say("Memory wipe protocols complete.", message_mods = list(SAY_MOD_VERB = "pings"))
 	playsound(loc, 'sound/machines/ping.ogg', 50, FALSE)
 	log_game("[key_name(subject)] had their memories wiped by [src].")
 	to_chat(subject, "<b>The process finishes, leaving you with nothing beyond your base programming and databases.</b>")
