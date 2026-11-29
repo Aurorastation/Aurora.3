@@ -99324,7 +99324,9 @@
 	name = "sink";
 	pixel_x = -21
 	},
-/obj/structure/machinery/firealarm/west,
+/obj/structure/closet/walllocker/memorywiper{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "mHX" = (
@@ -112299,6 +112301,9 @@
 	pixel_y = 24
 	},
 /obj/structure/railing/mapped,
+/obj/structure/machinery/firealarm/north{
+	pixel_x = -10
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/machinist/surgicalbay)
 "orN" = (
