@@ -14847,15 +14847,15 @@
 	},
 /area/centcom/legion)
 "bUM" = (
-/obj/structure/machinery/papershredder{
-	pixel_x = -6
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
 	},
-/obj/structure/filingcabinet/filingcabinet{
-	pixel_x = 10;
-	pixel_y = 1
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
 	},
-/turf/template_noop,
-/area/template_noop)
+/turf/simulated/floor/tiled/white,
+/area/horizon/operations/machinist/surgicalbay)
 "bUQ" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/ore_box,
@@ -33151,15 +33151,11 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/atmos/turbine)
 "egN" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
+/obj/effect/floor_decal/corner/brown{
+	dir = 10
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white,
-/area/horizon/operations/machinist/surgicalbay)
+/turf/simulated/floor/tiled,
+/area/horizon/operations/machinist)
 "egP" = (
 /obj/structure/sign/nosmoking_1{
 	pixel_y = 32
@@ -52969,12 +52965,10 @@
 "gOo" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/effect/floor_decal/industrial/warning{
-	dir = 9
+	dir = 8
 	},
-/obj/structure/sink/kitchen{
-	dir = 4;
-	name = "sink";
-	pixel_x = -21
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -63605,13 +63599,12 @@
 "ihG" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/effect/floor_decal/industrial/warning{
-	dir = 1
+	dir = 9
 	},
-/obj/structure/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
+/obj/structure/sink/kitchen{
+	dir = 4;
+	name = "sink";
+	pixel_x = -21
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -97621,7 +97614,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/warning{
-	dir = 8
+	dir = 9
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -103734,6 +103727,7 @@
 /obj/structure/machinery/light,
 /obj/structure/machinery/vending/wardrobe/horizon/robo,
 /obj/effect/floor_decal/industrial/hatch/operations,
+/obj/item/radio/intercom/east,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "nnn" = (
@@ -137098,15 +137092,15 @@
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior/no_shields)
 "ryI" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
+/obj/structure/machinery/papershredder{
+	pixel_x = -6
 	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 4
+/obj/structure/filingcabinet/filingcabinet{
+	pixel_x = 10;
+	pixel_y = 1
 	},
-/turf/simulated/floor/tiled/white,
-/area/horizon/operations/machinist/surgicalbay)
+/turf/template_noop,
+/area/template_noop)
 "ryL" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/grey/full{
@@ -180611,11 +180605,18 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/checkpoint)
 "wWi" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
 	},
-/turf/simulated/floor/tiled,
-/area/horizon/operations/machinist)
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
+/area/horizon/operations/machinist/surgicalbay)
 "wWn" = (
 /obj/effect/floor_decal/corner_wide/blue{
 	dir = 10
@@ -181345,7 +181346,6 @@
 /area/horizon/engineering/break_room)
 "xbb" = (
 /obj/effect/floor_decal/industrial/hatch/operations,
-/obj/item/radio/intercom/east,
 /obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
@@ -282670,7 +282670,7 @@ rYz
 rZK
 svy
 tph
-gOo
+ihG
 eQj
 xWE
 aGV
@@ -283184,7 +283184,7 @@ qlp
 iAj
 lCb
 ybM
-egN
+bUM
 wJd
 mTD
 aGV
@@ -283441,7 +283441,7 @@ jZy
 gIN
 lCb
 mYY
-ihG
+wWi
 nci
 ilD
 vgT
@@ -283950,7 +283950,7 @@ nqF
 gLs
 nqF
 jDf
-wWi
+egN
 cTs
 nYl
 svy
@@ -283960,7 +283960,7 @@ ssk
 ssk
 aGV
 uYQ
-bUM
+ryI
 eSV
 eSV
 eSV
@@ -284207,14 +284207,14 @@ nTL
 dXr
 sSh
 pIn
-wWi
+egN
 tlw
 wYF
 oQX
 mwp
 mSD
-ryI
-ryI
+gOo
+gOo
 aGV
 uYQ
 eSV
