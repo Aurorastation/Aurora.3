@@ -1,0 +1,5 @@
+author: GeneralCamo
+delete-after: True
+changes:
+  - bugfix: "Communications console announcements now preserve paragraph breaks while retaining speech impediments."
+  - rscadd: "Failed communications console speech now broadcasts an ellipsis and shows an awkward silence locally."
