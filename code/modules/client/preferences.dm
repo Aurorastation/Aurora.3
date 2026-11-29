@@ -44,6 +44,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/gender = MALE					//gender of character (well duh)
 	var/pronouns = NEUTER				//what the character will appear as to others when examined
 	var/age = 30						//age of character
+	var/birthdate = null				//the character's birthdate in YYYY-MM-DD format. Used to set character age. Allows for negative numbers to account for extremely long-lived species (Currently only Vaurca Gynes).
 	var/height						//character's height
 	var/spawnpoint = "Arrivals Shuttle" //where this character will spawn (0-2).
 	var/b_type = "A+"					//blood type (not-chooseable)
