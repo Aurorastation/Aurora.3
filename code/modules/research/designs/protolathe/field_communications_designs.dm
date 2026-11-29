@@ -66,7 +66,7 @@
 /datum/design/item/field_equipment/roller_bed
 	name = "Roller Bed"
 	req_tech = list(TECH_ENGINEERING = 2, TECH_MATERIAL = 2)
-	materials = list(MATERIAL_STEEL = 2000, MATERIAL_PLASTIC = 1000)
+	materials = list(MATERIAL_STEEL = 2000)
 	build_path = /obj/item/roller
 
 /datum/design/item/communications
