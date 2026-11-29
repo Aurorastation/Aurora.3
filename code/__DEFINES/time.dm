@@ -24,5 +24,3 @@
 #define MS2DS(T) ((T) MILLISECONDS)
 
 #define DS2MS(T) ((T) * 100)
-
-//#define DAYS_IN_MONTH list(31,28,31,30,31,30,31,31,30,31,30,31)

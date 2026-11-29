@@ -219,8 +219,8 @@
 	fields += list(list("label" = "Sex", "value" = capitalize(lowertext(pref.gender)), "action" = "gender"))
 	if(length(S.selectable_pronouns))
 		fields += list(list("label" = "Pronouns", "value" = capitalize_first_letters(pref.pronouns), "action" = "pronouns"))
-	fields += list(list("label" = "Age", "value" = pref.age, "action" = "age"))
-	fields == list(list("label" = "Birthdate", "value" = pref.birthdate, "action" = "birthdate"))
+	fields += list(list("label" = "Age", "value" = pref.age, "action" = null)) //age is calcuated from birthdate, instead of being set directly.
+	fields += list(list("label" = "Birthdate", "value" = display_birthdate(pref.birthdate), "action" = "birthdate"))
 	fields += list(list("label" = "Height", "value" = pref.height, "action" = "height"))
 	fields += list(list("label" = "Spawn Point", "value" = pref.spawnpoint, "action" = "spawnpoint"))
 	fields += list(list("label" = "Floating Chat Color", "value" = pref.floating_chat_color, "color" = pref.floating_chat_color, "action" = "select_floating_chat_color"))
