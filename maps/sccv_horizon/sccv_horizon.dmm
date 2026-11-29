@@ -14847,8 +14847,7 @@
 	},
 /area/centcom/legion)
 "bUM" = (
-/obj/structure/machinery/hologram/holopad,
-/obj/effect/floor_decal/industrial/outline/operations,
+/obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "bUQ" = (
@@ -46157,15 +46156,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_1/main/port)
-"fTY" = (
-/obj/structure/bed/stool/chair{
-	dir = 4
-	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 9
-	},
-/turf/simulated/floor/carpet/rubber,
-/area/horizon/operations/machinist/surgicalbay)
 "fTZ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -52962,17 +52952,16 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/atmos)
 "gOo" = (
-/obj/structure/table/reinforced/glass,
-/obj/item/flashlight/lamp/off{
-	pixel_x = -7;
-	pixel_y = 19
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 9
 	},
-/obj/item/storage/slide_projector{
-	pixel_x = 2;
-	pixel_y = 3
+/obj/structure/sink/kitchen{
+	dir = 4;
+	name = "sink";
+	pixel_x = -21
 	},
-/obj/effect/floor_decal/spline/plain/red,
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "gOs" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -76293,18 +76282,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_2/wing/port/far)
-"jOj" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/obj/structure/sink/kitchen{
-	dir = 4;
-	name = "sink";
-	pixel_x = -21
-	},
-/turf/simulated/floor/tiled/white,
-/area/horizon/operations/machinist/surgicalbay)
 "jOk" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/reagent_containers/glass/beaker/large{
@@ -87399,13 +87376,16 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/obj/structure/machinery/vending/wardrobe/horizon/robo,
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 1
 	},
 /obj/structure/railing/mapped{
 	dir = 4
 	},
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/obj/structure/machinery/disposal/small/north,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "liX" = (
@@ -98668,6 +98648,10 @@
 /area/horizon/rnd/xenobiology)
 "mEe" = (
 /obj/structure/table/reinforced/steel,
+/obj/item/storage/slide_projector{
+	pixel_x = -1;
+	pixel_y = 7
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "mEg" = (
@@ -103737,19 +103721,11 @@
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/command/bridge/controlroom)
 "nnm" = (
-/obj/structure/machinery/papershredder{
-	pixel_x = -6
-	},
-/obj/structure/filingcabinet/filingcabinet{
-	pixel_x = 10;
-	pixel_y = 1
-	},
 /obj/structure/machinery/light,
 /obj/item/radio/intercom/east,
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 6
-	},
-/turf/simulated/floor/carpet/rubber,
+/obj/structure/machinery/vending/wardrobe/horizon/robo,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "nnn" = (
 /obj/structure/machinery/door/window/eastleft{
@@ -137111,26 +137087,7 @@
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior/no_shields)
 "ryI" = (
-/obj/structure/table/reinforced/glass,
-/obj/item/pen/fountain/black{
-	pixel_x = -5;
-	pixel_y = 4
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_y = -4;
-	id = "machinist_surgery_shutters";
-	pixel_x = 8;
-	name = "Surgical Theatre Viewing Shutters";
-	dir = 9
-	},
-/obj/item/stickynote_pad/random{
-	pixel_x = 6;
-	pixel_y = 9
-	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 1
-	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "ryL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -144124,14 +144081,15 @@
 /turf/simulated/floor/wood,
 /area/horizon/command/bridge/minibar)
 "ssk" = (
-/obj/structure/bed/stool/chair{
-	dir = 4
+/obj/structure/machinery/papershredder{
+	pixel_x = -6
 	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 10
+/obj/structure/filingcabinet/filingcabinet{
+	pixel_x = 10;
+	pixel_y = 1
 	},
-/turf/simulated/floor/carpet/rubber,
-/area/horizon/operations/machinist/surgicalbay)
+/turf/template_noop,
+/area/template_noop)
 "ssn" = (
 /obj/structure/closet/secure_closet/security{
 	name = "officer's locker";
@@ -151649,6 +151607,12 @@
 	pixel_y = 3
 	},
 /obj/effect/floor_decal/spline/plain/red,
+/obj/structure/machinery/button/remote/blast_door{
+	id = "machinist_surgery_shutters";
+	pixel_x = -13;
+	name = "Surgical Theatre Viewing Shutters";
+	dir = 6
+	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "tpo" = (
@@ -158920,6 +158884,10 @@
 	pixel_x = 10
 	},
 /obj/effect/floor_decal/spline/plain/corner/red,
+/obj/item/stickynote_pad/random{
+	pixel_x = -8;
+	pixel_y = -11
+	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "umM" = (
@@ -181371,15 +181339,10 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/break_room)
 "xbb" = (
-/obj/structure/bed/stool/chair/office/light{
-	dir = 8
-	},
 /obj/structure/cable/green,
 /obj/structure/machinery/power/apc/east,
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 5
-	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "xbc" = (
 /obj/structure/disposalpipe/segment{
@@ -185407,23 +185370,22 @@
 /area/horizon/hallway/primary/deck_3/starboard)
 "xBw" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/structure/disposalpipe/segment{
-	dir = 8;
-	icon_state = "pipe-c"
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/machinery/hologram/holopad,
 /obj/structure/platform{
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/railing/mapped{
 	dir = 4
+	},
+/obj/structure/disposalpipe/junction{
+	dir = 1;
+	icon_state = "pipe-j2"
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -282707,7 +282669,7 @@ rYz
 rZK
 svy
 tph
-jOj
+gOo
 eQj
 xWE
 aGV
@@ -283993,11 +283955,11 @@ nYl
 svy
 orJ
 bUM
-fTY
-ssk
+bUM
+bUM
 aGV
 uYQ
-eSV
+ssk
 eSV
 eSV
 eSV
@@ -284251,7 +284213,7 @@ oQX
 mwp
 mSD
 ryI
-gOo
+ryI
 aGV
 uYQ
 eSV
