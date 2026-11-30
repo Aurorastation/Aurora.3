@@ -947,6 +947,9 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/datum/hand_reservation/reservation
 
 /obj/item/offhand/proc/unwield()
+	// Item destruction invokes dropped(); that callback must not qdel us again.
+	if(QDELETED(src))
+		return
 	if(reservation)
 		reservation.release()
 	else

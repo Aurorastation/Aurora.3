@@ -233,10 +233,14 @@
 			primary.hand_reservation = null
 	if(holder)
 		UnregisterSignal(holder, COMSIG_QDELETING)
-	if(support)
-		UnregisterSignal(support, COMSIG_MOVABLE_MOVED)
-		support.reservation = null
-		QDEL_NULL(support)
+	// Detach ownership before callbacks, and never delete a support already in Destroy().
+	var/obj/item/offhand/old_support = support
+	support = null
+	if(old_support)
+		UnregisterSignal(old_support, COMSIG_MOVABLE_MOVED)
+		old_support.reservation = null
+		if(!QDELETED(old_support))
+			qdel(old_support)
 	primary = null
 	holder = null
 	return ..()

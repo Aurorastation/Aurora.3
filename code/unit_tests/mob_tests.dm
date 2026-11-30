@@ -1744,3 +1744,81 @@
 	qdel(user)
 	TEST_PASS("Dumbbell images animate independently, survive redraws, and reset when lifting ends or the item drops.")
 	return TRUE
+
+/obj/item/offhand/deletion_test
+	var/destroy_calls = 0
+
+/obj/item/offhand/deletion_test/Destroy()
+	destroy_calls++
+	return ..()
+
+/datum/unit_test/offhand_deletion_lifecycle
+	name = "MOB: Offhand destruction does not re-enter deletion or support-loss callbacks"
+	groups = list("mob")
+
+/datum/unit_test/offhand_deletion_lifecycle/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder"))
+		var/mob/living/carbon/human/user = new(T)
+		var/obj/item/reservation_test/item = new(T)
+		TEST_ASSERT(user.put_in_active_hand(item), "Could not equip the [release_mode] fixture.")
+		TEST_ASSERT(item.reserve_support_hand(user, support_type = /obj/item/offhand/deletion_test), "Could not reserve the [release_mode] fixture.")
+		var/datum/hand_reservation/R = item.hand_reservation
+		var/obj/item/offhand/deletion_test/support = R.support
+		switch(release_mode)
+			if("delete_support")
+				qdel(support)
+			if("release_reservation")
+				R.release()
+			if("delete_primary")
+				qdel(item)
+			if("delete_holder")
+				qdel(user)
+		TEST_ASSERT(QDELETED(R) && QDELETED(support), "[release_mode] left a reservation or support alive.")
+		TEST_ASSERT_EQUAL(support.destroy_calls, 1, "[release_mode] entered the offhand destructor more than once.")
+		TEST_ASSERT_NULL(support.reservation, "[release_mode] left ownership on the deleted support.")
+		TEST_ASSERT_NULL(R.support, "[release_mode] retained the deleted support on its reservation.")
+		TEST_ASSERT_NULL(support.loc, "[release_mode] returned the deleted support to the world.")
+		if(!QDELETED(item))
+			TEST_ASSERT_NULL(item.hand_reservation, "[release_mode] retained the primary's reservation.")
+			var/expected_notifications = (release_mode == "delete_support" || release_mode == "release_reservation") ? 1 : 0
+			TEST_ASSERT_EQUAL(item.support_losses, expected_notifications, "[release_mode] notified support loss an unexpected number of times.")
+		if(!QDELETED(user))
+			TEST_ASSERT(!user.is_holding(support), "[release_mode] left a phantom held support.")
+		qdel(item)
+		qdel(user)
+	TEST_PASS("Deleting either item or its owner releases support exactly once without recursive qdel.")
+	return TRUE
+
+/datum/unit_test/wielded_axe_hand_swap
+	name = "MOB: Swapping hands while wielding an axe releases its offhand safely"
+	groups = list("mob")
+
+/datum/unit_test/wielded_axe_hand_swap/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(T, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(T)
+	var/obj/item/material/twohanded/fireaxe/axe = new(T)
+	TEST_ASSERT(user.put_in_active_hand(axe), "Could not hold the axe.")
+	axe.attack_self(user)
+	TEST_ASSERT(axe.wielded && axe.hand_reservation, "Could not wield the axe.")
+	var/datum/hand_reservation/R = axe.hand_reservation
+	var/obj/item/offhand/support = R.support
+	var/support_slot = R.support_slot
+	var/primary_slot = R.primary_slot
+	TEST_ASSERT(user.select_held_item_slot(support_slot), "Could not switch away from the wielded axe.")
+	TEST_ASSERT(!axe.wielded && !axe.hand_reservation, "Switching hands left the axe wielded.")
+	TEST_ASSERT(QDELETED(support) && QDELETED(R), "Switching hands retained the supporting grip.")
+	TEST_ASSERT_NULL(support.loc, "Switching hands returned the deleted supporting grip to the world.")
+	TEST_ASSERT_EQUAL(user.get_equipped_item(primary_slot), axe, "Switching hands dropped the primary axe.")
+	TEST_ASSERT_NULL(user.get_active_hand(), "The selected hand retained a phantom support item.")
+	TEST_ASSERT(user.select_held_item_slot(primary_slot), "Could not switch back to the axe.")
+	axe.attack_self(user)
+	TEST_ASSERT(axe.wielded && axe.hand_reservation.validate(), "The axe could not be wielded again after switching hands.")
+	axe.unwield()
+	TEST_ASSERT(!axe.hand_reservation && length(user.get_held_items()) == 1, "Explicit unwielding retained a supporting grip.")
+	qdel(axe)
+	qdel(user)
+	TEST_PASS("A wielded axe safely releases support on hand selection and can be wielded again afterward.")
+	return TRUE
