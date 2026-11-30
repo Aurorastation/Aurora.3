@@ -69,7 +69,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	)
 	department = "Engineering"
 	id = "engie_ringer"
-	pixel_y = 30
 	req_access = null
 	req_one_access = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/atmospherics::id)
 
@@ -103,7 +102,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	department = "Custodial"
 	id = "ringers_custodial"
 	name = "\improper Custodial Ringer Terminal"
-	pixel_y = 5
 	req_access = list(/datum/access/horizon/janitor::id)
 
 /obj/structure/machinery/ringer/west/custodial_auxiliary
@@ -111,7 +109,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	department = "Auxiliary Custodial"
 	id = "ringers_custodialaux"
 	name = "\improper Auxiliary Custodial Ringer Terminal"
-	pixel_y = 5
 	req_access = list(/datum/access/horizon/janitor::id)
 
 /obj/structure/machinery/ringer/west/consular_a
@@ -122,7 +119,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	)
 	department = "Consular A"
 	id = "consular_a_ringer"
-	pixel_x = -10
 	req_access = null
 	req_one_access = list(/datum/access/horizon/consular::id)
 
@@ -136,7 +132,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	autolink_job_types = list(/datum/job/hydro)
 	department = "Hydroponics"
 	id = "ringer_hydroponics"
-	pixel_x = -10
 	req_access = list(/datum/access/horizon/hydroponics::id)
 
 /obj/structure/machinery/ringer/west/medical
@@ -166,7 +161,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	autolink_job_types = list(/datum/job/operations_manager, /datum/job/hangar_tech)
 	department = "Cargo"
 	id = "cargo_ringer"
-	pixel_y = 17
 	req_access = list(/datum/access/horizon/cargo::id)
 
 /obj/structure/machinery/ringer/east/security_lobby
@@ -178,7 +172,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	)
 	department = "Security"
 	id = "security_ringer"
-	pixel_x = 10
 	req_access = null
 	req_one_access = list(/datum/access/horizon/security::id)
 
@@ -190,7 +183,6 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	)
 	department = "Consular B"
 	id = "consular_b_ringer"
-	pixel_x = 10
 	req_access = null
 	req_one_access = list(/datum/access/horizon/consular::id)
 

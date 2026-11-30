@@ -34654,7 +34654,9 @@
 	department = "Consular Office B";
 	pixel_y = 4
 	},
-/obj/structure/machinery/ringer/east/consular_b,
+/obj/structure/machinery/ringer/east/consular_b{
+	pixel_x = 10
+	},
 /obj/item/stickynote_pad/random{
 	pixel_x = -10;
 	pixel_y = -3
@@ -37798,7 +37800,9 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/structure/machinery/ringer/east/security_lobby,
+/obj/structure/machinery/ringer/east/security_lobby{
+	pixel_x = 10
+	},
 /obj/effect/map_effect/marker/access/req_one/security,
 /turf/simulated/floor/tiled,
 /area/horizon/security/office)
@@ -48629,7 +48633,9 @@
 /turf/simulated/floor,
 /area/horizon/maintenance/deck_3/aft/starboard/far)
 "glb" = (
-/obj/structure/machinery/ringer/west/custodial,
+/obj/structure/machinery/ringer/west/custodial{
+	pixel_y = 5
+	},
 /obj/structure/coatrack{
 	pixel_x = -9
 	},
@@ -78988,7 +78994,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/structure/machinery/ringer/north/engineering,
+/obj/structure/machinery/ringer/north/engineering{
+	pixel_y = 30
+	},
 /obj/structure/bed/stool/chair/office/dark,
 /obj/effect/map_effect/marker/access/req_one/atmospherics,
 /obj/effect/map_effect/marker/access/req_one/engine_equip,
@@ -79936,7 +79944,9 @@
 	pixel_y = 8
 	},
 /obj/item/hand_labeler,
-/obj/structure/machinery/ringer/west/custodial_auxiliary,
+/obj/structure/machinery/ringer/west/custodial_auxiliary{
+	pixel_y = 5
+	},
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
@@ -158919,7 +158929,9 @@
 /area/horizon/engineering/storage_hard/lower)
 "ums" = (
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/structure/machinery/ringer/west/hydroponics,
+/obj/structure/machinery/ringer/west/hydroponics{
+	pixel_x = -10
+	},
 /obj/effect/map_effect/marker/access/req_all/hydroponics,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
@@ -163574,7 +163586,9 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
-/obj/structure/machinery/ringer/east/operations_office,
+/obj/structure/machinery/ringer/east/operations_office{
+	pixel_y = 17
+	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/status_display/supply_display{
 	pixel_y = 32
@@ -185466,7 +185480,9 @@
 	department = "Consular Office A";
 	pixel_y = 4
 	},
-/obj/structure/machinery/ringer/west/consular_a,
+/obj/structure/machinery/ringer/west/consular_a{
+	pixel_x = -10
+	},
 /obj/item/stickynote_pad/random{
 	pixel_x = -10;
 	pixel_y = -3
