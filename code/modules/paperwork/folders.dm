@@ -280,6 +280,10 @@
 	name = "index"
 	can_write = TRUE
 
+/obj/item/folder/embedded/ui_host(mob/user)
+	// The index is hidden inside its journal; check UI access against the journal instead.
+	return loc
+
 /obj/item/folder/embedded/loc_check(var/atom/A)
 	if(loc.loc.Adjacent(A))
 		return TRUE
