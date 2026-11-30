@@ -4654,6 +4654,7 @@
 #include "maps\random_ruins\exoplanets\uueoaesa\pid_kois_farm.dm"
 #include "maps\random_ruins\exoplanets\uueoaesa\sol_listening_post.dm"
 #include "maps\random_ruins\space_ruins\space_ruins.dm"
+#include "maps\nbtime\nbtime.dm"
 #include "maps\runtime\runtime_overmap.dm"
 #include "maps\runtime\code\runtime.dm"
 #include "maps\runtime\code\runtime_unittest.dm"

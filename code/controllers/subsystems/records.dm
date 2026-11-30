@@ -375,6 +375,11 @@ SUBSYSTEM_DEF(records)
 		if(!length(manifest[department]))
 			manifest -= department
 
+	if(length(SSatlas.current_map.department_names))
+		var/list/labeled_manifest = list()
+		for(var/department in manifest)
+			labeled_manifest[SSatlas.current_map.department_name(department)] = manifest[department]
+		manifest = labeled_manifest
 	manifest_json = json_encode(manifest)
 	return manifest
 
@@ -414,6 +419,9 @@ SUBSYSTEM_DEF(records)
 		return_value = H.mind.assigned_role
 	else if(H.job)
 		return_value = H.job
+	var/datum/job/job = SSjobs.GetJob(H.mind?.assigned_role || H.job)
+	if(job)
+		return_value = job.get_display_title(return_value)
 	return "[return_value][include_faction_prefix ? " ([H.mind.selected_faction.title_suffix])" : ""]"
 
 /proc/generate_record_id()

@@ -21,6 +21,8 @@ var/const/HRA              =(1<<14)
 var/const/CONSULAR_ASST	   =(1<<15)
 var/const/DIPLOMAT_GUARD   =(1<<16)
 
+var/const/EXPEDITION_LEADER = (1<<17)
+
 // MEDSCI
 var/const/MEDSCI			=(1<<1)
 
@@ -89,6 +91,7 @@ var/list/command_support_positions = list(
 	"Corporate Liaison",
 	"Consular Officer",
 	"Bridge Crew",
+	"Expedition Leader",
 	"Diplomatic Aide",
 	"Diplomatic Bodyguard",
 	"Corporate Aide"

@@ -52,6 +52,9 @@ SUBSYSTEM_DEF(jobs)
 		var/datum/job/job = new J()
 		if(!job || job.faction != faction)
 			continue
+		var/list/settings = LAZYACCESS(SSatlas.current_map.job_overrides, J)
+		if(settings)
+			job.apply_map_override(settings)
 		occupations += job
 		name_occupations[job.title] = job
 		if(LAZYLEN(job.alt_titles))
@@ -339,9 +342,9 @@ SUBSYSTEM_DEF(jobs)
 			if(job.departments[department] & JOBROLE_SUPERVISOR)
 				var/datum/money_account/department_account = SSeconomy.get_department_account(department)
 				if(department_account)
-					remembered_info += "<b>[department] department's account number is:</b> #[department_account.account_number]<br>"
-					remembered_info += "<b>[department] department's account pin is:</b> [department_account.remote_access_pin]<br>"
-					remembered_info += "<b>[department] department's account funds are:</b> $[department_account.money]<br>"
+					remembered_info += "<b>[SSatlas.current_map.department_name(department)] department's account number is:</b> #[department_account.account_number]<br>"
+					remembered_info += "<b>[SSatlas.current_map.department_name(department)] department's account pin is:</b> [department_account.remote_access_pin]<br>"
+					remembered_info += "<b>[SSatlas.current_map.department_name(department)] department's account funds are:</b> $[department_account.money]<br>"
 		H.mind.store_memory(remembered_info)
 
 	var/alt_title = null
@@ -361,14 +364,14 @@ SUBSYSTEM_DEF(jobs)
 		if(LAZYLEN(spawn_in_storage))
 			EquipItemsStorage(H, H.client.prefs, spawn_in_storage)
 
-	to_chat(H, "<B>You are [job.get_total_positions() == 1 ? "the" : "a"] [alt_title ? alt_title : rank].</B>")
+	to_chat(H, "<B>You are [job.get_total_positions() == 1 ? "the" : "a"] [job.get_display_title(alt_title)].</B>")
 
 	if(istype(H)) //give humans wheelchairs, if they need them.
 		if(H.needs_wheelchair())
 			H.equip_wheelchair()
 
 	if(job.supervisors)
-		to_chat(H, "<b>As [job.intro_prefix] [alt_title ? alt_title : rank] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
+		to_chat(H, "<b>As [job.intro_prefix] [job.get_display_title(alt_title)] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
 
 	//Gives glasses to the vision impaired
 	if(H.disabilities & NEARSIGHTED)
@@ -432,7 +435,7 @@ SUBSYSTEM_DEF(jobs)
 	if(spawnpos && istype(spawnpos))
 		to_chat(src, SPAN_WARNING("You come to the sudden realization that you never left the [SSatlas.current_map.station_name] at all! You were in cryo the whole time!"))
 		src.forceMove(pick(spawnpos.turfs))
-		GLOB.global_announcer.autosay("[real_name], [mind.role_alt_title], [spawnpos.msg].", "Cryogenic Oversight")
+		GLOB.global_announcer.autosay("[real_name], [GetAssignment(src)], [spawnpos.msg].", "Cryogenic Oversight")
 		var/rank= src.mind.assigned_role
 		SSjobs.EquipRank(src, rank, 1)
 	else
@@ -459,7 +462,7 @@ SUBSYSTEM_DEF(jobs)
 // Convenience wrapper.
 /datum/controller/subsystem/jobs/proc/centcomm_despawn_mob(mob/living/H)
 	if(ishuman(H))
-		GLOB.global_announcer.autosay("[H.real_name], [H.mind.role_alt_title], has entered long-term storage.", "[SSatlas.current_map.dock_name] Cryogenic Oversight")
+		GLOB.global_announcer.autosay("[H.real_name], [GetAssignment(H)], has entered long-term storage.", "[SSatlas.current_map.dock_name] Cryogenic Oversight")
 
 		H.visible_message(SPAN_NOTICE("[H.name] makes their way to the [SSatlas.current_map.dock_short]'s cryostorage, and departs."),
 							SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s cryostorage, and depart."), vision_distance = 3)
@@ -501,6 +504,9 @@ SUBSYSTEM_DEF(jobs)
 		if(name && value)
 			var/datum/job/J = GetJob(name)
 			if(!istype(J))
+				continue
+			var/list/settings = LAZYACCESS(SSatlas.current_map.job_overrides, J.type)
+			if(settings && ("slots" in settings))
 				continue
 			J.total_positions = text2num(value)
 			J.spawn_positions = text2num(value)

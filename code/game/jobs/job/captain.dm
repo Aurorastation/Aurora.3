@@ -82,7 +82,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/captain/announce(mob/living/carbon/human/H)
 	. = ..()
-	GLOB.captain_announcement.Announce("All hands, Captain [H.real_name] on deck!")
+	GLOB.captain_announcement.Announce("All hands, [get_display_title()] [H.real_name] on deck!")
 	callHook("captain_spawned", list(H))
 
 /datum/job/xo
@@ -177,6 +177,20 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
 	)
+
+/datum/job/bridge_crew/expedition_leader
+	title = "Expedition Leader"
+	flag = EXPEDITION_LEADER
+	map_specific = TRUE
+	departments = list(DEPARTMENT_COMMAND_SUPPORT = JOBROLE_SUPERVISOR)
+	total_positions = 1
+	spawn_positions = 1
+	supervisors = "the executive officer"
+	outfit = /obj/outfit/job/bridge_crew/expedition_leader
+
+/obj/outfit/job/bridge_crew/expedition_leader
+	name = "Expedition Leader"
+	jobtype = /datum/job/bridge_crew/expedition_leader
 
 /obj/outfit/job/bridge_crew
 	name = "Bridge Crew"

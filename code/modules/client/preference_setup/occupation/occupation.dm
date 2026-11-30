@@ -148,6 +148,8 @@
 
 /datum/category_item/player_setup_item/occupation/proc/late_sanitize(sql_load)
 	for (var/datum/job/job in SSjobs.occupations)
+		if(job.disable_alt_titles)
+			continue // Preserve the saved choice for maps that offer alternate titles.
 		var/alt_title = pref.player_alt_titles[job.title]
 		if(alt_title && !(alt_title in job.alt_titles))
 			pref.player_alt_titles -= job.title
@@ -190,7 +192,7 @@
 	var/rank = job.title
 	var/head = (rank in command_positions) || (rank == "AI")
 	var/list/available = pref.GetValidTitles(job)
-	var/display_title = LAZYLEN(available) ? LAZYACCESS(available, 1) : rank
+	var/display_title = LAZYLEN(available) ? job.get_display_title(available[1]) : job.get_display_title()
 	var/status
 	var/status_tone = "unavailable"
 	var/unavailable = TRUE
@@ -237,7 +239,7 @@
 			else
 				unavailable = FALSE
 				if(job.alt_titles && (LAZYLEN(available) > 1))
-					display_title = "\[[pref.GetPlayerAltTitle(job)]\]"
+					display_title = "\[[job.get_display_title(pref.GetPlayerAltTitle(job))]\]"
 					alt_title_ref = REF(job)
 
 				if((pref.job_civilian_low & ASSISTANT) && (rank != "Assistant"))
@@ -297,11 +299,12 @@
 				jobs += list(get_job_ui_data(job, user, faction))
 		if(length(jobs))
 			departments += list(list(
-				"name" = department,
+				"name" = SSatlas.current_map.department_name(department),
 				"jobs" = jobs
 			))
 
-	var/alternative = pref.alternate_option == BE_ASSISTANT ? "Be assistant if preference unavailable" : "Return to lobby if preference unavailable"
+	var/datum/job/assistant = SSjobs.GetJobType(/datum/job/assistant)
+	var/alternative = pref.alternate_option == BE_ASSISTANT ? "Be [lowertext(assistant?.get_display_title() || "Assistant")] if preference unavailable" : "Return to lobby if preference unavailable"
 	return list(
 		"kind" = "occupation",
 		"name" = name,
@@ -330,9 +333,14 @@
 		var/list/choices = pref.GetValidTitles(job)
 		if(!LAZYLEN(choices))
 			return ..()// should never happen
-		var/choice = input("Choose a title for [job.title]. Be aware that choosing an alternative title does not absolve you from the job's regular duties!", "Choose Title", pref.GetPlayerAltTitle(job)) as anything in choices|null
+		var/list/labels = list()
+		for(var/title in choices)
+			var/label = job.get_display_title(title)
+			if(!(label in labels))
+				labels[label] = title
+		var/choice = input("Choose a title for [job.get_display_title()]. Be aware that choosing an alternative title does not absolve you from the job's regular duties!", "Choose Title", job.get_display_title(pref.GetPlayerAltTitle(job))) as anything in labels|null
 		if(choice && CanUseTopic(user))
-			SetPlayerAltTitle(job, choice)
+			SetPlayerAltTitle(job, labels[choice])
 			return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["set_job"])
@@ -501,6 +509,8 @@
 	to_client_chat(SPAN_NOTICE("New faction chosen! Job preferences reset."))
 
 /datum/preferences/proc/GetPlayerAltTitle(datum/job/job)
+	if(job.disable_alt_titles)
+		return job.title
 	return player_alt_titles[job.title] || job.title
 
 /datum/preferences/proc/GetValidTitles(datum/job/job)
