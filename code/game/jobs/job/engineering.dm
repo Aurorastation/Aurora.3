@@ -1,8 +1,8 @@
 /datum/job/chief_engineer
 	title = "Chief Engineer"
-	flag = CHIEF
+	flag = JOB_FLAG_CHIEF
 	departments = list(DEPARTMENT_ENGINEERING = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -77,9 +77,9 @@
 
 /datum/job/engineer
 	title = "Ship Engineer"
-	flag = ENGINEER
+	flag = JOB_FLAG_ENGINEER
 	departments = SIMPLEDEPT(DEPARTMENT_ENGINEERING)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 5
 	spawn_positions = 5
@@ -155,9 +155,9 @@
 
 /datum/job/atmos
 	title = "Atmospheric Technician"
-	flag = ATMOSTECH
+	flag = JOB_FLAG_ATMOSTECH
 	departments = SIMPLEDEPT(DEPARTMENT_ENGINEERING)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 3
 	spawn_positions = 3
@@ -233,9 +233,9 @@
 
 /datum/job/intern_eng
 	title = "Engineering Apprentice"
-	flag = INTERN_ENG
+	flag = JOB_FLAG_INTERN_ENG
 	departments = SIMPLEDEPT(DEPARTMENT_ENGINEERING)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	alt_titles = list("Atmospherics Apprentice")
 	alt_outfits = list("Atmospherics Apprentice" = /obj/outfit/job/intern_atmos)

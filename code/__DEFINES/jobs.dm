@@ -2,6 +2,83 @@
 // Role and Faction Defines
 //
 
+// Job flags
+#define NUM_JOB_DEPTS 4 //ENGSEC, MEDSCI, SERVICE and EVENTDEPT
+
+// ENGSEC
+#define JOB_FLAG_ENGSEC (1<<0)
+
+#define JOB_FLAG_CAPTAIN (1<<0)
+#define JOB_FLAG_HOS (1<<1)
+#define JOB_FLAG_WARDEN (1<<2)
+#define JOB_FLAG_FORENSICS (1<<3)
+#define JOB_FLAG_OFFICER (1<<4)
+#define JOB_FLAG_CHIEF (1<<5)
+#define JOB_FLAG_ENGINEER (1<<6)
+#define JOB_FLAG_ATMOSTECH (1<<7)
+#define JOB_FLAG_AI (1<<8)
+#define JOB_FLAG_CYBORG (1<<9)
+#define JOB_FLAG_INTERN_SEC (1<<10)
+#define JOB_FLAG_INTERN_ENG (1<<11)
+#define JOB_FLAG_BRIDGE_CREW (1<<12)
+#define JOB_FLAG_OPERATIONS_MANAGER (1<<13)
+#define JOB_FLAG_HRA (1<<14)
+#define JOB_FLAG_CONSULAR_ASST (1<<15)
+#define JOB_FLAG_DIPLOMAT_GUARD (1<<16)
+
+#define JOB_FLAG_EXPEDITION_LEADER (1<<17)
+
+// MEDSCI
+#define JOB_FLAG_MEDSCI (1<<1)
+
+#define JOB_FLAG_RD (1<<0)
+#define JOB_FLAG_SCIENTIST (1<<1)
+#define JOB_FLAG_CHEMIST (1<<2)
+#define JOB_FLAG_CMO (1<<3)
+#define JOB_FLAG_DOCTOR (1<<4)
+#define JOB_FLAG_SURGEON (1<<5)
+#define JOB_FLAG_VIROLOGIST (1<<6)
+#define JOB_FLAG_PSYCHIATRIST (1<<7)
+#define JOB_FLAG_ROBOTICIST (1<<8)
+#define JOB_FLAG_XENOBIOLOGIST (1<<9)
+#define JOB_FLAG_MED_TECH (1<<10)
+#define JOB_FLAG_INTERN_MED (1<<11)
+#define JOB_FLAG_INTERN_SCI (1<<12)
+#define JOB_FLAG_XENOBOTANIST (1<<13)
+#define JOB_FLAG_XENOARCHEOLOGIST (1<<14)
+
+// SERVICE
+#define JOB_FLAG_SERVICE (1<<2)
+
+#define JOB_FLAG_XO (1<<0)
+#define JOB_FLAG_BARTENDER (1<<1)
+#define JOB_FLAG_BOTANIST (1<<2)
+#define JOB_FLAG_CHEF (1<<3)
+#define JOB_FLAG_JANITOR (1<<4)
+#define JOB_FLAG_LIBRARIAN (1<<5)
+#define JOB_FLAG_PASSENGER (1<<6)
+#define JOB_FLAG_CARGOTECH (1<<7)
+#define JOB_FLAG_MINER (1<<8)
+#define JOB_FLAG_LAWYER (1<<9)
+#define JOB_FLAG_CHAPLAIN (1<<10)
+#define JOB_FLAG_VISITOR (1<<11)
+#define JOB_FLAG_CONSULAR (1<<12)
+#define JOB_FLAG_MERCHANT (1<<13)
+#define JOB_FLAG_JOURNALIST (1<<14)
+#define JOB_FLAG_ASSISTANT (1<<15)
+#define JOB_FLAG_DIPLOMAT_AIDE (1<<16)
+
+// EVENTDEPT
+// This is needed because there are just not enough bitflags available across the other departments
+#define JOB_FLAG_EVENTDEPT (1<<3)
+
+#define JOB_FLAG_EVENTSEC (1<<0)
+#define JOB_FLAG_EVENTENG (1<<1)
+#define JOB_FLAG_EVENTMED (1<<2)
+#define JOB_FLAG_EVENTSCI (1<<3)
+#define JOB_FLAG_EVENTOPS (1<<4)
+#define JOB_FLAG_EVENTSRV (1<<5)
+
 // Singular Roles
 #define OFF_DUTY_CREW_MEMBER_ROLE /datum/job/visitor
 #define REPRESENTATIVE_ROLE /datum/job/representative

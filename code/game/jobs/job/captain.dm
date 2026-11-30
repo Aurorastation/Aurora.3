@@ -2,9 +2,9 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/captain
 	title = "Captain"
-	flag = CAPTAIN
+	flag = JOB_FLAG_CAPTAIN
 	departments = list(DEPARTMENT_COMMAND = JOBROLE_SUPERVISOR)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -87,9 +87,9 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/xo
 	title = "Executive Officer"
-	flag = XO
+	flag = JOB_FLAG_XO
 	departments = list(DEPARTMENT_SERVICE = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -147,9 +147,9 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/bridge_crew
 	title = "Bridge Crew"
-	flag = BRIDGE_CREW
+	flag = JOB_FLAG_BRIDGE_CREW
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 3
 	spawn_positions = 3
@@ -180,7 +180,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/bridge_crew/expedition_leader
 	title = "Expedition Leader"
-	flag = EXPEDITION_LEADER
+	flag = JOB_FLAG_EXPEDITION_LEADER
 	map_specific = TRUE
 	departments = list(DEPARTMENT_COMMAND_SUPPORT = JOBROLE_SUPERVISOR)
 	total_positions = 1
