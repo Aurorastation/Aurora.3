@@ -23,7 +23,7 @@
 		return ELEMENT_INCOMPATIBLE
 	targets += target
 	if(SSatlas.current_sector.hivenet_echoes)
-		// Start echo timers if they're not already set. Don't want it the next echoes to get delayed with each new vaurca.
+		// Start echo timers if they're not already set. Don't want it to re-apply the delay with each new vaurca.
 		next_projectionEcho = world.time > next_projectionEcho ? world.time + rand(240, 480) SECONDS : next_projectionEcho
 		next_broadcastEcho = world.time > next_broadcastEcho ? world.time + rand(180, 300) SECONDS : next_broadcastEcho
 		START_PROCESSING(SSprocessing, src)
@@ -63,19 +63,19 @@
 		return
 	starter_string = "[pick(echo_starter)]"
 	response_string = "[pick(echo_response)]"
-	var/list/echo_adj = list(pick(ECHO_ADJECTIVES), pick(ECHO_ADJECTIVES)) // consistent adjectives for everyone, damn it!
+	var/list/echo_adjs = list(pick(ECHO_ADJECTIVES), pick(ECHO_ADJECTIVES)) // consistent adjectives for everyone, damn it!
 	if(!joined)
 		for(var/mob/living/carbon/human/H in targets)
 			if(H.stat != CONSCIOUS || !H.internal_organs_by_name[BP_NEURAL_SOCKET] || within_jamming_range(H))
 				continue
-			to_chat(H, HIVENET_MESSAGE("a [echo_adj[1]] Echo", "broadcasts,", "\"[starter_string]\""))
+			to_chat(H, HIVENET_MESSAGE("a [echo_adjs[1]] Echo", "broadcasts,", "\"[starter_string]\""))
 			spawn(rand(0.5 SECOND, 1 SECONDS))
-				to_chat(H, HIVENET_MESSAGE("a [echo_adj[2]] Echo", "broadcasts", "\"[response_string]\""))
+				to_chat(H, HIVENET_MESSAGE("a [echo_adjs[2]] Echo", "broadcasts,", "\"[response_string]\""))
 	else
 		for(var/mob/living/carbon/human/vaurca in targets)
 			if(vaurca.stat != CONSCIOUS || !vaurca.internal_organs_by_name[BP_NEURAL_SOCKET] || within_jamming_range(vaurca))
 				continue
-			to_chat(vaurca, HIVENET_MESSAGE("a [echo_adj[1]]", "broadcasts,", "\"[starter_string] [response_string]\""))
+			to_chat(vaurca, HIVENET_MESSAGE("a [echo_adjs[1]] Echo", "broadcasts,", "\"[starter_string] [response_string]\""))
 
 /datum/element/HiveEchoes/proc/GetProjectionEcho()
 	var/list/echo_projections = file2list("config/hivenet_echoes/echo_projections.txt")
@@ -88,7 +88,7 @@
 	for(var/mob/living/carbon/human/H in targets)
 		if(H.stat != CONSCIOUS || !H.internal_organs_by_name[BP_NEURAL_SOCKET] || within_jamming_range(H))
 			continue
-		to_chat(H, HIVENET_MESSAGE("[echo_adj]", "projects", "[projection_string]"))
+		to_chat(H, HIVENET_MESSAGE("a [echo_adj] Echo", "projects", "[projection_string]"))
 
 //Serverside admin toggle
 /datum/admins/proc/ToggleEchoes()
