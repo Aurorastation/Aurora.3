@@ -162,4 +162,4 @@
 	. = ..()
 	// Mounted on the computer rather than offset for a wall.
 	pixel_x = 0
-	pixel_y = 8
+	pixel_y = 13

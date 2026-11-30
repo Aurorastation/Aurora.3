@@ -148,7 +148,10 @@
 	var/obj/item/cargo = new(pod)
 
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "A docked pod could not begin transit.")
-	TEST_ASSERT_NULL(pod.loc, "The pod remained on the map during transit.")
+	TEST_ASSERT_EQUAL(pod.loc, pod.transit_container, "The in-flight pod was not stored in its transit container.")
+	TEST_ASSERT_NOTNULL(pod.transit_container, "The flight did not create a transit container.")
+	TEST_ASSERT_EQUAL(get_area(pod), get_area(receiver), "The in-flight pod lost its sending platform's mapped area.")
+	TEST_ASSERT(!(pod in receiver.loc.contents), "The in-flight pod still occupied the landing tile.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure removed the pod's cargo.")
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_LAUNCHING, "The departure skipped its launch phase.")
 	TEST_ASSERT_NOTNULL(pod.launch_visual, "Departure did not create the takeoff visual.")
@@ -230,7 +233,8 @@
 	TEST_ASSERT_EQUAL(pod.transit_destination, receiver, "Recovery did not target the origin.")
 	TEST_ASSERT_EQUAL(pod.get_remaining_travel_time(), SUPPLY_POD_RECOVERY_DELAY / (1 SECOND), "Recovery did not reset the countdown.")
 	TEST_ASSERT_EQUAL(receiver.arrival_warnings, 1, "Recovery did not warn the origin of the return.")
-	TEST_ASSERT_NULL(pod.loc, "The recovering pod appeared on the map before its return.")
+	TEST_ASSERT_EQUAL(pod.loc, pod.transit_container, "The recovering pod was not inside its mapped transit container.")
+	TEST_ASSERT_EQUAL(get_area(pod), get_area(receiver), "Recovery lost the origin's mapped area.")
 	pod.arrival_time = world.time
 	pod.process(1)
 	pod.arrival_time = world.time
@@ -285,6 +289,14 @@
 	TEST_ASSERT(!pod.load_from_endpoint(platform, null), "Cargo controls worked before touchdown.")
 	escaping.forceMove(get_step(landing_turf, WEST))
 	var/mob/living/carbon/human/victim = new(landing_turf)
+	var/list/obstructions = list()
+	var/turf/clear_target = get_step(landing_turf, NORTH)
+	for(var/direction in GLOB.alldirs)
+		if(direction != NORTH)
+			obstructions += new /obj/structure/closet/crate(get_step(landing_turf, direction))
+	var/list/knockback_targets = pod.get_impact_knockback_turfs(victim)
+	TEST_ASSERT_EQUAL(length(knockback_targets), 1, "Knockback did not exclude obstructed adjacent tiles.")
+	TEST_ASSERT(clear_target in knockback_targets, "Knockback did not find the one clear adjacent tile.")
 	pod.process(1)
 	TEST_ASSERT_EQUAL(victim.getBruteLoss(), 0, "The pod struck a new occupant before the descent finished.")
 	pod.arrival_time = world.time
@@ -292,12 +304,34 @@
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The pod did not finish landing.")
 	TEST_ASSERT(pod.density, "The landed pod did not restore its collision.")
 	TEST_ASSERT(victim.getBruteLoss() > 0, "The pod did not injure the person underneath it at touchdown.")
+	TEST_ASSERT(victim.stunned > 0 && victim.weakened > 0 && victim.lying, "Touchdown did not stun and floor the victim.")
+	var/obj/item/organ/external/chest = victim.get_organ(BP_CHEST)
+	for(var/body_zone in BP_ALL_LIMBS)
+		var/obj/item/organ/external/limb = victim.get_organ(body_zone)
+		TEST_ASSERT(limb.get_damage() > 0, "The pod did not damage the victim's [body_zone].")
+		if(body_zone != BP_CHEST)
+			TEST_ASSERT(chest.get_damage() > limb.get_damage(), "The chest did not receive the largest share of impact damage.")
+	TEST_ASSERT_NOTNULL(victim.throwing, "The impact did not throw the victim clear of the pod.")
+	TEST_ASSERT_EQUAL(victim.throwing.target_turf, clear_target, "The throw targeted an obstructed or non-adjacent tile.")
+	// The overmap has no gravity: verify that this bounded throw still stops on the adjacent tile.
+	victim.throwing.tick()
+	TEST_ASSERT_EQUAL(victim.loc, clear_target, "The victim did not land on the free adjacent tile.")
+	TEST_ASSERT_NULL(victim.throwing, "The victim kept flying beyond the adjacent tile in zero gravity.")
 	TEST_ASSERT_EQUAL(escaping.getBruteLoss(), 0, "The pod injured someone who moved clear before touchdown.")
 	var/impact_damage = victim.getBruteLoss()
 	pod.process(1)
 	TEST_ASSERT_EQUAL(victim.getBruteLoss(), impact_damage, "The pod applied impact damage again after docking.")
+	// An enclosed landing tile still applies the impact without throwing into an obstacle.
+	obstructions += new /obj/structure/closet/crate(clear_target)
+	var/mob/living/carbon/human/trapped = new(landing_turf)
+	pod.impact_docking_area(landing_turf, platform)
+	TEST_ASSERT(trapped.getBruteLoss() > 0 && trapped.weakened > 0, "An enclosed landing tile prevented impact damage or knockdown.")
+	TEST_ASSERT_EQUAL(trapped.loc, landing_turf, "The pod threw a victim into an obstructed adjacent tile.")
+	TEST_ASSERT_NULL(trapped.throwing, "The pod started a throw when no adjacent tile was free.")
+	qdel(trapped)
 	qdel(victim)
 	qdel(escaping)
+	QDEL_LIST(obstructions)
 	qdel(pod)
 	qdel(platform)
 	qdel(receiver)
@@ -428,6 +462,13 @@
 /datum/unit_test/supply_pod_away_drop
 	name = "CARGO: One-way drops use nearby shuttle landing zones and preserve cargo on failed delivery"
 	groups = list("map", "overmap")
+	var/pod_type = /obj/structure/supply_pod
+	var/payload_type = /obj/item
+
+/datum/unit_test/supply_pod_away_drop/personnel
+	name = "CARGO: Personnel drops preserve passengers through delivery and recovery"
+	pod_type = /obj/structure/supply_pod/personnel
+	payload_type = /mob/living/carbon/human
 
 /datum/unit_test/supply_pod_away_drop/start_test()
 	var/test_z = SSatlas.current_map.overmap_z
@@ -475,11 +516,11 @@
 	TEST_ASSERT(receiver.can_target_drop_site(site), "A co-located away site was rejected.")
 	site.forceMove(locate(6, 5, test_z))
 
-	var/obj/structure/supply_pod/pod = new(get_turf(receiver))
+	var/obj/structure/supply_pod/pod = new pod_type(get_turf(receiver))
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
-	var/obj/item/cargo = new(pod)
+	var/atom/movable/cargo = new payload_type(pod)
 	TEST_ASSERT(!receiver.launch_drop(source_nav, null), "An unlisted navpoint was accepted through the launch action.")
 	var/list/obstructions = list()
 	for(var/turf/target in expected_turfs)
@@ -511,11 +552,11 @@
 	qdel(late_obstruction)
 
 	// Losing range in flight must return the next pod with cargo and its assignment intact.
-	var/obj/structure/supply_pod/returning = new(get_turf(receiver))
+	var/obj/structure/supply_pod/returning = new pod_type(get_turf(receiver))
 	receiver.active_pod = returning
 	returning.owning_receiver = receiver
 	returning.current_endpoint = receiver
-	var/obj/item/returning_cargo = new(returning)
+	var/atom/movable/returning_cargo = new payload_type(returning)
 	TEST_ASSERT(receiver.launch_drop(zone, null), "The receiver could not launch another pod after its one-way delivery.")
 	site.forceMove(locate(9, 5, test_z))
 	returning.arrival_time = world.time
@@ -543,4 +584,150 @@
 		source.change_area(footprint, old_areas[source])
 	qdel(footprint)
 	TEST_PASS("One-way drops respect range and shuttle footprints, unload without a pad, free the receiver, and recover failed deliveries.")
+	return TRUE
+
+/datum/unit_test/personnel_pod_boarding
+	name = "CARGO: Personnel pods board people directly, reject loose cargo, and preserve passengers"
+	groups = list("map", "overmap")
+
+/datum/unit_test/personnel_pod_boarding/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the personnel boarding test.")
+	var/turf/pod_turf = locate(8, 8, test_z)
+	var/obj/structure/supply_pod/personnel/pod = new(pod_turf)
+	var/mob/living/carbon/human/first = new(get_step(pod_turf, SOUTH))
+	var/mob/living/carbon/human/second = new(get_step(pod_turf, EAST))
+	var/mob/living/carbon/human/third = new(get_step(pod_turf, WEST))
+	var/obj/item/carried_equipment = new(first)
+	TEST_ASSERT(pod.board_person(first, first), "A person could not board by interacting with the pod.")
+	TEST_ASSERT_EQUAL(first.loc, pod, "Boarding did not move the person into the cabin.")
+	TEST_ASSERT(pod.can_launch_payload(null), "A passenger's carried equipment prevented launch.")
+	TEST_ASSERT(pod.board_person(second, second), "The second passenger could not board.")
+	TEST_ASSERT(!pod.board_person(third, third), "The pod allowed more than two passengers.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "The pod did not count its occupied seats.")
+	TEST_ASSERT(pod.close_pod(null), "The personnel pod's biological lock prevented it from closing.")
+	TEST_ASSERT(!pod.load_from_endpoint(null, third), "The personnel pod used bulk cargo loading.")
+	var/obj/item/loose_cargo = new(pod)
+	TEST_ASSERT(!pod.can_launch_payload(null), "The personnel pod accepted loose cargo.")
+	qdel(loose_cargo)
+	var/obj/structure/supply_pod/cargo_pod = new(get_step(pod_turf, NORTH))
+	third.forceMove(cargo_pod)
+	TEST_ASSERT(!cargo_pod.can_launch_payload(null), "The cargo pod lost its prohibition on carrying people.")
+	third.forceMove(get_step(pod_turf, WEST))
+
+	pod.remember_recovery_turf(pod_turf)
+	pod.pod_state = SUPPLY_POD_IN_TRANSIT
+	pod.moveToNullspace()
+	TEST_ASSERT_NULL(get_area(first), "The passenger status test did not enter unmapped transit.")
+	var/list/passenger_status = first.get_status_tab_items()
+	TEST_ASSERT(islist(passenger_status), "The passenger's status panel failed while the pod had no mapped area.")
+	TEST_ASSERT("Intent: [first.a_intent]" in passenger_status, "The passenger status panel stopped updating during transit.")
+	TEST_ASSERT(pod.enter_transit(), "The pod could not recover a mapped transit location from its saved origin.")
+	TEST_ASSERT_EQUAL(get_area(first), get_area(pod_turf), "The passenger did not retain the origin's mapped area during transit.")
+	TEST_ASSERT(!pod.eject_person(first), "A passenger could leave the pod during flight.")
+	TEST_ASSERT(!pod.open_pod(null), "The cabin could be opened during transit.")
+	TEST_ASSERT_EQUAL(first.loc, pod, "A refused exit removed the passenger from the cabin.")
+	var/datum/gas_mixture/air = pod.return_air_for_internal_lifeform(first)
+	TEST_ASSERT_NOTNULL(air, "The personnel pod had no breathing air while in nullspace.")
+	TEST_ASSERT(air.get_gas(GAS_OXYGEN) > 0, "The pod's cabin had no oxygen.")
+	TEST_ASSERT_EQUAL(air.temperature, T20C, "The pod's cabin air was not at a safe temperature.")
+	first.breathe()
+	TEST_ASSERT_EQUAL(first.getOxyLoss(), 0, "The passenger could not breathe inside the pod during transit.")
+	qdel(pod)
+	TEST_ASSERT(!QDELETED(first) && !QDELETED(second), "Deleting the pod deleted its passengers.")
+	TEST_ASSERT_EQUAL(first.loc, pod_turf, "Deleting the pod did not release a passenger at the fallback turf.")
+	TEST_ASSERT_EQUAL(second.loc, pod_turf, "Deleting the pod lost its second passenger.")
+	TEST_ASSERT_EQUAL(carried_equipment.loc, first, "The passenger lost their equipment during rescue.")
+	qdel(cargo_pod)
+	qdel(first)
+	qdel(second)
+	qdel(third)
+	TEST_PASS("Personnel pods carry two people with equipment, reject cargo, provide breathing air, and release passengers on destruction.")
+	return TRUE
+
+/datum/unit_test/personnel_pod_pad_transfer
+	name = "CARGO: Personnel pods carry passengers between pads and allow departure after touchdown"
+	groups = list("map", "overmap")
+
+/datum/unit_test/personnel_pod_pad_transfer/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the personnel transfer test.")
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/structure/supply_pod/personnel/pod = new(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	var/mob/living/carbon/human/passenger = new(get_step(receiver, SOUTH))
+	TEST_ASSERT(pod.board_person(passenger, passenger), "The passenger could not board.")
+	var/list/control_data = receiver.get_control_data(null)
+	TEST_ASSERT(control_data["pod_personnel"], "The computer did not identify its personnel pod.")
+	TEST_ASSERT_EQUAL(control_data["pod_capacity"], 1, "The computer did not report the seated passenger.")
+	TEST_ASSERT(receiver.launch_pod(receiver, platform, null), "The biological safety check blocked a valid personnel transfer.")
+	TEST_ASSERT_EQUAL(get_area(passenger), get_area(receiver), "Launching removed the passenger's mapped area.")
+	var/obj/effect/supply_pod_transit/original_container = pod.transit_container
+	qdel(original_container)
+	TEST_ASSERT(!QDELETED(pod) && !QDELETED(passenger), "Deleting the transit container deleted its pod or passenger.")
+	TEST_ASSERT(pod.transit_container && pod.transit_container != original_container, "Deleting the transit container did not provide a replacement.")
+	TEST_ASSERT_EQUAL(get_area(passenger), get_area(receiver), "Replacing a transit container lost the passenger's mapped area.")
+	var/obj/effect/supply_pod_transit/replacement_container = pod.transit_container
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT(!pod.eject_person(passenger), "The passenger could exit before the descent finished.")
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(passenger.loc, pod, "The passenger was not transported inside the pod.")
+	TEST_ASSERT_EQUAL(pod.current_endpoint, platform, "The personnel pod did not dock at the destination.")
+	TEST_ASSERT_NULL(pod.transit_container, "The landed pod retained a transit container.")
+	TEST_ASSERT(QDELETED(replacement_container), "Landing left the mapped transit container behind.")
+	TEST_ASSERT_EQUAL(passenger.getBruteLoss(), 0, "Touchdown damaged the person inside the cabin.")
+	pod.relaymove(passenger, NORTH)
+	TEST_ASSERT_EQUAL(passenger.loc, get_turf(platform), "The passenger could not leave by moving after touchdown.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 0, "An exited passenger still occupied a seat.")
+	qdel(passenger)
+	qdel(pod)
+	qdel(platform)
+	qdel(receiver)
+	TEST_PASS("Personnel pods use normal pad transfers and keep passengers aboard until touchdown.")
+	return TRUE
+
+/datum/unit_test/supply_pod_salvage
+	name = "CARGO: Empty one-way pods salvage half their construction cost without losing payloads"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_salvage/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the pod salvage test.")
+	var/turf/pod_turf = locate(8, 8, test_z)
+	for(var/pod_type in list(/obj/structure/supply_pod, /obj/structure/supply_pod/personnel))
+		for(var/construction_cost in list(SUPPLY_POD_METAL_COST, 12))
+			var/obj/structure/supply_pod/pod = new pod_type(pod_turf)
+			pod.construction_metal_cost = construction_cost
+			TEST_ASSERT(!pod.salvage_pod(null), "An undelivered pod could be salvaged as a one-way delivery.")
+			pod.one_way_delivery = TRUE
+			var/atom/movable/payload
+			if(istype(pod, /obj/structure/supply_pod/personnel))
+				payload = new /mob/living/carbon/human(pod)
+			else
+				payload = new /obj/item(pod)
+			TEST_ASSERT(!pod.salvage_pod(null), "An occupied or loaded pod could be cut apart.")
+			TEST_ASSERT(!QDELETED(payload) && payload.loc == pod, "Refused salvage lost the pod's payload.")
+			payload.forceMove(pod_turf)
+			qdel(payload)
+			pod.pod_state = SUPPLY_POD_ARRIVING
+			TEST_ASSERT(!pod.salvage_pod(null), "A pod could be salvaged before touchdown.")
+			pod.pod_state = SUPPLY_POD_DOCKED
+			var/list/existing_steel = list()
+			for(var/obj/item/stack/material/steel/stack in pod_turf)
+				existing_steel += stack
+			TEST_ASSERT(pod.salvage_pod(null), "An empty delivered pod could not be salvaged.")
+			TEST_ASSERT(QDELETED(pod), "Salvage left the pod available for another refund.")
+			var/recovered_sheets = 0
+			for(var/obj/item/stack/material/steel/stack in pod_turf)
+				if(!(stack in existing_steel))
+					recovered_sheets += stack.amount
+					qdel(stack)
+			TEST_ASSERT_EQUAL(recovered_sheets, construction_cost / 2, "The pod did not return half its recorded construction cost in steel.")
+	TEST_PASS("Cargo and personnel pods return half their recorded steel cost only after an empty, completed one-way delivery.")
 	return TRUE

@@ -44,6 +44,7 @@ type SupplyEndpointData = {
   pod_incoming: BooleanLike;
   pod_destination?: string;
   pod_open?: BooleanLike;
+  pod_personnel: BooleanLike;
   pod_capacity: number;
   pod_max_capacity: number;
 };
@@ -155,16 +156,30 @@ export const SupplyEndpoint = (props) => {
               </LabeledList.Item>
             </LabeledList>
             {!data.pod_exists && (
-              <Button
-                mt={1}
-                content="Manufacture Pod"
-                disabled={
-                  disabled ||
-                  (data.stored_metal || 0) < (data.pod_metal_cost || 0)
-                }
-                icon="hammer"
-                onClick={() => act('manufacture')}
-              />
+              <Stack mt={1}>
+                <Stack.Item>
+                  <Button
+                    content="Cargo Pod"
+                    disabled={
+                      disabled ||
+                      (data.stored_metal || 0) < (data.pod_metal_cost || 0)
+                    }
+                    icon="box"
+                    onClick={() => act('manufacture')}
+                  />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    content="Personnel Pod"
+                    disabled={
+                      disabled ||
+                      (data.stored_metal || 0) < (data.pod_metal_cost || 0)
+                    }
+                    icon="users"
+                    onClick={() => act('manufacture_personnel')}
+                  />
+                </Stack.Item>
+              </Stack>
             )}
           </Section>
         )}
@@ -174,7 +189,9 @@ export const SupplyEndpoint = (props) => {
             <NoticeBox>
               Launch a one-way delivery to a shuttle landing zone within one
               overmap tile. The pod lands at a random clear spot and stays there.
-              Open it to unload the cargo.
+              {data.pod_personnel
+                ? ' Occupants can leave after touchdown.'
+                : ' Open it to unload the cargo.'}
             </NoticeBox>
             {!data.drop_zones?.length && (
               <NoticeBox>No shuttle landing zones are in drop range.</NoticeBox>
@@ -196,7 +213,7 @@ export const SupplyEndpoint = (props) => {
         )}
 
         {!!(data.pod_exists || data.pod_docked) && (
-          <Section title="Supply Pod">
+          <Section title={data.pod_personnel ? 'Personnel Pod' : 'Supply Pod'}>
             {!!data.pod_incoming && data.pod_eta > 0 && data.pod_eta <= 10 && (
               <NoticeBox danger>
                 Pod landing in {data.pod_eta} seconds. Keep the center tile clear!
@@ -218,7 +235,9 @@ export const SupplyEndpoint = (props) => {
                   </LabeledList.Item>
                 </>
               )}
-              <LabeledList.Item label="Capacity">
+              <LabeledList.Item
+                label={data.pod_personnel ? 'Occupants' : 'Capacity'}
+              >
                 <ProgressBar
                   value={data.pod_capacity}
                   minValue={0}
@@ -238,24 +257,34 @@ export const SupplyEndpoint = (props) => {
             </LabeledList>
             {!!data.pod_docked && (
               <>
-                {!data.pod_open && (
+                {!!data.pod_personnel && (
+                  <NoticeBox mt={1}>
+                    Click the pod to board, or drag a person onto it to assist
+                    them. Move or use Eject Personnel Pod to leave while docked.
+                  </NoticeBox>
+                )}
+                {!data.pod_personnel && !data.pod_open && (
                   <NoticeBox mt={1}>
                     Interact with the pod itself to open it for loading.
                   </NoticeBox>
                 )}
                 <Stack mt={1}>
+                  {!data.pod_personnel && (
+                    <Stack.Item>
+                      <Button
+                        content="Load"
+                        disabled={disabled || !data.pod_open}
+                        icon="box"
+                        onClick={() => act('load')}
+                      />
+                    </Stack.Item>
+                  )}
                   <Stack.Item>
                     <Button
-                      content="Load"
-                      disabled={disabled || !data.pod_open}
-                      icon="box"
-                      onClick={() => act('load')}
-                    />
-                  </Stack.Item>
-                  <Stack.Item>
-                    <Button
-                      content="Unload"
-                      disabled={disabled || !data.pod_open}
+                      content={data.pod_personnel ? 'Eject Occupants' : 'Unload'}
+                      disabled={
+                        disabled || (!data.pod_personnel && !data.pod_open)
+                      }
                       icon="box-open"
                       onClick={() => act('unload')}
                     />

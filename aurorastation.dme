@@ -2022,6 +2022,7 @@
 #include "code\modules\cargo\supply_platform\supply_platform.dm"
 #include "code\modules\cargo\supply_platform\supply_platform_kit.dm"
 #include "code\modules\cargo\supply_platform\supply_pod.dm"
+#include "code\modules\cargo\supply_platform\personnel_pod.dm"
 #include "code\modules\cargo\supply_platform\supply_receiver.dm"
 #include "code\modules\cciaa\cciaa.dm"
 #include "code\modules\cciaa\cciaa_datums.dm"

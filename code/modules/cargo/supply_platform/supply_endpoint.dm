@@ -311,6 +311,7 @@
 	data["pod_docked"] = pod && pod.pod_state == SUPPLY_POD_DOCKED && pod.current_endpoint == src
 	data["pod_state"] = pod?.get_state_name()
 	data["pod_open"] = pod?.open
+	data["pod_personnel"] = istype(pod, /obj/structure/supply_pod/personnel)
 	data["pod_capacity"] = pod ? pod.get_used_capacity() : 0
 	data["pod_max_capacity"] = pod ? pod.max_capacity : SUPPLY_POD_MAX_CAPACITY
 	data["pod_eta"] = pod ? pod.get_remaining_travel_time() : 0

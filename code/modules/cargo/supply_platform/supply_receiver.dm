@@ -4,7 +4,7 @@
 
 	var/obj/structure/supply_pod/active_pod
 	var/stored_metal = 0
-	var/pod_metal_cost = 10
+	var/pod_metal_cost = SUPPLY_POD_METAL_COST
 
 /obj/structure/machinery/supply_endpoint/receiver/Destroy()
 	if(active_pod)
@@ -47,6 +47,9 @@
 	switch(action)
 		if("manufacture")
 			manufacture_pod(user)
+			return TRUE
+		if("manufacture_personnel")
+			manufacture_pod(user, /obj/structure/supply_pod/personnel)
 			return TRUE
 		if("load")
 			if(active_pod)
@@ -115,8 +118,7 @@
 	if(!shuttle)
 		to_chat(user, SPAN_WARNING("That landing zone is no longer within one overmap tile of this ship."))
 		return FALSE
-	if(active_pod.contains_living_mob())
-		to_chat(user, SPAN_DANGER("Biological material detected. Transfer aborted."))
+	if(!active_pod.can_launch_payload(user))
 		return FALSE
 	var/list/candidates = get_supply_drop_turfs(zone, shuttle)
 	if(!length(candidates))
@@ -163,7 +165,9 @@
 	log_game("[key_name(user)] aligned [src] with [platform] at [get_area(platform)] ([platform.x], [platform.y], [platform.z]).")
 	return TRUE
 
-/obj/structure/machinery/supply_endpoint/receiver/proc/manufacture_pod(mob/user)
+/obj/structure/machinery/supply_endpoint/receiver/proc/manufacture_pod(mob/user, pod_type = /obj/structure/supply_pod)
+	if(!(pod_type in list(/obj/structure/supply_pod, /obj/structure/supply_pod/personnel)))
+		return FALSE
 	var/obj/structure/machinery/supply_console/computer = linked_console
 	if(busy || !computer || !computer.has_linked_pad())
 		return FALSE
@@ -196,7 +200,8 @@
 
 	stored_metal -= pod_metal_cost
 
-	active_pod = new /obj/structure/supply_pod(get_docking_turf())
+	active_pod = new pod_type(get_docking_turf())
+	active_pod.construction_metal_cost = pod_metal_cost
 	active_pod.owning_receiver = src
 	active_pod.current_endpoint = src
 	active_pod.update_icon()
@@ -245,8 +250,7 @@
 		to_chat(user, SPAN_WARNING("The transfer connection is no longer valid."))
 		return FALSE
 
-	if(active_pod.contains_living_mob())
-		to_chat(user, SPAN_DANGER("Biological material detected. Transfer aborted."))
+	if(!active_pod.can_launch_payload(user))
 		return FALSE
 
 	busy = TRUE

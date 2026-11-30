@@ -21,6 +21,7 @@
 	var/arrival_warned = FALSE
 	var/list/recovery_coordinates
 	var/obj/effect/temp_visual/supply_pod_launch/launch_visual
+	var/obj/effect/supply_pod_transit/transit_container
 	/// Resting appearance to restore if another transfer interrupts the landing animation.
 	var/landing_pixel_y
 	var/landing_alpha
@@ -30,6 +31,8 @@
 	var/datum/shuttle/drop_shuttle
 	var/turf/drop_landing_turf
 	var/one_way_delivery = FALSE
+	/// Preserve the price paid even after a one-way delivery detaches from its receiver.
+	var/construction_metal_cost = SUPPLY_POD_METAL_COST
 
 /obj/structure/supply_pod/Destroy()
 	clear_transfer_timers()
@@ -45,7 +48,8 @@
 	recovery_coordinates = null
 	clear_drop_target()
 
-	return ..()
+	. = ..()
+	release_transit_container()
 
 /obj/structure/supply_pod/attack_hand(mob/user)
 	. = ..()
@@ -60,6 +64,42 @@
 		close_pod(user)
 	else
 		open_pod(user)
+
+/obj/structure/supply_pod/attackby(obj/item/attacking_item, mob/user, params)
+	if(one_way_delivery && istype(attacking_item, /obj/item/weldingtool))
+		if(!can_salvage())
+			to_chat(user, SPAN_WARNING("The pod must be landed and completely empty before it can be dismantled."))
+			return TRUE
+		var/obj/item/weldingtool/welder = attacking_item
+		if(!welder.isOn())
+			to_chat(user, SPAN_WARNING("Light the welding tool first."))
+			return TRUE
+		if(!welder.use(0, user))
+			return TRUE
+		visible_message(SPAN_NOTICE("[user] starts cutting [src] apart."))
+		if(welder.use_tool(src, user, SUPPLY_POD_DISMANTLE_TIME, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(can_salvage))))
+			salvage_pod(user)
+		return TRUE
+	return ..()
+
+/obj/structure/supply_pod/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	if(one_way_delivery)
+		. += "Once empty, this pod can be cut apart with a lit welding tool to recover half its construction cost in steel sheets."
+
+/obj/structure/supply_pod/proc/can_salvage()
+	return !QDELETED(src) && one_way_delivery && pod_state == SUPPLY_POD_DOCKED && isturf(loc) && !length(contents)
+
+/obj/structure/supply_pod/proc/salvage_pod(mob/user)
+	// Recheck after tool use: contents or state may have changed during the cutting delay.
+	if(!can_salvage())
+		return FALSE
+	var/refund = FLOOR(max(construction_metal_cost, 0) / 2, 1)
+	if(refund)
+		new /obj/item/stack/material/steel(get_turf(src), refund)
+	visible_message(SPAN_NOTICE("[user] finishes dismantling [src], recovering [refund] steel sheet\s."))
+	qdel(src)
+	return TRUE
 
 /obj/structure/supply_pod/proc/open_pod(mob/user)
 	if(open)
@@ -93,6 +133,12 @@
 
 /obj/structure/supply_pod/proc/contains_living_mob()
 	return length(get_all_contents_of_type(/mob/living)) > 0
+
+/obj/structure/supply_pod/proc/can_launch_payload(mob/user)
+	if(contains_living_mob())
+		to_chat(user, SPAN_DANGER("Biological material detected. Transfer aborted."))
+		return FALSE
+	return TRUE
 
 /obj/structure/supply_pod/proc/cargo_capacity_cost(atom/movable/cargo)
 	var/cost = 0
@@ -232,6 +278,8 @@
 /obj/structure/supply_pod/proc/begin_transit(obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination)
 	if(pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin)
 		return FALSE
+	if(!can_launch_payload(null))
+		return FALSE
 	var/turf/origin_turf = get_turf(src)
 	if(!origin_turf)
 		return FALSE
@@ -250,12 +298,33 @@
 	set_transfer_busy(TRUE)
 	launch_visual = new(origin_turf, dir, src)
 	playsound(src, 'sound/machines/thruster.ogg', 45)
-	moveToNullspace()
+	enter_transit()
 	arrival_time = world.time + SUPPLY_POD_TRAVEL_TIME
 	START_PROCESSING(SSprocessing, src)
 	launch_timer = addtimer(CALLBACK(src, PROC_REF(finish_launch)), SUPPLY_POD_LAUNCH_TIME, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	warning_timer = addtimer(CALLBACK(src, PROC_REF(warn_arrival)), SUPPLY_POD_TRAVEL_TIME - SUPPLY_POD_WARNING_TIME, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	return TRUE
+
+/obj/structure/supply_pod/proc/enter_transit()
+	var/turf/anchor = get_turf(src)
+	if(!anchor)
+		anchor = get_recovery_turf()
+	if(!anchor)
+		return FALSE
+	if(!transit_container || QDELETED(transit_container))
+		transit_container = new(anchor, src)
+	else if(!get_turf(transit_container))
+		transit_container.forceMove(anchor)
+	if(loc != transit_container)
+		return forceMove(transit_container)
+	return TRUE
+
+/// Only release the carrier after the pod has moved out (or its movable parent has destroyed it).
+/obj/structure/supply_pod/proc/release_transit_container()
+	if(!transit_container)
+		return
+	transit_container.held_pod = null
+	QDEL_NULL(transit_container)
 
 /obj/structure/supply_pod/proc/begin_drop(obj/structure/machinery/supply_endpoint/receiver/origin, obj/effect/overmap/visitable/site, obj/effect/shuttle_landmark/zone, datum/shuttle/shuttle, turf/landing_turf)
 	if(!begin_transit(origin, null))
@@ -281,7 +350,7 @@
 	return zones[drop_zone] == drop_shuttle
 
 // Use the same deadline as the UI countdown to complete a flight, including recovery.
-// Processing continues in nullspace and does not depend on a separate arrival callback.
+// Processing continues inside the mapped transit container without a separate arrival callback.
 /obj/structure/supply_pod/process(seconds_per_tick)
 	if(!arrival_time || pod_state == SUPPLY_POD_DOCKED)
 		return PROCESS_KILL
@@ -407,14 +476,50 @@
 	if(!docking_turf)
 		return
 
-	for(var/mob/living/victim in docking_turf)
+	// Snapshot the occupants: knockback moves them out of this turf during the impact.
+	var/list/reserved_turfs = list()
+	for(var/mob/living/victim in docking_turf.contents.Copy())
 		docking_turf.visible_message(
 			SPAN_DANGER("[victim] is struck by an arriving supply pod!"),
 			SPAN_DANGER("You are struck by an arriving supply pod!")
 		)
-		victim.apply_damage(SUPPLY_POD_IMPACT_DAMAGE, DAMAGE_BRUTE, BP_CHEST, used_weapon = src)
-		victim.apply_damage(SUPPLY_POD_IMPACT_DAMAGE, DAMAGE_PAIN, BP_CHEST, used_weapon = src)
+		if(ishuman(victim))
+			var/list/body_zones = BP_ALL_LIMBS
+			var/limb_damage = SUPPLY_POD_IMPACT_DAMAGE * (1 - SUPPLY_POD_IMPACT_CHEST_SHARE) / (length(body_zones) - 1)
+			for(var/body_zone in body_zones)
+				var/damage = body_zone == BP_CHEST ? SUPPLY_POD_IMPACT_DAMAGE * SUPPLY_POD_IMPACT_CHEST_SHARE : limb_damage
+				victim.apply_damage(damage, DAMAGE_BRUTE, body_zone, used_weapon = src, silent = TRUE)
+				victim.apply_damage(damage, DAMAGE_PAIN, body_zone, used_weapon = src, silent = TRUE)
+		else
+			victim.apply_damage(SUPPLY_POD_IMPACT_DAMAGE, DAMAGE_BRUTE, BP_CHEST, used_weapon = src)
+			victim.apply_damage(SUPPLY_POD_IMPACT_DAMAGE, DAMAGE_PAIN, BP_CHEST, used_weapon = src)
+		victim.buckled_to?.unbuckle()
+		victim.Stun(SUPPLY_POD_IMPACT_STUN)
+		victim.Weaken(SUPPLY_POD_IMPACT_STUN)
+		var/list/clear_turfs = get_impact_knockback_turfs(victim) - reserved_turfs
+		if(length(clear_turfs))
+			var/turf/target = pick(clear_turfs)
+			if(victim.throw_at(target, 1, 1, spin = FALSE, gentle = TRUE, quickstart = FALSE))
+				// A one-tile displacement must not continue drifting through the zone in zero gravity.
+				victim.throwing.stop_in_space = TRUE
+				reserved_turfs += target
 		log_game("[key_name(victim)] was struck by [src] arriving at [destination] in [get_area(docking_turf)] ([docking_turf.x], [docking_turf.y], [docking_turf.z]).")
+
+/obj/structure/supply_pod/proc/get_impact_knockback_turfs(mob/living/victim)
+	var/list/candidates = list()
+	var/turf/origin = get_turf(victim)
+	if(!origin)
+		return candidates
+	var/datum/can_pass_info/pass_info = new(victim, no_id = TRUE)
+	for(var/direction in GLOB.alldirs)
+		var/turf/target = get_step(origin, direction)
+		if(!target || target.is_hole || istype(target, /turf/space) || !turf_clear(target))
+			continue
+		if(locate(/mob/living) in target)
+			continue
+		if(!origin.LinkBlockedWithAccess(target, pass_info))
+			candidates += target
+	return candidates
 
 /obj/structure/supply_pod/proc/finish_transit(obj/structure/machinery/supply_endpoint/destination)
 	pod_state = SUPPLY_POD_ARRIVING
@@ -426,6 +531,7 @@
 
 	clear_transfer_timers()
 	forceMove(docking_turf)
+	release_transit_container()
 	// The pod is still airborne; allow people to move out from under it until touchdown.
 	density = FALSE
 	landing_pixel_y = pixel_y
@@ -482,7 +588,7 @@
 	pod_state = SUPPLY_POD_RECOVERY_PENDING
 	transit_destination = transit_origin
 	current_endpoint = null
-	moveToNullspace()
+	enter_transit()
 	set_transfer_busy(TRUE)
 	if(transit_origin && !QDELETED(transit_origin))
 		transit_origin.visible_message(SPAN_WARNING("[transit_origin] reports a failed delivery and initiates pod recovery."))
@@ -504,7 +610,7 @@
 	current_endpoint = null
 	pod_state = SUPPLY_POD_RECOVERY_PENDING
 	recovery_endpoint.busy = TRUE
-	moveToNullspace()
+	enter_transit()
 	arrival_time = world.time + SUPPLY_POD_RECOVERY_DELAY
 	START_PROCESSING(SSprocessing, src)
 	warn_arrival()
@@ -524,6 +630,9 @@
 		var/ejection_index = 1
 		for(var/atom/movable/cargo in contents.Copy())
 			cargo.forceMove(ejection_turfs[ejection_index])
+			if(ismob(cargo))
+				var/mob/passenger = cargo
+				passenger.reset_view()
 			ejection_index++
 			if(ejection_index > length(ejection_turfs))
 				ejection_index = 1
@@ -571,3 +680,30 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	opacity = FALSE
 	animate(src, pixel_y = pixel_y + 2 * world.icon_size, alpha = 0, time = duration, easing = QUAD_EASING|EASE_IN)
+
+/// Keeps in-flight pods off the landing tile's contents list while preserving a real turf and area.
+/obj/effect/supply_pod_transit
+	name = "supply pod in transit"
+	icon = null
+	anchored = TRUE
+	density = FALSE
+	simulated = FALSE
+	invisibility = INVISIBILITY_ABSTRACT
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	var/obj/structure/supply_pod/held_pod
+
+/obj/effect/supply_pod_transit/Initialize(mapload, obj/structure/supply_pod/pod)
+	. = ..()
+	held_pod = pod
+
+/obj/effect/supply_pod_transit/Destroy()
+	// An externally deleted carrier must not delete its pod or the people inside it.
+	var/obj/structure/supply_pod/pod = held_pod
+	held_pod = null
+	if(pod && !QDELETED(pod) && pod.loc == src)
+		pod.transit_container = null
+		pod.enter_transit()
+	return ..()
+
+/obj/effect/supply_pod_transit/ex_act(severity)
+	return
