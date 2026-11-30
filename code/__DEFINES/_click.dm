@@ -43,3 +43,8 @@
 #define MOUSE_OPACITY_ICON 1
 /// Objects will be always be clicked on regardless of pixel transparency or other objects at that location (used in space vines, megafauna, storage containers)
 #define MOUSE_OPACITY_OPAQUE 2
+
+/// Removes this click handler on `/mob/Logout()`.
+#define CLICK_HANDLER_REMOVE_ON_MOB_LOGOUT FLAG(0)
+/// Removes and prevents creation of the click handler if it is not the active handler for the mob.
+#define CLICK_HANDLER_REMOVE_IF_NOT_TOP FLAG(1)

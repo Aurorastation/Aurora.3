@@ -44,11 +44,11 @@
 
 /datum/game_mode/meteor/proc/on_meteor_warn()
 	alert_sent = 1
-	command_announcement.Announce(alert_text, alert_title)
+	GLOB.command_announcement.Announce(alert_text, alert_title)
 
 /datum/game_mode/meteor/proc/on_enter_field()
 	alert_sent = 2
-	command_announcement.Announce(start_text, alert_title)
+	GLOB.command_announcement.Announce(start_text, alert_title)
 	if(SSatlas.current_map.use_overmap)
 		var/area/map = GLOB.map_overmap
 		for(var/turf/T in map)

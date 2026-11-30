@@ -8,7 +8,7 @@
 	mutation=mNobreath
 
 /datum/dna/gene/basic/nobreath/New()
-	block = NOBREATHBLOCK
+	block = GLOB.NOBREATHBLOCK
 
 /datum/dna/gene/basic/remoteview
 	name="Remote Viewing"
@@ -25,7 +25,7 @@
 	mutation=mRegen
 
 /datum/dna/gene/basic/regenerate/New()
-	block = REGENERATEBLOCK
+	block = GLOB.REGENERATEBLOCK
 
 /datum/dna/gene/basic/increaserun
 	name="Super Speed"
@@ -33,7 +33,7 @@
 	mutation=mRun
 
 /datum/dna/gene/basic/increaserun/New()
-	block = INCREASERUNBLOCK
+	block = GLOB.INCREASERUNBLOCK
 
 /datum/dna/gene/basic/remotetalk
 	name="Telepathy"
@@ -41,7 +41,7 @@
 	mutation=mRemotetalk
 
 /datum/dna/gene/basic/remotetalk/New()
-	block = REMOTETALKBLOCK
+	block = GLOB.REMOTETALKBLOCK
 
 /datum/dna/gene/basic/remotetalk/activate(var/mob/M, var/connected, var/flags)
 	..(M,connected,flags)
@@ -53,7 +53,7 @@
 	mutation=mMorph
 
 /datum/dna/gene/basic/morph/New()
-		block=MORPHBLOCK
+		block=GLOB.MORPHBLOCK
 
 /datum/dna/gene/basic/morph/activate(var/mob/M)
 	..(M)
@@ -88,7 +88,7 @@
 	mutation=COLD_RESISTANCE
 
 /datum/dna/gene/basic/cold_resist/New()
-	block = FIREBLOCK
+	block = GLOB.FIREBLOCK
 
 /datum/dna/gene/basic/cold_resist/can_activate(var/mob/M,var/flags)
 	if(flags & MUTCHK_FORCED)
@@ -110,7 +110,7 @@
 	mutation=mFingerprints
 
 /datum/dna/gene/basic/noprints/New()
-	block = NOPRINTSBLOCK
+	block = GLOB.NOPRINTSBLOCK
 
 /datum/dna/gene/basic/noshock
 	name="Shock Immunity"
@@ -118,7 +118,7 @@
 	mutation=mShock
 
 /datum/dna/gene/basic/noshock/New()
-	block = SHOCKIMMUNITYBLOCK
+	block = GLOB.SHOCKIMMUNITYBLOCK
 
 /datum/dna/gene/basic/midget
 	name="Midget"
@@ -126,7 +126,7 @@
 	mutation=mSmallsize
 
 /datum/dna/gene/basic/midget/New()
-	block=SMALLSIZEBLOCK
+	block=GLOB.SMALLSIZEBLOCK
 
 /datum/dna/gene/basic/midget/can_activate(var/mob/M,var/flags)
 	// Can't be big and small.
@@ -148,7 +148,7 @@
 	mutation=HULK
 
 /datum/dna/gene/basic/hulk/New()
-	block=HULKBLOCK
+	block=GLOB.HULKBLOCK
 
 /datum/dna/gene/basic/hulk/can_activate(var/mob/M,var/flags)
 	// Can't be big and small.
@@ -171,4 +171,4 @@
 	mutation=XRAY
 
 /datum/dna/gene/basic/xray/New()
-	block = XRAYBLOCK
+	block = GLOB.XRAYBLOCK

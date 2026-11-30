@@ -1,4 +1,5 @@
-var/global/forum_api_key = null
+GLOBAL_VAR(forum_api_key)
+GLOBAL_PROTECT(forum_api_key)
 
 /datum/http_request/forum_api
 	var/end_point
@@ -14,7 +15,7 @@ var/global/forum_api_key = null
 	if (suffix)
 		. += "/[suffix]"
 
-	. += "?key=[global.forum_api_key]"
+	. += "?key=[GLOB.forum_api_key]"
 
 /datum/http_request/forum_api/proc/prepare_get(subtopic, list/params)
 	var/url = _get_url(subtopic)

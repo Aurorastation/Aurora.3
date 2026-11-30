@@ -116,3 +116,12 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 
 ///All the cardinal direction bitflags.
 #define ALL_CARDINALS (NORTH|SOUTH|EAST|WEST)
+
+/// SSoverlays. Target the normal overlay cache.
+#define ATOM_ICON_CACHE_NORMAL FLAG(0)
+
+/// SSoverlays. Target the protected overlay cache.
+#define ATOM_ICON_CACHE_PROTECTED FLAG(1)
+
+/// SSoverlays. Target both normal and protected overlay caches.
+#define ATOM_ICON_CACHE_ALL (ATOM_ICON_CACHE_NORMAL | ATOM_ICON_CACHE_PROTECTED)

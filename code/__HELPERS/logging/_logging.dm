@@ -1,25 +1,19 @@
 //print an error message to world.log
 
-// On Linux/Unix systems the line endings are LF, on windows it's CRLF, admins that don't use notepad++
-// will get logs that are one big line if the system is Linux and they are using notepad.  This solves it by adding CR to every line ending
-// in the logs.  ascii character 13 = CR
-
-/var/global/log_end = world.system_type == UNIX ? ascii2text(13) : ""
-
 // logging.dm
 /proc/log_startup()
 	var/static/already_logged = FALSE
 	if (!already_logged)
-		log_world(GLOB.diary, "[log_end]\n[log_end]\nStarting up. (ID: [GLOB.round_id]) [log_end]\n---------------------[log_end]")
+		log_world(GLOB.diary, "[LOG_END]\n[LOG_END]\nStarting up. (ID: [GLOB.round_id]) [LOG_END]\n---------------------[LOG_END]")
 		already_logged = TRUE
 	else
 		crash_with("log_startup() was called more then once")
 
 /proc/log_topic(T, addr, master, key, var/list/queryparams)
-	_log_topic("[GLOB.round_id] TOPIC: \"[T]\", from:[addr], master:[master], key:[key], auth:[queryparams["auth"] ? queryparams["auth"] : "null"] [log_end]")
+	_log_topic("[GLOB.round_id] TOPIC: \"[T]\", from:[addr], master:[master], key:[key], auth:[queryparams["auth"] ? queryparams["auth"] : "null"] [LOG_END]")
 
 /proc/log_error(msg)
-	world.log <<  "## ERROR: [msg][log_end]"
+	world.log <<  "## ERROR: [msg][LOG_END]"
 	log_world("ERROR", msg)
 
 /proc/shutdown_logging()
@@ -33,7 +27,7 @@
 
 	#else
 
-	world.log <<  "## WARNING: [msg][log_end]"
+	world.log <<  "## WARNING: [msg][LOG_END]"
 	log_world("WARNING: [msg]")
 
 	#endif
@@ -68,7 +62,7 @@ GLOBAL_LIST_INIT(testing_global_profiler, list("_PROFILE_NAME" = "Global"))
 #define testing_profile_local_output_all testing_profile_output_all(_timer_system)
 
 /proc/game_log(category, text)
-	WRITE_LOG(GLOB.diary, "[GLOB.round_id] [category]: [text][log_end]")
+	WRITE_LOG(GLOB.diary, "[GLOB.round_id] [category]: [text][LOG_END]")
 
 /proc/log_signal(var/text)
 	if(length(GLOB.signal_log) >= 100)

@@ -2,7 +2,7 @@
 	set name = "Whisper"
 	set category = "IC"
 
-	if(say_disabled)
+	if(GLOB.say_disabled)
 		to_chat(usr, SPAN_WARNING("Speech is currently admin-disabled."))
 		return
 

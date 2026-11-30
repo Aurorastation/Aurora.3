@@ -2,7 +2,7 @@
 //Mainly used so that stuff inside them can also add to their value, and other things like material,
 //stuff like that.
 
-var/list/worths = list(
+GLOBAL_LIST_INIT(worths, list(
 //ROBOT ASSEMBLIES,
 					/obj/item/farmbot_arm_assembly = 13,
 					/obj/item/firstaid_arm_assembly = 15,
@@ -845,4 +845,4 @@ var/list/worths = list(
 					/obj/item/primer = 550,
 					/obj/item/ship_ammunition/grauwolf_bundle/ap = 1200,
 					/obj/item/ship_ammunition/grauwolf_bundle = 10000
-					) //Must be in descending order. Child before parents, otherwise it doesn't work.,
+					)) //Must be in descending order. Child before parents, otherwise it doesn't work.,

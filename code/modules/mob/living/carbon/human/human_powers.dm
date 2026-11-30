@@ -1300,7 +1300,7 @@
 				if(80 to INFINITY)
 					composition = "Overwhelming"
 
-			airInfo += SPAN_NOTICE("[gas_data.name[mix]]: [composition]")
+			airInfo += SPAN_NOTICE("[GLOB.gas_data.name[mix]]: [composition]")
 		airInfo += SPAN_NOTICE("Temperature: [round(mixture.temperature-T0C)]&deg;C")
 	else
 		airInfo += SPAN_NOTICE("There is no air around to sample!")

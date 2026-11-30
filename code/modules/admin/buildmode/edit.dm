@@ -42,11 +42,11 @@
 		SetValue(new_value)
 
 /datum/build_mode/edit/OnClick(var/atom/A, var/list/parameters)
-	if(var_to_edit in VVlocked)
+	if(var_to_edit in GLOB.VVlocked)
 		if(!check_rights(R_DEBUG))	return
-	if(var_to_edit in VVckey_edit)
+	if(var_to_edit in GLOB.VVckey_edit)
 		if(!check_rights(R_DEBUG)) return
-	if(var_to_edit in VVicon_edit_lock)
+	if(var_to_edit in GLOB.VVicon_edit_lock)
 		if(!check_rights(R_FUN|R_DEBUG)) return
 	if(!(var_to_edit in A.vars))
 		to_chat(user, SPAN_WARNING("\The [A] does not have a var '[var_to_edit]'"))

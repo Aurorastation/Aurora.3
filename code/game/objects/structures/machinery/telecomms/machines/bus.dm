@@ -22,7 +22,7 @@
 	if(!istype(signal) || !is_freq_listening(signal))
 		return
 
-	if(change_frequency && !(signal.frequency in ANTAG_FREQS))
+	if(change_frequency && !(signal.frequency in GLOB.ANTAG_FREQS))
 		signal.frequency = change_frequency
 
 	if(!istype(machine_from, /obj/structure/machinery/telecomms/processor) && machine_from != src) // Signal must be ready (stupid assuming machine), let's send it

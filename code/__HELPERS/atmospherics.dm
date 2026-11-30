@@ -23,7 +23,7 @@
 		results += SPAN_NOTICE("Pressure: [round(pressure,0.1)] kPa")
 		results += SPAN_NOTICE("Moles: [round(total_moles,0.1)]")
 		for(var/mix in mixture.gas)
-			results += SPAN_NOTICE("[gas_data.name[mix]]: [round((mixture.gas[mix] / total_moles) * 100)]%")
+			results += SPAN_NOTICE("[GLOB.gas_data.name[mix]]: [round((mixture.gas[mix] / total_moles) * 100)]%")
 		results += SPAN_NOTICE("Temperature: [round(mixture.temperature-T0C)]&deg;C")
 	else
 		results += SPAN_NOTICE("\The [target] is empty!")

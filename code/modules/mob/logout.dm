@@ -13,8 +13,8 @@
 
 	my_client = null
 
-	if(admin_datums[src.ckey])
-		var/datum/admins/A = admin_datums[src.ckey]
+	if(GLOB.admin_datums[src.ckey])
+		var/datum/admins/A = GLOB.admin_datums[src.ckey]
 		if (A.rights & (R_MOD|R_ADMIN) && SSticker.current_state == GAME_STATE_PLAYING) //Only report this stuff if we are currently playing.
 			var/admins_number = 0
 			var/admins_number_afk = 0

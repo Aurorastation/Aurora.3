@@ -1,8 +1,8 @@
 /datum/job/ai
 	title = "AI"
-	flag = AI
+	flag = JOB_FLAG_AI
 	departments = list(DEPARTMENT_EQUIPMENT = JOBROLE_SUPERVISOR)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = null // Not used by AI, see get_total_positions and is_position_available below
 	spawn_positions = null // Not used by AI, see get_spawn_positions below
@@ -36,9 +36,9 @@
 
 /datum/job/cyborg
 	title = "Cyborg"
-	flag = CYBORG
+	flag = JOB_FLAG_CYBORG
 	departments = SIMPLEDEPT(DEPARTMENT_EQUIPMENT)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2

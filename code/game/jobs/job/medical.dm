@@ -1,8 +1,8 @@
 /datum/job/cmo
 	title = "Chief Medical Officer"
-	flag = CMO
+	flag = JOB_FLAG_CMO
 	departments = list(DEPARTMENT_MEDICAL = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -57,9 +57,9 @@
 
 /datum/job/doctor
 	title = "Physician"
-	flag = DOCTOR
+	flag = JOB_FLAG_DOCTOR
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -82,9 +82,9 @@
 
 /datum/job/surgeon
 	title = "Surgeon"
-	flag = SURGEON
+	flag = JOB_FLAG_SURGEON
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	supervisors = "the chief medical officer"
 	selection_color = "#15903a"
@@ -150,9 +150,9 @@
 
 /datum/job/pharmacist
 	title = "Pharmacist"
-	flag = CHEMIST
+	flag = JOB_FLAG_CHEMIST
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -200,9 +200,9 @@
 
 /datum/job/psychiatrist
 	title = "Psychiatrist"
-	flag = PSYCHIATRIST
+	flag = JOB_FLAG_PSYCHIATRIST
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -257,9 +257,9 @@
 
 /datum/job/med_tech
 	title = "Paramedic"
-	flag = MED_TECH
+	flag = JOB_FLAG_MED_TECH
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -317,9 +317,9 @@
 
 /datum/job/intern_med
 	title = "Medical Intern"
-	flag = INTERN_MED
+	flag = JOB_FLAG_INTERN_MED
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	alt_titles = list("Paramedic Trainee", "Pharmacy Intern", "Resident Physician", "Resident Surgeon", "Resident Psychiatrist")
 	alt_outfits = list("Paramedic Trainee" = /obj/outfit/job/intern_med/medtech, "Pharmacy Intern" = /obj/outfit/job/intern_med/pharmacist, "Resident Surgeon" = /obj/outfit/job/intern_med/surgeon, "Resident Psychiatrist" = /obj/outfit/job/intern_med/psychiatrist)

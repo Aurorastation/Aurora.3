@@ -344,7 +344,7 @@
 
 	activate_bluespace_jump_event()
 
-	command_announcement.Announce("Attention all hands, Tigard-Alasdair field generation warp arrays are being energized, assume bluespace jump action stations; \
+	GLOB.command_announcement.Announce("Attention all hands, Tigard-Alasdair field generation warp arrays are being energized, assume bluespace jump action stations; \
 									bluespace transition procedures are now in effect. Severe risk of death or serious injury to all personnel outside of the vessel. \
 									30 seconds to space warping.",
 									"C-Goliath Bluespace Drive Jump Sequence Initiated")//, 'sound/effects/ship_weapons/leviathan_safetyoff.ogg')

@@ -165,9 +165,9 @@
 	. = ..()
 	on = !on
 	if(on)
-		security_announcement.Announce(on_message, on_title)
+		GLOB.security_announcement.Announce(on_message, on_title)
 	else
-		security_announcement.Announce(off_message, off_title)
+		GLOB.security_announcement.Announce(off_message, off_title)
 	for(var/obj/structure/machinery/button/remote/blast_door/hangar_lockdown/B in SSmachinery.machinery)
 		if(B.id == src.id)
 			B.on = src.on
