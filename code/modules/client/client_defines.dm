@@ -17,7 +17,14 @@
 
 // Sounds
 	var/ambient_hum_playing = null // Is the ambient hum playing?
-	var/ambience_last_played_time = null // "world.time".
+	/// Current background loop and volume.
+	var/current_ambient_sound
+	var/current_ambient_volume
+	/// Current vent loop and volume.
+	var/current_vent_sound
+	var/current_vent_volume
+	/// Whether forced ambience is playing.
+	var/forced_ambience_playing = FALSE
 
 // Security
 	var/info_sent = 0

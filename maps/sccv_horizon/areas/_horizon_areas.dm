@@ -25,6 +25,7 @@
 	icon_state = "horizon"
 	station_area = TRUE
 	ambience = AMBIENCE_GENERIC
+	blackout_ambience = TRUE
 	// Remember to set this for new areas!!
 	// horizon_deck = 1, 2, or 3
 	// Remember to set this for new areas!!

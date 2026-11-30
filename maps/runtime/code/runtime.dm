@@ -96,6 +96,8 @@
 	holomap_color = HOLOMAP_AREACOLOR_HALLWAYS
 	emergency_lights = TRUE
 	area_lighting = LIGHT_COLOR_HALOGEN
+	ambience = AMBIENCE_GENERIC
+	blackout_ambience = TRUE
 
 // ---- Floor one
 /area/runtime/floor_one/main

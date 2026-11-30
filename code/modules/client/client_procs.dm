@@ -542,6 +542,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		mob.clear_important_client_contents()
 
 	SSping.currentrun -= src
+	SSambience.remove_ambience_client(src)
 
 	QDEL_NULL(tooltips)
 

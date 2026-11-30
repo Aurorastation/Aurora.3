@@ -2,8 +2,9 @@
 // ASFX Toggles
 //
 
-// Ambience plays on channel 2.
-// Ambient hum plays on channel 3.
+// Random ambience uses CHANNEL_AMBIENCE; forced loops use CHANNEL_AMBIENCE_FORCED.
+// Ambient hum uses CHANNEL_BUZZ.
+// Vent hum uses CHANNEL_AMBIENT_VENT.
 // Music plays on channel 4.
 
 // ASFX Toggles List
@@ -40,11 +41,14 @@ GLOBAL_LIST_INIT(sfx_toggles, list(
 
 	prefs.sfx_toggles ^= ASFX_AMBIENCE
 	prefs.save_preferences()
+	SSambience.remove_ambience_client(src)
 	if(prefs.sfx_toggles & ASFX_AMBIENCE)
 		to_chat(src, SPAN_INFO("You will now hear ambient sounds."))
 	else
 		to_chat(src, SPAN_INFO("You will no longer hear ambient sounds."))
-		src << sound(null, repeat = 0, wait = 0, volume = 0, channel = 2) // Ambience plays on channel 2.
+		SEND_SOUND(src, sound(null, repeat = 0, wait = 0, volume = 0, channel = CHANNEL_AMBIENCE))
+		SEND_SOUND(src, sound(null, repeat = 0, wait = 0, volume = 0, channel = CHANNEL_AMBIENCE_FORCED))
+		forced_ambience_playing = FALSE
 
 // Ambient Hum Toggle
 /client/verb/toggle_asfx_hum()
@@ -56,10 +60,27 @@ GLOBAL_LIST_INIT(sfx_toggles, list(
 	prefs.save_preferences()
 	if(prefs.sfx_toggles & ASFX_HUM)
 		to_chat(src, SPAN_INFO("You will now hear the ambient hum sound."))
+		if(isliving(mob))
+			var/area/current_area = get_area(mob)
+			current_area?.update_ambient_buzz(mob)
+			current_area?.update_ambient_vent(mob)
 	else
 		to_chat(src, SPAN_INFO("You will no longer hear the ambient hum sound."))
-		src << sound(null, repeat = 0, wait = 0, volume = 0, channel = 3) // Ambient hum plays on channel 3.
-		ambient_hum_playing = FALSE
+		stop_ambient_buzz()
+		stop_ambient_vent()
+
+/client/proc/stop_ambient_buzz()
+	if(current_ambient_sound)
+		SEND_SOUND(src, sound(null, channel = CHANNEL_BUZZ))
+	current_ambient_sound = null
+	current_ambient_volume = null
+
+/client/proc/stop_ambient_vent()
+	if(ambient_hum_playing)
+		SEND_SOUND(src, sound(null, channel = CHANNEL_AMBIENT_VENT))
+	ambient_hum_playing = FALSE
+	current_vent_sound = null
+	current_vent_volume = null
 
 /client/verb/toggle_sfx_music()
 	set name = "Toggle Music SFX"
@@ -68,7 +89,7 @@ GLOBAL_LIST_INIT(sfx_toggles, list(
 
 	prefs.sfx_toggles ^= ASFX_MUSIC
 	prefs.save_preferences()
-	src << sound(null, repeat = 0, wait = 0, volume = 0, channel = 4) // Music plays on channel 4.
+	SEND_SOUND(src, sound(null, repeat = 0, wait = 0, volume = 0, channel = 4)) // Music plays on channel 4.
 	to_chat(src, SPAN_INFO("You will [(prefs.sfx_toggles & ASFX_MUSIC) ? "now" : "no longer"] hear music (such as from jukeboxes)."))
 
 /client/verb/toggle_asfx_console()
