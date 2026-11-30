@@ -34,6 +34,7 @@
 
 	user.visible_message(SPAN_DANGER("[user] grabs [L]'s head..."), SPAN_DANGER("You grab [L]'s head..."))
 	if(do_mob(user, L, 5 SECONDS))
+		try_deal_psychic_damage(L, user, psi_damage = -25, psi_sensitivity_multiplier = -3, adpi_chance = 30, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)
 		if(L.psi)
 			QDEL_NULL(L.psi)
 		ADD_TRAIT(L, TRAIT_PSIONICALLY_DEAF, TRAIT_SOURCE_PSIONICS)

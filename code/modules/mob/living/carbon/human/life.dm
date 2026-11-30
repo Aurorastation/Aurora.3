@@ -1314,41 +1314,45 @@
 	if(stat)
 		return 0
 
-	if(shock_stage == 10)
+	var/shock_threshold_offset = 0
+	SEND_SIGNAL(src, COMSIG_HUMAN_GET_SHOCK_THRESHOLD_OFFSET, &shock_threshold_offset)
+	var/effective_shock_stage = max(0, shock_stage - shock_threshold_offset)
+
+	if(effective_shock_stage == 10)
 		custom_pain("[pick(species.pain_messages)]!", 10, nohalloss = TRUE)
 
-	if(shock_stage >= 30)
-		if(shock_stage == 30)
+	if(effective_shock_stage >= 30)
+		if(effective_shock_stage == 30)
 			visible_message("<b>[src]</b> is having trouble keeping [get_pronoun("his")] eyes open.")
 		if(prob(30))
 			eye_blurry = max(2, eye_blurry)
 			stuttering = max(stuttering, 5)
 
-	if(shock_stage == 40)
+	if(effective_shock_stage == 40)
 		custom_pain("[pick("The pain is excruciating", "Please, just end the pain", "Your whole body is going numb")]!", 40, nohalloss = TRUE)
 
-	if (shock_stage >= 60)
-		if(shock_stage == 60)
+	if (effective_shock_stage >= 60)
+		if(effective_shock_stage == 60)
 			visible_message("<b>[src]</b>'s body becomes limp.", SPAN_DANGER("Your body becomes limp."))
 		if (prob(2))
-			custom_pain("[pick("The pain is excruciating", "Please, just end the pain", "Your whole body is going numb")]!", shock_stage, nohalloss = TRUE)
+			custom_pain("[pick("The pain is excruciating", "Please, just end the pain", "Your whole body is going numb")]!", effective_shock_stage, nohalloss = TRUE)
 			Weaken(20)
 
-	if(shock_stage >= 80)
+	if(effective_shock_stage >= 80)
 		if (prob(5))
-			custom_pain("[pick("The pain is excruciating", "Please, just end the pain", "Your whole body is going numb")]!", shock_stage, nohalloss = TRUE)
+			custom_pain("[pick("The pain is excruciating", "Please, just end the pain", "Your whole body is going numb")]!", effective_shock_stage, nohalloss = TRUE)
 			Weaken(20)
 
-	if(shock_stage >= 120)
+	if(effective_shock_stage >= 120)
 		if (prob(2))
-			custom_pain("[pick("You black out", "You feel like you could die any moment now", "You're about to lose consciousness")]!", shock_stage, nohalloss = TRUE)
+			custom_pain("[pick("You black out", "You feel like you could die any moment now", "You're about to lose consciousness")]!", effective_shock_stage, nohalloss = TRUE)
 			Paralyse(5)
 
-	if(shock_stage == 150)
+	if(effective_shock_stage == 150)
 		visible_message("<b>[src]</b> can no longer stand, collapsing!")
 		Weaken(20)
 
-	if(shock_stage >= 150)
+	if(effective_shock_stage >= 150)
 		Weaken(20)
 
 /mob/living/carbon/human/proc/trigger_heart_attack()

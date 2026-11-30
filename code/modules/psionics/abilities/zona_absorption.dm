@@ -42,4 +42,5 @@
 		var/mob/living/M = user
 		M.psi.psi_points++
 		to_chat(L, SPAN_DANGER("A splitting headache courses through your mind! Your head feels a bit lighter..."))
+		try_deal_psychic_damage(L, user, psi_damage = -20, psi_sensitivity_multiplier = -3, adpi_chance = 25, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)
 		ADD_TRAIT(L, TRAIT_ZONA_BOVINAE_ABSORBED, TRAIT_SOURCE_PSIONICS)

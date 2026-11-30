@@ -30,3 +30,4 @@
 	H.confused += 20
 	to_chat(H, SPAN_DANGER("A stinging sensation fills your mind! You feel nauseated..."))
 	H.adjustHalLoss(15)
+	try_deal_psychic_damage(H, user, psi_damage = -10, psi_sensitivity_multiplier = -2, adpi_chance = 10, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)

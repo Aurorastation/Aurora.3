@@ -166,28 +166,18 @@
 /singleton/skill/resolve
 	name = "Resolve"
 	description = "Represents a character's mental resilience, emotional stability, and ability to remain steadfast under stress. " \
-		+ "Characters with greater Resolve receive a permanent passive bonus to their effective morale value. This can provide small bonuses to a variety of interactions. " \
-		+ "This morale bonus can also act as a pool of resistance towards psychic damage. " \
-		+ "This skill has no effect for species which do not interact with Morale."
+		+ "Characters with greater Resolve receive a permanent passive bonus to their effective morale value, resist and shrug off incoming psychic damage, " \
+		+ "suffer less severe psi-panic effects, and recover faster from negative moodlets. " \
+		+ "At Professional rank, you also unlock the \"Center Yourself\" ability to shed psychic pressure and temporarily raise your shock thresholds. " \
+		+ "Morale-based effects do not apply to species which do not interact with Morale."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/everyday
 	subcategory = SKILL_SUBCATEGORY_PHYSICAL
-	component_type = null // No component, this skill is flexing the ECS hook in a different way entirely.
+	component_type = RESOLVE_SKILL_COMPONENT
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have no modifiers from Resolve.",
-		SKILL_LEVEL_FAMILIAR = "You have a passive permanent bonus of +3 morale points.",
-		SKILL_LEVEL_TRAINED = "You have a passive permanent bonus of +6 morale points.",
-		SKILL_LEVEL_PROFESSIONAL = "You have a passive permanent bonus of +9 morale points."
+		SKILL_LEVEL_FAMILIAR = "You have a passive +3 permanent morale bonus, a 15% chance to shrug off psychic damage (10% damage reduction otherwise), 15% faster recovery from negative moodlets, and reduced psi-panic severity.",
+		SKILL_LEVEL_TRAINED = "You have a passive +6 permanent morale bonus, a 30% chance to shrug off psychic damage (20% damage reduction otherwise), 30% faster recovery from negative moodlets, and substantially reduced psi-panic severity.",
+		SKILL_LEVEL_PROFESSIONAL = "You have a passive +9 permanent morale bonus, a 45% chance to shrug off psychic damage (30% damage reduction otherwise), 45% faster recovery from negative moodlets, greatly reduced psi-panic severity, and the \"Center Yourself\" capstone ability."
 	)
-
-/singleton/skill/resolve/on_spawn(mob/owner, skill_level, previous_level = SKILL_LEVEL_UNFAMILIAR)
-	var/mob/living/carbon/character = astype(owner)
-	if (!character || skill_level == previous_level || !character.species || !character.species.has_morale)
-		return
-
-	// Using LoadComponent here lets me defeat any possible race conditions coming out of character creation.
-	// Uniquely among skills, this skill works by modifying a pre-existing component used by player characters, rather than adding its own.
-	// If you're a contributor reading up on skills, consider this your tutorial on how to make a skill modify some statistic directly.
-	var/datum/component/morale/morale_comp = character.LoadComponent(MORALE_COMPONENT)
-	morale_comp.set_phi_value(morale_comp.get_phi_value() + (3 * (skill_level - previous_level)))
 

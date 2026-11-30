@@ -117,6 +117,9 @@
 	// Minimum brain damage of 0, maximum of 20%. 10% for a unaugmented human.
 	target.adjustBrainLoss(psi_sensitivity_ratio)
 
+	if(!safe_mode)
+		try_deal_psychic_damage(target, user, psi_damage = -10, psi_sensitivity_multiplier = -2, adpi_chance = 15, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)
+
 	to_chat(target, \
 		target_sensitivity >= PSI_RANK_SENSITIVE \
 			/* Case for high-sensitivity.*/\

@@ -220,11 +220,6 @@
 			continue
 
 		LAZYSET(owner.skills, skill.type, new_level)
-		if(istype(skill, /singleton/skill/resolve))
-			var/singleton/skill/resolve/resolve_skill = skill
-			resolve_skill.on_spawn(owner, new_level, old_level)
-			continue
-
 		if(skill.component_type)
 			var/datum/component/skill/existing_comp = owner.GetComponent(skill.component_type)
 			if(existing_comp)

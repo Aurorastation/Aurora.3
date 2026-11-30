@@ -82,6 +82,9 @@
 /// Raised on a mob to check it's psi-sensitivity rating. This is not the same thing as checking if someone is psionic, but psionic people have an innate bonus to the check.
 #define COMSIG_PSI_CHECK_SENSITIVITY "psi_check_sensitivity"
 
+/// Raised on the victim of try_deal_psychic_damage() before damage is applied: (mob/attacker, &psi_damage, &psi_sensitivity_multiplier, &adpi_chance, &cancelled)
+#define COMSIG_PSI_DAMAGE_INCOMING "psi_damage_incoming"
+
 // directional input signals.
 // TODO: Please rework these if you are porting actual keybindings.
 /// Raised on a mob when receiving a "Northeast" input key, typically the 'e' key.
@@ -182,3 +185,7 @@
 #define COMSIG_FORENSICS_USE_AUTOPSY "forensics_use_autopsy"
 /// Signal raised on a mob using a mass spectrometer: (obj/item/mass_spectrometer/scanner, &show_details)
 #define COMSIG_FORENSICS_USE_SPECTROMETER "forensics_use_spectrometer"
+
+// Resolve / Shock Signals
+/// Raised on a human in Life() when evaluating shock_stage symptom thresholds: (&threshold_offset)
+#define COMSIG_HUMAN_GET_SHOCK_THRESHOLD_OFFSET "human_get_shock_threshold_offset"

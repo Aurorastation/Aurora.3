@@ -155,6 +155,12 @@
 	 */
 	var/psi_panic_effect_modifier = 3.0
 
+	/// Morale ratio threshold below which psi-panic fumbles and mech scrambles can occur.
+	var/panic_morale_threshold = 0.0
+
+	/// Multiplier applied to the duration of negative moodlets (lower means faster recovery).
+	var/negative_moodlet_duration_mod = 1.0
+
 /// Returns the current percentage effect of morale, expressed as a floating point number between -1.0 and 1.0
 /datum/component/morale/proc/get_morale_ratio()
 	return morale_ratio
@@ -316,7 +322,7 @@
 /datum/component/morale/proc/gun_fumble(mob/shooter, obj/item/gun/shoota, cancelled)
 	SIGNAL_HANDLER
 	// Up to 50% chance to fumble a safety or firing mode when in a psionically-induced panic.
-	if (morale_points >= 0 || !prob(floor(5 * panic_chance_ceiling * -morale_ratio)))
+	if (morale_points >= 0 || morale_ratio >= panic_morale_threshold || !prob(floor(5 * panic_chance_ceiling * -morale_ratio)))
 		return
 
 	*cancelled = TRUE
@@ -358,7 +364,7 @@
 	if (parent != user)
 		return
 
-	if (morale_points < 0 && prob(floor(panic_chance_ceiling * -morale_ratio)))
+	if (morale_points < 0 && morale_ratio < panic_morale_threshold && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		user.visible_message(
 			SPAN_DANGER("\The [user] fumbles with their mech's controls in a blind panic!"),
 			SPAN_DANGER("You fumble with your mech's controls in a blind panic!"))
@@ -381,7 +387,7 @@
 	if (parent != user)
 		return
 
-	if (morale_points < 0 && prob(floor(panic_chance_ceiling * -morale_ratio)))
+	if (morale_points < 0 && morale_ratio < panic_morale_threshold && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		user.visible_message(
 			SPAN_DANGER("\The [user] fumbles with their mech's controls in a blind panic!"),
 			SPAN_DANGER("You fumble with your mech's controls in a blind panic!"))
@@ -400,7 +406,7 @@
 	if (parent != user || cancelled || morale_points >= 0)
 		return
 
-	if (prob(floor(panic_chance_ceiling * -morale_ratio)))
+	if (morale_ratio < panic_morale_threshold && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		to_chat(user, SPAN_DANGER("The pressure on your mind overwhelms you completely. You can't even think to find the power switch..."))
 		*cancelled = TRUE
 		return
