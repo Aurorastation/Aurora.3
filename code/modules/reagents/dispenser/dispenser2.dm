@@ -119,8 +119,12 @@
 
 	cartridges[C.label] = C
 	sortTim(cartridges, GLOBAL_PROC_REF(cmp_text_asc))
+	// Chemistry dispensers exclude even previously tracked cartridges from persistence.
+	if(!persistent_cartridges)
+		C.persistence_excluded = TRUE
+		SSpersistence.objectsDeregisterTrack(C)
 	// Register eligible loose cartridges inserted into a mapped persistent dispenser.
-	if(C.is_persistent && !C.persistence_excluded)
+	else if(C.is_persistent && !C.persistence_excluded)
 		if(persistent_cartridge_id && SSpersistence.map_supports_persistence)
 			SSpersistence.objectsRegisterTrack(C)
 	SStgui.update_uis(src)
