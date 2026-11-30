@@ -203,6 +203,7 @@
 	if(!target_turf)
 		return
 
+	SEND_SIGNAL(linked, COMSIG_SHIP_BLUESPACE_JUMP)
 	linked.forceMove(target_turf)
 
 /**

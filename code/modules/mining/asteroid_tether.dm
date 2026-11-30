@@ -33,7 +33,7 @@
 /obj/structure/machinery/asteroid_tether_beacon/Destroy()
 	if(linked_asteroid && !QDELETED(linked_asteroid))
 		if(linked_asteroid.tether_beacon == src)
-			linked_asteroid.disconnect_tether()
+			linked_asteroid.disconnect_tether("tether beacon destroyed")
 		else
 			linked_asteroid = null
 	return ..()
@@ -58,6 +58,10 @@
 	if(.)
 		return
 	ui_interact(user)
+
+/obj/structure/machinery/asteroid_tether_beacon/powered(chan = -1, area/check_area = null)
+	// The beacon is self-powered, including for the inherited machinery interaction checks.
+	return TRUE
 
 /obj/structure/machinery/asteroid_tether_beacon/proc/is_operational()
 	if(QDELETED(src) || !anchored)
@@ -96,12 +100,7 @@
 
 	return ..()
 
-/*
- * Integration point: resolve the asteroid overmap object that owns src.z.
- *
- * This default expects GLOB.overmap_objects and a map_z variable that is
- * either a z-level number or a list of z-level numbers.
- */
+/// Resolve the local asteroid without reserving it until activation succeeds.
 /obj/structure/machinery/asteroid_tether_beacon/proc/find_local_asteroid()
 	var/my_sector = GLOB.map_sectors["[GET_Z(src)]"]
 	if (!istype(my_sector, /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid))
@@ -114,7 +113,6 @@
 		return FALSE
 
 	linked_asteroid = asteroid
-	asteroid.tether_beacon = src
 	return TRUE
 
 /obj/structure/machinery/asteroid_tether_beacon/proc/connect_to_horizon()
@@ -130,7 +128,7 @@
 		src.visible_message("\The [src] beeps as it can't locate its target.")
 		return FALSE
 
-	if(linked_asteroid.z != target_sector.z || get_dist(linked_asteroid, target_sector) > anchor_range)
+	if(linked_asteroid.get_tether_distance(target_sector) > anchor_range)
 		src.visible_message("\The [src] beeps as its target is out of range.")
 		return FALSE
 
@@ -141,16 +139,22 @@
 /obj/structure/machinery/asteroid_tether_beacon/proc/activate_tether()
 	if(!is_operational() || !linked_asteroid || !linked_horizon)
 		return FALSE
-	if(!linked_asteroid.connect_tether(linked_horizon, src))
+	if(!linked_horizon.connect_asteroid_tether(linked_asteroid, src))
 		tether_state = ASTEROID_TETHER_ERROR
 		update_icon()
 		return FALSE
 
-	tether_state = ASTEROID_TETHER_ACTIVE
-	update_icon()
 	return TRUE
 
+/// Called only after the asteroid has accepted the connection, regardless of which endpoint requested it.
+/obj/structure/machinery/asteroid_tether_beacon/proc/on_tether_connected(obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/asteroid, obj/effect/overmap/visitable/ship/sccv_horizon/horizon)
+	linked_asteroid = asteroid
+	linked_horizon = horizon
+	tether_state = ASTEROID_TETHER_ACTIVE
+	update_icon()
+
 /obj/structure/machinery/asteroid_tether_beacon/proc/on_tether_disconnected()
+	linked_asteroid = null
 	linked_horizon = null
 	tether_state = anchored && !(stat & BROKEN) ? ASTEROID_TETHER_READY : ASTEROID_TETHER_OFF
 	update_icon()
@@ -181,6 +185,8 @@
 			if(tether_state == ASTEROID_TETHER_ACTIVE || busy || !is_operational())
 				return
 			if(!find_local_asteroid() || !connect_to_horizon() || !activate_tether())
+				linked_asteroid = null
+				linked_horizon = null
 				visible_message("\The [src] beeps twice as the tether fails to connect.")
 				return TRUE
 			visible_message("\The [src] blips once as the tether connects.")
