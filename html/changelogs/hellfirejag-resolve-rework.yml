@@ -2,3 +2,4 @@ author: Hellfirejag
 delete-after: True
 changes:
   - rscadd: "Reworked the Resolve Skill to more actively interact with psychic damage. Maxing out the Resolve skill now also adds a Capstone active ability to temporarily steel yourself against both pain and mental attacks."
+  - rscadd: "A large variety of Loner powers now deal Psychic Damage."
