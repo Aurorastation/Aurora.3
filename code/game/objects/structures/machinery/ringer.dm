@@ -58,7 +58,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	)
 	department = "Medbay"
 	id = "medbay_ringer"
-	req_access = list(/datum/access/medical::id)
+	req_access = list(/datum/access/horizon/medical::id)
 
 /obj/structure/machinery/ringer/north/engineering
 	autolink_job_types = list(
@@ -71,7 +71,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	id = "engie_ringer"
 	pixel_y = 30
 	req_access = null
-	req_one_access = list(/datum/access/engine_equip::id, /datum/access/atmospherics::id)
+	req_one_access = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/atmospherics::id)
 
 /obj/structure/machinery/ringer/south
 	PRESET_SOUTH
@@ -81,19 +81,19 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	department = "Custodial"
 	id = "ringers_custodial"
 	name = "\improper Custodial Ringer Terminal"
-	req_access = list(/datum/access/janitor::id)
+	req_access = list(/datum/access/horizon/janitor::id)
 
 /obj/structure/machinery/ringer/south/investigations
 	autolink_job_types = list(/datum/job/hos, /datum/job/investigator, /datum/job/intern_sec)
 	department = "Security"
 	id = "investigation_ringer"
-	req_access = list(/datum/access/security::id)
+	req_access = list(/datum/access/horizon/security::id)
 
 /obj/structure/machinery/ringer/south/pharmacy
 	autolink_job_types = list(/datum/job/pharmacist, /datum/job/intern_med)
 	department = "Pharmacy Frontdesk"
 	id = "pharmacy_ringer"
-	req_access = list(/datum/access/pharmacy::id)
+	req_access = list(/datum/access/horizon/pharmacy::id)
 
 /obj/structure/machinery/ringer/west
 	PRESET_WEST
@@ -104,7 +104,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	id = "ringers_custodial"
 	name = "\improper Custodial Ringer Terminal"
 	pixel_y = 5
-	req_access = list(/datum/access/janitor::id)
+	req_access = list(/datum/access/horizon/janitor::id)
 
 /obj/structure/machinery/ringer/west/custodial_auxiliary
 	autolink_job_types = list(/datum/job/janitor)
@@ -112,7 +112,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	id = "ringers_custodialaux"
 	name = "\improper Auxiliary Custodial Ringer Terminal"
 	pixel_y = 5
-	req_access = list(/datum/access/janitor::id)
+	req_access = list(/datum/access/horizon/janitor::id)
 
 /obj/structure/machinery/ringer/west/consular_a
 	autolink_job_types = list(
@@ -124,21 +124,20 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	id = "consular_a_ringer"
 	pixel_x = -10
 	req_access = null
-	req_one_access = list(/datum/access/consular::id)
+	req_one_access = list(/datum/access/horizon/consular::id)
 
 /obj/structure/machinery/ringer/west/investigations
 	autolink_job_types = list(/datum/job/hos, /datum/job/investigator, /datum/job/intern_sec)
 	department = "Security"
 	id = "investigation_ringer"
-	req_access = list(/datum/access/security::id)
+	req_access = list(/datum/access/horizon/security::id)
 
 /obj/structure/machinery/ringer/west/hydroponics
 	autolink_job_types = list(/datum/job/hydro)
 	department = "Hydroponics"
 	id = "ringer_hydroponics"
 	pixel_x = -10
-	pixel_y = -31
-	req_access = list(/datum/access/hydroponics::id)
+	req_access = list(/datum/access/horizon/hydroponics::id)
 
 /obj/structure/machinery/ringer/west/medical
 	autolink_job_types = list(
@@ -151,14 +150,14 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	)
 	department = "Medbay"
 	id = "medbay_ringer"
-	req_access = list(/datum/access/medical::id)
+	req_access = list(/datum/access/horizon/medical::id)
 
 /obj/structure/machinery/ringer/west/pharmacy
 	autolink_job_types = list(/datum/job/pharmacist, /datum/job/intern_med)
 	department = "Pharmacy Frontdesk"
 	id = "pharmacy_ringer"
 	name = "Pharmacy ringer terminal"
-	req_access = list(/datum/access/pharmacy::id)
+	req_access = list(/datum/access/horizon/pharmacy::id)
 
 /obj/structure/machinery/ringer/east
 	PRESET_EAST
@@ -168,7 +167,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	department = "Cargo"
 	id = "cargo_ringer"
 	pixel_y = 17
-	req_access = list(/datum/access/cargo::id)
+	req_access = list(/datum/access/horizon/cargo::id)
 
 /obj/structure/machinery/ringer/east/security_lobby
 	autolink_job_types = list(
@@ -181,7 +180,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	id = "security_ringer"
 	pixel_x = 10
 	req_access = null
-	req_one_access = list(/datum/access/security::id)
+	req_one_access = list(/datum/access/horizon/security::id)
 
 /obj/structure/machinery/ringer/east/consular_b
 	autolink_job_types = list(
@@ -193,25 +192,25 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	id = "consular_b_ringer"
 	pixel_x = 10
 	req_access = null
-	req_one_access = list(/datum/access/consular::id)
+	req_one_access = list(/datum/access/horizon/consular::id)
 
 /obj/structure/machinery/ringer/east/investigations
 	autolink_job_types = list(/datum/job/hos, /datum/job/investigator, /datum/job/intern_sec)
 	department = "Security"
 	id = "investigation_ringer"
-	req_access = list(/datum/access/security::id)
+	req_access = list(/datum/access/horizon/security::id)
 
 /obj/structure/machinery/ringer/east/hydroponics
 	autolink_job_types = list(/datum/job/hydro)
 	department = "Hydroponics"
 	id = "ringer_hydroponics"
-	req_access = list(/datum/access/hydroponics::id)
+	req_access = list(/datum/access/horizon/hydroponics::id)
 
 /obj/structure/machinery/ringer/east/machinist
 	autolink_job_types = list(/datum/job/machinist)
 	department = "Operations"
 	id = "workshop_ringer"
-	req_access = list(/datum/access/robotics::id)
+	req_access = list(/datum/access/horizon/robotics::id)
 
 /obj/structure/machinery/ringer/Initialize(mapload)
 	. = ..()
