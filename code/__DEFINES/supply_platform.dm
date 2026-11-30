@@ -10,8 +10,8 @@
 #define SUPPLY_POD_ARRIVING 4
 #define SUPPLY_POD_RECOVERY_PENDING 5
 
-#define SUPPLY_PLATFORM_PLANETSIDE_RADIUS 1
-#define SUPPLY_RECEIVER_LOADING_RADIUS 2
+#define SUPPLY_PAD_RADIUS 1
+#define SUPPLY_PAD_BORDER_RADIUS (SUPPLY_PAD_RADIUS + 1)
 
 /// Roughly four normally loaded crates. Structures cost ten units and items cost their weight class.
 #define SUPPLY_POD_MAX_CAPACITY 100

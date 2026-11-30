@@ -17,6 +17,10 @@ type Receiver = {
 };
 
 type SupplyEndpointData = {
+  pad_linked: BooleanLike;
+  pad_name?: string;
+  computer_operational: BooleanLike;
+  pads?: Receiver[];
   endpoint_type: 'platform' | 'receiver';
   network_id: string;
   operational: BooleanLike;
@@ -38,6 +42,36 @@ export const SupplyEndpoint = (props) => {
   const { act, data } = useBackend<SupplyEndpointData>();
   const disabled = !data.operational || !!data.busy;
 
+  if (!data.pad_linked) {
+    return (
+      <Window theme="hephaestus">
+        <Window.Content scrollable>
+          <Section title="Nearby Supply Pads">
+            <NoticeBox>
+              Link this computer to a nearby landing pad to operate it.
+            </NoticeBox>
+            {!data.pads?.length && (
+              <NoticeBox>No unassigned pad is next to this computer.</NoticeBox>
+            )}
+            <Stack vertical>
+              {data.pads?.map((pad) => (
+                <Stack.Item key={pad.ref}>
+                  <Button
+                    fluid
+                    content={`${pad.name} — ${pad.network_id}`}
+                    disabled={!data.computer_operational}
+                    icon="link"
+                    onClick={() => act('link_pad', { ref: pad.ref })}
+                  />
+                </Stack.Item>
+              ))}
+            </Stack>
+          </Section>
+        </Window.Content>
+      </Window>
+    );
+  }
+
   return (
     <Window theme="hephaestus">
       <Window.Content scrollable>
@@ -46,6 +80,9 @@ export const SupplyEndpoint = (props) => {
         )}
         <Section title="Connection">
           <LabeledList>
+            <LabeledList.Item label="Landing pad">
+              {data.pad_name}
+            </LabeledList.Item>
             <LabeledList.Item label="Endpoint ID">
               {data.network_id}
             </LabeledList.Item>
@@ -60,6 +97,13 @@ export const SupplyEndpoint = (props) => {
               {data.linked_id || 'None'}
             </LabeledList.Item>
           </LabeledList>
+          <Button
+            mt={1}
+            content="Unlink Pad"
+            disabled={disabled}
+            icon="unlink"
+            onClick={() => act('unlink_pad')}
+          />
           {!!data.linked && (
             <Button
               mt={1}
@@ -115,7 +159,7 @@ export const SupplyEndpoint = (props) => {
           </Section>
         )}
 
-        {(data.pod_exists || data.pod_docked) && (
+        {!!(data.pod_exists || data.pod_docked) && (
           <Section title="Supply Pod">
             <LabeledList>
               <LabeledList.Item label="State">

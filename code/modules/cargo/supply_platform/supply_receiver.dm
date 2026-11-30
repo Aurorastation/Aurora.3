@@ -1,7 +1,6 @@
 /obj/structure/machinery/supply_endpoint/receiver
 	name = "shipboard supply receiver"
 	desc = "A heavy cargo receiver capable of manufacturing and transferring orbital supply pods."
-	icon_state = "receiver"
 
 	var/obj/structure/supply_pod/active_pod
 	var/stored_metal = 0
@@ -27,17 +26,7 @@
 /obj/structure/machinery/supply_endpoint/receiver/unregister_supply_endpoint()
 	GLOB.supply_receivers -= src
 
-/obj/structure/machinery/supply_endpoint/receiver/get_loading_radius()
-	return SUPPLY_RECEIVER_LOADING_RADIUS
-
-/obj/structure/machinery/supply_endpoint/receiver/attack_hand(mob/user)
-	. = ..()
-	if(.)
-		return
-	ui_interact(user)
-	return TRUE
-
-/obj/structure/machinery/supply_endpoint/receiver/ui_data(mob/user)
+/obj/structure/machinery/supply_endpoint/receiver/get_control_data(mob/user)
 	. = ..()
 	.["endpoint_type"] = "receiver"
 	.["stored_metal"] = stored_metal
@@ -49,34 +38,34 @@
 	.["pod_capacity"] = active_pod?.get_used_capacity() || 0
 	.["pod_max_capacity"] = active_pod?.max_capacity || SUPPLY_POD_MAX_CAPACITY
 
-/obj/structure/machinery/supply_endpoint/receiver/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	. = ..()
-	if(.)
-		return
+/obj/structure/machinery/supply_endpoint/receiver/handle_control_action(action, list/params, mob/user)
 	if(!is_operational())
 		return
 
 	switch(action)
 		if("manufacture")
-			manufacture_pod(ui.user)
+			manufacture_pod(user)
 			return TRUE
 		if("load")
 			if(active_pod)
-				active_pod.load_from_endpoint(src, ui.user)
+				active_pod.load_from_endpoint(src, user)
 			return TRUE
 		if("unload")
 			if(active_pod)
-				active_pod.unload_to_endpoint(src, ui.user)
+				active_pod.unload_to_endpoint(src, user)
 			return TRUE
 		if("send")
-			send_pod_to_platform(ui.user)
+			send_pod_to_platform(user)
 			return TRUE
 		if("disconnect")
-			request_disconnect(ui.user)
+			request_disconnect(user)
 			return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/begin_alignment(obj/structure/machinery/supply_endpoint/platform/platform, mob/user)
 	if(!can_connect_to(platform, user))
+		return FALSE
+	var/obj/structure/machinery/supply_console/computer = platform.linked_console
+	if(!computer || !computer.has_linked_pad())
 		return FALSE
 
 	busy = TRUE
@@ -87,15 +76,17 @@
 		SPAN_NOTICE("You begin aligning [src] with [platform].")
 	)
 
-	if(!do_after(user, SUPPLY_RECEIVER_ALIGNMENT_TIME, target = src))
+	var/completed = do_after(user, SUPPLY_RECEIVER_ALIGNMENT_TIME, target = computer)
+	if(!QDELETED(src))
 		busy = FALSE
+	if(!QDELETED(platform))
 		platform.busy = FALSE
+	if(!completed)
 		to_chat(user, SPAN_WARNING("Receiver alignment was interrupted."))
 		return FALSE
 
-	busy = FALSE
-	platform.busy = FALSE
-
+	if(QDELETED(src) || QDELETED(platform) || QDELETED(computer) || !computer.has_linked_pad() || computer.linked_pad != platform)
+		return FALSE
 	if(!can_connect_to(platform, user))
 		return FALSE
 
@@ -105,6 +96,9 @@
 	return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/manufacture_pod(mob/user)
+	var/obj/structure/machinery/supply_console/computer = linked_console
+	if(busy || !computer || !computer.has_linked_pad())
+		return FALSE
 	if(active_pod)
 		to_chat(user, SPAN_WARNING("[src] already has an assigned supply pod."))
 		return FALSE
@@ -120,14 +114,16 @@
 	busy = TRUE
 	visible_message(SPAN_NOTICE("[src] begins manufacturing a supply pod."))
 
-	if(!do_after(user, SUPPLY_POD_MANUFACTURE_TIME, target = src))
+	var/completed = do_after(user, SUPPLY_POD_MANUFACTURE_TIME, target = computer)
+	if(!QDELETED(src))
 		busy = FALSE
+	if(!completed)
 		to_chat(user, SPAN_WARNING("Pod manufacturing was interrupted."))
 		return FALSE
 
-	busy = FALSE
-
-	if(active_pod || !has_clear_docking_area())
+	if(QDELETED(src) || QDELETED(computer) || !computer.has_linked_pad() || computer.linked_pad != src)
+		return FALSE
+	if(!is_operational() || !computer.is_operational() || active_pod || stored_metal < pod_metal_cost || !has_clear_docking_area())
 		return FALSE
 
 	stored_metal -= pod_metal_cost
@@ -214,7 +210,7 @@
 	log_game("[key_name(user)] disconnected [src] from [old_endpoint] at [get_area(src)] ([x], [y], [z]).")
 	to_chat(user, SPAN_NOTICE("The supply connection has been terminated."))
 
-/obj/structure/machinery/supply_endpoint/receiver/attackby(obj/item/attacking_item, mob/user, params)
+/obj/structure/machinery/supply_endpoint/receiver/proc/insert_metal(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/stack/material/steel))
 		var/obj/item/stack/material/steel/steel = attacking_item
 		var/needed = max(pod_metal_cost - stored_metal, 0)
@@ -233,4 +229,4 @@
 		to_chat(user, SPAN_NOTICE("You insert [inserted] steel sheet\s into [src]. It now contains [stored_metal]/[pod_metal_cost]."))
 		return TRUE
 
-	return ..()
+	return FALSE

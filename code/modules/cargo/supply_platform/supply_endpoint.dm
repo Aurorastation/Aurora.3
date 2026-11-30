@@ -1,26 +1,39 @@
 /obj/structure/machinery/supply_endpoint
 	name = "supply endpoint"
-	desc = "The central control unit of a cargo transfer platform."
+	desc = "The landing pad of a cargo transfer platform, operated by a separate linked computer."
 	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
-	icon_state = "endpoint"
+	icon_state = "platform_tile"
 	anchored = TRUE
-	density = TRUE
+	density = FALSE
+	layer = CATWALK_LAYER
 
 	var/network_id
 	var/obj/structure/machinery/supply_endpoint/linked_endpoint
+	var/obj/structure/machinery/supply_console/linked_console
 	var/busy = FALSE
 	var/max_teleport_range = 1
 	/// Deployable planetside endpoints carry an internal charge and ignore area power.
 	var/requires_external_power = TRUE
+	/// Grating and corner rails belonging to this pad.
+	var/list/platform_tiles = list()
+	var/list/platform_railings = list()
+	var/list/platform_border = list()
 
-/obj/structure/machinery/supply_endpoint/Initialize()
+/obj/structure/machinery/supply_endpoint/Initialize(mapload, d = 0)
 	. = ..()
 
 	if(!network_id)
 		network_id = generate_supply_network_id()
 
 	register_supply_endpoint()
+	build_platform()
 	update_icon()
+
+/obj/structure/machinery/supply_endpoint/LateInitialize()
+	. = ..()
+	var/obj/structure/machinery/supply_console/computer = locate() in get_console_turf()
+	if(computer && !computer.linked_pad && !linked_console)
+		computer.link_to_pad(src)
 
 /obj/structure/machinery/supply_endpoint/Destroy()
 	var/obj/structure/machinery/supply_endpoint/receiver/receiver
@@ -35,7 +48,83 @@
 
 	disconnect_endpoint(FALSE)
 	unregister_supply_endpoint()
+	if(linked_console)
+		linked_console.unlink_pad()
+	QDEL_LIST(platform_tiles)
+	QDEL_LIST(platform_railings)
+	QDEL_LIST(platform_border)
 	return ..()
+
+/obj/structure/machinery/supply_endpoint/powered(chan = -1, area/check_area = null)
+	if(!requires_external_power)
+		return TRUE
+	return ..()
+
+/obj/structure/machinery/supply_endpoint/power_change()
+	. = ..()
+	update_icon()
+
+/obj/structure/machinery/supply_endpoint/update_icon()
+	linked_console?.update_icon()
+
+/// The pad itself is the centre tile. With dir = SOUTH, its separate computer sits southeast of it.
+/obj/structure/machinery/supply_endpoint/proc/build_platform()
+	var/turf/centre = get_docking_turf()
+	if(!centre)
+		return
+
+	for(var/turf/T in RANGE_TURFS(SUPPLY_PAD_RADIUS, centre))
+		if(T == centre)
+			continue
+		var/obj/structure/supply_platform_tile/tile = new(T)
+		platform_tiles += tile
+		if(T.x != centre.x && T.y != centre.y)
+			add_corner_railing(T, T.x < centre.x ? WEST : EAST)
+			add_corner_railing(T, T.y < centre.y ? SOUTH : NORTH)
+	build_platform_border(centre)
+	// Every corner rail now exists and faces its final direction; refresh all connection variants.
+	for(var/obj/structure/railing/railing in platform_railings)
+		railing.update_icon()
+
+/// A 5x5 outer ring: corner curbs, straight curbs, and a stair opening at the middle of each side.
+/obj/structure/machinery/supply_endpoint/proc/build_platform_border(turf/centre)
+	for(var/turf/T in RANGE_TURFS(SUPPLY_PAD_BORDER_RADIUS, centre))
+		var/delta_x = T.x - centre.x
+		var/delta_y = T.y - centre.y
+		if(max(abs(delta_x), abs(delta_y)) <= SUPPLY_PAD_RADIUS)
+			continue
+
+		var/obj/effect/decal/border
+		var/border_direction
+		if(abs(delta_x) == SUPPLY_PAD_BORDER_RADIUS && abs(delta_y) == SUPPLY_PAD_BORDER_RADIUS)
+			border = new /obj/effect/decal/curb/corner(T)
+			// The four corner sprites use cardinal states; point their visible corner toward the pad.
+			if(delta_x < 0)
+				border_direction = delta_y < 0 ? SOUTH : WEST
+			else
+				border_direction = delta_y < 0 ? NORTH : EAST
+		else
+			if(abs(delta_x) == SUPPLY_PAD_BORDER_RADIUS)
+				border_direction = delta_x < 0 ? WEST : EAST
+			else
+				border_direction = delta_y < 0 ? SOUTH : NORTH
+			if(!delta_x || !delta_y)
+				border = new /obj/effect/decal/exterior_stairs/half/center(T)
+				if(!delta_y)
+					border_direction = turn(border_direction, 180)
+			else
+				border = new /obj/effect/decal/curb(T)
+		border.set_dir(border_direction)
+		platform_border += border
+
+/obj/structure/machinery/supply_endpoint/proc/add_corner_railing(turf/corner, railing_direction)
+	// The console corner only has its outward east/west rail, regardless of pad orientation.
+	if(corner == get_console_turf() && (railing_direction & (NORTH|SOUTH)))
+		return
+	var/obj/structure/railing/supply_platform/railing = new(corner)
+	railing.set_dir(railing_direction)
+	railing.update_icon()
+	platform_railings += railing
 
 /obj/structure/machinery/supply_endpoint/proc/generate_supply_network_id()
 	return uppertext(copytext(md5("\ref[src]-[world.time]-[rand()]"), 1, 7))
@@ -162,10 +251,13 @@
 	return old_endpoint
 
 /obj/structure/machinery/supply_endpoint/proc/get_docking_turf()
-	return get_step(src, dir)
+	return get_turf(src)
+
+/obj/structure/machinery/supply_endpoint/proc/get_console_turf()
+	return get_step(src, turn(dir, 45))
 
 /obj/structure/machinery/supply_endpoint/proc/get_loading_radius()
-	return 0
+	return SUPPLY_PAD_RADIUS
 
 /obj/structure/machinery/supply_endpoint/proc/get_loading_turfs()
 	var/list/loading_turfs = list()
@@ -223,13 +315,7 @@
 
 	return usable_turfs
 
-/obj/structure/machinery/supply_endpoint/ui_interact(mob/user, datum/tgui/ui)
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "SupplyEndpoint", name, 520, 520)
-		ui.open()
-
-/obj/structure/machinery/supply_endpoint/ui_data(mob/user)
+/obj/structure/machinery/supply_endpoint/proc/get_control_data(mob/user)
 	var/list/data = list()
 	data["network_id"] = network_id
 	data["operational"] = is_operational()
@@ -237,3 +323,33 @@
 	data["linked"] = !!linked_endpoint
 	data["linked_id"] = linked_endpoint?.network_id
 	return data
+
+/obj/structure/machinery/supply_endpoint/proc/handle_control_action(action, list/params, mob/user)
+	return FALSE
+
+/obj/structure/supply_platform_tile
+	name = "supply platform grating"
+	desc = "A reinforced grated section of a cargo transfer pad."
+	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
+	icon_state = "platform_tile"
+	anchored = TRUE
+	density = FALSE
+	layer = CATWALK_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/// Low painted rails with permanent collision; the middle of every side remains open for loading.
+/obj/structure/railing/supply_platform
+	icon_state = "railing0-0"
+	anchored = TRUE
+	density = TRUE
+	can_wrench = FALSE
+	can_screwdriver = FALSE
+	color = "#895B0C"
+
+/obj/structure/railing/supply_platform/Initialize()
+	. = ..()
+	// Material initialization supplies the steel properties; retain the pad's painted finish.
+	color = initial(color)
+
+/obj/structure/railing/supply_platform/get_icon_density()
+	return FALSE
