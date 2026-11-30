@@ -16,6 +16,12 @@ type Receiver = {
   ref: string;
 };
 
+type DropZone = {
+  name: string;
+  site: string;
+  ref: string;
+};
+
 type SupplyEndpointData = {
   pad_linked: BooleanLike;
   pad_name?: string;
@@ -28,6 +34,7 @@ type SupplyEndpointData = {
   linked: BooleanLike;
   linked_id?: string;
   receivers?: Receiver[];
+  drop_zones?: DropZone[];
   stored_metal?: number;
   pod_metal_cost?: number;
   pod_exists?: BooleanLike;
@@ -159,6 +166,32 @@ export const SupplyEndpoint = (props) => {
                 onClick={() => act('manufacture')}
               />
             )}
+          </Section>
+        )}
+
+        {data.endpoint_type === 'receiver' && (
+          <Section title="Away-site Delivery">
+            <NoticeBox>
+              Launch a one-way delivery to a shuttle landing zone within one
+              overmap tile. The pod lands at a random clear spot and stays there.
+              Open it to unload the cargo.
+            </NoticeBox>
+            {!data.drop_zones?.length && (
+              <NoticeBox>No shuttle landing zones are in drop range.</NoticeBox>
+            )}
+            <Stack vertical>
+              {data.drop_zones?.map((zone) => (
+                <Stack.Item key={zone.ref}>
+                  <Button
+                    fluid
+                    content={`Launch to ${zone.site} - ${zone.name}`}
+                    disabled={disabled || !data.pod_docked}
+                    icon="parachute-box"
+                    onClick={() => act('drop', { ref: zone.ref })}
+                  />
+                </Stack.Item>
+              ))}
+            </Stack>
           </Section>
         )}
 

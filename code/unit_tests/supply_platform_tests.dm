@@ -389,3 +389,158 @@
 	TEST_ASSERT(processing_stopped, "The landed pod remained registered for flight processing.")
 	TEST_PASS("The real processing subsystem lands the pod and releases the endpoints after the flight deadline.")
 	return TRUE
+
+// Test-only sectors and navpoints avoid registering fabricated maps or shuttle routes globally.
+/obj/effect/overmap/visitable/supply_drop_test/Initialize()
+	SHOULD_CALL_PARENT(FALSE)
+	return INITIALIZE_HINT_NORMAL
+
+/obj/effect/shuttle_landmark/supply_drop_test/Initialize()
+	SHOULD_CALL_PARENT(FALSE)
+	clean_name = "Supply drop test landing zone"
+	return INITIALIZE_HINT_NORMAL
+
+/datum/shuttle/supply_drop_test
+	name = "Supply drop test shuttle"
+	can_rotate = TRUE
+
+/datum/shuttle/supply_drop_test/New()
+	SHOULD_CALL_PARENT(FALSE)
+
+/area/supply_drop_test
+	name = "Supply drop test footprint"
+	requires_power = FALSE
+
+/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test
+	var/obj/effect/overmap/visitable/test_home
+	var/obj/effect/overmap/visitable/test_site
+	var/datum/shuttle/test_shuttle
+
+/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_origin_sector()
+	return test_home
+
+/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_site(obj/effect/shuttle_landmark/zone)
+	return test_site
+
+/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_shuttles()
+	return test_shuttle ? list(test_shuttle) : list()
+
+/datum/unit_test/supply_pod_away_drop
+	name = "CARGO: One-way drops use nearby shuttle landing zones and preserve cargo on failed delivery"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_away_drop/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the away drop test.")
+	var/obj/effect/overmap/visitable/supply_drop_test/home = new(locate(5, 5, test_z))
+	var/obj/effect/overmap/visitable/supply_drop_test/site = new(locate(6, 5, test_z))
+	site.map_z = list(test_z)
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/receiver = new(locate(8, 8, test_z))
+	receiver.test_home = home
+	receiver.test_site = site
+	var/obj/effect/shuttle_landmark/supply_drop_test/source_nav = new(locate(25, 25, test_z))
+	var/obj/effect/shuttle_landmark/supply_drop_test/zone = new(locate(32, 25, test_z))
+	source_nav.set_dir(SOUTH)
+	zone.set_dir(SOUTH)
+	site.generic_waypoints = list(zone)
+	var/datum/shuttle/supply_drop_test/shuttle = new
+	shuttle.current_location = source_nav
+	receiver.test_shuttle = shuttle
+	// An asymmetric three-tile footprint catches both rotation and out-of-zone scatter.
+	var/area/supply_drop_test/footprint = new
+	var/list/old_areas = list()
+	for(var/turf/source in list(get_turf(source_nav), get_step(source_nav, EAST), get_step(source_nav, SOUTH)))
+		old_areas[source] = get_area(source)
+		source.change_area(get_area(source), footprint)
+	shuttle.shuttle_area = list(footprint)
+	var/list/expected_turfs = list(get_turf(zone), get_step(zone, EAST), get_step(zone, SOUTH))
+	var/list/candidates = get_supply_drop_turfs(zone, shuttle)
+	TEST_ASSERT_EQUAL(length(candidates), 3, "The drop footprint did not match the shuttle's landing zone.")
+	for(var/turf/target in candidates)
+		TEST_ASSERT(target in expected_turfs, "The drop footprint included a tile outside the landing zone.")
+	zone.set_dir(NORTH)
+	candidates = get_supply_drop_turfs(zone, shuttle)
+	TEST_ASSERT_EQUAL(length(candidates), 3, "Rotating the landing zone lost part of the footprint.")
+	TEST_ASSERT((get_step(zone, WEST) in candidates) && (get_step(zone, NORTH) in candidates), "The drop footprint ignored the landing zone's direction.")
+	zone.set_dir(SOUTH)
+
+	TEST_ASSERT(receiver.can_target_drop_site(site), "An adjacent away site was rejected.")
+	TEST_ASSERT(!receiver.can_target_drop_site(home), "The ship could target its own map as an away site.")
+	var/list/zones = receiver.get_drop_zones()
+	TEST_ASSERT_EQUAL(zones[zone], shuttle, "The existing shuttle landing zone was not offered as a drop target.")
+	site.forceMove(locate(7, 5, test_z))
+	TEST_ASSERT(!receiver.can_target_drop_site(site), "A site two tiles away was accepted.")
+	TEST_ASSERT_EQUAL(length(receiver.get_drop_zones()), 0, "Out-of-range landing zones remained available.")
+	site.forceMove(get_turf(home))
+	TEST_ASSERT(receiver.can_target_drop_site(site), "A co-located away site was rejected.")
+	site.forceMove(locate(6, 5, test_z))
+
+	var/obj/structure/supply_pod/pod = new(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	var/obj/item/cargo = new(pod)
+	TEST_ASSERT(!receiver.launch_drop(source_nav, null), "An unlisted navpoint was accepted through the launch action.")
+	var/list/obstructions = list()
+	for(var/turf/target in expected_turfs)
+		obstructions += new /obj/structure/closet/crate(target)
+	TEST_ASSERT(!receiver.launch_drop(zone, null), "The pod departed for a fully obstructed zone.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "A refused drop changed the pod's state.")
+	QDEL_LIST(obstructions)
+	TEST_ASSERT(receiver.launch_drop(zone, null), "The pod could not depart for an existing clear landing zone.")
+	TEST_ASSERT(pod.drop_landing_turf in expected_turfs, "The randomly selected landing tile was outside the zone.")
+	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure lost the delivery's cargo.")
+	// Block the selected tile during transit: the pod must find another tile in the same zone.
+	var/turf/blocked_target = pod.drop_landing_turf
+	var/obj/structure/closet/crate/late_obstruction = new(blocked_target)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The one-way pod did not begin its landing animation.")
+	TEST_ASSERT(pod.loc in expected_turfs, "The pod landed outside the targeted landing zone.")
+	TEST_ASSERT(pod.loc != blocked_target, "The pod did not avoid a newly obstructed landing tile.")
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The one-way pod never touched down.")
+	TEST_ASSERT(pod.one_way_delivery, "The delivered pod did not switch to independent unloading.")
+	TEST_ASSERT_NULL(pod.owning_receiver, "The one-way delivery still belonged to the receiver.")
+	TEST_ASSERT_NULL(receiver.active_pod, "The receiver could not manufacture a replacement after delivery.")
+	TEST_ASSERT(!receiver.busy, "The delivery left the receiver busy.")
+	pod.open_pod(null)
+	TEST_ASSERT(isturf(cargo.loc), "Opening the delivered pod did not unload its cargo.")
+	TEST_ASSERT(get_dist(cargo, pod) <= SUPPLY_PAD_RADIUS, "The delivered cargo was unloaded outside the local area.")
+	qdel(late_obstruction)
+
+	// Losing range in flight must return the next pod with cargo and its assignment intact.
+	var/obj/structure/supply_pod/returning = new(get_turf(receiver))
+	receiver.active_pod = returning
+	returning.owning_receiver = receiver
+	returning.current_endpoint = receiver
+	var/obj/item/returning_cargo = new(returning)
+	TEST_ASSERT(receiver.launch_drop(zone, null), "The receiver could not launch another pod after its one-way delivery.")
+	site.forceMove(locate(9, 5, test_z))
+	returning.arrival_time = world.time
+	returning.process(1)
+	TEST_ASSERT_EQUAL(returning.pod_state, SUPPLY_POD_RECOVERY_PENDING, "Losing drop range did not start recovery.")
+	TEST_ASSERT_NULL(returning.drop_zone, "Recovery retained the cancelled drop target.")
+	returning.arrival_time = world.time
+	returning.process(1)
+	returning.arrival_time = world.time
+	returning.process(1)
+	TEST_ASSERT_EQUAL(returning.current_endpoint, receiver, "The failed drop did not return to its receiver.")
+	TEST_ASSERT_EQUAL(returning_cargo.loc, returning, "The failed drop lost its cargo.")
+	TEST_ASSERT_EQUAL(receiver.active_pod, returning, "Recovery lost the receiver's pod assignment.")
+	qdel(returning_cargo)
+	qdel(returning)
+	qdel(cargo)
+	qdel(pod)
+	qdel(receiver)
+	qdel(zone)
+	qdel(source_nav)
+	qdel(shuttle)
+	qdel(site)
+	qdel(home)
+	for(var/turf/source in old_areas)
+		source.change_area(footprint, old_areas[source])
+	qdel(footprint)
+	TEST_PASS("One-way drops respect range and shuttle footprints, unload without a pad, free the receiver, and recover failed deliveries.")
+	return TRUE

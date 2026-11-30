@@ -31,6 +31,11 @@
 	.["endpoint_type"] = "receiver"
 	.["stored_metal"] = stored_metal
 	.["pod_metal_cost"] = pod_metal_cost
+	.["drop_zones"] = list()
+	var/list/zones = get_drop_zones()
+	for(var/obj/effect/shuttle_landmark/zone in zones)
+		var/obj/effect/overmap/visitable/site = get_drop_site(zone)
+		.["drop_zones"] += list(list("name" = zone.clean_name, "site" = site.name, "ref" = REF(zone)))
 
 /obj/structure/machinery/supply_endpoint/receiver/get_assigned_pod()
 	return active_pod
@@ -57,6 +62,72 @@
 		if("disconnect")
 			request_disconnect(user)
 			return TRUE
+		if("drop")
+			launch_drop(locate(params["ref"]), user)
+			return TRUE
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_origin_sector()
+	var/turf/origin = get_turf(src)
+	return origin ? get_map_sector(origin) : null
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_site(obj/effect/shuttle_landmark/zone)
+	var/turf/target = get_turf(zone)
+	return target ? get_map_sector(target) : null
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/can_target_drop_site(obj/effect/overmap/visitable/site)
+	var/obj/effect/overmap/visitable/origin = get_drop_origin_sector()
+	if(!origin || !site || QDELETED(site) || site == origin || !isturf(origin.loc) || !isturf(site.loc))
+		return FALSE
+	return origin.z == site.z && get_dist(origin, site) <= SUPPLY_POD_DROP_RANGE
+
+/// Use this ship's shuttle navpoints to define existing landing-zone footprints.
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_shuttles()
+	var/list/shuttles = list()
+	var/obj/effect/overmap/visitable/origin = get_drop_origin_sector()
+	for(var/shuttle_name in origin?.restricted_waypoints)
+		var/datum/shuttle/shuttle = SSshuttle.shuttles[shuttle_name]
+		if(shuttle && !QDELETED(shuttle) && get_turf(shuttle.current_location))
+			shuttles += shuttle
+	return shuttles
+
+/// Association of existing shuttle landmarks to a compatible shuttle's footprint.
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_zones()
+	var/list/zones = list()
+	var/obj/effect/overmap/visitable/origin = get_drop_origin_sector()
+	if(!origin || !isturf(origin.loc))
+		return zones
+	var/list/shuttles = get_drop_shuttles()
+	for(var/obj/effect/overmap/visitable/site in range(SUPPLY_POD_DROP_RANGE, origin))
+		if(!can_target_drop_site(site))
+			continue
+		for(var/datum/shuttle/shuttle in shuttles)
+			for(var/obj/effect/shuttle_landmark/zone in site.get_waypoints(shuttle.name))
+				if(!QDELETED(zone) && (zone.z in site.map_z) && get_drop_site(zone) == site && !zones[zone] && !(get_area(zone) in SSshuttle.shuttle_areas))
+					zones[zone] = shuttle
+	return zones
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/launch_drop(obj/effect/shuttle_landmark/zone, mob/user)
+	if(!is_operational() || busy || !active_pod || active_pod.pod_state != SUPPLY_POD_DOCKED || active_pod.current_endpoint != src)
+		to_chat(user, SPAN_WARNING("A supply pod must be docked at an operational, idle receiver."))
+		return FALSE
+	var/list/zones = get_drop_zones()
+	var/datum/shuttle/shuttle = zones[zone]
+	if(!shuttle)
+		to_chat(user, SPAN_WARNING("That landing zone is no longer within one overmap tile of this ship."))
+		return FALSE
+	if(active_pod.contains_living_mob())
+		to_chat(user, SPAN_DANGER("Biological material detected. Transfer aborted."))
+		return FALSE
+	var/list/candidates = get_supply_drop_turfs(zone, shuttle)
+	if(!length(candidates))
+		to_chat(user, SPAN_WARNING("There is no clear ground for a supply pod in that landing zone."))
+		return FALSE
+	var/obj/effect/overmap/visitable/site = get_drop_site(zone)
+	if(!can_target_drop_site(site) || !active_pod.begin_drop(src, site, zone, shuttle, pick(candidates)))
+		return FALSE
+	visible_message(SPAN_NOTICE("[src] launches a one-way supply delivery toward [site], [zone.clean_name]."))
+	log_game("[key_name(user)] launched [active_pod] on a one-way delivery to [site], [zone.clean_name], from [get_area(src)] ([x], [y], [z]).")
+	return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/begin_alignment(obj/structure/machinery/supply_endpoint/platform/platform, mob/user)
 	if(!can_connect_to(platform, user))

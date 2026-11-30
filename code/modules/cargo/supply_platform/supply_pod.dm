@@ -25,6 +25,11 @@
 	var/landing_pixel_y
 	var/landing_alpha
 	var/landing_appearance_flags
+	var/obj/effect/overmap/visitable/drop_site
+	var/obj/effect/shuttle_landmark/drop_zone
+	var/datum/shuttle/drop_shuttle
+	var/turf/drop_landing_turf
+	var/one_way_delivery = FALSE
 
 /obj/structure/supply_pod/Destroy()
 	clear_transfer_timers()
@@ -38,6 +43,7 @@
 	transit_destination = null
 	recovery_turf = null
 	recovery_coordinates = null
+	clear_drop_target()
 
 	return ..()
 
@@ -64,6 +70,8 @@
 	update_icon()
 
 	visible_message(SPAN_NOTICE("[user] opens [src]."))
+	if(one_way_delivery)
+		unload_delivery(user)
 
 /obj/structure/supply_pod/proc/close_pod(mob/user)
 	if(!open)
@@ -117,6 +125,30 @@
 		if(SUPPLY_POD_RECOVERY_PENDING)
 			return "Returning to origin"
 	return "Unknown"
+
+/obj/structure/supply_pod/proc/get_destination_name()
+	if(drop_zone)
+		return "[drop_site?.name] - [drop_zone.clean_name]"
+	return transit_destination?.name
+
+/// A delivered pod needs no receiving pad: opening it releases cargo onto nearby clear tiles.
+/obj/structure/supply_pod/proc/unload_delivery(mob/user)
+	var/turf/centre = get_turf(src)
+	if(!centre)
+		return FALSE
+	var/list/ground_turfs = list()
+	for(var/turf/candidate in RANGE_TURFS(SUPPLY_PAD_RADIUS, centre))
+		if(can_land_supply_pod(candidate))
+			ground_turfs += candidate
+	var/list/unloading_turfs = get_supply_unloading_turfs(ground_turfs)
+	if(!length(unloading_turfs))
+		to_chat(user, SPAN_WARNING("There is no clear space to unload the delivery."))
+		return FALSE
+	var/index = 1
+	for(var/atom/movable/cargo in contents.Copy())
+		cargo.forceMove(unloading_turfs[index])
+		index = index % length(unloading_turfs) + 1
+	return TRUE
 
 /obj/structure/supply_pod/proc/load_from_endpoint(obj/structure/machinery/supply_endpoint/endpoint, mob/user)
 	if(pod_state != SUPPLY_POD_DOCKED)
@@ -205,6 +237,7 @@
 		return FALSE
 
 	clear_transfer_timers()
+	clear_drop_target()
 	open = FALSE
 	density = TRUE
 	update_icon()
@@ -223,6 +256,29 @@
 	launch_timer = addtimer(CALLBACK(src, PROC_REF(finish_launch)), SUPPLY_POD_LAUNCH_TIME, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	warning_timer = addtimer(CALLBACK(src, PROC_REF(warn_arrival)), SUPPLY_POD_TRAVEL_TIME - SUPPLY_POD_WARNING_TIME, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	return TRUE
+
+/obj/structure/supply_pod/proc/begin_drop(obj/structure/machinery/supply_endpoint/receiver/origin, obj/effect/overmap/visitable/site, obj/effect/shuttle_landmark/zone, datum/shuttle/shuttle, turf/landing_turf)
+	if(!begin_transit(origin, null))
+		return FALSE
+	drop_site = site
+	drop_zone = zone
+	drop_shuttle = shuttle
+	drop_landing_turf = landing_turf
+	return TRUE
+
+/obj/structure/supply_pod/proc/clear_drop_target()
+	drop_site = null
+	drop_zone = null
+	drop_shuttle = null
+	drop_landing_turf = null
+
+/obj/structure/supply_pod/proc/has_valid_drop_route()
+	if(!drop_site || QDELETED(drop_site) || !drop_zone || QDELETED(drop_zone) || !drop_shuttle || QDELETED(drop_shuttle))
+		return FALSE
+	if(!owning_receiver || QDELETED(owning_receiver) || !owning_receiver.is_operational() || !owning_receiver.can_target_drop_site(drop_site))
+		return FALSE
+	var/list/zones = owning_receiver.get_drop_zones()
+	return zones[drop_zone] == drop_shuttle
 
 // Use the same deadline as the UI countdown to complete a flight, including recovery.
 // Processing continues in nullspace and does not depend on a separate arrival callback.
@@ -286,25 +342,55 @@
 	warning_timer = null
 	if(pod_state != SUPPLY_POD_LAUNCHING && pod_state != SUPPLY_POD_IN_TRANSIT && pod_state != SUPPLY_POD_RECOVERY_PENDING)
 		return
-	var/obj/structure/machinery/supply_endpoint/destination = transit_destination
-	if(!destination || QDELETED(destination) || !destination.is_operational())
-		if(pod_state != SUPPLY_POD_RECOVERY_PENDING)
+	var/atom/warning_source
+	if(drop_zone)
+		if(!has_valid_drop_route())
 			begin_recovery()
-		return
-	var/turf/landing_turf = destination.get_docking_turf()
-	if(!landing_turf)
-		return
-	if(!arrival_warned)
-		arrival_warned = TRUE
-		destination.warn_pod_arrival(src)
-	destination.linked_console?.update_icon()
+			return
+		if(!drop_landing_turf || QDELETED(drop_landing_turf))
+			var/list/candidates = get_supply_drop_turfs(drop_zone, drop_shuttle)
+			if(!length(candidates))
+				begin_recovery()
+				return
+			drop_landing_turf = pick(candidates)
+		warning_source = drop_landing_turf
+		if(!arrival_warned)
+			arrival_warned = TRUE
+			warning_source.visible_message(SPAN_DANGER("An incoming supply pod's landing alarm sounds overhead! Keep the landing zone clear!"))
+			playsound(warning_source, 'sound/machines/warning-buzzer.ogg', 50)
+			GLOB.global_announcer.autosay("One-way supply delivery arriving at [get_destination_name()] in [get_remaining_travel_time()] seconds. Keep the landing zone clear.", "Supply Pod Oversight", "Operations")
+	else
+		var/obj/structure/machinery/supply_endpoint/destination = transit_destination
+		if(!destination || QDELETED(destination) || !destination.is_operational())
+			if(pod_state != SUPPLY_POD_RECOVERY_PENDING)
+				begin_recovery()
+			return
+		if(!destination.get_docking_turf())
+			return
+		if(!arrival_warned)
+			arrival_warned = TRUE
+			destination.warn_pod_arrival(src)
+		destination.linked_console?.update_icon()
+		warning_source = destination
 	var/remaining = get_remaining_travel_time()
 	if(remaining <= 5)
-		playsound(destination, 'sound/machines/twobeep.ogg', 35)
+		playsound(warning_source, 'sound/machines/twobeep.ogg', 35)
 	warning_timer = addtimer(CALLBACK(src, PROC_REF(warn_arrival)), 1 SECOND, TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /obj/structure/supply_pod/proc/attempt_arrival()
 	if(pod_state != SUPPLY_POD_IN_TRANSIT)
+		return
+	if(drop_zone)
+		if(!has_valid_drop_route())
+			begin_recovery()
+			return
+		var/list/candidates = get_supply_drop_turfs(drop_zone, drop_shuttle)
+		if(!length(candidates))
+			begin_recovery()
+			return
+		if(!(drop_landing_turf in candidates))
+			drop_landing_turf = pick(candidates)
+		finish_transit(null)
 		return
 
 	var/obj/structure/machinery/supply_endpoint/destination = transit_destination
@@ -317,8 +403,7 @@
 
 	finish_transit(destination)
 
-/obj/structure/supply_pod/proc/impact_docking_area(obj/structure/machinery/supply_endpoint/destination)
-	var/turf/docking_turf = destination.get_docking_turf()
+/obj/structure/supply_pod/proc/impact_docking_area(turf/docking_turf, atom/destination)
 	if(!docking_turf)
 		return
 
@@ -333,7 +418,7 @@
 
 /obj/structure/supply_pod/proc/finish_transit(obj/structure/machinery/supply_endpoint/destination)
 	pod_state = SUPPLY_POD_ARRIVING
-	var/turf/docking_turf = destination.get_docking_turf()
+	var/turf/docking_turf = drop_zone ? drop_landing_turf : destination?.get_docking_turf()
 
 	if(!docking_turf)
 		begin_recovery()
@@ -353,7 +438,7 @@
 	playsound(src, 'sound/machines/thruster.ogg', 45)
 	arrival_time = world.time + SUPPLY_POD_LANDING_TIME
 	arrival_warned = TRUE
-	destination.linked_console?.update_icon()
+	destination?.linked_console?.update_icon()
 	START_PROCESSING(SSprocessing, src)
 	return TRUE
 
@@ -361,13 +446,14 @@
 	if(pod_state != SUPPLY_POD_ARRIVING)
 		return FALSE
 	var/obj/structure/machinery/supply_endpoint/destination = transit_destination
-	var/turf/docking_turf = destination?.get_docking_turf()
-	if(!destination || QDELETED(destination) || !docking_turf || get_turf(src) != docking_turf)
+	var/turf/docking_turf = drop_zone ? drop_landing_turf : destination?.get_docking_turf()
+	var/valid_destination = drop_zone ? has_valid_drop_route() : (destination && !QDELETED(destination))
+	if(!valid_destination || !docking_turf || get_turf(src) != docking_turf)
 		begin_recovery()
 		return FALSE
 
 	clear_transfer_timers()
-	impact_docking_area(destination)
+	impact_docking_area(docking_turf, drop_zone ? drop_zone : destination)
 	density = TRUE
 	pod_state = SUPPLY_POD_DOCKED
 	current_endpoint = destination
@@ -375,8 +461,14 @@
 	transit_origin = null
 	transit_destination = null
 	remember_recovery_turf(docking_turf)
+	if(drop_zone)
+		one_way_delivery = TRUE
+		if(owning_receiver?.active_pod == src)
+			owning_receiver.active_pod = null
+		owning_receiver = null
+		clear_drop_target()
 
-	destination.visible_message(SPAN_NOTICE("A supply pod arrives at [destination]."))
+	docking_turf.visible_message(SPAN_NOTICE("A supply pod touches down!"))
 	return TRUE
 
 /obj/structure/supply_pod/proc/begin_recovery()
@@ -386,6 +478,7 @@
 	if(transit_destination && !QDELETED(transit_destination) && transit_destination != transit_origin)
 		transit_destination.busy = FALSE
 	clear_transfer_timers()
+	clear_drop_target()
 	pod_state = SUPPLY_POD_RECOVERY_PENDING
 	transit_destination = transit_origin
 	current_endpoint = null

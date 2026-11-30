@@ -297,23 +297,7 @@
 	return TRUE
 
 /obj/structure/machinery/supply_endpoint/proc/get_unloading_turfs()
-	var/list/usable_turfs = list()
-	for(var/turf/candidate in get_loading_turfs())
-		if(candidate.density)
-			continue
-
-		var/blocked = FALSE
-		for(var/atom/movable/thing in candidate)
-			if(istype(thing, /obj/structure/supply_pod))
-				continue
-			if(thing.density)
-				blocked = TRUE
-				break
-
-		if(!blocked)
-			usable_turfs += candidate
-
-	return usable_turfs
+	return get_supply_unloading_turfs(get_loading_turfs())
 
 /obj/structure/machinery/supply_endpoint/proc/get_control_data(mob/user)
 	var/list/data = list()
@@ -331,7 +315,7 @@
 	data["pod_max_capacity"] = pod ? pod.max_capacity : SUPPLY_POD_MAX_CAPACITY
 	data["pod_eta"] = pod ? pod.get_remaining_travel_time() : 0
 	data["pod_incoming"] = pod && pod.transit_destination == src
-	data["pod_destination"] = pod?.transit_destination?.name
+	data["pod_destination"] = pod?.get_destination_name()
 	return data
 
 /obj/structure/machinery/supply_endpoint/proc/get_assigned_pod()
