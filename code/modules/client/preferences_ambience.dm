@@ -3,7 +3,7 @@
 //
 
 // Random ambience uses CHANNEL_AMBIENCE; forced loops use CHANNEL_AMBIENCE_FORCED.
-// Ambient hum uses CHANNEL_BUZZ.
+// Room tone uses CHANNEL_ROOMTONE and CHANNEL_ROOMTONE_FADE.
 // Vent hum uses CHANNEL_AMBIENT_VENT.
 // Music plays on channel 4.
 
@@ -62,18 +62,12 @@ GLOBAL_LIST_INIT(sfx_toggles, list(
 		to_chat(src, SPAN_INFO("You will now hear the ambient hum sound."))
 		if(isliving(mob))
 			var/area/current_area = get_area(mob)
-			current_area?.update_ambient_buzz(mob)
+			current_area?.update_ambient_roomtone(mob)
 			current_area?.update_ambient_vent(mob)
 	else
 		to_chat(src, SPAN_INFO("You will no longer hear the ambient hum sound."))
-		stop_ambient_buzz()
+		stop_ambient_roomtone()
 		stop_ambient_vent()
-
-/client/proc/stop_ambient_buzz()
-	if(current_ambient_sound)
-		SEND_SOUND(src, sound(null, channel = CHANNEL_BUZZ))
-	current_ambient_sound = null
-	current_ambient_volume = null
 
 /client/proc/stop_ambient_vent()
 	if(ambient_hum_playing)

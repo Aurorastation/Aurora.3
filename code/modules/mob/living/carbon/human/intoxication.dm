@@ -6,6 +6,8 @@
 	if (SR == -1)
 		//This species can't get drunk, how did we even get here?
 		intoxication = 0
+		if(sound_environment_override == SOUND_ENVIRONMENT_PSYCHOTIC)
+			sound_environment_override = SOUND_ENVIRONMENT_NONE
 		return
 
 	if(HAS_TRAIT(src, TRAIT_ORIGIN_ALCOHOL_RESISTANCE))
@@ -23,6 +25,10 @@
 		//Many of these parameters normally tick down in life code, but some parts of that code don't run in godmode, so this prevents a BST being stuck with blurred vision
 
 	var/bac = get_blood_alcohol()
+	if(druggy <= 0 && bac > INTOX_MUSCLEIMP * SR)
+		sound_environment_override = SOUND_ENVIRONMENT_PSYCHOTIC
+	else if(sound_environment_override == SOUND_ENVIRONMENT_PSYCHOTIC)
+		sound_environment_override = SOUND_ENVIRONMENT_NONE
 
 	if(bac > INTOX_BUZZED*SR && bac < INTOX_MUSCLEIMP*SR)
 		sprint_cost_factor += -0.1

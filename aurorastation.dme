@@ -2025,6 +2025,7 @@
 #include "code\modules\client\movement.dm"
 #include "code\modules\client\preferences.dm"
 #include "code\modules\client\preferences_ambience.dm"
+#include "code\modules\client\ambient_roomtone.dm"
 #include "code\modules\client\preferences_notification.dm"
 #include "code\modules\client\preferences_savefile.dm"
 #include "code\modules\client\preferences_spawnpoints.dm"

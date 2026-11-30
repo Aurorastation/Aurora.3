@@ -28,7 +28,7 @@ SUBSYSTEM_DEF(ambience)
 				SEND_SOUND(listening_client, sound(null, channel = CHANNEL_AMBIENCE))
 				SEND_SOUND(listening_client, sound(null, channel = CHANNEL_AMBIENCE_FORCED))
 				listening_client.forced_ambience_playing = FALSE
-			listening_client.stop_ambient_buzz()
+			listening_client.stop_ambient_roomtone()
 			listening_client.stop_ambient_vent()
 			remove_ambience_client(listening_client)
 			continue
@@ -38,7 +38,7 @@ SUBSYSTEM_DEF(ambience)
 		if(!current_area)
 			remove_ambience_client(listening_client)
 			continue
-		current_area.update_ambient_buzz(listener)
+		current_area.update_ambient_roomtone(listener)
 		current_area.update_ambient_vent(listener)
 		if(!(listening_client.prefs.sfx_toggles & ASFX_AMBIENCE) || !listener.can_hear())
 			if(ambience_listening_clients[listening_client] || listening_client.forced_ambience_playing)

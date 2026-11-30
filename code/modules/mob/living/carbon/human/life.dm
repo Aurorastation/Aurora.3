@@ -741,6 +741,8 @@
 
 	if (intoxication)
 		handle_intoxication()
+	else if(sound_environment_override == SOUND_ENVIRONMENT_PSYCHOTIC)
+		sound_environment_override = SOUND_ENVIRONMENT_NONE
 
 	if(status_flags & GODMODE)	return 0	//godmode
 

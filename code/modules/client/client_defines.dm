@@ -19,7 +19,17 @@
 	var/ambient_hum_playing = null // Is the ambient hum playing?
 	/// Current background loop and volume.
 	var/current_ambient_sound
-	var/current_ambient_volume
+	var/current_ambient_volume = 0
+	/// Room-tone crossfade state.
+	var/ambient_roomtone_channel = CHANNEL_ROOMTONE
+	var/ambient_roomtone_outgoing_sound
+	var/ambient_roomtone_outgoing_volume = 0
+	var/ambient_roomtone_target_volume = 0
+	var/ambient_roomtone_fade_from_volume = 0
+	var/ambient_roomtone_fade_from_outgoing = 0
+	var/ambient_roomtone_fade_started
+	var/ambient_roomtone_fade_timer
+	var/ambient_roomtone_fade_generation = 0
 	/// Current vent loop and volume.
 	var/current_vent_sound
 	var/current_vent_volume

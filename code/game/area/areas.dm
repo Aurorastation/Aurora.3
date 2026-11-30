@@ -78,12 +78,14 @@
 	var/list/forced_ambience = null
 	/// Non-looping track on entry, without a cooldown; uses the separate music preference.
 	var/list/music = list()
-	/// Room tone using tgstation's power rules; null disables it.
-	var/ambient_buzz = null
-	var/ambient_buzz_vol = 35
+	/// Roomtone, played when a room has equipment and/or environment power; null disables it.
+	var/ambient_roomtone = null
+	var/ambient_roomtone_vol = 35
 	/// Baystation-style hum from powered, operating vents; null disables it.
 	var/ambient_vent = 'sound/ambience/shipambience.ogg'
-	var/ambient_vent_vol = 10
+	var/ambient_vent_vol = 30
+	/// Vent pumps registered in this area.
+	var/list/obj/structure/machinery/atmospherics/unary/vent_pump/vent_pumps
 	/// Cache vent availability for listeners checked on the same tick.
 	var/tmp/ambient_vent_check_time = null
 	var/tmp/ambient_vent_available = FALSE
@@ -445,7 +447,7 @@
 	else
 		stop_ambience(L)
 
-	update_ambient_buzz(L)
+	update_ambient_roomtone(L)
 	update_ambient_vent(L)
 
 	// Start playing music, if it exists.
@@ -471,25 +473,21 @@
 		SEND_SIGNAL(recipient, COMSIG_EXIT_AREA, src)
 
 /// Refresh tgstation-style room tone independently of vent noise.
-/area/proc/update_ambient_buzz(mob/living/listener)
+/area/proc/update_ambient_roomtone(mob/living/listener)
 	if(!listener?.client)
 		return
 	var/client/client = listener.client
-	if(!ambient_buzz || ambient_buzz_vol <= 0 || !(client.prefs.sfx_toggles & ASFX_HUM) || !listener.can_hear())
-		client.stop_ambient_buzz()
+	if(!(client.prefs.sfx_toggles & ASFX_HUM) || !listener.can_hear())
+		client.stop_ambient_roomtone()
 		return
-	// Station ambience depends on a functioning, charged APC with environment power enabled.
-	if(requires_power && (always_unpowered || !apc || !apc.operating || !apc.cell?.charge || !power_environ))
-		client.stop_ambient_buzz()
+	if(!ambient_roomtone || ambient_roomtone_vol <= 0)
+		client.set_ambient_roomtone(null, 0)
 		return
-	if(client.current_ambient_sound != ambient_buzz)
-		SEND_SOUND(listener, sound(ambient_buzz, repeat = TRUE, wait = 0, volume = ambient_buzz_vol, channel = CHANNEL_BUZZ))
-		client.current_ambient_sound = ambient_buzz
-	else if(client.current_ambient_volume != ambient_buzz_vol)
-		var/sound/volume_update = sound(repeat = TRUE, volume = ambient_buzz_vol, channel = CHANNEL_BUZZ)
-		volume_update.status = SOUND_UPDATE
-		SEND_SOUND(listener, volume_update)
-	client.current_ambient_volume = ambient_buzz_vol
+	// Station ambience requires a functioning, charged APC and environment or equipment power.
+	if(requires_power && (always_unpowered || !apc || !apc.operating || !apc.cell?.charge || !(power_environ || power_equip)))
+		client.set_ambient_roomtone(null, 0)
+		return
+	client.set_ambient_roomtone(ambient_roomtone, ambient_roomtone_vol)
 
 /// Refresh Baystation-style vent hum, with a configurable track and volume.
 /area/proc/update_ambient_vent(mob/living/listener)
@@ -501,7 +499,7 @@
 		return
 
 	var/volume = ambient_vent_vol
-	if(always_unpowered || !power_environ)
+	if(always_unpowered || !power_environ || !length(vent_pumps))
 		client.stop_ambient_vent()
 		return
 	var/turf/listener_turf = get_turf(listener)
@@ -514,7 +512,7 @@
 	if(ambient_vent_check_time != world.time)
 		ambient_vent_check_time = world.time
 		ambient_vent_available = FALSE
-		for(var/obj/structure/machinery/atmospherics/unary/vent_pump/vent in src)
+		for(var/obj/structure/machinery/atmospherics/unary/vent_pump/vent as anything in vent_pumps)
 			if(vent.can_pump())
 				ambient_vent_available = TRUE
 				break

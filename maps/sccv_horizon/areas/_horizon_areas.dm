@@ -33,6 +33,9 @@
 	// Remember to set this for new areas!!
 	// subdepartment = constant in '\_DEFINES\departments.dm'
 	area_blurb = "One of the compartments of the SCCV Horizon."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 35
+	sound_environment = SOUND_AREA_ROOM
 
 /area/horizon/exterior
 	name = "Horizon - Exterior"
@@ -47,6 +50,9 @@
 	ambience = AMBIENCE_SPACE
 	area_flags = AREA_FLAG_HIDE_FROM_HOLOMAP | AREA_FLAG_PREVENT_PERSISTENT_TRASH
 	area_blurb = "The sheer scale of the SCCV Horizon is never more apparent when crawling across its hull like an ant."
+	ambient_roomtone = null
+	ambient_vent_vol = 0
+	sound_environment = SOUND_ENVIRONMENT_NONE
 
 // Same as above, except shields will not wrap around it.
 // For bits of space or the outer hull that shouldn't be covered by shields.

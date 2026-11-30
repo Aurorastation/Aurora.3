@@ -66,6 +66,8 @@
 	exit_vr()
 
 	set_stat(DEAD)
+	if(sound_environment_override in list(SOUND_ENVIRONMENT_DRUGGED, SOUND_ENVIRONMENT_PSYCHOTIC))
+		sound_environment_override = SOUND_ENVIRONMENT_NONE
 
 	update_canmove()
 

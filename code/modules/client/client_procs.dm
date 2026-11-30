@@ -543,6 +543,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	SSping.currentrun -= src
 	SSambience.remove_ambience_client(src)
+	stop_ambient_roomtone()
 
 	QDEL_NULL(tooltips)
 
