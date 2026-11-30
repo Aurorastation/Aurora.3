@@ -8,9 +8,12 @@
 	interact_offline = TRUE
 
 	var/obj/structure/machinery/supply_endpoint/linked_pad
+	var/obj/structure/machinery/rotating_alarm/supply_console/landing_alarm
 
 /obj/structure/machinery/supply_console/Initialize(mapload, d = 0)
 	. = ..()
+	landing_alarm = new(src)
+	vis_contents += landing_alarm
 	update_icon()
 
 /obj/structure/machinery/supply_console/LateInitialize()
@@ -21,6 +24,7 @@
 
 /obj/structure/machinery/supply_console/Destroy()
 	unlink_pad()
+	QDEL_NULL(landing_alarm)
 	return ..()
 
 /obj/structure/machinery/supply_console/powered(chan = -1, area/check_area = null)
@@ -35,9 +39,14 @@
 
 /obj/structure/machinery/supply_console/update_icon()
 	ClearOverlays()
-	if(is_operational() && linked_pad && !QDELETED(linked_pad) && linked_pad.is_operational())
+	var/active = is_operational() && linked_pad && !QDELETED(linked_pad) && linked_pad.is_operational()
+	if(active)
 		AddOverlays(image('icons/obj/machinery/telecomms.dmi', "hub_lights"))
 		AddOverlays(emissive_appearance('icons/obj/machinery/telecomms.dmi', "hub_lights"))
+	var/obj/structure/supply_pod/pod = active ? linked_pad.get_assigned_pod() : null
+	var/warn_landing = pod && pod.arrival_warned && pod.transit_destination == linked_pad
+	if(landing_alarm && landing_alarm.on != !!warn_landing)
+		landing_alarm.toggle_state()
 
 /obj/structure/machinery/supply_console/proc/is_operational()
 	return !QDELETED(src) && !(stat & (BROKEN|NOPOWER))
@@ -138,3 +147,18 @@
 	if(linked_pad.busy || !linked_pad.is_operational())
 		return
 	return linked_pad.handle_control_action(action, params, ui.user)
+
+/// A console-mounted beacon, powered by the same supply as its computer.
+/obj/structure/machinery/rotating_alarm/supply_console
+	name = "supply pod landing beacon"
+	desc = "A rotating amber light warning of an incoming supply pod."
+	use_power = POWER_USE_OFF
+	density = FALSE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	layer = ABOVE_HUMAN_LAYER
+
+/obj/structure/machinery/rotating_alarm/supply_console/set_dir(ndir)
+	. = ..()
+	// Mounted on the computer rather than offset for a wall.
+	pixel_x = 0
+	pixel_y = 8

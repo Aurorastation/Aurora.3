@@ -28,12 +28,9 @@
 			"ref" = REF(receiver)
 		))
 
-	var/obj/structure/supply_pod/pod = get_docked_pod()
-	.["pod_docked"] = !!pod
-	.["pod_state"] = pod?.get_state_name()
-	.["pod_open"] = pod?.open
-	.["pod_capacity"] = pod?.get_used_capacity() || 0
-	.["pod_max_capacity"] = pod?.max_capacity || SUPPLY_POD_MAX_CAPACITY
+/obj/structure/machinery/supply_endpoint/platform/get_assigned_pod()
+	var/obj/structure/machinery/supply_endpoint/receiver/receiver = linked_endpoint
+	return receiver?.active_pod
 
 /obj/structure/machinery/supply_endpoint/platform/handle_control_action(action, list/params, mob/user)
 	if(!is_operational())
@@ -67,6 +64,9 @@
 
 	if(receiver.active_pod && receiver.active_pod.pod_state != SUPPLY_POD_DOCKED)
 		to_chat(user, SPAN_WARNING("The connection cannot be broken while a pod is in transit."))
+		return
+	if(receiver.active_pod && receiver.active_pod.current_endpoint != receiver)
+		to_chat(user, SPAN_WARNING("Return the supply pod to the shipboard receiver before disconnecting."))
 		return
 
 	disconnect_endpoint()

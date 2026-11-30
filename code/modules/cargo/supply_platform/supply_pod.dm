@@ -15,8 +15,20 @@
 	var/pod_state = SUPPLY_POD_DOCKED
 	var/open = FALSE
 	var/max_capacity = SUPPLY_POD_MAX_CAPACITY
+	var/arrival_time = 0
+	var/launch_timer
+	var/warning_timer
+	var/arrival_warned = FALSE
+	var/list/recovery_coordinates
+	var/obj/effect/temp_visual/supply_pod_launch/launch_visual
+	/// Resting appearance to restore if another transfer interrupts the landing animation.
+	var/landing_pixel_y
+	var/landing_alpha
+	var/landing_appearance_flags
 
 /obj/structure/supply_pod/Destroy()
+	clear_transfer_timers()
+	set_transfer_busy(FALSE)
 	if(owning_receiver && owning_receiver.active_pod == src)
 		owning_receiver.active_pod = null
 
@@ -25,6 +37,7 @@
 	transit_origin = null
 	transit_destination = null
 	recovery_turf = null
+	recovery_coordinates = null
 
 	return ..()
 
@@ -191,20 +204,102 @@
 	if(!origin_turf)
 		return FALSE
 
-	if(open)
-		open = FALSE
-		density = TRUE
-		update_icon()
+	clear_transfer_timers()
+	open = FALSE
+	density = TRUE
+	update_icon()
 
 	pod_state = SUPPLY_POD_LAUNCHING
 	transit_origin = origin
-	recovery_turf = origin_turf
+	remember_recovery_turf(origin_turf)
 	transit_destination = destination
-	pod_state = SUPPLY_POD_IN_TRANSIT
 	current_endpoint = null
-	forceMove(null)
-	addtimer(CALLBACK(src, PROC_REF(attempt_arrival)), SUPPLY_POD_TRAVEL_TIME)
+	set_transfer_busy(TRUE)
+	launch_visual = new(origin_turf, dir, src)
+	playsound(src, 'sound/machines/thruster.ogg', 45)
+	moveToNullspace()
+	arrival_time = world.time + SUPPLY_POD_TRAVEL_TIME
+	START_PROCESSING(SSprocessing, src)
+	launch_timer = addtimer(CALLBACK(src, PROC_REF(finish_launch)), SUPPLY_POD_LAUNCH_TIME, TIMER_STOPPABLE|TIMER_DELETE_ME)
+	warning_timer = addtimer(CALLBACK(src, PROC_REF(warn_arrival)), SUPPLY_POD_TRAVEL_TIME - SUPPLY_POD_WARNING_TIME, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	return TRUE
+
+// Use the same deadline as the UI countdown to complete a flight, including recovery.
+// Processing continues in nullspace and does not depend on a separate arrival callback.
+/obj/structure/supply_pod/process(seconds_per_tick)
+	if(!arrival_time || pod_state == SUPPLY_POD_DOCKED)
+		return PROCESS_KILL
+	if(world.time < arrival_time)
+		return
+	if(pod_state == SUPPLY_POD_LAUNCHING)
+		finish_launch()
+	if(pod_state == SUPPLY_POD_IN_TRANSIT)
+		attempt_arrival()
+	else if(pod_state == SUPPLY_POD_RECOVERY_PENDING)
+		attempt_recovery()
+
+/obj/structure/supply_pod/proc/finish_launch()
+	if(launch_timer)
+		deltimer(launch_timer)
+	launch_timer = null
+	QDEL_NULL(launch_visual)
+	if(pod_state == SUPPLY_POD_LAUNCHING)
+		pod_state = SUPPLY_POD_IN_TRANSIT
+
+/obj/structure/supply_pod/proc/get_remaining_travel_time()
+	return CEILING(max(arrival_time - world.time, 0) / (1 SECOND), 1)
+
+/obj/structure/supply_pod/proc/remember_recovery_turf(turf/target)
+	recovery_turf = target
+	recovery_coordinates = list(target.x, target.y, target.z)
+
+/obj/structure/supply_pod/proc/get_recovery_turf()
+	if(recovery_turf && !QDELETED(recovery_turf))
+		return recovery_turf
+	if(length(recovery_coordinates) == 3)
+		return locate(recovery_coordinates[1], recovery_coordinates[2], recovery_coordinates[3])
+	return get_turf(src)
+
+/obj/structure/supply_pod/proc/clear_transfer_timers()
+	STOP_PROCESSING(SSprocessing, src)
+	for(var/timer_id in list(launch_timer, warning_timer))
+		if(timer_id)
+			deltimer(timer_id)
+	launch_timer = null
+	warning_timer = null
+	arrival_time = 0
+	arrival_warned = FALSE
+	QDEL_NULL(launch_visual)
+	if(!isnull(landing_alpha))
+		animate(src)
+		pixel_y = landing_pixel_y
+		alpha = landing_alpha
+		appearance_flags = landing_appearance_flags
+		landing_pixel_y = null
+		landing_alpha = null
+		landing_appearance_flags = null
+	transit_destination?.linked_console?.update_icon()
+
+/obj/structure/supply_pod/proc/warn_arrival()
+	warning_timer = null
+	if(pod_state != SUPPLY_POD_LAUNCHING && pod_state != SUPPLY_POD_IN_TRANSIT && pod_state != SUPPLY_POD_RECOVERY_PENDING)
+		return
+	var/obj/structure/machinery/supply_endpoint/destination = transit_destination
+	if(!destination || QDELETED(destination) || !destination.is_operational())
+		if(pod_state != SUPPLY_POD_RECOVERY_PENDING)
+			begin_recovery()
+		return
+	var/turf/landing_turf = destination.get_docking_turf()
+	if(!landing_turf)
+		return
+	if(!arrival_warned)
+		arrival_warned = TRUE
+		destination.warn_pod_arrival(src)
+	destination.linked_console?.update_icon()
+	var/remaining = get_remaining_travel_time()
+	if(remaining <= 5)
+		playsound(destination, 'sound/machines/twobeep.ogg', 35)
+	warning_timer = addtimer(CALLBACK(src, PROC_REF(warn_arrival)), 1 SECOND, TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /obj/structure/supply_pod/proc/attempt_arrival()
 	if(pod_state != SUPPLY_POD_IN_TRANSIT)
@@ -243,14 +338,23 @@
 		begin_recovery()
 		return FALSE
 
+	clear_transfer_timers()
 	forceMove(docking_turf)
+	landing_pixel_y = pixel_y
+	landing_alpha = alpha
+	landing_appearance_flags = appearance_flags
+	appearance_flags &= ~TILE_BOUND
+	pixel_y += 2 * world.icon_size
+	alpha = 0
+	animate(src, pixel_y = landing_pixel_y, alpha = landing_alpha, time = SUPPLY_POD_LANDING_TIME, easing = QUAD_EASING|EASE_OUT)
+	playsound(src, 'sound/machines/thruster.ogg', 45)
 
 	pod_state = SUPPLY_POD_DOCKED
 	current_endpoint = destination
 	set_transfer_busy(FALSE)
 	transit_origin = null
 	transit_destination = null
-	recovery_turf = docking_turf
+	remember_recovery_turf(docking_turf)
 
 	destination.visible_message(SPAN_NOTICE("A supply pod arrives at [destination]."))
 	return TRUE
@@ -261,30 +365,43 @@
 
 	if(transit_destination && !QDELETED(transit_destination) && transit_destination != transit_origin)
 		transit_destination.busy = FALSE
+	clear_transfer_timers()
 	pod_state = SUPPLY_POD_RECOVERY_PENDING
 	transit_destination = transit_origin
+	current_endpoint = null
+	moveToNullspace()
+	set_transfer_busy(TRUE)
 	if(transit_origin && !QDELETED(transit_origin))
 		transit_origin.visible_message(SPAN_WARNING("[transit_origin] reports a failed delivery and initiates pod recovery."))
-	addtimer(CALLBACK(src, PROC_REF(attempt_recovery)), SUPPLY_POD_RECOVERY_DELAY)
+	arrival_time = world.time + SUPPLY_POD_RECOVERY_DELAY
+	START_PROCESSING(SSprocessing, src)
+	warn_arrival()
 
 /obj/structure/supply_pod/proc/begin_emergency_recall(obj/structure/machinery/supply_endpoint/recovery_endpoint)
 	if(pod_state != SUPPLY_POD_DOCKED || !recovery_endpoint || QDELETED(recovery_endpoint))
 		return FALSE
 
-	recovery_turf = get_turf(src)
+	var/turf/origin_turf = get_turf(src)
+	if(!origin_turf)
+		return FALSE
+	clear_transfer_timers()
+	remember_recovery_turf(origin_turf)
 	transit_origin = recovery_endpoint
 	transit_destination = recovery_endpoint
 	current_endpoint = null
 	pod_state = SUPPLY_POD_RECOVERY_PENDING
 	recovery_endpoint.busy = TRUE
-	forceMove(null)
-	addtimer(CALLBACK(src, PROC_REF(attempt_recovery)), SUPPLY_POD_RECOVERY_DELAY)
+	moveToNullspace()
+	arrival_time = world.time + SUPPLY_POD_RECOVERY_DELAY
+	START_PROCESSING(SSprocessing, src)
+	warn_arrival()
 	return TRUE
 
 /obj/structure/supply_pod/proc/emergency_decommission()
 	var/list/ejection_turfs = current_endpoint?.get_unloading_turfs()
-	if(!length(ejection_turfs) && recovery_turf)
-		ejection_turfs = list(recovery_turf)
+	var/turf/fallback_turf = get_recovery_turf()
+	if(!length(ejection_turfs) && fallback_turf)
+		ejection_turfs = list(fallback_turf)
 	if(!length(ejection_turfs))
 		var/turf/current_turf = get_turf(src)
 		if(current_turf)
@@ -311,19 +428,14 @@
 		recovery_endpoint.visible_message(SPAN_WARNING("[recovery_endpoint] completes an emergency pod recall."))
 		return
 
-	// The original docking turf is the final fallback. Cargo must never remain trapped in nullspace.
-	if(recovery_turf)
-		forceMove(recovery_turf)
-		pod_state = SUPPLY_POD_DOCKED
-		current_endpoint = null
-		set_transfer_busy(FALSE)
-		transit_origin = null
-		transit_destination = null
-		visible_message(SPAN_WARNING("[src] makes an uncontrolled emergency landing."))
-		return
-
+	// Release cargo and the receiver's pod assignment if a controlled return is impossible.
+	var/turf/fallback_turf = get_recovery_turf()
+	if(fallback_turf)
+		forceMove(fallback_turf)
+		visible_message(SPAN_WARNING("[src] makes an uncontrolled emergency landing and ejects its cargo!"))
+	clear_transfer_timers()
 	set_transfer_busy(FALSE)
-	qdel(src)
+	emergency_decommission()
 
 /obj/structure/supply_pod/proc/set_transfer_busy(new_busy)
 	if(owning_receiver && !QDELETED(owning_receiver))
@@ -332,3 +444,18 @@
 		transit_origin.busy = new_busy
 	if(transit_destination && !QDELETED(transit_destination))
 		transit_destination.busy = new_busy
+
+/obj/effect/temp_visual/supply_pod_launch
+	duration = SUPPLY_POD_LAUNCH_TIME
+	randomdir = FALSE
+
+/obj/effect/temp_visual/supply_pod_launch/Initialize(mapload, new_dir, obj/structure/supply_pod/pod)
+	. = ..()
+	if(!pod)
+		return INITIALIZE_HINT_QDEL
+	appearance = pod.appearance
+	layer = ABOVE_HUMAN_LAYER
+	appearance_flags &= ~TILE_BOUND
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	opacity = FALSE
+	animate(src, pixel_y = pixel_y + 2 * world.icon_size, alpha = 0, time = duration, easing = QUAD_EASING|EASE_IN)

@@ -33,6 +33,9 @@ type SupplyEndpointData = {
   pod_exists?: BooleanLike;
   pod_docked: BooleanLike;
   pod_state?: string;
+  pod_eta: number;
+  pod_incoming: BooleanLike;
+  pod_destination?: string;
   pod_open?: BooleanLike;
   pod_capacity: number;
   pod_max_capacity: number;
@@ -161,10 +164,27 @@ export const SupplyEndpoint = (props) => {
 
         {!!(data.pod_exists || data.pod_docked) && (
           <Section title="Supply Pod">
+            {!!data.pod_incoming && data.pod_eta > 0 && data.pod_eta <= 10 && (
+              <NoticeBox danger>
+                Pod landing in {data.pod_eta} seconds. Keep the center tile clear!
+              </NoticeBox>
+            )}
             <LabeledList>
               <LabeledList.Item label="State">
                 {data.pod_state || 'Unavailable'}
               </LabeledList.Item>
+              {data.pod_eta > 0 && (
+                <>
+                  <LabeledList.Item
+                    label={data.pod_incoming ? 'Incoming pod' : 'Time to arrival'}
+                  >
+                    {data.pod_eta} seconds
+                  </LabeledList.Item>
+                  <LabeledList.Item label="Destination">
+                    {data.pod_destination}
+                  </LabeledList.Item>
+                </>
+              )}
               <LabeledList.Item label="Capacity">
                 <ProgressBar
                   value={data.pod_capacity}

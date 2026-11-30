@@ -322,7 +322,26 @@
 	data["busy"] = busy
 	data["linked"] = !!linked_endpoint
 	data["linked_id"] = linked_endpoint?.network_id
+	var/obj/structure/supply_pod/pod = get_assigned_pod()
+	data["pod_exists"] = !!pod
+	data["pod_docked"] = pod && pod.pod_state == SUPPLY_POD_DOCKED && pod.current_endpoint == src
+	data["pod_state"] = pod?.get_state_name()
+	data["pod_open"] = pod?.open
+	data["pod_capacity"] = pod ? pod.get_used_capacity() : 0
+	data["pod_max_capacity"] = pod ? pod.max_capacity : SUPPLY_POD_MAX_CAPACITY
+	data["pod_eta"] = pod ? pod.get_remaining_travel_time() : 0
+	data["pod_incoming"] = pod && pod.transit_destination == src
+	data["pod_destination"] = pod?.transit_destination?.name
 	return data
+
+/obj/structure/machinery/supply_endpoint/proc/get_assigned_pod()
+	return null
+
+/obj/structure/machinery/supply_endpoint/proc/warn_pod_arrival(obj/structure/supply_pod/pod)
+	var/remaining = pod.get_remaining_travel_time()
+	visible_message(SPAN_DANGER("[src] sounds a landing alarm! Supply pod arriving in [remaining] seconds. Keep the landing tile clear!"))
+	playsound(src, 'sound/machines/warning-buzzer.ogg', 50)
+	GLOB.global_announcer.autosay("Supply pod arriving at [name] ([network_id]) in [remaining] seconds. Keep the landing tile clear.", "Supply Pod Oversight", "Operations")
 
 /obj/structure/machinery/supply_endpoint/proc/handle_control_action(action, list/params, mob/user)
 	return FALSE

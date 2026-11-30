@@ -31,12 +31,9 @@
 	.["endpoint_type"] = "receiver"
 	.["stored_metal"] = stored_metal
 	.["pod_metal_cost"] = pod_metal_cost
-	.["pod_exists"] = !!active_pod
-	.["pod_docked"] = active_pod?.current_endpoint == src
-	.["pod_state"] = active_pod?.get_state_name()
-	.["pod_open"] = active_pod?.open
-	.["pod_capacity"] = active_pod?.get_used_capacity() || 0
-	.["pod_max_capacity"] = active_pod?.max_capacity || SUPPLY_POD_MAX_CAPACITY
+
+/obj/structure/machinery/supply_endpoint/receiver/get_assigned_pod()
+	return active_pod
 
 /obj/structure/machinery/supply_endpoint/receiver/handle_control_action(action, list/params, mob/user)
 	if(!is_operational())
@@ -203,6 +200,9 @@
 
 	if(active_pod && active_pod.pod_state != SUPPLY_POD_DOCKED)
 		to_chat(user, SPAN_WARNING("The connection cannot be broken while the pod is in transit."))
+		return
+	if(active_pod && active_pod.current_endpoint != src)
+		to_chat(user, SPAN_WARNING("Return the supply pod to this receiver before disconnecting."))
 		return
 
 	var/obj/structure/machinery/supply_endpoint/old_endpoint = linked_endpoint
