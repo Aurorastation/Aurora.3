@@ -1,3 +1,8 @@
+#define SEARCH_INJURY_CUT "cut"
+#define SEARCH_INJURY_DEEP_CUT "deep_cut"
+#define SEARCH_INJURY_NEEDLE_INFECTION "needle_infection"
+#define SEARCH_INJURY_NEEDLE_DRUGS "needle_drugs"
+
 /**
  * Abstract element that makes any attached atom searchable by human mobs via attack_hand.
  * Subtypes implement [produce_item] to define what items can be found.
@@ -15,6 +20,32 @@ ABSTRACT_TYPE(/datum/element/searchable)
 	var/min_injury_chance = 5
 	/// Per-host list of unique character keys that have already searched that host.
 	var/list/searched_by_host = list()
+
+	/// Weighted outcomes for failed-search hand injuries.
+	var/static/list/injury_outcomes = list(
+		SEARCH_INJURY_CUT = 75,
+		SEARCH_INJURY_DEEP_CUT = 5,
+		SEARCH_INJURY_NEEDLE_INFECTION = 10,
+		SEARCH_INJURY_NEEDLE_DRUGS = 10,
+	)
+
+	/// Bad drugs/toxins that can be injected by a used needle.
+	var/static/list/bad_needle_reagents = list(
+		/singleton/reagent/drugs/mindbreaker,
+		/singleton/reagent/drugs/impedrezene,
+		/singleton/reagent/drugs/cryptobiolin,
+		/singleton/reagent/drugs/raskara_dust,
+		/singleton/reagent/drugs/heroin,
+		/singleton/reagent/drugs/psilocybin,
+		/singleton/reagent/drugs/snowflake,
+		/singleton/reagent/drugs/colorspace,
+		/singleton/reagent/drugs/night_juice,
+		/singleton/reagent/drugs/joy,
+		/singleton/reagent/toxin/stimm,
+		/singleton/reagent/toxin/krok,
+		/singleton/reagent/toxin/berserk,
+		/singleton/reagent/toxin/dextrotoxin,
+	)
 
 /datum/element/searchable/Attach(datum/target)
 	. = ..()
@@ -102,16 +133,41 @@ ABSTRACT_TYPE(/datum/element/searchable)
 	SEND_SIGNAL(user, COMSIG_TRASH_PILE_SEARCH, source, search_time, find_chance, &injury_chance, modifiers)
 	return clamp(injury_chance, min_injury_chance, 95)
 
-/// Inflicts a cut (with a 5% chance for a severe wound) to the searcher's active hand, accounting for armor.
+/// Inflicts a weighted hand injury consequence to the searcher's active hand, accounting for armor and prosthetics.
 /datum/element/searchable/proc/inflict_search_injury(mob/living/carbon/human/user, atom/source)
 	var/hand_zone = user.hand ? BP_L_HAND : BP_R_HAND
-	if(prob(5))
-		user.apply_damage(rand(12, 18), DAMAGE_BRUTE, hand_zone, source, DAMAGE_FLAG_SHARP | DAMAGE_FLAG_EDGE, check_armor = MELEE)
-		to_chat(user, SPAN_DANGER("You slice your hand open on something sharp hidden in \the [source]!"))
-	else
-		user.apply_damage(rand(4, 8), DAMAGE_BRUTE, hand_zone, source, DAMAGE_FLAG_SHARP, check_armor = MELEE)
-		to_chat(user, SPAN_WARNING("You cut your hand on something sharp inside \the [source]!"))
+	var/obj/item/organ/external/hand_organ = user.get_organ(hand_zone)
+	var/outcome = pickweight(injury_outcomes)
+
+	switch(outcome)
+		if(SEARCH_INJURY_CUT)
+			user.apply_damage(rand(4, 8), DAMAGE_BRUTE, hand_zone, source, DAMAGE_FLAG_SHARP, check_armor = MELEE)
+			to_chat(user, SPAN_WARNING("You cut your hand on something sharp inside \the [source]!"))
+		if(SEARCH_INJURY_DEEP_CUT)
+			user.apply_damage(rand(12, 18), DAMAGE_BRUTE, hand_zone, source, DAMAGE_FLAG_SHARP | DAMAGE_FLAG_EDGE, check_armor = MELEE)
+			hand_organ?.sever_artery()
+			to_chat(user, SPAN_DANGER("You slice your hand deeply on something sharp hidden in \the [source]!"))
+		if(SEARCH_INJURY_NEEDLE_INFECTION)
+			user.apply_damage(rand(2, 4), DAMAGE_BRUTE, hand_zone, source, DAMAGE_FLAG_SHARP, check_armor = MELEE)
+			if(hand_organ && !BP_IS_ROBOTIC(hand_organ))
+				hand_organ.germ_level = max(hand_organ.germ_level, INFECTION_LEVEL_ONE + 25)
+				to_chat(user, SPAN_DANGER("You accidentally jab your hand on a filthy used needle in \the [source]! The puncture already looks infected."))
+			else
+				to_chat(user, SPAN_WARNING("You scrape your hand on a filthy used needle in \the [source], though your synthetic hand shrugs off the grime."))
+		if(SEARCH_INJURY_NEEDLE_DRUGS)
+			user.apply_damage(rand(2, 4), DAMAGE_BRUTE, hand_zone, source, DAMAGE_FLAG_SHARP, check_armor = MELEE)
+			if(hand_organ && !BP_IS_ROBOTIC(hand_organ) && user.reagents && !(user.species?.flags & NO_BLOOD))
+				var/reagent_type = pick(bad_needle_reagents)
+				user.reagents.add_reagent(reagent_type, rand(3, 6))
+				to_chat(user, SPAN_DANGER("You accidentally jab yourself with a half-spent syringe in \the [source], feeling something unpleasant enter your bloodstream!"))
+			else
+				to_chat(user, SPAN_WARNING("You prick yourself on a half-spent syringe in \the [source], though nothing enters your system."))
 
 /// Override in subtypes to instantiate and return an item found in [source].
 /datum/element/searchable/proc/produce_item(atom/source)
 	return null
+
+#undef SEARCH_INJURY_CUT
+#undef SEARCH_INJURY_DEEP_CUT
+#undef SEARCH_INJURY_NEEDLE_INFECTION
+#undef SEARCH_INJURY_NEEDLE_DRUGS
