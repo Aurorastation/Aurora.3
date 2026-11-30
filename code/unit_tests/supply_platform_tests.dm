@@ -178,6 +178,11 @@
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_IN_TRANSIT, "The pod landed before its countdown expired.")
 	pod.arrival_time = world.time
 	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod skipped its descent phase.")
+	TEST_ASSERT(receiver.busy && platform.busy, "The controls were released before touchdown.")
+	TEST_ASSERT(computer.landing_alarm.on, "The landing beacon stopped before touchdown.")
+	pod.arrival_time = world.time
+	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.current_endpoint, platform, "The pod failed to dock at its destination.")
 	TEST_ASSERT_EQUAL(pod.loc, get_turf(platform), "The pod did not physically arrive on the destination pad.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Arrival lost the pod's cargo.")
@@ -228,6 +233,8 @@
 	TEST_ASSERT_NULL(pod.loc, "The recovering pod appeared on the map before its return.")
 	pod.arrival_time = world.time
 	pod.process(1)
+	pod.arrival_time = world.time
+	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.current_endpoint, receiver, "The pod did not return to a clear origin.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Recovery lost the cargo.")
 	TEST_ASSERT(!receiver.busy && !platform.busy, "Recovery left an endpoint busy.")
@@ -252,6 +259,51 @@
 	TEST_PASS("Obstructed deliveries recover to their origin; failed recovery preserves cargo and frees the receiver.")
 	return TRUE
 
+/datum/unit_test/supply_pod_touchdown_damage
+	name = "CARGO: Supply pod impact damages occupants at touchdown, after the descent"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_touchdown_damage/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the pod impact test.")
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/structure/supply_pod/pod = new(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	TEST_ASSERT(pod.begin_transit(receiver, platform), "The test pod could not depart.")
+	var/turf/landing_turf = get_turf(platform)
+	var/mob/living/carbon/human/escaping = new(landing_turf)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod did not begin its descent.")
+	TEST_ASSERT_EQUAL(escaping.getBruteLoss(), 0, "The pod damaged someone before touchdown.")
+	TEST_ASSERT(!pod.density, "The airborne pod blocked movement through its landing tile.")
+	TEST_ASSERT_NULL(pod.current_endpoint, "The airborne pod was already docked.")
+	TEST_ASSERT(!pod.load_from_endpoint(platform, null), "Cargo controls worked before touchdown.")
+	escaping.forceMove(get_step(landing_turf, WEST))
+	var/mob/living/carbon/human/victim = new(landing_turf)
+	pod.process(1)
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), 0, "The pod struck a new occupant before the descent finished.")
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The pod did not finish landing.")
+	TEST_ASSERT(pod.density, "The landed pod did not restore its collision.")
+	TEST_ASSERT(victim.getBruteLoss() > 0, "The pod did not injure the person underneath it at touchdown.")
+	TEST_ASSERT_EQUAL(escaping.getBruteLoss(), 0, "The pod injured someone who moved clear before touchdown.")
+	var/impact_damage = victim.getBruteLoss()
+	pod.process(1)
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), impact_damage, "The pod applied impact damage again after docking.")
+	qdel(victim)
+	qdel(escaping)
+	qdel(pod)
+	qdel(platform)
+	qdel(receiver)
+	TEST_PASS("Pod impact occurs once at touchdown and only injures occupants who are still on the landing tile.")
+	return TRUE
+
 /datum/unit_test/supply_pod_endpoint_deletion
 	name = "CARGO: Removing supply endpoints during launch does not lose cargo or leave transit effects"
 	groups = list("map", "overmap")
@@ -274,6 +326,8 @@
 	TEST_ASSERT_NULL(pod.launch_timer, "Recovery left the original launch timer scheduled.")
 	TEST_ASSERT_NULL(pod.launch_visual, "Recovery left the departure visual behind.")
 	pod.attempt_recovery()
+	pod.arrival_time = world.time
+	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.current_endpoint, receiver, "The pod did not return after its destination was deleted.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Deleting the destination lost the cargo.")
 

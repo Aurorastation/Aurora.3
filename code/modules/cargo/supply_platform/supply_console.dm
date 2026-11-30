@@ -152,6 +152,7 @@
 /obj/structure/machinery/rotating_alarm/supply_console
 	name = "supply pod landing beacon"
 	desc = "A rotating amber light warning of an incoming supply pod."
+	dir = NORTH
 	use_power = POWER_USE_OFF
 	density = FALSE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT

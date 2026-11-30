@@ -237,6 +237,8 @@
 		attempt_arrival()
 	else if(pod_state == SUPPLY_POD_RECOVERY_PENDING)
 		attempt_recovery()
+	else if(pod_state == SUPPLY_POD_ARRIVING)
+		finish_landing()
 
 /obj/structure/supply_pod/proc/finish_launch()
 	if(launch_timer)
@@ -313,7 +315,6 @@
 		begin_recovery()
 		return
 
-	impact_docking_area(destination)
 	finish_transit(destination)
 
 /obj/structure/supply_pod/proc/impact_docking_area(obj/structure/machinery/supply_endpoint/destination)
@@ -340,6 +341,8 @@
 
 	clear_transfer_timers()
 	forceMove(docking_turf)
+	// The pod is still airborne; allow people to move out from under it until touchdown.
+	density = FALSE
 	landing_pixel_y = pixel_y
 	landing_alpha = alpha
 	landing_appearance_flags = appearance_flags
@@ -348,7 +351,24 @@
 	alpha = 0
 	animate(src, pixel_y = landing_pixel_y, alpha = landing_alpha, time = SUPPLY_POD_LANDING_TIME, easing = QUAD_EASING|EASE_OUT)
 	playsound(src, 'sound/machines/thruster.ogg', 45)
+	arrival_time = world.time + SUPPLY_POD_LANDING_TIME
+	arrival_warned = TRUE
+	destination.linked_console?.update_icon()
+	START_PROCESSING(SSprocessing, src)
+	return TRUE
 
+/obj/structure/supply_pod/proc/finish_landing()
+	if(pod_state != SUPPLY_POD_ARRIVING)
+		return FALSE
+	var/obj/structure/machinery/supply_endpoint/destination = transit_destination
+	var/turf/docking_turf = destination?.get_docking_turf()
+	if(!destination || QDELETED(destination) || !docking_turf || get_turf(src) != docking_turf)
+		begin_recovery()
+		return FALSE
+
+	clear_transfer_timers()
+	impact_docking_area(destination)
+	density = TRUE
 	pod_state = SUPPLY_POD_DOCKED
 	current_endpoint = destination
 	set_transfer_busy(FALSE)
@@ -423,9 +443,8 @@
 
 	var/obj/structure/machinery/supply_endpoint/recovery_endpoint = transit_origin
 	if(recovery_endpoint && !QDELETED(recovery_endpoint) && recovery_endpoint.is_operational() && recovery_endpoint.can_accept_pod_arrival())
-		impact_docking_area(recovery_endpoint)
 		finish_transit(recovery_endpoint)
-		recovery_endpoint.visible_message(SPAN_WARNING("[recovery_endpoint] completes an emergency pod recall."))
+		recovery_endpoint.visible_message(SPAN_WARNING("[recovery_endpoint] begins an emergency pod landing."))
 		return
 
 	// Release cargo and the receiver's pod assignment if a controlled return is impossible.
