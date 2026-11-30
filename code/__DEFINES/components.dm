@@ -31,6 +31,7 @@
 #define TENACITY_SKILL_COMPONENT /datum/component/skill/tenacity
 #define MINISTRY_SKILL_COMPONENT /datum/component/skill/ministry
 #define CONDITIONING_SKILL_COMPONENT /datum/component/skill/conditioning
+#define SCAVENGING_SKILL_COMPONENT /datum/component/skill/scavenging
 
 /**
  * Trinary-Boolean helper that either returns null, or the skill level of a given skill component(which can be zero).

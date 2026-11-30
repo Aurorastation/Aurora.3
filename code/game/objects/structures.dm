@@ -71,6 +71,9 @@
 			playsound(user, hitsound, attacking_item.get_clamped_volume())
 
 /obj/structure/attack_hand(mob/living/user)
+	. = ..()
+	if(.)
+		return .
 	if((user.mutations & HULK) && !(user.isSynthetic()) && !(isvaurca(user)))
 		user.say(pick("RAAAAAAAARGH!!!", "HNNNNNNNNNGGGGGGH!!!", "GWAAAAAAAARRRHHH!!!", "NNNNNNNNGGGGGGGGHH!!!", "AAAAAAARRRGH!!!" ))
 		attack_generic(user, 25, "smashes")

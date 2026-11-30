@@ -143,6 +143,12 @@
 	 */
 	var/plant_yield_contribution = 1.35
 
+	/// The maximum possible positive or negative contribution to trash pile item find chance from morale modifiers.
+	var/scavenging_find_chance_contribution = 20.0
+
+	/// The maximum possible positive or negative contribution to failed-search injury chance from morale modifiers.
+	var/scavenging_injury_chance_contribution = 10.0
+
 	/// The maximum possible positive or negative percent modifier to plant harvesting speed
 	var/harvest_speed_contribution = 0.25
 
@@ -228,6 +234,7 @@
 	RegisterSignal(parent, COMSIG_GET_SURGERY_SUCCESS_MODIFIERS, PROC_REF(handle_surgery_modifiers), override = TRUE)
 	RegisterSignal(parent, COMSIG_GET_CRAFTING_MODIFIERS, PROC_REF(handle_crafting_speed), override = TRUE)
 	RegisterSignal(parent, COMSIG_PLANT_HARVESTER, PROC_REF(modify_yield), override = TRUE)
+	RegisterSignal(parent, COMSIG_TRASH_PILE_SEARCH, PROC_REF(handle_trash_pile_search), override = TRUE)
 	UPDATE_MORALE
 
 /datum/component/morale/Destroy()
@@ -255,6 +262,7 @@
 	UnregisterSignal(parent, COMSIG_GET_SURGERY_SUCCESS_MODIFIERS)
 	UnregisterSignal(parent, COMSIG_GET_CRAFTING_MODIFIERS)
 	UnregisterSignal(parent, COMSIG_PLANT_HARVESTER)
+	UnregisterSignal(parent, COMSIG_TRASH_PILE_SEARCH)
 	return ..()
 
 /**
@@ -439,5 +447,18 @@
 
 	*total_yield = *total_yield + plant_yield_contribution * morale_ratio
 	*doafter = *doafter * (1 - (harvest_speed_contribution * morale_ratio))
+
+/// Positive morale improves the chance of finding an item and reduces injury risk when searching a searchable pile. Negative morale has the opposite effect.
+/datum/component/morale/proc/handle_trash_pile_search(mob/owner, atom/pile, search_time, find_chance, injury_chance, list/modifiers)
+	SIGNAL_HANDLER
+	var/find_mod = round(scavenging_find_chance_contribution * morale_ratio, 0.1)
+	var/injury_mod = round(-scavenging_injury_chance_contribution * morale_ratio, 0.1)
+	*find_chance = clamp(*find_chance + (scavenging_find_chance_contribution * morale_ratio), 0, 100)
+	*injury_chance = *injury_chance - (scavenging_injury_chance_contribution * morale_ratio)
+	if(modifiers && (find_mod || injury_mod))
+		var/label = morale_ratio < 0 ? "Psychic Damage" : "Morale"
+		var/find_sign = find_mod >= 0 ? "+" : ""
+		var/injury_sign = injury_mod >= 0 ? "+" : ""
+		modifiers += "[label]: ([find_sign][find_mod]% find, [injury_sign][injury_mod]% injury)"
 
 #undef UPDATE_MORALE

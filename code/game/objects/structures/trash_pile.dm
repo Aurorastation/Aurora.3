@@ -5,28 +5,26 @@
 	icon_state = "randompile"
 	anchored = TRUE
 
-	var/list/searched_by // Characters that have searched this trashpile, with values of searched time.
 	var/mob/living/hider		// Someone or something hiding inside our pile
-
-	var/chance_alpha	= 79	// Alpha list is junk items and normal random stuff.
-	var/chance_beta		= 20	// Beta list is actually maybe some useful illegal items. If it's not alpha or gamma, it's beta.
-	var/chance_gamma	= 1		// Gamma list is unique items only, and will only spawn one of each. This is a sub-chance of beta chance.
-
-	//These are types that can only spawn once, and then will be removed from this list.
-	//Alpha and beta lists are in their respective procs.
-	var/list/unique_gamma = list(
-		/obj/item/hand_tele,
-		/obj/item/rfd/construction,
-		/obj/item/reagent_containers/hypospray/cmo,
-		/obj/item/gun/projectile/improvised_handgun/loaded,
-		/obj/item/gun/launcher/crossbow,
-		/obj/item/gun/launcher/pneumatic
-		)
 
 /obj/structure/trash_pile/Initialize()
 	. = ..()
 	if(icon_state == initial(icon_state))
 		icon_state = pick(icon_states(icon) - icon_state)
+	AddElement(/datum/element/searchable/trash_pile)
+	RegisterSignal(src, COMSIG_SEARCHABLE_SEARCH_START, PROC_REF(on_search_start), override = TRUE)
+	RegisterSignal(src, COMSIG_SEARCHABLE_SEARCH_FINISH, PROC_REF(on_search_finish), override = TRUE)
+
+/obj/structure/trash_pile/proc/on_search_start(datum/source, mob/user)
+	SIGNAL_HANDLER
+	if(hider)
+		to_chat(hider, SPAN_WARNING("[user] is searching the trash pile you're in!"))
+
+/obj/structure/trash_pile/proc/on_search_finish(datum/source, mob/user)
+	SIGNAL_HANDLER
+	if(eject_hider(50, user))
+		return COMPONENT_CANCEL_SEARCH
+	return NONE
 
 /obj/structure/trash_pile/mouse_drop_receive(atom/dropped, mob/user, params)
 	if(!Adjacent(user) || use_check_and_message(user))
@@ -60,36 +58,14 @@
 			H.visible_message("<b>[user]</b> starts taking \the [src] apart...", SPAN_NOTICE("You start taking \the [src] apart..."))
 			if(do_after(user, 2 MINUTES, src, DO_UNIQUE))
 				H.visible_message("<b>[user]</b> takes \the [src] apart.", SPAN_NOTICE("You takes \the [src] apart."))
+				var/datum/element/searchable/trash_pile/trash_ele = SSdcs.GetElement(list(/datum/element/searchable/trash_pile))
 				for(var/i = 1 to 5)
-					var/obj/item/I = give_item()
+					var/obj/item/I = trash_ele.produce_item(src)
 					I.forceMove(get_turf(src))
 				eject_hider(100, user)
 				qdel(src)
 			return
-		H.visible_message("<b>[user]</b> starts searching through \the [src]...", SPAN_NOTICE("You start searching through \the [src]..."))
-		if(hider)
-			to_chat(hider, SPAN_WARNING("[user] is searching the trash pile you're in!"))
-		//Do the searching
-		if(do_after(user, rand(4 SECONDS, 6 SECONDS), src, DO_UNIQUE))
-			var/unique_string = "[user.ckey]-[user.real_name]"
-			//If there was a hider, chance to reveal them
-			if(eject_hider(50, user))
-				return
-
-			// This person already searched through this pile
-			else if(unique_string in searched_by)
-				to_chat(H, SPAN_WARNING("You already searched through \the [src], you find nothing of value, though someone else might."))
-
-			//You found an item!
-			else
-				var/obj/item/I = give_item()
-				//We either have an item to hand over or we don't, at this point!
-				if(I)
-					LAZYADD(searched_by, unique_string)
-					H.put_in_hands(I)
-					to_chat(H, SPAN_NOTICE("You found \a [I]!"))
-	else
-		return ..()
+	return ..()
 
 /obj/structure/trash_pile/proc/eject_hider(var/chance, var/mob/user)
 	if(hider && prob(chance))
@@ -101,20 +77,28 @@
 		return TRUE
 	return FALSE
 
-/obj/structure/trash_pile/proc/give_item()
-	var/obj/item/I
-	var/luck = rand(1, 100)
-	if(luck <= chance_alpha)
-		I = produce_alpha_item()
-	else if(luck <= chance_alpha + chance_beta)
-		I = produce_beta_item()
-	else if(luck <= chance_alpha + chance_beta + chance_gamma)
-		I = produce_gamma_item()
-	return I
+/**
+ * Searchable element subtype containing the trash pile loot tables.
+ * Can be attached to any atom to make it searchable for trash pile loot.
+ */
+/datum/element/searchable/trash_pile
+	var/chance_alpha	= 79	// Alpha list is junk items and normal random stuff.
+	var/chance_beta		= 20	// Beta list is actually maybe some useful illegal items. If it's not alpha or gamma, it's beta.
+	var/chance_gamma	= 1		// Gamma list is unique items only, and will only spawn one of each per host. This is a sub-chance of beta chance.
 
-//Random lists
-/obj/structure/trash_pile/proc/produce_alpha_item()
-	var/list/possible_path = list(
+	/// Per-host copy of unique_gamma_template so each pile can only spawn each unique item once.
+	var/list/unique_gamma_by_host = list()
+
+	var/static/list/unique_gamma_template = list(
+		/obj/item/hand_tele,
+		/obj/item/rfd/construction,
+		/obj/item/reagent_containers/hypospray/cmo,
+		/obj/item/gun/projectile/improvised_handgun/loaded,
+		/obj/item/gun/launcher/crossbow,
+		/obj/item/gun/launcher/pneumatic
+		)
+
+	var/static/list/alpha_loot = list(
 		/obj/item/clothing/gloves/black = 5,
 		/obj/item/clothing/gloves/white = 5,
 		/obj/item/storage/backpack = 5,
@@ -186,15 +170,10 @@
 		/obj/item/clothing/mask/gas/voice = 1,
 		/obj/item/clothing/accessory/led_collar = 1,
 		/obj/item/spacecash/c100 = 1,
-		/obj/item/spacecash/c200 = 1,
-	)
+		/obj/item/spacecash/c200 = 1
+		)
 
-	var/path = pickweight(possible_path)
-	var/obj/item/I = new path()
-	return I
-
-/obj/structure/trash_pile/proc/produce_beta_item()
-	var/list/possible_path = list(
+	var/static/list/beta_loot = list(
 		/obj/item/storage/pill_bottle/mortaphenyl = 6,
 		/obj/item/storage/pill_bottle/minaphobin = 4,
 		/obj/item/storage/pill_bottle/inaprovaline = 4,
@@ -216,14 +195,34 @@
 		/obj/item/reagent_containers/pill/dexalin_plus = 1
 		)
 
-	var/path = pickweight(possible_path)
-	var/obj/item/I = new path()
+/datum/element/searchable/trash_pile/Detach(datum/source, ...)
+	unique_gamma_by_host -= source
+	return ..()
+
+/datum/element/searchable/trash_pile/produce_item(atom/source)
+	var/obj/item/I
+	var/luck = rand(1, 100)
+	if(luck <= chance_alpha)
+		I = produce_alpha_item()
+	else if(luck <= chance_alpha + chance_beta)
+		I = produce_beta_item()
+	else if(luck <= chance_alpha + chance_beta + chance_gamma)
+		I = produce_gamma_item(source)
 	return I
 
-/obj/structure/trash_pile/proc/produce_gamma_item()
-	var/path = pick_n_take(unique_gamma)
+/datum/element/searchable/trash_pile/proc/produce_alpha_item()
+	var/path = pickweight(alpha_loot)
+	return new path()
+
+/datum/element/searchable/trash_pile/proc/produce_beta_item()
+	var/path = pickweight(beta_loot)
+	return new path()
+
+/datum/element/searchable/trash_pile/proc/produce_gamma_item(atom/source)
+	if(!unique_gamma_by_host[source])
+		unique_gamma_by_host[source] = unique_gamma_template.Copy()
+	var/path = pick_n_take(unique_gamma_by_host[source])
 	if(path)
-		var/obj/item/I = new path()
-		return I
+		return new path()
 	else
 		return produce_beta_item()
