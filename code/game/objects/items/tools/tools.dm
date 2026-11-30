@@ -85,8 +85,8 @@
 	transform = tf
 
 /obj/item/screwdriver/get_belt_overlay()
-	var/mutable_appearance/body = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "screwdriver")
-	var/mutable_appearance/head = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "screwdriver_head")
+	var/mutable_appearance/body = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "screwdriver")
+	var/mutable_appearance/head = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "screwdriver_head")
 	body.color = color
 	head.AddOverlays(body)
 	return head
@@ -108,7 +108,7 @@
 
 	if(!istype(M) || user.a_intent == "help")
 		return ..()
-	if((target_zone != BP_EYES && target_zone != BP_HEAD) || M.eyes_protected(src, FALSE))
+	if(target_zone != BP_EYES || M.eyes_protected(src, FALSE))
 		return ..()
 	if((user.is_clumsy()) && prob(50))
 		M = user
@@ -167,8 +167,8 @@
 	transform = tf
 
 /obj/item/wirecutters/get_belt_overlay()
-	var/mutable_appearance/body = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "wirecutters")
-	var/mutable_appearance/head = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "wirecutters_head")
+	var/mutable_appearance/body = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "wirecutters")
+	var/mutable_appearance/head = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "wirecutters_head")
 	body.color = color
 	head.AddOverlays(body)
 	return head
@@ -490,7 +490,7 @@
 			to_chat(user, SPAN_WARNING("You are already heating \the [O]!"))
 			return
 		user.visible_message(SPAN_WARNING("[user] begins heating \the [O]..."), SPAN_WARNING("You start to heat \the [O]!"))
-		switch(alert("Are you sure you want to do this? It is quite dangerous and could get you in trouble.", "Heat up fuel tank", "No", "Yes"))
+		switch(tgui_alert(usr, "Are you sure you want to do this? It is quite dangerous and could get you in trouble.", "Heat up fuel tank", list("No", "Yes")))
 			if("Yes")
 				log_and_message_admins("is attempting to welderbomb", user)
 				to_chat(user, SPAN_ALERT("You start heating the fueltank..."))
@@ -587,7 +587,7 @@
 			if(M)
 				to_chat(M, SPAN_NOTICE("You switch the [src] on."))
 			else if(T)
-				T.visible_message(SPAN_DANGER("\The [src] turns on."))
+				T.visible_message(SPAN_DANGER("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 			playsound(loc, 'sound/items/welder_activate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 			force = 22
 			damtype = DAMAGE_BURN
@@ -606,7 +606,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch \the [src] off."))
 		else if(T)
-			T.visible_message(SPAN_WARNING("\The [src] turns off."))
+			T.visible_message(SPAN_WARNING("\The [src] turns off."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_deactivate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 3
 		damtype = DAMAGE_BRUTE
@@ -860,7 +860,7 @@
 	update_tool()
 
 /obj/item/powerdrill/set_initial_maptext()
-	held_maptext = SMALL_FONTS(7, "S")
+	held_maptext = MAPTEXT_SPESSFONT("S")
 
 /obj/item/powerdrill/MouseEntered(location, control, params)
 	. = ..()
@@ -877,13 +877,13 @@
 	if(tool == TOOL_SCREWDRIVER)
 		usesound = 'sound/items/drill_use.ogg'
 		icon_state = "impact_wrench-screw"
-		check_maptext(SMALL_FONTS(7, "S"))
+		check_maptext(MAPTEXT_SPESSFONT("S"))
 		tool_behaviour = TOOL_SCREWDRIVER
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_SCREWDRIVER = powerdrill_level), toolComp)
 	else if(tool == TOOL_WRENCH)
 		usesound = 'sound/items/air_wrench.ogg'
 		icon_state = "impact_wrench-wrench"
-		check_maptext(SMALL_FONTS(7, "W"))
+		check_maptext(MAPTEXT_SPESSFONT("W"))
 		tool_behaviour = TOOL_WRENCH
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_WRENCH = powerdrill_level), toolComp)
 
@@ -944,7 +944,7 @@
 		addtimer(CALLBACK(src, PROC_REF(endburn)), 120 SECONDS, TIMER_UNIQUE)
 
 /obj/item/steelwool/proc/endburn()
-	visible_message(SPAN_NOTICE("The steel wool burns out."))
+	visible_message(SPAN_NOTICE("The steel wool burns out."), visible_message_flags = LOCAL_MESSAGE)
 	if(ishuman(loc))
 		var/mob/living/carbon/human/user = loc
 		if(!user.gloves)

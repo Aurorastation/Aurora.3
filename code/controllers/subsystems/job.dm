@@ -306,11 +306,13 @@ SUBSYSTEM_DEF(jobs)
 		//Equip job items.
 		Debug("ER/([H]): Equipping custom loadout.")
 		job.pre_equip(H)
-		job.setup_account(H)
+		var/physical_starting_funds = job.setup_account(H)
 		job.after_spawn(H)
 		EquipCustom(H, job, H.client.prefs, custom_equip_leftovers, spawn_in_storage, custom_equip_slots)
 
 		job.equip(H)
+		if(!isnull(physical_starting_funds))
+			job.equip_starting_funds(H, physical_starting_funds)
 
 		spawn_in_storage += EquipCustomDeferred(H, H.client.prefs, custom_equip_leftovers, custom_equip_slots)
 	else
@@ -460,7 +462,7 @@ SUBSYSTEM_DEF(jobs)
 		GLOB.global_announcer.autosay("[H.real_name], [H.mind.role_alt_title], has entered long-term storage.", "[SSatlas.current_map.dock_name] Cryogenic Oversight")
 
 		H.visible_message(SPAN_NOTICE("[H.name] makes their way to the [SSatlas.current_map.dock_short]'s cryostorage, and departs."),
-							SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s cryostorage, and depart."), range = 3)
+							SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s cryostorage, and depart."), vision_distance = 3)
 
 		DespawnMob(H)
 	else
@@ -468,7 +470,7 @@ SUBSYSTEM_DEF(jobs)
 			GLOB.global_announcer.autosay("[H.real_name], [H.mind.role_alt_title], has entered robotic storage.", "[SSatlas.current_map.dock_name] Robotic Oversight")
 
 			H.visible_message(SPAN_NOTICE("[H.name] makes their way to the [SSatlas.current_map.dock_short]'s robotic storage, and departs."),
-								SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s robotic storage, and depart."), range = 3)
+								SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s robotic storage, and depart."), vision_distance = 3)
 
 		DespawnMob(H)
 
