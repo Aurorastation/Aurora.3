@@ -25,22 +25,23 @@
 
 	// Regions are drawn as smoothed closed shapes through "points".
 	// "label_at" is optional; the label is put at the average of the points otherwise.
+	// "short_name" is optional; used where space is tight, like the stargazer hologram title.
 	"regions": [
-		{ "id": "biesel", "name": "Republic of Biesel", "color": "#5a6cff", "label_at": [3, -4],
+		{ "id": "biesel", "name": "Republic of Biesel", "short_name": "Biesel", "color": "#5a6cff", "label_at": [3, -4],
 			"points": [[-5, 5.5], [3, 6], [10.5, 5.5], [16, -2.5], [15.5, -8], [8, -10.5], [-0.5, -10.8], [-6.5, -7.7], [-8, -3.3], [-6, 2.5]] },
-		{ "id": "sol", "name": "Solarian Alliance", "color": "#ffb340", "label_at": [-15, 3],
+		{ "id": "sol", "name": "Solarian Alliance", "short_name": "Sol Alliance", "color": "#ffb340", "label_at": [-15, 3],
 			"points": [[-20, 12], [-12, 15.5], [-7, 16.5], [-3, 13], [5, 13], [10.5, 7.5], [6, 6.5], [-5, 6.2], [-8.5, 0], [-7.5, -8.5], [-10, -9.5], [-17, -7], [-22, -3], [-23, 4]] },
-		{ "id": "coalition", "name": "Coalition of Colonies", "color": "#40d0ff", "label_at": [24, 6],
+		{ "id": "coalition", "name": "Coalition of Colonies", "short_name": "Coalition", "color": "#40d0ff", "label_at": [24, 6],
 			"points": [[12, 25], [25, 25.5], [38, 22], [44, 12], [45, -3], [42, -16], [35, -15], [25, -11.5], [17, -9], [16.5, -2], [12, 6.5], [4, 14], [-2, 15.5], [3, 17.5], [10, 18]] },
-		{ "id": "nralakk", "name": "Nralakk Federation", "color": "#50ff60", "label_at": [-38, 5],
+		{ "id": "nralakk", "name": "Nralakk Federation", "short_name": "Nralakk", "color": "#50ff60", "label_at": [-38, 5],
 			"points": [[-34, 29], [-25, 29], [-20, 24], [-23.5, 17], [-23, 11], [-26.5, 0], [-25.5, -9], [-23.5, -15], [-35, -15.5], [-43, -11], [-44, 1], [-43, 16], [-38, 25]] },
-		{ "id": "elyra", "name": "Republic of Elyra", "color": "#ffa020", "label_at": [7, -14.5],
+		{ "id": "elyra", "name": "Republic of Elyra", "short_name": "Elyra", "color": "#ffa020", "label_at": [7, -14.5],
 			"points": [[-3, -12], [5, -11.8], [12, -12.5], [18.5, -13], [18, -20.5], [14.5, -23], [5, -22.5], [-3, -17]] },
-		{ "id": "hegemony", "name": "Izweski Hegemony", "color": "#ff5030", "label_at": [-6, -25],
+		{ "id": "hegemony", "name": "Izweski Hegemony", "short_name": "Hegemony", "color": "#ff5030", "label_at": [-6, -25],
 			"points": [[-14, -20], [-6, -19.5], [-1.5, -25], [-3, -30], [-8, -29.5], [-13, -25.5]] },
-		{ "id": "dominia", "name": "Empire of Dominia", "color": "#ff3040", "label_at": [-21.5, -27],
+		{ "id": "dominia", "name": "Empire of Dominia", "short_name": "Dominia", "color": "#ff3040", "label_at": [-21.5, -27],
 			"points": [[-27.5, -21], [-20, -16], [-15, -16.5], [-16, -26], [-22, -29.5], [-27.5, -27]] },
-		{ "id": "adhomai", "name": "People's Republic of Adhomai", "color": "#e040ff", "label_at": [5, -29.5],
+		{ "id": "adhomai", "name": "People's Republic of Adhomai", "short_name": "PRA", "color": "#e040ff", "label_at": [5, -29.5],
 			"points": [[0, -30.5], [8.5, -28.5], [10.5, -31], [7, -34], [0, -34]] },
 		{ "id": "hieroaetheria", "name": "Hieroaetheria", "color": "#d040e0", "label_at": [-10.5, 20.5],
 			"points": [[-15, 24], [-8.5, 25], [-7.5, 21.5], [-13.5, 20]] },

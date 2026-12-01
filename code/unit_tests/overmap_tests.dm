@@ -260,3 +260,24 @@
 		return TEST_FAIL("Starmap data is invalid:\n[jointext(errors, "\n")]")
 	TEST_PASS("Starmap data is valid: [length(poi_ids)] POIs, [length(region_ids)] regions.")
 	return TRUE
+
+/datum/unit_test/starmap_shall_render
+	name = "OVERMAP: Starmap shall render to an icon via bapi"
+	groups = list("generic")
+
+/datum/unit_test/starmap_shall_render/start_test()
+	var/datum/starmap/starmap = get_starmap()
+	var/icon/result = starmap.render_icon(list(
+		"center" = list(0, 0),
+		"radius_ly" = 14,
+		"radius_px" = 40,
+		"width" = 96,
+		"height" = 96,
+		"mask" = "icons/obj/machinery/stargazer_starmap_mask.png",
+	))
+	if(!result)
+		return TEST_FAIL("Starmap failed to render; see the bapi error above.")
+	if(result.Width() != 96 || result.Height() != 96)
+		return TEST_FAIL("Starmap rendered at the wrong size: [result.Width()]x[result.Height()], expected 96x96.")
+	TEST_PASS("Starmap rendered successfully.")
+	return TRUE

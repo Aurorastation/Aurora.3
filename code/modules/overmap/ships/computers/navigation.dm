@@ -7,7 +7,7 @@
 	light_color = LIGHT_COLOR_CYAN
 	circuit = /obj/item/circuitboard/ship/navigation
 	/// Current galactic position on the starmap, in light-years (Tau Ceti is 0,0).
-	/// Temporary, for testing, until it is decided where the galactic position should actually live.
+	/// Temporary, for testing, until it is decided where the galactic position should actually live. See get_starmap_position().
 	var/starmap_x = -1.5
 	var/starmap_y = -6
 
@@ -71,8 +71,9 @@
 	data["heading"] = connected.get_heading() ? dir2angle(connected.get_heading()) : 0
 	data["ETAnext"] = get_eta()
 	data["viewing"] = viewing_overmap(user)
-	data["starmap_x"] = starmap_x
-	data["starmap_y"] = starmap_y
+	var/list/starmap_position = get_starmap_position(src)
+	data["starmap_x"] = starmap_position[1]
+	data["starmap_y"] = starmap_position[2]
 
 	return data
 
