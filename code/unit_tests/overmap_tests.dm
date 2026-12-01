@@ -212,3 +212,51 @@
 	if(test_status == UNIT_TEST_PASSED)
 		TEST_PASS("All [tested_munitions] loadable ship munitions reconstructed; every explosive impact queued an explosion.")
 	return TRUE
+
+/datum/unit_test/starmap_data_shall_be_valid
+	name = "OVERMAP: Starmap data shall load and be valid"
+	groups = list("generic")
+
+/datum/unit_test/starmap_data_shall_be_valid/start_test()
+	var/datum/starmap/starmap = get_starmap()
+	if(starmap.load_error || !islist(starmap.data))
+		return TEST_FAIL("Starmap data failed to load: [starmap.load_error || "decoded to a non-list"]")
+
+	var/list/errors = list()
+	var/list/region_ids = list()
+	for(var/list/region in starmap.get_regions())
+		var/id = region["id"]
+		if(!id || !region["name"])
+			errors += "Region [id || "(no id)"] is missing an id or name."
+			continue
+		if(region_ids[id])
+			errors += "Region id '[id]' is duplicated."
+		region_ids[id] = TRUE
+		var/list/points = region["points"]
+		if(!islist(points) || length(points) < 3)
+			errors += "Region '[id]' needs at least 3 points."
+			continue
+		for(var/list/point in points)
+			if(!islist(point) || length(point) != 2 || !isnum(point[1]) || !isnum(point[2]))
+				errors += "Region '[id]' has an invalid point; points must be \[x, y\]."
+				break
+
+	var/list/poi_ids = list()
+	for(var/list/poi in starmap.get_pois())
+		var/id = poi["id"]
+		if(!id || !poi["name"])
+			errors += "POI [id || "(no id)"] is missing an id or name."
+			continue
+		if(poi_ids[id])
+			errors += "POI id '[id]' is duplicated."
+		poi_ids[id] = TRUE
+		var/list/pos = poi["pos"]
+		if(!islist(pos) || length(pos) != 2 || !isnum(pos[1]) || !isnum(pos[2]))
+			errors += "POI '[id]' has an invalid pos; it must be \[x, y\]."
+		if(poi["region"] && !region_ids[poi["region"]])
+			errors += "POI '[id]' references unknown region '[poi["region"]]'."
+
+	if(length(errors))
+		return TEST_FAIL("Starmap data is invalid:\n[jointext(errors, "\n")]")
+	TEST_PASS("Starmap data is valid: [length(poi_ids)] POIs, [length(region_ids)] regions.")
+	return TRUE
