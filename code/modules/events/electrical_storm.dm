@@ -67,6 +67,30 @@
 		to_chat(victim, SPAN_DANGER("Your [heart.name] skips a beat and sputters as ambient electricity surges through your chest!"))
 		heart.take_surge_damage(rand(severity * 10, severity * 20) * heart.emp_coeff)
 
+	for(var/list/arm_check in list(list(victim.l_hand, BP_L_ARM, BP_L_HAND), list(victim.r_hand, BP_R_ARM, BP_R_HAND)))
+		var/obj/item/held_item = arm_check[1]
+		if(!held_item)
+			continue
+		for(var/i = 2, i <= length(arm_check), i++)
+			var/obj/item/organ/external/arm = victim.get_organ(arm_check[i])
+			if(arm && BP_IS_ROBOTIC(arm))
+				victim.visible_message(
+					SPAN_DANGER("[victim] drops \the [held_item] as their [arm.name] spasms from the electrical surge!"),
+					SPAN_DANGER("Your [arm.name] spasms from the electrical surge, making you drop \the [held_item]!")
+				)
+				victim.drop_from_inventory(held_item)
+				break
+
+	for(var/leg_tag in list(BP_L_LEG, BP_R_LEG, BP_L_FOOT, BP_R_FOOT))
+		var/obj/item/organ/external/leg = victim.get_organ(leg_tag)
+		if(leg && BP_IS_ROBOTIC(leg))
+			victim.visible_message(
+				SPAN_DANGER("[victim]'s [leg.name] gives out, sending them crashing to the floor!"),
+				SPAN_DANGER("Your [leg.name] locks up from the electrical surge, sending you crashing to the floor!")
+			)
+			victim.Weaken(rand(severity * 2, severity * 4))
+			break
+
 /datum/event/electrical_storm/end(faked)
 	..()
 
