@@ -29,7 +29,9 @@
 /obj/structure/machinery/supply_endpoint/receiver/get_control_data(mob/user)
 	. = ..()
 	.["endpoint_type"] = "receiver"
-	.["stored_metal"] = stored_metal
+	var/obj/structure/machinery/supply_endpoint/receiver/storage = get_metal_storage()
+	.["stored_metal"] = storage.stored_metal
+	.["metal_capacity"] = storage.get_metal_capacity()
 	.["pod_metal_cost"] = pod_metal_cost
 	.["drop_zones"] = list()
 	var/list/zones = get_drop_zones()
@@ -120,6 +122,8 @@
 		return FALSE
 	if(!active_pod.can_launch_payload(user))
 		return FALSE
+	if(!active_pod.has_launch_fuel(src, null, user))
+		return FALSE
 	var/list/candidates = get_supply_drop_turfs(zone, shuttle)
 	if(!length(candidates))
 		to_chat(user, SPAN_WARNING("There is no clear ground for a supply pod in that landing zone."))
@@ -169,14 +173,15 @@
 	if(!(pod_type in list(/obj/structure/supply_pod, /obj/structure/supply_pod/personnel)))
 		return FALSE
 	var/obj/structure/machinery/supply_console/computer = linked_console
-	if(busy || !computer || !computer.has_linked_pad())
+	if(busy || !computer || !computer.controls_pad(src))
 		return FALSE
 	if(active_pod)
 		to_chat(user, SPAN_WARNING("[src] already has an assigned supply pod."))
 		return FALSE
 
-	if(stored_metal < pod_metal_cost)
-		to_chat(user, SPAN_WARNING("[src] requires [pod_metal_cost] sheets of steel. It currently contains [stored_metal]."))
+	var/obj/structure/machinery/supply_endpoint/receiver/storage = get_metal_storage()
+	if(storage.stored_metal < pod_metal_cost)
+		to_chat(user, SPAN_WARNING("[src] requires [pod_metal_cost] sheets of steel. It currently contains [storage.stored_metal]."))
 		return FALSE
 
 	if(!has_clear_docking_area())
@@ -193,12 +198,12 @@
 		to_chat(user, SPAN_WARNING("Pod manufacturing was interrupted."))
 		return FALSE
 
-	if(QDELETED(src) || QDELETED(computer) || !computer.has_linked_pad() || computer.linked_pad != src)
+	if(QDELETED(src) || QDELETED(computer) || !computer.controls_pad(src) || QDELETED(storage))
 		return FALSE
-	if(!is_operational() || !computer.is_operational() || active_pod || stored_metal < pod_metal_cost || !has_clear_docking_area())
+	if(!is_operational() || !computer.is_operational() || active_pod || storage.stored_metal < pod_metal_cost || !has_clear_docking_area())
 		return FALSE
 
-	stored_metal -= pod_metal_cost
+	storage.stored_metal -= pod_metal_cost
 
 	active_pod = new pod_type(get_docking_turf())
 	active_pod.construction_metal_cost = pod_metal_cost
@@ -252,6 +257,8 @@
 
 	if(!active_pod.can_launch_payload(user))
 		return FALSE
+	if(!active_pod.has_launch_fuel(origin, destination, user))
+		return FALSE
 
 	busy = TRUE
 	origin.busy = TRUE
@@ -286,9 +293,10 @@
 	to_chat(user, SPAN_NOTICE("The supply connection has been terminated."))
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/insert_metal(obj/item/attacking_item, mob/user)
+	var/obj/structure/machinery/supply_endpoint/receiver/storage = get_metal_storage()
 	if(istype(attacking_item, /obj/item/stack/material/steel))
 		var/obj/item/stack/material/steel/steel = attacking_item
-		var/needed = max(pod_metal_cost - stored_metal, 0)
+		var/needed = max(storage.get_metal_capacity() - storage.stored_metal, 0)
 
 		if(!needed)
 			to_chat(user, SPAN_WARNING("[src] already contains enough steel."))
@@ -299,9 +307,15 @@
 		if(!steel.use(inserted))
 			return TRUE
 
-		stored_metal += inserted
+		storage.stored_metal += inserted
 
-		to_chat(user, SPAN_NOTICE("You insert [inserted] steel sheet\s into [src]. It now contains [stored_metal]/[pod_metal_cost]."))
+		to_chat(user, SPAN_NOTICE("You insert [inserted] steel sheet\s into [src]. It now contains [storage.stored_metal]/[storage.get_metal_capacity()]."))
 		return TRUE
 
 	return FALSE
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_metal_storage()
+	return src
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_metal_capacity()
+	return pod_metal_cost

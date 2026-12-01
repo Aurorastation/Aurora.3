@@ -9,9 +9,11 @@
 
 	var/obj/structure/machinery/supply_endpoint/linked_pad
 	var/obj/structure/machinery/rotating_alarm/supply_console/landing_alarm
+	var/obj/item/tank/fuel_tank
 
 /obj/structure/machinery/supply_console/Initialize(mapload, d = 0)
 	. = ..()
+	fuel_tank = new /obj/item/tank/hydrogen(src)
 	landing_alarm = new(src)
 	vis_contents += landing_alarm
 	update_icon()
@@ -23,9 +25,73 @@
 		link_to_pad(pad)
 
 /obj/structure/machinery/supply_console/Destroy()
+	get_available_fuel()
 	unlink_pad()
 	QDEL_NULL(landing_alarm)
+	if(fuel_tank && !QDELETED(fuel_tank) && get_turf(src))
+		fuel_tank.forceMove(get_turf(src))
+		fuel_tank = null
+	else
+		QDEL_NULL(fuel_tank)
 	return ..()
+
+/obj/structure/machinery/supply_console/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "The installed hydrogen tank supplies fuel to docked pods. Use Refuel Pod to fill the selected bay's pod, or Eject Tank to replace the tank."
+	. += "Each flight consumes one mol of hydrogen. An outbound pad transfer requires two mol, reserving fuel for the return. One-way deliveries require one mol."
+
+/obj/structure/machinery/supply_console/proc/get_available_fuel()
+	if(!fuel_tank || QDELETED(fuel_tank) || fuel_tank.loc != src)
+		fuel_tank = null
+		return 0
+	return fuel_tank.air_contents ? fuel_tank.air_contents.get_gas(GAS_HYDROGEN) : 0
+
+/obj/structure/machinery/supply_console/proc/insert_fuel_tank(obj/item/tank/tank, mob/user)
+	get_available_fuel()
+	if(fuel_tank)
+		to_chat(user, SPAN_WARNING("Eject the installed fuel tank through the computer first."))
+		return FALSE
+	if(!istype(tank) || QDELETED(tank) || !user || user.incapacitated() || user.restrained() || !Adjacent(user))
+		return FALSE
+	if(!tank.air_contents || tank.air_contents.get_gas(GAS_HYDROGEN) <= 0)
+		to_chat(user, SPAN_WARNING("The pod fuel system requires a tank containing hydrogen."))
+		return FALSE
+	if(!user.unEquip(tank, target = src) || tank.loc != src)
+		return FALSE
+	fuel_tank = tank
+	to_chat(user, SPAN_NOTICE("You install [tank] in [src]."))
+	return TRUE
+
+/obj/structure/machinery/supply_console/proc/eject_fuel_tank(mob/user)
+	get_available_fuel()
+	if(!fuel_tank || !get_turf(src))
+		return FALSE
+	var/obj/item/tank/tank = fuel_tank
+	if(!tank.forceMove(get_turf(src)))
+		return FALSE
+	fuel_tank = null
+	if(user && Adjacent(user))
+		user.put_in_hands(tank)
+	to_chat(user, SPAN_NOTICE("You eject [tank] from [src]."))
+	return TRUE
+
+/obj/structure/machinery/supply_console/proc/refuel_pod(obj/structure/machinery/supply_endpoint/pad, mob/user)
+	if(!is_operational() || !controls_pad(pad) || !pad.is_operational() || pad.busy)
+		return FALSE
+	var/obj/structure/supply_pod/pod = pad.get_assigned_pod()
+	if(!pod || QDELETED(pod) || pod.pod_state != SUPPLY_POD_DOCKED || pod.current_endpoint != pad || !isturf(pod.loc) || get_turf(pod) != pad.get_docking_turf())
+		to_chat(user, SPAN_WARNING("A pod must be docked at the selected bay before it can be refueled."))
+		return FALSE
+	var/transferred = min(get_available_fuel(), max(SUPPLY_POD_FUEL_CAPACITY - pod.fuel, 0))
+	if(transferred <= 0)
+		to_chat(user, SPAN_WARNING("The pod is already full, or the computer has no hydrogen available."))
+		return FALSE
+	fuel_tank.air_contents.adjust_gas(GAS_HYDROGEN, -transferred)
+	START_PROCESSING(SSprocessing, fuel_tank)
+	fuel_tank.update_gauge()
+	pod.fuel += transferred
+	to_chat(user, SPAN_NOTICE("You transfer [round(transferred, 0.01)] mol of hydrogen to [pod]. Its fuel reserve is now [round(pod.fuel, 0.01)]/[SUPPLY_POD_FUEL_CAPACITY] mol."))
+	return TRUE
 
 /obj/structure/machinery/supply_console/powered(chan = -1, area/check_area = null)
 	// Unlinked computers can be configured offline; planetside pads supply their own power.
@@ -43,8 +109,7 @@
 	if(active)
 		AddOverlays(image('icons/obj/machinery/telecomms.dmi', "hub_lights"))
 		AddOverlays(emissive_appearance('icons/obj/machinery/telecomms.dmi', "hub_lights"))
-	var/obj/structure/supply_pod/pod = active ? linked_pad.get_assigned_pod() : null
-	var/warn_landing = pod && pod.arrival_warned && pod.transit_destination == linked_pad
+	var/warn_landing = active && linked_pad.has_incoming_pod()
 	if(landing_alarm && landing_alarm.on != !!warn_landing)
 		landing_alarm.toggle_state()
 
@@ -52,7 +117,10 @@
 	return !QDELETED(src) && !(stat & (BROKEN|NOPOWER))
 
 /obj/structure/machinery/supply_console/proc/pad_in_range(obj/structure/machinery/supply_endpoint/pad)
-	return istype(pad) && !QDELETED(pad) && isturf(loc) && isturf(pad.loc) && z == pad.z && get_dist(src, pad) <= 1
+	return istype(pad) && !QDELETED(pad) && isturf(loc) && isturf(pad.loc) && z == pad.z && pad.get_console_distance(src) <= pad.console_link_range
+
+/obj/structure/machinery/supply_console/proc/controls_pad(obj/structure/machinery/supply_endpoint/pad)
+	return has_linked_pad() && (pad in linked_pad.get_controlled_pads()) && pad.linked_console == src
 
 /obj/structure/machinery/supply_console/proc/has_linked_pad()
 	if(pad_in_range(linked_pad) && linked_pad.linked_console == src)
@@ -62,8 +130,10 @@
 	return FALSE
 
 /obj/structure/machinery/supply_console/proc/link_to_pad(obj/structure/machinery/supply_endpoint/pad, mob/user)
+	if(istype(pad))
+		pad = pad.get_console_anchor()
 	if(!pad_in_range(pad))
-		to_chat(user, SPAN_WARNING("The supply pad must be next to this computer."))
+		to_chat(user, SPAN_WARNING("The supply pad is outside this computer's connection range."))
 		return FALSE
 	if(has_linked_pad() && linked_pad != pad)
 		to_chat(user, SPAN_WARNING("This computer is already linked to a supply pad."))
@@ -73,15 +143,18 @@
 		return FALSE
 
 	linked_pad = pad
-	pad.linked_console = src
+	for(var/obj/structure/machinery/supply_endpoint/bay in pad.get_controlled_pads())
+		bay.linked_console = src
 	power_change()
 	return TRUE
 
 /obj/structure/machinery/supply_console/proc/unlink_pad()
 	var/obj/structure/machinery/supply_endpoint/old_pad = linked_pad
 	linked_pad = null
-	if(old_pad && old_pad.linked_console == src)
-		old_pad.linked_console = null
+	if(old_pad)
+		for(var/obj/structure/machinery/supply_endpoint/bay in old_pad.get_controlled_pads())
+			if(bay.linked_console == src)
+				bay.linked_console = null
 	power_change()
 	return old_pad
 
@@ -93,6 +166,9 @@
 	return TRUE
 
 /obj/structure/machinery/supply_console/attackby(obj/item/attacking_item, mob/user, params)
+	if(istype(attacking_item, /obj/item/tank))
+		insert_fuel_tank(attacking_item, user)
+		return TRUE
 	if(is_operational() && has_linked_pad() && istype(linked_pad, /obj/structure/machinery/supply_endpoint/receiver))
 		var/obj/structure/machinery/supply_endpoint/receiver/receiver = linked_pad
 		if(receiver.insert_metal(attacking_item, user))
@@ -111,11 +187,24 @@
 	data["pad_linked"] = pad_linked
 	data["pad_name"] = linked_pad?.name
 	data["computer_operational"] = is_operational()
+	data["fuel_available"] = get_available_fuel()
+	data["fuel_tank"] = fuel_tank?.name
+	data["fuel_per_flight"] = SUPPLY_POD_FUEL_PER_FLIGHT
 	data["operational"] = is_operational() && pad_linked && linked_pad.is_operational()
+	if(pad_linked)
+		data["any_bay_busy"] = linked_pad.any_bay_busy()
+		var/list/bays = linked_pad.get_controlled_pads()
+		if(length(bays) > 1)
+			data["bays"] = list()
+			for(var/obj/structure/machinery/supply_endpoint/bay in bays)
+				var/list/bay_data = bay.get_control_data(user)
+				bay_data["pad_name"] = bay.name
+				bay_data["operational"] = is_operational() && bay.is_operational()
+				data["bays"] += list(bay_data)
 	data["pads"] = list()
 	if(!pad_linked)
-		for(var/obj/structure/machinery/supply_endpoint/pad in range(1, src))
-			if(!pad_in_range(pad))
+		for(var/obj/structure/machinery/supply_endpoint/pad in (GLOB.supply_receivers + GLOB.supply_platforms))
+			if(pad.get_console_anchor() != pad || !pad_in_range(pad))
 				continue
 			if(pad.linked_console && pad.linked_console.has_linked_pad())
 				continue
@@ -132,6 +221,8 @@
 		return
 	if(!is_operational())
 		return
+	if(action == "eject_fuel_tank")
+		return eject_fuel_tank(ui.user)
 
 	if(action == "link_pad")
 		var/obj/structure/machinery/supply_endpoint/pad = locate(params["ref"])
@@ -139,14 +230,17 @@
 	if(!has_linked_pad())
 		return
 	if(action == "unlink_pad")
-		if(linked_pad.busy)
+		if(linked_pad.any_bay_busy())
 			to_chat(ui.user, SPAN_WARNING("The computer cannot be unlinked while the pad is busy."))
 			return TRUE
 		unlink_pad()
 		return TRUE
-	if(linked_pad.busy || !linked_pad.is_operational())
+	var/obj/structure/machinery/supply_endpoint/target = linked_pad.get_control_target(params)
+	if(!target || target.busy || !target.is_operational())
 		return
-	return linked_pad.handle_control_action(action, params, ui.user)
+	if(action == "refuel")
+		return refuel_pod(target, ui.user)
+	return target.handle_control_action(action, params, ui.user)
 
 /// A console-mounted beacon, powered by the same supply as its computer.
 /obj/structure/machinery/rotating_alarm/supply_console

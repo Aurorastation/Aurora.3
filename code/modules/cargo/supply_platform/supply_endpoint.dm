@@ -14,6 +14,7 @@
 	var/max_teleport_range = 1
 	/// Deployable planetside endpoints carry an internal charge and ignore area power.
 	var/requires_external_power = TRUE
+	var/console_link_range = 1
 	/// Grating and corner rails belonging to this pad.
 	var/list/platform_tiles = list()
 	var/list/platform_railings = list()
@@ -317,10 +318,44 @@
 	data["pod_eta"] = pod ? pod.get_remaining_travel_time() : 0
 	data["pod_incoming"] = pod && pod.transit_destination == src
 	data["pod_destination"] = pod?.get_destination_name()
+	data["pod_fuel"] = pod ? pod.fuel : 0
+	data["pod_fuel_capacity"] = SUPPLY_POD_FUEL_CAPACITY
+	data["pod_can_send"] = pod && linked_endpoint && pod.has_launch_fuel(src, linked_endpoint)
+	data["pod_can_drop"] = pod && pod.has_launch_fuel(src, null)
 	return data
 
 /obj/structure/machinery/supply_endpoint/proc/get_assigned_pod()
 	return null
+
+/// A multi-bay receiver exposes each bay as an independent transfer endpoint.
+/obj/structure/machinery/supply_endpoint/proc/get_controlled_pads()
+	return list(src)
+
+/obj/structure/machinery/supply_endpoint/proc/get_console_anchor()
+	return src
+
+/obj/structure/machinery/supply_endpoint/proc/get_console_distance(obj/structure/machinery/supply_console/computer)
+	return get_dist(src, computer)
+
+/obj/structure/machinery/supply_endpoint/proc/get_control_target(list/params)
+	var/list/pads = get_controlled_pads()
+	var/bay = isnull(params["bay"]) ? 1 : params["bay"]
+	if(!isnum(bay) || bay != round(bay) || bay < 1 || bay > length(pads))
+		return null
+	return pads[bay]
+
+/obj/structure/machinery/supply_endpoint/proc/any_bay_busy()
+	for(var/obj/structure/machinery/supply_endpoint/pad in get_controlled_pads())
+		if(pad.busy)
+			return TRUE
+	return FALSE
+
+/obj/structure/machinery/supply_endpoint/proc/has_incoming_pod()
+	for(var/obj/structure/machinery/supply_endpoint/pad in get_controlled_pads())
+		var/obj/structure/supply_pod/pod = pad.get_assigned_pod()
+		if(pod && pod.arrival_warned && pod.transit_destination == pad)
+			return TRUE
+	return FALSE
 
 /obj/structure/machinery/supply_endpoint/proc/warn_pod_arrival(obj/structure/supply_pod/pod)
 	var/remaining = pod.get_remaining_travel_time()

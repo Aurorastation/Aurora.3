@@ -109,6 +109,111 @@
 	TEST_PASS("Both packs deploy the correct pad and linked computer in every orientation, using the same footprint as their preview.")
 	return TRUE
 
+/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test
+	requires_external_power = FALSE
+
+/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/within_supply_range(obj/structure/machinery/supply_endpoint/target)
+	return TRUE
+
+/datum/unit_test/supply_horizon_receiver
+	name = "CARGO: Horizon receiver supports two independent pods through one nearby computer"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_horizon_receiver/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the Horizon receiver test.")
+	var/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/second_bay = receiver.second_bay
+	TEST_ASSERT_NOTNULL(second_bay, "The Horizon receiver did not create its second bay.")
+	TEST_ASSERT_EQUAL(get_turf(second_bay), locate(8, 10, test_z), "The second landing tile is not two tiles north of the first.")
+	TEST_ASSERT_EQUAL(length(receiver.platform_tiles) + 2, 15, "The assembly does not have a 3x5 grating platform.")
+	TEST_ASSERT_EQUAL(length(receiver.platform_border), 0, "The assembly still has curbs or stairs.")
+	TEST_ASSERT_EQUAL(length(receiver.platform_railings), 5, "The assembly did not replace its former curbs with railings.")
+	TEST_ASSERT_EQUAL(length(second_bay.platform_tiles), 0, "The second bay created a duplicate platform.")
+	for(var/obj/structure/railing/supply_platform/railing in receiver.platform_railings)
+		TEST_ASSERT(get_turf(railing) in receiver.get_loading_turfs() + second_bay.get_loading_turfs(), "A railing was placed outside the grating.")
+		TEST_ASSERT(railing.dir == NORTH || railing.dir == EAST, "A railing does not face a former curb edge.")
+	var/list/platform_parts = receiver.platform_tiles.Copy() + receiver.platform_railings
+
+	// This computer is six tiles from both landing centres, but five from the grating.
+	var/obj/structure/machinery/supply_console/computer = new(locate(2, 10, test_z))
+	var/list/data = computer.ui_data(null)
+	var/found_receiver = FALSE
+	for(var/list/pad_data in data["pads"])
+		if(pad_data["ref"] == REF(receiver))
+			found_receiver = TRUE
+	TEST_ASSERT(found_receiver, "A Horizon receiver within five tiles of its grating was not offered for linking.")
+	TEST_ASSERT(computer.link_to_pad(second_bay), "The computer could not link through the second bay.")
+	TEST_ASSERT_EQUAL(computer.linked_pad, receiver, "Linking through the second bay did not select the shared assembly.")
+	TEST_ASSERT(computer.controls_pad(receiver) && computer.controls_pad(second_bay), "The computer does not control both bays.")
+	data = computer.ui_data(null)
+	TEST_ASSERT_EQUAL(length(data["bays"]), 2, "The computer did not expose both bays to the selector.")
+	TEST_ASSERT_EQUAL(receiver.get_control_target(list("bay" = 2)), second_bay, "Selecting Bay 2 routes commands to the wrong endpoint.")
+	TEST_ASSERT_NULL(receiver.get_control_target(list("bay" = 3)), "An invalid bay selection was accepted.")
+	TEST_ASSERT_EQUAL(second_bay.get_metal_storage(), receiver, "Bay 2 does not use the shared steel reserve.")
+	TEST_ASSERT_EQUAL(receiver.get_metal_capacity(), 2 * receiver.pod_metal_cost, "The steel reserve cannot hold two pods' construction cost.")
+	computer.forceMove(locate(1, 10, test_z))
+	TEST_ASSERT(!computer.has_linked_pad(), "A computer more than five tiles from the platform retained control.")
+	TEST_ASSERT_NULL(second_bay.linked_console, "Moving the computer out of range left Bay 2 reserved.")
+	computer.forceMove(locate(2, 10, test_z))
+	TEST_ASSERT(computer.link_to_pad(receiver), "The computer could not reconnect after returning within range.")
+
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/first_platform = new(locate(18, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/second_platform = new(locate(24, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(first_platform, null), "Bay 1 could not establish its connection.")
+	TEST_ASSERT(second_bay.connect_endpoint(second_platform, null), "Bay 2 could not establish an independent connection.")
+	var/obj/structure/supply_pod/first_pod = new(get_turf(receiver))
+	var/obj/structure/supply_pod/second_pod = new /obj/structure/supply_pod/personnel(get_turf(second_bay))
+	receiver.active_pod = first_pod
+	first_pod.owning_receiver = receiver
+	first_pod.current_endpoint = receiver
+	second_bay.active_pod = second_pod
+	second_pod.owning_receiver = second_bay
+	second_pod.current_endpoint = second_bay
+	TEST_ASSERT(computer.refuel_pod(receiver, null), "The shared computer could not refuel Bay 1's pod.")
+	TEST_ASSERT(computer.refuel_pod(second_bay, null), "The shared computer could not refuel Bay 2's pod.")
+	TEST_ASSERT(receiver.launch_pod(receiver, first_platform, null), "Bay 1 could not launch its pod.")
+	TEST_ASSERT(second_bay.launch_pod(second_bay, second_platform, null), "Bay 1's flight blocked Bay 2's launch.")
+	TEST_ASSERT(receiver.busy && second_bay.busy, "Both flights did not reserve their respective bays.")
+	data = computer.ui_data(null)
+	var/list/bays = data["bays"]
+	var/list/first_data = bays[1]
+	var/list/second_data = bays[2]
+	TEST_ASSERT_EQUAL(first_data["linked_id"], first_platform.network_id, "Bay 1 displays the wrong connection.")
+	TEST_ASSERT_EQUAL(second_data["linked_id"], second_platform.network_id, "Bay 2 displays the wrong connection.")
+	TEST_ASSERT(second_data["pod_personnel"], "Bay 2 displays the other bay's pod type.")
+	first_pod.finish_transit(first_platform)
+	first_pod.finish_landing()
+	TEST_ASSERT(!receiver.busy && second_bay.busy, "Landing at Bay 1's destination released Bay 2's busy state.")
+	second_pod.finish_transit(second_platform)
+	second_pod.finish_landing()
+	TEST_ASSERT(receiver.launch_pod(first_platform, receiver, null), "The first pod could not return to Bay 1.")
+	TEST_ASSERT(second_bay.launch_pod(second_platform, second_bay, null), "The second pod could not return to Bay 2.")
+	first_pod.finish_transit(receiver)
+	second_pod.finish_transit(second_bay)
+	TEST_ASSERT(computer.landing_alarm.on, "The shared beacon did not warn of the incoming pods.")
+	first_pod.finish_landing()
+	TEST_ASSERT(computer.landing_alarm.on, "The shared beacon stopped while Bay 2 was still landing.")
+	second_pod.finish_landing()
+	TEST_ASSERT(!computer.landing_alarm.on, "The shared beacon remained on after both pods landed.")
+	TEST_ASSERT_EQUAL(first_pod.current_endpoint, receiver, "The first pod landed in the wrong bay.")
+	TEST_ASSERT_EQUAL(second_pod.current_endpoint, second_bay, "The second pod landed in the wrong bay.")
+
+	qdel(second_bay)
+	TEST_ASSERT(computer.controls_pad(receiver), "Deleting Bay 2 detached the computer from Bay 1.")
+	TEST_ASSERT_EQUAL(receiver.linked_endpoint, first_platform, "Deleting Bay 2 broke Bay 1's connection.")
+	TEST_ASSERT_NULL(second_platform.linked_endpoint, "Deleting Bay 2 left a stale remote connection.")
+	qdel(receiver)
+	TEST_ASSERT(!QDELETED(computer), "Deleting the receiver deleted its separate computer.")
+	TEST_ASSERT_NULL(computer.linked_pad, "Deleting the receiver left the computer linked to it.")
+	for(var/atom/part in platform_parts)
+		TEST_ASSERT(QDELETED(part), "Deleting the Horizon receiver left a platform component behind.")
+	qdel(computer)
+	qdel(first_platform)
+	qdel(second_platform)
+	TEST_PASS("The two bays transfer independently, share a five-tile computer link and arrival beacon, and clean up their connections.")
+	return TRUE
+
 // Keep transfer tests independent of map power, sector positions, and radio announcements.
 /obj/structure/machinery/supply_endpoint/receiver/transfer_test
 	requires_external_power = FALSE
@@ -129,6 +234,89 @@
 /obj/structure/machinery/supply_endpoint/platform/transfer_test/warn_pod_arrival(obj/structure/supply_pod/pod)
 	arrival_warnings++
 
+/datum/unit_test/supply_pod_fuel
+	name = "CARGO: Computers refuel pods from replaceable hydrogen tanks and preserve return fuel"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_fuel/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the supply fuel test.")
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 14, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(18, 14, test_z))
+	var/turf/computer_turf = receiver.get_console_turf()
+	var/obj/structure/machinery/supply_console/computer = new(computer_turf)
+	var/mob/living/carbon/human/user = new(get_step(computer, SOUTH))
+	TEST_ASSERT(computer.controls_pad(receiver), "The fuel computer did not link to the receiver.")
+	TEST_ASSERT(istype(computer.fuel_tank, /obj/item/tank/hydrogen), "A newly spawned computer has no hydrogen tank.")
+	TEST_ASSERT(computer.get_available_fuel() >= SUPPLY_POD_FUEL_CAPACITY, "The supplied tank cannot fuel a round trip.")
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The fuel test endpoints could not connect.")
+	for(var/pod_type in list(/obj/structure/supply_pod, /obj/structure/supply_pod/personnel))
+		var/obj/structure/supply_pod/pod = new pod_type(get_turf(receiver))
+		receiver.active_pod = pod
+		pod.owning_receiver = receiver
+		pod.current_endpoint = receiver
+		TEST_ASSERT_EQUAL(pod.fuel, 0, "A new pod created free fuel.")
+		TEST_ASSERT(!pod.begin_transit(receiver, platform), "An empty pod bypassed the fuel requirement.")
+		TEST_ASSERT(!receiver.busy && !platform.busy, "A refused launch reserved the pads.")
+		var/obj/item/tank/tank = computer.fuel_tank
+		if(computer.get_available_fuel() < SUPPLY_POD_FUEL_CAPACITY)
+			tank.air_contents.adjust_gas(GAS_HYDROGEN, SUPPLY_POD_FUEL_CAPACITY)
+		tank.air_contents.adjust_gas(GAS_OXYGEN, 0.5)
+		var/hydrogen_before = computer.get_available_fuel()
+		var/oxygen_before = tank.air_contents.get_gas(GAS_OXYGEN)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "The computer could not refuel a docked pod.")
+		TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_CAPACITY, "Refueling did not fill the pod's reserve.")
+		TEST_ASSERT(abs(computer.get_available_fuel() - (hydrogen_before - pod.fuel)) < 0.001, "Refueling did not conserve hydrogen between tank and pod.")
+		TEST_ASSERT_EQUAL(tank.air_contents.get_gas(GAS_OXYGEN), oxygen_before, "Refueling consumed a non-fuel gas.")
+		var/fuel_after_refill = computer.get_available_fuel()
+		TEST_ASSERT(!computer.refuel_pod(receiver, null), "A full pod could be refueled again.")
+		TEST_ASSERT_EQUAL(computer.get_available_fuel(), fuel_after_refill, "Refueling a full pod wasted tank fuel.")
+		TEST_ASSERT(receiver.launch_pod(receiver, platform, null), "A fueled pod could not depart.")
+		TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_PER_FLIGHT, "Departure consumed the pod's return reserve.")
+		TEST_ASSERT(!computer.refuel_pod(receiver, null), "A pod could be refueled in flight.")
+		TEST_ASSERT(computer.eject_fuel_tank(null), "The computer could not eject its tank during flight.")
+		TEST_ASSERT_EQUAL(computer.get_available_fuel(), 0, "An ejected tank continued supplying the computer.")
+		pod.finish_transit(platform)
+		pod.finish_landing()
+		TEST_ASSERT(receiver.launch_pod(platform, receiver, null), "A pod with return fuel could not come home without a tank in the computer.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0, "The return flight did not consume its fuel.")
+		pod.finish_transit(receiver)
+		pod.finish_landing()
+		TEST_ASSERT(!computer.refuel_pod(receiver, null), "The computer supplied fuel without a tank.")
+		if(tank.air_contents.get_gas(GAS_HYDROGEN) <= 0)
+			tank.air_contents.adjust_gas(GAS_HYDROGEN, SUPPLY_POD_FUEL_PER_FLIGHT)
+		TEST_ASSERT(user.put_in_hands(tank), "The replacement tank could not be picked up.")
+		TEST_ASSERT(computer.insert_fuel_tank(tank, user), "A hydrogen tank could not be reinstalled.")
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, 0.5 * SUPPLY_POD_FUEL_PER_FLIGHT - computer.get_available_fuel())
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "The computer could not transfer a partial tank.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0.5 * SUPPLY_POD_FUEL_PER_FLIGHT, "A partial refill created excess fuel.")
+		TEST_ASSERT(!pod.has_launch_fuel(receiver, null), "Less than one flight's fuel allowed a one-way launch.")
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, 0.5 * SUPPLY_POD_FUEL_PER_FLIGHT)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "The pod could not be topped up to one flight.")
+		TEST_ASSERT(pod.has_launch_fuel(receiver, null), "One flight's fuel did not allow a one-way delivery.")
+		TEST_ASSERT(!pod.begin_transit(receiver, platform), "An outbound transfer launched without reserving return fuel.")
+		TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_PER_FLIGHT, "A refused launch consumed fuel.")
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, SUPPLY_POD_FUEL_PER_FLIGHT)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "The pod could not be topped up for a round trip.")
+		TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_CAPACITY, "The top-up overfilled the pod.")
+		qdel(pod)
+	var/obj/item/tank/last_tank = computer.fuel_tank
+	TEST_ASSERT(computer.eject_fuel_tank(null), "The empty fuel tank could not be ejected.")
+	var/obj/item/tank/oxygen/wrong_tank = new(get_turf(user))
+	TEST_ASSERT(user.put_in_hands(wrong_tank), "The non-fuel tank could not be picked up.")
+	TEST_ASSERT(!computer.insert_fuel_tank(wrong_tank, user), "The computer accepted a tank without hydrogen.")
+	qdel(wrong_tank)
+	last_tank.air_contents.adjust_gas(GAS_HYDROGEN, SUPPLY_POD_FUEL_PER_FLIGHT)
+	TEST_ASSERT(user.put_in_hands(last_tank) && computer.insert_fuel_tank(last_tank, user), "The final fuel tank could not be installed.")
+	qdel(computer)
+	TEST_ASSERT(!QDELETED(last_tank) && last_tank.loc == computer_turf, "Deleting the computer destroyed its replaceable tank.")
+	qdel(last_tank)
+	qdel(user)
+	qdel(platform)
+	qdel(receiver)
+	TEST_PASS("Both pod types conserve hydrogen, reserve return fuel, reject insufficient fuel, and keep their onboard reserve when the tank is removed.")
+	return TRUE
+
 /datum/unit_test/supply_pod_transfer
 	name = "CARGO: Supply pods leave the map, warn of arrival, and retain their cargo"
 	groups = list("map", "overmap")
@@ -145,6 +333,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	var/obj/item/cargo = new(pod)
 
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "A docked pod could not begin transit.")
@@ -222,6 +411,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	var/obj/item/cargo = new(pod)
 	var/obj/structure/closet/crate/destination_obstruction = new(get_turf(platform))
 
@@ -245,6 +435,7 @@
 
 	// A blocked origin must release cargo instead of leaving an unusable assigned pod.
 	var/obj/structure/closet/crate/origin_obstruction = new(origin_turf)
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The returned pod could not depart again.")
 	deltimer(pod.launch_timer)
 	pod.finish_launch()
@@ -277,6 +468,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The test pod could not depart.")
 	var/turf/landing_turf = get_turf(platform)
 	var/mob/living/carbon/human/escaping = new(landing_turf)
@@ -353,6 +545,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	var/obj/item/cargo = new(pod)
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The test pod could not depart.")
 	qdel(platform)
@@ -367,6 +560,7 @@
 
 	platform = new(locate(14, 8, test_z))
 	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The receiver could not connect to a replacement platform.")
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The recovered pod could not depart.")
 	qdel(receiver)
 	pod.attempt_recovery()
@@ -399,6 +593,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	cargo = new(pod)
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The test pod could not depart.")
 	// Shorten the flight, but let the subsystem handle launch and landing without manual calls.
@@ -520,6 +715,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
 	var/atom/movable/cargo = new payload_type(pod)
 	TEST_ASSERT(!receiver.launch_drop(source_nav, null), "An unlisted navpoint was accepted through the launch action.")
 	var/list/obstructions = list()
@@ -527,8 +723,10 @@
 		obstructions += new /obj/structure/closet/crate(target)
 	TEST_ASSERT(!receiver.launch_drop(zone, null), "The pod departed for a fully obstructed zone.")
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "A refused drop changed the pod's state.")
+	TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_PER_FLIGHT, "A refused drop consumed fuel.")
 	QDEL_LIST(obstructions)
 	TEST_ASSERT(receiver.launch_drop(zone, null), "The pod could not depart for an existing clear landing zone.")
+	TEST_ASSERT_EQUAL(pod.fuel, 0, "A one-way drop did not consume exactly one flight's fuel.")
 	TEST_ASSERT(pod.drop_landing_turf in expected_turfs, "The randomly selected landing tile was outside the zone.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure lost the delivery's cargo.")
 	// Block the selected tile during transit: the pod must find another tile in the same zone.
@@ -556,6 +754,7 @@
 	receiver.active_pod = returning
 	returning.owning_receiver = receiver
 	returning.current_endpoint = receiver
+	returning.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
 	var/atom/movable/returning_cargo = new payload_type(returning)
 	TEST_ASSERT(receiver.launch_drop(zone, null), "The receiver could not launch another pod after its one-way delivery.")
 	site.forceMove(locate(9, 5, test_z))
@@ -601,10 +800,24 @@
 	var/obj/item/carried_equipment = new(first)
 	TEST_ASSERT(pod.board_person(first, first), "A person could not board by interacting with the pod.")
 	TEST_ASSERT_EQUAL(first.loc, pod, "Boarding did not move the person into the cabin.")
+	TEST_ASSERT_EQUAL(pod.icon_state, "transport_pod", "An occupied personnel pod does not use its closed sprite.")
 	TEST_ASSERT(pod.can_launch_payload(null), "A passenger's carried equipment prevented launch.")
 	TEST_ASSERT(pod.board_person(second, second), "The second passenger could not board.")
 	TEST_ASSERT(!pod.board_person(third, third), "The pod allowed more than two passengers.")
 	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "The pod did not count its occupied seats.")
+	var/examine_text = jointext(pod.get_examine_text(third, 1, TRUE), "\n")
+	TEST_ASSERT(findtext(examine_text, "examine_passenger=[REF(first)]") && findtext(examine_text, "examine_passenger=[REF(second)]"), "The pod's examine text does not link to both passengers.")
+	TEST_ASSERT(pod.eject_person(first), "The first passenger could not leave the docked pod.")
+	TEST_ASSERT(!pod.open && pod.density, "The cabin opened while another passenger remained inside.")
+	TEST_ASSERT_EQUAL(pod.icon_state, "transport_pod", "The pod used its open sprite with a passenger still inside.")
+	examine_text = jointext(pod.get_examine_text(third, 1, TRUE), "\n")
+	TEST_ASSERT(!findtext(examine_text, "examine_passenger=[REF(first)]"), "The pod still lists a passenger who has left.")
+	third.a_intent = I_GRAB
+	pod.attack_hand(third)
+	TEST_ASSERT_EQUAL(second.loc, pod_turf, "Grab intent did not remove the remaining passenger.")
+	TEST_ASSERT(pod.open && !pod.density, "The empty cabin did not open after its last passenger left.")
+	TEST_ASSERT_EQUAL(pod.icon_state, "transport_pod_open", "The empty personnel pod does not use its open sprite.")
+	TEST_ASSERT(pod.board_person(first, first) && pod.board_person(second, second), "Passengers could not board again after being removed.")
 	TEST_ASSERT(pod.close_pod(null), "The personnel pod's biological lock prevented it from closing.")
 	TEST_ASSERT(!pod.load_from_endpoint(null, third), "The personnel pod used bulk cargo loading.")
 	var/obj/item/loose_cargo = new(pod)
@@ -659,6 +872,7 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	var/mob/living/carbon/human/passenger = new(get_step(receiver, SOUTH))
 	TEST_ASSERT(pod.board_person(passenger, passenger), "The passenger could not board.")
 	var/list/control_data = receiver.get_control_data(null)
@@ -728,6 +942,6 @@
 				if(!(stack in existing_steel))
 					recovered_sheets += stack.amount
 					qdel(stack)
-			TEST_ASSERT_EQUAL(recovered_sheets, construction_cost / 2, "The pod did not return half its recorded construction cost in steel.")
+			TEST_ASSERT_EQUAL(recovered_sheets, FLOOR(construction_cost / 2, 1), "The pod did not return half its recorded construction cost, rounded down, in steel.")
 	TEST_PASS("Cargo and personnel pods return half their recorded steel cost only after an empty, completed one-way delivery.")
 	return TRUE

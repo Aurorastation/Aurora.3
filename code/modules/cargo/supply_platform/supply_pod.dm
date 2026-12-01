@@ -2,7 +2,7 @@
 	name = "supply pod"
 	desc = "A reinforced automated cargo pod. Its safety systems prohibit the transport of living organisms."
 	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
-	icon_state = "droppod"
+	icon_state = "supply_pod"
 	anchored = TRUE
 	density = TRUE
 
@@ -33,6 +33,8 @@
 	var/one_way_delivery = FALSE
 	/// Preserve the price paid even after a one-way delivery detaches from its receiver.
 	var/construction_metal_cost = SUPPLY_POD_METAL_COST
+	/// Hydrogen loaded from a computer's replaceable tank, separate from the payload/cabin.
+	var/fuel = 0
 
 /obj/structure/supply_pod/Destroy()
 	clear_transfer_timers()
@@ -137,6 +139,18 @@
 /obj/structure/supply_pod/proc/can_launch_payload(mob/user)
 	if(contains_living_mob())
 		to_chat(user, SPAN_DANGER("Biological material detected. Transfer aborted."))
+		return FALSE
+	return TRUE
+
+/obj/structure/supply_pod/proc/get_launch_fuel_requirement(obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination)
+	// An outbound pad transfer reserves its return leg. A homeward flight or one-way drop needs one leg.
+	return destination && istype(origin, /obj/structure/machinery/supply_endpoint/receiver) ? SUPPLY_POD_FUEL_CAPACITY : SUPPLY_POD_FUEL_PER_FLIGHT
+
+/obj/structure/supply_pod/proc/has_launch_fuel(obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination, mob/user)
+	var/required = get_launch_fuel_requirement(origin, destination)
+	if(fuel < required)
+		if(user)
+			to_chat(user, SPAN_WARNING("[src] needs [required] mol of hydrogen for this launch[required > SUPPLY_POD_FUEL_PER_FLIGHT ? " and its return reserve" : ""]. Refuel it through the control computer."))
 		return FALSE
 	return TRUE
 
@@ -283,6 +297,10 @@
 	var/turf/origin_turf = get_turf(src)
 	if(!origin_turf)
 		return FALSE
+	if(!has_launch_fuel(origin, destination))
+		return FALSE
+	// Automatic emergency recovery is included in this flight's fuel allowance.
+	fuel -= SUPPLY_POD_FUEL_PER_FLIGHT
 
 	clear_transfer_timers()
 	clear_drop_target()

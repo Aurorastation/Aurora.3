@@ -7,7 +7,7 @@ import {
   Stack,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { useBackend } from '../backend';
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 type Receiver = {
@@ -26,6 +26,9 @@ type SupplyEndpointData = {
   pad_linked: BooleanLike;
   pad_name?: string;
   computer_operational: BooleanLike;
+  fuel_available: number;
+  fuel_tank?: string;
+  fuel_per_flight: number;
   pads?: Receiver[];
   endpoint_type: 'platform' | 'receiver';
   network_id: string;
@@ -37,6 +40,9 @@ type SupplyEndpointData = {
   drop_zones?: DropZone[];
   stored_metal?: number;
   pod_metal_cost?: number;
+  metal_capacity?: number;
+  bays?: SupplyEndpointData[];
+  any_bay_busy?: BooleanLike;
   pod_exists?: BooleanLike;
   pod_docked: BooleanLike;
   pod_state?: string;
@@ -47,10 +53,22 @@ type SupplyEndpointData = {
   pod_personnel: BooleanLike;
   pod_capacity: number;
   pod_max_capacity: number;
+  pod_fuel: number;
+  pod_fuel_capacity: number;
+  pod_can_send: BooleanLike;
+  pod_can_drop: BooleanLike;
 };
 
 export const SupplyEndpoint = (props) => {
-  const { act, data } = useBackend<SupplyEndpointData>();
+  const { act: backendAct, data: backendData } = useBackend<SupplyEndpointData>();
+  const [selectedBay, setSelectedBay] = useLocalState<number>('bay', 0);
+  const bayIndex = Math.min(selectedBay, (backendData.bays?.length || 1) - 1);
+  const data = {
+    ...backendData,
+    ...backendData.bays?.[bayIndex],
+  };
+  const act = (action: string, params = {}) =>
+    backendAct(action, { ...params, bay: bayIndex + 1 });
   const disabled = !data.operational || !!data.busy;
 
   if (!data.pad_linked) {
@@ -62,7 +80,7 @@ export const SupplyEndpoint = (props) => {
               Link this computer to a nearby landing pad to operate it.
             </NoticeBox>
             {!data.pads?.length && (
-              <NoticeBox>No unassigned pad is next to this computer.</NoticeBox>
+              <NoticeBox>No unassigned pad is within connection range.</NoticeBox>
             )}
             <Stack vertical>
               {data.pads?.map((pad) => (
@@ -78,6 +96,7 @@ export const SupplyEndpoint = (props) => {
               ))}
             </Stack>
           </Section>
+          <SupplyFuel data={data} act={act} />
         </Window.Content>
       </Window>
     );
@@ -86,9 +105,22 @@ export const SupplyEndpoint = (props) => {
   return (
     <Window theme="hephaestus">
       <Window.Content scrollable>
+        {!!backendData.bays?.length && (
+          <Section title="Receiver Bays">
+            {backendData.bays.map((bay, index) => (
+              <Button
+                key={bay.network_id}
+                content={`Bay ${index + 1}${bay.busy ? ' (Busy)' : ''}`}
+                selected={bayIndex === index}
+                onClick={() => setSelectedBay(index)}
+              />
+            ))}
+          </Section>
+        )}
         {!data.operational && (
           <NoticeBox danger>The endpoint is not operational.</NoticeBox>
         )}
+        <SupplyFuel data={data} act={act} />
         <Section title="Connection">
           <LabeledList>
             <LabeledList.Item label="Landing pad">
@@ -111,7 +143,7 @@ export const SupplyEndpoint = (props) => {
           <Button
             mt={1}
             content="Unlink Pad"
-            disabled={disabled}
+            disabled={disabled || !!backendData.any_bay_busy}
             icon="unlink"
             onClick={() => act('unlink_pad')}
           />
@@ -152,7 +184,7 @@ export const SupplyEndpoint = (props) => {
           <Section title="Pod Fabricator">
             <LabeledList>
               <LabeledList.Item label="Stored steel">
-                {data.stored_metal}/{data.pod_metal_cost}
+                {data.stored_metal}/{data.metal_capacity || data.pod_metal_cost}
               </LabeledList.Item>
             </LabeledList>
             {!data.pod_exists && (
@@ -202,7 +234,9 @@ export const SupplyEndpoint = (props) => {
                   <Button
                     fluid
                     content={`Launch to ${zone.site} - ${zone.name}`}
-                    disabled={disabled || !data.pod_docked}
+                    disabled={
+                      disabled || !data.pod_docked || !data.pod_can_drop
+                    }
                     icon="parachute-box"
                     onClick={() => act('drop', { ref: zone.ref })}
                   />
@@ -294,7 +328,7 @@ export const SupplyEndpoint = (props) => {
                       fluid
                       color="good"
                       content="Send Pod"
-                      disabled={disabled || !data.linked}
+                      disabled={disabled || !data.linked || !data.pod_can_send}
                       icon="rocket"
                       onClick={() => act('send')}
                     />
@@ -306,5 +340,60 @@ export const SupplyEndpoint = (props) => {
         )}
       </Window.Content>
     </Window>
+  );
+};
+
+const SupplyFuel = (props: {
+  data: SupplyEndpointData;
+  act: (action: string) => void;
+}) => {
+  const { data, act } = props;
+  return (
+    <Section title="Fuel">
+      <LabeledList>
+        <LabeledList.Item label="Installed tank">
+          {data.fuel_tank || 'None'}
+        </LabeledList.Item>
+        <LabeledList.Item label="Tank hydrogen">
+          {data.fuel_available.toFixed(2)} mol
+        </LabeledList.Item>
+        {!!data.pod_exists && (
+          <LabeledList.Item label="Pod reserve">
+            <ProgressBar
+              value={data.pod_fuel}
+              minValue={0}
+              maxValue={data.pod_fuel_capacity}
+            >
+              {data.pod_fuel.toFixed(2)} / {data.pod_fuel_capacity} mol
+            </ProgressBar>
+          </LabeledList.Item>
+        )}
+      </LabeledList>
+      <Button
+        mt={1}
+        content="Refuel Pod"
+        icon="gas-pump"
+        disabled={
+          !data.operational ||
+          !!data.busy ||
+          !data.pod_docked ||
+          data.fuel_available <= 0 ||
+          data.pod_fuel >= data.pod_fuel_capacity
+        }
+        onClick={() => act('refuel')}
+      />
+      <Button
+        mt={1}
+        content="Eject Tank"
+        icon="eject"
+        disabled={!data.computer_operational || !data.fuel_tank}
+        onClick={() => act('eject_fuel_tank')}
+      />
+      <NoticeBox mt={1}>
+        Each flight uses {data.fuel_per_flight} mol of hydrogen. Outbound pad
+        transfers need a return reserve; one-way drops need one flight&apos;s
+        fuel. Install a replacement tank by using it on the computer.
+      </NoticeBox>
+    </Section>
   );
 };
