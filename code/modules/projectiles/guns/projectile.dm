@@ -414,8 +414,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 /obj/item/gun/projectile/unique_action(mob/user)
 	if(!persistent_chamber)
 		return
-
-	if(user.get_active_hand() != src || user.next_move > world.time || use_check_and_message(user, USE_FORCE_SRC_IN_USER))
+	if(user.get_active_hand() != src || use_check_and_message(user, USE_FORCE_SRC_IN_USER))
 		return
 	if(chamber_firing)
 		return
@@ -428,12 +427,9 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	var/turf/drop_turf = get_turf(src)
 	if(!drop_turf)
 		return
-	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
-	balloon_alert_to_viewers("*rack*")
-	//This is in addition to the click cooldown, because the delay after firing a gun eats the input for the rack action.
-	//Otherwise you have to wait a second to rack your gun after failing to shoot, which feels like lag.
-	if(do_after(user, 7, src, DO_DEFAULT | DO_BOTH_CAN_MOVE | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER))
+	if(do_after(user, DEFAULT_ATTACK_COOLDOWN, src, DO_SHOW_PROGRESS | DO_USER_SAME_HAND | DO_BOTH_CAN_TURN | DO_BOTH_CAN_MOVE | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER))
+		playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
+		balloon_alert_to_viewers("*rack*")
 		eject_chambered_casing(user, drop_turf)
 		chamber_locked_open = FALSE
 		feed_chamber()
