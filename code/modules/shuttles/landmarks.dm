@@ -348,3 +348,47 @@
 				if(!(G.enabled))
 					G.enable()
 		triggered_away_sites = TRUE
+
+/obj/effect/shuttle_landmark/automatic/laser_designated
+	name = "Laser Designated Target"
+	invisibility = 0
+	///The mob that is marking the target with the binoculars.
+	var/mob/spotter
+	///The pair of binoculars that are being used to mark the target.
+	var/obj/item/binoculars/high_power/laser_designator
+
+//Don't let shuttles land on the laser designated target.
+/obj/effect/shuttle_landmark/automatic/laser_designated/is_valid(var/datum/shuttle/shuttle)
+	return FALSE
+
+/obj/effect/shuttle_landmark/automatic/laser_designated/Initialize(mapload, mob/user, obj/item/binoculars/high_power/new_binoculars)
+	if(!user || !new_binoculars)
+		return INITIALIZE_HINT_QDEL
+
+	landmark_tag = "laser-designated-[REF(src)]"
+	. = ..()
+
+	spotter = user
+	laser_designator = new_binoculars
+	//If the one designating the target moves, the landmark gets deleted.
+	RegisterSignal(spotter, COMSIG_MOVABLE_MOVED, PROC_REF(on_tracked_movable_moved))
+
+/obj/effect/shuttle_landmark/automatic/laser_designated/Destroy()
+	var/obj/effect/overmap/visitable/map_origin = get_map_sector(src)
+	if(map_origin)
+		map_origin.remove_landmark(src, shuttle_restricted)
+	LAZYREMOVE(SSshuttle.landmarks_awaiting_sector, src)
+	if(SSshuttle.registered_shuttle_landmarks[landmark_tag] == src)
+		SSshuttle.registered_shuttle_landmarks -= landmark_tag
+	for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in SSmachinery.machinery)
+		targeting_console.beacon_lost(src)
+
+	UnregisterSignal(spotter, COMSIG_MOVABLE_MOVED)
+	if(laser_designator?.designation == src)
+		laser_designator.designation = null
+	spotter = null
+	laser_designator = null
+	return ..()
+
+/obj/effect/shuttle_landmark/automatic/laser_designated/proc/on_tracked_movable_moved(atom/movable/moved, atom/old_loc, direction, forced, list/old_locs)
+	qdel(src)

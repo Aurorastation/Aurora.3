@@ -177,6 +177,7 @@
 
 /obj/structure/machinery/computer/ship/targeting/proc/copy_entrypoints(var/z_level_filter = 0)
 	. = list()
+	names_to_entries.Cut() //Remove old entrypoints, otherwise you can shoot at beacons that don't exist.
 	if(istype(linked.targeting, /obj/effect/overmap/visitable))
 		var/obj/effect/overmap/visitable/V = linked.targeting
 		if(V.targeting_flags & TARGETING_FLAG_ENTRYPOINTS)
@@ -191,3 +192,20 @@
 		. = sortList(.)
 	if(!length(.))
 		. += SHIP_HAZARD_TARGET //No entrypoints == hazard
+
+/obj/structure/machinery/computer/ship/targeting/proc/receive_laser_designation(turf/target)
+	if(!target)
+		return
+
+	var/obj/effect/overmap/visitable/target_sector = get_map_sector(target)
+	visible_message(SPAN_NOTICE("\The [src] beeps, \"Targeting data received from laser designator: [target_sector.name] at [target.x], [target.y].\""))
+	playsound(src, 'sound/machines/compbeep1.ogg', 60)
+	SStgui.update_uis(src)
+
+/obj/structure/machinery/computer/ship/targeting/proc/beacon_lost(obj/effect/shuttle_landmark/automatic/laser_designated/beacon)
+	if(selected_entrypoint != beacon)
+		return
+
+	visible_message(SPAN_WARNING("\The [src] states, \"Beacon signal lost.\""))
+	selected_entrypoint = null
+	SStgui.update_uis(src)

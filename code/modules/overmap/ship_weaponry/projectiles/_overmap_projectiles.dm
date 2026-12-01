@@ -9,8 +9,8 @@
 	var/obj/item/ship_ammunition/ammunition
 	/// The target is the actual overmap object we're hitting.
 	var/atom/target
-	/// The submap target is passed by the targetting console, it is the landmark selected on that console. This is the point on the submap (eg. The Horizon's Bridge) that the projectile will aim for when it enters.
-	var/obj/submap_target
+	/// The submap target is passed by the targetting console, it is the landmark selected on that console. This is the point on the submap (eg. The Horizon's Bridge) that the projectile will aim for when it enters, replaced by a random turf if the landmark disappears in flight.
+	var/atom/submap_target
 	var/range = OVERMAP_PROJECTILE_RANGE_MEDIUM
 	var/current_range_counter = 0
 	// A projectile with 0 speed does not move. Note that this is the 'lag' variable on walk_towards! Lower speed is better.
@@ -119,12 +119,27 @@
 			continue
 		if(istype(A, /obj/effect/overmap/visitable))
 			var/obj/effect/overmap/visitable/V = A
-			if((V.check_ownership(submap_target)) || (V == target)) //If the visitable is owned by the target landmark, or is the target itself, we can hit it.
+			if((submap_target && !QDELETED(submap_target) && V.check_ownership(submap_target)) || (V == target)) //If the visitable is owned by the target landmark,  or is the target itself, we can hit it.
 				if(!ammunition.fired_projectile_type)
 					// This carrier was not produced by a valid ship projectile transition.
 					qdel(src)
 					return TRUE
-				var/turf/target_turf = get_turf(submap_target)
+				var/turf/target_turf
+				if(submap_target && !QDELETED(submap_target))
+					target_turf = get_turf(submap_target)
+				if(!target_turf)
+					var/list/target_map_z_levels = V.map_z.Copy()
+					while(length(target_map_z_levels))
+						var/target_z = pick_n_take(target_map_z_levels)
+						var/list/target_map_turfs = Z_TURFS(target_z)
+						if(length(target_map_turfs))
+							target_turf = pick(target_map_turfs)
+							submap_target = target_turf
+							break
+				if(!target_turf)
+					stack_trace("Could not find a target turf on [V] for projectile [src].")
+					qdel(src)
+					return TRUE
 				var/obj/projectile/ship_ammo/widowmaker = new ammunition.fired_projectile_type
 				prepare_for_entry()
 				widowmaker.ammo = ammunition
