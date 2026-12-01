@@ -26,6 +26,7 @@
 /datum/ghostspawner/human/lone_spacer/crew
 	short_name = "lone_spacer_crew"
 	enabled = FALSE
+	enable_dmessage = "A slot for a second lone spacer has been opened. You can join through the ghost role menu."
 	can_open_crew_slot = FALSE
 
 /mob/living/carbon/human/proc/summon_spacer_crew()
