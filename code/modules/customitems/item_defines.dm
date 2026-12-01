@@ -1568,7 +1568,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	. = ..()
 	case_lock = new(src, 3)
 	case_lock.status = 0
-	new //obj/item/key/fluff/document_case(src, case_lock.lock_data)
+	new /obj/item/key/fluff/document_case(src, case_lock.lock_data)
 	update_icon()
 
 /obj/item/storage/briefcase/fluff/document_case/Destroy()
@@ -1734,7 +1734,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	return FALSE
 
 // Automatically spawned by the document case.
-//obj/item/key/fluff/document_case  // document case key - Kathira El-Hashem
+/obj/item/key/fluff/document_case  // document case key - Kathira El-Hashem
 	name = "document case key"
 	desc = "A small key made to fit a document case."
 
