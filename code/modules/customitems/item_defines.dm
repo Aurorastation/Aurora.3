@@ -1543,7 +1543,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	override_robotize_painted = FALSE
 	robotize_children = FALSE
 
-/obj/item/storage/briefcase/document_case // document case - Kathira El-Hashem
+/obj/item/storage/briefcase/fluff/document_case // document case - Kathira El-Hashem
 	name = "document case"
 	desc = "A well-used document case for carrying papers and related writing equipment. \
 	Several smaller repairs on it indicates its age and use. \
@@ -1564,24 +1564,24 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	var/lockpick_in_progress = FALSE
 	var/datum/lock/case_lock
 
-/obj/item/storage/briefcase/document_case/Initialize()
+/obj/item/storage/briefcase/fluff/document_case/Initialize()
 	. = ..()
 	case_lock = new(src, 3)
 	case_lock.status = 0
-	new /obj/item/key/document_case(src, case_lock.lock_data)
+	new //obj/item/key/fluff/document_case(src, case_lock.lock_data)
 	update_icon()
 
-/obj/item/storage/briefcase/document_case/Destroy()
+/obj/item/storage/briefcase/fluff/document_case/Destroy()
 	QDEL_NULL(case_lock)
 	return ..()
 
-/obj/item/storage/briefcase/document_case/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+/obj/item/storage/briefcase/fluff/document_case/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()
 	if(legs_extended && !isturf(loc))
 		legs_extended = FALSE
 		update_icon()
 
-/obj/item/storage/briefcase/document_case/mechanics_hints(mob/user, distance, is_adjacent)
+/obj/item/storage/briefcase/fluff/document_case/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
 	. += "Middle-click allows seeing the contents when the case is open."
@@ -1589,7 +1589,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
 	. += "A suitable improvised tool can be used to pick the lock without damaging it."
 
-/obj/item/storage/briefcase/document_case/feedback_hints(mob/user, distance, is_adjacent)
+/obj/item/storage/briefcase/fluff/document_case/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	if(distance <= 1)
 		if(case_lock?.isLocked())
@@ -1598,18 +1598,18 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 			. += "It is [is_open ? "open" : "closed and unlocked"]."
 		. += "Its folding legs are [legs_extended ? "extended" : "folded"]."
 
-/obj/item/storage/briefcase/document_case/attack_self(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/attack_self(mob/user)
 	if(user.get_active_hand() != src)
 		return ..()
 	return toggle_case(user)
 
-/obj/item/storage/briefcase/document_case/AltClick(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/AltClick(mob/user)
 	if(!use_check_and_message(user))
 		add_fingerprint(user)
 		return toggle_case(user)
 	return TRUE
 
-/obj/item/storage/briefcase/document_case/CtrlClick(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/CtrlClick(mob/user)
 	if(!isturf(loc))
 		return ..()
 	if(use_check_and_message(user))
@@ -1617,7 +1617,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	add_fingerprint(user)
 	return toggle_legs(user)
 
-/obj/item/storage/briefcase/document_case/proc/toggle_legs(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/proc/toggle_legs(mob/user)
 	if(!isturf(loc))
 		to_chat(user, SPAN_WARNING("You must set \the [src] down before adjusting its legs."))
 		return TRUE
@@ -1627,7 +1627,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	update_icon()
 	return TRUE
 
-/obj/item/storage/briefcase/document_case/proc/toggle_case(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/proc/toggle_case(mob/user)
 	if(is_open)
 		close_all()
 		is_open = FALSE
@@ -1644,7 +1644,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 		open(user)
 	return TRUE
 
-/obj/item/storage/briefcase/document_case/open(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/open(mob/user)
 	if(!is_open)
 		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
 		return
@@ -1653,20 +1653,20 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 		return
 	return ..()
 
-/obj/item/storage/briefcase/document_case/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE)
+/obj/item/storage/briefcase/fluff/document_case/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE)
 	if(!is_open)
 		if(!stop_messages && usr)
 			to_chat(usr, SPAN_WARNING("You must open \the [src] first."))
 		return FALSE
 	return ..()
 
-/obj/item/storage/briefcase/document_case/do_additional_pickup_checks(mob/user)
+/obj/item/storage/briefcase/fluff/document_case/do_additional_pickup_checks(mob/user)
 	if(legs_extended)
 		to_chat(user, SPAN_WARNING("You must fold the legs beneath \the [src] before picking it up."))
 		return FALSE
 	return ..()
 
-/obj/item/storage/briefcase/document_case/attackby(obj/item/attacking_item, mob/user)
+/obj/item/storage/briefcase/fluff/document_case/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/key) && !is_open)
 		add_fingerprint(user)
 		if(!case_lock.isLocked() && has_matching_key_inside())
@@ -1684,7 +1684,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 		return TRUE
 	return ..()
 
-/obj/item/storage/briefcase/document_case/proc/try_pick_case_lock(mob/user, obj/item/tool)
+/obj/item/storage/briefcase/fluff/document_case/proc/try_pick_case_lock(mob/user, obj/item/tool)
 	add_fingerprint(user)
 	if(lockpick_in_progress)
 		to_chat(user, SPAN_WARNING("\The [src]'s lock is already being picked."))
@@ -1698,7 +1698,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 		playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
 	return TRUE
 
-/obj/item/storage/briefcase/document_case/update_icon()
+/obj/item/storage/briefcase/fluff/document_case/update_icon()
 	ClearOverlays()
 	underlays.Cut()
 	if(legs_extended)
@@ -1715,7 +1715,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 			added_overlays += overlay_state
 	..()
 
-/obj/item/storage/briefcase/document_case/proc/get_case_overlay_state(var/obj/item/I)
+/obj/item/storage/briefcase/fluff/document_case/proc/get_case_overlay_state(var/obj/item/I)
 	if(istype(I, /obj/item/stamp))
 		return "case_stamp-investigator"
 	if(istype(I, /obj/item/pen) && !istype(I, /obj/item/pen/crayon))
@@ -1727,14 +1727,14 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	if(istype(I, /obj/item/journal/notepad))
 		return "case_notepad"
 
-/obj/item/storage/briefcase/document_case/proc/has_matching_key_inside()
+/obj/item/storage/briefcase/fluff/document_case/proc/has_matching_key_inside()
 	for(var/obj/item/key/stored_key in search_contents_for(/obj/item/key))
 		if(cmptext(case_lock.lock_data, stored_key.key_data))
 			return TRUE
 	return FALSE
 
 // Automatically spawned by the document case.
-/obj/item/key/document_case  // document case key - Kathira El-Hashem
+//obj/item/key/fluff/document_case  // document case key - Kathira El-Hashem
 	name = "document case key"
 	desc = "A small key made to fit a document case."
 
