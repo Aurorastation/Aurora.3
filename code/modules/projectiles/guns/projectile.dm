@@ -429,13 +429,16 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	if(!drop_turf)
 		return
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-	eject_chambered_casing(user, drop_turf)
-	chamber_locked_open = FALSE
-	feed_chamber()
 	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 	balloon_alert_to_viewers("*rack*")
-	update_maptext()
-	update_icon()
+	//This is in addition to the click cooldown, because the delay after firing a gun eats the input for the rack action.
+	//Otherwise you have to wait a second to rack your gun after failing to shoot, which feels like lag.
+	if(do_after(user, DEFAULT_ATTACK_COOLDOWN, src, DO_DEFAULT | DO_BOTH_CAN_MOVE | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER))
+		eject_chambered_casing(user, drop_turf)
+		chamber_locked_open = FALSE
+		feed_chamber()
+		update_maptext()
+		update_icon()
 
 /obj/item/gun/projectile/has_eject_action()
 	return (load_method & MAGAZINE) || max_shells > 0
