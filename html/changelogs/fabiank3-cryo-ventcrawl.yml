@@ -1,0 +1,4 @@
+author: FabianK3
+delete-after: True
+changes:
+  - bugfix: "Fixed cryo tube patients getting stuck in the connected pipe manifold."
