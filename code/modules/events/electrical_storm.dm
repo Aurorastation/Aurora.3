@@ -50,6 +50,7 @@
 		var/obj/item/organ/internal/machine/posibrain/posibrain = brain
 		to_chat(victim, SPAN_MACHINE_WARNING("A jolt of ambient electricity rumbles through your circuitry! Your processors go to work putting the bits back together..."))
 		posibrain.brain_scrambling += rand(severity * 35, severity * 45)
+		return // IPCs ONLY do this. They would otherwise get spammed even more.
 	else if(istype(brain, /obj/item/organ/internal/brain) && (brain.status & ORGAN_ASSISTED))
 		to_chat(victim, SPAN_WARNING("A jolt of ambient electricity surges through your [brain.name], scrambling your thoughts!"))
 		victim.confused += rand(severity * 6, severity * 12)
