@@ -1584,7 +1584,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 /obj/item/storage/briefcase/document_case/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
-	. += "Middle click allows seeing the contents when the case is open."
+	. += "Middle-click allows seeing the contents when the case is open."
 	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
 	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
 	. += "A suitable improvised tool can be used to pick the lock without damaging it."
