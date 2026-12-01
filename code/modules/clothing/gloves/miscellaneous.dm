@@ -358,7 +358,7 @@
 	if(user.a_intent == I_HURT)
 		if(mounted)
 			spark(user, 3, GLOB.alldirs)
-			mounted.Fire(L, user)
+			mounted.fire_gun(L, user)
 
 /obj/item/clothing/gloves/ballistic/attackby(obj/item/attacking_item, mob/user)
 	..()
@@ -446,7 +446,7 @@
 			addtimer(CALLBACK(src, PROC_REF(rearm)), 30 SECONDS)
 
 /obj/item/clothing/gloves/tesla/proc/rearm()
-	visible_message(SPAN_NOTICE("\The [src] surges back with energy!"))
+	visible_message(SPAN_NOTICE("\The [src] surges back with energy!"), visible_message_flags = LOCAL_MESSAGE)
 	charged = TRUE
 	update_icon()
 
@@ -467,6 +467,7 @@
 	icon = 'icons/obj/item/clothing/gloves/forensic_gloves.dmi'
 	icon_state = "forensic"
 	item_state = "forensic"
+	contained_sprite = TRUE
 	species_restricted = list("exclude",BODYTYPE_GOLEM,BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_VAURCA_BULWARK)
 
 /obj/item/clothing/gloves/single

@@ -6,6 +6,7 @@
 
 /obj/item/clothing/accessory/badge
 	name = "badge"
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	desc = "A corporate security badge, made from gold and set on false leather."
 	icon = 'icons/obj/item/clothing/accessory/badges.dmi'
 	icon_state = "badge"
@@ -157,7 +158,7 @@
 		if(!istype(id_card))
 			return
 
-		if((/datum/access/security::id in id_card.access) || emagged)
+		if((/datum/access/horizon/security::id in id_card.access) || emagged)
 			to_chat(user, "You imprint your ID details onto the badge.")
 			set_name(user.real_name)
 		else
@@ -836,6 +837,25 @@
 	desc = "An electronic passport issued to a member of the Golden Deep Collective. This device lists and updates the owner's net worth in real time."
 	icon_state = "passport_goldendeep"
 	item_state = "passport_goldendeep"
+
+/obj/item/clothing/accessory/badge/passport/axiom
+	name = "ecclesiastical authority of axiom passport"
+	desc = "A passport issued to a citizen of the Ecclesiastical Authority of Axiom, an \
+		independent majority-synthetic nation based on the planet known to most as Orepit. \
+		A small prayer book is included in the back, translated in various organic \
+		and non-organic scripts."
+	icon_state = "passport_axiom"
+	item_state = "passport_axiom"
+
+/obj/item/clothing/accessory/badge/passport/salamasian
+	name = "salamasian republic passport"
+	desc = "A passport issued to a citizen of the Salamasian Republic, an independent \
+		human nation based on the planet known indigeneously as Nu'u. While it shares \
+		a planet with Ecclesiastical Axiom, a Trinarist theocracy, it is itself fiercly \
+		independent and protective of its land. Its back page is a transparent rubber \
+		film within which a thin layer of earth from Nu'u is suspended."
+	icon_state = "passport_salamasian"
+	item_state = "passport_salamasian"
 
 /obj/item/clothing/accessory/badge/passport/consortium
 	name = "consortium of hieroaetheria passport"

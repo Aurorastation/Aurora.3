@@ -108,7 +108,7 @@
 
 	if(!istype(M) || user.a_intent == "help")
 		return ..()
-	if((target_zone != BP_EYES && target_zone != BP_HEAD) || M.eyes_protected(src, FALSE))
+	if(target_zone != BP_EYES || M.eyes_protected(src, FALSE))
 		return ..()
 	if((user.is_clumsy()) && prob(50))
 		M = user
@@ -587,7 +587,7 @@
 			if(M)
 				to_chat(M, SPAN_NOTICE("You switch the [src] on."))
 			else if(T)
-				T.visible_message(SPAN_DANGER("\The [src] turns on."))
+				T.visible_message(SPAN_DANGER("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 			playsound(loc, 'sound/items/welder_activate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 			force = 22
 			damtype = DAMAGE_BURN
@@ -606,7 +606,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch \the [src] off."))
 		else if(T)
-			T.visible_message(SPAN_WARNING("\The [src] turns off."))
+			T.visible_message(SPAN_WARNING("\The [src] turns off."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_deactivate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 3
 		damtype = DAMAGE_BRUTE
@@ -860,7 +860,7 @@
 	update_tool()
 
 /obj/item/powerdrill/set_initial_maptext()
-	held_maptext = SMALL_FONTS(7, "S")
+	held_maptext = MAPTEXT_SPESSFONT("S")
 
 /obj/item/powerdrill/MouseEntered(location, control, params)
 	. = ..()
@@ -877,13 +877,13 @@
 	if(tool == TOOL_SCREWDRIVER)
 		usesound = 'sound/items/drill_use.ogg'
 		icon_state = "impact_wrench-screw"
-		check_maptext(SMALL_FONTS(7, "S"))
+		check_maptext(MAPTEXT_SPESSFONT("S"))
 		tool_behaviour = TOOL_SCREWDRIVER
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_SCREWDRIVER = powerdrill_level), toolComp)
 	else if(tool == TOOL_WRENCH)
 		usesound = 'sound/items/air_wrench.ogg'
 		icon_state = "impact_wrench-wrench"
-		check_maptext(SMALL_FONTS(7, "W"))
+		check_maptext(MAPTEXT_SPESSFONT("W"))
 		tool_behaviour = TOOL_WRENCH
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_WRENCH = powerdrill_level), toolComp)
 
@@ -944,7 +944,7 @@
 		addtimer(CALLBACK(src, PROC_REF(endburn)), 120 SECONDS, TIMER_UNIQUE)
 
 /obj/item/steelwool/proc/endburn()
-	visible_message(SPAN_NOTICE("The steel wool burns out."))
+	visible_message(SPAN_NOTICE("The steel wool burns out."), visible_message_flags = LOCAL_MESSAGE)
 	if(ishuman(loc))
 		var/mob/living/carbon/human/user = loc
 		if(!user.gloves)

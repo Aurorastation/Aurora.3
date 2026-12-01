@@ -319,7 +319,7 @@
 			var/loudness = "thunk."
 			if(timeneeded * 0.1 > 10)
 				loudness = "loud THUNK!"
-			visible_message("[user] puts \the [src] onto \the [table] with a [loudness]", "[user] puts \the [src] onto \the [table].", intent_message = THUNK_SOUND)
+			visible_message("[user] puts \the [src] onto \the [table] with a [loudness]", blind_message = "[user] puts \the [src] onto \the [table].", intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 			return TRUE
 
 /*
@@ -366,6 +366,16 @@
 	name = "internals crate"
 	desc = "A internals crate."
 	icon_state = "o2_crate"
+
+/obj/structure/closet/crate/internals/filled/fill()
+	var/i_max = rand(3, 6)
+	for(var/i in 1 to i_max)
+		new /obj/item/oxycandle(src)
+		new /obj/item/tank/emergency_oxygen(src)
+		new /obj/item/tank/emergency_oxygen/engi(src)
+		new /obj/item/clothing/mask/breath(src)
+		new /obj/item/clothing/mask/breath(src)
+	new /obj/item/storage/bag/inflatable(src)
 
 /obj/structure/closet/crate/trashcart
 	name = "trash cart"
@@ -491,6 +501,14 @@
 		new /obj/random/mre(src)
 		new /obj/item/reagent_containers/food/drinks/waterbottle(src)
 
+/obj/structure/closet/crate/freezer/pizza
+	name = "pizza freezer"
+	desc = "A crate of assorted pizza boxes."
+
+/obj/structure/closet/crate/freezer/pizza/fill()
+	for(var/i=1,i<=6,i++)
+		new /obj/random/pizzabox(src)
+
 /obj/structure/closet/crate/freezer/kois
 	name = "freezer"
 	desc = "A freezer, painted in a sickly yellow, with a biohazard sign on the side."
@@ -568,7 +586,7 @@
 	name = "AI modules crate"
 	desc = "A secure crate full of AI modules."
 	icon_state = "science_crate"
-	req_access = list(/datum/access/cent_specops::id)
+	req_access = list(/datum/access/centcomm/cent_specops::id)
 
 /obj/structure/closet/crate/secure/aimodules/fill()
 	for(var/moduletype in subtypesof(/obj/item/aiModule))
@@ -597,7 +615,7 @@
 	name = "tau ceti armed forces supply crate"
 	desc = "A secure supply crate, It carries the insignia of the Tau Ceti Armed Forces. It appears quite scuffed."
 	icon_state = "tcfl_crate"
-	req_access = list(/datum/access/tcaf::id)
+	req_access = list(/datum/access/centcomm/tcaf::id)
 
 /obj/structure/closet/crate/secure/phoron
 	name = "phoron crate"
@@ -615,7 +633,7 @@
 	name = "secure hydroponics crate"
 	desc = "A crate painted in the scheme of the station's botanists."
 	icon_state = "hydro_crate"
-	req_one_access = list(/datum/access/hydroponics::id, /datum/access/xenobotany::id)
+	req_one_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/xenobotany::id)
 
 /obj/structure/closet/crate/secure/bin
 	name = "secure bin"
@@ -777,6 +795,12 @@
 
 /obj/structure/closet/crate/loot/Initialize(mapload, no_fill)
 	. = ..()
+
+	name = pick("strange", "unusual", "suspicious", "mysterious", "odd", "forgotten")
+	name += " " + pick("crate", "container", "chest", "box")
+	desc = pick("A mysterious container", "An unusual box", "A strange crate", "A weathered container")
+	desc += " of " + pick("unknown origins", "dusty secrets", "questionable contents", "unclear purpose", "dubious heritage")
+	desc += ". " + pick("What mysteries lie within?", "Who knows what's inside.", "")
 
 	spawntypes = list(
 		"1" = STOCK_RARE_PROB * rarity,

@@ -696,6 +696,11 @@
 	if(prob(organ_hit_chance))
 		var/obj/item/organ/internal/victim = pickweight(victims)
 		damage_amt -= max(damage_amt*victim.damage_reduction, 0)
+		if(istype(victim, /obj/item/organ/internal/brain))
+			var/obj/item/organ/internal/brain/brain = victim
+			damage_amt = brain.get_traumatic_damage(damage_amt)
+			if(!damage_amt)
+				return FALSE
 		victim.take_internal_damage(damage_amt)
 		START_PROCESSING(SSprocessing, src)
 		return TRUE
@@ -1186,13 +1191,13 @@ Note that amputating the affected organ does in fact remove the infection from t
 	if (brute_difference)
 		if (brute_difference > 0)
 			add_brute_damage(brute_difference)
-		else remove_brute_damage(brute_difference)
+		else remove_brute_damage(-brute_difference)
 
 	var/burn_difference = new_burn_dam - burn_dam
 	if (burn_difference)
 		if (burn_difference > 0)
 			add_burn_damage(burn_difference)
-		else remove_burn_damage(burn_difference)
+		else remove_burn_damage(-burn_difference)
 
 	//things tend to bleed if they are CUT OPEN
 	if (open && !clamped && can_bleed)

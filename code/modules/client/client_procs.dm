@@ -382,6 +382,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	stat_panel = new(src, "statbrowser")
 	stat_panel.subscribe(src, PROC_REF(on_stat_panel_message))
 	GLOB.clients += src
+	GLOB.round_connected_ckeys |= ckey
 	// Instantiate tgui panel
 	tgui_panel = new(src, "browseroutput")
 	tgui_say = new(src, "tgui_say")
@@ -1039,7 +1040,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 			// stop shooting if we drop our gun
 			if(G.loc != mob)
 				break
-			G.Fire(autofire_aiming_at[1], mob, autofire_aiming_at[2], (get_dist(mob, location) <= 1), FALSE, accuracy_dec)
+			G.fire_gun(autofire_aiming_at[1], mob, autofire_aiming_at[2], (get_dist(mob, location) <= 1), FALSE, accuracy_dec)
 			mob.set_dir(get_dir(mob, autofire_aiming_at[1]))
 			accuracy_dec = min(accuracy_dec + 0.25, 2)
 			sleep(G.fire_delay)
