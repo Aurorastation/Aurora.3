@@ -56,4 +56,5 @@ delete-after: True
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
   - bugfix: "Fixes being unable to rack a gun until one second after shooting it."
-  - rscdel: "Fixes racking a gun having no progress bar."
+  - bugfix: "Fixes racking a gun having no progress bar."
+  - bugfix: "Fixes self-ejecting magazines not printing their name in the message when they hit the floor."

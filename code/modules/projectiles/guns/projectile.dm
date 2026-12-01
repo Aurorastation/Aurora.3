@@ -433,7 +433,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	balloon_alert_to_viewers("*rack*")
 	//This is in addition to the click cooldown, because the delay after firing a gun eats the input for the rack action.
 	//Otherwise you have to wait a second to rack your gun after failing to shoot, which feels like lag.
-	if(do_after(user, DEFAULT_ATTACK_COOLDOWN, src, DO_DEFAULT | DO_BOTH_CAN_MOVE | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER))
+	if(do_after(user, 7, src, DO_DEFAULT | DO_BOTH_CAN_MOVE | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER))
 		eject_chambered_casing(user, drop_turf)
 		chamber_locked_open = FALSE
 		feed_chamber()
@@ -493,8 +493,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	ejected_magazine.forceMove(get_turf(src))
 	if(user)
 		user.visible_message(
-			"[ammo_magazine] falls out and clatters on the floor!",
-			SPAN_NOTICE("[ammo_magazine] falls out and clatters on the floor!")
+			"[ejected_magazine] falls out and clatters on the floor!",
+			SPAN_NOTICE("[ejected_magazine] falls out and clatters on the floor!")
 			)
 	playsound(user || src, ejected_magazine.eject_sound, 40, FALSE)
 	ejected_magazine.update_icon()
