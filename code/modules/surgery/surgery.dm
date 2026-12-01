@@ -183,7 +183,9 @@
 		if(!S.tool_quality(tool))
 			continue
 		is_surgery_tool = TRUE
-		if(S.can_use(user, M, zone, tool))
+		var/can_use = S.can_use(user, M, zone, tool)
+		// SURGERY_FAILURE is negative and must not be treated as permission to operate.
+		if(can_use && can_use != SURGERY_FAILURE)
 			LAZYSET(possible_surgeries, S, TRUE)
 
 	// Which surgery, if any, do we actually want to do?
