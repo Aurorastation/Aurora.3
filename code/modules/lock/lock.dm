@@ -69,9 +69,12 @@
 	user.visible_message("\The [user] takes out \the [I], picking \the [holder]'s lock.")
 	if(!do_after(user, pick_time, holder))
 		return 0
+	if(QDELETED(src) || QDELETED(holder) || (status ^ LOCK_LOCKED))
+		return 0
 	if(prob(20*(unlock_power/getComplexity())))
+		if(unlock(lock_data) != 1)
+			return 0
 		to_chat(user, SPAN_NOTICE("You pick open \the [holder]'s lock!"))
-		unlock(lock_data)
 		return 1
 	else if(can_break && prob(5 * unlock_power))
 		to_chat(user, SPAN_WARNING("You accidently break \the [holder]'s lock with \the [I]!"))

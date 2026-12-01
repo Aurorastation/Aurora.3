@@ -16,10 +16,6 @@
 /obj/item/key/proc/get_data(var/mob/user)
 	return key_data
 
-/obj/item/key/document_case
-	name = "document case key"
-	desc = "A small key made to fit a document case."
-
 /obj/item/key/soap
 	name = "soap key"
 	desc = "a fragile key made using a bar of soap."

@@ -1561,6 +1561,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	pickup_sound = 'sound/items/pickup/backpack.ogg'
 	var/is_open = FALSE
 	var/legs_extended = FALSE
+	var/lockpick_in_progress = FALSE
 	var/datum/lock/case_lock
 
 /obj/item/storage/briefcase/document_case/Initialize()
@@ -1583,6 +1584,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 /obj/item/storage/briefcase/document_case/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
+	. += "Middle click allows seeing the contents when the case is open."
 	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
 	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
 	. += "A suitable improvised tool can be used to pick the lock without damaging it."
@@ -1635,8 +1637,11 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 			return TRUE
 		is_open = TRUE
 	user.visible_message(SPAN_NOTICE("\The [user] [is_open ? "opens" : "closes"] \the [src]."), SPAN_NOTICE("You [is_open ? "open" : "close"] \the [src]."))
-	playsound(src, use_sound, 50, FALSE)
+	if(!is_open)
+		playsound(src, use_sound, 50, FALSE)
 	update_icon()
+	if(is_open)
+		open(user)
 	return TRUE
 
 /obj/item/storage/briefcase/document_case/open(mob/user)
@@ -1663,19 +1668,35 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 
 /obj/item/storage/briefcase/document_case/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/key) && !is_open)
+		add_fingerprint(user)
 		if(!case_lock.isLocked() && has_matching_key_inside())
 			to_chat(user, SPAN_WARNING("You cannot lock \the [src] while its key is inside."))
 			return TRUE
 		if(!case_lock.toggle(attacking_item, user))
 			to_chat(user, SPAN_WARNING("\The [attacking_item] does not fit \the [src]."))
+		else
+			playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
 		return TRUE
 	if(!is_open && case_lock?.isLocked() && attacking_item.lock_picking_level)
-		case_lock.pick_lock(attacking_item, user, FALSE, 15 SECONDS)
-		return TRUE
+		return try_pick_case_lock(user, attacking_item)
 	if(!is_open)
 		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
 		return TRUE
 	return ..()
+
+/obj/item/storage/briefcase/document_case/proc/try_pick_case_lock(mob/user, obj/item/tool)
+	add_fingerprint(user)
+	if(lockpick_in_progress)
+		to_chat(user, SPAN_WARNING("\The [src]'s lock is already being picked."))
+		return TRUE
+	lockpick_in_progress = TRUE
+	var/picked_lock = case_lock.pick_lock(tool, user, can_break = FALSE, pick_time = 15 SECONDS)
+	if(QDELETED(src))
+		return TRUE
+	lockpick_in_progress = FALSE
+	if(picked_lock)
+		playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
+	return TRUE
 
 /obj/item/storage/briefcase/document_case/update_icon()
 	ClearOverlays()
@@ -1695,7 +1716,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	..()
 
 /obj/item/storage/briefcase/document_case/proc/get_case_overlay_state(var/obj/item/I)
-	if(istype(I, /obj/item/stamp/investigations))
+	if(istype(I, /obj/item/stamp))
 		return "case_stamp-investigator"
 	if(istype(I, /obj/item/pen) && !istype(I, /obj/item/pen/crayon))
 		return "case_pen"
@@ -1707,10 +1728,15 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 		return "case_notepad"
 
 /obj/item/storage/briefcase/document_case/proc/has_matching_key_inside()
-	for(var/obj/item/key/stored_key in contents)
+	for(var/obj/item/key/stored_key in search_contents_for(/obj/item/key))
 		if(cmptext(case_lock.lock_data, stored_key.key_data))
 			return TRUE
 	return FALSE
+
+// Automatically spawned by the document case.
+/obj/item/key/document_case  // document case key - Kathira El-Hashem
+	name = "document case key"
+	desc = "A small key made to fit a document case."
 
 /obj/item/clothing/suit/storage/toggle/labcoat/fluff/edgar_labcoat // Lowell Arcology Labcoat - Edgar Dawnguard - OstianFox
 	name = "\improper Lowell Arcology labcoat"
