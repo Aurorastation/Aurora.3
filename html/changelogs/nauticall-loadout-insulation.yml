@@ -1,0 +1,6 @@
+author: nauticall
+
+delete-after: True
+
+changes:
+  - rscadd: "Added a loadout checkbox to disable the thermal insulation of cold-protective items."
