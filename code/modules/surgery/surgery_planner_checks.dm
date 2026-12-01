@@ -478,7 +478,7 @@
 		return FALSE
 	if(affected.status & ORGAN_DESTROYED)
 		return FALSE
-	if(!BP_IS_ROBOTIC(affected))
+	if(requires_robotic_bodypart && !BP_IS_ROBOTIC(affected))
 		return FALSE
 
 	return TRUE
@@ -617,7 +617,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(!affected || affected.open != ORGAN_ENCASED_RETRACTED)
+	if(!surgery_planner_fully_open(affected))
 		return FALSE
 
 	for(var/organ in target.internal_organs_by_name)
