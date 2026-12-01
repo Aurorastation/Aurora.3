@@ -22,7 +22,6 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	var/chamber_rack_sound = SFX_RELOAD_RIFLE_SLIDE
 	var/chamber_locks_open = FALSE
 	var/chamber_locked_open = FALSE
-	var/racking = FALSE
 	/// A seated empty magazine blocks racking when there is no live chambered round.
 	var/block_empty_magazine_rack = FALSE
 	/// Prevent racking or starting another trigger request while this one is running.
@@ -428,18 +427,13 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	var/turf/drop_turf = get_turf(src)
 	if(!drop_turf)
 		return
-	if(!racking) //Prevents duplicate sounds. Can't check for click cooldown or it eats the input if you try and rack immediately after firing, which feels like lag.
-		playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
-		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-	racking = TRUE
-	if(do_after(user, 7, src, DO_SHOW_PROGRESS | DO_USER_SAME_HAND | DO_BOTH_CAN_TURN | DO_BOTH_CAN_MOVE | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER))
-		racking = FALSE
-		balloon_alert_to_viewers("*rack*")
-		eject_chambered_casing(user, drop_turf)
-		chamber_locked_open = FALSE
-		feed_chamber()
-		update_maptext()
-		update_icon()
+	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
+	balloon_alert_to_viewers("*rack*")
+	eject_chambered_casing(user, drop_turf)
+	chamber_locked_open = FALSE
+	feed_chamber()
+	update_maptext()
+	update_icon()
 
 /obj/item/gun/projectile/has_eject_action()
 	return (load_method & MAGAZINE) || max_shells > 0
