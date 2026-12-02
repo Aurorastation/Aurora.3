@@ -199,7 +199,7 @@
 				target_wound.heal_damage(stack.heal_brute * quality)
 
 			if(overtight)
-				limb.add_pain(12)
+				limb.add_pain(4)
 				if(target == usr)
 					to_chat(usr, SPAN_DANGER("Ouch! You pull the bandage too tightly and pinch your [limb.name]!"))
 				else

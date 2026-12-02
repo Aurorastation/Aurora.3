@@ -156,7 +156,7 @@
 				return TRUE
 
 			if(overshot)
-				limb.add_pain(14)
+				limb.add_pain(4)
 				if(target == usr)
 					to_chat(usr, SPAN_DANGER("Ouch! You oversaturate the burn on your [limb.name] with [stack], stinging the raw tissue!"))
 				else
