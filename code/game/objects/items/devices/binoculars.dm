@@ -121,5 +121,5 @@
 		for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in linked_targeting_consoles)
 			if(!QDELETED(targeting_console))
 				targeting_console.receive_laser_designation(target_turf) //Tell the linked consoles that a new target has been designated.
-			return
+		return
 

@@ -198,7 +198,7 @@
 		return
 
 	var/obj/effect/overmap/visitable/target_sector = get_map_sector(target)
-	visible_message(SPAN_NOTICE("\The [src] beeps, \"Targeting data received from laser designator: [target_sector.name] at [target.x], [target.y].\""))
+	visible_message(SPAN_NOTICE("\The [src] beeps, \"Targeting data received from laser designator: [target_sector.name] at [target.x], [target.y].\""), visible_message_flags = LOCAL_MESSAGE)
 	playsound(src, 'sound/machines/compbeep1.ogg', 60)
 	SStgui.update_uis(src) //Refresh the UI so that the new option shows.
 
