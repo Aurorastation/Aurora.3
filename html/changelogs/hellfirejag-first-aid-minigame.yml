@@ -1,6 +1,0 @@
-author: Hellfirejag
-delete-after: True
-changes:
-  - rscadd: "Reworked First Aid (bandaging and ointment) to be a full minigame where the difficulty of the minigame and treatment effectiveness scales with a user's Medicine skill."
-  - rscadd: "Anatomy skill now determines the accuracy of bleed rate estimates during the First Aid minigame."
-  - rscadd: "First Aid can be performed on characters wearing a space suit, with a significantly harder minigame and lessened effectiveness."
