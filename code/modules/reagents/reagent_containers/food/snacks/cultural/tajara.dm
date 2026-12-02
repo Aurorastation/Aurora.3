@@ -61,7 +61,7 @@
 	filling_color = "#BD8939"
 
 /obj/item/reagent_containers/food/snacks/adhomian_sausage
-	name = "fatshouters bloodpudding"
+	name = "n'hanzafu bloodpudding"
 	desc = "A mixture of fatshouters meat, offal, blood and blizzard ears flour."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "adhomian_sausage"
