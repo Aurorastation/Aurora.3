@@ -951,3 +951,15 @@
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
+
+/singleton/cargo_item/organophoronic_fang_applicator
+	category = "medical"
+	name = "Organophoronic Fang Applicator"
+	supplier = "zeng_hu"
+	description = "A single-use refill for the Organophoronic Fangs bioaugment."
+	price = 2000
+	items = list(/obj/item/phoronic_fang_applicator)
+	access = list(/datum/access/horizon/medical::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1

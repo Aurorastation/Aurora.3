@@ -1099,3 +1099,23 @@
 	if(!(REAGENT_VOLUME(M.reagents, /singleton/reagent/cytophenolate)) && !H.internal_organs_by_name[BP_TUMOUR_SPREADING]) //only affects people with immunosuppressants or a pre-existing malignant tumour
 		return
 	H.infest_with_parasite(H, BP_TUMOUR_SPREADING, pick(H.organs), 10)
+
+/singleton/reagent/toxin/organophoronic
+	name = "Organophoronic toxin"
+	description = "A toxic secretion from organophoronic fangs."
+	color = "#9D14DB"
+	metabolism = REM * 0.5
+	strength = 45 // Liquid phoron has a strength of 30.
+	/// Minimum blood concentration in units to induce acute pain shock.
+	var/pain_shock_threshold = 0.3
+	/// Above the standard human soft-crit threshold of 70 and below hard crit at 100.
+	var/pain_shock = 80
+	var/pain_shock_duration = 1 MINUTE
+
+/singleton/reagent/toxin/organophoronic/affect_blood(mob/living/carbon/target, alien, removed, datum/reagents/holder)
+	. = ..()
+	if(!ishuman(target) || alien == IS_DIONA || (target.species?.flags & NO_POISON))
+		return
+	var/mob/living/carbon/human/patient = target
+	if(REAGENT_VOLUME(holder, type) >= pain_shock_threshold && world.time >= patient.organophoronic_shock_until)
+		patient.organophoronic_shock_until = world.time + pain_shock_duration

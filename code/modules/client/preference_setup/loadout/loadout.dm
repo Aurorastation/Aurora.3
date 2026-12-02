@@ -285,6 +285,31 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 			pref.gear_list = list("1" = pref.gear)
 			pref.gear_slot = 1
 
+	// Saved loadout presets use the display names as keys.
+	var/static/list/renamed_gear = list(
+		"SMES Induction Link (Consumer)" = "SMES Induction Link",
+		"Superconductive MagAttract Cybernetic (Consumer)" = "Superconductive MagAttract Cybernetic",
+		"NT PhoronBoost Neural Wiring (Consumer)" = "NT PhoronBoost Neural Wiring",
+		"Superconductive MagAttract Cybernetic (Military)" = "Militarized Superconductive MagAttract Cybernetic",
+	)
+	for(var/slot in pref.gear_list)
+		var/list/slot_gear = pref.gear_list[slot]
+		if(!islist(slot_gear))
+			continue
+		for(var/old_name in renamed_gear)
+			var/index = slot_gear.Find(old_name)
+			if(!index)
+				continue
+			var/new_name = renamed_gear[old_name]
+			if(!GLOB.gear_datums[new_name])
+				continue
+			if(new_name in slot_gear)
+				slot_gear -= old_name
+				continue
+			var/metadata = slot_gear[old_name]
+			slot_gear[index] = new_name
+			slot_gear[new_name] = metadata
+
 	for(var/gear_name in pref.gear)
 		if(!(gear_name in GLOB.gear_datums))
 			pref.gear -= gear_name

@@ -30,6 +30,7 @@
 	var/button_icon = 'icons/hud/action_buttons/actions.dmi'
 	var/button_icon_state = "default"
 	var/button_icon_color
+	var/background_icon
 	var/background_icon_state = "bg_default"
 	var/mob/living/owner
 
@@ -155,7 +156,7 @@
 /atom/movable/screen/movable/action_button/update_icon()
 	if(!owner)
 		return
-	icon = owner.button_icon
+	icon = owner.background_icon || owner.button_icon
 	icon_state = owner.background_icon_state
 
 	ClearOverlays()
@@ -279,6 +280,11 @@
 	var/obj/item/organ/O = target
 	if(istype(O))
 		O.refresh_action_button()
+
+/datum/action/item_action/organ/phoronic
+	button_icon = 'icons/obj/organs/phoronic_augments.dmi'
+	background_icon = 'icons/hud/action_buttons/organs.dmi'
+	check_flags = AB_CHECK_STUNNED | AB_CHECK_ALIVE | AB_CHECK_INSIDE
 
 /datum/action/item_action/organ/night_eyes
 	check_flags = AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE
