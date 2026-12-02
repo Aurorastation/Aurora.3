@@ -70,6 +70,15 @@
 	var/list/blacklisted_citizenship = list()
 	/// Whether the citizenship blacklist should prevent selecting this job in character setup.
 	var/check_citizenship_in_preferences = TRUE
+	/// Highest permitted severity in each independent disability category.
+	var/max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	var/max_eyesight_impairment = JOB_EYESIGHT_BLIND
+	var/max_speech_impairment = JOB_SPEECH_MUTE
+	var/max_hearing_impairment = JOB_HEARING_IMPAIRED
+	var/max_limb_impairment = JOB_LIMBS_IMPAIRED // Maximum impairment for most Horizon jobs
+	/// Alternate titles can override individual categories. Omitted categories inherit the job's limits.
+	/// Keys are "mobility", "eyesight", "speech", "hearing", and "limbs". Bilateral loss requires permission on the base job.
+	var/list/alt_disability_limits
 
 	/// The job name of the aide and bodyguard slots. Used for consulars and representatives.
 	var/aide_job
@@ -236,6 +245,60 @@
 
 	if (LAZYLEN(title_accesses) && title_accesses[selected_title])
 		. += title_accesses[selected_title]
+
+/// Returns the first restriction that applies to the character's saved preferences.
+/datum/job/proc/get_disability_restriction(datum/preferences/prefs, selected_title = prefs.GetPlayerAltTitle(src))
+	var/mobility = JOB_MOBILITY_UNIMPAIRED
+	// Nearsighted characters receive prescription eyewear in EquipRank().
+	var/eyesight = JOB_EYESIGHT_PERFECT
+	var/speech = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	var/hearing = JOB_HEARING_HEALTHY
+	var/limbs = JOB_LIMBS_UNIMPAIRED
+	var/list/organs = prefs.organ_data
+	if(LAZYLEN(organs))
+		if(organs[BP_L_LEG] == ORGAN_PREF_AMPUTATED || organs[BP_R_LEG] == ORGAN_PREF_AMPUTATED || organs[BP_L_FOOT] == ORGAN_PREF_AMPUTATED || organs[BP_R_FOOT] == ORGAN_PREF_AMPUTATED)
+			mobility = JOB_MOBILITY_HEAVILY_IMPAIRED
+		if(organs[BP_EYES] == ORGAN_PREF_REMOVED)
+			eyesight = JOB_EYESIGHT_BLIND
+		var/left_hand_missing = organs[BP_L_HAND] == ORGAN_PREF_AMPUTATED || organs[BP_L_ARM] == ORGAN_PREF_AMPUTATED
+		var/right_hand_missing = organs[BP_R_HAND] == ORGAN_PREF_AMPUTATED || organs[BP_R_ARM] == ORGAN_PREF_AMPUTATED
+		if(left_hand_missing && right_hand_missing)
+			limbs = JOB_LIMBS_BILATERAL_LOSS
+		else if(left_hand_missing || right_hand_missing)
+			limbs = JOB_LIMBS_IMPAIRED
+
+	for(var/disability in prefs.disabilities)
+		var/datum/character_disabilities/trait = GLOB.chargen_disabilities_list[disability]
+		if(istype(trait, /datum/character_disabilities/broken))
+			var/datum/character_disabilities/broken/fracture = trait
+			switch(fracture.affected_limb)
+				if(BP_L_LEG, BP_R_LEG, BP_L_FOOT, BP_R_FOOT)
+					mobility = max(mobility, JOB_MOBILITY_IMPAIRED)
+				if(BP_L_ARM, BP_R_ARM, BP_L_HAND, BP_R_HAND)
+					limbs = max(limbs, JOB_LIMBS_IMPAIRED)
+		else if(istype(trait, /datum/character_disabilities/deuteranomaly) || istype(trait, /datum/character_disabilities/protanopia) || istype(trait, /datum/character_disabilities/tritanopia) || istype(trait, /datum/character_disabilities/total_colorblind))
+			eyesight = max(eyesight, JOB_EYESIGHT_FLAWED)
+		else if(istype(trait, /datum/character_disabilities/stutter))
+			speech = JOB_SPEECH_IMPEDIMENT
+		else if(istype(trait, /datum/character_disabilities/deaf))
+			if(!("hearing aid selection" in prefs.gear) && !("cochlear implant" in prefs.gear))
+				hearing = JOB_HEARING_IMPAIRED
+
+	var/list/limits = LAZYACCESS(alt_disability_limits, selected_title)
+	if(mobility > (("mobility" in limits) ? limits["mobility"] : max_mobility_impairment))
+		return "MOBILITY RESTRICTED"
+	if(eyesight > (("eyesight" in limits) ? limits["eyesight"] : max_eyesight_impairment))
+		return "EYESIGHT RESTRICTED"
+	if(speech > (("speech" in limits) ? limits["speech"] : max_speech_impairment))
+		return "SPEECH RESTRICTED"
+	if(hearing > (("hearing" in limits) ? limits["hearing"] : max_hearing_impairment))
+		return "HEARING RESTRICTED"
+	var/limb_limit = ("limbs" in limits) ? limits["limbs"] : max_limb_impairment
+	if(max_limb_impairment < JOB_LIMBS_BILATERAL_LOSS)
+		limb_limit = min(limb_limit, JOB_LIMBS_IMPAIRED)
+	if(limbs > limb_limit)
+		return "UPPER LIMB RESTRICTED"
+	return null
 
 /datum/job/proc/get_total_positions()
 	return total_positions

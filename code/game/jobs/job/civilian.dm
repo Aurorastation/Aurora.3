@@ -20,6 +20,12 @@
 	outfit = /obj/outfit/job/bartender
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 /obj/outfit/job/bartender
 	name = "Bartender"
 	jobtype = /datum/job/bartender
@@ -65,6 +71,12 @@
 	alt_titles = list("Cook")
 	outfit = /obj/outfit/job/chef
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/chef
 	name = "Chef"
@@ -114,6 +126,13 @@
 	job_access = list(/datum/access/horizon/hydroponics::id)
 	outfit = /obj/outfit/job/hydro
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 	alt_titles = list("Hydroponicist")
 
 /obj/outfit/job/hydro
@@ -167,6 +186,12 @@
 	outfit = /obj/outfit/job/janitor
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 
 /obj/outfit/job/janitor
 	name = "Janitor"
@@ -208,6 +233,12 @@
 	outfit = /obj/outfit/job/librarian
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/librarian
 	name = "Librarian"
@@ -274,6 +305,12 @@
 	outfit = /obj/outfit/job/chaplain
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_BLIND
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/chaplain
 	name = "Chaplain"
@@ -354,6 +391,12 @@
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
 	)
@@ -407,6 +450,12 @@
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 /obj/outfit/job/hangar_tech
 	name = "Hangar Technician"
 	jobtype = /datum/job/hangar_tech
@@ -456,6 +505,12 @@
 	outfit = /obj/outfit/job/mining
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_HEAVY_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
@@ -517,6 +572,12 @@
 	outfit = /obj/outfit/job/machinist
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/robotics = SKILL_LEVEL_TRAINED

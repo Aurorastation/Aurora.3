@@ -139,6 +139,8 @@ SUBSYSTEM_DEF(jobs)
 			Debug("FOC flag failed, Player: [player], Flag: [flag], ")
 			continue
 		if(player.client.prefs.GetJobDepartment(job, level) & job.flag)
+			if(job.get_disability_restriction(player.client.prefs))
+				continue
 			Debug("FOC pass, Player: [player], Level:[level]")
 			. += player
 
@@ -258,9 +260,8 @@ SUBSYSTEM_DEF(jobs)
 					// If the job isn't filled
 					if((job.current_positions < job.get_spawn_positions()) || job.get_spawn_positions() == -1)
 						Debug("DO pass, Player: [player], Level:[level], Job:[job.title]")
-						AssignRole(player, job.title)
-						unassigned -= player
-						break
+						if(AssignRole(player, job.title))
+							break
 
 	Debug("DO, Standard Check end")
 
@@ -370,12 +371,13 @@ SUBSYSTEM_DEF(jobs)
 	if(job.supervisors)
 		to_chat(H, "<b>As [job.intro_prefix] [alt_title ? alt_title : rank] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
 
-	//Gives glasses to the vision impaired
+	// Keep the chosen eyewear, including contacts, and supply a prescription if needed.
 	if(H.disabilities & NEARSIGHTED)
-		var/equipped = H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses, TRUE)
-		if(equipped != 1)
-			var/obj/item/clothing/glasses/G = H.glasses
-			G.prescription = 7
+		var/obj/item/clothing/glasses/eyewear = H.glasses
+		if(istype(eyewear))
+			eyewear.prescription = max(eyewear.prescription, 7)
+		else
+			H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses, TRUE)
 
 	if(H.species && !H.species_items_equipped)
 		H.species.equip_later_gear(H)
