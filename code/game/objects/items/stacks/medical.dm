@@ -24,6 +24,13 @@ Contains:
 	var/charge_x_offset = 2		//The spacing between each charge indicator. Should be 2 to leave a 1px gap between each blip.
 	var/apply_sounds
 	var/applied_sounds
+	/// Whether this medical stack can be applied over a space suit (with a penalty/harder minigame).
+	var/can_apply_through_space_suit = FALSE
+
+/obj/item/stack/medical/proc/is_space_suit_obstructing(mob/living/carbon/human/H, obj/item/organ/external/affecting)
+	if(affecting.name == BP_HEAD)
+		return istype(H.head, /obj/item/clothing/head/helmet/space) ? H.head : null
+	return istype(H.wear_suit, /obj/item/clothing/suit/space) ? H.wear_suit : null
 
 /obj/item/stack/medical/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if (!istype(target_mob) || istype(target_mob, /mob/living/silicon) || istype(target_mob, /mob/living/simple_animal/spiderbot))
@@ -43,14 +50,10 @@ Contains:
 			to_chat(user, SPAN_WARNING("This isn't useful at all on a robotic limb."))
 			return 1
 
-		if(affecting.name == BP_HEAD)
-			if(H.head && istype(H.head,/obj/item/clothing/head/helmet/space))
-				to_chat(user, SPAN_WARNING("You can't apply [src] through \the [H.head]!"))
-				return 1
-		else
-			if(H.wear_suit && istype(H.wear_suit,/obj/item/clothing/suit/space))
-				to_chat(user, SPAN_WARNING("You can't apply [src] through \the [H.wear_suit]!"))
-				return 1
+		var/obj/item/obstructing_suit = is_space_suit_obstructing(H, affecting)
+		if(obstructing_suit && !can_apply_through_space_suit)
+			to_chat(user, SPAN_WARNING("You can't apply [src] through \the [obstructing_suit]!"))
+			return 1
 
 		if(affecting.status & ORGAN_LIFELIKE)
 			if(!(LIMB_GET_BRUTE_DAMAGE(affecting) || LIMB_GET_BURN_DAMAGE(affecting)))
@@ -118,6 +121,7 @@ Contains:
 	icon_state = "brutepack"
 	origin_tech = list(TECH_BIO = 1)
 	heal_brute = 4
+	can_apply_through_space_suit = TRUE
 	icon_has_variants = TRUE
 	apply_sounds = SFX_RIP
 	drop_sound = SFX_CLOTH_DROP
@@ -143,6 +147,16 @@ Contains:
 			if(affecting.is_bandaged())
 				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been bandaged."))
 				return 1
+			else if(user.client)
+				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+				var/obstructed = !!is_space_suit_obstructing(H, affecting)
+				user.visible_message(
+					SPAN_NOTICE("\The [user] starts bandaging [target_mob]'s [affecting.name][obstructed ? " over their suit" : ""]."),
+					SPAN_NOTICE("You start bandaging [target_mob]'s [affecting.name][obstructed ? " over their bulky suit" : ""].")
+				)
+				var/datum/tgui_module/bandage_minigame/minigame = new(H, affecting, src, FALSE, obstructed)
+				minigame.ui_interact(user)
+				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 				user.visible_message(SPAN_NOTICE("\The [user] starts treating [target_mob]'s [affecting.name]."), \
@@ -150,7 +164,7 @@ Contains:
 				var/used = 0
 				var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level
 				for (var/datum/wound/W in affecting.wounds)
-					if(W.bandaged)
+					if(W.is_bandaged())
 						continue
 					if(used == amount)
 						break
@@ -220,6 +234,23 @@ Contains:
 			if(affecting.is_salved())
 				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been salved."))
 				return 1
+			var/has_unbandaged_unsalved = FALSE
+			for(var/datum/wound/W as anything in affecting.wounds)
+				if(!W.salved && W.bandage_coverage <= 0)
+					has_unbandaged_unsalved = TRUE
+					break
+			if(!has_unbandaged_unsalved)
+				to_chat(user, SPAN_WARNING("You need to remove the bandages on [target_mob]'s [affecting.name] before applying [src]!"))
+				return 1
+			if(user.client)
+				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+				user.visible_message(
+					SPAN_NOTICE("\The [user] starts applying [src] to [target_mob]'s [affecting.name]."),
+					SPAN_NOTICE("You start applying [src] to [target_mob]'s [affecting.name].")
+				)
+				var/datum/tgui_module/ointment_minigame/minigame = new(H, affecting, src, FALSE)
+				minigame.ui_interact(user)
+				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 				user.visible_message(SPAN_NOTICE("\The [user] starts salving wounds on [target_mob]'s [affecting.name]."), \
@@ -232,7 +263,9 @@ Contains:
 				user.visible_message(SPAN_NOTICE("[user] salved wounds on [target_mob]'s [affecting.name]."), \
 										SPAN_NOTICE("You salved wounds on [target_mob]'s [affecting.name]."))
 				use(1)
-				affecting.salve()
+				for(var/datum/wound/W as anything in affecting.wounds)
+					if(W.bandage_coverage <= 0)
+						W.salve()
 		else
 			if (can_operate(H))        //Checks if mob is lying down on table for surgery
 				if (do_surgery(H,user,src))
@@ -247,6 +280,7 @@ Contains:
 	desc = "An advanced trauma kit for severe injuries."
 	icon_state = "traumakit"
 	heal_brute = 8
+	can_apply_through_space_suit = TRUE
 	origin_tech = list(TECH_BIO = 1)
 	apply_sounds = SFX_RIP
 	applied_sounds = 'sound/items/advkit.ogg'
@@ -272,13 +306,23 @@ Contains:
 			if(affecting.is_bandaged() && affecting.is_disinfected())
 				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been treated."))
 				return 1
+			else if(user.client)
+				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+				var/obstructed = !!is_space_suit_obstructing(H, affecting)
+				user.visible_message(
+					SPAN_NOTICE("\The [user] starts treating [target_mob]'s [affecting.name][obstructed ? " over their suit" : ""]."),
+					SPAN_NOTICE("You start treating [target_mob]'s [affecting.name][obstructed ? " over their bulky suit" : ""].")
+				)
+				var/datum/tgui_module/bandage_minigame/minigame = new(H, affecting, src, TRUE, obstructed)
+				minigame.ui_interact(user)
+				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 				user.visible_message(SPAN_NOTICE("\The [user] starts treating [target_mob]'s [affecting.name]."), \
 										SPAN_NOTICE("You start treating [target_mob]'s [affecting.name]."))
 				var/used = 0
 				for (var/datum/wound/W in affecting.wounds)
-					if (W.bandaged && W.disinfected)
+					if (W.is_bandaged() && W.disinfected)
 						continue
 					if(used == amount)
 						break
@@ -328,6 +372,7 @@ Contains:
 	apply_sounds = SFX_OINTMENT
 	applied_sounds = 'sound/items/advkit.ogg'
 	automatic_charge_overlays = TRUE
+	can_apply_through_space_suit = TRUE
 
 /obj/item/stack/medical/advanced/ointment/full/Initialize()
 	. = ..()
@@ -346,6 +391,23 @@ Contains:
 			if(affecting.is_salved())
 				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been salved."))
 				return 1
+			var/has_unbandaged_unsalved = FALSE
+			for(var/datum/wound/W as anything in affecting.wounds)
+				if(!W.salved && W.bandage_coverage <= 0)
+					has_unbandaged_unsalved = TRUE
+					break
+			if(!has_unbandaged_unsalved)
+				to_chat(user, SPAN_WARNING("You need to remove the bandages on [target_mob]'s [affecting.name] before applying [src]!"))
+				return 1
+			if(user.client)
+				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+				user.visible_message(
+					SPAN_NOTICE("\The [user] starts treating burns on [target_mob]'s [affecting.name]."),
+					SPAN_NOTICE("You start treating burns on [target_mob]'s [affecting.name].")
+				)
+				var/datum/tgui_module/ointment_minigame/minigame = new(H, affecting, src, TRUE)
+				minigame.ui_interact(user)
+				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 				user.visible_message(SPAN_NOTICE("\The [user] starts salving wounds on [target_mob]'s [affecting.name]."), \
@@ -357,9 +419,11 @@ Contains:
 					return 1
 				user.visible_message(SPAN_NOTICE("[user] covers wounds on [target_mob]'s [affecting.name] with regenerative membrane."), \
 										SPAN_NOTICE("You cover wounds on [target_mob]'s [affecting.name] with regenerative membrane."))
-				affecting.heal_damage(0,heal_burn)
 				use(1)
-				affecting.salve()
+				for(var/datum/wound/W as anything in affecting.wounds)
+					if(W.bandage_coverage <= 0)
+						W.salve()
+						W.heal_damage(heal_burn)
 		else
 			if (can_operate(H))        //Checks if mob is lying down on table for surgery
 				if (do_surgery(H,user,src))

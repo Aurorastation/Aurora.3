@@ -235,6 +235,9 @@
 //Organ defines
 #define PROCESS_ACCURACY 10
 #define DEFAULT_BLOOD_AMOUNT 560 //Default blood amount in units
+#define DEFAULT_BLOOD_VOLUME_ML 5000 //Average human blood volume in milliliters (5.0 L)
+#define BLOOD_UNIT_TO_ML(units) ((units) * (DEFAULT_BLOOD_VOLUME_ML / DEFAULT_BLOOD_AMOUNT))
+#define BLOOD_ML_TO_UNIT(ml) ((ml) * (DEFAULT_BLOOD_AMOUNT / DEFAULT_BLOOD_VOLUME_ML))
 
 //These are used Bump() code for living mobs, in the mob_bump_flag, mob_swap_flags, and mob_push_flags vars to determine whom can bump/swap with whom.
 #define HUMAN 1
