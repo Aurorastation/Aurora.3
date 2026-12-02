@@ -644,6 +644,7 @@
 		+ "Nowadays, they see extensive use in high-risk cargo vessels, with specialists directly attached to Zavodskoi VIPs, and joint operations with the Stellar Corporate Conglomerate."
 	icon = 'icons/obj/item/clothing/rig/zavodheavy.dmi'
 	icon_state = "zavod_heavy"
+	worn_emissives_require_power = TRUE
 	icon_supported_species_tags = null
 	suit_type = "reaper hardsuit"
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/gun,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/melee/energy/sword,/obj/item/handcuffs)
@@ -693,23 +694,8 @@
 		set_light_on(TRUE)
 		lights_active = TRUE
 
-	var/image/emissive_overlay = emissive_appearance(mob_icon, "zavod_heavy_sealed_su-emissive")
-	I.AddOverlays(emissive_overlay)
 	return I
 
 /obj/item/clothing/head/helmet/space/rig/combat/zavod_heavy
 	light_overlay = "helmet_light"
 	light_color = "#ff0800"
-
-/obj/item/clothing/head/helmet/space/rig/combat/zavod_heavy/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
-	if(slot != slot_head_str)
-		return I
-
-	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back)
-	if(!istype(rigcontroller, /obj/item/rig) || rigcontroller.offline)
-		return I
-
-	var/image/emissive_overlay = emissive_appearance(mob_icon, "zavod_heavy_sealed_he-emissive")
-	I.AddOverlays(emissive_overlay)
-	return I
