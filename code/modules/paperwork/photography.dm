@@ -367,7 +367,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 	return p
 
 /obj/item/camera/adhomai
-	name = "adhomian camera"
+	name = "\improper Adhomian camera"
 	icon = 'icons/obj/tajara_items.dmi'
 	desc = "A slightly antiquated camera with a large flash bulb. Still popular with Tajara all over Adhomai."
 	icon_state = "taj_camera_on"
