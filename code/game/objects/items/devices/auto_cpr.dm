@@ -380,11 +380,11 @@
 		return
 
 	var/obj/item/organ/internal/lungs/lungs = H.internal_organs_by_name[BP_LUNGS]
-	var/safe_pressure_min = H.species.breath_pressure + 2
-	safe_pressure_min *= 1 + rand(1,4) * lungs.get_damage()/lungs.max_damage
 	if(!lungs)
 		epp_off()
 		return
+	var/safe_pressure_min = H.species.breath_pressure + 2
+	safe_pressure_min *= 1 + rand(1,4) * lungs.get_damage()/lungs.max_damage
 	if(lungs.checking_rupture == FALSE)
 		src.visible_message(SPAN_WARNING("Error! Patient safety check triggered! Turning the [EPP] off."), visible_message_flags = LOCAL_MESSAGE)
 		epp_off()
