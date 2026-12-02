@@ -171,7 +171,7 @@
 	reagent_data = list(/singleton/reagent/nutriment/protein = list("savoury meat" = 3), /singleton/reagent/nutriment = list("meaty bread" = 1))
 
 /obj/item/reagent_containers/food/snacks/tunneler_souffle
-	name = "tunneler souffle"
+	name = "sfahn'nfran souffle"
 	desc = "A souffle made from an Adhomian ice tunneler egg and traditional sour cream."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "tunneler_souffle"
