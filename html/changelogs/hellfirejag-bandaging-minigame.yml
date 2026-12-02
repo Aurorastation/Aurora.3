@@ -55,6 +55,6 @@ delete-after: True
 # Also, this gets changed to [] after reading.  Just remove the brackets when you add new shit.
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
-  - rscadd: "Reworked First Aid (bandaging and ointment) to be a full minigame where the difficulty of the minigame and treatment effectiveness scales with a user's Medicine skill."
+  - rscadd: "Reworked First Aid bandaging and ointment to be a full minigame where the difficulty of the minigame and treatment effectiveness scales with a users Medicine skill."
   - rscadd: "Anatomy skill now determines the accuracy of bleed rate estimates during the First Aid minigame."
   - rscadd: "First Aid can be performed on characters wearing a space suit, with a significantly harder minigame and lessened effectiveness."
