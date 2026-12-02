@@ -200,7 +200,7 @@
 	var/obj/effect/overmap/visitable/target_sector = get_map_sector(target)
 	visible_message(SPAN_NOTICE("\The [src] beeps, \"Targeting data received from laser designator: [target_sector.name] at [target.x], [target.y].\""))
 	playsound(src, 'sound/machines/compbeep1.ogg', 60)
-	SStgui.update_uis(src)
+	SStgui.update_uis(src) //Refresh the UI so that the new option shows.
 
 /obj/structure/machinery/computer/ship/targeting/proc/beacon_lost(obj/effect/shuttle_landmark/automatic/laser_designated/beacon)
 	if(selected_entrypoint != beacon)

@@ -351,6 +351,10 @@
 
 /obj/effect/shuttle_landmark/automatic/laser_designated
 	name = "Laser Designated Target"
+	icon = 'icons/obj/projectiles.dmi'
+	icon_state = "red_laser"
+	pixel_x = 0
+	pixel_y = 0
 	invisibility = 0
 	///The mob that is marking the target with the binoculars.
 	var/mob/spotter
@@ -367,6 +371,7 @@
 
 	landmark_tag = "laser-designated-[REF(src)]"
 	. = ..()
+	AddOverlays(emissive_appearance(icon, icon_state))
 
 	spotter = user
 	laser_designator = new_binoculars

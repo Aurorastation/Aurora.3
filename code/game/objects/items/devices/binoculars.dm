@@ -107,14 +107,11 @@
 			link_targeting_console(target, user, TRUE)
 		return
 
-	if(!length(linked_targeting_consoles) && !length(linked_ships))
-		to_chat(user, SPAN_WARNING("The laser designator must be linked to a targeting console before designating a target."))
-		return
-
 	var/turf/target_turf = get_turf(target)
 	if(!target_turf)
 		return
 
+	visible_message(SPAN_NOTICE("\The [user] points the laser designator, switches on the beam and begins dialing in the range."))
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		QDEL_NULL(designation)
 		designation = new(target_turf, user, src)
@@ -123,6 +120,6 @@
 
 		for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in linked_targeting_consoles)
 			if(!QDELETED(targeting_console))
-				targeting_console.receive_laser_designation(target_turf)
+				targeting_console.receive_laser_designation(target_turf) //Tell the linked consoles that a new target has been designated.
 			return
 

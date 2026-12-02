@@ -170,6 +170,7 @@
 	var/turf/nearest_valid_turf
 
 	if (!(nearest_valid_turf = get_random_turf_in_range(entry_turf, 1, 5, TRUE, FALSE))) //Get a random empty turf between 1 and 5 tiles away from the target, if this fails call on_hit directly on the target turf.
+		widowmaker.on_translate(entry_turf, entry_turf)
 		widowmaker.forceMove(submap_target)
 		widowmaker.on_hit(laze, is_landmark_hit = TRUE)
 		log_and_message_admins("A ([widowmaker.name]) landed at ([entry_turf.x], [entry_turf.y], [entry_turf.z]) aimed at [submap_target.name]! (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[widowmaker.x];Y=[widowmaker.y];Z=[widowmaker.z]'>JMP</a>)")
@@ -178,7 +179,7 @@
 		qdel(src)
 
 	else //If there's an empty turf, spawn our projectile there and aim it at the target.
-		widowmaker.on_translate(entry_turf, nearest_valid_turf)
+		widowmaker.on_translate(nearest_valid_turf, entry_turf)
 		log_and_message_admins("A ([widowmaker.name]) landed at ([entry_turf.x], [entry_turf.y], [entry_turf.z]) aimed at [submap_target.name]! (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[widowmaker.x];Y=[widowmaker.y];Z=[widowmaker.z]'>JMP</a>)")
 		say_dead_direct("A ([widowmaker.name]) landed at ([entry_turf.x], [entry_turf.y], [entry_turf.z]) aimed at [submap_target.name]!")
 		widowmaker.preparePixelProjectile(nearest_valid_turf, entry_turf)
