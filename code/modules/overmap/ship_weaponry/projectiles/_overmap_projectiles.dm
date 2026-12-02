@@ -136,6 +136,8 @@
 							target_turf = pick(target_map_turfs)
 							submap_target = target_turf
 							break
+				if(!target_turf && V == target)
+					target_turf = get_turf(V)
 				if(!target_turf)
 					stack_trace("Could not find a target turf on [V] for projectile [src].")
 					qdel(src)
