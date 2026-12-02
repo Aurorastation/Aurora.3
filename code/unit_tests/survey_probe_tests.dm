@@ -152,9 +152,9 @@
 		return 1
 
 	P.burst = 3
-	P.reliability = 80
+	P.reliability = 100
 	if(!B.matches_item(P))
-		fail("Prototype gun with burst 3 and reliability 80 should match burst_carbine bounty")
+		fail("Prototype gun with burst 3 and reliability 100 should match burst_carbine bounty")
 		qdel(P)
 		qdel(B)
 		qdel(R)
@@ -191,7 +191,7 @@
 	qdel(S)
 	qdel(XB)
 
-	var/datum/research_bounty/circuit/temp_c_to_k/CB = new
+	var/datum/research_bounty/circuit/tutorial/temp_c_to_k/CB = new
 	var/obj/item/electronic_assembly/A = new(null)
 	var/obj/item/integrated_circuit/input/numberpad/pad = new(A)
 	var/obj/item/integrated_circuit/arithmetic/addition/add_ic = new(A)

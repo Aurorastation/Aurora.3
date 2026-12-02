@@ -183,9 +183,15 @@ GLOBAL_LIST_EMPTY(designs_imprinter_categories)
 		var/datum/research_bounty/X = create_bounty("xenobiology")
 		if(X)
 			active_bounties += X
-		var/datum/research_bounty/C = create_bounty("circuits")
-		if(C)
-			active_bounties += C
+		var/datum/research_bounty/CT = create_bounty("circuits", null, "tutorial")
+		if(CT)
+			active_bounties += CT
+		var/datum/research_bounty/CM = create_bounty("circuits", null, "moderate")
+		if(CM)
+			active_bounties += CM
+		var/datum/research_bounty/CH = create_bounty("circuits", null, "hard")
+		if(CH)
+			active_bounties += CH
 		var/datum/research_bounty/S = create_bounty("survey")
 		if(S)
 			active_bounties += S
@@ -193,19 +199,28 @@ GLOBAL_LIST_EMPTY(designs_imprinter_categories)
 		if(A)
 			active_bounties += A
 
-/datum/research/proc/create_bounty(category, exclude_type = null)
+/datum/research/proc/create_bounty(category, exclude_type = null, subcategory = null)
 	var/base_type = /datum/research_bounty/firearm
 	if(category == "xenobotany")
 		base_type = /datum/research_bounty/xenobotany
 	else if(category == "xenobiology")
 		base_type = /datum/research_bounty/xenobiology
 	else if(category == "circuits")
-		base_type = /datum/research_bounty/circuit
+		if(subcategory == "tutorial")
+			base_type = /datum/research_bounty/circuit/tutorial
+		else if(subcategory == "moderate")
+			base_type = /datum/research_bounty/circuit/moderate
+		else if(subcategory == "hard")
+			base_type = /datum/research_bounty/circuit/hard
+		else
+			base_type = /datum/research_bounty/circuit
 	else if(category == "survey")
 		base_type = /datum/research_bounty/survey
 	else if(category == "xenoarch")
 		base_type = /datum/research_bounty/xenoarch
 	var/list/all_types = subtypesof(base_type)
+	if(base_type == /datum/research_bounty/circuit)
+		all_types -= list(/datum/research_bounty/circuit/tutorial, /datum/research_bounty/circuit/moderate, /datum/research_bounty/circuit/hard)
 	if(!length(all_types))
 		return null
 	var/list/existing_types = list()
@@ -229,7 +244,8 @@ GLOBAL_LIST_EMPTY(designs_imprinter_categories)
 		var/datum/research_bounty/B = active_bounties[i]
 		if(B.id == bounty_id)
 			var/cat = B.category
-			var/datum/research_bounty/replacement = create_bounty(cat, B.type)
+			var/subcat = B.subcategory
+			var/datum/research_bounty/replacement = create_bounty(cat, B.type, subcat)
 			if(!replacement)
 				return FALSE
 			qdel(B)
@@ -253,11 +269,12 @@ GLOBAL_LIST_EMPTY(designs_imprinter_categories)
 		return 0
 	var/reward = target_bounty.reward_points
 	var/cat = target_bounty.category
+	var/subcat = target_bounty.subcategory
 	completed_bounty_types |= target_bounty.type
 	for(var/i in 1 to length(active_bounties))
 		if(active_bounties[i] == target_bounty)
 			qdel(target_bounty)
-			var/datum/research_bounty/replacement = create_bounty(cat)
+			var/datum/research_bounty/replacement = create_bounty(cat, null, subcat)
 			if(replacement)
 				active_bounties[i] = replacement
 			else

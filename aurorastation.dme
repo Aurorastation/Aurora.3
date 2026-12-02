@@ -2644,6 +2644,7 @@
 #include "code\modules\integrated_electronics\subtypes\converters.dm"
 #include "code\modules\integrated_electronics\subtypes\data_transfer.dm"
 #include "code\modules\integrated_electronics\subtypes\debug.dm"
+#include "code\modules\integrated_electronics\subtypes\exotic.dm"
 #include "code\modules\integrated_electronics\subtypes\input.dm"
 #include "code\modules\integrated_electronics\subtypes\insert_slot.dm"
 #include "code\modules\integrated_electronics\subtypes\lists.dm"

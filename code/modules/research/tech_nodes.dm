@@ -267,6 +267,7 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/powercell/basic,
 		/datum/design/item/powercell/apc,
 		/datum/design/item/powercell/device,
+		/datum/design/item/powercell/mecha,
 		/datum/design/circuit/machine/recharger,
 		/datum/design/circuit/machine/recharger/wallcharger,
 		/datum/design/circuit/machine/recharger/cell_charger,
@@ -276,7 +277,7 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 /datum/tech_node/power/cells_high
 	id = "pow_cells_high"
 	name = "High-Capacity Energy Storage"
-	desc = "High and super-capacity power cells, mecha cores, and charging racks."
+	desc = "High and super-capacity power cells and charging racks."
 	branch = "Power & Bluespace"
 	tier = 2
 	cost = 2500
@@ -286,7 +287,6 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/powercell/high,
 		/datum/design/item/powercell/super,
 		/datum/design/item/powercell/device/high,
-		/datum/design/item/powercell/mecha,
 		/datum/design/circuit/machine/recharger/cell_charger/rack,
 		/datum/design/circuit/machine/batteryrack
 	)
@@ -510,6 +510,30 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/mining/ka_upgrade05,
 		/datum/design/item/mining/ka_upgrade06,
 		/datum/design/item/mining/ka_upgrade07
+	)
+
+/datum/tech_node/mining/field_equipment
+	id = "min_field_gear"
+	name = "Field Illumination & Positioning"
+	desc = "Handheld flashlights, lanterns, marshalling wands, and departmental GPS transponders."
+	branch = "Mining & Exploration"
+	tier = 2
+	cost = 1800
+	prereq_ids = list("min_basics")
+	icon = "compass"
+	unlocked_designs = list(
+		/datum/design/item/field_equipment/flashlight,
+		/datum/design/item/field_equipment/flashlight_heavy,
+		/datum/design/item/field_equipment/flashlight_lantern,
+		/datum/design/item/field_equipment/flashlight_maglight,
+		/datum/design/item/field_equipment/flashlight_pen,
+		/datum/design/item/field_equipment/marshalling_wand,
+		/datum/design/item/field_equipment/gps,
+		/datum/design/item/field_equipment/gps/science,
+		/datum/design/item/field_equipment/gps/engineering,
+		/datum/design/item/field_equipment/gps/mining,
+		/datum/design/item/field_equipment/gps/janitor,
+		/datum/design/item/field_equipment/gps/medical
 	)
 
 /datum/tech_node/mining/rig_civilian
@@ -807,13 +831,14 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/circuit/machine/chem_heater,
 		/datum/design/circuit/machine/iv_drip,
 		/datum/design/item/beaker/noreact,
-		/datum/design/item/tool/advmop
+		/datum/design/item/tool/advmop,
+		/datum/design/item/field_equipment/roller_bed
 	)
 
 /datum/tech_node/medical/diagnostics
 	id = "med_diagnostics"
 	name = "Medical Diagnostics & HUDs"
-	desc = "Health/robot/autopsy scanners, medical HUD glasses, and mass spectrometers."
+	desc = "Health/robot/autopsy/breath scanners, medical HUD eyewear, and mass spectrometers."
 	branch = "Medicine & Biotech"
 	tier = 2
 	cost = 2100
@@ -821,11 +846,34 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 	icon = "stethoscope"
 	unlocked_designs = list(
 		/datum/design/item/medical/health_analyzer,
+		/datum/design/item/medical/breath_analyzer,
 		/datum/design/item/medical/robot_scanner,
 		/datum/design/item/medical/autopsy_scanner,
 		/datum/design/item/medical/mass_spectrometer,
 		/datum/design/item/medical/reagent_scanner,
-		/datum/design/item/hud/health
+		/datum/design/item/hud/health,
+		/datum/design/item/hud/health/aviator,
+		/datum/design/item/hud/health/prescription,
+		/datum/design/item/hud/health/visor,
+		/datum/design/item/hud/health/pincenez,
+		/datum/design/item/hud/health/panto,
+		/datum/design/item/hud/health/eyepatch,
+		/datum/design/item/hud/health/goggles
+	)
+
+/datum/tech_node/medical/emergency_trauma
+	id = "med_trauma"
+	name = "Emergency Trauma & Resuscitation"
+	desc = "Advanced full-body health analyzers, automatic CPR harnesses, and compact defibrillators."
+	branch = "Medicine & Biotech"
+	tier = 3
+	cost = 5200
+	prereq_ids = list("med_diagnostics")
+	icon = "heartbeat"
+	unlocked_designs = list(
+		/datum/design/item/medical/advanced_health_analyzer,
+		/datum/design/item/medical/automatic_cpr,
+		/datum/design/item/medical/compact_defibrillator
 	)
 
 /datum/tech_node/medical/surgery_adv
@@ -874,13 +922,14 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/medical/inhaler_combat,
 		/datum/design/item/medical/inhaler_cartridge_large,
 		/datum/design/item/medical/inhaler_cartridge_bluespace,
-		/datum/design/item/beaker/bluespace
+		/datum/design/item/beaker/bluespace,
+		/datum/design/item/medical/hypospray/premium
 	)
 
 /datum/tech_node/medical/implants
 	id = "med_implants"
-	name = "Biomedical Implants & MMIs"
-	desc = "Implanters, chemical/death-alarm implants, and Man-Machine Interfaces."
+	name = "Biomedical Implants, Injectors & MMIs"
+	desc = "Implanters, hyposprays, chemical/death-alarm implants, and Man-Machine Interfaces."
 	branch = "Medicine & Biotech"
 	tier = 2
 	cost = 2800
@@ -888,6 +937,7 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 	icon = "syringe"
 	unlocked_designs = list(
 		/datum/design/item/tool/implanter,
+		/datum/design/item/medical/hypospray,
 		/datum/design/item/implant/chemical,
 		/datum/design/item/implant/death_alarm,
 		/datum/design/item/tool/mmi,
@@ -958,7 +1008,14 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/modularcomponent/battery/nano,
 		/datum/design/item/modularcomponent/battery/micro,
 		/datum/design/item/modularcomponent/cpu/small,
-		/datum/design/item/modularcomponent/flashlight
+		/datum/design/item/modularcomponent/flashlight,
+		/datum/design/item/modularcomponent/pda_chassis,
+		/datum/design/item/modularcomponent/pda_chassis/engineering,
+		/datum/design/item/modularcomponent/pda_chassis/operations,
+		/datum/design/item/modularcomponent/pda_chassis/medical,
+		/datum/design/item/modularcomponent/pda_chassis/research,
+		/datum/design/item/modularcomponent/pda_chassis/security,
+		/datum/design/item/modularcomponent/pda_chassis/command
 	)
 
 /datum/tech_node/computing/modular_adv
@@ -1019,6 +1076,33 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/integrated_electronics/custom_circuit_printer_upgrade/clone
 	)
 
+/datum/tech_node/computing/integrated_exotic
+	id = "comp_integrated_exotic"
+	name = "Quantum & Platinum-Core Microelectronics"
+	desc = "Exotic platinum-lattice circuit assemblies and miniaturized, complexity-efficient integrated circuit components."
+	branch = "Computing & Comms"
+	tier = 4
+	cost = 11500
+	prereq_ids = list("comp_integrated_adv")
+	icon = "atom"
+	unlocked_designs = list(
+		/datum/design/item/integrated_electronics/exotic/medium_assembly,
+		/datum/design/item/integrated_electronics/exotic/drone_assembly,
+		/datum/design/item/integrated_electronics/exotic/large_assembly,
+		/datum/design/item/integrated_electronics/exotic/wireless,
+		/datum/design/item/integrated_electronics/exotic/power_transmitter,
+		/datum/design/item/integrated_electronics/exotic/power_transmitter_large,
+		/datum/design/item/integrated_electronics/exotic/coordinate_navigator,
+		/datum/design/item/integrated_electronics/exotic/sensor,
+		/datum/design/item/integrated_electronics/exotic/adv_med_scanner,
+		/datum/design/item/integrated_electronics/exotic/atmo_scanner,
+		/datum/design/item/integrated_electronics/exotic/text_to_speech,
+		/datum/design/item/integrated_electronics/exotic/video_camera,
+		/datum/design/item/integrated_electronics/exotic/grabber,
+		/datum/design/item/integrated_electronics/exotic/thrower,
+		/datum/design/item/integrated_electronics/exotic/bubble_shield
+	)
+
 /datum/tech_node/computing/tcom
 	id = "comp_tcom"
 	name = "Telecommunications & NTNet"
@@ -1041,6 +1125,55 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/circuit/computer/comm_server,
 		/datum/design/circuit/computer/message_monitor,
 		/datum/design/circuit/computer/rdconsole
+	)
+
+/datum/tech_node/computing/field_comms
+	id = "comp_field_comms"
+	name = "Field Communications & Headsets"
+	desc = "Radio headset chassis, encryption keys, and portable broadcast television cameras."
+	branch = "Computing & Comms"
+	tier = 2
+	cost = 2000
+	prereq_ids = list("comp_basics")
+	icon = "headset"
+	unlocked_designs = list(
+		/datum/design/item/communications/tv_camera,
+		/datum/design/item/communications/encryption_key,
+		/datum/design/item/communications/headset/generic,
+		/datum/design/item/communications/headset/generic/alt,
+		/datum/design/item/communications/headset/service,
+		/datum/design/item/communications/headset/service/alt,
+		/datum/design/item/communications/headset/service/wrist,
+		/datum/design/item/communications/headset/service/clip,
+		/datum/design/item/communications/headset/engineering,
+		/datum/design/item/communications/headset/engineering/alt,
+		/datum/design/item/communications/headset/chief_engineer,
+		/datum/design/item/communications/headset/chief_engineer/alt,
+		/datum/design/item/communications/headset/cargo,
+		/datum/design/item/communications/headset/cargo/alt,
+		/datum/design/item/communications/headset/cargo/clip,
+		/datum/design/item/communications/headset/operations_manager,
+		/datum/design/item/communications/headset/operations_manager/alt,
+		/datum/design/item/communications/headset/medical,
+		/datum/design/item/communications/headset/medical/alt,
+		/datum/design/item/communications/headset/chief_medical_officer,
+		/datum/design/item/communications/headset/chief_medical_officer/alt,
+		/datum/design/item/communications/headset/science,
+		/datum/design/item/communications/headset/science/alt,
+		/datum/design/item/communications/headset/research_director,
+		/datum/design/item/communications/headset/research_director/alt,
+		/datum/design/item/communications/headset/security,
+		/datum/design/item/communications/headset/security/alt,
+		/datum/design/item/communications/headset/warden,
+		/datum/design/item/communications/headset/warden/alt,
+		/datum/design/item/communications/headset/head_of_security,
+		/datum/design/item/communications/headset/head_of_security/alt,
+		/datum/design/item/communications/headset/command,
+		/datum/design/item/communications/headset/command/alt,
+		/datum/design/item/communications/headset/executive_officer,
+		/datum/design/item/communications/headset/executive_officer/alt,
+		/datum/design/item/communications/headset/captain,
+		/datum/design/item/communications/headset/captain/alt
 	)
 
 /datum/tech_node/computing/ai_core
@@ -1105,8 +1238,20 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 	unlocked_designs = list(
 		/datum/design/circuit/computer/seccamera,
 		/datum/design/circuit/computer/sentencing,
+		/datum/design/item/field_equipment/hailer,
+		/datum/design/item/field_equipment/holowarrant,
 		/datum/design/item/hud/security,
+		/datum/design/item/hud/security/sunglasses,
+		/datum/design/item/hud/security/sunglasses/big,
+		/datum/design/item/hud/security/aviator,
+		/datum/design/item/hud/security/prescription,
+		/datum/design/item/hud/security/visor,
+		/datum/design/item/hud/security/pincenez,
+		/datum/design/item/hud/security/panto,
+		/datum/design/item/hud/security/eyepatch,
+		/datum/design/item/hud/security/goggles,
 		/datum/design/item/modular_weapon/firing_pin,
+		/datum/design/item/modular_weapon/firing_pin/standard,
 		/datum/design/item/modular_weapon/firing_pin/away,
 		/datum/design/item/modular_weapon/modular_small,
 		/datum/design/item/modular_weapon/modular_medium,

@@ -90,6 +90,7 @@ type Design = {
 type ResearchBounty = {
   id: string;
   category: string;
+  subcategory?: string;
   corporation: string;
   title: string;
   description: string;
@@ -1587,11 +1588,28 @@ const Analyzer = ({ analyzer }: { analyzer?: AnalyzerData }) => {
           )}
 
           {bountyTab === 'circuits' && (
-            <BountyList
-              bounties={circuitBounties}
-              rerolls={analyzer?.bounty_rerolls ?? 0}
-              emptyText="No active custom circuit requests available."
-            />
+            <Stack vertical>
+              {[
+                { key: 'tutorial', label: 'Tutorial' },
+                { key: 'moderate', label: 'Moderate' },
+                { key: 'hard', label: 'Hard' },
+              ].map(({ key, label }) => {
+                const subBounties = circuitBounties.filter(
+                  (b) => b.subcategory === key,
+                );
+                return (
+                  <Stack.Item key={key} mb={1}>
+                    <Section title={`${label} (${subBounties.length})`}>
+                      <BountyList
+                        bounties={subBounties}
+                        rerolls={analyzer?.bounty_rerolls ?? 0}
+                        emptyText={`No active ${label.toLowerCase()} circuit requests available.`}
+                      />
+                    </Section>
+                  </Stack.Item>
+                );
+              })}
+            </Stack>
           )}
 
           {bountyTab === 'survey' && (

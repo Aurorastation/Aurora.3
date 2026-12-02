@@ -12,6 +12,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty
 	var/id = ""
 	var/category = "firearms"
+	var/subcategory = ""
 	var/corporation = "NanoTrasen"
 	var/list/allowed_corporations = null
 	var/title = "Research Request"
@@ -34,6 +35,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	return list(
 		"id" = id,
 		"category" = category,
+		"subcategory" = subcategory,
 		"corporation" = corporation,
 		"title" = title,
 		"description" = desc,
@@ -67,17 +69,17 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	title = "High-Burst Prototype Carbine"
 	reward_points = 1500
 	allowed_corporations = list("NanoTrasen", "Zavodskoi Interstellar")
-	criteria = list("Prototype Energy Weapon", "Burst >= 3", "Reliability >= 65%")
+	criteria = list("Prototype Energy Weapon", "Burst >= 3", "Reliability >= 95%")
 
 /datum/research_bounty/firearm/burst_carbine/New()
 	..()
-	desc = "[corporation] is requesting telemetry data on a multi-pulse prototype laser weapon capable of sustained burst fire without immediate emitter failure."
+	desc = "[corporation] is requesting telemetry data on a multi-pulse prototype laser weapon capable of sustained burst fire without emitter failure."
 
 /datum/research_bounty/firearm/burst_carbine/matches_item(obj/item/I)
 	var/obj/item/gun/energy/laser/prototype/P = I
 	if(!istype(P))
 		return FALSE
-	return P.burst >= 3 && P.reliability >= 65
+	return P.burst >= 3 && P.reliability >= 95
 
 /datum/research_bounty/firearm/rapid_fire
 	title = "Rapid-Cycling Emitter"
@@ -97,7 +99,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/firearm/heavy_ordnance
 	title = "High-Output Energy Cannon"
 	reward_points = 2200
-	criteria = list("Prototype Energy Weapon", "Damage >= 35", "Reliability >= 70%")
+	criteria = list("Prototype Energy Weapon", "Damage >= 35", "Reliability >= 95%")
 
 /datum/research_bounty/firearm/heavy_ordnance/New()
 	..()
@@ -107,7 +109,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	var/obj/item/gun/energy/laser/prototype/P = I
 	if(!istype(P))
 		return FALSE
-	return get_gun_damage(P) >= 35 && P.reliability >= 70
+	return get_gun_damage(P) >= 35 && P.reliability >= 95
 
 /datum/research_bounty/firearm/armor_piercing
 	title = "Armor-Piercing Beam Research"
@@ -143,7 +145,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/firearm/high_reliability
 	title = "Mil-Spec Reliability Standard"
 	reward_points = 1700
-	criteria = list("Prototype Energy Weapon", "Reliability >= 85%", "At least 2 Mods Installed")
+	criteria = list("Prototype Energy Weapon", "Reliability >= 105%", "At least 2 Mods Installed")
 
 /datum/research_bounty/firearm/high_reliability/New()
 	..()
@@ -153,7 +155,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	var/obj/item/gun/energy/laser/prototype/P = I
 	if(!istype(P))
 		return FALSE
-	return P.reliability >= 85 && length(P.gun_mods) >= 2
+	return P.reliability >= 105 && length(P.gun_mods) >= 2
 
 /datum/research_bounty/firearm/nonlethal_stun
 	title = "Riot Suppression Prototype"
@@ -175,7 +177,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/firearm/high_capacity
 	title = "Extended-Capacitor Carbine"
 	reward_points = 1500
-	criteria = list("Prototype Energy Weapon", "Max Shots >= 30", "Reliability >= 70%")
+	criteria = list("Prototype Energy Weapon", "Max Shots >= 30", "Reliability >= 95%")
 
 /datum/research_bounty/firearm/high_capacity/New()
 	..()
@@ -185,12 +187,12 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	var/obj/item/gun/energy/laser/prototype/P = I
 	if(!istype(P))
 		return FALSE
-	return get_gun_max_shots(P) >= 30 && P.reliability >= 70
+	return get_gun_max_shots(P) >= 30 && P.reliability >= 95
 
 /datum/research_bounty/firearm/experimental_masterwork
 	title = "Experimental Multi-Mod Prototype"
 	reward_points = 3000
-	criteria = list("Prototype Energy Weapon", "At least 4 Mods Installed", "Damage >= 30", "Reliability >= 75%")
+	criteria = list("Prototype Energy Weapon", "At least 4 Mods Installed", "Damage >= 30", "Reliability >= 100%")
 
 /datum/research_bounty/firearm/experimental_masterwork/New()
 	..()
@@ -200,7 +202,53 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	var/obj/item/gun/energy/laser/prototype/P = I
 	if(!istype(P))
 		return FALSE
-	return length(P.gun_mods) >= 4 && get_gun_damage(P) >= 30 && P.reliability >= 75
+	return length(P.gun_mods) >= 4 && get_gun_damage(P) >= 30 && P.reliability >= 100
+
+/datum/research_bounty/firearm/field_tested_prototype
+	title = "Field-Tested Prototype"
+	reward_points = 2000
+	criteria = list("Prototype Energy Weapon", "Improvement Potential >= 15%", "Reliability >= 95%")
+
+/datum/research_bounty/firearm/field_tested_prototype/New()
+	..()
+	desc = "[corporation] requires live-fire telemetry from a range-tested prototype weapon showing measurable design refinement potential."
+
+/datum/research_bounty/firearm/field_tested_prototype/matches_item(obj/item/I)
+	var/obj/item/gun/energy/laser/prototype/P = I
+	if(!istype(P))
+		return FALSE
+	return P.improvement_potential >= 15 && P.reliability >= 95
+
+/datum/research_bounty/firearm/stress_tested_emitter
+	title = "Stress-Tested Modified Emitter"
+	reward_points = 2400
+	criteria = list("Prototype Energy Weapon", "Improvement Potential >= 20%", "At least 2 Mods Installed", "Reliability >= 100%")
+
+/datum/research_bounty/firearm/stress_tested_emitter/New()
+	..()
+	desc = "[corporation] is seeking endurance-tested data from a modified prototype that has survived live target trials without losing stability."
+
+/datum/research_bounty/firearm/stress_tested_emitter/matches_item(obj/item/I)
+	var/obj/item/gun/energy/laser/prototype/P = I
+	if(!istype(P))
+		return FALSE
+	return P.improvement_potential >= 20 && length(P.gun_mods) >= 2 && P.reliability >= 100
+
+/datum/research_bounty/firearm/combat_proven_carbine
+	title = "Combat-Proven Assault Carbine"
+	reward_points = 2800
+	allowed_corporations = list("NanoTrasen", "Zavodskoi Interstellar")
+	criteria = list("Prototype Energy Weapon", "Improvement Potential >= 30%", "Damage >= 25", "Reliability >= 100%")
+
+/datum/research_bounty/firearm/combat_proven_carbine/New()
+	..()
+	desc = "[corporation] is offering a high-value contract for a thoroughly field-tested high-damage carbine with extensive combat telemetry."
+
+/datum/research_bounty/firearm/combat_proven_carbine/matches_item(obj/item/I)
+	var/obj/item/gun/energy/laser/prototype/P = I
+	if(!istype(P))
+		return FALSE
+	return P.improvement_potential >= 30 && get_gun_damage(P) >= 25 && P.reliability >= 100
 
 // =========================================================================
 // Category 2: Xenobotany Research Bounties (Plant Seed Traits)
@@ -429,20 +477,29 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/circuit/proc/run_circuit_tests(obj/item/electronic_assembly/A)
 	return FALSE
 
-// 1. Celsius to Kelvin Converter
-/datum/research_bounty/circuit/temp_c_to_k
+/datum/research_bounty/circuit/tutorial
+	subcategory = "tutorial"
+
+/datum/research_bounty/circuit/moderate
+	subcategory = "moderate"
+
+/datum/research_bounty/circuit/hard
+	subcategory = "hard"
+
+// 1. Celsius to Kelvin Converter (Tutorial)
+/datum/research_bounty/circuit/tutorial/temp_c_to_k
 	title = "Celsius-to-Kelvin Telemetry Converter"
-	reward_points = 1500
+	reward_points = 500
 	allowed_corporations = list("NanoTrasen", "Hephaestus Industries")
 	input_spec = "1 Number Pad (Temperature in °C)"
 	output_spec = "1 Screen (Displays Temperature in K = C + 273.15)"
 	criteria = list("Electronic Assembly", "1 Number Pad -> 1 Screen", "Output = Input + 273.15")
 
-/datum/research_bounty/circuit/temp_c_to_k/New()
+/datum/research_bounty/circuit/tutorial/temp_c_to_k/New()
 	..()
 	desc = "[corporation] needs a compact atmospheric telemetry converter that takes a Celsius value and outputs its Kelvin equivalent (C + 273.15)."
 
-/datum/research_bounty/circuit/temp_c_to_k/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/temp_c_to_k/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/pads = get_numberpads(A)
 	var/list/screens = get_screens(A)
 	if(length(pads) < 1 || length(screens) < 1)
@@ -464,19 +521,19 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
 	return TRUE
 
-// 2. Dual-Input Adder
-/datum/research_bounty/circuit/adder
+// 2. Dual-Input Adder (Tutorial)
+/datum/research_bounty/circuit/tutorial/adder
 	title = "Dual-Channel Arithmetic Adder"
-	reward_points = 1300
+	reward_points = 400
 	input_spec = "2 Number Pads (Inputs A and B)"
 	output_spec = "1 Screen (Displays A + B)"
 	criteria = list("Electronic Assembly", "2 Number Pads -> 1 Screen", "Output = A + B")
 
-/datum/research_bounty/circuit/adder/New()
+/datum/research_bounty/circuit/tutorial/adder/New()
 	..()
 	desc = "[corporation] is testing a two-channel summing module that outputs the sum of two numeric inputs."
 
-/datum/research_bounty/circuit/adder/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/adder/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/pads = get_numberpads(A)
 	var/list/screens = get_screens(A)
 	if(length(pads) < 2 || length(screens) < 1)
@@ -502,19 +559,19 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
 	return TRUE
 
-// 3. Maximum Value Selector
-/datum/research_bounty/circuit/max_of_two
+// 3. Maximum Value Selector (Tutorial)
+/datum/research_bounty/circuit/tutorial/max_of_two
 	title = "Peak Signal Comparator"
-	reward_points = 1700
+	reward_points = 550
 	input_spec = "2 Number Pads (Inputs A and B)"
 	output_spec = "1 Screen (Displays max(A, B))"
 	criteria = list("Electronic Assembly", "2 Number Pads -> 1 Screen", "Output = max(A, B)")
 
-/datum/research_bounty/circuit/max_of_two/New()
+/datum/research_bounty/circuit/tutorial/max_of_two/New()
 	..()
 	desc = "[corporation] requires a dual-sensor comparator circuit that outputs whichever of the two numeric inputs is greater."
 
-/datum/research_bounty/circuit/max_of_two/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/max_of_two/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/pads = get_numberpads(A)
 	var/list/screens = get_screens(A)
 	if(length(pads) < 2 || length(screens) < 1)
@@ -540,19 +597,19 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
 	return TRUE
 
-// 4. Threshold Alarm Classifier
-/datum/research_bounty/circuit/threshold_alert
+// 4. Threshold Alarm Classifier (Tutorial)
+/datum/research_bounty/circuit/tutorial/threshold_alert
 	title = "Pressure Threshold Classifier"
-	reward_points = 1800
+	reward_points = 600
 	input_spec = "1 Number Pad (Sensor Reading X)"
 	output_spec = "1 Screen (Displays \"ALERT\" if X >= 100, else \"NORMAL\")"
 	criteria = list("Electronic Assembly", "1 Number Pad -> 1 Screen", "X >= 100 -> ALERT, else NORMAL")
 
-/datum/research_bounty/circuit/threshold_alert/New()
+/datum/research_bounty/circuit/tutorial/threshold_alert/New()
 	..()
 	desc = "[corporation] is ordering an automated threshold monitor that outputs \"ALERT\" when the input is 100 or higher, and \"NORMAL\" otherwise."
 
-/datum/research_bounty/circuit/threshold_alert/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/threshold_alert/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/pads = get_numberpads(A)
 	var/list/screens = get_screens(A)
 	if(length(pads) < 1 || length(screens) < 1)
@@ -573,19 +630,19 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
 	return TRUE
 
-// 5. String Concatenator
-/datum/research_bounty/circuit/string_concat
+// 5. String Concatenator (Tutorial)
+/datum/research_bounty/circuit/tutorial/string_concat
 	title = "Telemetry Tag Formatter"
-	reward_points = 1600
+	reward_points = 500
 	input_spec = "2 Text Pads (Prefix and Suffix)"
 	output_spec = "1 Screen (Displays \"Prefix-Suffix\")"
 	criteria = list("Electronic Assembly", "2 Text Pads -> 1 Screen", "Output = Prefix-Suffix")
 
-/datum/research_bounty/circuit/string_concat/New()
+/datum/research_bounty/circuit/tutorial/string_concat/New()
 	..()
 	desc = "[corporation] needs a string-formatting circuit that joins two text inputs with a hyphen (\"Prefix-Suffix\")."
 
-/datum/research_bounty/circuit/string_concat/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/string_concat/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/pads = get_textpads(A)
 	var/list/screens = get_screens(A)
 	if(length(pads) < 2 || length(screens) < 1)
@@ -611,19 +668,19 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
 	return TRUE
 
-// 6. Logical AND Gate Controller
-/datum/research_bounty/circuit/logic_and
+// 6. Logical AND Gate Controller (Tutorial)
+/datum/research_bounty/circuit/tutorial/logic_and
 	title = "Dual-Interlock AND Controller"
-	reward_points = 1400
+	reward_points = 450
 	input_spec = "2 Toggle Buttons (Interlocks A and B)"
 	output_spec = "1 Screen (Displays 1 if both ON, else 0)"
 	criteria = list("Electronic Assembly", "2 Toggle Buttons -> 1 Screen", "Output = A AND B (1 or 0)")
 
-/datum/research_bounty/circuit/logic_and/New()
+/datum/research_bounty/circuit/tutorial/logic_and/New()
 	..()
 	desc = "[corporation] is requesting a safety interlock circuit that outputs 1 only when both toggle switches are ON (1), and 0 otherwise."
 
-/datum/research_bounty/circuit/logic_and/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/logic_and/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/toggles = get_toggles(A)
 	var/list/screens = get_screens(A)
 	if(length(toggles) < 2 || length(screens) < 1)
@@ -649,19 +706,19 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
 	return TRUE
 
-// 7. Pulse Counter / Accumulator
-/datum/research_bounty/circuit/pulse_counter
+// 7. Pulse Counter / Accumulator (Tutorial)
+/datum/research_bounty/circuit/tutorial/pulse_counter
 	title = "Incremental Pulse Counter"
-	reward_points = 2000
+	reward_points = 650
 	input_spec = "1 Button (Increment Trigger)"
 	output_spec = "1 Screen (Increments displayed number by +1 per press)"
 	criteria = list("Electronic Assembly", "1 Button -> 1 Screen", "Each press increments output by +1")
 
-/datum/research_bounty/circuit/pulse_counter/New()
+/datum/research_bounty/circuit/tutorial/pulse_counter/New()
 	..()
 	desc = "[corporation] wants a stateful digital counter that increments its displayed count by +1 each time its button is pressed."
 
-/datum/research_bounty/circuit/pulse_counter/run_circuit_tests(obj/item/electronic_assembly/A)
+/datum/research_bounty/circuit/tutorial/pulse_counter/run_circuit_tests(obj/item/electronic_assembly/A)
 	var/list/btns = get_buttons(A)
 	var/list/screens = get_screens(A)
 	if(length(btns) < 1 || length(screens) < 1)
@@ -684,6 +741,450 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	last_test_summary = "Passed all 4/4 incremental pulse tests."
 	return TRUE
 
+// 8. Euclidean Distance / Vector Magnitude (Moderate)
+/datum/research_bounty/circuit/moderate/euclidean_distance
+	title = "Vector Magnitude Calculator"
+	reward_points = 1500
+	input_spec = "2 Number Pads (Inputs X and Y)"
+	output_spec = "1 Screen (Displays sqrt(X^2 + Y^2))"
+	criteria = list("Electronic Assembly", "2 Number Pads -> 1 Screen", "Output = sqrt(X^2 + Y^2)")
+
+/datum/research_bounty/circuit/moderate/euclidean_distance/New()
+	..()
+	desc = "[corporation] requires a telemetry processor that computes the Euclidean magnitude sqrt(X^2 + Y^2) from two coordinate inputs."
+
+/datum/research_bounty/circuit/moderate/euclidean_distance/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 2 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 2 Number Pads and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/p1 = pads[1]
+	var/obj/item/integrated_circuit/input/numberpad/p2 = pads[2]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(list(3, 4, 5), list(5, 12, 13), list(0, 7, 7), list(8, 15, 17))
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(p1, tc[1])
+		set_output_val(p2, tc[2])
+		p1.push_data()
+		p2.push_data()
+		p1.activate_pin(1)
+		prepare_assembly_for_test(A)
+		p2.activate_pin(1)
+		if(!num_matches(scr.stuff_to_display, tc[3]))
+			last_test_summary = "Failed on ([tc[1]], [tc[2]]): expected [tc[3]], got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 9. 3-Input Majority Voter (Moderate)
+/datum/research_bounty/circuit/moderate/majority_vote
+	title = "Triple-Redundancy Majority Voter"
+	reward_points = 1600
+	input_spec = "3 Toggle Buttons (Sensors A, B, and C)"
+	output_spec = "1 Screen (Displays 1 if at least 2 of 3 are ON, else 0)"
+	criteria = list("Electronic Assembly", "3 Toggle Buttons -> 1 Screen", "Output = 1 if (A + B + C) >= 2, else 0")
+
+/datum/research_bounty/circuit/moderate/majority_vote/New()
+	..()
+	desc = "[corporation] is commissioning a triple-redundant voting controller that outputs 1 when at least two of three sensor interlocks are active, and 0 otherwise."
+
+/datum/research_bounty/circuit/moderate/majority_vote/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/toggles = get_toggles(A)
+	var/list/screens = get_screens(A)
+	if(length(toggles) < 3 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 3 Toggle Buttons and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/toggle_button/t1 = toggles[1]
+	var/obj/item/integrated_circuit/input/toggle_button/t2 = toggles[2]
+	var/obj/item/integrated_circuit/input/toggle_button/t3 = toggles[3]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(0, 0, 0, 0),
+		list(1, 0, 0, 0),
+		list(0, 1, 0, 0),
+		list(0, 0, 1, 0),
+		list(1, 1, 0, 1),
+		list(1, 0, 1, 1),
+		list(0, 1, 1, 1),
+		list(1, 1, 1, 1)
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(t1, tc[1])
+		set_output_val(t2, tc[2])
+		set_output_val(t3, tc[3])
+		t1.push_data()
+		t2.push_data()
+		t3.push_data()
+		t1.activate_pin(1)
+		prepare_assembly_for_test(A)
+		t2.activate_pin(1)
+		prepare_assembly_for_test(A)
+		t3.activate_pin(1)
+		if(!num_matches(scr.stuff_to_display, tc[4]))
+			last_test_summary = "Failed on ([tc[1]], [tc[2]], [tc[3]]): expected [tc[4]], got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 10. Clamped Linear Scaler (Moderate)
+/datum/research_bounty/circuit/moderate/clamped_scaler
+	title = "Clamped Signal Normalizer"
+	reward_points = 1700
+	input_spec = "1 Number Pad (Raw Sensor Input X)"
+	output_spec = "1 Screen (Displays clamp((X - 20) * 2, 0, 100))"
+	criteria = list("Electronic Assembly", "1 Number Pad -> 1 Screen", "Output = clamp((X - 20) * 2, 0, 100)")
+
+/datum/research_bounty/circuit/moderate/clamped_scaler/New()
+	..()
+	desc = "[corporation] needs a signal conditioning module that offsets an input by -20, doubles it, and clamps the result between 0 and 100."
+
+/datum/research_bounty/circuit/moderate/clamped_scaler/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 1 Number Pad and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/pad = pads[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(list(0, 0), list(20, 0), list(35, 30), list(70, 100), list(120, 100))
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(pad, tc[1])
+		pad.push_data()
+		pad.activate_pin(1)
+		if(!num_matches(scr.stuff_to_display, tc[2]))
+			last_test_summary = "Failed on input [tc[1]]: expected [tc[2]], got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 11. Multi-Zone Thermal Classifier (Moderate)
+/datum/research_bounty/circuit/moderate/thermal_classifier
+	title = "Multi-Zone Thermal Classifier"
+	reward_points = 1800
+	input_spec = "1 Number Pad (Temperature T)"
+	output_spec = "1 Screen (\"COLD\" if T < 200, \"NOMINAL\" if 200 <= T < 500, \"CRITICAL\" if T >= 500)"
+	criteria = list("Electronic Assembly", "1 Number Pad -> 1 Screen", "T < 200 -> COLD | 200..499 -> NOMINAL | >= 500 -> CRITICAL")
+
+/datum/research_bounty/circuit/moderate/thermal_classifier/New()
+	..()
+	desc = "[corporation] is ordering a three-band reactor temperature classifier that displays \"COLD\", \"NOMINAL\", or \"CRITICAL\" based on thermal thresholds."
+
+/datum/research_bounty/circuit/moderate/thermal_classifier/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 1 Number Pad and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/pad = pads[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(100, "COLD"),
+		list(199, "COLD"),
+		list(200, "NOMINAL"),
+		list(350, "NOMINAL"),
+		list(499, "NOMINAL"),
+		list(500, "CRITICAL"),
+		list(900, "CRITICAL")
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(pad, tc[1])
+		pad.push_data()
+		pad.activate_pin(1)
+		if("[scr.stuff_to_display]" != tc[2])
+			last_test_summary = "Failed on input [tc[1]]: expected '[tc[2]]', got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 12. Resettable Running Accumulator (Moderate)
+/datum/research_bounty/circuit/moderate/running_accumulator
+	title = "Resettable Running Accumulator"
+	reward_points = 2200
+	input_spec = "1 Number Pad (Value X), 1 Toggle Button (0 = Add X, 1 = Reset to 0), 1 Button (Execute)"
+	output_spec = "1 Screen (Displays running total after each Execute press)"
+	criteria = list("Electronic Assembly", "1 Number Pad + 1 Toggle + 1 Button -> 1 Screen", "Execute adds X if Toggle=0, or resets to 0 if Toggle=1")
+
+/datum/research_bounty/circuit/moderate/running_accumulator/New()
+	..()
+	desc = "[corporation] requires a stateful accumulator with a mode-selectable reset: pressing the Execute button adds the Number Pad value to the stored total when the Toggle is 0, or resets the total to 0 when the Toggle is 1."
+
+/datum/research_bounty/circuit/moderate/running_accumulator/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/toggles = get_toggles(A)
+	var/list/btns = get_buttons(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 1 || length(toggles) < 1 || length(btns) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 1 Number Pad, 1 Toggle Button, 1 Button, and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/pad = pads[1]
+	var/obj/item/integrated_circuit/input/toggle_button/tog = toggles[1]
+	var/obj/item/integrated_circuit/input/button/btn = btns[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	// Sequence: (toggle, pad_val, expected_total)
+	var/list/cases = list(
+		list(1, 0, 0),
+		list(0, 10, 10),
+		list(0, 15, 25),
+		list(0, -5, 20),
+		list(1, 99, 0),
+		list(0, 7, 7)
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(tog, tc[1])
+		set_output_val(pad, tc[2])
+		tog.push_data()
+		pad.push_data()
+		btn.activate_pin(1)
+		if(!num_matches(scr.stuff_to_display, tc[3]))
+			last_test_summary = "Failed on (mode=[tc[1]], X=[tc[2]]): expected [tc[3]], got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] stateful accumulator tests."
+	return TRUE
+
+// 13. Median of Three (Hard)
+/datum/research_bounty/circuit/hard/median_of_three
+	title = "Three-Channel Median Filter"
+	reward_points = 3500
+	input_spec = "3 Number Pads (Sensor Inputs A, B, and C)"
+	output_spec = "1 Screen (Displays the median / middle value of A, B, C)"
+	criteria = list("Electronic Assembly", "3 Number Pads -> 1 Screen", "Output = median(A, B, C)")
+
+/datum/research_bounty/circuit/hard/median_of_three/New()
+	..()
+	desc = "[corporation] requires a triple-redundant noise-filtering module that outputs the median value of three numeric sensor inputs."
+
+/datum/research_bounty/circuit/hard/median_of_three/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 3 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 3 Number Pads and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/p1 = pads[1]
+	var/obj/item/integrated_circuit/input/numberpad/p2 = pads[2]
+	var/obj/item/integrated_circuit/input/numberpad/p3 = pads[3]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(10, 30, 20, 20),
+		list(5, 5, 12, 5),
+		list(-10, 0, -5, -5),
+		list(100, 1, 50, 50),
+		list(7, 7, 7, 7)
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(p1, tc[1])
+		set_output_val(p2, tc[2])
+		set_output_val(p3, tc[3])
+		p1.push_data()
+		p2.push_data()
+		p3.push_data()
+		p1.activate_pin(1)
+		prepare_assembly_for_test(A)
+		p2.activate_pin(1)
+		prepare_assembly_for_test(A)
+		p3.activate_pin(1)
+		if(!num_matches(scr.stuff_to_display, tc[4]))
+			last_test_summary = "Failed on ([tc[1]], [tc[2]], [tc[3]]): expected [tc[4]], got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 14. FizzBuzz Classifier (Hard)
+/datum/research_bounty/circuit/hard/fizzbuzz
+	title = "Modular Divisibility Classifier (FizzBuzz)"
+	reward_points = 3600
+	input_spec = "1 Number Pad (Integer N)"
+	output_spec = "1 Screen (\"FIZZBUZZ\" if N%15==0, \"FIZZ\" if N%3==0, \"BUZZ\" if N%5==0, else N)"
+	criteria = list("Electronic Assembly", "1 Number Pad -> 1 Screen", "Divisible by 3/5/15 -> FIZZ/BUZZ/FIZZBUZZ, else N")
+
+/datum/research_bounty/circuit/hard/fizzbuzz/New()
+	..()
+	desc = "[corporation] is commissioning a benchmark logic controller implementing classic FizzBuzz divisibility classification."
+
+/datum/research_bounty/circuit/hard/fizzbuzz/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 1 Number Pad and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/pad = pads[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(3, "FIZZ"),
+		list(5, "BUZZ"),
+		list(15, "FIZZBUZZ"),
+		list(7, "7"),
+		list(30, "FIZZBUZZ"),
+		list(9, "FIZZ"),
+		list(20, "BUZZ"),
+		list(11, "11")
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(pad, tc[1])
+		pad.push_data()
+		pad.activate_pin(1)
+		if("[scr.stuff_to_display]" != tc[2])
+			last_test_summary = "Failed on input [tc[1]]: expected '[tc[2]]', got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 15. Leap Year Verifier (Hard)
+/datum/research_bounty/circuit/hard/leap_year
+	title = "Gregorian Leap-Year Verifier"
+	reward_points = 3500
+	input_spec = "1 Number Pad (Year Y)"
+	output_spec = "1 Screen (\"LEAP\" if Y is a leap year, else \"COMMON\")"
+	criteria = list("Electronic Assembly", "1 Number Pad -> 1 Screen", "(Y%400==0) OR (Y%4==0 AND Y%100!=0) -> LEAP, else COMMON")
+
+/datum/research_bounty/circuit/hard/leap_year/New()
+	..()
+	desc = "[corporation] needs a chronometric validation circuit that determines whether a given year is a Gregorian leap year."
+
+/datum/research_bounty/circuit/hard/leap_year/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 1 Number Pad and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/pad = pads[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(2000, "LEAP"),
+		list(1900, "COMMON"),
+		list(2024, "LEAP"),
+		list(2023, "COMMON"),
+		list(2400, "LEAP"),
+		list(2100, "COMMON")
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(pad, tc[1])
+		pad.push_data()
+		pad.activate_pin(1)
+		if("[scr.stuff_to_display]" != tc[2])
+			last_test_summary = "Failed on year [tc[1]]: expected '[tc[2]]', got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] unit tests."
+	return TRUE
+
+// 16. Stateful Min/Max Range Tracker (Hard)
+/datum/research_bounty/circuit/hard/range_tracker
+	title = "Stateful Signal Range Tracker"
+	reward_points = 4000
+	input_spec = "1 Number Pad (Sample X), 1 Toggle Button (0 = Record, 1 = Reset), 1 Button (Step)"
+	output_spec = "1 Screen (Displays max_seen - min_seen, or 0 on Reset)"
+	criteria = list("Electronic Assembly", "1 Number Pad + 1 Toggle + 1 Button -> 1 Screen", "Tracks running (max - min) across samples; Toggle=1 resets")
+
+/datum/research_bounty/circuit/hard/range_tracker/New()
+	..()
+	desc = "[corporation] requires a stateful telemetry analyzer that tracks the running spread (max - min) of incoming samples and resets to 0 when triggered with Reset=1."
+
+/datum/research_bounty/circuit/hard/range_tracker/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/toggles = get_toggles(A)
+	var/list/btns = get_buttons(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 1 || length(toggles) < 1 || length(btns) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 1 Number Pad, 1 Toggle Button, 1 Button, and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/pad = pads[1]
+	var/obj/item/integrated_circuit/input/toggle_button/tog = toggles[1]
+	var/obj/item/integrated_circuit/input/button/btn = btns[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(1, 0, 0),
+		list(0, 10, 0),
+		list(0, 25, 15),
+		list(0, 5, 20),
+		list(0, 18, 20),
+		list(1, 99, 0),
+		list(0, 50, 0),
+		list(0, 42, 8)
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(tog, tc[1])
+		set_output_val(pad, tc[2])
+		tog.push_data()
+		pad.push_data()
+		btn.activate_pin(1)
+		if(!num_matches(scr.stuff_to_display, tc[3]))
+			last_test_summary = "Failed on (reset=[tc[1]], X=[tc[2]]): expected [tc[3]], got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] stateful range tests."
+	return TRUE
+
+// 17. Four-Operation Mini ALU (Hard)
+/datum/research_bounty/circuit/hard/mini_alu
+	title = "Four-Operation Arithmetic Logic Unit"
+	reward_points = 4200
+	input_spec = "2 Number Pads (A and B), 1 Text Pad (Op: \"ADD\", \"SUB\", \"MUL\", \"DIV\")"
+	output_spec = "1 Screen (Displays A op B, or \"ERR\" on divide-by-zero)"
+	criteria = list("Electronic Assembly", "2 Number Pads + 1 Text Pad -> 1 Screen", "Supports ADD/SUB/MUL/DIV with zero-divisor ERR guard")
+
+/datum/research_bounty/circuit/hard/mini_alu/New()
+	..()
+	desc = "[corporation] is ordering a programmable arithmetic logic unit supporting ADD, SUB, MUL, and DIV operations with divide-by-zero error handling."
+
+/datum/research_bounty/circuit/hard/mini_alu/run_circuit_tests(obj/item/electronic_assembly/A)
+	var/list/pads = get_numberpads(A)
+	var/list/tpads = get_textpads(A)
+	var/list/screens = get_screens(A)
+	if(length(pads) < 2 || length(tpads) < 1 || length(screens) < 1)
+		last_test_summary = "Missing I/O: requires at least 2 Number Pads, 1 Text Pad, and 1 Screen."
+		return FALSE
+	var/obj/item/integrated_circuit/input/numberpad/p1 = pads[1]
+	var/obj/item/integrated_circuit/input/numberpad/p2 = pads[2]
+	var/obj/item/integrated_circuit/input/textpad/op = tpads[1]
+	var/obj/item/integrated_circuit/output/screen/scr = screens[1]
+	var/list/cases = list(
+		list(12, 5, "ADD", 17),
+		list(12, 5, "SUB", 7),
+		list(6, 7, "MUL", 42),
+		list(20, 4, "DIV", 5),
+		list(10, 0, "DIV", "ERR")
+	)
+	for(var/list/tc in cases)
+		prepare_assembly_for_test(A)
+		scr.stuff_to_display = null
+		set_output_val(p1, tc[1])
+		set_output_val(p2, tc[2])
+		set_output_val(op, tc[3])
+		p1.push_data()
+		p2.push_data()
+		op.push_data()
+		p1.activate_pin(1)
+		prepare_assembly_for_test(A)
+		p2.activate_pin(1)
+		prepare_assembly_for_test(A)
+		op.activate_pin(1)
+		if(isnum(tc[4]))
+			if(!num_matches(scr.stuff_to_display, tc[4]))
+				last_test_summary = "Failed on ([tc[1]] [tc[3]] [tc[2]]): expected [tc[4]], got '[scr.stuff_to_display]'."
+				return FALSE
+		else if("[scr.stuff_to_display]" != tc[4])
+			last_test_summary = "Failed on ([tc[1]] [tc[3]] [tc[2]]): expected '[tc[4]]', got '[scr.stuff_to_display]'."
+			return FALSE
+	last_test_summary = "Passed all [length(cases)]/[length(cases)] ALU unit tests."
+	return TRUE
+
 // =========================================================================
 // Category 4: Planetary Survey Data (Exoplanet Probe Disks)
 // =========================================================================
@@ -701,7 +1202,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/survey/atmospheric
 	title = "Exoplanet Atmospheric Survey Data"
 	required_survey_type = "atmospheric"
-	reward_points = 2500
+	reward_points = 5000
 	allowed_corporations = list("Hephaestus Industries", "Orion Express", "Idris Incorporated", "NanoTrasen")
 	criteria = list("Planetary Survey Data Disk", "Source: Atmosphere Probe on an Exoplanet")
 
@@ -718,7 +1219,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/survey/ground
 	title = "Exoplanet Geological Ground Survey Data"
 	required_survey_type = "ground"
-	reward_points = 2500
+	reward_points = 5000
 	allowed_corporations = list("Hephaestus Industries", "Orion Express", "NanoTrasen", "Idris Incorporated")
 	criteria = list("Planetary Survey Data Disk", "Source: Ground Probe on an Exoplanet")
 
@@ -735,7 +1236,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/survey/geomagnetic
 	title = "Exoplanet Geomagnetic Field Survey Data"
 	required_survey_type = "geomagnetic"
-	reward_points = 2500
+	reward_points = 5000
 	allowed_corporations = list("Zeng-Hu Pharmaceuticals", "NanoTrasen", "Idris Incorporated", "Orion Express")
 	criteria = list("Planetary Survey Data Disk", "Source: Geomagnetic Probe on an Exoplanet")
 
@@ -764,7 +1265,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/any_artifact
 	title = "Anomalous Alien Artifact"
-	reward_points = 2200
+	reward_points = 4500
 	criteria = list("Alien Artifact (Drag & Drop onto Analyzer)")
 
 /datum/research_bounty/xenoarch/any_artifact/New()
@@ -776,7 +1277,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/physical_trigger
 	title = "Physically-Triggered Anomaly"
-	reward_points = 2600
+	reward_points = 5500
 	criteria = list("Alien Artifact", "Primary Trigger: Physical / Touch (0-4)")
 
 /datum/research_bounty/xenoarch/physical_trigger/New()
@@ -791,7 +1292,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/energy_trigger
 	title = "Energetically-Triggered Anomaly"
-	reward_points = 2600
+	reward_points = 5500
 	criteria = list("Alien Artifact", "Primary Trigger: Energetic (5-8)")
 
 /datum/research_bounty/xenoarch/energy_trigger/New()
@@ -806,7 +1307,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/atmos_trigger
 	title = "Atmospherically-Triggered Anomaly"
-	reward_points = 2800
+	reward_points = 6000
 	criteria = list("Alien Artifact", "Primary Trigger: Atmospheric / Thermal (9-12)")
 
 /datum/research_bounty/xenoarch/atmos_trigger/New()
@@ -821,7 +1322,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/dual_effect
 	title = "Dual-Resonance Artifact"
-	reward_points = 3000
+	reward_points = 6800
 	criteria = list("Alien Artifact", "Primary + Secondary Effect Present")
 
 /datum/research_bounty/xenoarch/dual_effect/New()
@@ -836,7 +1337,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/exotic_field
 	title = "Bluespace / Atomic Synthesis Artifact"
-	reward_points = 3200
+	reward_points = 7500
 	criteria = list("Alien Artifact", "Effect Type: Bluespace Phasing or Atomic Synthesis")
 
 /datum/research_bounty/xenoarch/exotic_field/New()
@@ -851,7 +1352,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/energetic_field
 	title = "Energetic / Particle Field Artifact"
-	reward_points = 2700
+	reward_points = 5800
 	criteria = list("Alien Artifact", "Effect Type: Energy, EM, or Particle Field")
 
 /datum/research_bounty/xenoarch/energetic_field/New()
@@ -866,7 +1367,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenoarch/psionic_bio
 	title = "Psionic / Bio-Reactive Artifact"
-	reward_points = 2800
+	reward_points = 6000
 	criteria = list("Alien Artifact", "Effect Type: Psionic Wavefront or Bio-Reactive")
 
 /datum/research_bounty/xenoarch/psionic_bio/New()
@@ -895,7 +1396,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/gold
 	title = "Gold Slime Core"
-	reward_points = 2000
+	reward_points = 3500
 	required_extract_type = /obj/item/slime_extract/gold
 	allowed_corporations = list("NanoTrasen", "Idris Incorporated")
 	criteria = list("Gold Slime Extract", "Active (Uses > 0)")
@@ -906,7 +1407,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/pink
 	title = "Pink Slime Core"
-	reward_points = 2000
+	reward_points = 3500
 	required_extract_type = /obj/item/slime_extract/pink
 	allowed_corporations = list("Zeng-Hu Pharmaceuticals", "Idris Incorporated")
 	criteria = list("Pink Slime Extract", "Active (Uses > 0)")
@@ -917,7 +1418,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/green
 	title = "Green Slime Core"
-	reward_points = 2200
+	reward_points = 3800
 	required_extract_type = /obj/item/slime_extract/green
 	allowed_corporations = list("Zeng-Hu Pharmaceuticals")
 	criteria = list("Green Slime Extract", "Active (Uses > 0)")
@@ -928,7 +1429,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/oil
 	title = "Oil Slime Core"
-	reward_points = 2400
+	reward_points = 4200
 	required_extract_type = /obj/item/slime_extract/oil
 	allowed_corporations = list("NanoTrasen", "Zeng-Hu Pharmaceuticals")
 	criteria = list("Oil Slime Extract", "Active (Uses > 0)")
@@ -939,7 +1440,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/black
 	title = "Black Slime Core"
-	reward_points = 2600
+	reward_points = 4800
 	required_extract_type = /obj/item/slime_extract/black
 	allowed_corporations = list("Zeng-Hu Pharmaceuticals", "NanoTrasen")
 	criteria = list("Black Slime Extract", "Active (Uses > 0)")
@@ -950,7 +1451,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/lightpink
 	title = "Light Pink Slime Core"
-	reward_points = 2800
+	reward_points = 5200
 	required_extract_type = /obj/item/slime_extract/lightpink
 	allowed_corporations = list("Zeng-Hu Pharmaceuticals", "Idris Incorporated")
 	criteria = list("Light Pink Slime Extract", "Active (Uses > 0)")
@@ -961,7 +1462,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/adamantine
 	title = "Adamantine Slime Core"
-	reward_points = 2600
+	reward_points = 4800
 	required_extract_type = /obj/item/slime_extract/adamantine
 	allowed_corporations = list("NanoTrasen", "Hephaestus Industries")
 	criteria = list("Adamantine Slime Extract", "Active (Uses > 0)")
@@ -972,7 +1473,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/bluespace
 	title = "Bluespace Slime Core"
-	reward_points = 3000
+	reward_points = 5800
 	required_extract_type = /obj/item/slime_extract/bluespace
 	allowed_corporations = list("NanoTrasen")
 	criteria = list("Bluespace Slime Extract", "Active (Uses > 0)")
@@ -983,7 +1484,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/sepia
 	title = "Sepia Slime Core"
-	reward_points = 2800
+	reward_points = 5200
 	required_extract_type = /obj/item/slime_extract/sepia
 	allowed_corporations = list("NanoTrasen", "Idris Incorporated")
 	criteria = list("Sepia Slime Extract", "Active (Uses > 0)")
@@ -994,7 +1495,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 
 /datum/research_bounty/xenobiology/rainbow
 	title = "Rainbow Slime Core"
-	reward_points = 3500
+	reward_points = 7000
 	required_extract_type = /obj/item/slime_extract/rainbow
 	allowed_corporations = list("NanoTrasen", "Zeng-Hu Pharmaceuticals", "Idris Incorporated")
 	criteria = list("Rainbow Slime Extract", "Active (Uses > 0)")
