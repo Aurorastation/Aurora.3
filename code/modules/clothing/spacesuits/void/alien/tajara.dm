@@ -208,7 +208,7 @@
 	movement_sounds = SFX_ARMOURED_VOIDSUIT_FOOTSTEPS
 
 /obj/item/clothing/head/helmet/space/void/dpra
-	name = "\improper People's Volunteer Ppacer Militia Voidsuit helmet"
+	name = "\improper People's Volunteer Spacer Militia Voidsuit helmet"
 	desc = "A refitted, sturdy voidsuit created from Hegemony models acquired during the liberation of Gakal'zaal. These armored models are issued to the People's Volunteer Spacer Militia."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "DPRA_voidsuit_helmet"
