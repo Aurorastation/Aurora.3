@@ -161,3 +161,33 @@
 		result += query.item[1]
 	qdel(query)
 	return result
+
+/**
+ * Loads all generic entries for a specified type in a single query without decoding JSON.
+ */
+/datum/controller/subsystem/persistence/proc/genericDatabaseLoadAllForType(type_id)
+	PRIVATE_PROC(TRUE)
+	if(!databaseCheckConnection("genericDatabaseLoadAllForType"))
+		return list()
+
+	var/datum/db_query/query = SSdbcore.NewQuery(
+		"SELECT attribute, content, created_at, expires_at FROM ss13_persistent_generics WHERE type = :type_id",
+		list("type_id" = type_id)
+	)
+	query.Execute()
+
+	if(!databaseCheckQueryResult(query, "genericDatabaseLoadAllForType"))
+		qdel(query)
+		return list()
+
+	var/list/results = list()
+	while(query.NextRow())
+		CHECK_TICK
+		results += list(alist(
+			"attribute" = query.item[1],
+			"content" = query.item[2],
+			"created_at" = query.item[3],
+			"expires_at" = query.item[4]
+		))
+	qdel(query)
+	return results

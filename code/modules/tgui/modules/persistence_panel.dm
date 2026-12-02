@@ -1,3 +1,8 @@
+/datum/tgui_module/persistence_panel
+	var/list/objects_data = null
+	var/list/records_data = null
+	var/list/generics_data = null
+
 /datum/tgui_module/persistence_panel/ui_interact(mob/user, var/datum/tgui/ui)
 	if(!can_use_persistence_panel(user))
 		return
@@ -21,9 +26,12 @@
 
 /datum/tgui_module/persistence_panel/ui_static_data(mob/user)
 	var/list/data = list()
-	data["objects"] = get_tracked_objects_data()
-	data["records"] = get_history_records_data()
-	data["generics"] = get_generic_records_data()
+	data["objects_loaded"] = !isnull(objects_data)
+	data["records_loaded"] = !isnull(records_data)
+	data["generics_loaded"] = !isnull(generics_data)
+	data["objects"] = objects_data || list()
+	data["records"] = records_data || list()
+	data["generics"] = generics_data || list()
 
 	return data
 
@@ -64,8 +72,34 @@
 		ui.send_update()
 		return FALSE
 
-	if(action == "refresh") // Full data pull
-		return TRUE
+	if(action == "load_tab")
+		var/target_tab = params["tab"]
+		if(target_tab == "Objects" && isnull(objects_data))
+			objects_data = get_tracked_objects_data()
+		else if(target_tab == "Records" && isnull(records_data))
+			records_data = get_history_records_data()
+		else if(target_tab == "Generics" && isnull(generics_data))
+			generics_data = get_generic_records_data()
+		else
+			return FALSE
+		return !QDELETED(ui)
+
+	if(action == "refresh") // Tab-scoped data pull
+		var/target_tab = params["tab"]
+		if(target_tab == "Objects")
+			objects_data = get_tracked_objects_data()
+		else if(target_tab == "Records")
+			records_data = get_history_records_data()
+		else if(target_tab == "Generics")
+			generics_data = get_generic_records_data()
+		else
+			if(!isnull(objects_data))
+				objects_data = get_tracked_objects_data()
+			if(!isnull(records_data))
+				records_data = get_history_records_data()
+			if(!isnull(generics_data))
+				generics_data = get_generic_records_data()
+		return !QDELETED(ui)
 
 	if (action == "jump") // Object jump
 		var/atom/target = locate(params["ref"])
@@ -103,7 +137,8 @@
 
 /datum/tgui_module/persistence_panel/proc/get_tracked_objects_data()
 	var/list/objects = list()
-	for(var/obj/track in SSpersistence.object_track_register)
+	for(var/obj/track as anything in SSpersistence.object_track_register)
+		CHECK_TICK
 		var/turf/T = get_turf(track)
 		objects += list(list(
 			"ref" = REF(track), // Needed for VV action
@@ -122,6 +157,7 @@
 	var/list/records = list()
 
 	for(var/type_path in history_types)
+		CHECK_TICK
 		var/singleton/persistent_type/history/type_instance = GET_SINGLETON(type_path)
 		if(!type_instance)
 			continue
@@ -131,62 +167,27 @@
 	return records
 
 /datum/tgui_module/persistence_panel/proc/build_history_type_data(var/singleton/persistent_type/history/type_instance)
-	var/list/type_attribute_groups = SSpersistence.historyGetAllRecordsForAllAttributes(type_instance, TRUE)
-	if(!type_attribute_groups)
-		type_attribute_groups = list()
-
-	var/list/attribute_groups_history = list()
-	for(var/attribute_group in type_attribute_groups)
-		attribute_groups_history += list(build_history_attribute_group_data(type_instance, attribute_group))
-
 	return list(
 		"type" = get_persistent_type_display_name(type_instance),
 		"title" = type_instance.title,
 		"description" = type_instance.description,
 		"requires_attribute" = type_instance.requires_attribute,
-		"attributes" = attribute_groups_history
-	)
-
-/datum/tgui_module/persistence_panel/proc/build_history_attribute_group_data(var/singleton/persistent_type/history/type_instance, var/list/attribute_group)
-	var/attribute = attribute_group["attribute"]
-	var/list/attribute_records = attribute_group["records"] || list()
-	var/list/record_items = list()
-
-	for(var/datum/persistent_record/record in attribute_records)
-		record_items += list(list(
-			"created_at" = record.created_at,
-			"game_id" = record.game_id,
-			"value" = "[record.value]"
-		))
-
-	var/attribute_value = attribute
-	if(istype(type_instance, /singleton/persistent_type/history/character))
-		// Character history is a special case, we want to show the character name instead of the ID
-		attribute_value = SSpersistence.historyGetCharnameByID(attribute)
-
-	return list(
-		"attribute" = attribute_value,
-		"records" = record_items
+		"attributes" = SSpersistence.historyGetPanelRecordsForType(type_instance)
 	)
 
 /datum/tgui_module/persistence_panel/proc/get_generic_records_data()
-	var/list/generics_by_type = list()
+	var/list/generics = list()
 	var/custom_types = typesof(/singleton/persistent_type/generic) - /singleton/persistent_type/generic
 
 	for(var/type_path in custom_types)
+		CHECK_TICK
 		var/singleton/persistent_type/generic/type_instance = GET_SINGLETON(type_path)
 		if(!type_instance)
 			continue
 
-		var/type_key = "[type_instance.type]"
-		if(!generics_by_type[type_key])
-			generics_by_type[type_key] = build_generic_type_data(type_instance)
-
-		append_generic_attribute_data(type_instance, generics_by_type[type_key]["attributes"])
-
-	var/list/generics = list()
-	for(var/type_key in generics_by_type)
-		generics += list(generics_by_type[type_key])
+		var/list/type_data = build_generic_type_data(type_instance)
+		type_data["attributes"] = SSpersistence.genericGetPanelRecordsForType(type_instance)
+		generics += list(type_data)
 
 	return generics
 
@@ -199,31 +200,6 @@
 		"requires_attribute" = type_instance.requires_attribute,
 		"attributes" = list()
 	)
-
-/datum/tgui_module/persistence_panel/proc/append_generic_attribute_data(var/singleton/persistent_type/generic/type_instance, var/list/attribute_groups_generic)
-	if(type_instance.requires_attribute)
-		var/list/attributes = SSpersistence.genericGetAllAttributesForType(type_instance)
-		for(var/attribute in attributes)
-			var/datum/persistent_generic/generic_entry = SSpersistence.genericLoad(type_instance, attribute, TRUE)
-			if(!generic_entry)
-				continue
-
-			attribute_groups_generic += list(list(
-				"attribute" = attribute,
-				"created_at" = generic_entry.created_at,
-				"expires_at" = generic_entry.expires_at,
-				"json" = json_encode(generic_entry.content)
-			))
-		return
-
-	var/datum/persistent_generic/generic_entry = SSpersistence.genericLoad(type_instance, null, TRUE)
-	if(generic_entry)
-		attribute_groups_generic += list(list(
-			"attribute" = null,
-			"created_at" = generic_entry.created_at,
-			"expires_at" = generic_entry.expires_at,
-			"json" = json_encode(generic_entry.content)
-		))
 
 /datum/tgui_module/persistence_panel/proc/get_persistent_type_display_name(var/singleton/persistent_type/type_instance)
 	var/list/type_parts = return_typenames(type_instance.type)
