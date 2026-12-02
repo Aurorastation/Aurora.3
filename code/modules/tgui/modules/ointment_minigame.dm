@@ -14,7 +14,7 @@
 	is_advanced = advanced
 	if(istype(limb))
 		for(var/datum/wound/W as anything in limb.wounds)
-			var/id = "\ref[W]"
+			var/id = REF(W)
 			wound_positions[id] = list(
 				"x" = rand(28, 72),
 				"y" = rand(20, 80),
@@ -72,7 +72,7 @@
 	var/any_treatable = FALSE
 
 	for(var/datum/wound/W as anything in limb.wounds)
-		var/id = "\ref[W]"
+		var/id = REF(W)
 		if(!wound_positions[id])
 			wound_positions[id] = list("x" = rand(28, 72), "y" = rand(20, 80), "angle" = rand(-38, 38))
 		var/is_bandaged = W.bandage_coverage > 0
@@ -145,7 +145,7 @@
 
 			var/datum/wound/target_wound
 			for(var/datum/wound/W as anything in limb.wounds)
-				if("\ref[W]" == wound_id)
+				if(REF(W) == wound_id)
 					target_wound = W
 					break
 			if(!target_wound)

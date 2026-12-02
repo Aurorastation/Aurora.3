@@ -16,7 +16,7 @@
 	space_suit_obstructed = obstructed
 	if(istype(limb))
 		for(var/datum/wound/W as anything in limb.wounds)
-			var/id = "\ref[W]"
+			var/id = REF(W)
 			wound_positions[id] = list(
 				"x" = rand(28, 72),
 				"y" = rand(20, 80),
@@ -73,7 +73,7 @@
 	var/user_pain = ishuman(user) ? round(user:get_shock(), 1) : 0
 	var/list/wound_list = list()
 	for(var/datum/wound/W as anything in limb.wounds)
-		var/id = "\ref[W]"
+		var/id = REF(W)
 		if(!wound_positions[id])
 			wound_positions[id] = list("x" = rand(28, 72), "y" = rand(20, 80), "angle" = rand(-38, 38))
 		wound_list += list(list(
@@ -175,7 +175,7 @@
 
 			var/datum/wound/target_wound
 			for(var/datum/wound/W as anything in limb.wounds)
-				if("\ref[W]" == wound_id)
+				if(REF(W) == wound_id)
 					target_wound = W
 					break
 			if(!target_wound)
