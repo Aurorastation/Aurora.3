@@ -82,6 +82,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/tox::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/research::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 	outfit = /obj/outfit/job/scientist
@@ -142,6 +143,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/research::id, /datum/access/horizon/xenoarch::id, /datum/access/horizon/tox::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 	outfit = /obj/outfit/job/scientist/xenoarchaeologist
@@ -200,6 +202,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/tox::id, /datum/access/horizon/research::id, /datum/access/horizon/xenobiology::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 
@@ -243,6 +246,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/tox::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/research::id, /datum/access/horizon/xenobotany::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 
@@ -275,12 +279,20 @@
 	department_flag = MEDSCI
 	faction = "Station"
 	alt_titles = list("Xenoarchaeology Intern", "Anomalistics Intern", "Xenobiology Intern", "Xenobotany Intern")
+	skeleton_parent_job = /datum/job/scientist
+	skeleton_parent_jobs_by_title = list(
+		"Xenoarchaeology Intern" = /datum/job/xenoarchaeologist,
+		"Anomalistics Intern" = /datum/job/xenoarchaeologist,
+		"Xenobiology Intern" = /datum/job/xenobiologist,
+		"Xenobotany Intern" = /datum/job/xenobotanist,
+	)
 	total_positions = 3
 	spawn_positions = 3
 	supervisors = "the Research Director"
 	selection_color = "#a44799"
 
 	job_access = list(/datum/access/horizon/research::id, /datum/access/horizon/tox::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_sci
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 

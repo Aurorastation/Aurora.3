@@ -101,6 +101,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/lawyer::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list(
 		"Workplace Liaison",
 		"Corporate Representative",
@@ -486,6 +487,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/lawyer::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/corporate_aide
 
 	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED

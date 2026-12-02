@@ -94,6 +94,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/armory::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/morgue::id)
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/warden
 
@@ -162,6 +163,7 @@
 	job_access = list(
 		/datum/access/horizon/security::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/forensics_lockers::id, /datum/access/horizon/morgue::id, /datum/access/horizon/weapons::id
 	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	minimal_player_age = 3
 	outfit = /obj/outfit/job/forensics
 	blacklisted_species = list(SPECIES_IPC_XION_REMOTE, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
@@ -227,6 +229,7 @@
 	job_access = list(
 		/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id
 	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/morgue::id)
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/officer
 
@@ -279,6 +282,11 @@
 	department_flag = ENGSEC
 	faction = "Station"
 	alt_titles = list("Investigator Intern", "Warden Cadet")
+	skeleton_parent_job = /datum/job/officer
+	skeleton_parent_jobs_by_title = list(
+		"Investigator Intern" = /datum/job/investigator,
+		"Warden Cadet" = /datum/job/warden,
+	)
 	alt_outfits = list("Investigator Intern" = /obj/outfit/job/intern_sec/forensics)
 	alt_ages = list("Investigator Intern" = list(
 		SPECIES_HUMAN = 24,
@@ -296,6 +304,7 @@
 	selection_color = "#991818"
 
 	job_access = list(/datum/access/horizon/security::id, /datum/access/horizon/sec_doors::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_sec/officer
 	minimum_character_age = list(
 		SPECIES_HUMAN = 18,

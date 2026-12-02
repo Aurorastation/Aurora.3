@@ -16,6 +16,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/bar::id)
+	skeleton_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/galley::id, /datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Barista")
 	outfit = /obj/outfit/job/bartender
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -68,6 +69,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/galley::id)
+	skeleton_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/bar::id, /datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Cook")
 	outfit = /obj/outfit/job/chef
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -124,6 +126,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/hydroponics::id)
+	skeleton_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/hydro
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
@@ -227,6 +230,7 @@
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
 	job_access = list(/datum/access/horizon/library::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Curator", "Tech Support")
 	alt_outfits = list("Curator" = /obj/outfit/job/librarian/curator, "Tech Support" = /obj/outfit/job/librarian/tech_support)
 	title_accesses = list("Tech Support" = list(/datum/access/horizon/tech_support::id, /datum/access/horizon/tech_storage::id))
@@ -301,6 +305,7 @@
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
 	job_access = list(/datum/access/horizon/chapel_office::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Presbyter", "Rabbi", "Imam", "Priest", "Priestess", "Shaman", "Counselor", "Keeper", "Shaper", "Sleepwalker")
 	outfit = /obj/outfit/job/chaplain
 
@@ -386,6 +391,7 @@
 
 	job_access = list(/datum/access/horizon/mailsorting::id, /datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/qm::id, /datum/access/horizon/mining::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/heads::id,
 						/datum/access/horizon/sec_doors::id, /datum/access/horizon/research::id, /datum/access/horizon/medical::id, /datum/access/horizon/robotics::id, /datum/access/horizon/engine::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/eva::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	outfit = /obj/outfit/job/operations_manager
 
@@ -446,6 +452,11 @@
 	job_access = list(
 		/datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/eva::id
 	)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/mining::id,
+		/datum/access/horizon/mining_station::id,
+	)
 	outfit = /obj/outfit/job/hangar_tech
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -501,6 +512,11 @@
 
 	job_access = list(
 		/datum/access/horizon/mining::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/spark::id
+	)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/cargo::id,
+		/datum/access/horizon/cargo_bot::id,
 	)
 	outfit = /obj/outfit/job/mining
 
@@ -566,6 +582,7 @@
 	job_access = list(
 		/datum/access/horizon/robotics::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/mailsorting::id
 	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 7
 

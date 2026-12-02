@@ -80,6 +80,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/genetics::id, /datum/access/horizon/eva::id)
+	skeleton_access = list(/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/doctor
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
@@ -113,6 +114,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/genetics::id, /datum/access/horizon/eva::id)
+	skeleton_access = list(/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/doctor/surgeon
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
@@ -187,6 +189,12 @@
 	)
 
 	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/morgue::id,
+		/datum/access/horizon/surgery::id,
+		/datum/access/horizon/genetics::id,
+	)
 	outfit = /obj/outfit/job/pharmacist
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
@@ -243,6 +251,14 @@
 	)
 
 	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/psychiatrist::id)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/morgue::id,
+		/datum/access/horizon/surgery::id,
+		/datum/access/horizon/pharmacy::id,
+		/datum/access/horizon/virology::id,
+		/datum/access/horizon/genetics::id,
+	)
 	alt_titles = list("Psychologist")
 	outfit = /obj/outfit/job/psychiatrist
 	alt_outfits = list("Psychologist" = /obj/outfit/job/psychiatrist/psycho)
@@ -306,6 +322,11 @@
 	)
 
 	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/eva::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/engine::id, /datum/access/horizon/research::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/paramedic::id)
+	skeleton_access = list(
+		/datum/access/horizon/pharmacy::id,
+		/datum/access/horizon/virology::id,
+		/datum/access/horizon/psychiatrist::id,
+	)
 	outfit = /obj/outfit/job/med_tech
 
 	blacklisted_species = list(SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_IPC_G2, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
@@ -361,6 +382,13 @@
 	department_flag = MEDSCI
 	faction = "Station"
 	alt_titles = list("Paramedic Trainee", "Pharmacy Intern", "Resident Physician", "Resident Surgeon", "Resident Psychiatrist")
+	skeleton_parent_job = /datum/job/doctor
+	skeleton_parent_jobs_by_title = list(
+		"Paramedic Trainee" = /datum/job/med_tech,
+		"Pharmacy Intern" = /datum/job/pharmacist,
+		"Resident Surgeon" = /datum/job/surgeon,
+		"Resident Psychiatrist" = /datum/job/psychiatrist,
+	)
 	alt_outfits = list("Paramedic Trainee" = /obj/outfit/job/intern_med/medtech, "Pharmacy Intern" = /obj/outfit/job/intern_med/pharmacist, "Resident Surgeon" = /obj/outfit/job/intern_med/surgeon, "Resident Psychiatrist" = /obj/outfit/job/intern_med/psychiatrist)
 	alt_ages = list("Pharmacy Intern" = list(
 		SPECIES_HUMAN = 25,
@@ -394,6 +422,7 @@
 	)
 
 	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_med
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 

@@ -12,6 +12,7 @@
 	economic_modifier = 1
 
 	job_access = list()	//See /datum/job/assistant/get_access()
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/assistant
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 	alt_ages = list(

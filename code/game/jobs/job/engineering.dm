@@ -103,6 +103,7 @@
 	job_access = list(
 		/datum/access/horizon/eva::id, /datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/construction::id, /datum/access/horizon/leviathan::id
 	)
+	skeleton_access = list(/datum/access/horizon/atmospherics::id)
 	outfit = /obj/outfit/job/engineer
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -188,6 +189,7 @@
 	job_access = list(
 		/datum/access/horizon/eva::id, /datum/access/horizon/engine::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/construction::id, /datum/access/horizon/atmospherics::id, /datum/access/horizon/leviathan::id
 	)
+	skeleton_access = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/tech_storage::id)
 	outfit = /obj/outfit/job/atmos
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
@@ -256,6 +258,8 @@
 	department_flag = ENGSEC
 	faction = "Station"
 	alt_titles = list("Atmospherics Apprentice")
+	skeleton_parent_job = /datum/job/engineer
+	skeleton_parent_jobs_by_title = list("Atmospherics Apprentice" = /datum/job/atmos)
 	alt_outfits = list("Atmospherics Apprentice" = /obj/outfit/job/intern_atmos)
 	total_positions = 3
 	spawn_positions = 3

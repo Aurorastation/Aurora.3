@@ -4,6 +4,12 @@
 
 	/// Job access.
 	var/list/job_access = list()
+	/// Temporary access added to this job's ID during skeleton crew staffing.
+	var/list/skeleton_access
+	/// Parent job whose standard access this trainee receives during skeleton staffing.
+	var/skeleton_parent_job
+	/// Alternate title to parent job type for trainees with a specialty.
+	var/list/skeleton_parent_jobs_by_title
 
 	/// Bitflags for the job.
 	var/flag = 0
@@ -237,6 +243,17 @@
 	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_SUIT) && H.wear_suit)
 		H.drop_from_inventory(H.wear_suit)
 		qdel(H.wear_suit)
+
+/datum/job/proc/get_skeleton_access(list/permanent_access, selected_title = title)
+	var/list/temporary_access = skeleton_access ? skeleton_access - permanent_access : null
+
+	var/parent_type = LAZYACCESS(skeleton_parent_jobs_by_title, selected_title) || skeleton_parent_job
+	var/datum/job/parent_job = SSjobs.GetJobType(parent_type)
+	if(parent_job)
+		var/list/parent_access = parent_job.get_access(parent_job.title)
+		for(var/access_id in parent_access - permanent_access)
+			LAZYDISTINCTADD(temporary_access, access_id)
+	return temporary_access
 
 /datum/job/proc/get_access(selected_title)
 	SHOULD_NOT_SLEEP(TRUE)
@@ -485,6 +502,12 @@
 
 /obj/outfit/job/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
+
+/obj/outfit/job/imprint_idcard(mob/living/carbon/human/H, obj/item/card/id/C)
+	. = ..()
+	if(istype(C))
+		var/datum/job/job = SSjobs.GetJobType(jobtype) || SSjobs.GetJob(H.job)
+		C.skeleton_access = job?.get_skeleton_access(C.access, get_id_assignment(H, TRUE))
 
 /obj/outfit/job/get_id_access(mob/living/carbon/human/H)
 	var/datum/job/J = SSjobs.GetJobType(jobtype)
