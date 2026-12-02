@@ -61,6 +61,8 @@
 // Integrated traction pads
 
 /obj/item/organ/internal/augment/tesla_device/traction
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "transdermal magnetic pads"
 	desc = "A Tesla augment developed for Kosmostrelki and other void-based workers who require safety while performing \
 	extravehicular activities. A set of pads are grafted onto the foot or attached to the base of a prosthetic. \
@@ -232,7 +234,7 @@
 /obj/item/modular_computer/handheld/pda/tesla_internal/ui_status(mob/user, datum/ui_state/state)
 	var/obj/item/organ/internal/augment/tesla_device/pda/access_point = loc
 	if(istype(access_point) && access_point.owner == user && !access_point.is_broken() && access_point.has_tesla_power())
-		return UI_INTERACTIVE
+		return user.shared_ui_interaction(src)
 	to_chat(user, SPAN_WARNING("Your transdermal computer is not receiving power from your Tesla spine."))
 	return UI_CLOSE
 
@@ -659,6 +661,8 @@
 		. += "Its emergency oxygen reserve is at [round((reserve_seconds / max_reserve_seconds) * 100)]%."
 
 /obj/item/organ/internal/augment/tesla_device/oxygenation/driver
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "tesla circulatory enhancement pump"
 	desc = "Created in lieu with the subdermal rebreather, the circulatory enhancement pump is an augment implanted within the chest. \
 	During long periods of physical exertion, it boosts blood circulation. \
@@ -713,6 +717,8 @@
 // Ocular worklight
 
 /obj/item/organ/internal/augment/tesla_device/worklight
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "ocular arc-light worklight"
 	desc = "Developed to assist electrical workers, paramedics, \
 	and other trades where visibility in low-light environments is required \
@@ -1095,6 +1101,8 @@
 // Switchable thermal coils
 
 /obj/item/organ/internal/augment/tesla_device/thermal
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "tesla thermal coils"
 	desc = "A Tesla augment consisting of a series of coils implanted across the body and linked to the Tesla spine. \
 	This attachment is capable of enhancing body temperature regulation, \

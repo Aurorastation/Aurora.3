@@ -101,6 +101,8 @@
 		owner.hallucination += 20
 
 /obj/item/organ/internal/augment/calf_override
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "calf overdrive"
 	icon_state = "ams"
 	organ_tag = BP_AUG_CALF_OVERRIDE
@@ -182,6 +184,8 @@
 		expended = TRUE
 
 /obj/item/organ/internal/augment/farseer_eye
+	default_action_type = /datum/action/item_action/organ/internal_control/vision_enhancement
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_RESTRAINED
 	name = "farseer eye"
 	icon_state = "hunterseye"
 	organ_tag = "farseer eye"
@@ -202,13 +206,15 @@
 		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", vision_distance = 3)
 	else
 		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", vision_distance = 3)
-		if(!do_after(user, 1.5 SECONDS))
+		if(!do_after(user, 1.5 SECONDS, incapacitation_flags = activation_incapacitation_flags))
 			return
 		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", vision_distance = 3)
 
 	zoom(owner, 6, 7, FALSE, FALSE)
 
 /obj/item/organ/internal/augment/eye_flashlight
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "eye flashlight"
 	icon_state = "mk1eyes"
 	organ_tag = "eye flashlight"
@@ -362,6 +368,7 @@
 	qdel(src)
 
 /obj/item/organ/external/hand/right/autakh/medical
+	default_action_type = /datum/action/item_action/organ/prone_allowed
 	name = "medical grasper"
 	action_button_name = "Deploy Mounted Health Scanner"
 
@@ -385,7 +392,7 @@
 			to_chat(owner, SPAN_DANGER("\The [src] is still recharging!"))
 			return
 
-		if(owner.stat || owner.paralysis || owner.stunned || owner.weakened)
+		if(owner.stat || owner.paralysis || owner.stunned)
 			to_chat(owner, SPAN_DANGER("You can not use \the [src] in your current state!"))
 			return
 

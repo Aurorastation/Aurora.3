@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/enhanced_vision
+	default_action_type = /datum/action/item_action/organ/internal_control/vision_enhancement
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_RESTRAINED
 	name = "vision enhanced retinas"
 	desc = "Zeng Hu implants given to EMTs to assist with finding the injured. These eye implants allow one to see further than you normally could."
 	icon_state = "enhanced_vision"
