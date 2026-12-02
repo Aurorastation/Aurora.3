@@ -16,9 +16,9 @@
 
 /datum/trader/ship/bribe_to_stay_longer(var/amt)
 	if(prob(-disposition))
-		return get_response("bribe_refusal", "How about.... no?")
+		return list("accepted" = FALSE, "message" = get_response("bribe_refusal", "How about.... no?"))
 
 	var/length = round(amt/100)
 	duration_of_stay += length
-	. = get_response("bribe_accept", "Sure, I'll stay for TIME more minutes.")
-	. = replacetext(., "TIME", length)
+	var/message = get_response("bribe_accept", "Sure, I'll stay for TIME more minutes.")
+	return list("accepted" = TRUE, "message" = replacetext(message, "TIME", length))
