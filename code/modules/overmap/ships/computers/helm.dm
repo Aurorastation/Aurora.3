@@ -534,9 +534,14 @@
 			speedlimit = clamp(newlimit/1000, 0, 100)
 
 	if (action == "accellimit")
-		var/newlimit = input("Input new acceleration limit", "Acceleration limit", accellimit*1000) as num|null
-		if(newlimit)
-			accellimit = max(newlimit/1000, 0)
+		if(!isnull(params["delta"]))
+			var/delta = text2num(params["delta"]) / 1000
+			var/max_accel = max(connected.get_acceleration(), 0.001)
+			accellimit = clamp(accellimit + delta, 0.0005, max_accel)
+		else
+			var/newlimit = input("Input new acceleration limit", "Acceleration limit", accellimit*1000) as num|null
+			if(newlimit)
+				accellimit = max(newlimit/1000, 0)
 
 	if(isliving(usr))// AI and robots are allowed to pilot now!
 		if (action == "move")

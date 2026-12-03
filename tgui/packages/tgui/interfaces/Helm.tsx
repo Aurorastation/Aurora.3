@@ -15,7 +15,9 @@ import {
   KEY_C,
   KEY_D,
   KEY_E,
+  KEY_EQUAL,
   KEY_ESCAPE,
+  KEY_MINUS,
   KEY_Q,
   KEY_S,
   KEY_W,
@@ -161,11 +163,22 @@ const FlightSection = (act, data) => (
         <Table.Cell>{data.direction}°</Table.Cell>
       </Table.Row>
       <Table.Row>
-        <Table.Cell>Acceleration limiter:</Table.Cell>
+        <Table.Cell>Throttle limiter:</Table.Cell>
         <Table.Cell>
           <Button
+            icon="minus"
+            tooltip="Decrease Throttle [-]"
+            onClick={() => act('accellimit', { delta: -0.5 })}
+          />
+          <Button
+            mx={0.5}
             content={`${data.accellimit} Gm/h`}
             onClick={() => act('accellimit', { accellimit: 9 })}
+          />
+          <Button
+            icon="plus"
+            tooltip="Increase Throttle [+]"
+            onClick={() => act('accellimit', { delta: 0.5 })}
           />
         </Table.Cell>
       </Table.Row>
@@ -1041,6 +1054,18 @@ export const Helm = (props) => {
         evt.event.preventDefault();
         if (!evt.repeat && currentData.canburn) {
           currentAct('move', { lateral: 4 });
+        }
+        break;
+      case KEY_EQUAL:
+        evt.event.preventDefault();
+        if (!evt.repeat) {
+          currentAct('accellimit', { delta: 0.5 });
+        }
+        break;
+      case KEY_MINUS:
+        evt.event.preventDefault();
+        if (!evt.repeat) {
+          currentAct('accellimit', { delta: -0.5 });
         }
         break;
       case KEY_BACKSPACE:
