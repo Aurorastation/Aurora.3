@@ -387,4 +387,16 @@
 	tile_decal_state = "techfloor_light"
 	color = COLOR_GRAY40
 
+// ------------------------------- elevator shaft
+
+/turf/simulated/floor/plating/elevatorshaft
+	name = "elevator shaft"
+	desc = "The bottom of an elevator shaft. It is probably a bad idea to stand here before locking out the elevator's power..."
+	icon = 'icons/turf/flooring/tiles.dmi'
+	icon_state = "elevatorshaft"
+	base_name = "elevator shaft"
+	base_icon = 'icons/turf/flooring/tiles.dmi'
+	base_icon_state = "elevatorshaft"
+	footstep_sound = SFX_FOOTSTEP_CATWALK
+
 // -------------------------------

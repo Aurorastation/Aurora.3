@@ -29872,7 +29872,7 @@
 /area/horizon/operations/office)
 "dLR" = (
 /obj/effect/shuttle_landmark/lift/morgue_bottom,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/plating/elevatorshaft,
 /area/horizon/medical/morgue)
 "dLS" = (
 /obj/random/dirt_75,
@@ -146243,7 +146243,7 @@
 /area/horizon/crew/resdeck/living_quarters_lift)
 "sFm" = (
 /obj/effect/shuttle_landmark/lift/robotics_first_deck,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/plating/elevatorshaft,
 /area/horizon/rnd/eva)
 "sFn" = (
 /obj/structure/closet/emcloset,
