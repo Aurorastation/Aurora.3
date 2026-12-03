@@ -1,0 +1,4 @@
+author: "TheGreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Cartridges installed in pharmacy and chemistry dispensers no longer persist between rounds."
