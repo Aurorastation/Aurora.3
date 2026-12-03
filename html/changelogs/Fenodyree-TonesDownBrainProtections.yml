@@ -55,7 +55,7 @@ delete-after: True
 # Also, this gets changed to [] after reading.  Just remove the brackets when you add new shit.
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
-  - balance: "Increaes the damage the brain can take in 1 hit from 10% to 20%."
+  - balance: "Increases the damage the brain can take in 1 hit from 10% to 20%."
   - balance: "Increases the total damage the brain can take from external sources from 50% to 75.5%."
   - balance: "Reduces the thresholds of traumatic brain consequences (black out, stuttering, dropping items) by 10% each, meaning they happen sooner."
   - balance: "Adds a 30 second confusion debuff to the consequences of brain injuries, making it harder to fight but not preventing calling for help or using first aid."
