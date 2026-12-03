@@ -29,13 +29,13 @@ type WoundData = {
 type BandageMinigameData = {
   patientName: string;
   limbName: string;
+  nextLimbName?: string | null;
   totalBleedRate: number;
   totalBleedEstimate?: string;
   chargesLeft: number;
   wrapsInCharge: number;
   isAdvanced: boolean;
   spaceSuitObstructed: boolean | number;
-  latrophobiaMode?: boolean | number;
   skinColor: string;
   bloodColor: string;
   limbBurnDamage?: number;
@@ -100,13 +100,38 @@ function getLimbPath(limbName: string, obstructed: boolean): string {
   if (name.includes('head')) {
     return `M ${120 - pad},16 C ${160 + pad},16 ${182 + pad},46 ${182 + pad},95 C ${182 + pad},142 ${158 + pad},174 ${140 + pad},188 L ${140 + pad},214 L ${100 - pad},214 L ${100 - pad},188 C ${82 - pad},174 ${58 - pad},142 ${58 - pad},95 C ${58 - pad},46 ${80 - pad},16 ${120 - pad},16 Z`;
   }
-  if (name.includes('chest') || name.includes('groin')) {
-    return `M ${62 - pad},10 L ${178 + pad},10 C ${196 + pad},16 ${202 + pad},48 ${196 + pad},95 L ${188 + pad},210 L ${52 - pad},210 L ${44 - pad},95 C ${38 - pad},48 ${44 - pad},16 ${62 - pad},10 Z`;
+  if (
+    name.includes('chest') ||
+    name.includes('torso') ||
+    name.includes('upper body')
+  ) {
+    // Broad shoulders tapering into ribcage and waist with neck collar
+    return `M ${98 - pad},12 Q 120,24 ${142 + pad},12 L ${188 + pad},24 C ${204 + pad},32 ${208 + pad},60 ${202 + pad},95 L ${186 + pad},162 L ${178 + pad},210 L ${62 - pad},210 L ${54 - pad},162 L ${38 - pad},95 C ${32 - pad},60 ${36 - pad},32 ${52 - pad},24 Z`;
   }
-  if (name.includes('leg') || name.includes('foot')) {
+  if (name.includes('groin') || name.includes('lower body')) {
+    // Waist narrowing slightly, flaring over hips/pelvis, tapering at pelvic base
+    return `M ${66 - pad},14 L ${174 + pad},14 C ${186 + pad},52 ${198 + pad},92 ${194 + pad},136 C ${188 + pad},176 ${168 + pad},204 ${144 + pad},210 L ${126},210 L ${120},192 L ${114},210 L ${96 - pad},210 C ${72 - pad},204 ${52 - pad},176 ${46 - pad},136 C ${42 - pad},92 ${54 - pad},52 ${66 - pad},14 Z`;
+  }
+  if (name.includes('hand')) {
+    // Wrist + palm + thumb (mirrored for left vs right) + rounded finger mitten
+    const isLeft = name.includes('left');
+    if (isLeft) {
+      return `M ${90 - pad},210 L ${88 - pad},162 C ${76 - pad},142 ${66 - pad},118 ${56 - pad},104 C ${48 - pad},94 ${58 - pad},82 ${68 - pad},92 L ${82 - pad},110 L ${82 - pad},44 C ${82 - pad},20 ${106},14 ${124},14 C ${146 + pad},14 ${162 + pad},24 ${162 + pad},48 L ${162 + pad},132 C ${162 + pad},152 ${154 + pad},162 ${150 + pad},168 L ${150 + pad},210 Z`;
+    }
+    return `M ${90 - pad},210 L ${90 - pad},168 C ${86 - pad},162 ${78 - pad},152 ${78 - pad},132 L ${78 - pad},48 C ${78 - pad},24 ${94 - pad},14 ${116},14 C ${134},14 ${158 + pad},20 ${158 + pad},44 L ${158 + pad},110 L ${172 + pad},92 C ${182 + pad},82 ${192 + pad},94 ${184 + pad},104 C ${174 + pad},118 ${164 + pad},142 ${152 + pad},162 L ${150 + pad},210 Z`;
+  }
+  if (name.includes('foot')) {
+    // Ankle tapering into arched foot and rounded toe box
+    const isLeft = name.includes('left');
+    if (isLeft) {
+      return `M ${88 - pad},12 L ${146 + pad},12 L ${150 + pad},96 C ${156 + pad},132 ${176 + pad},162 ${176 + pad},188 C ${176 + pad},204 ${156 + pad},212 ${120},212 C ${88 - pad},212 ${74 - pad},202 ${74 - pad},182 C ${74 - pad},154 ${84 - pad},124 ${86 - pad},92 Z`;
+    }
+    return `M ${94 - pad},12 L ${152 + pad},12 L ${154 + pad},92 C ${156 + pad},124 ${166 + pad},154 ${166 + pad},182 C ${166 + pad},202 ${152 + pad},212 ${120},212 C ${84 - pad},212 ${64 - pad},204 ${64 - pad},188 C ${64 - pad},162 ${84 - pad},132 ${90 - pad},96 Z`;
+  }
+  if (name.includes('leg')) {
     return `M ${74 - pad},8 L ${166 + pad},8 C ${174 + pad},55 ${172 + pad},105 ${162 + pad},145 C ${156 + pad},175 ${158 + pad},196 ${160 + pad},212 L ${80 - pad},212 C ${82 - pad},196 ${84 - pad},175 ${78 - pad},145 C ${68 - pad},105 ${66 - pad},55 ${74 - pad},8 Z`;
   }
-  // Default arm/hand contour
+  // Default arm contour
   return `M ${80 - pad},8 L ${160 + pad},8 C ${166 + pad},55 ${164 + pad},105 ${154 + pad},150 C ${150 + pad},174 ${152 + pad},196 ${152 + pad},212 L ${88 - pad},212 C ${88 - pad},196 ${90 - pad},174 ${86 - pad},150 C ${76 - pad},105 ${74 - pad},55 ${80 - pad},8 Z`;
 }
 
@@ -115,13 +140,13 @@ export const BandageMinigame = () => {
   const {
     patientName,
     limbName,
+    nextLimbName,
     totalBleedRate = 0,
     totalBleedEstimate = 'None',
     chargesLeft = 0,
     wrapsInCharge = 0,
     isAdvanced,
     spaceSuitObstructed,
-    latrophobiaMode = false,
     skinColor = '#d49f85',
     bloodColor = '#a10808',
     limbBurnDamage = 0,
@@ -132,7 +157,7 @@ export const BandageMinigame = () => {
   } = data;
 
   const isObstructed = Boolean(spaceSuitObstructed);
-  const isCensored = Boolean(latrophobiaMode);
+  const isCensored = true;
   const canvasRef = useRef<HTMLDivElement>(null);
   const mousePosRef = useRef<{ x: number; y: number } | null>(null);
   const cursorPosRef = useRef<{ x: number; y: number }>({ x: 50, y: 50 });
@@ -160,6 +185,26 @@ export const BandageMinigame = () => {
   const [feedbackColor, setFeedbackColor] = useState<string>('grey');
   const [strips, setStrips] = useState<WrapStrip[]>([]);
   const [selectedWoundId, setSelectedWoundId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        act('finish');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    setStrips([]);
+    setSelectedWoundId(null);
+    setFeedback(
+      'Click & drag across the limb from side to side over a wound to wrap it.',
+    );
+    setFeedbackColor('grey');
+  }, [limbName]);
 
   const sweetMin = isObstructed
     ? Math.max(44, 52 - medicineSkill * 2)
@@ -503,13 +548,25 @@ export const BandageMinigame = () => {
               title="Wrap the Limb"
               fill
               buttons={
-                <Button
-                  icon="check"
-                  color={allBandaged ? 'good' : 'default'}
-                  onClick={() => act('finish')}
-                >
-                  {allBandaged ? 'Done' : 'Stop Early'}
-                </Button>
+                <>
+                  {Boolean(nextLimbName) && (
+                    <Button
+                      icon="arrow-right"
+                      color={allBandaged ? 'good' : 'default'}
+                      disabled={chargesLeft <= 0}
+                      onClick={() => act('next_limb')}
+                    >
+                      Next: {nextLimbName}
+                    </Button>
+                  )}
+                  <Button
+                    icon="check"
+                    color={allBandaged && !nextLimbName ? 'good' : 'default'}
+                    onClick={() => act('finish')}
+                  >
+                    {allBandaged ? 'Done' : 'Stop Early'}
+                  </Button>
+                </>
               }
             >
               <Stack vertical fill>

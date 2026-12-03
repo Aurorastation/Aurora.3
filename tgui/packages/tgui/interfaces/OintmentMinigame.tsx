@@ -25,10 +25,10 @@ type OintmentWoundData = {
 type OintmentMinigameData = {
   patientName: string;
   limbName: string;
+  nextLimbName?: string | null;
   chargesLeft: number;
   spraysInCharge: number;
   isAdvanced: boolean;
-  latrophobiaMode?: boolean | number;
   skinColor: string;
   bloodColor: string;
   limbBurnDamage?: number;
@@ -68,10 +68,29 @@ function getLimbPath(limbName: string): string {
   if (name.includes('head')) {
     return 'M 120,16 C 160,16 182,46 182,95 C 182,142 158,174 140,188 L 140,214 L 100,214 L 100,188 C 82,174 58,142 58,95 C 58,46 80,16 120,16 Z';
   }
-  if (name.includes('chest') || name.includes('groin')) {
-    return 'M 62,10 L 178,10 C 196,16 202,48 196,95 L 188,210 L 52,210 L 44,95 C 38,48 44,16 62,10 Z';
+  if (
+    name.includes('chest') ||
+    name.includes('torso') ||
+    name.includes('upper body')
+  ) {
+    return 'M 98,12 Q 120,24 142,12 L 188,24 C 204,32 208,60 202,95 L 186,162 L 178,210 L 62,210 L 54,162 L 38,95 C 32,60 36,32 52,24 Z';
   }
-  if (name.includes('leg') || name.includes('foot')) {
+  if (name.includes('groin') || name.includes('lower body')) {
+    return 'M 66,14 L 174,14 C 186,52 198,92 194,136 C 188,176 168,204 144,210 L 126,210 L 120,192 L 114,210 L 96,210 C 72,204 52,176 46,136 C 42,92 54,52 66,14 Z';
+  }
+  if (name.includes('hand')) {
+    if (name.includes('left')) {
+      return 'M 90,210 L 88,162 C 76,142 66,118 56,104 C 48,94 58,82 68,92 L 82,110 L 82,44 C 82,20 106,14 124,14 C 146,14 162,24 162,48 L 162,132 C 162,152 154,162 150,168 L 150,210 Z';
+    }
+    return 'M 90,210 L 90,168 C 86,162 78,152 78,132 L 78,48 C 78,24 94,14 116,14 C 134,14 158,20 158,44 L 158,110 L 172,92 C 182,82 192,94 184,104 C 174,118 164,142 152,162 L 150,210 Z';
+  }
+  if (name.includes('foot')) {
+    if (name.includes('left')) {
+      return 'M 88,12 L 146,12 L 150,96 C 156,132 176,162 176,188 C 176,204 156,212 120,212 C 88,212 74,202 74,182 C 74,154 84,124 86,92 Z';
+    }
+    return 'M 94,12 L 152,12 L 154,92 C 156,124 166,154 166,182 C 166,202 152,212 120,212 C 84,212 64,204 64,188 C 64,162 84,132 90,96 Z';
+  }
+  if (name.includes('leg')) {
     return 'M 74,8 L 166,8 C 174,55 172,105 162,145 C 156,175 158,196 160,212 L 80,212 C 82,196 84,175 78,145 C 68,105 66,55 74,8 Z';
   }
   return 'M 80,8 L 160,8 C 166,55 164,105 154,150 C 150,174 152,196 152,212 L 88,212 C 88,196 90,174 86,150 C 76,105 74,55 80,8 Z';
@@ -82,10 +101,10 @@ export const OintmentMinigame = () => {
   const {
     patientName,
     limbName,
+    nextLimbName,
     chargesLeft = 0,
     spraysInCharge = 0,
     isAdvanced,
-    latrophobiaMode = false,
     skinColor = '#d49f85',
     bloodColor = '#a10808',
     limbBurnDamage = 0,
@@ -116,6 +135,28 @@ export const OintmentMinigame = () => {
     'Aim the nozzle over an unbandaged burn and hold to spray until the needle hits the green zone.',
   );
   const [feedbackColor, setFeedbackColor] = useState<string>('grey');
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        act('finish');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    sprayingRef.current = false;
+    setSpraying(false);
+    doseRef.current = 0;
+    setDose(0);
+    setFeedback(
+      'Aim the nozzle over an unbandaged burn and hold to spray until the needle hits the green zone.',
+    );
+    setFeedbackColor('grey');
+  }, [limbName]);
 
   const sweetMin = Math.max(46, 60 - medicineSkill * 3);
   const sweetMax = Math.min(90, 80 + medicineSkill * 2);
@@ -310,7 +351,7 @@ export const OintmentMinigame = () => {
     }
   };
 
-  const isCensored = Boolean(latrophobiaMode);
+  const isCensored = true;
   const displaySkin = isCensored ? '#556578' : skinColor;
   const skinHighlight = adjustHex(displaySkin, 1.08, 12);
   const skinShadow = adjustHex(displaySkin, 0.72, 0);
@@ -353,13 +394,25 @@ export const OintmentMinigame = () => {
               title="Apply Ointment Spray"
               fill
               buttons={
-                <Button
-                  icon="check"
-                  color={allSalved ? 'good' : 'default'}
-                  onClick={() => act('finish')}
-                >
-                  {allSalved ? 'Done' : 'Stop Early'}
-                </Button>
+                <>
+                  {Boolean(nextLimbName) && (
+                    <Button
+                      icon="arrow-right"
+                      color={allSalved ? 'good' : 'default'}
+                      disabled={chargesLeft <= 0}
+                      onClick={() => act('next_limb')}
+                    >
+                      Next: {nextLimbName}
+                    </Button>
+                  )}
+                  <Button
+                    icon="check"
+                    color={allSalved && !nextLimbName ? 'good' : 'default'}
+                    onClick={() => act('finish')}
+                  >
+                    {allSalved ? 'Done' : 'Stop Early'}
+                  </Button>
+                </>
               }
             >
               <Stack vertical fill>

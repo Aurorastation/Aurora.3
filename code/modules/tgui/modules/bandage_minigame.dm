@@ -92,16 +92,21 @@
 			"angle" = wound_positions[id]["angle"] || 0
 		))
 
+	var/next_limb_name
+	var/obj/item/organ/external/next_limb = find_next_wounded_limb(target, limb)
+	if(next_limb)
+		next_limb_name = next_limb.name
+
 	return list(
 		"patientName" = target.name,
 		"limbName" = limb.name,
+		"nextLimbName" = next_limb_name,
 		"totalBleedRate" = round(limb.get_bleed_rate(), 0.01),
 		"totalBleedEstimate" = get_bleed_estimate(limb.get_bleed_rate_ml(), anatomy_skill),
 		"chargesLeft" = stack.amount,
 		"wrapsInCharge" = wraps_left_in_charge,
 		"isAdvanced" = is_advanced,
 		"spaceSuitObstructed" = space_suit_obstructed,
-		"latrophobiaMode" = !!(user.client?.prefs?.toggles_secondary & LATROPHOBIA_MODE),
 		"skinColor" = get_limb_skin_color(target, limb),
 		"bloodColor" = target.get_blood_color() || "#a10808",
 		"limbBurnDamage" = round(LIMB_GET_BURN_DAMAGE(limb), 0.1),
@@ -110,6 +115,24 @@
 		"allBandaged" = is_advanced ? (limb.is_bandaged() && limb.is_disinfected()) : limb.is_bandaged(),
 		"wounds" = wound_list
 	)
+
+/datum/tgui_module/bandage_minigame/proc/find_next_wounded_limb(mob/living/carbon/human/target, obj/item/organ/external/current_limb)
+	var/obj/item/organ/external/fallback
+	for(var/obj/item/organ/external/O as anything in target.organs)
+		if(O == current_limb || O.is_stump() || O.open != 0)
+			continue
+		if((O.status & ORGAN_ASSISTED) || (O.status & ORGAN_ROBOT))
+			continue
+		if(!LAZYLEN(O.wounds))
+			continue
+		var/done = is_advanced ? (O.is_bandaged() && O.is_disinfected()) : O.is_bandaged()
+		if(done)
+			continue
+		if(O.get_bleed_rate() > 0)
+			return O
+		if(!fallback)
+			fallback = O
+	return fallback
 
 /datum/tgui_module/bandage_minigame/proc/get_bleed_estimate(ml_per_sec, anatomy_skill)
 	if(ml_per_sec <= 0)
@@ -235,6 +258,24 @@
 				usr.visible_message(
 					SPAN_NOTICE("\The [usr] finishes bandaging [target]'s [limb.name]."),
 					SPAN_NOTICE("You finish bandaging [target]'s [limb.name].")
+				)
+			return TRUE
+
+		if("next_limb")
+			var/obj/item/organ/external/next_limb = find_next_wounded_limb(target, limb)
+			if(next_limb && stack.amount > 0)
+				limb_ref = WEAKREF(next_limb)
+				space_suit_obstructed = !!stack:is_space_suit_obstructing(target, next_limb)
+				wound_positions.Cut()
+				for(var/datum/wound/W as anything in next_limb.wounds)
+					wound_positions[REF(W)] = list(
+						"x" = rand(28, 72),
+						"y" = rand(20, 80),
+						"angle" = rand(-38, 38)
+					)
+				usr.visible_message(
+					SPAN_NOTICE("\The [usr] moves on to bandaging [target]'s [next_limb.name]."),
+					SPAN_NOTICE("You move on to bandaging [target]'s [next_limb.name].")
 				)
 			return TRUE
 

@@ -90,13 +90,18 @@
 			"angle" = wound_positions[id]["angle"] || 0
 		))
 
+	var/next_limb_name
+	var/obj/item/organ/external/next_limb = find_next_burn_limb(target, limb)
+	if(next_limb)
+		next_limb_name = next_limb.name
+
 	return list(
 		"patientName" = target.name,
 		"limbName" = limb.name,
+		"nextLimbName" = next_limb_name,
 		"chargesLeft" = stack.amount,
 		"spraysInCharge" = sprays_left_in_charge,
 		"isAdvanced" = is_advanced,
-		"latrophobiaMode" = !!(user.client?.prefs?.toggles_secondary & LATROPHOBIA_MODE),
 		"skinColor" = get_limb_skin_color(target, limb),
 		"bloodColor" = target.get_blood_color() || "#a10808",
 		"limbBurnDamage" = round(LIMB_GET_BURN_DAMAGE(limb), 0.1),
@@ -105,6 +110,21 @@
 		"allSalved" = !any_treatable,
 		"wounds" = wound_list
 	)
+
+/datum/tgui_module/ointment_minigame/proc/find_next_burn_limb(mob/living/carbon/human/target, obj/item/organ/external/current_limb)
+	for(var/obj/item/organ/external/O as anything in target.organs)
+		if(O == current_limb || O.is_stump() || O.open != 0)
+			continue
+		if((O.status & ORGAN_ASSISTED) || (O.status & ORGAN_ROBOT))
+			continue
+		if(target.head && O.name == BP_HEAD && istype(target.head, /obj/item/clothing/head/helmet/space))
+			continue
+		if(target.wear_suit && O.name != BP_HEAD && istype(target.wear_suit, /obj/item/clothing/suit/space))
+			continue
+		for(var/datum/wound/W as anything in O.wounds)
+			if(!W.salved && W.bandage_coverage <= 0)
+				return O
+	return null
 
 /datum/tgui_module/ointment_minigame/proc/get_limb_skin_color(mob/living/carbon/human/target, obj/item/organ/external/limb)
 	var/obj/item/organ/external/chest = target.get_organ(BP_CHEST)
@@ -193,6 +213,23 @@
 				usr.visible_message(
 					SPAN_NOTICE("\The [usr] finishes salving [target]'s [limb.name]."),
 					SPAN_NOTICE("You finish salving [target]'s [limb.name].")
+				)
+			return TRUE
+
+		if("next_limb")
+			var/obj/item/organ/external/next_limb = find_next_burn_limb(target, limb)
+			if(next_limb && stack.amount > 0)
+				limb_ref = WEAKREF(next_limb)
+				wound_positions.Cut()
+				for(var/datum/wound/W as anything in next_limb.wounds)
+					wound_positions[REF(W)] = list(
+						"x" = rand(28, 72),
+						"y" = rand(20, 80),
+						"angle" = rand(-38, 38)
+					)
+				usr.visible_message(
+					SPAN_NOTICE("\The [usr] moves on to treating burns on [target]'s [next_limb.name]."),
+					SPAN_NOTICE("You move on to treating burns on [target]'s [next_limb.name].")
 				)
 			return TRUE
 
