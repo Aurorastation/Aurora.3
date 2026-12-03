@@ -1,7 +1,7 @@
 /obj/structure/lattice
 	name = "lattice"
 	desc = "A lightweight support lattice."
-	icon = 'icons/obj/smooth/lattice.dmi'
+	icon = 'icons/turf/flooring/walkways/lattice.dmi'
 	icon_state = "lattice"
 	density = FALSE
 	anchored = TRUE
@@ -124,7 +124,7 @@
 /obj/structure/lattice/catwalk
 	name = "catwalk"
 	desc = "A catwalk for easier EVA maneuvering."
-	icon = 'icons/obj/smooth/catwalk.dmi'
+	icon = 'icons/turf/flooring/walkways/catwalk.dmi'
 	icon_state = "catwalk"
 	smoothing_flags = SMOOTH_TRUE
 	canSmoothWith = list(
@@ -179,7 +179,7 @@
 /obj/structure/lattice/catwalk/indoor/grate
 	name = "grate"
 	desc = "A metal grate."
-	icon = 'icons/obj/grate.dmi'
+	icon = 'icons/turf/flooring/walkways/grate.dmi'
 	icon_state = "grate"
 	return_amount = 1
 	smoothing_flags = null

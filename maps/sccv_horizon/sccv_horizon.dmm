@@ -131010,7 +131010,7 @@
 "qLR" = (
 /obj/effect/decal/fake_object{
 	dir = 4;
-	icon = 'icons/obj/grate.dmi';
+	icon = 'icons/turf/flooring/walkways/grate.dmi';
 	icon_state = "grate_dark";
 	name = "grate"
 	},

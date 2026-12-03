@@ -3315,7 +3315,7 @@
 "uV" = (
 /obj/effect/decal/fake_object{
 	desc = "A lightweight support lattice.";
-	icon = 'icons/obj/smooth/lattice.dmi';
+	icon = 'icons/turf/flooring/walkways/lattice.dmi';
 	icon_state = "lattice";
 	name = "lattice"
 	},
@@ -4757,7 +4757,7 @@
 "Cw" = (
 /obj/effect/decal/fake_object{
 	desc = "A lightweight support lattice.";
-	icon = 'icons/obj/smooth/lattice.dmi';
+	icon = 'icons/turf/flooring/walkways/lattice.dmi';
 	icon_state = "lattice";
 	name = "lattice"
 	},
