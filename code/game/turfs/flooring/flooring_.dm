@@ -422,20 +422,49 @@
 	color = COLOR_GRAY40
 	build_type = /obj/item/stack/tile/floor/grid
 
+/singleton/flooring/tiling/gridded/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/grid/light
+
 /singleton/flooring/tiling/ridged
 	icon_base = "ridged"
 	color = COLOR_GUNMETAL
 	build_type = /obj/item/stack/tile/floor/ridge
+
+/singleton/flooring/tiling/ridged/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/ridge/light
 
 /singleton/flooring/tiling/techmaint
 	icon_base = "techmaint"
 	color = COLOR_GRAY30
 	build_type = /obj/item/stack/tile/floor/techmaint
 
+/singleton/flooring/tiling/techmaint/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/techmaint/light
+
 /singleton/flooring/tiling/techfloor
 	icon_base = "techfloor"
 	color = COLOR_GRAY40
 	build_type = /obj/item/stack/tile/floor/techfloor
+
+/singleton/flooring/tiling/techfloor/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/techfloor/light
+
+/singleton/flooring/tiling/techfloor/grid
+	icon_base = "techfloor_grid"
+	build_type = /obj/item/stack/tile/floor/techfloor/grid
+
+/singleton/flooring/tiling/techfloor/grid/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/techfloor/grid/light
 
 /singleton/flooring/tiling/freezer
 	name = "floor"

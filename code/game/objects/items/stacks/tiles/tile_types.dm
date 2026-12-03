@@ -287,18 +287,65 @@
 /obj/item/stack/tile/floor/grid
 	name = "gridded steel tiles"
 	singular_name = "gridded steel tile"
+	icon_state = "tile_grid"
+	item_state = "tile"
+	color = COLOR_GRAY40
+
+/obj/item/stack/tile/floor/grid/light
+	name = "light gridded tiles"
+	singular_name = "light gridded tile"
+	color = COLOR_GRAY70
+	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor/ridge
 	name = "ridged steel tiles"
 	singular_name = "ridged steel tile"
+	icon_state = "tile_ridged"
+	item_state = "tile"
+	color = COLOR_GUNMETAL
+
+/obj/item/stack/tile/floor/ridge/light
+	name = "light ridged tiles"
+	singular_name = "light ridged tile"
+	color = COLOR_GRAY70
+	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor/techmaint
 	name = "techmaint tiles"
 	singular_name = "techmaint tile"
+	icon_state = "techtile_maint"
+	item_state = "tile_steel"
+	color = COLOR_GRAY30
+
+/obj/item/stack/tile/floor/techmaint/light
+	name = "light techmaint tiles"
+	singular_name = "light techmaint tile"
+	color = COLOR_GRAY70
+	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor/techfloor
 	name = "techfloor tiles"
 	singular_name = "techfloor tile"
+	icon_state = "techtile_grey"
+	item_state = "tile_steel"
+	color = COLOR_GRAY40
+
+/obj/item/stack/tile/floor/techfloor/light
+	name = "light techfloor tiles"
+	singular_name = "light techfloor tile"
+	color = COLOR_GRAY70
+	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
+
+/obj/item/stack/tile/floor/techfloor/grid
+	name = "gridded techfloor tiles"
+	singular_name = "gridded techfloor tile"
+	icon_state = "techtile_grid"
+
+/obj/item/stack/tile/floor/techfloor/grid/light
+	name = "light gridded techfloor tiles"
+	singular_name = "light gridded techfloor tile"
+	color = COLOR_GRAY70
+	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/mono
 	name = "full steel tiles"

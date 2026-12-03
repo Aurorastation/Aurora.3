@@ -387,6 +387,12 @@
 	tile_decal_state = "techfloor_light"
 	color = COLOR_GRAY40
 
+/turf/simulated/floor/tiled/techfloor/grid
+	name = "gridded techfloor tiles"
+	icon_state = "techfloor_grid"
+	initial_flooring = /singleton/flooring/tiling/techfloor/grid
+	tile_decal_state = "techfloor_grid_light"
+
 // ------------------------------- elevator shaft
 
 /turf/simulated/floor/plating/elevatorshaft
