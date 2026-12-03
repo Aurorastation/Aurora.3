@@ -35,6 +35,7 @@ type BandageMinigameData = {
   wrapsInCharge: number;
   isAdvanced: boolean;
   spaceSuitObstructed: boolean | number;
+  latrophobiaMode?: boolean | number;
   skinColor: string;
   bloodColor: string;
   limbBurnDamage?: number;
@@ -120,6 +121,7 @@ export const BandageMinigame = () => {
     wrapsInCharge = 0,
     isAdvanced,
     spaceSuitObstructed,
+    latrophobiaMode = false,
     skinColor = '#d49f85',
     bloodColor = '#a10808',
     limbBurnDamage = 0,
@@ -130,6 +132,7 @@ export const BandageMinigame = () => {
   } = data;
 
   const isObstructed = Boolean(spaceSuitObstructed);
+  const isCensored = Boolean(latrophobiaMode);
   const canvasRef = useRef<HTMLDivElement>(null);
   const mousePosRef = useRef<{ x: number; y: number } | null>(null);
   const cursorPosRef = useRef<{ x: number; y: number }>({ x: 50, y: 50 });
@@ -281,57 +284,66 @@ export const BandageMinigame = () => {
             }
 
             const midY = (sPos.y + ny) / 2;
-            const candidateWounds = wounds
+            const crossedWounds = wounds
               .map((w) => ({
                 wound: w,
                 dist: pointToSegmentDist(w.x, w.y, sPos.x, sPos.y, nx, ny),
               }))
+              .filter((entry) => entry.dist <= 22)
               .sort((a, b) => a.dist - b.dist);
 
-            const best = candidateWounds[0];
-            if (best) {
-              const { wound: closestWound, dist } = best;
-              // Direct hit within 7% -> 1.0, falls off to 0.25 at 22%, >22% misses
-              if (dist > 22) {
-                setFeedback(
-                  'Missed the wound! Drag directly across a bleeding spot.',
-                );
-                setFeedbackColor('orange');
-              } else {
-                const alreadySealed =
-                  closestWound.isBandaged &&
-                  (!isAdvanced || closestWound.disinfected);
+            if (!crossedWounds.length) {
+              setFeedback(
+                'Missed the wound! Drag directly across a bleeding spot.',
+              );
+              setFeedbackColor('orange');
+            } else {
+              const wrapsPayload = crossedWounds.map(({ wound, dist }) => {
                 const accuracy =
-                  dist <= 7 ? 1.0 : Math.max(0.25, 1.0 - ((dist - 7) / 15) * 0.75);
-                const finalQuality = Math.max(
-                  0.15,
-                  Math.min(1.0, tensionQuality * accuracy),
-                );
-                if (alreadySealed) {
-                  setFeedback(
-                    'You overwrapped an already-sealed wound!',
-                  );
-                  setFeedbackColor('orange');
-                } else if (accuracy < 0.75 && nextColor === 'green') {
-                  setFeedback(
-                    'Good tension, but slightly off-center from the wound.',
-                  );
-                  setFeedbackColor('average');
-                } else if (accuracy >= 0.9 && nextColor === 'green') {
-                  setFeedback('Direct hit! Firm wrap slowed bleeding.');
-                  setFeedbackColor('green');
-                } else {
-                  setFeedback(tensionMsg);
-                  setFeedbackColor(nextColor);
-                }
+                  dist <= 7
+                    ? 1.0
+                    : Math.max(0.25, 1.0 - ((dist - 7) / 15) * 0.75);
+                return {
+                  woundId: wound.id,
+                  quality: Math.max(
+                    0.15,
+                    Math.min(1.0, tensionQuality * accuracy),
+                  ),
+                };
+              });
 
-                setSelectedWoundId(closestWound.id);
-                act('wrap', {
-                  woundId: closestWound.id,
-                  quality: finalQuality,
-                  overtight,
-                });
+              const anyUnsealed = crossedWounds.some(
+                ({ wound }) =>
+                  !wound.isBandaged || (isAdvanced && !wound.disinfected),
+              );
+              const bestDist = crossedWounds[0].dist;
+
+              if (!anyUnsealed) {
+                setFeedback('You overwrapped an already-sealed wound!');
+                setFeedbackColor('orange');
+              } else if (crossedWounds.length > 1 && nextColor === 'green') {
+                setFeedback(
+                  `Great wrap! Covered ${crossedWounds.length} wounds in one pass.`,
+                );
+                setFeedbackColor('green');
+              } else if (bestDist > 7 && nextColor === 'green') {
+                setFeedback(
+                  'Good tension, but slightly off-center from the wound.',
+                );
+                setFeedbackColor('average');
+              } else if (bestDist <= 7 && nextColor === 'green') {
+                setFeedback('Direct hit! Firm wrap slowed bleeding.');
+                setFeedbackColor('green');
+              } else {
+                setFeedback(tensionMsg);
+                setFeedbackColor(nextColor);
               }
+
+              setSelectedWoundId(crossedWounds[0].wound.id);
+              act('wrap', {
+                wraps: wrapsPayload,
+                overtight,
+              });
             }
 
             const angle =
@@ -343,7 +355,7 @@ export const BandageMinigame = () => {
                 y: midY,
                 angle: Math.max(-18, Math.min(18, angle)),
                 quality: stripQuality,
-                bloody: Boolean(best && best.wound.bleedRate > 0 && best.dist <= 22),
+                bloody: crossedWounds.some(({ wound }) => wound.bleedRate > 0),
               },
             ]);
 
@@ -430,9 +442,10 @@ export const BandageMinigame = () => {
     setTension(0);
   };
 
-  const skinHighlight = adjustHex(skinColor, 1.08, 12);
-  const skinShadow = adjustHex(skinColor, 0.72, 0);
-  const skinStroke = adjustHex(skinColor, 0.5, 0);
+  const displaySkin = isCensored ? '#556578' : skinColor;
+  const skinHighlight = adjustHex(displaySkin, 1.08, 12);
+  const skinShadow = adjustHex(displaySkin, 0.72, 0);
+  const skinStroke = adjustHex(displaySkin, 0.5, 0);
   const bloodDark = adjustHex(bloodColor, 0.48, 0);
   const bloodBright = adjustHex(bloodColor, 1.25, 16);
   const limbPath = getLimbPath(limbName, isObstructed);
@@ -597,9 +610,9 @@ export const BandageMinigame = () => {
                           y2="0%"
                         >
                           <stop offset="0%" stopColor={skinShadow} />
-                          <stop offset="28%" stopColor={skinColor} />
+                          <stop offset="28%" stopColor={displaySkin} />
                           <stop offset="52%" stopColor={skinHighlight} />
-                          <stop offset="78%" stopColor={skinColor} />
+                          <stop offset="78%" stopColor={displaySkin} />
                           <stop offset="100%" stopColor={skinShadow} />
                         </linearGradient>
                         <linearGradient
@@ -675,7 +688,7 @@ export const BandageMinigame = () => {
                         )}
 
                         {/* General limb burn scorching / soot */}
-                        {limbBurnDamage > 0 && (
+                        {!isCensored && limbBurnDamage > 0 && (
                           <g
                             opacity={Math.min(0.42, 0.08 + limbBurnDamage / 120)}
                           >
@@ -697,7 +710,8 @@ export const BandageMinigame = () => {
                         )}
 
                         {/* Bloodstains & trickle trails on limb from bleeding wounds */}
-                        {wounds.map((w) => {
+                        {!isCensored &&
+                          wounds.map((w) => {
                           const hadBleed =
                             w.bleedRate > 0 || (w.baseBleedRate || 0) > 0;
                           if (!hadBleed) return null;
@@ -749,10 +763,36 @@ export const BandageMinigame = () => {
 
                           return (
                             <g key={w.id}>
-                              <g
-                                transform={`translate(${wx}, ${wy}) rotate(${angle})`}
-                                opacity={w.isBandaged ? 0.35 : 0.96}
-                              >
+                              {isCensored ? (
+                                <g transform={`translate(${wx}, ${wy})`}>
+                                  <circle
+                                    r={Math.max(10, wSize * 0.72)}
+                                    fill={
+                                      w.isBandaged
+                                        ? 'rgba(72, 199, 116, 0.22)'
+                                        : 'rgba(245, 158, 11, 0.28)'
+                                    }
+                                    stroke={
+                                      w.isBandaged ? '#48c774' : '#f59e0b'
+                                    }
+                                    strokeWidth="1.6"
+                                    strokeDasharray={
+                                      w.isBandaged ? 'none' : '4 2'
+                                    }
+                                  />
+                                  <circle
+                                    r="3"
+                                    fill={
+                                      w.isBandaged ? '#48c774' : '#fbbf24'
+                                    }
+                                  />
+                                </g>
+                              ) : (
+                                <>
+                                  <g
+                                    transform={`translate(${wx}, ${wy}) rotate(${angle})`}
+                                    opacity={w.isBandaged ? 0.35 : 0.96}
+                                  >
                                 {isBurn ? (
                                   /* Carbonized / laser burn eschar */
                                   <g>
@@ -879,6 +919,8 @@ export const BandageMinigame = () => {
                                   />
                                 </g>
                               )}
+                              </>
+                              )}
                               {/* Target reticle */}
                               {isTarget && !w.isBandaged && (
                                 <ellipse
@@ -922,7 +964,7 @@ export const BandageMinigame = () => {
                                 stroke="rgba(0,0,0,0.28)"
                                 strokeWidth="0.9"
                               />
-                              {s.bloody && (
+                              {!isCensored && s.bloody && (
                                 <ellipse
                                   cx="0"
                                   cy="0"

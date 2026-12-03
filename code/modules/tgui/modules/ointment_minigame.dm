@@ -96,6 +96,7 @@
 		"chargesLeft" = stack.amount,
 		"spraysInCharge" = sprays_left_in_charge,
 		"isAdvanced" = is_advanced,
+		"latrophobiaMode" = !!(user.client?.prefs?.toggles_secondary & LATROPHOBIA_MODE),
 		"skinColor" = get_limb_skin_color(target, limb),
 		"bloodColor" = target.get_blood_color() || "#a10808",
 		"limbBurnDamage" = round(LIMB_GET_BURN_DAMAGE(limb), 0.1),

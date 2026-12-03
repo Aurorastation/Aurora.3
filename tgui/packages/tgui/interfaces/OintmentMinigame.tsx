@@ -28,6 +28,7 @@ type OintmentMinigameData = {
   chargesLeft: number;
   spraysInCharge: number;
   isAdvanced: boolean;
+  latrophobiaMode?: boolean | number;
   skinColor: string;
   bloodColor: string;
   limbBurnDamage?: number;
@@ -84,6 +85,7 @@ export const OintmentMinigame = () => {
     chargesLeft = 0,
     spraysInCharge = 0,
     isAdvanced,
+    latrophobiaMode = false,
     skinColor = '#d49f85',
     bloodColor = '#a10808',
     limbBurnDamage = 0,
@@ -308,9 +310,11 @@ export const OintmentMinigame = () => {
     }
   };
 
-  const skinHighlight = adjustHex(skinColor, 1.08, 12);
-  const skinShadow = adjustHex(skinColor, 0.72, 0);
-  const skinStroke = adjustHex(skinColor, 0.5, 0);
+  const isCensored = Boolean(latrophobiaMode);
+  const displaySkin = isCensored ? '#556578' : skinColor;
+  const skinHighlight = adjustHex(displaySkin, 1.08, 12);
+  const skinShadow = adjustHex(displaySkin, 0.72, 0);
+  const skinStroke = adjustHex(displaySkin, 0.5, 0);
   const bloodDark = adjustHex(bloodColor, 0.48, 0);
   const limbPath = getLimbPath(limbName);
 
@@ -424,9 +428,9 @@ export const OintmentMinigame = () => {
                           y2="0%"
                         >
                           <stop offset="0%" stopColor={skinShadow} />
-                          <stop offset="28%" stopColor={skinColor} />
+                          <stop offset="28%" stopColor={displaySkin} />
                           <stop offset="52%" stopColor={skinHighlight} />
-                          <stop offset="78%" stopColor={skinColor} />
+                          <stop offset="78%" stopColor={displaySkin} />
                           <stop offset="100%" stopColor={skinShadow} />
                         </linearGradient>
                         <clipPath id="limbClipOintment">
@@ -452,7 +456,7 @@ export const OintmentMinigame = () => {
                       />
 
                       <g clipPath="url(#limbClipOintment)">
-                        {limbBurnDamage > 0 && (
+                        {!isCensored && limbBurnDamage > 0 && (
                           <g
                             opacity={Math.min(0.42, 0.08 + limbBurnDamage / 120)}
                           >
@@ -486,54 +490,74 @@ export const OintmentMinigame = () => {
 
                           return (
                             <g key={w.id}>
-                              <g
-                                transform={`translate(${wx}, ${wy}) rotate(${angle})`}
-                              >
-                                {isBurn ? (
-                                  <g>
-                                    <ellipse
-                                      rx={wSize * 1.15}
-                                      ry={wSize * 0.72}
-                                      fill="#8b261d"
-                                      opacity="0.65"
-                                    />
-                                    <ellipse
-                                      rx={wSize * 0.88}
-                                      ry={wSize * 0.52}
-                                      fill="#241614"
-                                    />
-                                    <ellipse
-                                      rx={wSize * 0.62}
-                                      ry={wSize * 0.34}
-                                      fill="#0d0a0a"
-                                    />
-                                    <path
-                                      d={`M ${-wSize * 0.55},0 L ${-wSize * 0.15},${-wSize * 0.14} L ${wSize * 0.2},${wSize * 0.12} L ${wSize * 0.52},${-wSize * 0.06}`}
-                                      fill="none"
-                                      stroke="#c24127"
-                                      strokeWidth="1.1"
-                                      opacity="0.85"
-                                    />
-                                  </g>
-                                ) : (
-                                  <ellipse
-                                    rx={wSize}
-                                    ry={wSize * 0.45}
-                                    fill={bloodDark}
-                                    opacity="0.7"
+                              {isCensored ? (
+                                <g transform={`translate(${wx}, ${wy})`}>
+                                  <circle
+                                    r={Math.max(10, wSize * 0.72)}
+                                    fill={
+                                      w.salved
+                                        ? 'rgba(56, 189, 248, 0.25)'
+                                        : 'rgba(245, 158, 11, 0.28)'
+                                    }
+                                    stroke={w.salved ? '#38bdf8' : '#f59e0b'}
+                                    strokeWidth="1.6"
+                                    strokeDasharray={w.salved ? 'none' : '4 2'}
                                   />
-                                )}
-                                {w.salved && (
-                                  <ellipse
-                                    rx={wSize * 1.1}
-                                    ry={wSize * 0.68}
-                                    fill={isAdvanced ? '#38bdf8' : '#7dd3fc'}
-                                    opacity="0.38"
-                                    stroke="#bae6fd"
-                                    strokeWidth="0.9"
+                                  <circle
+                                    r="3"
+                                    fill={w.salved ? '#38bdf8' : '#fbbf24'}
                                   />
-                                )}
-                              </g>
+                                </g>
+                              ) : (
+                                <g
+                                  transform={`translate(${wx}, ${wy}) rotate(${angle})`}
+                                >
+                                  {isBurn ? (
+                                    <g>
+                                      <ellipse
+                                        rx={wSize * 1.15}
+                                        ry={wSize * 0.72}
+                                        fill="#8b261d"
+                                        opacity="0.65"
+                                      />
+                                      <ellipse
+                                        rx={wSize * 0.88}
+                                        ry={wSize * 0.52}
+                                        fill="#241614"
+                                      />
+                                      <ellipse
+                                        rx={wSize * 0.62}
+                                        ry={wSize * 0.34}
+                                        fill="#0d0a0a"
+                                      />
+                                      <path
+                                        d={`M ${-wSize * 0.55},0 L ${-wSize * 0.15},${-wSize * 0.14} L ${wSize * 0.2},${wSize * 0.12} L ${wSize * 0.52},${-wSize * 0.06}`}
+                                        fill="none"
+                                        stroke="#c24127"
+                                        strokeWidth="1.1"
+                                        opacity="0.85"
+                                      />
+                                    </g>
+                                  ) : (
+                                    <ellipse
+                                      rx={wSize}
+                                      ry={wSize * 0.45}
+                                      fill={bloodDark}
+                                      opacity="0.7"
+                                    />
+                                  )}
+                                  {w.salved && (
+                                    <ellipse
+                                      rx={wSize * 1.1}
+                                      ry={wSize * 0.68}
+                                      fill={isAdvanced ? '#38bdf8' : '#7dd3fc'}
+                                      opacity="0.38"
+                                      stroke="#bae6fd"
+                                      strokeWidth="0.9"
+                                    />
+                                  )}
+                                </g>
+                              )}
                               {w.isBandaged && (
                                 <g
                                   transform={`translate(120, ${wy}) rotate(${angle * 0.3})`}

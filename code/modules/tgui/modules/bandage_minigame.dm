@@ -101,6 +101,7 @@
 		"wrapsInCharge" = wraps_left_in_charge,
 		"isAdvanced" = is_advanced,
 		"spaceSuitObstructed" = space_suit_obstructed,
+		"latrophobiaMode" = !!(user.client?.prefs?.toggles_secondary & LATROPHOBIA_MODE),
 		"skinColor" = get_limb_skin_color(target, limb),
 		"bloodColor" = target.get_blood_color() || "#a10808",
 		"limbBurnDamage" = round(LIMB_GET_BURN_DAMAGE(limb), 0.1),
@@ -169,34 +170,42 @@
 		if("wrap")
 			if(stack.amount <= 0 || wraps_left_in_charge <= 0)
 				return TRUE
-			var/wound_id = params["woundId"]
-			var/quality = clamp(text2num(params["quality"]) || 0.5, 0.15, 1.0)
 			var/overtight = !!params["overtight"]
-
-			var/datum/wound/target_wound
-			for(var/datum/wound/W as anything in limb.wounds)
-				if(REF(W) == wound_id)
-					target_wound = W
-					break
-			if(!target_wound)
-				for(var/datum/wound/W as anything in limb.wounds)
-					if(!W.is_bandaged() || (is_advanced && !W.disinfected))
-						target_wound = W
-						break
-			if(!target_wound)
-				return TRUE
+			var/list/wrap_targets = params["wraps"]
+			if(!islist(wrap_targets) || !length(wrap_targets))
+				wrap_targets = list(list(
+					"woundId" = params["woundId"],
+					"quality" = params["quality"]
+				))
 
 			var/medicine_skill = usr.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || 0
 			var/skill_level_bonus = max(0, medicine_skill - SKILL_LEVEL_TRAINED)
 			var/suit_penalty = space_suit_obstructed ? 0.55 : 1.0
 			var/base_reduction = (is_advanced ? 0.20 : 0.12) + (skill_level_bonus * 0.025)
-			var/bleed_reduction = max(0.015, base_reduction * quality * suit_penalty)
-			var/patch_coverage = clamp(((is_advanced ? 0.55 : 0.42) + (skill_level_bonus * 0.08)) * quality * suit_penalty, 0.08, 1.0)
-			target_wound.bandage(patch_coverage, bleed_reduction)
 
-			if(is_advanced)
-				target_wound.disinfect()
-				target_wound.heal_damage(stack.heal_brute * quality)
+			var/hit_any = FALSE
+			for(var/list/entry in wrap_targets)
+				if(!islist(entry))
+					continue
+				var/wound_id = entry["woundId"]
+				var/quality = clamp(text2num(entry["quality"]) || 0.5, 0.15, 1.0)
+				var/datum/wound/target_wound
+				for(var/datum/wound/W as anything in limb.wounds)
+					if(REF(W) == wound_id)
+						target_wound = W
+						break
+				if(!target_wound)
+					continue
+				hit_any = TRUE
+				var/bleed_reduction = max(0.015, base_reduction * quality * suit_penalty)
+				var/patch_coverage = clamp(((is_advanced ? 0.55 : 0.42) + (skill_level_bonus * 0.08)) * quality * suit_penalty, 0.08, 1.0)
+				target_wound.bandage(patch_coverage, bleed_reduction)
+				if(is_advanced)
+					target_wound.disinfect()
+					target_wound.heal_damage(stack.heal_brute * quality)
+
+			if(!hit_any)
+				return TRUE
 
 			if(overtight)
 				limb.add_pain(4)
