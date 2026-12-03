@@ -1,6 +1,0 @@
-author: DreamySkrell
-
-delete-after: True
-
-changes:
-  - code_imp: "Moved away site and offship access markers under /away/ subtypes, matching their access datums, and updated all maps to use the new paths."
