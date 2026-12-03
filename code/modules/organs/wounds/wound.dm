@@ -186,7 +186,7 @@
 
 /datum/wound/proc/bandage(coverage_gain = 1, bleed_reduction = null)
 	var/arterial_resist = (parent_organ && (parent_organ.status & ORGAN_ARTERY_CUT) && base_bleed_rate > 0)
-	var/min_bleed = arterial_resist ? max(0.06, base_bleed_rate * 0.35) : 0
+	var/min_bleed = arterial_resist ? max(0.015, base_bleed_rate * 0.35) : 0
 	var/max_cov = arterial_resist ? 0.85 : 1
 
 	if(!isnull(bleed_reduction))
