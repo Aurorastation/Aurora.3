@@ -67,13 +67,7 @@
 				to_chat(user, SPAN_WARNING("This section is too damaged to support anything. Use a welder to fix the damage."))
 				return
 			var/obj/item/stack/S = attacking_item
-			var/singleton/flooring/use_flooring
-			var/list/decls = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
-			for(var/flooring_type in decls)
-				var/singleton/flooring/F = decls[flooring_type]
-				if(F.accepts_build_material(S))
-					use_flooring = F
-					break
+			var/singleton/flooring/use_flooring = S.get_build_flooring()
 			return use_flooring?.try_build(src, S, user)
 		// Repairs and deconstruction
 		else if(attacking_item.tool_behaviour == TOOL_CROWBAR)

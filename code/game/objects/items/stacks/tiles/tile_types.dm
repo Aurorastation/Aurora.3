@@ -24,6 +24,21 @@
 	. = ..()
 	randpixel_xy()
 
+/obj/item/stack/tile/get_examine_icon_html(mob/user)
+	var/singleton/flooring/preview_flooring = get_build_flooring()
+	if(!preview_flooring?.icon || !preview_flooring.icon_base)
+		return ..()
+	var/obj/item/stack/tile/floor/bitile/bitile = src
+	var/preview_dir = istype(bitile) ? bitile.turf_dir : SOUTH
+	var/preview_state = preview_flooring.icon_base
+	if(preview_flooring.has_base_range)
+		preview_state = "[preview_state]0"
+	var/icon/preview = icon(preview_flooring.icon, preview_state, preview_dir, 1)
+	var/tint = preview_flooring.get_default_color()
+	if(tint)
+		preview.Blend(tint, ICON_MULTIPLY)
+	return icon2html(preview, user)
+
 /*
  * Grass
  */
@@ -239,6 +254,52 @@
 	amount = max_amount
 	update_icon()
 
+/obj/item/stack/tile/floor/bitile
+	name = "steel bitiles"
+	singular_name = "steel bitile"
+	var/turf_dir = SOUTH
+	var/list/placement_dirs = list(NORTH, SOUTH, EAST, WEST)
+	var/placement_flooring = /singleton/flooring/tiling/bitile
+
+/obj/item/stack/tile/floor/bitile/attack_self(mob/user)
+	var/singleton/flooring/preview_flooring = GET_SINGLETON(placement_flooring)
+	var/list/options = list()
+	for(var/direction in placement_dirs)
+		var/image/preview = image(icon = preview_flooring.icon, icon_state = preview_flooring.icon_base, dir = direction)
+		preview.color = preview_flooring.get_default_color()
+		options[dir2text(direction)] = preview
+	var/choice = show_radial_menu(user, src, options, require_near = TRUE, tooltips = TRUE)
+	if(choice && !QDELETED(src) && loc == user)
+		turf_dir = text2dir(choice)
+
+/obj/item/stack/tile/floor/bitile/split(tamount)
+	var/obj/item/stack/tile/floor/bitile/new_stack = ..()
+	if(new_stack)
+		new_stack.turf_dir = turf_dir
+	return new_stack
+
+/obj/item/stack/tile/floor/bitile/middle
+	name = "steel middle bitiles"
+	singular_name = "steel middle bitile"
+	placement_dirs = list(SOUTH, EAST)
+	placement_flooring = /singleton/flooring/tiling/bitile/middle
+
+/obj/item/stack/tile/floor/grid
+	name = "gridded steel tiles"
+	singular_name = "gridded steel tile"
+
+/obj/item/stack/tile/floor/ridge
+	name = "ridged steel tiles"
+	singular_name = "ridged steel tile"
+
+/obj/item/stack/tile/floor/techmaint
+	name = "techmaint tiles"
+	singular_name = "techmaint tile"
+
+/obj/item/stack/tile/floor/techfloor
+	name = "techfloor tiles"
+	singular_name = "techfloor tile"
+
 /obj/item/stack/tile/mono
 	name = "full steel tiles"
 	desc = "A set of full steel floor tiles."
@@ -291,6 +352,29 @@
 	name = "full light aluminium tiles"
 	desc = "A set of full light aluminium floor tiles."
 	singular_name = "full light aluminium tile"
+	icon_state = "tile_full"
+
+/obj/item/stack/tile/floor_light/cargo
+	name = "aluminium cargo tiles"
+	desc = "A set of aluminium cargo floor tiles."
+	singular_name = "aluminium cargo tile"
+
+/obj/item/stack/tile/floor_light/cargo/full
+	name = "full aluminium cargo tiles"
+	desc = "A set of full aluminium cargo floor tiles."
+	singular_name = "full aluminium cargo tile"
+	icon_state = "tile_full"
+
+/obj/item/stack/tile/cargo_brass
+	name = "brass cargo tiles"
+	desc = "A set of bronze cargo floor tiles with a brass finish."
+	singular_name = "brass cargo tile"
+	icon_state = "tile"
+	matter = list(MATERIAL_BRONZE = TILE_MATERIAL_AMOUNT)
+
+/obj/item/stack/tile/cargo_brass/full
+	name = "full brass cargo tiles"
+	singular_name = "full brass cargo tile"
 	icon_state = "tile_full"
 
 /obj/item/stack/tile/floor_freezer

@@ -156,12 +156,7 @@
 /turf/simulated/floor/proc/get_flooring_color()
 	if(!isnull(floor_paint_color))
 		return floor_paint_color
-	if(!isnull(flooring.color))
-		return flooring.color
-	if(flooring.force_material)
-		var/singleton/material/floor_material = GET_SINGLETON(flooring.force_material)
-		return floor_material.icon_colour
-	return null
+	return flooring.get_default_color()
 
 /turf/simulated/floor/shuttle_ceiling
 	name = "hull plating"
