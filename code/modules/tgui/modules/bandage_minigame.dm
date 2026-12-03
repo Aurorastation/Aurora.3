@@ -189,8 +189,8 @@
 			var/medicine_skill = usr.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || 0
 			var/skill_level_bonus = max(0, medicine_skill - SKILL_LEVEL_TRAINED)
 			var/suit_penalty = space_suit_obstructed ? 0.55 : 1.0
-			var/base_reduction = (is_advanced ? 0.24 : 0.15) + (skill_level_bonus * 0.03)
-			var/bleed_reduction = max(0.02, base_reduction * quality * suit_penalty)
+			var/base_reduction = (is_advanced ? 0.20 : 0.12) + (skill_level_bonus * 0.025)
+			var/bleed_reduction = max(0.015, base_reduction * quality * suit_penalty)
 			var/patch_coverage = clamp(((is_advanced ? 0.55 : 0.42) + (skill_level_bonus * 0.08)) * quality * suit_penalty, 0.08, 1.0)
 			target_wound.bandage(patch_coverage, bleed_reduction)
 

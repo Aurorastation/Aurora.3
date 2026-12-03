@@ -209,20 +209,19 @@ export const BandageMinigame = () => {
         let ny = cur.y;
         if (dist > 0.05) {
           const maxStep = maxSpeed * dt;
-          const move = Math.min(dist, maxStep);
+          const smoothStep = dist * (1 - Math.exp(-7.5 * dt));
+          const move = Math.min(dist, maxStep, smoothStep);
           nx += (dx / dist) * move;
           ny += (dy / dist) * move;
         }
 
         if (userPain > 5) {
-          const t = now * 0.018;
-          const jitterAmp = painFactor * 2.6;
+          const t = now * 0.0045;
+          const jitterAmp = painFactor * 1.15;
           nx +=
-            (Math.sin(t * 1.7) * 0.6 + (Math.random() - 0.5) * 1.4) *
-            jitterAmp;
+            (Math.sin(t * 1.1) * 0.7 + Math.sin(t * 2.1) * 0.3) * jitterAmp;
           ny +=
-            (Math.cos(t * 2.3) * 0.6 + (Math.random() - 0.5) * 1.4) *
-            jitterAmp;
+            (Math.cos(t * 1.3) * 0.7 + Math.cos(t * 2.4) * 0.3) * jitterAmp;
         }
 
         nx = Math.max(2, Math.min(98, nx));
@@ -235,10 +234,12 @@ export const BandageMinigame = () => {
         if (draggingRef.current) {
           const instSpeed = dt > 0 ? movedDist / dt : 0;
           const speedRatio = Math.min(1, instSpeed / maxSpeed);
-          const suitJitter = isObstructed ? (Math.random() - 0.45) * 4 : 0;
+          const suitDrift = isObstructed
+            ? Math.sin(now * 0.004) * 3.5
+            : 0;
           const targetTension =
-            18 + speedRatio * (isObstructed ? 78 : 70) + suitJitter;
-          const alpha = 1 - Math.exp(-5.0 * dt);
+            20 + speedRatio * (isObstructed ? 74 : 68) + suitDrift;
+          const alpha = 1 - Math.exp(-2.4 * dt);
           const nextTension = Math.max(
             10,
             Math.min(

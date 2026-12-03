@@ -85,7 +85,7 @@
 /datum/wound/proc/init_bleed_rate(added_damage)
 	if(damage_type == INJURY_TYPE_BURN || current_stage > max_bleeding_stage)
 		return
-	var/added_rate = max(0.05, added_damage / 80)
+	var/added_rate = max(0.03, added_damage / 160)
 	base_bleed_rate += added_rate
 	bleed_rate += added_rate
 
@@ -288,7 +288,7 @@
 		can_lower_bleed = FALSE
 
 	if(can_lower_bleed)
-		bleed_rate = max(0, bleed_rate - 0.025)
+		bleed_rate = max(0, bleed_rate - 0.018)
 	bleed_timer_increment++
 
 /datum/wound/proc/close()

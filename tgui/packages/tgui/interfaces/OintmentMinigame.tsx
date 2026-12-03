@@ -216,20 +216,20 @@ export const OintmentMinigame = () => {
         let nx = cur.x;
         let ny = cur.y;
         if (dist > 0.05) {
-          const move = Math.min(dist, maxSpeed * dt);
+          const maxStep = maxSpeed * dt;
+          const smoothStep = dist * (1 - Math.exp(-7.5 * dt));
+          const move = Math.min(dist, maxStep, smoothStep);
           nx += (dx / dist) * move;
           ny += (dy / dist) * move;
         }
 
         if (userPain > 5) {
-          const t = now * 0.018;
-          const jitterAmp = painFactor * 2.5;
+          const t = now * 0.0045;
+          const jitterAmp = painFactor * 1.15;
           nx +=
-            (Math.sin(t * 1.7) * 0.6 + (Math.random() - 0.5) * 1.4) *
-            jitterAmp;
+            (Math.sin(t * 1.1) * 0.7 + Math.sin(t * 2.1) * 0.3) * jitterAmp;
           ny +=
-            (Math.cos(t * 2.3) * 0.6 + (Math.random() - 0.5) * 1.4) *
-            jitterAmp;
+            (Math.cos(t * 1.3) * 0.7 + Math.cos(t * 2.4) * 0.3) * jitterAmp;
         }
 
         nx = Math.max(2, Math.min(98, nx));
@@ -247,7 +247,7 @@ export const OintmentMinigame = () => {
 
           const onTarget = closest && closest.dist <= 16;
           targetWoundIdRef.current = onTarget ? closest.wound.id : null;
-          const fillRate = onTarget ? 78 : 30;
+          const fillRate = onTarget ? 42 : 18;
           const nextDose = Math.min(100, doseRef.current + fillRate * dt);
           doseRef.current = nextDose;
           setDose(nextDose);
