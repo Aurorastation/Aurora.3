@@ -53,9 +53,9 @@
 		return TRUE
 	if(ishuman(user) && (is_asystole() || (status_flags & FAKEDEATH) || failed_last_breath) && !on_fire)
 		if(cpr)
-			cpr = FALSE
+					cpr = FALSE
 		else
-			cpr = TRUE
+				cpr = TRUE
 			cpr(user, TRUE)
 		return TRUE
 	return ..()
@@ -69,7 +69,7 @@
 /mob/living/carbon/human/default_grab_interaction(mob/user)
 	var/obj/item/organ/external/selected_organ = get_organ(user.zone_sel.selecting)
 	if(user == src && selected_organ?.robotic)
-		return manually_detach_prosthetic(selected_organ)
+				return manually_detach_prosthetic(selected_organ)
 	if(crawling_under_table && ishuman(user))
 		var/obj/structure/table/table = get_crawlable_table()
 		if(table?.pull_crawler_out(user, src))
@@ -77,7 +77,7 @@
 	var/mob/living/carbon/human/H = user
 	if(istype(H))
 		var/datum/martial_art/attacker_style = H.primary_martial_art
-		if(attacker_style && attacker_style.grab_act(H, src))
+			if(attacker_style && attacker_style.grab_act(H, src))
 			return TRUE
 	return ..()
 
@@ -88,157 +88,157 @@
 	var/mob/living/carbon/human/H = user
 	if(istype(H))
 		var/datum/martial_art/attacker_style = H.primary_martial_art
-		if(attacker_style && attacker_style.harm_act(H, src))
+			if(attacker_style && attacker_style.harm_act(H, src))
 			return TRUE
 	else
 		attack_generic(H, rand(1,3), "punched")
 		return TRUE
 
-	var/rand_damage = rand(1, 5)
-	var/block = 0
-	var/accurate = 0
-	var/hit_zone = H.zone_sel.selecting
-	var/obj/item/organ/external/affecting = get_organ(hit_zone)
-	// Check both "attacker" and "defender" for component based responses to unarmed attacks.
-	var/attacker_skill_level = SKILL_LEVEL_UNFAMILIAR // Lacking any component responses, treat the attacker as 'rank 1'
-	var/defender_skill_level = SKILL_LEVEL_UNFAMILIAR // Lacking any component responses, treat the defender as 'rank 1'
-	var/miss_chance = 15 // Base chance for melee attacks targeting body parts other than the torso to fail.
-	var/block_chance = 20 // Chance to block incoming attacks when in Harm or Grab intent.
-	SEND_SIGNAL(H, COMSIG_UNARMED_HARM_ATTACKER, src, &attacker_skill_level, &miss_chance, &rand_damage, &block_chance)
-	SEND_SIGNAL(src, COMSIG_UNARMED_HARM_DEFENDER, H, &defender_skill_level, &miss_chance, &rand_damage, &block_chance)
-	if (miss_chance < 1)
-		accurate = TRUE
+			var/rand_damage = rand(1, 5)
+			var/block = 0
+			var/accurate = 0
+			var/hit_zone = H.zone_sel.selecting
+			var/obj/item/organ/external/affecting = get_organ(hit_zone)
+			// Check both "attacker" and "defender" for component based responses to unarmed attacks.
+			var/attacker_skill_level = SKILL_LEVEL_UNFAMILIAR // Lacking any component responses, treat the attacker as 'rank 1'
+			var/defender_skill_level = SKILL_LEVEL_UNFAMILIAR // Lacking any component responses, treat the defender as 'rank 1'
+			var/miss_chance = 15 // Base chance for melee attacks targeting body parts other than the torso to fail.
+			var/block_chance = 20 // Chance to block incoming attacks when in Harm or Grab intent.
+			SEND_SIGNAL(H, COMSIG_UNARMED_HARM_ATTACKER, src, &attacker_skill_level, &miss_chance, &rand_damage, &block_chance)
+			SEND_SIGNAL(src, COMSIG_UNARMED_HARM_DEFENDER, H, &defender_skill_level, &miss_chance, &rand_damage, &block_chance)
+			if (miss_chance < 1)
+				accurate = TRUE
 
-	if(!affecting || affecting.is_stump())
+			if(!affecting || affecting.is_stump())
 		to_chat(H, SPAN_DANGER("They are missing that limb!"))
-		return 1
+				return 1
 
-	switch(src.a_intent)
-		if(I_HELP)
-			// We didn't see this coming, so we get the full blow
-			rand_damage = 5
-			accurate = 1
-		if(I_HURT, I_GRAB)
-			// We're in a fighting stance, there's a chance we block
+			switch(src.a_intent)
+				if(I_HELP)
+					// We didn't see this coming, so we get the full blow
+					rand_damage = 5
+					accurate = 1
+				if(I_HURT, I_GRAB)
+					// We're in a fighting stance, there's a chance we block
 			if(src.canmove && src !=H && prob(block_chance))
-				block = 1
+						block = 1
 
 	if (LAZYLEN(H.grabbed_by))
-		// Someone got a good grip on them, they won't be able to do much damage
-		rand_damage = max(1, rand_damage - 2)
+				// Someone got a good grip on them, they won't be able to do much damage
+				rand_damage = max(1, rand_damage - 2)
 
 	if(LAZYLEN(grabbed_by) || src.buckled_to || !src.canmove || src==H)
-		accurate = 1 // certain circumstances make it impossible for us to evade punches
-		rand_damage = 5
+				accurate = 1 // certain circumstances make it impossible for us to evade punches
+				rand_damage = 5
 
-	// Process evasion and blocking
-	var/miss_type = 0
-	var/attack_message
-	if(!accurate)
-		/* ~Hubblenaut
-			This place is kind of convoluted and will need some explaining.
-			ran_zone() will pick out of 11 zones, thus the chance for hitting
-			our target where we want to hit them is circa 9.1%.
+			// Process evasion and blocking
+			var/miss_type = 0
+			var/attack_message
+			if(!accurate)
+				/* ~Hubblenaut
+					This place is kind of convoluted and will need some explaining.
+					ran_zone() will pick out of 11 zones, thus the chance for hitting
+					our target where we want to hit them is circa 9.1%.
 
-			Now since we want to statistically hit our target organ a bit more
-			often than other organs, we add a base chance of 20% for hitting it.
+					Now since we want to statistically hit our target organ a bit more
+					often than other organs, we add a base chance of 20% for hitting it.
 
-			This leaves us with the following chances:
+					This leaves us with the following chances:
 
-			If aiming for chest:
-				27.3% chance you hit your target organ
-				70.5% chance you hit a random other organ
-				2.2% chance you miss
+					If aiming for chest:
+						27.3% chance you hit your target organ
+						70.5% chance you hit a random other organ
+						2.2% chance you miss
 
-			If aiming for something else:
-				23.2% chance you hit your target organ
-				56.8% chance you hit a random other organ
-				15.0% chance you miss
+					If aiming for something else:
+						23.2% chance you hit your target organ
+						56.8% chance you hit a random other organ
+						15.0% chance you miss
 
-			Note: We don't use get_zone_with_miss_chance() here since the chances
-				were made for projectiles.
-			TODO: proc for melee combat miss chances depending on organ?
-		*/
-		if(prob(80))
+					Note: We don't use get_zone_with_miss_chance() here since the chances
+						were made for projectiles.
+					TODO: proc for melee combat miss chances depending on organ?
+				*/
+				if(prob(80))
 			hit_zone = ran_zone(src, hit_zone)
 
-		if(prob(miss_chance) && hit_zone != BP_CHEST) // Missed!
-			if(!src.lying)
-				attack_message = "[H] attempted to strike [src], [attacker_skill_level - defender_skill_level <= -1 ? "but [src] [pick("dodged", "ducked")] out of the way!" : "but missed!"]"
+				if(prob(miss_chance) && hit_zone != BP_CHEST) // Missed!
+					if(!src.lying)
+						attack_message = "[H] attempted to strike [src], [attacker_skill_level - defender_skill_level <= -1 ? "but [src] [pick("dodged", "ducked")] out of the way!" : "but missed!"]"
+					else
+						attack_message = "[H] attempted to strike [src], but [src.get_pronoun("he")] rolled out of the way!"
+						src.set_dir(pick(GLOB.cardinals))
+					miss_type = 1
+
+			if(!miss_type && block)
+				attack_message = "[H] went for [src]'s [affecting.name] but was blocked!"
+				miss_type = 2
+
+			// See what attack they use
+			var/datum/unarmed_attack/attack = H.get_unarmed_attack(src, hit_zone)
+			if(!attack)
+				return 0
+
+			H.do_attack_animation(src, attack.attack_effect)
+			if(!attack_message)
+				attack.show_attack(H, src, hit_zone, rand_damage)
 			else
-				attack_message = "[H] attempted to strike [src], but [src.get_pronoun("he")] rolled out of the way!"
-				src.set_dir(pick(GLOB.cardinals))
-			miss_type = 1
+				H.visible_message(SPAN_DANGER("[attack_message]"))
 
-	if(!miss_type && block)
-		attack_message = "[H] went for [src]'s [affecting.name] but was blocked!"
-		miss_type = 2
+			playsound(loc, ((miss_type) ? (miss_type == 1 ? attack.miss_sound : 'sound/weapons/thudswoosh.ogg') : attack.attack_sound), 25, 1, -1)
+			H.attack_log += "\[[time_stamp()]\] <span class='warning'>[miss_type ? (miss_type == 1 ? "Missed" : "Blocked") : "[pick(attack.attack_verb)]"] [src.name] ([src.ckey])</span>"
+			src.attack_log += "\[[time_stamp()]\] <font color='orange'>[miss_type ? (miss_type == 1 ? "Was missed by" : "Has blocked") : "Has Been [pick(attack.attack_verb)]"] by [H.name] ([H.ckey])</font>"
+			msg_admin_attack("[key_name(H)] [miss_type ? (miss_type == 1 ? "has missed" : "was blocked by") : "has [pick(attack.attack_verb)]"] [key_name(src)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[H.x];Y=[H.y];Z=[H.z]'>JMP</a>)",ckey=key_name(H),ckey_target=key_name(src))
 
-	// See what attack they use
-	var/datum/unarmed_attack/attack = H.get_unarmed_attack(src, hit_zone)
-	if(!attack)
-		return 0
+			if(miss_type)
+				return 0
 
-	H.do_attack_animation(src, attack.attack_effect)
-	if(!attack_message)
-		attack.show_attack(H, src, hit_zone, rand_damage)
-	else
-		H.visible_message(SPAN_DANGER("[attack_message]"))
+			var/real_damage = rand_damage
+			var/hit_dam_type = attack.damage_type
+			var/damage_flags = attack.damage_flags()
 
-	playsound(loc, ((miss_type) ? (miss_type == 1 ? attack.miss_sound : 'sound/weapons/thudswoosh.ogg') : attack.attack_sound), 25, 1, -1)
-	H.attack_log += "\[[time_stamp()]\] <span class='warning'>[miss_type ? (miss_type == 1 ? "Missed" : "Blocked") : "[pick(attack.attack_verb)]"] [src.name] ([src.ckey])</span>"
-	src.attack_log += "\[[time_stamp()]\] <font color='orange'>[miss_type ? (miss_type == 1 ? "Was missed by" : "Has blocked") : "Has Been [pick(attack.attack_verb)]"] by [H.name] ([H.ckey])</font>"
-	msg_admin_attack("[key_name(H)] [miss_type ? (miss_type == 1 ? "has missed" : "was blocked by") : "has [pick(attack.attack_verb)]"] [key_name(src)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[H.x];Y=[H.y];Z=[H.z]'>JMP</a>)",ckey=key_name(H),ckey_target=key_name(src))
+			real_damage += attack.get_unarmed_damage(src, H)
+			real_damage *= damage_multiplier
+			rand_damage *= damage_multiplier
 
-	if(miss_type)
-		return 0
+			if((H.mutations & HULK))
+				real_damage *= 2 // Hulks do twice the damage
+				rand_damage *= 2
+			if(H.is_berserk())
+				real_damage *= 1.5 // Nightshade increases damage by 50%
+				rand_damage *= 1.5
+			var/obj/item/organ/internal/parasite/blackkois/P = H.internal_organs_by_name["blackkois"]
+			if(istype(P))
+				if(P.stage >= 5)
+					real_damage *= 1.5 // Final stage black k'ois mycosis increases damage by 50%
+					rand_damage *= 1.5
 
-	var/real_damage = rand_damage
-	var/hit_dam_type = attack.damage_type
-	var/damage_flags = attack.damage_flags()
+			real_damage = max(1, real_damage)
 
-	real_damage += attack.get_unarmed_damage(src, H)
-	real_damage *= damage_multiplier
-	rand_damage *= damage_multiplier
+			if(H.gloves)
+				if(istype(H.gloves, /obj/item/clothing/gloves))
+					var/obj/item/clothing/gloves/G = H.gloves
+					real_damage += G.punch_force
+					hit_dam_type = G.punch_damtype
+					if(H.pulling_punches)
+						hit_dam_type = DAMAGE_PAIN
 
-	if((H.mutations & HULK))
-		real_damage *= 2 // Hulks do twice the damage
-		rand_damage *= 2
-	if(H.is_berserk())
-		real_damage *= 1.5 // Nightshade increases damage by 50%
-		rand_damage *= 1.5
-	var/obj/item/organ/internal/parasite/blackkois/P = H.internal_organs_by_name["blackkois"]
-	if(istype(P))
-		if(P.stage >= 5)
-			real_damage *= 1.5 // Final stage black k'ois mycosis increases damage by 50%
-			rand_damage *= 1.5
+					if(istype(H.gloves,/obj/item/clothing/gloves/force))
+						var/obj/item/clothing/gloves/force/X = H.gloves
+						real_damage *= X.amplification
 
-	real_damage = max(1, real_damage)
+			// Apply additional unarmed effects.
+			attack.apply_effects(H, src, rand_damage, hit_zone)
 
-	if(H.gloves)
-		if(istype(H.gloves, /obj/item/clothing/gloves))
-			var/obj/item/clothing/gloves/G = H.gloves
-			real_damage += G.punch_force
-			hit_dam_type = G.punch_damtype
-			if(H.pulling_punches)
-				hit_dam_type = DAMAGE_PAIN
-
-			if(istype(H.gloves,/obj/item/clothing/gloves/force))
-				var/obj/item/clothing/gloves/force/X = H.gloves
-				real_damage *= X.amplification
-
-	// Apply additional unarmed effects.
-	attack.apply_effects(H, src, rand_damage, hit_zone)
-
-	// Finally, apply damage to target
-	apply_damage(real_damage, hit_dam_type, hit_zone, damage_flags = damage_flags, armor_pen = attack.armor_penetration)
+			// Finally, apply damage to target
+			apply_damage(real_damage, hit_dam_type, hit_zone, damage_flags = damage_flags, armor_pen = attack.armor_penetration)
 
 
 	if(H.resting && src.help_up_offer)
 		H.visible_message(SPAN_WARNING("[H] slaps away [src]'s hand!"))
-		src.help_up_offer = 0
+				src.help_up_offer = 0
 
-	return TRUE
+						return TRUE
 
 /mob/living/carbon/human/proc/cpr(mob/living/carbon/human/H, var/starting = FALSE, var/cpr_mode)
 	var/datum/component/skill/medicine/medicine_component = H.GetComponent(MEDICINE_SKILL_COMPONENT)
