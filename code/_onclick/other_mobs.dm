@@ -37,6 +37,8 @@
 
 /atom/proc/attack_hand(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
+	SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_HAND, user)
+	return
 
 	if(!user.can_use_hand())
 		return TRUE
