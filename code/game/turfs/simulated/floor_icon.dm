@@ -72,6 +72,16 @@
 			else
 				AddOverlays(get_damage_overlay("[burned_overlay ? "[burned_overlay]_" : ""]burned[burnt]"))
 
+	if(floor_rusted)
+		var/severity = clamp(round(floor_rust_severity), 1, 3)
+		if(floor_rust_pattern)
+			AddOverlays(get_floor_rust_overlay(floor_rust_pattern, dir))
+		else if(findtext(flooring?.icon_base, "monotile") == 1)
+			AddOverlays(get_floor_rust_overlay("mono_rusted[severity]", SOUTH))
+		else
+			for(var/corner_dir in GLOB.cardinals)
+				AddOverlays(get_floor_rust_overlay("part_rusted[severity]", corner_dir))
+
 	if(decals && decals.len)
 		for(var/image/I in decals)
 			AddOverlays(I)
@@ -84,6 +94,19 @@
 			if(F == src)
 				continue
 			F.update_icon()
+
+/turf/simulated/floor/proc/get_floor_rust_overlay(icon_state, icon_dir)
+	var/static/list/rust_overlays = list()
+	var/singleton/material/rust_material = GET_SINGLETON(MATERIAL_RUST)
+	var/rust_tint = floor_rust_color ? floor_rust_color : rust_material.icon_colour
+	var/rust_key = "[icon_state]-[icon_dir]-[rust_tint]"
+	var/image/rust_overlay = rust_overlays[rust_key]
+	if(!rust_overlay)
+		rust_overlay = image('icons/turf/decals/rust.dmi', icon_state = icon_state, dir = icon_dir)
+		rust_overlay.appearance_flags = RESET_COLOR
+		rust_overlay.color = rust_tint
+		rust_overlays[rust_key] = rust_overlay
+	return rust_overlay
 
 /turf/simulated/floor/proc/get_flooring_overlay(var/cache_key, var/icon_base, var/icon_dir = 0, var/external = FALSE)
 	var/list/flooring_cache = SSicon_cache.flooring_cache

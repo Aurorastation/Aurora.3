@@ -26,6 +26,8 @@
 	/// Ssame as damage state for burn.
 	var/has_burn_state
 	var/damage_uses_color = FALSE // see wood.
+	/// Whether a newly installed tile starts rusted.
+	var/starts_rusted = FALSE
 	var/damage_temperature
 	var/apply_thermal_conductivity
 	var/apply_heat_capacity
@@ -294,6 +296,7 @@
 /singleton/flooring/tiling/steel
 	name = "floor"
 	desc = "You wonder how something rusts in an oxygenless enviroment."
+	starts_rusted = TRUE
 	build_type = /obj/item/stack/tile/floor/rust
 
 /singleton/flooring/tiling/white

@@ -105,12 +105,6 @@
 /turf/simulated/floor/tiled/steel/airless
 	initial_gas = null
 
-/turf/simulated/floor/tiled/rust/update_icon()
-	. = ..()
-	var/image/rust = image('icons/turf/decals/damage.dmi', "rust")
-	rust.appearance_flags = RESET_COLOR
-	AddOverlays(rust)
-
 /turf/simulated/floor/tiled/rust/airless
 	initial_gas = null
 	roof_type = null

@@ -261,6 +261,10 @@
 	.=..()
 	var/flooring_changed = other.flooring != flooring
 	other.change_flooring(flooring)
+	other.floor_rusted = floor_rusted
+	other.floor_rust_severity = floor_rust_severity
+	other.floor_rust_pattern = floor_rust_pattern
+	other.floor_rust_color = floor_rust_color
 	other.update_icon(flooring_changed)
 
 /turf/simulated/wall/shuttle/dark/corner/underlay/copy_turf(turf/simulated/wall/shuttle/dark/corner/underlay/other, ignore_air = FALSE)

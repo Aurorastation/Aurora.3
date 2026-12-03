@@ -12,6 +12,14 @@
 	var/burnt
 	var/broken_overlay
 	var/burned_overlay
+	/// Whether the installed flooring has a surface rust overlay.
+	var/floor_rusted = FALSE
+	/// Rust coverage on the installed flooring, from 1 (light) to 3 (heavy).
+	var/floor_rust_severity = 3
+	/// Optional single-mask override for mapped rust effects.
+	var/floor_rust_pattern
+	/// Optional rust overlay tint. Defaults to the rust material color.
+	var/floor_rust_color
 
 	// Flooring data.
 	var/flooring_override
@@ -79,6 +87,8 @@
 	if (!mapload)
 		make_plating(defer_icon_update = 1)
 	change_flooring(newflooring)
+	if(!mapload || newflooring?.starts_rusted)
+		floor_rusted = newflooring?.starts_rusted || FALSE
 	if (mapload)
 		queue_icon_update()
 	else
@@ -116,6 +126,10 @@
 
 	broken = null
 	burnt = null
+	floor_rusted = FALSE
+	floor_rust_severity = initial(floor_rust_severity)
+	floor_rust_pattern = initial(floor_rust_pattern)
+	floor_rust_color = initial(floor_rust_color)
 	flooring_override = null
 	floor_paint_color = null
 	levelupdate()
