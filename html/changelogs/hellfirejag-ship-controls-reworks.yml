@@ -1,0 +1,6 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Reworked Helms Console to allow flying by radar using QWEASD keys."
+  - rscadd: "Gunnery Consoles now have a dedicated radar display, and can be used to either dumbfire or lock on to fire at a target within an arc. Radar locked shots will attempt to fire at the position the target will be with its current velocity."
+  - rscadd: "Both Helm and Gunnery Consoles can now be exited via the ESCAPE key."

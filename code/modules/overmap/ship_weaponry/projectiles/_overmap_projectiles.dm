@@ -119,12 +119,21 @@
 			continue
 		if(istype(A, /obj/effect/overmap/visitable))
 			var/obj/effect/overmap/visitable/V = A
-			if((V.check_ownership(submap_target)) || (V == target)) //If the visitable is owned by the target landmark, or is the target itself, we can hit it.
+			var/dumbfire_hit = isnull(target) && isnull(submap_target)
+			if((V.check_ownership(submap_target)) || (V == target) || dumbfire_hit) //If the visitable is owned by the target landmark, or is the target itself, we can hit it.
 				if(!ammunition.fired_projectile_type)
 					// This carrier was not produced by a valid ship projectile transition.
 					qdel(src)
 					return TRUE
+				if(dumbfire_hit && !submap_target)
+					if(length(V.entry_points))
+						submap_target = pick(V.entry_points)
+					else if(length(V.generic_waypoints))
+						submap_target = pick(V.generic_waypoints)
 				var/turf/target_turf = get_turf(submap_target)
+				if(!target_turf)
+					qdel(src)
+					return TRUE
 				var/obj/projectile/ship_ammo/widowmaker = new ammunition.fired_projectile_type
 				prepare_for_entry()
 				widowmaker.ammo = ammunition
@@ -210,7 +219,7 @@
 	return TRUE
 
 /obj/effect/overmap/projectile/proc/move_to()
-	if(isnull(target) || !speed)
+	if(!speed || (isnull(target) && ammunition?.ammunition_behaviour != SHIP_AMMO_BEHAVIOUR_DUMBFIRE))
 		walk(src, 0)
 		moving = FALSE
 		return

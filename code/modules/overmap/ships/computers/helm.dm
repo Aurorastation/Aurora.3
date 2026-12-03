@@ -138,6 +138,14 @@
 	data["landed"] = connected.get_landed_info()
 	data["ship_coord_x"] = connected.x
 	data["ship_coord_y"] = connected.y
+	var/ship_pos_x = connected.x
+	var/ship_pos_y = connected.y
+	if(istype(connected, /obj/effect/overmap/visitable/ship))
+		ship_pos_x += connected.position[1] / 2.0
+		ship_pos_y += connected.position[2] / 2.0
+	data["ship_pos_x"] = ship_pos_x
+	data["ship_pos_y"] = ship_pos_y
+	data["overmap_size"] = SSatlas.current_map?.overmap_size || world.maxx
 	data["dest"] = dy && dx
 	data["autopilot_x"] = dx
 	data["autopilot_y"] = dy
@@ -176,6 +184,50 @@
 		locations.Add(list(rdata))
 
 	data["locations"] = locations
+
+	var/list/nearby_objects = list()
+	var/list/potential_objects = list()
+
+	for(var/obj/effect/overmap/nearby in range(10, connected))
+		if(!nearby.requires_contact)
+			potential_objects |= nearby
+
+	for(var/obj/structure/machinery/computer/ship/sensors/sensor in connected.consoles)
+		for(var/obj/effect/overmap/identified_contact in sensor.contact_datums)
+			potential_objects |= identified_contact
+
+	for(var/obj/effect/overmap/contact in potential_objects)
+		if(contact == connected || (!contact.scannable && !istype(contact, /obj/effect/overmap/event)))
+			continue
+		var/contact_x = contact.x
+		var/contact_y = contact.y
+		var/contact_type = "object"
+		var/contact_dir = 0
+		var/contact_landed = FALSE
+		if(istype(contact, /obj/effect/overmap/visitable/ship))
+			var/obj/effect/overmap/visitable/ship/contact_ship = contact
+			contact_x += contact_ship.position[1] / 2.0
+			contact_y += contact_ship.position[2] / 2.0
+			contact_type = "ship"
+			contact_dir = dir2angle(contact_ship.dir)
+			var/obj/effect/overmap/visitable/ship/landable/contact_landable = contact_ship
+			if(istype(contact_landable) && contact_landable.status == SHIP_STATUS_LANDED)
+				contact_landed = TRUE
+		else if(istype(contact, /obj/effect/overmap/visitable/sector))
+			contact_type = "sector"
+		else if(istype(contact, /obj/effect/overmap/event))
+			contact_type = "hazard"
+
+		nearby_objects.Add(list(list(
+			"name" = contact.name,
+			"x" = contact_x,
+			"y" = contact_y,
+			"type" = contact_type,
+			"dir" = contact_dir,
+			"landed" = contact_landed,
+		)))
+
+	data["nearby_objects"] = nearby_objects
 
 	return data
 
@@ -470,6 +522,14 @@
 	data["sector_info"] = current_sector ? current_sector.desc : "Not Available"
 	data["ship_coord_x"] = connected.x
 	data["ship_coord_y"] = connected.y
+	var/ship_pos_x = connected.x
+	var/ship_pos_y = connected.y
+	if(istype(connected, /obj/effect/overmap/visitable/ship))
+		ship_pos_x += connected.position[1] / 2.0
+		ship_pos_y += connected.position[2] / 2.0
+	data["ship_pos_x"] = ship_pos_x
+	data["ship_pos_y"] = ship_pos_y
+	data["overmap_size"] = SSatlas.current_map?.overmap_size || world.maxx
 	data["speed"] = round(connected.get_speed()*1000, 0.01)
 	data["accel"] = round(connected.get_acceleration()*1000, 0.01)
 	var/list/speed_xy = connected.get_speed_xy()
