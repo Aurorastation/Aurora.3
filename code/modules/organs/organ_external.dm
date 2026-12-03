@@ -1675,7 +1675,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 	victim.organs_by_name[limb_name] = null // Remove from owner's vars.
 	victim.organs_by_name -= organ_tag
 
-	SEND_SIGNAL(owner, COMSIG_ORGAN_DISMEMBERED, src)
+	SEND_SIGNAL(victim, COMSIG_ORGAN_DISMEMBERED, src)
 
 	//Robotic limbs explode if sabotaged.
 	if(is_robotic && sabotaged)
@@ -1683,7 +1683,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 			SPAN_DANGER("\The [victim]'s [src.name] explodes violently!"),\
 			SPAN_DANGER("Your [src.name] explodes!"),\
 			SPAN_DANGER("You hear an explosion!"))
-		explosion(get_turf(owner),-1,-1,2,3)
+		explosion(get_turf(victim),-1,-1,2,3)
 		spark(victim, 5)
 		qdel(src)
 

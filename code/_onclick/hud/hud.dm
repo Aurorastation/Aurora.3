@@ -413,7 +413,7 @@ GLOBAL_LIST(global_huds)
 		inv_box.update_icon()
 		inv_box.appearance_flags |= KEEP_TOGETHER
 
-		LAZYADD(hand_hud_objects, inv_box)
+		LAZYDISTINCTADD(hand_hud_objects, inv_box)
 		if(!skip_client_update)
 			mymob.client?.screen |= inv_box
 

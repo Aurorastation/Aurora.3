@@ -747,11 +747,10 @@
 		loc.Exited(src, destination)
 	var/oldloc = loc
 
-	SET_ACTIVE_MOVEMENT(oldloc, NONE, TRUE, null)
+	SET_ACTIVE_MOVEMENT(oldloc, get_dir(oldloc, destination), TRUE, null)
 
 	loc = destination
 	loc.Entered(src, oldloc)
-	Moved(oldloc, get_dir(oldloc, destination), TRUE)
 
 	//Zmimic
 	if(bound_overlay)
