@@ -17,7 +17,10 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 			continue
 
 		var/use_name = initial(G.display_name)
-		GLOB.gear_datums[use_name] = new geartype
+		var/datum/gear/new_gear = new geartype
+		// Has to happen after New(), as subtypes add their path tweaks there
+		new_gear.add_thermal_insulation_tweak()
+		GLOB.gear_datums[use_name] = new_gear
 
 	sortTim(GLOB.gear_datums, GLOBAL_PROC_REF(cmp_text_asc), FALSE)
 
@@ -416,9 +419,17 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 		if(ticked)
 			for(var/datum/gear_tweak/tweak in G.gear_tweaks)
 				var/tweak_metadata = get_tweak_metadata(G, tweak)
+				var/is_insulation_tweak = istype(tweak, /datum/gear_tweak/thermal_insulation)
+				// Not every path option of a gear is necessarily insulated
+				if(is_insulation_tweak)
+					var/list/spawn_data = G.get_spawn_item_data(null, get_gear_metadata(G), null)
+					if(!G.is_path_thermally_insulated(spawn_data[1]))
+						continue
 				tweaks += list(list(
 					"label" = html_decode(strip_html(html_decode(tweak.get_contents(tweak_metadata)))) || "Customize",
 					"preview_color" = istype(tweak, /datum/gear_tweak/color) ? tweak_metadata : null,
+					"checkbox" = is_insulation_tweak,
+					"checked" = tweak_metadata == GEAR_TWEAK_INSULATION_DISABLED,
 					"topic" = list("gear" = G.display_name, "tweak" = REF(tweak))
 				))
 		var/selected_icon = ticked ? get_selected_preview(G) : null
@@ -787,6 +798,27 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 	if(ispath(path, /obj/item/clothing/accessory))
 		gear_tweaks += list(GLOB.gear_tweak_accessory_slot)
 	fill_automatic_tags_on_item(src)
+
+/// Whether items of this path protect their wearer against the cold
+/datum/gear/proc/is_path_thermally_insulated(var/item_path)
+	if(!ispath(item_path, /obj/item))
+		return FALSE
+	var/obj/item/item_type = item_path
+	return initial(item_type.cold_protection) && !isnull(initial(item_type.min_cold_protection_temperature))
+
+/// Adds the tweak to disable thermal insulation, if the gear or any of its path options is insulated
+/datum/gear/proc/add_thermal_insulation_tweak()
+	var/list/possible_paths = list(path)
+	for(var/datum/gear_tweak/path/path_tweak in gear_tweaks)
+		for(var/option in path_tweak.valid_paths)
+			var/option_path = path_tweak.valid_paths[option]
+			// Faction path tweaks have a list of path and faction
+			possible_paths += islist(option_path) ? option_path[1] : option_path
+
+	for(var/possible_path in possible_paths)
+		if(is_path_thermally_insulated(possible_path))
+			gear_tweaks += GLOB.gear_tweak_thermal_insulation
+			return
 
 /// Returns the groups in `selected` which have selected tags, but none of them is a tag of this gear
 /datum/gear/proc/get_failed_tag_groups(var/list/selected)

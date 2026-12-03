@@ -69,6 +69,9 @@
 	 */
 	var/min_cold_protection_temperature = null
 
+	/// Boolean, if the item had cold protection which has since been removed, see [/obj/item/proc/remove_thermal_insulation]
+	var/thermal_insulation_removed = FALSE
+
 	//Set this variable if the item protects its wearer against high pressures below an upper bound. Keep at null to disable protection
 	var/max_pressure_protection
 
@@ -367,9 +370,19 @@
 
 /obj/item/get_examine_text(mob/user, distance, is_adjacent, infix, suffix, get_extended = FALSE)
 	. = ..(user, distance, is_adjacent, get_extended = get_extended)
+	if(thermal_insulation_removed)
+		. += SPAN_NOTICE("It appears to have had its thermal insulation removed.")
 	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
 	if((armor_component && !armor_component.hidden) || get_cold_protection_rating())
 		. += FONT_SMALL(SPAN_NOTICE("\[?\] This item has protection values. <a href='byond://?src=[REF(src)];examine_armor=1'>\[Show Protection Values\]</a>"))
+
+/// Removes the item's protection against the cold. Does nothing if it has none.
+/obj/item/proc/remove_thermal_insulation()
+	if(!cold_protection || isnull(min_cold_protection_temperature))
+		return
+	// null is what disables cold protection, 0 is not an acceptable value
+	min_cold_protection_temperature = null
+	thermal_insulation_removed = TRUE
 
 /obj/item/proc/get_cold_protection_rating()
 	if(!cold_protection || isnull(min_cold_protection_temperature))

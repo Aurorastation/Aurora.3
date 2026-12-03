@@ -9,6 +9,7 @@ import {
   Stack,
   Tabs,
 } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
@@ -33,6 +34,8 @@ type NoticePreferenceItem = BasePreferenceItem & {
 
 type PreferenceAction = {
   action?: string;
+  checkbox?: BooleanLike;
+  checked?: BooleanLike;
   color?: string;
   icon?: string;
   label: string;
@@ -1471,24 +1474,38 @@ export const CharacterSetup = () => {
             )}
             {!!gear.tweaks.length && (
               <Box className="loadout-item__tweaks" mt={0.5}>
-                {gear.tweaks.map((tweak) => (
-                  <Button
-                    compact
-                    fluid
-                    key={tweak.label}
-                    onClick={() =>
-                      tweak.topic && sendPreferenceTopic(item, tweak.topic)
-                    }
-                  >
-                    {tweak.preview_color && (
-                      <Box
-                        className="preference-action__color"
-                        style={{ backgroundColor: tweak.preview_color }}
-                      />
-                    )}
-                    {tweak.label}
-                  </Button>
-                ))}
+                {gear.tweaks.map((tweak) =>
+                  tweak.checkbox ? (
+                    <Button.Checkbox
+                      checked={!!tweak.checked}
+                      compact
+                      fluid
+                      key={tweak.label}
+                      onClick={() =>
+                        tweak.topic && sendPreferenceTopic(item, tweak.topic)
+                      }
+                    >
+                      {tweak.label}
+                    </Button.Checkbox>
+                  ) : (
+                    <Button
+                      compact
+                      fluid
+                      key={tweak.label}
+                      onClick={() =>
+                        tweak.topic && sendPreferenceTopic(item, tweak.topic)
+                      }
+                    >
+                      {tweak.preview_color && (
+                        <Box
+                          className="preference-action__color"
+                          style={{ backgroundColor: tweak.preview_color }}
+                        />
+                      )}
+                      {tweak.label}
+                    </Button>
+                  ),
+                )}
               </Box>
             )}
           </Box>
