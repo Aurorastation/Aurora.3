@@ -187,8 +187,8 @@
 			if(!target_wound.salved)
 				target_wound.salve()
 				if(stack.heal_burn > 0)
-					target_wound.heal_damage(stack.heal_burn * effectiveness)
-				if(is_advanced && effectiveness >= 0.75)
+					target_wound.heal_damage(stack.heal_burn * effectiveness * stack.treatment_effectiveness)
+				if(stack.disinfects_wounds && effectiveness >= 0.75)
 					target_wound.disinfect()
 
 			if(stack.apply_sounds)

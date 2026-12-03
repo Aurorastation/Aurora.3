@@ -106,6 +106,7 @@
 		"chargesLeft" = stack.amount,
 		"wrapsInCharge" = wraps_left_in_charge,
 		"isAdvanced" = is_advanced,
+		"disinfects" = stack.disinfects_wounds,
 		"spaceSuitObstructed" = space_suit_obstructed,
 		"arteryCut" = !!(limb.status & ORGAN_ARTERY_CUT),
 		"skinColor" = get_limb_skin_color(target, limb),
@@ -113,7 +114,7 @@
 		"limbBurnDamage" = round(LIMB_GET_BURN_DAMAGE(limb), 0.1),
 		"medicineSkill" = medicine_skill,
 		"userPain" = user_pain,
-		"allBandaged" = is_advanced ? (limb.is_bandaged() && limb.is_disinfected()) : limb.is_bandaged(),
+		"allBandaged" = stack.disinfects_wounds ? (limb.is_bandaged() && limb.is_disinfected()) : limb.is_bandaged(),
 		"wounds" = wound_list
 	)
 
@@ -140,7 +141,8 @@
 
 /datum/tgui_module/bandage_minigame/proc/find_next_wounded_limb(mob/living/carbon/human/target, obj/item/organ/external/current_limb, medicine_skill = 0)
 	var/prioritize_severe = (medicine_skill >= SKILL_LEVEL_PROFESSIONAL)
-	return target.find_bandageable_limb(current_limb, is_advanced, prioritize_severe)
+	var/obj/item/stack/medical/stack = stack_ref?.resolve()
+	return target.find_bandageable_limb(current_limb, stack ? stack.disinfects_wounds : is_advanced, prioritize_severe)
 
 /datum/tgui_module/bandage_minigame/proc/get_bleed_estimate(ml_per_sec, anatomy_skill)
 	if(ml_per_sec <= 0)
@@ -212,7 +214,8 @@
 			var/medicine_skill = usr.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || 0
 			var/skill_level_bonus = max(0, medicine_skill - SKILL_LEVEL_TRAINED)
 			var/suit_penalty = space_suit_obstructed ? 0.55 : 1.0
-			var/base_reduction = (is_advanced ? 0.20 : 0.12) + (skill_level_bonus * 0.025)
+			var/base_reduction = stack.bleed_reduction_per_wrap + (skill_level_bonus * 0.025)
+			var/base_coverage = stack.coverage_per_wrap + (skill_level_bonus * 0.08)
 
 			var/hit_any = FALSE
 			for(var/list/entry in wrap_targets)
@@ -229,10 +232,11 @@
 					continue
 				hit_any = TRUE
 				var/bleed_reduction = max(0.015, base_reduction * quality * suit_penalty)
-				var/patch_coverage = clamp(((is_advanced ? 0.55 : 0.42) + (skill_level_bonus * 0.08)) * quality * suit_penalty, 0.08, 1.0)
+				var/patch_coverage = clamp(base_coverage * quality * suit_penalty, 0.08, 1.0)
 				target_wound.bandage(patch_coverage, bleed_reduction)
-				if(is_advanced)
+				if(stack.disinfects_wounds)
 					target_wound.disinfect()
+				if(stack.heal_brute > 0)
 					target_wound.heal_damage(stack.heal_brute * quality)
 
 			if(!hit_any)
@@ -261,7 +265,7 @@
 			limb.bandage_level = limb.possible_bandage_level()
 			target.update_bandages(TRUE)
 
-			var/done_treating = is_advanced ? (limb.is_bandaged() && limb.is_disinfected()) : limb.is_bandaged()
+			var/done_treating = stack.disinfects_wounds ? (limb.is_bandaged() && limb.is_disinfected()) : limb.is_bandaged()
 			if(done_treating)
 				usr.visible_message(
 					SPAN_NOTICE("\The [usr] finishes bandaging [target]'s [limb.name]."),

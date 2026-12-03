@@ -26,6 +26,14 @@ Contains:
 	var/applied_sounds
 	/// Whether this medical stack can be applied over a space suit (with a penalty/harder minigame).
 	var/can_apply_through_space_suit = FALSE
+	/// Flat bleed rate (units/sec) removed on a perfect wrap pass.
+	var/bleed_reduction_per_wrap = 0.12
+	/// Patch coverage gained on a perfect wrap pass for non-bleeding wounds.
+	var/coverage_per_wrap = 0.42
+	/// Whether applying this medical stack disinfects treated wounds.
+	var/disinfects_wounds = FALSE
+	/// Multiplier for ointment/burn-kit healing effectiveness.
+	var/treatment_effectiveness = 1.0
 
 /obj/item/stack/medical/proc/is_space_suit_obstructing(mob/living/carbon/human/H, obj/item/organ/external/affecting)
 	if(affecting.name == BP_HEAD)
@@ -33,12 +41,12 @@ Contains:
 	return istype(H.wear_suit, /obj/item/clothing/suit/space) ? H.wear_suit : null
 
 /obj/item/stack/medical/proc/try_open_bandage_minigame(mob/living/carbon/human/H, mob/living/user, obj/item/organ/external/affecting, is_advanced = FALSE)
-	var/already_treated = is_advanced ? (affecting.is_bandaged() && affecting.is_disinfected()) : affecting.is_bandaged()
+	var/already_treated = disinfects_wounds ? (affecting.is_bandaged() && affecting.is_disinfected()) : affecting.is_bandaged()
 	var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || 0
 	var/obj/item/organ/external/target_limb = affecting
 	if(already_treated)
 		if(medicine_skill >= SKILL_LEVEL_FAMILIAR)
-			target_limb = H.find_bandageable_limb(null, is_advanced, medicine_skill >= SKILL_LEVEL_PROFESSIONAL)
+			target_limb = H.find_bandageable_limb(null, disinfects_wounds, medicine_skill >= SKILL_LEVEL_PROFESSIONAL)
 		else
 			target_limb = null
 	if(!target_limb)
@@ -144,6 +152,9 @@ Contains:
 	origin_tech = list(TECH_BIO = 1)
 	heal_brute = 4
 	can_apply_through_space_suit = TRUE
+	bleed_reduction_per_wrap = 0.12
+	coverage_per_wrap = 0.42
+	disinfects_wounds = FALSE
 	icon_has_variants = TRUE
 	apply_sounds = SFX_RIP
 	drop_sound = SFX_CLOTH_DROP
@@ -295,6 +306,9 @@ Contains:
 	icon_state = "traumakit"
 	heal_brute = 8
 	can_apply_through_space_suit = TRUE
+	bleed_reduction_per_wrap = 0.18
+	coverage_per_wrap = 0.63
+	disinfects_wounds = TRUE
 	origin_tech = list(TECH_BIO = 1)
 	apply_sounds = SFX_RIP
 	applied_sounds = 'sound/items/advkit.ogg'
@@ -374,6 +388,8 @@ Contains:
 	desc = "An advanced treatment kit for severe burns."
 	icon_state = "burnkit"
 	heal_burn = 8
+	disinfects_wounds = TRUE
+	treatment_effectiveness = 1.5
 	origin_tech = list(TECH_BIO = 1)
 	apply_sounds = SFX_OINTMENT
 	applied_sounds = 'sound/items/advkit.ogg'

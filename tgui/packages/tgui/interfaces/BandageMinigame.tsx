@@ -35,6 +35,7 @@ type BandageMinigameData = {
   chargesLeft: number;
   wrapsInCharge: number;
   isAdvanced: boolean;
+  disinfects?: boolean | number;
   spaceSuitObstructed: boolean | number;
   arteryCut?: boolean | number;
   skinColor: string;
@@ -147,6 +148,7 @@ export const BandageMinigame = () => {
     chargesLeft = 0,
     wrapsInCharge = 0,
     isAdvanced,
+    disinfects,
     spaceSuitObstructed,
     arteryCut = false,
     skinColor = '#d49f85',
@@ -362,7 +364,8 @@ export const BandageMinigame = () => {
 
               const anyUnsealed = crossedWounds.some(
                 ({ wound }) =>
-                  !wound.isBandaged || (isAdvanced && !wound.disinfected),
+                  !wound.isBandaged ||
+                  (Boolean(disinfects ?? isAdvanced) && !wound.disinfected),
               );
               const bestDist = crossedWounds[0].dist;
 

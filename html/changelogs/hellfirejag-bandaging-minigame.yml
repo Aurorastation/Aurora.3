@@ -59,3 +59,4 @@ changes:
   - rscadd: "Anatomy skill now determines the accuracy of bleed rate estimates during the First Aid minigame."
   - rscadd: "First Aid can be performed on characters wearing a space suit, with a significantly harder minigame and lessened effectiveness."
   - balance: "Tweaked bleeding rates from wounds to help account for bandaging being a somewhat difficult minigame."
+  - rscadd: "Arterial Bleeds can now be 'field cauterized' with either a welder or a cautery tool using a new cauterization minigame. Doing so comes with the consequence of permanently scarring the limb, which applies cumulative Skill penalties to the victim."
