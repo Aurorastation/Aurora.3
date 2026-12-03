@@ -11,6 +11,7 @@ import {
 import type { KeyEvent } from 'tgui-core/events';
 import {
   KEY_A,
+  KEY_BACKSPACE,
   KEY_C,
   KEY_D,
   KEY_E,
@@ -299,13 +300,32 @@ const BearingsSection = (act, data) => (
 const ManualSection = (act, data) => (
   <Section title="Manual control">
     {!!data.burn_lock_reason && (
-      <NoticeBox
-        color={
-          data.burn_lock_reason === 'Thrusters Cycling' ? 'average' : 'bad'
-        }
+      <Box
+        mb={1}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+        }}
       >
-        Throttle Locked: {data.burn_lock_reason}
-      </NoticeBox>
+        <NoticeBox
+          mb={0}
+          style={{ flex: 1 }}
+          color={
+            data.burn_lock_reason === 'Thrusters Cycling' ? 'average' : 'bad'
+          }
+        >
+          Throttle Locked: {data.burn_lock_reason}
+        </NoticeBox>
+        {!!data.autopilot && (
+          <Button
+            icon="power-off"
+            color="red"
+            content="Disengage [BACKSPACE]"
+            onClick={() => act('apilot', { apilot: true })}
+          />
+        )}
+      </Box>
     )}
     <Box
       mb={1}
@@ -1021,6 +1041,12 @@ export const Helm = (props) => {
         evt.event.preventDefault();
         if (!evt.repeat && currentData.canburn) {
           currentAct('move', { lateral: 4 });
+        }
+        break;
+      case KEY_BACKSPACE:
+        evt.event.preventDefault();
+        if (!evt.repeat && currentData.autopilot) {
+          currentAct('apilot', { apilot: true });
         }
         break;
       case KEY_ESCAPE:
