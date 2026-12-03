@@ -5,6 +5,7 @@
 	icon = 'icons/obj/machinery/sleeper.dmi'
 	icon_state = "stasis"
 	anchored = TRUE
+	surface_height = 6
 
 	buckle_lying = TRUE
 	can_buckle = list(/mob/living/carbon/human)

@@ -8,9 +8,19 @@
 
 	/// Overrides for material shit. Set them manually if you don't want colors etc. See wood chairs/office chairs.
 	var/material_alteration = MATERIAL_ALTERATION_ALL
-	var/climbable
 	var/parts
+	var/climbable
+	///Time it takes to climb onto the object
+	var/climb_action_time = 2 SECONDS
+	///Stun duration for when you get onto the object
+	// Measured in Aurora status ticks.
+	var/climb_landing_stun = 1
+	var/climb_walkable = FALSE
+	/// Mobs currently climbing this object, tracked so they can be shoved off mid-climb.
 	var/list/climbers
+	/// Visual height in pixels contributed by this structure.
+	var/surface_height = 0
+	var/active_surface_height = 0
 	/// Footstep sounds when stepped on
 	var/list/footstep_sound
 
@@ -35,7 +45,8 @@
 	if (!mapload)
 		updateVisibility(src)	// No point checking this before visualnet initializes.
 	if(climbable)
-		verbs += /obj/structure/proc/climb_on
+		AddElement(/datum/element/climbable)
+	update_surface_height()
 	if (smoothing_flags)
 		QUEUE_SMOOTH(src)
 		QUEUE_SMOOTH_NEIGHBORS(src)
@@ -54,10 +65,18 @@
 /obj/structure/examine_descriptor(mob/user)
 	return "structure"
 
-/obj/structure/examine_tags(atom/source, mob/user, list/examine_list)
-	. = ..()
-	if(climbable)
-		.["climbable"] = "It can be climbed on, either by dragging your mob onto it or middle-clicking it."
+/obj/structure/proc/get_surface_height()
+	return surface_height
+
+/obj/structure/proc/update_surface_height()
+	var/new_height = get_surface_height()
+	if(new_height == active_surface_height)
+		return
+	if(active_surface_height)
+		RemoveElement(/datum/element/elevation)
+	active_surface_height = new_height
+	if(active_surface_height)
+		AddElement(/datum/element/elevation, active_surface_height)
 
 /obj/structure/attackby(obj/item/attacking_item, mob/user, params)
 	. = ..()
@@ -78,11 +97,6 @@
 		var/mob/living/carbon/human/H = user
 		if(H.species.can_shred(user))
 			attack_generic(user, 25, "slices")
-
-	if(LAZYLEN(climbers) && !(user in climbers))
-		user.visible_message(SPAN_WARNING("[user] shakes \the [src]."), \
-					SPAN_NOTICE("You shake \the [src]."))
-		structure_shaken()
 
 	return ..()
 
@@ -147,16 +161,10 @@
 		do_climb(usr)
 
 /obj/structure/handle_middle_mouse_click(mob/user)
-	if(can_climb(user))
-		do_climb(usr)
+	if(isliving(user) && can_climb(user))
+		do_climb(user)
 		return TRUE
 	return FALSE
-
-/obj/structure/mouse_drop_receive(atom/dropped, mob/user, params)
-	var/mob/living/H = user
-	if(istype(H) && can_climb(H) && dropped == user)
-		do_climb(dropped)
-	return ..()
 
 /obj/structure/proc/can_climb(var/mob/living/user, post_climb_check=0)
 	if (!climbable)
@@ -189,30 +197,25 @@
 			return O
 	return 0
 
-/obj/structure/proc/do_climb(var/mob/living/user)
-	if (!can_climb(user))
-		return FALSE
+/obj/structure/proc/do_climb(mob/living/user, mob/living/helper = null)
+	var/datum/element/climbable/climb_element = SSdcs.GetElement(list(/datum/element/climbable), FALSE)
+	return climb_element?.climb(src, user, helper)
 
-	user.visible_message(SPAN_WARNING("[user] starts [atom_flags & ATOM_FLAG_CHECKS_BORDER ? "leaping over" : "climbing onto"] \the [src]!"))
-	LAZYADD(climbers, user)
+/obj/structure/proc/get_climb_action_time()
+	return climb_action_time
 
-	if(!do_after(user, user.get_conditioning_action_delay(5 SECONDS), src, DO_DEFAULT | DO_USER_UNIQUE_ACT))
-		LAZYREMOVE(climbers, user)
-		return
-
-	if (!can_climb(user, post_climb_check=1))
-		LAZYREMOVE(climbers, user)
-		return
-
-	var/turf/TT = get_turf(src)
+/obj/structure/proc/get_climb_destination(mob/living/user)
+	var/turf/destination = get_turf(src)
+	// on-border objects can be vaulted over and into the next turf.
+	// The reverse dir check is for when normal behavior should apply instead (e.g. John Doe hops east of a railing facing west, ending on the same turf as it).
 	if(atom_flags & ATOM_FLAG_CHECKS_BORDER)
-		TT = get_step(get_turf(src), dir)
-		if(user.loc == TT)
-			TT = get_turf(src)
+		var/turf/across = get_step(destination, dir)
+		if(user.loc != across)
+			return across
+	return destination
 
-	user.visible_message(SPAN_WARNING("[user] [atom_flags & ATOM_FLAG_CHECKS_BORDER ? "leaps over" : "climbs onto"] \the [src]!"))
-	user.forceMove(TT)
-	LAZYREMOVE(climbers, user)
+/obj/structure/proc/on_climbed(mob/living/user)
+	return
 
 /obj/structure/proc/structure_shaken()
 	for(var/mob/living/M in climbers)
