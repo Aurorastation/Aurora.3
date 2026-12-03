@@ -268,18 +268,30 @@
 	icon_state = "tile_white"
 
 /obj/item/stack/tile/floor_dark
-	name = "plasteel tiles"
-	desc = "A set of plasteel floor tiles."
-	singular_name = "plasteel tile"
+	name = "dark steel tiles"
+	desc = "A set of dark steel floor tiles."
+	singular_name = "dark steel tile"
 	icon_state = "fr_tile"
-	matter = list(MATERIAL_PLASTEEL = TILE_MATERIAL_AMOUNT)
+	matter = list(MATERIAL_STEEL = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor_dark/full
-	name = "full plasteel tiles"
-	desc = "A set of full plasteel floor tiles."
-	singular_name = "full plasteel tile"
+	name = "full dark steel tiles"
+	desc = "A set of full dark steel floor tiles."
+	singular_name = "full dark steel tile"
 	icon_state = "fr_tile_full"
-	matter = list(MATERIAL_PLASTEEL = TILE_MATERIAL_AMOUNT)
+
+/obj/item/stack/tile/floor_light
+	name = "light aluminium tiles"
+	desc = "A set of light aluminium floor tiles."
+	singular_name = "light aluminium tile"
+	icon_state = "tile"
+	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
+
+/obj/item/stack/tile/floor_light/full
+	name = "full light aluminium tiles"
+	desc = "A set of full light aluminium floor tiles."
+	singular_name = "full light aluminium tile"
+	icon_state = "tile_full"
 
 /obj/item/stack/tile/floor_freezer
 	name = "freezer floor tile"

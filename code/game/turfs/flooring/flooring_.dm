@@ -283,10 +283,11 @@
 /singleton/flooring/tiling/light
 	icon_base = "tiled"
 	color = COLOR_GRAY70
-	build_type = null
+	build_type = /obj/item/stack/tile/floor_light
 
 /singleton/flooring/tiling/light/full
 	icon_base = "monotile"
+	build_type = /obj/item/stack/tile/floor_light/full
 
 /singleton/flooring/tiling/gunmetal
 	icon_base = "tiled"

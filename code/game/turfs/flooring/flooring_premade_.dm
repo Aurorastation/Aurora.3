@@ -213,21 +213,21 @@
 // ------------------------------- tiled/dark
 
 /turf/simulated/floor/tiled/dark
-	name = "plasteel tiles"
+	name = "dark steel tiles"
 	icon_state = "dark"
 	initial_flooring = /singleton/flooring/tiling/dark
 	tile_decal_state = "dark_light"
 	color = COLOR_DARK_GUNMETAL
 
 /turf/simulated/floor/tiled/dark/cooled
-	name = "cooled plasteel tiles"
+	name = "cooled dark steel tiles"
 	temperature = 278
 
 /turf/simulated/floor/tiled/dark/airless
 	initial_gas = null
 
 /turf/simulated/floor/tiled/dark/full
-	name = "full plasteel tile"
+	name = "full dark steel tile"
 	icon_state = "monotile_dark"
 	initial_flooring = /singleton/flooring/tiling/dark/full
 	tile_outline = "monotile"
@@ -236,11 +236,11 @@
 	burned_overlay = null
 
 /turf/simulated/floor/tiled/dark/full/airless
-	name = "airless full plasteel tile"
+	name = "airless full dark steel tile"
 	initial_gas = null
 
 /turf/simulated/floor/tiled/dark/full/cold
-	name = "cold full plasteel tile"
+	name = "cold full dark steel tile"
 	temperature = T0C - 5
 
 
