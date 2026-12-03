@@ -108,6 +108,7 @@
 /mob/living/carbon/human/Destroy(force)
 	QDEL_NULL(strip_menu)
 	ghost_spawner = null
+	QDEL_NULL(pending_skills_menu)
 
 	//Srom (Shared Dreaming)
 	srom_pulled_by = null
