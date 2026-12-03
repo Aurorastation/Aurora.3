@@ -13,6 +13,7 @@
 	var/dy		//coordinates
 	var/list/autopilot_route = list()
 	var/autopilot_warning = null
+	var/autopilot_safeties = TRUE
 	var/obj/effect/shuttle_landmark/selected_dock_site = null
 	var/speedlimit = 1/(20 SECONDS) //top speed for autopilot, 5
 	var/accellimit = 0.001 //manual limiter for acceleration
@@ -86,7 +87,7 @@
 /obj/structure/machinery/computer/ship/helm/process()
 	..()
 	if (autopilot && dx && dy)
-		var/list/hazard = check_route_hazard()
+		var/list/hazard = autopilot_safeties ? check_route_hazard() : null
 		if(hazard)
 			connected.adjust_speed(-connected.speed[1], -connected.speed[2])
 			autopilot = 0
@@ -194,6 +195,7 @@
 	data["heading"] = connected.get_heading() ? dir2angle(connected.get_heading()) : 0
 	data["direction"] = dir2angle(connected.dir)
 	data["autopilot"] = autopilot
+	data["autopilot_safeties"] = autopilot_safeties
 	data["autopilot_route"] = autopilot_route
 	data["autopilot_warning"] = autopilot_warning
 	data["docking_sites"] = get_route_docking_sites()
@@ -536,8 +538,8 @@
 	if (action == "accellimit")
 		if(!isnull(params["delta"]))
 			var/delta = text2num(params["delta"]) / 1000
-			var/max_accel = max(connected.get_acceleration(), 0.001)
-			accellimit = clamp(accellimit + delta, 0.0005, max_accel)
+			var/max_accel = max(connected.get_acceleration(), 0.1)
+			accellimit = clamp(round(accellimit + delta, 0.0001), 0.0001, max_accel)
 		else
 			var/newlimit = input("Input new acceleration limit", "Acceleration limit", accellimit*1000) as num|null
 			if(newlimit)
@@ -658,10 +660,15 @@
 				connected.decelerate()
 				addtimer(CALLBACK(src, PROC_REF(refresh_ui)), connected.burn_delay + 1)
 
+		if (action == "toggle_safeties")
+			autopilot_safeties = !autopilot_safeties
+			if(!autopilot_safeties)
+				autopilot_warning = null
+
 		if (action == "apilot")
 			if(!autopilot)
 				autopilot_warning = null
-				var/list/hazard = check_route_hazard()
+				var/list/hazard = autopilot_safeties ? check_route_hazard() : null
 				if(hazard)
 					autopilot_warning = "Hazard ([hazard["name"]]) detected on route at [hazard["x"]]:[hazard["y"]]! Cannot engage autopilot."
 					playsound(src, 'sound/machines/buzz-sigh.ogg', 50, FALSE)

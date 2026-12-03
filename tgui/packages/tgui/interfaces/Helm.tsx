@@ -46,6 +46,7 @@ export type HelmData = {
   heading: number;
   direction: number;
   autopilot: BooleanLike;
+  autopilot_safeties: BooleanLike;
   autopilot_route: { x: number; y: number }[];
   autopilot_warning: string | null;
   docking_sites: { name: string; ref: string }[];
@@ -168,7 +169,7 @@ const FlightSection = (act, data) => (
           <Button
             icon="minus"
             tooltip="Decrease Throttle [-]"
-            onClick={() => act('accellimit', { delta: -0.5 })}
+            onClick={() => act('accellimit', { delta: -0.1 })}
           />
           <Button
             mx={0.5}
@@ -178,7 +179,7 @@ const FlightSection = (act, data) => (
           <Button
             icon="plus"
             tooltip="Increase Throttle [+]"
-            onClick={() => act('accellimit', { delta: 0.5 })}
+            onClick={() => act('accellimit', { delta: 0.1 })}
           />
         </Table.Cell>
       </Table.Row>
@@ -519,6 +520,15 @@ const AutopilotSection = (act, data: HelmData) => (
       )}
     </Table>
     <Button
+      mt={0.5}
+      content={`Autopilot Safeties: ${data.autopilot_safeties ? 'Engaged' : 'DISABLED'}`}
+      width="100%"
+      icon={data.autopilot_safeties ? 'shield-alt' : 'exclamation-triangle'}
+      color={data.autopilot_safeties ? undefined : 'red'}
+      onClick={() => act('toggle_safeties')}
+    />
+    <Button
+      mt={0.5}
       content={`Autopilot ${data.autopilot ? 'Engaged' : 'Disengaged'}`}
       width="100%"
       icon="cog"
@@ -1059,13 +1069,13 @@ export const Helm = (props) => {
       case KEY_EQUAL:
         evt.event.preventDefault();
         if (!evt.repeat) {
-          currentAct('accellimit', { delta: 0.5 });
+          currentAct('accellimit', { delta: 0.1 });
         }
         break;
       case KEY_MINUS:
         evt.event.preventDefault();
         if (!evt.repeat) {
-          currentAct('accellimit', { delta: -0.5 });
+          currentAct('accellimit', { delta: -0.1 });
         }
         break;
       case KEY_BACKSPACE:
