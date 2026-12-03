@@ -118,11 +118,13 @@
 			var/accuracy = clamp(text2num(params["accuracy"]) || 0, 0, 1)
 			var/temp_quality = clamp(text2num(params["tempQuality"]) || 0, 0, 1)
 			var/overheated = !!params["overheated"]
+			var/medicine_skill = usr.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || SKILL_LEVEL_UNFAMILIAR
+			var/consequence_mult = clamp(1.0 - (max(0, medicine_skill - SKILL_LEVEL_UNFAMILIAR) * 0.15), 0.55, 1.0)
 			var/list/stats = tool.get_cauterize_stats()
-			var/burn_dmg = stats["burn_damage"] || 3
-			var/pain_amt = stats["pain"] || 45
-			var/overshoot_pain_amt = stats["overshoot_pain"] || round(pain_amt * 1.5)
-			var/scar_sev = stats["scar_severity"] || 1.0
+			var/burn_dmg = max(1, round((stats["burn_damage"] || 3) * consequence_mult, 0.1))
+			var/pain_amt = max(10, round((stats["pain"] || 45) * consequence_mult))
+			var/overshoot_pain_amt = max(15, round((stats["overshoot_pain"] || round((stats["pain"] || 45) * 1.5)) * consequence_mult))
+			var/scar_sev = max(0.25, (stats["scar_severity"] || 1.0) * consequence_mult)
 			var/fuel_cost = stats["fuel_cost"] || 0
 
 			if(is_welder && fuel_cost > 0)
