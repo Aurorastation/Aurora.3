@@ -207,6 +207,9 @@
 /// The mob is being moved without placing its feet on the ground.
 #define TRAIT_NO_FOOTFALL "no_footfall"
 
+/// Skips the vertical offset from elevated walking surfaces.
+#define TRAIT_IGNORE_ELEVATION "ignore_elevation"
+
 /// Trait comes from leaning on a wall.
 #define TRAIT_SOURCE_WALL_LEANING "wall_leaning"
 

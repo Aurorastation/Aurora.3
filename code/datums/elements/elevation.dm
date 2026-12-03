@@ -1,0 +1,140 @@
+/**
+ * Manages the elevation of the turf the source is on
+ * The atom with the highest pixel_shift gets to set the elevation of the turf to that value.
+ *
+ * Aurora also supports a separate shift for the rest of a multi-tile source's footprint.
+ */
+/datum/element/elevation
+	element_flags = ELEMENT_DETACH_ON_HOST_DESTROY
+	var/list/source_heights = list()
+	var/list/source_lower_heights = list()
+	var/list/source_surfaces = list()
+
+/// Sets the pixel_z shift for mobs on the anchor turf and, when supplied, on the rest of the footprint.
+/datum/element/elevation/Attach(datum/target, pixel_shift = 12, lower_pixel_shift = 0)
+	var/obj/source = target
+	if(!istype(source) || !isnum(pixel_shift) || pixel_shift <= 0)
+		return ELEMENT_INCOMPATIBLE
+	. = ..()
+	source_heights[source] = pixel_shift
+	if(lower_pixel_shift > 0)
+		source_lower_heights[source] = lower_pixel_shift
+	RegisterSignal(source, COMSIG_MOVABLE_MOVED, PROC_REF(on_source_moved))
+	register_surfaces(source)
+
+/datum/element/elevation/Detach(datum/target)
+	var/obj/source = target
+	UnregisterSignal(source, COMSIG_MOVABLE_MOVED)
+	unregister_surfaces(source)
+	source_heights -= source
+	source_lower_heights -= source
+	return ..()
+
+/datum/element/elevation/proc/on_source_moved(obj/source, atom/old_loc)
+	SIGNAL_HANDLER
+	if(old_loc == source.loc)
+		return
+	unregister_surfaces(source)
+	register_surfaces(source)
+
+/datum/element/elevation/proc/register_surfaces(obj/source)
+	if(!isturf(source.loc))
+		return
+	var/lower_height = source_lower_heights[source]
+	var/list/surfaces = lower_height ? source.locs.Copy() : list(source.loc)
+	source_surfaces[source] = surfaces
+	for(var/turf/surface as anything in surfaces)
+		add_source(source, surface, surface == source.loc ? source_heights[source] : lower_height)
+
+/datum/element/elevation/proc/unregister_surfaces(obj/source)
+	var/list/surfaces = source_surfaces[source]
+	source_surfaces -= source
+	for(var/turf/surface as anything in surfaces)
+		remove_source(source, surface)
+
+/datum/element/elevation/proc/add_source(obj/source, turf/surface, height)
+	if(!length(surface.elevation_sources))
+		RegisterSignal(surface, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON, PROC_REF(on_initialized_on))
+		RegisterSignal(surface, COMSIG_TURF_CHANGE, PROC_REF(on_surface_changing))
+	LAZYSET(surface.elevation_sources, source, height)
+	surface.refresh_elevation()
+
+/datum/element/elevation/proc/remove_source(obj/source, turf/surface)
+	if(!isturf(surface) || !length(surface.elevation_sources))
+		return
+	surface.elevation_sources -= source
+	if(!length(surface.elevation_sources))
+		UnregisterSignal(surface, list(COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON, COMSIG_TURF_CHANGE))
+		surface.elevation_sources = null
+	surface.refresh_elevation()
+
+/// Turf replacement preserves signal registrations. Restore the elevation sources once the new turf exists.
+/datum/element/elevation/proc/on_surface_changing(turf/surface, path, list/new_baseturfs, flags, list/post_change_callbacks)
+	SIGNAL_HANDLER
+	post_change_callbacks += CALLBACK(src, PROC_REF(restore_surface), surface.elevation_sources)
+
+/datum/element/elevation/proc/restore_surface(list/previous_sources, turf/replacement)
+	for(var/obj/source as anything in previous_sources)
+		if(!QDELETED(source) && (replacement in source_surfaces[source]) && !(source in replacement.elevation_sources))
+			LAZYSET(replacement.elevation_sources, source, previous_sources[source])
+	if(!length(replacement.elevation_sources))
+		UnregisterSignal(replacement, list(COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON, COMSIG_TURF_CHANGE))
+	replacement.refresh_elevation()
+
+/// Applies the turf's elevation to living mobs initialized on it.
+/datum/element/elevation/proc/on_initialized_on(turf/surface, atom/movable/entrant)
+	SIGNAL_HANDLER
+	if(isliving(entrant) && entrant.loc == surface)
+		var/mob/living/living = entrant
+		living.update_surface_elevation()
+
+/turf
+	/// Elevating objects on this tile and their pixel offsets.
+	var/list/elevation_sources
+
+/turf/proc/get_surface_elevation()
+	var/height = 0
+	for(var/obj/source as anything in elevation_sources)
+		height = max(height, elevation_sources[source])
+	return height
+
+/turf/proc/refresh_elevation()
+	for(var/mob/living/living in src)
+		living.update_surface_elevation()
+
+/mob/living
+	/// Current contribution from the walking surface to pixel_z.
+	var/surface_elevation = 0
+
+/mob/living/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	var/turf/destination = loc
+	var/turf/origin = old_loc
+	var/adjacent_step = isturf(origin) && isturf(destination) && origin.z == destination.z && get_dist(origin, destination) == 1
+	update_surface_elevation(adjacent_step)
+
+/mob/living/proc/update_surface_elevation(animate_step = FALSE)
+	var/turf/surface = loc
+	if(HAS_TRAIT(src, TRAIT_IGNORE_ELEVATION))
+		set_surface_elevation(0)
+		return
+	// Keep the mob aligned with its bed or other buckle object, even if another object raises the same turf.
+	if(buckled_to && !istype(buckled_to, /obj/vehicle))
+		set_surface_elevation(0)
+		return
+	set_surface_elevation(isturf(surface) ? surface.get_surface_elevation() : 0, animate_step)
+
+/mob/living/proc/on_surface_elevation_state_changed()
+	SIGNAL_HANDLER
+	update_surface_elevation()
+
+/// Applies or reverts the walking surface's contribution to pixel_z.
+/mob/living/proc/set_surface_elevation(height, animate_step = FALSE)
+	if(height == surface_elevation)
+		return
+	var/height_change = height - surface_elevation
+	surface_elevation = height
+	if(animate_step)
+		animate(src, pixel_z = height_change, time = 0.2 SECONDS, flags = ANIMATION_RELATIVE | ANIMATION_PARALLEL)
+	else
+		pixel_z += height_change
