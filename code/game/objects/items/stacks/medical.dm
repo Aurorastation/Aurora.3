@@ -32,6 +32,28 @@ Contains:
 		return istype(H.head, /obj/item/clothing/head/helmet/space) ? H.head : null
 	return istype(H.wear_suit, /obj/item/clothing/suit/space) ? H.wear_suit : null
 
+/obj/item/stack/medical/proc/try_open_bandage_minigame(mob/living/carbon/human/H, mob/living/user, obj/item/organ/external/affecting, is_advanced = FALSE)
+	var/already_treated = is_advanced ? (affecting.is_bandaged() && affecting.is_disinfected()) : affecting.is_bandaged()
+	var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || 0
+	var/obj/item/organ/external/target_limb = affecting
+	if(already_treated)
+		if(medicine_skill >= SKILL_LEVEL_FAMILIAR)
+			target_limb = H.find_bandageable_limb(null, is_advanced, medicine_skill >= SKILL_LEVEL_PROFESSIONAL)
+		else
+			target_limb = null
+	if(!target_limb)
+		to_chat(user, SPAN_WARNING(is_advanced ? "The wounds on [H]'s [affecting.name] have already been treated." : "The wounds on [H]'s [affecting.name] have already been bandaged."))
+		return TRUE
+	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+	var/obstructed = !!is_space_suit_obstructing(H, target_limb)
+	user.visible_message(
+		SPAN_NOTICE("\The [user] starts [is_advanced ? "treating" : "bandaging"] [H]'s [target_limb.name][obstructed ? " over their suit" : ""]."),
+		SPAN_NOTICE("You start [is_advanced ? "treating" : "bandaging"] [H]'s [target_limb.name][obstructed ? " over their bulky suit" : ""].")
+	)
+	var/datum/tgui_module/bandage_minigame/minigame = new(H, target_limb, src, is_advanced, obstructed)
+	minigame.ui_interact(user)
+	return TRUE
+
 /obj/item/stack/medical/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if (!istype(target_mob) || istype(target_mob, /mob/living/silicon) || istype(target_mob, /mob/living/simple_animal/spiderbot))
 		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [target_mob]!"))
@@ -144,18 +166,10 @@ Contains:
 		var/obj/item/organ/external/affecting = H.get_organ(user.zone_sel.selecting)
 
 		if(affecting.open == 0)
-			if(affecting.is_bandaged())
+			if(user.client)
+				return try_open_bandage_minigame(H, user, affecting, FALSE)
+			else if(affecting.is_bandaged())
 				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been bandaged."))
-				return 1
-			else if(user.client)
-				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-				var/obstructed = !!is_space_suit_obstructing(H, affecting)
-				user.visible_message(
-					SPAN_NOTICE("\The [user] starts bandaging [target_mob]'s [affecting.name][obstructed ? " over their suit" : ""]."),
-					SPAN_NOTICE("You start bandaging [target_mob]'s [affecting.name][obstructed ? " over their bulky suit" : ""].")
-				)
-				var/datum/tgui_module/bandage_minigame/minigame = new(H, affecting, src, FALSE, obstructed)
-				minigame.ui_interact(user)
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -303,18 +317,10 @@ Contains:
 		var/obj/item/organ/external/affecting = H.get_organ(user.zone_sel.selecting)
 
 		if(affecting.open == 0)
-			if(affecting.is_bandaged() && affecting.is_disinfected())
+			if(user.client)
+				return try_open_bandage_minigame(H, user, affecting, TRUE)
+			else if(affecting.is_bandaged() && affecting.is_disinfected())
 				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been treated."))
-				return 1
-			else if(user.client)
-				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-				var/obstructed = !!is_space_suit_obstructing(H, affecting)
-				user.visible_message(
-					SPAN_NOTICE("\The [user] starts treating [target_mob]'s [affecting.name][obstructed ? " over their suit" : ""]."),
-					SPAN_NOTICE("You start treating [target_mob]'s [affecting.name][obstructed ? " over their bulky suit" : ""].")
-				)
-				var/datum/tgui_module/bandage_minigame/minigame = new(H, affecting, src, TRUE, obstructed)
-				minigame.ui_interact(user)
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)

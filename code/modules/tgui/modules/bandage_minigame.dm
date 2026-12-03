@@ -93,7 +93,7 @@
 		))
 
 	var/next_limb_name
-	var/obj/item/organ/external/next_limb = find_next_wounded_limb(target, limb)
+	var/obj/item/organ/external/next_limb = find_next_wounded_limb(target, limb, medicine_skill)
 	if(next_limb)
 		next_limb_name = next_limb.name
 
@@ -117,10 +117,11 @@
 		"wounds" = wound_list
 	)
 
-/datum/tgui_module/bandage_minigame/proc/find_next_wounded_limb(mob/living/carbon/human/target, obj/item/organ/external/current_limb)
-	var/obj/item/organ/external/fallback
-	for(var/obj/item/organ/external/O as anything in target.organs)
-		if(O == current_limb || O.is_stump() || O.open != 0)
+/mob/living/carbon/human/proc/find_bandageable_limb(obj/item/organ/external/exclude_limb = null, is_advanced = FALSE, prioritize_severe = FALSE)
+	var/obj/item/organ/external/best_limb
+	var/best_score = -1
+	for(var/obj/item/organ/external/O as anything in organs)
+		if(O == exclude_limb || O.is_stump() || O.open != 0)
 			continue
 		if((O.status & ORGAN_ASSISTED) || (O.status & ORGAN_ROBOT))
 			continue
@@ -129,11 +130,17 @@
 		var/done = is_advanced ? (O.is_bandaged() && O.is_disinfected()) : O.is_bandaged()
 		if(done)
 			continue
-		if(O.get_bleed_rate() > 0)
+		if(!prioritize_severe)
 			return O
-		if(!fallback)
-			fallback = O
-	return fallback
+		var/score = (O.get_bleed_rate() * 100) + O.brute_dam + O.burn_dam + ((O.status & ORGAN_ARTERY_CUT) ? 50 : 0)
+		if(score > best_score)
+			best_score = score
+			best_limb = O
+	return best_limb
+
+/datum/tgui_module/bandage_minigame/proc/find_next_wounded_limb(mob/living/carbon/human/target, obj/item/organ/external/current_limb, medicine_skill = 0)
+	var/prioritize_severe = (medicine_skill >= SKILL_LEVEL_PROFESSIONAL)
+	return target.find_bandageable_limb(current_limb, is_advanced, prioritize_severe)
 
 /datum/tgui_module/bandage_minigame/proc/get_bleed_estimate(ml_per_sec, anatomy_skill)
 	if(ml_per_sec <= 0)
@@ -263,7 +270,8 @@
 			return TRUE
 
 		if("next_limb")
-			var/obj/item/organ/external/next_limb = find_next_wounded_limb(target, limb)
+			var/medicine_skill = usr.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level || 0
+			var/obj/item/organ/external/next_limb = find_next_wounded_limb(target, limb, medicine_skill)
 			if(next_limb && stack.amount > 0)
 				limb_ref = WEAKREF(next_limb)
 				space_suit_obstructed = !!stack:is_space_suit_obstructing(target, next_limb)
