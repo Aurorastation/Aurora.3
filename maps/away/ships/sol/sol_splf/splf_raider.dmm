@@ -94,7 +94,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/portside_hall)
 "aN" = (
@@ -115,7 +115,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/office)
 "aR" = (
@@ -135,7 +135,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/ready)
 "bc" = (
@@ -161,7 +161,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/starboard_hall)
 "bd" = (
@@ -254,7 +254,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/medical)
 "bD" = (
@@ -1082,7 +1082,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/cargo_1)
 "fX" = (
@@ -1564,7 +1564,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/lounge)
 "js" = (
@@ -1984,7 +1984,7 @@
 	name = "Utilities Closet"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/closet)
 "lz" = (
@@ -2160,7 +2160,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/splf_access,
+/obj/effect/map_effect/marker/access/req_one/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/quarters)
 "mP" = (
@@ -2672,7 +2672,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/starboard_hall)
 "pN" = (
@@ -2793,7 +2793,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/portside_hall)
 "qB" = (
@@ -3331,7 +3331,7 @@
 	name = "Bridge"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/bridge)
 "sD" = (
@@ -3803,7 +3803,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/docking)
 "vZ" = (
@@ -4034,7 +4034,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/starboard_slot)
 "xy" = (
@@ -4248,7 +4248,7 @@
 /obj/structure/machinery/door/airlock/glass,
 /obj/structure/machinery/door/firedoor/noid,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/central)
 "yO" = (
@@ -5081,7 +5081,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/cargo_2)
 "Dz" = (
@@ -5459,7 +5459,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/docking)
 "Fu" = (
@@ -6083,7 +6083,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/portside_slot)
 "Ji" = (
@@ -6929,7 +6929,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/ready)
 "Ok" = (
@@ -7095,7 +7095,7 @@
 	name = "Docking Array";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/full,
 /area/splf_raider/docking)
 "Pf" = (
@@ -7608,7 +7608,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/docking)
 "RU" = (
@@ -7674,7 +7674,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/splf_access,
+/obj/effect/map_effect/marker/access/req_all/away/splf_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/splf_raider/docking)
 "Sp" = (

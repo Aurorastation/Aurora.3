@@ -1772,7 +1772,7 @@
 /obj/effect/spider/stickyweb,
 /obj/item/tape/medical,
 /obj/structure/blocker,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/holofloor/tiled,
 /area/racers)
 "iJa" = (
@@ -1959,7 +1959,7 @@
 /obj/structure/noticeboard{
 	pixel_y = 28
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/white,
 /area/racers)
 "jrF" = (
@@ -2255,7 +2255,7 @@
 	name = "Bar"
 	},
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/lino/diamond,
 /area/racers)
 "kML" = (
@@ -3994,7 +3994,7 @@
 	dir = 1
 	},
 /obj/structure/curtain/black,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/holofloor/tiled,
 /area/racers)
 "tpD" = (
@@ -4359,7 +4359,7 @@
 	dir = 1
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor,
 /area/racers)
 "ves" = (

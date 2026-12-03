@@ -91,7 +91,7 @@
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/closet/crate/secure/phoron,
 /obj/item/tank/phoron/shuttle,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/haneunim_crash)
 "kC" = (
@@ -199,7 +199,7 @@
 /obj/structure/closet/crate/secure/phoron,
 /obj/item/stack/material/phoron,
 /obj/item/stack/material/phoron,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/haneunim_crash)
 "ti" = (
@@ -397,7 +397,7 @@
 /obj/random/contraband,
 /obj/random/contraband,
 /obj/random/contraband,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/haneunim_crash)
 "GY" = (
@@ -492,7 +492,7 @@
 /obj/random/contraband,
 /obj/item/clothing/suit/armor/carrier/military,
 /obj/item/clothing/suit/armor/carrier/military,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/haneunim_crash)
 "NV" = (

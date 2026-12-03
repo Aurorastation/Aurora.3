@@ -74,7 +74,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -118,7 +118,7 @@
 	dir = 4;
 	name = "Habitation Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -210,7 +210,7 @@
 /obj/structure/sign/painting_frame/almari{
 	pixel_x = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -351,7 +351,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -629,7 +629,7 @@
 	pixel_x = -27;
 	pixel_y = -4
 	},
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -694,7 +694,7 @@
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/carpet/rubber{
 	temperature = 278.15
 	},
@@ -938,7 +938,7 @@
 	dir = 4;
 	name = "Port Gunnery Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1032,7 +1032,7 @@
 	name = "Docking Module"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1175,7 +1175,7 @@
 	dir = 4;
 	name = "Helm Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1271,7 +1271,7 @@
 	name = "Atmospherics"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1323,7 +1323,7 @@
 	name = "Engineering Module"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1359,7 +1359,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	name = "Head"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1404,7 +1404,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1498,7 +1498,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1755,7 +1755,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	name = "Utility Closet"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -1869,7 +1869,7 @@
 	dir = 4;
 	name = "Advisor's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2004,7 +2004,7 @@
 /obj/structure/sign/painting_frame/nated{
 	pixel_x = -32
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2084,7 +2084,7 @@
 	dir = 4;
 	id = "hailstorm_reactor"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2124,7 +2124,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2301,7 +2301,7 @@
 /obj/structure/machinery/computer/ship/engines/terminal,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2477,7 +2477,7 @@
 	pixel_x = -20
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -2616,7 +2616,7 @@
 	dir = 4;
 	name = "Captain's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2696,7 +2696,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Captain's Cabin"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2784,7 +2784,7 @@
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/hatch/engineering,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -2846,7 +2846,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	name = "Crew Barracks"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3038,7 +3038,7 @@
 	icon_state = "2-4"
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_one/dpra,
+/obj/effect/map_effect/marker/access/req_one/away/dpra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -3070,7 +3070,7 @@
 	name = "Engineering";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3171,7 +3171,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	name = "Central Maintenance"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3194,7 +3194,7 @@
 	name = "Engineering";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3208,7 +3208,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3262,7 +3262,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3532,7 +3532,7 @@
 	dir = 4;
 	name = "Armory Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3594,7 +3594,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Torpedo Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3826,7 +3826,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	name = "Kitchen"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3840,7 +3840,7 @@
 	dir = 8;
 	name = "Kitchen"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -3980,7 +3980,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Habitation Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -4115,7 +4115,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Helm Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -4241,7 +4241,7 @@
 /obj/item/stack/material/tritium/full,
 /obj/item/stack/material/tritium/full,
 /obj/item/stack/material/tritium/full,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -5271,7 +5271,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Advisor's Cabin"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -5316,7 +5316,7 @@
 	dir = 4;
 	name = "Port Gunnery Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -5369,7 +5369,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Habitation Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -5929,7 +5929,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Engineering Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -6118,7 +6118,7 @@
 	dir = 4;
 	name = "Command Module"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -6139,7 +6139,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -6441,7 +6441,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, armory"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -6707,7 +6707,7 @@
 	name = "Command Module"
 	},
 /obj/effect/map_effect/door_helper/lock,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
@@ -6815,7 +6815,7 @@
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/carpet/rubber{
 	temperature = 278.15
 	},
@@ -7076,7 +7076,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/full{
 	temperature = 278.15
 	},
