@@ -17,8 +17,8 @@
 				return
 			playsound(src, 'sound/items/crowbar_tile.ogg', 80, 1)
 			if(flooring.covers_open_space)
-				if(recover_material && flooring.build_type)
-					new flooring.build_type(src)
+				if(recover_material)
+					flooring.drop_build_stack(src)
 				ChangeToOpenturf()
 			else
 				make_plating(recover_material)

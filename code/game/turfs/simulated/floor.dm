@@ -18,6 +18,8 @@
 	var/initial_flooring
 	var/singleton/flooring/flooring
 	var/mineral = MATERIAL_STEEL
+	/// Player-applied tint on the installed flooring.
+	var/floor_paint_color
 
 	thermal_conductivity = 0.040
 	heat_capacity = 10000
@@ -108,13 +110,14 @@
 	color = base_color
 
 	if(flooring)
-		if(flooring.build_type && place_product)
-			new flooring.build_type(src)
+		if(place_product)
+			flooring.drop_build_stack(src)
 		change_flooring(null)
 
 	broken = null
 	burnt = null
 	flooring_override = null
+	floor_paint_color = null
 	levelupdate()
 
 	// Set light to zero, so glowing turfs cease to glow if turned into plating.
@@ -146,9 +149,19 @@
 
 /turf/simulated/floor/reset_color()
 	if(flooring)
-		color = flooring.color
+		color = get_flooring_color()
 	else
 		..()
+
+/turf/simulated/floor/proc/get_flooring_color()
+	if(!isnull(floor_paint_color))
+		return floor_paint_color
+	if(!isnull(flooring.color))
+		return flooring.color
+	if(flooring.force_material)
+		var/singleton/material/floor_material = GET_SINGLETON(flooring.force_material)
+		return floor_material.icon_colour
+	return null
 
 /turf/simulated/floor/shuttle_ceiling
 	name = "hull plating"

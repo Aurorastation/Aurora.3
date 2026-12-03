@@ -14,6 +14,8 @@
 	var/icon
 	var/icon_base
 	var/color
+	/// Material whose product colour is used when this flooring has no explicit tint.
+	var/force_material
 
 	/// Basically if you want your turf to have variants, e.g. snow and grass. this number sets upper bound, starts at 0.
 	var/has_base_range
@@ -30,6 +32,8 @@
 
 	/// The type of floor that can make this, if it's not set (`null`), this flooring is unbuildable.
 	var/obj/item/stack/build_type
+	/// Optional material path for a material-stack family. Use a concrete build_type for materials without a canonical stack.
+	var/build_material
 	var/build_cost = 1  // Stack units.
 	var/build_time = 0  // BYOND ticks.
 	/// Installed in an opening and leaves an opening when removed with a crowbar.
@@ -69,8 +73,29 @@
 /singleton/flooring/proc/get_zmimic_backdrop(turf/simulated/floor/floor)
 	return null
 
-/singleton/flooring/proc/accepts_build_material(obj/item/stack/material_stack)
-	return build_type && istype(material_stack) && (material_stack.type == build_type || material_stack.build_type == build_type)
+/// Check whether a stack can install this flooring.
+/singleton/flooring/proc/accepts_build_material(obj/item/stack/stack)
+	if(!build_type || !istype(stack))
+		return FALSE
+	if(!build_material)
+		return stack.type == build_type || stack.build_type == build_type
+	if(!istype(stack, build_type) && stack.build_type != build_type)
+		return FALSE
+	var/singleton/material/stack_material = stack.get_material()
+	return stack_material?.type == build_material
+
+/// Return the flooring's construction product when removed intact.
+/singleton/flooring/proc/drop_build_stack(turf/location)
+	if(!build_type)
+		return
+	if(!build_material)
+		new build_type(location)
+		return
+	var/singleton/material/material = GET_SINGLETON(build_material)
+	var/stack_type = material.stack_type || build_type
+	if(!ispath(stack_type, build_type))
+		CRASH("[type] requires a material whose stack is a subtype of [build_type].")
+	new stack_type(location, build_cost)
 
 /singleton/flooring/proc/can_build_on(turf/target)
 	if(covers_open_space)
@@ -263,6 +288,7 @@
 	desc = "How sterile."
 	icon_base = "white"
 	color = COLOR_STERILE
+	force_material = MATERIAL_PLASTIC
 	build_type = /obj/item/stack/tile/floor_white
 
 /singleton/flooring/tiling/yellow
@@ -274,6 +300,7 @@
 	desc = "How ominous."
 	icon_base = "dark"
 	color = COLOR_DARK_GUNMETAL
+	force_material = MATERIAL_STEEL
 	build_type = /obj/item/stack/tile/floor_dark
 
 /singleton/flooring/tiling/dark/full
@@ -283,11 +310,40 @@
 /singleton/flooring/tiling/light
 	icon_base = "tiled"
 	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
 	build_type = /obj/item/stack/tile/floor_light
 
 /singleton/flooring/tiling/light/full
 	icon_base = "monotile"
 	build_type = /obj/item/stack/tile/floor_light/full
+
+/singleton/flooring/tiling/mono/plasteel
+	name = "plasteel floor"
+	color = null
+	force_material = MATERIAL_PLASTEEL
+	build_type = /obj/item/stack/material/plasteel
+	build_material = MATERIAL_PLASTEEL
+
+/singleton/flooring/tiling/mono/titanium
+	name = "titanium floor"
+	color = null
+	force_material = MATERIAL_TITANIUM
+	build_type = /obj/item/stack/material/titanium
+	build_material = MATERIAL_TITANIUM
+
+/singleton/flooring/tiling/mono/plastitanium
+	name = "plastitanium floor"
+	color = COLOR_DARK_GUNMETAL
+	force_material = MATERIAL_SHUTTLE
+	build_type = /obj/item/stack/material/shuttle
+	build_material = MATERIAL_SHUTTLE
+
+/singleton/flooring/tiling/mono/bronze
+	name = "bronze floor"
+	color = null
+	force_material = MATERIAL_BRONZE
+	build_type = /obj/item/stack/material/bronze
+	build_material = MATERIAL_BRONZE
 
 /singleton/flooring/tiling/gunmetal
 	icon_base = "tiled"

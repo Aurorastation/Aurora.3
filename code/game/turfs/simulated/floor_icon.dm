@@ -10,7 +10,7 @@
 		name = flooring.name
 		desc = flooring.desc
 		icon = flooring.icon
-		color = flooring.color
+		color = get_flooring_color()
 		if(flooring_override)
 			icon_state = flooring_override
 		else
