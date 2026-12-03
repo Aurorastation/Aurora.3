@@ -107,6 +107,7 @@
 		"wrapsInCharge" = wraps_left_in_charge,
 		"isAdvanced" = is_advanced,
 		"spaceSuitObstructed" = space_suit_obstructed,
+		"arteryCut" = !!(limb.status & ORGAN_ARTERY_CUT),
 		"skinColor" = get_limb_skin_color(target, limb),
 		"bloodColor" = target.get_blood_color() || "#a10808",
 		"limbBurnDamage" = round(LIMB_GET_BURN_DAMAGE(limb), 0.1),

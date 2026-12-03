@@ -185,18 +185,24 @@
 	return FALSE
 
 /datum/wound/proc/bandage(coverage_gain = 1, bleed_reduction = null)
+	var/arterial_resist = (parent_organ && (parent_organ.status & ORGAN_ARTERY_CUT) && base_bleed_rate > 0)
+	var/min_bleed = arterial_resist ? max(0.06, base_bleed_rate * 0.35) : 0
+	var/max_cov = arterial_resist ? 0.85 : 1
+
 	if(!isnull(bleed_reduction))
-		bleed_rate = max(0, bleed_rate - bleed_reduction)
-		if(bleed_rate < 0.01)
+		if(arterial_resist)
+			bleed_reduction *= 0.5
+		bleed_rate = max(min_bleed, bleed_rate - bleed_reduction)
+		if(!arterial_resist && bleed_rate < 0.01)
 			bleed_rate = 0
 		if(base_bleed_rate > 0)
-			bandage_coverage = clamp(1 - (bleed_rate / base_bleed_rate), 0, 1)
+			bandage_coverage = clamp(1 - (bleed_rate / base_bleed_rate), 0, max_cov)
 		else
-			bandage_coverage = clamp(bandage_coverage + coverage_gain, 0, 1)
+			bandage_coverage = clamp(bandage_coverage + coverage_gain, 0, max_cov)
 	else
-		bandage_coverage = clamp(bandage_coverage + coverage_gain, 0, 1)
-		bleed_rate = max(0, bleed_rate * (1 - coverage_gain))
-		if(bandage_coverage >= 1 || bleed_rate < 0.01)
+		bandage_coverage = clamp(bandage_coverage + coverage_gain, 0, max_cov)
+		bleed_rate = max(min_bleed, bleed_rate * (1 - coverage_gain))
+		if(!arterial_resist && (bandage_coverage >= 1 || bleed_rate < 0.01))
 			bleed_rate = 0
 
 /datum/wound/proc/salve()

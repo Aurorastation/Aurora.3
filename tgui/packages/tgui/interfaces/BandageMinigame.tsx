@@ -36,6 +36,7 @@ type BandageMinigameData = {
   wrapsInCharge: number;
   isAdvanced: boolean;
   spaceSuitObstructed: boolean | number;
+  arteryCut?: boolean | number;
   skinColor: string;
   bloodColor: string;
   limbBurnDamage?: number;
@@ -147,6 +148,7 @@ export const BandageMinigame = () => {
     wrapsInCharge = 0,
     isAdvanced,
     spaceSuitObstructed,
+    arteryCut = false,
     skinColor = '#d49f85',
     bloodColor = '#a10808',
     limbBurnDamage = 0,
@@ -157,6 +159,7 @@ export const BandageMinigame = () => {
   } = data;
 
   const isObstructed = Boolean(spaceSuitObstructed);
+  const hasArteryCut = Boolean(arteryCut);
   const isCensored = true;
   const canvasRef = useRef<HTMLDivElement>(null);
   const mousePosRef = useRef<{ x: number; y: number } | null>(null);
@@ -575,6 +578,12 @@ export const BandageMinigame = () => {
                     <NoticeBox color="orange">
                       Space Suit Obstruction: Tight tension sweet spot &amp;
                       reduced wrap efficiency!
+                    </NoticeBox>
+                  )}
+                  {hasArteryCut && (
+                    <NoticeBox color="red">
+                      Severed Artery: Bleeding is resistant to bandaging and
+                      cannot be fully stopped without surgery!
                     </NoticeBox>
                   )}
                   {userPain > 10 && (
