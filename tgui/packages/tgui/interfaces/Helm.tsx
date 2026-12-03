@@ -2,19 +2,24 @@ import { type ReactNode, useRef, useState } from 'react';
 import {
   Box,
   Button,
+  Dropdown,
   KeyListener,
+  NoticeBox,
   Section,
   Table,
 } from 'tgui-core/components';
 import type { KeyEvent } from 'tgui-core/events';
 import {
   KEY_A,
+  KEY_C,
   KEY_D,
   KEY_E,
   KEY_ESCAPE,
   KEY_Q,
   KEY_S,
   KEY_W,
+  KEY_X,
+  KEY_Z,
 } from 'tgui-core/keycodes';
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
@@ -38,8 +43,14 @@ export type HelmData = {
   heading: number;
   direction: number;
   autopilot: BooleanLike;
+  autopilot_route: { x: number; y: number }[];
+  autopilot_warning: string | null;
+  docking_sites: { name: string; ref: string }[];
+  selected_dock_site: string | null;
   manual_control: BooleanLike;
   canburn: BooleanLike;
+  burn_lock_reason: string | null;
+  sensors_online: BooleanLike;
   cancombatroll: BooleanLike;
   cancombatturn: BooleanLike;
   accellimit: number;
@@ -58,6 +69,9 @@ type NearbyObject = {
   type: 'ship' | 'sector' | 'hazard' | 'object';
   dir: number;
   landed: BooleanLike;
+  speed: number;
+  speed_x: number;
+  speed_y: number;
 };
 
 type Location = {
@@ -284,6 +298,15 @@ const BearingsSection = (act, data) => (
 
 const ManualSection = (act, data) => (
   <Section title="Manual control">
+    {!!data.burn_lock_reason && (
+      <NoticeBox
+        color={
+          data.burn_lock_reason === 'Thrusters Cycling' ? 'average' : 'bad'
+        }
+      >
+        Throttle Locked: {data.burn_lock_reason}
+      </NoticeBox>
+    )}
     <Box
       mb={1}
       style={{
@@ -292,7 +315,7 @@ const ManualSection = (act, data) => (
         gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
       }}
     >
-      <ManualControl label="Roll Port">
+      <ManualControl label="Roll Left [Q]">
         <Button
           icon="angle-double-left"
           color="red"
@@ -301,7 +324,7 @@ const ManualSection = (act, data) => (
           onClick={() => act('roll', { roll: 8 })}
         />
       </ManualControl>
-      <ManualControl label="Burn / Forward">
+      <ManualControl label="Accel [W]">
         <Button
           icon="arrow-up"
           tooltip="W"
@@ -309,7 +332,7 @@ const ManualSection = (act, data) => (
           onClick={() => act('move', { move: 1 })}
         />
       </ManualControl>
-      <ManualControl label="Roll Starboard">
+      <ManualControl label="Roll Right [E]">
         <Button
           icon="angle-double-right"
           color="red"
@@ -318,7 +341,7 @@ const ManualSection = (act, data) => (
           onClick={() => act('roll', { roll: 4 })}
         />
       </ManualControl>
-      <ManualControl label="Turn Left">
+      <ManualControl label="Turn Left [A]">
         <Button
           icon="undo"
           tooltip="A"
@@ -326,7 +349,7 @@ const ManualSection = (act, data) => (
           onClick={() => act('turn', { turn: 8 })}
         />
       </ManualControl>
-      <ManualControl label="Inertial Dampener">
+      <ManualControl label="Brake [S]">
         <Button
           icon="stop"
           tooltip="S"
@@ -334,12 +357,36 @@ const ManualSection = (act, data) => (
           onClick={() => act('brake', { move: 1 })}
         />
       </ManualControl>
-      <ManualControl label="Turn Right">
+      <ManualControl label="Turn Right [D]">
         <Button
           icon="redo"
           tooltip="D"
           disabled={!data.cancombatturn}
           onClick={() => act('turn', { turn: 4 })}
+        />
+      </ManualControl>
+      <ManualControl label="Strafe Left [Z]">
+        <Button
+          icon="arrow-left"
+          tooltip="Z"
+          disabled={!data.canburn}
+          onClick={() => act('move', { lateral: 8 })}
+        />
+      </ManualControl>
+      <ManualControl label="Reverse [X]">
+        <Button
+          icon="arrow-down"
+          tooltip="X"
+          disabled={!data.canburn}
+          onClick={() => act('move', { reverse: 1 })}
+        />
+      </ManualControl>
+      <ManualControl label="Strafe Right [C]">
+        <Button
+          icon="arrow-right"
+          tooltip="C"
+          disabled={!data.canburn}
+          onClick={() => act('move', { lateral: 4 })}
         />
       </ManualControl>
     </Box>
@@ -353,8 +400,23 @@ const ManualSection = (act, data) => (
   </Section>
 );
 
-const AutopilotSection = (act, data) => (
-  <Section title="Autopilot">
+const AutopilotSection = (act, data: HelmData) => (
+  <Section
+    title="Autopilot"
+    buttons={
+      !!data.dest && (
+        <Button
+          icon="trash"
+          color="red"
+          content="Clear"
+          onClick={() => act('reset')}
+        />
+      )
+    }
+  >
+    {!!data.autopilot_warning && (
+      <NoticeBox color="bad">{data.autopilot_warning}</NoticeBox>
+    )}
     <Table>
       <Table.Row>
         <Table.Cell>Target:</Table.Cell>
@@ -371,6 +433,11 @@ const AutopilotSection = (act, data) => (
                 content={data.autopilot_y}
                 onClick={() => act('sety', { sety: true })}
               />
+              {data.autopilot_route?.length > 1 && (
+                <Box inline ml={1} color="label">
+                  (+{data.autopilot_route.length - 1} more)
+                </Box>
+              )}
             </>
           ) : (
             <Button
@@ -394,6 +461,29 @@ const AutopilotSection = (act, data) => (
           />
         </Table.Cell>
       </Table.Row>
+      {!!data.docking_sites?.length && (
+        <Table.Row>
+          <Table.Cell>Auto-Dock:</Table.Cell>
+          <Table.Cell>
+            <Dropdown
+              width="100%"
+              options={[
+                'None (Hold Position)',
+                ...data.docking_sites.map((s) => s.name),
+              ]}
+              selected={
+                data.docking_sites.find(
+                  (s) => s.ref === data.selected_dock_site,
+                )?.name ?? 'None (Hold Position)'
+              }
+              onSelected={(value) => {
+                const match = data.docking_sites.find((s) => s.name === value);
+                act('select_dock_site', { ref: match ? match.ref : null });
+              }}
+            />
+          </Table.Cell>
+        </Table.Row>
+      )}
     </Table>
     <Button
       content={`Autopilot ${data.autopilot ? 'Engaged' : 'Disengaged'}`}
@@ -487,11 +577,12 @@ const PosSection = (act, data) => (
 const ZOOM_LEVELS = [3, 5, 7, 10];
 
 const OvermapSection = (props: {
+  act: (action: string, params?: Record<string, unknown>) => void;
   data: HelmData;
   zoomIndex: number;
   onZoomChange: (index: number) => void;
 }) => {
-  const { data, zoomIndex, onZoomChange } = props;
+  const { act, data, zoomIndex, onZoomChange } = props;
   const radius = ZOOM_LEVELS[zoomIndex] ?? 5;
   const viewSize = 220;
   const center = viewSize / 2;
@@ -545,7 +636,7 @@ const OvermapSection = (props: {
   );
 
   const headingDeg = bearing_unbounded(data.ship_speed_x, data.ship_speed_y);
-  const velocityLength = Math.min(data.speed * 0.4, 32);
+  const velocityLength = Math.min(14 + data.speed * 1.5, 45);
 
   return (
     <Section
@@ -570,11 +661,32 @@ const OvermapSection = (props: {
       }
     >
       <Box textAlign="center">
+        {!data.sensors_online && (
+          <NoticeBox color="bad">SENSORS OFFLINE</NoticeBox>
+        )}
         <svg
           width="100%"
           height="220px"
           viewBox={`0 0 ${viewSize} ${viewSize}`}
-          style={{ background: '#070d15', borderRadius: '4px' }}
+          style={{
+            background: '#070d15',
+            borderRadius: '4px',
+            cursor: 'crosshair',
+          }}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            const rect = e.currentTarget.getBoundingClientRect();
+            const renderedSize = Math.min(rect.width, rect.height);
+            const offsetX = (rect.width - renderedSize) / 2;
+            const offsetY = (rect.height - renderedSize) / 2;
+            const svgX =
+              ((e.clientX - rect.left - offsetX) / renderedSize) * viewSize;
+            const svgY =
+              ((e.clientY - rect.top - offsetY) / renderedSize) * viewSize;
+            const wx = Math.round(shipX + (svgX - center) / scale);
+            const wy = Math.round(shipY - (svgY - center) / scale);
+            act('plot_route', { x: wx, y: wy, append: e.shiftKey ? 1 : 0 });
+          }}
         >
           {gridLines}
 
@@ -624,43 +736,56 @@ const OvermapSection = (props: {
               );
             })}
 
-          {/* Autopilot destination */}
-          {!!data.dest && (
-            <>
-              <line
-                x1={center}
-                y1={center}
-                x2={toSvgX(data.autopilot_x)}
-                y2={toSvgY(data.autopilot_y)}
-                stroke="#49a6d8"
-                strokeWidth="0.8"
-                strokeDasharray="3 3"
-                opacity={0.7}
-              />
-              <g
-                transform={`translate(${toSvgX(data.autopilot_x)}, ${toSvgY(
-                  data.autopilot_y,
-                )})`}
-              >
-                <circle
-                  r={5}
+          {/* Autopilot route & waypoints */}
+          {(() => {
+            const route =
+              data.autopilot_route?.length > 0
+                ? data.autopilot_route
+                : data.dest
+                  ? [{ x: data.autopilot_x, y: data.autopilot_y }]
+                  : [];
+            if (!route.length) {
+              return null;
+            }
+            const points = [
+              `${center},${center}`,
+              ...route.map((wp) => `${toSvgX(wp.x)},${toSvgY(wp.y)}`),
+            ].join(' ');
+            return (
+              <>
+                <polyline
+                  points={points}
                   fill="none"
                   stroke="#49a6d8"
                   strokeWidth="1"
-                  strokeDasharray="2 1"
+                  strokeDasharray="3 3"
+                  opacity={0.8}
                 />
-                <text
-                  x="0"
-                  y="-7"
-                  textAnchor="middle"
-                  fill="#49a6d8"
-                  fontSize="6"
-                >
-                  AP ({data.autopilot_x}:{data.autopilot_y})
-                </text>
-              </g>
-            </>
-          )}
+                {route.map((wp, idx) => (
+                  <g
+                    key={`ap-wp-${idx}`}
+                    transform={`translate(${toSvgX(wp.x)}, ${toSvgY(wp.y)})`}
+                  >
+                    <circle
+                      r={5.5}
+                      fill="rgba(73, 166, 216, 0.2)"
+                      stroke="#49a6d8"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x="0"
+                      y="2.2"
+                      textAnchor="middle"
+                      fill="#9ad8f8"
+                      fontSize="6"
+                    >
+                      {idx + 1}
+                    </text>
+                  </g>
+                ))}
+              </>
+            );
+          })()}
 
           {/* Nearby overmap objects */}
           {data.nearby_objects?.map((obj, idx) => {
@@ -674,8 +799,29 @@ const OvermapSection = (props: {
             const oy = toSvgY(obj.y);
             if (obj.type === 'ship') {
               const color = obj.landed ? '#8a9ba8' : '#f2a93b';
+              const objHeading = bearing_unbounded(obj.speed_x, obj.speed_y);
+              const objVecLen = Math.min(10 + obj.speed * 1.2, 32);
               return (
                 <g key={`obj-${idx}`} transform={`translate(${ox}, ${oy})`}>
+                  {obj.speed > 0 && (
+                    <g transform={`rotate(${objHeading})`}>
+                      <line
+                        x1={0}
+                        y1={0}
+                        x2={0}
+                        y2={-objVecLen}
+                        stroke={color}
+                        strokeWidth="1"
+                        strokeDasharray="2 2"
+                        opacity={0.85}
+                      />
+                      <polygon
+                        points={`0,${-objVecLen - 3} 2,${-objVecLen + 1} -2,${-objVecLen + 1}`}
+                        fill={color}
+                        opacity={0.85}
+                      />
+                    </g>
+                  )}
                   <polygon
                     points="0,-5 4,4 -4,4"
                     fill={color}
@@ -748,16 +894,21 @@ const OvermapSection = (props: {
 
           {/* Ship velocity vector */}
           {data.speed > 0 && (
-            <line
-              x1={center}
-              y1={center}
-              x2={center}
-              y2={center - velocityLength}
-              stroke="#3fb8af"
-              strokeWidth="1.2"
-              strokeDasharray="2 2"
-              transform={`rotate(${headingDeg} ${center} ${center})`}
-            />
+            <g transform={`rotate(${headingDeg} ${center} ${center})`}>
+              <line
+                x1={center}
+                y1={center}
+                x2={center}
+                y2={center - velocityLength}
+                stroke="#3fb8af"
+                strokeWidth="1.4"
+                strokeDasharray="3 2"
+              />
+              <polygon
+                points={`${center},${center - velocityLength - 4} ${center + 2.5},${center - velocityLength + 1} ${center - 2.5},${center - velocityLength + 1}`}
+                fill="#3fb8af"
+              />
+            </g>
           )}
 
           {/* Player ship */}
@@ -796,7 +947,8 @@ const OvermapSection = (props: {
           </text>
         </svg>
         <Box fontSize="0.85em" color="label" mt={0.5}>
-          Pos: {shipX.toFixed(1)}, {shipY.toFixed(1)} | Range: ±{radius} sectors
+          Right-click: Direct | Shift+Right-click: Add Waypoint | Range: ±
+          {radius}
         </Box>
       </Box>
     </Section>
@@ -853,6 +1005,24 @@ export const Helm = (props) => {
           currentAct('roll', { roll: 4 });
         }
         break;
+      case KEY_Z:
+        evt.event.preventDefault();
+        if (!evt.repeat && currentData.canburn) {
+          currentAct('move', { lateral: 8 });
+        }
+        break;
+      case KEY_X:
+        evt.event.preventDefault();
+        if (!evt.repeat && currentData.canburn) {
+          currentAct('move', { reverse: 1 });
+        }
+        break;
+      case KEY_C:
+        evt.event.preventDefault();
+        if (!evt.repeat && currentData.canburn) {
+          currentAct('move', { lateral: 4 });
+        }
+        break;
       case KEY_ESCAPE:
         evt.event.preventDefault();
         if (!evt.repeat) {
@@ -871,6 +1041,7 @@ export const Helm = (props) => {
             <Table.Cell width="50%">{ManualSection(act, data)}</Table.Cell>
             <Table.Cell width="50%">
               <OvermapSection
+                act={act}
                 data={data}
                 zoomIndex={zoomIndex}
                 onZoomChange={setZoomIndex}

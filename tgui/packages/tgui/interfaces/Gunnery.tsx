@@ -54,6 +54,7 @@ export type GunneryData = {
   entry_point_y: number;
   viewing: BooleanLike;
   is_calibrating: BooleanLike;
+  sensors_online: BooleanLike;
   ship_pos_x: number;
   ship_pos_y: number;
   ship_dir: number;
@@ -175,6 +176,9 @@ const TargetingRadar = (props: {
         </>
       }
     >
+      {!data.sensors_online && (
+        <NoticeBox color="bad">SENSORS OFFLINE</NoticeBox>
+      )}
       {!!data.is_calibrating && (
         <NoticeBox info>Calibrating targeting lock...</NoticeBox>
       )}

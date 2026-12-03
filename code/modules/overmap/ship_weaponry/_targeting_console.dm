@@ -55,6 +55,7 @@
 	data["guns"] = list()
 	data["viewing"] = viewing_overmap(user)
 	data["is_calibrating"] = targeting
+	data["sensors_online"] = are_sensors_online()
 	data["selected_entrypoint"] = selected_entrypoint
 	data["mobile_platform"] = cannon ? cannon.mobile_platform : null
 	if(data["mobile_platform"])
