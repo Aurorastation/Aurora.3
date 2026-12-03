@@ -132,7 +132,7 @@
 			continue
 		if(!prioritize_severe)
 			return O
-		var/score = (O.get_bleed_rate() * 100) + O.brute_dam + O.burn_dam + ((O.status & ORGAN_ARTERY_CUT) ? 50 : 0)
+		var/score = (O.get_bleed_rate() * 100) + LIMB_GET_BRUTE_DAMAGE(O) + LIMB_GET_BURN_DAMAGE(O) + ((O.status & ORGAN_ARTERY_CUT) ? 50 : 0)
 		if(score > best_score)
 			best_score = score
 			best_limb = O
