@@ -171,8 +171,9 @@
 	alpha = 35
 
 /atom/movable/screen/fullscreen/lighting_backdrop
-	icon = 'icons/hud/mob/white.dmi'
-	icon_state = "flash"
+	// Keep the backdrop static; the HUD flash sprite fades out and loops.
+	icon = 'icons/effects/alphacolors.dmi'
+	icon_state = ""
 	transform = matrix(200, 0, 0, 0, 200, 0)
 	plane = LIGHTING_PLANE
 	blend_mode = BLEND_OVERLAY
