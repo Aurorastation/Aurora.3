@@ -69,3 +69,43 @@
   rattydew:
   - rscadd: Spit-polishes the machinist's workshop a little, hopefully making more
       dynamic use of its space.
+2026-12-04:
+  DreamySkrell:
+  - rscadd: Loadout search now searches all items (names, descriptions and variants
+      like passports), not only the ones shown by the selected tags. It's also instant
+      now.
+  - rscadd: Adds an Identification loadout tag for badges, passports, passcards, visas
+      and dogtags.
+  - rscadd: Loadout items you can't afford are greyed out, and the ones your character
+      can't take say why.
+  - rscadd: Loadout items can be sorted by name, cost or chosen first.
+  - qol: Showing your chosen loadout items no longer clears the selected tags.
+  - code_imp: The loadout item catalog is sent to the UI once, and filtering is done
+      on the client.
+  Geeves & TheGreyWolf:
+  - qol: PDAs now automatically connect to the ringer terminals relevant to their
+      owner's job.
+  Hellfirejag:
+  - rscadd: Forensics audio cues now only play while Noir Vision is active.
+  - rscadd: Noir vision now highlights bullet holes, discarded weapons, severed limbs,
+      and organs
+  - rscadd: Alt-clicking on an item while Noir Vision is active now places a mind
+      palace marker on it visible only to the detective.
+  - rscadd: Characters receiving a speech from Ministry or Leadership are now prompted
+      on if they want to accept the resulting moodlet.
+  - bugfix: Speeches from Ministry and Leadership no longer apply moodlets to characters
+      that cant understand the language used.
+  - rscadd: Implemented the Xenoarchaeology skill. It provides both a variety of QoL
+      features for an actual xenoarchaologist, and also serves as a general purpose
+      'Rogue' skill for expedition focused characters. High ranks in xenoarchaology
+      allow characters to identify, disarm, and occasionally avoid traps.
+  - rscadd: AI mobs now have smooth movement.
+  TheGreyWolf:
+  - bugfix: People can no longer be polymorphed into crates in certain circumstances.
+  - bugfix: Fixed some bugs that might be related to the lack of arrival announcements.
+  - rscadd: Added a surgery wardrobe to the operating theatre and autopsy.
+  - rscadd: Added Kathira's document case custom item.
+  geeves:
+  - rscadd: Build walkable glass floors over open space with reinforced glass sheets.
+      Connected panes share a frame around their perimeter. Glass sprites are from
+      /tg/station.
