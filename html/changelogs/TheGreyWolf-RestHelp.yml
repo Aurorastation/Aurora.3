@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Fixed accepting a hand to stand up and pulling yourself up while resting."
