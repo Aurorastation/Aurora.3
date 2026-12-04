@@ -1,0 +1,13 @@
+author: nauticall
+
+delete-after: True
+
+changes:
+  - rscadd: "The cell charger rack can now charge cells either one at a time or all at once."
+  - rscadd: "The cell charger rack can be loaded from a power cell backpack or other container."
+  - qol: "The cell charger rack shows each battery's capacity and time to full, and can eject all or only charged batteries."
+  - qol: "A battery can be moved to the front of the cell charger rack's queue."
+  - qol: "Examining a cell charger or cell charger rack now shows what upgrades do."
+  - bugfix: "Fixed a cell charger rack cell escaping EMPs while the rack was unpowered or broken."
+  - bugfix: "Fixed an empty rigged cell stalling the cell charger rack."
+  - bugfix: "Fixed batteries being deleted when their cell charger rack was destroyed."
