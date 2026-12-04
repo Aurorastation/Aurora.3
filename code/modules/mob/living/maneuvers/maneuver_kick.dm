@@ -18,13 +18,6 @@
 		if(!silent)
 			to_chat(user, SPAN_WARNING("You can only kick another living target or an object."))
 		return FALSE
-	if(isliving(target))
-		var/mob/living/living_target = target
-		var/size_exception = isrobot(living_target) || istype(living_target.get_species(TRUE), /datum/species/bug/type_e)
-		if(ismech(living_target) || (living_target.mob_size >= MOB_LARGE && !size_exception))
-			if(!silent)
-				to_chat(user, SPAN_WARNING("\The [target] is too large to kick."))
-			return FALSE
 	if(!user.Adjacent(target))
 		if(!silent)
 			to_chat(user, SPAN_WARNING("You are too far away to kick [target]."))
@@ -49,6 +42,11 @@
 		return
 
 	var/atom/movable/movable_target = target
+	if(istype(movable_target, /mob/living/simple_animal/schlorrgo) && ishuman(user))
+		var/mob/living/simple_animal/schlorrgo/schlorrgo_target = movable_target
+		schlorrgo_target.unarmed_harm_attack(user)
+		user.post_maneuver()
+		return
 	user.do_attack_animation(movable_target, ATTACK_EFFECT_KICK)
 	playsound(user.loc, SFX_SWING_HIT, 25, 1, -1)
 	var/kick_distance = max(2, round(strength * 2))
@@ -56,9 +54,12 @@
 	// Cyborgs resist kick knockback like a G2; maintenance drones retain their own mass.
 	if(isrobot(movable_target) && !isDrone(movable_target))
 		target_mass = REFERENCE_MASS_IPC_INDUSTRIAL
-	var/can_kick_away = target_mass <= user.get_lift_capacity()
+	var/can_kick_away = !movable_target.anchored && target_mass <= user.get_lift_capacity()
 	if(istype(movable_target, /mob/living))
 		var/mob/living/living_target = movable_target
+		var/size_exception = isrobot(living_target) || istype(living_target.get_species(TRUE), /datum/species/bug/type_e)
+		if(ismech(living_target) || (living_target.mob_size >= MOB_LARGE && !size_exception))
+			can_kick_away = FALSE
 		if(living_target.attack_generic(user, 10, "kicked", damage_type = DAMAGE_BRUTE) && !QDELETED(living_target))
 			if(can_kick_away)
 				living_target.throw_at(get_edge_target_turf(user, get_dir(user, living_target)), kick_distance, 1, user)
