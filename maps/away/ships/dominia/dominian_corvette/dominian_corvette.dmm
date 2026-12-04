@@ -52,7 +52,7 @@
 /obj/effect/floor_decal/spline/plain/beige{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/dominian_corvette/thrust_starboard)
 "ahM" = (
@@ -347,7 +347,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Commanding Officer's Cabin"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/co_cabin)
 "azV" = (
@@ -367,7 +367,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "aBY" = (
@@ -1005,7 +1005,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "Fore Docking Arm"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/docking_arm)
 "bRe" = (
@@ -1186,7 +1186,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Power Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/reactor)
 "cfg" = (
@@ -1433,7 +1433,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/fc_port)
 "cDt" = (
@@ -1777,7 +1777,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/infirmary)
 "dmo" = (
@@ -1849,7 +1849,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "dominia_helm"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/galley)
 "dqm" = (
@@ -1916,7 +1916,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor,
 /area/dominian_corvette/reactor)
 "dtB" = (
@@ -2098,7 +2098,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "dIe" = (
@@ -2195,7 +2195,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/gunnery_port)
 "dPG" = (
@@ -2302,7 +2302,7 @@
 /obj/item/gun/projectile/automatic/rifle/dominia_carbine,
 /obj/item/gun/projectile/automatic/tommygun/dom,
 /obj/item/gun/projectile/automatic/tommygun/dom,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/armoury)
 "dYb" = (
@@ -2355,7 +2355,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Starboard Fire Control Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/fc_starboard)
 "ebp" = (
@@ -2714,7 +2714,7 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/engineering)
 "eDJ" = (
@@ -2886,7 +2886,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/fo_office)
 "eRw" = (
@@ -2957,7 +2957,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/cargo)
 "eVp" = (
@@ -3105,7 +3105,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Nuclear Reactor Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/magazine_starboard)
 "fdA" = (
@@ -3547,7 +3547,7 @@
 /obj/structure/machinery/computer/ship/sensors/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "giG" = (
@@ -3680,7 +3680,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Portside Thruster Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/cargo)
 "gtK" = (
@@ -3723,7 +3723,7 @@
 /obj/effect/floor_decal/spline/plain/beige{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/dominian_corvette/thrust_starboard)
 "gzo" = (
@@ -3848,7 +3848,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Brig"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/brig)
 "gNd" = (
@@ -4254,7 +4254,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Portside Thruster Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/reactor)
 "hxK" = (
@@ -4301,7 +4301,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/shuttle/dominian_shuttle)
 "hAC" = (
@@ -4422,7 +4422,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/fo_cabin)
 "hNY" = (
@@ -4612,7 +4612,7 @@
 /obj/structure/machinery/computer/ship/engines/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "ihj" = (
@@ -4740,7 +4740,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "Chapel"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/chapel)
 "iyU" = (
@@ -4798,7 +4798,7 @@
 /obj/effect/floor_decal/spline/plain/beige{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/dominian_corvette/thrust_port)
 "iBg" = (
@@ -4841,7 +4841,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/telecomms)
 "iGd" = (
@@ -4863,7 +4863,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/central_ring)
 "iGu" = (
@@ -4886,7 +4886,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/gunnery_starboard)
 "iGG" = (
@@ -4953,7 +4953,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/dominian_shuttle)
 "iMj" = (
@@ -5495,7 +5495,7 @@
 /obj/structure/machinery/computer/ship/engines/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/dominian_corvette/thrust_port)
 "kqn" = (
@@ -5551,7 +5551,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/dominian_shuttle)
 "kyl" = (
@@ -5667,7 +5667,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "kKN" = (
@@ -5776,7 +5776,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/lounge)
 "kUW" = (
@@ -6042,7 +6042,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/co_office)
 "lxU" = (
@@ -6095,7 +6095,7 @@
 /obj/structure/machinery/door/airlock/red{
 	name = "Bunks"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/dominian_corvette/bunks)
 "lHp" = (
@@ -6522,7 +6522,7 @@
 	dir = 4;
 	id = "reactor_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/reactor)
 "mwQ" = (
@@ -6631,7 +6631,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/shuttle/dominian_shuttle)
 "mAt" = (
@@ -6774,7 +6774,7 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/bunks)
 "mIn" = (
@@ -6949,7 +6949,7 @@
 /obj/structure/machinery/door/airlock/freezer{
 	name = "Freezer"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/dominian_corvette/freezer)
 "mSC" = (
@@ -7263,7 +7263,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/fc_port)
 "nFv" = (
@@ -7288,7 +7288,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Portside Thruster Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/thrust_starboard)
 "nGd" = (
@@ -7698,7 +7698,7 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/cargo)
 "ooB" = (
@@ -7754,7 +7754,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "owC" = (
@@ -7772,7 +7772,7 @@
 /obj/structure/machinery/door/airlock/external{
 	name = "Exterior Systems Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/thrust_port)
 "ozh" = (
@@ -8066,7 +8066,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/custodial)
 "pgw" = (
@@ -8194,7 +8194,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/eva_prep)
 "pqD" = (
@@ -8301,7 +8301,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/fc_starboard)
 "pAh" = (
@@ -8627,7 +8627,7 @@
 	name = "Morgue"
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/morgue)
 "pYS" = (
@@ -8738,7 +8738,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "Mess Hall"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/mess_hall)
 "qgD" = (
@@ -8785,7 +8785,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/engineering,
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/engineering)
 "qkn" = (
@@ -8873,7 +8873,7 @@
 	id = "dominia_helm";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/mess_hall)
 "qyw" = (
@@ -8986,7 +8986,7 @@
 /obj/item/gun/projectile/automatic/rifle/dominia_lmg,
 /obj/item/gun/projectile/automatic/rifle/dominia,
 /obj/item/gun/projectile/automatic/rifle/dominia,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/armoury)
 "qHG" = (
@@ -9068,7 +9068,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/shuttle/dominian_shuttle)
 "qUT" = (
@@ -9141,7 +9141,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Brig"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/armoury)
 "raE" = (
@@ -9269,7 +9269,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "Chapel"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/chapel)
 "rvh" = (
@@ -9443,7 +9443,7 @@
 /obj/structure/machinery/computer/ship/sensors/terminal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "rUo" = (
@@ -9606,7 +9606,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Commanding Officer's Cabin"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/co_cabin)
 "skL" = (
@@ -9783,7 +9783,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/atmospherics)
 "sCK" = (
@@ -9860,7 +9860,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "sIV" = (
@@ -9941,7 +9941,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Portside Fire Control Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/fc_port)
 "sMN" = (
@@ -10101,7 +10101,7 @@
 /obj/structure/machinery/door/airlock/red{
 	name = "Bunks"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/dominian_corvette/bunks)
 "tcN" = (
@@ -10119,7 +10119,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Nuclear Reactor Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/magazine_port)
 "tcZ" = (
@@ -10160,7 +10160,7 @@
 /obj/structure/machinery/door/airlock/mining{
 	name = "Warehouse"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/cargo)
 "tiv" = (
@@ -10659,7 +10659,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/dominian_corvette/co_office)
 "tKR" = (
@@ -10995,7 +10995,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/hydroponics)
 "uAK" = (
@@ -11322,7 +11322,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/engineering)
 "vhF" = (
@@ -11542,7 +11542,7 @@
 /obj/structure/sign/radiation{
 	pixel_y = -32
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor,
 /area/dominian_corvette/reactor)
 "vAT" = (
@@ -11604,7 +11604,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/fc_starboard)
 "vEM" = (
@@ -11660,7 +11660,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/hydroponics)
 "vLB" = (
@@ -11759,7 +11759,7 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/cargo)
 "vRI" = (
@@ -11797,7 +11797,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "vWG" = (
@@ -11852,7 +11852,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	name = "Chapel"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/chapel)
 "vZx" = (
@@ -11921,7 +11921,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/marble/dark,
 /area/dominian_corvette/chapel)
 "wdY" = (
@@ -12114,7 +12114,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/dominian_shuttle)
 "wyn" = (
@@ -12215,7 +12215,7 @@
 	pixel_x = -32;
 	stand_icon = "banner"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/helm)
 "wHX" = (
@@ -12325,7 +12325,7 @@
 	name = "Cell";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/brig)
 "xdP" = (
@@ -12354,7 +12354,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal,
 /area/dominian_corvette/cargo)
 "xeU" = (
@@ -12865,7 +12865,7 @@
 	d1 = 4;
 	d2 = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/cryogenics)
 "yiK" = (

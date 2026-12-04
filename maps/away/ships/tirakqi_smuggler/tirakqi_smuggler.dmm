@@ -566,14 +566,6 @@
 /obj/random/junk,
 /turf/simulated/floor/plating,
 /area/ship/tirakqi_smuggler/starboard_hall)
-"ej" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 1;
-	accellimit = 0.005
-	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
-/turf/simulated/floor/shuttle/skrell/blue,
-/area/ship/tirakqi_smuggler/bridge)
 "el" = (
 /obj/structure/machinery/light/skrell,
 /obj/structure/flora/pottedplant/mysterious{
@@ -1187,34 +1179,6 @@
 	},
 /turf/simulated/floor/shuttle/skrell,
 /area/ship/tirakqi_smuggler/atmos)
-"ie" = (
-/obj/structure/window/borosilicate/reinforced/skrell{
-	dir = 1
-	},
-/obj/structure/reagent_dispensers/coolanttank{
-	pixel_x = 5;
-	amount_per_transfer_from_this = 60
-	},
-/obj/item/reagent_containers/glass/bucket{
-	pixel_x = -4;
-	pixel_y = -7
-	},
-/obj/structure/window/borosilicate/reinforced/skrell{
-	dir = 8
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_x = 24;
-	dir = 4;
-	id = "tirakqi_reactor_blast";
-	pixel_y = 6;
-	name = "Reactor Blast Door"
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
-/turf/simulated/floor/carpet/rubber,
-/area/ship/tirakqi_smuggler/engi)
 "io" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -1306,6 +1270,41 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/tirakqi_smuggler/atmos)
+"iO" = (
+/obj/structure/table/skrell,
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 1
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/turf/simulated/floor/shuttle/skrell/blue,
+/area/ship/tirakqi_smuggler/bridge)
 "iQ" = (
 /obj/structure/machinery/power/apc/super/west{
 	req_access = list(208)
@@ -2446,41 +2445,6 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/tirakqi_smuggler_shuttle)
-"qg" = (
-/obj/structure/table/skrell,
-/obj/item/radio{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 1
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/item/radio{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/obj/item/radio{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/obj/item/radio{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/turf/simulated/floor/shuttle/skrell/blue,
-/area/ship/tirakqi_smuggler/bridge)
 "qm" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/mercenary{
 	spawn_firedoor = 1;
@@ -3147,6 +3111,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red,
 /turf/simulated/wall/shuttle/space_ship/tirakqi_shuttle/main,
 /area/shuttle/tirakqi_smuggler_shuttle)
+"ty" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 1;
+	accellimit = 0.005
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/shuttle/skrell/blue,
+/area/ship/tirakqi_smuggler/bridge)
 "tA" = (
 /obj/effect/map_effect/marker/fake_wall,
 /turf/simulated/wall/shuttle/space_ship{
@@ -5398,23 +5370,6 @@
 	},
 /turf/simulated/floor/shuttle/skrell,
 /area/ship/tirakqi_smuggler/starboard_arm)
-"Gz" = (
-/obj/structure/machinery/light/skrell{
-	dir = 8
-	},
-/obj/structure/table/skrell,
-/obj/item/radio{
-	pixel_y = 10;
-	pixel_x = -5
-	},
-/obj/item/gps{
-	pixel_x = 4
-	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 4
-	},
-/turf/simulated/floor/shuttle/skrell,
-/area/shuttle/tirakqi_smuggler_shuttle)
 "GE" = (
 /obj/structure/railing/mapped{
 	dir = 1
@@ -5568,20 +5523,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/ship/tirakqi_smuggler/cargo)
-"HA" = (
-/obj/effect/floor_decal/spline/plain/black,
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 8
-	},
-/obj/structure/machinery/button/remote/airlock{
-	specialfunctions = 4;
-	pixel_y = -18;
-	id = "tirakqi_captains_bolts";
-	name = "Captain's Quarters Door Bolts"
-	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
-/turf/simulated/floor/beach/water/pool,
-/area/ship/tirakqi_smuggler/capt)
 "HE" = (
 /obj/structure/window/borosilicate/reinforced/skrell{
 	dir = 8
@@ -5675,6 +5616,23 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/bridge)
+"Io" = (
+/obj/structure/machinery/light/skrell{
+	dir = 8
+	},
+/obj/structure/table/skrell,
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = -5
+	},
+/obj/item/gps{
+	pixel_x = 4
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 4
+	},
+/turf/simulated/floor/shuttle/skrell,
+/area/shuttle/tirakqi_smuggler_shuttle)
 "Iu" = (
 /obj/effect/floor_decal/spline/plain{
 	color = "#b6efe1";
@@ -5912,6 +5870,14 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/capt)
+"JH" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 1;
+	accellimit = 0.005
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/shuttle/skrell/blue,
+/area/shuttle/tirakqi_smuggler_shuttle)
 "JK" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -6127,6 +6093,20 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/mess)
+"KM" = (
+/obj/effect/floor_decal/spline/plain/black,
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 8
+	},
+/obj/structure/machinery/button/remote/airlock{
+	specialfunctions = 4;
+	pixel_y = -18;
+	id = "tirakqi_captains_bolts";
+	name = "Captain's Quarters Door Bolts"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/beach/water/pool,
+/area/ship/tirakqi_smuggler/capt)
 "KS" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/floor_decal/spline/plain/black,
@@ -7186,6 +7166,34 @@
 	color = "#8a7387"
 	},
 /area/ship/tirakqi_smuggler/engi)
+"Rw" = (
+/obj/structure/window/borosilicate/reinforced/skrell{
+	dir = 1
+	},
+/obj/structure/reagent_dispensers/coolanttank{
+	pixel_x = 5;
+	amount_per_transfer_from_this = 60
+	},
+/obj/item/reagent_containers/glass/bucket{
+	pixel_x = -4;
+	pixel_y = -7
+	},
+/obj/structure/window/borosilicate/reinforced/skrell{
+	dir = 8
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_x = 24;
+	dir = 4;
+	id = "tirakqi_reactor_blast";
+	pixel_y = 6;
+	name = "Reactor Blast Door"
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 9
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/carpet/rubber,
+/area/ship/tirakqi_smuggler/engi)
 "RI" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -8008,14 +8016,6 @@
 	},
 /turf/simulated/floor/shuttle/skrell,
 /area/ship/tirakqi_smuggler/port_arm)
-"Xf" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 1;
-	accellimit = 0.005
-	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
-/turf/simulated/floor/shuttle/skrell/blue,
-/area/shuttle/tirakqi_smuggler_shuttle)
 "Xk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
@@ -40363,7 +40363,7 @@ xs
 Kq
 rP
 fE
-qg
+iO
 ju
 sY
 sY
@@ -40854,7 +40854,7 @@ kJ
 Dr
 UQ
 UQ
-Gz
+Io
 ga
 Xt
 UV
@@ -41113,7 +41113,7 @@ UQ
 mc
 Ym
 SY
-Xf
+JH
 UV
 MU
 MU
@@ -41392,7 +41392,7 @@ UD
 TW
 kP
 bT
-ej
+ty
 hT
 sY
 sY
@@ -41644,7 +41644,7 @@ vX
 xs
 Go
 JG
-HA
+KM
 xs
 RX
 BK
@@ -46264,7 +46264,7 @@ zK
 CY
 Wz
 aY
-ie
+Rw
 DP
 cr
 dH

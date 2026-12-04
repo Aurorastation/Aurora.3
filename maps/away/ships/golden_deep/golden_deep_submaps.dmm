@@ -7,8 +7,8 @@
 /obj/item/nullrod/rredouane,
 /obj/item/nullrod/luceiansceptre,
 /obj/item/storage/assunzionesheath/filled,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "br" = (
@@ -17,8 +17,8 @@
 	},
 /obj/random/finances,
 /obj/random/finances,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "bs" = (
@@ -76,8 +76,8 @@
 	},
 /obj/item/melee/vaurca/rock,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "cS" = (
@@ -119,8 +119,8 @@
 /obj/random/highvalue/no_weapon,
 /obj/random/highvalue/no_weapon,
 /obj/random/highvalue/no_weapon,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "fM" = (
@@ -200,8 +200,8 @@
 /obj/item/gun/energy/blaster/himeo,
 /obj/item/gun/energy/gun/qukala,
 /obj/random/civgun/rifle,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "lT" = (
@@ -297,8 +297,8 @@
 /obj/item/skrell_projector/vaurca_projector,
 /obj/item/vaurca/box,
 /obj/item/stellascope,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "vs" = (
@@ -334,8 +334,8 @@
 /obj/item/clothing/under/rank/sol/dress/pettyofficer,
 /obj/item/clothing/head/sol/dress,
 /obj/item/clothing/accessory/sol_pin,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "xA" = (
@@ -417,8 +417,8 @@
 /obj/random/civgun,
 /obj/structure/closet/crate/secure/weapon/alt,
 /obj/random/prebuilt_ka,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "Bw" = (
@@ -452,8 +452,8 @@
 /obj/item/clothing/accessory/poncho/tajarancloak/amohda,
 /obj/random/dirt_75,
 /obj/item/clothing/gloves/tajaran_gauntlets,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "DM" = (
@@ -531,8 +531,8 @@
 /obj/random/civgun,
 /obj/item/gun/energy/galatea,
 /obj/random/melee/highvalue,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "GC" = (
@@ -758,8 +758,8 @@
 /obj/item/melee/energy/vaurca_zweihander,
 /obj/item/melee/energy/vaurca,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/template_noop,
 /area/template_noop)
 "YM" = (

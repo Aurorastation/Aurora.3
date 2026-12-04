@@ -616,7 +616,7 @@
 /obj/random/highvalue/no_weapon,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/cargo)
 "dt" = (
@@ -734,7 +734,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/cargo)
 "dT" = (
@@ -1079,7 +1079,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tramp_freighter/bridge)
 "fp" = (
@@ -1486,7 +1486,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tramp_freighter/bridge)
 "hB" = (
@@ -1776,7 +1776,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/crew_quarters)
 "ja" = (
@@ -2513,7 +2513,7 @@
 	name = "Thruster Compartment"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/starboardthrust)
 "no" = (
@@ -2764,7 +2764,7 @@
 	door_color = "#4d4d4d";
 	name = "Disposals"
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/disposals)
 "ol" = (
@@ -2917,7 +2917,7 @@
 	pixel_y = -3;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/lounge)
 "pf" = (
@@ -3091,7 +3091,7 @@
 	pixel_y = -3;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/lounge)
 "qp" = (
@@ -3290,7 +3290,7 @@
 	name = "Portside Thrust Control"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/portthrust)
 "rl" = (
@@ -3345,7 +3345,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/centralhallway)
 "rF" = (
@@ -3597,7 +3597,7 @@
 	name = "Starboard Thrust Control"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/starboardthrust)
 "sN" = (
@@ -3606,7 +3606,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/freighter_shuttle)
 "sP" = (
@@ -3796,7 +3796,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tramp_freighter/bridge)
 "tF" = (
@@ -3830,7 +3830,7 @@
 	name = "Engineering Storage"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/engi)
 "tK" = (
@@ -3916,7 +3916,7 @@
 	door_color = "#4d4d4d";
 	name = "Hydroponics"
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/hydroponics)
 "uf" = (
@@ -4422,7 +4422,7 @@
 	name = "Crew Amenities"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/centralhallway)
 "wl" = (
@@ -4903,7 +4903,7 @@
 	name = "Thruster Compartment"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/portthrust)
 "yu" = (
@@ -5227,7 +5227,7 @@
 	name = "EVA Storage"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/equipment)
 "zW" = (
@@ -5704,7 +5704,7 @@
 	name = "Captain's Office"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/captain)
 "CH" = (
@@ -6365,7 +6365,7 @@
 	name = "Reactor Chamber"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/power)
 "GN" = (
@@ -6762,7 +6762,7 @@
 	door_color = "#4d4d4d";
 	name = "Anti-Piracy Armory"
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/armory)
 "IV" = (
@@ -7203,7 +7203,7 @@
 	door_color = "#4d4d4d";
 	name = "Captain's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/captain_bed)
 "LI" = (
@@ -7373,7 +7373,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/afthallway)
 "My" = (
@@ -7422,7 +7422,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/kitchen)
 "MC" = (
@@ -7455,7 +7455,7 @@
 	door_color = "#4d4d4d";
 	name = "Reactor Foyer"
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/power)
 "MI" = (
@@ -8224,7 +8224,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/freighter_shuttle{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/freighter_shuttle)
 "QN" = (
@@ -8924,7 +8924,7 @@
 	name = "Atmospherics"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/atmos)
 "UA" = (
@@ -9013,7 +9013,7 @@
 	door_color = "#4d4d4d";
 	name = "Refinery"
 	},
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/refinery)
 "UW" = (
@@ -9453,7 +9453,7 @@
 	name = "Cargo Bay"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/cargo)
 "WD" = (
@@ -9471,7 +9471,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/centralhallway)
 "WF" = (

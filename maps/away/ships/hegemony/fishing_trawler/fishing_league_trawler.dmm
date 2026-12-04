@@ -448,6 +448,14 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/bridge)
+"ek" = (
+/obj/structure/machinery/computer/ship/helm,
+/obj/effect/floor_decal/corner/black{
+	dir = 10
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/bridge)
 "el" = (
 /obj/effect/landmark/entry_point/aft{
 	name = "fore"
@@ -458,14 +466,6 @@
 /obj/effect/map_effect/window_spawner/full/shuttle/mercenary,
 /turf/simulated/floor,
 /area/shuttle/fishing_trawler)
-"es" = (
-/obj/structure/machinery/computer/ship/helm,
-/obj/effect/floor_decal/corner/black{
-	dir = 10
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/bridge)
 "ez" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 8
@@ -628,14 +628,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/bridge)
-"fS" = (
-/obj/structure/table/rack/no_cargo,
-/obj/item/melee/energy/glaive/hegemony,
-/obj/item/rig/industrial/equipped,
-/obj/item/shield/energy/hegemony,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/wood,
-/area/ship/fishing_trawler/Captain)
 "fW" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1
@@ -712,14 +704,6 @@
 /obj/structure/cable/green,
 /turf/simulated/floor/tiled/freezer,
 /area/ship/fishing_trawler/freezer)
-"gv" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/door/airlock/hatch,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/corridor/starboard)
 "gB" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -764,6 +748,20 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/engineering/Starboard)
+"gS" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/multi_tile/glass,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/EVA_port)
 "gU" = (
 /obj/effect/landmark/entry_point/starboard,
 /turf/simulated/wall/shuttle/space_ship/mercenary,
@@ -868,6 +866,11 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/fishing_trawler/corridor/central)
+"hG" = (
+/obj/structure/machinery/computer/ship/helm/terminal,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/fishing_trawler)
 "hI" = (
 /obj/structure/machinery/sparker{
 	pixel_x = -12;
@@ -947,6 +950,19 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/fishing_trawler)
+"iD" = (
+/obj/structure/table/reinforced/steel,
+/obj/item/radio{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/effect/floor_decal/corner/black/full,
+/obj/item/binoculars/high_power,
+/obj/item/binoculars{
+	pixel_y = 6
+	},
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/bridge)
 "iI" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/table/stone/marble,
@@ -998,6 +1014,14 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/fishing_trawler)
+"ja" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/machinery/door/airlock/hatch,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/corridor/port)
 "jf" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
@@ -1046,15 +1070,6 @@
 /obj/effect/floor_decal/corner/green/diagonal,
 /turf/simulated/floor/tiled/white,
 /area/ship/fishing_trawler/medical)
-"jy" = (
-/obj/structure/machinery/door/window{
-	dir = 8;
-	name = "Reception Desk"
-	},
-/obj/effect/floor_decal/corner/blue/diagonal,
-/obj/effect/map_effect/marker/access/req_all/medical_equip,
-/turf/simulated/floor/tiled/freezer,
-/area/ship/fishing_trawler/Captain)
 "jH" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/yellow{
 	dir = 8
@@ -1381,12 +1396,46 @@
 /obj/structure/machinery/firealarm/north,
 /turf/simulated/floor/wood,
 /area/ship/fishing_trawler/Captain)
+"lA" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Atmospherics"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/engineering/Starboard)
 "lD" = (
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/starboard)
+"lK" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_medical{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/medical)
 "lM" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -1511,19 +1560,6 @@
 "mk" = (
 /turf/template_noop,
 /area/space)
-"mq" = (
-/obj/structure/table/reinforced/steel,
-/obj/item/radio{
-	pixel_x = -6;
-	pixel_y = 6
-	},
-/obj/effect/floor_decal/corner/black/full,
-/obj/item/binoculars/high_power,
-/obj/item/binoculars{
-	pixel_y = 6
-	},
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/bridge)
 "mr" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
@@ -1651,20 +1687,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor/tiled/dark/full,
-/area/ship/fishing_trawler/EVA_port)
-"nx" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/multi_tile/glass,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/EVA_port)
 "ny" = (
 /obj/structure/table/stone/marble,
@@ -1803,15 +1825,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
-"ov" = (
-/obj/structure/machinery/door/airlock/hatch,
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor,
-/area/ship/fishing_trawler/engineering/port)
 "oy" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -1983,18 +1996,6 @@
 /obj/effect/map_effect/window_spawner/full/shuttle/mercenary,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_port)
-"pA" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/command{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/bridge)
 "pC" = (
 /obj/structure/machinery/power/apc/south{
 	req_access = list(241)
@@ -2041,6 +2042,24 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/galley)
+"qa" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Reactor"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/engineering/port)
 "qb" = (
 /obj/effect/shuttle_landmark/fishing_trawler/fore{
 	dir = 1
@@ -2095,14 +2114,6 @@
 /obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/engineering/port)
-"qu" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/door/airlock/hatch,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/corridor/port)
 "qy" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
@@ -2115,6 +2126,13 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/EVA_starboard)
+"qA" = (
+/obj/structure/machinery/door/airlock/hatch{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor,
+/area/ship/fishing_trawler/engineering/port)
 "qB" = (
 /obj/structure/mirror{
 	pixel_y = 36
@@ -2247,6 +2265,15 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/bridge)
+"rs" = (
+/obj/structure/machinery/door/airlock/hatch,
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor,
+/area/ship/fishing_trawler/engineering/port)
 "rw" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
@@ -2433,11 +2460,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/fishing_trawler)
-"sY" = (
-/obj/structure/machinery/computer/ship/helm/terminal,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/fishing_trawler)
 "tb" = (
 /obj/structure/machinery/alarm/west,
 /obj/effect/decal/cleanable/spiderling_remains,
@@ -2467,6 +2489,25 @@
 /obj/item/stack/material/graphite/full,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/engineering/port)
+"tk" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/freezer{
+	dir = 4;
+	name = "Freezer"
+	},
+/obj/structure/plasticflaps/airtight,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/freezer)
 "tr" = (
 /turf/simulated/floor/reinforced/carbon_dioxide,
 /area/ship/fishing_trawler/engineering/Starboard)
@@ -2736,21 +2777,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
-"uQ" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/door/airlock/command/gold,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/wood,
-/area/ship/fishing_trawler/bridge)
 "uU" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/machinery/firealarm/east,
@@ -2836,25 +2862,6 @@
 /obj/effect/overmap/visitable/ship/landable/fishing_trawler_shuttle,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/fishing_trawler)
-"vA" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/freezer{
-	dir = 4;
-	name = "Freezer"
-	},
-/obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/freezer)
 "vJ" = (
 /obj/structure/machinery/alarm/east{
 	req_one_access = list(241)
@@ -2892,6 +2899,18 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/engineering/port)
+"vY" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/command{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/bridge)
 "wa" = (
 /obj/structure/machinery/light,
 /obj/structure/cable/green{
@@ -2942,6 +2961,16 @@
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/corridor/central)
+"wp" = (
+/obj/structure/plasticflaps/airtight,
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/door/airlock/freezer{
+	dir = 4;
+	name = "Freezer"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/freezer)
 "wt" = (
 /obj/effect/floor_decal/corner/beige{
 	dir = 5
@@ -3247,24 +3276,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
-"yV" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/door/airlock/engineering{
-	name = "Reactor"
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/engineering/port)
 "za" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
@@ -3368,22 +3379,6 @@
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/corridor/starboard)
-"zR" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/mining{
-	name = "EVA"
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/EVA_starboard)
 "zU" = (
 /obj/structure/railing/mapped,
 /obj/structure/machinery/iff_beacon,
@@ -4001,6 +3996,20 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/corridor/starboard)
+"DV" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/curtain/black,
+/obj/structure/machinery/door/airlock/command/gold{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/wood,
+/area/ship/fishing_trawler/Captain)
 "DX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -4134,16 +4143,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
-"Fk" = (
-/obj/structure/plasticflaps/airtight,
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/door/airlock/freezer{
-	dir = 4;
-	name = "Freezer"
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/freezer)
 "Fm" = (
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
@@ -4213,18 +4212,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/port)
-"FF" = (
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/door/airlock/mining{
-	name = "Crew Bunk"
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/crew_quarters)
 "FI" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -4572,23 +4559,6 @@
 /obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
-"Ja" = (
-/obj/structure/machinery/door/airlock/command{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/steel,
-/area/ship/fishing_trawler/bridge)
 "Je" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/material/hook,
@@ -4673,6 +4643,18 @@
 	pixel_y = 8
 	},
 /turf/simulated/floor/wood,
+/area/ship/fishing_trawler/crew_quarters)
+"JM" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/airlock/mining{
+	name = "Crew Bunk"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/crew_quarters)
 "JQ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -5282,6 +5264,23 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/galley)
+"Oj" = (
+/obj/structure/machinery/door/airlock/command{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/steel,
+/area/ship/fishing_trawler/bridge)
 "Op" = (
 /obj/structure/table/rack/no_cargo,
 /obj/item/trap,
@@ -5317,6 +5316,22 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/engineering/port)
+"OI" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/mining{
+	name = "EVA"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/EVA_starboard)
 "OS" = (
 /obj/effect/shuttle_landmark/fishing_trawler/transit,
 /turf/space/transit/north,
@@ -5488,6 +5503,14 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/ship/fishing_trawler/engineering/port)
+"Qr" = (
+/obj/structure/table/rack/no_cargo,
+/obj/item/melee/energy/glaive/hegemony,
+/obj/item/rig/industrial/equipped,
+/obj/item/shield/energy/hegemony,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/wood,
+/area/ship/fishing_trawler/Captain)
 "Qs" = (
 /obj/effect/map_effect/marker/airlock/external{
 	frequency = 1005;
@@ -5696,6 +5719,14 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/EVA_port)
+"RZ" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/machinery/door/airlock/hatch,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/tiled/dark,
+/area/ship/fishing_trawler/corridor/starboard)
 "Sb" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -5906,6 +5937,21 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/fishing_trawler/kitchen)
+"Tx" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/door/airlock/command/gold,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
+/turf/simulated/floor/wood,
+/area/ship/fishing_trawler/bridge)
 "Tz" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -5952,23 +5998,6 @@
 /obj/structure/closet/crate/freezer,
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/EVA_port)
-"TX" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/engineering{
-	name = "Atmospherics"
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/engineering/Starboard)
 "Ua" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -6188,6 +6217,23 @@
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/engineering/Starboard)
+"Wg" = (
+/obj/effect/floor_decal/corner/blue/diagonal,
+/obj/structure/machinery/door/window{
+	dir = 1;
+	name = "Brig Office"
+	},
+/obj/item/soap,
+/obj/structure/machinery/shower{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/curtain/open/shower,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
+/turf/simulated/floor/tiled/freezer,
+/area/ship/fishing_trawler/crew_quarters)
 "Wi" = (
 /obj/structure/table/wood,
 /obj/effect/floor_decal/spline/fancy/wood,
@@ -6258,23 +6304,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/fishing_trawler/corridor/port)
-"WD" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/glass_medical{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/tiled/dark,
-/area/ship/fishing_trawler/medical)
 "WF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
@@ -6282,23 +6311,6 @@
 /obj/effect/map_effect/window_spawner/full/shuttle/mercenary,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_starboard)
-"WK" = (
-/obj/effect/floor_decal/corner/blue/diagonal,
-/obj/structure/machinery/door/window{
-	dir = 1;
-	name = "Brig Office"
-	},
-/obj/item/soap,
-/obj/structure/machinery/shower{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/curtain/open/shower,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
-/turf/simulated/floor/tiled/freezer,
-/area/ship/fishing_trawler/crew_quarters)
 "WL" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
@@ -6416,20 +6428,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/bridge)
-"XP" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/curtain/black,
-/obj/structure/machinery/door/airlock/command/gold{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor/wood,
-/area/ship/fishing_trawler/Captain)
 "XR" = (
 /obj/effect/landmark/entry_point/port,
 /turf/simulated/wall/shuttle/space_ship/mercenary,
@@ -6563,13 +6561,15 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/port)
-"YV" = (
-/obj/structure/machinery/door/airlock/hatch{
-	dir = 4
+"Zb" = (
+/obj/structure/machinery/door/window{
+	dir = 8;
+	name = "Reception Desk"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
-/turf/simulated/floor,
-/area/ship/fishing_trawler/engineering/port)
+/obj/effect/floor_decal/corner/blue/diagonal,
+/obj/effect/map_effect/marker/access/req_all/medical_equip,
+/turf/simulated/floor/tiled/freezer,
+/area/ship/fishing_trawler/Captain)
 "Zf" = (
 /obj/structure/closet/secure_closet/freezer,
 /obj/effect/floor_decal/industrial/outline/grey,
@@ -34553,7 +34553,7 @@ uk
 ZQ
 ui
 BK
-gv
+RZ
 Cf
 vJ
 zA
@@ -35835,7 +35835,7 @@ gp
 iN
 zq
 gP
-TX
+lA
 Cs
 hn
 rA
@@ -37105,7 +37105,7 @@ mk
 mk
 mk
 ye
-sY
+hG
 iQ
 nA
 BA
@@ -37643,7 +37643,7 @@ nV
 ap
 nV
 od
-zR
+OI
 GT
 NZ
 Be
@@ -37889,7 +37889,7 @@ qO
 mk
 Bh
 Bh
-vA
+tk
 Bh
 Bh
 bD
@@ -38931,7 +38931,7 @@ dn
 DD
 DD
 DD
-Ja
+Oj
 DD
 DD
 DD
@@ -39184,13 +39184,13 @@ Rg
 yr
 zf
 Nm
-fS
+Qr
 DD
 dF
 UR
 pe
 ls
-mq
+iD
 gJ
 mk
 mk
@@ -39956,12 +39956,12 @@ Vl
 KZ
 ZO
 nn
-uQ
+Tx
 rw
 LH
 PY
 hZ
-es
+ek
 uI
 mk
 mk
@@ -40465,7 +40465,7 @@ YO
 WY
 GJ
 dn
-XP
+DV
 dn
 dn
 dn
@@ -40987,7 +40987,7 @@ Pn
 DD
 DD
 DD
-pA
+vY
 DD
 DD
 DD
@@ -41497,7 +41497,7 @@ Mc
 la
 dn
 YB
-jy
+Zb
 Vm
 bd
 Os
@@ -42001,18 +42001,18 @@ qO
 mk
 Bh
 Bh
-Fk
+wp
 Bh
 Bh
 BT
 kq
-nx
+gS
 Dh
 lk
 SV
 XC
 oF
-nx
+gS
 ZM
 lV
 DH
@@ -42523,7 +42523,7 @@ om
 Ad
 JV
 Nx
-WD
+lK
 Ad
 JV
 Vm
@@ -43556,7 +43556,7 @@ Hx
 PQ
 Kz
 jZ
-WK
+Wg
 PQ
 PQ
 PQ
@@ -44059,10 +44059,10 @@ am
 Hr
 ld
 LM
-yV
+qa
 lY
 uX
-FF
+JM
 uW
 Ha
 Mu
@@ -44827,7 +44827,7 @@ fY
 sc
 hK
 Qq
-ov
+rs
 Lu
 Cm
 fY
@@ -45347,7 +45347,7 @@ cW
 fY
 AF
 bi
-qu
+ja
 UC
 tb
 kk
@@ -46108,7 +46108,7 @@ mk
 mk
 Ch
 hr
-YV
+qA
 fY
 wG
 Ba

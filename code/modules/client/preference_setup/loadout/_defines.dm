@@ -20,6 +20,8 @@
 #define LOADOUT_TAG_SPAWNS_IN_STORAGE "Spawns-in-storage"
 /// Misc tag, automatically added to gear that is itself a storage item (bags, belts, pill boxes, etc.)
 #define LOADOUT_TAG_STORAGE "Storage"
+/// Misc tag, automatically added to gear that identifies the character (badges, passports, passcards, visas, dogtags, etc.)
+#define LOADOUT_TAG_IDENTIFICATION "Identification"
 
 // Helper tags for gear without a given restriction. They share the group with the actual restriction tags, so they are mutually exclusive.
 #define LOADOUT_TAG_NO_FACTION "No Faction Restriction"
