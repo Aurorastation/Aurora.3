@@ -42,7 +42,7 @@
 "av" = (
 /obj/structure/machinery/computer/ship/targeting,
 /obj/effect/floor_decal/corner_wide/dark_green/full,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "bl" = (
@@ -217,7 +217,7 @@
 /obj/effect/floor_decal/corner_wide/dark_green{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "eG" = (
@@ -393,7 +393,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "jr" = (
@@ -539,7 +539,7 @@
 /obj/effect/floor_decal/corner_wide/dark_green{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "nB" = (
@@ -993,7 +993,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/computer/ship/targeting,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "zZ" = (
@@ -1291,7 +1291,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "Fj" = (
@@ -1810,7 +1810,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/unathi_pirate_izharshan/operations)
 "RS" = (
@@ -1895,7 +1895,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "Up" = (
@@ -2051,7 +2051,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "WN" = (
@@ -2128,7 +2128,7 @@
 	specialfunctions = 4
 	},
 /obj/structure/table/rack,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/white,
 /area/shuttle/unathi_pirate_izharshan/dorms)
 "Yf" = (
@@ -2202,7 +2202,7 @@
 	pixel_x = -5
 	},
 /obj/item/eftpos,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/unathi_pirate_izharshan/helm)
 "Zj" = (

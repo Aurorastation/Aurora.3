@@ -640,7 +640,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/curtain/black,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/hiskyn_ship/cargobay)
 "acb" = (
@@ -901,7 +901,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/bridge)
 "aeI" = (
@@ -1123,7 +1123,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/engineering)
 "amx" = (
@@ -1271,7 +1271,7 @@
 	name = "Captain's Office"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/captain)
 "are" = (
@@ -1577,7 +1577,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/medbay)
 "aBG" = (
@@ -1874,7 +1874,7 @@
 	name = "Gunnery";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/blaster)
 "aHo" = (
@@ -2407,7 +2407,7 @@
 	name = "Bathroom"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/bathroom)
 "aVy" = (
@@ -3331,7 +3331,7 @@
 	name = "Port Propulsion"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/engineering)
 "fBY" = (
@@ -3721,7 +3721,7 @@
 	name = "Starboard Propulsion"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/engineering)
 "hhv" = (
@@ -4195,7 +4195,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/gunmetal,
 /area/hiskyn_ship/cic)
 "jaX" = (
@@ -5355,7 +5355,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/captain)
 "odb" = (
@@ -5493,7 +5493,7 @@
 	name = "Central Hallway"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/hallf)
 "oIS" = (
@@ -5615,7 +5615,7 @@
 	name = "Cargo Storage Module";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/cargobay)
 "pvA" = (
@@ -6183,7 +6183,7 @@
 	name = "Crew Quarters"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/crew)
 "sgc" = (
@@ -6699,7 +6699,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/hallf)
 "uqk" = (
@@ -6719,7 +6719,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/armory)
 "uqN" = (
@@ -7397,7 +7397,7 @@
 /obj/effect/floor_decal/corner_wide/red{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/gunmetal,
 /area/hiskyn_ship/cic)
 "yeK" = (

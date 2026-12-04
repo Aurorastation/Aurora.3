@@ -45,7 +45,8 @@
 		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
 		return
 
-	owner.say(speech_text)
+	if (!owner.say(speech_text))
+		return
 	var/datum/component/skill/leadership/leadership_skill = owner.GetComponent(LEADERSHIP_SKILL_COMPONENT)
 	if (!leadership_skill)
 		return
@@ -60,18 +61,13 @@
 		return
 	listening -= owner
 
+	var/datum/say_message/msg = owner.build_say_message(speech_text)
 	for (var/mob/player_mob in listening)
-		var/datum/component/morale/receiver_morale = player_mob.GetComponent(MORALE_COMPONENT)
-		if (!receiver_morale)
+		if (!player_mob.client || !player_mob.GetComponent(MORALE_COMPONENT))
 			continue
-
-		if (astype((locate(/datum/moodlet/leadership) in receiver_morale.moodlets), /datum/moodlet)?.get_morale_modifier() >= moodlet_value)
-			receiver_morale.load_moodlet(/datum/moodlet/leadership)?.refresh_moodlet()
-			continue // Don't overwrite stronger moodlets.
-
-		var/datum/moodlet/speech = receiver_morale.load_moodlet(/datum/moodlet/leadership, moodlet_value)
-		speech.refresh_moodlet()
-		speech.moodlet_descriptor += " from [owner.name]."
+		if (!listener_understands_speech(owner, player_mob, msg))
+			continue
+		UNLINT(offer_moodlet(owner, player_mob, moodlet_value))
 
 /datum/action/leadership/proc/deliver_speech_target(mob/owner, mob/target)
 	set waitfor = FALSE // Immediately return control to the caller.
@@ -84,6 +80,9 @@
 
 	owner.visible_message(SPAN_NOTICE("[owner] prepares to deliver a speech."))
 	var/speech_type = GET_SPEECH_TYPE(owner)
+	if (!speech_type)
+		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
+		return
 	var/speech_text = GET_SPEECH_TEXT(owner)
 	if (!speech_text)
 		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
@@ -94,16 +93,25 @@
 			if (get_dist(owner, target) >= 7)
 				to_chat(owner, SPAN_NOTICE("You must be closer to [target] to give them words of encouragement"))
 				return
-			owner.say(speech_text)
+			if (!owner.say(speech_text))
+				return
 		if ("Whisper")
 			if (get_dist(owner, target) >= 2)
 				to_chat(owner, SPAN_NOTICE("You must be adjacent to [target] to whisper them words of encouragement"))
 				return
-			owner.whisper(speech_text)
+			if (!owner.whisper(speech_text))
+				return
 		if ("Emote")
 			if (get_dist(owner, target) >= 7)
 				to_chat(owner, SPAN_NOTICE("You must be closer to [target] to give them words of encouragement"))
+				return
 			owner.emote(speech_text)
+
+	if (speech_type != "Emote")
+		var/datum/say_message/msg = owner.build_say_message(speech_text)
+		if (!listener_understands_speech(owner, target, msg))
+			to_chat(owner, SPAN_NOTICE("[target] cannot understand your speech."))
+			return
 
 	var/datum/component/skill/leadership/leadership_skill = owner.GetComponent(LEADERSHIP_SKILL_COMPONENT)
 	if (!leadership_skill)
@@ -112,6 +120,19 @@
 	var/moodlet_value = leadership_skill.moodlet_value_per_rank * (leadership_skill.skill_level - 1) * leadership_skill.single_target_bonus_mod
 	SEND_SIGNAL(owner, COMSIG_GET_LEADERSHIP_MODIFIERS, &moodlet_value)
 	if (!moodlet_value)
+		return
+
+	UNLINT(offer_moodlet(owner, target, moodlet_value))
+
+/datum/action/leadership/proc/offer_moodlet(mob/owner, mob/target, moodlet_value)
+	set waitfor = FALSE
+	if (!target?.client || !owner)
+		return
+
+	if (tgui_alert(target.client, "Would you like to accept the morale modifier from [owner]'s speech?", "Accept Encouragement", list("Yes", "No")) != "Yes")
+		return
+
+	if (QDELETED(target) || QDELETED(owner))
 		return
 
 	var/datum/component/morale/target_morale = target.GetComponent(MORALE_COMPONENT)

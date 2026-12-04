@@ -1398,7 +1398,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_science_vessel/starboard_hall)
 "dMj" = (
@@ -2175,7 +2175,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/computer/ship/targeting,
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_science_vessel/bridge)
 "fUz" = (
@@ -3855,7 +3855,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/officer)
 "lkY" = (
@@ -4521,7 +4521,7 @@
 	dir = 8;
 	accellimit = 0.005
 	},
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/dominian_science_shuttle)
 "noq" = (
@@ -4978,7 +4978,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/bridge)
 "oEd" = (
@@ -5023,7 +5023,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/bridge)
 "oNj" = (
@@ -6100,7 +6100,7 @@
 /area/ship/dominian_science_vessel/port_hall)
 "sBA" = (
 /obj/structure/machinery/computer/ship/targeting,
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/dominian_science_vessel/bridge)
 "sBG" = (
@@ -6493,7 +6493,7 @@
 /area/ship/dominian_science_vessel/engineering)
 "tCH" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/dominian_science_vessel/bridge)
 "tEo" = (

@@ -18,7 +18,7 @@
 	var/label = ""
 	/// Whether this cartridge type uses object persistence on supported maps.
 	var/is_persistent = FALSE
-	/// Whether this cartridge originated in a non-persistent chemistry dispenser.
+	/// Whether this cartridge was created in or installed into a non-persistent chemistry dispenser.
 	var/tmp/persistence_excluded = FALSE
 	/// Whether object persistence supplied a canonical amount before atom initialization.
 	var/tmp/persistent_stock_loaded = FALSE
@@ -87,7 +87,7 @@
 	else if(istype(dispenser))
 		persistence_excluded = TRUE
 	// Eligible loose cartridges and cartridges supplied by bar/coffee dispensers
-	// persist. Shared types created in a pharmacy/chemistry dispenser do not.
+	// persist. Cartridges created in or installed into pharmacy/chemistry dispensers do not.
 	if(is_persistent && !persistence_excluded && SSpersistence.map_supports_persistence)
 		SSpersistence.objectsRegisterTrack(src)
 

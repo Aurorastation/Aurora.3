@@ -2283,7 +2283,7 @@
 	name = "Cargo Hold";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
