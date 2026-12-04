@@ -52053,30 +52053,8 @@
 	dir = 5
 	},
 /obj/structure/crate_shelf,
-/obj/structure/closet/crate/drop,
-/obj/item/stack/material/plastic/full,
-/obj/item/stack/material/lead{
-	amount = 10
-	},
-/obj/item/stack/material/uranium{
-	amount = 10
-	},
-/obj/item/stack/material/phoron{
-	amount = 20
-	},
-/obj/item/stack/material/plasteel{
-	amount = 20;
-	pixel_y = 4;
-	randpixel = 0
-	},
-/obj/item/stack/material/aluminium/full,
-/obj/item/stack/material/aluminium/full,
-/obj/item/stack/material/glass/full,
-/obj/item/stack/material/glass/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
+/obj/structure/closet/crate/drop/grey/fabrication_materials,
+/obj/structure/closet/crate/tool/machinist,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist)
 "gIO" = (
@@ -181826,7 +181804,6 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/closet/crate/tool/machinist,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "xec" = (
