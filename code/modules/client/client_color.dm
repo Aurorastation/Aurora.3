@@ -122,3 +122,8 @@
 
 /datum/client_color/forensics_noir/New()
 	client_color = color_saturation(-75)
+
+// Aka "Bird vision", a shift to GBU
+/datum/client_color/ultravision
+	client_color = list(0, 0, -0.165, 1, 0, 0.165, 0, 1, 1)
+	priority = 100

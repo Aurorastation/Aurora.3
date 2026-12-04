@@ -548,7 +548,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/messhall)
 "cC" = (
@@ -808,7 +808,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/engineering)
 "dz" = (
@@ -1113,7 +1113,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/himeo_patrol_shuttle{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/ridged,
 /area/shuttle/himeo_patrol/central)
 "eD" = (
@@ -1581,7 +1581,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor,
 /area/himeo_patrol_ship/thruster_starboard)
 "gB" = (
@@ -1827,7 +1827,7 @@
 /obj/structure/weapons_rack{
 	name = "Sidearms"
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark/full,
 /area/himeo_patrol_ship/armoury)
 "hJ" = (
@@ -1842,7 +1842,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/bridge)
 "hL" = (
@@ -2404,7 +2404,7 @@
 /obj/structure/machinery/button/distress{
 	pixel_y = 24
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal,
 /area/himeo_patrol_ship/bridge)
 "jX" = (
@@ -2594,7 +2594,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/barracks)
 "kQ" = (
@@ -2611,7 +2611,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/deck_2_fore)
 "kY" = (
@@ -3613,7 +3613,7 @@
 	},
 /obj/item/storage/belt/utility/full,
 /obj/effect/floor_decal/industrial/outline/engineering,
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal,
 /area/himeo_patrol_ship/engineering)
 "oP" = (
@@ -3725,7 +3725,7 @@
 /area/himeo_patrol_ship/barracks)
 "px" = (
 /obj/structure/machinery/door/window/southleft,
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/shuttle/himeo_patrol/central)
 "pE" = (
@@ -3897,7 +3897,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/eva)
 "qI" = (
@@ -4341,7 +4341,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/infirmary)
 "sE" = (
@@ -4773,7 +4773,7 @@
 	name = "Longarms"
 	},
 /obj/item/gun/projectile/automatic/rifle/shotgun,
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark/full,
 /area/himeo_patrol_ship/armoury)
 "uI" = (
@@ -5473,7 +5473,7 @@
 	id = "himeo_patrol_driver_in";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/reinforced,
 /area/himeo_patrol_ship)
 "xD" = (
@@ -5487,7 +5487,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/eva)
 "xG" = (
@@ -5856,7 +5856,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/engineering)
 "yN" = (
@@ -6123,7 +6123,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/grey{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal,
 /area/himeo_patrol_ship/bridge)
 "zO" = (
@@ -6413,7 +6413,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark,
 /area/himeo_patrol_ship/deck_2_checkpoint)
 "Ba" = (
@@ -6830,7 +6830,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/distribution)
 "Ct" = (
@@ -7343,7 +7343,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/deck_2_fore)
 "EC" = (
@@ -7443,7 +7443,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/firefighting_closet{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal,
 /area/himeo_patrol_ship/bridge)
 "Fa" = (
@@ -7657,7 +7657,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor,
 /area/himeo_patrol_ship/thruster_port)
 "FO" = (
@@ -7710,7 +7710,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/bridge)
 "FT" = (
@@ -8039,7 +8039,7 @@
 /obj/item/gun/energy/blaster/himeo/pistol,
 /obj/item/gun/energy/blaster/himeo/pistol,
 /obj/item/gun/energy/blaster/himeo/pistol,
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark/full,
 /area/himeo_patrol_ship/armoury)
 "HL" = (
@@ -8118,7 +8118,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/infirmary)
 "Ie" = (
@@ -8188,7 +8188,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/ridged,
 /area/shuttle/himeo_patrol/central)
 "IB" = (
@@ -8432,7 +8432,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/deck_2_fore)
 "JJ" = (
@@ -8490,7 +8490,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/distribution)
 "JY" = (
@@ -8564,7 +8564,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark,
 /area/himeo_patrol_ship/blaster)
 "Kq" = (
@@ -9173,7 +9173,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/barracks)
 "Nt" = (
@@ -9361,7 +9361,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark,
 /area/himeo_patrol_ship/deck_2_checkpoint)
 "Oe" = (
@@ -9480,7 +9480,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/armoury)
 "Ox" = (
@@ -9522,7 +9522,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark/full,
 /area/himeo_patrol_ship/autocannon)
 "OH" = (
@@ -9548,7 +9548,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/armoury)
 "OO" = (
@@ -9562,7 +9562,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/infirmary)
 "OP" = (
@@ -9978,7 +9978,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/hydroponics)
 "Qq" = (
@@ -10007,7 +10007,7 @@
 /area/himeo_patrol_ship/blaster)
 "Qt" = (
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/shuttle/himeo_patrol/central)
 "Qu" = (
@@ -10051,7 +10051,7 @@
 	id = "himeo_military_lockdown";
 	name = "COMPLETE LOCKDOWN"
 	},
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/gunmetal,
 /area/himeo_patrol_ship/bridge)
 "QC" = (
@@ -10117,7 +10117,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor,
 /area/himeo_patrol_ship/thruster_port)
 "QT" = (
@@ -10220,7 +10220,7 @@
 	},
 /obj/effect/floor_decal/corner/red/diagonal,
 /obj/effect/floor_decal/industrial/outline/grey,
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/dark,
 /area/himeo_patrol_ship/armoury)
 "Ri" = (
@@ -10794,7 +10794,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/bridge)
 "Tp" = (
@@ -11020,7 +11020,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/space)
 "TZ" = (
@@ -11125,7 +11125,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/deck_2_storage)
 "Ux" = (
@@ -11488,7 +11488,7 @@
 	pixel_x = -1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/tiled/ridged,
 /area/shuttle/himeo_patrol/central)
 "VA" = (
@@ -11516,7 +11516,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/hydroponics)
 "VG" = (
@@ -11552,7 +11552,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/deck_2_interstitial)
 "VS" = (
@@ -11840,7 +11840,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship)
 "Xn" = (
@@ -12198,7 +12198,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec,
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec,
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship)
 "YY" = (

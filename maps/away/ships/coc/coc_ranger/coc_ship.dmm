@@ -130,8 +130,8 @@
 /obj/structure/machinery/computer/ship/targeting{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "ayD" = (
@@ -159,7 +159,7 @@
 /area/ship/ranger_corvette/engine1)
 "aFp" = (
 /obj/structure/machinery/computer/ship/sensors,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)
 "aHv" = (
@@ -363,7 +363,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/janitor)
 "bom" = (
@@ -425,9 +425,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/voidsuits)
 "btv" = (
@@ -519,8 +519,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/shuttle/ranger_shuttle)
 "bMK" = (
@@ -627,9 +627,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/engine1)
 "cjg" = (
@@ -708,8 +708,8 @@
 	pixel_x = -24;
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "crw" = (
@@ -903,8 +903,8 @@
 /obj/effect/landmark/entry_point/south{
 	name = "fore, bridge"
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/shuttle/ranger_shuttle)
 "dwE" = (
@@ -1018,9 +1018,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/engine1)
 "enD" = (
@@ -1287,7 +1287,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/engine2)
 "feu" = (
@@ -1661,8 +1661,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/brig)
 "gjg" = (
@@ -1828,7 +1828,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/cryo)
 "gNW" = (
@@ -1860,7 +1860,7 @@
 	name = "Dormitory";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/crew)
 "gUN" = (
@@ -1928,9 +1928,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "hjK" = (
@@ -1996,9 +1996,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/atmospherics)
 "hvo" = (
@@ -2109,7 +2109,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/crew)
 "ian" = (
@@ -2180,9 +2180,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/brig)
 "ioq" = (
@@ -2302,8 +2302,8 @@
 	id_tag = "ranger_shuttle_dock";
 	name = "Ranger Shuttle docking port controller"
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "iTN" = (
@@ -2395,9 +2395,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "jmN" = (
@@ -2488,7 +2488,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "jwX" = (
@@ -2521,9 +2521,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/munitions)
 "jyH" = (
@@ -2755,8 +2755,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "kJM" = (
@@ -2786,9 +2786,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/munitions)
 "kYl" = (
@@ -2832,8 +2832,8 @@
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/canteen)
 "lgK" = (
@@ -2918,9 +2918,9 @@
 /area/ship/ranger_corvette/munitions)
 "lvN" = (
 /obj/structure/machinery/computer/shuttle_control/explore/ranger_shuttle,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)
 "lxT" = (
@@ -3023,8 +3023,8 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "lTc" = (
@@ -3116,9 +3116,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/canteen)
 "mcD" = (
@@ -3205,9 +3205,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "moB" = (
@@ -3253,8 +3253,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "mvd" = (
@@ -3265,8 +3265,8 @@
 	pixel_x = -24;
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "mzO" = (
@@ -3457,7 +3457,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/medbay)
 "nou" = (
@@ -4066,9 +4066,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/medbay)
 "pHQ" = (
@@ -4168,8 +4168,8 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "qjk" = (
@@ -4235,9 +4235,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "qsf" = (
@@ -4296,9 +4296,9 @@
 	name = "Armory";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "qyq" = (
@@ -4428,7 +4428,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/bathroom)
 "qSw" = (
@@ -4638,7 +4638,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "rBK" = (
@@ -4956,8 +4956,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "sLq" = (
@@ -5041,8 +5041,8 @@
 	dir = 8;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "tas" = (
@@ -5311,9 +5311,9 @@
 /area/ship/ranger_corvette/crew)
 "twl" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)
 "tAd" = (
@@ -5324,7 +5324,7 @@
 /obj/structure/machinery/computer/ship/sensors{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "tBK" = (
@@ -5555,9 +5555,9 @@
 /obj/structure/machinery/computer/ship/helm{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "umS" = (
@@ -5591,8 +5591,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "uoa" = (
@@ -5756,8 +5756,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "uCz" = (
@@ -5979,9 +5979,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/leader)
 "vzk" = (
@@ -6064,8 +6064,8 @@
 	dir = 4;
 	pixel_x = 24
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "vUw" = (
@@ -6285,8 +6285,8 @@
 	pixel_x = -24;
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "wrD" = (
@@ -6440,9 +6440,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "wSM" = (
@@ -6516,8 +6516,8 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/canteen)
 "xrl" = (
@@ -6554,9 +6554,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/engine2)
 "xuX" = (
@@ -6664,9 +6664,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/brig)
 "xPl" = (

@@ -426,7 +426,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/scrapper_ship/bridge)
 "eZ" = (
@@ -859,7 +859,7 @@
 	locked = 1;
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base)
 "jW" = (
@@ -1019,7 +1019,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1404,7 +1404,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1430,7 +1430,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1583,7 +1583,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base/quarters)
 "sR" = (
@@ -1803,7 +1803,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -2030,7 +2030,7 @@
 /obj/effect/shuttle_landmark/tajara_scrapper/hangar{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base)
 "xN" = (
@@ -2640,7 +2640,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base/storage)
 "Gr" = (
@@ -3342,7 +3342,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4032,7 +4032,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4121,7 +4121,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base/atmos)
 "Xh" = (
@@ -4195,7 +4195,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},

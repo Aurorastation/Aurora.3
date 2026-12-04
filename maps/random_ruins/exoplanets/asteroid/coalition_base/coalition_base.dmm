@@ -295,7 +295,7 @@
 /obj/structure/machinery/door/window{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer,
 /area/coalition_base/bathroom)
 "ge" = (
@@ -613,7 +613,7 @@
 	icon_state = "cobweb1"
 	},
 /obj/item/clothing/suit/space/void/coalition,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/eva_prep)
 "ko" = (
@@ -1087,7 +1087,7 @@
 /obj/structure/machinery/door/window,
 /obj/item/clothing/head/helmet/space/void/coalition,
 /obj/item/tank/jetpack/carbondioxide,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/eva_prep)
 "vH" = (
@@ -1102,7 +1102,7 @@
 	maxhealth = 140
 	},
 /obj/structure/machinery/door/window,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/eva_prep)
 "we" = (
@@ -2298,7 +2298,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/engineering)
 "WJ" = (

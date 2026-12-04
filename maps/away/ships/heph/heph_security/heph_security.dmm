@@ -94,7 +94,7 @@
 /area/heph_security_ship/thrusterstarb)
 "aH" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/heph_security)
 "aJ" = (
@@ -208,7 +208,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/dock)
 "bz" = (
@@ -347,7 +347,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/grauwolf)
 "cq" = (
@@ -504,7 +504,7 @@
 	name = "Telecomms";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/plating/cooled,
 /area/heph_security_ship/thrusterport)
 "dJ" = (
@@ -540,7 +540,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/white,
 /area/heph_security_ship/dock)
 "dQ" = (
@@ -566,7 +566,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/bridge)
 "eb" = (
@@ -832,7 +832,7 @@
 /obj/structure/machinery/computer/ship/targeting{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor,
 /area/heph_security_ship/bridge)
 "fF" = (
@@ -1064,7 +1064,7 @@
 /obj/structure/railing/mapped,
 /obj/effect/floor_decal/spline/plain/black,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/carpet/rubber,
 /area/heph_security_ship/francisca)
 "hy" = (
@@ -1141,7 +1141,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/heph_security_ship/brig)
 "ij" = (
@@ -1718,7 +1718,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor,
 /area/heph_security_ship/engineering)
 "lu" = (
@@ -1779,7 +1779,7 @@
 /obj/structure/machinery/computer/ship/helm{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/bridge)
 "lW" = (
@@ -1893,7 +1893,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship)
 "mE" = (
@@ -2009,7 +2009,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor,
 /area/heph_security_ship/medbay)
 "nP" = (
@@ -2192,7 +2192,7 @@
 	dir = 1;
 	name = "Brig Office"
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/heph_security_ship/brig)
 "oN" = (
@@ -2282,7 +2282,7 @@
 	pixel_y = 32
 	},
 /obj/structure/machinery/vending/tool,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor,
 /area/heph_security_ship/engineering)
 "pn" = (
@@ -2311,7 +2311,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/shuttle/heph_security)
 "pv" = (
@@ -2379,7 +2379,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/armory)
 "pI" = (
@@ -2429,7 +2429,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/brig)
 "qf" = (
@@ -2857,7 +2857,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor,
 /area/heph_security_ship/thrusterstarb)
 "sh" = (
@@ -3175,7 +3175,7 @@
 "uJ" = (
 /obj/structure/machinery/computer/shuttle_control/explore/hephsec_shuttle,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/heph_security)
 "uM" = (
@@ -3741,7 +3741,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor,
 /area/heph_security_ship)
 "zL" = (
@@ -3989,7 +3989,7 @@
 	name = "Brig Office Desk"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/heph_security_ship/brig)
 "BH" = (
@@ -4440,7 +4440,7 @@
 /obj/structure/railing/mapped,
 /obj/effect/floor_decal/spline/plain/black,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/carpet/rubber,
 /area/heph_security_ship/grauwolf)
 "FJ" = (
@@ -4469,7 +4469,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/white,
 /area/heph_security_ship/medbay)
 "FU" = (
@@ -4671,7 +4671,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/bridge)
 "Hx" = (
@@ -5683,7 +5683,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/heph_security_ship/francisca)
 "NP" = (
@@ -6557,7 +6557,7 @@
 /obj/structure/machinery/computer/ship/targeting{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled,
 /area/heph_security_ship/bridge)
 "Vy" = (
