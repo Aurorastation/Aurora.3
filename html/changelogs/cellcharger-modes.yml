@@ -12,3 +12,4 @@ changes:
   - bugfix: "Fixed an empty rigged cell stalling the cell charger rack."
   - bugfix: "Fixed batteries being deleted when their cell charger rack was destroyed."
   - imageadd: "The cell charger rack has a new sprite, which shows its stored batteries and charging status."
+  - rscadd: "Maps cell charger racks into the machinist's office and engineering."

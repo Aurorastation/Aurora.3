@@ -31329,6 +31329,7 @@
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 9
 	},
+/obj/structure/machinery/cell_charger/rack,
 /turf/simulated/floor/tiled,
 /area/horizon/engineering/lobby)
 "dWI" = (
@@ -52052,7 +52053,30 @@
 	dir = 5
 	},
 /obj/structure/crate_shelf,
-/obj/structure/closet/crate/tool/machinist,
+/obj/structure/closet/crate/drop,
+/obj/item/stack/material/plastic/full,
+/obj/item/stack/material/lead{
+	amount = 10
+	},
+/obj/item/stack/material/uranium{
+	amount = 10
+	},
+/obj/item/stack/material/phoron{
+	amount = 20
+	},
+/obj/item/stack/material/plasteel{
+	amount = 20;
+	pixel_y = 4;
+	randpixel = 0
+	},
+/obj/item/stack/material/aluminium/full,
+/obj/item/stack/material/aluminium/full,
+/obj/item/stack/material/glass/full,
+/obj/item/stack/material/glass/full,
+/obj/item/stack/material/steel/full,
+/obj/item/stack/material/steel/full,
+/obj/item/stack/material/steel/full,
+/obj/item/stack/material/steel/full,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist)
 "gIO" = (
@@ -85492,34 +85516,10 @@
 /turf/unsimulated/floor/wood,
 /area/antag/raider)
 "kVx" = (
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/glass/full,
-/obj/item/stack/material/glass/full,
-/obj/item/stack/material/aluminium/full,
-/obj/item/stack/material/aluminium/full,
-/obj/item/stack/material/plasteel{
-	amount = 20;
-	pixel_y = 4;
-	randpixel = 0
-	},
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 9
 	},
-/obj/item/stack/material/phoron{
-	amount = 20
-	},
-/obj/item/stack/material/uranium{
-	amount = 10
-	},
-/obj/structure/closet/crate/drop,
-/obj/structure/crate_shelf,
-/obj/item/stack/material/lead{
-	amount = 10
-	},
-/obj/item/stack/material/plastic/full,
+/obj/structure/machinery/cell_charger/rack,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist)
 "kVC" = (
@@ -181826,6 +181826,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/structure/closet/crate/tool/machinist,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "xec" = (
@@ -187641,6 +187642,7 @@
 /area/horizon/hangar/auxiliary)
 "xRo" = (
 /obj/effect/floor_decal/corner_wide/yellow/full,
+/obj/item/radio/intercom/west,
 /turf/simulated/floor/tiled,
 /area/horizon/engineering/lobby)
 "xRu" = (
