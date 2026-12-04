@@ -816,6 +816,9 @@
 	var/turf/above = GET_TURF_ABOVE(current_turf)
 	if(!TURF_IS_MIMICING(above))
 		return FALSE
+	// Follow with the same animation and speed as the mob instead of snapping between tiles.
+	animate_movement = owner.animate_movement
+	set_glide_size(owner.glide_size)
 	forceMove(above)
 	return TRUE
 
