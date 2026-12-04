@@ -50,57 +50,73 @@
 
 /datum/action/ministry/proc/try_give_blessing(mob/target)
 	set waitfor = FALSE
-	switch(tgui_alert(target.client, "Would you like to accept a blessing from [owner]? You will need to remain close to them while they speak it", "Accept Blessing", list("Yes", "No")))
-		if ("Yes")
-			var/blessing_type = tgui_alert(owner.client, "What type of chat message would you like to use for your blessing?", "Say Type", list("Say", "Whisper", "Emote"))
-			var/blessing_text = tgui_input_text(owner, "Write what you wish to say as a blessing for [target].", "Offer Blessing")
-			if (!blessing_text)
-				to_chat(owner, SPAN_NOTICE("You have stopped speaking."))
-				to_chat(target, SPAN_NOTICE("[owner] has stopped speaking."))
+	var/blessing_type = tgui_alert(owner.client, "What type of chat message would you like to use for your blessing?", "Say Type", list("Say", "Whisper", "Emote"))
+	if (!blessing_type)
+		return
+	var/blessing_text = tgui_input_text(owner, "Write what you wish to say as a blessing for [target].", "Offer Blessing")
+	if (!blessing_text)
+		to_chat(owner, SPAN_NOTICE("You have stopped speaking."))
+		return
+
+	if (QDELETED(owner) || QDELETED(target) || !target.client)
+		return
+
+	if (get_dist(owner, target) >= 2)
+		to_chat(owner, SPAN_NOTICE("[target] is too far away to receive a blessing."))
+		to_chat(target, SPAN_NOTICE("[owner] tried to offer a blessing, but you were too far away to receive it."))
+		return
+
+	switch(blessing_type)
+		if ("Say")
+			if (!owner.say(blessing_text))
 				return
-
-			if (get_dist(owner, target) >= 2)
-				to_chat(owner, SPAN_NOTICE("[target] is too far away to receive a blessing."))
-				to_chat(target, SPAN_NOTICE("[owner] tried to offer a blessing, but you were too far away to receive it."))
+		if ("Whisper")
+			if (!owner.whisper(blessing_text))
 				return
+		if ("Emote")
+			owner.emote(blessing_text)
 
-			switch(blessing_type)
-				if ("Say")
-					owner.say(blessing_text)
-				if ("Whisper")
-					owner.whisper(blessing_text)
-				if ("Emote")
-					owner.emote(blessing_text)
-
-			var/datum/component/skill/ministry/ministry_skill = owner.GetComponent(MINISTRY_SKILL_COMPONENT)
-			if (!ministry_skill)
-				return
-
-			var/datum/component/morale/target_morale = target.GetComponent(MORALE_COMPONENT)
-			if (!target_morale)
-				return
-
-			var/moodlet_value = ministry_skill.moodlet_value_per_rank * (ministry_skill.skill_level - 1)
-			if (astype(owner, /mob/living/carbon/human)?.religion == astype(target, /mob/living/carbon/human)?.religion)
-				moodlet_value *= ministry_skill.same_religion_bonus_mod
-
-
-			SEND_SIGNAL(owner, COMSIG_GET_MINISTRY_MODIFIERS, target, &moodlet_value)
-			SEND_SIGNAL(target, COMSIG_RECEIVE_MINISTRY_MODIFIERS, owner, &moodlet_value)
-			if (!moodlet_value)
-				return
-
-			if (astype((locate(/datum/moodlet/ministry_blessing) in target_morale.moodlets), /datum/moodlet)?.get_morale_modifier() >= moodlet_value)
-				target_morale.load_moodlet(/datum/moodlet/ministry_blessing)?.refresh_moodlet()
-				return // Don't overwrite stronger moodlets.
-
-			var/datum/moodlet/blessing = target_morale.load_moodlet(/datum/moodlet/ministry_blessing, moodlet_value)
-			blessing.refresh_moodlet()
-			blessing.moodlet_descriptor += " from [owner.name]."
-
-		if ("No")
-			to_chat(owner, SPAN_NOTICE("[target] has refused your blessing."))
+	if (blessing_type != "Emote")
+		var/datum/say_message/msg = owner.build_say_message(blessing_text)
+		if (!listener_understands_speech(owner, target, msg))
+			to_chat(owner, SPAN_NOTICE("[target] cannot understand your blessing."))
 			return
+
+	var/datum/component/skill/ministry/ministry_skill = owner.GetComponent(MINISTRY_SKILL_COMPONENT)
+	if (!ministry_skill)
+		return
+
+	var/datum/component/morale/target_morale = target.GetComponent(MORALE_COMPONENT)
+	if (!target_morale)
+		return
+
+	var/moodlet_value = ministry_skill.moodlet_value_per_rank * (ministry_skill.skill_level - 1)
+	if (astype(owner, /mob/living/carbon/human)?.religion == astype(target, /mob/living/carbon/human)?.religion)
+		moodlet_value *= ministry_skill.same_religion_bonus_mod
+
+	SEND_SIGNAL(owner, COMSIG_GET_MINISTRY_MODIFIERS, target, &moodlet_value)
+	SEND_SIGNAL(target, COMSIG_RECEIVE_MINISTRY_MODIFIERS, owner, &moodlet_value)
+	if (!moodlet_value)
+		return
+
+	if (tgui_alert(target.client, "Would you like to accept the morale modifier from [owner]'s blessing?", "Accept Blessing", list("Yes", "No")) != "Yes")
+		to_chat(owner, SPAN_NOTICE("[target] has refused your blessing."))
+		return
+
+	if (QDELETED(target) || QDELETED(owner))
+		return
+
+	target_morale = target.GetComponent(MORALE_COMPONENT)
+	if (!target_morale)
+		return
+
+	if (astype((locate(/datum/moodlet/ministry_blessing) in target_morale.moodlets), /datum/moodlet)?.get_morale_modifier() >= moodlet_value)
+		target_morale.load_moodlet(/datum/moodlet/ministry_blessing)?.refresh_moodlet()
+		return // Don't overwrite stronger moodlets.
+
+	var/datum/moodlet/blessing = target_morale.load_moodlet(/datum/moodlet/ministry_blessing, moodlet_value)
+	blessing.refresh_moodlet()
+	blessing.moodlet_descriptor += " from [owner.name]."
 
 /datum/component/skill/ministry
 	/// The action icon stored for this ability.
