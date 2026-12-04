@@ -136,7 +136,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -221,7 +221,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -961,7 +961,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1215,7 +1215,7 @@
 	name = "Food Stand";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/lino/diamond{
 	temperature = 278.15
 	},
@@ -3110,7 +3110,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -3206,7 +3206,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3352,7 +3352,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3742,7 +3742,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3873,7 +3873,7 @@
 	dir = 1
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	name = "cooled floor";
 	temperature = 278
@@ -4314,7 +4314,7 @@
 /obj/structure/machinery/door/window{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},

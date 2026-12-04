@@ -124,6 +124,7 @@
 #define DISABILITY_TRAIT "disability"
 
 #define TRAIT_SOURCE_INHERENT "t_s_inherent"
+#define TRAIT_SOURCE_FLOORING "t_s_flooring"
 /// cannot be removed without admin intervention
 #define ROUNDSTART_TRAIT "roundstart"
 #define CULTURE_TRAIT "culture"
@@ -237,3 +238,5 @@
 
 /// Gloves give you an instant aggressive grab
 #define TRAIT_AGGRESSIVE_GRAB "aggressive_grab"
+/// All living plant/fungal fauna EG: Pine Trees, Walking Mushrooms, Killer Tomatoes
+#define TRAIT_MC_PLANT "plant_fauna"

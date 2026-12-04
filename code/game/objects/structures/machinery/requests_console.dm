@@ -116,6 +116,8 @@ GLOBAL_LIST_INIT_TYPED(allConsoles, /obj/structure/machinery/requests_console, l
 	//Form intregration
 	var/sql_filter_dept = ""
 	var/paperstock = 20
+	/// When the next low-paper reminder may sound.
+	var/next_paper_alert = 0
 	/// Whether this initially mapped Horizon console's paper stock persists between rounds.
 	var/persistent_paperstock = TRUE
 	/// Original map identity used to persist paper stock without persisting the console itself.
@@ -194,14 +196,11 @@ GLOBAL_LIST_INIT_TYPED(allConsoles, /obj/structure/machinery/requests_console, l
 		if(islist(saved_paperstock))
 			SSpersistence.genericSave(/singleton/persistent_type/generic/request_console_paperstock, saved_paperstock, paperstock_persistence_id, expires_in_days = expiration_days)
 
-/obj/structure/machinery/requests_console/mechanics_hints(mob/user, distance, is_adjacent)
-	. += ..()
+/obj/structure/machinery/requests_console/get_persistence_hint()
 	if(paperstock_persistence_id)
 		var/obj/item/paper/paper_type = /obj/item/paper
-		var/persistence_days = initial(paper_type.persistent_objects_expiration_time_days)
-		var/persistence_duration = "[persistence_days] day[(persistence_days != 1) ? "s" : ""]"
-		var/persistence_label = "<i class='fa-solid [FA_ICON_CALENDAR_DAYS]'></i> [persistence_duration]"
-		. += SPAN_TOOLTIP("This is a persistence mechanic. Paper left inside this console remains available between rounds aboard the SCCV Horizon and expires after [persistence_duration].", persistence_label)
+		return persistence_hint("Paper left inside this console remains available between rounds aboard the SCCV Horizon.", initial(paper_type.persistent_objects_expiration_time_days), refreshes_each_round = TRUE)
+	return ..()
 
 /obj/structure/machinery/requests_console/north
 	PRESET_NORTH
@@ -262,6 +261,7 @@ GLOBAL_LIST_INIT_TYPED(allConsoles, /obj/structure/machinery/requests_console, l
 
 /obj/structure/machinery/requests_console/Initialize(mapload, var/dir, var/building = 0)
 	. = ..()
+	next_paper_alert = world.time + 10 MINUTES
 
 	desc = "A console intended to send requests to different departments on the [station_name(TRUE)]."
 	if(building)
@@ -294,6 +294,18 @@ GLOBAL_LIST_INIT_TYPED(allConsoles, /obj/structure/machinery/requests_console, l
 
 	if(!mapload)
 		set_pixel_offsets()
+
+/obj/structure/machinery/requests_console/process(seconds_per_tick)
+	if(paperstock > 4)
+		next_paper_alert = world.time + 10 MINUTES
+		return
+	if(silent || !operable(MAINT|EMPED) || world.time < next_paper_alert)
+		return
+
+	next_paper_alert = world.time + 10 MINUTES
+	playsound(loc, 'sound/machines/twobeep.ogg', 40)
+	var/paper_warning = paperstock <= 0 ? "Out of paper! Please refill the paper tray." : "Paper running low: [paperstock] sheet[paperstock == 1 ? "" : "s"] remaining. Please refill the paper tray."
+	say(paper_warning, message_mods = list(SAY_MOD_VERB = "beeps"))
 
 /obj/structure/machinery/requests_console/set_pixel_offsets()
 	pixel_x = DIR2PIXEL_X(dir)

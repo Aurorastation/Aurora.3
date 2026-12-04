@@ -1359,7 +1359,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/door/urban/metal,
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/firearm_store)
 "aUO" = (
@@ -1498,7 +1498,7 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/urban,
-/obj/effect/map_effect/marker/access/req_one/crevus_the_lock,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_the_lock,
 /turf/simulated/floor/exoplanet/water/alt,
 /area/crevus/inside/the_lock)
 "aYA" = (
@@ -2043,7 +2043,7 @@
 	pixel_x = -1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/crevus_general_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_general_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/general_store)
 "btT" = (
@@ -3914,7 +3914,7 @@
 	pixel_x = -1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/crevus_casino,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_casino,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/casino)
 "cEb" = (
@@ -6449,7 +6449,7 @@
 	dir = 4;
 	id = "crevus_rhan_cresh_office_shutters"
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_rhan_cresh,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_rhan_cresh,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/commercial_complex/rhan_cresh_office)
 "eto" = (
@@ -8392,7 +8392,7 @@
 /obj/item/gun/projectile/pistol/adhomai,
 /obj/item/gun/projectile/pistol/adhomai,
 /obj/structure/weapons_rack,
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/firearm_store)
 "fvv" = (
@@ -11442,7 +11442,7 @@
 "hvW" = (
 /obj/structure/machinery/door/urban/jail_door/rusted,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/crevus_the_lock,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_the_lock,
 /turf/simulated/floor/exoplanet/tiled/dark/full,
 /area/crevus/inside/sewers)
 "hvY" = (
@@ -12982,7 +12982,7 @@
 /obj/structure/machinery/door/urban/metal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_artisan_shop,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_artisan_shop,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/artisan_shop)
 "ixU" = (
@@ -16534,7 +16534,7 @@
 	pixel_y = 22;
 	pixel_x = -1
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_clothing_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_clothing_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/clothing_store)
 "kJd" = (
@@ -17760,7 +17760,7 @@
 /obj/item/gun/projectile/automatic/rifle/adhomian,
 /obj/item/gun/projectile/automatic/rifle/dpra,
 /obj/item/gun/projectile/automatic/rifle/dpra,
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/firearm_store)
 "lug" = (
@@ -19282,7 +19282,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/door/urban/metal,
-/obj/effect/map_effect/marker/access/req_one/crevus_general_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_general_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/general_store)
 "mpR" = (
@@ -22701,7 +22701,7 @@
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
 /obj/structure/weapons_rack,
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/firearm_store)
 "oJH" = (
@@ -23754,7 +23754,7 @@
 /obj/item/gun/projectile/deagle/adhomai,
 /obj/item/gun/projectile/deagle/adhomai,
 /obj/structure/weapons_rack,
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/firearm_store)
 "pvo" = (
@@ -26580,7 +26580,7 @@
 /area/crevus/outside)
 "rpK" = (
 /obj/structure/machinery/door/urban/jail_door,
-/obj/effect/map_effect/marker/access/req_one/crevus_casino,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_casino,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/casino/basement)
 "rpL" = (
@@ -27745,7 +27745,7 @@
 	dir = 4;
 	name = "Storage Room"
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/firearm_store/basement)
 "rYk" = (
@@ -29228,7 +29228,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/door/urban/metal,
-/obj/effect/map_effect/marker/access/req_one/crevus_general_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_general_store,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/commercial_complex/library)
 "sVg" = (
@@ -30533,7 +30533,7 @@
 /obj/structure/machinery/door/urban/metal_red{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store,
 /turf/simulated/floor/cave/adhomai,
 /area/crevus/inside/sewers)
 "tNv" = (
@@ -31563,7 +31563,7 @@
 "uvi" = (
 /obj/structure/machinery/door/urban/jail_door,
 /obj/effect/floor_decal/corner/red/diagonal,
-/obj/effect/map_effect/marker/access/req_one/crevus_azaula_enforcer,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_azaula_enforcer,
 /turf/simulated/floor/lino,
 /area/crevus/inside/restaurant/azaula_enforcers)
 "uvl" = (
@@ -32674,7 +32674,7 @@
 /area/crevus/inside/commercial_complex/rhan_cresh_office)
 "vij" = (
 /obj/structure/machinery/door/urban/jail_door,
-/obj/effect/map_effect/marker/access/req_one/crevus_rhan_cresh,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_rhan_cresh,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/commercial_complex/rhan_cresh_office)
 "vir" = (
@@ -33401,7 +33401,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/crevus_the_lock,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_the_lock,
 /turf/simulated/floor/wood,
 /area/crevus/outside/public_park)
 "vHe" = (
@@ -33970,7 +33970,7 @@
 	dir = 2;
 	id = "crevus_azaula_office_shutters"
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_azaula_enforcer,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_azaula_enforcer,
 /turf/simulated/floor/tiled/dark/full,
 /area/crevus/inside/restaurant/azaula_enforcers)
 "wcA" = (
@@ -37227,7 +37227,7 @@
 	name = "NanoTrasen Pharmacy";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/crevus_nt_pharmacy,
+/obj/effect/map_effect/marker/access/req_one/away/crevus_nt_pharmacy,
 /turf/simulated/floor/tiled/light/full,
 /area/crevus/inside/nt_pharmacy)
 "yio" = (

@@ -201,7 +201,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/anomaly_container,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "be" = (
@@ -551,7 +551,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/portable_atmospherics/canister/empty,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "gi" = (
@@ -570,7 +570,7 @@
 	pixel_y = -1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "go" = (
@@ -852,7 +852,7 @@
 	pixel_y = 5
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "jl" = (
@@ -1051,7 +1051,7 @@
 	pixel_y = -1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "nQ" = (
@@ -1396,7 +1396,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/bridge)
 "tQ" = (
@@ -1754,7 +1754,7 @@
 	pixel_y = 19
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "zV" = (
@@ -1888,7 +1888,7 @@
 	pixel_x = -8
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor,
 /area/shuttle/lone_spacer/storage)
 "CC" = (
@@ -2150,7 +2150,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "Hb" = (
@@ -2188,7 +2188,7 @@
 /obj/structure/noticeboard{
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/lone_spacer/bridge)
 "Ie" = (
@@ -2498,7 +2498,7 @@
 	pixel_y = 5
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/lone_spacer/storage)
 "Ok" = (
