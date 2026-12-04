@@ -1,5 +1,6 @@
 // kasf crewman
 /datum/ghostspawner/human/kasf_crewman
+	starting_education = /singleton/education/offship/soldier
 	short_name = "kasf_crewman"
 	name = "KASF Crewman"
 	desc = "Crew the Konyang Aerospace Forces corvette, and assist in any ship operations as needed. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -46,6 +47,7 @@
 
 // kasf engineer
 /datum/ghostspawner/human/kasf_crewman/engineer
+	starting_education = /singleton/education/offship/engineer
 	short_name = "kasf_engineer"
 	name = "KASF Engineer"
 	desc = "Crew the Konyang Aerospace Forces corvette, and maintain the ship. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -65,6 +67,7 @@
 
 // kasf corpsman
 /datum/ghostspawner/human/kasf_crewman/corpsman
+	starting_education = /singleton/education/offship/medic
 	short_name = "kasf_corpsman"
 	name = "KASF Corpsman"
 	desc = "Crew the Konyang Aerospace Forces corvette, and man the ship's medbay. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -84,6 +87,7 @@
 
 // kasf officer
 /datum/ghostspawner/human/kasf_crewman/officer
+	starting_education = /singleton/education/offship/officer
 	short_name = "kasf_crewman_officer"
 	name = "KASF Officer"
 	desc = "Command the Konyang Aerospace Forces corvette. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
