@@ -20,13 +20,11 @@
 	ref = WEAKREF(reflection)
 
 	GLOB.entered_event.register(loc, reflection, TYPE_PROC_REF(/obj/effect/reflection, update_reflections))
-	GLOB.exited_event.register(loc, reflection, TYPE_PROC_REF(/obj/effect/reflection, remove_reflection))
 
 /obj/structure/mirror/Destroy()
 	var/obj/effect/reflection/reflection = ref.resolve()
 	if(istype(reflection))
 		GLOB.entered_event.unregister(loc, reflection)
-		GLOB.exited_event.unregister(loc, reflection)
 		qdel(reflection)
 		ref = null
 	return ..()
@@ -117,7 +115,7 @@
 	STOP_PROCESSING(SSfast_process, src)
 	vis_contents = null
 	for(var/atom/source as anything in reflections)
-		UnregisterSignal(source, COMSIG_ATOM_DIR_CHANGE)
+		UnregisterSignal(source, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_MOVABLE_MOVED))
 		qdel(reflections[source])
 	reflections = null
 	mirror = null
@@ -129,6 +127,47 @@
 /obj/effect/reflection/proc/source_direction_changed()
 	SIGNAL_HANDLER
 	update_reflections()
+
+/obj/effect/reflection/proc/source_moved(atom/movable/source, atom/old_loc, forced)
+	SIGNAL_HANDLER
+	var/turf/T = get_turf(mirror)
+	var/turf/old_turf = old_loc
+	var/turf/new_turf = source.loc
+	var/atom/movable/mirror_reflection/visual = reflections[source]
+	if(!T || !visual)
+		return
+	var/entering = new_turf == T
+	// Later steps outside the tile must not restart a departing reflection's animation.
+	if(!entering && old_turf != T)
+		return
+	if(!forced && source.animate_movement != NO_STEPS && source.glide_size > 0 && istype(old_turf) && istype(new_turf) && old_turf.z == new_turf.z && get_dist(old_turf, new_turf) == 1)
+		var/delta_x = (new_turf.x - old_turf.x) * world.icon_size
+		var/delta_y = (new_turf.y - old_turf.y) * world.icon_size
+		// North/south mirrors reverse movement in depth without turning the sprite upside-down.
+		if(dir == NORTH || dir == SOUTH)
+			delta_y = -delta_y
+		var/distance = (source.appearance_flags & LONG_GLIDE) ? max(abs(delta_x), abs(delta_y)) : sqrt(delta_x * delta_x + delta_y * delta_y)
+		var/duration = distance / source.glide_size * world.tick_lag
+		animate(visual)
+		visual.pixel_x = entering ? -delta_x : 0
+		visual.pixel_y = entering ? -delta_y : 0
+		visual.motion_end = world.time + duration
+		animate(visual, pixel_x = entering ? 0 : delta_x, pixel_y = entering ? 0 : delta_y, time = duration, easing = LINEAR_EASING)
+		if(!entering)
+			addtimer(CALLBACK(src, PROC_REF(finish_reflection_exit), source, visual), duration)
+	else if(entering)
+		animate(visual)
+		visual.pixel_x = 0
+		visual.pixel_y = 0
+		visual.motion_end = 0
+	else
+		remove_reflection(T, source)
+
+/obj/effect/reflection/proc/finish_reflection_exit(atom/movable/source, atom/movable/mirror_reflection/visual)
+	if(QDELETED(source) || QDELETED(visual))
+		return
+	if(reflections[source] == visual && source.loc != get_turf(mirror) && world.time >= visual.motion_end)
+		remove_reflection(null, source)
 
 /obj/effect/reflection/proc/setup_visuals(target)
 	mirror = target
@@ -158,11 +197,10 @@
 		return
 
 	var/matrix/M = matrix()
-	if(dir == WEST || dir == EAST)
+	if(dir == EAST || dir == WEST)
 		M.Scale(-1, 1)
-	else if(dir == SOUTH|| dir == NORTH)
-		M.Scale(1, -1)
-		pixel_y = mirror.pixel_y + 5
+	pixel_x = mirror.pixel_x
+	pixel_y = mirror.pixel_y
 
 	transform = M
 
@@ -202,22 +240,36 @@
 			reflections[source] = visual
 			add_vis_contents(visual)
 			RegisterSignal(source, COMSIG_ATOM_DIR_CHANGE, PROC_REF(source_direction_changed))
+			if(istype(movable_source))
+				RegisterSignal(source, COMSIG_MOVABLE_MOVED, PROC_REF(source_moved))
+		// The copied appearance is an overlay, so its directional sprites inherit this holder's dir.
+		visual.dir = get_reflected_dir(source.dir)
 		if(visual.source_appearance != source.appearance || visual.distorted != distorted)
-			visual.appearance = copy_reflection_appearance(source.appearance, source.plane)
+			// Keep the copied sprite separate from the holder's movement animation.
+			var/mutable_appearance/reflected_appearance = copy_reflection_appearance(source.appearance, source.plane)
+			reflected_appearance.dir = visual.dir
+			visual.overlays = list(reflected_appearance)
+			visual.layer = source.layer
 			visual.source_appearance = source.appearance
 			visual.distorted = distorted
-			if(distorted)
-				visual.filters += blur_filter
+			visual.filters = distorted ? list(blur_filter) : null
 		visual.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 		visual.invisibility = source.invisibility
 	for(var/atom/source as anything in reflections.Copy())
-		if(!(source in visible_sources))
+		var/atom/movable/mirror_reflection/visual = reflections[source]
+		if(!(source in visible_sources) && world.time >= visual.motion_end)
 			remove_reflection(T, source)
+
+/obj/effect/reflection/proc/get_reflected_dir(source_dir)
+	// An above-tile mirror faces south; a below-tile mirror already shares the sprite's front/back orientation.
+	if(dir == SOUTH)
+		return (source_dir & ~(NORTH | SOUTH)) | ((source_dir & NORTH) ? SOUTH : 0) | ((source_dir & SOUTH) ? NORTH : 0)
+	return source_dir
 
 /obj/effect/reflection/proc/remove_reflection(turf/T, atom/source)
 	var/atom/movable/mirror_reflection/visual = reflections[source]
 	if(visual)
-		UnregisterSignal(source, COMSIG_ATOM_DIR_CHANGE)
+		UnregisterSignal(source, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_MOVABLE_MOVED))
 		remove_vis_contents(visual)
 		reflections -= source
 		qdel(visual)
@@ -243,11 +295,14 @@
 
 // These copies only exist in the mirror's visual contents, so every sprite shares its masked plane.
 /atom/movable/mirror_reflection
+	appearance_flags = KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
 	vis_flags = VIS_INHERIT_PLANE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	blocks_emissive = EMISSIVE_BLOCK_NONE
 	var/source_appearance
 	var/distorted = FALSE
+	/// Retain a departing reflection until its glide has completed.
+	var/motion_end = 0
 
 /obj/item/mirror
 	name = "mirror"
