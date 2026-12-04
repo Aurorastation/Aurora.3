@@ -72,6 +72,9 @@
 	if(affecting.anchored || !assailant.Adjacent(victim))
 		return INITIALIZE_HINT_QDEL
 
+	if(HAS_TRAIT(affecting, TRAIT_LEANING))
+		affecting.stop_leaning()
+
 	affecting.grabbed_by += src
 
 	hud = new /atom/movable/screen/grab(src)
