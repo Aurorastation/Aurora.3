@@ -417,7 +417,10 @@
 	name = "smooth grate"
 	icon_state = "grate_smooth_map"
 	base_icon_state = "grate_smooth"
-	color = null
+
+/obj/structure/lattice/catwalk/indoor/grate/smooth/light
+	name = "light smooth grate"
+	color = COLOR_GRAY70
 
 /obj/structure/lattice/catwalk/indoor/urban
 	name = "grate"
