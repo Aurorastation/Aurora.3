@@ -64,7 +64,8 @@
 	food_quality = quality
 	RegisterSignal(parent, COMSIG_FOOD_EATEN, PROC_REF(handle_eaten), override = TRUE)
 
-	if (!isatom(parent))
+	// Utensils carry a bite's morale effect without changing their own name.
+	if (!istype(parent, /obj/item/reagent_containers/food))
 		return
 
 	switch (food_quality)
@@ -96,13 +97,13 @@
 
 	return ..()
 
-/// Copies this component onto another food item, such as the slices of a sliced pizza.
+/// Copies this component onto another food item or a utensil carrying a bite.
 /datum/component/food_moodlet_provider/proc/copy_to(atom/target)
 	if (!target)
 		return
 	target.AddComponent(/datum/component/food_moodlet_provider, moodlet_value, overwrite_moodlet, food_quality)
 
-/datum/component/food_moodlet_provider/proc/handle_eaten(obj/item/reagent_containers/food/owner, mob/eater, mob/feeder)
+/datum/component/food_moodlet_provider/proc/handle_eaten(atom/owner, mob/eater, mob/feeder)
 	SIGNAL_HANDLER
 	if (QDELING(src) || !eater)
 		return
