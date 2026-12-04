@@ -556,6 +556,8 @@ emp_act
 
 	if (!attempt_grab(user))
 		return
+	if(!user.pay_grab_cost())
+		return
 
 	if(src.w_uniform)
 		src.w_uniform.add_fingerprint(src)

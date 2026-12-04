@@ -5,6 +5,34 @@
 /mob/living/proc/attempt_grab(var/mob/living/grabber)
 	return 1
 
+/// Pays for initiating a grab. Upgrading or maintaining a grab does not use this.
+/mob/living/proc/pay_grab_cost()
+	if(isipc(src))
+		var/mob/living/carbon/human/H = src
+		var/obj/item/cell/cell = astype(H.internal_organs_by_name[BP_CELL], /obj/item/organ/internal/machine/power_core)?.cell
+		if(!cell || cell.charge < cell.maxcharge / 40)
+			to_chat(src, SPAN_WARNING("You don't have enough power to grab someone!"))
+			return FALSE
+		cell.use(cell.maxcharge / 40)
+		return TRUE
+	if(max_stamina <= 0)
+		var/nutrition_cost = max_nutrition / 10
+		if(nutrition < nutrition_cost)
+			to_chat(src, SPAN_WARNING("You don't have enough energy to grab someone!"))
+			return FALSE
+		nutrition -= nutrition_cost
+		return TRUE
+	var/stamina_cost = GRAB_STAMINA_COST
+	if(iscarbon(src))
+		var/mob/living/carbon/C = src
+		if(C.is_drowsy())
+			stamina_cost *= 1.25
+	if(stamina < stamina_cost)
+		to_chat(src, SPAN_WARNING("You're too tired to grab someone!"))
+		return FALSE
+	stamina -= stamina_cost
+	return TRUE
+
 /**
  * Returns the maximum mass, in kilograms, that this mob can comfortably lift.
  * Conditioning modifies effective mass, while species strength supplies the
