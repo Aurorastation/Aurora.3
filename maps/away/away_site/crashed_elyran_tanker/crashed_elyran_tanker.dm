@@ -30,7 +30,7 @@
 		"nav_crashed_elyran_tanker_west",
 	)
 	initial_restricted_waypoints = list(
-		"Intrepid" = list("nav_crashed_elyran_tanker_dock_aft_intrepid", "nav_crashed_elyran_tanker_dock_starboard_intrepid"),
+		"Intrepid" = list("nav_crashed_elyran_tanker_dock_aft_intrepid"),
 	)
 
 // ---------------- landmarks
@@ -45,12 +45,6 @@
 /obj/effect/shuttle_landmark/nav_crashed_elyran_tanker/dock_starboard
 	name = "Starboard Dock"
 	landmark_tag = "nav_crashed_elyran_tanker_dock_starboard"
-
-/obj/effect/shuttle_landmark/nav_crashed_elyran_tanker/dock_starboard_intrepid
-	name = "Intrepid Starboard Dock"
-	landmark_tag = "nav_crashed_elyran_tanker_dock_starboard_intrepid"
-	// The Intrepid's two-wide forward airlock needs an anchor one tile west of the generic dock.
-	dir = SOUTH
 
 /obj/effect/shuttle_landmark/nav_crashed_elyran_tanker/east
 	name = "Navpoint East"
