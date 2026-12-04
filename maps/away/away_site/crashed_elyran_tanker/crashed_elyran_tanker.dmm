@@ -3515,6 +3515,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
+/obj/effect/shuttle_landmark/nav_crashed_elyran_tanker/dock_starboard_intrepid,
 /turf/simulated/floor,
 /area/crashed_elyran_tanker/crew)
 "JM" = (
