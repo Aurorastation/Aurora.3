@@ -11,3 +11,4 @@ changes:
   - bugfix: "Fixed a cell charger rack cell escaping EMPs while the rack was unpowered or broken."
   - bugfix: "Fixed an empty rigged cell stalling the cell charger rack."
   - bugfix: "Fixed batteries being deleted when their cell charger rack was destroyed."
+  - imageadd: "The cell charger rack has a new sprite, which shows its stored batteries and charging status."

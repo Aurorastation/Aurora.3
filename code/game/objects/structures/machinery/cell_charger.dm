@@ -181,7 +181,7 @@
 	name = "cell charger rack"
 	desc = "A large rack capable of storing and charging power cells, mech power cores, and computer batteries, either one at a time or all at once."
 	icon = 'icons/obj/power.dmi'
-	icon_state = "gsmes"
+	icon_state = "cellcharger"
 	density = TRUE
 	component_types = list(
 		/obj/item/circuitboard/cell_charger/rack,
@@ -192,6 +192,73 @@
 	var/max_cells = 10
 	/// How charging power is distributed, either CELL_RACK_SEQUENTIAL or CELL_RACK_SIMULTANEOUS.
 	var/charge_mode = CELL_RACK_SEQUENTIAL
+	/// The battery shown in each slot of the sprite, so that batteries stay put when others are removed.
+	var/list/battery_slots = new /list(10)
+	/// Pixel offset of each slot, in the same order as battery_slots.
+	var/static/list/slot_offsets = list(
+		list(-11, 9), list(-4, 9),
+		list(-11, 4), list(-4, 4),
+		list(-11, -1), list(-4, -1),
+		list(-11, -6), list(-4, -6),
+		list(-11, -11), list(-4, -11)
+	)
+
+/obj/structure/machinery/cell_charger/rack/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	if(!get_stored_cell(arrived))
+		return
+	var/free_slot = battery_slots.Find(null)
+	if(free_slot)
+		battery_slots[free_slot] = arrived
+		queue_icon_update()
+
+/obj/structure/machinery/cell_charger/rack/Exited(atom/movable/gone, direction)
+	. = ..()
+	var/slot = battery_slots.Find(gone)
+	if(slot)
+		battery_slots[slot] = null
+		queue_icon_update()
+
+/// Whether any stored cell needs charge but cannot take it.
+/obj/structure/machinery/cell_charger/rack/proc/has_faulty_cell()
+	for(var/obj/item/battery_item in contents)
+		var/obj/item/cell/cell = get_stored_cell(battery_item)
+		if(cell && !can_charge_cell(cell) && (QDELETED(cell) || !cell.fully_charged()))
+			return TRUE
+	return FALSE
+
+/obj/structure/machinery/cell_charger/rack/update_icon()
+	ClearOverlays()
+	update_emissive_blocker()
+
+	var/powered_on = !INOPERABLE(src) && anchored
+
+	for(var/slot in 1 to length(battery_slots))
+		if(!battery_slots[slot])
+			continue
+		var/list/offset = slot_offsets[slot]
+		add_slot_overlay(mutable_appearance(icon, "charger_cell"), offset)
+		if(powered_on)
+			add_slot_overlay(mutable_appearance(icon, "charger_indicator"), offset)
+			add_slot_overlay(emissive_appearance(icon, "charger_indicator"), offset)
+
+	var/screen_state
+	if(stat & NOPOWER || !anchored)
+		return
+	else if((stat & BROKEN) || has_faulty_cell())
+		screen_state = "cscreen_error"
+	else if(length(get_charge_queue()))
+		screen_state = "cscreen_charge"
+	else
+		screen_state = "cscreen_ready"
+	AddOverlays(mutable_appearance(icon, screen_state))
+	AddOverlays(emissive_appearance(icon, screen_state))
+
+/// Adds an overlay shifted into one of the rack's battery slots.
+/obj/structure/machinery/cell_charger/rack/proc/add_slot_overlay(mutable_appearance/overlay, list/offset)
+	overlay.pixel_x = offset[1]
+	overlay.pixel_y = offset[2]
+	AddOverlays(overlay)
 
 /obj/structure/machinery/cell_charger/rack/Destroy()
 	// Stored batteries survive the destruction of the rack.
@@ -359,7 +426,10 @@
 		to_chat(user, SPAN_WARNING("Remove the stored batteries first!"))
 		return TRUE
 
-	return ..()
+	. = ..()
+	// Securing or unsecuring the rack turns its screen on or off.
+	if(!QDELETED(src))
+		update_icon()
 
 /obj/structure/machinery/cell_charger/rack/attack_hand(mob/user)
 	ui_interact(user)
