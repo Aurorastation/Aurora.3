@@ -238,9 +238,28 @@
 			continue
 		var/list/offset = slot_offsets[slot]
 		add_slot_overlay(mutable_appearance(icon, "charger_cell"), offset)
-		if(powered_on)
-			add_slot_overlay(mutable_appearance(icon, "charger_indicator"), offset)
-			add_slot_overlay(emissive_appearance(icon, "charger_indicator"), offset)
+		if(!powered_on)
+			continue
+
+		// Green once full, red while charging, and unlit while waiting or unable to charge.
+		var/obj/item/cell/cell = get_stored_cell(battery_slots[slot])
+		var/indicator_color
+		if(cell.fully_charged())
+			indicator_color = COLOR_BRIGHT_GREEN
+		else if(can_charge_cell(cell) && (charge_mode == CELL_RACK_SIMULTANEOUS || cell == charging))
+			indicator_color = COLOR_RED_LIGHT
+		else
+			continue
+
+		var/mutable_appearance/indicator = mutable_appearance(icon, "charger_indicator", appearance_flags = RESET_COLOR)
+		indicator.color = indicator_color
+		add_slot_overlay(indicator, offset)
+		add_slot_overlay(emissive_appearance(icon, "charger_indicator"), offset)
+
+	// An open maintenance panel switches the screen off.
+	if(panel_open)
+		AddOverlays(mutable_appearance(icon, "charger_panel"))
+		return
 
 	var/screen_state
 	if(stat & NOPOWER || !anchored)
@@ -249,8 +268,10 @@
 		screen_state = "cscreen_error"
 	else if(length(get_charge_queue()))
 		screen_state = "cscreen_charge"
-	else
+	else if(cell_count())
 		screen_state = "cscreen_ready"
+	else
+		screen_state = "cscreen_standby"
 	AddOverlays(mutable_appearance(icon, screen_state))
 	AddOverlays(emissive_appearance(icon, screen_state))
 
@@ -552,6 +573,8 @@
 		var/obj/item/cell/cell = get_stored_cell(battery_item)
 		if(cell && cell != hit_by_parent)
 			cell.emp_act(severity)
+	// Drained cells need charging again, and their indicators updating.
+	restart_charging()
 
 /obj/structure/machinery/cell_charger/rack/power_change()
 	. = ..()
