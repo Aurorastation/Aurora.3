@@ -16,10 +16,12 @@
 			else
 				return
 			playsound(src, 'sound/items/crowbar_tile.ogg', 80, 1)
-			if(flooring.covers_open_space)
-				if(recover_material)
-					flooring.drop_build_stack(src)
-				ChangeToOpenturf()
+			if(flooring_open_base)
+				var/singleton/flooring/removed_flooring = flooring
+				decals = null
+				var/turf/open_base = ChangeTurf(flooring_open_base)
+				if(recover_material && open_base)
+					removed_flooring.drop_build_stack(open_base)
 			else
 				make_plating(recover_material)
 			return

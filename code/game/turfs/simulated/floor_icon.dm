@@ -61,16 +61,10 @@
 								AddOverlays(get_flooring_overlay("[flooring.icon]_[flooring.icon_base]-edge-[direction]", "[flooring.icon_base]_edges", direction,(flooring.flags & TURF_OFFSET_EDGES)))
 
 		if(!isnull(broken) && (flooring.flags & TURF_CAN_BREAK))
-			if(flooring.has_damage_state)
-				AddOverlays(get_damage_overlay("[flooring.icon_base]_broken[broken]", flooring_icon = flooring.icon, flooring_color = flooring.damage_uses_color ? flooring.color : null)) //example, material floors damage. like diamond_broken0.
-			else // EVERYTHING BELOW, SEE DAMAGE.DMI
-				AddOverlays(get_damage_overlay("[broken_overlay ? "[broken_overlay]_" : ""]broken[broken]", BLEND_MULTIPLY, flooring_color = flooring.damage_uses_color ? flooring.color : null)) //example, broken overlay. carpet_broken0.
+			AddOverlays(flooring.get_break_overlay(src))
 
 		if(!isnull(burnt) && (flooring.flags & TURF_CAN_BURN))
-			if(flooring.has_burn_state)
-				AddOverlays(get_damage_overlay("[flooring.icon_base]_burned[broken]", flooring_icon = flooring.icon, flooring_color = flooring.damage_uses_color ? flooring.color : null))
-			else
-				AddOverlays(get_damage_overlay("[burned_overlay ? "[burned_overlay]_" : ""]burned[burnt]"))
+			AddOverlays(flooring.get_burn_overlay(src))
 
 	if(floor_rusted)
 		var/severity = clamp(round(floor_rust_severity), 1, 3)
@@ -141,6 +135,19 @@
 		I.turf_decal_layerise()
 		flooring_cache[cache_key] = I
 	return flooring_cache[cache_key]
+
+/singleton/flooring/proc/get_break_overlay(turf/simulated/floor/floor)
+	var/damage_color = damage_uses_color ? color : null
+	if(has_damage_state)
+		return floor.get_damage_overlay("[icon_base]_broken[floor.broken]", flooring_icon = icon, flooring_color = damage_color)
+	var/prefix = floor.broken_overlay ? "[floor.broken_overlay]_" : ""
+	return floor.get_damage_overlay("[prefix]broken[floor.broken]", BLEND_MULTIPLY, flooring_color = damage_color)
+
+/singleton/flooring/proc/get_burn_overlay(turf/simulated/floor/floor)
+	if(has_burn_state)
+		return floor.get_damage_overlay("[icon_base]_burned[floor.broken]", flooring_icon = icon, flooring_color = damage_uses_color ? color : null)
+	var/prefix = floor.burned_overlay ? "[floor.burned_overlay]_" : ""
+	return floor.get_damage_overlay("[prefix]burned[floor.burnt]")
 
 /singleton/flooring/proc/test_link(turf/origin, turf/T)
 	var/is_linked = FALSE

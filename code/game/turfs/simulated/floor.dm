@@ -25,6 +25,8 @@
 	var/flooring_override
 	var/initial_flooring
 	var/singleton/flooring/flooring
+	/// Open turf that was covered by the installed flooring, or null if it was built on plating.
+	var/turf/flooring_open_base
 	var/mineral = MATERIAL_STEEL
 	/// Player-applied tint on the installed flooring.
 	var/floor_paint_color
@@ -123,6 +125,7 @@
 		if(place_product)
 			flooring.drop_build_stack(src)
 		change_flooring(null)
+	flooring_open_base = null
 
 	broken = null
 	burnt = null

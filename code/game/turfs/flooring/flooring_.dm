@@ -29,6 +29,8 @@
 	/// Whether a newly installed tile starts rusted.
 	var/starts_rusted = FALSE
 	var/damage_temperature
+	/// Extra blast absorption while installed. Reinforced finishes resist cracking from light blasts.
+	var/blast_reinforcement = 0
 	var/apply_thermal_conductivity
 	var/apply_heat_capacity
 
@@ -38,7 +40,7 @@
 	var/build_material
 	var/build_cost = 1  // Stack units.
 	var/build_time = 0  // BYOND ticks.
-	/// Installed in an opening and leaves an opening when removed with a crowbar.
+	/// Installs over open space instead of exposed plating.
 	var/covers_open_space = FALSE
 
 	var/descriptor = "tiles"
@@ -63,10 +65,12 @@
 	//There are no lists for spaces
 
 /singleton/flooring/proc/on_install(turf/simulated/floor/floor)
-	return
+	if(blast_reinforcement)
+		floor.explosion_resistance += blast_reinforcement
 
 /singleton/flooring/proc/on_remove(turf/simulated/floor/floor)
-	return
+	if(blast_reinforcement)
+		floor.explosion_resistance -= blast_reinforcement
 
 /singleton/flooring/proc/get_base_icon_state(turf/simulated/floor/floor)
 	return icon_base
@@ -133,9 +137,12 @@
 		return TRUE
 
 	var/turf/simulated/floor/floor = target
-	if(covers_open_space)
+	var/open_base
+	if(!istype(floor))
+		open_base = target.type
 		floor = target.ChangeTurf(/turf/simulated/floor/airless)
 	floor.set_flooring(src)
+	floor.flooring_open_base = open_base
 	if(placement_dir)
 		floor.set_dir(placement_dir)
 	floor.update_icon(TRUE)

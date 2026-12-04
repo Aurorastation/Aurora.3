@@ -209,9 +209,11 @@
 
 /turf/simulated/floor/transport_properties_from(turf/simulated/floor/other)
 	. = ..()
-	if(. && flooring != other.flooring)
-		change_flooring(other.flooring)
-		update_icon(TRUE)
+	if(.)
+		flooring_open_base = other.flooring_open_base
+		if(flooring != other.flooring)
+			change_flooring(other.flooring)
+			update_icon(TRUE)
 
 // Copies this turf to other, overwriting it.
 // Returns a ref to the other turf post-change.
@@ -261,6 +263,7 @@
 	.=..()
 	var/flooring_changed = other.flooring != flooring
 	other.change_flooring(flooring)
+	other.flooring_open_base = flooring_open_base
 	other.floor_rusted = floor_rusted
 	other.floor_rust_severity = floor_rust_severity
 	other.floor_rust_pattern = floor_rust_pattern
