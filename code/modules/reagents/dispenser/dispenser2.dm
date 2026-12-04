@@ -37,6 +37,12 @@
 	/// Allow these cans/glasses/condiment bottles but forbid ACTUAL food.
 	var/list/drink_accepted = list(/obj/item/reagent_containers/food/drinks, /obj/item/reagent_containers/food/condiment)
 
+/obj/structure/machinery/chemical_dispenser/get_persistence_hint()
+	if(persistent_cartridge_id)
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge_type = /obj/item/reagent_containers/chem_disp_cartridge
+		return persistence_hint("Eligible cartridges and their remaining original reagent stock carry over between rounds aboard the SCCV Horizon. Cartridges left installed return to this dispenser. Missing preset cartridges are replaced empty.", initial(cartridge_type.persistent_objects_expiration_time_days))
+	return ..()
+
 /obj/structure/machinery/chemical_dispenser/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "It has [cartridges.len] cartridges installed, and has space for [DISPENSER_MAX_CARTRIDGES - cartridges.len] more."
@@ -119,8 +125,12 @@
 
 	cartridges[C.label] = C
 	sortTim(cartridges, GLOBAL_PROC_REF(cmp_text_asc))
+	// Chemistry dispensers exclude even previously tracked cartridges from persistence.
+	if(!persistent_cartridges)
+		C.persistence_excluded = TRUE
+		SSpersistence.objectsDeregisterTrack(C)
 	// Register eligible loose cartridges inserted into a mapped persistent dispenser.
-	if(C.is_persistent && !C.persistence_excluded)
+	else if(C.is_persistent && !C.persistence_excluded)
 		if(persistent_cartridge_id && SSpersistence.map_supports_persistence)
 			SSpersistence.objectsRegisterTrack(C)
 	SStgui.update_uis(src)
@@ -210,10 +220,13 @@
 	data["is_beaker_loaded"] = !!container
 	data["beaker_max_volume"] = container?.reagents?.maximum_volume
 	data["beaker_current_volume"] = container?.reagents?.total_volume
+	var/pharm_skill = get_pharmacology_skill(user)
+	var/obfuscate_chems = !accept_drinking && (pharm_skill <= SKILL_LEVEL_UNFAMILIAR)
 	var/list/beakerD = list()
 	for(var/_R in container?.reagents?.reagent_volumes)
 		var/singleton/reagent/R = GET_SINGLETON(_R)
-		beakerD += list(list("name" = R.name, "volume" = REAGENT_VOLUME(container.reagents, _R)))
+		var/display_name = (obfuscate_chems && !is_basic_everyday_reagent(R)) ? "Unknown Reagent" : R.name
+		beakerD += list(list("name" = display_name, "volume" = REAGENT_VOLUME(container.reagents, _R)))
 	data["beaker_contents"] = beakerD
 	var/list/chemicals = list()
 	for(var/label in cartridges)
@@ -243,8 +256,13 @@
 			var/label = params["dispense"]
 			if(cartridges[label] && container?.is_open_container())
 				var/obj/item/reagent_containers/chem_disp_cartridge/C = cartridges[label]
+				var/dispense_amount = amount
+				if(!accept_drinking && get_pharmacology_skill(usr) <= SKILL_LEVEL_UNFAMILIAR)
+					var/jitter = pick(-3, -2, -1, 1, 2, 3)
+					dispense_amount = clamp(amount + jitter, 1, container?.reagents?.maximum_volume || 120)
+					to_chat(usr, SPAN_WARNING("Unfamiliar with the dispenser's calibration, you clumsily dispense [dispense_amount] units instead of [amount]!"))
 				playsound(src.loc, 'sound/machines/reagent_dispense.ogg', 25, 1)
-				C.reagents.trans_to(container, amount)
+				C.reagents.trans_to(container, dispense_amount)
 				. = TRUE
 
 		if("ejectBeaker")

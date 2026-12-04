@@ -368,3 +368,93 @@
   - bugfix: Fixed several explosive implant issues involving limb detonation sounds,
       EMP behavior, deadman processing and activation, outfit implantation, and configuration
       prompts.
+2026-11-28:
+  Casper3667:
+  - bugfix: Double doors now keep their sprites aligned with their occupied turfs
+      when a shuttle rotates.
+  DreamySkrell:
+  - refactor: 'Refactored access defines: moved them out of code/__DEFINES/access.dm
+      and split them into separate horizon/centcomm/away files and subtypes.'
+  - refactor: Added access markers to all maps, replacing hard-coded door access vars.
+  - code_imp: Added a unit test for access.
+  - code_imp: Added dmm helper scripts in tools/dmm_py_scripts for searching and editing
+      maps.
+  FabianK3:
+  - bugfix: Fixed telecrystal and bluecrystal duplication when splitting preset stacks.
+  GeneralCamo:
+  - qol: Lore radios and megaphones now display long overhead speech in successive
+      chunks, splitting at word boundaries where possible.
+  - qol: Overhead speech now measures its text height to accommodate wrapped messages.
+  - bugfix: Overhead speech duration now follows the displayed text length instead
+      of the full, truncated message.
+  - qol: Lore radios retain normal-sized overhead text and use the whisper font at
+      low volume. Megaphones retain amplified text.
+  - qol: Replaced Small Fonts text on HUD counters and map overlays with the bundled
+      pixel fonts.
+  - imageadd: Updated overhead speech icons to TG's versions.
+  - qol: Emotes are no longer automatically italicized in chat.
+  - bugfix: Fixed light-theme heading spacing, MOTD link colors, and the root stylesheet
+      selector.
+  - code_imp: Converted font datums to singletons and removed redundant and obsolete
+      chat styles.
+  Hellfirejag:
+  - rscadd: Fully implemented the Pharmacology skill.
+  - rscadd: Pharmacology rank now governs visual reagent identification in beakers
+      and pills, scaling from rounded volume estimates at Unfamiliar to exact reagent
+      and volume identification (excluding spectro-hidden compounds) at Professional.
+  - rscadd: Trained+ Pharmacology highlights active medication overdoses on Health
+      and Breath Analyzers, and improves Mass Spectrometer and Reagent Scanner detail
+      up to full quantitative and spectro-hidden breakdowns at Professional.
+  - rscadd: Unfamiliar Pharmacology users now see unfamiliar cartridges and reagents
+      obfuscated as unknown compounds in non-drink Chemical Dispensers and ChemMasters,
+      and dispense/transfer with slight imprecision.
+  - rscadd: Trained and Professional Pharmacology users can produce larger pill batches
+      in the ChemMaster 3000, grind reagents faster with 10-20% bonus yield, assemble
+      Chemical Heaters from flatpaks, and compound coated pills that mask bitter chemical
+      tastes and grant a morale boost when swallowed.
+  - rscadd: Medication administration (syringes, hyposprays, droppers, emergency needle
+      thoracostomies, and IV drips) now scales speed and syringe cleanliness with
+      the higher of the user's Pharmacology or Medicine skill.
+  - balance: Reduced the baseline Pharmacology skill level granted by medical educations
+      by 1 rank so reaching the Professional capstone requires investing skill points.
+  TheGreyWolf:
+  - bugfix: Vending machines now dispense to the correct turf when affected by a virus.
+  - bugfix: Handrails now rotate their buckled mob when the shuttle rotates.
+  - bugfix: Kicking people into solid objects is now harmful, but less so than solid
+      walls.
+  - rscadd: Clip-on radios can now be worn on both uniforms and suits.
+  - rscadd: Accessories are now set up in categories when examining a person.
+  - rscadd: Set a limit of only 2 of a specific type of accessory, separately from
+      categories.
+  - bugfix: Dirty bombs no longer place radioactive goo on turfs blocked by walls
+      or solid obstacles.
+2026-11-30:
+  Casper3667:
+  - bugfix: Characters can now be thrown over tables, and characters standing on a
+      reinforced table can walk to other parts of the table.
+  - rscadd: Sufficiently strong characters can now throw other characters through
+      regular and reinforced glass panes, windoors, and full windows, with stronger
+      glass requiring more lift capacity.
+  - rscadd: If a window breaks from a character being thrown into them, it won't stop
+      their movement.
+  DreamySkrell:
+  - rscadd: Adds tag-based loadout.
+  - rscdel: Kills category-based loadout.
+  Fenodyree:
+  - qol: Added a stack of plastic to the machinist and a stack of plastic and alluminium
+      to research.
+  Hellfirejag:
+  - rscadd: Antagonists and Offships are now offered a one-time use of a special Skills
+      menu with bonus points.
+  TheGreyWolf:
+  - bugfix: Fixed the inability to use notepads and journals.
+  - rscadd: Expanded the autolathe with additional tools, empty tanks and toolboxes,
+      evidence supplies, payment and scanning devices, departmental radios, dinnerware,
+      and plastic and steel cutlery.
+  - rscadd: Expanded the protolathe with field and communications equipment, common-channel
+      encryption keys, keyless headset variants, medical devices, standard firing
+      pins, and empty departmental PDA chassis.
+  - rscadd: Added the medical and security HUD eyewear styles available through the
+      standard loadout selections to the protolathe, including HUD patches and goggles.
+  - qol: Separated autolathe devices from components and grouped printable kitchen
+      equipment under the existing Dinnerware category.

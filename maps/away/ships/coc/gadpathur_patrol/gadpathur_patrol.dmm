@@ -100,9 +100,9 @@
 /area/ship/gadpathur_patrol/fuel)
 "bd" = (
 /obj/structure/machinery/computer/ship/helm/terminal,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer,
 /turf/simulated/floor/tiled/dark,
 /area/ship/gadpathur_patrol/cic)
 "bf" = (
@@ -1399,9 +1399,9 @@
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
 /obj/structure/machinery/door/window/southright,
 /obj/structure/machinery/atmospherics/pipe/tank/air,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/gadpathur_shuttle)
 "la" = (
@@ -2057,9 +2057,9 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
-/obj/effect/map_effect/marker/access/req_all/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_all/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_all/away/gadpathur_navy_officer,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/gadpathur_shuttle)
 "qe" = (
@@ -3581,9 +3581,9 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/gadpathur_shuttle)
 "BP" = (
@@ -4186,9 +4186,9 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer,
 /turf/simulated/floor/tiled/dark,
 /area/ship/gadpathur_patrol/cic)
 "FI" = (
@@ -5765,9 +5765,9 @@
 /obj/structure/machinery/computer/shuttle_control/explore/gadpathur_shuttle{
 	pixel_x = 31
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/gadpathur_shuttle)
 "Sv" = (
@@ -6019,9 +6019,9 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy,
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy,
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/gadpathur_shuttle)
 "Uf" = (
