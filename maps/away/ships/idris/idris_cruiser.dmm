@@ -27,7 +27,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/bridge)
 "ac" = (
@@ -152,7 +152,7 @@
 	name = "Staff Entrance"
 	},
 /obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/crew_aft)
 "at" = (
@@ -202,7 +202,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/hydroponics)
 "aC" = (
@@ -337,7 +337,7 @@
 /obj/effect/floor_decal/corner/purple{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/custodial)
 "bw" = (
@@ -692,7 +692,7 @@
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/suite/suite_3)
 "db" = (
@@ -929,7 +929,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "dV" = (
@@ -1259,7 +1259,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/bridge)
 "fp" = (
@@ -1324,7 +1324,7 @@
 	dir = 4;
 	req_one_access = list(220)
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/hydroponics)
 "fA" = (
@@ -1910,7 +1910,7 @@
 	id = "idriscruiser_docking_lockdown";
 	name = "Docking Arm Lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/port_lobby)
 "hR" = (
@@ -1956,7 +1956,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/bridge)
 "hX" = (
@@ -1982,7 +1982,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/kitchen)
 "ic" = (
@@ -2171,7 +2171,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "iV" = (
@@ -2193,7 +2193,7 @@
 /obj/item/clothing/under/librarian/idris,
 /obj/item/clothing/shoes/laceup,
 /obj/item/clothing/shoes/laceup,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/laundromat)
 "iZ" = (
@@ -2276,8 +2276,8 @@
 /obj/effect/map_effect/door_helper/unres{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/guest_room_4,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_4,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/suite/suite_4)
 "jh" = (
@@ -2292,7 +2292,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/port_lobby)
 "ji" = (
@@ -2368,7 +2368,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/breakroom)
 "jq" = (
@@ -2437,8 +2437,8 @@
 	name = "Guest Suite 3"
 	},
 /obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_one/guest_room_3,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_3,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/suite/suite_3)
 "jB" = (
@@ -2468,7 +2468,7 @@
 /obj/structure/machinery/firealarm/south,
 /obj/item/clothing/under/dress/idris,
 /obj/item/clothing/under/dress/idris,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/crew_quarters)
 "jK" = (
@@ -2537,7 +2537,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/bridge)
 "jT" = (
@@ -2599,7 +2599,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/great_room)
 "kv" = (
@@ -2626,7 +2626,7 @@
 	name = "Docking Arm Lockdown"
 	},
 /obj/structure/machinery/firealarm/south,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "ky" = (
@@ -2641,7 +2641,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "kz" = (
@@ -2686,7 +2686,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(220)
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/port_lobby)
 "kN" = (
@@ -2945,7 +2945,7 @@
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Hydroponics"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/kitchen)
 "lL" = (
@@ -3128,7 +3128,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/cargo_bay)
 "mm" = (
@@ -3183,7 +3183,7 @@
 	dir = 8;
 	name = "Engine Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/shuttle/idris_cruiser_shuttle/engineering)
 "mu" = (
@@ -3464,7 +3464,7 @@
 	pixel_x = -22;
 	pixel_y = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/kitchen)
 "ne" = (
@@ -3676,7 +3676,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/pool)
 "nO" = (
@@ -3694,7 +3694,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/great_room)
 "nQ" = (
@@ -3720,7 +3720,7 @@
 	req_one_access = list(220)
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/brig)
 "nU" = (
@@ -3877,7 +3877,7 @@
 	dir = 4;
 	name = "Holding Cells"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/brig)
 "ow" = (
@@ -4053,7 +4053,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/suites_a)
 "pb" = (
@@ -4163,7 +4163,7 @@
 "pp" = (
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
 "pr" = (
@@ -4284,7 +4284,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/main)
 "pP" = (
@@ -4363,7 +4363,7 @@
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/suite/suite_4)
 "qi" = (
@@ -4394,7 +4394,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
 "qs" = (
@@ -4475,7 +4475,7 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/idris_cruiser_shuttle/bridge)
 "qC" = (
@@ -4715,7 +4715,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/main)
 "rd" = (
@@ -4779,7 +4779,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/great_room)
 "ro" = (
@@ -4807,7 +4807,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/engineering)
 "rq" = (
@@ -4888,7 +4888,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/bridge)
 "rM" = (
@@ -5028,7 +5028,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/security)
 "rY" = (
@@ -5553,7 +5553,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/lobby)
 "tL" = (
@@ -5700,7 +5700,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/main)
 "ur" = (
@@ -6408,7 +6408,7 @@
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/suite/suite_1)
 "xd" = (
@@ -6435,8 +6435,8 @@
 /obj/effect/map_effect/door_helper/unres{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/guest_room_2,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_2,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/suite/suite_2)
 "xi" = (
@@ -6566,7 +6566,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, crew quarters"
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/crew_quarters)
 "xG" = (
@@ -6594,7 +6594,7 @@
 	dir = 8;
 	name = "Engine Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/shuttle/idris_cruiser_shuttle/engineering)
 "xJ" = (
@@ -6688,7 +6688,7 @@
 	},
 /obj/item/clothing/under/dress/idris,
 /obj/item/clothing/under/dress/idris,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/crew_quarters)
 "xU" = (
@@ -6721,7 +6721,7 @@
 	name = "Bar Shutters";
 	pixel_x = -8
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/lino,
 /area/ship/idris_cruiser/great_room)
 "yg" = (
@@ -6975,7 +6975,7 @@
 	name = "Bar Shutters";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/lino,
 /area/ship/idris_cruiser/bar)
 "ze" = (
@@ -7207,7 +7207,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/bridge)
 "zU" = (
@@ -7330,7 +7330,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/spa)
 "At" = (
@@ -7376,7 +7376,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Engineering Bay"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
 "AD" = (
@@ -7529,7 +7529,7 @@
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/crew_quarters)
 "Bf" = (
@@ -7646,7 +7646,7 @@
 	pixel_x = 20;
 	pixel_y = -26
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/armory)
 "BE" = (
@@ -7719,7 +7719,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Engineering Bay"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
 "BU" = (
@@ -7967,7 +7967,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/laundromat)
 "CO" = (
@@ -8031,7 +8031,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering/reactor)
 "Db" = (
@@ -8064,8 +8064,8 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_one/guest_room_1,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_1,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/suite/suite_2)
 "Dj" = (
@@ -8109,7 +8109,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/lounge)
 "Dq" = (
@@ -8158,7 +8158,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/breakroom)
 "Dv" = (
@@ -8462,7 +8462,7 @@
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/suite/suite_2)
 "EA" = (
@@ -8488,7 +8488,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/corridor/crew_fore)
 "EJ" = (
@@ -8539,7 +8539,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/main)
 "EQ" = (
@@ -8573,7 +8573,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/kitchen)
 "EV" = (
@@ -8818,7 +8818,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
 "FP" = (
@@ -8936,7 +8936,7 @@
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/suite/suite_1)
 "Gt" = (
@@ -9487,7 +9487,7 @@
 	id = "idriscruiser_docking_lockdown";
 	name = "Docking Arm Lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
 "IG" = (
@@ -9661,7 +9661,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(220)
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/lobby)
 "Jo" = (
@@ -9803,7 +9803,7 @@
 	icon_state = "0-2"
 	},
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/brig)
 "JK" = (
@@ -9957,7 +9957,7 @@
 /obj/item/clothing/suit/storage/toggle/armor/vest/idris,
 /obj/item/clothing/suit/storage/toggle/idris,
 /obj/item/clothing/suit/storage/toggle/idris,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/security)
 "Kb" = (
@@ -10017,7 +10017,7 @@
 	dir = 4;
 	name = "Kitchen"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/kitchen)
 "Km" = (
@@ -10299,7 +10299,7 @@
 /obj/item/clothing/head/flatcap/bartender/idris,
 /obj/item/reagent_containers/toothpaste,
 /obj/item/reagent_containers/toothpaste,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/lino,
 /area/ship/idris_cruiser/bar)
 "Lo" = (
@@ -11018,7 +11018,7 @@
 	pixel_y = -26
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/crew_fore)
 "ND" = (
@@ -11355,7 +11355,7 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/idris_cruiser_shuttle/bridge)
 "OJ" = (
@@ -11470,7 +11470,7 @@
 	dir = 4;
 	name = "Crew Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/crew_quarters)
 "OW" = (
@@ -11485,7 +11485,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/security)
 "OY" = (
@@ -11807,7 +11807,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/cargo_bay)
 "PV" = (
@@ -11982,7 +11982,7 @@
 	pixel_x = -5;
 	pixel_y = 3
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/lobby)
 "QG" = (
@@ -12067,7 +12067,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Engineering Bay"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
 "QU" = (
@@ -12115,7 +12115,7 @@
 	req_one_access = list(220)
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/brig)
 "Rf" = (
@@ -12140,7 +12140,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "Rm" = (
@@ -12265,7 +12265,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/crew_aft)
 "RE" = (
@@ -12468,7 +12468,7 @@
 /obj/item/clothing/accessory/storage/overalls/engineer,
 /obj/item/clothing/accessory/storage/overalls/engineer,
 /obj/structure/machinery/firealarm/south,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
 "SJ" = (
@@ -12514,7 +12514,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/medbay)
 "SO" = (
@@ -12680,7 +12680,7 @@
 "TJ" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
 /obj/structure/cable/green,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/brig)
 "TK" = (
@@ -12733,7 +12733,7 @@
 	dir = 4;
 	name = "Cockpit"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/shuttle/idris_cruiser_shuttle/bridge)
 "TU" = (
@@ -12783,7 +12783,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/laundromat)
 "Ue" = (
@@ -12947,7 +12947,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/pool)
 "UR" = (
@@ -13233,7 +13233,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Engineering Bay"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
 "VW" = (
@@ -13276,7 +13276,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/cargo_bay)
 "We" = (
@@ -13404,7 +13404,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/engineering/disposals)
 "Ww" = (
@@ -13622,7 +13622,7 @@
 /obj/structure/closet/secure_closet{
 	name = "instruments locker"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/marble,
 /area/ship/idris_cruiser/great_room)
 "Xg" = (
@@ -13725,7 +13725,7 @@
 	name = "Armory Security Shutter";
 	id = "idris_cruiser_armory"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/armory)
 "Xt" = (
@@ -13759,7 +13759,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "XA" = (
@@ -13838,7 +13838,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/great_room)
 "XN" = (
@@ -13857,7 +13857,7 @@
 	id = "idriscruiser_docking_lockdown";
 	name = "Docking Arm Lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "XO" = (
@@ -13948,7 +13948,7 @@
 	name = "Staff Entrance"
 	},
 /obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/crew_aft)
 "Yk" = (
@@ -14048,7 +14048,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/custodial)
 "YG" = (
@@ -14085,7 +14085,7 @@
 /area/ship/idris_cruiser/spa)
 "YP" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/bridge)
 "YQ" = (
@@ -14177,7 +14177,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/lounge)
 "Zk" = (
@@ -14382,7 +14382,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/suites_b)
 "ZX" = (

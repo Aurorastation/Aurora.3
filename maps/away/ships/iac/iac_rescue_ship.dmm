@@ -311,7 +311,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/engineering)
 "auL" = (
@@ -453,7 +453,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/blue{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/pharmacy)
 "aHw" = (
@@ -556,7 +556,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/coord)
 "aLC" = (
@@ -642,7 +642,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/emergency_closet{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/evaprep)
 "bci" = (
@@ -1255,7 +1255,7 @@
 	name = "Engineering"
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/engineering)
 "cqy" = (
@@ -2033,7 +2033,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/dorms)
 "ecX" = (
@@ -2098,7 +2098,7 @@
 "eji" = (
 /obj/structure/machinery/computer/ship/helm/terminal,
 /obj/effect/floor_decal/industrial/outline/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/iac_shuttle)
 "ejl" = (
@@ -3008,7 +3008,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/iac_shuttle)
 "gcF" = (
@@ -3049,7 +3049,7 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/machinist)
 "gik" = (
@@ -3395,7 +3395,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/bridge)
 "gTy" = (
@@ -3567,7 +3567,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/engineering)
 "hns" = (
@@ -4333,7 +4333,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/hydro)
 "iOh" = (
@@ -4754,7 +4754,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/engineering)
 "jTd" = (
@@ -4839,7 +4839,7 @@
 	name = "Bathroom"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/service,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/bathroom)
 "kak" = (
@@ -5144,7 +5144,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/blue{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/surgery)
 "kVk" = (
@@ -5586,7 +5586,7 @@
 	pixel_x = 6;
 	pixel_y = -20
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/pharmacy)
 "mkv" = (
@@ -5775,7 +5775,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/iac_shuttle)
 "mMD" = (
@@ -6162,7 +6162,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/service,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/hydro)
 "nTV" = (
@@ -6679,7 +6679,7 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/atmospherics)
 "phz" = (
@@ -7395,7 +7395,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/kitchen)
 "qPm" = (
@@ -7501,7 +7501,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/custodial{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/custodial)
 "rbr" = (
@@ -7639,7 +7639,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/hangar)
 "rtZ" = (
@@ -8462,7 +8462,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/medical)
 "tyj" = (
@@ -8733,7 +8733,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/medical)
 "uoC" = (
@@ -9349,7 +9349,7 @@
 	name = "EVA Preparation"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/emergency_closet,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/evaprep)
 "vFx" = (
@@ -9443,7 +9443,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/afthallway)
 "vSL" = (
@@ -9656,7 +9656,7 @@
 "wEW" = (
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/full,
 /area/ship/iac_rescue_ship/engineering)
 "wIv" = (
@@ -9718,7 +9718,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/bridge)
 "wUA" = (
@@ -9766,7 +9766,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/blue{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/mainstorage)
 "wZf" = (
@@ -9884,7 +9884,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled{
 	name = "cooled floor";
 	temperature = 278
@@ -10169,7 +10169,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/medical)
 "yjO" = (

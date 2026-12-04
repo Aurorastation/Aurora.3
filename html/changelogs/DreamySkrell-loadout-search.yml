@@ -1,0 +1,11 @@
+author: DreamySkrell
+
+delete-after: True
+
+changes:
+  - rscadd: "Loadout search now searches all items (names, descriptions and variants like passports), not only the ones shown by the selected tags. It's also instant now."
+  - rscadd: "Adds an Identification loadout tag for badges, passports, passcards, visas and dogtags."
+  - rscadd: "Loadout items you can't afford are greyed out, and the ones your character can't take say why."
+  - rscadd: "Loadout items can be sorted by name, cost or chosen first."
+  - qol: "Showing your chosen loadout items no longer clears the selected tags."
+  - code_imp: "The loadout item catalog is sent to the UI once, and filtering is done on the client."

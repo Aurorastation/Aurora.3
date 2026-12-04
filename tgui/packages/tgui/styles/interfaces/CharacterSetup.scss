@@ -456,7 +456,8 @@
       }
     }
 
-    .loadout-item--unavailable:not(.loadout-item--selected) {
+    .loadout-item--unavailable:not(.loadout-item--selected),
+    .loadout-item--unaffordable {
       opacity: 0.58;
     }
 

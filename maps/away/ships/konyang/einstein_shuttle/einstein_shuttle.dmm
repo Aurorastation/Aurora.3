@@ -148,7 +148,7 @@
 	name = "Bathrooms";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/einstein_shuttle/bathroom)
 "dY" = (
@@ -361,7 +361,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room/four)
 "kI" = (
@@ -436,7 +436,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room)
 "mo" = (
@@ -646,7 +646,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	name = "Docking Port"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/dock)
 "qH" = (
@@ -986,7 +986,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room/three)
 "zo" = (
@@ -1041,7 +1041,7 @@
 	name = "Cockpit";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/helm)
 "AJ" = (
@@ -1108,7 +1108,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room/two)
 "Cf" = (
@@ -1379,7 +1379,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/starbeng)
 "Hd" = (
@@ -1529,7 +1529,7 @@
 	name = "Conference Room";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/einstein_shuttle/conference)
 "LE" = (
@@ -1767,7 +1767,7 @@
 /area/shuttle/einstein_shuttle/porteng)
 "TM" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/helm)
 "Uv" = (
@@ -1787,7 +1787,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/porteng)
 "Ux" = (
