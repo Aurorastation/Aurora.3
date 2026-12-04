@@ -1,0 +1,5 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Characters receiving a speech from Ministry or Leadership are now prompted on if they want to accept the resulting moodlet."
+  - bugfix: "Speeches from Ministry and Leadership no longer apply moodlets to characters that cant understand the language used."
