@@ -176,7 +176,13 @@
 	var/list/sources = list(T) + T.contents
 	var/list/visible_sources = list()
 	for(var/atom/source as anything in sources)
-		if(QDELETED(source) || (source.vis_flags & VIS_HIDE))
+		if(QDELETED(source))
+			continue
+		// vis_flags belongs to turfs and movable atoms, rather than their shared /atom parent.
+		var/atom/movable/movable_source = source
+		if(istype(movable_source) && (movable_source.vis_flags & VIS_HIDE))
+			continue
+		if(source == T && (T.vis_flags & VIS_HIDE))
 			continue
 		// Lighting and other plane effects belong to the scene, not its reflection.
 		if(ismovable(source) && source.plane != GAME_PLANE && !ismob(source))
@@ -218,7 +224,7 @@
 
 /// Copy the visible appearance onto the mirror's plane without reusing its render target.
 /// Off-plane lighting overlays must not escape the mirror mask or overwrite the original sprite's slate.
-/obj/effect/reflection/proc/copy_reflection_appearance(source_appearance, inherited_plane)
+/obj/effect/reflection/proc/copy_reflection_appearance(image/source_appearance, inherited_plane)
 	var/source_plane = source_appearance.plane == FLOAT_PLANE ? inherited_plane : source_appearance.plane
 	var/mutable_appearance/copy = new(source_appearance)
 	copy.render_target = null
