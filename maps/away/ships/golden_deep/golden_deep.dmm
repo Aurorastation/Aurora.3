@@ -41,8 +41,8 @@
 /obj/effect/floor_decal/industrial/outline/custodial,
 /obj/item/watertank/janitor,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/custodial)
 "ah" = (
@@ -326,8 +326,8 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/marble/dark,
 /area/shuttle/golden_deep/cockpit)
 "bC" = (
@@ -351,8 +351,8 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/bridge_foyer)
 "bG" = (
@@ -512,8 +512,8 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/marble/dark,
 /area/golden_deep/bridge)
 "cq" = (
@@ -549,7 +549,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/merchant)
 "cv" = (
@@ -813,8 +813,8 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/marble/dark,
 /area/golden_deep/bridge)
 "ds" = (
@@ -859,8 +859,8 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/atmos)
 "dy" = (
@@ -878,7 +878,7 @@
 	name = "Panic Room"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/merchant)
 "dF" = (
@@ -892,8 +892,8 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/marble/dark,
 /area/golden_deep/bridge)
 "dI" = (
@@ -1139,8 +1139,8 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "eR" = (
@@ -1587,8 +1587,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "gF" = (
@@ -1626,8 +1626,8 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/warehouse)
 "gR" = (
@@ -1652,8 +1652,8 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/warehouse)
 "gW" = (
@@ -1704,8 +1704,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/aft_hallway)
 "hc" = (
@@ -1836,7 +1836,7 @@
 	pixel_y = 28;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/plating,
 /area/golden_deep/merchant)
 "hA" = (
@@ -1851,7 +1851,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/hoplan)
 "hD" = (
@@ -1982,8 +1982,8 @@
 	id = "gd_lockdown";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/bridge_foyer)
 "iq" = (
@@ -2355,8 +2355,8 @@
 	pixel_x = 7;
 	pixel_y = 7
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/lino/diamond,
 /area/golden_deep/bridge)
 "jQ" = (
@@ -2652,8 +2652,8 @@
 	dir = 4;
 	pixel_x = 23
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/portprop)
 "lc" = (
@@ -3123,8 +3123,8 @@
 	name = "Repair & Maintenance";
 	door_color = "#8c792e"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/workshop)
 "nm" = (
@@ -3202,8 +3202,8 @@
 	dir = 8;
 	pixel_x = -23
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/starboardprop)
 "nF" = (
@@ -3466,8 +3466,8 @@
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/wood,
 /area/golden_deep/lounge)
 "oM" = (
@@ -3635,8 +3635,8 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/starboard_dock)
 "pq" = (
@@ -3766,8 +3766,8 @@
 	name = "Owned Crew Lounge"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/owned_lounge)
 "pP" = (
@@ -3863,8 +3863,8 @@
 	pixel_x = -23
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/warehouse)
 "qe" = (
@@ -4094,7 +4094,7 @@
 	name = "leather gloves"
 	},
 /obj/item/clothes_dyer,
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/wood,
 /area/golden_deep/merchant)
 "qI" = (
@@ -4482,8 +4482,8 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "sN" = (
@@ -4578,8 +4578,8 @@
 	id = "gd_lockdown";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/bridge_foyer)
 "sY" = (
@@ -4758,8 +4758,8 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/engineering)
 "tG" = (
@@ -4871,8 +4871,8 @@
 	door_color = "#8c792e";
 	name = "Warehouse"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/owned_lounge)
 "uf" = (
@@ -5144,7 +5144,7 @@
 	pixel_x = 23
 	},
 /obj/structure/undies_wardrobe,
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/lino/diamond,
 /area/golden_deep/hoplan)
 "vf" = (
@@ -5692,8 +5692,8 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/warehouse)
 "xW" = (
@@ -6217,8 +6217,8 @@
 	name = "Cockpit";
 	door_color = "#8c792e"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "Ac" = (
@@ -6241,8 +6241,8 @@
 	dir = 6
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/warehouse)
 "Ag" = (
@@ -6536,8 +6536,8 @@
 	name = "Storage Compartment Access";
 	pixel_x = 23
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/warehouse)
 "Bp" = (
@@ -7001,8 +7001,8 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/warehouse)
 "Dc" = (
@@ -7246,7 +7246,7 @@
 /obj/item/stack/material/phoron/full,
 /obj/item/tank/phoron/shuttle,
 /obj/item/tank/phoron/shuttle,
-/obj/effect/map_effect/marker/access/req_all/golden_deep,
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/secure)
 "Ec" = (
@@ -7287,8 +7287,8 @@
 	pixel_x = -22
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/plating,
 /area/golden_deep/atmos)
 "Ek" = (
@@ -7438,8 +7438,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/aft_hallway)
 "EM" = (
@@ -7519,8 +7519,8 @@
 /obj/structure/machinery/door/window/southleft{
 	name = "display case"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "EY" = (
@@ -7548,8 +7548,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "Fe" = (
@@ -8328,8 +8328,8 @@
 	name = "Ammunition Storage"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/ammo)
 "If" = (
@@ -8501,8 +8501,8 @@
 	dir = 8;
 	icon_state = "pipe-c"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/carpet/red,
 /area/golden_deep/lounge)
 "IU" = (
@@ -8576,8 +8576,8 @@
 	name = "EVA Storage";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/eva)
 "Jj" = (
@@ -8651,8 +8651,8 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/bridge_foyer)
 "JF" = (
@@ -8870,8 +8870,8 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/warehouse)
 "KD" = (
@@ -8885,8 +8885,8 @@
 	pixel_y = 33;
 	pixel_x = -9
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/lino/diamond,
 /area/shuttle/golden_deep/cockpit)
 "KF" = (
@@ -9099,8 +9099,8 @@
 	door_color = "#8c792e";
 	name = "Owned Crew Lounge"
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/owned_lounge)
 "Lx" = (
@@ -9380,8 +9380,8 @@
 	name = "Engineering Storage";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/engineering)
 "MQ" = (
@@ -9464,8 +9464,8 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/warehouse)
 "Nh" = (
@@ -9802,8 +9802,8 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/door/airlock/maintenance,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/starboardprop)
 "Oo" = (
@@ -9840,8 +9840,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/starboardprop)
 "Os" = (
@@ -10074,8 +10074,8 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/engineering)
 "Pb" = (
@@ -10246,8 +10246,8 @@
 	name = "Control Room"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/bridge_foyer)
 "PY" = (
@@ -10487,8 +10487,8 @@
 	pixel_x = 23
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/warehouse)
 "QQ" = (
@@ -10556,8 +10556,8 @@
 	id = "gd_bar"
 	},
 /obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/lounge)
 "Rf" = (
@@ -10571,8 +10571,8 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/golden_deep/passenger)
 "Rn" = (
@@ -11127,8 +11127,8 @@
 /obj/structure/bed/stool/chair/office/bridge/generic{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/lino/diamond,
 /area/shuttle/golden_deep/cockpit)
 "Tk" = (
@@ -11318,8 +11318,8 @@
 	},
 /obj/structure/machinery/vending/tool,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/engineering)
 "Ue" = (
@@ -11461,8 +11461,8 @@
 	name = "Storage Compartment Access";
 	pixel_x = -23
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/warehouse)
 "UW" = (
@@ -11809,8 +11809,8 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark,
 /area/golden_deep/warehouse)
 "WD" = (
@@ -11858,8 +11858,8 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/eva)
 "WL" = (
@@ -11980,8 +11980,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/portprop)
 "Xc" = (
@@ -12125,8 +12125,8 @@
 	name = "Combustibles Storage"
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/portprop)
 "Xy" = (
@@ -12355,8 +12355,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/bridge)
 "Yp" = (
@@ -12525,8 +12525,8 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/golden_deep/custodial)
 "YX" = (

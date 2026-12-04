@@ -339,7 +339,7 @@
 	name = "Vault";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/carpet/art,
 /area/grand_romanovich)
 "bh" = (
@@ -411,14 +411,14 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor,
 /area/grand_romanovich)
 "bu" = (
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor,
 /area/grand_romanovich)
 "bv" = (
@@ -1015,7 +1015,7 @@
 	name = "Kitchen";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/tiled/freezer,
 /area/grand_romanovich)
 "cL" = (
@@ -2871,7 +2871,7 @@
 	},
 /obj/effect/floor_decal/spline/fancy/wood,
 /obj/effect/floor_decal/spline/fancy/wood,
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/wood,
 /area/grand_romanovich)
 "hG" = (
@@ -2892,7 +2892,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/spline/fancy/wood,
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/wood,
 /area/grand_romanovich)
 "hI" = (
@@ -3155,7 +3155,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor,
 /area/grand_romanovich/outdoors)
 "iG" = (
@@ -3180,7 +3180,7 @@
 	name = "Kitchen";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/tiled/white,
 /area/grand_romanovich)
 "iJ" = (
@@ -3188,7 +3188,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/tiled/white,
 /area/grand_romanovich)
 "iK" = (
@@ -3457,7 +3457,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/grand_romanovich)
 "jI" = (
@@ -3616,7 +3616,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor,
 /area/grand_romanovich)
 "kj" = (
@@ -5355,7 +5355,7 @@
 	name = "Staff Area";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/carpet/art,
 /area/grand_romanovich)
 "sH" = (
@@ -5371,7 +5371,7 @@
 	name = "Administration";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/wood,
 /area/grand_romanovich)
 "sZ" = (
@@ -6237,7 +6237,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/wood,
 /area/grand_romanovich)
 "Id" = (
@@ -6372,7 +6372,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor,
 /area/grand_romanovich)
 "Kh" = (

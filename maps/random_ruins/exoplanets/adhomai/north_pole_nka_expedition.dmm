@@ -82,7 +82,7 @@
 /obj/item/ammo_magazine/boltaction,
 /obj/item/ammo_magazine/boltaction,
 /obj/item/ammo_magazine/boltaction,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/exoplanet/carpet/rubber,
 /area/adhomai_archeology)
 "n" = (
@@ -119,7 +119,7 @@
 /obj/item/storage/box/shells/buckshot,
 /obj/item/gun/projectile/shotgun/doublebarrel/pellet,
 /obj/item/clothing/accessory/storage/bandolier,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/exoplanet/carpet/rubber,
 /area/adhomai_archeology)
 "t" = (

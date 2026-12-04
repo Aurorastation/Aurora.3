@@ -166,7 +166,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -215,7 +215,7 @@
 	dir = 1;
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost/hangar)
 "dZ" = (
@@ -444,7 +444,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -499,7 +499,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -527,7 +527,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -675,7 +675,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "jj" = (
@@ -769,7 +769,7 @@
 	name = "Restroom";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -878,7 +878,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1062,7 +1062,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "oU" = (
@@ -1215,7 +1215,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,214)
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -1606,7 +1606,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1639,7 +1639,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1884,7 +1884,7 @@
 	dir = 1;
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -2094,7 +2094,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost/atmos)
 "DM" = (
@@ -2158,7 +2158,7 @@
 	dir = 1
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "Ez" = (
@@ -2328,7 +2328,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "Gd" = (
@@ -3278,7 +3278,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost/atmos)
 "WU" = (

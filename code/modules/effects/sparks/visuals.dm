@@ -27,3 +27,19 @@
 
 /obj/effect/visual/sparks/proc/do_step(direction)
 	step(src, direction)
+
+#ifdef UNIT_TEST
+/obj/effect/visual/sparks
+	/// Store values rather than references so diagnostics cannot keep an emitter or turf alive.
+	var/gc_details
+
+/obj/effect/visual/sparks/Destroy()
+	gc_details = "Spark at deletion: life_ticks=[life_ticks], alpha=[alpha], timers=[length(_active_timers)], queued=[src in SSeffects.visuals], in_processing_snapshot=[src in SSeffects.processing_visuals]"
+	return ..()
+
+/obj/effect/visual/sparks/dump_harddel_info()
+	if(harddel_deets_dumped)
+		return
+	harddel_deets_dumped = TRUE
+	return gc_details
+#endif

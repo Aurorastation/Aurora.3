@@ -170,7 +170,7 @@
 	dir = 4;
 	name = "Messhall"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/messhall)
 "ay" = (
@@ -924,7 +924,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Engineering Foyer"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/portthrust)
 "fe" = (
@@ -1145,7 +1145,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Starboard Thrusters"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/starboardthrust)
 "fP" = (
@@ -1204,7 +1204,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/elyran_shuttle)
 "fY" = (
@@ -1528,7 +1528,7 @@
 /obj/effect/floor_decal/corner_wide/orange{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/elyran_corvette/medbay)
 "hw" = (
@@ -2025,12 +2025,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/dorm)
 "kJ" = (
 /obj/structure/machinery/door/window/westleft,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/reinforced,
 /area/ship/elyran_corvette/portwep)
 "kL" = (
@@ -2574,7 +2574,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "elyran_corvette_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/cic)
 "nO" = (
@@ -2706,7 +2706,7 @@
 	specialfunctions = 4;
 	name = "Holding Cell Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/elyran_corvette/brig)
 "ow" = (
@@ -2931,7 +2931,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/captain)
 "pT" = (
@@ -2948,7 +2948,7 @@
 /obj/structure/machinery/door/airlock/mining{
 	name = "Messhall"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/dorm)
 "qm" = (
@@ -2999,7 +2999,7 @@
 	name = "\improper WARNING: MUNITIONS BAY sign";
 	pixel_x = -32
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/starboardwep)
 "qB" = (
@@ -3012,7 +3012,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/elyran_corvette/starboardwep)
 "qI" = (
@@ -3128,7 +3128,7 @@
 	name = "\improper WARNING: MUNITIONS BAY sign";
 	pixel_x = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/portwep)
 "ri" = (
@@ -3375,7 +3375,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/starboardwep)
 "sL" = (
@@ -3754,7 +3754,7 @@
 	dir = 4;
 	name = "Ready Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/briefing)
 "ve" = (
@@ -3797,7 +3797,7 @@
 /obj/structure/machinery/door/firedoor/multi_tile{
 	req_one_access = null
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/dorm)
 "vA" = (
@@ -4592,7 +4592,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/elyran_corvette/cic)
 "zO" = (
@@ -4703,7 +4703,7 @@
 	dir = 4;
 	id_tag = "elyra_brig_bolts"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/brig)
 "AB" = (
@@ -5030,7 +5030,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Port Thrusters"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/portthrust)
 "Cj" = (
@@ -5038,7 +5038,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/computer/ship/targeting/terminal,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/elyran_corvette/cic)
 "Cm" = (
@@ -5179,7 +5179,7 @@
 	dir = 4;
 	id = "elyran_corvette_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/cic)
 "Dv" = (
@@ -5614,7 +5614,7 @@
 	name = "Telecommunications";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/starboardthrust)
 "FN" = (
@@ -6431,7 +6431,7 @@
 	dir = 4;
 	id = "elyran_corvette_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/cic)
 "KK" = (
@@ -6471,7 +6471,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/engineering)
 "KZ" = (
@@ -6502,7 +6502,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/elyran_corvette/medbay)
 "Ld" = (
@@ -6707,7 +6707,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/elyran_shuttle)
 "LD" = (
@@ -7237,7 +7237,7 @@
 /area/ship/elyran_corvette/cic)
 "OQ" = (
 /obj/structure/machinery/door/window/eastright,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/reinforced,
 /area/ship/elyran_corvette/starboardwep)
 "OS" = (
@@ -7437,7 +7437,7 @@
 /obj/structure/machinery/door/airlock/security{
 	name = "Brig"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/brig)
 "PN" = (
@@ -7475,7 +7475,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "elyran_corvette_cic_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/cic)
 "PT" = (
@@ -7582,7 +7582,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/captain)
 "Qk" = (
@@ -8427,7 +8427,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Power Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/engineering)
 "UL" = (
@@ -8736,7 +8736,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Engineering Foyer"
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/starboardthrust)
 "WK" = (
@@ -8859,7 +8859,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/elyran_corvette/engineering)
 "Xx" = (
@@ -9061,7 +9061,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/tiled/full,
 /area/ship/elyran_corvette/portwep)
 "Yn" = (
@@ -9268,7 +9268,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/elyran_corvette/portwep)
 "Zz" = (

@@ -7,7 +7,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/captain)
 "abi" = (
@@ -398,7 +398,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/captain)
 "biw" = (
@@ -594,7 +594,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/comms)
 "bHV" = (
@@ -840,7 +840,7 @@
 	req_one_access = list(201)
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/docking2)
 "cos" = (
@@ -870,7 +870,7 @@
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/door/window,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/docking2)
 "crK" = (
@@ -1120,7 +1120,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/airless,
 /area/ship/orion/thruster1)
 "diZ" = (
@@ -1908,7 +1908,7 @@
 /obj/item/reagent_containers/food/condiment/flour,
 /obj/item/reagent_containers/food/condiment/flour,
 /obj/item/storage/box/large/condiment,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/orion/forehall)
 "gsa" = (
@@ -2403,7 +2403,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/engie)
 "hNk" = (
@@ -2441,7 +2441,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/orion/crew)
 "hWE" = (
@@ -2489,7 +2489,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/orion/forehall)
 "ifH" = (
@@ -2650,7 +2650,7 @@
 	inserted_light = /obj/item/light/tube/colored/blue
 	},
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/bridge)
 "iGY" = (
@@ -3182,7 +3182,7 @@
 	},
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/door/window/westleft,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/docking1)
 "kRQ" = (
@@ -3195,7 +3195,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled{
 	name = "cooled floor";
 	temperature = 278
@@ -3311,7 +3311,7 @@
 	pixel_x = -25;
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/cargo)
 "lsl" = (
@@ -3651,7 +3651,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/forehall)
 "mHQ" = (
@@ -3711,7 +3711,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/mainhall)
 "mPM" = (
@@ -3730,7 +3730,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/cargo)
 "mSt" = (
@@ -3774,7 +3774,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_shuttle/storage)
 "mXd" = (
@@ -3962,7 +3962,7 @@
 /obj/structure/machinery/door/window{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/docking1)
 "nCd" = (
@@ -4209,7 +4209,7 @@
 	},
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/door/window/westright,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/docking1)
 "nYD" = (
@@ -4747,7 +4747,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/plating,
 /area/ship/orion/atmos)
 "pXU" = (
@@ -5092,7 +5092,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/airless,
 /area/ship/orion/thruster2)
 "rdb" = (
@@ -5701,7 +5701,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/captain)
 "sMg" = (
@@ -5946,7 +5946,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/crew)
 "trX" = (
@@ -5976,7 +5976,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_shuttle/storage)
 "tvX" = (
@@ -6371,7 +6371,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_shuttle/storage)
 "uDj" = (
@@ -6447,7 +6447,7 @@
 /area/ship/orion/docking2)
 "uRC" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/orion_shuttle/cockpit)
 "uVR" = (
@@ -6696,7 +6696,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/bridge)
 "vzU" = (
@@ -7076,7 +7076,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/shop)
 "wzW" = (
@@ -7118,7 +7118,7 @@
 	id = "orion_shuttle_shutters";
 	name = "Safety Shutter"
 	},
-/obj/effect/map_effect/marker/access/req_one/exress_ship,
+/obj/effect/map_effect/marker/access/req_one/away/exress_ship,
 /turf/simulated/floor,
 /area/shuttle/orion_shuttle/cockpit)
 "wIx" = (
@@ -7267,7 +7267,7 @@
 	req_one_access = list(201)
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor,
 /area/ship/orion/docking2)
 "xeO" = (
@@ -7532,7 +7532,7 @@
 	dir = 8;
 	req_one_access = list(201)
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/forehall)
 "xZj" = (
@@ -7592,7 +7592,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/orion/bridge)
 "yep" = (

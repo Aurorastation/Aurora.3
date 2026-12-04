@@ -302,7 +302,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -335,7 +335,7 @@
 	pixel_y = 32;
 	stand_icon = null
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -345,7 +345,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -380,7 +380,7 @@
 	dir = 4;
 	name = "Crew Bunks"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -434,7 +434,7 @@
 	name = "Cell";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -558,7 +558,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -936,7 +936,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -1157,7 +1157,7 @@
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/hatch/engineering,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -1176,7 +1176,7 @@
 	dir = 1;
 	name = "Lavatory"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -1652,7 +1652,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -1749,7 +1749,7 @@
 	dir = 9
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -1953,7 +1953,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -2051,7 +2051,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -2127,7 +2127,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/engineering,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2819,7 +2819,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -2883,7 +2883,7 @@
 	name = "Propulsion";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -3132,7 +3132,7 @@
 /obj/effect/floor_decal/corner/red/diagonal,
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3358,7 +3358,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, freezer"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -3368,7 +3368,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -3643,7 +3643,7 @@
 /obj/effect/floor_decal/spline/plain/beige{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/carpet/rubber,
 /area/headmaster_ship/propulsion)
 "mg" = (
@@ -3706,7 +3706,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4046,7 +4046,7 @@
 	name = "Atmospherics";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4121,7 +4121,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, commissar's quarters"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -4251,7 +4251,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4275,7 +4275,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -4634,7 +4634,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -4652,7 +4652,7 @@
 	pixel_y = 3
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4720,7 +4720,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Helm"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4806,7 +4806,7 @@
 	name = "Brig";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4861,7 +4861,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_reactor"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -4927,7 +4927,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5000,7 +5000,7 @@
 	dir = 4;
 	pixel_x = -21
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -5052,7 +5052,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Helm"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5188,7 +5188,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5293,7 +5293,7 @@
 	pixel_y = 32;
 	stand_icon = null
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5448,7 +5448,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5599,7 +5599,7 @@
 	dir = 8;
 	id = "headmaster_dock"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5652,7 +5652,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5712,7 +5712,7 @@
 	dir = 4;
 	name = "Captain's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -5767,7 +5767,7 @@
 	dir = 8;
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -5901,7 +5901,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -6154,7 +6154,7 @@
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, crew barracks"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -6433,7 +6433,7 @@
 	dir = 8;
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -6499,7 +6499,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -6653,7 +6653,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, fore docking arm"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -6796,7 +6796,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, utility closet"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -6977,7 +6977,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -7087,7 +7087,7 @@
 	dir = 1;
 	id_tag = "headmaster_stall_1"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -7110,7 +7110,7 @@
 	dir = 4;
 	name = "Cryogenics"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -7125,7 +7125,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -7146,7 +7146,7 @@
 /obj/item/clothing/head/radiation,
 /obj/item/storage/box/fancy/med_pouch/radiation,
 /obj/item/geiger,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -7205,7 +7205,7 @@
 	dir = 8;
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -7402,7 +7402,7 @@
 	pixel_y = -32;
 	stand_icon = null
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -7446,7 +7446,7 @@
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, captain's quarters"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -7559,7 +7559,7 @@
 	dir = 1;
 	name = "Lavatory"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -7649,7 +7649,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Helm"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8097,7 +8097,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	name = "Helm"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8123,7 +8123,7 @@
 	pixel_y = 32;
 	stand_icon = null
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8310,7 +8310,7 @@
 	dir = 4;
 	name = "Captain's Cabin"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8356,7 +8356,7 @@
 	pixel_x = 5;
 	pixel_y = -1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8517,7 +8517,7 @@
 /obj/structure/machinery/door/airlock/freezer{
 	name = "Freezer"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8797,7 +8797,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -8843,7 +8843,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_dock"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -8975,7 +8975,7 @@
 /obj/effect/landmark/entry_point/fore{
 	name = "fore, helm"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -9526,7 +9526,7 @@
 	pixel_y = 32;
 	stand_icon = null
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -9596,7 +9596,7 @@
 	dir = 4;
 	name = "Commissar's Cabin"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -9676,7 +9676,7 @@
 	dir = 4;
 	name = "Commissar's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -9725,7 +9725,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -9906,7 +9906,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -9929,7 +9929,7 @@
 	name = "Utility Closet";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -10225,7 +10225,7 @@
 	dir = 1;
 	id_tag = "headmaster_stall_2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -10567,7 +10567,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -10586,7 +10586,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -10604,7 +10604,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -10614,7 +10614,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -10732,7 +10732,7 @@
 	name = "headmaster_co2";
 	master_tag = "headmaster_co2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/carpet/rubber,
 /area/headmaster_ship/propulsion)
 "Se" = (
@@ -10854,7 +10854,7 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -10907,7 +10907,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -10997,7 +10997,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -11046,7 +11046,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -11086,7 +11086,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_dock"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -11107,7 +11107,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -11125,7 +11125,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Armory"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -11270,7 +11270,7 @@
 	dir = 4;
 	name = "Lavatory"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -11308,7 +11308,7 @@
 	dir = 8;
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -11356,7 +11356,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "headmaster_windows"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -11628,7 +11628,7 @@
 	name = "Power Compartment";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -11708,7 +11708,7 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, kitchen"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor{
 	temperature = 278.15
 	},
@@ -11755,7 +11755,7 @@
 	stand_icon = null
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -12032,7 +12032,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -12064,7 +12064,7 @@
 	color = "#6C7364";
 	frame_color = "#6C7364"
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor,
 /area/headmaster_ship/brig)
 "Yw" = (
@@ -12135,7 +12135,7 @@
 	pixel_x = 5;
 	pixel_y = -1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -12159,7 +12159,7 @@
 /obj/item/inflatable/wall,
 /obj/item/inflatable/wall,
 /obj/item/inflatable/door,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12276,7 +12276,7 @@
 	dir = 8;
 	name = "Gunnery Compartment"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -12363,7 +12363,7 @@
 	name = "Combat Information Centre";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},
@@ -12427,7 +12427,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278.15
 	},

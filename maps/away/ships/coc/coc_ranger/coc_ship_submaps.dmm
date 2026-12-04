@@ -11,8 +11,8 @@
 /obj/item/gun/projectile/automatic/rifle/dnac,
 /obj/item/gun/projectile/automatic/rifle/dnac,
 /obj/effect/map_effect/marker/mapmanip/submap/extract/coc_ranger_lockers,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -25,8 +25,8 @@
 /obj/item/gun/projectile/automatic/rifle/dpra,
 /obj/item/gun/projectile/automatic/rifle/adhomian,
 /obj/effect/map_effect/marker/mapmanip/submap/extract/coc_ranger_lockers,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -35,8 +35,8 @@
 /obj/item/gun/projectile/revolver/knife,
 /obj/item/gun/projectile/automatic/tommygun,
 /obj/item/gun/projectile/automatic/tommygun,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -50,8 +50,8 @@
 	desc = "The standard-issue rifle of the Empire of Dominia's Imperial Army that was obviously siezed from the cold, dead hands of it's origional user. Loads from 30 round 5.56 magazines."
 	},
 /obj/effect/map_effect/marker/mapmanip/submap/extract/coc_ranger_lockers,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -101,24 +101,24 @@
 /obj/item/gun/projectile/automatic/rifle/sol,
 /obj/item/gun/projectile/automatic/rifle/konyang/k556,
 /obj/effect/map_effect/marker/mapmanip/submap/extract/coc_ranger_lockers,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "k" = (
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/automatic/rifle/shotgun/xanan,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "m" = (
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/dragunov,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -155,8 +155,8 @@
 /obj/item/gun/projectile/recoilless_rifle,
 /obj/item/gun/projectile/recoilless_rifle,
 /obj/item/gun/projectile/recoilless_rifle,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -170,8 +170,8 @@
 	desc = "A submachine gun featuring a novel top loading configuration, though intended to used by the Empire of Dominia's armed forces. This gun appears to have been pressed into the service of it's enemies instead.";
 	desc_extended = "The Moroz Pattern Machine Carbine, Model of 2430 is a lightweight, handy weapon intended for use by vehicle crews, airborne troops, and other units that do not require a full-length rifle. Simplistic in design and function, the MPMC-30 is highly reliable in nearly all environments, lending itself well to use by colonial forces. In particular, the Imperial Fisanduhian Gendarmerie are known to make heavy use of the weapon. This particular gun, however, seems to have been vandalized with maroon-colored stains along it's wooden furniture. And the magazine well has been defaced with a hastily knife-scrawn flag of the Coalition of Colonies."
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -192,8 +192,8 @@
 	desc = "The standard-issue rifle of the Empire of Dominia's Imperial Army that was obviously siezed from the cold, dead hands of it's origional user. Loads from 30 round 5.56 magazines."
 	},
 /obj/effect/map_effect/marker/mapmanip/submap/extract/coc_ranger_lockers,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -203,8 +203,8 @@
 /obj/item/gun/projectile/automatic/tommygun,
 /obj/item/gun/projectile/pistol,
 /obj/item/gun/projectile/automatic/c20r/sol,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -290,8 +290,8 @@
 /obj/item/grenade,
 /obj/item/grenade,
 /obj/item/grenade,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -305,8 +305,8 @@
 /obj/item/gun/projectile/automatic/rifle/shorty,
 /obj/item/gun/projectile/shotgun/pump,
 /obj/effect/map_effect/marker/mapmanip/submap/extract/coc_ranger_lockers,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -316,8 +316,8 @@
 /obj/item/gun/projectile/xanupistol,
 /obj/item/gun/projectile/pistol,
 /obj/item/gun/projectile/pistol,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -327,16 +327,16 @@
 /obj/item/gun/projectile/pistol/sol/konyang,
 /obj/item/gun/projectile/pistol/sol,
 /obj/item/gun/projectile/automatic/c20r,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "Q" = (
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/shotgun/pump/combat/sol,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -373,8 +373,8 @@
 /obj/item/gun/projectile/silenced,
 /obj/item/gun/projectile/pistol/adhomai,
 /obj/item/gun/projectile/automatic/tommygun,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
@@ -412,8 +412,8 @@
 "Z" = (
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/shotgun/pump/rifle/dominia,
-/obj/effect/map_effect/marker/access/req_all/coalition,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)

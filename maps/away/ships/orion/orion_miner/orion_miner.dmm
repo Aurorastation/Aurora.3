@@ -277,7 +277,7 @@
 	dir = 4;
 	name = "Port Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 "ce" = (
@@ -334,7 +334,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/plating,
 /area/shuttle/orion_miner/reactor)
 "cu" = (
@@ -1429,7 +1429,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/main_engineering_stbd)
 "ms" = (
@@ -1465,7 +1465,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/hydro)
 "mJ" = (
@@ -1505,7 +1505,7 @@
 	dir = 4;
 	name = "Starboard Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 "nb" = (
@@ -2738,7 +2738,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/orion_miner/ammo_storage)
 "yU" = (
@@ -3559,7 +3559,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/corridor)
 "Fx" = (
@@ -3595,7 +3595,7 @@
 	dir = 4;
 	name = "Starboard Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 "FI" = (
@@ -3663,7 +3663,7 @@
 /obj/structure/machinery/light/colored/decayed{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/plating,
 /area/shuttle/orion_miner/reactor)
 "Gg" = (
@@ -4197,7 +4197,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/eva)
 "LN" = (
@@ -4431,7 +4431,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/tech_storage)
 "OC" = (
@@ -4788,7 +4788,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/orion_miner/bridge)
 "QF" = (
@@ -4910,7 +4910,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/orion_miner/grauwolf)
 "RC" = (
@@ -4970,7 +4970,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/dorm)
 "RZ" = (
@@ -5561,7 +5561,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/orion_miner/bridge)
 "WD" = (
@@ -6000,7 +6000,7 @@
 	dir = 4;
 	name = "Port Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 

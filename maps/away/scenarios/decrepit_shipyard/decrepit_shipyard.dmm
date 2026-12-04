@@ -1236,7 +1236,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_hallway)
 "aVP" = (
@@ -2645,7 +2645,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/central_north_hallway)
 "bSN" = (
@@ -4405,7 +4405,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception)
 "dcP" = (
@@ -6540,7 +6540,7 @@
 /obj/structure/plasticflaps/airtight{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/kitchen)
 "eCP" = (
@@ -6657,7 +6657,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/infirmary_maintenance)
 "eGQ" = (
@@ -8519,7 +8519,7 @@
 	frequency = 1756;
 	name = "Reactor"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "fOH" = (
@@ -13594,7 +13594,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "jjT" = (
@@ -14449,7 +14449,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/accounts_reception)
 "jLA" = (
@@ -14834,7 +14834,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "jXZ" = (
@@ -15150,7 +15150,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/workshop)
 "kfT" = (
@@ -15210,7 +15210,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "kjW" = (
@@ -15460,7 +15460,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_equipment_room)
 "ksL" = (
@@ -15683,7 +15683,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "kEC" = (
@@ -16292,7 +16292,7 @@
 /obj/structure/machinery/door/airlock/maintenance{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception)
 "ldY" = (
@@ -17132,7 +17132,7 @@
 	name = "Core B"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "lFp" = (
@@ -17645,7 +17645,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "lWo" = (
@@ -20534,7 +20534,7 @@
 /obj/structure/machinery/door/airlock/maintenance{
 	name = "Supplies"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/commercial_atrium)
 "nTI" = (
@@ -21939,7 +21939,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/kitchen)
 "oIS" = (
@@ -22090,7 +22090,7 @@
 	master_tag = "decrepit_shipyard_engine_airlock";
 	command = "cycle_interior"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "oMN" = (
@@ -22746,7 +22746,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/meeting_room_maintenance)
 "plG" = (
@@ -22997,7 +22997,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "puo" = (
@@ -25140,7 +25140,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "reN" = (
@@ -25909,7 +25909,7 @@
 /obj/structure/plasticflaps/airtight{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/kitchen)
 "rFG" = (
@@ -27404,7 +27404,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "sEi" = (
@@ -27969,7 +27969,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception)
 "tfx" = (
@@ -28007,7 +28007,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "tgf" = (
@@ -28271,7 +28271,7 @@
 	dir = 4;
 	name = "Dry Dock #06-F EVA"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/workshop)
 "trA" = (
@@ -28741,7 +28741,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "tKy" = (
@@ -29781,7 +29781,7 @@
 	frequency = 1756;
 	name = "Reactor"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "uGz" = (
@@ -29842,7 +29842,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "uIL" = (
@@ -30214,7 +30214,7 @@
 	name = "Core A"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "uXl" = (
@@ -31170,7 +31170,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception_maintenance)
 "vIv" = (
@@ -32234,7 +32234,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "wzT" = (
@@ -32423,7 +32423,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/lounge)
 "wHA" = (
