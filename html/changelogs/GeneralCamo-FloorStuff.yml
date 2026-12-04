@@ -9,5 +9,6 @@ changes:
   - rscadd: "You can now crowbar a grate open to reach the pipes and wiring below while leaving the frame walkable. The cover can be fitted again afterward."
   - rscadd: "Glass floors can be built over open space from standard, reinforced, borosilicate, or reinforced borosilicate glass. Reinforced glass resists blasts, and borosilicate glass resists scorching."
   - imageadd: "Added glass floor damage sprites and shared rust overlays for floors and grates, with three rust severities."
-  - qol: "The Horizon's elevator shafts now use dedicated shaft flooring, and its central hallways feature smooth grates."
+  - qol: "The Horizon's elevator shafts now use dedicated shaft flooring."
+  - qol: "The Horizon's central hallways now feature smooth grates."
   - code_imp: "Consolidated floor sprites under the turf icon directory and removed obsolete duplicates."
