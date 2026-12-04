@@ -52,6 +52,8 @@
 	var/list/delivered_mobs = list()
 	var/list/objects = list()
 	var/mob/source_mob = ismob(src) ? src : null
+	var/mob/living/heavy_vehicle/mech = istype(loc, /mob/living/heavy_vehicle) ? loc : null
+	var/is_mech_pilot = (visible_message_flags & EMOTE_MESSAGE) && mech && (src in mech.pilots)
 	for(var/atom/movable/hearer as anything in hearers)
 		if(!ismob(hearer))
 			objects |= hearer
@@ -66,7 +68,7 @@
 		if((source_mob && source_mob.is_invisible_to(hearing_mob)) || (!source_mob && (hearing_mob.see_invisible < invisibility || !alpha)))
 			msg = blind_message
 			msg_type = AUDIBLE_MESSAGE
-		else if(T != loc && T != src)
+		else if(T != loc && T != src && !is_mech_pilot)
 			if(hearing_mob != loc)
 				msg = blind_message
 				msg_type = AUDIBLE_MESSAGE
