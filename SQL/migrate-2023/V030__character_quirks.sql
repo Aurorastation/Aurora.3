@@ -16,6 +16,7 @@ UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/
 UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/protanopia"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Protanopia'), '$');
 UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/tritanopia"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Tritanopia'), '$');
 UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/total_colorblind"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Total Colorblindness'), '$');
+UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/ultravision"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Ultraviolet Trichromacy'), '$');
 UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/deaf"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Deafness'), '$');
 UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/asthma"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Asthma'), '$');
 UPDATE `ss13_characters` SET `quirks` = JSON_SET(`quirks`, '$."/singleton/quirk/hemophilia"', TRUE) WHERE JSON_CONTAINS(`disabilities`, JSON_QUOTE('Hemophilia'), '$');

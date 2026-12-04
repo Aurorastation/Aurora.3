@@ -363,7 +363,7 @@
 /obj/structure/machinery/door/airlock/command/gold{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/wood,
 /area/ship/fishing_trawler/Captain)
 "df" = (
@@ -821,7 +821,7 @@
 /obj/item/melee/energy/glaive/hegemony,
 /obj/item/rig/industrial/equipped,
 /obj/item/shield/energy/hegemony,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/wood,
 /area/ship/fishing_trawler/Captain)
 "hv" = (
@@ -1225,7 +1225,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/multi_tile/glass,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/EVA_port)
 "kE" = (
@@ -1388,7 +1388,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/bridge)
 "lw" = (
@@ -1623,7 +1623,7 @@
 	name = "Freezer"
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/freezer)
 "ne" = (
@@ -1709,7 +1709,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Reactor"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/engineering/port)
 "nA" = (
@@ -2726,7 +2726,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Atmospherics"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/engineering/Starboard)
 "uI" = (
@@ -2852,7 +2852,7 @@
 /obj/structure/machinery/door/airlock/mining{
 	name = "Crew Bunk"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/crew_quarters)
 "vO" = (
@@ -3797,7 +3797,7 @@
 /obj/structure/machinery/door/airlock/command{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/bridge)
 "CJ" = (
@@ -3987,7 +3987,7 @@
 /obj/structure/machinery/door/airlock/mining{
 	name = "EVA"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/EVA_starboard)
 "DU" = (
@@ -4206,7 +4206,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/hatch,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/corridor/port)
 "FI" = (
@@ -4300,7 +4300,7 @@
 	dir = 4
 	},
 /obj/structure/curtain/open/shower,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/freezer,
 /area/ship/fishing_trawler/crew_quarters)
 "Gf" = (
@@ -4407,7 +4407,7 @@
 /obj/effect/floor_decal/corner/black{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/bridge)
 "GT" = (
@@ -4598,7 +4598,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/hatch,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/corridor/starboard)
 "Jo" = (
@@ -5942,7 +5942,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/engineering/port)
 "TN" = (
@@ -5995,7 +5995,7 @@
 /area/ship/fishing_trawler/kitchen)
 "Un" = (
 /obj/structure/machinery/computer/ship/helm/terminal,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/fishing_trawler)
 "Ur" = (
@@ -6036,7 +6036,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/command/gold,
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/wood,
 /area/ship/fishing_trawler/bridge)
 "UH" = (
@@ -6260,7 +6260,7 @@
 	dir = 4;
 	name = "Freezer"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/freezer)
 "WA" = (
@@ -6395,7 +6395,7 @@
 /obj/structure/machinery/door/airlock/glass_medical{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor/tiled/dark,
 /area/ship/fishing_trawler/medical)
 "XL" = (
@@ -6482,7 +6482,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
 /turf/simulated/floor,
 /area/ship/fishing_trawler/engineering/port)
 "YB" = (

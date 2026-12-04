@@ -3184,7 +3184,7 @@
 	dir = 1;
 	accellimit = 0.005
 	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
 /turf/simulated/floor/shuttle/skrell/blue,
 /area/shuttle/tirakqi_smuggler_shuttle)
 "uj" = (
@@ -5244,7 +5244,7 @@
 	id = "tirakqi_captains_bolts";
 	name = "Captain's Quarters Door Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
 /turf/simulated/floor/beach/water/pool,
 /area/ship/tirakqi_smuggler/capt)
 "FD" = (
@@ -7193,7 +7193,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/engi)
 "RO" = (
@@ -7867,7 +7867,7 @@
 	dir = 1;
 	accellimit = 0.005
 	},
-/obj/effect/map_effect/marker/access/req_all/skrell,
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
 /turf/simulated/floor/shuttle/skrell/blue,
 /area/ship/tirakqi_smuggler/bridge)
 "Wu" = (

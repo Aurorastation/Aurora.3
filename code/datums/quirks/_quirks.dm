@@ -199,6 +199,16 @@
 /singleton/quirk/total_colorblind/on_spawn(mob/living/carbon/human/character, selection)
 	character.add_client_color(/datum/client_color/monochrome, TRUE)
 
+/singleton/quirk/ultravision
+	slot_cost = 0
+	name = "Ultraviolet Trichromacy"
+	description = "You see in a Green-Blue-Ultraviolet spectrum."
+	category = /singleton/quirk_category/sensory
+	legacy_names = list("Ultraviolet Trichromacy")
+
+/singleton/quirk/ultravision/on_spawn(mob/living/carbon/human/character, selection)
+	character.add_client_color(/datum/client_color/ultravision, TRUE)
+
 /singleton/quirk/deaf
 	slot_cost = 0
 	name = "Deafness"

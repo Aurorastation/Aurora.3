@@ -80,6 +80,15 @@
 		beaker = null
 	return ..()
 
+/obj/structure/machinery/atmospherics/unary/cryo_cell/relaymove(mob/living/user, direction)
+	// Disable vent crawling, derived from atmospherics parent type
+	SHOULD_CALL_PARENT(FALSE)
+	return
+
+/obj/structure/machinery/atmospherics/unary/cryo_cell/can_crawl_through()
+	// Disable vent crawling, derived from atmospherics parent type
+	return FALSE
+
 /obj/structure/machinery/atmospherics/unary/cryo_cell/atmos_init()
 	if(node) return
 	var/node_connect = dir

@@ -5226,9 +5226,12 @@
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
-/obj/item/gun/projectile/sec,
-/obj/item/gun/projectile/sec,
-/obj/item/gun/projectile/sec,
+/obj/item/gun/projectile/sec/unloaded,
+/obj/item/ammo_magazine/c45m/rubber,
+/obj/item/gun/projectile/sec/unloaded,
+/obj/item/ammo_magazine/c45m/rubber,
+/obj/item/gun/projectile/sec/unloaded,
+/obj/item/ammo_magazine/c45m/rubber,
 /obj/item/ammo_magazine/c45m,
 /obj/item/ammo_magazine/c45m,
 /obj/item/ammo_magazine/c45m,
@@ -13851,10 +13854,10 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/gunnery/weapon_systems/fire_control)
 "bNA" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/cable/green{
+	icon_state = "1-4"
+	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/service/starboard)
 "bNE" = (
@@ -14847,13 +14850,8 @@
 	},
 /area/centcom/legion)
 "bUM" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/spline/plain/purple,
-/obj/structure/platform,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/tiled/white,
+/obj/effect/floor_decal/industrial/outline/operations,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "bUQ" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -17156,6 +17154,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/machinist)
 "cko" = (
@@ -20281,6 +20280,7 @@
 /obj/effect/floor_decal/industrial/loading/red{
 	dir = 4
 	},
+/obj/structure/railing/mapped,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "cEw" = (
@@ -22766,6 +22766,9 @@
 /turf/simulated/floor/exoplanet/barren,
 /area/centcom/shared_dream)
 "cTs" = (
+/obj/effect/floor_decal/spline/plain/brown{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "cTt" = (
@@ -26141,7 +26144,6 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/obj/structure/railing/mapped,
 /obj/structure/machinery/atmospherics/pipe/zpipe/up/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/zpipe/up/supply,
 /obj/structure/cable/green{
@@ -26157,7 +26159,10 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/warning{
-	dir = 6
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
@@ -27618,6 +27623,9 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/machinist)
 "dxo" = (
@@ -27994,9 +28002,6 @@
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/legion)
 "dzt" = (
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/service/starboard)
@@ -33146,10 +33151,10 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/atmos/turbine)
 "egN" = (
-/obj/effect/floor_decal/spline/plain/brown{
-	dir = 1
+/obj/effect/floor_decal/corner/brown{
+	dir = 10
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/horizon/operations/machinist)
 "egP" = (
 /obj/structure/sign/nosmoking_1{
@@ -33822,19 +33827,13 @@
 /area/horizon/maintenance/deck_2/wing/port)
 "elz" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/spline/plain/corner/purple,
-/obj/structure/platform_deco{
-	dir = 8
-	},
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
 /obj/structure/disposalpipe/segment,
+/obj/structure/platform_deco,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable/green{
-	icon_state = "1-4"
-	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "elH" = (
@@ -37922,10 +37921,14 @@
 /area/horizon/medical/ward/isolation)
 "eQj" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning,
 /obj/structure/disposalpipe/segment{
-	dir = 4
+	dir = 4;
+	icon_state = "pipe-c"
 	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/warning/corner,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
@@ -52955,16 +52958,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/atmos)
 "gOo" = (
-/obj/structure/table/reinforced/glass,
-/obj/item/flashlight/lamp/off{
-	pixel_x = -7;
-	pixel_y = 19
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
 	},
-/obj/item/storage/slide_projector{
-	pixel_x = 2;
-	pixel_y = 3
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "gOs" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -59879,14 +59880,9 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "hIQ" = (
-/obj/structure/platform,
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/spline/plain/purple,
-/obj/structure/cable/green{
-	icon_state = "2-8"
-	},
-/obj/structure/extinguisher_cabinet/east,
-/turf/simulated/floor/tiled/white,
+/obj/effect/floor_decal/industrial/hatch/operations,
+/obj/structure/closet/secure_closet/machinist,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "hIS" = (
 /obj/effect/floor_decal/spline/plain{
@@ -62678,8 +62674,10 @@
 /turf/simulated/floor/holofloor/carpet,
 /area/horizon/holodeck/source_dininghall)
 "ibJ" = (
-/obj/item/gun/projectile/sec,
-/obj/item/gun/projectile/sec,
+/obj/item/gun/projectile/sec/unloaded,
+/obj/item/ammo_magazine/c45m/rubber,
+/obj/item/gun/projectile/sec/unloaded,
+/obj/item/ammo_magazine/c45m/rubber,
 /obj/item/ammo_magazine/c45m,
 /obj/item/ammo_magazine/c45m,
 /obj/item/gun/energy/gun,
@@ -63592,12 +63590,15 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/evidence_storage)
 "ihG" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
+/obj/structure/railing/mapped{
+	dir = 8
 	},
-/turf/simulated/floor/tiled/white,
-/area/horizon/operations/machinist/surgicalbay)
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/cable/green{
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/plating,
+/area/horizon/maintenance/deck_2/service/starboard)
 "ihI" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -64273,7 +64274,6 @@
 /area/horizon/medical/ward)
 "ilD" = (
 /obj/structure/machinery/optable,
-/obj/structure/machinery/light,
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 5
 	},
@@ -73156,6 +73156,7 @@
 /obj/structure/platform{
 	dir = 1
 	},
+/obj/structure/railing/mapped,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "jsC" = (
@@ -77522,11 +77523,8 @@
 /turf/simulated/floor/tiled,
 /area/horizon/command/bridge/upperdeck)
 "jWh" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/dark,
+/obj/effect/floor_decal/industrial/outline/operations,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/service/starboard)
 "jWk" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -78021,9 +78019,6 @@
 "jZR" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/structure/bed/stool/chair/office/dark{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/white,
@@ -81606,7 +81601,11 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/service/starboard)
 "kxV" = (
 /obj/effect/decal/cleanable/generic,
@@ -81952,6 +81951,17 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/maintenance/deck_2/wing/starboard)
+"kzO" = (
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
+	},
+/obj/structure/machinery/firealarm/south,
+/turf/simulated/floor/tiled/white,
+/area/horizon/operations/machinist/surgicalbay)
 "kzQ" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
@@ -82324,18 +82334,13 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "kBz" = (
-/obj/structure/railing/mapped,
 /obj/structure/sign/poster/engineering/tg_10{
 	pixel_y = 32;
 	pixel_x = 1
 	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/obj/structure/machinery/light/floor{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark,
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/spline/plain/red,
+/turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "kBC" = (
 /obj/effect/floor_decal/corner/dark_green{
@@ -83629,7 +83634,7 @@
 "kJk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light/small,
-/obj/structure/lattice/catwalk,
+/obj/structure/lattice/catwalk/indoor,
 /turf/simulated/open,
 /area/horizon/maintenance/deck_2/service/starboard)
 "kJo" = (
@@ -85519,6 +85524,7 @@
 /obj/item/stack/material/lead{
 	amount = 10
 	},
+/obj/item/stack/material/plastic/full,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist)
 "kVC" = (
@@ -87380,14 +87386,20 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/xenological)
 "liV" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/spline/plain/purple{
+/obj/structure/platform{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
 	dir = 4
 	},
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/obj/structure/machinery/disposal/small/north,
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/obj/structure/machinery/vending/wardrobe/horizon/robo,
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "liX" = (
@@ -94705,6 +94717,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/bed/stool/chair/office/dark{
+	dir = 4
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
@@ -95080,7 +95095,6 @@
 /turf/unsimulated/floor,
 /area/antag/ninja)
 "mgT" = (
-/obj/structure/lattice/catwalk,
 /obj/structure/machinery/atmospherics/pipe/zpipe/down/supply{
 	dir = 1
 	},
@@ -95090,6 +95104,7 @@
 /obj/structure/cable/green{
 	icon_state = "11-1"
 	},
+/obj/structure/lattice/catwalk/indoor,
 /turf/simulated/open,
 /area/horizon/maintenance/deck_2/service/starboard)
 "mgU" = (
@@ -97593,10 +97608,17 @@
 /turf/simulated/floor/tiled,
 /area/horizon/command/bridge/bridge_crew)
 "mwp" = (
-/obj/structure/railing/mapped,
 /obj/structure/disposalpipe/segment{
 	dir = 8;
 	icon_state = "pipe-c"
+	},
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/spline/plain/corner/red,
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 8
+	},
+/obj/structure/cable/green{
+	icon_state = "1-8"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
@@ -97604,13 +97626,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/cable/green{
-	icon_state = "1-8"
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "mwy" = (
 /obj/structure/shuttle_part/tcfl{
@@ -98650,6 +98666,10 @@
 /area/horizon/rnd/xenobiology)
 "mEe" = (
 /obj/structure/table/reinforced/steel,
+/obj/item/storage/slide_projector{
+	pixel_x = -3;
+	pixel_y = 7
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "mEg" = (
@@ -99315,17 +99335,23 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/rnd/xenoarch/storage)
 "mHW" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
 	},
-/obj/structure/sink/kitchen{
-	dir = 4;
-	name = "sink";
-	pixel_x = -21
+/obj/structure/table/reinforced/glass,
+/obj/structure/machinery/recharger{
+	pixel_y = 3;
+	pixel_x = 5
 	},
-/obj/structure/machinery/firealarm/west,
-/turf/simulated/floor/tiled/white,
+/obj/structure/machinery/recharger{
+	pixel_y = 3;
+	pixel_x = -6
+	},
+/obj/structure/cable/green{
+	icon_state = "0-4"
+	},
+/obj/structure/machinery/alarm/west,
+/turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "mHX" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -100712,11 +100738,15 @@
 /turf/simulated/floor/plating,
 /area/horizon/engineering/atmos/air)
 "mSD" = (
-/obj/structure/platform,
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/spline/plain/purple,
-/obj/structure/cable/green{
-	icon_state = "4-8"
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -101597,10 +101627,10 @@
 /turf/unsimulated/floor/carpet,
 /area/centcom/specops)
 "mYY" = (
-/obj/structure/machinery/recharge_station,
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 6
 	},
+/obj/item/modular_computer/console/preset/supply/machinist,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "mZa" = (
@@ -102058,11 +102088,12 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/bed/stool/chair/office/dark,
+/obj/effect/landmark/start{
+	name = "Machinist"
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -103707,16 +103738,9 @@
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/command/bridge/controlroom)
 "nnm" = (
-/obj/structure/machinery/papershredder{
-	pixel_x = -5
-	},
-/obj/structure/filingcabinet/filingcabinet{
-	pixel_x = 10;
-	pixel_y = 1
-	},
-/obj/structure/machinery/light,
-/obj/item/radio/intercom/east,
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/industrial/hatch/operations,
+/obj/structure/machinery/vending/wardrobe/horizon/robo,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "nnn" = (
 /obj/structure/machinery/door/window/eastleft{
@@ -105587,10 +105611,10 @@
 	pixel_y = 4
 	},
 /obj/item/stack/packageWrap{
-	pixel_x = -1
+	pixel_y = -2
 	},
 /obj/item/destTagger{
-	pixel_y = 8;
+	pixel_y = 5;
 	pixel_x = -4
 	},
 /turf/simulated/floor/tiled/full,
@@ -106660,6 +106684,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
+/obj/structure/railing/mapped,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist)
 "nGV" = (
@@ -112285,21 +112310,20 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/light_switch/north{
+	pixel_x = 4;
+	pixel_y = 24
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/light_switch/north{
-	pixel_x = 4;
-	pixel_y = 24
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "orN" = (
 /obj/effect/floor_decal/corner/dark_green{
@@ -112634,11 +112658,11 @@
 /turf/unsimulated/wall/steel,
 /area/antag/raider)
 "otS" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/random/junk,
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
+/obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
 "ouc" = (
@@ -113136,9 +113160,11 @@
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/rnd/lab)
 "oxJ" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
+	},
+/obj/effect/floor_decal/industrial/warning/cee{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
@@ -123982,6 +124008,9 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/machinist)
 "pUn" = (
@@ -126002,7 +126031,7 @@
 "qhE" = (
 /obj/structure/machinery/optable,
 /obj/effect/floor_decal/spline/plain/red{
-	dir = 1
+	dir = 9
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
@@ -127829,8 +127858,20 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/structure/railing/mapped,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 6
+	},
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 1
+	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
 "qtx" = (
@@ -129542,12 +129583,11 @@
 /turf/simulated/floor/carpet,
 /area/horizon/command/heads/xo_office)
 "qEI" = (
-/obj/structure/machinery/light,
-/obj/item/radio/intercom/west,
-/obj/structure/closet/secure_closet/machinist,
 /obj/effect/floor_decal/spline/plain/red{
-	dir = 1
+	dir = 4
 	},
+/obj/structure/machinery/light,
+/obj/structure/machinery/vending/robotics,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "qEK" = (
@@ -131323,14 +131363,14 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
-/obj/effect/floor_decal/spline/plain/corner/brown{
-	dir = 1
-	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable/green{
 	icon_state = "1-2"
+	},
+/obj/effect/floor_decal/spline/plain/brown{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/machinist)
@@ -133606,10 +133646,12 @@
 /area/centcom/specops)
 "rbW" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/greenglow,
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
+/obj/structure/table/rack,
+/obj/random/tool,
+/obj/random/tech_supply,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
 "rcc" = (
@@ -133877,9 +133919,6 @@
 "rel" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/green{
 	icon_state = "2-4"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -133889,6 +133928,9 @@
 	dir = 6
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/service/starboard)
 "rem" = (
@@ -137078,23 +137120,14 @@
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior/no_shields)
 "ryI" = (
-/obj/structure/table/reinforced/glass,
-/obj/item/pen/fountain/black{
-	pixel_x = -5;
-	pixel_y = 4
+/obj/structure/railing/mapped,
+/obj/structure/platform_stairs/full/east_west_cap{
+	dir = 1
 	},
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_y = -4;
-	id = "machinist_surgery_shutters";
-	pixel_x = 8;
-	name = "Surgical Theatre Viewing Shutters";
-	dir = 9
+/obj/structure/platform{
+	dir = 1
 	},
-/obj/item/stickynote_pad/random{
-	pixel_x = 6;
-	pixel_y = 9
-	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "ryL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -137597,6 +137630,8 @@
 /obj/structure/platform,
 /obj/structure/closet/crate,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/stack/material/plastic/full,
+/obj/item/stack/material/aluminium/full,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/rnd/lab)
 "rCg" = (
@@ -139865,14 +139900,16 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/substation/wing_port)
 "rRG" = (
-/obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/industrial/warning,
-/obj/structure/machinery/disposal/small/east,
-/obj/structure/disposalpipe/trunk{
+/obj/effect/floor_decal/spline/plain/red{
 	dir = 4
 	},
-/obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/white,
+/obj/structure/machinery/camera{
+	c_tag = "Operations - Machinist Surgical Theatre";
+	network = list("Operations");
+	dir = 4
+	},
+/obj/structure/machinery/recharge_station,
+/turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "rRK" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -141050,7 +141087,6 @@
 /obj/effect/floor_decal/industrial/warning/corner,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/light/small/floor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "rYK" = (
@@ -141317,6 +141353,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
+/obj/structure/extinguisher_cabinet/south,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "rZM" = (
@@ -144089,10 +144126,15 @@
 /turf/simulated/floor/wood,
 /area/horizon/command/bridge/minibar)
 "ssk" = (
-/obj/structure/bed/stool/chair{
-	dir = 4
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 9
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/structure/sink{
+	dir = 8;
+	pixel_x = -14
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "ssn" = (
 /obj/structure/closet/secure_closet/security{
@@ -144158,8 +144200,14 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/wing/port/far)
 "ssx" = (
-/obj/structure/machinery/vending/robotics,
 /obj/item/radio/intercom/east,
+/obj/structure/machinery/papershredder{
+	pixel_x = -6
+	},
+/obj/structure/filingcabinet/filingcabinet{
+	pixel_x = 9;
+	pixel_y = 1
+	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/machinist)
 "ssy" = (
@@ -148917,7 +148965,9 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/table/rack,
+/obj/random/tech_supply,
+/obj/random/smalltank,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
 "sXP" = (
@@ -150413,12 +150463,16 @@
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "thx" = (
-/obj/item/modular_computer/console/preset/supply/machinist,
-/obj/structure/machinery/camera{
-	c_tag = "Operations - Machinist Surgical Theatre";
-	network = list("Operations")
-	},
 /obj/effect/floor_decal/spline/plain/red,
+/obj/structure/table/reinforced/glass,
+/obj/item/storage/box/unique/sharps{
+	pixel_x = 5;
+	pixel_y = 16
+	},
+/obj/item/storage/box/unique/freezer/organcooler{
+	pixel_x = -11;
+	pixel_y = 16
+	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "thD" = (
@@ -150973,7 +151027,7 @@
 /area/horizon/rnd/xenoarch/spectrometry)
 "tlw" = (
 /obj/effect/floor_decal/spline/plain/brown{
-	dir = 4
+	dir = 5
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
@@ -151607,14 +151661,16 @@
 /area/horizon/exterior/no_shields)
 "tph" = (
 /obj/structure/table/reinforced/glass,
-/obj/item/storage/box/unique/sharps{
-	pixel_x = -8;
-	pixel_y = 3
+/obj/effect/floor_decal/spline/plain/red,
+/obj/structure/machinery/button/remote/blast_door{
+	id = "machinist_surgery_shutters";
+	pixel_x = -13;
+	name = "Surgical Theatre Viewing Shutters";
+	dir = 6
 	},
 /obj/structure/machinery/power/outlet{
-	pixel_y = 3
+	pixel_x = -2
 	},
-/obj/effect/floor_decal/spline/plain/red,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "tpo" = (
@@ -154061,11 +154117,12 @@
 /turf/simulated/floor/plating,
 /area/shuttle/skipjack)
 "tFB" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
+/obj/effect/floor_decal/industrial/outline/operations,
+/obj/structure/machinery/power/apc/critical/north,
+/obj/structure/cable/green{
+	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/service/starboard)
 "tFF" = (
 /obj/structure/window/reinforced/crescent{
@@ -155966,8 +156023,8 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/horizon/operations/warehouse)
 "tUG" = (
-/obj/structure/machinery/mineral/rigpress,
 /obj/structure/machinery/alarm/east,
+/obj/structure/machinery/mineral/rigpress,
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/machinist)
 "tUH" = (
@@ -157862,14 +157919,11 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/surgery)
 "uhb" = (
-/obj/structure/machinery/power/apc/critical/west,
+/obj/effect/floor_decal/industrial/outline/operations,
+/obj/structure/table/rack,
+/obj/random/toolbox,
 /obj/structure/railing/mapped,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/warning,
-/obj/structure/cable/green,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/service/starboard)
 "uhd" = (
 /obj/effect/floor_decal/corner/white/diagonal,
@@ -158871,11 +158925,11 @@
 	pixel_y = -1
 	},
 /obj/item/reagent_containers/spray/cleaner/surgical{
-	pixel_x = -8;
+	pixel_x = -9;
 	pixel_y = 11
 	},
 /obj/item/reagent_containers/spray/cleaner/surgical{
-	pixel_x = -8;
+	pixel_x = -9;
 	pixel_y = 1
 	},
 /obj/structure/machinery/light/small{
@@ -158885,7 +158939,15 @@
 	pixel_y = 14;
 	pixel_x = 10
 	},
-/obj/effect/floor_decal/spline/plain/red,
+/obj/effect/floor_decal/spline/plain/corner/red,
+/obj/item/stickynote_pad/random{
+	pixel_x = -9;
+	pixel_y = -10
+	},
+/obj/item/hand_labeler{
+	pixel_x = 3;
+	pixel_y = -13
+	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "umM" = (
@@ -161337,7 +161399,7 @@
 /obj/effect/map_effect/marker/access/req_one/paramedic,
 /obj/effect/map_effect/marker/access/req_one/robotics,
 /turf/simulated/floor/tiled/dark/full,
-/area/horizon/stairwell/starboard/deck_2)
+/area/horizon/maintenance/deck_2/service/starboard)
 "uCe" = (
 /obj/effect/floor_decal/corner{
 	dir = 1
@@ -167522,6 +167584,22 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/security/brig)
+"vqH" = (
+/obj/effect/floor_decal/industrial/outline/operations,
+/obj/structure/closet/crate/medical,
+/obj/item/deployable_kit/iv_drip,
+/obj/item/storage/firstaid/regular,
+/obj/item/clothing/mask/breath/medical,
+/obj/item/reagent_containers/blood/sbs,
+/obj/item/reagent_containers/blood/OMinus,
+/obj/item/tank/oxygen,
+/obj/item/cane/crutch,
+/obj/item/cane/crutch,
+/obj/item/suit_cooling_unit,
+/obj/item/suit_cooling_unit,
+/obj/structure/machinery/light,
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/operations/machinist/surgicalbay)
 "vqP" = (
 /obj/effect/floor_decal/spline/plain/green{
 	dir = 1
@@ -170670,36 +170748,27 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/obj/structure/closet/walllocker/medical/secure{
-	pixel_y = 32;
-	req_access = list(29)
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
+	},
+/obj/structure/coatrack{
+	pixel_x = -11;
+	pixel_y = 17
+	},
+/obj/structure/cable/green/knot/east,
+/obj/structure/machinery/power/apc/north,
+/obj/structure/machinery/light/floor{
+	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
-/obj/item/storage/box/unique/freezer/organcooler,
-/obj/item/cane/crutch,
-/obj/item/cane/crutch,
-/obj/item/tank/oxygen,
-/obj/item/reagent_containers/blood/OMinus,
-/obj/item/reagent_containers/blood/sbs,
-/obj/item/clothing/mask/breath/medical,
-/obj/item/storage/firstaid/regular,
-/obj/item/suit_cooling_unit,
-/obj/item/suit_cooling_unit,
-/obj/item/deployable_kit/iv_drip,
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 4
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -178448,11 +178517,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/hologram/holopad,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
-	},
-/obj/structure/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
@@ -180605,12 +180672,6 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/checkpoint)
-"wWi" = (
-/obj/effect/floor_decal/spline/plain/brown{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/dark,
-/area/horizon/operations/machinist)
 "wWn" = (
 /obj/effect/floor_decal/corner_wide/blue{
 	dir = 10
@@ -181339,15 +181400,12 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/break_room)
 "xbb" = (
-/obj/structure/bed/stool/chair/office/light{
-	dir = 8
+/obj/structure/machinery/light{
+	dir = 4
 	},
-/obj/effect/landmark/start{
-	name = "Machinist"
-	},
-/obj/structure/cable/green,
-/obj/structure/machinery/power/apc/east,
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/industrial/hatch/operations,
+/obj/structure/closet/secure_closet/machinist,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist/surgicalbay)
 "xbc" = (
 /obj/structure/disposalpipe/segment{
@@ -181718,13 +181776,9 @@
 /turf/simulated/open,
 /area/horizon/maintenance/deck_2/cryo)
 "xdH" = (
-/obj/effect/decal/cleanable/dirt,
+/obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/railing/mapped,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/service/starboard)
 "xdL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -182693,9 +182747,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 10
-	},
+/obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/hangar/starboard)
 "xkh" = (
@@ -183036,7 +183088,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/structure/machinery/light/small/floor,
+/obj/effect/floor_decal/spline/plain/corner/brown{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/machinist)
 "xml" = (
@@ -185375,23 +185429,25 @@
 /area/horizon/hallway/primary/deck_3/starboard)
 "xBw" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
-/obj/effect/floor_decal/spline/plain/purple{
+/obj/structure/platform{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
 	dir = 4
+	},
+/obj/structure/disposalpipe/junction{
+	dir = 1;
+	icon_state = "pipe-j2"
 	},
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 8
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 8;
-	icon_state = "pipe-c"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/machinery/hologram/holopad,
 /turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "xBE" = (
@@ -185852,16 +185908,13 @@
 /area/horizon/engineering/lobby)
 "xEM" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/service/starboard)
 "xEO" = (
 /obj/effect/floor_decal/spline/plain,
@@ -188294,11 +188347,18 @@
 /turf/simulated/wall,
 /area/horizon/maintenance/deck_3/auxatmos)
 "xWE" = (
-/obj/structure/closet/secure_closet/machinist,
-/obj/effect/floor_decal/spline/plain/red{
+/obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/structure/machinery/disposal/small/north,
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/operations/machinist/surgicalbay)
 "xWF" = (
 /obj/structure/disposalpipe/trunk{
@@ -282669,12 +282729,12 @@ nYD
 oUN
 rYz
 rZK
-lCb
+svy
 tph
-ihG
+ssk
 eQj
 xWE
-aGV
+vgT
 uYQ
 eSV
 eSV
@@ -282931,7 +282991,7 @@ thx
 jZR
 meO
 qhE
-rio
+aGV
 uYQ
 eSV
 eSV
@@ -283185,10 +283245,10 @@ qlp
 iAj
 lCb
 ybM
-ihG
+jZR
 wJd
 mTD
-aGV
+rio
 uYQ
 eSV
 eSV
@@ -283442,10 +283502,10 @@ jZy
 gIN
 lCb
 mYY
-ihG
+jZR
 nci
 ilD
-vgT
+aGV
 uYQ
 eSV
 eSV
@@ -283702,7 +283762,7 @@ vNJ
 elz
 xBw
 liV
-aGV
+vgT
 uYQ
 eSV
 eSV
@@ -283956,10 +284016,10 @@ cTs
 nYl
 svy
 orJ
+ryI
 bUM
-ssk
-ssk
-aGV
+vqH
+vgT
 uYQ
 eSV
 eSV
@@ -284208,15 +284268,15 @@ nTL
 dXr
 sSh
 pIn
-wWi
+egN
 tlw
 wYF
 oQX
 mwp
 mSD
-ryI
 gOo
-aGV
+kzO
+vgT
 uYQ
 eSV
 eSV
@@ -284723,7 +284783,7 @@ tQJ
 tQJ
 tQJ
 tQJ
-tQJ
+dlQ
 dlQ
 dlQ
 jSt
@@ -284980,7 +285040,7 @@ diV
 mWb
 uEX
 cMY
-bhL
+oUP
 nXt
 xli
 dzt
@@ -285238,7 +285298,7 @@ why
 gMj
 nyl
 uCc
-kxR
+ihG
 kxR
 bNA
 xdH
@@ -285494,7 +285554,7 @@ uDL
 uDL
 cgB
 fji
-bhL
+oUP
 tFB
 jWh
 rel
@@ -285751,7 +285811,7 @@ qII
 qII
 pmh
 tNA
-bhL
+oUP
 oUP
 oUP
 qYm
