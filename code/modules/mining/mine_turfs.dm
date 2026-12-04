@@ -682,13 +682,7 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/H = user
-		var/turf/T = get_turf(H)
-		var/turf/destination = GET_TURF_ABOVE(T)
-		if(destination)
-			var/turf/start = get_turf(H)
-			if(start.CanZPass(H, UP))
-				if(destination.CanZPass(H, UP))
-					H.climb(UP, src, 20)
+		H.climb(UP, src, 20)
 
 /** Preset mineral walls.
  * These are used to spawn specific types of mineral walls in the map.
