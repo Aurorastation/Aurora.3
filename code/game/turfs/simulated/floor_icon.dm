@@ -75,12 +75,12 @@
 	if(floor_rusted)
 		var/severity = clamp(round(floor_rust_severity), 1, 3)
 		if(floor_rust_pattern)
-			AddOverlays(get_floor_rust_overlay(floor_rust_pattern, dir))
+			AddOverlays(get_rust_overlay(floor_rust_pattern, dir, floor_rust_color))
 		else if(findtext(flooring?.icon_base, "monotile") == 1)
-			AddOverlays(get_floor_rust_overlay("mono_rusted[severity]", SOUTH))
+			AddOverlays(get_rust_overlay("mono_rusted[severity]", SOUTH, floor_rust_color))
 		else
 			for(var/corner_dir in GLOB.cardinals)
-				AddOverlays(get_floor_rust_overlay("part_rusted[severity]", corner_dir))
+				AddOverlays(get_rust_overlay("part_rusted[severity]", corner_dir, floor_rust_color))
 
 	if(decals && decals.len)
 		for(var/image/I in decals)
@@ -95,10 +95,11 @@
 				continue
 			F.update_icon()
 
-/turf/simulated/floor/proc/get_floor_rust_overlay(icon_state, icon_dir)
+/// Shared rust appearance for floors and grate covers, tinted independently of the parent.
+/proc/get_rust_overlay(icon_state, icon_dir, rust_color)
 	var/static/list/rust_overlays = list()
 	var/singleton/material/rust_material = GET_SINGLETON(MATERIAL_RUST)
-	var/rust_tint = floor_rust_color ? floor_rust_color : rust_material.icon_colour
+	var/rust_tint = rust_color ? rust_color : rust_material.icon_colour
 	var/rust_key = "[icon_state]-[icon_dir]-[rust_tint]"
 	var/image/rust_overlay = rust_overlays[rust_key]
 	if(!rust_overlay)

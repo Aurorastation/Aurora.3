@@ -131,7 +131,7 @@
 	return 1
 
 /turf/simulated/floor/can_lay_cable()
-	return !flooring || has_tent_floor()
+	return !flooring || has_tent_floor() || has_open_grate()
 
 /turf/simulated/can_have_cabling()
 	return TRUE

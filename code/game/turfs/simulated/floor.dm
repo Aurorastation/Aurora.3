@@ -143,8 +143,9 @@
 		update_icon(1)
 
 /turf/simulated/floor/levelupdate()
+	var/hide_underfloor = flooring && !has_open_grate()
 	for(var/obj/O in src)
-		O.hide(O.hides_under_flooring() && src.flooring)
+		O.hide(O.hides_under_flooring() && hide_underfloor)
 	if(flooring)
 		layer = TURF_LAYER
 	else
