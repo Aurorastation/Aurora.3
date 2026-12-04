@@ -1,0 +1,4 @@
+author: "TheGreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Fixed various issues with blueprint cloning and printing"
