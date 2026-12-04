@@ -607,6 +607,11 @@
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
 
+	// Pulling only applies on turfs. Mob swapping must never follow a pulled atom into a container.
+	if(!isturf(loc) && ismob(pulledby))
+		var/mob/puller = pulledby
+		puller.stop_pulling()
+
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
 	/* START Spatial grid stuffs */
@@ -1214,6 +1219,9 @@
 
 	if(!loc || !newloc)
 		return FALSE
+
+	if(glide_size_override)
+		set_glide_size(glide_size_override)
 
 	if(loc != newloc)
 		if (!(direct & (direct - 1))) //Cardinal move
