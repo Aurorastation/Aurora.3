@@ -19,8 +19,8 @@
 	reflection.setup_visuals(src)
 	ref = WEAKREF(reflection)
 
-	GLOB.entered_event.register(loc, reflection, TYPE_PROC_REF(/obj/effect/reflection, check_vampire_enter))
-	GLOB.exited_event.register(loc, reflection, TYPE_PROC_REF(/obj/effect/reflection, check_vampire_exit))
+	GLOB.entered_event.register(loc, reflection, TYPE_PROC_REF(/obj/effect/reflection, update_reflections))
+	GLOB.exited_event.register(loc, reflection, TYPE_PROC_REF(/obj/effect/reflection, remove_reflection))
 
 /obj/structure/mirror/Destroy()
 	var/obj/effect/reflection/reflection = ref.resolve()
@@ -107,8 +107,28 @@
 	desc_extended = "You talking to me?"
 	anchored = TRUE
 	unacidable = TRUE
+	blocks_emissive = EMISSIVE_BLOCK_NONE
 
 	var/blur_filter
+	/// Private visual copies, keyed by the original atom. Never render the live turf recursively.
+	var/list/reflections = list()
+
+/obj/effect/reflection/Destroy()
+	STOP_PROCESSING(SSfast_process, src)
+	vis_contents = null
+	for(var/atom/source as anything in reflections)
+		UnregisterSignal(source, COMSIG_ATOM_DIR_CHANGE)
+		qdel(reflections[source])
+	reflections = null
+	mirror = null
+	return ..()
+
+/obj/effect/reflection/process()
+	update_reflections()
+
+/obj/effect/reflection/proc/source_direction_changed()
+	SIGNAL_HANDLER
+	update_reflections()
 
 /obj/effect/reflection/proc/setup_visuals(target)
 	mirror = target
@@ -129,11 +149,10 @@
 	blur_filter = filter(type="blur", size = 1)
 
 	update_mirror_filters()
+	START_PROCESSING(SSfast_process, src)
 
 /obj/effect/reflection/proc/update_mirror_filters()
 	filters = null
-
-	vis_contents = null
 
 	if(!mirror)
 		return
@@ -148,30 +167,81 @@
 	transform = M
 
 	filters += filter("type" = "alpha", "icon" = icon(alpha_icon, alpha_icon_state), "x" = 0, "y" = 0)
-	for(var/mob/living/carbon/human/H in loc)
-		check_vampire_enter(H.loc, H)
+	update_reflections()
 
-	add_vis_contents(get_turf(mirror))
-
-/obj/effect/reflection/proc/check_vampire_enter(var/turf/T, var/mob/living/carbon/human/H)
-	if(!istype(H))
+/obj/effect/reflection/proc/update_reflections()
+	var/turf/T = get_turf(mirror)
+	if(!T)
 		return
-	var/datum/vampire/V = H.get_antag_datum(MODE_VAMPIRE)
-	if(V)
-		if(V.status & VAMP_ISTHRALL)
-			filters += blur_filter
-		else
-			H.vis_flags |= VIS_HIDE
+	var/list/sources = list(T) + T.contents
+	var/list/visible_sources = list()
+	for(var/atom/source as anything in sources)
+		if(QDELETED(source) || (source.vis_flags & VIS_HIDE))
+			continue
+		// Lighting and other plane effects belong to the scene, not its reflection.
+		if(ismovable(source) && source.plane != GAME_PLANE && !ismob(source))
+			continue
+		var/distorted = FALSE
+		if(ishuman(source))
+			var/mob/living/carbon/human/H = source
+			var/datum/vampire/V = H.get_antag_datum(MODE_VAMPIRE)
+			if(V)
+				if(!(V.status & VAMP_ISTHRALL))
+					continue
+				distorted = TRUE
+		visible_sources += source
+		var/atom/movable/mirror_reflection/visual = reflections[source]
+		if(!visual)
+			visual = new
+			reflections[source] = visual
+			add_vis_contents(visual)
+			RegisterSignal(source, COMSIG_ATOM_DIR_CHANGE, PROC_REF(source_direction_changed))
+		if(visual.source_appearance != source.appearance || visual.distorted != distorted)
+			visual.appearance = copy_reflection_appearance(source.appearance, source.plane)
+			visual.source_appearance = source.appearance
+			visual.distorted = distorted
+			if(distorted)
+				visual.filters += blur_filter
+		visual.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		visual.invisibility = source.invisibility
+	for(var/atom/source as anything in reflections.Copy())
+		if(!(source in visible_sources))
+			remove_reflection(T, source)
 
-/obj/effect/reflection/proc/check_vampire_exit(var/turf/T, var/mob/living/carbon/human/H)
-	if(!istype(H))
-		return
-	var/datum/vampire/V = H.get_antag_datum(MODE_VAMPIRE)
-	if(V)
-		if(V.status & VAMP_ISTHRALL)
-			filters -= blur_filter
-		else
-			H.vis_flags &= ~VIS_HIDE
+/obj/effect/reflection/proc/remove_reflection(turf/T, atom/source)
+	var/atom/movable/mirror_reflection/visual = reflections[source]
+	if(visual)
+		UnregisterSignal(source, COMSIG_ATOM_DIR_CHANGE)
+		remove_vis_contents(visual)
+		reflections -= source
+		qdel(visual)
+
+/// Copy the visible appearance onto the mirror's plane without reusing its render target.
+/// Off-plane lighting overlays must not escape the mirror mask or overwrite the original sprite's slate.
+/obj/effect/reflection/proc/copy_reflection_appearance(source_appearance, inherited_plane)
+	var/source_plane = source_appearance.plane == FLOAT_PLANE ? inherited_plane : source_appearance.plane
+	var/mutable_appearance/copy = new(source_appearance)
+	copy.render_target = null
+	copy.appearance_flags &= ~(KEEP_APART | PLANE_MASTER)
+	var/list/copied_overlays = list()
+	for(var/image/overlay as anything in source_appearance.overlays)
+		if(overlay.plane == FLOAT_PLANE || overlay.plane == source_plane)
+			copied_overlays += copy_reflection_appearance(overlay, source_plane)
+	copy.overlays = copied_overlays
+	var/list/copied_underlays = list()
+	for(var/image/underlay as anything in source_appearance.underlays)
+		if(underlay.plane == FLOAT_PLANE || underlay.plane == source_plane)
+			copied_underlays += copy_reflection_appearance(underlay, source_plane)
+	copy.underlays = copied_underlays
+	return copy
+
+// These copies only exist in the mirror's visual contents, so every sprite shares its masked plane.
+/atom/movable/mirror_reflection
+	vis_flags = VIS_INHERIT_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	blocks_emissive = EMISSIVE_BLOCK_NONE
+	var/source_appearance
+	var/distorted = FALSE
 
 /obj/item/mirror
 	name = "mirror"
