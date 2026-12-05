@@ -74,7 +74,21 @@ limb mapping. All occupied slots on a side contribute overlays; an empty or
 removed slot cannot erase another hand's sprite. Slot-specific item icons and
 states fall back to the ordinary left/right assets. HUD selection uses slot IDs,
 uses readable labels, and refreshes status and gun controls without attacking the
-item in the newly selected hand. Rebuilds preserve one button per slot; deleting
+item in the newly selected hand. Species define `held_item_slot_pairs` as a list of
+independent two-slot lists, using the same IDs registered by their organs. The
+first pair is primary: X switches within the selected pair, and an unpaired grip
+or a missing partner falls back to an existing primary slot. X never cycles from
+the primary hands into extra pairs or tails. Pairing is independent of sprite
+handedness, registration order, and `restricted_grasp_slots`, so full and restricted
+hands can use the same configuration. Other living mob types can override
+`get_held_item_slot_pairs()` to provide their own pairs.
+
+When storage is open, all non-primary slots and their held items shift upward by
+the same pixel offset to clear the panel. Additional rows preserve their relative
+spacing, and closing storage restores the saved positions. Custom primary slot
+IDs work without changing the HUD code.
+
+Rebuilds preserve one button per slot; deleting
 the HUD deletes its hand buttons.
 
 A mob has one visual grip at a time. Its carrier takes priority, then a same-tile

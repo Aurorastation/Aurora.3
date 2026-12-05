@@ -240,7 +240,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 	if(inv_slot && !inv_slot.holding)
 		W.forceMove(src)
 		inv_slot.holding = W
-		W.screen_loc = inv_slot.ui_loc
+		W.screen_loc = get_held_item_screen_loc(slot)
 		W.hud_layerise()
 		W.on_equipped(src, slot)
 		if(redraw_mob)

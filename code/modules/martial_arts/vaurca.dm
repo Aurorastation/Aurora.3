@@ -25,7 +25,7 @@
 	add_to_streak("G",D)
 	if(check_streak(A,D))
 		return 1
-	A.make_grab(D, /singleton/grab/normal/aggressive, FALSE, TRUE)
+	A.make_grab(D, /singleton/grab/normal/aggressive, FALSE)
 	return 1
 
 /datum/martial_art/vkutet/harm_act(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
@@ -56,8 +56,8 @@
 
 /datum/martial_art/vkutet/proc/swift_bite(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
 	var/obj/item/grab/G = A.make_grab(D, /singleton/grab/normal/aggressive, FALSE)
-	if(isvaurca(A))
-		A.bugbite(TRUE)
+	if(isvaurca(A) && !QDELETED(G))
+		A.do_bugbite(TRUE)
 		qdel(G)
 	return 1
 

@@ -42,7 +42,7 @@ ABSTRACT_TYPE(/obj/structure/cart)
 /obj/structure/cart/relaymove(mob/living/user, direction)
 	. = ..()
 
-	if(user.incapacitated())
+	if(user.incapacitated() || user.restrained() || !has_push_grip(user))
 		return
 
 	user.set_glide_size(glide_size)
@@ -103,3 +103,72 @@ ABSTRACT_TYPE(/obj/structure/cart/storage)
 	if(has_items)
 		spill()
 	. = ..()
+
+/// Subtypes define storage acceptance independently of their tool interactions.
+/obj/structure/cart/storage/proc/can_store_item(obj/item/item)
+	return FALSE
+
+/obj/structure/cart/storage/proc/store_item(obj/item/item, mob/user)
+	return FALSE
+
+/// Clear a subtype's storage bookkeeping only after the object has actually moved.
+/obj/structure/cart/storage/proc/remove_stored_reference(atom/movable/item)
+	return
+
+/obj/structure/cart/storage/attack_hand(mob/user)
+	. = ..()
+	if(.)
+		return
+	if(!isliving(user) || !user.can_fine_manipulate() || user.incapacitated() || user.restrained())
+		return
+	get_storage_contents_list()
+	var/requested_slot = user.get_active_held_item_slot()
+	var/list/choices = list()
+	for(var/atom/movable/stored in storage_contents)
+		if(QDELETED(stored) || stored.loc != src)
+			continue
+		choices[stored] = image(stored.icon, stored.icon_state)
+	if(!length(choices))
+		return
+	var/atom/movable/chosen = show_radial_menu(user, src, choices, require_near = TRUE, tooltips = TRUE)
+	if(QDELETED(src) || QDELETED(chosen) || !chosen || user.incapacitated() || user.restrained() || !Adjacent(user) || user.get_active_held_item_slot() != requested_slot || !user.can_fine_manipulate())
+		return
+	get_storage_contents_list()
+	if(!(chosen in choices) || !(chosen in storage_contents) || chosen.loc != src)
+		return
+
+	if(isitem(chosen))
+		var/obj/item/item = chosen
+		if(ishuman(user))
+			// Equip directly: a failed put_in_hands() would drop stored cargo on the floor.
+			var/list/slots = list(requested_slot)
+			if(user.can_fine_manipulate())
+				for(var/slot in user.get_empty_hand_slots())
+					slots |= slot
+			var/equipped = FALSE
+			var/mob/living/carbon/human/human = user
+			for(var/slot in slots)
+				var/obj/item/organ/external/gripper = human.get_organ(slot)
+				if(!gripper || !gripper.is_usable() || ORGAN_IS_DISLOCATED(gripper) || !human.can_fine_manipulate(slot))
+					continue
+				if(user.equip_to_slot_if_possible(item, slot, disable_warning = TRUE))
+					equipped = TRUE
+					break
+			if(!equipped)
+				to_chat(user, SPAN_WARNING("You need a free grip capable of holding \the [item]."))
+				return
+		else
+			user.put_in_hands(item)
+			if(item.loc == src)
+				return
+	else
+		// Large mounted structures, such as mop buckets, need ordinary hands.
+		if(!user.can_fine_manipulate())
+			return
+		chosen.forceMove(get_turf(user))
+		chosen.update_icon()
+
+	remove_stored_reference(chosen)
+	get_storage_contents_list()
+	update_slowdown()
+	to_chat(user, SPAN_NOTICE("You take \the [chosen] from \the [src]."))

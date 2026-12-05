@@ -1,3 +1,10 @@
+/// Movement must be backed by a live grip belonging to this driver.
+/atom/movable/proc/has_push_grip(mob/living/user)
+	for(var/obj/item/grab/grip as anything in user.get_active_grabs())
+		if(grip.grabbed == src && grip.validate_grab())
+			return TRUE
+	return FALSE
+
 /// Fires when a mob attempts to grab this movable, and passes their own can_grab check. Returns TRUE if this movable is grabbable. If not, it MUST return FALSE,
 /// and present a message to the mob/grabber that explains why they cannot grab the object unless it is plainly obvious. (Object deleted, etc.)
 /atom/movable/proc/can_be_grabbed(mob/grabber, target_zone)

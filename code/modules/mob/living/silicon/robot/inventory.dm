@@ -261,6 +261,11 @@
 	uneq_active()
 
 /mob/living/silicon/robot/drop_from_inventory(var/obj/item/W, var/atom/target = null)
+	// A robot's grab is stored directly on it, independently of its tool modules.
+	if(istype(W, /obj/item/grab) && W.loc == src)
+		if(!QDELETED(W))
+			qdel(W)
+		return TRUE
 	var/do_feedback = target ? FALSE : TRUE //Do not do feedback messages if dropping to a target, to avoid duplicate "You release X" messages.
 	if(W)
 		if(!target)

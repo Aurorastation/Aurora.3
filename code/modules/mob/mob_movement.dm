@@ -302,6 +302,8 @@
 			var/obj/structure/S = G.grabbed
 			if(!istype(S, /obj/structure/cart) && !istype(S, /obj/structure/bed/stool/chair/office/wheelchair))
 				continue
+			if(!G.validate_grab())
+				continue
 			move_delay += S.slowdown
 			var/cart_glide_size = S.recalculate_glide_size(old_move_delay, move_delay, direct)
 			mob.set_glide_size(cart_glide_size)

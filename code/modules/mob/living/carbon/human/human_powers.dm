@@ -341,7 +341,7 @@
 /mob/living/carbon/human/proc/bugbite()
 	set category = "Abilities"
 	set name = "Bite"
-	set desc = "While grabbing someone aggressively, tear into them with your mandibles."
+	set desc = "While holding someone in a neck grip, tear into them with your mandibles."
 
 	do_bugbite()
 
@@ -362,12 +362,13 @@
 		return
 
 	var/obj/item/grab/G = get_active_hand()
-	if(!G || !istype(G))
+	if(!istype(G) || G.grabber != src || !G.validate_grab())
 		to_chat(src, SPAN_WARNING("You are not grabbing anyone."))
 		return
 
-	if(!ignore_grab && !G.has_grab_flags(GRAB_CAN_KILL))
-		to_chat(src, SPAN_WARNING("You must have a strangling grip to bite someone!"))
+	// Neck holds and strangles both restrain; biting does not require active strangling.
+	if(!ignore_grab && !G.has_grab_flags(GRAB_RESTRAINS))
+		to_chat(src, SPAN_WARNING("You must have a neck grip or equivalent restraining hold to bite someone!"))
 		return
 
 	if(ishuman(G.grabbed))

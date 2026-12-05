@@ -408,6 +408,8 @@
 	var/list/reverse_limb_mapping
 	/// Carry-only grippers: pocket-sized items, no tools, attacks, or supporting grips.
 	var/list/restricted_grasp_slots
+	/// Explicit swap pairs of slot IDs. The first pair is primary and is the fallback for unpaired grips.
+	var/list/held_item_slot_pairs = list(list(BP_L_HAND, BP_R_HAND))
 	/// The tail grip is supported by the existing lower-body organ.
 	var/has_tail_grip = FALSE
 

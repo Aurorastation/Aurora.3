@@ -129,6 +129,10 @@
 		)
 
 	restricted_grasp_slots = list(BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+	held_item_slot_pairs = list(
+		list(BP_L_HAND, BP_R_HAND),
+		list(BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+	)
 
 	limb_mapping = list(
 		BP_L_ARM = list(BP_L_ARM),

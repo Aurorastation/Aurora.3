@@ -27,6 +27,13 @@
 	return TRUE
 
 /mob/living/proc/check_grab_hand(defer_hand)
+	// Drones and other mobs without hand slots keep one grab directly in contents.
+	// Their active tools are modules, not occupied anatomical hands.
+	if(!has_had_gripper)
+		if(length(get_active_grabs()))
+			to_chat(src, SPAN_WARNING("You already have a grip on something!"))
+			return FALSE
+		return TRUE
 	if(defer_hand)
 		if(!get_empty_hand_slot())
 			to_chat(src, SPAN_WARNING("Your hands are full!"))

@@ -23,7 +23,13 @@
 /obj/structure/bed/stool/chair/office/wheelchair/relaymove(mob/living/user, direction)
 	. = ..()
 
-	if(propelled)
+	if(propelled || user.incapacitated() || user.restrained())
+		return
+	if(user == buckled)
+		if(!user.has_usable_empty_hand())
+			to_chat(user, SPAN_WARNING("You need a free, usable hand to propel \the [src]."))
+			return
+	else if(!has_push_grip(user))
 		return
 	if(LAZYLEN(grabbed_by) && buckled && (buckled == user))
 		to_chat(user, SPAN_WARNING("You cannot drive while being pushed."))

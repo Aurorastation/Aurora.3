@@ -111,11 +111,33 @@
 		if(inv_slot && inv_slot.holding == thing)
 			return bp
 
+/// Species may define any number of independent pairs, using arbitrary registered slot IDs.
+/mob/living/proc/get_held_item_slot_pairs()
+	return list(list(BP_L_HAND, BP_R_HAND))
+
+/mob/living/carbon/human/get_held_item_slot_pairs()
+	return species?.held_item_slot_pairs || ..()
+
+/mob/living/proc/get_primary_held_item_slots()
+	var/list/pairs = get_held_item_slot_pairs()
+	return length(pairs) ? pairs[1] : list()
+
 /mob/living/swap_hand()
 	. = ..()
 	if(!length(held_item_slots))
 		return
-	select_held_item_slot(next_in_list(get_active_held_item_slot(), held_item_slots))
+	var/active_slot = get_active_held_item_slot()
+	for(var/list/pair in get_held_item_slot_pairs())
+		if(length(pair) != 2 || !(active_slot in pair))
+			continue
+		var/paired_slot = pair[1] == active_slot ? pair[2] : pair[1]
+		if(LAZYACCESS(held_item_slots, paired_slot))
+			return select_held_item_slot(paired_slot)
+		break
+	// Missing partners and unpaired grips return to the primary pair, never another extra pair.
+	for(var/slot in get_primary_held_item_slots())
+		if(LAZYACCESS(held_item_slots, slot))
+			return select_held_item_slot(slot)
 
 /mob/living/get_empty_hand_slot()
 	for(var/bp in held_item_slots)
@@ -342,3 +364,65 @@
 		item.try_pickup(src)
 	else if(isturf(loc) && target.allow_restricted_hand_interaction)
 		target.attack_hand(src)
+
+/// Propulsion needs an empty, working hand capable of fine manipulation.
+/mob/living/proc/has_usable_empty_hand()
+	for(var/slot in get_empty_hand_slots())
+		if(!can_fine_manipulate(slot))
+			continue
+		if(ishuman(src))
+			var/mob/living/carbon/human/human = src
+			var/obj/item/organ/external/gripper = human.get_organ(slot)
+			if(!gripper || !gripper.is_usable() || ORGAN_IS_DISLOCATED(gripper))
+				continue
+		return TRUE
+	return FALSE
+
+/// Move every additional row by the same amount, preserving the species' layout.
+/mob/living/proc/get_held_item_storage_offset()
+	if(!s_active)
+		return 0
+	var/list/primary_slots = get_primary_held_item_slots()
+	var/lowest_extra_y
+	for(var/slot in held_item_slots)
+		if(slot in primary_slots)
+			continue
+		var/datum/inventory_slot/hand_slot = held_item_slots[slot]
+		if(length(splittext(hand_slot.ui_loc, ",")) != 2)
+			continue
+		var/list/offsets = screen_loc_to_offset(hand_slot.ui_loc, client?.view || world.view)
+		lowest_extra_y = isnull(lowest_extra_y) ? offsets[2] : min(lowest_extra_y, offsets[2])
+	if(isnull(lowest_extra_y))
+		return 0
+	return max(0, s_active.get_hud_top(client?.view || world.view) + 2 - lowest_extra_y)
+
+/// Keep the saved hand layout unchanged so closing storage restores it exactly.
+/mob/living/proc/get_held_item_screen_loc(slot, storage_offset)
+	var/datum/inventory_slot/hand_slot = LAZYACCESS(held_item_slots, slot)
+	if(!hand_slot)
+		return
+	if(!s_active || (slot in get_primary_held_item_slots()))
+		return hand_slot.ui_loc
+	if(isnull(storage_offset))
+		storage_offset = get_held_item_storage_offset()
+	if(!storage_offset)
+		return hand_slot.ui_loc
+	var/list/coordinates = splittext(hand_slot.ui_loc, ",")
+	if(length(coordinates) != 2)
+		return hand_slot.ui_loc
+	var/list/offsets = screen_loc_to_offset(hand_slot.ui_loc, client?.view || world.view)
+	var/height = offsets[2] + storage_offset
+	return "[coordinates[1]],[round(height / ICON_SIZE_Y)]:[height % ICON_SIZE_Y]"
+
+/mob/proc/update_held_item_screen_locs()
+	return
+
+/// Move the buttons and their items together, without rebuilding selection or sprites.
+/mob/living/update_held_item_screen_locs()
+	var/storage_offset = get_held_item_storage_offset()
+	for(var/atom/movable/screen/inventory/hand/button in hud_used?.hand_hud_objects)
+		button.screen_loc = get_held_item_screen_loc(button.slot_id, storage_offset)
+	for(var/slot in held_item_slots)
+		var/datum/inventory_slot/hand_slot = held_item_slots[slot]
+		if(hand_slot?.holding)
+			hand_slot.holding.screen_loc = get_held_item_screen_loc(slot, storage_offset)

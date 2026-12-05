@@ -189,6 +189,13 @@
 	if(living_grabber?.has_had_gripper && !living_grabber.is_holding(src))
 		qdel(src)
 		return FALSE
+	var/mob/living/carbon/human/human_grabber = astype(grabber)
+	if(human_grabber)
+		var/slot = human_grabber.get_bp_holding(src)
+		var/obj/item/organ/external/gripper = human_grabber.get_organ(slot)
+		if(!gripper || !gripper.is_usable() || ORGAN_IS_DISLOCATED(gripper) || !human_grabber.can_fine_manipulate(slot))
+			qdel(src)
+			return FALSE
 	if(check_carry && istype(current_grab, /singleton/grab/fireman))
 		if(!hand_reservation || !hand_reservation.validate())
 			if(!QDELETED(src))
@@ -219,6 +226,8 @@
 	. = ..()
 
 /obj/item/grab/resolve_attackby(atom/A, mob/user, click_parameters)
+	if(!user.can_use_held_item(src))
+		return TRUE
 	if(!validate_grab())
 		return TRUE
 	if(A.grab_attack(src, user) || current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))

@@ -407,7 +407,7 @@ GLOBAL_LIST(global_huds)
 		inv_box.icon = ui_style
 		inv_box.icon_state = "hand_base"
 
-		inv_box.screen_loc = inv_slot.ui_loc
+		inv_box.screen_loc = target.get_held_item_screen_loc(bp)
 		inv_box.slot_id = bp
 		inv_box.color = ui_color
 		inv_box.alpha = ui_alpha
@@ -417,6 +417,7 @@ GLOBAL_LIST(global_huds)
 		LAZYDISTINCTADD(hand_hud_objects, inv_box)
 		if(!skip_client_update)
 			mymob.client?.screen |= inv_box
+	target.update_held_item_screen_locs()
 
 /mob/proc/instantiate_hud(datum/hud/HUD, ui_style, ui_color, ui_alpha)
 	SHOULD_NOT_SLEEP(TRUE)
