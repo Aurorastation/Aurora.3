@@ -3,8 +3,9 @@
 SUBSYSTEM_DEF(jobs)
 	// Subsystem stuff.
 	name = "Jobs"
-	flags = SS_NO_FIRE
 	init_order = INIT_ORDER_JOBS
+	runlevels = RUNLEVEL_GAME
+	wait = 5 MINUTES
 
 	// Vars.
 	var/list/datum/job/occupations = list()
@@ -13,6 +14,11 @@ SUBSYSTEM_DEF(jobs)
 	var/list/mob/abstract/new_player/unassigned = list()
 	var/list/job_debug = list()
 	var/list/bitflag_to_job = list()
+	/// Whether job-issued ID cards currently grant temporary departmental access.
+	var/skeleton_crew = FALSE
+	/// World time at which expanded access expires if staffing stays above the threshold.
+	var/skeleton_access_expires
+	var/skeleton_access_timer
 
 	var/list/factions = list()
 	var/list/name_factions = list()
@@ -38,8 +44,63 @@ SUBSYSTEM_DEF(jobs)
 	unassigned = SSjobs.unassigned
 	job_debug = SSjobs.job_debug
 	factions = SSjobs.factions
+	skeleton_crew = SSjobs.skeleton_crew
+	skeleton_access_expires = SSjobs.skeleton_access_expires
+	if(skeleton_access_expires)
+		SSjobs.clear_skeleton_access_timer()
+		skeleton_access_timer = addtimer(CALLBACK(src, PROC_REF(finish_skeleton_access_revocation)), max(1, skeleton_access_expires - world.time), TIMER_STOPPABLE)
 	if (islist(job_debug))
 		job_debug += "NOTICE: Job system Recover() triggered."
+
+/datum/controller/subsystem/jobs/fire(resumed = FALSE)
+	check_skeleton_crew()
+
+/datum/controller/subsystem/jobs/proc/check_skeleton_crew()
+	if(!GLOB.config.allow_skeleton_crew_access)
+		skeleton_crew = FALSE
+		clear_skeleton_access_timer()
+		return
+
+	var/crew_count = length(SSrecords.records)
+	if(!skeleton_crew)
+		if(crew_count <= GLOB.config.skeleton_crew_threshold)
+			skeleton_crew = TRUE
+			var/intro_time_remaining = round_start_time + 15 SECONDS - world.time
+			if(intro_time_remaining > 0)
+				addtimer(CALLBACK(src, PROC_REF(announce_skeleton_access_enabled)), intro_time_remaining)
+			else
+				announce_skeleton_access_enabled()
+		return
+
+	var/escape_threshold = max(GLOB.config.skeleton_crew_escape_threshold, GLOB.config.skeleton_crew_threshold + 1)
+	if(crew_count < escape_threshold)
+		if(skeleton_access_expires)
+			clear_skeleton_access_timer()
+			command_announcement.Announce("Crew numbers have fallen. Extended departmental access will remain enabled.", "Extended Access Revocation Cancelled", new_sound = 'sound/AI/announcements/nightlight.ogg')
+		return
+
+	if(!skeleton_access_expires)
+		skeleton_access_expires = world.time + 2 MINUTES
+		skeleton_access_timer = addtimer(CALLBACK(src, PROC_REF(finish_skeleton_access_revocation)), 2 MINUTES, TIMER_STOPPABLE)
+		command_announcement.Announce("Crew numbers have recovered. Extended departmental access will be revoked from crew IDs in two minutes. Please leave areas you do not normally have access to.", "Extended Access Revocation", new_sound = 'sound/AI/announcements/notice_old.ogg')
+	else if(world.time >= skeleton_access_expires)
+		skeleton_crew = FALSE
+		clear_skeleton_access_timer()
+		command_announcement.Announce("Extended departmental access has been revoked from crew IDs.", "Extended Access Disabled")
+
+/datum/controller/subsystem/jobs/proc/announce_skeleton_access_enabled()
+	if(SSjobs.skeleton_crew && GLOB.config.allow_skeleton_crew_access && SSticker.current_state == GAME_STATE_PLAYING)
+		command_announcement.Announce("Due to reduced crew numbers, extended departmental access has been enabled on crew IDs.", "Extended Access Enabled", new_sound = 'sound/AI/announcements/nightlight.ogg')
+
+/datum/controller/subsystem/jobs/proc/finish_skeleton_access_revocation()
+	skeleton_access_timer = null
+	check_skeleton_crew()
+
+/datum/controller/subsystem/jobs/proc/clear_skeleton_access_timer()
+	if(skeleton_access_timer)
+		deltimer(skeleton_access_timer)
+		skeleton_access_timer = null
+	skeleton_access_expires = null
 
 /datum/controller/subsystem/jobs/proc/SetupOccupations(faction = "Station")
 	occupations = list()
@@ -139,6 +200,8 @@ SUBSYSTEM_DEF(jobs)
 			Debug("FOC flag failed, Player: [player], Flag: [flag], ")
 			continue
 		if(player.client.prefs.GetJobDepartment(job, level) & job.flag)
+			if(job.get_disability_restriction(player.client.prefs))
+				continue
 			Debug("FOC pass, Player: [player], Level:[level]")
 			. += player
 
@@ -258,9 +321,8 @@ SUBSYSTEM_DEF(jobs)
 					// If the job isn't filled
 					if((job.current_positions < job.get_spawn_positions()) || job.get_spawn_positions() == -1)
 						Debug("DO pass, Player: [player], Level:[level], Job:[job.title]")
-						AssignRole(player, job.title)
-						unassigned -= player
-						break
+						if(AssignRole(player, job.title))
+							break
 
 	Debug("DO, Standard Check end")
 
@@ -370,12 +432,13 @@ SUBSYSTEM_DEF(jobs)
 	if(job.supervisors)
 		to_chat(H, "<b>As [job.intro_prefix] [alt_title ? alt_title : rank] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
 
-	//Gives glasses to the vision impaired
+	// Keep the chosen eyewear, including contacts, and supply a prescription if needed.
 	if(H.disabilities & NEARSIGHTED)
-		var/equipped = H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses, TRUE)
-		if(equipped != 1)
-			var/obj/item/clothing/glasses/G = H.glasses
-			G.prescription = 7
+		var/obj/item/clothing/glasses/eyewear = H.glasses
+		if(istype(eyewear))
+			eyewear.prescription = max(eyewear.prescription, 7)
+		else
+			H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses, TRUE)
 
 	if(H.species && !H.species_items_equipped)
 		H.species.equip_later_gear(H)
