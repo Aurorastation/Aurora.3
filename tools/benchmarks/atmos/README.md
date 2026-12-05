@@ -1,20 +1,20 @@
 # Horizon atmos benchmark
 
-The [measured Horizon results](RESULTS.md) compare the MILLA port with the revision of Aurora ZAS it replaced.
+The [original Horizon results](RESULTS.md) compare MILLA with the revision of ZAS it replaced. The [separate-process results](WORKER_RESULTS.md) compare the Rust worker against both baselines.
 
 This benchmark boots the full SCCV Horizon on Windows in a fresh DreamDaemon process for each incident. The game ticker starts a round, and the normal master controller schedules machinery, atmos and mob life. The test creates eight human mobs in primary hallways on each deck and attempts one step per mob per wall-clock second. After a 15-game-second warm-up it records 60 wall seconds of ordinary operation and 60 wall seconds from the onset of the incident. Test setup and ignition or turf replacement fall outside the timed windows.
 
-Both engines receive the same incident in the mapped starboard stairwell. The fire test adds 8 mol of phoron to each air-permeable simulated turf in the three-deck stairwell, then applies one ignition on deck one at (115,111,1). The severe fire variant first records an additional quiet minute as a time-matched control for the ordinary fire and breach. It then delivers the same fuel at 6,000 K on deck one and room temperature upstairs, with the same single spark. The breach test replaces one hull turf at (116,110,1) with space. Each second, the test counts visible stairwell hotspots on each deck and samples gas at (115,111,1), (115,111,2) and (114,111,3). It reads the exposed tile or zone mixture directly so observation does not force an extra MILLA synchronization.
+Both engines receive the same incident in the mapped starboard stairwell. The fire test adds 8 mol of phoron to each air-permeable simulated turf in the three-deck stairwell, then applies one ignition on deck one at (115,111,1). The severe fire variant first records an additional quiet minute as a time-matched control for the ordinary fire and breach. It then delivers the same fuel at 6,000 K on deck one and room temperature upstairs, with the same single spark. The breach test replaces one hull turf at (116,110,1) with space. Each second, the test counts visible stairwell hotspots on each deck and samples gas at (115,111,1), (115,111,2) and (114,111,3). It samples the exposed tile or zone mixture. During incremental publication the observer can fetch its own tile from the bridge cache.
 
 ## Metrics
 
-- **Process CPU** is the difference in Windows user and kernel CPU time over the measurement window, including the worker threads. A value of 100% represents one logical CPU fully occupied. The DM-thread counter uses the same units.
-- **Atmos wall time** sums time inside SSair fire calls and resumed slices. For MILLA it also includes pending frame completions triggered by machinery, breathing or other callers outside SSair. It includes synchronous waits and work applying worker output on the game thread. Background computation that overlaps with unrelated work appears in process CPU. Frames count completed SSair scheduler cycles.
+- **Process CPU** is the difference in Windows user and kernel CPU time over the measurement window, including the worker threads. A value of 100% represents one logical CPU fully occupied. The DM-thread counter uses the same units. With a separate Rust worker the harness also reads its process CPU across the same window. Combined CPU adds DreamDaemon and the Rust child.
+- **Atmos wall time** sums time inside SSair fire calls and resumed slices. For MILLA it also includes pending frame completions triggered by machinery, breathing or other callers outside SSair. It includes synchronous waits and work applying worker output on the game thread. Background computation that overlaps with unrelated work appears in process CPU. The separate-process build counts single-tile cache pulls outside SSair and counts a frame only when its publication finishes. Its archive also contains the number of replays due to conflicting gas withdrawals.
 - **Tick interval** is wall time between wakeups of a probe sleeping for one world tick. It measures the cadence experienced by scheduled game code. The 99th percentile is the nearest-rank statistic over the ticks in each window.
 
 ## Reproduction
 
-Use two disposable Aurora directories with the same ordinary runtime dependencies, including built TGUI bundles. Put the baseline revision in one and the port in the other. The configuration step replaces the test pod settings and local server configuration in each directory.
+Use two disposable Aurora directories with the same ordinary runtime dependencies, including built TGUI bundles. Put the baseline revision in one and the port in the other, with the matching native binaries in the game directory. The configuration step replaces the test pod settings and local server configuration in each directory.
 
 1. From a 32-bit MSVC build environment with the i686 Rust target installed, build the timing DLL with this command. Copy the DLL into the root of both checkouts.
 

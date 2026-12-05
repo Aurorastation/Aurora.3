@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory)] [string]$ZasRoot,
     [string[]]$Rounds = @('zas-fire-1','milla-fire-1','milla-breach-1','zas-breach-1','zas-breach-2','milla-breach-2','milla-fire-2','zas-fire-2',
                          'milla-hotfire-1','zas-hotfire-1','zas-hotfire-2','milla-hotfire-2'),
+    [string]$World = 'atmos.bench.test.dmb',
     [string]$Daemon = 'C:\Program Files (x86)\BYOND\bin\dd.exe'
 )
 $ErrorActionPreference = 'Stop'
@@ -19,7 +20,7 @@ foreach ($round in $Rounds) {
     $base = Join-Path $data.FullName "bench-$round"
     if (Test-Path "$base.jsonl") { throw "Prior observations exist at $base.jsonl" }
     Write-Output "$(Get-Date -Format o) starting $round"
-    $server = Start-Process -FilePath $Daemon -ArgumentList @('atmos.bench.test.dmb','-close','-trusted','-verbose','-params','log-directory=ci') -WorkingDirectory $root -RedirectStandardOutput "$base.out" -RedirectStandardError "$base.err" -WindowStyle Hidden -PassThru
+    $server = Start-Process -FilePath $Daemon -ArgumentList @($World,'-close','-trusted','-verbose','-params','log-directory=ci') -WorkingDirectory $root -RedirectStandardOutput "$base.out" -RedirectStandardError "$base.err" -WindowStyle Hidden -PassThru
     if (-not $server.WaitForExit(720000)) {
         $server.Kill()
         throw "$round timed out"

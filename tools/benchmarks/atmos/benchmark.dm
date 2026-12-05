@@ -15,6 +15,16 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	GLOB.atmos_bench_main_us += elapsed
 	GLOB.atmos_bench_slices += elapsed
 
+#ifdef BENCH_MILLA_WORKER
+/datum/controller/subsystem/air/proc/milla_pull(turf/simulated/T)
+	if(!GLOB.atmos_bench_record || GLOB.atmos_bench_in_air)
+		return bench_original_pull(T)
+	var/start = rustg_time_microseconds("atmos-bench")
+	. = bench_original_pull(T)
+	var/elapsed = rustg_time_microseconds("atmos-bench") - start
+	GLOB.atmos_bench_main_us += elapsed
+	GLOB.atmos_bench_slices += elapsed
+#else
 #ifdef BENCH_MILLA
 /datum/controller/subsystem/air/proc/milla_finish()
 	if(!milla_pending)
@@ -26,6 +36,7 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	var/elapsed = rustg_time_microseconds("atmos-bench") - start
 	GLOB.atmos_bench_main_us += elapsed
 	GLOB.atmos_bench_slices += elapsed
+#endif
 #endif
 
 /datum/unit_test/atmos_round_benchmark
@@ -93,6 +104,10 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	var/list/temp = list()
 	var/list/burning = list(0,0,0)
 	for(var/turf/simulated/T as anything in probes)
+#ifdef BENCH_MILLA_WORKER
+		if(SSair.milla_publishing && T.milla_epoch != SSair.milla_epoch)
+			SSair.milla_pull(T)
+#endif
 #ifdef BENCH_MILLA
 		var/datum/gas_mixture/mix = T.air
 #else
@@ -112,7 +127,14 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	var/next_walk = 1000000
 	GLOB.atmos_bench_main_us = 0
 	GLOB.atmos_bench_slices = list()
+	#ifdef BENCH_MILLA_WORKER
+	var/frames = SSair.milla_frames
+	var/retries = SSair.milla_retries
+	var/worker_pid = SSair.milla_call("pid")
+	var/worker_cpu_start = call_ext("bench_cpu.dll", "bench_worker_cpu")(worker_pid)
+#else
 	var/frames = SSair.times_fired
+#endif
 	var/cpu_start = call_ext("bench_cpu.dll","bench_cpu")()
 	rustg_time_reset("atmos-bench")
 	var/previous = rustg_time_microseconds("atmos-bench")
@@ -134,5 +156,11 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	GLOB.atmos_bench_record = FALSE
 	var/cpu_end = call_ext("bench_cpu.dll","bench_cpu")()
 	var/list/result = list("phase"=label, "duration_us"=previous-begin, "cpu_begin_ms"=cpu_start, "cpu_end_ms"=cpu_end, "air_us"=GLOB.atmos_bench_main_us, "slices_us"=GLOB.atmos_bench_slices, "air_frames"=SSair.times_fired-frames, "ticks_us"=ticks, "deck_samples"=samples, "crew_steps"=steps, "stair_tiles"=length(stair_tiles), "target_tick_ms"=100*world.tick_lag)
+#ifdef BENCH_MILLA_WORKER
+	result["air_frames"] = SSair.milla_frames-frames
+	result["retries"] = SSair.milla_retries-retries
+	result["worker_cpu_begin_ms"] = worker_cpu_start
+	result["worker_cpu_end_ms"] = call_ext("bench_cpu.dll", "bench_worker_cpu")(worker_pid)
+#endif
 	text2file(json_encode(result), outfile)
 	world.log << "ATMOS BENCH recorded [label]: [length(ticks)] ticks, [result["air_frames"]] air frames."

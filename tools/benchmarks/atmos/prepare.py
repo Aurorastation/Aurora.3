@@ -29,8 +29,14 @@ def prepare(root, engine, configure):
     defines = '#define CIBUILDING\n#define CBT\n#define DEFAULT_MAP "sccv_horizon"\n'
     if engine == "milla":
         defines += "#define BENCH_MILLA\n"
-        dme = instrument(root, out, dme, "code/modules/atmospherics/milla.dm",
-                         prefix + "proc/milla_finish()", prefix + "proc/bench_original_finish()")
+        path = "code/modules/atmospherics/milla.dm"
+        if prefix + "proc/milla_pull(" in (root / path).read_text():
+            defines += "#define BENCH_MILLA_WORKER\n"
+            dme = instrument(root, out, dme, path, prefix + "proc/milla_pull(",
+                             prefix + "proc/bench_original_pull(")
+        else:
+            dme = instrument(root, out, dme, path, prefix + "proc/milla_finish()",
+                             prefix + "proc/bench_original_finish()")
     (root / "atmos.bench.test.dme").write_text(
         defines + dme + '\n#include "tmp\\atmos-benchmark\\benchmark.dm"\n'
     )

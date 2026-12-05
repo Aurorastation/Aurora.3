@@ -20,6 +20,12 @@ def summarize(row):
     assert all(b >= a >= 0 for a, b in zip(cpu_start, cpu_end))
     cpu, dm = [(b - a) / (10 * duration) for a, b in zip(cpu_start, cpu_end)]
     assert len(cpu_start) == len(cpu_end) == 2 and cpu > 0
+    worker = 0.0
+    if "worker_cpu_begin_ms" in row:
+        start, end = float(row["worker_cpu_begin_ms"]), float(row["worker_cpu_end_ms"])
+        if not 0 <= start <= end:
+            raise ValueError("Invalid Rust process CPU counter")
+        worker = (end - start) / (10 * duration)
     ticks = [t / 1000 for t in row["ticks_us"]]
     samples = row["deck_samples"]
     frames = row["air_frames"]
@@ -30,6 +36,8 @@ def summarize(row):
     return {
         "run": row["run"], "phase": row["phase"], "seconds": round(duration, 2),
         "cpu_pct_core": round(cpu, 2), "dm_thread_pct_core": round(dm, 2),
+        "worker_pct_core": round(worker, 2), "combined_pct_core": round(cpu + worker, 2),
+        "retries": row.get("retries", 0),
         "air_ms_per_frame": round(row["air_us"] / 1000 / frames, 3),
         "air_ms_per_second": round(row["air_us"] / 1000 / duration, 3),
         "air_frames": frames, "tick_samples": len(ticks),
