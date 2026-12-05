@@ -54,7 +54,8 @@
 		return FALSE
 	return TRUE
 
-/datum/job/cyborg/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override)
+/datum/job/cyborg/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override, datum/callback/equip_loadout)
+	equip_loadout?.Invoke()
 	var/equip_preview_mob = prefs.equip_preview_mob
 
 	if(equip_preview_mob & EQUIP_PREVIEW_JOB_HAT)

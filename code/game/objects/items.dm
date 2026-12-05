@@ -770,11 +770,11 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 		if(!(req_flags & slot_flags))
 			return 0
 
-	if(!bypass_blocked_check)
-		//Next check that the slot is free
-		if(H.get_equipped_item(slot))
-			return FALSE
+	// Spawning may bypass clothing coverage, but must never overwrite an occupied slot.
+	if(H.get_equipped_item(slot))
+		return FALSE
 
+	if(!bypass_blocked_check)
 		//Next check if the slot is accessible.
 		var/mob/_user = disable_warning? null : H
 		if(!H.slot_is_accessible(slot, src, _user))

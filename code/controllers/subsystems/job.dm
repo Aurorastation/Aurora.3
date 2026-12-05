@@ -308,11 +308,12 @@ SUBSYSTEM_DEF(jobs)
 		job.pre_equip(H)
 		var/physical_starting_funds = job.setup_account(H)
 		job.after_spawn(H)
+		// Reserve selected loadout slots before the main job outfit fills empty slots.
+		EquipCustom(H, job, H.client.prefs, custom_equip_leftovers, spawn_in_storage, custom_equip_slots)
+
 		job.equip(H)
 		if(!isnull(physical_starting_funds))
 			job.equip_starting_funds(H, physical_starting_funds)
-
-		EquipCustom(H, job, H.client.prefs, custom_equip_leftovers, spawn_in_storage, custom_equip_slots)
 
 		spawn_in_storage += EquipCustomDeferred(H, H.client.prefs, custom_equip_leftovers, custom_equip_slots)
 	else
@@ -370,12 +371,14 @@ SUBSYSTEM_DEF(jobs)
 	if(job.supervisors)
 		to_chat(H, "<b>As [job.intro_prefix] [alt_title ? alt_title : rank] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
 
-	//Gives glasses to the vision impaired
+	// Preserve chosen eyewear and add the needed prescription to it.
 	if(H.disabilities & NEARSIGHTED)
-		var/equipped = H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses_str)
-		if(equipped != 1)
-			var/obj/item/clothing/glasses/G = H.glasses
-			G.prescription = 7
+		var/obj/item/clothing/glasses/G = H.glasses
+		if(G)
+			G.prescription = max(G.prescription, 7)
+			H.update_equipment_vision()
+		else
+			H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses_str)
 
 	if(H.species && !H.species_items_equipped)
 		H.species.equip_later_gear(H)
