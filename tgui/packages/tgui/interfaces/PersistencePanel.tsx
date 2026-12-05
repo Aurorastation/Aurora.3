@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   Box,
   Button,
@@ -19,6 +20,9 @@ type PersistencePanelData = {
   objects_tracked: number;
   records_cached: number;
   generics_cached: number;
+  objects_loaded: boolean;
+  records_loaded: boolean;
+  generics_loaded: boolean;
   objects: PersistenceObject[];
   records: PersistenceRecordTypeGroup[];
   generics: PersistenceGenericTypeGroup[];
@@ -134,10 +138,13 @@ const filterObjectGroups = (
   searchValue: string,
 ): Record<string, PersistenceObject[]> => {
   const normalizedSearch = searchValue.trim().toLowerCase();
-  const groupedObjects = groupObjectsByType(sortObjects(objects));
-  const filteredObjectGroups: Record<string, PersistenceObject[]> = {};
+  const groupedObjects = groupObjectsByType(objects);
+  if (!normalizedSearch) {
+    return groupedObjects;
+  }
 
-  for (const type of Object.keys(groupedObjects).sort((a, b) => a.localeCompare(b))) {
+  const filteredObjectGroups: Record<string, PersistenceObject[]> = {};
+  for (const type of Object.keys(groupedObjects)) {
     const matches = groupedObjects[type].filter((object) => {
       const haystack = [
         object.name,
@@ -149,7 +156,7 @@ const filterObjectGroups = (
         .join(' ')
         .toLowerCase();
 
-      return !normalizedSearch || haystack.includes(normalizedSearch);
+      return haystack.includes(normalizedSearch);
     });
 
     if (matches.length > 0) {
@@ -170,7 +177,7 @@ const filterRecordGroups = (
   for (const group of groups) {
     const filteredAttributes: PersistenceRecordAttributeGroup[] = [];
 
-    for (const attributeGroup of sortAttributeGroups(group.attributes || [])) {
+    for (const attributeGroup of group.attributes || []) {
       const matches = sortRecords(attributeGroup.records || []);
       const attributeSearch = !normalizedSearch
         ? matches
@@ -215,6 +222,10 @@ const filterGenericGroups = (
   searchValue: string,
 ): PersistenceGenericTypeGroup[] => {
   const normalizedSearch = searchValue.trim().toLowerCase();
+  if (!normalizedSearch) {
+    return groups;
+  }
+
   const filteredGenericGroups: PersistenceGenericTypeGroup[] = [];
 
   for (const group of groups) {
@@ -234,7 +245,7 @@ const filterGenericGroups = (
         .join(' ')
         .toLowerCase();
 
-      if (!normalizedSearch || haystack.includes(normalizedSearch)) {
+      if (haystack.includes(normalizedSearch)) {
         filteredAttributes.push(attributeGroup);
       }
     }
@@ -243,9 +254,7 @@ const filterGenericGroups = (
       .join(' ')
       .toLowerCase();
     const shouldIncludeGroup =
-      !normalizedSearch ||
-      groupHaystack.includes(normalizedSearch) ||
-      filteredAttributes.length > 0;
+      groupHaystack.includes(normalizedSearch) || filteredAttributes.length > 0;
 
     if (shouldIncludeGroup) {
       filteredGenericGroups.push({
@@ -283,30 +292,74 @@ export const PersistencePanel = (props) => {
   const savingButtonText = data.saving_active ? 'Disable saving' : 'Re-enable saving';
   const savingButtonColor = data.saving_active ? 'good' : 'bad';
 
-  const objects = sortObjects(Array.isArray(data.objects) ? data.objects : []);
-  const filteredObjectGroups = filterObjectGroups(objects, objectsSearch);
-  const filteredObjectTypes = Object.keys(filteredObjectGroups).sort((a, b) =>
-    a.localeCompare(b),
+  const selectTab = (nextTab: string) => {
+    setTab(nextTab);
+    if (
+      (nextTab === 'Objects' && !data.objects_loaded) ||
+      (nextTab === 'Records' && !data.records_loaded) ||
+      (nextTab === 'Generics' && !data.generics_loaded)
+    ) {
+      act('load_tab', { tab: nextTab });
+    }
+  };
+
+  const objects = useMemo(
+    () =>
+      tab === 'Objects' && Array.isArray(data.objects)
+        ? sortObjects(data.objects)
+        : [],
+    [tab, data.objects],
+  );
+  const filteredObjectGroups = useMemo(
+    () =>
+      tab === 'Objects' ? filterObjectGroups(objects, objectsSearch) : {},
+    [tab, objects, objectsSearch],
+  );
+  const filteredObjectTypes = useMemo(
+    () => Object.keys(filteredObjectGroups).sort((a, b) => a.localeCompare(b)),
+    [filteredObjectGroups],
   );
 
-  const recordGroups = (Array.isArray(data.records) ? data.records : [])
-    .slice()
-    .sort((a, b) => a.type.localeCompare(b.type))
-    .map((group) => ({
-      ...group,
-      attributes: sortAttributeGroups((group.attributes || []).slice()),
-    }));
+  const recordGroups = useMemo(
+    () =>
+      tab === 'Records' && Array.isArray(data.records)
+        ? data.records
+            .slice()
+            .sort((a, b) => a.type.localeCompare(b.type))
+            .map((group) => ({
+              ...group,
+              attributes: sortAttributeGroups((group.attributes || []).slice()),
+            }))
+        : [],
+    [tab, data.records],
+  );
 
-  const genericGroups = (Array.isArray(data.generics) ? data.generics : [])
-    .slice()
-    .sort((a, b) => a.type.localeCompare(b.type))
-    .map((group) => ({
-      ...group,
-      attributes: sortAttributeGroups((group.attributes || []).slice()),
-    }));
+  const genericGroups = useMemo(
+    () =>
+      tab === 'Generics' && Array.isArray(data.generics)
+        ? data.generics
+            .slice()
+            .sort((a, b) => a.type.localeCompare(b.type))
+            .map((group) => ({
+              ...group,
+              attributes: sortAttributeGroups((group.attributes || []).slice()),
+            }))
+        : [],
+    [tab, data.generics],
+  );
 
-  const filteredRecordGroups = filterRecordGroups(recordGroups, recordsSearch);
-  const filteredGenericGroups = filterGenericGroups(genericGroups, genericsSearch);
+  const filteredRecordGroups = useMemo(
+    () =>
+      tab === 'Records' ? filterRecordGroups(recordGroups, recordsSearch) : [],
+    [tab, recordGroups, recordsSearch],
+  );
+  const filteredGenericGroups = useMemo(
+    () =>
+      tab === 'Generics'
+        ? filterGenericGroups(genericGroups, genericsSearch)
+        : [],
+    [tab, genericGroups, genericsSearch],
+  );
 
   return (
     <Window theme="admin" width={900} height={700}>
@@ -319,16 +372,16 @@ export const PersistencePanel = (props) => {
           }}
         >
           <Tabs>
-            <Tabs.Tab selected={tab === 'Subsystem'} onClick={() => setTab('Subsystem')}>
+            <Tabs.Tab selected={tab === 'Subsystem'} onClick={() => selectTab('Subsystem')}>
               Subsystem
             </Tabs.Tab>
-            <Tabs.Tab selected={tab === 'Objects'} onClick={() => setTab('Objects')}>
+            <Tabs.Tab selected={tab === 'Objects'} onClick={() => selectTab('Objects')}>
               Objects
             </Tabs.Tab>
-            <Tabs.Tab selected={tab === 'Records'} onClick={() => setTab('Records')}>
+            <Tabs.Tab selected={tab === 'Records'} onClick={() => selectTab('Records')}>
               Records
             </Tabs.Tab>
-            <Tabs.Tab selected={tab === 'Generics'} onClick={() => setTab('Generics')}>
+            <Tabs.Tab selected={tab === 'Generics'} onClick={() => selectTab('Generics')}>
               Generics
             </Tabs.Tab>
           </Tabs>
@@ -337,7 +390,7 @@ export const PersistencePanel = (props) => {
               content="Refresh"
               color="blue"
               icon="sync"
-              onClick={() => act('refresh')}
+              onClick={() => act('refresh', { tab })}
             />
           )}
         </div>
@@ -394,10 +447,13 @@ export const PersistencePanel = (props) => {
             <Box mb={1} italic color="label">
               This panel displays database content and requires a manual refresh. Expired objects are excluded.
             </Box>
-            {data.objects.length === 0 && (
+            {!data.objects_loaded && (
+              <NoticeBox>Loading tracked objects...</NoticeBox>
+            )}
+            {data.objects_loaded && data.objects.length === 0 && (
               <NoticeBox>Nothing to display.</NoticeBox>
             )}
-            {data.objects.length > 0 && filteredObjectTypes.length === 0 && (
+            {data.objects_loaded && data.objects.length > 0 && filteredObjectTypes.length === 0 && (
               <NoticeBox>No tracked objects match the current filter.</NoticeBox>
             )}
             {filteredObjectTypes.map((type) => (
@@ -454,10 +510,13 @@ export const PersistencePanel = (props) => {
             <Box mb={1} italic color="label">
               This panel displays database content (up to 1000 rows) and requires a manual refresh.
             </Box>
-            {data.records.length === 0 && (
+            {!data.records_loaded && (
+              <NoticeBox>Loading history records...</NoticeBox>
+            )}
+            {data.records_loaded && data.records.length === 0 && (
               <NoticeBox>Nothing to display.</NoticeBox>
             )}
-            {data.records.length > 0 && filteredRecordGroups.length === 0 && (
+            {data.records_loaded && data.records.length > 0 && filteredRecordGroups.length === 0 && (
               <NoticeBox>No history records match the current filter.</NoticeBox>
             )}
             {filteredRecordGroups.map((group) => (
@@ -535,10 +594,13 @@ export const PersistencePanel = (props) => {
             <Box mb={1} italic color="label">
               This panel displays database content and requires a manual refresh.
             </Box>
-            {data.generics.length === 0 && (
+            {!data.generics_loaded && (
+              <NoticeBox>Loading generic records...</NoticeBox>
+            )}
+            {data.generics_loaded && data.generics.length === 0 && (
               <NoticeBox>Nothing to display.</NoticeBox>
             )}
-            {data.generics.length > 0 && filteredGenericGroups.length === 0 && (
+            {data.generics_loaded && data.generics.length > 0 && filteredGenericGroups.length === 0 && (
               <NoticeBox>No persistent generics match the current filter.</NoticeBox>
             )}
             {filteredGenericGroups.map((group) => (

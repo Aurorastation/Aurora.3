@@ -240,3 +240,55 @@
 		))
 	qdel(query)
 	return records
+
+/**
+ * Get the last X history records for a type across all attributes in a single query.
+ * Optionally joins ss13_characters to resolve character names in the same round-trip.
+ */
+/datum/controller/subsystem/persistence/proc/historyDatabaseGetRecordsForType(type_id, limit, include_char_names = FALSE)
+	PRIVATE_PROC(TRUE)
+	if(!databaseCheckConnection("historyDatabaseGetRecordsForType"))
+		return list()
+
+	var/sql_query
+	if(include_char_names)
+		sql_query = "\
+			SELECT h.attribute, c.name, h.created_at, h.value, h.game_id \
+			FROM ss13_persistent_history h \
+			LEFT JOIN ss13_characters c ON h.attribute REGEXP '^\[0-9]+$' AND c.id = CAST(h.attribute AS UNSIGNED) \
+			WHERE h.type = :type_id \
+			ORDER BY h.id DESC \
+			LIMIT :limit"
+	else
+		sql_query = "\
+			SELECT attribute, NULL, created_at, value, game_id \
+			FROM ss13_persistent_history \
+			WHERE type = :type_id \
+			ORDER BY id DESC \
+			LIMIT :limit"
+
+	var/datum/db_query/query = SSdbcore.NewQuery(
+		sql_query,
+		list(
+			"type_id" = type_id,
+			"limit" = limit
+		)
+	)
+	query.Execute()
+
+	if(!databaseCheckQueryResult(query, "historyDatabaseGetRecordsForType"))
+		qdel(query)
+		return list()
+
+	var/list/records = list()
+	while(query.NextRow())
+		CHECK_TICK
+		records += list(alist(
+			"attribute" = query.item[1],
+			"char_name" = query.item[2],
+			"created_at" = query.item[3],
+			"value" = query.item[4],
+			"game_id" = query.item[5]
+		))
+	qdel(query)
+	return records

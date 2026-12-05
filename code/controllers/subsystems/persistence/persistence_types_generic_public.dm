@@ -105,3 +105,47 @@
 	if(!attributes)
 		return list()
 	return attributes
+
+/**
+ * Retrieves all generic entries for a type in a single DB query (passing raw JSON through),
+ * overlaid with any unsaved/updated entries from generic_cache.
+ */
+/datum/controller/subsystem/persistence/proc/genericGetPanelRecordsForType(var/singleton/persistent_type/generic/target_type)
+	if(!target_type)
+		return list()
+
+	var/singleton/persistent_type/generic/type_instance = GET_SINGLETON(target_type)
+	if(!type_instance)
+		return list()
+
+	var/list/entries_by_key = list()
+	var/list/db_rows = genericDatabaseLoadAllForType(type_instance.database_id)
+	for(var/alist/row as anything in db_rows)
+		CHECK_TICK
+		var/attr = row["attribute"]
+		var/attr_key = length("[attr]") > 0 ? "[attr]" : ""
+		entries_by_key[attr_key] = list(
+			"attribute" = attr,
+			"created_at" = row["created_at"],
+			"expires_at" = row["expires_at"],
+			"json" = row["content"]
+		)
+
+	for(var/cache_key in generic_cache)
+		CHECK_TICK
+		var/datum/persistent_generic/cache_entry = generic_cache[cache_key]
+		if(!cache_entry || cache_entry.type_define != type_instance.type)
+			continue
+		var/attr = cache_entry.attribute
+		var/attr_key = length("[attr]") > 0 ? "[attr]" : ""
+		entries_by_key[attr_key] = list(
+			"attribute" = attr,
+			"created_at" = cache_entry.created_at,
+			"expires_at" = cache_entry.expires_at,
+			"json" = istext(cache_entry.content) ? cache_entry.content : json_encode(cache_entry.content)
+		)
+
+	var/list/result = list()
+	for(var/attr_key in entries_by_key)
+		result += list(entries_by_key[attr_key])
+	return result
