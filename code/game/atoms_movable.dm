@@ -777,10 +777,11 @@
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
 
-	// Pulling only applies on turfs. Mob swapping must never follow a pulled atom into a container.
-	if(!isturf(loc) && ismob(pulledby))
-		var/mob/puller = pulledby
-		puller.stop_pulling()
+	// Container entry ends incoming grips; holders must never follow a load inside.
+	if(!isturf(loc) && length(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by.Copy())
+			if(!QDELETED(G))
+				qdel(G)
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 

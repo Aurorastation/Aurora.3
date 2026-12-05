@@ -772,9 +772,9 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 		if(slot_wear_id_str)
 			return TRUE
 		if(slot_l_store_str, slot_r_store_str)
-			if(!H.w_uniform && (slot_w_uniform_str in H.species.hud?.equip_slots))
+			if(!H.w_uniform && !H.pants && (slot_w_uniform_str in H.species.hud?.equip_slots))
 				if(!disable_warning)
-					to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
+					to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
 				return FALSE
 			if( w_class > 2 && !(slot_flags & SLOT_POCKET) )
 				return FALSE
@@ -817,15 +817,15 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 			if(!allow)
 				return FALSE
 		if(slot_tie_str)
-			if(!H.w_uniform && (slot_w_uniform_str in H.species.hud?.equip_slots))
+			if(!H.w_uniform && !H.pants && (slot_w_uniform_str in H.species.hud?.equip_slots))
 				if(!disable_warning)
-					to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
+					to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
 				return FALSE
 			var/obj/item/clothing/under/uniform = H.w_uniform
 			if(istype(src, /obj/item/radio/headset/wrist/clip))
 				if(!uniform)
 					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
+						to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
 					return 0
 				if(!uniform.can_attach_radio(src))
 					if(!disable_warning)

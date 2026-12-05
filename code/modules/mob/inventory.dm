@@ -514,9 +514,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		if(start_T && end_T)
 			if(is_pacified())
 				to_chat(src, SPAN_NOTICE("You gently let go of [M]."))
-				src.remove_from_mob(item)
-				item.loc = src.loc
 				qdel(G)
+				M.forceMove(loc)
 				return TRUE
 			var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [get_area(start_T)]</font>"
 			var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [get_area(end_T)]</font>"

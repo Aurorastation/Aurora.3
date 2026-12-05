@@ -1,6 +1,7 @@
 //orion mining ship
 
 /datum/ghostspawner/human/orion_miner
+	starting_education = /singleton/education/offship/generalist
 	short_name = "orion_miner"
 	name = "Orion Mining Skiff Crewmember"
 	desc = "Crew the Orion Express mining skiff as a crewmate or miner."

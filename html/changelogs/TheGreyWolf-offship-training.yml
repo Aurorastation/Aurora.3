@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Offship roles now start with skills appropriate to their shipboard duties before configuring additional skills."

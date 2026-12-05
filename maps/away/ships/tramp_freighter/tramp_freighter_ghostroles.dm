@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/freighter_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "freighter_crew"
 	name = "Freighter Crewman"
 	desc = "Crew the tramp freighter. Be a tramp - carry cargo, do some mining, go salvaging, and try not to get into anything you can't get out of!"
@@ -60,6 +61,7 @@
 	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/tramp_freighter_access::id)
 
 /datum/ghostspawner/human/freighter_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "freighter_crew_captain"
 	name = "Freighter Captain"
 	desc = "Captain the tramp freighter. Be a tramp - carry cargo, do some mining, go salvaging, and try not to get into anything you can't get out of!"

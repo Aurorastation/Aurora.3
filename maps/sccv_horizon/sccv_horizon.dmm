@@ -151641,6 +151641,9 @@
 /obj/structure/machinery/power/outlet{
 	pixel_x = -2
 	},
+/obj/structure/closet/walllocker/warning/memorywiper{
+	pixel_y = 30
+	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist/surgicalbay)
 "tpo" = (

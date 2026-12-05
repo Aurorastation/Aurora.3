@@ -94,7 +94,15 @@ This saves us from having to call add_fingerprint() any time something is put in
 		else
 			return has_organ(slot)
 
+/// Drop waist equipment only after its last supporting garment is removed.
+/mob/living/carbon/human/proc/drop_waist_items()
+	for(var/obj/item/item in list(r_store, l_store, wear_id, belt))
+		if(item)
+			drop_from_inventory(item)
+
 /mob/living/carbon/human/u_equip(obj/W)
+	if(!W)
+		return FALSE
 	. = ..()
 
 	if(!.)
@@ -116,14 +124,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 			if (update_uniform)
 				update_inv_w_uniform(0)
 		else if (W == w_uniform)
-			if (r_store)
-				drop_from_inventory(r_store)
-			if (l_store)
-				drop_from_inventory(l_store)
-			if (wear_id)
-				drop_from_inventory(wear_id)
-			if (belt)
-				drop_from_inventory(belt)
+			if(!pants)
+				drop_waist_items()
 			w_uniform = null
 			update_inv_w_uniform()
 		else if (W == gloves)
@@ -133,6 +135,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 			wrists = null
 			update_inv_wrists()
 		else if (W == pants)
+			if(!w_uniform)
+				drop_waist_items()
 			pants = null
 			update_inv_pants()
 		else if (W == glasses)

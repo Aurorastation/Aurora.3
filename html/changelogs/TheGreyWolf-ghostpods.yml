@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Ghosts can no longer operate or eject drop pods through their right-click verbs."

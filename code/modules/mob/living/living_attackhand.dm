@@ -98,7 +98,7 @@
 		if(user.resting && istype(human_src))
 			if(human_src.help_up_offer)
 				user.visible_message(SPAN_NOTICE("[user] grabs onto [src]'s hand and is hoisted up."), SPAN_NOTICE("You grab onto [src]'s hand and are hoisted up."))
-				if(do_after(user, 0.5 SECONDS))
+				if(do_after(user, 0.5 SECONDS, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 					user.resting = FALSE
 					human_src.help_up_offer = FALSE
 			else
@@ -108,7 +108,7 @@
 					user.adjust_fire_stacks(-1)
 				if(user.on_fire)
 					IgniteMob()
-				if(do_after(user, 4 SECONDS))
+				if(do_after(user, 4 SECONDS, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 					user.resting = FALSE
 
 		else if (istype(tapper))

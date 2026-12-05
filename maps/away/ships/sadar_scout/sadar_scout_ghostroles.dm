@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/sadar_crew
+	starting_education = /singleton/education/offship/soldier
 	short_name = "sadar_crew"
 	name = "Unified Sadar Fleet Crewman"
 	desc = "Crew the Unified Sadar Fleet Scout vessel and be a scarab rogue! Take what you can, give nothing back! (OOC Note: All characters must be of Scarab origin and background, this is enforceable by admin/moderator action)"
@@ -48,6 +49,7 @@
 	return list(/datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/sadar_crew/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "sadar_crew_captain"
 	name = "Unified Sadar Fleet Captain"
 	desc = "Command the Unified Sadar Fleet Scout vessel and be a scarab rogue! Take what you can, give nothing back! (OOC Note: All characters must be of Scarab origin and background, this is enforceable by admin/moderator action)"

@@ -97,6 +97,17 @@
 	if(installed_cell)
 		. += "It has <b>[get_ammo()]</b> shots remaining."
 
+/obj/item/gun/custom_ka/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	if(istype(installed_cell, /obj/item/custom_ka_upgrade/cells/loader))
+		. += installed_cell.mechanics_hints(user, distance, is_adjacent)
+	if(installed_cell && installed_barrel)
+		. += "Each shot requires [cost_increase] charge. The installed cell holds up to [cell_increase] charge."
+		if(cost_increase > cell_increase)
+			. += "The installed cell cannot store enough charge to power this converter."
+		if(capacity_increase < 0)
+			. += "The installed components exceed this frame's capacity. Use a frame with more component capacity or less demanding components."
+
 /obj/item/gun/custom_ka/get_ammo()
 	if(!installed_cell || !installed_cell.stored_charge)
 		return 0

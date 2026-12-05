@@ -1,6 +1,7 @@
 //orion express ship
 
 /datum/ghostspawner/human/orion_express_courier
+	starting_education = /singleton/education/offship/generalist
 	short_name = "orion_express_courier"
 	name = "Orion Express Station Crew"
 	desc = "Crew the Orion Express mobile refueling station."
@@ -62,6 +63,7 @@
 	return list(/datum/access/away/exress_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/orion_express_courier/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "orion_express_captain"
 	name = "Orion Express Captain"
 	desc = "Pilot and command the Orion Express mobile refueling station."

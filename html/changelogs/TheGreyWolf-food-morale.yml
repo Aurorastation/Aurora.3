@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Food on utensils now grants its morale effect to the person eating it, rather than the person scooping it up."
