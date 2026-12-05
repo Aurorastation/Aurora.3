@@ -11,6 +11,10 @@
 	var/list/known_sectors = list()
 	var/dx		//desitnation
 	var/dy		//coordinates
+	var/list/autopilot_route = list()
+	var/autopilot_warning = null
+	var/autopilot_safeties = TRUE
+	var/obj/effect/shuttle_landmark/selected_dock_site = null
 	var/speedlimit = 1/(20 SECONDS) //top speed for autopilot, 5
 	var/accellimit = 0.001 //manual limiter for acceleration
 
@@ -83,28 +87,65 @@
 /obj/structure/machinery/computer/ship/helm/process()
 	..()
 	if (autopilot && dx && dy)
-		var/turf/T = locate(dx,dy,SSatlas.current_map.overmap_z)
-		if(connected.loc == T)
-			if(connected.is_still())
-				autopilot = 0
-			else
-				connected.decelerate()
+		var/list/hazard = autopilot_safeties ? check_route_hazard() : null
+		if(hazard)
+			connected.adjust_speed(-connected.speed[1], -connected.speed[2])
+			autopilot = 0
+			autopilot_warning = "Hazard ([hazard["name"]]) detected on route at [hazard["x"]]:[hazard["y"]]! Autopilot disengaged."
+			visible_message(SPAN_WARNING("\The [src] chimes urgently: \"[autopilot_warning]\""), visible_message_flags = LOCAL_MESSAGE)
+			playsound(src, 'sound/machines/buzz-sigh.ogg', 50, FALSE)
+			check_processing()
+			SStgui.update_uis(src)
 		else
-			var/brake_path = connected.get_brake_path()
-			var/direction = get_dir(connected.loc, T)
-			var/acceleration = min(connected.get_acceleration(), accellimit)
-			var/speed = connected.get_speed()
-			var/heading = connected.get_heading()
+			var/turf/T = locate(dx,dy,SSatlas.current_map.overmap_z)
+			if(length(autopilot_route) <= 1 && selected_dock_site && istype(connected, /obj/effect/overmap/visitable/ship/landable))
+				var/obj/effect/overmap/visitable/ship/landable/L = connected
+				var/datum/shuttle/autodock/overmap/shuttle = SSshuttle.shuttles[L.shuttle]
+				if(istype(shuttle) && get_dist(connected, T) <= shuttle.range)
+					if(selected_dock_site.is_valid(shuttle) && shuttle.can_launch())
+						connected.adjust_speed(-connected.speed[1], -connected.speed[2])
+						shuttle.set_destination(selected_dock_site)
+						shuttle.launch(src)
+						visible_message(SPAN_NOTICE("\The [src] engages auto-docking sequence for [selected_dock_site.name]."), visible_message_flags = LOCAL_MESSAGE)
+					else
+						autopilot_warning = "Auto-docking failed at [selected_dock_site.name]: landing site invalid or shuttle cannot launch."
+						playsound(src, 'sound/machines/buzz-sigh.ogg', 50, FALSE)
+					autopilot = 0
+					autopilot_route.Cut()
+					selected_dock_site = null
+					sync_route_target()
+					check_processing()
+					SStgui.update_uis(src)
+					return
+			if(connected.loc == T)
+				if(length(autopilot_route) > 1)
+					autopilot_route.Cut(1, 2)
+					sync_route_target()
+					SStgui.update_uis(src)
+				else if(connected.is_still())
+					autopilot = 0
+					autopilot_route.Cut()
+					sync_route_target()
+					check_processing()
+					SStgui.update_uis(src)
+				else
+					connected.decelerate()
+			else
+				var/brake_path = connected.get_brake_path()
+				var/direction = get_dir(connected.loc, T)
+				var/acceleration = min(connected.get_acceleration(), accellimit)
+				var/speed = connected.get_speed()
+				var/heading = connected.get_heading()
 
-			// Destination is current grid or speedlimit is exceeded
-			if ((get_dist(connected.loc, T) <= brake_path) || speed > speedlimit)
-				connected.decelerate()
-			// Heading does not match direction
-			else if (heading & ~direction)
-				connected.accelerate(turn(heading & ~direction, 180), accellimit)
-			// All other cases, move toward direction
-			else if (speed + acceleration <= speedlimit)
-				connected.accelerate(direction, accellimit)
+				// Destination is current grid or speedlimit is exceeded
+				if ((get_dist(connected.loc, T) <= brake_path) || speed > speedlimit)
+					connected.decelerate()
+				// Heading does not match direction
+				else if (heading & ~direction)
+					connected.accelerate(turn(heading & ~direction, 180), accellimit)
+				// All other cases, move toward direction
+				else if (speed + acceleration <= speedlimit)
+					connected.accelerate(direction, accellimit)
 	for(var/obj/item/clothing/head/helmet/pilot/PH as anything in linked_helmets)
 		PH.set_hud_maptext("| Ship Status | [connected.x]-[connected.y] |<br>Speed: [round(connected.get_speed()*1000, 0.01)] | Acceleration: [get_acceleration()]<br>ETA to Next Grid: [get_eta()]")
 		PH.check_ship_overlay(PH.loc, connected)
@@ -138,6 +179,14 @@
 	data["landed"] = connected.get_landed_info()
 	data["ship_coord_x"] = connected.x
 	data["ship_coord_y"] = connected.y
+	var/ship_pos_x = connected.x
+	var/ship_pos_y = connected.y
+	if(istype(connected, /obj/effect/overmap/visitable/ship))
+		ship_pos_x += connected.position[1] / 2.0
+		ship_pos_y += connected.position[2] / 2.0
+	data["ship_pos_x"] = ship_pos_x
+	data["ship_pos_y"] = ship_pos_y
+	data["overmap_size"] = SSatlas.current_map?.overmap_size || world.maxx
 	data["dest"] = dy && dx
 	data["autopilot_x"] = dx
 	data["autopilot_y"] = dy
@@ -146,8 +195,15 @@
 	data["heading"] = connected.get_heading() ? dir2angle(connected.get_heading()) : 0
 	data["direction"] = dir2angle(connected.dir)
 	data["autopilot"] = autopilot
+	data["autopilot_safeties"] = autopilot_safeties
+	data["autopilot_route"] = autopilot_route
+	data["autopilot_warning"] = autopilot_warning
+	data["docking_sites"] = get_route_docking_sites()
+	data["selected_dock_site"] = selected_dock_site ? "[REF(selected_dock_site)]" : null
 	data["manual_control"] = viewing_overmap(user)
-	data["canburn"] = connected.can_burn()
+	data["canburn"] = autopilot ? FALSE : connected.can_burn()
+	data["burn_lock_reason"] = data["canburn"] ? null : get_burn_lock_reason()
+	data["sensors_online"] = are_sensors_online()
 	data["canturn"] = connected.can_turn()
 	data["cancombatroll"] = connected.can_combat_roll()
 	data["cancombatturn"] = connected.can_combat_turn()
@@ -177,6 +233,59 @@
 
 	data["locations"] = locations
 
+	var/list/nearby_objects = list()
+	var/list/potential_objects = list()
+
+	for(var/obj/effect/overmap/nearby in range(10, connected))
+		if(!nearby.requires_contact)
+			potential_objects |= nearby
+
+	for(var/obj/structure/machinery/computer/ship/sensors/sensor in connected.consoles)
+		for(var/obj/effect/overmap/identified_contact in sensor.contact_datums)
+			potential_objects |= identified_contact
+
+	for(var/obj/effect/overmap/contact in potential_objects)
+		if(contact == connected || (!contact.scannable && !istype(contact, /obj/effect/overmap/event)))
+			continue
+		var/contact_x = contact.x
+		var/contact_y = contact.y
+		var/contact_type = "object"
+		var/contact_dir = 0
+		var/contact_landed = FALSE
+		var/contact_speed = 0
+		var/contact_speed_x = 0
+		var/contact_speed_y = 0
+		if(istype(contact, /obj/effect/overmap/visitable/ship))
+			var/obj/effect/overmap/visitable/ship/contact_ship = contact
+			contact_x += contact_ship.position[1] / 2.0
+			contact_y += contact_ship.position[2] / 2.0
+			contact_type = "ship"
+			contact_dir = dir2angle(contact_ship.dir)
+			contact_speed = round(contact_ship.get_speed() * 1000, 0.01)
+			contact_speed_x = contact_ship.speed[1]
+			contact_speed_y = contact_ship.speed[2]
+			var/obj/effect/overmap/visitable/ship/landable/contact_landable = contact_ship
+			if(istype(contact_landable) && contact_landable.status == SHIP_STATUS_LANDED)
+				contact_landed = TRUE
+		else if(istype(contact, /obj/effect/overmap/visitable/sector))
+			contact_type = "sector"
+		else if(istype(contact, /obj/effect/overmap/event))
+			contact_type = "hazard"
+
+		nearby_objects.Add(list(list(
+			"name" = contact.name,
+			"x" = contact_x,
+			"y" = contact_y,
+			"type" = contact_type,
+			"dir" = contact_dir,
+			"landed" = contact_landed,
+			"speed" = contact_speed,
+			"speed_x" = contact_speed_x,
+			"speed_y" = contact_speed_y,
+		)))
+
+	data["nearby_objects"] = nearby_objects
+
 	return data
 
 /obj/structure/machinery/computer/ship/helm/proc/get_acceleration()
@@ -188,6 +297,102 @@
 		return "[round(ETA/7)] seconds"
 	else
 		return "N/A"
+
+/obj/structure/machinery/computer/ship/helm/proc/get_route_docking_sites()
+	var/list/sites = list()
+	if(!istype(connected, /obj/effect/overmap/visitable/ship/landable))
+		return sites
+	var/obj/effect/overmap/visitable/ship/landable/L = connected
+	var/datum/shuttle/autodock/overmap/shuttle = SSshuttle.shuttles[L.shuttle]
+	if(!istype(shuttle))
+		return sites
+	var/tx = length(autopilot_route) ? autopilot_route[length(autopilot_route)]["x"] : dx
+	var/ty = length(autopilot_route) ? autopilot_route[length(autopilot_route)]["y"] : dy
+	if(!tx || !ty || !SSatlas.current_map?.overmap_z)
+		return sites
+	var/turf/T = locate(tx, ty, SSatlas.current_map.overmap_z)
+	if(!T)
+		return sites
+	for(var/obj/effect/overmap/visitable/V in T)
+		if(V == connected)
+			continue
+		var/list/waypoints = V.get_waypoints(shuttle.name)
+		for(var/obj/effect/shuttle_landmark/LZ in waypoints)
+			if(LZ.is_valid(shuttle))
+				sites.Add(list(list(
+					"name" = "[waypoints[LZ]] - [LZ.name]",
+					"ref" = "[REF(LZ)]",
+				)))
+	return sites
+
+/obj/structure/machinery/computer/ship/helm/proc/sync_route_target()
+	if(length(autopilot_route))
+		dx = autopilot_route[1]["x"]
+		dy = autopilot_route[1]["y"]
+	else
+		dx = 0
+		dy = 0
+
+/obj/structure/machinery/computer/ship/helm/proc/check_route_hazard()
+	if(!connected || !SSatlas.current_map?.overmap_z)
+		return null
+	var/list/waypoints = length(autopilot_route) ? autopilot_route : ((dx && dy) ? list(list("x" = dx, "y" = dy)) : list())
+	if(!length(waypoints))
+		return null
+
+	var/cx = connected.x
+	var/cy = connected.y
+	var/oz = SSatlas.current_map.overmap_z
+	var/max_steps = world.maxx + world.maxy
+
+	for(var/list/wp as anything in waypoints)
+		var/tx = wp["x"]
+		var/ty = wp["y"]
+		var/steps = 0
+		while((cx != tx || cy != ty) && steps < max_steps)
+			steps++
+			if(cx < tx)
+				cx++
+			else if(cx > tx)
+				cx--
+			if(cy < ty)
+				cy++
+			else if(cy > ty)
+				cy--
+			var/turf/T = locate(cx, cy, oz)
+			if(!T)
+				continue
+			var/obj/effect/overmap/event/E = locate() in T
+			if(E)
+				return list("name" = E.name, "x" = cx, "y" = cy)
+	return null
+
+/obj/structure/machinery/computer/ship/helm/proc/get_burn_lock_reason()
+	if(!connected)
+		return "No Vessel Linked"
+	if(istype(connected, /obj/effect/overmap/visitable/ship/landable))
+		var/obj/effect/overmap/visitable/ship/landable/L = connected
+		if(L.status == SHIP_STATUS_LANDED)
+			return "Docking Clamps Enabled"
+		if(L.status == SHIP_STATUS_TRANSIT)
+			return "Docking Sequence Initiated"
+	if(connected.halted)
+		return "Helm Controls Halted"
+	if(autopilot)
+		return "AUTOPILOT ENGAGED"
+	var/engines_ready = FALSE
+	var/any_engine_on = FALSE
+	for(var/datum/ship_engine/E in connected.engines)
+		if(E.can_burn())
+			engines_ready = TRUE
+			break
+		if(E.is_on() == 1)
+			any_engine_on = TRUE
+	if(!engines_ready)
+		return any_engine_on ? "No Fuel Flow" : "Engines Offline"
+	if(world.time < connected.last_burn + connected.burn_delay)
+		return "Thrusters Cycling"
+	return null
 
 /obj/structure/machinery/computer/ship/helm/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
@@ -234,6 +439,11 @@
 			return
 		if (newx)
 			dx = clamp(newx, 1, world.maxx)
+			autopilot_warning = null
+			if(length(autopilot_route))
+				autopilot_route[1]["x"] = dx
+			else if(dy)
+				autopilot_route = list(list("x" = dx, "y" = dy))
 
 	if (action == "sety")
 		var/newy = input("Input new destination y coordinate", "Coordinate input", dy) as num|null
@@ -241,14 +451,48 @@
 			return
 		if (newy)
 			dy = clamp(newy, 1, world.maxy)
+			autopilot_warning = null
+			if(length(autopilot_route))
+				autopilot_route[1]["y"] = dy
+			else if(dx)
+				autopilot_route = list(list("x" = dx, "y" = dy))
 
 	if (action == "xy")
 		dx = text2num(params["x"])
 		dy = text2num(params["y"])
+		autopilot_warning = null
+		if(dx && dy)
+			autopilot_route = list(list("x" = dx, "y" = dy))
+
+	if (action == "plot_route")
+		var/max_coord = SSatlas.current_map?.overmap_size || world.maxx
+		var/wx = clamp(round(text2num(params["x"])), 1, max_coord)
+		var/wy = clamp(round(text2num(params["y"])), 1, max_coord)
+		autopilot_warning = null
+		selected_dock_site = null
+		if(text2num(params["append"]))
+			autopilot_route += list(list("x" = wx, "y" = wy))
+		else
+			autopilot_route = list(list("x" = wx, "y" = wy))
+		sync_route_target()
+
+	if (action == "select_dock_site")
+		var/site_ref = params["ref"]
+		if(!site_ref)
+			selected_dock_site = null
+		else
+			var/obj/effect/shuttle_landmark/LZ = locate(site_ref)
+			if(istype(LZ))
+				selected_dock_site = LZ
 
 	if (action == "reset")
+		autopilot_route.Cut()
+		selected_dock_site = null
 		dx = 0
 		dy = 0
+		autopilot = 0
+		autopilot_warning = null
+		check_processing()
 
 	if (action == "roll")
 		var/ndir = text2num(params["roll"])
@@ -292,23 +536,38 @@
 			speedlimit = clamp(newlimit/1000, 0, 100)
 
 	if (action == "accellimit")
-		var/newlimit = input("Input new acceleration limit", "Acceleration limit", accellimit*1000) as num|null
-		if(newlimit)
-			accellimit = max(newlimit/1000, 0)
+		if(!isnull(params["delta"]))
+			var/delta = text2num(params["delta"]) / 1000
+			var/max_accel = max(connected.get_acceleration(), 0.1)
+			accellimit = clamp(round(accellimit + delta, 0.0001), 0.0001, max_accel)
+		else
+			var/newlimit = input("Input new acceleration limit", "Acceleration limit", accellimit*1000) as num|null
+			if(newlimit)
+				accellimit = max(newlimit/1000, 0)
 
 	if(isliving(usr))// AI and robots are allowed to pilot now!
 		if (action == "move")
+			if(autopilot)
+				return TRUE
 			var/mob/living/H = usr
 			var/pilot_level = H.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 			var/piloting_difference =  pilot_level - connected.pilot_class
+			var/burn_dir = connected.dir
+			var/lateral = text2num(params["lateral"])
+			if(params["reverse"])
+				burn_dir = turn(connected.dir, 180)
+			else if(lateral == WEST)
+				burn_dir = turn(connected.dir, 90)
+			else if(lateral == EAST)
+				burn_dir = turn(connected.dir, -90)
 
 			if(pilot_level && piloting_difference <= 0)
 				to_chat(H, SPAN_NOTICE("You begin burning up the vessel's speed..."))
 				if((connected.pilot_class != PILOTING_CLASS_TWO && do_after(H, 2 SECONDS)) || (connected.pilot_class == PILOTING_CLASS_TWO && do_after(H, 1 SECOND)))
-					connected.relaymove(H, connected.dir, accellimit)
+					connected.relaymove(H, burn_dir, accellimit)
 					if(prob(65)) //Can't ignore the 1s burn_delay, so manually do the proc to adjust speed instead
 						var/acceleration = min(connected.get_burn_acceleration(), accellimit)
-						var/theta = dir2degree(connected.dir)
+						var/theta = dir2degree(burn_dir)
 						if(connected.pilot_class == PILOTING_CLASS_MAX && prob(70))
 							acceleration *= 2
 							to_chat(H, SPAN_DANGER("Too fast!"))
@@ -319,7 +578,7 @@
 			if(prob(H.confused * 5))
 				params["turn"] = pick("45", "-45")
 			else
-				connected.relaymove(usr, connected.dir, accellimit)
+				connected.relaymove(usr, burn_dir, accellimit)
 				addtimer(CALLBACK(src, PROC_REF(refresh_ui)), connected.burn_delay + 1)
 
 		if (action == "turn")
@@ -371,6 +630,8 @@
 					connected.combat_turn(ndir)
 
 		if (action == "brake")
+			if(autopilot)
+				return TRUE
 			if(ishuman(usr))
 				var/mob/living/carbon/human/H = usr
 				var/pilot_level =  H.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
@@ -399,8 +660,22 @@
 				connected.decelerate()
 				addtimer(CALLBACK(src, PROC_REF(refresh_ui)), connected.burn_delay + 1)
 
+		if (action == "toggle_safeties")
+			autopilot_safeties = !autopilot_safeties
+			if(!autopilot_safeties)
+				autopilot_warning = null
+
 		if (action == "apilot")
-			autopilot = !autopilot
+			if(!autopilot)
+				autopilot_warning = null
+				var/list/hazard = autopilot_safeties ? check_route_hazard() : null
+				if(hazard)
+					autopilot_warning = "Hazard ([hazard["name"]]) detected on route at [hazard["x"]]:[hazard["y"]]! Cannot engage autopilot."
+					playsound(src, 'sound/machines/buzz-sigh.ogg', 50, FALSE)
+				else
+					autopilot = 1
+			else
+				autopilot = 0
 			check_processing()
 	else
 		return TRUE
@@ -470,6 +745,14 @@
 	data["sector_info"] = current_sector ? current_sector.desc : "Not Available"
 	data["ship_coord_x"] = connected.x
 	data["ship_coord_y"] = connected.y
+	var/ship_pos_x = connected.x
+	var/ship_pos_y = connected.y
+	if(istype(connected, /obj/effect/overmap/visitable/ship))
+		ship_pos_x += connected.position[1] / 2.0
+		ship_pos_y += connected.position[2] / 2.0
+	data["ship_pos_x"] = ship_pos_x
+	data["ship_pos_y"] = ship_pos_y
+	data["overmap_size"] = SSatlas.current_map?.overmap_size || world.maxx
 	data["speed"] = round(connected.get_speed()*1000, 0.01)
 	data["accel"] = round(connected.get_acceleration()*1000, 0.01)
 	var/list/speed_xy = connected.get_speed_xy()
