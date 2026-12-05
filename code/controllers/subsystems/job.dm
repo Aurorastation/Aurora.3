@@ -608,6 +608,9 @@ SUBSYSTEM_DEF(jobs)
 	Debug("LS/([H]): Completed, spawning at area [H.loc.loc].")
 
 /datum/controller/subsystem/jobs/proc/DespawnMob(mob/living/carbon/human/H)
+	var/datum/departing_character = H.mind ? H.mind : H
+	SEND_SIGNAL(departing_character, COMSIG_ROUND_DEPARTURE)
+
 	//Update any existing objectives involving this mob.
 	for(var/datum/objective/O in GLOB.all_objectives)
 		// We don't want revs to get objectives that aren't for heads of staff. Letting
