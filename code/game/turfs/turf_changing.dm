@@ -55,7 +55,7 @@
 		if(S.air || S.milla_registered)
 			old_air = S.milla_read_air()
 	if((SSair.milla_epoch || SSair.milla_pending) && (!old_air || SSair.milla_publishing || (initial(path:blocks_air) & AIR_BLOCKED)))
-		SSair.milla_call("discard", milla_key())
+		SSair.milla_discard(src)
 	var/old_hotspot = hotspot
 	var/old_turf_fire = turf_fire
 	var/old_baseturf = baseturf

@@ -31,7 +31,7 @@ SUBSYSTEM_DEF(air)
 			pause()
 			return
 	while(milla_publishing)
-		milla_drain_page()
+		milla_drain_page(TRUE)
 		if(milla_publishing && MC_TICK_CHECK)
 			return
 

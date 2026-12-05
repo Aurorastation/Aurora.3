@@ -1,6 +1,6 @@
 # Horizon atmos benchmark
 
-The [original Horizon results](RESULTS.md) compare MILLA with the revision of ZAS it replaced. The [separate-process results](WORKER_RESULTS.md) compare the Rust worker against both baselines. The [Rust-owned gas benchmark](EFFECTS_RESULTS.md) compares fresh rounds of ZAS, the previous worker, and effects-only publication.
+The [original Horizon results](RESULTS.md) compare MILLA with the revision of ZAS it replaced. The [separate-process results](WORKER_RESULTS.md) compare the Rust worker against both baselines. The [Rust-owned gas benchmark](EFFECTS_RESULTS.md) compares fresh rounds of ZAS, the previous worker, and effects-only publication. The [slow-tick profile](TICK_RESULTS.md) attributes severe-fire latency and compares the revised scheduler and effect delivery against that build.
 
 This benchmark boots the full SCCV Horizon on Windows in a fresh DreamDaemon process for each incident. The game ticker starts a round, and the normal master controller schedules machinery, atmos and mob life. The test creates eight human mobs in primary hallways on each deck and attempts one step per mob per wall-clock second. After a 15-game-second warm-up it records 60 wall seconds of ordinary operation and 60 wall seconds from the onset of the incident. Test setup and ignition or turf replacement fall outside the timed windows.
 
@@ -11,6 +11,10 @@ Both engines receive the same incident in the mapped starboard stairwell. The fi
 - **Process CPU** is the difference in Windows user and kernel CPU time over the measurement window, including the worker threads. A value of 100% represents one logical CPU fully occupied. The DM-thread counter uses the same units. With a separate Rust worker the harness also reads its process CPU across the same window. Combined CPU adds DreamDaemon and the Rust child.
 - **Atmos wall time** sums time inside SSair fire calls and resumed slices. For MILLA it also includes pending frame completions triggered by machinery, breathing or other callers outside SSair. It includes synchronous waits and work applying worker output on the game thread. Background computation that overlaps with unrelated work appears in process CPU. The separate-process build counts single-tile cache pulls outside SSair and counts a frame only when its publication finishes. Its archive also contains the number of replays due to conflicting gas withdrawals. The effects build counts native tile results, unsolicited gameplay effect rows, tile requests grouped for machinery, and batch calls. One tile may contribute in multiple frames.
 - **Tick interval** is wall time between wakeups of a probe sleeping for one world tick. It measures the cadence experienced by scheduled game code. The 99th percentile is the nearest-rank statistic over the ticks in each window.
+
+Optional per-tick profiling uses `--profile-ticks` with `prepare.py`. Each `profile` entry aligns with the same index in `ticks_us` and stores the advance in BYOND world time (deciseconds), cumulative DreamDaemon process and thread CPU (milliseconds), and microseconds inside each master-controller subsystem dispatch. The scripted walk and probe work has its own label. Work after a sleeping proc resumes outside the dispatch, engine work, and time waiting for the next tick are outside the subsystem timers. The Windows CPU counters are quantized, so use them across multiple intervals. `subsystem_cycles` counts completed subsystem firings over the window.
+
+Print the attribution for the slowest one percent of intervals in each phase with `python tools/benchmarks/atmos/summarize.py tick-results.jsonl.gz --slow-ticks`.
 
 ## Reproduction
 

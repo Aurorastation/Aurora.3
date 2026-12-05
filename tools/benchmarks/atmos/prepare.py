@@ -18,7 +18,7 @@ def instrument(root, out, dme, path, signature, replacement):
     return dme.replace(old_path, new_path)
 
 
-def prepare(root, engine, configure):
+def prepare(root, engine, configure, profile_ticks=False):
     out = root / "tmp" / "atmos-benchmark"
     out.mkdir(exist_ok=True, parents=True)
     shutil.copyfile(Path(__file__).with_name("benchmark.dm"), out / "benchmark.dm")
@@ -27,6 +27,12 @@ def prepare(root, engine, configure):
     dme = instrument(root, out, dme, "code/controllers/subsystems/air.dm",
                      prefix + "fire(resumed", prefix + "proc/bench_original_fire(resumed")
     defines = '#define CIBUILDING\n#define CBT\n#define DEFAULT_MAP "sccv_horizon"\n'
+    if profile_ticks:
+        defines += "#define BENCH_PROFILE_TICKS\n"
+        ignite = "var/state = queue_node.ignite(queue_node_paused)"
+        dme = instrument(root, out, dme, "code/controllers/master.dm", ignite,
+                         "var/profile_start = bench_tick_start()\n\t\t\t" + ignite +
+                         "\n\t\t\tbench_tick_end(queue_node.name, profile_start)")
     if engine == "milla":
         defines += "#define BENCH_MILLA\n"
         path = "code/modules/atmospherics/milla.dm"
@@ -58,5 +64,7 @@ if __name__ == "__main__":
     parser.add_argument("engine", choices=["milla", "zas"])
     parser.add_argument("--configure", action="store_true",
                         help="Replace config/config.txt and unit test pod settings in this disposable checkout")
+    parser.add_argument("--profile-ticks", action="store_true",
+                        help="Attribute probe intervals to synchronous subsystem slices")
     args = parser.parse_args()
-    prepare(args.root.resolve(), args.engine, args.configure)
+    prepare(args.root.resolve(), args.engine, args.configure, args.profile_ticks)

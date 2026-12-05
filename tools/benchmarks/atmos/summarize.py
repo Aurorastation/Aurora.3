@@ -5,6 +5,7 @@ import gzip
 import json
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 
@@ -56,6 +57,32 @@ def summarize(row):
     return result
 
 
+def slow_tick_profile(row):
+    """Attribute the slowest one percent of probe intervals to synchronous work."""
+    ticks = row["ticks_us"]
+    profile = row.get("profile")
+    if profile is None or len(profile) != len(ticks):
+        raise ValueError(f"Incomplete profile for {row['run']} {row['phase']}")
+    threshold = percentile(ticks, .99)
+    work = Counter()
+    leaders = Counter()
+    count = 0
+    for tick, (_, _, slices) in zip(ticks, profile):
+        if tick < threshold:
+            continue
+        count += 1
+        # BYOND encodes an empty associative list as [].
+        work.update(dict(slices))
+        if slices:
+            leaders[max(slices, key=slices.get)] += 1
+    for name, elapsed in work.most_common():
+        yield {
+            "run": row["run"], "phase": row["phase"], "p99_ms": threshold / 1000,
+            "tail_intervals": count, "subsystem": name, "led_intervals": leaders[name],
+            "mean_ms_per_tail_interval": round(elapsed / count / 1000, 3),
+        }
+
+
 def collect(directories, archive):
     lines = []
     seen = set()
@@ -81,11 +108,17 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path, nargs="?", default=Path(__file__).with_name("results.jsonl.gz"))
     parser.add_argument("--collect", type=Path, nargs="+", metavar="DATA_DIR",
                         help="Gather phase records from these data directories into the named archive first")
+    parser.add_argument("--slow-ticks", action="store_true",
+                        help="Show subsystem attribution for each phase's slowest one percent (requires --profile-ticks data)")
     args = parser.parse_args()
     if args.collect:
         collect(args.collect, args.archive)
     with gzip.open(args.archive, "rt", encoding="utf8") as f:
-        rows = [summarize(json.loads(line)) for line in f]
+        records = (json.loads(line) for line in f)
+        if args.slow_ticks:
+            rows = [entry for record in records for entry in slow_tick_profile(record)]
+        else:
+            rows = [summarize(record) for record in records]
     fields = dict.fromkeys(key for row in rows for key in row)
     writer = csv.DictWriter(sys.stdout, fieldnames=fields)
     writer.writeheader()

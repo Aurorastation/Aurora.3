@@ -13,6 +13,8 @@
 	var/list/milla_rows = list()
 	var/list/milla_machine_reads = list()
 	var/list/milla_prefetch = list()
+	var/list/milla_effect_page
+	var/milla_effect_index = 1
 	var/milla_effect_total = 0
 	var/milla_batch_total = 0
 	var/milla_batched_tiles = 0
@@ -293,35 +295,53 @@
 		var/turf/simulated/T = locate(row[1], row[2], row[3])
 		milla_install(T, row)
 
-/datum/controller/subsystem/air/proc/milla_drain_page()
+/datum/controller/subsystem/air/proc/milla_drain_page(budgeted = FALSE)
 	if(length(milla_prefetch))
 		milla_prefetch_machines()
 		return
-	var/list/rows = json_decode(milla_call("page"))
-	if(!length(rows))
-		milla_publishing = FALSE
-		milla_frames++
+	if(!milla_effect_page)
+		milla_effect_page = json_decode(milla_call("page"))
+		milla_effect_index = 1
+		if(!length(milla_effect_page))
+			milla_effect_page = null
+			milla_publishing = FALSE
+			milla_frames++
+			return
+	while(milla_effect_index <= length(milla_effect_page))
+		milla_apply_effect(milla_effect_page[milla_effect_index++])
+		if(budgeted && TICK_CHECK)
+			return
+	milla_effect_page = null
+
+/// Rust can discard unread effects. A page already fetched by DM can also span a turf replacement.
+/datum/controller/subsystem/air/proc/milla_discard(turf/T)
+	milla_call("discard", T.milla_key())
+	for(var/i = milla_effect_index, i <= length(milla_effect_page), i++)
+		var/list/row = milla_effect_page[i]
+		if(row[1] == T.x && row[2] == T.y && row[3] == T.z)
+			milla_effect_page.Cut(i, i + 1)
+			break
+
+/datum/controller/subsystem/air/proc/milla_apply_effect(list/row)
+	var/turf/simulated/T = locate(row[1], row[2], row[3])
+	if(!istype(T))
 		return
-	for(var/list/row as anything in rows)
-		var/turf/simulated/T = locate(row[1], row[2], row[3])
-		if(!istype(T))
-			continue
-		milla_changed++
-		milla_effect_total++
-		if(row[7])
-			T.milla_read_air()
-			T.milla_update_effects()
-		var/level = row[6]
-		if(level > 0 && T.milla_ignition() >= 0)
-			if(QDELETED(T.hotspot))
-				T.create_fire(level)
-			if(!QDELETED(T.hotspot))
-				T.hotspot.firelevel = level
-				T.hotspot.process()
-		else if(level == 0 && !QDELETED(T.hotspot) && T.hotspot.milla_created_epoch != milla_epoch)
-			qdel(T.hotspot)
-		if(row[5] >= GLOB.vsc.airflow_lightest_pressure && length(T.contents))
-			T.milla_push(row[4], row[5])
+	milla_changed++
+	milla_effect_total++
+	if(row[7])
+		T.milla_read_air()
+		T.milla_update_effects()
+	var/level = row[6]
+	if(level > 0 && T.milla_ignition() >= 0)
+		if(QDELETED(T.hotspot))
+			T.create_fire(level)
+		if(!QDELETED(T.hotspot))
+			T.hotspot.firelevel = level
+			T.hotspot.process()
+	else if(level == 0 && !QDELETED(T.hotspot) && T.hotspot.milla_created_epoch != milla_epoch)
+		qdel(T.hotspot)
+	if(row[5] >= GLOB.vsc.airflow_lightest_pressure && length(T.contents))
+		T.milla_push(row[4], row[5])
 
 /datum/controller/subsystem/air/proc/milla_apply_mixture(datum/gas_mixture/mix, list/fields, temp_index, gas_start)
 	mix.temperature = text2num(fields[temp_index])

@@ -253,3 +253,49 @@
 		return UNIT_TEST_FAILED
 	TEST_PASS("Both scrubbers transferred helium into their tanks and their room readings refreshed together.")
 	return UNIT_TEST_PASSED
+
+/datum/unit_test/milla_deferred_effects
+	name = "MILLA: A rebuilt turf discards its deferred fire effect"
+	groups = list("milla", "map")
+
+/datum/unit_test/milla_deferred_effects/start_test()
+	var/datum/turf_reservation/R = SSmapping.request_turf_block_reservation(5, 3, 1, turf_type_override = /turf/simulated/wall)
+	if(!R)
+		TEST_FAIL("Could not reserve the effect tiles.")
+		return UNIT_TEST_FAILED
+	var/turf/corner = R.bottom_left_turfs[1]
+	var/list/tiles = list()
+	for(var/i in 1 to 3)
+		var/turf/T = locate(corner.x + i, corner.y + 1, corner.z)
+		tiles += T.ChangeTurf(/turf/simulated/floor/airless)
+
+	SSair.milla_frame(TRUE)
+	while(SSair.milla_pending)
+		SSair.milla_publish()
+	while(length(SSair.milla_prefetch))
+		SSair.milla_prefetch_machines()
+
+	// Supply a known page order inside a real publication to force this interleaving.
+	SSair.milla_effect_page = list()
+	SSair.milla_effect_index = 1
+	for(var/turf/T as anything in tiles)
+		SSair.milla_effect_page += list(list(T.x, T.y, T.z, 0, 0, 1, 0))
+	var/effects_before = SSair.milla_effect_total
+	var/prior_limit = Master.current_ticklimit
+	Master.current_ticklimit = -1
+	SSair.milla_drain_page(TRUE)
+	Master.current_ticklimit = prior_limit
+	var/yielded = SSair.milla_effect_total == effects_before + 1
+	var/turf/rebuilt = tiles[2]
+	rebuilt = rebuilt.ChangeTurf(/turf/simulated/floor/plating)
+	SSair.milla_drain_page()
+	var/turf/first = tiles[1]
+	var/turf/last = tiles[3]
+	var/correct = yielded && SSair.milla_effect_total == effects_before + 2 && !QDELETED(first.hotspot) && QDELETED(rebuilt.hotspot) && !QDELETED(last.hotspot)
+	SSair.milla_finish()
+	qdel(R)
+	if(!correct)
+		TEST_FAIL("A paused page repeated or lost an effect, or applied fire to the rebuilt floor.")
+		return UNIT_TEST_FAILED
+	TEST_PASS("Fire was delivered once to each surviving tile and skipped the floor replaced between slices.")
+	return UNIT_TEST_PASSED

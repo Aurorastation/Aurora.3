@@ -4,6 +4,18 @@ GLOBAL_VAR_INIT(atmos_bench_main_us, 0)
 GLOBAL_VAR_INIT(atmos_bench_in_air, FALSE)
 GLOBAL_LIST_EMPTY(atmos_bench_slices)
 
+#ifdef BENCH_PROFILE_TICKS
+GLOBAL_LIST_EMPTY(atmos_bench_work)
+
+/proc/bench_tick_start()
+	if(GLOB.atmos_bench_record)
+		return rustg_time_microseconds("atmos-bench")
+
+/proc/bench_tick_end(label, start)
+	if(!isnull(start) && GLOB.atmos_bench_record)
+		GLOB.atmos_bench_work[label] += rustg_time_microseconds("atmos-bench") - start
+#endif
+
 /datum/controller/subsystem/air/fire(resumed = FALSE, no_mc_tick = FALSE)
 	if(!GLOB.atmos_bench_record)
 		return bench_original_fire(resumed, no_mc_tick)
@@ -148,14 +160,30 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	var/cpu_start = call_ext("bench_cpu.dll","bench_cpu")()
 	rustg_time_reset("atmos-bench")
 	var/previous = rustg_time_microseconds("atmos-bench")
+#ifdef BENCH_PROFILE_TICKS
+	var/list/profile = list()
+	var/list/cycles = list()
+	for(var/datum/controller/subsystem/SS as anything in Master.subsystems)
+		cycles[SS.name] = SS.times_fired
+	var/sim_time = world.time
+	GLOB.atmos_bench_work = list()
+#endif
 	var/begin = previous
 	GLOB.atmos_bench_record = TRUE
 	while(previous - begin < 60000000)
 		sleep(world.tick_lag)
 		var/now = rustg_time_microseconds("atmos-bench")
+#ifdef BENCH_PROFILE_TICKS
+		profile += list(list(world.time - sim_time, call_ext("bench_cpu.dll","bench_cpu")(), GLOB.atmos_bench_work))
+		sim_time = world.time
+		GLOB.atmos_bench_work = list()
+#endif
 		ticks += now - previous
 		previous = now
 		if(now - begin >= next_walk)
+#ifdef BENCH_PROFILE_TICKS
+			var/walk_start = bench_tick_start()
+#endif
 			next_walk += 1000000
 			samples += list(snapshot())
 			for(var/mob/living/carbon/human/H as anything in crew)
@@ -163,6 +191,9 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 				var/turf/target = H.loc == pair[1] ? pair[2] : pair[1]
 				if(H.Move(target, get_dir(H,target)))
 					steps++
+#ifdef BENCH_PROFILE_TICKS
+			bench_tick_end("benchmark crew and probes", walk_start)
+#endif
 	GLOB.atmos_bench_record = FALSE
 	var/cpu_end = call_ext("bench_cpu.dll","bench_cpu")()
 	var/list/result = list("phase"=label, "duration_us"=previous-begin, "cpu_begin_ms"=cpu_start, "cpu_end_ms"=cpu_end, "air_us"=GLOB.atmos_bench_main_us, "slices_us"=GLOB.atmos_bench_slices, "air_frames"=SSair.times_fired-frames, "ticks_us"=ticks, "deck_samples"=samples, "crew_steps"=steps, "stair_tiles"=length(stair_tiles), "target_tick_ms"=100*world.tick_lag)
@@ -177,6 +208,12 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	result["effects"] = SSair.milla_effect_total - effects
 	result["machine_batches"] = SSair.milla_batch_total - batches
 	result["machine_tiles"] = SSair.milla_batched_tiles - machine_tiles
+#endif
+#ifdef BENCH_PROFILE_TICKS
+	for(var/datum/controller/subsystem/SS as anything in Master.subsystems)
+		cycles[SS.name] = SS.times_fired - cycles[SS.name]
+	result["subsystem_cycles"] = cycles
+	result["profile"] = profile
 #endif
 	text2file(json_encode(result), outfile)
 	world.log << "ATMOS BENCH recorded [label]: [length(ticks)] ticks, [result["air_frames"]] air frames."
