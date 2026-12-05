@@ -44,6 +44,7 @@
 	ambience = AMBIENCE_HIGHSEC
 
 /area/ship/sfa_patrol_ship/destroyedammo
+	turfs_airless = TRUE
 	name = "SFA Ammunition Bay"
 
 /area/ship/sfa_patrol_ship/Engineering

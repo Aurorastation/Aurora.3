@@ -8,6 +8,7 @@
 
 	prefix = "asteroid/mining_base/"
 	suffix = "mining_base.dmm"
+	turfs_airless = TRUE
 
 	planet_types = PLANET_ASTEROID|PLANET_BARREN
 	ruin_tags = RUIN_AIRLESS|RUIN_LOWPOP|RUIN_MINING
@@ -58,6 +59,7 @@
 
 	prefix = "asteroid/crashed_shuttle/"
 	suffix = "crashed_shuttle_01.dmm"
+	turfs_airless = TRUE
 
 	spawn_weight = 0.5
 	spawn_cost = 2
@@ -115,6 +117,7 @@
 
 	prefix = "asteroid/mystery_ship/"
 	suffix = "mystery_ship_unique.dmm"
+	turfs_airless = TRUE
 
 	planet_types = PLANET_ASTEROID|PLANET_BARREN|PLANET_GROVE|PLANET_LAVA|PLANET_DESERT
 	ruin_tags = RUIN_LOWPOP|RUIN_SCIENCE|RUIN_WRECK
@@ -185,6 +188,7 @@
 
 	prefix = "asteroid/crashed_pod/"
 	suffix = "crashed_pod_unique.dmm"
+	turfs_airless = TRUE
 
 	planet_types = PLANET_ASTEROID|PLANET_BARREN
 	ruin_tags = RUIN_AIRLESS|RUIN_LOWPOP|RUIN_WRECK|RUIN_HOSTILE

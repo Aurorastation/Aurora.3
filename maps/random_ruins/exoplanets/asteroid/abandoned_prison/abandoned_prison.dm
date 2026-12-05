@@ -58,6 +58,7 @@
 	icon_state = "medbay"
 
 /area/abandoned_prison/exterior
+	turfs_airless = TRUE
 	name = "Exterior"
 	icon_state = "space"
 	is_outside = OUTSIDE_YES

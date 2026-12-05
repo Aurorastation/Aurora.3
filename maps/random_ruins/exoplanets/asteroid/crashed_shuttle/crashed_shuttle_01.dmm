@@ -23,8 +23,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "co" = (
@@ -77,8 +76,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "gj" = (
@@ -125,8 +123,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/random/junk,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "lv" = (
@@ -164,8 +161,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/random/gift,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "qI" = (
@@ -177,8 +173,7 @@
 	},
 /obj/random/powercell,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "rE" = (
@@ -234,8 +229,7 @@
 	},
 /obj/item/ammo_magazine/c45m,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "xS" = (
@@ -254,8 +248,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/random/gift,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "AN" = (
@@ -266,8 +259,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Bu" = (
@@ -287,8 +279,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Dx" = (
@@ -302,8 +293,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/spacecash/c10,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Dz" = (
@@ -317,8 +307,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "FF" = (
@@ -345,8 +334,7 @@
 	},
 /obj/item/storage/field_ration,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "HN" = (
@@ -364,8 +352,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/gun/energy/plasmacutter,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Io" = (
@@ -376,8 +363,7 @@
 /obj/item/shovel/gadpathur,
 /obj/item/spacecash/c10,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Is" = (
@@ -420,8 +406,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Lr" = (
@@ -431,8 +416,7 @@
 	},
 /obj/random/junk,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "LE" = (
@@ -449,8 +433,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/storage/field_ration,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "OW" = (
@@ -478,8 +461,7 @@
 /mob/living/simple_animal/hostile/gnat,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "RS" = (
@@ -488,8 +470,7 @@
 	start_pressure = 2965.7
 	},
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "So" = (
@@ -498,8 +479,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/random/coin,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "SG" = (
@@ -507,8 +487,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "SP" = (

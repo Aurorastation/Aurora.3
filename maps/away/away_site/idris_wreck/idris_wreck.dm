@@ -141,6 +141,7 @@
 	icon_state = "hallF"
 
 /area/idris_wreck/cryo
+	turfs_airless = TRUE
 	name = "Idris Vault Ship - Cryogenic Storage"
 	icon_state = "cryo"
 
@@ -157,6 +158,7 @@
 	icon_state = "armory"
 
 /area/idris_wreck/kitchen
+	turfs_airless = TRUE
 	name = "Idris Vault Ship - Mess Hall"
 	icon_state = "kitchen"
 
@@ -190,9 +192,11 @@
 	icon_state = "engineering_foyer"
 
 /area/idris_wreck/portthrust
+	turfs_airless = TRUE
 	name = "Idris Vault Ship - Port Nacelle"
 	icon_state = "engine"
 
 /area/idris_wreck/starbthrust
+	turfs_airless = TRUE
 	name = "Idris Vault Ship - Starboard Nacelle"
 	icon_state = "engine"

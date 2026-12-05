@@ -5644,9 +5644,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/sol_ships,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/destroyedammo)
 "qDV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,

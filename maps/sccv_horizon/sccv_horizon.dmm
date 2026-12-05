@@ -25879,9 +25879,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "dmV" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -72884,9 +72882,7 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "jqU" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -125735,9 +125731,7 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "qfK" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -164253,9 +164247,7 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "uTF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -177949,9 +177941,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline_door/yellow,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "wFj" = (
 /obj/structure/flora/ausbushes/sparsegrass,
@@ -183470,9 +183460,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "xoq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{

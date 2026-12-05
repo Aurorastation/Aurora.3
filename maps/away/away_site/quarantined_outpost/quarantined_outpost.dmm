@@ -1709,9 +1709,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "bfV" = (
 /obj/random/dirt_75,
@@ -2297,9 +2295,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "bGi" = (
 /obj/effect/floor_decal/corner/mauve,
@@ -6820,9 +6816,7 @@
 /obj/structure/table/rack,
 /obj/random/dirt_75,
 /obj/item/stack/material/graphite/full,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "eAW" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -8462,9 +8456,7 @@
 /obj/random/tech_supply,
 /obj/random/tech_supply,
 /obj/random/tech_supply,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "fAH" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -10366,9 +10358,7 @@
 	icon_state = "0-4"
 	},
 /obj/structure/bed/stool/chair,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "gQA" = (
 /obj/effect/gibspawner/human,
@@ -13807,9 +13797,7 @@
 	pixel_x = 7;
 	pixel_y = -3
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "jfp" = (
 /obj/structure/machinery/light/small/broken{
@@ -16348,9 +16336,7 @@
 	name = "Auxiliary Power Compartment"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/quarantined_outpost/auxiliary_power)
 "kJp" = (
 /obj/structure/machinery/door/airlock/glass_service,
@@ -24014,9 +24000,7 @@
 "pGL" = (
 /obj/effect/floor_decal/corner/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "pGO" = (
 /obj/structure/machinery/light/floor/maybe_broken/decayed{
@@ -26150,9 +26134,7 @@
 /obj/structure/machinery/light/small/broken{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "qUp" = (
 /obj/structure/bed/stool/chair/office/light,
@@ -31817,9 +31799,7 @@
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/quarantined_outpost/auxiliary_power)
 "uvC" = (
 /obj/structure/lattice/catwalk,
@@ -35206,9 +35186,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "wLX" = (
 /obj/effect/floor_decal/corner/yellow{

@@ -10,8 +10,7 @@
 "bi" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "bX" = (
@@ -25,8 +24,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "el" = (
@@ -54,8 +52,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "lo" = (
@@ -71,8 +68,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "lu" = (
@@ -82,8 +78,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "nK" = (
@@ -101,8 +96,7 @@
 /obj/structure/closet/emcloset,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "pE" = (
@@ -111,8 +105,7 @@
 	name = "ration crate"
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "sX" = (
@@ -146,16 +139,14 @@
 	},
 /obj/item/paper/fluff/pid_shuttle/entry2,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "vZ" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/item/paper/fluff/pid_shuttle/entry1,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "xu" = (
@@ -185,8 +176,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Aa" = (
@@ -196,8 +186,7 @@
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "BW" = (
@@ -205,8 +194,7 @@
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "CJ" = (
@@ -228,8 +216,7 @@
 	pixel_x = 32
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "EH" = (
@@ -251,16 +238,14 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Gk" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Ju" = (
@@ -288,8 +273,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "LA" = (
@@ -298,8 +282,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "Ot" = (
@@ -312,8 +295,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "QF" = (
@@ -352,8 +334,7 @@
 /obj/item/paper/fluff/pid_shuttle/entry5,
 /obj/effect/landmark/corpse/hegemony_shuttle,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 "YE" = (
@@ -371,8 +352,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/template_noop)
 

@@ -40,9 +40,7 @@
 	dir = 1;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "am" = (
 /obj/effect/decal/cleanable/dirt,
@@ -52,9 +50,7 @@
 	icon_state = "tube_empty"
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "ap" = (
 /obj/structure/cable{
@@ -79,9 +75,7 @@
 	dir = 9
 	},
 /mob/living/simple_animal/hostile/hivebot/guardian,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "aw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -94,9 +88,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "ax" = (
 /obj/structure/machinery/portable_atmospherics/canister/air,
@@ -112,26 +104,20 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "aA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "aE" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "aK" = (
 /turf/simulated/wall/r_wall,
@@ -165,9 +151,7 @@
 	},
 /obj/effect/decal/cleanable/blood/oil/streak,
 /mob/living/simple_animal/hostile/hivebot/range,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "aP" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -187,9 +171,7 @@
 "aV" = (
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/machinery/computer/ship/sensors,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "aW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -204,9 +186,7 @@
 	start_charge = 0
 	},
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "bb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -216,9 +196,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/gibs/robot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "be" = (
 /obj/effect/decal/cleanable/dirt,
@@ -227,9 +205,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "bn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -237,14 +213,10 @@
 	dir = 5
 	},
 /obj/structure/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "bq" = (
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "bv" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -264,9 +236,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "bB" = (
 /obj/effect/decal/cleanable/dirt,
@@ -283,9 +253,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "bC" = (
 /obj/effect/decal/cleanable/dirt,
@@ -300,9 +268,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "bD" = (
 /obj/structure/lattice/catwalk,
@@ -328,9 +294,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/washroom)
 "bL" = (
 /obj/effect/floor_decal/corner/brown/full{
@@ -343,9 +307,7 @@
 	dir = 4;
 	pixel_x = 21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "bN" = (
 /turf/simulated/wall/r_wall,
@@ -377,9 +339,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/item/ammo_casing/shotgun/used,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "bR" = (
 /obj/effect/decal/cleanable/dirt,
@@ -389,9 +349,7 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/floor_damage/broken5,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "bX" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -413,9 +371,7 @@
 /obj/structure/barricade/wooden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "ce" = (
 /obj/effect/decal/cleanable/dirt,
@@ -430,8 +386,7 @@
 	dir = 9
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "cg" = (
@@ -440,9 +395,7 @@
 	dir = 4;
 	id = "hivebot_shutter_1"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "ch" = (
 /obj/effect/decal/cleanable/dirt,
@@ -460,9 +413,7 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "ck" = (
 /obj/effect/decal/cleanable/dirt,
@@ -475,9 +426,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/oil/streak,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "cw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -485,9 +434,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "cA" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -520,9 +467,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/kitchen)
 "cF" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille,
@@ -568,9 +513,7 @@
 	dir = 9
 	},
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "cM" = (
 /obj/effect/decal/cleanable/dirt,
@@ -580,9 +523,7 @@
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/oil/streak,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "cO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -591,9 +532,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "cQ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -609,9 +548,7 @@
 	pixel_x = -8;
 	amount = 2
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "cT" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -619,9 +556,7 @@
 	name = "Secure Storage"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "cU" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -629,25 +564,19 @@
 /obj/structure/machinery/door/blast/shutters{
 	id = "hivebot_starboard_shutter_2"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "cX" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "db" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "de" = (
 /obj/effect/decal/cleanable/dirt,
@@ -663,14 +592,10 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "di" = (
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "dl" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -687,9 +612,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/blood/gibs/robot,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "dp" = (
 /obj/effect/floor_decal/corner/brown{
@@ -702,9 +625,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "dv" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -715,9 +636,7 @@
 	pixel_x = -7;
 	pixel_y = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "dz" = (
 /obj/effect/landmark/entry_point/west{
@@ -741,9 +660,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/floor_damage/broken4,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "dF" = (
 /obj/structure/girder,
@@ -771,9 +688,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "ec" = (
 /turf/simulated/wall/r_wall,
@@ -784,9 +699,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "eh" = (
 /obj/structure/barricade/metal{
@@ -796,9 +709,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ei" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -824,9 +735,7 @@
 	id = "hivebot_shutter_4"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "ez" = (
 /obj/effect/decal/cleanable/dirt,
@@ -849,9 +758,7 @@
 	pixel_y = -7
 	},
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "eB" = (
 /obj/structure/cable/green{
@@ -862,22 +769,16 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "eD" = (
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "eF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "eG" = (
 /obj/structure/lattice/catwalk,
@@ -900,18 +801,14 @@
 /obj/item/weldingtool,
 /obj/item/clothing/glasses/welding,
 /obj/item/clothing/glasses/welding,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "eN" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/air,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "eO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -940,9 +837,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "eU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -962,16 +857,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "eY" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/chlorine,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "fd" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -980,9 +871,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ff" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -993,9 +882,7 @@
 	dir = 4;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "fh" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -1007,9 +894,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "fu" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
@@ -1019,9 +904,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "fx" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -1031,9 +914,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "fz" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1047,16 +928,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "fC" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "fH" = (
 /turf/simulated/wall/r_wall,
@@ -1077,9 +954,7 @@
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "fP" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -1100,9 +975,7 @@
 	dir = 1;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "fT" = (
 /obj/structure/table/steel,
@@ -1116,9 +989,7 @@
 	pixel_y = 10;
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "fU" = (
 /obj/item/ore/iron{
@@ -1146,16 +1017,12 @@
 	id = "hivebot_starboard_shutter_3";
 	pixel_y = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ga" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/hand_labeler,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "gb" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -1164,9 +1031,7 @@
 	dir = 4;
 	id = "hivebot_shutter_1"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "gd" = (
 /obj/structure/cable/green{
@@ -1187,9 +1052,7 @@
 /mob/living/simple_animal/hostile/hivebotbeacon/weakened,
 /obj/effect/decal/cleanable/floor_damage/broken5,
 /obj/effect/decal/cleanable/floor_damage/broken0,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "gg" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -1229,9 +1092,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "go" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1239,9 +1100,7 @@
 	pixel_y = 11;
 	pixel_x = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "gt" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -1274,9 +1133,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "gy" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1289,17 +1146,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "gA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "gG" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1311,9 +1164,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "gM" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -1328,9 +1179,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "gU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1341,9 +1190,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "hb" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -1363,9 +1210,7 @@
 	dir = 4;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "hd" = (
 /obj/effect/floor_decal/corner/dark_blue/full{
@@ -1373,9 +1218,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "he" = (
 /obj/item/ore/iron{
@@ -1395,9 +1238,7 @@
 "hj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "hp" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -1415,9 +1256,7 @@
 "hr" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/floor_decal/industrial/hatch/red,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "hw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1433,9 +1272,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "hz" = (
 /obj/structure/lattice/catwalk,
@@ -1453,16 +1290,13 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "hD" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/atmospherics/portables_connector,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "hJ" = (
 /obj/structure/machinery/light{
@@ -1471,9 +1305,7 @@
 /obj/structure/table/reinforced/steel,
 /obj/item/paper_bin,
 /obj/item/pen/black,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "hS" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1495,9 +1327,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/air,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "ic" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1516,9 +1346,7 @@
 	},
 /obj/effect/decal/cleanable/blood/oil/streak,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "ij" = (
 /obj/structure/machinery/light{
@@ -1532,9 +1360,7 @@
 /obj/item/toy/desk/fan{
 	pixel_x = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "io" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1543,9 +1369,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "iw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1561,9 +1385,7 @@
 	dir = 9
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "iA" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -1571,17 +1393,13 @@
 	dir = 4;
 	id = "hivebot_shutter_6"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "iF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "iM" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1592,9 +1410,7 @@
 	pixel_y = 6
 	},
 /obj/item/clothing/glasses/welding,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "iU" = (
 /obj/item/stack/rods,
@@ -1610,9 +1426,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "iY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1620,9 +1434,7 @@
 	pixel_y = -8;
 	pixel_x = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "jf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -1663,9 +1475,7 @@
 /area/hivebothub/starboarddocks)
 "ju" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "jC" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -1690,16 +1500,13 @@
 /obj/structure/barricade/wooden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "jD" = (
 /obj/structure/table/steel,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "jH" = (
@@ -1713,9 +1520,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "jK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -1736,18 +1541,14 @@
 /obj/structure/machinery/power/portgen/basic{
 	anchored = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "jQ" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate{
 	opened = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "jR" = (
 /obj/structure/lattice/catwalk,
@@ -1757,9 +1558,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "jT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1781,9 +1580,7 @@
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "jW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1804,17 +1601,13 @@
 /area/hivebothub/engi)
 "kd" = (
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ke" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/empty/oxygen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "kf" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1827,9 +1620,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "kh" = (
 /obj/structure/girder,
@@ -1853,9 +1644,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "kK" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -1872,9 +1661,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "kQ" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -1897,9 +1684,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "kV" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1908,9 +1693,7 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/oil,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "kZ" = (
 /obj/item/ore/iron{
@@ -1926,9 +1709,7 @@
 	pixel_x = -5
 	},
 /obj/effect/decal/cleanable/floor_damage/broken7,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "la" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1937,9 +1718,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "lb" = (
 /obj/structure/table/reinforced/steel,
@@ -1948,9 +1727,7 @@
 	pixel_y = 9
 	},
 /obj/item/hand_labeler,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "lc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1969,9 +1746,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "ln" = (
 /obj/effect/landmark/entry_point/south{
@@ -1992,9 +1767,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "lE" = (
 /obj/effect/decal/cleanable/floor_damage,
@@ -2009,17 +1782,13 @@
 	dir = 10;
 	pixel_y = 30
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "lI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "lK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -2038,9 +1807,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "lO" = (
 /obj/item/ore/uranium{
@@ -2073,9 +1840,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/sleeping_agent,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "ma" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2092,9 +1857,7 @@
 	dir = 8;
 	pixel_x = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "mk" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -2118,9 +1881,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/oil/streak,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "mr" = (
 /obj/effect/floor_decal/spline/fancy/wood/cee{
@@ -2181,9 +1942,7 @@
 	dir = 4;
 	id = "hivebot_shutter_3"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "mH" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -2216,17 +1975,13 @@
 	dir = 10;
 	pixel_y = 30
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "mN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "mP" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2236,9 +1991,7 @@
 /obj/item/material/shard/shrapnel{
 	pixel_x = -9
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "mS" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2246,9 +1999,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_4"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "mY" = (
 /obj/item/ore/uranium{
@@ -2302,9 +2053,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "nw" = (
 /obj/structure/lattice/catwalk,
@@ -2363,9 +2112,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/atmos)
 "nJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2377,9 +2124,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "od" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2387,9 +2132,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "og" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2398,23 +2141,17 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "or" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ov" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "ow" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2428,9 +2165,7 @@
 	pixel_x = 5;
 	pixel_y = -5
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "oD" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2453,9 +2188,7 @@
 /obj/item/stack/material/silver/full,
 /obj/item/stack/rods/full,
 /obj/item/stack/rods/full,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "oE" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2463,17 +2196,13 @@
 /obj/effect/floor_decal/corner/grey{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "oJ" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/floodlight,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "oL" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -2485,8 +2214,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "oS" = (
@@ -2498,9 +2226,7 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/oil,
 /mob/living/simple_animal/hostile/hivebot/range,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "oY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2534,26 +2260,20 @@
 	dir = 4;
 	pixel_x = 21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "pk" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/atmos{
 	name = "Atmospherics"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/atmos)
 "pt" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "px" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -2570,18 +2290,14 @@
 	pixel_x = -6;
 	pixel_y = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "pC" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "pD" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2591,9 +2307,7 @@
 	dir = 4;
 	id = "hivebot_shutter_2"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "pH" = (
 /turf/simulated/floor/airless,
@@ -2622,9 +2336,7 @@
 	pixel_y = 2;
 	pixel_x = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "pW" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2646,9 +2358,7 @@
 	dir = 4;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "qc" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2666,9 +2376,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/floor_damage/tiled_broken0,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "qi" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2686,9 +2394,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "ql" = (
 /obj/structure/table/steel,
@@ -2697,9 +2403,7 @@
 	},
 /obj/item/material/twohanded/fireaxe,
 /obj/item/wrench,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "qA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2707,17 +2411,13 @@
 	dir = 10
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "qC" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "qE" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -2725,9 +2425,7 @@
 	pixel_y = -7;
 	pixel_x = -8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "qF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2735,8 +2433,7 @@
 /obj/structure/closet/secure_closet/refrigerator/standard,
 /obj/effect/decal/cleanable/flour,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "qG" = (
@@ -2755,9 +2452,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_starboard_shutter_4"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "qO" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2793,9 +2488,7 @@
 	icon_state = "0-2"
 	},
 /obj/structure/machinery/fabricator/autolathe/hacked,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "qZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2809,9 +2502,7 @@
 	dir = 9
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "re" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -2839,9 +2530,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "rk" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2849,9 +2538,7 @@
 	pixel_x = -3;
 	pixel_y = -12
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "rn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2862,18 +2549,14 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "ro" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "rq" = (
 /obj/item/ore/iron{
@@ -2908,9 +2591,7 @@
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "rG" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2922,26 +2603,20 @@
 /obj/structure/machinery/floodlight{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "rI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "rJ" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "rK" = (
 /obj/effect/floor_decal/corner/brown{
@@ -2953,9 +2628,7 @@
 	dir = 4;
 	pixel_x = 21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "rT" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2964,9 +2637,7 @@
 	dir = 4;
 	id = "hivebot_shutter_6"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "rV" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2974,9 +2645,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "rX" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2984,16 +2653,12 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "sa" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "sc" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3025,9 +2690,7 @@
 	},
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "sj" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3096,9 +2759,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "sv" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -3109,9 +2770,7 @@
 	pixel_y = 4;
 	pixel_x = -9
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "sE" = (
 /obj/structure/girder,
@@ -3130,9 +2789,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "sT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3140,24 +2797,18 @@
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "sW" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_2"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "sX" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "sZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3166,9 +2817,7 @@
 	pixel_y = -5
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "tb" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3195,9 +2844,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "tn" = (
 /obj/effect/landmark/entry_point/west{
@@ -3217,9 +2864,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "ts" = (
 /obj/effect/floor_decal/corner/dark_blue/full{
@@ -3235,9 +2880,7 @@
 	},
 /obj/item/ammo_casing/shotgun/used,
 /obj/structure/machinery/alarm/south,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "tw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3249,9 +2892,7 @@
 /obj/structure/barricade/wooden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "tx" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3264,9 +2905,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "tI" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -3285,9 +2924,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "tK" = (
 /obj/structure/bed/chair,
@@ -3311,9 +2948,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "tQ" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3374,8 +3009,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "ud" = (
@@ -3399,9 +3033,7 @@
 	pixel_y = 2;
 	pixel_x = -8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ue" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3411,9 +3043,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "ui" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3432,9 +3062,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "um" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3458,9 +3086,7 @@
 /obj/random/tech_supply{
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "uo" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -3469,9 +3095,7 @@
 /obj/item/stack/material/tritium/full,
 /obj/item/stack/material/graphite/full,
 /obj/item/stack/material/graphite/full,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "up" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3480,9 +3104,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "uq" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3507,9 +3129,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "uC" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3571,9 +3191,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_2"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "vb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3586,9 +3204,7 @@
 	dir = 6
 	},
 /obj/item/stack/cable_coil/pink,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "vc" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -3597,9 +3213,7 @@
 /obj/structure/barricade/metal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "ve" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
@@ -3607,9 +3221,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "vi" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3622,16 +3234,12 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/empty/nitrogen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "vz" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "vA" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3662,9 +3270,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "vG" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3673,9 +3279,7 @@
 	},
 /obj/effect/decal/cleanable/blood/oil,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "vI" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3687,9 +3291,7 @@
 	icon_state = "tube_empty"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "vO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3702,8 +3304,7 @@
 	icon_state = "0-2"
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "vR" = (
@@ -3712,9 +3313,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "vV" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -3722,9 +3321,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate,
 /obj/item/storage/box/shells/slugs,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "vW" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -3739,9 +3336,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "wg" = (
 /obj/structure/bed/stool/chair/plastic{
@@ -3749,8 +3344,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "wr" = (
@@ -3762,9 +3356,7 @@
 	pixel_y = -7;
 	pixel_x = -6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "wx" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3805,9 +3397,7 @@
 	pixel_y = 4;
 	pixel_x = 14
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "wK" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3826,9 +3416,7 @@
 	dir = 4
 	},
 /obj/item/gun/energy/gun,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "wN" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -3841,9 +3429,7 @@
 	pixel_y = -5;
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "wP" = (
 /turf/simulated/wall/r_wall,
@@ -3860,9 +3446,7 @@
 	},
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "xb" = (
 /obj/structure/filingcabinet/chestdrawer{
@@ -3880,9 +3464,7 @@
 /obj/structure/sign/staff_only{
 	pixel_x = -32
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "xg" = (
 /obj/effect/shuttle_landmark/automatic,
@@ -3925,9 +3507,7 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/splatter,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "xs" = (
 /obj/structure/lattice/catwalk,
@@ -3941,9 +3521,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "xx" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
@@ -3955,9 +3533,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "xF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3966,9 +3542,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "xK" = (
 /obj/item/ore/iron{
@@ -3997,9 +3571,7 @@
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "xQ" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4008,9 +3580,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_1"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "xR" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4021,9 +3591,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/floor_damage/broken7,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "xU" = (
 /obj/effect/floor_decal/corner/brown/full,
@@ -4033,9 +3601,7 @@
 	dir = 8;
 	pixel_x = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "ya" = (
 /obj/structure/lattice/catwalk,
@@ -4051,8 +3617,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "yf" = (
@@ -4067,9 +3632,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "yl" = (
 /obj/structure/lattice/catwalk,
@@ -4089,9 +3652,7 @@
 "yr" = (
 /obj/structure/machinery/photocopier,
 /obj/effect/floor_decal/industrial/outline/security,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "yu" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4109,9 +3670,7 @@
 /obj/item/razor{
 	pixel_x = -8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "yv" = (
 /obj/structure/lattice/catwalk,
@@ -4133,26 +3692,20 @@
 	},
 /obj/structure/machinery/light,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "yE" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "yF" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/blast/shutters{
 	id = "hivebot_starboard_shutter_2"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "yG" = (
 /obj/structure/machinery/power/rtg,
@@ -4191,9 +3744,7 @@
 	id = "hivebot_port_shutter_3";
 	pixel_y = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "yU" = (
 /obj/structure/lattice/catwalk,
@@ -4205,9 +3756,7 @@
 "yV" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "yW" = (
 /obj/effect/floor_decal/corner/brown{
@@ -4219,9 +3768,7 @@
 	dir = 8;
 	pixel_x = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "za" = (
 /obj/structure/machinery/power/rtg,
@@ -4254,9 +3801,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "zm" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4267,9 +3812,7 @@
 	dir = 4;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "zp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4278,9 +3821,7 @@
 /obj/structure/barricade/wooden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "zq" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4295,9 +3836,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /mob/living/simple_animal/hostile/hivebot/guardian,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "zs" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4310,17 +3849,13 @@
 	pixel_y = -7
 	},
 /obj/item/wrench,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "zE" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "zH" = (
 /obj/structure/lattice,
@@ -4334,9 +3869,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "zU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4350,9 +3883,7 @@
 	name = "emergency rations";
 	opened = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "zY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4369,9 +3900,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Ag" = (
 /obj/effect/landmark/entry_point/north{
@@ -4382,9 +3911,7 @@
 "Ak" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "An" = (
 /obj/structure/girder,
@@ -4421,15 +3948,11 @@
 	pixel_y = 12;
 	pixel_x = -11
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "As" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Aw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4441,18 +3964,14 @@
 	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Ax" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate{
 	opened = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Az" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -4467,17 +3986,13 @@
 	pixel_y = 6;
 	pixel_x = -11
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "AA" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/tritium,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "AF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4497,9 +4012,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "AJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4510,9 +4023,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "AO" = (
 /obj/structure/lattice,
@@ -4531,9 +4042,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "AX" = (
 /obj/structure/table/wood,
@@ -4559,18 +4068,14 @@
 	pixel_y = 14;
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Bh" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/grey{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Bl" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4606,9 +4111,7 @@
 	pixel_y = -15;
 	pixel_x = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Bp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4618,9 +4121,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Br" = (
 /obj/item/ore/uranium{
@@ -4654,27 +4155,21 @@
 	pixel_y = -3
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "BA" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "BB" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "BC" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -4689,15 +4184,11 @@
 	name = "Engineering";
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/engi)
 "BG" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "BH" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4720,9 +4211,7 @@
 "BI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/extinguisher_cabinet/east,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "BL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4736,9 +4225,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "BO" = (
 /obj/effect/floor_decal/corner/brown/full{
@@ -4746,9 +4233,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/machinery/alarm/east,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "BR" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4757,9 +4242,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_2"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "BX" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4774,9 +4257,7 @@
 	opened = 1
 	},
 /obj/item/trash/chips,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "BY" = (
 /obj/structure/bed/chair,
@@ -4790,18 +4271,14 @@
 "BZ" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "Ch" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/floor_damage,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Cl" = (
 /obj/effect/floor_decal/industrial/outline/security,
@@ -4814,9 +4291,7 @@
 /obj/item/ammo_magazine/c45m,
 /obj/item/storage/box/shells/beanbags,
 /obj/item/storage/box/shells/beanbags,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "Co" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -4824,9 +4299,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Cs" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4850,9 +4323,7 @@
 	pixel_x = -12;
 	pixel_y = -13
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Cv" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4865,16 +4336,12 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Cz" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "CE" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4882,9 +4349,7 @@
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "CH" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4942,9 +4407,7 @@
 	pixel_x = -4
 	},
 /obj/item/clothing/glasses/welding,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "CM" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4954,9 +4417,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "CO" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -4986,9 +4447,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "CR" = (
 /turf/simulated/wall/r_wall,
@@ -5003,9 +4462,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/blood/gibs/robot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Dd" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -5023,9 +4480,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "De" = (
 /obj/effect/floor_decal/corner/brown{
@@ -5035,18 +4490,14 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Dh" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_starboard_shutter_1"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Dj" = (
 /obj/structure/bed/stool/chair/office/bridge/generic,
@@ -5055,9 +4506,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "Do" = (
 /obj/effect/decal/cleanable/floor_damage/broken3,
@@ -5079,9 +4528,7 @@
 /obj/effect/decal/cleanable/floor_damage/broken3,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "DA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5128,16 +4575,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "DG" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "DR" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5157,9 +4600,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "DT" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -5183,8 +4624,7 @@
 	dir = 6
 	},
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "DX" = (
@@ -5203,8 +4643,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "Eq" = (
@@ -5241,9 +4680,7 @@
 	dir = 4;
 	id = "hivebot_shutter_4"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "EB" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -5253,18 +4690,14 @@
 /obj/structure/barricade/wooden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "EE" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "EG" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -5290,9 +4723,7 @@
 "EK" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "EL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5302,9 +4733,7 @@
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "EN" = (
 /obj/structure/toilet{
@@ -5313,8 +4742,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/alarm/east,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "EQ" = (
@@ -5337,9 +4765,7 @@
 	pixel_y = -3
 	},
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "EV" = (
 /obj/effect/floor_decal/corner/brown{
@@ -5347,9 +4773,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "EX" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5363,9 +4787,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "EZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5378,9 +4800,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Fa" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -5406,18 +4826,14 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Fi" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "Fl" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5425,9 +4841,7 @@
 /obj/structure/barricade/wooden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Ft" = (
 /obj/effect/landmark/entry_point/south{
@@ -5446,9 +4860,7 @@
 	pixel_x = -2;
 	pixel_y = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "FL" = (
 /obj/effect/floor_decal/corner/brown{
@@ -5460,9 +4872,7 @@
 /obj/structure/machinery/power/apc/north{
 	start_charge = 0
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "FP" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -5479,8 +4889,7 @@
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/machinery/alarm/east,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "FS" = (
@@ -5513,17 +4922,13 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Gi" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Gl" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -5533,18 +4938,14 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Gp" = (
 /obj/item/stack/tile/floor_dark{
 	pixel_y = 2;
 	pixel_x = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Gq" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -5558,16 +4959,12 @@
 /obj/item/gun/projectile/automatic/rifle/shorty,
 /obj/item/ammo_magazine/c762,
 /obj/item/ammo_magazine/c762,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Gw" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate/freezer/rations,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Gx" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5579,9 +4976,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "GT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5594,9 +4989,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "GV" = (
 /obj/effect/landmark/entry_point/west{
@@ -5622,9 +5015,7 @@
 	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Hb" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -5632,9 +5023,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/item/ammo_casing/shotgun/used,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "Hd" = (
 /obj/structure/table/reinforced/steel,
@@ -5642,9 +5031,7 @@
 	pixel_x = 4
 	},
 /obj/item/stack/packageWrap,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Hk" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -5652,9 +5039,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_3"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Hr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5669,9 +5054,7 @@
 /obj/random/tech_supply{
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Ht" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5680,25 +5063,19 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Hw" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "HC" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/power/portgen/basic,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "HG" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5709,17 +5086,13 @@
 	dir = 8;
 	icon_state = "tube_empty"
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "HL" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "HM" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5730,9 +5103,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/toolcloset,
 /obj/effect/decal/cleanable/floor_damage/broken1,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "HO" = (
 /obj/effect/landmark/entry_point/east{
@@ -5769,8 +5140,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "HZ" = (
@@ -5787,9 +5157,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Ik" = (
 /obj/structure/machinery/atmospherics/binary/pump{
@@ -5809,9 +5177,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Ir" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -5879,9 +5245,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/power/portgen/basic/fusion,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "IQ" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -5903,9 +5267,7 @@
 	dir = 6
 	},
 /obj/item/ammo_casing/shotgun/used,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "IV" = (
 /obj/effect/floor_decal/corner/brown{
@@ -5915,9 +5277,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Jb" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -5941,9 +5301,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Jj" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -5962,9 +5320,7 @@
 "Jn" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Js" = (
 /obj/structure/lattice/catwalk,
@@ -5984,9 +5340,7 @@
 /obj/effect/floor_decal/corner/grey{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Jx" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5994,9 +5348,7 @@
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "Jz" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -6015,17 +5367,13 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "JE" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "JF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6036,9 +5384,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "JJ" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -6060,9 +5406,7 @@
 	},
 /obj/effect/decal/cleanable/blood/oil,
 /mob/living/simple_animal/hostile/hivebot/range/rapid,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "JO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6083,17 +5427,14 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "JW" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Ka" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -6118,25 +5459,19 @@
 /obj/random/tech_supply{
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Kh" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Ki" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Kj" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6144,9 +5479,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Km" = (
 /obj/structure/table/reinforced/steel,
@@ -6157,9 +5490,7 @@
 /obj/structure/machinery/recharger{
 	pixel_x = -8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "Kn" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -6188,9 +5519,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Kz" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6200,9 +5529,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 "KM" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -6210,9 +5537,7 @@
 	id = "hivebot_port_shutter_4"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "KN" = (
 /obj/structure/filingcabinet/chestdrawer{
@@ -6220,18 +5545,14 @@
 	},
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "KP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "KS" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -6257,9 +5578,7 @@
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "Li" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -6272,9 +5591,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Lj" = (
 /turf/template_noop,
@@ -6287,9 +5604,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Ls" = (
 /obj/effect/landmark/entry_point/north{
@@ -6330,9 +5645,7 @@
 	pixel_x = 1;
 	amount = 3
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "LJ" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -6342,9 +5655,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/extinguisher_cabinet/east,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "LW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6357,17 +5668,13 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Mp" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Mv" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6398,9 +5705,7 @@
 /area/hivebothub/secure)
 "MG" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "MI" = (
 /obj/structure/bed/stool/chair/office/light{
@@ -6422,9 +5727,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "MJ" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -6449,18 +5752,14 @@
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "MN" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "MQ" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -6492,9 +5791,7 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Nh" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6502,9 +5799,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "Ni" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -6522,9 +5817,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/engi)
 "Nj" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6532,9 +5825,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "Nm" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6547,9 +5838,7 @@
 /obj/effect/floor_decal/corner/brown/full,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Nq" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6560,9 +5849,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Nw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6612,14 +5899,10 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "NT" = (
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "NU" = (
 /obj/structure/table/reinforced/steel,
@@ -6627,9 +5910,7 @@
 /obj/item/pen/blue{
 	pixel_x = 10
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "NV" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6644,9 +5925,7 @@
 	},
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "NW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6666,9 +5945,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/engi)
 "NX" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6695,18 +5972,14 @@
 	id = "hivebot_starboard_shutter_4";
 	pixel_y = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Oa" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Ob" = (
 /obj/structure/lattice/catwalk,
@@ -6775,9 +6048,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Oy" = (
 /obj/structure/window/reinforced,
@@ -6791,8 +6062,7 @@
 	start_charge = 0
 	},
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "OA" = (
@@ -6815,9 +6085,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "OE" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -6860,9 +6128,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "Pa" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6876,9 +6142,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Pb" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -6946,9 +6210,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/extinguisher_cabinet/west,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "PL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6964,9 +6226,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "PU" = (
 /obj/structure/machinery/atmospherics/binary/pump{
@@ -6982,9 +6242,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "PZ" = (
 /obj/structure/machinery/power/rtg,
@@ -7001,9 +6259,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/broken1,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Qj" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7019,8 +6275,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "Qt" = (
@@ -7049,9 +6304,7 @@
 	pixel_y = 25
 	},
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Qy" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -7060,9 +6313,7 @@
 /area/hivebothub/portdocks)
 "QA" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "QB" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7072,9 +6323,7 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/oil,
 /mob/living/simple_animal/hostile/hivebot/range,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "QC" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7082,9 +6331,7 @@
 	id = "hivebot_starboard_shutter_4"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "QD" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7104,9 +6351,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "QF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7116,9 +6361,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "QH" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7136,9 +6379,7 @@
 /obj/item/trash/liquidfood,
 /obj/item/trash/liquidfood,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "QI" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7178,9 +6419,7 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "QQ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7191,9 +6430,7 @@
 	pixel_y = -9;
 	pixel_x = -7
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "QS" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7208,9 +6445,7 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "QZ" = (
 /obj/item/ore/glass{
@@ -7243,9 +6478,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Rk" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7259,16 +6492,12 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Rl" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Rp" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7302,17 +6531,13 @@
 	pixel_y = 17;
 	pixel_x = 3
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Ry" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Rz" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7332,9 +6557,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "RF" = (
 /obj/effect/floor_decal/corner/brown{
@@ -7353,18 +6576,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "RK" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "RL" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -7376,9 +6595,7 @@
 	pixel_x = -8;
 	pixel_y = -2
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "RN" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7392,9 +6609,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "RQ" = (
 /obj/effect/floor_decal/corner/dark_blue/full,
@@ -7402,9 +6617,7 @@
 	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "RU" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7412,9 +6625,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_starboard_shutter_1"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "RV" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7425,9 +6636,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Sa" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -7437,9 +6646,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Se" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7448,9 +6655,7 @@
 	dir = 4;
 	id = "hivebot_shutter_5"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Sh" = (
 /turf/simulated/wall/r_wall,
@@ -7492,9 +6697,7 @@
 	pixel_y = -2
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "St" = (
 /obj/item/ore/iron{
@@ -7509,9 +6712,7 @@
 	pixel_y = -10
 	},
 /obj/effect/decal/cleanable/floor_damage/tiled_broken0,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Su" = (
 /obj/structure/table/wood,
@@ -7544,9 +6745,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Tb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7563,9 +6762,7 @@
 	pixel_x = -5
 	},
 /obj/structure/machinery/atmospherics/portables_connector,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Tc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7573,9 +6770,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Tg" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7585,17 +6780,13 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Ti" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "TB" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7614,9 +6805,7 @@
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/floor_damage/broken0,
 /obj/structure/extinguisher_cabinet/north,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "TE" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7624,9 +6813,7 @@
 	dir = 4;
 	id = "hivebot_shutter_4"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "TK" = (
 /obj/effect/decal/cleanable/floor_damage/broken0,
@@ -7635,9 +6822,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "TN" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7652,9 +6837,7 @@
 	id = "hivebot_port_shutter_4";
 	pixel_y = -21
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "TO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7664,9 +6847,7 @@
 /obj/structure/barricade/wooden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "TP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7676,9 +6857,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "TW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7688,16 +6867,12 @@
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /obj/effect/decal/cleanable/blood/oil,
 /mob/living/simple_animal/hostile/hivebot,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "TY" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Ua" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7705,9 +6880,7 @@
 	dir = 4;
 	id = "hivebot_shutter_3"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Uf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7735,9 +6908,7 @@
 	opened = 1
 	},
 /obj/item/trash/can,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Uq" = (
 /obj/effect/landmark/entry_point/east{
@@ -7787,9 +6958,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "UF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7801,9 +6970,7 @@
 	dir = 8;
 	icon_state = "tube_empty"
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "UI" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7813,9 +6980,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "UL" = (
 /turf/simulated/wall/r_wall,
@@ -7832,9 +6997,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "UP" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -7857,9 +7020,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Vb" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7869,9 +7030,7 @@
 /area/hivebothub/secure)
 "Vc" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Vn" = (
 /obj/effect/floor_decal/corner/brown{
@@ -7881,9 +7040,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Vq" = (
 /obj/structure/lattice/catwalk,
@@ -7902,9 +7059,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_starboard_shutter_4"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Vw" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7920,9 +7075,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Vz" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7946,9 +7099,7 @@
 "VF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "VL" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -8002,8 +7153,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/white{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/washroom)
 "Wf" = (
@@ -8011,9 +7161,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_starboard_shutter_3"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Wi" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -8024,9 +7172,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "hivebot_port_shutter_3"
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Ww" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8058,17 +7204,13 @@
 	id = "hivebot_shutter_5"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "WG" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "WJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8079,9 +7221,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "WK" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8102,8 +7242,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "WO" = (
@@ -8123,18 +7262,14 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "WY" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Xc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8159,9 +7294,7 @@
 	dir = 4;
 	welded = 1
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/portdocks)
 "Xi" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -8184,9 +7317,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "Xk" = (
 /obj/effect/landmark/entry_point/east{
@@ -8211,9 +7342,7 @@
 	dir = 10;
 	pixel_y = 30
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Xw" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -8221,9 +7350,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/power/emitter,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "Xx" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8233,17 +7360,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "XD" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/vomit,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "XE" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -8261,9 +7384,7 @@
 	pixel_x = -5
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "XF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8277,15 +7398,12 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/overmap/visitable/sector/hivebot_hub,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/bridge)
 "XJ" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/hivebothub/kitchen)
 "XO" = (
@@ -8319,18 +7437,14 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/blood/oil/streak,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Yg" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/extinguisher_cabinet/west,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "Yj" = (
 /obj/item/ore/iron{
@@ -8361,9 +7475,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "Yp" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -8390,9 +7502,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/starboarddocks)
 "YA" = (
 /turf/simulated/wall/r_wall,
@@ -8429,25 +7539,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/starboarddocks)
 "YS" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/storage/box/lights/mixed,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/atmos)
 "YU" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/secure)
 "YV" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -8517,9 +7621,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/deuterium,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "Zj" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille,
@@ -8543,9 +7645,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "Zz" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8573,9 +7673,7 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/centralhall)
 "ZD" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -8588,18 +7686,14 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/secure)
 "ZH" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "ZJ" = (
 /obj/structure/lattice,
@@ -8607,9 +7701,7 @@
 /area/hivebothub/starboarddocks)
 "ZS" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
-/turf/simulated/floor/tiled/dark/full{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark/full,
 /area/hivebothub/centralhall)
 "ZW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8624,9 +7716,7 @@
 	pixel_x = -8;
 	amount = 5
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/portdocks)
 "ZZ" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -8636,9 +7726,7 @@
 /obj/item/ammo_casing/rifle/used{
 	pixel_y = 4
 	},
-/turf/simulated/floor/tiled/dark{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled/dark,
 /area/hivebothub/bridge)
 
 (1,1,1) = {"

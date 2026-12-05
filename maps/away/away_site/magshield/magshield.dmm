@@ -208,8 +208,7 @@
 /area/magshield/smes_storage)
 "aC" = (
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "aD" = (
@@ -1731,8 +1730,7 @@
 	dir = 5
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "eU" = (
@@ -2010,8 +2008,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "fP" = (
@@ -2544,8 +2541,7 @@
 "hi" = (
 /obj/item/reagent_containers/glass/bucket,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "hj" = (
@@ -3116,8 +3112,7 @@
 	},
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "iK" = (
@@ -3415,8 +3410,7 @@
 "jM" = (
 /obj/structure/machinery/seed_storage,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "jO" = (
@@ -3683,8 +3677,7 @@
 "kI" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 "kK" = (
@@ -4405,8 +4398,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/magshield/east)
 

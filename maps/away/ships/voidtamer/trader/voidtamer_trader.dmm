@@ -1107,8 +1107,7 @@
 "iv" = (
 /obj/item/toy/plushie/carp,
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "ix" = (
@@ -3076,8 +3075,7 @@
 "yS" = (
 /mob/living/simple_animal/hostile/commanded/dog/tamed_carp,
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "yZ" = (
@@ -3247,8 +3245,7 @@
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/item/reagent_containers/food/snacks/meat/monkey,
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "Ap" = (
@@ -4369,8 +4366,7 @@
 /area/voidtamer/trader/dock)
 "Jg" = (
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "Jh" = (
@@ -4951,8 +4947,7 @@
 "On" = (
 /obj/structure/inflatable/door,
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "Oo" = (
@@ -5404,8 +5399,7 @@
 "RI" = (
 /mob/living/simple_animal/carp/baby,
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "RJ" = (
@@ -5471,8 +5465,7 @@
 "SK" = (
 /obj/structure/diona/bulb,
 /turf/simulated/floor/diona{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/voidtamer/trader/exterior)
 "SP" = (

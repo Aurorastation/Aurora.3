@@ -11,6 +11,7 @@
 	icon_state = "north"
 
 /area/magshield/east
+	turfs_airless = TRUE
 	name = "Orbital Station East Wing"
 	icon_state = "east"
 

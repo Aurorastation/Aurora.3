@@ -8,6 +8,7 @@
 
 	prefix = "haneunim/"
 	suffix = "haneunim_refugees.dmm"
+	turfs_airless = TRUE
 
 	unit_test_groups = list(2)
 

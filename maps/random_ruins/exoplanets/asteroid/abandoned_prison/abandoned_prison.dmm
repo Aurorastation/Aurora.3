@@ -121,8 +121,7 @@
 	name = "telecommunications server"
 	},
 /turf/simulated/floor/bluegrid{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/abandoned_prison/exterior)
 "bP" = (
@@ -1258,9 +1257,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/turf/simulated/floor/tiled{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "qK" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -1404,8 +1401,7 @@
 	name = "comm hub"
 	},
 /turf/simulated/floor/bluegrid{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/abandoned_prison/exterior)
 "sa" = (
@@ -2143,9 +2139,7 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/turf/simulated/floor/tiled{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "Ay" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2712,9 +2706,7 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 4
 	},
-/turf/simulated/floor/tiled{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "Jt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -2865,8 +2857,7 @@
 	name = "input processor"
 	},
 /turf/simulated/floor/bluegrid{
-	temperature = 2.7;
-	map_airless = 1
+	temperature = 2.7
 },
 /area/abandoned_prison/exterior)
 "LR" = (
@@ -3111,9 +3102,7 @@
 /obj/structure/machinery/light/colored/decayed{
 	dir = 8
 	},
-/turf/simulated/floor/tiled{
-	map_airless = 1
-},
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "Qp" = (
 /obj/structure/sink{
