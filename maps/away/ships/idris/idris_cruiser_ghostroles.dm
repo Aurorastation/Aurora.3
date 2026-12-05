@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/idris_cruiser_crew
+	starting_education = /singleton/education/offship/service
 	name = "Idris Cruise Crew Member"
 	short_name = "idriscrew"
 	desc = "Serve as either a staff member, engineer, janitor, bartender, chef, guard, or service provider of an Idris luxury cruise yacht."
@@ -19,6 +20,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/idris_cruiser_crew/director
+	starting_education = /singleton/education/offship/captain
 	name = "Idris Cruise Director"
 	short_name = "idriscrew_director"
 	spawnpoints = list("idriscrew_director")
