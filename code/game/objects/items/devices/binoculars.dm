@@ -22,7 +22,104 @@
 		zoom(user, tileoffset, viewsize, show_zoom_message = FALSE)
 
 /obj/item/binoculars/high_power
-	name = "high power binoculars"
-	desc = "A pair of high power binoculars."
+	name = "high power laser designator"
+	desc = "A pair of high power binoculars, with a laser designator and communications link to ship targeting computers. Can be used to designate targets for ship weapons."
 	icon_state = "binoculars_high"
 	tileoffset = 8
+
+	var/obj/effect/shuttle_landmark/automatic/laser_designated/designation
+	var/list/obj/effect/overmap/visitable/ship/linked_ships = list()
+	var/list/obj/structure/machinery/computer/ship/targeting/linked_targeting_consoles = list()
+
+/obj/item/binoculars/high_power/Initialize()
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return
+	return INITIALIZE_HINT_LATELOAD
+
+///Links the binoculars to the targetting consoles on the ship it spawns on. They can stil be re-linked to new consoles.
+/obj/item/binoculars/high_power/LateInitialize()
+	. = ..()
+	var/obj/effect/overmap/visitable/ship/ship = get_map_sector(src)
+	if(!istype(ship))
+		return
+
+	for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in SSmachinery.machinery)
+		if(get_map_sector(targeting_console) == ship)
+			link_targeting_console(targeting_console)
+
+/obj/item/binoculars/high_power/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += SPAN_NOTICE("Use these binoculars in hand to zoom in on distant objects.")
+	. += SPAN_NOTICE("Clicking on a targeting console with the binoculars will link them to that console. Clicking on a target with the binoculars will designate that target for ship weapons.")
+	. += SPAN_NOTICE("The binoculars can be unlinked from all consoles by right clicking and using the [SPAN_BOLD("Unlink All Targeting Consoles")] verb.")
+
+/obj/item/binoculars/high_power/feedback_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	var/list/linked_ship_names = list()
+	for(var/obj/effect/overmap/visitable/ship/ship in linked_ships)
+		if(QDELETED(ship))
+			continue
+
+		linked_ship_names += ship.name
+
+	if(length(linked_ship_names))
+		. += SPAN_NOTICE("\The [src] is linked to [jointext(linked_ship_names, ", ")].")
+	else
+		. += SPAN_WARNING("\The [src] isn't linked to any ships.")
+
+/obj/item/binoculars/high_power/proc/link_targeting_console(obj/structure/machinery/computer/ship/targeting/targeting_console, mob/user, announce = FALSE)
+	if(!targeting_console || QDELETED(targeting_console))
+		return FALSE
+
+	LAZYDISTINCTADD(linked_targeting_consoles, targeting_console)
+	var/obj/effect/overmap/visitable/ship/ship = get_map_sector(targeting_console)
+	if(ship)
+		LAZYDISTINCTADD(linked_ships, ship)
+	if(announce)
+		to_chat(user, SPAN_NOTICE("You link \the [src] to \the [targeting_console]."))
+		targeting_console.visible_message(SPAN_NOTICE("\The [targeting_console] beeps, \"Laser designator link established.\""), visible_message_flags = LOCAL_MESSAGE)
+		playsound(targeting_console, 'sound/machines/compbeep1.ogg', 60)
+	return TRUE
+
+/obj/item/binoculars/high_power/verb/unlink_all_consoles()
+	set name = "Unlink All Targeting Consoles"
+	set category = "Object"
+	set src in usr
+
+	if(use_check_and_message(usr))
+		return
+
+	if(!length(linked_targeting_consoles) && !length(linked_ships))
+		to_chat(usr, SPAN_WARNING("\The [src] isn't linked to any targeting consoles or ships."))
+		return
+
+	linked_targeting_consoles.Cut()
+	linked_ships.Cut()
+	to_chat(usr, SPAN_NOTICE("You unlink \the [src] from all targeting consoles and ships."))
+
+/obj/item/binoculars/high_power/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	if(!user)
+		return
+
+	if(istype(target, /obj/structure/machinery/computer/ship/targeting))
+		if(proximity_flag)
+			link_targeting_console(target, user, TRUE)
+		return
+
+	var/turf/target_turf = get_turf(target)
+	if(!target_turf)
+		return
+
+	visible_message(SPAN_NOTICE("\The [user] points the laser designator, switches on the beam and begins dialing in the range."))
+	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
+		QDEL_NULL(designation)
+		designation = new(target_turf, user, src)
+		if(!designation || QDELETED(designation)) //If this failed, don't ping the targeting consoles.
+			return
+
+		for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in linked_targeting_consoles)
+			if(!QDELETED(targeting_console))
+				targeting_console.receive_laser_designation(target_turf) //Tell the linked consoles that a new target has been designated.
+		return
+
