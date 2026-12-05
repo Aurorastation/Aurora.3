@@ -72,6 +72,9 @@
 	if(affecting.anchored || !assailant.Adjacent(victim))
 		return INITIALIZE_HINT_QDEL
 
+	if(HAS_TRAIT(affecting, TRAIT_LEANING))
+		affecting.stop_leaning()
+
 	affecting.grabbed_by += src
 
 	hud = new /atom/movable/screen/grab(src)
@@ -92,7 +95,7 @@
 //Used by throw code to hand over the mob, instead of throwing the grab. The grab is then deleted by the throw code.
 /obj/item/grab/proc/throw_held()
 	if(affecting)
-		if(affecting.buckled_to && affecting.buckled_to != assailant) // can't throw in fireman carries atm, but future proofing
+		if(affecting.buckled_to && affecting.buckled_to != assailant) // Do not throw someone secured to another object or mob.
 			return null
 		if(state >= GRAB_AGGRESSIVE)
 			animate(affecting, pixel_x = affecting.get_standard_pixel_x(), pixel_y = affecting.get_standard_pixel_y(), 4, 1)
@@ -516,8 +519,9 @@
 	icon_state = "!reinforce"
 	hud.icon_state = "!reinforce"
 
-/obj/item/grab/proc/move_affecting()
-	if(affecting && assailant.Adjacent(affecting)) // Only move if it's near us.
+/obj/item/grab/proc/move_affecting(datum/source, atom/old_loc)
+	SIGNAL_HANDLER
+	if(affecting && affecting.buckled_to == assailant && (assailant.Adjacent(affecting) || old_loc?.Adjacent(affecting)))
 		affecting.forceMove(assailant.loc)
 
 /obj/item/grab/proc/bench_press_carried_person(mob/living/carbon/human/user)

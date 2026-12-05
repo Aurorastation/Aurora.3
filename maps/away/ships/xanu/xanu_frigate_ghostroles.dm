@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/xanufrigate_crewman
+	starting_education = /singleton/education/offship/soldier
 	name = "All-Xanu Spacefleet Frigate Crewman"
 	short_name = "xanufrigate_crewman"
 	desc = "Serve as a crewmember aboard a naval frigate of the All-Xanu Spacefleet, the navy of Xanu Prime and one of the largest component navies of the Coalition of Colonies."
@@ -21,6 +22,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/xanufrigate_crewman/officer
+	starting_education = /singleton/education/offship/officer
 	name = "All-Xanu Spacefleet Frigate Officer"
 	short_name = "Xanufrigate_officer"
 	desc = "Serve as an officer aboard a naval frigate of the All-Xanu Spacefleet, the navy of Xanu Prime and one of the largest component navies of the Coalition of Colonies."
@@ -32,6 +34,7 @@
 	mob_name_prefix = "LT. "
 
 /datum/ghostspawner/human/xanufrigate_crewman/officer/captain
+	starting_education = /singleton/education/offship/officer
 	name = "All-Xanu Spacefleet Frigate Captain"
 	short_name = "Xanufrigate_captain"
 	desc = "Serve as the captain aboard a naval frigate of the All-Xanu Spacefleet, the navy of Xanu Prime and one of the largest component navies of the Coalition of Colonies."

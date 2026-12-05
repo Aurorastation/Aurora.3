@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/freebooter_crew
+	starting_education = /singleton/education/offship/soldier
 	short_name = "freebooter_crew"
 	name = "Freebooter Crewman"
 	desc = "Crew the Freebooter ship. Listen to your captain - you follow no laws but his. You like to think of yourself as an adventurer and a businessman. Others, though, would call you a pirate, a bandit, a smuggler, a thug, a thief and a knave. It doesn't matter to you what they say: you're here to make money, by any means necessary. Just don't let the law catch up to you."
@@ -60,6 +61,7 @@
 	return list(/datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/freebooter_crew/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "freebooter_crew_captain"
 	name = "Freebooter Captain"
 	desc = "Captain the freebooter ship. You like to think of yourself as an adventurer and a businessman. Others, though, would call you a pirate, a bandit, a smuggler, a thug, a thief and a knave. It doesn't matter to you what they say: you're here to make money, by any means necessary. Just don't let the law catch up to you."

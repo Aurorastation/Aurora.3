@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - rscadd: "You can now throw someone you are fireman carrying."

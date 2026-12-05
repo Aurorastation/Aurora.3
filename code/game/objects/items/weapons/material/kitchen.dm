@@ -56,6 +56,8 @@
 				return
 			M.visible_message(SPAN_NOTICE("\The [user] feeds some [loaded] to \the [M] with \the [src]."), SPAN_NOTICE("You feed some [loaded] to \the [M] with \the [src]."))
 		reagents.trans_to_mob(M, reagents.total_volume, CHEM_INGEST)
+		SEND_SIGNAL(src, COMSIG_FOOD_EATEN, M, user)
+		qdel(GetComponent(/datum/component/food_moodlet_provider))
 		if(is_liquid)
 			playsound(user.loc, 'sound/items/drink.ogg', rand(10, 50), 1)
 			is_liquid = FALSE
@@ -69,6 +71,7 @@
 
 /obj/item/material/kitchen/utensil/on_rag_wipe()
 	. = ..()
+	qdel(GetComponent(/datum/component/food_moodlet_provider))
 	if(reagents.total_volume > 0)
 		reagents.clear_reagents()
 		is_liquid = FALSE

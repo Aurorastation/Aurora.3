@@ -1,0 +1,5 @@
+author: TheGreyWolf
+delete-after: true
+changes:
+  - bugfix: "Fixed various issues with prosthetic surgeries on organics using the incorrect skill."
+  - bugfix: "Prevented people from getting double organs during transplants."
