@@ -225,7 +225,7 @@
 			SSjobs.EquipCustom(mannequin, previewJob, src, leftovers, null, used_slots)
 
 		if((equip_preview_mob & EQUIP_PREVIEW_JOB) && previewJob)
-			previewJob.equip_preview(mannequin, src, player_alt_titles[previewJob.title], faction)
+			previewJob.equip_preview(mannequin, src, GetPlayerAltTitle(previewJob), faction)
 
 		if((equip_preview_mob & EQUIP_PREVIEW_LOADOUT) && leftovers.len)
 			SSjobs.EquipCustomDeferred(mannequin, src, leftovers, used_slots)
@@ -244,17 +244,17 @@
 	if(!SSjobs.initialized)
 		return
 
-	if(job_civilian_low & ASSISTANT)
+	if(job_civilian_low & JOB_FLAG_ASSISTANT)
 		// Assistant is weird, has to be checked first because it overrides
-		chosenJob = SSjobs.bitflag_to_job["[SERVICE]"]["[job_civilian_low]"]
+		chosenJob = SSjobs.bitflag_to_job["[JOB_FLAG_SERVICE]"]["[job_civilian_low]"]
 	else if(job_civilian_high)
-		chosenJob = SSjobs.bitflag_to_job["[SERVICE]"]["[job_civilian_high]"]
+		chosenJob = SSjobs.bitflag_to_job["[JOB_FLAG_SERVICE]"]["[job_civilian_high]"]
 	else if(job_medsci_high)
-		chosenJob = SSjobs.bitflag_to_job["[MEDSCI]"]["[job_medsci_high]"]
+		chosenJob = SSjobs.bitflag_to_job["[JOB_FLAG_MEDSCI]"]["[job_medsci_high]"]
 	else if(job_engsec_high)
-		chosenJob = SSjobs.bitflag_to_job["[ENGSEC]"]["[job_engsec_high]"]
+		chosenJob = SSjobs.bitflag_to_job["[JOB_FLAG_ENGSEC]"]["[job_engsec_high]"]
 	else if(job_event_high)
-		chosenJob = SSjobs.bitflag_to_job["[EVENTDEPT]"]["[job_event_high]"]
+		chosenJob = SSjobs.bitflag_to_job["[JOB_FLAG_EVENTDEPT]"]["[job_event_high]"]
 
 	if(istype(chosenJob) && title)
 		return chosenJob.title

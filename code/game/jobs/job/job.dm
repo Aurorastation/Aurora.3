@@ -2,6 +2,14 @@
 	/// The name of the job.
 	var/title = "NOPE"
 
+	/// Map-specific label for the base title. The canonical title remains the preference and access key.
+	var/display_title
+	/// An explicit map outfit takes precedence over normal faction variants.
+	var/map_outfit
+
+	/// Include this job only on maps that list it explicitly.
+	var/map_specific = FALSE
+
 	/// Job access.
 	var/list/job_access = list()
 
@@ -29,6 +37,8 @@
 	var/list/departments = list()
 	/// List of alternate titles, if any.
 	var/list/alt_titles
+	/// This map uses only the base title, even when the player saved an alternate on another map.
+	var/disable_alt_titles = FALSE
 	/// An assoc list of title -> list of accesses to add if the person has this title.
 	var/list/title_accesses
 	/// If you have use_age_restriction_for_jobs config option enabled and the database set up, this option will add a requirement for players to be at least minimal_player_age days old. (meaning they first signed in at least that many days before.)
@@ -88,6 +98,29 @@
 	 */
 	var/alist/skill_requirements = alist()
 
+/datum/job/proc/get_display_title(selected_title)
+	if(selected_title && selected_title != title)
+		return selected_title
+	return display_title || title
+
+/datum/job/proc/apply_map_override(list/settings)
+	display_title = settings["title"]
+	if(settings["selection_color"])
+		selection_color = settings["selection_color"]
+	if(settings["disable_alt_titles"])
+		disable_alt_titles = TRUE
+		alt_titles = list()
+	if("slots" in settings)
+		total_positions = settings["slots"]
+		spawn_positions = settings["slots"]
+	if(settings["departments"])
+		departments = settings["departments"]
+	if(settings["supervisors"])
+		supervisors = settings["supervisors"]
+	if(settings["extra_access"])
+		job_access = job_access | settings["extra_access"]
+	map_outfit = settings["outfit"]
+
 //Only override this proc
 /datum/job/proc/pre_spawn(mob/abstract/new_player/player)
 	return
@@ -100,6 +133,8 @@
 /datum/job/proc/announce(mob/living/carbon/human/H)
 
 /datum/job/proc/get_outfit(mob/living/carbon/human/H, alt_title=null)
+	if(map_outfit)
+		return map_outfit
 	//Check if we have a speical outfit for that alt title
 	alt_title = H?.mind?.role_alt_title || alt_title
 
@@ -197,7 +232,7 @@
 
 // overrideable separately so AIs/borgs can have cardborg hats without unneccessary new()/del()
 /datum/job/proc/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override)
-	if(faction_override)
+	if(faction_override && !map_outfit)
 		var/faction = SSjobs.name_factions[faction_override]
 		if(faction)
 			var/datum/faction/F = faction
@@ -427,7 +462,8 @@
 	var/datum/job/J = SSjobs.GetJobType(jobtype)
 	if(!J)
 		J = SSjobs.GetJob(H.job)
-	return J.get_access(get_id_assignment(H, TRUE))
+	var/assignment = get_id_assignment(H, TRUE)
+	return J.get_access(assignment == J.display_title ? J.title : assignment)
 
 /obj/outfit/job/get_id_rank(mob/living/carbon/human/H)
 	var/datum/job/J = SSjobs.GetJobType(jobtype)
