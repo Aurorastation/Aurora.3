@@ -4523,7 +4523,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "aDh" = (
@@ -6950,7 +6950,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/firealarm/north,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_3/starboard/docks)
 "aUW" = (
@@ -7886,7 +7886,7 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/security_port)
 "bbm" = (
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "bbq" = (
@@ -9832,7 +9832,7 @@
 	master_tag = "sccv_intrepid_port";
 	name = "sccv_intrepid_port"
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
 	},
@@ -13433,7 +13433,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/disposalpipe/segment/mainline{
 	icon_state = "pipe-c-yellow";
 	dir = 1
@@ -13557,7 +13557,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "bLB" = (
@@ -14174,7 +14174,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment/mainline,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "bPx" = (
@@ -15226,7 +15226,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "bXy" = (
@@ -19303,7 +19303,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "cyd" = (
@@ -27618,7 +27618,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "dxm" = (
@@ -28210,7 +28210,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "dAC" = (
@@ -28234,7 +28234,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plating,
@@ -28717,7 +28717,7 @@
 /turf/simulated/floor/wood,
 /area/horizon/rnd/conference)
 "dDF" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/effect/map_effect/marker/airlock/external{
 	master_tag = "sccv_intrepid_port";
 	name = "sccv_intrepid_port";
@@ -29883,7 +29883,7 @@
 /area/horizon/operations/office)
 "dLR" = (
 /obj/effect/shuttle_landmark/lift/morgue_bottom,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/plating/elevatorshaft,
 /area/horizon/medical/morgue)
 "dLS" = (
 /obj/random/dirt_75,
@@ -30715,7 +30715,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "dSb" = (
@@ -31947,7 +31947,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "eam" = (
@@ -37665,7 +37665,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid)
 "eOe" = (
@@ -38151,7 +38151,7 @@
 	icon_state = "pipe-c-yellow";
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/navbeacon{
 	patrol_number = 11
 	},
@@ -38357,7 +38357,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "eSL" = (
@@ -38690,7 +38690,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "eUP" = (
@@ -40695,7 +40695,7 @@
 	dir = 10
 	},
 /obj/structure/disposalpipe/segment/mainline,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "fiK" = (
@@ -41552,7 +41552,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "foT" = (
@@ -43479,7 +43479,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "fCZ" = (
@@ -45714,7 +45714,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/navbeacon{
 	patrol_number = 3
 	},
@@ -48157,7 +48157,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "giW" = (
@@ -48358,7 +48358,7 @@
 /obj/structure/disposalpipe/junction{
 	dir = 8
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/navbeacon{
 	patrol_number = 7
 	},
@@ -48527,7 +48527,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -51071,7 +51071,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/navbeacon{
 	patrol_number = 10
 	},
@@ -51281,7 +51281,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
@@ -52703,7 +52703,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "gML" = (
@@ -53811,7 +53811,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "gTE" = (
@@ -55362,7 +55362,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "heS" = (
@@ -55984,7 +55984,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "hje" = (
@@ -56123,7 +56123,7 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "hka" = (
@@ -56736,7 +56736,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "hoE" = (
@@ -59586,7 +59586,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "hGV" = (
@@ -61193,7 +61193,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "hQA" = (
@@ -61949,7 +61949,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "hWi" = (
@@ -63051,7 +63051,7 @@
 "idD" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -63471,7 +63471,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
@@ -63759,7 +63759,7 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
 "ijb" = (
@@ -64134,7 +64134,7 @@
 /obj/structure/disposalpipe/junction/yjunction{
 	dir = 8
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
@@ -64455,7 +64455,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "inr" = (
@@ -64797,7 +64797,7 @@
 	shuttle_tag = "Quark";
 	cycle_to_external_air = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/quark/cargo_hold)
 "ipD" = (
@@ -64838,7 +64838,7 @@
 	shuttle_tag = "Quark";
 	cycle_to_external_air = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/quark/cargo_hold)
 "ipZ" = (
@@ -65895,7 +65895,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid)
 "ixf" = (
@@ -66178,7 +66178,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/camera/network/intrepid{
 	dir = 1;
 	c_tag = "Intrepid - Airlock"
@@ -69089,7 +69089,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/navbeacon{
 	patrol_number = 2
 	},
@@ -70206,7 +70206,7 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/airlock)
 "iZk" = (
@@ -70222,7 +70222,7 @@
 	dir = 1
 	},
 /obj/structure/disposalpipe/junction,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "iZv" = (
@@ -72797,7 +72797,7 @@
 	shuttle_tag = "Quark";
 	cycle_to_external_air = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/quark/cargo_hold)
 "jqW" = (
@@ -74195,7 +74195,7 @@
 "jAG" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -74726,7 +74726,7 @@
 /obj/structure/disposalpipe/junction{
 	dir = 8
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "jDX" = (
@@ -76364,7 +76364,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "jPE" = (
@@ -78013,7 +78013,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "kaN" = (
@@ -80620,7 +80620,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "krH" = (
@@ -81111,7 +81111,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/navbeacon{
 	patrol_number = 5
 	},
@@ -84238,7 +84238,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid)
 "kNz" = (
@@ -89644,7 +89644,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "lyu" = (
@@ -92366,7 +92366,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "lOz" = (
@@ -93057,7 +93057,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/disposalpipe/segment/mainline{
 	icon_state = "pipe-c-yellow"
 	},
@@ -94604,7 +94604,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_3/port/docks)
 "meN" = (
@@ -97551,7 +97551,7 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "mwG" = (
@@ -100039,7 +100039,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/fore)
 "mNq" = (
@@ -100903,7 +100903,7 @@
 /area/horizon/operations/warehouse)
 "mTQ" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "mTT" = (
@@ -102424,7 +102424,7 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/light{
 	dir = 8
 	},
@@ -106836,7 +106836,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "nIz" = (
@@ -107158,7 +107158,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "nKh" = (
@@ -107635,7 +107635,7 @@
 /area/horizon/service/mess_hall)
 "nNa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
@@ -107786,7 +107786,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -109162,7 +109162,7 @@
 /area/centcom/checkpoint/fore)
 "nXb" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
@@ -109262,7 +109262,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "nXR" = (
@@ -109587,7 +109587,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
@@ -110055,7 +110055,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "odx" = (
@@ -111067,7 +111067,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "oke" = (
@@ -111547,7 +111547,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "onB" = (
@@ -112715,7 +112715,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -113947,7 +113947,7 @@
 /area/horizon/engineering/hallway/aft)
 "oDP" = (
 /obj/structure/disposalpipe/segment/mainline,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
@@ -114062,7 +114062,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
 "oEJ" = (
@@ -117264,7 +117264,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "paJ" = (
@@ -117334,7 +117334,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment/mainline,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/fore)
 "pbg" = (
@@ -118096,7 +118096,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "pgF" = (
@@ -118146,7 +118146,7 @@
 "phl" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "phm" = (
@@ -118668,7 +118668,7 @@
 /turf/simulated/wall,
 /area/horizon/holodeck_control/beta)
 "ply" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
@@ -118915,7 +118915,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "pna" = (
@@ -119147,7 +119147,7 @@
 /turf/simulated/floor/shuttle/dark_blue,
 /area/shuttle/transport1)
 "pon" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
@@ -120150,7 +120150,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/light{
 	dir = 4
 	},
@@ -121572,7 +121572,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible/universal{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_3/port/docks)
 "pDU" = (
@@ -123279,7 +123279,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "pPS" = (
@@ -125675,7 +125675,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "qgc" = (
@@ -125699,7 +125699,7 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/airlock)
@@ -126298,7 +126298,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "qkQ" = (
@@ -128367,7 +128367,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -130347,7 +130347,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "qIG" = (
@@ -130953,7 +130953,7 @@
 "qLR" = (
 /obj/effect/decal/fake_object{
 	dir = 4;
-	icon = 'icons/obj/grate.dmi';
+	icon = 'icons/turf/flooring/walkways/grate.dmi';
 	icon_state = "grate_dark";
 	name = "grate"
 	},
@@ -132351,7 +132351,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "qUQ" = (
@@ -133712,7 +133712,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "rcM" = (
@@ -135032,7 +135032,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid)
 "rlz" = (
@@ -136129,7 +136129,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/fore)
 "rsQ" = (
@@ -136246,7 +136246,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "rtA" = (
@@ -137238,7 +137238,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "rzW" = (
@@ -139537,7 +139537,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "rPB" = (
@@ -140017,7 +140017,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "rSg" = (
@@ -140848,7 +140848,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "rXh" = (
@@ -142155,7 +142155,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "sfp" = (
@@ -142333,7 +142333,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "sgB" = (
@@ -144819,7 +144819,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
 "swD" = (
@@ -146132,7 +146132,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "sEm" = (
@@ -146213,7 +146213,7 @@
 /area/horizon/crew/resdeck/living_quarters_lift)
 "sFm" = (
 /obj/effect/shuttle_landmark/lift/robotics_first_deck,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/plating/elevatorshaft,
 /area/horizon/rnd/eva)
 "sFn" = (
 /obj/structure/closet/emcloset,
@@ -148285,7 +148285,7 @@
 	dir = 5
 	},
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "sUf" = (
@@ -148770,7 +148770,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "sWZ" = (
@@ -149070,7 +149070,7 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/airlock)
 "sYs" = (
@@ -149334,7 +149334,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
 "sZF" = (
@@ -150429,7 +150429,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "thx" = (
@@ -150524,7 +150524,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /obj/structure/machinery/light{
 	dir = 8
 	},
@@ -150894,7 +150894,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/alarm/north,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_3/starboard/docks)
 "tkG" = (
@@ -151222,7 +151222,7 @@
 /obj/structure/disposalpipe/junction{
 	icon_state = "pipe-j2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "tmW" = (
@@ -153531,7 +153531,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "tCa" = (
@@ -154497,7 +154497,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "tIR" = (
@@ -155004,7 +155004,7 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/airlock)
 "tMa" = (
@@ -155611,7 +155611,7 @@
 /obj/structure/machinery/light/small/red{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/quark/cargo_hold)
 "tRk" = (
@@ -157796,7 +157796,8 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
-/turf/simulated/floor/tiled/dark/full,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
+/turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/airlock)
 "ugW" = (
 /obj/structure/dispenser,
@@ -159981,7 +159982,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -160164,7 +160165,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid/interstitial)
 "uuS" = (
@@ -162992,7 +162993,7 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment/mainline,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/fore)
 "uLC" = (
@@ -164248,7 +164249,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "uUw" = (
@@ -168610,7 +168611,8 @@
 	shuttle_tag = "Quark";
 	cycle_to_external_air = 1
 	},
-/turf/simulated/floor/tiled/dark/full,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
+/turf/simulated/floor/plating,
 /area/horizon/shuttle/quark/cargo_hold)
 "vzb" = (
 /obj/structure/machinery/firealarm/west,
@@ -168676,7 +168678,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "vzJ" = (
@@ -174779,7 +174781,7 @@
 	icon_state = "2-8"
 	},
 /obj/structure/machinery/bluespace_beacon,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "wnd" = (
@@ -174930,7 +174932,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
@@ -175612,7 +175614,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/auxiliary)
 "wrs" = (
@@ -176124,7 +176126,7 @@
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "wuo" = (
@@ -177120,7 +177122,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
@@ -183003,7 +183005,7 @@
 	shuttle_tag = "Intrepid"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/lattice/catwalk/indoor/grate/reinforced,
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/airlock)
 "xlT" = (
@@ -183715,7 +183717,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/fore)
 "xqH" = (
@@ -184133,7 +184135,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
 	},
@@ -188312,7 +188314,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/disposal/small/west,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/white,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "xWO" = (
@@ -189214,7 +189216,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/starboard)
 "ydS" = (
@@ -190332,7 +190334,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /obj/structure/machinery/bluespace_beacon,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/intrepid)

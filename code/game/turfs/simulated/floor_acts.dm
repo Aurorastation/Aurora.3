@@ -28,7 +28,8 @@
 						src.hotspot_expose(1000,CELL_VOLUME)
 			if(3.0)
 				if (prob(50))
-					src.break_tile()
+					if(!flooring?.blast_reinforcement)
+						src.break_tile()
 					src.hotspot_expose(1000,CELL_VOLUME)
 	return
 

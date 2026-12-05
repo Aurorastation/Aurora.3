@@ -331,6 +331,10 @@
 	default_type = MATERIAL_SHUTTLE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/shuttle/Initialize(mapload, amount)
+	. = ..()
+	stacktype = /obj/item/stack/material/shuttle
+
 /obj/item/stack/material/shuttle/full/Initialize()
 	. = ..()
 	amount = max_amount
