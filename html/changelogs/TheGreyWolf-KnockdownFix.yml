@@ -1,4 +1,0 @@
-author: "TheGreyWolf"
-delete-after: True
-changes:
-  - bugfix: "Thrown people now reliably knock both themselves and the person they hit down."

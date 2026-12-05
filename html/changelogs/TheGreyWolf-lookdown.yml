@@ -1,5 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Fixed issues with looking up and down."
-  - qol: "It is now possible to alt click the look up button, to look down."

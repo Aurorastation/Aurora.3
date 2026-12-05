@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Fixed the Environmental Testing Facility Odyssey scenario not opening a Storyteller slot."
