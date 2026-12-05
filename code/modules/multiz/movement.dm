@@ -190,6 +190,27 @@
 			if(Check_Shoegrip(FALSE))
 				return TRUE
 
+/// Check the vertical passage beside a wall separately from the landing above/below it.
+/mob/living/carbon/human/proc/can_climb_to(direction, turf/source)
+	if(!isturf(loc) || !source || source.z != z || get_dist(src, source) > 1 || (direction != UP && direction != DOWN))
+		return FALSE
+	var/turf/start = direction == UP ? get_turf(src) : source
+	var/turf/passage = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	var/turf/destination = direction == UP ? GET_TURF_ABOVE(source) : passage
+	if(!passage || !destination || destination.density)
+		return FALSE
+	if(!start.CanZPass(src, direction, climbing = TRUE) || !passage.CanZPass(src, direction, climbing = TRUE))
+		return FALSE
+	for(var/obj/O in destination)
+		if(!O.density)
+			continue
+		// Climbable borders are part of the edge being scaled, rather than a solid obstruction.
+		var/obj/structure/S = O
+		if(istype(S) && S.climbable && (S.atom_flags & ATOM_FLAG_CHECKS_BORDER))
+			continue
+		return FALSE
+	return TRUE
+
 /mob/living/carbon/human/proc/climb(var/direction, var/turf/source, var/climb_bonus)
 	var/turf/destination
 	if(direction == UP)
@@ -203,14 +224,9 @@
 	if(stat || paralysis || stunned || weakened || lying || restrained() || buckled_to)
 		return
 
-	if(destination.density)
+	if(!can_climb_to(direction, source))
 		to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
 		return
-
-	for(var/obj/O in destination)
-		if(O.density)
-			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
-			return
 
 	visible_message(SPAN_NOTICE("The [src] begins to climb [(direction == UP) ? "upwards" : "downwards"]."),
 		SPAN_NOTICE("You begin to climb [(direction == UP) ? "upwards" : "downwards"]."))
@@ -243,6 +259,9 @@
 		will_succeed = TRUE
 
 	if(do_after(src, climb_speed))
+		if(!can_climb_to(direction, source))
+			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
+			return
 		if(will_succeed)
 			visible_message(SPAN_NOTICE("\The [src] climbs [(direction == UP) ? "upwards" : "downwards"]."),
 				SPAN_NOTICE("You climb [(direction == UP) ? "upwards" : "downwards"]."))
