@@ -739,7 +739,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
 	},
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/gadpathur_patrol/cic)
 "fX" = (
 /turf/template_noop,
@@ -1720,7 +1723,10 @@
 /obj/structure/machinery/iff_beacon/name_change,
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/gadpathur_patrol/cic)
 "nD" = (
 /obj/effect/shuttle_landmark/gadpathur_patrol/nav2,
@@ -4692,7 +4698,10 @@
 "JO" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/computer/ship/sensors/terminal,
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/gadpathur_patrol/cic)
 "JT" = (
 /obj/structure/machinery/door/window/southright{

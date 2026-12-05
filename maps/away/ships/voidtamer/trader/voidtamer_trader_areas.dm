@@ -62,6 +62,7 @@
 	icon_state = "engineering"
 
 /area/voidtamer/trader/exterior
+	turfs_airless = TRUE
 	name = "Voidtamer Exterior"
 	icon_state = "blue2"
 	has_gravity = FALSE

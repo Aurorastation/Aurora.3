@@ -28,6 +28,7 @@
 	)
 
 /area/phoron_deposit_shuttle
+	turfs_airless = TRUE
 	name = "Einstein Engines Shuttle"
 	icon_state = "yellow"
 

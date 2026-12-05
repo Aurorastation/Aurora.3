@@ -60,7 +60,10 @@
 	dir = 9
 	},
 /obj/effect/landmark/quarantined_outpost/canister_spawn,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "aes" = (
 /obj/random/dirt_75,
@@ -286,7 +289,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "akq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -329,7 +335,10 @@
 /obj/structure/machinery/light/small/maybe_broken/decayed{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "alM" = (
 /obj/structure/machinery/computer/terminal/inactive{
@@ -541,7 +550,10 @@
 	icon_state = "4-8"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior/powered)
 "auA" = (
 /obj/structure/table/reinforced,
@@ -751,7 +763,10 @@
 /obj/structure/machinery/light/small/maybe_broken/decayed{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "azM" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -781,7 +796,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "aBp" = (
 /obj/effect/decal/cleanable/cobweb,
@@ -815,7 +833,9 @@
 	locked = 1;
 	name = "Armoury"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "aBO" = (
 /obj/effect/floor_decal/corner/brown{
@@ -852,7 +872,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "aDw" = (
 /obj/structure/platform/dark{
@@ -1023,7 +1046,10 @@
 /obj/structure/cable/orange,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "aLN" = (
 /obj/effect/floor_decal/corner/brown{
@@ -1188,7 +1214,9 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/glass_security,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "aRH" = (
 /obj/structure/railing/mapped{
@@ -1512,7 +1540,10 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "bbG" = (
 /obj/structure/platform/dark{
@@ -1580,7 +1611,9 @@
 /obj/structure/machinery/light/maybe_broken/decayed{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bec" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -1596,7 +1629,9 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "beK" = (
 /obj/structure/platform_deco/dark{
@@ -1617,7 +1652,10 @@
 /obj/effect/floor_decal/industrial/outline_segment/emergency_closet{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "beQ" = (
 /obj/effect/floor_decal/corner/brown{
@@ -1671,14 +1709,17 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "bfV" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bfW" = (
 /obj/structure/railing/mapped{
@@ -1829,7 +1870,10 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bmm" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -1951,7 +1995,10 @@
 "bsT" = (
 /obj/random/dirt_75,
 /obj/structure/structural_support,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "bsU" = (
 /obj/random/dirt_75,
@@ -1961,7 +2008,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "btw" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -1987,7 +2036,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bui" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -2081,7 +2133,9 @@
 /obj/item/clothing/mask/gas/tactical,
 /obj/item/clothing/mask/gas/tactical,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bzK" = (
 /obj/effect/floor_decal/corner/grey{
@@ -2128,7 +2182,10 @@
 /obj/random/dirt_75,
 /obj/random/survival_weapon,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bCJ" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
@@ -2238,7 +2295,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "bGi" = (
 /obj/effect/floor_decal/corner/mauve,
@@ -2471,7 +2528,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bPY" = (
 /obj/random/dirt_75,
@@ -2479,7 +2539,10 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 6
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "bPZ" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -2655,7 +2718,9 @@
 /obj/structure/machinery/light/maybe_broken/decayed{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bVH" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -2728,7 +2793,10 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "bZY" = (
 /turf/simulated/floor/exoplanet/abyss,
@@ -3114,7 +3182,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "crg" = (
 /obj/structure/filingcabinet/filingcabinet,
@@ -3236,7 +3306,9 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
 /obj/abstract/footprint_spawner/body,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cwL" = (
 /obj/structure/closet,
@@ -3424,7 +3496,9 @@
 	welded = 1;
 	name = "Security"
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cBf" = (
 /obj/structure/machinery/appliance/cooker/stove,
@@ -3532,7 +3606,9 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cCT" = (
 /obj/structure/platform_stairs/full/south_north_cap{
@@ -3568,7 +3644,10 @@
 	},
 /obj/item/folder/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cDg" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -3592,7 +3671,10 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/light/maybe_broken/decayed,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cEa" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -3718,7 +3800,10 @@
 	pixel_x = 5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cGy" = (
 /obj/random/dirt_75,
@@ -3728,7 +3813,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cGR" = (
 /obj/structure/sign/nosmoking_1{
@@ -3745,7 +3832,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cHp" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -4052,7 +4142,10 @@
 /area/quarantined_outpost/gym)
 "cRl" = (
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_1a,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "cSp" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -4209,7 +4302,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "cYr" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -4308,7 +4404,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dcF" = (
 /obj/structure/lattice/catwalk,
@@ -4334,7 +4433,10 @@
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dcT" = (
 /obj/random/dirt_75,
@@ -4584,7 +4686,10 @@
 "dkv" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "dkK" = (
 /obj/structure/platform/ledge,
@@ -4672,7 +4777,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dnq" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -4699,7 +4807,10 @@
 	pixel_y = -4;
 	pixel_x = -3
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "don" = (
 /obj/effect/floor_decal/corner/dark_blue,
@@ -4773,7 +4884,10 @@
 	dir = 10
 	},
 /obj/structure/machinery/light/maybe_broken/decayed,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "drN" = (
 /obj/effect/floor_decal/industrial/hatch/custodial,
@@ -4859,7 +4973,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "duY" = (
 /obj/effect/floor_decal/corner/brown{
@@ -5040,7 +5156,10 @@
 /area/quarantined_outpost/engineering/atmospherics)
 "dBB" = (
 /obj/effect/floor_decal/corner_wide/paleblue,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dBI" = (
 /obj/effect/decal/cleanable/floor_damage/rust,
@@ -5094,7 +5213,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dDl" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -5150,7 +5272,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dER" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -5182,7 +5306,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dGc" = (
 /obj/structure/target_stake,
@@ -5288,7 +5415,9 @@
 	dir = 8
 	},
 /obj/effect/landmark/trapped_vent/maybe/quarantined_outpost,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dJu" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -5640,7 +5769,10 @@
 /area/quarantined_outpost/research)
 "dUA" = (
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_2a,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "dUV" = (
 /obj/effect/floor_decal/corner/dark_blue,
@@ -5729,7 +5861,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "dXJ" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -5956,7 +6091,10 @@
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "edR" = (
 /obj/structure/flora/grass/desert/bush{
@@ -6062,7 +6200,10 @@
 	pixel_x = 2
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "egH" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6102,7 +6243,10 @@
 	},
 /obj/random/loot,
 /obj/outfit/admin/sol_private,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ehV" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6201,7 +6345,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "elS" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
@@ -6349,7 +6496,10 @@
 	icon_state = "2-4"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior/powered)
 "epO" = (
 /obj/effect/floor_decal/corner_wide/paleblue{
@@ -6421,7 +6571,9 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "euf" = (
 /obj/effect/floor_decal/industrial/hatch_small/yellow,
@@ -6476,7 +6628,10 @@
 	dir = 4
 	},
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "evr" = (
 /obj/structure/closet,
@@ -6631,7 +6786,10 @@
 /area/quarantined_outpost/research)
 "ezZ" = (
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_1d,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "eAm" = (
 /obj/random/dirt_75,
@@ -6658,7 +6816,7 @@
 /obj/structure/table/rack,
 /obj/random/dirt_75,
 /obj/item/stack/material/graphite/full,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "eAW" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6894,7 +7052,10 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "eHw" = (
 /turf/space/transit/north,
@@ -6920,7 +7081,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "eJG" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -7005,7 +7168,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue/full,
 /obj/random/dirt_75,
 /obj/structure/machinery/light/small/maybe_broken/decayed,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "eOn" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7041,7 +7207,10 @@
 	dir = 6
 	},
 /obj/structure/machinery/alarm/east,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ePv" = (
 /obj/effect/floor_decal/spline/plain/corner/black{
@@ -7051,7 +7220,9 @@
 /area/quarantined_outpost/cafeteria)
 "ePw" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ePE" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -7105,7 +7276,10 @@
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
 /obj/item/hullbeacon/red,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "eTe" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -7239,7 +7413,10 @@
 /area/quarantined_outpost/exterior)
 "eXg" = (
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_1b,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "eXn" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -7385,7 +7562,9 @@
 	pixel_x = -6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fbb" = (
 /obj/structure/barricade/wooden/road{
@@ -7429,7 +7608,10 @@
 	pixel_x = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fbR" = (
 /obj/structure/machinery/door/airlock/maintenance_hatch{
@@ -7465,7 +7647,10 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fcz" = (
 /obj/effect/floor_decal/corner/black/full{
@@ -7511,7 +7696,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fdg" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7531,7 +7719,9 @@
 "fdA" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fdX" = (
 /obj/effect/floor_decal/spline/plain/corner/black{
@@ -7577,7 +7767,10 @@
 	dir = 9
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "few" = (
 /obj/effect/floor_decal/corner/dark_blue,
@@ -7684,7 +7877,9 @@
 /obj/item/rig/military,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/table/rack,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fhZ" = (
 /turf/simulated/floor/exoplanet/abyss,
@@ -7943,7 +8138,10 @@
 /obj/item/deck/cards{
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fpS" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -8125,7 +8323,10 @@
 	},
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/bed/stool/chair,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fvt" = (
 /obj/structure/table/reinforced/steel,
@@ -8156,7 +8357,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue/diagonal,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fwJ" = (
 /obj/random/dirt_75,
@@ -8252,7 +8456,7 @@
 /obj/random/tech_supply,
 /obj/random/tech_supply,
 /obj/random/tech_supply,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "fAH" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -8280,7 +8484,9 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fCk" = (
 /obj/structure/grille/broken,
@@ -8324,7 +8530,10 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fEd" = (
 /obj/effect/floor_decal/industrial/hatch/custodial,
@@ -8361,7 +8570,10 @@
 	},
 /obj/abstract/footprint_spawner/body,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fEK" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -8824,7 +9036,10 @@
 /obj/structure/reagent_dispensers/water_cooler{
 	pixel_y = 16
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "fVp" = (
 /obj/effect/floor_decal/corner_wide/lime/full,
@@ -8854,7 +9069,10 @@
 /area/quarantined_outpost/cafeteria)
 "fXa" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "fXS" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -8957,7 +9175,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gcC" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -9099,7 +9320,9 @@
 /obj/structure/bed/stool/chair/shuttle,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/cargo_bay)
 "gfQ" = (
 /obj/structure/lattice/catwalk/indoor/grate/damaged,
@@ -9188,7 +9411,10 @@
 	icon_state = "1-4"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "gkA" = (
 /obj/effect/floor_decal/corner/lime,
@@ -9218,7 +9444,10 @@
 	dir = 5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "glA" = (
 /turf/simulated/mineral/lava,
@@ -9412,7 +9641,10 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "grC" = (
 /obj/structure/lattice/catwalk/indoor/grate/damaged,
@@ -9466,7 +9698,10 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gti" = (
 /obj/structure/railing/mapped{
@@ -9592,7 +9827,10 @@
 /obj/effect/floor_decal/industrial/outline_segment/emergency_closet{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gwG" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -9616,7 +9854,10 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gxl" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -9678,7 +9919,10 @@
 	dir = 4
 	},
 /obj/structure/railing/mapped,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "gBM" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -9766,7 +10010,10 @@
 	pixel_y = 8;
 	pixel_x = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gEw" = (
 /obj/structure/lattice/catwalk,
@@ -9805,7 +10052,10 @@
 "gGl" = (
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gGX" = (
 /obj/structure/table/standard,
@@ -9917,7 +10167,10 @@
 "gLX" = (
 /obj/structure/bed/stool/chair/office/dark,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gMf" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal,
@@ -10105,7 +10358,7 @@
 	icon_state = "0-4"
 	},
 /obj/structure/bed/stool/chair,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "gQA" = (
 /obj/effect/gibspawner/human,
@@ -10183,7 +10436,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gTf" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -10210,7 +10466,10 @@
 	},
 /obj/item/pen,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gTt" = (
 /obj/structure/bed/stool/chair/folding{
@@ -10276,7 +10535,9 @@
 /obj/structure/dispenser/oxygen,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/entrance_lobby)
 "gUN" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -10360,7 +10621,9 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "gZu" = (
 /turf/simulated/wall,
@@ -10472,7 +10735,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hfy" = (
 /obj/random/dirt_75,
@@ -10681,7 +10946,9 @@
 /turf/simulated/floor/plating,
 /area/quarantined_outpost/engineering/atmospherics)
 "hkN" = (
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hlp" = (
 /obj/random/dirt_75,
@@ -10775,7 +11042,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hoo" = (
 /obj/effect/floor_decal/industrial/outline/service,
@@ -11140,7 +11410,10 @@
 	pixel_x = -5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hCa" = (
 /obj/structure/platform_deco{
@@ -11372,7 +11645,10 @@
 /area/quarantined_outpost/cargo_bay)
 "hIM" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hIX" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -11421,7 +11697,10 @@
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_broken,
 /obj/structure/machinery/alarm/south,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hKL" = (
 /obj/structure/platform_stairs/full{
@@ -11440,7 +11719,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hLk" = (
 /obj/effect/floor_decal/industrial/outline_door/custodial{
@@ -11478,7 +11759,10 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hLC" = (
 /obj/effect/floor_decal/industrial/outline_door/medical{
@@ -11640,7 +11924,10 @@
 "hPP" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hQv" = (
 /turf/simulated/floor/tiled/dark,
@@ -11811,12 +12098,18 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hYH" = (
 /obj/effect/floor_decal/corner_wide/paleblue/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "hYS" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
@@ -11843,7 +12136,9 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iaf" = (
 /obj/structure/bed/padded,
@@ -11855,7 +12150,10 @@
 	},
 /obj/effect/decal/cleanable/cobweb2,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iaj" = (
 /obj/effect/floor_decal/corner/mauve/full{
@@ -11967,7 +12265,9 @@
 /obj/structure/machinery/door/firedoor/multi_tile{
 	dir = 2
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ihg" = (
 /obj/structure/table/standard,
@@ -11989,7 +12289,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ihJ" = (
 /obj/effect/floor_decal/industrial/outline_door/custodial{
@@ -12055,7 +12358,10 @@
 "ikS" = (
 /obj/random/junk,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ilJ" = (
 /obj/structure/table/standard,
@@ -12137,13 +12443,19 @@
 /obj/structure/machinery/light/small/maybe_broken/decayed{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ioq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ipj" = (
 /obj/effect/floor_decal/industrial/outline_door/custodial{
@@ -12299,7 +12611,10 @@
 /obj/random/dirt_75,
 /obj/effect/floor_decal/corner_wide/paleblue,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iuw" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
@@ -12474,7 +12789,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iAW" = (
 /obj/effect/floor_decal/spline/plain/purple{
@@ -12632,7 +12950,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iGy" = (
 /obj/structure/platform{
@@ -12871,7 +13192,10 @@
 /obj/item/deck/cards{
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iNV" = (
 /obj/effect/floor_decal/corner_wide/paleblue{
@@ -12978,7 +13302,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iQk" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -12994,7 +13320,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue/full,
 /obj/effect/floor_decal/concrete/gutter/corner,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iQu" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -13219,7 +13548,9 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iYi" = (
 /obj/structure/bed/stool/padded/red{
@@ -13233,7 +13564,10 @@
 /obj/structure/table/standard,
 /obj/effect/floor_decal/corner_wide/paleblue/full,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "iYq" = (
 /obj/effect/landmark/quarantined_outpost/canister_spawn,
@@ -13446,7 +13780,10 @@
 	},
 /obj/structure/machinery/photocopier,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jff" = (
 /obj/effect/floor_decal/corner/yellow/full,
@@ -13460,7 +13797,7 @@
 	pixel_x = 7;
 	pixel_y = -3
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "jfp" = (
 /obj/structure/machinery/light/small/broken{
@@ -13487,7 +13824,10 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "jfY" = (
 /obj/effect/floor_decal/industrial/outline_door/yellow{
@@ -13579,7 +13919,10 @@
 	dir = 8
 	},
 /obj/effect/landmark/trapped_vent/maybe/quarantined_outpost,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jgT" = (
 /obj/structure/machinery/floodlight/randomcharge{
@@ -13607,14 +13950,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jhW" = (
 /obj/structure/railing/mapped{
 	dir = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "jif" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -13664,7 +14012,10 @@
 	pixel_y = 9;
 	pixel_x = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jjS" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -13685,7 +14036,10 @@
 /obj/structure/railing/mapped{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "jly" = (
 /obj/effect/floor_decal/corner/mauve/diagonal,
@@ -13713,7 +14067,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/alarm/east,
 /obj/effect/landmark/quarantined_outpost/canister_spawn,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jlR" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -13800,7 +14157,10 @@
 	icon_state = "2-4"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "jpj" = (
 /obj/structure/grille,
@@ -13830,7 +14190,10 @@
 /obj/structure/machinery/light/small/maybe_broken/decayed{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jpT" = (
 /obj/structure/table/standard,
@@ -13915,7 +14278,9 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "juQ" = (
 /obj/effect/floor_decal/industrial/outline_door/red{
@@ -13943,7 +14308,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jxf" = (
 /obj/effect/floor_decal/corner/lime{
@@ -14000,7 +14368,10 @@
 /obj/structure/cable/orange{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "jyf" = (
 /obj/effect/floor_decal/spline/plain/corner/black{
@@ -14353,7 +14724,10 @@
 /obj/structure/sign/flag/biesel/antique{
 	pixel_y = -32
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jJl" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -14459,7 +14833,10 @@
 	dir = 5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jMw" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -14484,7 +14861,10 @@
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "jNg" = (
 /obj/structure/sink/kitchen{
@@ -14524,7 +14904,9 @@
 /obj/structure/machinery/suit_cycler,
 /obj/random/dirt_75,
 /obj/structure/machinery/light/maybe_broken/decayed,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "jOs" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -15183,7 +15565,10 @@
 "kob" = (
 /obj/random/dirt_75,
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_2d,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "kov" = (
 /obj/effect/floor_decal/corner/mauve/diagonal,
@@ -15437,7 +15822,10 @@
 	pixel_y = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kvG" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -15464,7 +15852,9 @@
 	pixel_y = 32
 	},
 /obj/item/gun/projectile/automatic/rifle/sol,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kvT" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -15489,7 +15879,10 @@
 /obj/structure/machinery/light/small/maybe_broken/decayed{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kwz" = (
 /obj/structure/railing/mapped{
@@ -15532,7 +15925,10 @@
 /obj/structure/machinery/light/maybe_broken/decayed{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kyu" = (
 /obj/structure/table/standard,
@@ -15568,7 +15964,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kAi" = (
 /obj/random/dirt_75,
@@ -15937,7 +16336,7 @@
 	name = "Auxiliary Power Compartment"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full,
 /area/quarantined_outpost/auxiliary_power)
 "kJp" = (
 /obj/structure/machinery/door/airlock/glass_service,
@@ -15982,7 +16381,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kKr" = (
 /obj/structure/tank_wall/air{
@@ -16317,7 +16718,9 @@
 /obj/item/handcuffs/ziptie,
 /obj/item/handcuffs/ziptie,
 /obj/structure/table/rack/retail_shelf,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kSA" = (
 /obj/structure/bed/stool/chair/office/light{
@@ -16399,7 +16802,9 @@
 /obj/structure/table/standard,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kVN" = (
 /obj/structure/machinery/atmospherics/unary/freezer,
@@ -16450,7 +16855,10 @@
 /area/quarantined_outpost/north_east_hallway)
 "kWZ" = (
 /obj/effect/floor_decal/corner_wide/paleblue/diagonal,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "kXb" = (
 /obj/random/dirt_75,
@@ -16766,7 +17174,9 @@
 "lmE" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lmH" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -16777,7 +17187,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lnf" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -16871,7 +17284,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lqA" = (
 /obj/effect/floor_decal/corner/red{
@@ -17210,7 +17626,9 @@
 /area/quarantined_outpost/north_east_hallway)
 "lCK" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lCU" = (
 /obj/structure/cable/orange{
@@ -17448,7 +17866,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lNj" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -17620,7 +18041,10 @@
 /obj/structure/machinery/light/maybe_broken/decayed{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lSo" = (
 /obj/structure/platform_stairs/full{
@@ -17844,7 +18268,10 @@
 	pixel_x = 3
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "lXI" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
@@ -17899,7 +18326,10 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "mas" = (
 /obj/random/dirt_75,
@@ -17963,7 +18393,10 @@
 /obj/structure/cable/orange{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "mcA" = (
 /obj/structure/table/standard/flipped{
@@ -18093,7 +18526,9 @@
 /obj/structure/machinery/suit_cycler/offship,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/entrance_lobby)
 "mfM" = (
 /turf/simulated/floor/exoplanet/basalt,
@@ -18429,7 +18864,10 @@
 /obj/structure/machinery/light/small/emergency{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior/powered)
 "mta" = (
 /obj/effect/floor_decal/corner/brown{
@@ -18482,7 +18920,10 @@
 /obj/effect/floor_decal/industrial/outline_segment/emergency_closet{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mvF" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -18574,7 +19015,10 @@
 	icon_state = "1-8"
 	},
 /obj/effect/floor_decal/industrial/warning/dust,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "myf" = (
 /obj/effect/floor_decal/industrial/outline_door/emergency_closet,
@@ -18583,7 +19027,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "myi" = (
 /obj/structure/filingcabinet/filingcabinet{
@@ -18678,7 +19125,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mBf" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -18698,7 +19147,9 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mBr" = (
 /obj/structure/platform_deco/ledge/dark{
@@ -18753,7 +19204,10 @@
 	},
 /obj/effect/floor_decal/corner_wide/paleblue,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mBX" = (
 /obj/random/dirt_75,
@@ -18869,7 +19323,10 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mEN" = (
 /obj/effect/floor_decal/corner_wide/lime/full{
@@ -19135,7 +19592,9 @@
 	pixel_y = 7
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mOU" = (
 /obj/structure/lattice/catwalk/indoor/grate/old,
@@ -19238,7 +19697,10 @@
 /turf/simulated/wall/r_wall,
 /area/quarantined_outpost/auxiliary_power)
 "mTc" = (
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "mTG" = (
 /obj/effect/floor_decal/corner/mauve/diagonal,
@@ -19266,7 +19728,10 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "mUD" = (
 /obj/random/dirt_75,
@@ -19284,7 +19749,10 @@
 	},
 /obj/structure/sign/flag/sol/old,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "mVw" = (
 /obj/structure/bed/stool/chair/office/light{
@@ -19450,7 +19918,10 @@
 /area/quarantined_outpost/cargo_bay)
 "nbk" = (
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nca" = (
 /obj/structure/mirror{
@@ -19476,7 +19947,10 @@
 	},
 /obj/structure/flora/pottedplant/dead2,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ncu" = (
 /obj/structure/flora/rock/pile/random,
@@ -19496,7 +19970,10 @@
 	},
 /obj/effect/floor_decal/corner_wide/paleblue/full,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ndG" = (
 /obj/structure/cable{
@@ -19528,7 +20005,9 @@
 /area/quarantined_outpost/north_east_hallway)
 "neu" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "neA" = (
 /obj/effect/floor_decal/corner_wide/paleblue/full{
@@ -19537,12 +20016,18 @@
 /obj/structure/machinery/computer/terminal/inactive{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "neG" = (
 /obj/structure/bed/stool/chair,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "neL" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -19568,7 +20053,9 @@
 	},
 /obj/random/junk,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nfr" = (
 /obj/structure/railing/mapped,
@@ -19772,7 +20259,10 @@
 	dir = 6
 	},
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nma" = (
 /obj/random/dirt_75,
@@ -19822,7 +20312,10 @@
 /obj/structure/table/standard,
 /obj/item/laser_pointer/red,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nnk" = (
 /obj/effect/floor_decal/corner/dark_blue/full,
@@ -19838,7 +20331,9 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nnK" = (
 /obj/effect/floor_decal/corner/dark_blue,
@@ -19871,7 +20366,10 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "not" = (
 /obj/effect/floor_decal/corner/brown{
@@ -20017,7 +20515,10 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "nsO" = (
 /obj/structure/table/standard/flipped,
@@ -20109,7 +20610,10 @@
 	dir = 4
 	},
 /obj/effect/landmark/trapped_vent/maybe/quarantined_outpost,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nvb" = (
 /obj/effect/floor_decal/corner_wide/lime/full{
@@ -20128,7 +20632,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nvA" = (
 /obj/structure/platform_deco/dark,
@@ -20240,7 +20746,10 @@
 "nyl" = (
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nzs" = (
 /obj/effect/floor_decal/corner/mauve/diagonal,
@@ -20337,7 +20846,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nDp" = (
 /obj/random/dirt_75,
@@ -20388,7 +20899,10 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nFr" = (
 /obj/structure/tank_wall/oxygen{
@@ -20407,7 +20921,9 @@
 	name = "Security"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nFE" = (
 /obj/effect/floor_decal/industrial/outline_door/custodial{
@@ -20560,7 +21076,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nKt" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -20620,7 +21139,10 @@
 /area/quarantined_outpost/cafeteria)
 "nNo" = (
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nNH" = (
 /obj/structure/cable{
@@ -20678,7 +21200,9 @@
 /obj/structure/machinery/door/blast/regular{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nRy" = (
 /obj/effect/floor_decal/corner/black{
@@ -20931,7 +21455,10 @@
 	},
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "nZw" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -21177,7 +21704,10 @@
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ogW" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black,
@@ -21216,7 +21746,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oil" = (
 /obj/effect/floor_decal/industrial/outline_door/yellow{
@@ -21411,7 +21944,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "onx" = (
 /obj/structure/machinery/door/airlock/generic{
@@ -21734,7 +22269,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oyy" = (
 /obj/structure/trash_pile,
@@ -21756,7 +22294,10 @@
 /area/quarantined_outpost/reception)
 "ozl" = (
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_2b,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "oAd" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -21969,7 +22510,10 @@
 	},
 /obj/random/dirt_75,
 /obj/effect/decal/remains,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oFu" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -22015,7 +22559,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue/diagonal,
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oHJ" = (
 /obj/structure/structural_support,
@@ -22242,7 +22789,10 @@
 	pixel_y = 5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oNN" = (
 /obj/effect/floor_decal/industrial/outline/grey,
@@ -22267,7 +22817,10 @@
 /obj/structure/sign/flag/sol/old/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oOu" = (
 /obj/structure/bed/stool/chair/office/light{
@@ -22314,7 +22867,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oOO" = (
 /obj/effect/floor_decal/spline/plain/corner/black{
@@ -22334,7 +22889,9 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oPT" = (
 /obj/structure/railing/mapped{
@@ -22461,7 +23018,10 @@
 	dir = 4
 	},
 /obj/effect/landmark/trapped_vent/maybe/quarantined_outpost,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oVw" = (
 /obj/effect/floor_decal/corner/brown{
@@ -22564,7 +23124,10 @@
 	pixel_x = 10;
 	pixel_y = 16
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "oZy" = (
 /obj/structure/machinery/light/small/maybe_broken/decayed{
@@ -22579,7 +23142,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "paJ" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -22604,7 +23170,10 @@
 /obj/structure/bed/stool/chair{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pbf" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -22709,7 +23278,10 @@
 	dir = 8
 	},
 /obj/effect/landmark/trapped_vent/maybe/quarantined_outpost,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pea" = (
 /obj/structure/bed/stool/chair/office/dark{
@@ -22850,7 +23422,9 @@
 "piC" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "piZ" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -22921,7 +23495,10 @@
 	dir = 6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pnJ" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -22957,7 +23534,10 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "ppd" = (
 /obj/structure/machinery/atmospherics/unary/outlet_injector{
@@ -22997,7 +23577,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ppC" = (
 /obj/structure/machinery/conveyor{
@@ -23043,7 +23626,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pqt" = (
 /obj/random/dirt_75,
@@ -23367,7 +23953,10 @@
 "pCK" = (
 /obj/random/dirt_75,
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pCN" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -23379,7 +23968,10 @@
 	dir = 8
 	},
 /obj/structure/railing/mapped,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "pDc" = (
 /obj/random/dirt_75,
@@ -23408,7 +24000,7 @@
 "pGL" = (
 /obj/effect/floor_decal/corner/yellow,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "pGO" = (
 /obj/structure/machinery/light/floor/maybe_broken/decayed{
@@ -23877,7 +24469,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pTI" = (
 /obj/effect/floor_decal/corner_wide/lime,
@@ -23919,7 +24513,10 @@
 	dir = 6
 	},
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pVO" = (
 /obj/structure/barricade/wooden/road,
@@ -23982,7 +24579,10 @@
 /area/quarantined_outpost/extraction_lab)
 "pXH" = (
 /obj/item/hullbeacon/red,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "pXN" = (
 /obj/structure/machinery/door/airlock/generic{
@@ -24028,7 +24628,9 @@
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "pYY" = (
 /obj/effect/floor_decal/corner/mauve/diagonal,
@@ -24432,7 +25034,10 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qnX" = (
 /obj/structure/railing/mapped{
@@ -24453,7 +25058,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qoI" = (
 /obj/structure/cable{
@@ -24535,7 +25143,9 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qrQ" = (
 /obj/structure/structural_support,
@@ -24569,7 +25179,10 @@
 	},
 /obj/effect/floor_decal/corner_wide/paleblue/full,
 /obj/effect/floor_decal/concrete/gutter/corner,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qsR" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -24891,7 +25504,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qBU" = (
 /obj/structure/bed/stool/chair,
@@ -25050,7 +25666,10 @@
 	},
 /obj/structure/table,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qGj" = (
 /obj/random/dirt_75,
@@ -25109,7 +25728,9 @@
 /area/quarantined_outpost/cargo_bay)
 "qHV" = (
 /obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qIl" = (
 /obj/structure/bed/stool/chair{
@@ -25119,7 +25740,10 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qIv" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -25372,7 +25996,10 @@
 	dir = 9
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "qPG" = (
 /obj/effect/floor_decal/corner/brown{
@@ -25507,7 +26134,7 @@
 /obj/structure/machinery/light/small/broken{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "qUp" = (
 /obj/structure/bed/stool/chair/office/light,
@@ -25818,7 +26445,10 @@
 "rdZ" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
 /obj/item/hullbeacon/red,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "ref" = (
 /obj/effect/floor_decal/corner/lime{
@@ -26076,7 +26706,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "rnf" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -26288,7 +26920,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "rrx" = (
 /obj/structure/machinery/door/airlock/maintenance_hatch{
@@ -26489,7 +27124,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "rvV" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -26503,7 +27141,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "rwS" = (
 /obj/effect/decal/cleanable/generic,
@@ -26529,7 +27170,10 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "ryh" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -26564,7 +27208,10 @@
 	},
 /obj/structure/flora/pottedplant/dead2,
 /obj/structure/extinguisher_cabinet/north,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "rzi" = (
 /obj/structure/bed/stool/chair/folding,
@@ -26614,7 +27261,9 @@
 /obj/structure/machinery/door/window/eastright{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/entrance_lobby)
 "rBa" = (
 /obj/structure/machinery/light/small/emergency,
@@ -26808,7 +27457,10 @@
 /obj/structure/machinery/light/maybe_broken/decayed{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "rGZ" = (
 /obj/structure/closet/crate/trashcart,
@@ -27142,7 +27794,10 @@
 /obj/effect/decal/cleanable/floor_damage/random_broken,
 /obj/random/dirt_75,
 /obj/random/junk,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "rTZ" = (
 /obj/abstract/footprint_spawner/body{
@@ -27354,7 +28009,10 @@
 	},
 /obj/random/loot,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sdo" = (
 /obj/structure/cable{
@@ -27391,7 +28049,9 @@
 	desc_extended = null;
 	desc = "A laser weapon, designed to kill with concentrated energy blasts."
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sfF" = (
 /obj/random/dirt_75,
@@ -27421,7 +28081,10 @@
 "sfX" = (
 /obj/item/hullbeacon/red,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "sgl" = (
 /obj/effect/floor_decal/industrial/outline_door/red{
@@ -27480,7 +28143,10 @@
 /obj/structure/machinery/chemical_dispenser/coffeemaster/full{
 	pixel_y = 12
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "shW" = (
 /obj/random/dirt_75,
@@ -27652,7 +28318,10 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/alarm/south,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "smB" = (
 /obj/structure/machinery/conveyor{
@@ -28235,7 +28904,10 @@
 "sJy" = (
 /obj/effect/floor_decal/corner_wide/paleblue/full,
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sJJ" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -28257,7 +28929,10 @@
 	},
 /obj/random/dirt_75,
 /obj/effect/landmark/quarantined_outpost/canister_spawn,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sJW" = (
 /obj/structure/platform_stairs/full{
@@ -28297,7 +28972,10 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "sKs" = (
 /obj/effect/floor_decal/spline/plain/corner/black,
@@ -28392,7 +29070,9 @@
 /obj/item/ammo_magazine/c762/sol,
 /obj/item/ammo_magazine/c762/sol,
 /obj/item/ammo_magazine/c762/sol,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sOv" = (
 /obj/effect/floor_decal/industrial/hatch_door/research{
@@ -28416,7 +29096,9 @@
 "sOI" = (
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/structure/machinery/suit_cycler,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sPi" = (
 /obj/structure/lattice,
@@ -28448,14 +29130,20 @@
 	icon_state = "4-8"
 	},
 /obj/effect/floor_decal/industrial/warning/dust/corner,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "sPU" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sQc" = (
 /obj/random/dirt_75,
@@ -28545,7 +29233,10 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sSH" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -28590,7 +29281,10 @@
 	dir = 6
 	},
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sVv" = (
 /obj/structure/cable{
@@ -28643,7 +29337,10 @@
 	pixel_y = 2
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "sWd" = (
 /obj/structure/railing/mapped{
@@ -28720,7 +29417,10 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "sXK" = (
 /obj/structure/lattice/catwalk,
@@ -28964,7 +29664,10 @@
 /area/quarantined_outpost/engineering/atmospherics)
 "tgR" = (
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_1c,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "thw" = (
 /obj/structure/lattice,
@@ -29094,7 +29797,9 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "tkZ" = (
 /obj/abstract/footprint_spawner{
@@ -29212,7 +29917,10 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "toC" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -29328,7 +30036,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "trF" = (
 /obj/structure/lattice/catwalk/indoor/grate/old,
@@ -29465,7 +30176,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "tvx" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -29753,7 +30466,10 @@
 	pixel_x = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "tFl" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -29804,7 +30520,9 @@
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/shotgun/pump/combat/sol,
 /obj/item/gun/projectile/shotgun/pump/combat/sol,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "tIf" = (
 /obj/structure/machinery/light/small/maybe_broken/decayed{
@@ -30172,7 +30890,10 @@
 /obj/structure/cable/orange{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "tVi" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -30251,7 +30972,10 @@
 /obj/structure/machinery/light/small/emergency{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior/powered)
 "tWJ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -30509,7 +31233,9 @@
 /obj/structure/machinery/door/blast/regular{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uei" = (
 /obj/effect/floor_decal/corner/black{
@@ -30807,7 +31533,10 @@
 /obj/item/hullbeacon/red,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "unh" = (
 /obj/structure/platform_deco/dark{
@@ -30827,7 +31556,10 @@
 /obj/random/loot,
 /obj/outfit/admin/sol_private,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "unE" = (
 /obj/structure/cable{
@@ -30870,7 +31602,9 @@
 	pixel_y = 9;
 	pixel_x = -8
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "upi" = (
 /obj/effect/floor_decal/corner/dark_blue,
@@ -30909,7 +31643,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uqW" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -30923,7 +31660,10 @@
 /area/quarantined_outpost/engineering/winch_room)
 "urc" = (
 /obj/random/junk,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "url" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -31010,7 +31750,10 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uuI" = (
 /obj/random/dirt_75,
@@ -31019,7 +31762,10 @@
 /obj/structure/cable/orange{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "uuL" = (
 /obj/random/dirt_75,
@@ -31053,7 +31799,7 @@
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full,
 /area/quarantined_outpost/auxiliary_power)
 "uvC" = (
 /obj/structure/lattice/catwalk,
@@ -31117,7 +31863,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uyi" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -31295,7 +32044,9 @@
 	pixel_x = -2
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uEn" = (
 /turf/simulated/floor/plating,
@@ -31594,7 +32345,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uPH" = (
 /obj/structure/machinery/door/firedoor/multi_tile,
@@ -31603,7 +32357,9 @@
 	welded = 1;
 	name = "Security"
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uPR" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -31660,7 +32416,10 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "uSa" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -31712,7 +32471,10 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uTT" = (
 /obj/structure/bed/stool/chair,
@@ -31821,7 +32583,10 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "uWA" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -31853,7 +32618,10 @@
 	dir = 6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "uYA" = (
 /obj/structure/bed/stool/chair/office/dark{
@@ -31920,7 +32688,10 @@
 /area/quarantined_outpost/engineering/tunnel)
 "vbz" = (
 /obj/structure/machinery/light/small/emergency,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior/powered)
 "vbN" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -32008,7 +32779,9 @@
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/random/dirt_75,
 /obj/structure/machinery/suit_cycler/offship/sol,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vdX" = (
 /obj/structure/grille/broken,
@@ -32085,7 +32858,10 @@
 	pixel_y = 3;
 	pixel_x = 3
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vgy" = (
 /obj/structure/tank_wall/air{
@@ -32200,7 +32976,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vnw" = (
 /obj/structure/cable{
@@ -32327,7 +33105,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vuC" = (
 /obj/structure/machinery/door/airlock/generic{
@@ -32391,7 +33172,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vxa" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -32596,7 +33380,10 @@
 "vCF" = (
 /obj/random/dirt_75,
 /obj/effect/floor_decal/industrial/warning/dust/corner,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "vCQ" = (
 /obj/effect/floor_decal/corner_wide/lime{
@@ -32613,7 +33400,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vDh" = (
 /obj/effect/floor_decal/corner_wide/lime/diagonal,
@@ -32641,13 +33431,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vDM" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/effect/shuttle_landmark/quarantined_outpost/asteroid/landing_2c,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "vEm" = (
 /obj/structure/closet/hazmat/general,
@@ -32765,7 +33561,10 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/light/maybe_broken/decayed,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vJt" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -32978,7 +33777,10 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "vOS" = (
 /obj/effect/floor_decal/corner/lime{
@@ -33217,7 +34019,10 @@
 /obj/structure/coatrack{
 	pixel_x = -10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vVm" = (
 /obj/structure/bed/stool/chair{
@@ -33318,7 +34123,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vYY" = (
 /turf/simulated/floor/exoplanet/abyss,
@@ -33339,7 +34147,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "vZJ" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -33566,7 +34377,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "whI" = (
 /obj/structure/lattice/catwalk,
@@ -33639,7 +34452,10 @@
 	dir = 8
 	},
 /obj/structure/machinery/alarm/south,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wjR" = (
 /obj/effect/floor_decal/corner/yellow/full,
@@ -33675,7 +34491,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wmu" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -33786,7 +34604,9 @@
 /obj/item/melee/baton/loaded,
 /obj/item/gun/projectile/pistol/sol,
 /obj/item/gun/projectile/pistol/sol,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wqW" = (
 /obj/random/dirt_75,
@@ -33887,7 +34707,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wtu" = (
 /obj/structure/closet/secure_closet/personal,
@@ -33918,7 +34740,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wvB" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -33955,7 +34780,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wwl" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -34028,7 +34856,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/research)
 "wBG" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wCz" = (
 /obj/structure/closet/body_bag,
@@ -34097,7 +34928,10 @@
 /obj/structure/sign/flag/callisto{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wDw" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -34259,7 +35093,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wJI" = (
 /obj/effect/floor_decal/corner/brown,
@@ -34342,13 +35178,15 @@
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wLM" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/quarantined_outpost/auxiliary_power)
 "wLX" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -34385,7 +35223,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/power/apc/empty/east,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wMZ" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -34482,7 +35323,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "wQI" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
@@ -34529,7 +35373,10 @@
 /obj/random/loot,
 /obj/random/smokable,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wQX" = (
 /obj/structure/table/standard,
@@ -34664,7 +35511,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wWq" = (
 /obj/structure/machinery/door/firedoor,
@@ -34677,7 +35527,10 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "wXk" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -34879,7 +35732,10 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xdp" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -34963,7 +35819,9 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xgo" = (
 /obj/random/dirt_75,
@@ -35015,7 +35873,9 @@
 /obj/structure/machinery/door/window{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/entrance_lobby)
 "xir" = (
 /obj/random/dirt_75,
@@ -35074,7 +35934,10 @@
 	},
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xmz" = (
 /obj/random/dirt_75,
@@ -35500,7 +36363,9 @@
 /obj/effect/decal/cleanable/blood,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xBE" = (
 /obj/effect/floor_decal/industrial/outline_door/operations{
@@ -35648,7 +36513,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /obj/effect/landmark/trapped_vent/maybe/quarantined_outpost,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xGW" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -35816,7 +36684,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xOF" = (
 /obj/structure/machinery/door/firedoor{
@@ -35845,7 +36715,10 @@
 	},
 /obj/random/dirt_75,
 /obj/effect/decal/remains,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xPp" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -35888,7 +36761,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xPG" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -36008,7 +36884,10 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/plating/asteroid/airless,
+/turf/simulated/floor/plating/asteroid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/exterior)
 "xUc" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -36179,7 +37058,10 @@
 /obj/effect/floor_decal/industrial/outline_door/emergency_closet{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "xYC" = (
 /obj/abstract/footprint_spawner/body{
@@ -36218,7 +37100,10 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/effect/floor_decal/corner_wide/paleblue,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "yaT" = (
 /obj/effect/floor_decal/corner/lime{
@@ -36505,7 +37390,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/quarantined_outpost/security)
 "ymg" = (
 /turf/simulated/mineral/lava,

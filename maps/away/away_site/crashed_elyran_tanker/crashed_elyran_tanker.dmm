@@ -598,7 +598,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/inflatable/door,
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "fq" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power,
@@ -642,7 +645,10 @@
 	pixel_y = 5;
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "gf" = (
 /obj/structure/machinery/door/airlock/external{
@@ -750,7 +756,10 @@
 "hq" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/reagent_dispensers/watertank,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "hz" = (
 /obj/structure/cable{
@@ -785,7 +794,10 @@
 	pixel_x = 4
 	},
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "hO" = (
 /obj/structure/machinery/atmospherics/portables_connector,
@@ -910,7 +922,10 @@
 "iS" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/powered/pump/filled,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "iT" = (
 /obj/structure/machinery/atmospherics/valve,
@@ -1001,7 +1016,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/firealarm/south,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "jN" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1013,7 +1031,10 @@
 /obj/structure/machinery/alarm/north{
 	req_one_access = null
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "jT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1259,7 +1280,10 @@
 "mS" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/girder,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "mU" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/black{
@@ -1279,7 +1303,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "nq" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1523,7 +1550,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/portables_connector,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "pz" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1544,13 +1574,19 @@
 /area/crashed_elyran_tanker/tanks)
 "pI" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "pO" = (
 /obj/structure/closet,
 /obj/item/stack/rods/full,
 /obj/item/stack/cable_coil,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "pT" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black,
@@ -1795,7 +1831,10 @@
 	pixel_x = -3;
 	pixel_y = 3
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "sv" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1934,7 +1973,10 @@
 /area/crashed_elyran_tanker/tanks)
 "tW" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "uc" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -1959,7 +2001,10 @@
 /turf/space/dynamic,
 /area/crashed_elyran_tanker/tanks)
 "ux" = (
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "uA" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2004,7 +2049,10 @@
 "uP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "uZ" = (
 /obj/structure/machinery/portable_atmospherics/canister/empty/carbon_dioxide,
@@ -2075,7 +2123,10 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "vX" = (
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
@@ -2278,7 +2329,10 @@
 	req_access = null
 	},
 /obj/structure/cable,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "xM" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -2430,7 +2484,10 @@
 /obj/effect/decal/cleanable/generic,
 /obj/item/mecha_equipment/mounted_system/plasmacutter,
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "yN" = (
 /obj/structure/machinery/portable_atmospherics/canister/empty,
@@ -2466,7 +2523,10 @@
 "yZ" = (
 /obj/structure/inflatable/wall,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "zg" = (
 /obj/structure/lattice/catwalk,
@@ -2497,7 +2557,10 @@
 	dir = 4
 	},
 /obj/structure/dispenser/oxygen,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "zk" = (
 /obj/effect/floor_decal/corner/beige/diagonal,
@@ -2716,9 +2779,11 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "Bw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2746,7 +2811,10 @@
 /obj/structure/grille/broken,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "BG" = (
 /obj/effect/decal/cleanable/generic,
@@ -2771,9 +2839,11 @@
 /area/crashed_elyran_tanker/engineering)
 "BP" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "BT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2782,7 +2852,10 @@
 	pixel_x = 3;
 	pixel_y = -4
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "BV" = (
 /obj/structure/machinery/door/airlock/external{
@@ -2820,7 +2893,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "Ce" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2889,7 +2965,10 @@
 	pixel_y = 1;
 	pixel_x = -9
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "CD" = (
 /obj/structure/lattice,
@@ -3046,9 +3125,11 @@
 	},
 /obj/random/junk,
 /obj/random/junk,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "EK" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille,
@@ -3290,7 +3371,10 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "HB" = (
 /obj/item/stack/material/steel,
@@ -3391,7 +3475,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "Il" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3596,7 +3683,10 @@
 	pixel_x = 12;
 	pixel_y = 2
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "KH" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -3729,7 +3819,10 @@
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/empty/oxygen,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "LR" = (
 /obj/structure/lattice/catwalk,
@@ -3799,7 +3892,10 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "ME" = (
 /obj/effect/floor_decal/corner/beige{
@@ -3837,7 +3933,10 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "MV" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -4142,12 +4241,18 @@
 	pixel_y = -5;
 	pixel_x = -4
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "Pw" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "PB" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4219,7 +4324,10 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "PV" = (
 /obj/structure/flora/rock/pile,
@@ -4351,7 +4459,10 @@
 /area/crashed_elyran_tanker/bridge)
 "Ry" = (
 /obj/structure/foamedmetal,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "RD" = (
 /obj/effect/floor_decal/industrial/outline/grey,
@@ -4514,7 +4625,10 @@
 	pixel_x = -8;
 	pixel_y = -6
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "Ty" = (
 /obj/structure/cable{
@@ -4557,7 +4671,10 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "TP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
@@ -4816,7 +4933,10 @@
 /area/crashed_elyran_tanker/tanks)
 "Wg" = (
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "Wi" = (
 /obj/structure/lattice,
@@ -5258,7 +5378,10 @@
 "ZA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/crashed_elyran_tanker/engineering)
 "ZH" = (
 /obj/effect/floor_decal/corner/beige{

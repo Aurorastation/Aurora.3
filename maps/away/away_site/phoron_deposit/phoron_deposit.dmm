@@ -23,7 +23,7 @@
 "aT" = (
 /obj/random/dirt_75,
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "br" = (
 /obj/structure/flora/rock/pile,
@@ -44,7 +44,9 @@
 	},
 /obj/effect/floor_decal/corner/lime/diagonal,
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "cc" = (
 /obj/item/ammo_magazine/a556/k556,
@@ -90,7 +92,9 @@
 	},
 /obj/effect/floor_decal/corner/lime/diagonal,
 /obj/structure/machinery/iv_drip,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "cD" = (
 /obj/structure/flora/rock/pile{
@@ -115,12 +119,14 @@
 /area/mine)
 "cU" = (
 /obj/effect/floor_decal/corner/lime/diagonal,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "da" = (
 /obj/structure/table/steel,
 /obj/item/flashlight/lamp,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "dG" = (
 /obj/item/stack/material/steel{
@@ -197,38 +203,40 @@
 "fY" = (
 /obj/random/dirt_75,
 /obj/effect/floor_decal/corner/lime/diagonal,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "fZ" = (
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "gf" = (
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "gO" = (
 /obj/structure/table/steel,
 /obj/item/material/ashtray,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "gW" = (
 /obj/structure/reagent_dispensers/water_cooler,
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "gZ" = (
 /obj/random/dirt_75,
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "ht" = (
 /obj/random/dirt_75,
@@ -241,7 +249,7 @@
 	pixel_y = 4;
 	pixel_x = -7
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "hv" = (
 /obj/item/stack/material/steel{
@@ -275,7 +283,9 @@
 /obj/item/tank/anesthetic,
 /obj/item/clothing/mask/breath/medical,
 /obj/item/clothing/mask/breath/medical,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "iW" = (
 /obj/random/dirt_75,
@@ -311,11 +321,13 @@
 /obj/item/storage/firstaid/trauma{
 	pixel_x = -5
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "kR" = (
 /obj/structure/filingcabinet/chestdrawer,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "li" = (
 /obj/structure/flora/rock{
@@ -329,14 +341,14 @@
 /obj/structure/machinery/light/broken{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "lu" = (
 /obj/random/dirt_75,
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "lB" = (
 /mob/living/simple_animal/hostile/carp,
@@ -346,7 +358,7 @@
 "lF" = (
 /obj/random/dirt_75,
 /obj/item/trash/broken_electronics,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "lJ" = (
 /obj/random/dirt_75,
@@ -374,7 +386,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "os" = (
 /obj/random/dirt_75,
@@ -390,7 +402,7 @@
 /turf/simulated/floor/airless,
 /area/phoron_deposit_shuttle)
 "oW" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "pg" = (
 /obj/structure/machinery/atmospherics/unary/engine{
@@ -411,7 +423,7 @@
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "pu" = (
 /obj/structure/dispenser/oxygen,
@@ -419,7 +431,7 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/corner/yellow,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "pv" = (
 /obj/random/dirt_75,
@@ -428,7 +440,9 @@
 /obj/item/reagent_containers/toothbrush{
 	pixel_y = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "pw" = (
 /obj/random/dirt_75,
@@ -445,7 +459,9 @@
 "pO" = (
 /obj/structure/machinery/door/airlock/hatch/broken,
 /obj/effect/floor_decal/corner/lime/diagonal,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "ql" = (
 /obj/item/ammo_casing/rifle/used,
@@ -463,11 +479,13 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "qw" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "qU" = (
 /obj/random/dirt_75,
@@ -487,7 +505,7 @@
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "rk" = (
 /obj/effect/decal/cleanable/blood/drip{
@@ -501,7 +519,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "rT" = (
 /obj/random/dirt_75,
@@ -595,7 +613,7 @@
 "wj" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/black,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "wn" = (
 /obj/effect/landmark/corpse/einstein,
@@ -619,7 +637,9 @@
 /obj/effect/floor_decal/corner/lime/diagonal,
 /obj/structure/table/standard,
 /obj/item/storage/box/fancy/tray,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "xl" = (
 /obj/random/dirt_75,
@@ -630,7 +650,9 @@
 /obj/item/reagent_containers/blood/OMinus,
 /obj/item/reagent_containers/blood/OMinus,
 /obj/item/reagent_containers/blood/OMinus,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "xz" = (
 /obj/random/dirt_75,
@@ -651,7 +673,7 @@
 "xL" = (
 /obj/structure/table/steel,
 /obj/item/storage/slide_projector,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "xV" = (
 /obj/structure/machinery/light/broken{
@@ -672,7 +694,7 @@
 	pixel_x = 10
 	},
 /obj/item/bedsheet/black,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "yd" = (
 /obj/structure/closet/crate/loot,
@@ -682,13 +704,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "yr" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "yu" = (
 /obj/random/dirt_75,
@@ -698,14 +720,14 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "yw" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "yW" = (
 /obj/structure/flora/rock/pile{
@@ -730,12 +752,12 @@
 /area/mine)
 "Ae" = (
 /obj/structure/machinery/papershredder,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Ak" = (
 /obj/structure/bed/stool/chair/office/dark,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Ap" = (
 /obj/structure/machinery/floodlight{
@@ -762,7 +784,9 @@
 /obj/structure/toilet{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "Br" = (
 /obj/item/stack/material/steel{
@@ -787,7 +811,7 @@
 /obj/random/dirt_75,
 /obj/structure/bed/padded,
 /obj/item/bedsheet/black,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "BR" = (
 /obj/random/dirt_75,
@@ -803,7 +827,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Cc" = (
 /obj/effect/decal/cleanable/blood/drip{
@@ -829,7 +853,7 @@
 	pixel_y = 3;
 	pixel_x = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "CI" = (
 /obj/item/stack/material/steel,
@@ -839,7 +863,7 @@
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Dl" = (
 /obj/random/dirt_75,
@@ -849,7 +873,7 @@
 "Ds" = (
 /obj/structure/table/steel,
 /obj/item/trash/maps,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "DL" = (
 /obj/item/stack/barbed_wire{
@@ -873,7 +897,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "DT" = (
 /obj/random/dirt_75,
@@ -888,7 +912,7 @@
 "Ed" = (
 /obj/effect/decal/cleanable/floor_damage/broken3,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Et" = (
 /obj/item/pickaxe,
@@ -905,7 +929,7 @@
 /area/mine)
 "ED" = (
 /obj/structure/machinery/door/airlock/hatch/broken,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "EJ" = (
 /obj/random/dirt_75,
@@ -966,7 +990,7 @@
 	pixel_y = 6;
 	pixel_x = -9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Gb" = (
 /obj/random/dirt_75,
@@ -1007,11 +1031,13 @@
 /obj/item/storage/firstaid/fire{
 	pixel_x = -5
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "HJ" = (
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "HM" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
@@ -1062,7 +1088,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "JS" = (
 /obj/random/dirt_75,
@@ -1088,7 +1114,9 @@
 /obj/structure/mirror{
 	pixel_x = -31
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "Kx" = (
 /obj/random/dirt_75,
@@ -1120,17 +1148,17 @@
 /obj/structure/table/steel,
 /obj/item/paper_bin,
 /obj/item/pen/multi,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "MR" = (
 /obj/structure/table/steel,
 /obj/item/paper/phoron_deposit/briefing_note,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "MY" = (
 /obj/structure/table/steel,
 /obj/item/trash/tray,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Nb" = (
 /obj/structure/flora/rock/pile{
@@ -1149,7 +1177,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Oe" = (
 /obj/effect/decal/cleanable/blood/drip{
@@ -1203,7 +1231,7 @@
 /area/mine)
 "Qa" = (
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Qg" = (
 /obj/structure/barricade/metal/wired{
@@ -1226,7 +1254,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "RT" = (
 /obj/effect/floor_decal/asteroid{
@@ -1251,7 +1279,7 @@
 /area/phoron_deposit_shuttle)
 "SE" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Te" = (
 /obj/effect/decal/cleanable/floor_damage/broken0,
@@ -1271,7 +1299,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Tx" = (
 /obj/structure/table/standard,
@@ -1279,14 +1307,14 @@
 /obj/structure/machinery/light/broken{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "TK" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/light/broken{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "TR" = (
 /obj/random/dirt_75,
@@ -1297,7 +1325,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "TS" = (
 /obj/effect/decal/cleanable/blood/drip{
@@ -1311,7 +1339,7 @@
 /obj/item/reagent_containers/food/snacks/liquidfood{
 	pixel_y = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Uj" = (
 /obj/effect/shuttle_landmark/phoron_deposit/charlie{
@@ -1344,7 +1372,9 @@
 	},
 /obj/structure/curtain/open/shower,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "Wj" = (
 /obj/effect/decal/cleanable/floor_damage/broken2,
@@ -1353,7 +1383,7 @@
 	pixel_y = 6;
 	pixel_x = 7
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Wt" = (
 /obj/item/ammo_casing/rifle/used,
@@ -1373,7 +1403,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "WF" = (
 /obj/random/dirt_75,
@@ -1398,13 +1428,13 @@
 /obj/structure/machinery/light/broken{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Xz" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "XE" = (
 /obj/effect/floor_decal/asteroid{
@@ -1416,13 +1446,15 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "XN" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/optable,
 /obj/effect/floor_decal/corner/lime/diagonal,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/phoron_deposit_shuttle)
 "XR" = (
 /obj/structure/barricade/metal/wired,
@@ -1430,7 +1462,7 @@
 /area/mine)
 "Yf" = (
 /obj/structure/bed/stool/chair/office/dark,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/phoron_deposit_shuttle)
 "Zb" = (
 /obj/item/circuitboard/smes,

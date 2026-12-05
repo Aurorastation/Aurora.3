@@ -39,7 +39,9 @@
 	pixel_x = -6;
 	pixel_y = 8
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "bd" = (
 /obj/random/dirt_75,
@@ -170,7 +172,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "eb" = (
 /obj/effect/floor_decal/corner_wide/lime/diagonal,
@@ -178,7 +180,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "ek" = (
 /obj/effect/floor_decal/industrial/outline_straight/yellow{
@@ -311,7 +313,7 @@
 	req_access = null
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "hP" = (
 /obj/effect/floor_decal/corner_wide/lime/diagonal,
@@ -325,7 +327,7 @@
 	id = "hegemony_waypoint_shrine";
 	name = "Shrine Shutters"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "in" = (
 /obj/effect/map_effect/marker/mapmanip/submap/extract/hegemony_waypoint/chapel,
@@ -340,7 +342,9 @@
 	pixel_y = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "iG" = (
 /obj/structure/machinery/light/colored/decayed{
@@ -516,12 +520,16 @@
 /obj/item/reagent_containers/food/snacks/meat/chicken,
 /obj/item/reagent_containers/food/snacks/meat/chicken,
 /obj/item/storage/box/large/produce,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "mo" = (
 /obj/structure/machinery/vending/dinnerware,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "mp" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -679,7 +687,10 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "nX" = (
 /obj/structure/machinery/seed_storage/garden,
@@ -731,7 +742,10 @@
 	icon_state = "4-8"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "pe" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -766,7 +780,9 @@
 /obj/structure/machinery/power/apc/empty/north{
 	req_access = null
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "pI" = (
 /obj/random/dirt_75,
@@ -811,7 +827,9 @@
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "rq" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -833,7 +851,9 @@
 	},
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "rC" = (
 /obj/structure/machinery/alarm/north{
@@ -847,14 +867,18 @@
 	},
 /obj/structure/dispenser/oxygen,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "rZ" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/random/dirt_75,
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "se" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -947,12 +971,14 @@
 	pixel_y = -2
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "sK" = (
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "sV" = (
 /obj/structure/bed/stool/chair/office/dark,
@@ -972,7 +998,9 @@
 	pixel_y = -6
 	},
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "th" = (
 /turf/simulated/wall/shuttle/raider,
@@ -1007,7 +1035,7 @@
 	pixel_x = 9
 	},
 /obj/item/reagent_containers/food/snacks/fish/fishfillet,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/kitchen)
 "tq" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -1026,7 +1054,9 @@
 /obj/structure/curtain/open{
 	color = "#222222"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "ts" = (
 /obj/effect/floor_decal/corner/yellow/diagonal,
@@ -1042,7 +1072,9 @@
 	pixel_y = 9
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "tv" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
@@ -1053,7 +1085,9 @@
 /obj/structure/machinery/portable_atmospherics/canister/empty/oxygen{
 	destroyed = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "tx" = (
 /obj/structure/bed/padded,
@@ -1084,7 +1118,9 @@
 	pixel_y = 9;
 	pixel_x = 6
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "tG" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -1263,7 +1299,9 @@
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /obj/item/clothing/shoes/magboots,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "vR" = (
 /obj/structure/machinery/button/remote/blast_door{
@@ -1286,7 +1324,9 @@
 "wB" = (
 /obj/structure/machinery/appliance/cooker/oven,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "wO" = (
 /obj/structure/bed/stool,
@@ -1343,7 +1383,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "xy" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -1382,7 +1422,9 @@
 	pixel_y = 2;
 	pixel_x = -1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "xJ" = (
 /obj/effect/floor_decal/corner/black/diagonal,
@@ -1411,7 +1453,10 @@
 	pixel_y = -4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "xR" = (
 /obj/structure/machinery/reagentgrinder{
@@ -1457,7 +1502,7 @@
 	pixel_y = 3;
 	pixel_x = 3
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/kitchen)
 "yd" = (
 /obj/structure/bed/padded,
@@ -1542,12 +1587,14 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "zg" = (
 /obj/structure/machinery/appliance/cooker/fryer,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "zn" = (
 /obj/structure/machinery/suit_storage_unit/standard_unit,
@@ -1714,7 +1761,7 @@
 /obj/effect/decal/cleanable/blood/oil,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "BL" = (
 /obj/structure/table/wood,
@@ -1772,7 +1819,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Cx" = (
 /obj/effect/floor_decal/corner/yellow/diagonal,
@@ -1843,7 +1890,7 @@
 	pixel_x = 7;
 	pixel_y = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/kitchen)
 "CS" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -1911,7 +1958,9 @@
 /obj/structure/machinery/light/broken{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "DR" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -1948,7 +1997,9 @@
 	pixel_y = 9
 	},
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "Ei" = (
 /obj/structure/table/wood,
@@ -2045,7 +2096,9 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light/colored/decayed,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/eva)
 "Fa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2130,7 +2183,7 @@
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/effect/decal/cleanable/blood/oil,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "GS" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -2263,7 +2316,9 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "HD" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
@@ -2278,7 +2333,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "HW" = (
 /obj/structure/closet/cabinet{
@@ -2377,7 +2432,7 @@
 	icon_state = "2-4"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Jb" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -2397,14 +2452,14 @@
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Jq" = (
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Jw" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -2417,7 +2472,7 @@
 "JS" = (
 /obj/effect/floor_decal/corner_wide/lime/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Kr" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -2477,7 +2532,7 @@
 /obj/item/reagent_containers/food/snacks/fish/fishfillet{
 	pixel_y = 17
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/kitchen)
 "Lg" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -2514,7 +2569,9 @@
 	},
 /obj/structure/machinery/light/broken,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "Lo" = (
 /turf/simulated/wall/shuttle/raider,
@@ -2553,7 +2610,7 @@
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "No" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -2740,7 +2797,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "Qh" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -2765,7 +2825,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Rf" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -2921,7 +2981,9 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "Ti" = (
 /obj/structure/closet/secure_closet/freezer/meat,
@@ -2955,7 +3017,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "TY" = (
 /obj/structure/table/reinforced/steel,
@@ -2966,7 +3028,9 @@
 	dir = 1
 	},
 /obj/random/toolbox,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "Ue" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider,
@@ -2994,7 +3058,7 @@
 	pixel_y = 1
 	},
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Uk" = (
 /obj/structure/table/wood,
@@ -3052,7 +3116,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "VS" = (
 /obj/effect/floor_decal/industrial/outline_straight/yellow{
@@ -3122,7 +3186,9 @@
 	pixel_x = -1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/hegemony_waypoint/kitchen)
 "WE" = (
 /obj/structure/machinery/appliance/cooker/oven,
@@ -3238,7 +3304,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Xx" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -3292,7 +3358,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Yd" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
@@ -3365,7 +3431,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "Zh" = (
 /obj/structure/closet/crate/bin{
@@ -3385,7 +3451,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/dark_green/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/hegemony_waypoint/shrine)
 "ZP" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,

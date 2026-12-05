@@ -130,6 +130,7 @@
 // Misc
 
 /area/quarantined_outpost/auxiliary_power
+	turfs_airless = TRUE
 	name = "Auxiliary Power Storage"
 	icon_state = "storage"
 

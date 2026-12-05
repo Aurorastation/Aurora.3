@@ -17,6 +17,7 @@
 	temperature = 278
 
 /turf/simulated/floor/reinforced/airless
+	map_airless = TRUE
 	initial_gas = null
 	temperature = TCMB
 	roof_type = null
@@ -59,10 +60,5 @@
 	tile_decal_state = "reinforced_large_light"
 
 // ------------------------------- reinforced atmos variants
-
-/turf/simulated/floor/reinforced/large/airless
-	initial_gas = null
-	temperature = TCMB
-	roof_type = null
 
 // -------------------------------

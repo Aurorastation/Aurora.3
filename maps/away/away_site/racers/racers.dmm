@@ -36,7 +36,10 @@
 	},
 /mob/living/simple_animal/hostile/carp,
 /obj/structure/machinery/atmospherics/binary/pump/high_power,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "abW" = (
 /obj/item/rig/eva,
@@ -58,7 +61,10 @@
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/item/clothing/head/beret/miner,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "afE" = (
 /obj/effect/decal/cleanable/dirt,
@@ -167,7 +173,10 @@
 /turf/simulated/floor/holofloor/tiled,
 /area/racers)
 "arm" = (
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "arT" = (
 /obj/effect/shuttle_landmark/red_racer_transit,
@@ -301,7 +310,10 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "aIw" = (
 /obj/item/material/shard/wood,
@@ -322,7 +334,10 @@
 /area/racers)
 "aOJ" = (
 /obj/effect/decal/cleanable/blood/oil/streak,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "aOU" = (
 /obj/structure/machinery/light/colored/red{
@@ -348,7 +363,10 @@
 /area/racers)
 "aXb" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "aYq" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -364,7 +382,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "bcn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -373,7 +394,10 @@
 /obj/item/gps/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
 /obj/item/tank/oxygen/brown,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "bdk" = (
 /obj/structure/foamedmetal,
@@ -390,7 +414,10 @@
 	pixel_x = 27;
 	pixel_y = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "bhm" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -538,7 +565,10 @@
 /area/racers)
 "bGI" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "bKn" = (
 /obj/effect/decal/cleanable/greenglow,
@@ -603,7 +633,10 @@
 /obj/item/stack/material/uranium{
 	amount = 43
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "ccm" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -613,14 +646,20 @@
 /obj/effect/decal/remains/robot,
 /obj/effect/decal/cleanable/blood/oil,
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "ckS" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "clM" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -689,7 +728,10 @@
 /area/racers)
 "cJV" = (
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "cLr" = (
 /obj/structure/machinery/light/small{
@@ -700,7 +742,10 @@
 "cLu" = (
 /obj/effect/decal/cleanable/dirt,
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "cLC" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -712,7 +757,10 @@
 /obj/item/stack/material/plasteel{
 	amount = 40
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "cPY" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -721,7 +769,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "cUh" = (
 /obj/structure/largecrate/hoverpod,
@@ -742,7 +793,10 @@
 	amount = 50
 	},
 /obj/structure/closet/crate,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "cZT" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -836,7 +890,10 @@
 "dDf" = (
 /obj/structure/dispenser/oxygen,
 /obj/item/tank/oxygen/brown,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "dGc" = (
 /obj/structure/lattice/catwalk/indoor/grate/damaged,
@@ -876,13 +933,19 @@
 /area/racers)
 "dYw" = (
 /obj/item/modular_computer/console/preset/civilian,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "ebu" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "ecl" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -1017,11 +1080,17 @@
 /area/racers)
 "eQo" = (
 /obj/structure/machinery/vending/engivend,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "eRG" = (
 /obj/item/clothing/head/beret/cargo,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "eSy" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -1055,7 +1124,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/ash,
 /obj/structure/flora/rock/pile,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "eTH" = (
 /obj/structure/machinery/vending/cigarette,
@@ -1068,7 +1140,10 @@
 /area/racers)
 "eXt" = (
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "eYu" = (
 /obj/structure/closet/wardrobe/orange,
@@ -1176,7 +1251,10 @@
 /area/racers)
 "fAo" = (
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "fBB" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -1353,7 +1431,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/lattice/catwalk,
 /obj/effect/floor_decal/industrial/loading/yellow,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "gxE" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -1647,7 +1728,10 @@
 /area/racers)
 "hPg" = (
 /obj/item/clothing/head/helmet/space/anomaly,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "hRn" = (
 /obj/structure/closet/firecloset/full,
@@ -1688,15 +1772,24 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "imr" = (
 /obj/effect/decal/remains/robot,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "ink" = (
 /obj/structure/shuttle/engine/propulsion,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "inF" = (
 /obj/structure/table/wood/gamblingtable,
@@ -1888,7 +1981,10 @@
 "jff" = (
 /obj/effect/decal/remains/robot/burned,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "jfg" = (
 /obj/structure/inflatable/wall,
@@ -1935,7 +2031,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "jmo" = (
 /obj/structure/disposalpipe/segment{
@@ -2035,7 +2134,10 @@
 /area/racers)
 "jBY" = (
 /obj/structure/machinery/mineral/rigpress,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "jDR" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2118,7 +2220,10 @@
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "jZV" = (
 /obj/structure/machinery/door/airlock/maintenance_hatch{
@@ -2139,7 +2244,10 @@
 "kcD" = (
 /obj/structure/flora/rock/pile,
 /obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "kcN" = (
 /obj/item/stack/cable_coil/cyan,
@@ -2156,7 +2264,10 @@
 /area/racers)
 "knU" = (
 /obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "kpR" = (
 /obj/structure/machinery/light{
@@ -2174,7 +2285,10 @@
 /area/racers)
 "kve" = (
 /mob/living/simple_animal/hostile/carp/shark,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "kzv" = (
 /obj/item/clothing/head/helmet/unathi/hegemony{
@@ -2234,7 +2348,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "kJp" = (
 /obj/structure/table/stone/marble,
@@ -2280,16 +2397,25 @@
 "kOW" = (
 /obj/vehicle/train/cargo/engine,
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "kQK" = (
 /obj/structure/machinery/door/airlock/multi_tile/glass,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "kUw" = (
 /obj/effect/decal/cleanable/dirt,
 /mob/living/simple_animal/hostile/carp/shark,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "kWr" = (
 /obj/effect/step_trigger/teleporter,
@@ -2421,7 +2547,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "lIg" = (
 /obj/structure/bed/stool/chair/wood{
@@ -2435,7 +2564,10 @@
 /area/racers)
 "lLP" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "lMF" = (
 /turf/simulated/wall/shuttle,
@@ -2538,7 +2670,10 @@
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/decal/cleanable/molten_item,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "msu" = (
 /obj/item/reagent_containers/food/snacks/bun,
@@ -2578,14 +2713,20 @@
 /area/racers)
 "mxz" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "mxN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "mBg" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -2602,7 +2743,10 @@
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "mDd" = (
 /obj/item/clothing/suit/storage/toggle/leather_jacket/biker,
@@ -2671,7 +2815,10 @@
 /obj/effect/decal/cleanable/blood/oil,
 /obj/effect/decal/cleanable/liquid_fuel,
 /obj/item/mecha_equipment/catapult,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "mVZ" = (
 /obj/effect/decal/cleanable/liquid_fuel,
@@ -2705,7 +2852,10 @@
 "ndF" = (
 /obj/structure/machinery/light/small,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "nfm" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
@@ -2716,7 +2866,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "nkV" = (
 /obj/structure/bed/stool/chair/sofa/left/red,
@@ -2732,7 +2885,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/portable_atmospherics/canister/empty/hydrogen,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "nqE" = (
 /obj/structure/window/reinforced/tinted/frosted,
@@ -2776,7 +2932,10 @@
 /obj/item/card/mining_point_card{
 	points = 12309
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "nxJ" = (
 /obj/structure/bed,
@@ -2814,7 +2973,10 @@
 /area/shuttle/racers_blue)
 "nEX" = (
 /mob/living/heavy_vehicle/premade/miner,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "nGj" = (
 /obj/structure/sink{
@@ -2825,7 +2987,10 @@
 	pixel_x = -24;
 	pixel_y = 3
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "nLQ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
@@ -2849,7 +3014,10 @@
 /area/racers)
 "nUG" = (
 /obj/structure/closet/secure_closet/miner,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "nVi" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -2868,7 +3036,10 @@
 	dir = 6
 	},
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "nXu" = (
 /obj/structure/disposalpipe/segment{
@@ -2884,7 +3055,10 @@
 /obj/structure/machinery/cryopod{
 	dir = 2
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "nZC" = (
 /obj/structure/table/wood/gamblingtable,
@@ -2901,7 +3075,10 @@
 	dir = 8;
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "odf" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -2953,7 +3130,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/remains/robot,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "okR" = (
 /obj/item/pipe{
@@ -3081,7 +3261,10 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "oUe" = (
 /obj/structure/machinery/light/small/red{
@@ -3108,12 +3291,18 @@
 /area/racers)
 "pbt" = (
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "pdE" = (
 /obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "piw" = (
 /obj/structure/table/stone/marble,
@@ -3202,7 +3391,10 @@
 /area/racers)
 "pyN" = (
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "pCU" = (
 /obj/structure/machinery/door/airlock/maintenance_hatch{
@@ -3252,11 +3444,17 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "pPd" = (
 /obj/structure/machinery/atmospherics/pipe/tank/phoron,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "pPW" = (
 /obj/item/material/hatchet/unathiknife,
@@ -3286,7 +3484,10 @@
 /area/racers)
 "pSO" = (
 /obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "pSY" = (
 /obj/structure/railing/mapped,
@@ -3295,7 +3496,10 @@
 /area/racers)
 "pTt" = (
 /obj/item/storage/toolbox/mechanical,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "qbg" = (
 /obj/item/spacecash/c1,
@@ -3323,7 +3527,10 @@
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "qiM" = (
 /obj/effect/decal/cleanable/liquid_fuel,
@@ -3377,7 +3584,10 @@
 /area/racers)
 "qse" = (
 /obj/structure/machinery/portable_atmospherics/canister/phoron_scarce,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "qsu" = (
 /obj/structure/closet/wardrobe/mixed,
@@ -3390,7 +3600,10 @@
 /area/racers)
 "qsS" = (
 /obj/item/tank/phoron,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "quQ" = (
 /obj/effect/floor_decal/corner_wide/beige,
@@ -3404,7 +3617,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/storage/toolbox/lunchbox/nt/filled,
 /obj/structure/table/glass,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "qxQ" = (
 /obj/structure/bed/stool,
@@ -3432,7 +3648,10 @@
 /area/racers)
 "qGO" = (
 /obj/vehicle/train/cargo/trolley,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "qHu" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -3454,7 +3673,10 @@
 /area/racers)
 "qHQ" = (
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "qII" = (
 /obj/structure/bed/stool/chair/sofa/corner/concave/red{
@@ -3551,11 +3773,17 @@
 	},
 /obj/structure/inflatable/door,
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "rdH" = (
 /obj/structure/machinery/portable_atmospherics/powered/pump/filled,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "rdW" = (
 /obj/item/tank/phoron/shuttle,
@@ -3685,7 +3913,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "rQw" = (
 /obj/effect/shuttle_landmark/automatic,
@@ -3694,7 +3925,10 @@
 "rSi" = (
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
 /obj/structure/machinery/atmospherics/portables_connector,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "rTd" = (
 /obj/item/trash/ramen,
@@ -3705,7 +3939,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "rUI" = (
 /obj/structure/sign/flag/blank,
@@ -3773,7 +4010,10 @@
 	pixel_y = 6
 	},
 /obj/item/pickaxe/drill,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "sja" = (
 /obj/structure/machinery/computer/ship/sensors{
@@ -3880,7 +4120,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "sFt" = (
 /obj/structure/closet/crate/freezer/rations,
@@ -3888,13 +4131,19 @@
 /area/racers)
 "sFQ" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "sHm" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "sOQ" = (
 /obj/effect/shuttle_landmark/blue_racer_transit,
@@ -3902,7 +4151,10 @@
 /area/space)
 "sRo" = (
 /obj/structure/machinery/mech_recharger,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "sUW" = (
 /obj/item/tape/engineering,
@@ -3951,13 +4203,19 @@
 "tep" = (
 /obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/blood/gibs/limb,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "thg" = (
 /obj/item/stack/material/diamond{
 	amount = 32
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "thq" = (
 /obj/item/flashlight/lamp,
@@ -3965,7 +4223,10 @@
 /area/racers)
 "thx" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "thI" = (
 /obj/structure/bed/stool/chair/sofa/corner/concave/red,
@@ -4044,7 +4305,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "tIy" = (
 /obj/structure/bed/stool/chair/padded/black{
@@ -4076,7 +4340,10 @@
 	dir = 4
 	},
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "tOk" = (
 /obj/structure/machinery/atmospherics/unary/engine{
@@ -4192,7 +4459,10 @@
 "uoh" = (
 /obj/effect/decal/cleanable/liquid_fuel,
 /obj/item/broken_bottle,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "uoH" = (
 /obj/structure/inflatable/wall,
@@ -4241,7 +4511,10 @@
 /obj/item/clothing/suit/space/void/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
 /obj/item/tank/oxygen/brown,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "uAX" = (
 /obj/effect/decal/cleanable/generic,
@@ -4289,7 +4562,10 @@
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/item/clothing/suit/storage/toggle/brown_jacket/nanotrasen,
 /obj/item/clothing/accessory/medal/gold/captain,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "uNN" = (
 /obj/structure/machinery/vending/dinnerware,
@@ -4314,7 +4590,10 @@
 	},
 /mob/living/simple_animal/hostile/carp,
 /obj/structure/flora/rock/pile,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "uRY" = (
 /obj/structure/railing/mapped,
@@ -4367,7 +4646,10 @@
 	dir = 2
 	},
 /obj/item/storage/toolbox/drill,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "veF" = (
 /obj/effect/landmark/entry_point/port{
@@ -4400,7 +4682,10 @@
 /turf/simulated/wall/shuttle,
 /area/shuttle/racers_blue)
 "vps" = (
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "vqD" = (
 /obj/structure/machinery/hologram/holopad/long_range,
@@ -4440,7 +4725,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "vub" = (
 /obj/structure/disposalpipe/segment,
@@ -4451,7 +4739,10 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "vvu" = (
 /obj/item/spacecash/c1{
@@ -4474,11 +4765,17 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "vxN" = (
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "vys" = (
 /obj/effect/decal/cleanable/cobweb2,
@@ -4516,12 +4813,18 @@
 /area/racers)
 "vDS" = (
 /obj/structure/reagent_dispensers/watertank,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "vFV" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/item/clothing/mask/breath,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "vIW" = (
 /obj/structure/punching_bag,
@@ -4652,7 +4955,10 @@
 "wvm" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/shuttle/engine/propulsion,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "wEw" = (
 /obj/structure/table/reinforced/steel,
@@ -4660,14 +4966,20 @@
 /area/racers)
 "wGR" = (
 /mob/living/simple_animal/hostile/carp/bloater,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "wHQ" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "wJk" = (
 /obj/item/reagent_containers/food/snacks/meatpizzaslice,
@@ -4717,7 +5029,10 @@
 /area/racers)
 "wNg" = (
 /mob/living/simple_animal/hostile/carp/shark,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "wNk" = (
 /turf/simulated/floor/carpet/art,
@@ -4785,13 +5100,19 @@
 	dir = 8
 	},
 /mob/living/simple_animal/hostile/carp,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xdP" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "xff" = (
 /obj/structure/disposalpipe/segment{
@@ -4824,7 +5145,10 @@
 /area/racers)
 "xnb" = (
 /obj/structure/machinery/space_heater,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xpK" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -4842,7 +5166,10 @@
 	dir = 5
 	},
 /obj/structure/machinery/space_heater,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xvb" = (
 /obj/structure/bed/stool/bar/padded/blue,
@@ -4939,7 +5266,10 @@
 /area/racers)
 "xLt" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen/prechilled,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xLR" = (
 /obj/random/junk,
@@ -4950,14 +5280,20 @@
 	dir = 1
 	},
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xNM" = (
 /obj/structure/machinery/light/colored/red{
 	dir = 1
 	},
 /obj/structure/machinery/portable_atmospherics/powered/pump/filled,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xOK" = (
 /obj/structure/machinery/computer/ship/sensors{
@@ -4984,7 +5320,10 @@
 /area/racers)
 "xQS" = (
 /obj/effect/decal/cleanable/blood/drip/oil,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "xRX" = (
 /turf/template_noop,
@@ -5028,11 +5367,17 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "xXR" = (
 /obj/structure/machinery/floodlight,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "xYc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5047,7 +5392,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/racers)
 "xYB" = (
 /obj/structure/bed/stool/chair/sofa/red{
@@ -5083,7 +5431,10 @@
 /area/racers)
 "ycX" = (
 /obj/structure/machinery/mineral/equipment_vendor,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 "yfC" = (
 /obj/structure/machinery/door/airlock/glass_atmos{
@@ -5112,7 +5463,10 @@
 /area/shuttle/racers_blue)
 "yle" = (
 /obj/item/clothing/mask/gas/old,
-/turf/simulated/floor/tiled/rust/airless,
+/turf/simulated/floor/tiled/rust{
+	roof_type = null;
+	map_airless = 1
+},
 /area/racers)
 
 (1,1,1) = {"

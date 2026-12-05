@@ -8,5 +8,6 @@
 
 	prefix = "raskara/"
 	suffix = "raskara_wreck.dmm"
+	turfs_airless = TRUE
 
 	unit_test_groups = list(1)

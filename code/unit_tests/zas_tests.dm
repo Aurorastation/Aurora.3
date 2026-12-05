@@ -66,7 +66,10 @@ GLOBAL_LIST_EMPTY(turfs_to_map_type)
 
 	for(var/turf/simulated/T in A)
 
-		if(!istype(T) || isnull(T.zone) || istype(T, /turf/simulated/floor/airless))
+		if(!istype(T) || isnull(T.zone))
+			continue
+		var/turf/simulated/floor/floor = T
+		if(expectation != UT_VACUUM && istype(floor) && floor.map_airless)
 			continue
 		if(T.zone.air in GM_checked)
 			continue

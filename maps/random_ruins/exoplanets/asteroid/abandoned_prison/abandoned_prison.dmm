@@ -21,7 +21,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "aH" = (
 /obj/effect/decal/fake_object{
@@ -51,7 +51,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "aP" = (
 /obj/effect/floor_decal/corner/red{
@@ -66,7 +66,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "aT" = (
 /obj/effect/floor_decal/corner/green{
@@ -79,12 +79,12 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "bi" = (
 /obj/effect/floor_decal/industrial/warning/corner,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "bw" = (
 /obj/structure/bed/roller,
@@ -105,7 +105,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "bz" = (
 /obj/effect/floor_decal/industrial/warning/dust,
@@ -120,7 +120,9 @@
 	icon = 'icons/obj/machinery/telecomms.dmi';
 	name = "telecommunications server"
 	},
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7
+},
 /area/abandoned_prison/exterior)
 "bP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -129,7 +131,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "bQ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -137,7 +139,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "bR" = (
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -184,7 +186,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "co" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -200,7 +202,7 @@
 	icon_state = "1-4"
 	},
 /obj/item/ammo_magazine/mc9mm/empty,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "cq" = (
 /obj/structure/track,
@@ -273,7 +275,7 @@
 /obj/structure/machinery/door/window/southright{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "dI" = (
 /obj/effect/floor_decal/corner/red{
@@ -282,7 +284,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "dJ" = (
 /obj/structure/table/steel,
@@ -308,7 +310,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "dL" = (
 /obj/effect/landmark/clear,
@@ -341,7 +343,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "ew" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -357,13 +359,13 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/ore_box,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "eH" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "eM" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
@@ -374,7 +376,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "eN" = (
 /turf/template_noop,
@@ -392,7 +394,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "fn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -404,7 +406,7 @@
 "fF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "fN" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -422,7 +424,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "fP" = (
 /obj/structure/closet/secure_closet/refrigerator/standard,
@@ -516,12 +518,12 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "hk" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "ho" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -612,7 +614,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "iG" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -625,7 +627,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "iH" = (
 /obj/structure/table/steel,
@@ -819,7 +821,7 @@
 /obj/structure/sign/poster{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "lh" = (
 /obj/structure/machinery/atmospherics/pipe/tank/carbon_dioxide,
@@ -944,7 +946,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "mf" = (
 /obj/structure/track,
@@ -981,7 +983,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "mC" = (
 /obj/structure/machinery/floodlight/randomcharge,
@@ -990,7 +992,7 @@
 /area/abandoned_prison/exterior)
 "mF" = (
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "mW" = (
 /obj/effect/floor_decal/corner/red{
@@ -1000,7 +1002,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/cobweb2,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "ni" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -1022,7 +1024,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "nz" = (
 /obj/effect/floor_decal/corner/red{
@@ -1031,7 +1033,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "nB" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1048,7 +1050,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "nR" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -1074,7 +1076,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "ou" = (
 /obj/structure/closet,
@@ -1113,7 +1115,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "pa" = (
 /obj/item/storage/toolbox/mechanical{
@@ -1237,7 +1239,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "qy" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1255,7 +1257,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "qK" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -1398,7 +1400,9 @@
 	icon = 'icons/obj/machinery/telecomms.dmi';
 	name = "comm hub"
 	},
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7
+},
 /area/abandoned_prison/exterior)
 "sa" = (
 /obj/structure/railing/mapped{
@@ -1511,7 +1515,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "sY" = (
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -1578,14 +1582,14 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "tl" = (
 /obj/effect/floor_decal/corner/green{
 	dir = 9
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "tr" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
@@ -1635,7 +1639,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "tY" = (
 /obj/structure/toilet,
@@ -1656,7 +1660,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/extinguisher_cabinet/west,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "um" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump,
@@ -1748,7 +1752,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "uY" = (
 /obj/structure/track,
@@ -1775,7 +1779,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "vG" = (
 /obj/structure/machinery/light/colored/decayed,
@@ -1789,7 +1793,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "vY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1855,7 +1859,7 @@
 	pixel_y = -6;
 	pixel_x = 13
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "xr" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -1969,7 +1973,7 @@
 /obj/structure/machinery/power/apc/east,
 /obj/structure/cable/green,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "yy" = (
 /obj/random/junk,
@@ -2007,7 +2011,7 @@
 /obj/structure/machinery/biogenerator{
 	icon_state = "biogen-empty"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "zp" = (
 /obj/structure/table/standard,
@@ -2075,7 +2079,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "Ac" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2129,13 +2133,13 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "Aq" = (
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "Ay" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2191,7 +2195,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Be" = (
 /obj/effect/decal/cleanable/floor_damage/random_burned,
@@ -2208,7 +2212,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Bv" = (
 /obj/effect/floor_decal/corner/red{
@@ -2219,7 +2223,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "Bx" = (
 /obj/structure/bed/stool/chair/plastic{
@@ -2258,7 +2262,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "CI" = (
 /obj/structure/largecrate,
@@ -2317,7 +2321,7 @@
 /obj/structure/machinery/power/apc/south,
 /obj/structure/cable/green,
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "Ey" = (
 /obj/structure/machinery/power/apc/south,
@@ -2336,7 +2340,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "ED" = (
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -2408,7 +2412,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "Gs" = (
 /obj/structure/railing/mapped,
@@ -2435,7 +2439,7 @@
 /obj/effect/floor_decal/corner/orange{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "Gy" = (
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -2477,7 +2481,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "GU" = (
 /obj/structure/machinery/conveyor{
@@ -2523,7 +2527,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "Ho" = (
 /obj/structure/table/rack,
@@ -2538,7 +2542,7 @@
 /obj/structure/machinery/door/window/southleft{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Ht" = (
 /obj/item/stack/material/plasteel,
@@ -2574,7 +2578,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/dispenser/oxygen,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "HP" = (
 /obj/structure/machinery/light/colored/decayed{
@@ -2614,7 +2618,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/vending/hydronutrients,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "Id" = (
 /obj/structure/railing/mapped{
@@ -2684,7 +2688,7 @@
 	},
 /obj/structure/machinery/light/colored/decayed,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Jj" = (
 /obj/effect/floor_decal/corner/orange/full{
@@ -2702,7 +2706,7 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "Jt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -2713,7 +2717,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Jv" = (
 /obj/structure/railing/mapped{
@@ -2731,7 +2735,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/power/apc/south,
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "Kd" = (
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -2788,7 +2792,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "KW" = (
 /turf/simulated/floor/airless{
@@ -2814,7 +2818,7 @@
 	dir = 10
 	},
 /obj/random/junk,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "Lv" = (
 /obj/random/junk,
@@ -2852,7 +2856,9 @@
 	icon = 'icons/obj/machinery/telecomms.dmi';
 	name = "input processor"
 	},
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7
+},
 /area/abandoned_prison/exterior)
 "LR" = (
 /obj/structure/toilet{
@@ -2867,7 +2873,7 @@
 	dir = 8
 	},
 /obj/item/gun/projectile/pistol,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "Mz" = (
 /obj/structure/track,
@@ -2889,7 +2895,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/kitchen)
 "MW" = (
 /obj/structure/curtain/open/shower,
@@ -2935,14 +2941,14 @@
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/door/window/southright,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Nk" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/door/window/southleft,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "No" = (
 /obj/structure/table/steel,
@@ -3029,7 +3035,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "OW" = (
 /obj/structure/railing/mapped,
@@ -3053,7 +3059,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/wardenoffice)
 "Pn" = (
 /obj/structure/closet/crate,
@@ -3096,7 +3102,7 @@
 /obj/structure/machinery/light/colored/decayed{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/exterior)
 "Qp" = (
 /obj/structure/sink{
@@ -3220,13 +3226,13 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "RU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/item/clothing/under/color/orange/cell3,
 /obj/effect/floor_decal/corner_wide/black/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Sf" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -3236,7 +3242,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Sg" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -3280,7 +3286,7 @@
 	},
 /obj/structure/ore_box,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Ta" = (
 /obj/structure/machinery/shower{
@@ -3318,7 +3324,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/portable_atmospherics/hydroponics,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "UA" = (
 /obj/structure/cable/green{
@@ -3358,7 +3364,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "UZ" = (
 /obj/structure/machinery/light/colored/decayed{
@@ -3378,7 +3384,7 @@
 	icon_state = "cobweb1"
 	},
 /obj/structure/machinery/seed_extractor,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/hydroponics)
 "Vl" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3516,7 +3522,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/cells)
 "XG" = (
 /obj/structure/track,
@@ -3613,12 +3619,12 @@
 /obj/item/storage/bag/ore,
 /obj/item/storage/bag/ore,
 /obj/item/storage/bag/ore,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Zf" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_prison/eva_prep)
 "Zg" = (
 /obj/structure/railing/mapped,

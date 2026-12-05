@@ -16,7 +16,9 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster2)
 "abV" = (
 /turf/space,
@@ -785,7 +787,9 @@
 /obj/structure/bed/handrail{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster1)
 "ciW" = (
 /obj/structure/cable/green{
@@ -1121,7 +1125,9 @@
 	icon_state = "4-8"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/exress_ship,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster1)
 "diZ" = (
 /obj/structure/machinery/atmospherics/unary/engine{
@@ -4127,7 +4133,9 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster1)
 "nTM" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -5093,7 +5101,9 @@
 	icon_state = "4-8"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/exress_ship,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster2)
 "rdb" = (
 /obj/structure/cable/green{
@@ -5184,7 +5194,9 @@
 /obj/structure/machinery/light/small/emergency{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster2)
 "ruB" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -5242,7 +5254,9 @@
 /obj/structure/railing/mapped{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster1)
 "rBK" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6627,7 +6641,9 @@
 /obj/structure/machinery/computer/ship/engines{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/orion/thruster2)
 "vxP" = (
 /obj/structure/cable/green{

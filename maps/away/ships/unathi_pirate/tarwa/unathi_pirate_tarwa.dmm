@@ -67,7 +67,10 @@
 /area/tarwa_ship/eva)
 "av" = (
 /obj/structure/ship_weapon_dummy,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "ax" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -122,7 +125,10 @@
 /area/tarwa_ship/medical)
 "aY" = (
 /obj/structure/diona/bulb,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "aZ" = (
 /obj/effect/shuttle_landmark/tarwa_shuttle/transit,
@@ -635,7 +641,10 @@
 "fy" = (
 /obj/structure/ship_weapon_dummy,
 /obj/structure/ship_weapon_dummy,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "fC" = (
 /obj/structure/viewport/unathi,
@@ -694,7 +703,10 @@
 	weapon_id = "Tarwa Francisca Rotary Gun"
 	},
 /obj/structure/ship_weapon_dummy,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/oldhangar)
 "gi" = (
 /obj/structure/machinery/portable_atmospherics/canister/air{
@@ -1502,7 +1514,10 @@
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/oldhangar)
 "nL" = (
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/engineering1)
 "nN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -1938,7 +1953,10 @@
 /turf/simulated/floor/plating,
 /area/tarwa_ship/engineering1)
 "sP" = (
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "sT" = (
 /obj/structure/machinery/atmospherics/binary/pump/scrubber/on{
@@ -2347,7 +2365,10 @@
 /area/shuttle/tarwa)
 "xn" = (
 /obj/structure/machinery/atmospherics/unary/engine,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/engineering1)
 "xr" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -2536,7 +2557,10 @@
 /obj/effect/landmark/entry_point/aft{
 	name = "aft, port engines"
 	},
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/engineering1)
 "zg" = (
 /obj/structure/machinery/light,
@@ -3713,7 +3737,10 @@
 /area/tarwa_ship/engineering2)
 "Iz" = (
 /obj/structure/machinery/iff_beacon/name_change,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/bridge)
 "ID" = (
 /turf/simulated/wall/shuttle/raider,
@@ -3924,7 +3951,10 @@
 /area/space)
 "KB" = (
 /obj/structure/machinery/atmospherics/unary/engine,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/engineering2)
 "KE" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -4330,7 +4360,10 @@
 /area/tarwa_ship/engineering1)
 "NB" = (
 /obj/structure/ship_weapon_dummy/barrel,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "NC" = (
 /obj/effect/landmark/entry_point/aft{
@@ -5329,7 +5362,10 @@
 /area/tarwa_ship/bridge)
 "XM" = (
 /obj/structure/grille,
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "XO" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
@@ -5415,7 +5451,10 @@
 /obj/effect/landmark/entry_point/aft{
 	name = "aft, starboard engines"
 	},
-/turf/simulated/floor/diona/airless,
+/turf/simulated/floor/diona{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/tarwa_ship/engineering2)
 "YH" = (
 /obj/structure/cable/green{

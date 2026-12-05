@@ -47,21 +47,26 @@
 	has_gravity = FALSE
 
 /area/hivebothub/portdocks
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Port Docks"
 
 /area/hivebothub/starboarddocks
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Starboard Docks"
 
 /area/hivebothub/starboarddocks
 	name = "Independent Supply Hub - Starboard Docks"
 
 /area/hivebothub/centralhall
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Central Hallway"
 
 /area/hivebothub/engi
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Engineering"
 
 /area/hivebothub/atmos
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Atmospherics"
 
 /area/hivebothub/dorm1
@@ -71,15 +76,19 @@
 	name = "Independent Supply Hub - Dormitory #2"
 
 /area/hivebothub/kitchen
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Kitchen"
 
 /area/hivebothub/washroom
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Washroom"
 
 /area/hivebothub/secure
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Secure Storage"
 
 /area/hivebothub/bridge
+	turfs_airless = TRUE
 	name = "Independent Supply Hub - Bridge"
 
 /area/hivebothub/exterior

@@ -214,7 +214,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/airlock/research,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "eU" = (
 /turf/simulated/wall/wood,
@@ -303,7 +303,7 @@
 	must_start_working = 1;
 	pixel_x = 19
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "gO" = (
 /obj/structure/table/wood,
@@ -388,7 +388,7 @@
 /obj/structure/machinery/door/airlock/research{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "iw" = (
 /obj/item/reagent_containers/food/snacks/meat/pig,
@@ -651,7 +651,7 @@
 /obj/structure/machinery/door/airlock/security{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "nz" = (
 /obj/structure/machinery/light{
@@ -1168,7 +1168,7 @@
 /obj/structure/machinery/light/small{
 	pixel_y = -22
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "zW" = (
 /obj/effect/floor_decal/corner/black{
@@ -1292,7 +1292,7 @@
 	must_start_working = 1;
 	pixel_x = 19
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Cd" = (
 /obj/structure/toilet{
@@ -1307,7 +1307,7 @@
 	dir = 1;
 	pixel_y = 17
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Cn" = (
 /obj/structure/bed/stool/chair/wood{
@@ -1366,7 +1366,7 @@
 	dir = 1;
 	pixel_y = 17
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Di" = (
 /obj/structure/machinery/vending/cigarette,
@@ -1456,7 +1456,7 @@
 	must_start_working = 1;
 	pixel_x = -18
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Ef" = (
 /obj/effect/floor_decal/corner/black{
@@ -1484,7 +1484,7 @@
 	},
 /obj/effect/floor_decal/corner/mauve/diagonal,
 /obj/structure/machinery/door/airlock/research,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ER" = (
 /turf/simulated/floor/marble/dark,
@@ -1960,7 +1960,7 @@
 	must_start_working = 1;
 	pixel_x = -18
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "OS" = (
 /obj/structure/table/wood,
@@ -2389,7 +2389,7 @@
 	},
 /obj/effect/floor_decal/corner/blue/diagonal,
 /obj/structure/machinery/door/airlock/security,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Xg" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -2476,7 +2476,7 @@
 /obj/structure/machinery/light/small{
 	pixel_y = -22
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Yi" = (
 /obj/effect/floor_decal/corner/black{

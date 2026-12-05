@@ -746,7 +746,9 @@
 	icon_state = "0-8"
 	},
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "aes" = (
 /obj/item/tank/oxygen,
@@ -11793,7 +11795,9 @@
 	icon_state = "0-4"
 	},
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "byY" = (
 /obj/effect/floor_decal/corner/beige{
@@ -25886,7 +25890,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "dmV" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -30051,7 +30055,9 @@
 /obj/structure/cable/green,
 /obj/structure/grille,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "dNe" = (
 /obj/structure/machinery/door/firedoor,
@@ -49060,7 +49066,9 @@
 	icon_state = "0-8"
 	},
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "goN" = (
 /obj/effect/floor_decal/industrial/warning/corner{
@@ -54227,7 +54235,9 @@
 /area/horizon/engineering/bluespace_drive)
 "gWz" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/horizon/exterior)
 "gWE" = (
 /obj/structure/machinery/door/firedoor,
@@ -58074,7 +58084,9 @@
 	icon_state = "0-2"
 	},
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "hwG" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -72197,7 +72209,9 @@
 "jnw" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/horizon/exterior)
 "jny" = (
 /obj/effect/floor_decal/corner{
@@ -72766,7 +72780,7 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "jqU" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -76958,7 +76972,9 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/horizon/exterior)
 "jTw" = (
 /obj/effect/floor_decal/spline/fancy/wood,
@@ -81025,7 +81041,9 @@
 	},
 /obj/structure/cable/green,
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "kuG" = (
 /obj/structure/machinery/power/apc/south,
@@ -84466,7 +84484,9 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "kPP" = (
 /obj/structure/disposalpipe/segment,
@@ -85168,7 +85188,9 @@
 /obj/structure/railing/mapped{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "kTS" = (
 /obj/structure/machinery/light/small{
@@ -87835,7 +87857,9 @@
 	dir = 1
 	},
 /obj/item/hullbeacon/green,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/horizon/exterior)
 "llG" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/purple{
@@ -101136,7 +101160,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "mVS" = (
 /obj/structure/dueling_table{
@@ -108437,7 +108463,9 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "nSg" = (
 /obj/structure/sign/directions/cryo,
@@ -115754,7 +115782,9 @@
 /area/template_noop)
 "oQF" = (
 /obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/horizon/exterior)
 "oQI" = (
 /obj/structure/disposalpipe/segment/mainline{
@@ -120402,7 +120432,9 @@
 	icon_state = "0-8"
 	},
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "pxD" = (
 /obj/effect/floor_decal/corner/blue{
@@ -125627,7 +125659,7 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "qfK" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -139223,7 +139255,9 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "rNe" = (
 /obj/structure/machinery/atmospherics/binary/circulator{
@@ -140095,7 +140129,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "rSq" = (
 /obj/effect/floor_decal/corner/dark_green{
@@ -145417,7 +145453,9 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "sAn" = (
 /obj/structure/machinery/door/airlock/glass_command{
@@ -148406,7 +148444,9 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "sVb" = (
 /obj/structure/machinery/door/firedoor,
@@ -150571,7 +150611,9 @@
 /area/horizon/service/hydroponics/lower)
 "tiC" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "tiF" = (
 /obj/effect/floor_decal/corner/black{
@@ -153890,7 +153932,9 @@
 	dir = 1
 	},
 /obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "tEm" = (
 /turf/simulated/floor/redgrid,
@@ -160877,7 +160921,9 @@
 	dir = 4
 	},
 /obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "uAa" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -162733,7 +162779,9 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "uKg" = (
 /obj/effect/floor_decal/carpet{
@@ -164111,7 +164159,7 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "uTF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -164436,7 +164484,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "uVD" = (
 /obj/structure/machinery/chemical_dispenser/full,
@@ -177837,7 +177887,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline_door/yellow,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "wFj" = (
 /obj/structure/flora/ausbushes/sparsegrass,
@@ -182313,7 +182363,9 @@
 	icon_state = "0-8"
 	},
 /obj/structure/grille,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "xgU" = (
 /obj/structure/cable{
@@ -183372,7 +183424,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/exterior/no_shields)
 "xoq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -185022,7 +185074,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/horizon/command/bridge/controlroom)
 "xyI" = (
 /obj/effect/floor_decal/spline/plain/corner,
@@ -188178,7 +188232,9 @@
 /area/horizon/service/mess_hall)
 "xVr" = (
 /obj/effect/floor_decal/industrial/warning/cee,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/horizon/exterior)
 "xVv" = (
 /obj/structure/machinery/atmospherics/portables_connector,
