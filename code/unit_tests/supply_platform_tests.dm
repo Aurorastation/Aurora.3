@@ -1,10 +1,44 @@
+/area/supply_platform_test
+	name = "Supply pod test floor"
+	requires_power = FALSE
+	has_gravity = FALSE
+	nevergravity = TRUE
+	base_turf = /turf/unsimulated/floor
+
+/// Keep equipment off the live overmap and provide actual ground at the away-drop navpoints.
+/// The asynchronous flight test uses its own level so later tests cannot disturb its flight.
+/datum/unit_test/proc/get_supply_test_z()
+	var/static/list/test_levels = list()
+	var/static/list/test_areas = list()
+	var/test_key = async ? "async" : "sync"
+	var/test_z = test_levels[test_key]
+	var/area/supply_platform_test/test_area = test_areas[test_key]
+	if(!test_z)
+		var/datum/space_level/test_level = SSmapping.add_new_zlevel("Supply pod tests ([test_key])", ZTRAITS_AWAY, contain_turfs = FALSE)
+		test_z = test_level.z_value
+		test_area = new
+		test_levels[test_key] = test_z
+		test_areas[test_key] = test_area
+
+	var/list/test_turfs = block(locate(1, 1, test_z), locate(38, 30, test_z))
+	// An assertion can return before a test's own cleanup. Remove its equipment before reuse.
+	// Follow released contents through pod -> passenger -> equipment or gestalt nymphs.
+	for(var/cleanup_pass in 1 to 3)
+		for(var/turf/T in test_turfs)
+			for(var/atom/movable/thing in T.contents.Copy())
+				qdel(thing)
+	for(var/turf/T in test_turfs)
+		T = T.ChangeTurf(/turf/unsimulated/floor)
+		T.change_area(get_area(T), test_area)
+	return test_z
+
 /datum/unit_test/supply_pad_computer_lifecycle
 	name = "CARGO: Supply pads and their computers are independent linked objects"
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pad_computer_lifecycle/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the supply pad test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the supply pad test.")
 	var/turf/landing_turf = locate(8, 8, test_z)
 	TEST_ASSERT_NOTNULL(landing_turf, "Could not locate a turf for the supply pad test.")
 	var/obj/structure/machinery/supply_endpoint/platform/pad = new(landing_turf)
@@ -92,8 +126,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pad_deployment_kits/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the supply pack test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the supply pack test.")
 	var/turf/user_turf = locate(10, 10, test_z)
 	TEST_ASSERT_NOTNULL(user_turf, "Could not locate a turf for the supply pack test.")
 	for(var/kit_type in list(/obj/item/supply_platform_kit, /obj/item/supply_platform_kit/receiver))
@@ -142,8 +176,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_horizon_receiver/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the Horizon receiver test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the Horizon receiver test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/receiver = new(locate(8, 8, test_z))
 	TEST_ASSERT_NULL(receiver.second_bay, "The mapped Horizon receiver spawned its second landing pad automatically.")
 	var/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/second_bay = new(locate(8, 10, test_z))
@@ -348,8 +382,8 @@
 	pod_type = /obj/structure/supply_pod/personnel
 
 /datum/unit_test/supply_pod_delayed_launch/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the delayed launch test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the delayed launch test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 14, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(18, 14, test_z))
 	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
@@ -423,8 +457,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_fuel/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the supply fuel test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the supply fuel test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 14, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(18, 14, test_z))
 	var/turf/computer_turf = receiver.get_console_turf()
@@ -506,8 +540,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_phoron_fuel/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the phoron fuel test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the phoron fuel test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 14, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(18, 14, test_z))
 	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
@@ -606,12 +640,14 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_transfer/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the supply transfer test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the supply transfer test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
 	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
 	var/obj/structure/machinery/supply_console/computer = new(platform.get_console_turf())
+	TEST_ASSERT_EQUAL(computer.linked_pad, platform, "The arrival console did not link to the destination platform.")
+	TEST_ASSERT_EQUAL(platform.linked_console, computer, "The destination platform retained a different arrival console.")
 	TEST_ASSERT(!computer.landing_alarm.on, "The landing beacon started on without an incoming pod.")
 	var/obj/structure/supply_pod/pod = new(get_turf(receiver))
 	receiver.active_pod = pod
@@ -685,8 +721,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_failed_delivery/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the supply recovery test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the supply recovery test.")
 	var/turf/origin_turf = locate(8, 8, test_z)
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(origin_turf)
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
@@ -743,8 +779,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_touchdown_damage/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the pod impact test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the pod impact test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
 	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
@@ -789,7 +825,9 @@
 			TEST_ASSERT(chest.get_damage() > limb.get_damage(), "The chest did not receive the largest share of impact damage.")
 	TEST_ASSERT_NOTNULL(victim.throwing, "The impact did not throw the victim clear of the pod.")
 	TEST_ASSERT_EQUAL(victim.throwing.target_turf, clear_target, "The throw targeted an obstructed or non-adjacent tile.")
-	// The overmap has no gravity: verify that this bounded throw still stops on the adjacent tile.
+	// Allow enough simulated travel time to move and finalize the throw in zero gravity.
+	TEST_ASSERT(!victim.has_gravity(landing_turf), "The knockback test requires a zero-gravity landing area.")
+	victim.throwing.start_time = world.time - 1 SECOND
 	victim.throwing.tick()
 	TEST_ASSERT_EQUAL(victim.loc, clear_target, "The victim did not land on the free adjacent tile.")
 	TEST_ASSERT_NULL(victim.throwing, "The victim kept flying beyond the adjacent tile in zero gravity.")
@@ -819,8 +857,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_endpoint_deletion/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the endpoint deletion test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the endpoint deletion test.")
 	var/turf/origin_turf = locate(8, 8, test_z)
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(origin_turf)
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
@@ -868,8 +906,8 @@
 	var/timeout
 
 /datum/unit_test/supply_pod_scheduled_landing/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the scheduled landing test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the scheduled landing test.")
 	receiver = new(locate(8, 20, test_z))
 	platform = new(locate(14, 20, test_z))
 	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
@@ -962,8 +1000,8 @@
 	phoron_fuel = SUPPLY_POD_PHORON_PER_FLIGHT
 
 /datum/unit_test/supply_pod_away_drop/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the away drop test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the away drop test.")
 	var/obj/effect/overmap/visitable/supply_drop_test/home = new(locate(5, 5, test_z))
 	var/obj/effect/overmap/visitable/supply_drop_test/site = new(locate(6, 5, test_z))
 	site.map_z = list(test_z)
@@ -1101,8 +1139,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/personnel_pod_boarding/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the personnel boarding test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the personnel boarding test.")
 	var/turf/pod_turf = locate(8, 8, test_z)
 	var/obj/structure/supply_pod/personnel/pod = new(pod_turf)
 	var/mob/living/carbon/human/first = new(get_step(pod_turf, SOUTH))
@@ -1177,8 +1215,8 @@
 	groups = list("map", "overmap", "speech")
 
 /datum/unit_test/personnel_pod_speech/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the pod speech test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the pod speech test.")
 	var/turf/location = locate(8, 8, test_z)
 	var/obj/structure/supply_pod/personnel/pod = new(location)
 	var/mob/living/atom_say_test_listener/supply_pod/speaker = new(pod)
@@ -1227,8 +1265,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/personnel_pod_internal_mobs/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the internal passenger test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the internal passenger test.")
 	var/turf/pod_turf = locate(8, 8, test_z)
 	var/obj/structure/supply_pod/personnel/pod = new(pod_turf)
 	var/mob/living/carbon/human/ipc = new(get_step(pod_turf, SOUTH), SPECIES_IPC_G1)
@@ -1265,8 +1303,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/personnel_pod_pad_transfer/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the personnel transfer test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the personnel transfer test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
 	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
@@ -1313,8 +1351,8 @@
 	groups = list("map", "overmap")
 
 /datum/unit_test/supply_pod_salvage/start_test()
-	var/test_z = SSatlas.current_map.overmap_z
-	TEST_ASSERT(test_z, "An initialized overmap is required for the pod salvage test.")
+	var/test_z = get_supply_test_z()
+	TEST_ASSERT(test_z, "Could not prepare a test floor for the pod salvage test.")
 	var/turf/pod_turf = locate(8, 8, test_z)
 	for(var/pod_type in list(/obj/structure/supply_pod, /obj/structure/supply_pod/personnel))
 		for(var/construction_cost in list(SUPPLY_POD_METAL_COST, 12))
