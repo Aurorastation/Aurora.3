@@ -63,3 +63,4 @@
 		L.flash_pain(psi_taken * 1.5)
 	playsound(get_turf(user), 'sound/effects/psi/power_evoke.ogg', 100)
 	to_chat(L, SPAN_DANGER("You feel a headache split apart your mind!"))
+	try_deal_psychic_damage(L, user, psi_damage = -8, psi_sensitivity_multiplier = -1.5, adpi_chance = 10, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)

@@ -24,6 +24,9 @@
 	/// The chance per successful hit of triggering an ADPI message on the target.
 	var/adpi_chance = 0
 
+	/// The moodlet type applied by this projectile's psychic damage.
+	var/moodlet_type = /datum/moodlet/psiren_psi_damage
+
 /**
  * Variant psiren bullet type for Omens.
  * Almost no physical damage at all, but very high psychic damage.
@@ -47,7 +50,7 @@
 	if (. != BULLET_ACT_HIT || !firer)
 		return
 
-	try_deal_psychic_damage(target, firer, psi_damage, psi_sensitivity_multiplier, adpi_chance)
+	try_deal_psychic_damage(target, firer, psi_damage, psi_sensitivity_multiplier, adpi_chance, moodlet_type)
 
 /obj/effect/projectile/muzzle/laser/psiren
 	icon_state = "muzzle_scc" // I just like the pattern here

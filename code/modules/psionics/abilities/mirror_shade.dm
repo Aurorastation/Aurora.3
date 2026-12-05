@@ -79,6 +79,10 @@
 		return owner.examine(arglist(args))
 	return ..()
 
+/mob/living/simple_animal/hostile/mirror_shade/on_attack_mob(mob/hit_mob, obj/item/organ/external/limb)
+	. = ..()
+	try_deal_psychic_damage(hit_mob, owner || src, psi_damage = -4, psi_sensitivity_multiplier = -0.5, adpi_chance = 5, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)
+
 /mob/living/simple_animal/hostile/mirror_shade/Destroy()
 	owner = null
 	visible_message(SPAN_WARNING("[src] dissipates into nothingness, as if it were air all along!"))
