@@ -3653,10 +3653,10 @@
 /obj/structure/machinery/door/firedoor{
 	dir = 4
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
+/obj/effect/floor_decal/industrial/hatch_door/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/construction)
 "rg" = (
@@ -3769,7 +3769,9 @@
 /area/runtime/floor_two/main)
 "rP" = (
 /obj/structure/machinery/door/firedoor,
-/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/floor_decal/industrial/hatch_door/yellow{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/atmospherics)
 "rU" = (
@@ -4452,7 +4454,7 @@
 /obj/structure/machinery/door/firedoor{
 	dir = 4
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/floor_decal/industrial/hatch_door/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/construction)
 "vz" = (
@@ -4500,7 +4502,9 @@
 /area/shuttle/runtime)
 "vO" = (
 /obj/structure/machinery/door/firedoor,
-/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/floor_decal/industrial/hatch_door/yellow{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/construction)
 "vS" = (
@@ -4752,9 +4756,11 @@
 /area/runtime/floor_two/main)
 "xu" = (
 /obj/structure/machinery/door/firedoor,
-/obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
+	},
+/obj/effect/floor_decal/industrial/hatch_door/yellow{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/atmospherics)
@@ -5108,11 +5114,13 @@
 /area/runtime/floor_one/main)
 "zz" = (
 /obj/structure/machinery/door/firedoor,
-/obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/glass,
+/obj/effect/floor_decal/industrial/hatch_door/yellow{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/main)
 "zE" = (
