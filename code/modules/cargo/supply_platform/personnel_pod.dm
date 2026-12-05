@@ -1,7 +1,7 @@
 /obj/structure/supply_pod/personnel
 	name = "personnel drop pod"
 	icon_state = "transport_pod"
-	desc = "A reinforced, pressurized drop pod with two passenger seats. Click it to board, or use a grab or drag someone onto it to load them. Use grab intent to remove a passenger. Occupants can leave while it is docked."
+	desc = "A reinforced, pressurized drop pod with two passenger seats."
 	max_capacity = 2
 	open = TRUE
 	density = FALSE
@@ -66,8 +66,10 @@
 
 /obj/structure/supply_pod/personnel/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "Boarding takes five seconds. Loading another person with a grab or by dragging them onto the pod takes ten seconds."
+	. += "Click the docked pod to board. Boarding takes five seconds."
+	. += "Use a grab on the pod or drag someone onto it to load them. Loading another person takes ten seconds."
 	. += "Click the docked pod with grab intent to remove a passenger."
+	. += "Occupants can move or use Eject Personnel Pod to leave while the pod is docked."
 
 /obj/structure/supply_pod/personnel/remove_air(amount)
 	return cabin_air?.remove(amount)
