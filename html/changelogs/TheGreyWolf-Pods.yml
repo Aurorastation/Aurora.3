@@ -1,0 +1,7 @@
+author: TheGreyWolf
+
+delete-after: True
+
+changes:
+  - rscadd: "Added transport pods to the third deck of operations. They are one-way for landing zone dropping, or two way if their destination is a landing pad."
+  - rscadd: "Added a landing platform and a gravitational tether kits to the mining bay."
