@@ -2,6 +2,7 @@
 	name = "liquid-bag barricade"
 	desc = "An advanced version of sandbags, used in conflict since their inception in the late 2300s. These barricades are made of bags that contain non-newtonian liquid that hardens in response to projectile impacts. Easy to set up as well!"
 	icon_state = "sandbag1"
+	surface_height = 12
 	force_level_absorption = 15
 	health = BARRICADE_LIQUIDBAG_TRESHOLD_1
 	maxhealth = BARRICADE_LIQUIDBAG_TRESHOLD_1

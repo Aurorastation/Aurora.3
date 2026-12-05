@@ -1,6 +1,8 @@
 /obj/structure/table/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group || (height==0))
 		return TRUE
+	if(can_walk_onto_surface(mover))
+		return TRUE
 
 	if(mover?.movement_type & PHASING)
 		return TRUE
@@ -170,40 +172,16 @@
 	throw_things()
 
 
-/obj/structure/table/do_climb(var/mob/living/user)
-	if (!can_climb(user))
-		return
+/obj/structure/table/get_surface_height()
+	return flipped == 1 ? 0 : ..()
 
-	user.visible_message(
-	SPAN_WARNING("[user] starts climbing onto \the [src]!"),
-	SPAN_WARNING("You start climbing onto \the [src]!")
-	)
-	LAZYADD(climbers, user)
-
-	if(!do_after(user, user.get_conditioning_action_delay(2.5 SECONDS)))
-		LAZYREMOVE(climbers, user)
-		return
-
-	if (!can_climb(user, post_climb_check=1))
-		LAZYREMOVE(climbers, user)
-		return
-
-	user.forceMove(get_turf(src))
-
-	if (get_turf(user) == get_turf(src))
-		user.visible_message(
-		SPAN_WARNING("[user] climbs onto \the [src]!"),
-		SPAN_WARNING("You climb onto \the [src]!")
-		)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(H.a_intent != I_HELP || H.m_intent == M_RUN)
-				throw_things(H)
-			else if(H.is_diona() || H.species.get_bodytype() == BODYTYPE_IPC_INDUSTRIAL)
-				throw_things(H)
-		else if(!issmall(user) || isslime(user))
-			throw_things(user)
-	LAZYREMOVE(climbers, user)
+/obj/structure/table/on_climbed(mob/living/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/human = user
+		if(human.a_intent != I_HELP || human.m_intent == M_RUN || human.is_diona() || human.species.get_bodytype() == BODYTYPE_IPC_INDUSTRIAL)
+			throw_things(human)
+	else if(!issmall(user) || isslime(user))
+		throw_things(user)
 
 /obj/structure/table/mouse_drop_receive(atom/dropped, mob/user, params)
 	var/obj/item/stack/material/what = dropped
