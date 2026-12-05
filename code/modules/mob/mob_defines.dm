@@ -260,7 +260,7 @@
 	var/authed = TRUE
 	var/player_age = "Requires database"
 
-	///Override for sound_environmentironments. If this is set the user will always hear a specific type of reverb (Instead of the area defined reverb)
+	/// Mob reverb override; status effects can replace it.
 	var/sound_environment_override = SOUND_ENVIRONMENT_NONE
 
 	///the icon currently used for the typing indicator's bubble

@@ -4,7 +4,8 @@
 	no_light_control = 1
 	area_flags = AREA_FLAG_HIDE_FROM_HOLOMAP | AREA_FLAG_RAD_SHIELDED | AREA_FLAG_INDESTRUCTIBLE_TURFS
 	base_turf = /turf/simulated/floor/exoplanet/dirt_konyang
-	ambience = AMBIENCE_KONYANG_TRAFFIC
+	ambience = list()
+	forced_ambience = AMBIENCE_KONYANG_TRAFFIC
 	sound_environment = SOUND_ENVIRONMENT_CITY
 	is_outside = OUTSIDE_YES
 	var/lighting = FALSE //Is this area automatically lit?
@@ -22,14 +23,16 @@
 
 /area/point_verdant/coast
 	name = "Point Verdant - Waterside"
-	ambience = AMBIENCE_KONYANG_WATER
+	ambience = list()
+	forced_ambience = AMBIENCE_KONYANG_WATER
 	area_blurb = "The crashing sounds of waves on the shore punctuates the air. The vast ocean spreads out as far as the eye can see, looking almost flat."
 	lighting = TRUE
 
 /area/point_verdant/reservoir
 	name = "Point Verdant - Reservoir"
 	sound_environment = SOUND_ENVIRONMENT_PLAIN
-	ambience = AMBIENCE_KONYANG_WATER
+	ambience = list()
+	forced_ambience = AMBIENCE_KONYANG_WATER
 	lighting = TRUE
 
 /area/point_verdant/sewer
@@ -40,7 +43,8 @@
 /area/point_verdant/interior
 	name = "Point Verdant - Indoors"
 	sound_environment = SOUND_AREA_LARGE_SOFTFLOOR
-	ambience = AMBIENCE_KONYANG_RAIN_MUFFLED
+	ambience = list()
+	forced_ambience = AMBIENCE_KONYANG_RAIN_MUFFLED
 	is_outside = OUTSIDE_NO
 
 //Main city buildings

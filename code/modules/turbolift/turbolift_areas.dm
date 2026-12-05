@@ -6,7 +6,8 @@
 	requires_power = 0
 	station_area = TRUE
 	sound_environment = SOUND_AREA_SMALL_ENCLOSED
-	ambience = AMBIENCE_ELEVATOR
+	ambience = list()
+	forced_ambience = AMBIENCE_ELEVATOR
 
 	var/lift_floor_label = null
 	var/lift_floor_name = null

@@ -5,7 +5,8 @@
 	icon_state = "nature_showcase"
 	area_flags = AREA_FLAG_RAD_SHIELDED | AREA_FLAG_INDESTRUCTIBLE_TURFS | AREA_FLAG_PREVENT_PERSISTENT_TRASH
 	base_turf = /turf/simulated/floor/exoplanet/assunzione
-	ambience = AMBIENCE_KONYANG_TRAFFIC
+	ambience = list()
+	forced_ambience = AMBIENCE_KONYANG_TRAFFIC
 	sound_environment = SOUND_ENVIRONMENT_CITY
 	is_outside = OUTSIDE_NO
 
@@ -23,6 +24,7 @@
 	icon_state = "green"
 	sound_environment = SOUND_AREA_LARGE_ENCLOSED
 	ambience = AMBIENCE_HANGAR
+	forced_ambience = null
 	is_outside = OUTSIDE_NO
 	area_blurb = "With the interior curvature of the dome out of sight, it's easy to imagine you're on a normal, well-lit temperate world somewhere."
 
