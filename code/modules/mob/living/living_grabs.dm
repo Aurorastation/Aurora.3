@@ -98,7 +98,7 @@
 	if(HAS_TRAIT(src, TRAIT_AGGRESSIVE_GRAB) && grab_tag == /singleton/grab/normal/passive)
 		grab_tag = /singleton/grab/normal/aggressive
 
-	face_atom(target)
+	face_atom(target, TRUE)
 	var/obj/item/grab/G
 	if(ispath(grab_tag, /singleton/grab) && can_grab(target, get_target_zone(), defer_hand = defer_hand) && target.can_be_grabbed(src, get_target_zone(), defer_hand))
 		// Pulling objects stays free; initiating a mob grapple pays once, not on upgrades.

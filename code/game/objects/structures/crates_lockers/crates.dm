@@ -199,6 +199,7 @@
 		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to lift."))
 		return FALSE
 
+	user.face_atom(src, TRUE)
 	user.visible_message(SPAN_NOTICE("\The [user] braces and starts lifting \the [src]..."), SPAN_NOTICE("You brace and start lifting \the [src]..."))
 	if(!do_after(user, 1 SECOND, src, DO_UNIQUE))
 		return FALSE
@@ -304,13 +305,13 @@
 	// possible to hoist, but take proportionally longer.
 	var/timeneeded = clamp(2 SECONDS * max(1, get_effective_mass() / user.get_lift_capacity()), 2 SECONDS, 15 SECONDS)
 
+	user.face_atom(table, TRUE)
 	if (tablestatus == ABOVE_TABLE && Adjacent(table))
 		//Sliding along a tabletop we're already on. Instant and silent
 		timeneeded = 0
 		return TRUE
 	if (timeneeded > 0)
 		user.visible_message("[user] starts hoisting \the [src] onto \the [table].", "You start hoisting \the [src] onto \the [table]. This will take about [timeneeded * 0.1] seconds.")
-		user.face_atom(src)
 		if (!do_after(user, timeneeded, src))
 			return FALSE
 		else

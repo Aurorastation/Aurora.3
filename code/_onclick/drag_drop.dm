@@ -51,6 +51,10 @@
 		// 	if(!user.can_perform_action(src, interaction_flags_mouse_drop | over.interaction_flags_mouse_drop | BYPASS_ADJACENCY))
 		// 		return // is the mob not able to drag the object with both sides conditions applied
 
+	if(!istype(src, /atom/movable/screen) && !istype(over, /atom/movable/screen))
+		// Dragging something onto ourselves acts on the source (for example, lifting a crate).
+		user.face_atom(over == user ? src : over, TRUE)
+
 	mouse_drop_dragged(over, user, src_location, over_location, params)
 
 	over.mouse_drop_receive(src, user, params)

@@ -375,6 +375,7 @@
 		return FALSE
 	if(!item.dropsafety())
 		return FALSE
+	user.face_atom(src, TRUE)
 	if(user.unEquip(item, 0, loc)) // Items belong on the surface's turf, not inside the table.
 		user.make_item_drop_sound(item)
 		auto_align(item, params)

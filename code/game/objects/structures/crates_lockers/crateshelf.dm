@@ -130,6 +130,7 @@
 		to_chat(user, SPAN_NOTICE("The shelf is full."))
 		balloon_alert(user, "shelf full!")
 		return FALSE
+	user.face_atom(src, TRUE)
 	visible_message("\The [user] starts to put \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(do_after(user, use_delay, target = crate))
 		if(shelf_contents[next_free] != null)
@@ -157,6 +158,7 @@
 		balloon_alert(user, "shelf full!")
 		return FALSE
 	var/obj/structure/closet/crate/crate = carrier.stored_crate
+	user.face_atom(src, TRUE)
 	visible_message("\The [user] starts to put \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(!do_after(user, use_delay, target = carrier) || carrier.loc != user || carrier.stored_crate != crate || !user.Adjacent(src))
 		visible_message("\The [user] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
@@ -185,6 +187,7 @@
 	if(!unload_turf.Enter(crate)) // If moving the crate from the shelf to the desired turf would bump, don't do it! Thanks Kapu1178 for the help here. - Generic DM
 		to_chat(user, SPAN_NOTICE("There is no room for the crate."))
 		return FALSE
+	user.face_atom(src, TRUE)
 	visible_message("\The [user] starts unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(do_after(user, use_delay, target = crate))
 		if(!LAZYFIND(shelf_contents, crate))
@@ -210,6 +213,7 @@
 	if(user.get_lift_capacity() < crate.get_effective_mass())
 		to_chat(user, SPAN_WARNING("\The [crate] is too heavy for you to lift."))
 		return FALSE
+	user.face_atom(src, TRUE)
 	visible_message("\The [user] starts lifting \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(!do_after(user, use_delay, target = crate) || !user.Adjacent(src) || crate.loc != src || !LAZYFIND(shelf_contents, crate))
 		visible_message("\The [user] stops lifting \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)

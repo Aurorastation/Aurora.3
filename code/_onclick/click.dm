@@ -429,9 +429,13 @@
 
 // Simple helper to face what you clicked on, in case it should be needed in more than one place
 /mob/proc/face_atom(var/atom/A, var/force_face = FALSE)
-	if(!A || !x || !y || !A.x || !A.y) return
-	var/dx = A.x - x
-	var/dy = A.y - y
+	// Inventory objects have no direct map coordinates; face their containing turf.
+	var/turf/source_turf = get_turf(src)
+	var/turf/target_turf = get_turf(A)
+	if(!source_turf || !target_turf)
+		return
+	var/dx = target_turf.x - source_turf.x
+	var/dy = target_turf.y - source_turf.y
 
 	var/direction
 	if (loc == A.loc && A.atom_flags & ATOM_FLAG_CHECKS_BORDER)

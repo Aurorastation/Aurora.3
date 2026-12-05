@@ -46,6 +46,7 @@
 	return ..()
 
 /obj/item/pickaxe/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
 	force = force_unwielded
 	digspeed = digspeed_unwielded
@@ -55,12 +56,19 @@
 	update_icon()
 
 /obj/item/pickaxe/proc/wield()
+	var/mob/living/carbon/human/user = astype(loc)
+	if(!reserve_support_hand(user, support_type = /obj/item/pickaxe/offhand))
+		return FALSE
 	wielded = TRUE
 	force = force_wielded
 	digspeed = digspeed_wielded
 	if(src.wield_sound)
 		playsound(src.loc, wield_sound, 25, 1)
 	update_icon()
+	return TRUE
+
+/obj/item/pickaxe/on_support_lost()
+	unwield()
 
 /obj/item/pickaxe/update_icon()
 	..()
@@ -80,10 +88,6 @@
 
 /obj/item/pickaxe/dropped(mob/user)
 	. = ..()
-	//handles unwielding a twohanded weapon when dropped as well as clearing up the offhand
-	if(user)
-		for(var/obj/item/pickaxe/O in user.get_inactive_held_items())
-			O.unwield()
 	return unwield()
 
 /obj/item/pickaxe/pickup(mob/user)
@@ -104,7 +108,7 @@
 	else
 		return
 
-	if(!istype(user.get_active_hand(), src))
+	if(user.get_active_hand() != src)
 		to_chat(user, SPAN_WARNING("You need to be holding \the [src] in your active hand."))
 		return
 
@@ -112,20 +116,11 @@
 		unwield()
 		to_chat(user, SPAN_NOTICE("You are now carrying \the [src] with one hand."))
 
-		for(var/obj/item/pickaxe/O in user.get_inactive_held_items())
-			O.unwield()
-
 	else //Trying to wield it
-		if(!user.get_empty_hand_slot())
-			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
+		if(!wield())
+			to_chat(user, SPAN_WARNING("You need a free, usable hand to wield this."))
 			return
-		wield()
 		to_chat(user, SPAN_NOTICE("You grab \the [src] with two hands."))
-
-		var/obj/item/pickaxe/offhand/O = new(user) ////Let's reserve his other hand~
-		O.name = "[initial(name)] - offhand"
-		O.desc = "Your second grip on the [initial(name)]."
-		user.put_in_inactive_hand(O)
 
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
@@ -146,35 +141,14 @@
 		attack_self(usr)
 
 /obj/item/pickaxe/offhand
-	w_class = WEIGHT_CLASS_HUGE
-	icon = 'icons/obj/weapons.dmi'
-	icon_state = "offhand"
-	item_state = null
-	name = "offhand"
+	parent_type = /obj/item/offhand
 	simulated = FALSE
 	action_button_name = null
-	drop_sound = null
-	pickup_sound = null
-	equip_sound = null
 
 /obj/item/pickaxe/proc/copy_stats(obj/item/pickaxe/parent)
 	digspeed_wielded = parent.digspeed_wielded
 	excavation_amount = parent.excavation_amount
 	force = parent.force_wielded
-
-/obj/item/pickaxe/offhand/unwield()
-	if(ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/pickaxe/offhand/wield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
 
 /obj/item/pickaxe/hammer
 	name = "sledgehammer"

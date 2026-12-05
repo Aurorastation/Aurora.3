@@ -76,8 +76,19 @@
 	if(slot == get_active_held_item_slot())
 		return TRUE
 	var/obj/item/held = get_active_hand()
-	if(held && !istype(held, /obj/item/grab) && !held.can_swap_hands(src))
-		return FALSE
+	if(held && !istype(held, /obj/item/grab))
+		var/datum/hand_reservation/reservation = held.hand_reservation
+		// Selecting another limb leaves the reserved primary/support pair untouched.
+		var/keep_support = reservation && reservation.holder == src && slot != reservation.support_slot && reservation.validate()
+		if(!keep_support && !QDELETED(held) && !held.can_swap_hands(src))
+			return FALSE
+	// Enforce the same support-hand policy when returning from a tail or another pair.
+	var/obj/item/offhand/destination_grip = astype(get_equipped_item(slot))
+	var/datum/hand_reservation/destination_reservation = destination_grip?.reservation
+	if(destination_reservation && destination_reservation.holder == src && destination_reservation.validate())
+		var/obj/item/primary = destination_reservation.primary
+		if(primary != held && !istype(primary, /obj/item/grab) && !primary.can_swap_hands(src))
+			return FALSE
 	held_item_slot_selected = slot
 	for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
 		hand.update_icon()

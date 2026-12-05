@@ -32,10 +32,13 @@ movement/damage implementation and gameplay validation.
 Item wielding uses `/datum/hand_reservation` through `reserve_support_hand()` and
 `release_support_hand()`. A reservation records the item, holder, primary slot,
 and supporting slot; its offhand placeholder can occupy only that supporting
-slot. Guns, two-handed melee weapons, packages, ship ammunition, shock paddles, and
-fireman carries use this ownership model. `on_support_lost()` unwields a weapon or drops cargo
+slot. Guns, two-handed melee weapons, picks/drills, packages, ship ammunition,
+shock paddles, and fireman carries use this ownership model. `on_support_lost()` unwields a weapon or drops cargo
 that cannot be held with one hand. Never find and delete arbitrary offhands from
-the holder's other hands.
+the holder's other hands. Selecting a slot outside an item's reservation preserves
+its two-handed grip. Selecting its supporting slot applies the item's usual
+unwield/block rule, even when arriving from an unrelated hand or tail; selecting
+the primary slot again preserves the grip.
 
 Cargo picked up from the floor may reserve its support before equipping the
 primary item. That pending reservation must occupy the recorded primary slot

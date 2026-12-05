@@ -18,6 +18,7 @@
 		to_chat(src, SPAN_WARNING("You can barely lift \the [I] up, how do you expect to hand it over to someone?"))
 		return FALSE
 
+	face_atom(target, TRUE)
 	usr.visible_message(SPAN_NOTICE("\The [src] holds out \the [I] to \the [target]."), SPAN_NOTICE("You hold out \the [I] to \the [target], waiting for them to accept it."))
 
 	if(tgui_alert(target, "[src] wants to give you \a [I]. Will you accept it?", "Give", list("Yes","No")) == "No")
@@ -43,6 +44,7 @@
 		return
 
 	if(src.unEquip(I))
+		face_atom(target, TRUE)
 		I.on_give(src, target)
 		if(!QDELETED(I)) // if on_give deletes the item, we don't want runtimes below
 			target.put_in_hands(I) // If this fails it will just end up on the floor, but that's fitting for things like dionaea.
