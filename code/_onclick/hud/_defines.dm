@@ -25,6 +25,10 @@
 #define ui_back "CENTER-2:14,SOUTH:5"
 #define ui_rhand "CENTER-1:16,SOUTH:5"
 #define ui_lhand "CENTER:16,SOUTH:5"
+// Extra grips sit just above the contextual gun buttons.
+#define ui_rhand_upper "CENTER-1:16,SOUTH+2"
+#define ui_lhand_upper "CENTER:16,SOUTH+2"
+#define ui_tail ui_lhand_upper
 #define ui_equip "CENTER-1:16,SOUTH+1:5"
 #define ui_swaphand1 "CENTER-1:16,SOUTH+1:5"
 #define ui_swaphand2 "CENTER:16,SOUTH+1:5"

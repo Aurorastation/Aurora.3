@@ -143,6 +143,8 @@
 	canvas_icon = 'icons/mob/base_48.dmi'
 	bandages_icon = null
 	tail = null
+	has_tail_grip = FALSE
+	restricted_grasp_slots = null
 	tail_animation = null
 
 	unarmed_types = list(

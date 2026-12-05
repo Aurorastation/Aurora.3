@@ -608,7 +608,7 @@
 	// Reuse the existing side's artwork; upper-hand sprite states are not present.
 	icon_name = BP_L_HAND
 	overlay_slot_id = BP_L_HAND_UPPER
-	gripper_ui_loc = "CENTER:16,SOUTH+2:14"
+	gripper_ui_loc = ui_lhand_upper
 	gripper_ui_label = "UL"
 
 /obj/item/organ/external/hand/right/vaurca/upper
@@ -617,7 +617,7 @@
 	organ_tag = BP_R_HAND_UPPER
 	icon_name = BP_R_HAND
 	overlay_slot_id = BP_R_HAND_UPPER
-	gripper_ui_loc = "CENTER-1:16,SOUTH+2:14"
+	gripper_ui_loc = ui_rhand_upper
 	gripper_ui_label = "UR"
 
 /obj/item/organ/external/head/vaurca

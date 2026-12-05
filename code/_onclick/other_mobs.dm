@@ -16,6 +16,8 @@
  * Otherwise pretty standard.
  */
 /mob/living/carbon/human/UnarmedAttack(var/atom/A, var/proximity)
+	if(!can_fine_manipulate())
+		return
 
 	if(!..())
 		return
@@ -49,6 +51,8 @@
 	return
 
 /mob/living/carbon/human/RangedAttack(atom/A)
+	if(!can_fine_manipulate())
+		return FALSE
 	var/obj/item/clothing/gloves/GV = gloves
 	var/obj/item/clothing/glasses/GS = glasses
 

@@ -1649,13 +1649,13 @@
 	return TRUE
 
 /datum/unit_test/vaurca_extra_hands
-	name = "MOB: Vaurca have four anatomical hands and independent support pairs"
+	name = "MOB: Gyne Vaurca have four anatomical hands and independent support pairs"
 	groups = list("mob")
 
 /datum/unit_test/vaurca_extra_hands/start_test()
 	var/turf/T = get_turf(pick(GLOB.tdome1))
 	TEST_ASSERT(T, "No test turf is available.")
-	for(var/species_name in list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR))
+	for(var/species_name in list(SPECIES_VAURCA_BREEDER))
 		var/mob/living/carbon/human/user = new(T, species_name)
 		TEST_ASSERT_EQUAL(length(user.held_item_slots), 4, "[species_name] did not create four hand slots.")
 		var/list/locations = list()
@@ -1679,7 +1679,7 @@
 		qdel(first)
 		qdel(second)
 		qdel(user)
-	TEST_PASS("Vaurca anatomy supplies four mapped hands with distinct HUD slots and independent support reservations.")
+	TEST_PASS("Gyne Vaurca anatomy supplies four mapped hands with distinct HUD slots and independent support reservations.")
 	return TRUE
 
 /obj/item/grab/processing_test

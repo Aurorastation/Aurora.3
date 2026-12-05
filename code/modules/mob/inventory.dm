@@ -2,6 +2,10 @@
 /mob/proc/attack_ui(slot)
 	var/obj/item/W = get_active_hand()
 	var/obj/item/E = get_equipped_item(slot)
+	if(!can_fine_manipulate())
+		if(E && !W)
+			return restricted_hand_click(E)
+		return
 	if (istype(E))
 		if(istype(W))
 			E.attackby(W,src)
@@ -482,6 +486,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	return FALSE
 
 /mob/living/carbon/throw_item(atom/target)
+	if(!can_fine_manipulate() || !can_use_held_item(get_active_hand()))
+		return FALSE
 	if(stat || !target || istype(target, /atom/movable/screen))
 		return FALSE
 

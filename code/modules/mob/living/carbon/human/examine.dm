@@ -143,7 +143,7 @@
 		var/hand_text = "[get_pronoun("He")] [get_pronoun("has")] [icon2html(held, user)]"
 		if(blood)
 			hand_text += " [fluid_color_type_map(blood)]-stained"
-		hand_text += " <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(held)]'>\a [held]</a> in [get_pronoun("his")] [limb.name].\n"
+		hand_text += " <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(held)]'>\a [held]</a> in [get_pronoun("his")] [slot.display_name || limb.name].\n"
 		if(blood)
 			hand_text = SPAN_WARNING(hand_text)
 		msg += hand_text

@@ -425,6 +425,8 @@
 
 ///proc version to finish /mob/verb/mode() execution. used in case the proc needs to be queued for the tick after its first called
 /mob/proc/execute_mode()
+	if(!can_fine_manipulate() || !can_use_held_item(get_active_hand()))
+		return
 	var/obj/item/I = get_active_hand()
 	if(istype(I))
 		I.attack_self(src)
@@ -1167,12 +1169,16 @@
 
 /mob/living/verb/unique_action()
 	set hidden = 1
+	if(!can_use_held_item(get_active_hand()))
+		return
 	var/obj/item/gun/dakka = get_active_hand()
 	if(istype(dakka))
 		dakka.unique_action(src)
 
 /mob/living/verb/toggle_firing_mode()
 	set hidden = 1
+	if(!can_use_held_item(get_active_hand()))
+		return
 	var/obj/item/gun/dakka = get_active_hand()
 	if(istype(dakka))
 		dakka.toggle_firing_mode(src)

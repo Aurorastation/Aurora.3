@@ -7,14 +7,14 @@
 		return FALSE
 	if(isanimal(user) && !istype(user, /mob/living/simple_animal/hostile))
 		return FALSE
-	if(user.incapacitated() || !user.Adjacent(src))
+	if(user.incapacitated() || !user.Adjacent(src) || !user.can_fine_manipulate())
 		return FALSE
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/has_working_hand = FALSE
 		for(var/slot in H.held_item_slots)
 			var/obj/item/organ/external/hand = H.organs_by_name[slot]
-			if(hand && hand.is_usable())
+			if(hand && hand.is_usable() && H.can_fine_manipulate(slot))
 				has_working_hand = TRUE
 				break
 		if(!has_working_hand)
@@ -33,7 +33,8 @@
 	for(var/slot in held_item_slots)
 		var/obj/item/organ/external/hand = organs_by_name[slot]
 		if(hand && !hand.is_stump())
-			slots[slot] = capitalize_first_letters(hand.name)
+			var/datum/inventory_slot/hand_slot = held_item_slots[slot]
+			slots[slot] = capitalize_first_letters(hand_slot.display_name || hand.name)
 	if(handcuffed)
 		slots["[slot_handcuffed_str]"] = "Handcuffs"
 	if(legcuffed)

@@ -34,6 +34,8 @@ This calls [atom/proc/tool_act], among others.
 
 //I would prefer to rename this to attack(), but that would involve touching hundreds of files.
 /obj/item/proc/resolve_attackby(atom/A, mob/user, var/click_parameters)
+	if(!user.can_use_held_item(src))
+		return TRUE
 	pre_attack(A, user)
 	add_fingerprint(user)
 	log_attack("[A] at [A?.loc]/[A.x]-[A.y]-[A.z] got ITEM attacked by [usr]/[usr?.ckey] on INTENT [usr?.a_intent] with [src]")

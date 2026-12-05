@@ -113,6 +113,7 @@
 	return FALSE
 
 /datum/species/bug/type_c
+	restricted_grasp_slots = null // Gynes retain full manipulation with all four hands.
 	name = SPECIES_VAURCA_BREEDER
 	short_name = "vab"
 	name_plural = "Type CB"

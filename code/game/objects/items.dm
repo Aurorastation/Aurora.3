@@ -404,6 +404,10 @@
 
 /obj/item/attack_hand(mob/user)
 	. = ..()
+	return try_pickup(user)
+
+/// Shared pickup path, without item-specific activation or manipulation.
+/obj/item/proc/try_pickup(mob/user)
 	if(!user)
 		return
 	if(ishuman(user))
@@ -420,6 +424,8 @@
 		if(!temp)
 			to_chat(user, SPAN_NOTICE("You try to use your hand, but realize it is no longer attached!"))
 			return
+	if(!user.can_fine_manipulate() && !mob_can_equip(user, user.get_active_held_item_slot()))
+		return
 	if(!do_additional_pickup_checks(user))
 		return
 	var/obj/item/storage/S
@@ -738,6 +744,11 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 		can_hold = !!LAZYACCESS(L.held_item_slots, slot)
 
 	var/mob/living/carbon/human/H = M
+	if(can_hold && !H.can_fine_manipulate(slot))
+		if(w_class > WEIGHT_CLASS_SMALL || istype(src, /obj/item/grab) || istype(src, /obj/item/offhand))
+			if(!disable_warning)
+				to_chat(H, SPAN_WARNING("That grip can only carry pocket-sized items."))
+			return FALSE
 	var/list/mob_equip = list()
 
 	if(!can_hold)
@@ -853,6 +864,8 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 //The default action is attack_self().
 //Checks before we get to here are: mob is alive, mob is not restrained, paralyzed, asleep, resting, laying, item is on the mob.
 /obj/item/proc/ui_action_click()
+	if(!usr.can_use_held_item(src))
+		return
 	attack_self(usr)
 
 /**

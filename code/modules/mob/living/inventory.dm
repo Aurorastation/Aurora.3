@@ -2,6 +2,7 @@
 	var/slot_id
 	var/ui_loc
 	var/ui_label
+	var/display_name
 	var/overlay_slot
 	var/obj/item/holding
 
@@ -250,7 +251,7 @@
 
 /// Reserve a specific free hand; pending pickup must subsequently occupy the active hand.
 /obj/item/proc/reserve_support_hand(mob/living/user, allow_unheld = FALSE, support_type = /obj/item/offhand)
-	if(!ishuman(user) || QDELETED(src) || !ispath(support_type, /obj/item/offhand))
+	if(!ishuman(user) || !user.can_fine_manipulate() || QDELETED(src) || !ispath(support_type, /obj/item/offhand))
 		return FALSE
 	if(hand_reservation)
 		return hand_reservation.holder == user && istype(hand_reservation.support, support_type) && hand_reservation.validate()
@@ -260,9 +261,11 @@
 		main_slot = user.get_active_held_item_slot()
 		if(!allow_unheld || !user.Adjacent(src) || !main_slot || user.get_equipped_item(main_slot))
 			return FALSE
+	if(!user.can_fine_manipulate(main_slot))
+		return FALSE
 	var/free_slot
 	for(var/slot in user.get_empty_hand_slots())
-		if(slot != main_slot)
+		if(slot != main_slot && user.can_fine_manipulate(slot))
 			free_slot = slot
 			break
 	if(!free_slot)
@@ -294,3 +297,48 @@
 
 /obj/item/proc/on_support_lost()
 	return
+
+/// Slot selection and carrying remain available when a gripper lacks dexterity.
+/mob/proc/can_fine_manipulate(slot)
+	return TRUE
+
+/mob/living/carbon/human/can_fine_manipulate(slot)
+	if(isnull(slot))
+		slot = get_active_held_item_slot()
+	return !(slot in species?.restricted_grasp_slots)
+
+/// Check the actual grip as well as the selected one, including HUD actions.
+/// Worn and implanted items do not use a carrying slot.
+/mob/proc/can_use_held_item(obj/item/item)
+	var/slot = get_bp_holding(item)
+	return !slot || (can_fine_manipulate() && can_fine_manipulate(slot))
+
+/mob/proc/restricted_hand_click(atom/target, params)
+	return
+
+/mob/living/carbon/human/restricted_hand_click(atom/target, params)
+	if(!target || !target.Adjacent(src))
+		return
+	var/obj/item/organ/external/gripper = get_active_hand_organ()
+	if(!gripper || !gripper.is_usable())
+		return
+	var/obj/item/held = get_active_hand()
+	if(held)
+		if(isturf(loc) && istype(target, /obj/structure/table))
+			var/obj/structure/table/surface = target
+			surface.place_item(held, src, params)
+		return
+	if(isitem(target))
+		if(ismob(target.loc) && target.loc != src)
+			return
+		var/personal_depth = target.storage_depth(src)
+		var/personal_item = personal_depth != -1 && personal_depth <= 1
+		var/open_storage_item = s_active && target.loc == s_active && s_active.Adjacent(src)
+		var/turf_depth = target.storage_depth_turf()
+		if(!personal_item && !open_storage_item && (!isturf(loc) || turf_depth == -1 || turf_depth > 1))
+			return
+		var/obj/item/item = target
+		// Use pickup directly: attack_hand overrides can operate devices or split stacks.
+		item.try_pickup(src)
+	else if(isturf(loc) && target.allow_restricted_hand_interaction)
+		target.attack_hand(src)

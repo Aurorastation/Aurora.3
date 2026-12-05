@@ -134,6 +134,8 @@
 	if(!(owner in usr))
 		return 1
 
+	if(!usr.can_use_held_item(owner))
+		return TRUE
 	owner.ui_action_click()
 	return 1
 
@@ -566,8 +568,12 @@
 		side_state = "hand_[is_left ? BP_L_HAND : BP_R_HAND]"
 	ClearOverlays()
 	AddOverlays(side_state)
-	if(inv_slot.ui_label && icon_exists(icon, "hand_[inv_slot.ui_label]"))
-		AddOverlays("hand_[inv_slot.ui_label]")
+	maptext = ""
+	if(inv_slot.ui_label)
+		if(icon_exists(icon, "hand_[inv_slot.ui_label]"))
+			AddOverlays("hand_[inv_slot.ui_label]")
+		else
+			maptext = MAPTEXT("[inv_slot.ui_label]")
 	if(slot_id == L.get_active_held_item_slot())
 		AddOverlays("hand_selected")
 

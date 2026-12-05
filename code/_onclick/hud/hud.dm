@@ -402,7 +402,8 @@ GLOBAL_LIST(global_huds)
 			inv_box = new /atom/movable/screen/inventory/hand()
 			inv_box.hud = src
 
-		inv_box.name = parse_zone(bp)
+		inv_box.name = inv_slot.display_name || parse_zone(bp)
+		inv_box.desc = target.can_fine_manipulate(bp) ? "" : "Can carry pocket-sized items and press buttons, but cannot use held items or perform fine manipulation."
 		inv_box.icon = ui_style
 		inv_box.icon_state = "hand_base"
 

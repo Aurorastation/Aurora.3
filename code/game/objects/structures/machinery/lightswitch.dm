@@ -2,6 +2,7 @@
 // can have multiple per area
 // can also operate on non-loc area through "otherarea" var
 /obj/structure/machinery/light_switch
+	allow_restricted_hand_interaction = TRUE
 	name = "light switch"
 	desc = "It turns lights on and off. What are you, simple?"
 	icon = 'icons/obj/machinery/button.dmi'

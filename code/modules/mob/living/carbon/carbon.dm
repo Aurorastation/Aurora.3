@@ -100,7 +100,7 @@
 		if(user.last_special <= world.time)
 			user.last_special = world.time + 50
 			var/obj/item/I = user.get_active_hand()
-			if(I && I.force)
+			if(I && I.force && user.can_use_held_item(I))
 				var/d = rand(round(I.force / 4), I.force)
 				if(istype(src, /mob/living/carbon/human))
 					var/mob/living/carbon/human/H = src

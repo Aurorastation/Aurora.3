@@ -406,6 +406,10 @@
 	)
 
 	var/list/reverse_limb_mapping
+	/// Carry-only grippers: pocket-sized items, no tools, attacks, or supporting grips.
+	var/list/restricted_grasp_slots
+	/// The tail grip is supported by the existing lower-body organ.
+	var/has_tail_grip = FALSE
 
 	var/list/natural_armor
 
@@ -620,6 +624,10 @@
 		var/limb_path = organ_data["path"]
 		var/obj/item/organ/O = new limb_path(H)
 		organ_data["descriptor"] = O.name
+
+	if(has_tail_grip && tail)
+		var/obj/item/organ/external/groin/lower_body = H.organs_by_name[BP_GROIN]
+		lower_body?.register_tail_grip()
 
 	for(var/organ_tag in has_organ)
 		var/organ_type = has_organ[organ_tag]

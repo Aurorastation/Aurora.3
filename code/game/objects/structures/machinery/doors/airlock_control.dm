@@ -226,6 +226,7 @@
 	command = "cycle_exterior"
 
 /obj/structure/machinery/access_button
+	allow_restricted_hand_interaction = TRUE
 	name = "access button"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_button_standby"

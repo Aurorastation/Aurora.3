@@ -54,6 +54,7 @@
 
 // Button. No HTML interface, just calls the associated lift to its floor.
 /obj/structure/lift/button
+	allow_restricted_hand_interaction = TRUE
 	name = "elevator button"
 	desc = "A call button for an elevator. Be sure to hit it three hundred times."
 	icon_state = "button"

@@ -352,6 +352,7 @@
 			button.open()
 
 /obj/structure/machinery/leviathan_button
+	allow_restricted_hand_interaction = TRUE
 	name = "leviathan fire button"
 	desc = "The button that controls the Leviathan's firing mechanism."
 	icon = 'icons/obj/machinery/ship_guns/zat_confirmation_terminals.dmi'

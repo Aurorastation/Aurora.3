@@ -319,7 +319,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/proc/special_check(var/mob/user)
 	if(!isliving(user))
 		return FALSE
-	if(!user.IsAdvancedToolUser())
+	if(!user.IsAdvancedToolUser() || !user.can_fine_manipulate() || !user.can_use_held_item(src))
 		return FALSE
 
 	if(user.is_pacified())

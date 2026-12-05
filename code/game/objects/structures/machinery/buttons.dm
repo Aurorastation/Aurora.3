@@ -1,4 +1,5 @@
 /obj/structure/machinery/button
+	allow_restricted_hand_interaction = TRUE
 	name = "button"
 	icon = 'icons/obj/machinery/button.dmi'
 	icon_state = "launcherbtt"

@@ -17,6 +17,8 @@
 	var/flags_1 = NONE
 	///Intearaction flags
 	var/interaction_flags_atom = NONE
+	/// Simple physical controls usable by tails and coarse graspers.
+	var/allow_restricted_hand_interaction = FALSE
 
 	var/update_icon_on_init	= FALSE // Default to 'no'.
 

@@ -7,6 +7,9 @@ This saves us from having to call add_fingerprint() any time something is put in
 	set name = "quick-equip"
 	set hidden = 1
 
+	if(!can_fine_manipulate())
+		return
+
 	var/cancelled = FALSE
 	SEND_SIGNAL(src, COMSIG_INPUT_KEY_QUICK_EQUIP, &cancelled)
 	if (cancelled)

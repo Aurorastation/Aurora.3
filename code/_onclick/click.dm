@@ -74,6 +74,9 @@
 
 	/* END Aurora snowflake */
 
+	if((LAZYACCESS(modifiers, ALT_CLICK) || LAZYACCESS(modifiers, CTRL_CLICK)) && (!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A))))
+		return
+
 	if(LAZYACCESS(modifiers, SHIFT_CLICK))
 		if(LAZYACCESS(modifiers, MIDDLE_CLICK))
 			ShiftMiddleClickOn(A)
@@ -109,6 +112,8 @@
 
 	/* START Aurora snowflake */
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
+		if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
+			return
 		RightClickOn(A)
 		return TRUE
 	/* END Aurora snowflake */
@@ -121,12 +126,23 @@
 		RestrainedClickOn(A)
 		return 1
 
+	if(!can_fine_manipulate())
+		return restricted_hand_click(A, params)
+	if(isitem(A) && !can_use_held_item(A))
+		// Transfer a carried item into a real hand before operating it.
+		if(!get_active_hand())
+			var/obj/item/carried_item = A
+			carried_item.try_pickup(src)
+		return
+
 	if(in_throw_mode && (isturf(A) || isturf(A.loc)) && throw_item(A))
 		trigger_aiming(TARGET_CAN_CLICK)
 		throw_mode_off()
 		return TRUE
 
 	var/obj/item/W = get_active_hand()
+	if(W && !can_use_held_item(W))
+		return
 
 	if(W == A)
 		if(LAZYACCESS(modifiers, RIGHT_CLICK))
@@ -280,6 +296,8 @@
  * Mainly used for swapping hands
  */
 /mob/proc/MiddleClickOn(atom/A, params)
+	if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
+		return swap_hand()
 	. = SEND_SIGNAL(src, COMSIG_MOB_MIDDLECLICKON, A, params)
 	if(. & COMSIG_MOB_CANCEL_CLICKON)
 		return

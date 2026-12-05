@@ -128,6 +128,8 @@
 		BP_R_FOOT = list("path" = /obj/item/organ/external/foot/right/vaurca)
 		)
 
+	restricted_grasp_slots = list(BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+
 	limb_mapping = list(
 		BP_L_ARM = list(BP_L_ARM),
 		BP_R_ARM = list(BP_R_ARM),

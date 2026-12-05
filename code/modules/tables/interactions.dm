@@ -364,14 +364,22 @@
 							visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 				return
 
-	if(!attacking_item.dropsafety())
-		return
+	place_item(attacking_item, user, params)
 
-	// Placing stuff on tables
-	if(user.unEquip(attacking_item, 0, loc)) //Loc is intentional here so we don't forceMove() items into oblivion
-		user.make_item_drop_sound(attacking_item)
-		auto_align(attacking_item, params)
-		return
+/// Shared placement for ordinary hands and carry-only grips, without tool interactions.
+/obj/structure/table/proc/place_item(obj/item/item, mob/user, params)
+	if(QDELETED(item) || !user || user.get_active_hand() != item || !user.Adjacent(src))
+		return FALSE
+	if(can_plate && !material)
+		to_chat(user, SPAN_WARNING("There's nothing to put \the [item] on! Try adding plating to \the [src] first."))
+		return FALSE
+	if(!item.dropsafety())
+		return FALSE
+	if(user.unEquip(item, 0, loc)) // Items belong on the surface's turf, not inside the table.
+		user.make_item_drop_sound(item)
+		auto_align(item, params)
+		return TRUE
+	return FALSE
 
 /// Amount of cells per row/column in grid
 #define CELLS 8

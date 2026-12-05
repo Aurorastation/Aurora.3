@@ -67,6 +67,8 @@
 	return ..(user, grab_tag, defer_hand)
 
 /mob/living/proc/make_grab(atom/movable/target, grab_tag = null, defer_hand = FALSE, grab_type = /obj/item/grab)
+	if(!can_fine_manipulate())
+		return
 	var/atom/movable/original_target = target
 	var/mob/grabbing_mob = (ismob(target) && target)
 	while(istype(grabbing_mob) && grabbing_mob.buckled_to)

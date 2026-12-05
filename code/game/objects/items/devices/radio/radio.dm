@@ -632,6 +632,9 @@ var/global/list/default_interrogation_channels = list(
 
 	if(ismob(M))
 		var/mob/speaker_mob = M
+		var/grip_slot = speaker_mob.get_bp_holding(src)
+		if(grip_slot && !speaker_mob.can_fine_manipulate(grip_slot))
+			return FALSE
 		if(speaker_mob.restrained() && !ignore_restrained)
 			to_chat(M, SPAN_WARNING("You can't speak into \the [src.name] while restrained."))
 			return FALSE

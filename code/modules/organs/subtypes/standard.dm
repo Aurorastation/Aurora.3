@@ -50,12 +50,26 @@
 	if(owner.species.tail)
 		tail_storage = new /obj/item/storage/internal/tail(src)
 
+/obj/item/organ/external/groin/proc/register_tail_grip()
+	if(owner?.species.has_tail_grip && owner.species.tail)
+		owner.add_held_item_slot(limb_name, ui_tail, BP_R_HAND, "T")
+		var/datum/inventory_slot/slot = owner.held_item_slots[limb_name]
+		slot.display_name = "tail"
+		owner.hud_used?.rebuild_hands(list(limb_name), FALSE)
+
+/obj/item/organ/external/groin/replaced(mob/living/carbon/human/target)
+	. = ..()
+	register_tail_grip()
+
 /obj/item/organ/external/groin/Destroy()
+	if(owner && !QDELETED(owner))
+		owner.remove_held_item_slot(limb_name)
 	if(owner?.species.tail)
 		QDEL_NULL(tail_storage)
 	return ..()
 
 /obj/item/organ/external/groin/removed()
+	owner?.remove_held_item_slot(limb_name)
 	. = ..()
 	if(owner?.species.tail)
 		for(var/thing in tail_storage)
