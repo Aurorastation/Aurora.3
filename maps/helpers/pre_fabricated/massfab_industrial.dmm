@@ -21,7 +21,7 @@
 /obj/structure/table/steel,
 /obj/item/storage/belt/mining,
 /obj/item/gps/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "aS" = (
 /obj/structure/machinery/door/urban/glass_sliding/double{
@@ -34,21 +34,21 @@
 	dir = 5
 	},
 /obj/structure/machinery/suit_cycler/mining/prepared,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "bx" = (
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 10
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "bR" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 9
 	},
 /obj/structure/machinery/suit_cycler/mining/prepared,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "bS" = (
 /obj/structure/chainlink_fence{
@@ -61,7 +61,7 @@
 	dir = 9
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ca" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -73,7 +73,7 @@
 /obj/structure/table/steel,
 /obj/item/storage/firstaid/large/stab,
 /obj/item/storage/firstaid/regular,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "cv" = (
 /obj/structure/machinery/light{
@@ -98,7 +98,7 @@
 	},
 /obj/structure/table/standard,
 /obj/item/storage/box/fancy/tray/machinist,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "cY" = (
 /obj/structure/machinery/light{
@@ -115,7 +115,7 @@
 	dir = 6
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dL" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -130,7 +130,7 @@
 /obj/item/clothing/glasses/welding,
 /obj/item/clothing/head/welding,
 /obj/item/clothing/head/welding,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dN" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -142,14 +142,14 @@
 /obj/structure/machinery/light{
 	name = "adjusted light fixture"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dP" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 1
 	},
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dQ" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -165,7 +165,7 @@
 /obj/structure/table/steel,
 /obj/item/storage/firstaid/large/stab,
 /obj/item/storage/firstaid/regular,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dY" = (
 /obj/structure/sink{
@@ -189,7 +189,7 @@
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "gh" = (
 /obj/structure/machinery/door/urban,
@@ -204,7 +204,7 @@
 	dir = 6
 	},
 /obj/structure/ore_box,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "hV" = (
 /obj/structure/machinery/light/floor{
@@ -221,7 +221,7 @@
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ke" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -238,7 +238,7 @@
 /obj/item/robotanalyzer,
 /obj/item/stack/cable_coil,
 /obj/item/stack/cable_coil,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "kP" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -254,7 +254,7 @@
 /obj/structure/table/steel,
 /obj/item/storage/firstaid/large/stab,
 /obj/item/storage/firstaid/regular,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "lF" = (
 /turf/simulated/floor/wood,
@@ -272,11 +272,11 @@
 	dir = 6
 	},
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "mt" = (
 /obj/effect/floor_decal/spline/plain/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "mz" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -292,7 +292,7 @@
 /obj/structure/table/steel,
 /obj/item/pickaxe/drill,
 /obj/item/material/hatchet/machete/steel,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "mK" = (
 /obj/structure/machinery/door/urban{
@@ -323,7 +323,7 @@
 	name = "adjusted light fixture";
 	pixel_x = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "pg" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -343,7 +343,7 @@
 /obj/item/stack/material/steel/full,
 /obj/item/stack/material/glass/reinforced/full,
 /obj/item/stack/material/plasteel/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "qn" = (
 /obj/structure/machinery/door/airlock/mining{
@@ -356,7 +356,7 @@
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "qD" = (
 /obj/structure/sink{
@@ -396,23 +396,23 @@
 /obj/item/tank/oxygen,
 /obj/item/clothing/suit/space/void/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "sA" = (
 /obj/effect/floor_decal/spline/plain/orange,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "sS" = (
 /obj/effect/floor_decal/spline/plain/yellow,
 /obj/structure/machinery/vending/tool,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "sU" = (
 /obj/effect/floor_decal/spline/plain/orange,
 /obj/structure/table/steel,
 /obj/item/storage/belt/mining,
 /obj/item/gps/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "sW" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -427,7 +427,7 @@
 	},
 /obj/structure/table/standard,
 /obj/item/storage/box/fancy/tray/machinist,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "uw" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -443,7 +443,7 @@
 /obj/structure/table/steel,
 /obj/item/storage/firstaid/large/stab,
 /obj/item/storage/firstaid/regular,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "uA" = (
 /obj/structure/closet/crate/bin/urban/dumpster,
@@ -462,7 +462,7 @@
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "uT" = (
 /obj/effect/floor_decal/spline/plain/yellow,
@@ -480,14 +480,14 @@
 /obj/item/stack/material/steel/full,
 /obj/item/stack/material/glass/reinforced/full,
 /obj/item/stack/material/plasteel/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ve" = (
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 4
 	},
 /obj/structure/machinery/vending/tool,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "vh" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -501,7 +501,7 @@
 /obj/structure/machinery/light{
 	name = "adjusted light fixture"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "vo" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -512,7 +512,7 @@
 	},
 /obj/structure/table/standard,
 /obj/item/storage/box/fancy/tray/machinist,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "vL" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -528,7 +528,7 @@
 /obj/structure/table/standard,
 /obj/item/storage/box/masks,
 /obj/item/storage/box/gloves,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "vX" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -544,7 +544,7 @@
 /obj/structure/table/steel,
 /obj/item/pickaxe/drill,
 /obj/item/material/hatchet/machete/steel,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "wE" = (
 /turf/simulated/floor/concrete,
@@ -562,7 +562,7 @@
 /obj/item/clothing/glasses/welding,
 /obj/item/clothing/head/welding,
 /obj/item/clothing/head/welding,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "xP" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -579,7 +579,7 @@
 /obj/item/robotanalyzer,
 /obj/item/stack/cable_coil,
 /obj/item/stack/cable_coil,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "xW" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -599,7 +599,7 @@
 /obj/item/stack/material/steel/full,
 /obj/item/stack/material/glass/reinforced/full,
 /obj/item/stack/material/plasteel/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "xX" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -612,14 +612,14 @@
 /obj/item/tank/oxygen,
 /obj/item/clothing/suit/space/void/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "yD" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 5
 	},
 /obj/structure/ore_box,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "zl" = (
 /obj/structure/machinery/door/urban,
@@ -633,7 +633,7 @@
 	dir = 5
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Av" = (
 /obj/structure/machinery/door/urban{
@@ -663,7 +663,7 @@
 "Dj" = (
 /obj/effect/floor_decal/spline/plain/orange,
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Du" = (
 /obj/structure/chainlink_fence,
@@ -679,7 +679,7 @@
 /obj/structure/table/standard,
 /obj/item/storage/box/masks,
 /obj/item/storage/box/gloves,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "DK" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -692,14 +692,14 @@
 /obj/item/tank/oxygen,
 /obj/item/clothing/suit/space/void/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "DL" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 9
 	},
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "DO" = (
 /obj/structure/machinery/door/airlock/engineering{
@@ -714,7 +714,7 @@
 /obj/structure/table/steel,
 /obj/item/storage/belt/mining,
 /obj/item/gps/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Ep" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -723,14 +723,14 @@
 /obj/structure/table/steel,
 /obj/item/storage/belt/mining,
 /obj/item/gps/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "EV" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 10
 	},
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Fs" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -742,7 +742,7 @@
 /obj/structure/table/steel,
 /obj/item/pickaxe/drill,
 /obj/item/material/hatchet/machete/steel,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Gv" = (
 /obj/structure/chainlink_fence,
@@ -765,14 +765,14 @@
 /obj/structure/table/standard,
 /obj/item/storage/box/masks,
 /obj/item/storage/box/gloves,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "GO" = (
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 8
 	},
 /obj/structure/machinery/vending/tool,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Hp" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -781,14 +781,14 @@
 /obj/item/clothing/shoes/sneakers/black{
 	pixel_y = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "HD" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 4
 	},
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "IO" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -805,7 +805,7 @@
 /obj/item/robotanalyzer,
 /obj/item/stack/cable_coil,
 /obj/item/stack/cable_coil,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "IS" = (
 /obj/effect/map_effect/window_spawner/full/wood,
@@ -825,7 +825,7 @@
 /obj/structure/table/standard,
 /obj/item/storage/box/masks,
 /obj/item/storage/box/gloves,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Jr" = (
 /obj/structure/table/standard,
@@ -840,14 +840,14 @@
 	dir = 6
 	},
 /obj/structure/machinery/suit_cycler/mining/prepared,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "LJ" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 10
 	},
 /obj/structure/machinery/suit_cycler/mining/prepared,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Me" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -862,14 +862,14 @@
 	},
 /obj/structure/table/standard,
 /obj/item/storage/box/fancy/tray/machinist,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Nn" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 10
 	},
 /obj/structure/ore_box,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Nz" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -885,7 +885,7 @@
 /obj/structure/table/steel,
 /obj/item/pickaxe/drill,
 /obj/item/material/hatchet/machete/steel,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Os" = (
 /obj/structure/chainlink_fence{
@@ -913,7 +913,7 @@
 	name = "adjusted light fixture";
 	pixel_y = 19
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "PF" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -928,14 +928,14 @@
 /obj/item/clothing/glasses/welding,
 /obj/item/clothing/head/welding,
 /obj/item/clothing/head/welding,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Qj" = (
 /obj/structure/machinery/seed_storage/garden,
 /turf/simulated/floor/wood,
 /area/space)
 "QP" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "QU" = (
 /turf/simulated/wall/shuttle/scc_space_ship,
@@ -945,7 +945,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/vending/tool,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "RC" = (
 /obj/structure/machinery/light/floor{
@@ -959,14 +959,14 @@
 	dir = 5
 	},
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "RR" = (
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 9
 	},
 /obj/structure/ore_box,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "SP" = (
 /obj/structure/machinery/biogenerator/small/south,
@@ -995,7 +995,7 @@
 	name = "adjusted light fixture";
 	pixel_x = -10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Ut" = (
 /obj/structure/chainlink_fence{
@@ -1010,7 +1010,7 @@
 /obj/effect/floor_decal/spline/plain/orange{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Vh" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -1023,7 +1023,7 @@
 /obj/item/tank/oxygen,
 /obj/item/clothing/suit/space/void/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Vo" = (
 /obj/structure/chainlink_fence{
@@ -1054,7 +1054,7 @@
 	name = "adjusted light fixture";
 	pixel_x = -10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "VU" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -1072,7 +1072,7 @@
 	name = "adjusted light fixture";
 	pixel_y = 19
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Wj" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
@@ -1088,7 +1088,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "XY" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -1106,7 +1106,7 @@
 	name = "adjusted light fixture";
 	pixel_x = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Yc" = (
 /obj/structure/machinery/light{
@@ -1131,7 +1131,7 @@
 /obj/item/clothing/glasses/welding,
 /obj/item/clothing/head/welding,
 /obj/item/clothing/head/welding,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Yu" = (
 /obj/effect/floor_decal/spline/plain/orange{
@@ -1148,13 +1148,13 @@
 /obj/item/robotanalyzer,
 /obj/item/stack/cable_coil,
 /obj/item/stack/cable_coil,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Yy" = (
 /obj/effect/floor_decal/spline/plain/yellow{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Zb" = (
 /obj/structure/chainlink_fence{
@@ -1180,7 +1180,7 @@
 /obj/item/stack/material/steel/full,
 /obj/item/stack/material/glass/reinforced/full,
 /obj/item/stack/material/plasteel/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 
 (1,1,1) = {"

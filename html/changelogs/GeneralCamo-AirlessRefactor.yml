@@ -1,0 +1,5 @@
+author: GeneralCamo
+delete-after: true
+
+changes:
+  - refactor: Removed airless subtypes in favor of per-tile, per-area, and per-map airless vars.

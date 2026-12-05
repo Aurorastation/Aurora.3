@@ -62,26 +62,36 @@
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ak" = (
 /obj/structure/table/wood,
 /obj/item/clothing/mask/smokable/cigarette/cigar,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "al" = (
 /obj/structure/window/reinforced{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "am" = (
 /obj/item/bedsheet/captain,
 /obj/structure/bed,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "an" = (
 /obj/effect/shuttle_landmark/automatic,
@@ -89,15 +99,22 @@
 /area/template_noop)
 "ao" = (
 /obj/item/card/emag_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ap" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aq" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ar" = (
 /turf/simulated/floor/airless,
@@ -115,24 +132,38 @@
 "at" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "au" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "av" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aw" = (
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ax" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ay" = (
 /obj/effect/decal/cleanable/dirt,
@@ -140,10 +171,15 @@
 /obj/effect/decal/remains/xeno{
 	desc = "A dirty collar around its neck reads 'Chauncey'."
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "az" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aA" = (
 /turf/simulated/wall,
@@ -160,12 +196,16 @@
 /turf/template_noop,
 /area/derelict/hallway/northwest)
 "aC" = (
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aD" = (
 /obj/structure/machinery/light,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aE" = (
 /obj/structure/table/wood,
@@ -173,12 +213,18 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aF" = (
 /obj/item/tank/jetpack/oxygen,
 /obj/structure/table/rack,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aG" = (
 /obj/structure/table/wood,
@@ -187,7 +233,10 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aH" = (
 /turf/simulated/floor/airless,
@@ -261,40 +310,54 @@
 	anchored = 1
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aU" = (
 /obj/structure/computerframe{
 	anchored = 1
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aV" = (
 /obj/structure/table/wood,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aW" = (
 /obj/structure/table/wood,
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aY" = (
 /obj/structure/machinery/photocopier,
 /obj/structure/machinery/light,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "aZ" = (
 /obj/structure/filingcabinet/chestdrawer,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ba" = (
 /obj/effect/decal/cleanable/dirt,
@@ -324,7 +387,10 @@
 /area/derelict/hallway/northwest)
 "bg" = (
 /obj/structure/table,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bh" = (
 /obj/structure/machinery/door/airlock/freezer{
@@ -332,7 +398,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/galley,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "bi" = (
 /obj/structure/cryofeed{
@@ -342,16 +411,25 @@
 /area/derelict/hallway/northeast)
 "bj" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bk" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bl" = (
 /obj/structure/bed,
 /obj/item/material/shard,
 /obj/item/bedsheet/mime,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bm" = (
 /obj/structure/lattice,
@@ -370,7 +448,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/security,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bp" = (
 /obj/structure/machinery/door/firedoor,
@@ -379,7 +460,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/security,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bq" = (
 /obj/structure/window/reinforced,
@@ -388,7 +472,10 @@
 "br" = (
 /obj/structure/window/reinforced,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bt" = (
 /obj/structure/target_stake,
@@ -437,11 +524,17 @@
 /area/derelict/hallway/northeast)
 "bB" = (
 /obj/structure/closet/secure_closet/personal,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bC" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bD" = (
 /obj/item/clothing/ears/earmuffs,
@@ -471,18 +564,29 @@
 /area/template_noop)
 "bJ" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bK" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bL" = (
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bM" = (
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bN" = (
 /obj/structure/machinery/light{
@@ -490,11 +594,15 @@
 	icon_state = "tube_empty"
 	},
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bO" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bP" = (
 /obj/item/material/shard{
@@ -517,14 +625,20 @@
 "bR" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bS" = (
 /obj/structure/table/reinforced,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "bT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -542,13 +656,19 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bX" = (
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "bZ" = (
 /obj/structure/machinery/light{
@@ -588,7 +708,10 @@
 /area/derelict/hallway/northeast)
 "ce" = (
 /obj/structure/door_assembly/door_assembly_generic,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cf" = (
 /obj/item/gun/energy/rifle/laser/practice{
@@ -596,7 +719,10 @@
 	name = "modified laser gun"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cg" = (
 /obj/structure/lattice,
@@ -609,7 +735,10 @@
 /area/template_noop)
 "ci" = (
 /obj/item/ammo_casing/c45,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cj" = (
 /obj/structure/machinery/door/airlock/maintenance{
@@ -624,7 +753,10 @@
 	name = "Command Bathroom";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cl" = (
 /obj/structure/table/standard,
@@ -640,7 +772,10 @@
 /obj/item/gun/projectile/sec/flash{
 	jam_chance = 50
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "co" = (
 /obj/structure/grille,
@@ -661,13 +796,18 @@
 "cr" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cs" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ct" = (
 /obj/structure/machinery/door/airlock/maintenance{
@@ -684,7 +824,9 @@
 	icon_state = "engineering_door"
 	},
 /obj/effect/map_effect/marker/access/req_all/ai_upload,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cv" = (
 /obj/structure/machinery/door/airlock/highsecurity{
@@ -692,16 +834,25 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/ai_upload,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cw" = (
 /obj/structure/table/reinforced,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cx" = (
 /obj/item/ammo_casing/a145,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cy" = (
 /obj/item/ammo_casing/c45,
@@ -721,7 +872,9 @@
 /obj/item/camera_assembly,
 /obj/item/camera_assembly,
 /obj/item/camera_assembly,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cD" = (
 /obj/item/stack/material/wood,
@@ -735,7 +888,10 @@
 /area/derelict/hallway/northeast)
 "cF" = (
 /obj/item/stack/material/wood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cG" = (
 /obj/structure/table/standard,
@@ -757,7 +913,10 @@
 /area/template_noop)
 "cK" = (
 /obj/item/ammo_casing/a762,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cL" = (
 /obj/structure/machinery/power/tracker,
@@ -773,11 +932,17 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/ai_upload,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cN" = (
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cO" = (
 /obj/structure/machinery/door/airlock/glass_security{
@@ -791,11 +956,17 @@
 /obj/item/material/shard,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cQ" = (
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cR" = (
 /obj/structure/cable/yellow{
@@ -811,13 +982,18 @@
 /area/template_noop)
 "cT" = (
 /obj/structure/table/standard,
-/turf/simulated/floor/bluegrid/airless,
+/turf/simulated/floor/bluegrid{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cU" = (
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "cV" = (
 /obj/item/material/shard,
@@ -831,7 +1007,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/armory,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "cX" = (
 /obj/structure/cable/yellow,
@@ -865,7 +1044,10 @@
 "de" = (
 /obj/item/storage/box/tactical/flashbangs,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "df" = (
 /obj/structure/machinery/power/solar{
@@ -885,7 +1067,9 @@
 /area/template_noop)
 "dh" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "di" = (
 /obj/structure/grille/broken,
@@ -906,12 +1090,18 @@
 "dl" = (
 /obj/structure/machinery/constructable_frame,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dn" = (
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "do" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1010,7 +1200,10 @@
 "dy" = (
 /obj/item/folder/blue,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dz" = (
 /obj/structure/machinery/power/solar{
@@ -1029,7 +1222,10 @@
 /obj/item/paper_bin,
 /obj/item/pen,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dC" = (
 /obj/structure/closet/hazmat/security,
@@ -1044,20 +1240,29 @@
 	icon_state = "medium"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "dF" = (
 /obj/item/folder/red,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "dG" = (
 /obj/structure/table/standard,
 /obj/item/stack/medical/ointment,
 /obj/item/stack/medical/bruise_pack,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dK" = (
 /obj/item/stack/rods,
@@ -1095,13 +1300,19 @@
 /area/derelict/hallway/northeast)
 "dO" = (
 /obj/structure/closet/secure_closet/security,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dP" = (
 /obj/structure/window/reinforced/tinted{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dQ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1122,7 +1333,10 @@
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dU" = (
 /obj/structure/lattice,
@@ -1136,7 +1350,10 @@
 /area/template_noop)
 "dW" = (
 /obj/item/bedsheet/mime,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "dX" = (
 /obj/structure/cryofeed,
@@ -1152,7 +1369,10 @@
 /obj/item/taperecorder,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ea" = (
 /obj/structure/machinery/door/airlock/external{
@@ -1164,19 +1384,31 @@
 /obj/structure/table,
 /obj/item/folder/blue,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ec" = (
 /obj/item/folder/red,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ed" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ee" = (
 /obj/item/pen,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "ef" = (
 /obj/structure/bed,
@@ -1189,7 +1421,10 @@
 /area/template_noop)
 "eh" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ej" = (
 /obj/item/bedsheet/mime,
@@ -1204,24 +1439,36 @@
 /area/derelict/hallway/northwest)
 "el" = (
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "em" = (
 /obj/structure/bed,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "en" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
 	},
 /obj/item/broken_bottle,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eo" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ep" = (
 /obj/item/material/shard{
@@ -1268,18 +1515,27 @@
 /area/derelict/hallway/northwest)
 "ev" = (
 /obj/structure/table/reinforced,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ew" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ex" = (
 /obj/structure/table/reinforced,
 /obj/item/material/shard{
 	icon_state = "small"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ey" = (
 /obj/structure/computerframe,
@@ -1292,7 +1548,10 @@
 /area/derelict/hallway/northeast)
 "eA" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "eB" = (
 /obj/structure/grille,
@@ -1315,7 +1574,10 @@
 /area/derelict/hallway/northwest)
 "eD" = (
 /obj/structure/closet/secure_closet/warden,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eE" = (
 /obj/structure/table/wood,
@@ -1323,11 +1585,15 @@
 /turf/simulated/floor/airless,
 /area/derelict/hallway/northeast)
 "eF" = (
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eG" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eH" = (
 /obj/item/book/manual/nuclear,
@@ -1336,7 +1602,10 @@
 "eI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "eJ" = (
 /obj/structure/grille,
@@ -1378,23 +1647,35 @@
 /area/derelict/hallway/northwest)
 "eN" = (
 /obj/structure/door_assembly,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eO" = (
 /obj/structure/table/standard,
 /obj/item/book/manual/wiki/security_space_law,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eP" = (
 /obj/structure/table/standard,
 /obj/item/camera,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eQ" = (
 /obj/structure/table/standard,
 /obj/item/storage/box/evidence,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eR" = (
 /obj/structure/grille,
@@ -1413,17 +1694,26 @@
 /obj/item/material/shard{
 	icon_state = "small"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eT" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eU" = (
 /obj/structure/table/wood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "eV" = (
 /obj/structure/grille,
@@ -1483,19 +1773,28 @@
 /area/derelict/hallway/northwest)
 "fb" = (
 /obj/structure/machinery/suit_cycler/medical,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fc" = (
 /obj/structure/table/rack{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fd" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fe" = (
 /obj/structure/bed,
@@ -1507,14 +1806,20 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fg" = (
 /obj/structure/machinery/shower{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fh" = (
 /obj/structure/grille,
@@ -1528,7 +1833,10 @@
 /area/derelict/hallway/northeast)
 "fi" = (
 /obj/structure/closet/crate/coffin,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "fj" = (
 /obj/structure/machinery/door/airlock/external{
@@ -1576,20 +1884,29 @@
 	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fp" = (
 /obj/structure/urinal{
 	pixel_y = 32
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fq" = (
 /obj/item/bikehorn/rubberducky,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fr" = (
 /obj/structure/machinery/shower{
@@ -1597,18 +1914,27 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fs" = (
 /obj/structure/table/standard,
 /obj/item/folder/blue,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ft" = (
 /obj/structure/table/standard,
 /obj/item/flashlight/lamp,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fu" = (
 /obj/structure/grille,
@@ -1625,13 +1951,19 @@
 /obj/structure/closet/crate/coffin,
 /obj/structure/window/reinforced,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "fw" = (
 /obj/item/stack/material/cyborg/wood,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "fx" = (
 /obj/item/stack/material/cyborg/wood,
@@ -1639,7 +1971,10 @@
 	icon_state = "small"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "fy" = (
 /obj/structure/machinery/meter,
@@ -1658,7 +1993,10 @@
 /area/derelict/hallway/northwest)
 "fD" = (
 /obj/structure/machinery/suit_cycler/engineering,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fE" = (
 /obj/structure/table/rack{
@@ -1669,7 +2007,10 @@
 /obj/item/clothing/suit/space/void/engineering,
 /obj/item/clothing/head/helmet/space/void/engineering,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fF" = (
 /obj/structure/table/rack{
@@ -1680,7 +2021,10 @@
 /obj/item/clothing/mask/breath,
 /obj/item/clothing/head/helmet/space/void/atmos,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fG" = (
 /obj/structure/grille,
@@ -1695,7 +2039,10 @@
 "fH" = (
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fI" = (
 /obj/structure/bed,
@@ -1708,7 +2055,10 @@
 	pixel_y = 2
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fL" = (
 /obj/item/material/shard{
@@ -1717,11 +2067,17 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "fM" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fN" = (
 /obj/structure/machinery/door/airlock/engineering{
@@ -1789,7 +2145,10 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fW" = (
 /obj/structure/machinery/door/airlock/glass_command{
@@ -1797,7 +2156,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_one/eva,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "fX" = (
 /obj/structure/machinery/door/firedoor,
@@ -1806,7 +2168,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/security,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "fY" = (
 /obj/structure/grille,
@@ -1828,7 +2193,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "gb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1850,12 +2218,18 @@
 /area/derelict/hallway/northwest)
 "gf" = (
 /obj/item/storage/belt/champion,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gg" = (
 /obj/structure/table/standard,
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gh" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1886,19 +2260,28 @@
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "gn" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "go" = (
 /obj/item/melee/baton/loaded,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gp" = (
 /obj/structure/table/standard,
@@ -1928,7 +2311,10 @@
 /area/derelict/hallway/northwest)
 "gr" = (
 /obj/random/highvalue,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gu" = (
 /obj/structure/table/rack,
@@ -1938,19 +2324,28 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gv" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gw" = (
 /obj/structure/machinery/suit_cycler/mining,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gx" = (
 /obj/structure/grille,
@@ -1966,7 +2361,10 @@
 "gy" = (
 /obj/structure/table/standard,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gz" = (
 /obj/item/stack/rods,
@@ -1979,11 +2377,17 @@
 "gB" = (
 /obj/structure/closet/secure_closet/brig,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "gC" = (
 /obj/structure/closet/secure_closet/brig,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "gD" = (
 /obj/item/stack/rods,
@@ -2013,14 +2417,20 @@
 /obj/structure/machinery/door/airlock/vault/bolted{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gK" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2034,7 +2444,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gN" = (
 /obj/structure/door_assembly,
@@ -2045,7 +2458,10 @@
 	dir = 4;
 	pixel_y = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "gP" = (
 /obj/structure/grille,
@@ -2091,18 +2507,27 @@
 /obj/item/material/shard{
 	icon_state = "small"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gW" = (
 /obj/structure/closet/radiation,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gX" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "gY" = (
 /obj/structure/grille,
@@ -2118,7 +2543,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/security,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ha" = (
 /obj/structure/grille,
@@ -2211,7 +2639,10 @@
 /area/derelict/hallway/northwest)
 "hm" = (
 /obj/structure/door_assembly,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "hn" = (
 /obj/structure/grille,
@@ -2230,7 +2661,10 @@
 /obj/structure/closet/cabinet,
 /obj/item/bananapeel,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hq" = (
 /obj/item/flash,
@@ -2244,13 +2678,19 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hu" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hv" = (
 /obj/item/book/manual/evaguide,
@@ -2259,7 +2699,10 @@
 "hw" = (
 /obj/item/stack/rods,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "hx" = (
 /obj/effect/decal/cleanable/blood/oil,
@@ -2281,11 +2724,17 @@
 	icon_state = "small"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hB" = (
 /obj/item/book/tome,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "hC" = (
 /obj/structure/grille,
@@ -2311,11 +2760,17 @@
 /area/template_noop)
 "hF" = (
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hI" = (
 /obj/item/clothing/head/chameleon,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "hJ" = (
 /obj/structure/lattice,
@@ -2325,7 +2780,10 @@
 "hK" = (
 /obj/structure/door_assembly/door_assembly_generic,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hL" = (
 /obj/structure/lattice,
@@ -2334,14 +2792,20 @@
 /area/template_noop)
 "hM" = (
 /obj/structure/toilet,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hN" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hR" = (
 /obj/structure/grille/broken,
@@ -2351,7 +2815,10 @@
 "hS" = (
 /obj/item/clothing/gloves/black,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "hT" = (
 /obj/structure/grille/broken,
@@ -2361,7 +2828,10 @@
 "hU" = (
 /obj/item/stack/rods,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "hV" = (
 /obj/item/handcuffs,
@@ -2379,12 +2849,18 @@
 /obj/item/clothing/gloves/chameleon,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "hZ" = (
 /obj/structure/table/rack,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "ie" = (
 /obj/item/stack/rods,
@@ -2433,7 +2909,10 @@
 /turf/simulated/floor/airless,
 /area/derelict/hallway/southwest)
 "is" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "it" = (
 /obj/structure/table/rack{
@@ -2446,7 +2925,10 @@
 /turf/simulated/floor/airless,
 /area/derelict/hallway/southwest)
 "iu" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "iv" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2454,12 +2936,18 @@
 /area/derelict/hallway/southeast)
 "iw" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ix" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "iy" = (
 /obj/structure/machinery/light/small{
@@ -2497,11 +2985,17 @@
 /area/derelict/hallway/southwest)
 "iD" = (
 /obj/structure/machinery/washing_machine,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iE" = (
 /obj/structure/machinery/portable_atmospherics/powered/pump/filled,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2514,7 +3008,10 @@
 /area/derelict/hallway/southwest)
 "iH" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iI" = (
 /obj/structure/closet/crate/loot,
@@ -2524,7 +3021,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "iK" = (
 /obj/structure/machinery/light{
@@ -2543,18 +3043,27 @@
 "iM" = (
 /obj/structure/machinery/portable_atmospherics/powered/scrubber,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iN" = (
 /obj/structure/closet/crate/freezer,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iO" = (
 /obj/structure/closet/crate,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iP" = (
 /obj/structure/machinery/conveyor{
@@ -2584,14 +3093,20 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iT" = (
 /obj/structure/machinery/door/airlock{
 	name = "Unit 3";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iU" = (
 /obj/structure/sink{
@@ -2603,7 +3118,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iV" = (
 /obj/structure/grille,
@@ -2616,7 +3134,10 @@
 "iX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "iY" = (
 /obj/structure/disposaloutlet{
@@ -2646,7 +3167,10 @@
 /obj/structure/machinery/door/airlock/research{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jd" = (
 /obj/structure/grille,
@@ -2664,17 +3188,26 @@
 /area/derelict/hallway/southeast)
 "je" = (
 /obj/structure/table/reinforced,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jf" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jg" = (
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jh" = (
 /obj/structure/machinery/chemical_dispenser,
@@ -2682,7 +3215,10 @@
 /area/derelict/hallway/southeast)
 "ji" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jj" = (
 /turf/template_noop,
@@ -2695,7 +3231,10 @@
 "jn" = (
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jo" = (
 /obj/structure/filingcabinet/chestdrawer,
@@ -2748,7 +3287,10 @@
 "jv" = (
 /obj/structure/filingcabinet/chestdrawer,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jw" = (
 /obj/structure/window/reinforced{
@@ -2756,23 +3298,34 @@
 	},
 /obj/item/mmi,
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jx" = (
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jy" = (
 /obj/structure/morgue{
 	dir = 2
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jz" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jA" = (
 /obj/structure/grille,
@@ -2794,20 +3347,29 @@
 "jC" = (
 /obj/structure/machinery/fabricator/autolathe,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jD" = (
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jE" = (
 /obj/structure/machinery/door/airlock{
 	name = "Unit 4";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "jF" = (
 /obj/effect/decal/cleanable/cobweb,
@@ -2886,7 +3448,10 @@
 "jU" = (
 /obj/item/storage/belt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jX" = (
 /obj/structure/machinery/door/airlock/research{
@@ -2895,7 +3460,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/research,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "jY" = (
 /obj/structure/grille,
@@ -2922,7 +3490,10 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kd" = (
 /obj/item/folder/yellow,
@@ -2933,7 +3504,10 @@
 /obj/structure/table/standard{
 	name = "plastic table frame"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ke" = (
 /obj/structure/grille,
@@ -2952,7 +3526,9 @@
 "kg" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/drinkingglass,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ki" = (
 /obj/structure/table/standard,
@@ -2980,30 +3556,45 @@
 /obj/item/mmi,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kn" = (
 /obj/structure/window/reinforced{
 	dir = 8
 	},
 /obj/structure/closet/secure_closet/medical2,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ko" = (
 /obj/structure/machinery/optable{
 	desc = "Used for advanced medical procedures, such as removing brains for cyborgification. Also used to repair unlawed synthetics.";
 	name = "Robotics Operating Table"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kp" = (
 /obj/structure/machinery/computer/operating,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kq" = (
 /obj/structure/closet/emcloset/legacy,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kr" = (
 /obj/structure/sink{
@@ -3011,7 +3602,10 @@
 	pixel_x = 11
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ks" = (
 /obj/item/gun/energy/temperature,
@@ -3024,7 +3618,10 @@
 	pixel_y = 3
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ku" = (
 /obj/structure/table/standard,
@@ -3046,14 +3643,20 @@
 /area/derelict/hallway/southwest)
 "kz" = (
 /obj/structure/machinery/photocopier,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kA" = (
 /obj/structure/machinery/conveyor_switch/oneway{
 	convdir = -1;
 	id = "packageExternal"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kB" = (
 /obj/structure/table,
@@ -3063,12 +3666,17 @@
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/drinkingglass,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kD" = (
 /obj/item/reagent_containers/glass/beaker/vial/random/toxin,
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kE" = (
 /obj/structure/window/reinforced{
@@ -3078,13 +3686,19 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kG" = (
 /obj/structure/table/standard,
@@ -3103,29 +3717,44 @@
 /area/template_noop)
 "kJ" = (
 /obj/structure/machinery/r_n_d/fabricator/circuit_imprinter,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kK" = (
 /obj/structure/computerframe,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kL" = (
 /obj/structure/closet/firecloset,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kM" = (
 /obj/structure/machinery/shower{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kN" = (
 /obj/structure/machinery/r_n_d/destructive_analyzer,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "kO" = (
 /obj/item/stack/rods,
@@ -3159,7 +3788,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/mailsorting,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kU" = (
 /obj/structure/machinery/conveyor{
@@ -3169,7 +3801,10 @@
 /obj/structure/plasticflaps{
 	opacity = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kV" = (
 /obj/structure/machinery/conveyor{
@@ -3177,7 +3812,10 @@
 	id = "packageExternal"
 	},
 /obj/structure/machinery/door/firedoor,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kW" = (
 /obj/item/stack/material/cyborg/wood,
@@ -3185,16 +3823,22 @@
 /area/derelict/hallway/southwest)
 "kX" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "kY" = (
 /obj/item/reagent_containers/food/drinks/drinkingglass,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lb" = (
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ld" = (
 /obj/item/material/shard,
@@ -3217,14 +3861,20 @@
 /area/template_noop)
 "lg" = (
 /obj/structure/machinery/chem_master,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lh" = (
 /obj/structure/window/reinforced{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "li" = (
 /obj/structure/sign/greencross{
@@ -3232,7 +3882,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lj" = (
 /obj/structure/machinery/light/small,
@@ -3245,11 +3898,17 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/robotics,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ll" = (
 /obj/structure/machinery/r_n_d/fabricator/mecha_part_fabricator,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lm" = (
 /obj/structure/sink{
@@ -3259,7 +3918,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ln" = (
 /obj/structure/window/reinforced{
@@ -3281,7 +3943,10 @@
 	},
 /obj/structure/closet/emcloset,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lp" = (
 /obj/structure/closet/emcloset,
@@ -3289,7 +3954,10 @@
 	pixel_y = 30
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lq" = (
 /obj/structure/machinery/light{
@@ -3299,12 +3967,18 @@
 /area/template_noop)
 "lr" = (
 /obj/vehicle/train/cargo/trolley,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ls" = (
 /obj/vehicle/train/cargo/engine,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lt" = (
 /obj/structure/machinery/door/firedoor{
@@ -3316,7 +3990,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/cargo,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lu" = (
 /obj/structure/machinery/status_display/supply_display,
@@ -3344,28 +4021,39 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/mailsorting,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lx" = (
 /obj/item/reagent_containers/food/drinks/drinkingglass,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ly" = (
 /obj/item/stack/material/cyborg/wood,
 /obj/item/reagent_containers/food/drinks/drinkingglass,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lz" = (
 /obj/item/stack/material/cyborg/wood,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lB" = (
 /obj/structure/reagent_dispensers/keg/beerkeg,
@@ -3399,7 +4087,10 @@
 /area/derelict/hallway/southeast)
 "lG" = (
 /obj/item/cell/super,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lH" = (
 /obj/structure/machinery/door/airlock/research{
@@ -3409,7 +4100,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/research,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lI" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3441,7 +4135,10 @@
 	pixel_y = -2
 	},
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lN" = (
 /obj/item/paper_bin{
@@ -3454,18 +4151,27 @@
 	pixel_y = 6
 	},
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lO" = (
 /obj/structure/computerframe,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lP" = (
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lQ" = (
 /obj/structure/grille,
@@ -3488,7 +4194,9 @@
 "lS" = (
 /obj/item/reagent_containers/food/drinks/drinkingglass,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "lT" = (
 /obj/item/material/shard{
@@ -3499,7 +4207,10 @@
 "lV" = (
 /obj/random/firstaid,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lW" = (
 /obj/structure/machinery/door/airlock/medical{
@@ -3508,12 +4219,18 @@
 	},
 /obj/effect/map_effect/marker/access/req_all/medical,
 /obj/effect/map_effect/marker/access/req_all/morgue,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lX" = (
 /obj/item/mmi/digital/posibrain,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "lY" = (
 /obj/item/gun/energy/mindflayer,
@@ -3559,7 +4276,10 @@
 	name = "plastic table frame"
 	},
 /obj/effect/map_effect/marker/access/req_all/mailsorting,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mg" = (
 /obj/structure/grille,
@@ -3578,12 +4298,17 @@
 /area/derelict/hallway/southwest)
 "mi" = (
 /obj/structure/table/reinforced,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mk" = (
 /obj/item/material/shard{
@@ -3599,7 +4324,10 @@
 	icon_state = "tube_empty"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "mm" = (
 /obj/structure/girder,
@@ -3625,7 +4353,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/tox,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "mr" = (
 /obj/structure/grille,
@@ -3661,7 +4392,10 @@
 	pixel_x = 27
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mv" = (
 /obj/structure/machinery/fabricator/autolathe,
@@ -3672,7 +4406,10 @@
 /area/derelict/hallway/southwest)
 "mw" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mx" = (
 /obj/structure/grille,
@@ -3692,14 +4429,22 @@
 	dir = 4;
 	name = "Firelock East"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mz" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mA" = (
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "mB" = (
 /obj/random/medical,
@@ -3726,7 +4471,10 @@
 	pixel_y = 3
 	},
 /obj/item/multitool,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mH" = (
 /obj/structure/filingcabinet/filingcabinet,
@@ -3749,7 +4497,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/galley,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mL" = (
 /obj/structure/machinery/door/airlock/glass_medical{
@@ -3758,7 +4509,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/genetics,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "mM" = (
 /obj/structure/window/reinforced,
@@ -3842,21 +4596,33 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/mailsorting,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mY" = (
 /obj/structure/closet/secure_closet/freezer/meat,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "mZ" = (
 /obj/structure/closet/secure_closet/refrigerator/standard,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "na" = (
 /obj/structure/closet/secure_closet/kitchen_cabinet/standard,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nb" = (
 /obj/structure/machinery/door/firedoor,
@@ -3869,7 +4635,10 @@
 "nd" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ne" = (
 /obj/structure/sink{
@@ -3879,7 +4648,10 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nf" = (
 /obj/structure/grille,
@@ -3898,7 +4670,10 @@
 /obj/structure/door_assembly/door_assembly_ext{
 	icon_state = "door_as_ext0"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nj" = (
 /obj/structure/machinery/door/airlock/external{
@@ -3931,22 +4706,34 @@
 "nm" = (
 /obj/item/radio/intercom/south,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nn" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "no" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "np" = (
 /obj/item/bodybag/cryobag,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nq" = (
 /obj/structure/grille,
@@ -3962,26 +4749,38 @@
 "nr" = (
 /obj/effect/decal/cleanable/generic,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ns" = (
 /obj/item/flashlight/pen,
 /obj/item/material/shard{
 	icon_state = "small"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nu" = (
 /obj/structure/door_assembly,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nv" = (
 /obj/item/material/shard{
 	icon_state = "small"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nx" = (
 /obj/structure/machinery/conveyor{
@@ -3995,7 +4794,10 @@
 /obj/structure/noticeboard{
 	pixel_y = -27
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nz" = (
 /obj/structure/grille,
@@ -4029,12 +4831,18 @@
 /area/derelict/hallway/southwest)
 "nC" = (
 /obj/structure/kitchenspike,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nD" = (
 /obj/structure/kitchenspike,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nE" = (
 /obj/structure/closet/crate{
@@ -4047,7 +4855,10 @@
 /obj/item/reagent_containers/food/snacks/xenomeat,
 /obj/item/reagent_containers/food/snacks/xenomeatbreadslice,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nF" = (
 /obj/structure/lattice,
@@ -4060,14 +4871,20 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/research,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nH" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nJ" = (
 /obj/structure/machinery/door/airlock/command{
@@ -4075,7 +4892,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/rd,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nK" = (
 /obj/structure/machinery/door/firedoor{
@@ -4116,7 +4936,10 @@
 /area/derelict/hallway/southwest)
 "nR" = (
 /obj/item/flashlight/pen,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nS" = (
 /obj/structure/table/rack{
@@ -4133,7 +4956,10 @@
 	pixel_y = 24
 	},
 /obj/item/storage/belt/utility,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "nT" = (
 /obj/structure/grille,
@@ -4169,17 +4995,26 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "nZ" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen/prechilled,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oc" = (
 /obj/structure/machinery/clonepod,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "od" = (
 /obj/item/material/shard,
@@ -4189,13 +5024,19 @@
 /obj/item/material/shard{
 	icon_state = "small"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "of" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "og" = (
 /obj/structure/lattice,
@@ -4253,7 +5094,10 @@
 /obj/item/shovel{
 	pixel_x = -5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "on" = (
 /obj/structure/grille,
@@ -4316,13 +5160,19 @@
 /obj/structure/closet/crate/trashcart,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ot" = (
 /obj/item/mop,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ov" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4349,7 +5199,10 @@
 	dir = 5;
 	health = 10000000
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "oz" = (
 /obj/structure/grille,
@@ -4367,7 +5220,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "oB" = (
 /obj/structure/door_assembly/door_assembly_generic,
@@ -4375,25 +5231,37 @@
 /area/template_noop)
 "oC" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen/prechilled,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oD" = (
 /obj/structure/machinery/light,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oF" = (
 /obj/structure/door_assembly,
 /obj/structure/machinery/holosign/surgery,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oG" = (
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oH" = (
 /obj/structure/machinery/door/airlock/external{
@@ -4421,7 +5289,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/qm,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "oK" = (
 /obj/structure/machinery/light_switch{
@@ -4434,7 +5305,10 @@
 /area/derelict/hallway/southwest)
 "oL" = (
 /obj/item/mop,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "oM" = (
 /obj/structure/lattice,
@@ -4450,7 +5324,10 @@
 /area/template_noop)
 "oO" = (
 /obj/structure/filingcabinet/chestdrawer,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oQ" = (
 /obj/structure/lattice,
@@ -4464,19 +5341,25 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 9
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oS" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oT" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 5
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "oU" = (
 /obj/structure/machinery/door/airlock/maintenance{
@@ -4498,7 +5381,10 @@
 	},
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "oX" = (
 /obj/structure/closet,
@@ -4534,16 +5420,25 @@
 "pc" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pd" = (
 /obj/structure/machinery/vending/snack,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pe" = (
 /obj/structure/machinery/vending/medical,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pf" = (
 /obj/item/cane,
@@ -4557,13 +5452,19 @@
 /obj/item/clothing/glasses/regular,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pi" = (
 /obj/structure/table/rack,
 /obj/item/clothing/accessory/stethoscope,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pj" = (
 /obj/structure/grille,
@@ -4586,7 +5487,9 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pm" = (
 /obj/structure/table/glass,
@@ -4598,13 +5501,17 @@
 	icon_state = "red_phone";
 	name = "Red Telephone"
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pn" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "po" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4625,7 +5532,10 @@
 	name = "Break Room";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ps" = (
 /obj/item/clothing/glasses/regular,
@@ -4637,7 +5547,10 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/medical_equip,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pu" = (
 /obj/structure/machinery/light{
@@ -4645,23 +5558,32 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pv" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 10
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pw" = (
 /obj/effect/floor_decal/spline/fancy/wood,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "px" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 6
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "py" = (
 /obj/structure/machinery/door/airlock/research{
@@ -4685,7 +5607,10 @@
 /area/template_noop)
 "pB" = (
 /obj/structure/closet/emcloset,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "pC" = (
 /obj/structure/sign/securearea{
@@ -4700,7 +5625,10 @@
 	pixel_y = -32
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "pE" = (
 /obj/item/reagent_containers/glass/bucket,
@@ -4709,23 +5637,35 @@
 "pF" = (
 /obj/structure/machinery/recharge_station,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pG" = (
 /obj/structure/machinery/chemical_dispenser/bar_soft/full,
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pH" = (
 /obj/structure/machinery/vending/coffee,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pI" = (
 /obj/structure/table/standard,
 /obj/item/cane,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pJ" = (
 /obj/structure/table/standard,
@@ -4733,7 +5673,10 @@
 /obj/item/clothing/glasses/regular,
 /obj/structure/machinery/light,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pK" = (
 /obj/structure/sink{
@@ -4742,7 +5685,10 @@
 	pixel_y = 5
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "pL" = (
 /obj/item/material/shard{
@@ -4752,7 +5698,10 @@
 /area/derelict/hallway/southeast)
 "pN" = (
 /obj/structure/closet/secure_closet/miner,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "pP" = (
 /obj/item/stack/nanopaste,
@@ -4829,7 +5778,10 @@
 /area/template_noop)
 "pY" = (
 /obj/effect/spawner/newbomb/proximity,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "pZ" = (
 /obj/structure/lattice,
@@ -4861,7 +5813,10 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qd" = (
 /obj/item/material/shard{
@@ -4869,7 +5824,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qe" = (
 /obj/structure/grille,
@@ -4883,17 +5841,26 @@
 /area/derelict/hallway/southeast)
 "qf" = (
 /obj/item/gps/science,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qg" = (
 /obj/item/material/shard/phoron{
 	icon_state = "phoronsmall"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qh" = (
 /obj/structure/closet/bombcloset,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qi" = (
 /obj/item/material/shard/phoron{
@@ -4912,12 +5879,18 @@
 "qj" = (
 /obj/item/material/shard,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ql" = (
 /obj/structure/grille,
@@ -4943,11 +5916,17 @@
 /area/derelict/hallway/southeast)
 "qq" = (
 /obj/item/clothing/mask/gas,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qr" = (
 /obj/structure/machinery/suit_cycler,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qs" = (
 /obj/structure/grille,
@@ -5006,12 +5985,18 @@
 /obj/item/material/shard{
 	icon_state = "small"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qC" = (
 /obj/structure/computerframe,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qD" = (
 /obj/structure/closet/secure_closet{
@@ -5051,7 +6036,10 @@
 "qJ" = (
 /obj/structure/machinery/portable_atmospherics/powered/pump,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qK" = (
 /obj/structure/grille,
@@ -5108,7 +6096,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qS" = (
 /obj/item/clothing/glasses/meson,
@@ -5129,17 +6120,26 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qV" = (
 /obj/structure/table/standard,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qW" = (
 /obj/structure/machinery/suit_cycler/engineering,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "qX" = (
 /obj/structure/grille,
@@ -5200,7 +6200,10 @@
 /obj/structure/table/rack,
 /obj/item/flamethrower/full,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rj" = (
 /obj/item/stack/rods,
@@ -5233,7 +6236,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rq" = (
 /obj/item/material/shard/phoron{
@@ -5324,17 +6330,26 @@
 /area/derelict/hallway/southeast)
 "rD" = (
 /obj/structure/closet/firecloset,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rE" = (
 /obj/structure/closet/firecloset,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rF" = (
 /obj/item/wrench,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rG" = (
 /obj/structure/window/reinforced{
@@ -5346,7 +6361,10 @@
 "rH" = (
 /obj/item/stack/rods,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5399,11 +6417,16 @@
 "rO" = (
 /obj/structure/machinery/light,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rP" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "rQ" = (
 /obj/structure/machinery/power/solar_control{
@@ -5614,17 +6637,25 @@
 /obj/structure/table/standard,
 /obj/item/gun/launcher/syringe/rapid,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "so" = (
 /obj/item/bedsheet/medical,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sp" = (
 /obj/structure/table/standard,
 /obj/item/paper_bin,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sq" = (
 /obj/structure/table/standard,
@@ -5642,7 +6673,10 @@
 "ss" = (
 /obj/structure/closet/secure_closet/engineering_welding,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "st" = (
 /obj/item/material/shard{
@@ -5650,7 +6684,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "su" = (
 /obj/structure/grille/broken,
@@ -5660,20 +6697,29 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "sv" = (
 /obj/item/material/shard{
 	icon_state = "medium"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "sw" = (
 /obj/item/material/shard{
 	icon_state = "small"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sx" = (
 /obj/structure/window/reinforced{
@@ -5681,7 +6727,10 @@
 	},
 /obj/structure/closet/wardrobe/engineering_yellow,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sy" = (
 /obj/structure/bed,
@@ -5690,14 +6739,20 @@
 	icon_state = "tube_empty"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sz" = (
 /obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sA" = (
 /obj/structure/bookcase{
@@ -5710,12 +6765,18 @@
 "sC" = (
 /obj/item/clipboard,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sD" = (
 /obj/structure/bed,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sE" = (
 /turf/simulated/floor/reinforced/airless,
@@ -5737,7 +6798,10 @@
 /area/derelict/hallway/southeast)
 "sG" = (
 /obj/structure/window/reinforced,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sH" = (
 /obj/structure/grille,
@@ -5753,7 +6817,10 @@
 "sI" = (
 /obj/structure/machinery/recharge_station,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "sJ" = (
 /obj/structure/grille/broken,
@@ -5804,7 +6871,10 @@
 /area/derelict/hallway/southeast)
 "sT" = (
 /obj/structure/machinery/door/window/eastright,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "sU" = (
 /obj/structure/cable/yellow{
@@ -5828,7 +6898,10 @@
 /obj/item/reagent_containers/food/snacks/cakeslice/birthday,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "sX" = (
 /obj/structure/grille,
@@ -5850,7 +6923,10 @@
 /area/template_noop)
 "sZ" = (
 /obj/structure/door_assembly,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ta" = (
 /obj/structure/table/standard,
@@ -5858,7 +6934,9 @@
 	dir = 4;
 	icon_state = "tube_empty"
 	},
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tb" = (
 /obj/item/material/shard{
@@ -5868,7 +6946,10 @@
 /area/template_noop)
 "tc" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "td" = (
 /obj/structure/closet/secure_closet/personal/patient,
@@ -5877,7 +6958,10 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tf" = (
 /obj/structure/table/standard,
@@ -5885,13 +6969,19 @@
 /obj/item/pen,
 /obj/item/paper_bin,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tg" = (
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "th" = (
 /obj/structure/window/reinforced{
@@ -5915,7 +7005,10 @@
 "tj" = (
 /obj/structure/closet/toolcloset,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "tk" = (
 /obj/item/bedsheet/orange,
@@ -5950,7 +7043,10 @@
 /obj/structure/bed,
 /obj/item/bedsheet/medical,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tq" = (
 /obj/structure/lattice,
@@ -6017,7 +7113,10 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/atmospherics,
 /obj/effect/map_effect/marker/access/req_one/engine,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "ty" = (
 /obj/item/material/shard{
@@ -6025,7 +7124,10 @@
 	},
 /obj/item/stack/rods,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tz" = (
 /obj/structure/table/standard,
@@ -6034,7 +7136,9 @@
 /area/template_noop)
 "tA" = (
 /obj/structure/table/standard,
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tB" = (
 /obj/structure/cable/yellow{
@@ -6068,7 +7172,10 @@
 "tD" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "tE" = (
 /obj/structure/grille,
@@ -6087,7 +7194,10 @@
 "tF" = (
 /obj/structure/bed,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tG" = (
 /obj/structure/window/reinforced{
@@ -6097,7 +7207,10 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tH" = (
 /obj/structure/bed,
@@ -6107,7 +7220,10 @@
 	icon_state = "tube_empty"
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tI" = (
 /obj/item/material/shard{
@@ -6117,7 +7233,10 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tJ" = (
 /obj/item/slime_extract/cerulean,
@@ -6138,28 +7257,43 @@
 /obj/structure/machinery/door/airlock/glass_engineering{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tN" = (
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tO" = (
 /obj/structure/machinery/smartfridge/secure/extract,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tP" = (
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tQ" = (
 /obj/structure/machinery/computer/operating{
 	name = "Xenobiology Operating Computer"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "tR" = (
 /obj/structure/cable/yellow{
@@ -6268,7 +7402,10 @@
 /area/template_noop)
 "ub" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "uc" = (
 /obj/structure/grille,
@@ -6295,14 +7432,20 @@
 "ug" = (
 /obj/item/slime_extract/gold,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "uh" = (
 /obj/structure/sink{
 	dir = 4;
 	pixel_x = 11
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ui" = (
 /obj/structure/machinery/power/solar{
@@ -6624,7 +7767,10 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "uR" = (
 /obj/structure/cable/yellow{
@@ -6713,7 +7859,10 @@
 /obj/structure/table/standard,
 /obj/item/storage/box/syringes,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vc" = (
 /obj/structure/machinery/light{
@@ -6721,14 +7870,20 @@
 	},
 /obj/structure/table/standard,
 /obj/item/storage/box/beakers,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vd" = (
 /obj/structure/window/reinforced{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "ve" = (
 /obj/item/slime_extract/adamantine,
@@ -6763,7 +7918,10 @@
 /obj/structure/machinery/door/window/westleft,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vi" = (
 /obj/structure/cable/yellow{
@@ -6797,13 +7955,19 @@
 	},
 /obj/structure/window/reinforced,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vl" = (
 /obj/structure/window/reinforced,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vm" = (
 /obj/structure/cable/yellow{
@@ -6838,7 +8002,9 @@
 /area/derelict/hallway/southeast)
 "vs" = (
 /obj/structure/machinery/door/blast/regular,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "vu" = (
 /obj/structure/grille,
@@ -6859,7 +8025,10 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/virology,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vw" = (
 /obj/structure/grille,
@@ -6872,7 +8041,10 @@
 /obj/structure/bed,
 /obj/item/bedsheet/green,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vA" = (
 /obj/structure/machinery/power/portgen/basic,
@@ -6887,7 +8059,9 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/engine_equip,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "vC" = (
 /obj/structure/machinery/power/emitter{
@@ -6901,17 +8075,25 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vE" = (
 /obj/structure/table/standard,
 /obj/item/clothing/glasses/hud/health,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vF" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "vG" = (
 /obj/structure/machinery/power/smes/buildable,
@@ -6932,12 +8114,18 @@
 /obj/structure/table/standard,
 /obj/structure/machinery/light,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vK" = (
 /obj/structure/closet/secure_closet/personal/patient,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "vP" = (
 /obj/structure/grille,
@@ -6954,7 +8142,9 @@
 /turf/template_noop,
 /area/derelict/hallway/southeast)
 "vV" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "vW" = (
 /obj/structure/machinery/power/emitter{
@@ -6970,11 +8160,16 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/engine_equip,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "vY" = (
 /obj/structure/machinery/door/blast/regular,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "vZ" = (
 /obj/structure/girder,
@@ -6982,16 +8177,22 @@
 /area/derelict/hallway/southeast)
 "wd" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "we" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "wf" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "wg" = (
 /obj/structure/machinery/artifact,
@@ -7106,14 +8307,19 @@
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "wC" = (
 /obj/structure/table/wood,
 /obj/item/gun/projectile/pistol{
 	jam_chance = 50
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "wD" = (
 /obj/structure/table,
@@ -7123,7 +8329,9 @@
 "wE" = (
 /obj/structure/table/standard,
 /obj/random/loot,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "wF" = (
 /obj/structure/lattice,
@@ -7134,7 +8342,10 @@
 	desc = "The classic Necropolis Industries .357 revolver, for when you only want to shoot once.";
 	name = "revolver"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "wH" = (
 /obj/random/loot,
@@ -7147,51 +8358,78 @@
 "wJ" = (
 /obj/structure/table/reinforced,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "wK" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "wL" = (
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "wM" = (
 /obj/structure/table/standard,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northeast)
 "wN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "wO" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/random/colored_jumpsuit,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "wP" = (
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "wQ" = (
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "wR" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "wS" = (
 /obj/random/coin,
@@ -7199,12 +8437,16 @@
 /area/derelict/hallway/southeast)
 "wT" = (
 /obj/item/gun/projectile/shotgun/improvised,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "wU" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/carpet/cyan/airless,
+/turf/simulated/floor/carpet/cyan{
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "wV" = (
 /obj/structure/table/rack,
@@ -7214,7 +8456,10 @@
 "wW" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "wX" = (
 /obj/random/loot,
@@ -7227,24 +8472,38 @@
 "wZ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/random/loot,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/southwest)
 "yi" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "Aa" = (
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "BS" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "CV" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/r_n_d/material_silo,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "Da" = (
 /obj/structure/grille,
@@ -7267,28 +8526,44 @@
 /obj/structure/machinery/computer/rdconsole/robotics{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "HF" = (
 /obj/structure/door_assembly,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "OM" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 "WJ" = (
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "Xv" = (
 /obj/random/loot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/derelict/hallway/southeast)
 "YY" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/derelict/hallway/northwest)
 
 (1,1,1) = {"

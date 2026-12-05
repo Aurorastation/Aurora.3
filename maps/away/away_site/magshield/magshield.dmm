@@ -207,7 +207,9 @@
 /turf/simulated/floor/airless,
 /area/magshield/smes_storage)
 "aC" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "aD" = (
 /obj/structure/cable/yellow{
@@ -229,7 +231,10 @@
 /turf/simulated/floor/airless,
 /area/magshield/engine)
 "aG" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "aH" = (
 /turf/template_noop,
@@ -404,7 +409,10 @@
 "bh" = (
 /obj/structure/table/steel,
 /obj/random/desktoy,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "bi" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -496,7 +504,9 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "bw" = (
 /obj/effect/shuttle_landmark/nav_magshield/nav2,
@@ -556,7 +566,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "bF" = (
 /obj/structure/cable{
@@ -663,7 +676,10 @@
 /area/space)
 "bX" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "bZ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -723,7 +739,10 @@
 /area/magshield/south)
 "ck" = (
 /obj/item/ore/slag,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "cl" = (
 /obj/structure/cable/yellow{
@@ -1072,7 +1091,10 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "cV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1181,7 +1203,10 @@
 /area/magshield/north)
 "df" = (
 /obj/item/bedsheet,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "dg" = (
 /turf/space/dynamic,
@@ -1279,7 +1304,10 @@
 /area/magshield/engine)
 "dC" = (
 /obj/effect/floor_decal/sign/gtr,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "dF" = (
 /obj/item/stack/rods,
@@ -1319,7 +1347,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "dQ" = (
 /obj/structure/machinery/field_generator,
@@ -1557,7 +1588,10 @@
 /turf/simulated/floor/airless,
 /area/magshield/east)
 "ey" = (
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "ez" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1695,7 +1729,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "eU" = (
 /obj/structure/machinery/light/small,
@@ -1887,7 +1923,9 @@
 /turf/simulated/floor/tiled,
 /area/magshield/west)
 "fB" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "fC" = (
 /obj/structure/machinery/access_button{
@@ -1906,7 +1944,9 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "fE" = (
 /obj/structure/closet,
@@ -1918,11 +1958,17 @@
 /obj/structure/machinery/light_construct{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "fG" = (
 /obj/structure/reagent_dispensers/water_cooler,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "fH" = (
 /obj/effect/overmap/visitable/sector/magshield,
@@ -1945,7 +1991,10 @@
 /area/magshield/south)
 "fL" = (
 /obj/random/medical,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "fM" = (
 /obj/structure/bed/stool/chair/office{
@@ -1958,11 +2007,16 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "fP" = (
 /obj/item/newspaper,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "fQ" = (
 /obj/structure/machinery/atmospherics/binary/pump{
@@ -2036,18 +2090,27 @@
 /obj/structure/bed/stool/chair/office{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "ga" = (
 /obj/item/modular_computer/console{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gb" = (
 /obj/structure/table/steel,
 /obj/item/material/ashtray/plastic,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gc" = (
 /obj/structure/machinery/door/firedoor,
@@ -2070,12 +2133,18 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gg" = (
 /obj/structure/table/steel,
 /obj/random/arcade,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gh" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2115,16 +2184,25 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gn" = (
 /obj/structure/table/steel,
 /obj/item/reagent_containers/food/drinks/coffee,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "go" = (
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gp" = (
 /obj/structure/magshield/nav_light/red{
@@ -2258,7 +2336,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "gK" = (
 /obj/item/storage/bible/booze,
@@ -2320,10 +2401,16 @@
 "gQ" = (
 /obj/structure/machinery/power/apc/west,
 /obj/structure/cable,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gR" = (
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "gS" = (
 /obj/structure/cable{
@@ -2332,7 +2419,9 @@
 	icon_state = "1-2"
 	},
 /obj/random/junk,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "gT" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -2346,7 +2435,10 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "gU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2373,18 +2465,27 @@
 "gZ" = (
 /obj/structure/table/steel,
 /obj/item/reagent_containers/food/drinks/coffee,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "ha" = (
 /obj/item/modular_computer/console{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hb" = (
 /obj/structure/table/steel,
 /obj/random/glowstick,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hc" = (
 /obj/effect/shuttle_landmark/nav_magshield/nav1,
@@ -2439,7 +2540,9 @@
 /area/magshield/east)
 "hi" = (
 /obj/item/reagent_containers/glass/bucket,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "hj" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2486,22 +2589,34 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hp" = (
 /obj/structure/bed/stool/chair/office/bridge/generic,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hq" = (
 /obj/item/paper/magshield/log,
 /obj/item/modular_computer/console{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hr" = (
 /obj/random/junk,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hs" = (
 /obj/effect/map_effect/airlock/w_to_e,
@@ -2537,12 +2652,18 @@
 "hx" = (
 /obj/structure/table/steel,
 /obj/item/material/ashtray/bronze,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hy" = (
 /obj/structure/table/steel,
 /obj/item/clothing/glasses/sunglasses,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hz" = (
 /obj/item/clothing/shoes/workboots,
@@ -2570,7 +2691,10 @@
 /area/magshield/west)
 "hD" = (
 /obj/item/book/manual/magshield_manual,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hE" = (
 /obj/structure/lattice,
@@ -2578,7 +2702,10 @@
 /area/magshield/west)
 "hF" = (
 /obj/item/ore,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hG" = (
 /obj/structure/closet,
@@ -2619,14 +2746,19 @@
 /area/magshield/west)
 "hL" = (
 /obj/item/ore,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "hM" = (
 /turf/space/dynamic,
 /area/magshield/west)
 "hN" = (
 /obj/structure/machinery/iv_drip,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "hO" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -2698,7 +2830,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "hX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2708,7 +2842,9 @@
 	dir = 4
 	},
 /obj/item/paper/magshield/tornpage,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "hY" = (
 /obj/structure/table/steel,
@@ -2719,7 +2855,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "hZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -2748,7 +2887,9 @@
 /area/magshield/west)
 "ic" = (
 /obj/item/stack/rods,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "id" = (
 /obj/item/stack/rods,
@@ -2818,7 +2959,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "im" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2842,7 +2986,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "ip" = (
 /turf/simulated/wall/r_wall,
@@ -2866,7 +3013,9 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "iu" = (
 /turf/simulated/floor/tiled/white,
@@ -2901,7 +3050,10 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "iA" = (
 /obj/structure/machinery/door/firedoor,
@@ -2926,11 +3078,17 @@
 	pixel_x = -2;
 	pixel_y = -4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "iG" = (
 /obj/structure/machinery/light_construct,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "iH" = (
 /obj/structure/machinery/light{
@@ -2953,7 +3111,9 @@
 	dir = 4
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "iK" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -3072,7 +3232,9 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "jg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3081,7 +3243,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "jh" = (
 /obj/structure/lattice,
@@ -3095,7 +3260,10 @@
 /area/magshield/north)
 "jj" = (
 /obj/structure/bed,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "jk" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
@@ -3241,7 +3409,9 @@
 /area/magshield/south)
 "jM" = (
 /obj/structure/machinery/seed_storage,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "jO" = (
 /obj/structure/grille,
@@ -3259,7 +3429,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "jS" = (
 /obj/structure/table/standard{
@@ -3271,7 +3444,10 @@
 "jT" = (
 /obj/structure/table/steel,
 /obj/random/smokable,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "jX" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
@@ -3430,7 +3606,10 @@
 /turf/simulated/floor/tiled,
 /area/magshield/south)
 "kz" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "kA" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3497,7 +3676,9 @@
 /area/magshield/south)
 "kI" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 "kK" = (
 /obj/structure/kitchenspike,
@@ -3568,7 +3749,10 @@
 "kU" = (
 /obj/structure/table,
 /obj/random/firstaid,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "kV" = (
 /obj/item/towel/random,
@@ -3675,7 +3859,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "ls" = (
 /obj/item/stack/rods,
@@ -3814,7 +4001,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "uL" = (
 /obj/item/stack/material/steel,
@@ -3835,7 +4025,10 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "wb" = (
 /obj/item/stack/material/wood/full,
@@ -3848,7 +4041,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "yw" = (
 /obj/structure/machinery/door/airlock{
@@ -3911,7 +4107,10 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "Cq" = (
 /obj/structure/sign/vacuum{
@@ -4024,7 +4223,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "Nv" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4060,7 +4262,10 @@
 	dir = 8;
 	level = 2
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "OA" = (
 /obj/structure/cable{
@@ -4068,17 +4273,26 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "Pr" = (
 /obj/structure/machinery/light_construct{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/west)
 "QO" = (
 /obj/structure/girder/displaced,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/magshield/south)
 "SJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4135,7 +4349,9 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "XA" = (
 /obj/structure/cable/yellow{
@@ -4173,13 +4389,17 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/magshield/west)
 "ZK" = (
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7
+},
 /area/magshield/east)
 
 (1,1,1) = {"

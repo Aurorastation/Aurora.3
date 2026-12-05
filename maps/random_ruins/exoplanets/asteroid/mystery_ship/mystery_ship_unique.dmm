@@ -24,26 +24,26 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "ag" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "ah" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "ai" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "aj" = (
 /obj/structure/machinery/power/apc/east,
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "ak" = (
 /obj/structure/cable/green{
@@ -53,7 +53,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "al" = (
 /turf/simulated/wall/shuttle/raider,
@@ -68,7 +68,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "an" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -80,21 +80,21 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "ap" = (
 /turf/simulated/wall/shuttle/raider,
 /area/ship/mystery_ship/crew_seating)
 "aq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "ar" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "as" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "at" = (
 /obj/effect/landmark/clear,
@@ -111,7 +111,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "av" = (
 /obj/structure/cable/green{
@@ -119,18 +119,18 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "aw" = (
 /obj/structure/closet/crate/loot,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "ax" = (
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "ay" = (
 /obj/structure/cable/green{
@@ -145,7 +145,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "az" = (
 /obj/structure/cable/green{
@@ -160,7 +160,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "aA" = (
 /obj/structure/cable/green{
@@ -173,32 +173,34 @@
 /obj/structure/machinery/alarm/east{
 	pixel_x = 28
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "aB" = (
 /obj/structure/machinery/light/small,
 /obj/structure/table/rack,
 /obj/random/belt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "aC" = (
 /obj/structure/closet/crate/freezer/rations,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "aD" = (
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "aE" = (
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "aF" = (
 /obj/structure/machinery/sleeper,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "aG" = (
 /obj/effect/floor_decal/corner/green{
@@ -219,7 +221,9 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "aH" = (
 /obj/effect/landmark/clear,
@@ -229,7 +233,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "aJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -238,7 +242,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "aK" = (
 /obj/effect/floor_decal/corner/green{
@@ -250,7 +256,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "aL" = (
 /obj/structure/table/standard,
@@ -258,7 +266,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "aM" = (
 /turf/simulated/wall/shuttle/raider,
@@ -267,7 +277,7 @@
 /obj/structure/table/rack,
 /obj/random/backpack,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "aO" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -278,7 +288,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "aP" = (
 /obj/structure/cable/green{
@@ -290,7 +300,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "aQ" = (
 /obj/structure/cable/green{
@@ -302,14 +312,16 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "aR" = (
 /obj/structure/cable/green,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "aS" = (
 /obj/structure/machinery/power/apc/north{
@@ -323,7 +335,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "aT" = (
 /turf/simulated/wall/shuttle/raider,
@@ -332,7 +344,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "aV" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -347,7 +359,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/medical)
 "aW" = (
 /obj/structure/cable/green{
@@ -359,32 +371,32 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "aX" = (
 /obj/structure/table/rack,
 /obj/item/storage/toolbox/syndicate,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "aY" = (
 /obj/structure/mech_wreckage/powerloader,
 /obj/structure/machinery/mech_recharger,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "aZ" = (
 /obj/structure/machinery/mech_recharger,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "ba" = (
 /turf/simulated/wall/shuttle/raider,
 /area/ship/mystery_ship/equipment)
 "bb" = (
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "bc" = (
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "bd" = (
 /obj/structure/machinery/body_scanconsole{
@@ -393,7 +405,9 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "be" = (
 /obj/effect/floor_decal/corner/green{
@@ -402,7 +416,9 @@
 /obj/structure/machinery/light{
 	icon_state = "tube_empty"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "bf" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -411,7 +427,9 @@
 	pixel_x = 32
 	},
 /obj/item/reagent_containers/blood/ripped,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "bg" = (
 /obj/structure/cable/green{
@@ -419,11 +437,13 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "bi" = (
 /obj/structure/closet/secure_closet/guncabinet,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "bj" = (
 /obj/structure/machinery/light/small{
@@ -433,12 +453,12 @@
 /obj/item/clothing/suit/storage/vest/heavy,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "bk" = (
 /obj/structure/closet/secure_closet/guncabinet,
 /obj/random/projectile,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "bl" = (
 /turf/simulated/wall/shuttle/raider,
@@ -446,17 +466,17 @@
 "bm" = (
 /obj/structure/closet/crate/secure/gear,
 /obj/item/anomaly_core,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "bn" = (
 /obj/structure/table/rack,
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "bp" = (
 /obj/structure/closet/crate/large,
 /obj/item/archaeological_find,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "bq" = (
 /obj/structure/cable/green{
@@ -468,7 +488,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "br" = (
 /obj/structure/cable/green{
@@ -478,11 +498,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "bs" = (
 /obj/structure/computerframe,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "bt" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -497,18 +517,18 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "bw" = (
 /obj/structure/machinery/porta_turret/stationary,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "bx" = (
 /obj/structure/machinery/power/apc/west,
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "by" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -526,16 +546,16 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "bz" = (
 /obj/structure/machinery/artifact,
 /obj/structure/machinery/artifact_scanpad,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "bA" = (
 /obj/structure/machinery/artifact_analyser,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "bB" = (
 /obj/structure/shuttle/engine/heater,
@@ -571,7 +591,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "cj" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -586,7 +608,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "cv" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -604,7 +626,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "cF" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -616,7 +638,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "cH" = (
 /obj/structure/cable/green{
@@ -625,7 +647,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "dA" = (
 /obj/structure/cable/green{
@@ -637,7 +659,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "dZ" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -647,7 +669,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/engine_equip,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "eM" = (
 /obj/structure/cable/green{
@@ -659,7 +681,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "gv" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -677,7 +699,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "iO" = (
 /obj/structure/cable/green{
@@ -687,7 +709,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "jv" = (
 /obj/structure/cable/green{
@@ -702,7 +724,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "kD" = (
 /obj/structure/cable/green{
@@ -715,30 +737,32 @@
 	dir = 6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "lv" = (
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "lz" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "nv" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "nz" = (
 /obj/structure/closet/crate/freezer/rations,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "nF" = (
 /obj/structure/cable/green{
@@ -750,7 +774,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "oq" = (
 /obj/structure/cable/green{
@@ -762,12 +786,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "oG" = (
 /obj/structure/table/rack,
 /obj/item/clothing/head/helmet,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "oQ" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -782,7 +806,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "oZ" = (
 /obj/effect/floor_decal/corner/green{
@@ -800,13 +824,15 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "pU" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "qj" = (
 /obj/structure/cable/green{
@@ -818,7 +844,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "ql" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -829,11 +855,11 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "qR" = (
 /obj/structure/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "ri" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -843,7 +869,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/engine_equip,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "rr" = (
 /obj/structure/cable/green{
@@ -854,13 +880,13 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "rR" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "sO" = (
 /obj/structure/table/reinforced,
@@ -872,13 +898,13 @@
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "tY" = (
 /obj/structure/machinery/light{
 	icon_state = "tube_empty"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "uh" = (
 /obj/effect/floor_decal/corner/green{
@@ -887,13 +913,15 @@
 /obj/structure/machinery/bodyscanner{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "ui" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "ul" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -911,7 +939,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "ut" = (
 /obj/structure/cable/green{
@@ -923,7 +951,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "vm" = (
 /obj/structure/machinery/light/small{
@@ -932,7 +960,7 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "vR" = (
 /obj/structure/machinery/button/remote/blast_door{
@@ -940,10 +968,10 @@
 	pixel_x = 32
 	},
 /obj/structure/bed/stool/chair/office/bridge,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "wb" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "wv" = (
 /obj/structure/machinery/power/apc/east,
@@ -952,7 +980,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "wB" = (
 /obj/structure/table/rack,
@@ -961,7 +989,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "wH" = (
 /obj/structure/cable/green{
@@ -976,7 +1004,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "xf" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -988,7 +1016,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "xZ" = (
 /obj/structure/table/rack,
@@ -997,7 +1025,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "yo" = (
 /obj/structure/table/standard,
@@ -1009,7 +1037,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "yu" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1018,7 +1048,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "zq" = (
 /obj/structure/cable/green{
@@ -1030,7 +1060,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "zx" = (
 /obj/structure/cable/green{
@@ -1038,7 +1068,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "zH" = (
 /obj/structure/machinery/light/small{
@@ -1046,14 +1076,14 @@
 	},
 /obj/structure/table/rack,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "Ad" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 6
 	},
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "Ae" = (
 /obj/structure/machinery/light/small{
@@ -1062,7 +1092,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "Ag" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -1074,10 +1104,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "AG" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "Bz" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1086,7 +1116,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "Cf" = (
 /obj/effect/landmark/clear,
@@ -1094,19 +1126,19 @@
 /turf/template_noop,
 /area/template_noop)
 "Ch" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "CC" = (
 /obj/structure/machinery/portable_atmospherics/canister/empty{
 	name = "waste canister"
 	},
 /obj/structure/machinery/atmospherics/portables_connector,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "CN" = (
 /obj/structure/machinery/power/apc/east,
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "CU" = (
 /obj/structure/table/rack,
@@ -1114,14 +1146,14 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "Dj" = (
 /obj/structure/machinery/power/apc/east,
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "Dq" = (
 /obj/structure/machinery/light{
@@ -1129,14 +1161,14 @@
 	icon_state = "tube_empty"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "DG" = (
 /obj/structure/machinery/power/portgen/basic/fusion,
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "Ec" = (
 /obj/structure/cable/green{
@@ -1149,7 +1181,7 @@
 /obj/structure/machinery/alarm/west{
 	pixel_x = -28
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "Eo" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -1163,24 +1195,24 @@
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/access/req_one/mining,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "FG" = (
 /obj/structure/table/standard,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "FS" = (
 /obj/structure/closet/walllocker/emerglocker/east,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "Ga" = (
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "GF" = (
 /obj/effect/floor_decal/corner/green{
@@ -1204,7 +1236,9 @@
 	pixel_x = -24;
 	req_one_access = list(113)
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "GG" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -1222,7 +1256,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "GT" = (
 /obj/structure/grille,
@@ -1245,13 +1279,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "HD" = (
 /obj/structure/table/rack,
 /obj/item/storage/toolbox/electrical,
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "HO" = (
 /turf/simulated/wall/shuttle/raider,
@@ -1265,21 +1299,21 @@
 	amount = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "Kl" = (
 /obj/structure/dispenser/oxygen,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/port_airlock)
 "Kv" = (
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "KL" = (
 /obj/structure/table/reinforced,
@@ -1290,7 +1324,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "Ld" = (
 /obj/structure/cable/green{
@@ -1298,7 +1332,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "Ly" = (
 /obj/structure/cable/green{
@@ -1310,24 +1344,26 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "LR" = (
 /obj/structure/closet/secure_closet/guncabinet,
 /obj/random/energy,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "LV" = (
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "ML" = (
 /obj/effect/floor_decal/corner/green{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "MO" = (
 /obj/structure/cable/green{
@@ -1338,11 +1374,11 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "MY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/universal,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "Nk" = (
 /obj/structure/cable/green{
@@ -1354,7 +1390,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "NE" = (
 /obj/structure/cable/green{
@@ -1364,7 +1400,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "NH" = (
 /obj/structure/cable/green{
@@ -1373,7 +1409,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "OY" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -1383,7 +1419,7 @@
 /obj/structure/table/reinforced,
 /obj/random/loot,
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/cockpit)
 "Qn" = (
 /obj/structure/cable/green{
@@ -1398,7 +1434,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "Qw" = (
 /obj/effect/landmark/clear,
@@ -1416,7 +1452,7 @@
 /obj/item/stack/medical/bruise_pack,
 /obj/item/stack/medical/bruise_pack,
 /obj/item/stack/medical/bruise_pack,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "Ra" = (
 /obj/structure/machinery/power/terminal{
@@ -1425,7 +1461,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "Rj" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -1436,12 +1472,12 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "Sq" = (
 /obj/structure/closet/crate/rad,
 /obj/item/stack/material/tritium/full,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "SP" = (
 /obj/structure/machinery/light/small{
@@ -1450,7 +1486,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "SY" = (
 /obj/structure/cable/green{
@@ -1458,14 +1494,14 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "Ta" = (
 /obj/structure/machinery/power/smes/buildable/autosolars,
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "TK" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -1483,7 +1519,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/research)
 "TS" = (
 /obj/structure/machinery/light/small{
@@ -1502,12 +1538,12 @@
 	alarm_id = 1601
 	},
 /obj/effect/map_effect/marker/access/req_one/xenobotany,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "Uf" = (
 /obj/structure/curtain/black,
 /obj/structure/bed/padded,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "Ug" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -1518,7 +1554,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "UO" = (
 /obj/effect/floor_decal/corner/green{
@@ -1532,7 +1568,9 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7
+},
 /area/ship/mystery_ship/medical)
 "UQ" = (
 /obj/structure/cable/green{
@@ -1547,7 +1585,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/armoury)
 "Vf" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -1565,7 +1603,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "Vq" = (
 /obj/structure/cable/green{
@@ -1578,12 +1616,12 @@
 	pixel_x = -24;
 	req_one_access = list(113)
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/power)
 "VE" = (
 /obj/structure/bed/padded,
 /obj/structure/curtain/black,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/resting_area)
 "Wg" = (
 /obj/structure/machinery/light/small{
@@ -1592,7 +1630,7 @@
 /obj/structure/machinery/atmospherics/pipe/tank/air{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/atmospherics)
 "Wz" = (
 /obj/structure/bed/stool/chair/shuttle{
@@ -1601,7 +1639,7 @@
 /obj/structure/machinery/alarm/east{
 	pixel_x = 28
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 "WE" = (
 /turf/simulated/wall/shuttle/dark/corner{
@@ -1623,11 +1661,11 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/auxillary_storage)
 "Yc" = (
 /obj/structure/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/starboard_airlock)
 "YG" = (
 /obj/structure/cable/green{
@@ -1645,7 +1683,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/equipment)
 "ZI" = (
 /obj/structure/machinery/light/small{
@@ -1654,7 +1692,7 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark,
 /area/ship/mystery_ship/crew_seating)
 
 (1,1,1) = {"

@@ -29,7 +29,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/random/medical,
 /obj/random/medical,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "ba" = (
 /obj/structure/machinery/atmospherics/binary/passive_gate{
@@ -47,7 +50,10 @@
 "bA" = (
 /obj/effect/decal/cleanable/liquid_fuel,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "bB" = (
 /obj/structure/lattice,
@@ -135,7 +141,9 @@
 /obj/item/bedsheet/random,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/clothing/suit/storage/toggle/leather_jacket/flight/tcaf,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "dl" = (
 /obj/item/reagent_containers/glass/bucket{
@@ -145,7 +153,10 @@
 /obj/item/mop,
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "dG" = (
 /obj/structure/shuttle_part/raider{
@@ -171,7 +182,10 @@
 	},
 /obj/item/storage/box/drinkingglasses,
 /obj/item/reagent_containers/glass/beaker,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "eh" = (
 /obj/structure/shuttle_part/raider{
@@ -218,7 +232,9 @@
 /area/template_noop)
 "fc" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "fg" = (
 /obj/structure/shuttle_part/raider{
@@ -248,7 +264,9 @@
 "fw" = (
 /obj/structure/machinery/recharge_station,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "fx" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -258,7 +276,10 @@
 	name = "ranger dogtags";
 	pixel_x = -16
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "fP" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -336,7 +357,10 @@
 	pixel_x = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "hg" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -360,7 +384,9 @@
 "hz" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "hE" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -369,7 +395,10 @@
 	pixel_y = 2
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "hN" = (
 /obj/structure/shuttle_part/raider{
@@ -384,7 +413,9 @@
 	name = "supply shipment";
 	quantity = 4
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "in" = (
 /obj/structure/machinery/sleeper{
@@ -392,7 +423,10 @@
 	},
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "ir" = (
 /obj/structure/closet/walllocker/medical/secure{
@@ -403,7 +437,10 @@
 /obj/item/reagent_containers/blood/OMinus,
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "iw" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -427,7 +464,9 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 1
 	},
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "jl" = (
 /turf/simulated/floor/airless,
@@ -468,7 +507,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/random/medical,
 /obj/random/medical,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "kv" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -534,7 +576,9 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "lG" = (
 /obj/structure/shuttle_part/raider{
@@ -583,7 +627,10 @@
 	},
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "mr" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -617,7 +664,10 @@
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/table/standard,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "mU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black{
@@ -695,7 +745,9 @@
 	dir = 1
 	},
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "nX" = (
 /obj/structure/closet/cabinet,
@@ -706,19 +758,26 @@
 /obj/random/loot,
 /obj/random/loot,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "nY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "oe" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/random/melee,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "oh" = (
 /obj/structure/shuttle_part/raider{
@@ -786,7 +845,10 @@
 	pixel_x = 8;
 	pixel_y = 2
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "pw" = (
 /obj/structure/shuttle_part/raider{
@@ -826,13 +888,18 @@
 "qn" = (
 /obj/structure/bed/stool/chair/padded/red,
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "qo" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/random,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "qu" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -860,7 +927,10 @@
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light/colored/red,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "ri" = (
 /obj/structure/shuttle_part/raider{
@@ -890,7 +960,9 @@
 "sf" = (
 /obj/structure/computerframe,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "sk" = (
 /obj/effect/decal/cleanable/liquid_fuel,
@@ -979,7 +1051,10 @@
 /obj/structure/bed,
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "un" = (
 /obj/structure/shuttle_part/raider{
@@ -1049,7 +1124,10 @@
 	pixel_x = -23;
 	pixel_y = -23
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "vY" = (
 /obj/item/pickaxe/jackhammer{
@@ -1065,7 +1143,10 @@
 	},
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "wy" = (
 /obj/vehicle/bike/speeder,
@@ -1095,7 +1176,10 @@
 "wR" = (
 /obj/structure/machinery/fabricator/autolathe/hacked,
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "wV" = (
 /obj/structure/shuttle_part/raider{
@@ -1171,7 +1255,10 @@
 /obj/structure/machinery/iv_drip,
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "yH" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -1191,7 +1278,10 @@
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "zq" = (
 /obj/structure/shuttle_part/raider{
@@ -1257,7 +1347,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/binoculars,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "Bf" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -1267,19 +1359,28 @@
 	pixel_y = 12
 	},
 /obj/item/clothing/suit/space/void/coalition,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Bi" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "BJ" = (
 /obj/structure/bed/stool/chair/padded/brown{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "BS" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -1373,7 +1474,10 @@
 	pixel_x = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "DE" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -1420,7 +1524,10 @@
 	icon_state = "7,9";
 	outside_part = 0
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Ex" = (
 /obj/structure/table/steel,
@@ -1429,11 +1536,17 @@
 	},
 /obj/item/clothing/head/welding,
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "EJ" = (
 /obj/structure/bed/stool/chair/padded/brown,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "ES" = (
 /obj/structure/machinery/appliance/cooker/stove,
@@ -1450,7 +1563,10 @@
 /obj/structure/sign/flag/coalition/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Fm" = (
 /obj/structure/bedsheetbin{
@@ -1458,7 +1574,9 @@
 	},
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "FF" = (
 /obj/structure/shuttle_part/raider{
@@ -1528,12 +1646,17 @@
 /obj/item/stack/material/glass/full,
 /obj/item/stack/rods/full,
 /obj/effect/decal/cleanable/liquid_fuel,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Hq" = (
 /obj/random/keg,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/template_noop)
 "Hu" = (
 /obj/structure/shuttle_part/raider{
@@ -1570,7 +1693,10 @@
 	name = "dust-covered refrigerator"
 	},
 /obj/structure/machinery/light/colored/red,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "HY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1624,7 +1750,9 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "Ja" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -1659,11 +1787,16 @@
 /turf/simulated/floor/airless,
 /area/template_noop)
 "Kf" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Kk" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "KN" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -1671,7 +1804,10 @@
 	pixel_y = 28
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Mx" = (
 /turf/simulated/wall/shuttle/unique/raider{
@@ -1689,7 +1825,10 @@
 	pixel_y = 17
 	},
 /obj/structure/table/wood,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Qe" = (
 /obj/effect/landmark/clear,
@@ -1744,7 +1883,10 @@
 /obj/structure/bed/stool/chair/padded/brown{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Sm" = (
 /obj/structure/shuttle_part/raider{
@@ -1773,7 +1915,9 @@
 /turf/simulated/floor/airless,
 /area/template_noop)
 "Tc" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/template_noop)
 "TE" = (
 /obj/structure/shuttle_part/raider{
@@ -1868,7 +2012,10 @@
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 
 (1,1,1) = {"

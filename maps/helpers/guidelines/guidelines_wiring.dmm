@@ -3,19 +3,25 @@
 /obj/structure/cable/blue{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "aA" = (
 /obj/structure/cable/cyan{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "aX" = (
 /obj/structure/cable/pink{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "bx" = (
 /obj/structure/cable/green{
@@ -29,13 +35,17 @@
 /area/template_noop)
 "bO" = (
 /obj/structure/cable/cyan,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "cp" = (
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ct" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -48,20 +58,26 @@
 /obj/structure/cable/pink{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "cO" = (
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
 /obj/structure/machinery/power/apc/low/south,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "cZ" = (
 /obj/structure/cable/yellow{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "di" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -93,7 +109,9 @@
 /obj/structure/cable/pink{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "dA" = (
 /obj/structure/cable{
@@ -106,7 +124,9 @@
 /obj/structure/cable/white{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ee" = (
 /obj/structure/cable/green{
@@ -125,7 +145,9 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "fg" = (
 /obj/structure/machinery/power/portgen/basic/fusion,
@@ -135,7 +157,9 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "fj" = (
 /obj/structure/cable/yellow{
@@ -147,20 +171,26 @@
 /obj/structure/cable/blue{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "fw" = (
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
 /obj/structure/machinery/power/smes,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "fC" = (
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "gi" = (
 /obj/structure/cable/green{
@@ -169,14 +199,18 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "gk" = (
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
 /obj/structure/machinery/power/apc/low/north,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "gm" = (
 /obj/structure/cable/green{
@@ -197,7 +231,9 @@
 /obj/structure/cable/cyan{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "gQ" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -212,7 +248,9 @@
 /area/template_noop)
 "hG" = (
 /obj/structure/machinery/power/portgen/basic/fusion,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "hK" = (
 /obj/structure/cable/green{
@@ -231,13 +269,17 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ie" = (
 /obj/structure/cable/white{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ik" = (
 /obj/structure/cable/green,
@@ -249,20 +291,26 @@
 	icon_state = "1-8"
 	},
 /obj/effect/map_effect/map_helper/mark_good,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "jr" = (
 /obj/structure/cable/white{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "js" = (
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
 /obj/structure/machinery/power/apc/low/south,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "jx" = (
 /obj/structure/cable/green,
@@ -270,13 +318,17 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "jy" = (
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "jM" = (
 /obj/structure/cable/green{
@@ -285,7 +337,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "jP" = (
 /obj/structure/lattice,
@@ -298,7 +352,9 @@
 /obj/structure/cable/green{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ki" = (
 /obj/structure/machinery/door/airlock/maintenance,
@@ -335,7 +391,9 @@
 /obj/structure/cable/green{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "li" = (
 /obj/structure/machinery/door/airlock/maintenance{
@@ -350,47 +408,63 @@
 /obj/structure/cable/yellow{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "lV" = (
 /obj/structure/cable/orange{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "mk" = (
 /obj/effect/map_effect/map_helper/mark_good,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "mo" = (
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "mG" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "nd" = (
 /obj/structure/cable/pink{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "nx" = (
 /obj/structure/cable/pink{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "nz" = (
 /obj/structure/cable/orange{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "nG" = (
 /obj/structure/cable/green{
@@ -415,7 +489,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ob" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -428,7 +504,9 @@
 /obj/structure/machinery/door/airlock/command{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ot" = (
 /obj/structure/machinery/door/airlock/command,
@@ -441,7 +519,9 @@
 /obj/structure/cable/white{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "oR" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -454,7 +534,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "pp" = (
 /obj/structure/machinery/door/airlock/maintenance{
@@ -469,7 +551,9 @@
 /obj/structure/cable/blue{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "qg" = (
 /obj/structure/cable/yellow{
@@ -493,13 +577,17 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "qu" = (
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "qz" = (
 /obj/structure/cable/green{
@@ -522,13 +610,17 @@
 /area/template_noop)
 "rC" = (
 /obj/effect/map_effect/map_helper/mark_bad,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "rL" = (
 /obj/structure/cable/white{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "rX" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -547,7 +639,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "sh" = (
 /obj/structure/cable{
@@ -562,19 +656,25 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "sx" = (
 /obj/structure/cable/blue{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "sJ" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "sN" = (
 /obj/structure/machinery/door/airlock/command,
@@ -584,13 +684,17 @@
 /obj/structure/cable{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "tL" = (
 /obj/structure/cable/pink{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "tO" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -601,37 +705,49 @@
 /obj/structure/cable/blue{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ue" = (
 /obj/structure/machinery/door/airlock/command{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "uu" = (
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "uv" = (
 /obj/structure/cable/cyan{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "uH" = (
 /obj/structure/cable/yellow{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "uR" = (
 /obj/structure/cable/orange{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "uT" = (
 /obj/structure/lattice,
@@ -644,7 +760,9 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "vf" = (
 /obj/structure/cable{
@@ -667,19 +785,25 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "vv" = (
 /obj/structure/cable/cyan{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "vQ" = (
 /obj/structure/cable/white{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "vW" = (
 /obj/effect/map_effect/map_helper/mark_good,
@@ -689,19 +813,25 @@
 /obj/structure/cable/blue{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "wb" = (
 /obj/structure/cable/orange{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "wC" = (
 /obj/structure/cable/blue{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "wE" = (
 /obj/structure/machinery/door/airlock/maintenance,
@@ -711,13 +841,17 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "wQ" = (
 /obj/structure/cable/cyan{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "wT" = (
 /obj/structure/cable/green{
@@ -729,13 +863,17 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "xw" = (
 /obj/structure/cable/blue{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "xy" = (
 /obj/structure/cable/green{
@@ -745,7 +883,9 @@
 	dir = 4
 	},
 /obj/effect/map_effect/map_helper/mark_good,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "xz" = (
 /obj/structure/cable/yellow{
@@ -767,7 +907,9 @@
 /obj/structure/cable/blue{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "zk" = (
 /obj/structure/cable/green{
@@ -781,7 +923,9 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "zt" = (
 /obj/structure/cable/green{
@@ -797,35 +941,47 @@
 /obj/structure/machinery/door/airlock/command{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "As" = (
 /obj/structure/cable/yellow{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "AH" = (
 /obj/structure/cable,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "AO" = (
 /obj/structure/cable/white{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "AT" = (
 /obj/structure/cable/cyan{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Bl" = (
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Bt" = (
 /obj/structure/cable{
@@ -846,19 +1002,25 @@
 /obj/structure/cable/white{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Cu" = (
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "CF" = (
 /obj/structure/cable/pink{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "CG" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -871,13 +1033,17 @@
 /obj/structure/cable/pink{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Dn" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ds" = (
 /obj/structure/cable/green{
@@ -893,31 +1059,41 @@
 /obj/structure/cable/white{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Du" = (
 /obj/structure/cable{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Dv" = (
 /obj/structure/cable/blue{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "DQ" = (
 /obj/structure/cable/orange{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "DR" = (
 /obj/structure/cable/orange{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "DW" = (
 /turf/template_noop,
@@ -926,17 +1102,23 @@
 /obj/structure/cable/pink{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "EA" = (
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "EC" = (
 /obj/structure/cable/pink,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "EH" = (
 /obj/structure/machinery/power/portgen/basic/fusion,
@@ -947,7 +1129,9 @@
 /obj/structure/cable/pink{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "EY" = (
 /obj/structure/cable/green{
@@ -963,7 +1147,9 @@
 "Fi" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
 /obj/effect/map_effect/map_helper/mark_good,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Fj" = (
 /obj/structure/cable/green{
@@ -976,17 +1162,23 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "FP" = (
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Gc" = (
 /obj/structure/cable/white,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ge" = (
 /obj/structure/cable/green{
@@ -1001,7 +1193,9 @@
 /obj/structure/cable/white{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "GH" = (
 /turf/template_noop,
@@ -1010,7 +1204,9 @@
 /obj/structure/cable/white{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Hz" = (
 /obj/structure/machinery/power/smes,
@@ -1045,36 +1241,48 @@
 /obj/structure/cable/pink{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ij" = (
 /obj/structure/cable/blue,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "IQ" = (
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Jn" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /obj/effect/map_effect/map_helper/mark_acceptable,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Jx" = (
 /obj/structure/cable/pink{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Jy" = (
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "JG" = (
 /obj/structure/cable/yellow{
@@ -1086,13 +1294,17 @@
 /obj/structure/cable/orange{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "JU" = (
 /obj/structure/cable{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ke" = (
 /obj/structure/ladder/up{
@@ -1116,11 +1328,15 @@
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "KX" = (
 /obj/structure/cable/orange,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Li" = (
 /turf/simulated/floor/airless,
@@ -1150,14 +1366,18 @@
 /obj/structure/machinery/power/terminal{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "LU" = (
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
 /obj/structure/machinery/power/apc/low/west,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "LW" = (
 /obj/structure/cable/green{
@@ -1166,7 +1386,9 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ma" = (
 /obj/structure/cable/yellow{
@@ -1176,7 +1398,9 @@
 /area/space)
 "MX" = (
 /obj/structure/cable/yellow,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "MY" = (
 /obj/structure/cable/green{
@@ -1211,20 +1435,26 @@
 /obj/structure/cable/cyan{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Nt" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "NE" = (
 /obj/structure/cable/orange{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "NH" = (
 /obj/structure/cable/green{
@@ -1240,7 +1470,9 @@
 /obj/structure/cable{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "OG" = (
 /obj/structure/cable/green{
@@ -1253,7 +1485,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "OM" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -1266,25 +1500,33 @@
 /obj/structure/cable/white{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Pb" = (
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Pe" = (
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Pt" = (
 /obj/structure/cable{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Pu" = (
 /obj/structure/lattice,
@@ -1300,13 +1542,17 @@
 /obj/structure/cable/cyan{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "PI" = (
 /obj/structure/cable/orange{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "PU" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -1318,17 +1564,23 @@
 /turf/simulated/wall/r_wall,
 /area/template_noop)
 "Ql" = (
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Qs" = (
 /obj/structure/cable/pink{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Qt" = (
 /obj/structure/machinery/door/airlock/command,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Qu" = (
 /obj/structure/machinery/power/smes,
@@ -1351,31 +1603,41 @@
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "QX" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Re" = (
 /obj/structure/cable/cyan{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Rg" = (
 /obj/structure/cable/green{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Rh" = (
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ri" = (
 /obj/structure/machinery/power/terminal{
@@ -1397,7 +1659,9 @@
 /obj/structure/cable/orange{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "RM" = (
 /obj/structure/cable/green{
@@ -1423,13 +1687,17 @@
 /obj/structure/cable/cyan{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "SG" = (
 /obj/structure/cable/green{
 	icon_state = "11-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "SH" = (
 /obj/structure/machinery/power/smes,
@@ -1445,7 +1713,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "TP" = (
 /obj/structure/cable{
@@ -1464,7 +1734,9 @@
 /obj/structure/cable/orange{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "US" = (
 /obj/structure/cable{
@@ -1476,7 +1748,9 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Vk" = (
 /obj/structure/cable/green{
@@ -1488,7 +1762,9 @@
 /obj/structure/cable/white{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Vo" = (
 /obj/structure/cable/green{
@@ -1497,7 +1773,9 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Vv" = (
 /obj/structure/machinery/power/smes,
@@ -1526,7 +1804,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Wn" = (
 /obj/structure/machinery/power/apc/low/east,
@@ -1540,13 +1820,17 @@
 /obj/structure/cable/blue{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Wz" = (
 /obj/structure/cable/white{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "WC" = (
 /obj/structure/machinery/power/terminal,
@@ -1554,13 +1838,17 @@
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "WI" = (
 /obj/structure/cable/orange{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "WJ" = (
 /obj/structure/cable{
@@ -1569,20 +1857,26 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "WN" = (
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
 /obj/structure/machinery/power/apc/low/east,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "WP" = (
 /obj/structure/cable/cyan{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "WW" = (
 /obj/structure/cable/yellow{
@@ -1603,11 +1897,15 @@
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Xz" = (
 /obj/structure/machinery/power/smes,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "XH" = (
 /obj/structure/cable/green{
@@ -1621,7 +1919,9 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "XW" = (
 /obj/structure/cable/green{
@@ -1630,19 +1930,25 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Yf" = (
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Yk" = (
 /obj/structure/cable/pink{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Yo" = (
 /obj/structure/cable/green{
@@ -1654,35 +1960,47 @@
 /obj/structure/cable/orange{
 	icon_state = "11-8"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Yr" = (
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/command,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ys" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "YE" = (
 /obj/structure/cable/cyan{
 	icon_state = "11-1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "YK" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /obj/effect/map_effect/map_helper/mark_bad,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "YM" = (
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "YW" = (
 /obj/structure/cable/green{
@@ -1691,7 +2009,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "Ze" = (
 /obj/effect/map_effect/map_helper/mark_good,
@@ -1717,13 +2037,17 @@
 /obj/structure/cable/blue{
 	icon_state = "12-0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 "ZT" = (
 /obj/structure/cable/green{
 	icon_state = "11-4"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/template_noop)
 
 (1,1,1) = {"

@@ -4,7 +4,7 @@
 	id = "processing_1";
 	pixel_x = 30
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -15,7 +15,7 @@
 /obj/item/radio/hailing,
 /obj/item/radio/hailing,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -37,7 +37,7 @@
 /obj/item/plastique/seismic,
 /obj/item/plastique/seismic,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -62,7 +62,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -70,7 +70,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -78,7 +78,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -97,7 +97,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -105,7 +105,7 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -130,7 +130,7 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -207,7 +207,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -224,7 +224,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -282,7 +282,7 @@
 /obj/item/storage/backpack/satchel/eng,
 /obj/item/clothing/head/hardhat,
 /obj/item/clothing/shoes/sandals/caligae,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -301,7 +301,7 @@
 	req_access = null
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -316,7 +316,7 @@
 	id = "processing_2";
 	pixel_x = 30
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -332,7 +332,7 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -354,7 +354,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -374,7 +374,7 @@
 /turf/simulated/floor/airless,
 /area/miners_guild_outpost/mining)
 "gk" = (
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -414,7 +414,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -425,7 +425,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -436,7 +436,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -448,7 +448,7 @@
 /obj/structure/machinery/alarm/north{
 	req_one_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -489,7 +489,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -527,7 +527,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -546,7 +546,7 @@
 /obj/effect/floor_decal/corner/green/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -563,13 +563,13 @@
 /obj/structure/machinery/mech_recharger,
 /mob/living/heavy_vehicle/premade/miner,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
 "jN" = (
 /obj/structure/bed/stool/bar/padded/red,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -577,7 +577,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -598,7 +598,7 @@
 /obj/item/storage/bag/ore,
 /obj/structure/machinery/light,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -640,7 +640,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -660,12 +660,12 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
 "lX" = (
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -673,7 +673,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -681,7 +681,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -698,7 +698,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -725,7 +725,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -752,14 +752,14 @@
 	name = "igs - miners_guild_outpost";
 	identifier = "miners_guild_outpost"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
 "oD" = (
 /obj/structure/closet/firecloset/full,
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -827,7 +827,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -880,7 +880,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -911,7 +911,7 @@
 /obj/item/storage/backpack/satchel/eng,
 /obj/item/clothing/head/hardhat,
 /obj/item/clothing/shoes/sandals/caligae,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -930,7 +930,7 @@
 	dir = 8
 	},
 /obj/structure/window/reinforced,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -947,14 +947,14 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
 "sp" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -973,7 +973,7 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -984,7 +984,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -992,7 +992,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -1031,7 +1031,7 @@
 /area/miners_guild_outpost/mess)
 "tP" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1040,7 +1040,7 @@
 	dir = 8
 	},
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -1056,7 +1056,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -1067,7 +1067,7 @@
 	status = 2
 	},
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1089,12 +1089,12 @@
 	dir = 4;
 	status = 2
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
 "uB" = (
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1105,7 +1105,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1114,7 +1114,7 @@
 /obj/structure/machinery/power/apc/high/south{
 	req_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -1122,7 +1122,7 @@
 /obj/structure/machinery/alarm/north{
 	req_one_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1131,7 +1131,7 @@
 	name = "Processing";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1148,7 +1148,7 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1163,7 +1163,7 @@
 	name = "igs - miners_guild_outpost";
 	identifier = "miners_guild_outpost"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -1196,7 +1196,7 @@
 	req_access = null
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1212,7 +1212,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -1224,7 +1224,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1239,7 +1239,7 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1300,7 +1300,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1309,7 +1309,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -1373,7 +1373,7 @@
 /obj/item/gun/energy/rifle/hegemony,
 /obj/item/gun/energy/rifle/hegemony,
 /obj/effect/floor_decal/industrial/outline/security,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1382,7 +1382,7 @@
 /obj/structure/machinery/mining/brace{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1398,13 +1398,13 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
 "Cv" = (
 /obj/structure/machinery/mineral/equipment_vendor,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1425,21 +1425,21 @@
 /obj/item/gun/custom_ka/frame01/prebuilt,
 /obj/item/gun/custom_ka/frame01/prebuilt,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
 "CY" = (
 /obj/structure/ore_box,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
 "Dk" = (
 /obj/structure/closet/emcloset,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -1458,7 +1458,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1477,7 +1477,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1485,7 +1485,7 @@
 /obj/effect/floor_decal/corner/green/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -1511,13 +1511,13 @@
 	id = "miners_guild_outpost"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
 "EI" = (
 /obj/effect/floor_decal/industrial/loading/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1528,7 +1528,7 @@
 /obj/item/storage/belt/mining,
 /obj/item/storage/belt/mining,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1572,7 +1572,7 @@
 /obj/structure/machinery/mining/brace{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1597,7 +1597,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1612,7 +1612,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -1635,7 +1635,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -1644,7 +1644,7 @@
 	pixel_y = 32;
 	id = "stacking_2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1660,7 +1660,7 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1681,7 +1681,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1696,7 +1696,7 @@
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1719,7 +1719,7 @@
 /obj/structure/machinery/mineral/stacking_machine{
 	id = "stacking_1"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1751,7 +1751,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1816,7 +1816,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/corner/brown,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1824,7 +1824,7 @@
 /turf/simulated/wall/shuttle/raider,
 /area/miners_guild_outpost)
 "Ij" = (
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -1887,13 +1887,13 @@
 /obj/structure/machinery/alarm/north{
 	req_one_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
 "JD" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1920,13 +1920,13 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
 "Kn" = (
 /obj/structure/machinery/mineral/rigpress,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -1948,7 +1948,7 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -1971,7 +1971,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -1983,20 +1983,20 @@
 /obj/structure/machinery/power/apc/high/north{
 	req_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
 "Lr" = (
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
 "LS" = (
 /obj/structure/machinery/light,
 /obj/effect/floor_decal/corner/green/full,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2013,7 +2013,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/bed/stool/bar/padded/red,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2024,7 +2024,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -2036,7 +2036,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -2080,14 +2080,14 @@
 /area/miners_guild_outpost/engineering)
 "OU" = (
 /obj/effect/floor_decal/corner/brown/full,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
 "OW" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/mining/drill,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2111,7 +2111,7 @@
 /obj/structure/machinery/mineral/stacking_machine{
 	id = "stacking_2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2151,7 +2151,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -2159,7 +2159,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2174,7 +2174,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -2186,7 +2186,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -2215,7 +2215,7 @@
 /obj/item/gps/mining,
 /obj/item/gps/mining,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2232,7 +2232,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/entry)
@@ -2268,7 +2268,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2276,7 +2276,7 @@
 /obj/structure/machinery/alarm/west{
 	req_one_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2286,7 +2286,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/quarters)
@@ -2297,7 +2297,7 @@
 /obj/effect/floor_decal/corner/green/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2320,7 +2320,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -2337,7 +2337,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -2364,7 +2364,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2376,7 +2376,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -2387,7 +2387,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)
@@ -2399,7 +2399,7 @@
 /obj/structure/machinery/power/apc/high/north{
 	req_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/eva)
@@ -2421,7 +2421,7 @@
 	icon_state = "2-8"
 	},
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2430,14 +2430,14 @@
 	dir = 4;
 	status = 2
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
 "WY" = (
 /obj/structure/machinery/floodlight,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2448,7 +2448,7 @@
 /obj/effect/floor_decal/corner/green{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mess)
@@ -2496,7 +2496,7 @@
 /obj/structure/machinery/power/apc/high/west{
 	req_access = null
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost/mining)
@@ -2504,7 +2504,7 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel{
+/turf/simulated/floor/tiled{
 	temperature = 303.15
 	},
 /area/miners_guild_outpost)

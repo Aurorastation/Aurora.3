@@ -197,31 +197,49 @@
 /area/dungeon/sol_outpost)
 "aM" = (
 /obj/effect/decal/cleanable/cobweb,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "aN" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "aO" = (
 /obj/structure/sign/flag/sol/large/north,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "aP" = (
 /obj/structure/machinery/light_construct{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "aQ" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "aR" = (
 /obj/structure/sign/flag/sol/large/north,
 /obj/structure/machinery/light_construct{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "aT" = (
 /obj/structure/sink{
@@ -267,7 +285,10 @@
 /area/dungeon/sol_outpost)
 "ba" = (
 /obj/random/junk,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bb" = (
 /obj/structure/sink{
@@ -318,16 +339,25 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/porta_turret/pulse,
 /obj/effect/decal/warning_stripes,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bj" = (
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bk" = (
 /obj/structure/machinery/porta_turret/pulse,
 /obj/effect/decal/warning_stripes,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bl" = (
 /obj/structure/door_assembly,
@@ -524,12 +554,18 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/spiderling_remains,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bM" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bN" = (
 /obj/structure/sign/flag/sol{
@@ -538,12 +574,18 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bO" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bP" = (
 /obj/structure/grille,
@@ -578,7 +620,10 @@
 "bU" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/mucus,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bV" = (
 /obj/structure/sign/flag/sol{
@@ -587,7 +632,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bW" = (
 /obj/effect/decal/cleanable/ash,
@@ -613,7 +661,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "bZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -621,11 +672,17 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "ca" = (
 /obj/structure/door_assembly/door_assembly_hatch,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -676,21 +733,30 @@
 "ch" = (
 /obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "ci" = (
 /obj/random/junk,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "ck" = (
 /obj/effect/decal/cleanable/dirt,
@@ -719,7 +785,10 @@
 "cn" = (
 /obj/structure/dispenser/oxygen,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "co" = (
 /obj/effect/decal/cleanable/dirt,
@@ -727,7 +796,10 @@
 	pixel_y = -32
 	},
 /obj/structure/machinery/light_construct,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cp" = (
 /obj/structure/window/reinforced{
@@ -767,11 +839,17 @@
 /obj/structure/machinery/light_construct{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cs" = (
 /obj/effect/decal/cleanable/spiderling_remains,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "ct" = (
 /obj/structure/grille,
@@ -815,7 +893,10 @@
 /obj/structure/machinery/light_construct{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cz" = (
 /obj/effect/decal/fake_object{
@@ -964,7 +1045,10 @@
 /area/dungeon/sol_outpost)
 "cQ" = (
 /obj/effect/decal/cleanable/mucus,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cR" = (
 /obj/effect/decal/cleanable/dirt,
@@ -972,20 +1056,29 @@
 	pixel_y = -32
 	},
 /obj/structure/machinery/light_construct,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cS" = (
 /obj/structure/sign/securearea{
 	pixel_y = -32
 	},
 /obj/structure/machinery/light_construct,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cT" = (
 /obj/structure/door_assembly/door_assembly_highsecurity{
 	anchored = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "cU" = (
 /obj/structure/table/reinforced,
@@ -1166,7 +1259,10 @@
 /obj/item/landmine/frag{
 	deployed = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "Ec" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1189,7 +1285,10 @@
 /obj/item/landmine/frag{
 	deployed = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 "QN" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1205,7 +1304,10 @@
 	icon_state = "turret_frame_2_0";
 	name = "broken turret"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/dungeon/sol_outpost)
 
 (1,1,1) = {"

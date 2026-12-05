@@ -59,7 +59,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "aq" = (
 /obj/structure/machinery/door/airlock/external,
@@ -117,7 +117,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "aW" = (
 /obj/structure/machinery/power/apc/south{
@@ -127,7 +127,7 @@
 	dir = 10
 	},
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "bc" = (
 /obj/structure/morgue{
@@ -147,7 +147,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "bh" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -168,7 +168,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "bk" = (
 /obj/structure/railing/mapped,
@@ -186,7 +186,7 @@
 	dir = 10
 	},
 /obj/structure/closet/crate/freezer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "br" = (
 /obj/effect/floor_decal/industrial/outline/blue,
@@ -227,10 +227,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "bG" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "cl" = (
 /obj/structure/cable/green{
@@ -238,7 +238,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "co" = (
 /obj/structure/lattice,
@@ -294,19 +294,19 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "cA" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "cB" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/table/wood,
 /obj/structure/reagent_dispensers/keg/xuizikeg,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "cG" = (
 /obj/structure/machinery/alarm/cold/north{
@@ -392,7 +392,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "dD" = (
 /obj/structure/machinery/atmospherics/portables_connector,
@@ -435,7 +435,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "dR" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -489,7 +489,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "eF" = (
 /obj/structure/table/standard,
@@ -564,7 +564,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "eZ" = (
 /obj/effect/floor_decal/spline/fancy/wood,
@@ -573,7 +573,7 @@
 "fi" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "fk" = (
 /turf/simulated/floor/wood,
@@ -618,7 +618,7 @@
 /obj/structure/machinery/vending/boozeomat/unathi_pirate{
 	req_access = list(241)
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "fx" = (
 /obj/structure/machinery/atmospherics/binary/pump/on{
@@ -799,7 +799,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "hp" = (
 /obj/structure/cable/green{
@@ -810,7 +810,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "hr" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/yellow,
@@ -888,7 +888,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "hZ" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
@@ -958,7 +958,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "iN" = (
 /obj/structure/cable/green{
@@ -1021,7 +1021,7 @@
 "jo" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "jp" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -1029,7 +1029,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "js" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1061,7 +1061,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/red,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "jY" = (
 /obj/effect/floor_decal/corner/beige{
@@ -1079,7 +1079,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "jZ" = (
 /obj/structure/machinery/light{
@@ -1117,7 +1117,7 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "kf" = (
 /obj/structure/machinery/power/apc/north{
@@ -1129,7 +1129,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "kg" = (
 /obj/structure/cable/green{
@@ -1191,7 +1191,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "kt" = (
 /obj/effect/shuttle_landmark/fishing_trawler/starboard{
@@ -1256,7 +1256,7 @@
 /area/ship/fishing_trawler/Captain)
 "kU" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "kX" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -1389,7 +1389,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/bridge)
 "lw" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1405,7 +1405,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "lM" = (
 /obj/structure/cable/green{
@@ -1420,7 +1420,7 @@
 /obj/effect/floor_decal/corner/red/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "lN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
@@ -1461,7 +1461,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "lY" = (
 /obj/structure/cable/green{
@@ -1515,7 +1515,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "mh" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
@@ -1551,7 +1551,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "mw" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -1586,7 +1586,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "mK" = (
 /obj/structure/machinery/light{
@@ -1774,7 +1774,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "nW" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -1802,10 +1802,10 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "oi" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "om" = (
 /obj/effect/floor_decal/corner/beige{
@@ -1814,7 +1814,7 @@
 /obj/structure/machinery/alarm/south{
 	req_one_access = list(241)
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "ot" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
@@ -1831,7 +1831,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "oy" = (
 /obj/structure/machinery/light{
@@ -1862,7 +1862,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "oH" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
@@ -1925,7 +1925,7 @@
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/drinkingglass/newglass/mug,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "pj" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -2012,7 +2012,7 @@
 	dir = 10
 	},
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "pE" = (
 /obj/effect/floor_decal/industrial/outline/blue,
@@ -2028,7 +2028,7 @@
 	},
 /obj/structure/closet/emcloset,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "pT" = (
 /obj/item/hullbeacon/red,
@@ -2048,7 +2048,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "qb" = (
 /obj/effect/shuttle_landmark/fishing_trawler/fore{
@@ -2114,7 +2114,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "qB" = (
 /obj/structure/mirror{
@@ -2157,13 +2157,13 @@
 	pixel_y = 1;
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "qN" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/punching_bag,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "qO" = (
 /obj/structure/lattice,
@@ -2230,7 +2230,7 @@
 	pixel_y = -23;
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "rp" = (
 /obj/structure/platform{
@@ -2272,7 +2272,7 @@
 	req_one_access = list(241)
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "rJ" = (
 /obj/structure/railing/mapped{
@@ -2295,7 +2295,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "rP" = (
 /obj/effect/floor_decal/corner/beige{
@@ -2313,7 +2313,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "sc" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2398,7 +2398,7 @@
 /obj/effect/floor_decal/corner/red/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "sL" = (
 /obj/effect/floor_decal/corner/beige{
@@ -2407,7 +2407,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "sU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2513,7 +2513,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/firealarm/east,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "tI" = (
 /obj/structure/railing/mapped{
@@ -2607,7 +2607,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "ue" = (
 /obj/structure/machinery/door/airlock/external{
@@ -2634,7 +2634,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "uk" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -2657,12 +2657,12 @@
 /obj/effect/floor_decal/corner/red/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "up" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "uu" = (
 /obj/structure/machinery/light{
@@ -2710,7 +2710,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/closet/emcloset,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "uH" = (
 /obj/structure/machinery/door/firedoor/noid,
@@ -2747,7 +2747,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "uU" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -2769,7 +2769,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "vf" = (
 /obj/structure/table/wood,
@@ -2801,7 +2801,7 @@
 /obj/structure/sign/vacuum{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "vo" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -2809,7 +2809,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/vending/coffee,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "vt" = (
 /obj/structure/machinery/light{
@@ -2821,7 +2821,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "vv" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
@@ -2871,7 +2871,7 @@
 /obj/item/clothing/accessory/temperature/volcano,
 /obj/item/clothing/accessory/temperature/volcano,
 /obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "vS" = (
 /obj/structure/cable/green{
@@ -2942,7 +2942,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "ww" = (
 /obj/structure/machinery/light{
@@ -2972,7 +2972,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "wD" = (
 /obj/effect/floor_decal/corner/beige{
@@ -2994,7 +2994,7 @@
 	pixel_y = 32;
 	stand_icon = null
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "wE" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -3053,7 +3053,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "xj" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -3092,7 +3092,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "xt" = (
 /obj/effect/floor_decal/corner/black{
@@ -3159,7 +3159,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "yr" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -3206,7 +3206,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "yJ" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
@@ -3236,7 +3236,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "za" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3261,7 +3261,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "zo" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
@@ -3291,7 +3291,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "zy" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -3303,14 +3303,14 @@
 /obj/structure/sign/vacuum{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "zz" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/bed/stool/chair/wood{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "zA" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -3325,7 +3325,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "zO" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -3456,7 +3456,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "AB" = (
 /obj/structure/machinery/light{
@@ -3475,7 +3475,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "AI" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -3528,7 +3528,7 @@
 /obj/structure/sign/vacuum{
 	pixel_x = -32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "Bf" = (
 /obj/structure/machinery/light{
@@ -3579,7 +3579,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "Bw" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -3594,7 +3594,7 @@
 /area/ship/fishing_trawler/EVA_port)
 "Bz" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "BA" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -3617,7 +3617,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "BM" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
@@ -3648,7 +3648,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "BS" = (
 /obj/structure/machinery/door/firedoor/noid,
@@ -3684,7 +3684,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "BU" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -3693,7 +3693,7 @@
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/corner/red/full,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "BV" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -3820,7 +3820,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "CM" = (
 /turf/simulated/floor/carpet/brown,
@@ -3871,7 +3871,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Dl" = (
 /obj/structure/table/wood,
@@ -3892,7 +3892,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Dq" = (
 /obj/structure/cable/green{
@@ -3901,7 +3901,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Ds" = (
 /obj/structure/machinery/computer/ship/sensors/terminal,
@@ -3934,7 +3934,7 @@
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "DH" = (
 /obj/structure/cable/green{
@@ -3943,7 +3943,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "DM" = (
 /obj/structure/cable/green{
@@ -3962,7 +3962,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "DP" = (
 /obj/structure/machinery/light,
@@ -3972,7 +3972,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "DQ" = (
 /obj/structure/machinery/door/firedoor/noid,
@@ -4050,7 +4050,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "Eg" = (
 /obj/structure/cable/green{
@@ -4077,7 +4077,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "Ep" = (
 /obj/structure/extinguisher_cabinet/south,
@@ -4130,7 +4130,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Fm" = (
 /obj/effect/floor_decal/corner/beige{
@@ -4139,7 +4139,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Fo" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -4158,7 +4158,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "Fr" = (
 /obj/structure/table/wood,
@@ -4199,7 +4199,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "FE" = (
 /obj/structure/machinery/door/firedoor/noid,
@@ -4261,7 +4261,7 @@
 	pixel_y = 1;
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "FR" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -4347,7 +4347,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Gr" = (
 /obj/structure/machinery/appliance/cooker/grill,
@@ -4381,7 +4381,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "GN" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
@@ -4422,7 +4422,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "GW" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -4579,7 +4579,7 @@
 /obj/item/clothing/accessory/temperature/volcano,
 /obj/item/clothing/accessory/temperature/volcano,
 /obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Je" = (
 /obj/structure/table/reinforced/steel,
@@ -4755,7 +4755,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "Kj" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -4789,7 +4789,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "Kw" = (
 /obj/structure/kitchenspike,
@@ -4843,7 +4843,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "KX" = (
 /obj/structure/machinery/door/airlock/external,
@@ -4948,7 +4948,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "LM" = (
 /obj/structure/cable/green{
@@ -4996,7 +4996,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/firealarm/north,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "Mk" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced,
@@ -5033,7 +5033,7 @@
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "Mu" = (
 /obj/structure/table/wood/gamblingtable,
@@ -5139,7 +5139,7 @@
 /obj/structure/closet/walllocker/firecloset{
 	pixel_y = 30
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Nf" = (
 /obj/structure/cable/green{
@@ -5217,7 +5217,7 @@
 /obj/structure/sign/vacuum{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "NG" = (
 /obj/structure/table/reinforced/steel,
@@ -5273,14 +5273,14 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "Of" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "Op" = (
 /obj/structure/table/rack/no_cargo,
@@ -5292,13 +5292,13 @@
 /turf/simulated/floor/carpet/rubber,
 /area/ship/fishing_trawler/EVA_starboard)
 "Os" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Ou" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "OB" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
@@ -5407,7 +5407,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/floor_decal/corner/red/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "PA" = (
 /obj/structure/cable/green{
@@ -5421,7 +5421,7 @@
 	dir = 10
 	},
 /obj/structure/closet/crate/freezer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "PC" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -5477,7 +5477,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "Qq" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
@@ -5504,7 +5504,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "QI" = (
 /obj/structure/cable/green{
@@ -5527,7 +5527,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/firealarm/south,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "QL" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -5538,14 +5538,14 @@
 	dir = 4
 	},
 /obj/structure/machinery/firealarm/north,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "QQ" = (
 /obj/structure/machinery/alarm/south,
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "QR" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -5572,13 +5572,13 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Rb" = (
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Re" = (
 /obj/structure/closet/cabinet,
@@ -5650,7 +5650,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "RE" = (
 /obj/effect/decal/cleanable/blood/gibs/robot,
@@ -5672,7 +5672,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "RN" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -5682,7 +5682,7 @@
 /obj/effect/floor_decal/corner/red/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "RT" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -5694,7 +5694,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Sb" = (
 /obj/structure/cable/green{
@@ -5710,7 +5710,7 @@
 	dir = 10
 	},
 /obj/structure/closet/crate/freezer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "Sc" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
@@ -5736,7 +5736,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "St" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -5773,14 +5773,14 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/starboard)
 "SB" = (
 /obj/structure/dispenser/oxygen,
 /obj/effect/floor_decal/corner/red/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "SC" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -5936,7 +5936,7 @@
 /obj/effect/floor_decal/corner/red/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "TM" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -5957,7 +5957,7 @@
 	dir = 10
 	},
 /obj/structure/closet/crate/freezer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Ua" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
@@ -6044,7 +6044,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "UN" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -6057,7 +6057,7 @@
 /obj/structure/sign/vacuum{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "UR" = (
 /obj/structure/fireaxecabinet/west,
@@ -6124,7 +6124,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "Vv" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
@@ -6139,14 +6139,14 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Vz" = (
 /obj/effect/floor_decal/corner/beige{
 	dir = 9
 	},
 /obj/structure/machinery/firealarm/west,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "VE" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
@@ -6348,7 +6348,7 @@
 /obj/effect/floor_decal/spline/plain{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/galley)
 "Xv" = (
 /obj/effect/decal/cleanable/cobweb2,
@@ -6447,7 +6447,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "Yr" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -6511,7 +6511,7 @@
 /area/ship/fishing_trawler/Captain)
 "YO" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/mercenary,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/freezer)
 "YP" = (
 /obj/structure/machinery/alarm/north{
@@ -6526,7 +6526,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "YR" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/yellow{
@@ -6550,7 +6550,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "YU" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -6559,7 +6559,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/port)
 "Zb" = (
 /obj/structure/machinery/door/window{
@@ -6617,7 +6617,7 @@
 /obj/effect/floor_decal/corner/red/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_starboard)
 "ZC" = (
 /obj/structure/machinery/air_sensor{
@@ -6637,7 +6637,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/vending/zora,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/corridor/central)
 "ZH" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -6660,7 +6660,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/fishing_trawler/EVA_port)
 "ZO" = (
 /obj/structure/cable/green{

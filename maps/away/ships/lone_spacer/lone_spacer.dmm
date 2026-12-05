@@ -1025,7 +1025,9 @@
 	id = "spacer_anomaly_1"
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/lone_spacer/storage)
 "nh" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -1404,7 +1406,9 @@
 	id = "spacer_anomaly_2"
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/lone_spacer/storage)
 "tR" = (
 /obj/structure/ship_weapon_dummy,
@@ -2224,7 +2228,9 @@
 	output = 31;
 	frequency = 1441
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/lone_spacer/storage)
 "IH" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -2570,7 +2576,9 @@
 	output = 31;
 	frequency = 1441
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/lone_spacer/storage)
 "Pk" = (
 /obj/structure/closet/crate,
@@ -2676,7 +2684,9 @@
 /obj/structure/machinery/light/small/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/lone_spacer/storage)
 "Qt" = (
 /obj/effect/floor_decal/industrial/outline/research,
@@ -2745,7 +2755,9 @@
 /obj/structure/machinery/light/small/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/lone_spacer/storage)
 "Rf" = (
 /obj/structure/machinery/atmospherics/pipe/tank/air{

@@ -25,6 +25,8 @@
 	var/base_turf_for_zs = null
 	var/accessibility_weight = 0
 	var/template_flags = TEMPLATE_FLAG_ALLOW_DUPLICATES
+	/// Mapped floors start in vacuum unless their area or tile sets an explicit airless override.
+	var/turfs_airless = FALSE
 	/// Last admin-facing map loader failure reason.
 	var/last_load_error = null
 
@@ -200,6 +202,11 @@
 	SSshuttle.clear_init_queue() // We will flush the queue unless there were other blockers, in which case they will do it.
 
 /datum/map_template/proc/init_atoms(var/list/atoms)
+	if(turfs_airless)
+		for(var/turf/simulated/floor/floor in atoms)
+			if(!(floor.flags_1 & INITIALIZED_1))
+				floor.template_airless = TRUE
+
 	if (SSatoms.initialized == INITIALIZATION_INSSATOMS)
 		return // let proper initialisation handle it later
 

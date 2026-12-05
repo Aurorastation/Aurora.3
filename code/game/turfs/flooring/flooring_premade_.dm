@@ -39,16 +39,6 @@
 	icon_state = "rcircuit"
 	initial_flooring = /singleton/flooring/reinforced/circuit/red
 
-/turf/simulated/floor/bluegrid/airless
-	name = "airless floor"
-	initial_gas = null
-	temperature = TCMB
-
-/turf/simulated/floor/greengrid/airless
-	name = "airless floor"
-	initial_gas = null
-	temperature = TCMB
-
 /turf/simulated/floor/greengrid/nitrogen
 	initial_gas = list("nitrogen" = MOLES_N2STANDARD)
 
@@ -79,10 +69,6 @@
 	broken_overlay = null
 	burned_overlay = null
 
-/turf/simulated/floor/tiled/full/airless
-	name = "airless full steel tile"
-	initial_gas = null
-
 /turf/simulated/floor/cult
 	name = "engraved floor"
 	icon = 'icons/turf/flooring/cult.dmi'
@@ -102,18 +88,11 @@
 	name = "rusted steel floor"
 	initial_flooring = /singleton/flooring/tiling/steel
 
-/turf/simulated/floor/tiled/steel/airless
-	initial_gas = null
-
 /turf/simulated/floor/tiled/rust/update_icon()
 	. = ..()
 	var/image/rust = image('icons/turf/decals/damage.dmi', "rust")
 	rust.appearance_flags = RESET_COLOR
 	AddOverlays(rust)
-
-/turf/simulated/floor/tiled/rust/airless
-	initial_gas = null
-	roof_type = null
 
 /turf/simulated/floor/tiled/asteroid
 	icon_state = "asteroidfloor"
@@ -121,20 +100,12 @@
 	broken_overlay = null
 	burned_overlay = null
 
-/turf/simulated/floor/tiled/asteroid/airless
-	initial_gas = null
-	roof_type = null
-
 /turf/simulated/floor/plating/cooled
 	name = "cooled plating"
 	temperature = 278
 
 /turf/simulated/floor/plating/asteroid
 	icon_state = "asteroidplating"
-
-/turf/simulated/floor/plating/asteroid/airless
-	initial_gas = null
-	temperature = TCMB
 
 /turf/simulated/floor/tiled/white
 	name = "white floor"
@@ -191,20 +162,11 @@
 
 /turf/simulated/floor/airless
 	name = "airless plating"
+	map_airless = TRUE
 	initial_gas = null
 	temperature = TCMB
 	footstep_sound = SFX_FOOTSTEP_PLATING
 	roof_type = null
-
-/turf/simulated/floor/tiled/airless
-	name = "airless floor"
-	initial_gas = null
-	temperature = TCMB
-
-/turf/simulated/floor/tiled/white/airless
-	name = "airless floor"
-	initial_gas = null
-	temperature = TCMB
 
 /turf/simulated/floor/airless/ceiling
 	icon_state = "asteroidplating"
@@ -223,9 +185,6 @@
 	name = "cooled plasteel tiles"
 	temperature = 278
 
-/turf/simulated/floor/tiled/dark/airless
-	initial_gas = null
-
 /turf/simulated/floor/tiled/dark/full
 	name = "full plasteel tile"
 	icon_state = "monotile_dark"
@@ -234,10 +193,6 @@
 	tile_decal_state = "monotile_dark_light"
 	broken_overlay = null
 	burned_overlay = null
-
-/turf/simulated/floor/tiled/dark/full/airless
-	name = "airless full plasteel tile"
-	initial_gas = null
 
 /turf/simulated/floor/tiled/dark/full/cold
 	name = "cold full plasteel tile"
@@ -297,10 +252,6 @@
 	tile_decal_state = "monotile_light"
 	broken_overlay = null
 	burned_overlay = null
-
-/turf/simulated/floor/tiled/slate/airless
-	name = "airless tiles"
-	initial_gas = null
 
 // ------------------------------- cargo
 

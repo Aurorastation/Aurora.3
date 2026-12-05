@@ -108,6 +108,10 @@
 #undef GET_ZONE_NEIGHBOURS
 
 /turf/simulated/update_air_properties()
+	// A runtime map can yield while its turfs are still awaiting Initialize().
+	// The template builds their zones after initialization applies mapping overrides.
+	if(!(flags_1 & INITIALIZED_1))
+		return
 
 	if(zone && zone.invalid) //this turf's zone is in the process of being rebuilt
 		c_copy_air() //not very efficient :(

@@ -34,7 +34,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "af" = (
 /obj/structure/machinery/vending/cigarette,
@@ -71,7 +71,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/red,
 /obj/random/dirt_75,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "ak" = (
 /obj/structure/machinery/light/colored/decayed{
@@ -257,7 +257,7 @@
 "aC" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "aD" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -554,7 +554,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "bt" = (
 /obj/effect/floor_decal/corner/blue{
@@ -571,7 +571,7 @@
 /area/nuclear_silo/outside/buildings)
 "bv" = (
 /obj/structure/machinery/photocopier,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "bw" = (
 /obj/random/dirt_75,
@@ -630,7 +630,7 @@
 "bC" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "bD" = (
 /obj/effect/floor_decal/corner/lime/diagonal,
@@ -899,7 +899,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "ck" = (
 /obj/random/dirt_75,
@@ -935,7 +935,7 @@
 /turf/simulated/floor/tiled/white,
 /area/nuclear_silo/outside/buildings)
 "co" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "cp" = (
 /obj/effect/floor_decal/corner_wide/green{
@@ -1164,7 +1164,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "cO" = (
 /obj/structure/cable/green{
@@ -1589,7 +1589,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "dD" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -1615,7 +1615,7 @@
 	},
 /obj/item/pen,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "dF" = (
 /obj/effect/floor_decal/corner_wide/paleblue{
@@ -1759,7 +1759,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "dV" = (
 /obj/effect/floor_decal/corner_wide/green{
@@ -2299,7 +2299,7 @@
 /obj/structure/machinery/computer/terminal/inactive{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "ff" = (
 /obj/structure/table/reinforced/steel,
@@ -2553,7 +2553,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/engineering,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "fI" = (
 /obj/random/dirt_75,
@@ -2686,7 +2686,7 @@
 	id = "bunker_lower_silo_shutters";
 	name = "Silo Monitoring Shield"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "fZ" = (
 /obj/random/dirt_75,
@@ -2844,7 +2844,7 @@
 "gq" = (
 /obj/structure/machinery/papershredder,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "gr" = (
 /obj/structure/machinery/power/portgen/basic,
@@ -2908,7 +2908,7 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "gz" = (
 /obj/structure/bed/stool/chair/office/light{
@@ -2983,7 +2983,7 @@
 /obj/structure/machinery/computer/terminal/inactive{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "gF" = (
 /obj/structure/light_pole/decayed/r,
@@ -3277,7 +3277,7 @@
 	name = "Silo Monitoring Shield Control";
 	pixel_y = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "hm" = (
 /obj/structure/cable/green{
@@ -3418,7 +3418,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "hD" = (
 /obj/effect/floor_decal/industrial/outline_corner/red{
@@ -3938,7 +3938,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "iL" = (
 /obj/effect/floor_decal/corner/orange{
@@ -3961,7 +3961,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "iN" = (
 /obj/effect/floor_decal/corner/grey{
@@ -4200,7 +4200,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "jn" = (
 /obj/random/dirt_75,
@@ -4254,7 +4254,7 @@
 /obj/structure/ladder/up{
 	pixel_y = 16
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "jv" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -4373,7 +4373,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/medical,
 /obj/random/dirt_75,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "jJ" = (
 /obj/effect/floor_decal/corner/dark_green{
@@ -4390,7 +4390,7 @@
 /area/nuclear_silo/outside/buildings)
 "jL" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "jM" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -5331,7 +5331,7 @@
 "lL" = (
 /obj/structure/machinery/vending/cola,
 /obj/effect/floor_decal/industrial/hatch/grey,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "lM" = (
 /obj/structure/table/steel,
@@ -5441,7 +5441,7 @@
 	pixel_y = 32
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "lX" = (
 /obj/random/junk,
@@ -5674,7 +5674,7 @@
 /obj/item/flashlight/lamp/off{
 	pixel_x = -6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "my" = (
 /obj/structure/table/wood,
@@ -5850,7 +5850,7 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "mT" = (
 /obj/structure/railing/mapped{
@@ -5869,7 +5869,7 @@
 /obj/structure/platform/dark{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "mU" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6024,7 +6024,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "nl" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
@@ -6455,7 +6455,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/research,
 /obj/random/dirt_75,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "oj" = (
 /obj/effect/decal/cleanable/floor_damage/random_wood_broken,
@@ -6616,7 +6616,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "oC" = (
 /obj/structure/trash_pile,
@@ -6627,7 +6627,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "oE" = (
 /obj/structure/cable{
@@ -6780,7 +6780,7 @@
 /obj/random/dirt_75,
 /obj/random/tool,
 /obj/random/tech_supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "oX" = (
 /obj/effect/floor_decal/concrete{
@@ -6941,7 +6941,7 @@
 /obj/structure/reagent_dispensers/water_cooler,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "pq" = (
 /obj/structure/cable/green{
@@ -8036,7 +8036,7 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "rQ" = (
 /obj/effect/floor_decal/corner/blue{
@@ -8507,7 +8507,7 @@
 /obj/structure/machinery/vending/cigarette,
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "sV" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -8561,7 +8561,7 @@
 "tc" = (
 /obj/effect/floor_decal/industrial/outline_corner/engineering,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "td" = (
 /obj/effect/floor_decal/industrial/outline_corner/red{
@@ -8729,7 +8729,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "tu" = (
 /obj/structure/machinery/door/blast/shutters{
@@ -8781,7 +8781,7 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "ty" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
@@ -9089,7 +9089,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "uf" = (
 /obj/structure/railing/mapped{
@@ -9929,7 +9929,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "vT" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -9941,7 +9941,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "vU" = (
 /obj/effect/floor_decal/corner/black/diagonal,
@@ -10786,7 +10786,7 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "xP" = (
 /obj/structure/morgue,
@@ -11199,7 +11199,7 @@
 /obj/effect/landmark/minimap_poi{
 	name = "Nuke Monitoring"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "yJ" = (
 /obj/effect/shuttle_landmark/lift/nuclear_silo_lower_level,
@@ -11634,7 +11634,7 @@
 /obj/structure/machinery/papershredder,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "zD" = (
 /obj/effect/decal/cleanable/floor_damage/burned2,
@@ -11812,7 +11812,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Aa" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -11852,7 +11852,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline_door/red,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/hallway)
 "Af" = (
 /obj/random/dirt_75,
@@ -11905,7 +11905,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Am" = (
 /obj/structure/bed/stool/chair/wood{
@@ -12275,14 +12275,14 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Bb" = (
 /obj/structure/machinery/vending/coffee,
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Bc" = (
 /obj/structure/table/stone/marble,
@@ -12896,7 +12896,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Cv" = (
 /obj/structure/machinery/door/airlock/glass_service{
@@ -12942,7 +12942,7 @@
 	pixel_x = -6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Cz" = (
 /obj/structure/bookcase/libraryspawn/reference,
@@ -13302,7 +13302,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Dl" = (
 /obj/structure/table/wood,
@@ -13524,7 +13524,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "DK" = (
 /obj/random/dirt_75,
@@ -13582,7 +13582,7 @@
 	req_one_access = list(248,247)
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "DQ" = (
 /obj/structure/cable/green{
@@ -14382,7 +14382,7 @@
 /obj/structure/extinguisher_cabinet/north,
 /obj/random/tool,
 /obj/random/tool,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "FI" = (
 /obj/structure/cryofeed{
@@ -14425,7 +14425,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "FN" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -15490,7 +15490,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Ii" = (
 /obj/effect/floor_decal/corner_wide/green{
@@ -15850,7 +15850,7 @@
 	pixel_x = 7
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "IY" = (
 /obj/structure/railing/mapped{
@@ -16061,7 +16061,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Ju" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -16256,7 +16256,7 @@
 	pixel_x = 13;
 	pixel_y = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "JO" = (
 /obj/effect/floor_decal/corner/dark_blue/full{
@@ -16267,7 +16267,7 @@
 	pixel_y = 32
 	},
 /obj/effect/floor_decal/industrial/outline/medical,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "JP" = (
 /obj/effect/decal/cleanable/floor_damage/random_wood_broken,
@@ -16449,7 +16449,7 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Km" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
@@ -16556,7 +16556,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "KA" = (
 /obj/structure/railing/mapped{
@@ -17071,7 +17071,7 @@
 	},
 /obj/structure/table/steel,
 /obj/item/pen,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "LE" = (
 /obj/effect/floor_decal/industrial/outline_door/red{
@@ -17392,7 +17392,7 @@
 /obj/item/weldingtool/hugetank,
 /obj/effect/floor_decal/industrial/outline/engineering,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Mr" = (
 /obj/effect/floor_decal/corner_wide/green/full{
@@ -17763,7 +17763,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/checkpoint)
 "Nk" = (
 /obj/structure/bed/stool/chair/folding{
@@ -17905,7 +17905,7 @@
 	dir = 10
 	},
 /obj/structure/extinguisher_cabinet/south,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "ND" = (
 /obj/structure/machinery/door/airlock/highsecurity{
@@ -17920,7 +17920,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "NE" = (
 /obj/structure/railing/mapped{
@@ -17969,7 +17969,7 @@
 /obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "NL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -18464,7 +18464,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "OS" = (
 /obj/structure/closet/crate/hydroponics,
@@ -18536,7 +18536,7 @@
 /turf/simulated/floor/plating,
 /area/nuclear_silo/lower_level/maintenance/east/robotics_bay)
 "Pc" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Pd" = (
 /obj/effect/floor_decal/corner/blue{
@@ -18730,7 +18730,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Pv" = (
 /obj/item/stack/material/cloth,
@@ -18793,7 +18793,7 @@
 	pixel_y = 4;
 	pixel_x = -3
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "PE" = (
 /obj/structure/light_pole/decayed/r,
@@ -19245,7 +19245,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "QH" = (
 /obj/structure/table/rack/retail_shelf,
@@ -19307,7 +19307,7 @@
 /area/nuclear_silo/outside/buildings)
 "QO" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "QP" = (
 /obj/structure/filingcabinet/chestdrawer{
@@ -19444,7 +19444,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_silo)
 "Rf" = (
 /obj/effect/floor_decal/corner/dark_green{
@@ -19588,7 +19588,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Rr" = (
 /obj/structure/railing/fence{
@@ -20329,7 +20329,7 @@
 	},
 /obj/structure/closet/radiation,
 /obj/effect/floor_decal/industrial/outline/engineering,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "SV" = (
 /obj/random/dirt_75,
@@ -20670,7 +20670,7 @@
 	pixel_y = 2
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "TI" = (
 /obj/structure/railing/mapped{
@@ -20835,7 +20835,7 @@
 	req_one_access = list(248,247)
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Ud" = (
 /obj/random/dirt_75,
@@ -21059,7 +21059,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/grey,
 /obj/random/dirt_75,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "UE" = (
 /obj/structure/flora/rock/pile/random,
@@ -21099,7 +21099,7 @@
 /obj/random/dirt_75,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "UI" = (
 /obj/structure/bed/stool/chair/padded/black{
@@ -22207,7 +22207,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "WW" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -22431,7 +22431,7 @@
 "Xq" = (
 /obj/effect/floor_decal/industrial/outline_corner/red,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Xr" = (
 /obj/random/dirt_75,
@@ -22740,7 +22740,7 @@
 "XX" = (
 /obj/effect/floor_decal/industrial/outline_corner/grey,
 /obj/structure/machinery/computer/terminal/inactive,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "XY" = (
 /obj/structure/machinery/door/airlock/glass_service{
@@ -23355,7 +23355,7 @@
 /obj/structure/machinery/computer/terminal/inactive{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/nuclear_silo/lower_level/nuke_monitoring)
 "Zw" = (
 /obj/effect/floor_decal/corner/red/diagonal,

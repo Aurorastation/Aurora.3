@@ -50,4 +50,5 @@
 // Same as above, except shields will not wrap around it.
 // For bits of space or the outer hull that shouldn't be covered by shields.
 /area/horizon/exterior/no_shields
+	turfs_airless = TRUE
 	icon_state = "exterior_noshield"

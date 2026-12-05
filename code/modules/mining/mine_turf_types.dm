@@ -98,10 +98,6 @@
 
 	footstep_sound = SFX_FOOTSTEP_ASTEROID
 
-/turf/simulated/floor/exoplanet/basalt/airless
-	initial_gas = null
-	temperature = TCMB
-
 /turf/simulated/floor/exoplanet/basalt/cave
 	name = "dense basalt"
 

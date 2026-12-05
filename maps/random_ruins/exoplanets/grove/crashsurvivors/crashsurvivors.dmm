@@ -92,13 +92,19 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/random/gift,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "au" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/storage/field_ration,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "av" = (
 /obj/effect/decal/cleanable/dirt,
@@ -108,7 +114,10 @@
 	dir = 1
 	},
 /obj/random/powercell,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -117,7 +126,10 @@
 /obj/structure/bed/stool/chair/shuttle,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/junk,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "ax" = (
 /obj/effect/decal/cleanable/dirt,
@@ -133,7 +145,10 @@
 /obj/item/modular_computer/console,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -153,7 +168,10 @@
 	pixel_y = 3;
 	pixel_x = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aC" = (
 /obj/effect/decal/cleanable/dirt,
@@ -165,14 +183,20 @@
 	dir = 8
 	},
 /obj/item/storage/field_ration,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aD" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aE" = (
 /obj/effect/decal/cleanable/dirt,
@@ -184,7 +208,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aG" = (
 /obj/effect/decal/cleanable/dirt,
@@ -193,7 +220,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/shovel/gadpathur,
 /obj/item/spacecash/c10,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aH" = (
 /obj/effect/decal/remains/human,
@@ -253,7 +283,10 @@
 	pixel_y = 2
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aL" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -276,14 +309,20 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/spacecash/c10,
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/coin,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -346,14 +385,20 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/gun/energy/plasmacutter,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide{
 	start_pressure = 2965.7
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -361,7 +406,10 @@
 	dir = 1
 	},
 /obj/random/junk,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aV" = (
 /obj/effect/decal/cleanable/dirt,
@@ -379,7 +427,10 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aX" = (
 /mob/living/simple_animal/hostile/scarybat,
@@ -393,7 +444,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -423,7 +477,10 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "bd" = (
 /turf/simulated/floor/exoplanet/barren,

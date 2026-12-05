@@ -5,6 +5,7 @@
 	sectors = list(SECTOR_UUEOAESA)
 	prefix = "uueoaesa/"
 	suffix = "pid_crashed_shuttle.dmm"
+	turfs_airless = TRUE
 	template_flags = TEMPLATE_FLAG_NO_RUINS|TEMPLATE_FLAG_RUIN_STARTS_DISALLOWED
 
 	unit_test_groups = list(2)

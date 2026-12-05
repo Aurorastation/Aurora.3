@@ -1,7 +1,9 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "aV" = (
 /obj/item/tank/oxygen/brown,
@@ -123,7 +125,9 @@
 /area/shuttle/kazhkz_crash)
 "hL" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "ie" = (
 /obj/structure/table/rack,
@@ -131,7 +135,9 @@
 /obj/item/clothing/shoes/magboots,
 /obj/item/clothing/suit/space/unathi_ruin,
 /obj/item/clothing/head/helmet/space/unathi_ruin,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "iw" = (
 /obj/item/paper/fluff/kazhkz_crash_note,
@@ -141,7 +147,9 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "jX" = (
 /obj/structure/cable{
@@ -219,7 +227,9 @@
 "nK" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "nZ" = (
 /obj/structure/machinery/atmospherics/portables_connector/aux{
@@ -347,7 +357,9 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /obj/item/tank/oxygen/brown,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "to" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
@@ -411,7 +423,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "xK" = (
 /obj/structure/closet/secure_closet/guncabinet{
@@ -428,7 +442,9 @@
 	},
 /obj/effect/landmark/corpse/kazhkz_crash,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "yA" = (
 /obj/structure/machinery/atmospherics/binary/pump/scrubber{
@@ -459,7 +475,9 @@
 	},
 /obj/effect/landmark/corpse/kazhkz_crash,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "AV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -505,7 +523,9 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "Di" = (
 /obj/structure/machinery/power/terminal{
@@ -602,11 +622,15 @@
 "FO" = (
 /obj/effect/landmark/corpse/kazhkz_crash/captain,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "Gf" = (
 /obj/structure/dispenser/oxygen,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "Gn" = (
 /obj/structure/fuel_port{
@@ -762,11 +786,15 @@
 "Ta" = (
 /obj/structure/table/rack,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "TH" = (
 /obj/item/clothing/head/helmet/space/unathi_ruin,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "TJ" = (
 /turf/template_noop,
@@ -861,11 +889,15 @@
 /turf/simulated/floor/plating,
 /area/shuttle/kazhkz_crash)
 "XG" = (
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "XR" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "Yp" = (
 /obj/structure/closet/secure_closet/guncabinet{
@@ -896,7 +928,9 @@
 	dir = 4
 	},
 /obj/structure/inflatable/door,
-/turf/simulated/floor/tiled/slate/airless,
+/turf/simulated/floor/tiled/slate{
+	map_airless = 1
+},
 /area/shuttle/kazhkz_crash)
 "Zu" = (
 /obj/effect/floor_decal/industrial/warning{

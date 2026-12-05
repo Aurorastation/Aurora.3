@@ -97,13 +97,19 @@
 /turf/simulated/floor/airless,
 /area/space)
 "ms" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "mE" = (
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "mO" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -175,7 +181,10 @@
 /obj/item/modular_computer/console{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "qs" = (
 /obj/structure/machinery/door/airlock{
@@ -219,7 +228,10 @@
 /area/omgolo_smuggler)
 "sd" = (
 /obj/effect/landmark/scorcher,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "sp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -330,7 +342,10 @@
 /area/omgolo_smuggler)
 "BZ" = (
 /obj/effect/landmark/corpse/unathi_pirate,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/space)
 "Cl" = (
 /obj/structure/machinery/door/airlock/external,

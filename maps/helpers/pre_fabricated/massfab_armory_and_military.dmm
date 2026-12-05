@@ -26,7 +26,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dh" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -51,7 +51,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dt" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -61,7 +61,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "dQ" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -89,7 +89,7 @@
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ed" = (
 /obj/structure/table/rack,
@@ -108,7 +108,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ez" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -167,7 +167,7 @@
 	name = "adjusted light fixture";
 	pixel_x = -10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "eC" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -184,7 +184,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "eD" = (
 /obj/structure/table/rack,
@@ -207,7 +207,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "eG" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -232,7 +232,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "fj" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -259,7 +259,7 @@
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "fQ" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -280,7 +280,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "hO" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -298,7 +298,7 @@
 /obj/item/clothing/head/helmet/security/heavy,
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "iq" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -323,7 +323,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "kA" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -349,7 +349,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ou" = (
 /obj/structure/table/rack,
@@ -372,7 +372,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "pK" = (
 /obj/structure/table/rack,
@@ -395,7 +395,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "qA" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -416,7 +416,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "rx" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -439,7 +439,7 @@
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "tf" = (
 /turf/simulated/floor/tiled/full,
@@ -459,7 +459,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "tD" = (
 /obj/structure/table/rack,
@@ -471,7 +471,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "tL" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -526,7 +526,7 @@
 /obj/structure/machinery/light{
 	name = "adjusted light fixture"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "um" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -551,7 +551,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "uu" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -567,7 +567,7 @@
 /obj/item/ammo_magazine/c45m,
 /obj/item/ammo_magazine/c45m,
 /obj/item/ammo_magazine/c45m,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "uO" = (
 /obj/structure/table/rack,
@@ -583,7 +583,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "wO" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -607,7 +607,7 @@
 /obj/item/ammo_magazine/mc10mm/leyon,
 /obj/item/ammo_magazine/mc10mm/leyon,
 /obj/item/ammo_magazine/mc10mm/leyon,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "yp" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -625,7 +625,7 @@
 /obj/item/clothing/head/helmet/riot,
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "yR" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -635,7 +635,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "zk" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -658,7 +658,7 @@
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "zR" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -670,7 +670,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Aa" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -691,7 +691,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "AQ" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -717,7 +717,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Dn" = (
 /obj/structure/table/rack,
@@ -740,7 +740,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Dt" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -752,7 +752,7 @@
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "DD" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -763,7 +763,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "EU" = (
 /turf/simulated/wall,
@@ -784,7 +784,7 @@
 /obj/item/clothing/head/helmet/security,
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "HG" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -805,7 +805,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "HK" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -832,7 +832,7 @@
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "HN" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -892,7 +892,7 @@
 	pixel_y = 19;
 	pixel_x = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "IJ" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -908,7 +908,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Lk" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -920,14 +920,14 @@
 /obj/item/gun/energy/rifle,
 /obj/item/gun/energy/rifle,
 /obj/item/gun/energy/rifle,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Lx" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "LL" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -986,7 +986,7 @@
 	pixel_x = 1;
 	pixel_y = -7
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "LN" = (
 /obj/structure/table/rack,
@@ -1005,7 +1005,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "My" = (
 /obj/structure/table/rack,
@@ -1028,7 +1028,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Nc" = (
 /turf/template_noop,
@@ -1052,7 +1052,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "OU" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1079,7 +1079,7 @@
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Px" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1089,7 +1089,7 @@
 /obj/structure/machinery/vending/security{
 	req_access = null
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "PJ" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -1110,7 +1110,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "PV" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1124,7 +1124,7 @@
 /obj/item/storage/box/fancy/donut,
 /obj/item/storage/box/tactical/flashbangs,
 /obj/item/storage/box/tactical/flashbangs,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "QB" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1150,7 +1150,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Rg" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -1161,7 +1161,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Rk" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -1182,7 +1182,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Sr" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1207,7 +1207,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "ST" = (
 /obj/structure/machinery/door/airlock/multi_tile/glass{
@@ -1229,7 +1229,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "TV" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1257,7 +1257,7 @@
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
 /obj/item/ammo_magazine/a65,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Uc" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -1268,7 +1268,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Un" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1289,7 +1289,7 @@
 	},
 /obj/item/clothing/mask/gas/alt,
 /obj/item/clothing/mask/gas/alt,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "UB" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -1300,7 +1300,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "UI" = (
 /obj/structure/closet/secure_closet/guncabinet,
@@ -1321,7 +1321,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Wj" = (
 /obj/structure/table/rack,
@@ -1344,7 +1344,7 @@
 /obj/effect/floor_decal/corner/dark_blue/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Xr" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1357,7 +1357,7 @@
 /obj/item/gun/energy/rifle,
 /obj/item/gun/energy/rifle,
 /obj/item/gun/energy/rifle,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Zh" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1367,7 +1367,7 @@
 /obj/structure/closet/secure_closet/guncabinet,
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 "Zr" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1394,7 +1394,7 @@
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
 /obj/item/ammo_magazine/a556/carbine/polymer,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/space)
 
 (1,1,1) = {"
