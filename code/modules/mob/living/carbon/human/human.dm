@@ -2269,11 +2269,17 @@
 
 /mob/living/proc/look_up_open_space(var/turf/T)
 	if(client && !MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
-		if(z_eye && clear_z_eye())
+		var/was_looking_up = istype(z_eye, /atom/movable/z_observer/z_up) && is_viewing_z_eye()
+		clear_z_eye()
+		if(was_looking_up)
 			return
 		var/turf/above = GET_TURF_ABOVE(T)
 		if(TURF_IS_MIMICING(above))
-			z_eye = new /atom/movable/z_observer/z_up(src, src, T)
+			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_up(T, src, T)
+			if(QDELETED(observer))
+				return
+			unset_machine()
+			z_eye = observer
 			visible_message(SPAN_NOTICE("[src] looks up."), SPAN_NOTICE("You look up."))
 			reset_view(z_eye)
 			return
@@ -2290,17 +2296,27 @@
 
 /mob/living/proc/look_down_open_space(var/turf/T)
 	if(client && !MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
-		if(z_eye && clear_z_eye())
+		var/was_looking_down = istype(z_eye, /atom/movable/z_observer/z_down) && is_viewing_z_eye()
+		clear_z_eye()
+		if(was_looking_down)
 			return
 		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
-			z_eye = new /atom/movable/z_observer/z_down(T, src, T)
+			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
+			if(QDELETED(observer))
+				return
+			unset_machine()
+			z_eye = observer
 			visible_message(SPAN_NOTICE("[src] looks below."), SPAN_NOTICE("You look below."))
 			reset_view(z_eye)
 			return
 		else
 			T = get_step(T, dir)
 			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
-				z_eye = new /atom/movable/z_observer/z_down(T, src, T)
+				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
+				if(QDELETED(observer))
+					return
+				unset_machine()
+				z_eye = observer
 				visible_message(SPAN_NOTICE("[src] leans over to look below."), SPAN_NOTICE("You lean over to look below."))
 				reset_view(z_eye)
 				return
