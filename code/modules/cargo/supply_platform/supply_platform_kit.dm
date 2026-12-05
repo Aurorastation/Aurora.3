@@ -73,11 +73,13 @@
 	return get_step(deployment_turf, turn(deployment_direction, 45))
 
 /// Shared by placement validation and the red tiles in the preview.
-/obj/item/supply_platform_kit/proc/get_deployment_obstruction(turf/target, mob/user)
+/obj/item/supply_platform_kit/proc/get_deployment_obstruction(turf/target, mob/user, turf/deployment_turf)
 	if(target.density)
 		return target
 	for(var/atom/movable/thing in target)
 		if(thing != user && thing != src && thing.density)
+			return thing
+		if(deployment_turf && get_dist(target, deployment_turf) <= SUPPLY_PAD_RADIUS && istype(thing, /obj/structure/lattice))
 			return thing
 	return null
 
@@ -87,7 +89,7 @@
 		to_chat(user, SPAN_WARNING("There is not enough room for the entire supply pad."))
 		return FALSE
 	for(var/turf/target in deployment_turfs)
-		var/atom/obstruction = get_deployment_obstruction(target, user)
+		var/atom/obstruction = get_deployment_obstruction(target, user, deployment_turf)
 		if(obstruction)
 			to_chat(user, SPAN_WARNING("You cannot deploy [src]; [obstruction] is in the way."))
 			return FALSE
@@ -103,7 +105,7 @@
 	var/turf/centre = deployment_turf
 	var/turf/computer_turf = get_deployment_console_turf(deployment_turf, deployment_direction)
 	for(var/turf/target in deployment_turfs)
-		var/preview_state = get_deployment_obstruction(target, user) ? "invalid" : (target == centre ? "selected" : "valid")
+		var/preview_state = get_deployment_obstruction(target, user, centre) ? "invalid" : (target == centre ? "selected" : "valid")
 		var/image/preview = image('icons/effects/blueprints.dmi', target, preview_state)
 		preview.plane = HUD_PLANE
 		preview.appearance_flags = NO_CLIENT_COLOR
@@ -115,7 +117,7 @@
 			stair_preview.layer = preview.layer + 0.1
 			stair_preview.appearance_flags = NO_CLIENT_COLOR
 			placement_preview_images += stair_preview
-	var/console_state = get_deployment_obstruction(computer_turf, user) ? "invalid" : "selected"
+	var/console_state = get_deployment_obstruction(computer_turf, user, centre) ? "invalid" : "selected"
 	var/image/console_marker = image('icons/effects/blueprints.dmi', computer_turf, console_state)
 	console_marker.plane = HUD_PLANE
 	console_marker.layer = ABOVE_HUMAN_LAYER

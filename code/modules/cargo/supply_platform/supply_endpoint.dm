@@ -1,8 +1,10 @@
 /obj/structure/machinery/supply_endpoint
 	name = "supply endpoint"
 	desc = "The landing pad of a cargo transfer platform, operated by a separate linked computer."
-	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
-	icon_state = "platform_tile"
+	// Editor marker; the actual floor is a separate, interactable slate grate.
+	icon = 'icons/obj/grate.dmi'
+	icon_state = "grate"
+	color = COLOR_SLATE
 	anchored = TRUE
 	density = FALSE
 	layer = CATWALK_LAYER
@@ -22,6 +24,8 @@
 
 /obj/structure/machinery/supply_endpoint/Initialize(mapload, d = 0)
 	. = ..()
+	alpha = 0
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 	if(!network_id)
 		network_id = generate_supply_network_id()
@@ -51,7 +55,12 @@
 	unregister_supply_endpoint()
 	if(linked_console)
 		linked_console.unlink_pad()
-	QDEL_LIST(platform_tiles)
+	// Unanchored or removed grates are independent salvage, no longer platform components.
+	var/list/loading_turfs = get_loading_turfs()
+	for(var/obj/structure/lattice/catwalk/indoor/grate/grate in platform_tiles)
+		if(!QDELETED(grate) && grate.anchored && (grate.loc in loading_turfs))
+			qdel(grate)
+	platform_tiles.Cut()
 	QDEL_LIST(platform_railings)
 	QDEL_LIST(platform_border)
 	return ..()
@@ -75,10 +84,12 @@
 		return
 
 	for(var/turf/T in RANGE_TURFS(SUPPLY_PAD_RADIUS, centre))
-		if(T == centre)
-			continue
-		var/obj/structure/supply_platform_tile/tile = new(T)
-		platform_tiles += tile
+		// Leave pre-existing mapped flooring in place rather than stacking or owning it.
+		var/obj/structure/lattice/existing_grate = locate() in T
+		if(!existing_grate)
+			var/tile_type = T == centre ? /obj/structure/lattice/catwalk/indoor/grate/slate : /obj/structure/lattice/catwalk/indoor/grate
+			var/obj/structure/lattice/catwalk/indoor/grate/tile = new tile_type(T)
+			platform_tiles += tile
 		if(T.x != centre.x && T.y != centre.y)
 			add_corner_railing(T, T.x < centre.x ? WEST : EAST)
 			add_corner_railing(T, T.y < centre.y ? SOUTH : NORTH)
@@ -365,16 +376,6 @@
 
 /obj/structure/machinery/supply_endpoint/proc/handle_control_action(action, list/params, mob/user)
 	return FALSE
-
-/obj/structure/supply_platform_tile
-	name = "supply platform grating"
-	desc = "A reinforced grated section of a cargo transfer pad."
-	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
-	icon_state = "platform_tile"
-	anchored = TRUE
-	density = FALSE
-	layer = CATWALK_LAYER
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /// Low painted rails with permanent collision; the middle of every side remains open for loading.
 /obj/structure/railing/supply_platform

@@ -13,7 +13,12 @@
 	TEST_ASSERT_EQUAL(pad.get_console_turf(), computer_turf, "The computer is not at the southeast corner of the pad.")
 	TEST_ASSERT_NULL(pad.linked_console, "A standalone pad created a computer of its own.")
 	TEST_ASSERT_EQUAL(length(pad.get_loading_turfs()), 9, "The landing pad does not have a 3x3 loading area.")
-	TEST_ASSERT_EQUAL(length(pad.platform_tiles) + 1, 9, "The pad and its surrounding grating do not form nine tiles.")
+	TEST_ASSERT_EQUAL(length(pad.platform_tiles), 9, "The pad did not create nine real grates.")
+	for(var/obj/structure/lattice/catwalk/indoor/grate/grate in pad.platform_tiles)
+		if(get_turf(grate) == landing_turf)
+			TEST_ASSERT_EQUAL(grate.type, /obj/structure/lattice/catwalk/indoor/grate/slate, "The landing tile is not a slate grate.")
+		else
+			TEST_ASSERT_EQUAL(grate.type, /obj/structure/lattice/catwalk/indoor/grate, "The surrounding tiles are not standard grates.")
 	var/list/platform_parts = pad.platform_tiles.Copy() + pad.platform_railings + pad.platform_border
 	var/obj/structure/railing/supply_platform/north_railing
 	for(var/obj/structure/railing/supply_platform/railing in pad.platform_railings)
@@ -68,6 +73,17 @@
 	TEST_ASSERT_NULL(pad.linked_console, "An out-of-range computer kept the pad reserved.")
 	qdel(computer)
 	qdel(pad)
+	var/obj/structure/lattice/catwalk/indoor/grate/slate/mapped_grate = new(landing_turf)
+	pad = new(landing_turf)
+	TEST_ASSERT_EQUAL(length(pad.platform_tiles), 8, "The pad duplicated or took ownership of an existing landing grate.")
+	var/obj/structure/lattice/catwalk/indoor/grate/removed_grate = pad.platform_tiles[1]
+	removed_grate.anchored = FALSE
+	removed_grate.forceMove(locate(14, 14, test_z))
+	qdel(pad)
+	TEST_ASSERT(!QDELETED(mapped_grate), "Removing the pad deleted its pre-existing mapped grate.")
+	TEST_ASSERT(!QDELETED(removed_grate), "Removing the pad deleted a grate that had been salvaged and moved away.")
+	qdel(mapped_grate)
+	qdel(removed_grate)
 	TEST_PASS("Pads and computers link in either spawn order, reject competing controllers, and survive each other's deletion.")
 	return TRUE
 
@@ -94,6 +110,9 @@
 			var/can_deploy_obstructed = kit.can_deploy_at(pad_turf, null, deployment_direction)
 			qdel(obstruction)
 			TEST_ASSERT(!can_deploy_obstructed, "A pack accepted an obstructed deployment footprint.")
+			var/obj/structure/lattice/catwalk/indoor/grate/existing_grate = new(pad_turf)
+			TEST_ASSERT(!kit.can_deploy_at(pad_turf, null, deployment_direction), "A pack accepted existing grating inside its landing platform.")
+			qdel(existing_grate)
 			TEST_ASSERT(kit.can_deploy_at(pad_turf, null, deployment_direction), "A clear deployment footprint was rejected.")
 
 			var/obj/structure/machinery/supply_endpoint/pad = kit.deploy_pad(pad_turf, deployment_direction)
@@ -123,17 +142,17 @@
 	var/test_z = SSatlas.current_map.overmap_z
 	TEST_ASSERT(test_z, "An initialized overmap is required for the Horizon receiver test.")
 	var/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/receiver = new(locate(8, 8, test_z))
-	var/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/second_bay = receiver.second_bay
-	TEST_ASSERT_NOTNULL(second_bay, "The Horizon receiver did not create its second bay.")
-	TEST_ASSERT_EQUAL(get_turf(second_bay), locate(8, 10, test_z), "The second landing tile is not two tiles north of the first.")
-	TEST_ASSERT_EQUAL(length(receiver.platform_tiles) + 2, 15, "The assembly does not have a 3x5 grating platform.")
+	TEST_ASSERT_NULL(receiver.second_bay, "The mapped Horizon receiver spawned its second landing pad automatically.")
+	var/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/second_bay = new(locate(8, 10, test_z))
+	TEST_ASSERT_EQUAL(receiver.second_bay, second_bay, "The separately mapped second landing pad did not link to Bay 1.")
+	TEST_ASSERT_EQUAL(second_bay.assembly, receiver, "Bay 2 did not retain its shared receiver.")
+	TEST_ASSERT_EQUAL(length(receiver.platform_tiles), 0, "The mapped receiver spawned extra grating.")
 	TEST_ASSERT_EQUAL(length(receiver.platform_border), 0, "The assembly still has curbs or stairs.")
-	TEST_ASSERT_EQUAL(length(receiver.platform_railings), 5, "The assembly did not replace its former curbs with railings.")
+	TEST_ASSERT_EQUAL(length(receiver.platform_railings), 0, "The mapped receiver spawned extra railings.")
 	TEST_ASSERT_EQUAL(length(second_bay.platform_tiles), 0, "The second bay created a duplicate platform.")
-	for(var/obj/structure/railing/supply_platform/railing in receiver.platform_railings)
-		TEST_ASSERT(get_turf(railing) in receiver.get_loading_turfs() + second_bay.get_loading_turfs(), "A railing was placed outside the grating.")
-		TEST_ASSERT(railing.dir == NORTH || railing.dir == EAST, "A railing does not face a former curb edge.")
-	var/list/platform_parts = receiver.platform_tiles.Copy() + receiver.platform_railings
+	var/obj/structure/lattice/catwalk/indoor/grate/mapped_tile = new(locate(9, 8, test_z))
+	var/obj/structure/railing/supply_platform/mapped_railing = new(locate(9, 7, test_z))
+	var/list/platform_parts = list(mapped_tile, mapped_railing)
 
 	// This computer is six tiles from both landing centres, but five from the grating.
 	var/obj/structure/machinery/supply_console/computer = new(locate(2, 10, test_z))
@@ -203,11 +222,22 @@
 	TEST_ASSERT(computer.controls_pad(receiver), "Deleting Bay 2 detached the computer from Bay 1.")
 	TEST_ASSERT_EQUAL(receiver.linked_endpoint, first_platform, "Deleting Bay 2 broke Bay 1's connection.")
 	TEST_ASSERT_NULL(second_platform.linked_endpoint, "Deleting Bay 2 left a stale remote connection.")
+	second_bay = new(locate(8, 10, test_z))
+	TEST_ASSERT_EQUAL(receiver.second_bay, second_bay, "A replacement mapped landing pad could not join the surviving receiver.")
+	TEST_ASSERT(computer.controls_pad(second_bay), "The existing computer did not gain control of the replacement landing pad.")
 	qdel(receiver)
+	TEST_ASSERT(!QDELETED(second_bay), "Deleting Bay 1 deleted the separately mapped second landing pad.")
+	TEST_ASSERT_NULL(second_bay.assembly, "Deleting Bay 1 left a stale assembly reference on Bay 2.")
 	TEST_ASSERT(!QDELETED(computer), "Deleting the receiver deleted its separate computer.")
 	TEST_ASSERT_NULL(computer.linked_pad, "Deleting the receiver left the computer linked to it.")
 	for(var/atom/part in platform_parts)
-		TEST_ASSERT(QDELETED(part), "Deleting the Horizon receiver left a platform component behind.")
+		TEST_ASSERT(!QDELETED(part), "Deleting the Horizon receiver deleted a separately mapped platform component.")
+		qdel(part)
+	// The pads must also pair when Bay 2 exists before Bay 1, as during map loading.
+	receiver = new(locate(8, 8, test_z))
+	TEST_ASSERT_EQUAL(receiver.second_bay, second_bay, "Bay 1 did not find an existing mapped Bay 2.")
+	qdel(receiver)
+	qdel(second_bay)
 	qdel(computer)
 	qdel(first_platform)
 	qdel(second_platform)
