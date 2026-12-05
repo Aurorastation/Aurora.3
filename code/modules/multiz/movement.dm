@@ -864,33 +864,45 @@
 	. = ..()
 	owner = user
 	target_turf = given_turf
-	follow()
+	if(!owner || !target_turf)
+		return INITIALIZE_HINT_QDEL
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(follow))
+	if(!update_position())
+		return INITIALIZE_HINT_QDEL
 
 /atom/movable/z_observer/proc/follow()
+	if(!update_position())
+		qdel(src)
 
-/atom/movable/z_observer/z_up/follow()
-	forceMove(get_step(owner, UP))
-	if(isturf(src.loc))
-		var/turf/T = src.loc
-		if(T && TURF_IS_MIMICING(T))
-			return
-	owner.reset_view(null)
-	owner.z_eye = null
-	qdel(src)
+/atom/movable/z_observer/proc/update_position()
+	return FALSE
 
-/atom/movable/z_observer/z_down/follow()
+/atom/movable/z_observer/z_up/update_position()
+	var/turf/current_turf = get_turf(owner)
+	var/turf/above = GET_TURF_ABOVE(current_turf)
+	if(!TURF_IS_MIMICING(above))
+		return FALSE
+	// Follow with the same animation and speed as the mob instead of snapping between tiles.
+	animate_movement = owner.animate_movement
+	set_glide_size(owner.glide_size)
+	forceMove(above)
+	return TRUE
+
+/atom/movable/z_observer/z_down/update_position()
 	var/turf/down_step = GET_TURF_BELOW(target_turf)
 	if(down_step && TURF_IS_MIMICING(target_turf))
 		if(get_turf(owner) == target_turf || (owner.Adjacent(target_turf) && (get_dir(owner, target_turf) & owner.dir)))
 			forceMove(down_step)
-			return
-	owner.reset_view(null)
-	owner.z_eye = null
-	qdel(src)
+			return TRUE
+	return FALSE
 
 /atom/movable/z_observer/Destroy()
-	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	if(owner)
+		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+		if(owner.z_eye == src)
+			owner.z_eye = null
+			if(owner.client?.eye == src)
+				owner.reset_view(null)
 	owner = null
 	target_turf = null
 	. = ..()
