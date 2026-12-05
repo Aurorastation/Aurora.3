@@ -37,7 +37,6 @@
 	pain_mod = 0.9				// Crocodilian pain tolerance
 	fall_mod = 1.2				// They are heavy and ungraceful.
 	grab_mod = 1.5				// Huge, usually have horns
-	resist_mod = 2.5 			// Arguably our strongest organic species
 
 	natural_armor = list(
 		ballistic = ARMOR_BALLISTIC_SMALL,
@@ -168,4 +167,4 @@
 	if(H.shoes)
 		return
 	var/obj/item/clothing/shoes/sandals/S = new /obj/item/clothing/shoes/sandals(H)
-	H.equip_to_slot_or_del(S,slot_shoes)
+	H.equip_to_slot_or_del(S,slot_shoes_str)

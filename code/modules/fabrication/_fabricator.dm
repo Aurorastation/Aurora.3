@@ -238,6 +238,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/fabricator)
 		to_chat(user, SPAN_WARNING("Some contents could not be accepted and remain in \the [R]."))
 
 /obj/structure/machinery/fabricator/attack_hand(mob/user)
+	. = ..()
 	user.set_machine(src)
 	ui_interact(user)
 

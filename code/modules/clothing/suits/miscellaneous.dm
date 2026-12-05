@@ -89,11 +89,10 @@
 	flags_inv = HIDEWRISTS|HIDEGLOVES|HIDEJUMPSUIT
 
 /obj/item/clothing/suit/straight_jacket/equipped(var/mob/user, var/slot)
-	if (slot == slot_wear_suit)
+	if (slot == slot_wear_suit_str)
 		if(ishuman(loc))
 			var/mob/living/carbon/human/H = loc
-			H.drop_r_hand()
-			H.drop_l_hand()
+			H.drop_held_items()
 			H.drop_from_inventory(H.handcuffed)
 	..()
 
@@ -266,7 +265,7 @@
 
 /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/get_mob_overlay(var/mob/living/carbon/human/human, var/mob_icon, var/mob_state, var/slot)
 	var/image/I = ..()
-	if(equip_slot == slot_wear_suit)
+	if(equip_slot == slot_wear_suit_str)
 		if(decal)
 			var/image/decal_overlay = overlay_image(icon, decal, flags = RESET_COLOR)
 			I.AddOverlays(decal_overlay)
@@ -739,8 +738,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/jacket)
 	desc_extended = "Used by the janitor to passive-aggressively point at when you eventually slip on one of their mopped floors."
 	icon = 'icons/obj/janitor.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_janitor.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_janitor.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_janitor.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_janitor.dmi',
 		)
 	icon_state = "caution"
 	drop_sound = 'sound/items/drop/shoes.ogg'

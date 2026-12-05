@@ -123,29 +123,16 @@
 	if(user.is_pacified())
 		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
 		return TRUE
-	if(!target.attempt_grab(user))
+	if(!user.can_grab(target, user.get_target_zone()) || !target.can_be_grabbed(user, user.get_target_zone()))
 		return TRUE
-	for(var/obj/item/grab/existing_grab in target.grabbed_by)
-		if(existing_grab.assailant == user)
-			to_chat(user, SPAN_NOTICE("You already have hold of [target]."))
-			return TRUE
-
+	var/obj/item/grab/grab = user.make_grab(target, /singleton/grab/normal/aggressive)
+	if(QDELETED(grab))
+		return TRUE
 	user.visible_message(
 		SPAN_WARNING("[user] reaches beneath \the [src] and pulls [target] out from under it!"),
 		SPAN_WARNING("You reach beneath \the [src] and pull [target] out from under it!")
 	)
 	target.forceMove(get_turf(user))
-	var/obj/item/grab/grab = new /obj/item/grab(user, user, target)
-	if(QDELETED(grab))
-		return TRUE
-	user.put_in_active_hand(grab)
-	grab.state = GRAB_AGGRESSIVE
-	grab.icon_state = "grabbed1"
-	grab.hud.icon_state = "reinforce1"
-	grab.last_action = world.time
-	grab.synch()
-	target.LAssailant = WEAKREF(user)
-	playsound(user, SFX_GRAB, 50, FALSE, -1)
 	return TRUE
 
 /obj/structure/table/proc/throw_things(var/mob/living/user)
@@ -278,49 +265,6 @@
 		sprayer.paint_colourable(src, user)
 		return
 
-	// Handle harm intent grabbing/tabling.
-	if(istype(attacking_item, /obj/item/grab) && get_dist(src,user)<2)
-		var/obj/item/grab/G = attacking_item
-		if(istype(G.affecting, /mob/living))
-			var/mob/living/M = G.affecting
-			var/obj/occupied = turf_is_crowded()
-			if(occupied)
-				to_chat(user, SPAN_DANGER("There's \a [occupied] in the way."))
-				return
-			if(!user.Adjacent(M))
-				return
-			if(G.state > GRAB_AGGRESSIVE && world.time >= G.last_action + UPGRADE_COOLDOWN)
-				if(user.a_intent == I_HURT)
-					var/blocked = M.get_blocked_ratio(BP_HEAD, DAMAGE_BRUTE, damage = 8)
-					if (prob(30 * (1 - blocked)))
-						M.Weaken(5)
-					M.apply_damage(8, DAMAGE_BRUTE, BP_HEAD)
-					visible_message(SPAN_DANGER("[G.assailant] slams [G.affecting]'s face against \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
-					if(material)
-						playsound(loc, material.tableslam_noise, 50, 1)
-					else
-						playsound(loc, 'sound/weapons/tablehit1.ogg', 50, 1)
-					// Shards. Extra damage, plus potentially the fact YOU LITERALLY HAVE A PIECE OF GLASS/METAL/WHATEVER IN YOUR FACE
-					var/sanity_counter = 0
-					for(var/obj/item/material/shard/S in get_turf(src))
-						if(prob(50))
-							M.visible_message(SPAN_DANGER("\The [S] slices [M]'s face messily!"),
-												SPAN_DANGER("\The [S] slices your face messily!"))
-							M.apply_damage(10, DAMAGE_BRUTE, BP_HEAD)
-							sanity_counter++
-						if(sanity_counter >= 3)
-							break
-					G.last_action = world.time
-				else
-					G.affecting.forceMove(src.loc)
-					G.affecting.Weaken(rand(2,4))
-					visible_message(SPAN_DANGER("[G.assailant] puts [G.affecting] on \the [src]."), visible_message_flags = LOCAL_MESSAGE)
-					qdel(attacking_item)
-				return
-			else
-				to_chat(user, SPAN_WARNING("You need a better grip to do that!"))
-				return
-
 	if(reinforced && attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		remove_reinforced(attacking_item, user)
 		if(!reinforced)
@@ -404,20 +348,21 @@
 
 
 	if(attacking_item.tool_behaviour == TOOL_HAMMER && user.a_intent != I_HURT)
-		var/obj/item/I = usr.get_inactive_hand()
-		if(I && istype(I, /obj/item/stack))
-			var/obj/item/stack/D = I
-			if(D.get_material() != material)
-				return ..()
-			if(health < maxhealth)
-				if(D.get_amount() < 1)
-					to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
-					return
-				user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
-				if(do_after(user, 2 SECONDS) && health < maxhealth)
-					if(D.use(1))
-						health = maxhealth
-						visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+		for(var/obj/item/I in user.get_inactive_held_items())
+			if(I && istype(I, /obj/item/stack))
+				var/obj/item/stack/D = I
+				if(D.get_material() != material)
+					return ..()
+				if(health < maxhealth)
+					if(D.get_amount() < 1)
+						to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
+						return
+					user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
+					if(do_after(user, 2 SECONDS) && health < maxhealth)
+						if(D.use(1))
+							health = maxhealth
+							visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+				return
 
 	if(!attacking_item.dropsafety())
 		return

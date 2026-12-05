@@ -38,39 +38,39 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 	if(ispath(gear.path, /obj/item/clothing/accessory))
 		return "Accessory"
 	switch(gear.slot)
-		if(slot_w_uniform)
+		if(slot_w_uniform_str)
 			return "Uniform"
-		if(slot_wear_suit)
+		if(slot_wear_suit_str)
 			return "Suit"
-		if(slot_head)
+		if(slot_head_str)
 			return "Head"
-		if(slot_wear_mask)
+		if(slot_wear_mask_str)
 			return "Mask"
-		if(slot_glasses)
+		if(slot_glasses_str)
 			return "Glasses"
-		if(slot_gloves)
+		if(slot_gloves_str)
 			return "Gloves"
-		if(slot_shoes)
+		if(slot_shoes_str)
 			return "Shoes"
-		if(slot_belt, slot_in_belt)
+		if(slot_belt_str, slot_in_belt_str)
 			return "Belt"
-		if(slot_back)
+		if(slot_back_str)
 			return "Back"
-		if(slot_l_ear, slot_r_ear)
+		if(slot_l_ear_str, slot_r_ear_str)
 			return "Ears"
-		if(slot_wear_id)
+		if(slot_wear_id_str)
 			return "ID"
-		if(slot_wrists)
+		if(slot_wrists_str)
 			return "Wrists"
-		if(slot_pants)
+		if(slot_pants_str)
 			return "Pants"
-		if(slot_l_store, slot_r_store)
+		if(slot_l_store_str, slot_r_store_str)
 			return "Pocket"
-		if(slot_s_store)
+		if(slot_s_store_str)
 			return "Suit Storage"
-		if(slot_l_hand, slot_r_hand)
+		if(BP_L_HAND, BP_R_HAND, BP_L_HAND_UPPER, BP_R_HAND_UPPER, BP_M_HAND)
 			return "Hand"
-		if(slot_tie)
+		if(slot_tie_str)
 			return "Accessory"
 	// No slot set, the item is sent to the storage (eg. backpack)
 	return LOADOUT_TAG_SPAWNS_IN_STORAGE

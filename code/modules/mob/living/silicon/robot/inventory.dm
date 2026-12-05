@@ -234,21 +234,13 @@
 	if(QDELETED(item_to_equip) || !istype(item_to_equip))
 		return FALSE
 
-	var/obj/item/gripper/G = get_active_hand()
-	if (istype(G))
-		if(!G.wrapped && G.grip_item(item_to_equip, src, TRUE))
-			return TRUE
-	if (istype(module_state_1, /obj/item/gripper))
-		G = module_state_1
-		if (!G.wrapped && G.grip_item(item_to_equip, src, TRUE))
-			return TRUE
-	else if (istype(module_state_2, /obj/item/gripper))
-		G = module_state_2
-		if (!G.wrapped && G.grip_item(item_to_equip, src, TRUE))
-			return TRUE
-	else if (istype(module_state_3, /obj/item/gripper))
-		G = module_state_3
-		if (!G.wrapped && G.grip_item(item_to_equip, src, TRUE))
+	var/list/grippers = list()
+	grippers |= get_active_hand()
+	grippers |= module_state_1
+	grippers |= module_state_2
+	grippers |= module_state_3
+	for(var/obj/item/gripper/G in grippers)
+		if(!QDELETED(G) && !G.wrapped && G.grip_item(item_to_equip, src, TRUE))
 			return TRUE
 
 	item_to_equip.forceMove(get_turf(src))

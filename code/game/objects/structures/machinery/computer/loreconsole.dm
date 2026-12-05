@@ -47,6 +47,7 @@
 		soundloop.start(src)
 
 /obj/structure/machinery/computer/terminal/loreconsole/attack_hand(mob/user)
+	. = ..()
 	if(!interact_offline && !operable())
 		return
 	ui_interact(user)

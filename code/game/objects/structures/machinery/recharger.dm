@@ -136,6 +136,7 @@
 			return TRUE
 
 /obj/structure/machinery/recharger/attack_hand(mob/user as mob)
+	. = ..()
 	if(istype(user,/mob/living/silicon))
 		return
 

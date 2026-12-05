@@ -7,8 +7,8 @@
 	icon_state = "pickaxe"
 	item_state = "pickaxe"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_mining.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_mining.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_mining.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_mining.dmi',
 		)
 	obj_flags = OBJ_FLAG_CONDUCTABLE
 	slot_flags = SLOT_BELT
@@ -82,8 +82,7 @@
 	. = ..()
 	//handles unwielding a twohanded weapon when dropped as well as clearing up the offhand
 	if(user)
-		var/obj/item/pickaxe/O = user.get_inactive_hand()
-		if(istype(O))
+		for(var/obj/item/pickaxe/O in user.get_inactive_held_items())
 			O.unwield()
 	return unwield()
 
@@ -113,16 +112,15 @@
 		unwield()
 		to_chat(user, SPAN_NOTICE("You are now carrying \the [src] with one hand."))
 
-		var/obj/item/pickaxe/offhand/O = user.get_inactive_hand()
-		if(O && istype(O))
+		for(var/obj/item/pickaxe/O in user.get_inactive_held_items())
 			O.unwield()
 
 	else //Trying to wield it
-		if(user.get_inactive_hand())
-			to_chat(user, SPAN_WARNING("Your other hand needs to be empty."))
+		if(!user.get_empty_hand_slot())
+			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
 			return
 		wield()
-		to_chat(user, SPAN_NOTICE("You grab \the [src] with both hands."))
+		to_chat(user, SPAN_NOTICE("You grab \the [src] with two hands."))
 
 		var/obj/item/pickaxe/offhand/O = new(user) ////Let's reserve his other hand~
 		O.name = "[initial(name)] - offhand"
@@ -131,8 +129,7 @@
 
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 	return
 
@@ -320,8 +317,8 @@
 	desc = "A large tool for digging and moving dirt."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_mining.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_mining.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_mining.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_mining.dmi',
 		)
 	icon_state = "shovel"
 	item_state = "shovel"
@@ -346,8 +343,8 @@
 	name = "spade"
 	desc = "A small tool for digging and moving dirt."
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_hydro.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_hydro.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_hydro.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_hydro.dmi',
 		)
 	icon_state = "spade"
 	item_state = "spade"
@@ -1387,6 +1384,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	layer = 5.1
 
 /obj/structure/punching_bag/attack_hand(mob/user as mob)
+	. = ..()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	flick("[icon_state]2", src)
 	playsound(get_turf(src), SFX_SWING_HIT, 25, 1, -1)
@@ -1411,6 +1409,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 
 	/// Prevents a second repetition from starting while this dumbbell is already being lifted.
 	var/being_lifted = FALSE
+	var/held_lift_height = 0
 
 /obj/item/gym_dumbbell/twenty
 	name = "20 kg dumbbell"
@@ -1481,7 +1480,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 /obj/item/gym_dumbbell/attack_self(mob/living/carbon/human/user)
 	if(!istype(user))
 		return
-	if(user.get_active_hand() != src && user.get_inactive_hand() != src)
+	if(!user.is_holding(src))
 		to_chat(user, SPAN_WARNING("You need to hold \the [src] to lift it."))
 		return
 	if(user.incapacitated())
@@ -1533,35 +1532,32 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 		effort_message = "with ease"
 	user.visible_message(SPAN_NOTICE("\The [user] completes a repetition with \the [src] [effort_message]."), SPAN_NOTICE("You complete the repetition [effort_message]."))
 
-/// Moves the dumbbell's held overlay without moving the user or their other equipment.
+/// Keep the lift on this item's image, including redraws for scaled or prone mobs.
+/obj/item/gym_dumbbell/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
+	var/image/held_overlay = ..()
+	if(held_overlay && H.is_holding(src))
+		held_overlay.pixel_y += held_lift_height
+	return held_overlay
+
+/obj/item/gym_dumbbell/dropped(mob/user)
+	held_lift_height = 0
+	return ..()
+
+/// Moves this dumbbell without shifting other items on the same side.
 /obj/item/gym_dumbbell/proc/set_lift_height(mob/living/carbon/human/user, height)
-	if(loc != user)
+	if(!user || !user.is_holding(src))
 		return FALSE
-
-	var/image/held_overlay
-	if(user.l_hand == src)
-		user.update_inv_l_hand(FALSE)
-		held_overlay = user.overlays_raw[L_HAND_LAYER]
-	else if(user.r_hand == src)
-		user.update_inv_r_hand(FALSE)
-		held_overlay = user.overlays_raw[R_HAND_LAYER]
-	else
-		return FALSE
-
-	if(!held_overlay)
-		return FALSE
-	held_overlay.pixel_y += height
-	user.update_icon()
+	held_lift_height = height
+	user.update_inv_hands()
 	return TRUE
 
 /obj/item/gym_dumbbell/proc/finish_lift(mob/living/carbon/human/user)
 	being_lifted = FALSE
+	held_lift_height = 0
 	if(!user || QDELETED(user))
 		return
-	if(user.l_hand == src)
-		user.update_inv_l_hand()
-	else if(user.r_hand == src)
-		user.update_inv_r_hand()
+	if(user.is_holding(src))
+		user.update_inv_hands()
 
 /obj/structure/weightlifter
 	name = "weight machine"
@@ -1622,6 +1618,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	return TRUE
 
 /obj/structure/weightlifter/attack_hand(mob/living/carbon/human/user)
+	. = ..()
 	if(!istype(user))
 		return
 
