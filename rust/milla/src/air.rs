@@ -12,6 +12,10 @@ const DIR: [u8; 6] = [1, 2, 4, 8, 16, 32];
 const R_OVER_VOLUME: f64 = 8.31 / 2500.0;
 const DIFFUSION: f64 = 0.2;
 const MIN_WIND: f64 = 0.001;
+// Each one-second update covers two of the 0.5-second playtest intervals.
+const TRANSPORT_STEP_SCALE: f64 = 2.0;
+// Two updates at 5% leave 0.95 squared of the initial wind error.
+const WIND_RESPONSE: f64 = 0.0975;
 
 #[derive(Clone)]
 pub struct Cell {
@@ -228,7 +232,7 @@ impl World {
             } else {
                 0.0
             };
-            let wind = last + 0.05 * (8.0 * bias - last);
+            let wind = last + WIND_RESPONSE * (8.0 * bias - last);
             if wind.abs() < MIN_WIND
                 && (pa - pb).abs() < 0.002
                 && (ta - tb).abs() < 0.02
@@ -257,7 +261,10 @@ impl World {
             let advect = 1.5_f64.powf(wind.abs()) - 1.0;
             let mut forward = DIFFUSION + if wind > 0.0 { advect } else { 0.0 };
             let mut reverse = DIFFUSION + if wind < 0.0 { advect } else { 0.0 };
+            // The gameplay push uses the instantaneous flux, before scaling the gas moved per frame.
             let pressure_flux = forward * pa - reverse * pb;
+            forward *= TRANSPORT_STEP_SCALE;
+            reverse *= TRANSPORT_STEP_SCALE;
             if dir >= 4 && a.gravity && b.gravity && pa > 0.0 && pb > 0.0 {
                 // Displace equal moles in both directions when warm gas lies below cold gas.
                 // Use the logical port direction, since stacked reservations can share a BYOND z.

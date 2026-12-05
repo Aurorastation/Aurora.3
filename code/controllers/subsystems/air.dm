@@ -2,6 +2,7 @@ SUBSYSTEM_DEF(air)
 	name = "Air"
 	priority = SS_PRIORITY_AIR
 	init_order = INIT_ORDER_AIR
+	wait = 1 SECOND
 	flags = NONE
 	runlevels = RUNLEVELS_PLAYING
 
