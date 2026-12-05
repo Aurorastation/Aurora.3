@@ -1,0 +1,4 @@
+author: "TheGreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Weapon racks now start closed and locked."
