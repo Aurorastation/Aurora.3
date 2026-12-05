@@ -257,18 +257,15 @@
 /datum/species/machine/handle_emp_act(mob/living/carbon/human/hit_mob, severity)
 	var/obj/item/organ/internal/machine/surge/S = hit_mob.internal_organs_by_name[BP_SURGE_PROTECTOR]
 	if(!isnull(S))
-		if(S.surge_left >= 1)
+		if(S.try_absorb_emp())
 			playsound(hit_mob.loc, 'sound/magic/LightningShock.ogg', 25, 1)
-			S.surge_left -= 1
 			if(S.surge_left)
 				to_chat(hit_mob, SPAN_WARNING("Warning: EMP detected, integrated surge prevention module activated. There are [S.surge_left] preventions left."))
 			else
-				S.broken = TRUE
-				S.icon_state = "surge_ipc_broken"
-				to_chat(hit_mob, SPAN_DANGER("Warning: EMP detected, integrated surge prevention module activated. The surge prevention module is fried, replacement recommended."))
+				to_chat(hit_mob, SPAN_DANGER("Warning: EMP blocked. The surge prevention module is depleted and must recharge."))
 			return EMP_PROTECT_ALL
 		else
-			to_chat(src, SPAN_DANGER("Warning: EMP detected, integrated surge prevention module is fried and unable to protect from EMP. Replacement recommended."))
+			to_chat(hit_mob, SPAN_DANGER("Warning: EMP detected. The surge prevention module has insufficient charge to protect you."))
 	return NONE
 
 /datum/species/machine/handle_death(var/mob/living/carbon/human/H)

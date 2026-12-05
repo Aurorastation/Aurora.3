@@ -236,6 +236,7 @@
 
 	//If no protection of the contents, apply the EMP effect to the contents
 	if(!(. & EMP_PROTECT_CONTENTS))
+		SEND_SIGNAL(src, COMSIG_LIVING_EMP_CONTENTS, severity)
 		for(var/obj/O in get_contents())
 			O.emp_act(severity)
 
