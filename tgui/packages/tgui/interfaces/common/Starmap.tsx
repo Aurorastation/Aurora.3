@@ -1,0 +1,697 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Box, Button, Section, Stack, Table } from 'tgui-core/components';
+import { resolveAsset } from '../../assets';
+
+/** [x, y] in light-years. Tau Ceti is [0, 0], +x is east, +y is galactic north. */
+export type Vec2 = [number, number];
+
+export type StarmapPoi = {
+  id: string;
+  name: string;
+  /** 'planet' | 'star' | 'station' | 'area' */
+  type: string;
+  pos: Vec2;
+  region?: string;
+  desc?: string;
+};
+
+export type StarmapRegion = {
+  id: string;
+  name: string;
+  color: string;
+  label_at?: Vec2;
+  points: Vec2[];
+};
+
+export type StarmapData = {
+  grid: {
+    spacing: number;
+    major_every: number;
+    rings: number[];
+    extent: number;
+  };
+  background?: {
+    asset: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    opacity?: number;
+  };
+  regions: StarmapRegion[];
+  pois: StarmapPoi[];
+};
+
+type StarmapProps = {
+  starmap: StarmapData;
+  /** Current position of the viewer, in LY. */
+  position: Vec2;
+  /** Height of the map viewport, in px. */
+  height?: number;
+};
+
+type PoiWithDistance = StarmapPoi & { distance: number };
+
+const MIN_ZOOM = 0.8;
+const MAX_ZOOM = 16;
+const ZOOM_STEP = 1.25;
+/** How many nearest POIs get a distance line drawn to them. */
+const NEAREST_LINES = 3;
+
+const COLOR_GRID_MINOR = 'rgba(90, 120, 200, 0.18)';
+const COLOR_GRID_MAJOR = 'rgba(110, 150, 230, 0.35)';
+const COLOR_RING = 'rgba(200, 210, 255, 0.45)';
+const COLOR_LABEL = '#8fd8ff';
+const COLOR_AREA = '#8dff9a';
+const COLOR_POSITION = '#ff5a4a';
+const COLOR_SELECTED = '#ffe25a';
+
+const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+const formatCoords = (pos: Vec2) =>
+  `${pos[0].toFixed(1)}, ${pos[1].toFixed(1)}`;
+
+/** Ray casting point-in-polygon test, on the raw (unsmoothed) region points. */
+const pointInPolygon = (point: Vec2, polygon: Vec2[]) => {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i];
+    const [xj, yj] = polygon[j];
+    if (
+      yi > point[1] !== yj > point[1] &&
+      point[0] < ((xj - xi) * (point[1] - yi)) / (yj - yi) + xi
+    ) {
+      inside = !inside;
+    }
+  }
+  return inside;
+};
+
+/** Closed Catmull-Rom spline through the points, as an SVG path (y flipped so north is up). */
+const smoothClosedPath = (points: Vec2[]) => {
+  const p = points.map(([x, y]) => [x, -y]);
+  const n = p.length;
+  let d = `M ${p[0][0]} ${p[0][1]}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = p[(i - 1 + n) % n];
+    const p1 = p[i];
+    const p2 = p[(i + 1) % n];
+    const p3 = p[(i + 2) % n];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x} ${c1y} ${c2x} ${c2y} ${p2[0]} ${p2[1]}`;
+  }
+  return `${d} Z`;
+};
+
+const centroid = (points: Vec2[]): Vec2 => [
+  points.reduce((sum, p) => sum + p[0], 0) / points.length,
+  points.reduce((sum, p) => sum + p[1], 0) / points.length,
+];
+
+/** Deterministic background starfield, so it doesn't flicker between renders. */
+const makeStarfield = (extent: number, count: number) => {
+  let seed = 1337;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const stars: { x: number; y: number; r: number; o: number }[] = [];
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: (rand() * 2 - 1) * extent,
+      y: (rand() * 2 - 1) * extent,
+      r: 0.04 + rand() * 0.12,
+      o: 0.2 + rand() * 0.6,
+    });
+  }
+  return stars;
+};
+
+/** Grid lines, merged into one path per line weight. */
+const makeGrid = (extent: number, spacing: number, majorEvery: number) => {
+  let minor = '';
+  let major = '';
+  const steps = Math.floor(extent / spacing);
+  for (let i = -steps; i <= steps; i++) {
+    const v = i * spacing;
+    const line = `M ${v} ${-extent} V ${extent} M ${-extent} ${v} H ${extent} `;
+    if (i % majorEvery === 0) {
+      major += line;
+    } else {
+      minor += line;
+    }
+  }
+  return { minor, major };
+};
+
+export const Starmap = (props: StarmapProps) => {
+  const { starmap, position, height = 520 } = props;
+  const { grid, regions, pois, background } = starmap;
+  const extent = grid.extent;
+
+  const [center, setCenter] = useState<Vec2>(position);
+  const [zoom, setZoom] = useState(1);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const svgRef = useRef<SVGSVGElement>(null);
+  const drag = useRef<{
+    startX: number;
+    startY: number;
+    center: Vec2;
+  } | null>(null);
+  /** Whether the last mouse press turned into a drag, so it isn't treated as a click. */
+  const wasDragged = useRef(false);
+
+  // World half-size of the visible area, in LY.
+  const half = extent / zoom;
+  const viewPx = svgRef.current
+    ? Math.min(svgRef.current.clientWidth, svgRef.current.clientHeight) || 500
+    : 500;
+  // LY per screen pixel, used to keep text and strokes the same size at any zoom.
+  const u = (2 * half) / viewPx;
+
+  const starfield = useMemo(() => makeStarfield(extent, 500), [extent]);
+  const gridPaths = useMemo(
+    () => makeGrid(extent, grid.spacing, grid.major_every),
+    [extent, grid.spacing, grid.major_every],
+  );
+  const regionPaths = useMemo(
+    () =>
+      regions.map((region) => ({
+        region,
+        path: smoothClosedPath(region.points),
+        label: region.label_at || centroid(region.points),
+      })),
+    [regions],
+  );
+  const regionsById = useMemo(() => {
+    const result: Record<string, StarmapRegion> = {};
+    for (const region of regions) {
+      result[region.id] = region;
+    }
+    return result;
+  }, [regions]);
+
+  const sortedPois: PoiWithDistance[] = useMemo(
+    () =>
+      pois
+        .map((poi) => ({ ...poi, distance: distance(position, poi.pos) }))
+        .sort((a, b) => a.distance - b.distance),
+    [pois, position[0], position[1]],
+  );
+  const nearest = sortedPois.slice(0, NEAREST_LINES);
+  const selected = sortedPois.find((poi) => poi.id === selectedId);
+  const currentRegions = regions.filter((region) =>
+    pointInPolygon(position, region.points),
+  );
+
+  /** Converts a mouse event position to world coordinates. */
+  const screenToWorld = (clientX: number, clientY: number): Vec2 | null => {
+    const svg = svgRef.current;
+    if (!svg) {
+      return null;
+    }
+    const rect = svg.getBoundingClientRect();
+    const scale = Math.min(rect.width, rect.height) / (2 * half);
+    return [
+      center[0] + (clientX - rect.left - rect.width / 2) / scale,
+      center[1] - (clientY - rect.top - rect.height / 2) / scale,
+    ];
+  };
+
+  const zoomAt = (factor: number, anchor?: Vec2 | null) => {
+    const newZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom * factor));
+    if (anchor) {
+      // Keep the point under the cursor in place.
+      const ratio = zoom / newZoom;
+      setCenter([
+        anchor[0] - (anchor[0] - center[0]) * ratio,
+        anchor[1] - (anchor[1] - center[1]) * ratio,
+      ]);
+    }
+    setZoom(newZoom);
+  };
+
+  // Wheel zoom; registered natively so it can be non-passive and not scroll the window.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) {
+      return;
+    }
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      zoomAt(
+        e.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP,
+        screenToWorld(e.clientX, e.clientY),
+      );
+    };
+    svg.addEventListener('wheel', onWheel, { passive: false });
+    return () => svg.removeEventListener('wheel', onWheel);
+  });
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    drag.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      center,
+    };
+    wasDragged.current = false;
+  };
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    const d = drag.current;
+    const svg = svgRef.current;
+    if (!d || !svg) {
+      return;
+    }
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) {
+      wasDragged.current = true;
+    }
+    const rect = svg.getBoundingClientRect();
+    const scale = Math.min(rect.width, rect.height) / (2 * half);
+    setCenter([d.center[0] - dx / scale, d.center[1] + dy / scale]);
+  };
+
+  const endDrag = () => {
+    drag.current = null;
+  };
+
+  const selectPoi = (id: string, focus: boolean) => {
+    setSelectedId(id === selectedId && !focus ? null : id);
+    if (focus) {
+      const poi = pois.find((p) => p.id === id);
+      if (poi) {
+        setCenter(poi.pos);
+        setZoom(Math.max(zoom, 3));
+      }
+    }
+  };
+
+  const fontSize = 11 * u;
+  const viewBox = `${center[0] - half} ${-center[1] - half} ${2 * half} ${2 * half}`;
+
+  return (
+    <>
+      <Section
+        title="Galactic Starmap"
+        buttons={
+          <>
+            <Button icon="plus" onClick={() => zoomAt(ZOOM_STEP)} />
+            <Button icon="minus" onClick={() => zoomAt(1 / ZOOM_STEP)} />
+            <Button icon="crosshairs" onClick={() => setCenter(position)}>
+              Center
+            </Button>
+            <Button
+              icon="globe"
+              onClick={() => {
+                setCenter([0, 0]);
+                setZoom(1);
+              }}
+            >
+              Reset
+            </Button>
+          </>
+        }
+      >
+        <Stack mb={1}>
+          <Stack.Item grow>
+            Position: <b>{formatCoords(position)} LY</b>
+          </Stack.Item>
+          <Stack.Item grow>
+            Territory:{' '}
+            <b>
+              {currentRegions.length
+                ? currentRegions.map((r) => r.name).join(', ')
+                : 'Unclaimed space'}
+            </b>
+          </Stack.Item>
+          <Stack.Item color="label">Zoom: {zoom.toFixed(1)}x</Stack.Item>
+        </Stack>
+        <Box
+          style={{
+            background: '#05060d',
+            border: '1px solid rgba(110, 150, 230, 0.4)',
+            cursor: 'grab',
+          }}
+        >
+          <svg
+            ref={svgRef}
+            width="100%"
+            height={height}
+            viewBox={viewBox}
+            preserveAspectRatio="xMidYMid meet"
+            style={{ display: 'block', userSelect: 'none' }}
+            onMouseDown={onMouseDown}
+            onMouseMove={onMouseMove}
+            onMouseUp={endDrag}
+            onMouseLeave={endDrag}
+          >
+            <defs>
+              <clipPath id="starmap-clip">
+                <circle cx={0} cy={0} r={extent} />
+              </clipPath>
+            </defs>
+
+            {/* Background */}
+            {starfield.map((star, i) => (
+              <circle
+                key={i}
+                cx={star.x}
+                cy={star.y}
+                r={star.r}
+                fill="#fff"
+                opacity={star.o}
+              />
+            ))}
+            {background && (
+              <image
+                href={resolveAsset(background.asset)}
+                x={background.x}
+                y={-background.y}
+                width={background.width}
+                height={background.height}
+                opacity={background.opacity ?? 1}
+                preserveAspectRatio="none"
+              />
+            )}
+
+            {/* Grid */}
+            <g clipPath="url(#starmap-clip)" fill="none">
+              <path
+                d={gridPaths.minor}
+                stroke={COLOR_GRID_MINOR}
+                strokeWidth={0.6 * u}
+              />
+              <path
+                d={gridPaths.major}
+                stroke={COLOR_GRID_MAJOR}
+                strokeWidth={1 * u}
+              />
+            </g>
+            <g fill="none" stroke={COLOR_RING} strokeWidth={1 * u}>
+              <line x1={-extent} y1={0} x2={extent} y2={0} />
+              <line x1={0} y1={-extent} x2={0} y2={extent} />
+              <circle cx={0} cy={0} r={extent} />
+              {grid.rings.map((ring) => (
+                <circle key={ring} cx={0} cy={0} r={ring} />
+              ))}
+            </g>
+            <g fill={COLOR_RING} fontSize={9 * u}>
+              {grid.rings.map((ring) => (
+                <text key={ring} x={ring + 2 * u} y={-3 * u}>
+                  {ring} LY
+                </text>
+              ))}
+            </g>
+            <text
+              x={0}
+              y={-extent - 6 * u}
+              fill="#fff"
+              fontSize={14 * u}
+              textAnchor="middle"
+            >
+              ▲ GALACTIC NORTH
+            </text>
+
+            {/* Regions */}
+            {regionPaths.map(({ region, path }) => (
+              <path
+                key={region.id}
+                d={path}
+                fill={region.color}
+                fillOpacity={0.12}
+                stroke={region.color}
+                strokeOpacity={0.8}
+                strokeWidth={1.5 * u}
+              />
+            ))}
+            {regionPaths.map(({ region, label }) => (
+              <text
+                key={region.id}
+                x={label[0]}
+                y={-label[1]}
+                fill={region.color}
+                fontSize={12 * u}
+                fontWeight="bold"
+                letterSpacing={1.5 * u}
+                textAnchor="middle"
+                opacity={0.9}
+                style={{ pointerEvents: 'none' }}
+              >
+                {region.name.toUpperCase()}
+              </text>
+            ))}
+
+            {/* Distance lines to the nearest POIs, and the selected one */}
+            <g strokeWidth={1 * u} strokeDasharray={`${4 * u} ${3 * u}`}>
+              {[
+                ...nearest,
+                ...(selected && !nearest.includes(selected) ? [selected] : []),
+              ].map((poi) => {
+                const isSelected = poi.id === selectedId;
+                const color = isSelected ? COLOR_SELECTED : COLOR_POSITION;
+                const mid: Vec2 = [
+                  (poi.pos[0] + position[0]) / 2,
+                  (poi.pos[1] + position[1]) / 2,
+                ];
+                return (
+                  <g key={poi.id}>
+                    <line
+                      x1={position[0]}
+                      y1={-position[1]}
+                      x2={poi.pos[0]}
+                      y2={-poi.pos[1]}
+                      stroke={color}
+                      opacity={0.8}
+                    />
+                    <text
+                      x={mid[0]}
+                      y={-mid[1] - 3 * u}
+                      fill={color}
+                      fontSize={9 * u}
+                      textAnchor="middle"
+                      stroke="none"
+                    >
+                      {poi.distance.toFixed(1)} LY
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* POIs */}
+            {sortedPois.map((poi) => {
+              const [x, y] = [poi.pos[0], -poi.pos[1]];
+              const isArea = poi.type === 'area';
+              const isSelected = poi.id === selectedId;
+              const regionColor = poi.region
+                ? regionsById[poi.region]?.color
+                : undefined;
+              return (
+                <g
+                  key={poi.id}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => {
+                    if (!wasDragged.current) {
+                      selectPoi(poi.id, false);
+                    }
+                  }}
+                >
+                  <title>
+                    {`${poi.name} (${poi.type})\n${formatCoords(poi.pos)} LY\n${poi.distance.toFixed(1)} LY away`}
+                  </title>
+                  {isSelected && (
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={9 * u}
+                      fill="none"
+                      stroke={COLOR_SELECTED}
+                      strokeWidth={1.5 * u}
+                    />
+                  )}
+                  {poi.type === 'planet' && (
+                    <>
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={7 * u}
+                        fill={regionColor || '#9fb8ff'}
+                        opacity={0.3}
+                      />
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={3.5 * u}
+                        fill="#e8f4ff"
+                        stroke="#000"
+                        strokeWidth={0.5 * u}
+                      />
+                    </>
+                  )}
+                  {poi.type === 'star' && (
+                    <circle cx={x} cy={y} r={4.5 * u} fill="#ffe070" />
+                  )}
+                  {poi.type === 'station' && (
+                    <rect
+                      x={x - 3 * u}
+                      y={y - 3 * u}
+                      width={6 * u}
+                      height={6 * u}
+                      fill="#40e0ff"
+                    />
+                  )}
+                  {isArea && (
+                    <circle cx={x} cy={y} r={2.5 * u} fill={COLOR_AREA} />
+                  )}
+                  <text
+                    x={x}
+                    y={y - (isArea ? 5 : 8) * u}
+                    fill={isArea ? COLOR_AREA : COLOR_LABEL}
+                    fontSize={(isArea ? 0.8 : 1) * fontSize}
+                    fontStyle={isArea ? 'italic' : undefined}
+                    textAnchor="middle"
+                    stroke="#000"
+                    strokeWidth={2.5 * u}
+                    paintOrder="stroke"
+                  >
+                    {poi.name}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Current position */}
+            <g
+              stroke={COLOR_POSITION}
+              strokeWidth={1.5 * u}
+              fill="none"
+              style={{ pointerEvents: 'none' }}
+            >
+              <circle cx={position[0]} cy={-position[1]} r={6 * u} />
+              <line
+                x1={position[0] - 11 * u}
+                y1={-position[1]}
+                x2={position[0] - 3 * u}
+                y2={-position[1]}
+              />
+              <line
+                x1={position[0] + 3 * u}
+                y1={-position[1]}
+                x2={position[0] + 11 * u}
+                y2={-position[1]}
+              />
+              <line
+                x1={position[0]}
+                y1={-position[1] - 11 * u}
+                x2={position[0]}
+                y2={-position[1] - 3 * u}
+              />
+              <line
+                x1={position[0]}
+                y1={-position[1] + 3 * u}
+                x2={position[0]}
+                y2={-position[1] + 11 * u}
+              />
+              <text
+                x={position[0]}
+                y={-position[1] + 22 * u}
+                fill={COLOR_POSITION}
+                stroke="#000"
+                strokeWidth={2.5 * u}
+                paintOrder="stroke"
+                fontSize={10 * u}
+                fontWeight="bold"
+                textAnchor="middle"
+              >
+                CURRENT POSITION
+              </text>
+            </g>
+          </svg>
+        </Box>
+        <Box color="label" mt={0.5} fontSize={0.9}>
+          Drag to pan, scroll to zoom. Click a location to select it.
+        </Box>
+      </Section>
+
+      {selected && (
+        <Section
+          title={selected.name}
+          buttons={
+            <>
+              <Button
+                icon="search"
+                onClick={() => selectPoi(selected.id, true)}
+              >
+                Focus
+              </Button>
+              <Button icon="times" onClick={() => setSelectedId(null)} />
+            </>
+          }
+        >
+          <Table>
+            <Table.Row>
+              <Table.Cell color="label">Type:</Table.Cell>
+              <Table.Cell>{selected.type}</Table.Cell>
+              <Table.Cell color="label">Territory:</Table.Cell>
+              <Table.Cell>
+                {(selected.region && regionsById[selected.region]?.name) ||
+                  'Unclaimed'}
+              </Table.Cell>
+            </Table.Row>
+            <Table.Row>
+              <Table.Cell color="label">Coordinates:</Table.Cell>
+              <Table.Cell>{formatCoords(selected.pos)} LY</Table.Cell>
+              <Table.Cell color="label">Distance:</Table.Cell>
+              <Table.Cell>{selected.distance.toFixed(1)} LY</Table.Cell>
+            </Table.Row>
+          </Table>
+          {selected.desc && <Box mt={1}>{selected.desc}</Box>}
+        </Section>
+      )}
+
+      <Section title="Known Locations">
+        <Table>
+          <Table.Row header>
+            <Table.Cell>Name</Table.Cell>
+            <Table.Cell>Type</Table.Cell>
+            <Table.Cell>Territory</Table.Cell>
+            <Table.Cell textAlign="right">Coordinates</Table.Cell>
+            <Table.Cell textAlign="right">Distance</Table.Cell>
+          </Table.Row>
+          {sortedPois.map((poi) => (
+            <Table.Row key={poi.id} className="candystripe">
+              <Table.Cell>
+                <Button
+                  fluid
+                  selected={poi.id === selectedId}
+                  color="transparent"
+                  onClick={() => selectPoi(poi.id, true)}
+                >
+                  {poi.name}
+                </Button>
+              </Table.Cell>
+              <Table.Cell color={poi.type === 'area' ? 'good' : undefined}>
+                {poi.type}
+              </Table.Cell>
+              <Table.Cell
+                color={poi.region ? regionsById[poi.region]?.color : 'label'}
+              >
+                {(poi.region && regionsById[poi.region]?.name) || 'Unclaimed'}
+              </Table.Cell>
+              <Table.Cell textAlign="right">{formatCoords(poi.pos)}</Table.Cell>
+              <Table.Cell textAlign="right">
+                {poi.distance.toFixed(1)} LY
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table>
+      </Section>
+    </>
+  );
+};
