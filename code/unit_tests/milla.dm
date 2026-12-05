@@ -82,15 +82,14 @@
 		CHECK_TICK
 		if(T.blocks_air & AIR_BLOCKED)
 			continue
-		if(!T.air)
-			T.make_air()
-		if(XGM_PRESSURE(T.air) < 50)
+		var/datum/gas_mixture/check_air = T.milla_read_air()
+		if(XGM_PRESSURE(check_air) < 50)
 			continue
 		for(var/d in GLOB.gzn_check)
 			var/turf/N = get_zstep(T, d)
 			if(!N || !SSair.milla_can_flow(T, N, d))
 				continue
-			var/datum/gas_mixture/neighbor_air = N.air || N.return_air()
+			var/datum/gas_mixture/neighbor_air = N.milla_read_air()
 			if(XGM_PRESSURE(neighbor_air) >= 1)
 				continue
 			leaks++
@@ -159,6 +158,7 @@
 		SSair.milla_frame()
 		lower_burned ||= !QDELETED(bottom.hotspot)
 		upper_burned ||= !QDELETED(top.hotspot)
+	upper_air = top.return_air()
 	var/sealed_temp = upper_air.temperature
 	if(!lower_burned || lower_air.get_gas(GAS_CO2) < 1)
 		problems += "Igniter failed to sustain a lower-deck fire."
@@ -212,4 +212,44 @@
 		TEST_FAIL("Canister reacted incorrectly: cold CO2 [cold_product], fuel [fuel_used], oxidizer [oxidizer_used], product [product], energy error [energy_error] J.")
 		return UNIT_TEST_FAILED
 	TEST_PASS("A closed canister stayed inert at room temperature, then burned hydrogen with nitrous oxide and retained the reaction heat and products.")
+	return UNIT_TEST_PASSED
+
+/datum/unit_test/milla_machine_air
+	name = "MILLA: Portable scrubbers consume batched room air"
+	groups = list("map", "milla")
+
+/datum/unit_test/milla_machine_air/start_test()
+	var/datum/turf_reservation/R = SSmapping.request_turf_block_reservation(5, 3, 1, turf_type_override = /turf/simulated/wall)
+	if(!R)
+		TEST_FAIL("Could not reserve the scrubber compartments.")
+		return UNIT_TEST_FAILED
+	var/turf/corner = R.bottom_left_turfs[1]
+	var/turf/simulated/left = locate(corner.x+1, corner.y+1, corner.z)
+	var/turf/simulated/right = locate(corner.x+3, corner.y+1, corner.z)
+	left = left.ChangeTurf(/turf/simulated/floor/airless)
+	right = right.ChangeTurf(/turf/simulated/floor/airless)
+	var/list/machines = list()
+	for(var/turf/simulated/T as anything in list(left, right))
+		T.assume_gas(GAS_HELIUM, 10, T20C)
+		var/obj/structure/machinery/portable_atmospherics/powered/scrubber/M = new(T)
+		machines += M
+		M.on = TRUE
+		M.process()
+	var/batches = SSair.milla_batch_total
+	SSair.milla_frame()
+	var/reason
+	if(SSair.milla_batch_total <= batches || left.milla_epoch != SSair.milla_epoch || right.milla_epoch != SSair.milla_epoch)
+		reason = "The machinery tiles missed the batched read."
+	for(var/obj/structure/machinery/portable_atmospherics/powered/scrubber/M as anything in machines)
+		var/turf/simulated/T = M.loc
+		var/captured = M.air_contents.get_gas(GAS_HELIUM)
+		var/datum/gas_mixture/remaining = T.return_air_for_machinery()
+		if(captured <= 0 || abs(remaining.get_gas(GAS_HELIUM) + captured - 10) > 0.01)
+			reason = "A scrubber captured [captured] mol with [remaining.get_gas(GAS_HELIUM)] mol left in its room."
+		qdel(M)
+	qdel(R)
+	if(reason)
+		TEST_FAIL(reason)
+		return UNIT_TEST_FAILED
+	TEST_PASS("Both scrubbers transferred helium into their tanks and their room readings refreshed together.")
 	return UNIT_TEST_PASSED

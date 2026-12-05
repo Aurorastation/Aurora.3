@@ -22,7 +22,6 @@
 	var/set_temperature_max = T0C + 40
 	/// Minimum allowed target temperature.
 	var/set_temperature_min = T0C
-	var/datum/gas_mixture/env
 	/// The cell we spawn with.
 	var/cell_type = /obj/item/cell/apc
 	var/obj/item/cell/cell
@@ -40,12 +39,9 @@
 /obj/structure/machinery/space_heater/Initialize()
 	. = ..()
 	cell = new cell_type(src)
-	/// Ensure env exists so TGUI doesn't attempt to round null for display.
-	env = loc.return_air()
 	update_icon()
 
 /obj/structure/machinery/space_heater/Destroy()
-	env = null
 	QDEL_NULL(cell)
 	return ..()
 
@@ -140,7 +136,9 @@
 /obj/structure/machinery/space_heater/ui_data(mob/user)
 	var/list/data = list()
 
-	current_temperature = round(env.temperature - T0C, 0.1)
+	var/datum/gas_mixture/env = loc?.return_air_for_machinery()
+	if(env)
+		current_temperature = round(env.temperature - T0C, 0.1)
 
 	var/bonus_temp_range = 0
 	if(high_power_cell)
@@ -184,7 +182,7 @@
 /obj/structure/machinery/space_heater/process()
 	if(on && loc)
 		if(cell && cell.charge)
-			env = loc.return_air()
+			var/datum/gas_mixture/env = loc.return_air_for_machinery()
 			if(env && abs(env.temperature - set_temperature) <= 0.1)
 				active = 0
 			else

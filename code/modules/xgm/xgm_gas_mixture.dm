@@ -26,11 +26,13 @@
 	gas = list()
 
 /datum/gas_mixture/proc/get_gas(gasid)
+	milla_turf?.milla_read_air()
 	if(!gas.len)
 		return 0 //if the list is empty BYOND treats it as a non-associative list, which runtimes
 	return gas[gasid] * group_multiplier
 
 /datum/gas_mixture/proc/get_total_moles()
+	milla_turf?.milla_read_air()
 	return total_moles * group_multiplier
 
 ///Takes a gas string and the amount of moles to adjust by.  Calls update_values() if update isn't 0.
@@ -96,6 +98,7 @@
 	milla_turf?.milla_watch_air(src)
 	if(!giver)
 		return
+	giver.milla_turf?.milla_read_air()
 
 	if(abs(temperature-giver.temperature)>MINIMUM_TEMPERATURE_DELTA_TO_CONSIDER)
 		var/self_heat_capacity = heat_capacity()
@@ -143,6 +146,7 @@
 
 ///Returns the heat capacity of the gas mix based on the specific heat of the gases.
 /datum/gas_mixture/proc/heat_capacity()
+	milla_turf?.milla_read_air()
 	. = 0
 	for(var/g in gas)
 		. += gas_data.specific_heat[g] * gas[g]
@@ -176,6 +180,7 @@
 
 ///Returns the ideal gas specific entropy of the whole mix. This is the entropy per mole of /mixed/ gas.
 /datum/gas_mixture/proc/specific_entropy()
+	milla_turf?.milla_read_air()
 	if (!gas.len || total_moles == 0)
 		return SPECIFIC_ENTROPY_VACUUM
 
@@ -202,6 +207,7 @@
  * and returns a fairly accurate entropy around room temperatures and pressures.
  */
 /datum/gas_mixture/proc/specific_entropy_gas(var/gasid)
+	milla_turf?.milla_read_air()
 	if (!(gasid in gas) || gas[gasid] == 0)
 		return SPECIFIC_ENTROPY_VACUUM	//that gas isn't here
 
@@ -299,6 +305,7 @@
 
 ///Returns the amount of gas that has the given flag, in moles
 /datum/gas_mixture/proc/get_by_flag(flag)
+	milla_turf?.milla_read_air()
 	. = 0
 	for(var/g in gas)
 		if(gas_data.flags[g] & flag)
@@ -308,6 +315,7 @@
 /// If fast is TRUE, use a less accurate method that doesn't involve list iteraton.
 /datum/gas_mixture/proc/copy_from(const/datum/gas_mixture/sample, fast = FALSE)
 	milla_turf?.milla_watch_air(src)
+	sample.milla_turf?.milla_read_air()
 	gas = sample.gas.Copy()
 	temperature = sample.temperature
 	if (fast)
@@ -320,6 +328,8 @@
 ///Checks if we are within acceptable range of another gas_mixture to suspend processing or merge.
 /datum/gas_mixture/proc/compare(const/datum/gas_mixture/sample, var/vacuum_exception = 0)
 	if(!sample) return 0
+	milla_turf?.milla_read_air()
+	sample.milla_turf?.milla_read_air()
 
 	if(vacuum_exception)
 		// Special case - If one of the two is zero pressure, the other must also be zero.
@@ -427,6 +437,7 @@
 ///Simpler version of merge(), adjusts gas amounts directly and doesn't account for temperature or group_multiplier.
 /datum/gas_mixture/proc/add(datum/gas_mixture/right_side)
 	milla_turf?.milla_watch_air(src)
+	right_side.milla_turf?.milla_read_air()
 	for(var/g in right_side.gas)
 		gas[g] += right_side.gas[g]
 
@@ -437,6 +448,7 @@
 ///Simpler version of remove(), adjusts gas amounts directly and doesn't account for group_multiplier.
 /datum/gas_mixture/proc/subtract(datum/gas_mixture/right_side)
 	milla_turf?.milla_watch_air(src)
+	right_side.milla_turf?.milla_read_air()
 	for(var/g in right_side.gas)
 		gas[g] -= right_side.gas[g]
 
@@ -558,6 +570,7 @@
 	return 1
 
 /datum/gas_mixture/proc/get_mass()
+	milla_turf?.milla_read_air()
 	for(var/g in gas)
 		. += gas[g] * gas_data.molar_mass[g] * group_multiplier
 

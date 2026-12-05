@@ -233,7 +233,7 @@
 
 /obj/structure/machinery/atmospherics/pipe/simple/check_pressure(pressure)
 	if(!loc) return
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 
 	var/pressure_difference = pressure - XGM_PRESSURE(environment)
 

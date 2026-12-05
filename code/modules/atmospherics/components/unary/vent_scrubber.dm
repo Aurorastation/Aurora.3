@@ -200,7 +200,7 @@
 	if((!use_power || (stat & (NOPOWER|BROKEN)) || !loc) || welded)
 		return 0
 
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 
 	var/power_draw = -1
 	if(scrubbing)
@@ -369,7 +369,7 @@
 			return TRUE
 		var/datum/gas_mixture/int_air = return_air()
 		if(!loc) return FALSE
-		var/datum/gas_mixture/env_air = loc.return_air()
+		var/datum/gas_mixture/env_air = loc.return_air_for_machinery()
 		if ((XGM_PRESSURE(int_air)-XGM_PRESSURE(env_air)) > PRESSURE_EXERTED)
 			to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], it is too exerted due to internal pressure."))
 			add_fingerprint(user)

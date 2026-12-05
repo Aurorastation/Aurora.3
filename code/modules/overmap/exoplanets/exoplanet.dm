@@ -337,6 +337,7 @@
 			var/datum/gas_mixture/tile_air = T.return_air()
 			tile_air.copy_from(atmosphere)
 			T.milla_planet_air = atmosphere
+			SSair.mark_for_update(T)
 			CHECK_TICK
 
 /obj/effect/overmap/visitable/sector/exoplanet/proc/update_biome()

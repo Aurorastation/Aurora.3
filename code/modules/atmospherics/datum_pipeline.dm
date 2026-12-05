@@ -121,7 +121,8 @@
 	var/datum/gas_mixture/air_sample = air.remove_ratio(mingle_volume/air.volume)
 	air_sample.volume = mingle_volume
 
-	var/datum/gas_mixture/turf_air = target.return_air()
+	var/datum/gas_mixture/turf_air = target.return_air_for_machinery()
+	turf_air.milla_turf?.milla_watch_air(turf_air)
 	equalize_gases(list(air_sample, turf_air))
 	air.merge(air_sample)
 
@@ -147,7 +148,7 @@
 				modeled_location.temperature += heat/modeled_location.heat_capacity
 
 		else
-			var/datum/gas_mixture/tile_air = modeled_location.return_air()
+			var/datum/gas_mixture/tile_air = modeled_location.return_air_for_machinery()
 			var/delta_temperature = air.temperature - tile_air.temperature
 			var/sharer_heat_capacity = tile_air.heat_capacity()
 
@@ -165,6 +166,7 @@
 
 			air.temperature += self_temperature_delta
 
+			tile_air.milla_turf?.milla_watch_air(tile_air)
 			tile_air.temperature += sharer_temperature_delta
 
 

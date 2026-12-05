@@ -71,6 +71,7 @@ pub struct World {
     pub burn_fraction: f64,
     pub fuel_energy: f64,
     pub cells: HashMap<Position, Cell>,
+    outdoor_air: HashMap<Position, Vec<f64>>,
     active: BTreeSet<Position>,
     winds: HashMap<(Position, Position), f64>,
 }
@@ -83,6 +84,7 @@ impl World {
             burn_fraction: 0.25,
             fuel_energy: 866000.0,
             cells: HashMap::new(),
+            outdoor_air: HashMap::new(),
             active: BTreeSet::new(),
             winds: HashMap::new(),
         }
@@ -94,6 +96,15 @@ impl World {
             * R_OVER_VOLUME
     }
 
+    pub fn set_outdoor_air(&mut self, pos: Position, target: Option<Vec<f64>>) {
+        if let Some(target) = target {
+            self.outdoor_air.insert(pos, target);
+            self.active.insert(pos);
+        } else {
+            self.outdoor_air.remove(&pos);
+        }
+    }
+
     pub fn remove(&mut self, pos: Position) {
         if let Some(old) = self.cells.remove(&pos) {
             for peer in old.neighbors.into_iter().flatten() {
@@ -102,6 +113,7 @@ impl World {
             }
         }
         self.active.remove(&pos);
+        self.outdoor_air.remove(&pos);
     }
 
     pub fn set(&mut self, pos: Position, cell: Cell) {
@@ -155,6 +167,13 @@ impl World {
                         && temperature(&self.heats, &c.amounts) >= r.flashpoint
                         && r.fuels.iter().any(|&g| c.amounts[g] > 0.0)
                 })
+            {
+                local_reactions.push(p);
+            }
+            if self
+                .outdoor_air
+                .get(&p)
+                .is_some_and(|target| needs_replenishment(&self.heats, &c.amounts, target))
             {
                 local_reactions.push(p);
             }
@@ -367,6 +386,15 @@ impl World {
                     }
                 }
             }
+            if let Some(outside) = self.outdoor_air.get(&p) {
+                if needs_replenishment(&self.heats, values, outside) {
+                    for (amount, target) in values.iter_mut().zip(outside) {
+                        *amount = *amount * 0.95 + target * 0.05;
+                    }
+                    self.active.insert(p);
+                    self.active.extend(cell.neighbors.iter().flatten());
+                }
+            }
             let before = std::mem::replace(&mut cell.amounts, values.to_vec());
             let (axis, force) = velocity[i]
                 .iter()
@@ -385,4 +413,28 @@ impl World {
         }
         output
     }
+}
+
+// Same suspension tolerances as XGM gas_mixture.compare for a standard turf volume.
+fn needs_replenishment(heats: &[f64], air: &[f64], reference: &[f64]) -> bool {
+    const T20C: f64 = 293.15;
+    const PRESSURE_DELTA: f64 = 101.325 * 0.05;
+    const MOLES_DELTA: f64 = PRESSURE_DELTA / (T20C * R_OVER_VOLUME);
+    let gases = &air[..heats.len()];
+    let targets = &reference[..heats.len()];
+    if gases
+        .iter()
+        .zip(targets)
+        .any(|(a, b)| (a - b).abs() > MOLES_DELTA && (a - b).abs() > 0.05 * b)
+    {
+        return true;
+    }
+    let temp = temperature(heats, air);
+    let target_temp = temperature(heats, reference);
+    let moles = gases.iter().sum::<f64>();
+    let pressure_delta = (moles * temp - targets.iter().sum::<f64>() * target_temp) * R_OVER_VOLUME;
+    pressure_delta.abs() > PRESSURE_DELTA
+        || (moles > MOLES_DELTA
+            && (temp - target_temp).abs() > 4.0
+            && (temp - target_temp).abs() > 0.012 * target_temp)
 }

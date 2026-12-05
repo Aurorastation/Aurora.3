@@ -122,7 +122,7 @@
 		qdel(src)
 		return
 	if(passive_loss)
-		if(T.air?.temperature < TURF_FIRE_REQUIRED_TEMP)
+		if(T.milla_read_air()?.temperature < TURF_FIRE_REQUIRED_TEMP)
 			fire_power -= TURF_FIRE_POWER_LOSS_ON_LOW_TEMP * seconds_per_tick
 		fire_power -= TURF_FIRE_POWER_LOSS_BASE * seconds_per_tick
 		if(fire_power <= 0)

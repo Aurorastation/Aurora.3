@@ -19,41 +19,51 @@ pub struct TileResult {
     direction: u8,
     force: f64,
     pub fire: f64,
-    pub row: String,
+    pub event: Option<String>,
 }
 
 impl TileResult {
-    pub fn encode(&mut self, p: Position, heats: &[f64], visuals: &[f64]) {
-        self.row.clear();
-        let temp = temperature(heats, &self.after);
-        // A cold candidate is deliberately conservative. DM checks actual pressure.
-        let visible = visuals.is_empty()
-            || temp >= visuals[0]
-            || temp <= visuals[1]
-            || self
-                .after
-                .iter()
-                .zip(&visuals[2..])
-                .any(|(n, limit)| *limit >= 0.0 && n > limit);
-        write!(
-            self.row,
-            "[{},{},{},{:.9e},{},{:.6e},{:.6e},{}",
+    pub fn effect(
+        &self,
+        p: Position,
+        heats: &[f64],
+        visuals: &[f64],
+        wind_limit: f64,
+    ) -> Option<String> {
+        let overlay = |gas: &[f64]| {
+            let temp = temperature(heats, gas);
+            let moles = gas[..heats.len()].iter().sum::<f64>();
+            temp >= visuals[0]
+                || (temp <= visuals[1] && moles * temp >= visuals[2])
+                || gas
+                    .iter()
+                    .zip(&visuals[3..])
+                    .any(|(n, limit)| *limit >= 0.0 && n > limit)
+        };
+        let visual = self.before != self.after
+            && !visuals.is_empty()
+            && (overlay(&self.before) || overlay(&self.after));
+        if !visual
+            && self.fire <= 0.0
+            && !(self.ignition > 0 && self.after_ignition == 0)
+            && self.force < wind_limit
+        {
+            return None;
+        }
+        Some(format!(
+            "[{},{},{},{},{:.6e},{:.6e},{}]",
             p.0,
             p.1,
             p.2,
-            temp,
             self.direction,
             self.force,
-            self.fire,
-            u8::from(visible)
-        )
-        .unwrap();
-        for (i, n) in self.after[..heats.len()].iter().enumerate() {
-            if *n > 0.0 {
-                write!(self.row, ",{},{:.9e}", i + 1, n).unwrap();
-            }
-        }
-        self.row.push(']');
+            if self.fire == 0.0 && self.ignition <= 0 {
+                -1.0
+            } else {
+                self.fire
+            },
+            u8::from(visual)
+        ))
     }
 
     pub fn state_record(&self, p: Position, heats: &[f64]) -> String {
@@ -86,7 +96,12 @@ fn bytes<const N: usize>(reader: &mut impl Read) -> io::Result<[u8; N]> {
 }
 
 impl Batch {
-    fn read(reader: &mut impl Read, heats: &[f64], visuals: &[f64]) -> io::Result<Self> {
+    fn read(
+        reader: &mut impl Read,
+        heats: &[f64],
+        visuals: &[f64],
+        wind_limit: f64,
+    ) -> io::Result<Self> {
         let count = u32::from_le_bytes(bytes(reader)?) as usize;
         let mut changes = HashMap::with_capacity(count);
         let mut order = VecDeque::with_capacity(count);
@@ -114,9 +129,9 @@ impl Batch {
                 direction,
                 force,
                 fire,
-                row: String::new(),
+                event: None,
             };
-            tile.encode(p, heats, visuals);
+            tile.event = tile.effect(p, heats, visuals, wind_limit);
             changes.insert(p, tile);
             order.push_back(p);
         }
@@ -299,6 +314,7 @@ impl Worker {
         inputs: Vec<String>,
         heats: &[f64],
         visuals: &[f64],
+        wind_limit: f64,
     ) -> io::Result<Batch> {
         #[cfg(test)]
         {
@@ -307,7 +323,7 @@ impl Worker {
             let mut response = Vec::new();
             self.test_solver
                 .step(rollback, tuning, &mut request.as_slice(), &mut response)?;
-            Batch::read(&mut response.as_slice(), heats, visuals)
+            Batch::read(&mut response.as_slice(), heats, visuals, wind_limit)
         }
         #[cfg(not(test))]
         {
@@ -318,7 +334,40 @@ impl Worker {
             }
             writeln!(self.pipes.input)?;
             self.pipes.input.flush()?;
-            Batch::read(&mut self.pipes.output, heats, visuals)
+            Batch::read(&mut self.pipes.output, heats, visuals, wind_limit)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn emits_effects_for_visible_gas_disappearing_fire_extinction_and_wind() {
+        let pos = Position(1, 2, 3);
+        let heats = [20.0];
+        let visuals = [500.0, 200.0, 7600.0, 0.7];
+        let mut tile = TileResult {
+            before: vec![1.0, 6000.0],
+            after: vec![0.5, 3000.0],
+            ignition: 0,
+            after_ignition: 0,
+            direction: 4,
+            force: 0.0,
+            fire: 0.0,
+            event: None,
+        };
+        assert!(tile
+            .effect(pos, &heats, &visuals, 10.0)
+            .unwrap()
+            .ends_with(",1]"));
+        tile.before = tile.after.clone();
+        assert!(tile.effect(pos, &heats, &visuals, 10.0).is_none());
+        tile.ignition = 1;
+        assert!(tile.effect(pos, &heats, &visuals, 10.0).is_some());
+        tile.ignition = 0;
+        tile.force = 10.0;
+        assert!(tile.effect(pos, &heats, &visuals, 10.0).is_some());
     }
 }

@@ -88,7 +88,7 @@
 		if(holding)
 			environment = holding.air_contents
 		else if(loc)
-			environment = loc.return_air()
+			environment = loc.return_air_for_machinery()
 		else return
 
 		var/pressure_delta

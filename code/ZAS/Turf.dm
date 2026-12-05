@@ -53,18 +53,37 @@
 
 	return 1
 
-/turf/simulated/return_air()
+/atom/proc/return_air_for_machinery()
+	return return_air()
+
+/turf/simulated/return_air_for_machinery()
+	SSair.milla_machine_reads[src] = TRUE
+	return milla_read_air()
+
+/// Non-turf containers retain their own breathing and pressure behavior.
+/atom/proc/milla_read_air()
+	return return_air()
+
+/turf/simulated/milla_read_air()
 	if(!air)
 		make_air()
-	milla_watch_air(air)
+	if(milla_epoch != SSair.milla_epoch)
+		SSair.milla_pull(src)
+	return air
+
+/turf/simulated/return_air_for_internal_lifeform(mob/living/lifeform)
+	// remove_volume/merge register the actual breath withdrawal and exhalation.
+	return milla_read_air()
+
+/turf/simulated/return_air()
+	milla_read_air()
+	SSair.milla_watch(src)
 	return air
 
 /turf/simulated/proc/milla_watch_air(datum/gas_mixture/mix)
-	if(air != mix)
-		return
-	if(SSair.milla_publishing && milla_epoch != SSair.milla_epoch)
-		SSair.milla_pull(src)
-	SSair.milla_watch(src)
+	if(air == mix)
+		milla_read_air()
+		SSair.milla_watch(src)
 
 /turf/proc/make_air()
 	air = new/datum/gas_mixture

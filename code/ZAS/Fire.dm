@@ -162,6 +162,8 @@
 	var/turf/T = loc
 	if(istype(T) && T.hotspot == src)
 		if(istype(T, /turf/simulated))
+			var/turf/simulated/S = T
+			S.milla_read_air()
 			SSair.milla_dirty[T] = TRUE
 		set_light(0)
 		T.hotspot = null

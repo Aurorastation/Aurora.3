@@ -52,10 +52,9 @@
 	var/datum/gas_mixture/old_air
 	if(!mapload && istype(src, /turf/simulated) && !(blocks_air & AIR_BLOCKED) && ispath(path, /turf/simulated))
 		var/turf/simulated/S = src
-		if(SSair.milla_publishing && S.air && S.milla_epoch != SSair.milla_epoch)
-			SSair.milla_pull(S)
-		old_air = air
-	if((SSair.milla_pending || SSair.milla_publishing) && (!old_air || SSair.milla_publishing || (initial(path:blocks_air) & AIR_BLOCKED)))
+		if(S.air || S.milla_registered)
+			old_air = S.milla_read_air()
+	if((SSair.milla_epoch || SSair.milla_pending) && (!old_air || SSair.milla_publishing || (initial(path:blocks_air) & AIR_BLOCKED)))
 		SSair.milla_call("discard", milla_key())
 	var/old_hotspot = hotspot
 	var/old_turf_fire = turf_fire
@@ -100,6 +99,7 @@
 		new_turf.air = old_air
 		old_air.milla_turf = new_turf
 		var/turf/simulated/S = new_turf
+		S.milla_epoch = SSair.milla_epoch
 		S.update_graphic(old_air.graphic)
 
 	if(!density)

@@ -17,7 +17,7 @@ SUBSYSTEM_DEF(air)
 	can_fire = TRUE
 
 /datum/controller/subsystem/air/stat_entry(msg)
-	msg = "MILLA tiles changed: [milla_changed], geometry updates: [length(tiles_to_update)], hotspots: [length(active_hotspots)]"
+	msg = "MILLA effect tiles: [milla_changed], geometry updates: [length(tiles_to_update)], hotspots: [length(active_hotspots)]"
 	return ..()
 
 /datum/controller/subsystem/air/Initialize(timeofday, simulate = TRUE)

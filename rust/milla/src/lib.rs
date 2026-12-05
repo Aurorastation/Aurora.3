@@ -8,7 +8,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::ffi::{c_char, c_int, CStr, CString};
 use std::fmt::Write;
 pub use worker::run_worker;
-use worker::{Batch, TileResult, Worker};
+use worker::{Batch, Worker};
 
 fn position(s: &str) -> Option<Position> {
     let mut n = s.split(',');
@@ -47,6 +47,15 @@ fn update(world: &mut World, line: &str) -> Option<()> {
     let mut fields = line.split_ascii_whitespace();
     let pos = position(fields.next()?)?;
     let mode = fields.next()?;
+    if mode == "P" {
+        let temp = fields.next()?.parse().ok()?;
+        let target = amounts(&mut fields, temp, &world.heats)?;
+        world.set_outdoor_air(pos, Some(target));
+        return Some(());
+    }
+    if matches!(mode, "M" | "F") {
+        world.set_outdoor_air(pos, None);
+    }
     if mode == "X" {
         world.remove(pos);
         return Some(());
@@ -146,7 +155,11 @@ struct Server {
     pid: u32,
     visuals: Vec<f64>,
     registry: Option<(Vec<f64>, Chemistry)>,
-    published: HashMap<Position, TileResult>,
+    // A DM mixture is a read-through view. Keep the latest unread result across frames.
+    unread: HashMap<Position, Vec<f64>>,
+    effects: HashMap<Position, String>,
+    wind_limit: f64,
+    committed_tiles: u64,
     order: VecDeque<Position>,
     worker: Option<std::thread::JoinHandle<Result<(Worker, Batch), String>>>,
     edits: Vec<String>,
@@ -160,9 +173,10 @@ impl Server {
         let tuning = self.tuning.clone();
         let heats = self.registry.as_ref().ok_or("no registry")?.0.clone();
         let visuals = self.visuals.clone();
+        let wind_limit = self.wind_limit;
         self.worker = Some(std::thread::spawn(move || {
             let frame = backend
-                .exchange(rollback, &tuning, inputs, &heats, &visuals)
+                .exchange(rollback, &tuning, inputs, &heats, &visuals, wind_limit)
                 .map_err(|e| e.to_string())?;
             Ok((backend, frame))
         }));
@@ -220,7 +234,7 @@ impl Server {
                 retry = true;
                 break;
             }
-            patches.push((pos, merged, ignition));
+            patches.push((pos, live, merged, ignition));
         }
         if retry {
             for edit in self.edits.drain(..) {
@@ -243,23 +257,52 @@ impl Server {
                 self.inputs.push(edit);
             }
         }
-        for (pos, merged, ignition) in patches {
+        for (pos, live, merged, ignition) in patches {
             let c = frame.changes.get_mut(&pos).unwrap();
+            c.before = live; // DM already applied the edit and its overlays.
             c.after = merged;
             if ignition != c.ignition {
                 c.after_ignition = ignition;
                 c.fire = if ignition > 0 { -1.0 } else { 0.0 };
             }
-            c.encode(pos, heats, &self.visuals);
+            c.event = c.effect(pos, heats, &self.visuals, self.wind_limit);
             // Tell the process about this committed correction before its next solve.
             self.inputs.push(c.state_record(pos, heats));
         }
         for p in self.discarded.drain() {
             frame.changes.remove(&p);
         }
-        self.order = frame.order;
-        self.published = frame.changes;
+        self.committed_tiles += frame.changes.len() as u64;
+        for pos in frame.order {
+            let Some(tile) = frame.changes.remove(&pos) else {
+                continue;
+            };
+            if let Some(event) = tile.event {
+                self.effects.insert(pos, event);
+                self.order.push_back(pos);
+            }
+            self.unread.insert(pos, tile.after);
+        }
         Ok("OK".into())
+    }
+
+    fn take_air(&mut self, pos: Position) -> Option<String> {
+        let mix = self.unread.remove(&pos)?;
+        let heats = &self.registry.as_ref()?.0;
+        let mut row = format!(
+            "[{},{},{},{:.9e}",
+            pos.0,
+            pos.1,
+            pos.2,
+            temperature(heats, &mix)
+        );
+        for (i, amount) in mix[..heats.len()].iter().enumerate() {
+            if *amount > 0.0 {
+                write!(row, ",{},{:.9e}", i + 1, amount).unwrap();
+            }
+        }
+        row.push(']');
+        Some(row)
     }
 
     fn request(&mut self, command: &str, data: &str) -> Result<String, &'static str> {
@@ -274,7 +317,8 @@ impl Server {
             })?);
             self.pid = self.backend.as_ref().unwrap().pid();
             self.inputs.clear();
-            self.published.clear();
+            self.unread.clear();
+            self.effects.clear();
             self.order.clear();
             self.edits.clear();
             self.discarded.clear();
@@ -324,7 +368,9 @@ impl Server {
                 if self.worker.is_some() || !self.order.is_empty() {
                     return Err("previous frame not consumed");
                 }
-                self.tuning = data.to_owned();
+                let (tuning, wind) = data.rsplit_once(' ').ok_or("missing wind threshold")?;
+                self.wind_limit = wind.parse().map_err(|_| "invalid wind threshold")?;
+                self.tuning = tuning.to_owned();
                 self.start_frame(false)?;
                 Ok("OK".into())
             }
@@ -334,12 +380,13 @@ impl Server {
                     .map(str::parse)
                     .collect::<Result<_, _>>()
                     .map_err(|_| "invalid overlay limit")?;
-                if values.len() != self.registry.as_ref().ok_or("no registry")?.0.len() + 2 {
+                if values.len() != self.registry.as_ref().ok_or("no registry")?.0.len() + 3 {
                     return Err("overlay registry mismatch");
                 }
                 self.visuals = values;
                 Ok("OK".into())
             }
+            "committed_tiles" => Ok(self.committed_tiles.to_string()),
             "pid" => Ok(self.pid.to_string()),
             "ready" => Ok(if self
                 .worker
@@ -364,30 +411,38 @@ impl Server {
                 if self.worker.is_some() {
                     self.discarded.insert(pos);
                 }
-                self.published.remove(&pos);
+                self.unread.remove(&pos);
+                self.effects.remove(&pos);
                 Ok("OK".into())
             }
             "finish" => self.publish(),
             "tile" => {
                 let pos = position(data).ok_or("invalid position")?;
-                Ok(self
-                    .published
-                    .get(&pos)
-                    .map_or_else(|| "[]".into(), |c| c.row.clone()))
+                Ok(self.take_air(pos).unwrap_or_else(|| "[]".into()))
+            }
+            "tiles" => {
+                let mut rows = Vec::new();
+                for key in data.split_ascii_whitespace() {
+                    let pos = position(key).ok_or("invalid batch position")?;
+                    if let Some(row) = self.take_air(pos) {
+                        rows.push(row);
+                    }
+                }
+                Ok(format!("[{}]", rows.join(",")))
             }
             "page" => {
                 let mut page = String::from("[");
                 while let Some(p) = self.order.front() {
-                    if let Some(c) = self.published.get(p) {
-                        if page.len() + c.row.len() >= 16000 && page.len() > 1 {
+                    if let Some(c) = self.effects.get(p) {
+                        if page.len() + c.len() >= 16000 && page.len() > 1 {
                             break;
                         }
                         if page.len() > 1 {
                             page.push(',');
                         }
-                        page.push_str(&c.row);
+                        page.push_str(c);
                     }
-                    self.published.remove(p);
+                    self.effects.remove(p);
                     self.order.pop_front();
                     if page.len() >= 4096 {
                         break;
@@ -448,12 +503,12 @@ mod tests {
             "1,1,1 M 0 1 - - 2,1,1 - - - 300 0:90\n2,1,1 M 0 1 - - - 1,1,1 - - 300",
         )
         .unwrap();
-        s.request("begin", "0.25 866000").unwrap();
+        s.request("begin", "0.25 866000 999999").unwrap();
         s
     }
 
     #[test]
-    fn concurrent_injection_is_conserved_and_a_tile_lookup_does_not_consume_its_page() {
+    fn quiet_transport_is_conserved_and_available_to_readers_without_gameplay_events() {
         let mut s = running_pair();
         assert!(matches!(
             s.request("ready", "").unwrap().as_str(),
@@ -462,15 +517,55 @@ mod tests {
         assert_eq!(s.request("tile", "1,1,1").unwrap(), "[]");
         s.request("edit", "1,1,1 S 0 300 0:90 1:3").unwrap();
         assert_eq!(s.request("finish", "").unwrap(), "OK");
-        let cells = &s.published;
+        let cells = &s.unread;
         for (i, want) in [90.0, 3.0, 576000.0].into_iter().enumerate() {
-            let total: f64 = cells.values().map(|c| c.after[i]).sum();
+            let total: f64 = cells.values().map(|c| c[i]).sum();
             assert!((total - want).abs() < 1e-6);
         }
         let row = s.request("tile", "1,1,1").unwrap();
         assert_ne!(row, "[]");
-        assert!(s.request("page", "").unwrap().contains(&row));
+        assert_ne!(s.request("tiles", "1,1,1 2,1,1").unwrap(), "[]");
         assert_eq!(s.request("page", "").unwrap(), "[]");
+    }
+
+    #[test]
+    fn quiet_tile_remains_readable_after_a_later_frame_and_an_unrelated_read() {
+        let mut s = running_pair();
+        s.request("finish", "").unwrap();
+        let expected = s.unread[&Position(1, 1, 1)].clone();
+        s.request("tile", "2,1,1").unwrap();
+        // Remove the face, keeping the solved gas. No later frame updates the left tile.
+        let amount = expected[0];
+        s.request(
+            "put",
+            &format!("1,1,1 M 0 1 - - - - - - 300 0:{amount}\n2,1,1 X"),
+        )
+        .unwrap();
+        s.request("begin", "0.25 866000 999999").unwrap();
+        s.request("finish", "").unwrap();
+        assert_eq!(s.request("page", "").unwrap(), "[]");
+        assert_eq!(s.unread[&Position(1, 1, 1)], expected);
+        assert!(s
+            .request("tiles", "1,1,1 2,1,1")
+            .unwrap()
+            .starts_with("[[1,1,1,"));
+    }
+
+    #[test]
+    fn native_outdoor_air_replenishes_an_isolated_tile_and_survives_replay() {
+        let mut world = World::new(vec![20.0]);
+        tile(&mut world, "1,1,1 M 0 1 - - - - - - 300 0:10");
+        tile(&mut world, "1,1,1 P 300 0:90");
+        let frame = air::Frame::solve(world);
+        let pos = Position(1, 1, 1);
+        assert!((frame.world.cells[&pos].amounts[0] - 14.0).abs() < 1e-9);
+        let mut world = frame.rollback();
+        assert_eq!(world.cells[&pos].amounts[0], 10.0);
+        world.step();
+        assert!((world.cells[&pos].amounts[0] - 14.0).abs() < 1e-9);
+        tile(&mut world, "1,1,1 X");
+        tile(&mut world, "1,1,1 M 0 1 - - - - - - 300 0:10");
+        assert!(world.step().is_empty());
     }
 
     #[test]
@@ -479,7 +574,7 @@ mod tests {
         s.request("edit", "1,1,1 S 0 300").unwrap();
         assert_eq!(s.request("finish", "").unwrap(), "retry");
         assert_eq!(s.request("finish", "").unwrap(), "OK");
-        assert!(s.published.is_empty());
+        assert!(s.unread.is_empty());
         assert_eq!(s.request("page", "").unwrap(), "[]");
     }
 
