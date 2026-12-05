@@ -329,7 +329,10 @@
 	data["pod_eta"] = pod ? pod.get_remaining_travel_time() : 0
 	data["pod_incoming"] = pod && pod.transit_destination == src
 	data["pod_destination"] = pod?.get_destination_name()
-	data["pod_fuel"] = pod ? pod.fuel : 0
+	data["pod_fuel"] = pod ? pod.get_fuel_amount() : 0
+	data["pod_fuel_hydrogen"] = pod ? pod.fuel : 0
+	data["pod_fuel_phoron"] = pod ? pod.phoron_fuel : 0
+	data["pod_fuel_flights"] = pod ? pod.get_remaining_flights() : 0
 	data["pod_fuel_capacity"] = SUPPLY_POD_FUEL_CAPACITY
 	data["pod_can_send"] = pod && linked_endpoint && pod.has_launch_fuel(src, linked_endpoint)
 	data["pod_can_drop"] = pod && pod.has_launch_fuel(src, null)

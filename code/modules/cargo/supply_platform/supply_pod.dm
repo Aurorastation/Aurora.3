@@ -35,6 +35,8 @@
 	var/construction_metal_cost = SUPPLY_POD_METAL_COST
 	/// Hydrogen loaded from a computer's replaceable tank, separate from the payload/cabin.
 	var/fuel = 0
+	/// A pod may contain either hydrogen or phoron, never both.
+	var/phoron_fuel = 0
 
 /obj/structure/supply_pod/Destroy()
 	clear_transfer_timers()
@@ -144,13 +146,28 @@
 
 /obj/structure/supply_pod/proc/get_launch_fuel_requirement(obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination)
 	// An outbound pad transfer reserves its return leg. A homeward flight or one-way drop needs one leg.
-	return destination && istype(origin, /obj/structure/machinery/supply_endpoint/receiver) ? SUPPLY_POD_FUEL_CAPACITY : SUPPLY_POD_FUEL_PER_FLIGHT
+	return destination && istype(origin, /obj/structure/machinery/supply_endpoint/receiver) ? 2 : 1
+
+/obj/structure/supply_pod/proc/get_fuel_amount()
+	return fuel + phoron_fuel
+
+/obj/structure/supply_pod/proc/has_mixed_fuel()
+	return fuel > 0 && phoron_fuel > 0
+
+/obj/structure/supply_pod/proc/get_remaining_flights()
+	if(has_mixed_fuel())
+		return 0
+	return fuel / SUPPLY_POD_FUEL_PER_FLIGHT + phoron_fuel / SUPPLY_POD_PHORON_PER_FLIGHT
 
 /obj/structure/supply_pod/proc/has_launch_fuel(obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination, mob/user)
-	var/required = get_launch_fuel_requirement(origin, destination)
-	if(fuel < required)
+	if(has_mixed_fuel())
 		if(user)
-			to_chat(user, SPAN_WARNING("[src] needs [required] mol of hydrogen for this launch[required > SUPPLY_POD_FUEL_PER_FLIGHT ? " and its return reserve" : ""]. Refuel it through the control computer."))
+			to_chat(user, SPAN_WARNING("[src] cannot launch with mixed fuels. Its reserve must contain either hydrogen or phoron."))
+		return FALSE
+	var/required = get_launch_fuel_requirement(origin, destination)
+	if(get_remaining_flights() < required)
+		if(user)
+			to_chat(user, SPAN_WARNING("[src] needs fuel for [required] flight\s[required > 1 ? ", including its return reserve" : ""]. Refuel it through the control computer."))
 		return FALSE
 	return TRUE
 
@@ -300,7 +317,10 @@
 	if(!has_launch_fuel(origin, destination))
 		return FALSE
 	// Automatic emergency recovery is included in this flight's fuel allowance.
-	fuel -= SUPPLY_POD_FUEL_PER_FLIGHT
+	if(phoron_fuel > 0)
+		phoron_fuel -= SUPPLY_POD_PHORON_PER_FLIGHT
+	else
+		fuel -= SUPPLY_POD_FUEL_PER_FLIGHT
 
 	clear_transfer_timers()
 	clear_drop_target()

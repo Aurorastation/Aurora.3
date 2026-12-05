@@ -1,10 +1,12 @@
 import {
   Button,
+  Icon,
   LabeledList,
   NoticeBox,
   ProgressBar,
   Section,
   Stack,
+  Tooltip,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend, useLocalState } from '../backend';
@@ -27,8 +29,11 @@ type SupplyEndpointData = {
   pad_name?: string;
   computer_operational: BooleanLike;
   fuel_available: number;
+  fuel_hydrogen: number;
+  fuel_phoron: number;
   fuel_tank?: string;
   fuel_per_flight: number;
+  phoron_per_flight: number;
   pads?: Receiver[];
   endpoint_type: 'platform' | 'receiver';
   network_id: string;
@@ -54,6 +59,9 @@ type SupplyEndpointData = {
   pod_capacity: number;
   pod_max_capacity: number;
   pod_fuel: number;
+  pod_fuel_hydrogen: number;
+  pod_fuel_phoron: number;
+  pod_fuel_flights: number;
   pod_fuel_capacity: number;
   pod_can_send: BooleanLike;
   pod_can_drop: BooleanLike;
@@ -75,10 +83,14 @@ export const SupplyEndpoint = (props) => {
     return (
       <Window theme="hephaestus">
         <Window.Content scrollable>
-          <Section title="Nearby Supply Pads">
-            <NoticeBox>
-              Link this computer to a nearby landing pad to operate it.
-            </NoticeBox>
+          <Section
+            title={
+              <SupplySectionTitle
+                title="Nearby Supply Pads"
+                hint="Link this computer to a nearby landing pad to operate it."
+              />
+            }
+          >
             {!data.pads?.length && (
               <NoticeBox>No unassigned pad is within connection range.</NoticeBox>
             )}
@@ -217,14 +229,20 @@ export const SupplyEndpoint = (props) => {
         )}
 
         {data.endpoint_type === 'receiver' && (
-          <Section title="Away-site Delivery">
-            <NoticeBox>
-              Launch a one-way delivery to a shuttle landing zone within one
-              overmap tile. The pod lands at a random clear spot and stays there.
-              {data.pod_personnel
-                ? ' Occupants can leave after touchdown.'
-                : ' Open it to unload the cargo.'}
-            </NoticeBox>
+          <Section
+            title={
+              <SupplySectionTitle
+                title="Away-site Delivery"
+                hint={
+                  'Launch a one-way delivery to a shuttle landing zone within one ' +
+                  'overmap tile. The pod lands at a random clear spot and stays there.' +
+                  (data.pod_personnel
+                    ? ' Occupants can leave after touchdown.'
+                    : ' Open it to unload the cargo.')
+                }
+              />
+            }
+          >
             {!data.drop_zones?.length && (
               <NoticeBox>No shuttle landing zones are in drop range.</NoticeBox>
             )}
@@ -247,7 +265,18 @@ export const SupplyEndpoint = (props) => {
         )}
 
         {!!(data.pod_exists || data.pod_docked) && (
-          <Section title={data.pod_personnel ? 'Personnel Pod' : 'Supply Pod'}>
+          <Section
+            title={
+              data.pod_personnel ? (
+                'Personnel Pod'
+              ) : (
+                <SupplySectionTitle
+                  title="Supply Pod"
+                  hint="Interact with the pod itself to open it for loading."
+                />
+              )
+            }
+          >
             {!!data.pod_incoming && data.pod_eta > 0 && data.pod_eta <= 10 && (
               <NoticeBox danger>
                 Pod landing in {data.pod_eta} seconds. Keep the center tile clear!
@@ -291,17 +320,6 @@ export const SupplyEndpoint = (props) => {
             </LabeledList>
             {!!data.pod_docked && (
               <>
-                {!!data.pod_personnel && (
-                  <NoticeBox mt={1}>
-                    Click the pod to board, or drag a person onto it to assist
-                    them. Move or use Eject Personnel Pod to leave while docked.
-                  </NoticeBox>
-                )}
-                {!data.pod_personnel && !data.pod_open && (
-                  <NoticeBox mt={1}>
-                    Interact with the pod itself to open it for loading.
-                  </NoticeBox>
-                )}
                 <Stack mt={1}>
                   {!data.pod_personnel && (
                     <Stack.Item>
@@ -349,24 +367,53 @@ const SupplyFuel = (props: {
 }) => {
   const { data, act } = props;
   return (
-    <Section title="Fuel">
+    <Section
+      title={
+        <SupplySectionTitle
+          title="Fuel"
+          hint={
+            `Each flight uses ${data.fuel_per_flight} mol of hydrogen or ` +
+            `${data.phoron_per_flight} mol of phoron. Pods must use one fuel ` +
+            'type and be empty before switching. Outbound pad transfers need ' +
+            "a return reserve; one-way drops need one flight's fuel."
+          }
+        />
+      }
+    >
       <LabeledList>
         <LabeledList.Item label="Installed tank">
           {data.fuel_tank || 'None'}
         </LabeledList.Item>
         <LabeledList.Item label="Tank hydrogen">
-          {data.fuel_available.toFixed(2)} mol
+          {data.fuel_hydrogen.toFixed(2)} mol
+        </LabeledList.Item>
+        <LabeledList.Item label="Tank phoron">
+          {data.fuel_phoron.toFixed(2)} mol
         </LabeledList.Item>
         {!!data.pod_exists && (
-          <LabeledList.Item label="Pod reserve">
-            <ProgressBar
-              value={data.pod_fuel}
-              minValue={0}
-              maxValue={data.pod_fuel_capacity}
-            >
-              {data.pod_fuel.toFixed(2)} / {data.pod_fuel_capacity} mol
-            </ProgressBar>
-          </LabeledList.Item>
+          <>
+            <LabeledList.Item label="Pod fuel type">
+              {data.pod_fuel_phoron > 0 && data.pod_fuel_hydrogen > 0
+                ? 'Invalid mixture'
+                : data.pod_fuel_phoron > 0
+                  ? 'Phoron'
+                  : data.pod_fuel_hydrogen > 0
+                    ? 'Hydrogen'
+                    : 'Empty'}
+            </LabeledList.Item>
+            <LabeledList.Item label="Pod reserve">
+              <ProgressBar
+                value={data.pod_fuel}
+                minValue={0}
+                maxValue={data.pod_fuel_capacity}
+              >
+                {data.pod_fuel.toFixed(2)} / {data.pod_fuel_capacity} mol
+              </ProgressBar>
+            </LabeledList.Item>
+            <LabeledList.Item label="Flights available">
+              {data.pod_fuel_flights.toFixed(2)}
+            </LabeledList.Item>
+          </>
         )}
       </LabeledList>
       <Button
@@ -378,6 +425,9 @@ const SupplyFuel = (props: {
           !!data.busy ||
           !data.pod_docked ||
           data.fuel_available <= 0 ||
+          (data.pod_fuel_hydrogen > 0 && data.pod_fuel_phoron > 0) ||
+          (data.pod_fuel_hydrogen > 0 && data.fuel_hydrogen <= 0) ||
+          (data.pod_fuel_phoron > 0 && data.fuel_phoron <= 0) ||
           data.pod_fuel >= data.pod_fuel_capacity
         }
         onClick={() => act('refuel')}
@@ -389,11 +439,15 @@ const SupplyFuel = (props: {
         disabled={!data.computer_operational || !data.fuel_tank}
         onClick={() => act('eject_fuel_tank')}
       />
-      <NoticeBox mt={1}>
-        Each flight uses {data.fuel_per_flight} mol of hydrogen. Outbound pad
-        transfers need a return reserve; one-way drops need one flight&apos;s
-        fuel. Install a replacement tank by using it on the computer.
-      </NoticeBox>
     </Section>
   );
 };
+
+const SupplySectionTitle = (props: { title: string; hint: string }) => (
+  <>
+    {props.title}
+    <Tooltip content={props.hint}>
+      <Icon name="question-circle" color="label" ml={1} />
+    </Tooltip>
+  </>
+);

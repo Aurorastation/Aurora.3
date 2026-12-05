@@ -101,9 +101,6 @@
 /obj/structure/sign/staff_only{
 	pixel_y = 32
 	},
-/obj/structure/machinery/light{
-	dir = 1
-	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 5
@@ -7521,13 +7518,12 @@
 	},
 /area/shuttle/legion)
 "aYG" = (
-/obj/structure/closet/walllocker/firecloset{
-	pixel_y = 32
-	},
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 5
 	},
-/obj/effect/floor_decal/industrial/outline/firefighting_closet,
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/starboard)
 "aYI" = (
@@ -21307,7 +21303,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/requests_console/east{
-	department = "Operations Office (Aux)";
+	department = "Operations pod control";
 	departmentType = 2;
 	name = "Operations (Aux) Requests Console"
 	},
@@ -33376,7 +33372,6 @@
 	dir = 10
 	},
 /obj/structure/machinery/alarm/south,
-/obj/structure/machinery/light,
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/starboard)
 "ehM" = (
@@ -47369,12 +47364,12 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/security/armoury)
 "gcs" = (
-/obj/structure/table/standard,
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/alarm/north,
+/obj/structure/table/standard,
 /obj/item/stack/material/steel/full{
 	pixel_x = 1;
 	pixel_y = 5
@@ -135354,6 +135349,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
+/obj/structure/closet/walllocker/firecloset{
+	pixel_y = 32
+	},
+/obj/effect/floor_decal/industrial/outline/firefighting_closet,
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/starboard)
 "rnJ" = (
@@ -140055,7 +140054,8 @@
 	},
 /obj/structure/machinery/door/airlock/mining{
 	dir = 1;
-	name = "Operations Bay"
+	name = "Operations Bay";
+	glass = 1
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -147270,7 +147270,8 @@
 	},
 /obj/structure/machinery/door/airlock/mining{
 	dir = 4;
-	name = "Operations Bay"
+	name = "Operations Bay";
+	glass = 1
 	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/office_aux)
@@ -185664,6 +185665,10 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/forensic_laboratory)
+"xDB" = (
+/obj/structure/machinery/light,
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/starboard)
 "xDC" = (
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
@@ -344010,7 +344015,7 @@ vfC
 vfC
 vfC
 vfC
-tAV
+vfC
 vfC
 vfC
 asF
@@ -344266,8 +344271,8 @@ vfC
 vfC
 vfC
 eYq
-icV
-psu
+vfC
+vfC
 vfC
 vfC
 hig
@@ -346329,7 +346334,7 @@ ckB
 bGL
 kWI
 mec
-ckB
+xDB
 tnl
 ckr
 mCU

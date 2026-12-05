@@ -9,9 +9,10 @@
 #define PERSONNEL_POD_LOAD_TIME (10 SECONDS)
 #define SUPPLY_POD_DISMANTLE_TIME (20 SECONDS)
 #define SUPPLY_POD_METAL_COST 25
-/// Hydrogen in moles; a pod holds enough for one outbound flight and its return.
+/// Fuel in moles; phoron supplies twice as many flights as hydrogen.
 #define SUPPLY_POD_FUEL_PER_FLIGHT 1
-#define SUPPLY_POD_FUEL_CAPACITY (2 * SUPPLY_POD_FUEL_PER_FLIGHT)
+#define SUPPLY_POD_PHORON_PER_FLIGHT 0.5
+#define SUPPLY_POD_FUEL_CAPACITY 2
 #define SUPPLY_PLATFORM_DEPLOY_TIME (15 SECONDS)
 
 #define SUPPLY_POD_DOCKED 1

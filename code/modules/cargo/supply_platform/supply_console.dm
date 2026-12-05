@@ -37,14 +37,18 @@
 
 /obj/structure/machinery/supply_console/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "The installed hydrogen tank supplies fuel to docked pods. Use Refuel Pod to fill the selected bay's pod, or Eject Tank to replace the tank."
-	. += "Each flight consumes one mol of hydrogen. An outbound pad transfer requires two mol, reserving fuel for the return. One-way deliveries require one mol."
+	. += "The installed tank supplies hydrogen or phoron to docked pods. Use Refuel Pod to fill the selected bay's pod, or Eject Tank to replace the tank."
+	. += "Each flight consumes one mol of hydrogen or half a mol of phoron. A pod must use a single fuel type and be empty before switching. Outbound pad transfers reserve fuel for two flights; one-way deliveries require one flight."
 
-/obj/structure/machinery/supply_console/proc/get_available_fuel()
+/obj/structure/machinery/supply_console/proc/get_available_fuel(gas_type)
 	if(!fuel_tank || QDELETED(fuel_tank) || fuel_tank.loc != src)
 		fuel_tank = null
 		return 0
-	return fuel_tank.air_contents ? fuel_tank.air_contents.get_gas(GAS_HYDROGEN) : 0
+	if(!fuel_tank.air_contents)
+		return 0
+	if(gas_type)
+		return fuel_tank.air_contents.get_gas(gas_type)
+	return fuel_tank.air_contents.get_gas(GAS_HYDROGEN) + fuel_tank.air_contents.get_gas(GAS_PHORON)
 
 /obj/structure/machinery/supply_console/proc/insert_fuel_tank(obj/item/tank/tank, mob/user)
 	get_available_fuel()
@@ -53,8 +57,8 @@
 		return FALSE
 	if(!istype(tank) || QDELETED(tank) || !user || user.incapacitated() || user.restrained() || !Adjacent(user))
 		return FALSE
-	if(!tank.air_contents || tank.air_contents.get_gas(GAS_HYDROGEN) <= 0)
-		to_chat(user, SPAN_WARNING("The pod fuel system requires a tank containing hydrogen."))
+	if(!tank.air_contents || tank.air_contents.get_gas(GAS_HYDROGEN) + tank.air_contents.get_gas(GAS_PHORON) <= 0)
+		to_chat(user, SPAN_WARNING("The pod fuel system requires a tank containing hydrogen or phoron."))
 		return FALSE
 	if(!user.unEquip(tank, target = src) || tank.loc != src)
 		return FALSE
@@ -82,15 +86,27 @@
 	if(!pod || QDELETED(pod) || pod.pod_state != SUPPLY_POD_DOCKED || pod.current_endpoint != pad || !isturf(pod.loc) || get_turf(pod) != pad.get_docking_turf())
 		to_chat(user, SPAN_WARNING("A pod must be docked at the selected bay before it can be refueled."))
 		return FALSE
-	var/transferred = min(get_available_fuel(), max(SUPPLY_POD_FUEL_CAPACITY - pod.fuel, 0))
-	if(transferred <= 0)
-		to_chat(user, SPAN_WARNING("The pod is already full, or the computer has no hydrogen available."))
+	var/space = max(SUPPLY_POD_FUEL_CAPACITY - pod.get_fuel_amount(), 0)
+	if(pod.has_mixed_fuel())
+		to_chat(user, SPAN_WARNING("[pod] already contains incompatible mixed fuels."))
 		return FALSE
-	fuel_tank.air_contents.adjust_gas(GAS_HYDROGEN, -transferred)
+	// Retain the current propellant. Empty pods prefer phoron if the tank offers both.
+	var/fuel_type = GAS_HYDROGEN
+	if(pod.phoron_fuel > 0 || (pod.fuel <= 0 && get_available_fuel(GAS_PHORON) > 0))
+		fuel_type = GAS_PHORON
+	var/transferred = min(get_available_fuel(fuel_type), space)
+	if(transferred <= 0)
+		to_chat(user, SPAN_WARNING("The pod is already full, or the computer has no compatible fuel. A pod must be empty before switching fuel types."))
+		return FALSE
+	fuel_tank.air_contents.adjust_gas(fuel_type, -transferred)
 	START_PROCESSING(SSprocessing, fuel_tank)
 	fuel_tank.update_gauge()
-	pod.fuel += transferred
-	to_chat(user, SPAN_NOTICE("You transfer [round(transferred, 0.01)] mol of hydrogen to [pod]. Its fuel reserve is now [round(pod.fuel, 0.01)]/[SUPPLY_POD_FUEL_CAPACITY] mol."))
+	if(fuel_type == GAS_PHORON)
+		pod.phoron_fuel += transferred
+	else
+		pod.fuel += transferred
+	var/fuel_name = fuel_type == GAS_PHORON ? "phoron" : "hydrogen"
+	to_chat(user, SPAN_NOTICE("You transfer [round(transferred, 0.01)] mol of [fuel_name] to [pod]. Its reserve now provides [round(pod.get_remaining_flights(), 0.01)] flight\s."))
 	return TRUE
 
 /obj/structure/machinery/supply_console/powered(chan = -1, area/check_area = null)
@@ -188,8 +204,11 @@
 	data["pad_name"] = linked_pad?.name
 	data["computer_operational"] = is_operational()
 	data["fuel_available"] = get_available_fuel()
+	data["fuel_hydrogen"] = get_available_fuel(GAS_HYDROGEN)
+	data["fuel_phoron"] = get_available_fuel(GAS_PHORON)
 	data["fuel_tank"] = fuel_tank?.name
 	data["fuel_per_flight"] = SUPPLY_POD_FUEL_PER_FLIGHT
+	data["phoron_per_flight"] = SUPPLY_POD_PHORON_PER_FLIGHT
 	data["operational"] = is_operational() && pad_linked && linked_pad.is_operational()
 	if(pad_linked)
 		data["any_bay_busy"] = linked_pad.any_bay_busy()

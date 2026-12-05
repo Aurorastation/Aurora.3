@@ -347,6 +347,106 @@
 	TEST_PASS("Both pod types conserve hydrogen, reserve return fuel, reject insufficient fuel, and keep their onboard reserve when the tank is removed.")
 	return TRUE
 
+/datum/unit_test/supply_pod_phoron_fuel
+	name = "CARGO: Pods use half a mol of phoron per flight and keep fuel types separate"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_phoron_fuel/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the phoron fuel test.")
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 14, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(18, 14, test_z))
+	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
+	var/mob/living/carbon/human/user = new(get_step(computer, SOUTH))
+	var/obj/item/tank/hydrogen/starter_tank = computer.fuel_tank
+	TEST_ASSERT(computer.eject_fuel_tank(null), "The starter hydrogen tank could not be removed.")
+	qdel(starter_tank)
+	var/obj/item/tank/phoron/tank = new(get_turf(user))
+	TEST_ASSERT(user.put_in_hands(tank) && computer.insert_fuel_tank(tank, user), "The computer rejected a phoron tank.")
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The phoron test endpoints could not connect.")
+	tank.air_contents.adjust_gas(GAS_OXYGEN, 0.5)
+	for(var/pod_type in list(/obj/structure/supply_pod, /obj/structure/supply_pod/personnel))
+		var/obj/structure/supply_pod/pod = new pod_type(get_turf(receiver))
+		receiver.active_pod = pod
+		pod.owning_receiver = receiver
+		pod.current_endpoint = receiver
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, -computer.get_available_fuel(GAS_HYDROGEN))
+		tank.air_contents.adjust_gas(GAS_PHORON, SUPPLY_POD_FUEL_CAPACITY - computer.get_available_fuel(GAS_PHORON))
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "A pod could not be refueled from phoron.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, SUPPLY_POD_FUEL_CAPACITY, "Phoron did not fill the pod's physical fuel reserve.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0, "A phoron refill created hydrogen.")
+		TEST_ASSERT_EQUAL(computer.get_available_fuel(), 0, "A phoron refill did not deduct the tank's gas.")
+		TEST_ASSERT_EQUAL(pod.get_remaining_flights(), 4, "Two mol of phoron did not provide four flights.")
+		for(var/flight = 1, flight <= 4, flight++)
+			var/obj/structure/machinery/supply_endpoint/origin = pod.current_endpoint
+			var/obj/structure/machinery/supply_endpoint/destination = origin == receiver ? platform : receiver
+			TEST_ASSERT(receiver.launch_pod(origin, destination, null), "A fueled phoron flight was refused.")
+			TEST_ASSERT_EQUAL(pod.phoron_fuel, SUPPLY_POD_FUEL_CAPACITY - flight * SUPPLY_POD_PHORON_PER_FLIGHT, "A flight consumed the wrong quantity of phoron.")
+			pod.finish_transit(destination)
+			pod.finish_landing()
+		TEST_ASSERT(!receiver.launch_pod(receiver, platform, null), "An exhausted phoron pod could launch again.")
+		tank.air_contents.adjust_gas(GAS_PHORON, SUPPLY_POD_PHORON_PER_FLIGHT)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "A half-mol phoron refill was refused.")
+		TEST_ASSERT(pod.has_launch_fuel(receiver, null), "Half a mol of phoron did not permit a one-way delivery.")
+		TEST_ASSERT(!pod.begin_transit(receiver, platform), "Half a mol of phoron bypassed the round-trip fuel reserve.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, SUPPLY_POD_PHORON_PER_FLIGHT, "A refused flight consumed phoron.")
+		// A partially filled phoron pod must refuse hydrogen, including fractional top-ups.
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, 0.5)
+		TEST_ASSERT(!computer.refuel_pod(receiver, null), "A phoron pod accepted a hydrogen top-up.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0, "An incompatible refill added hydrogen to a phoron pod.")
+		TEST_ASSERT_EQUAL(computer.get_available_fuel(GAS_HYDROGEN), 0.5, "A refused refill consumed the other fuel.")
+		tank.air_contents.adjust_gas(GAS_PHORON, SUPPLY_POD_PHORON_PER_FLIGHT)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "A phoron pod could not be topped up with phoron.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, 1, "A matching refill did not complete the phoron return reserve.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0, "Refilling from a mixed tank contaminated the pod with hydrogen.")
+		TEST_ASSERT(receiver.launch_pod(receiver, platform, null), "The topped-up phoron pod could not depart.")
+		pod.finish_transit(platform)
+		pod.finish_landing()
+		TEST_ASSERT(receiver.launch_pod(platform, receiver, null), "The topped-up phoron pod could not return.")
+		TEST_ASSERT_EQUAL(pod.get_fuel_amount(), 0, "The phoron round trip did not empty the reserve.")
+		pod.finish_transit(receiver)
+		pod.finish_landing()
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "An empty phoron pod could not switch to hydrogen.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0.5, "Switching fuel types did not load the available hydrogen.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, 0, "Switching to hydrogen left phoron in the pod.")
+		tank.air_contents.adjust_gas(GAS_PHORON, SUPPLY_POD_PHORON_PER_FLIGHT)
+		TEST_ASSERT(!computer.refuel_pod(receiver, null), "A hydrogen pod accepted a phoron top-up.")
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, SUPPLY_POD_FUEL_CAPACITY - pod.fuel)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "A hydrogen pod could not be topped up with hydrogen.")
+		TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_CAPACITY, "A hydrogen top-up did not fill the reserve.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, 0, "A hydrogen top-up also loaded phoron from the tank.")
+		TEST_ASSERT(receiver.launch_pod(receiver, platform, null), "The hydrogen pod could not depart after switching fuels.")
+		pod.finish_transit(platform)
+		pod.finish_landing()
+		TEST_ASSERT(receiver.launch_pod(platform, receiver, null), "The hydrogen pod could not return after switching fuels.")
+		pod.finish_transit(receiver)
+		pod.finish_landing()
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "An empty hydrogen pod could not switch back to phoron.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, SUPPLY_POD_PHORON_PER_FLIGHT, "Switching back to phoron loaded the wrong quantity.")
+		TEST_ASSERT_EQUAL(pod.fuel, 0, "Switching back to phoron left hydrogen in the pod.")
+		tank.air_contents.adjust_gas(GAS_PHORON, SUPPLY_POD_FUEL_CAPACITY)
+		tank.air_contents.adjust_gas(GAS_HYDROGEN, SUPPLY_POD_FUEL_CAPACITY)
+		TEST_ASSERT(computer.refuel_pod(receiver, null), "A pod could not be refueled from a mixed tank.")
+		TEST_ASSERT_EQUAL(pod.phoron_fuel, SUPPLY_POD_FUEL_CAPACITY, "Refilling from a mixed tank did not prefer phoron.")
+		TEST_ASSERT_EQUAL(pod.get_fuel_amount(), SUPPLY_POD_FUEL_CAPACITY, "Mixed refueling exceeded the pod's physical capacity.")
+		TEST_ASSERT_EQUAL(computer.get_available_fuel(GAS_HYDROGEN), SUPPLY_POD_FUEL_CAPACITY, "A phoron refill unnecessarily drained the tank's hydrogen.")
+		TEST_ASSERT_EQUAL(tank.air_contents.get_gas(GAS_OXYGEN), 0.5, "Refueling drained a non-fuel gas.")
+		var/list/data = computer.ui_data(null)
+		TEST_ASSERT_EQUAL(data["pod_fuel_phoron"], SUPPLY_POD_FUEL_CAPACITY, "The computer did not report the pod's phoron.")
+		TEST_ASSERT_EQUAL(data["pod_fuel_flights"], 4, "The computer did not report phoron's increased range.")
+		// Reject invalid state even if fuel was inserted without the console's checks.
+		pod.fuel = 0.5
+		TEST_ASSERT(!pod.begin_transit(receiver, platform), "A manually mixed fuel reserve bypassed the launch checks.")
+		TEST_ASSERT(!computer.refuel_pod(receiver, null), "A manually mixed fuel reserve could still be topped up.")
+		qdel(pod)
+	qdel(computer)
+	qdel(tank)
+	qdel(user)
+	qdel(platform)
+	qdel(receiver)
+	TEST_PASS("Both pod types consume half-mol phoron, reject incompatible top-ups, switch fuels only when empty, and preserve return reserves.")
+	return TRUE
+
 /datum/unit_test/supply_pod_transfer
 	name = "CARGO: Supply pods leave the map, warn of arrival, and retain their cargo"
 	groups = list("map", "overmap")
@@ -689,11 +789,23 @@
 	groups = list("map", "overmap")
 	var/pod_type = /obj/structure/supply_pod
 	var/payload_type = /obj/item
+	var/hydrogen_fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	var/phoron_fuel = 0
 
 /datum/unit_test/supply_pod_away_drop/personnel
 	name = "CARGO: Personnel drops preserve passengers through delivery and recovery"
 	pod_type = /obj/structure/supply_pod/personnel
 	payload_type = /mob/living/carbon/human
+
+/datum/unit_test/supply_pod_away_drop/phoron
+	name = "CARGO: Phoron-powered one-way drops deliver cargo and recover safely"
+	hydrogen_fuel = 0
+	phoron_fuel = SUPPLY_POD_PHORON_PER_FLIGHT
+
+/datum/unit_test/supply_pod_away_drop/personnel/phoron
+	name = "CARGO: Phoron-powered personnel drops deliver passengers and recover safely"
+	hydrogen_fuel = 0
+	phoron_fuel = SUPPLY_POD_PHORON_PER_FLIGHT
 
 /datum/unit_test/supply_pod_away_drop/start_test()
 	var/test_z = SSatlas.current_map.overmap_z
@@ -745,7 +857,8 @@
 	receiver.active_pod = pod
 	pod.owning_receiver = receiver
 	pod.current_endpoint = receiver
-	pod.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	pod.fuel = hydrogen_fuel
+	pod.phoron_fuel = phoron_fuel
 	var/atom/movable/cargo = new payload_type(pod)
 	TEST_ASSERT(!receiver.launch_drop(source_nav, null), "An unlisted navpoint was accepted through the launch action.")
 	var/list/obstructions = list()
@@ -753,10 +866,10 @@
 		obstructions += new /obj/structure/closet/crate(target)
 	TEST_ASSERT(!receiver.launch_drop(zone, null), "The pod departed for a fully obstructed zone.")
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "A refused drop changed the pod's state.")
-	TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_PER_FLIGHT, "A refused drop consumed fuel.")
+	TEST_ASSERT_EQUAL(pod.get_remaining_flights(), 1, "A refused drop consumed fuel.")
 	QDEL_LIST(obstructions)
 	TEST_ASSERT(receiver.launch_drop(zone, null), "The pod could not depart for an existing clear landing zone.")
-	TEST_ASSERT_EQUAL(pod.fuel, 0, "A one-way drop did not consume exactly one flight's fuel.")
+	TEST_ASSERT_EQUAL(pod.get_fuel_amount(), 0, "A one-way drop did not consume exactly one flight's fuel.")
 	TEST_ASSERT(pod.drop_landing_turf in expected_turfs, "The randomly selected landing tile was outside the zone.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure lost the delivery's cargo.")
 	// Block the selected tile during transit: the pod must find another tile in the same zone.
@@ -784,7 +897,8 @@
 	receiver.active_pod = returning
 	returning.owning_receiver = receiver
 	returning.current_endpoint = receiver
-	returning.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	returning.fuel = hydrogen_fuel
+	returning.phoron_fuel = phoron_fuel
 	var/atom/movable/returning_cargo = new payload_type(returning)
 	TEST_ASSERT(receiver.launch_drop(zone, null), "The receiver could not launch another pod after its one-way delivery.")
 	site.forceMove(locate(9, 5, test_z))
