@@ -3,7 +3,7 @@ name: "Stale bot - Issue and PR triage"
 on:
   schedule:
     - cron: "0 0/6 * * *"
-  workflow_dispatch: # Allow manual trigger
+  workflow_dispatch:
 
 permissions:
   actions: write
