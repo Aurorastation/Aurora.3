@@ -109,3 +109,105 @@
   - rscadd: Build walkable glass floors over open space with reinforced glass sheets.
       Connected panes share a frame around their perimeter. Glass sprites are from
       /tg/station.
+2026-12-05:
+  Fenodyree:
+  - bugfix: Fixes being able to remove shrapnel from the other side of the room.
+  - rscadd: Adds keyhole surgery, which allows for shrapnel removal without cutting
+      the ribcage, or retracting the skin.  Requires a patient monitoring console
+      connected to an operating table.
+  Hellfirejag:
+  - rscadd: Pilot (Mechs) now gives a pilot a scaling chance to 'torso twist' to shield
+      against pilot injury by taking a hit on the mech instead.
+  - bugfix: Mech ranged attacks now properly querry the pilot for skills rather than
+      the mech.
+  - rscadd: Pilot (Mechs) now influences the damage and attack speed of mech punches.
+  - rscadd: Fully implemented the Atmospherics Systems skill.
+  - rscadd: Pipework and inline atmospherics devices now scale fastening, unfastening,
+      and pressurized pipe bleeding times with Atmospherics Systems rank, and pipe
+      wrenches now work consistently across all inline atmospherics devices and allow
+      direct single-step layer selection at Trained+.
+  - rscadd: Examining pipes, canisters, portable atmospherics units, and gas tanks
+      within 1 tile now provides tactile and visual pressure/temperature diagnostics
+      scaling with Atmospherics Systems rank.
+  - rscadd: Gas Analyzer readouts now scale with Atmospherics Systems rank, from basic
+      everyday gas identification at Unfamiliar to partial pressures (kPa) and hazard
+      tags at Trained, and heat capacity (J/K) plus fuel/oxidizer combustion and auto-ignition
+      assessments at Professional.
+  - rscadd: Unfamiliar Atmospherics Systems users now set pressure regulators with
+      slight imprecision, take longer to configure complex atmospherics machinery
+      and custom Air Alarm thresholds, and forget to close canister release valves
+      when removing holding tanks.
+  - rscadd: Trained+ Atmospherics Systems unlocks flatpak assembly for Gas Heaters,
+      Gas Coolers, Oxygen Regenerators, Area Air Control Consoles, and Atmospheric
+      Alert Consoles.
+  - rscadd: Inflatable barrier deployment/deflation, vent welding, portable atmospherics
+      connection, and fire extinguisher spray cooldown and reagent conservation now
+      scale with Atmospherics Systems rank.
+  - rscadd: Atmospherics Systems now grants a 0% / 25% / 50% / 100% chance to reflexively
+      exhale and negate low-pressure/vacuum lung ruptures.
+  TheGreyWolf:
+  - bugfix: Grabbing someone leaning against a wall now ends their lean.
+  - bugfix: Fixed various issues with prosthetic surgeries on organics using the incorrect
+      skill.
+  - bugfix: Prevented people from getting double organs during transplants.
+  - bugfix: Mech pilots can once again use visible emotes.
+  - bugfix: Centered the text on mech HUD buttons.
+  - bugfix: Legged and hovering mechs can cross railings, platforms, and tables.
+  - rscadd: Running a mech on harm intent rams low obstacles, damaging those that
+      can be broken.
+  - bugfix: Moving between decks with a jetpack now brings along ordinary grabs and
+      pulled objects, including air bubbles, when their passage is clear.
+  - bugfix: Grabbed and pulled people or objects stay supported in gravity while their
+      holder has footing or working jetpack stabilizers. Releasing the hold or losing
+      support lets them fall normally.
+  - bugfix: Fixed various issues with blueprint cloning and printing
+  - bugfix: Ghosts can no longer operate or eject drop pods through their right-click
+      verbs.
+  - bugfix: Fixed darkness pulsing in space.
+  - bugfix: Food on utensils now grants its morale effect to the person eating it,
+      rather than the person scooping it up.
+  - bugfix: Fixed mirror reflections.
+  - bugfix: Fixed uranium, phoron, and metallic hydrogen loading KA cells rejecting
+      their fuel sheets.
+  - qol: Added KA fuel loading and compatibility hints, and clarified that uranium
+      charging cells recharge automatically without sheets.
+  - bugfix: Fixed commanded animals, including Columbo, failing to acquire and attack
+      targets when ordered.
+  - bugfix: Stay, stop, and follow orders now cancel an animal's previous target.
+  - bugfix: Thrown people now reliably knock both themselves and the person they hit
+      down.
+  - rscadd: You can now throw someone you are fireman carrying.
+  - bugfix: Mechs and other large mobs are no longer kickable, except cyborgs and
+      Vaurca Bulwarks. Cyborgs use the same mass as a G2 IPC when checking kick knockback.
+  - bugfix: Offship roles now start with skills appropriate to their shipboard duties
+      before configuring additional skills.
+  - bugfix: Fixed basic and diamond hardsuit drill modules not drilling rocks when
+      used.
+  - rscadd: Shortwave radios, GPS, geiger counters and ore detectors now use batteries
+      while turned on.
+  - rscadd: Gas, plant and robot analyzers as well as depth scanners now use batteries
+      and last for about 25 scans, with anomaly scanners and health analyzers lasting
+      40 scans.
+  - rscdel: PDA health analyzers were set down to grade 2 health analyzers, and can
+      no longer detect internal injuries.
+  - bugfix: People can now be fireman carried through portals and teleporters.
+  - bugfix: Fixed the Intrepid docking at the Elyran tanker's starboard dock.
+  - balance: Initiating a grab now costs stamina.
+  - bugfix: Climbable ledges and catwalks no longer prevent climbing walls.
+  - bugfix: Fixed issues with looking up and down.
+  - qol: It is now possible to alt click the look up button, to look down.
+  - bugfix: Fixed the Environmental Testing Facility Odyssey scenario not opening
+      a Storyteller slot.
+  - bugfix: Fixed accepting a hand to stand up and pulling yourself up while resting.
+  TheGreyWolf & Sammy:
+  - rscadd: The memory wiper was updated to a TGUI with several improvements, including
+      working on positronic brains.
+  - rscadd: The memory wiper was moved to the machinist's workshop, in a special locker
+      instead of being in the OM's locker.
+  dessysalta:
+  - balance: Buffed the unarmed attacks of IPCs.
+  nauticall:
+  - qol: Wearing pants or shorts now gives access to the left and right pockets without
+      needing a uniform.
+  - qol: Removing a uniform no longer drops your pocket items, ID or belt if you are
+      wearing pants or shorts.

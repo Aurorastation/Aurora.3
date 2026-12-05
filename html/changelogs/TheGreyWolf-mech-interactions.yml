@@ -1,7 +1,0 @@
-author: "TheGreyWolf"
-delete-after: True
-changes:
-  - bugfix: "Mech pilots can once again use visible emotes."
-  - bugfix: "Centered the text on mech HUD buttons."
-  - bugfix: "Legged and hovering mechs can cross railings, platforms, and tables."
-  - rscadd: "Running a mech on harm intent rams low obstacles, damaging those that can be broken."

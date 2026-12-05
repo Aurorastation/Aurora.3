@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Climbable ledges and catwalks no longer prevent climbing walls."

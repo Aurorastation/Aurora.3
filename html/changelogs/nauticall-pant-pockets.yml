@@ -1,7 +1,0 @@
-author: nauticall
-
-delete-after: True
-
-changes:
-  - qol: "Wearing pants or shorts now gives access to the left and right pockets without needing a uniform."
-  - qol: "Removing a uniform no longer drops your pocket items, ID or belt if you are wearing pants or shorts."
