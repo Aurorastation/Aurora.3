@@ -9,7 +9,6 @@
 #define TURF_FIRE_ENERGY_PER_BURNED_OXY_MOL 12000
 #define TURF_FIRE_BURN_RATE_BASE 0.06
 #define TURF_FIRE_BURN_RATE_PER_POWER 0.02
-#define TURF_FIRE_BURN_MINIMUM_OXYGEN_REQUIRED 0.5
 #define TURF_FIRE_BURN_PLAY_SOUND_EFFECT_CHANCE 6
 
 #define TURF_FIRE_STATE_SMALL 1
@@ -105,26 +104,10 @@
 	color = null //The actual colour should remain white so transform makes sense
 
 /obj/turf_fire/proc/process_waste(seconds_per_tick)
-	var/total_oxidizer = 0
 	var/turf/T = loc
 	var/datum/gas_mixture/env = T.return_air()
-	for (var/g in env.gas)
-		if(gas_data.flags[g] & XGM_GAS_OXIDIZER)
-			total_oxidizer += env.gas[g]
-	if (total_oxidizer < TURF_FIRE_BURN_MINIMUM_OXYGEN_REQUIRED)
-		return FALSE
-	var/burn_rate = (TURF_FIRE_BURN_RATE_BASE * seconds_per_tick) + fire_power * TURF_FIRE_BURN_RATE_PER_POWER
-	if(burn_rate > total_oxidizer)
-		burn_rate = total_oxidizer
-
-	env.remove_by_flag(XGM_GAS_OXIDIZER, burn_rate)
-
-	env.adjust_gas(GAS_CO2, burn_rate)
-
-	var/energy_released = burn_rate * TURF_FIRE_ENERGY_PER_BURNED_OXY_MOL
-	env.add_thermal_energy(energy_released)
-	SSair.mark_for_update(T)
-	return TRUE
+	var/burn_rate = TURF_FIRE_BURN_RATE_BASE * seconds_per_tick + fire_power * TURF_FIRE_BURN_RATE_PER_POWER
+	return SSair.milla_react_mixture("surface", env, burn_rate, TURF_FIRE_ENERGY_PER_BURNED_OXY_MOL)
 
 /obj/turf_fire/process(seconds_per_tick)
 	var/turf/simulated/T = get_turf(src)
@@ -147,17 +130,7 @@
 			return
 	var/effective_temperature = TURF_FIRE_TEMP_BASE + (TURF_FIRE_TEMP_INCREMENT_PER_POWER * fire_power)
 	T.hotspot_expose(effective_temperature)
-	//Nearby turfs may also trigger a fire (will only start fires if there's fuel, currently)
-	//Guaranteed fire spread in the last tick
-	if(prob(50 + fire_power) || fire_power == 1)
-		for(var/direction in GLOB.cardinals)
-			var/turf/simulated/other_tile = get_step(T, direction)
-
-			// Exit the loop early if the checked tile is not a valid direction for the fire to spread.
-			if(!istype(other_tile) || !(T.open_directions && direction) || other_tile.hotspot || other_tile.turf_fire) //Grab all valid bordering tiles
-				continue
-
-			other_tile.hotspot_expose(effective_temperature)
+	// Heat from this surface reaches neighboring gas through MILLA.
 
 	for(var/atom/movable/burning_atom as anything in T)
 		burning_atom.fire_act(exposed_temperature = effective_temperature, exposed_volume = TURF_FIRE_VOLUME)
@@ -227,7 +200,6 @@
 #undef TURF_FIRE_ENERGY_PER_BURNED_OXY_MOL
 #undef TURF_FIRE_BURN_RATE_BASE
 #undef TURF_FIRE_BURN_RATE_PER_POWER
-#undef TURF_FIRE_BURN_MINIMUM_OXYGEN_REQUIRED
 #undef TURF_FIRE_BURN_PLAY_SOUND_EFFECT_CHANCE
 
 #undef TURF_FIRE_STATE_SMALL

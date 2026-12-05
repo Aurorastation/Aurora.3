@@ -25,7 +25,7 @@
 		return
 
 	if(direction == "N/A")
-		if(!(T.blocks_air & AIR_BLOCKED) && !T.milla_obstructed(T))
+		if(!(T.blocks_air & AIR_BLOCKED) && T.milla_obstacle_conductivity(T) == 1)
 			to_chat(mob, "The turf can pass air! :D")
 		else
 			to_chat(mob, "No air passage :x")

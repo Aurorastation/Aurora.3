@@ -1,6 +1,7 @@
 //! Aurora port of Paradise MILLA's pressure-bias wind and implicit gas-flow equations.
 //! Upstream: ParadiseSS13/Paradise, rust/src/milla/{simulate,constants}.rs (AGPL-3.0).
 //! Faces are supplied by the map, including vertical links between reservation decks.
+use crate::chemistry::{capacity, temperature, Chemistry};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt::Write;
 
@@ -17,12 +18,19 @@ const MIN_WIND: f64 = 0.001;
 pub struct Cell {
     pub neighbors: [Option<Position>; 6],
     pub fixed: bool,
+    // Positive coefficients identify heat-only ports through a solid deck.
+    pub barriers: [f64; 6],
+    pub gravity: bool,
+    pub ignition: i8, // -1 suppressed, 0 ambient, 1 sparked or already burning
     // Moles of each registered gas followed by thermal energy (joules).
     pub amounts: Vec<f64>,
 }
 
 pub struct World {
     pub heats: Vec<f64>,
+    pub chemistry: Option<Chemistry>,
+    pub burn_fraction: f64,
+    pub fuel_energy: f64,
     pub cells: HashMap<Position, Cell>,
     active: BTreeSet<Position>,
     winds: HashMap<(Position, Position), f64>,
@@ -32,32 +40,18 @@ impl World {
     pub fn new(heats: Vec<f64>) -> Self {
         Self {
             heats,
+            chemistry: None,
+            burn_fraction: 0.25,
+            fuel_energy: 866000.0,
             cells: HashMap::new(),
             active: BTreeSet::new(),
             winds: HashMap::new(),
         }
     }
 
-    fn capacity(&self, amounts: &[f64]) -> f64 {
-        self.heats
-            .iter()
-            .zip(amounts)
-            .map(|(heat, moles)| heat * moles)
-            .sum()
-    }
-
-    pub fn temperature(&self, amounts: &[f64]) -> f64 {
-        let capacity = self.capacity(amounts);
-        if capacity > 0.0 {
-            amounts[self.heats.len()] / capacity
-        } else {
-            2.725
-        }
-    }
-
     fn pressure(&self, cell: &Cell) -> f64 {
         cell.amounts[..self.heats.len()].iter().sum::<f64>()
-            * self.temperature(&cell.amounts)
+            * temperature(&self.heats, &cell.amounts)
             * R_OVER_VOLUME
     }
 
@@ -74,6 +68,9 @@ impl World {
     pub fn set(&mut self, pos: Position, cell: Cell) {
         if let Some(old) = self.cells.get(&pos) {
             if old.neighbors == cell.neighbors
+                && old.barriers == cell.barriers
+                && old.gravity == cell.gravity
+                && old.ignition == cell.ignition
                 && old.fixed == cell.fixed
                 && old.amounts == cell.amounts
             {
@@ -89,7 +86,7 @@ impl World {
                 );
             }
             for (before, after) in old.neighbors.iter().zip(&cell.neighbors) {
-                if before != after {
+                if before != after || old.barriers != cell.barriers {
                     if let Some(peer) = before {
                         self.winds.remove(&(pos.min(*peer), pos.max(*peer)));
                         self.active.insert(*peer);
@@ -105,12 +102,22 @@ impl World {
     pub fn step(&mut self) -> Vec<String> {
         // Only inspect faces incident to disturbed cells. Fixed reservoirs never initiate flow.
         let mut faces = BTreeMap::new();
+        let mut local_reactions = Vec::new();
         for p in std::mem::take(&mut self.active) {
             let Some(c) = self.cells.get(&p) else {
                 continue;
             };
             if c.fixed {
                 continue;
+            }
+            if c.ignition > 0
+                || self.chemistry.as_ref().is_some_and(|r| {
+                    c.ignition == 0
+                        && temperature(&self.heats, &c.amounts) >= r.flashpoint
+                        && r.fuels.iter().any(|&g| c.amounts[g] > 0.0)
+                })
+            {
+                local_reactions.push(p);
             }
             for (d, peer) in c.neighbors.iter().enumerate() {
                 let Some(q) = *peer else { continue };
@@ -128,9 +135,33 @@ impl World {
         let mut nodes = Vec::new();
         let mut indices = HashMap::new();
         let mut transfers = Vec::new();
+        let mut thermal_faces = Vec::new();
+        let mut index = |pos| {
+            *indices.entry(pos).or_insert_with(|| {
+                nodes.push(pos);
+                nodes.len() - 1
+            })
+        };
+        for p in local_reactions {
+            index(p);
+        }
         for ((p, q), dir) in faces {
             let a = &self.cells[&p];
             let b = &self.cells[&q];
+            let ta = temperature(&self.heats, &a.amounts);
+            let tb = temperature(&self.heats, &b.amounts);
+            let barrier = a.barriers[dir].max(b.barriers[dir ^ 1]);
+            if barrier > 0.0 {
+                self.winds.remove(&(p, q));
+                if (ta - tb).abs() >= 0.05
+                    && capacity(&self.heats, &a.amounts) > 0.0
+                    && capacity(&self.heats, &b.amounts) > 0.0
+                {
+                    thermal_faces.push((index(p), index(q), barrier));
+                    self.active.extend([p, q]);
+                }
+                continue;
+            }
             let pa = self.pressure(a);
             let pb = self.pressure(b);
             let last = self.winds.get(&(p, q)).copied().unwrap_or_default();
@@ -142,7 +173,7 @@ impl World {
             let wind = last + 0.05 * (8.0 * bias - last);
             if wind.abs() < MIN_WIND
                 && (pa - pb).abs() < 0.002
-                && (self.temperature(&a.amounts) - self.temperature(&b.amounts)).abs() < 0.02
+                && (ta - tb).abs() < 0.02
                 && a.amounts[..self.heats.len()]
                     .iter()
                     .zip(&b.amounts)
@@ -163,18 +194,24 @@ impl World {
             }
             self.winds.insert((p, q), wind);
             self.active.extend([p, q]);
-            let mut index = |pos| {
-                *indices.entry(pos).or_insert_with(|| {
-                    nodes.push(pos);
-                    nodes.len() - 1
-                })
-            };
             let i = index(p);
             let j = index(q);
             let advect = 1.5_f64.powf(wind.abs()) - 1.0;
-            let forward = DIFFUSION + if wind > 0.0 { advect } else { 0.0 };
-            let reverse = DIFFUSION + if wind < 0.0 { advect } else { 0.0 };
-            transfers.push((i, j, dir, forward, reverse));
+            let mut forward = DIFFUSION + if wind > 0.0 { advect } else { 0.0 };
+            let mut reverse = DIFFUSION + if wind < 0.0 { advect } else { 0.0 };
+            let pressure_flux = forward * pa - reverse * pb;
+            if dir >= 4 && a.gravity && b.gravity && pa > 0.0 && pb > 0.0 {
+                // Displace equal moles in both directions when warm gas lies below cold gas.
+                // Use the logical port direction, since stacked reservations can share a BYOND z.
+                let unstable = if dir == 4 { ta - tb } else { tb - ta };
+                let na: f64 = a.amounts[..self.heats.len()].iter().sum();
+                let nb: f64 = b.amounts[..self.heats.len()].iter().sum();
+                let exchange = 0.8 * na.min(nb) * unstable.max(0.0) / (ta + tb);
+                forward += exchange / na;
+                reverse += exchange / nb;
+            }
+            thermal_faces.push((i, j, 0.4));
+            transfers.push((i, j, dir, forward, reverse, pressure_flux));
         }
         let width = self.heats.len() + 1;
         let mut remaining = Vec::with_capacity(nodes.len() * width);
@@ -183,7 +220,7 @@ impl World {
         for p in &nodes {
             remaining.extend_from_slice(&self.cells[p].amounts)
         }
-        for &(i, j, dir, f, r) in &transfers {
+        for &(i, j, dir, f, r, flux) in &transfers {
             outgoing[i] += f;
             outgoing[j] += r;
             // A fresh breach imparts a pressure impulse before the wind has
@@ -191,7 +228,6 @@ impl World {
             let pa = self.pressure(&self.cells[&nodes[i]]);
             let pb = self.pressure(&self.cells[&nodes[j]]);
             let gradient = pa - pb;
-            let flux = f * pa - r * pb;
             let impulse = if gradient.abs() > flux.abs() {
                 gradient
             } else {
@@ -206,7 +242,7 @@ impl World {
         // undelivered part of each parcel. Keep the final residual on its tile.
         // Thus truncation cannot create/destroy gas or energy, even at a three-deck junction.
         let fixed: Vec<_> = nodes.iter().map(|p| self.cells[p].fixed).collect();
-        for &(i, j, _, f, r) in &transfers {
+        for &(i, j, _, f, r, _) in &transfers {
             for (from, to, rate) in [(i, j, f), (j, i, r)] {
                 if fixed[from] && !fixed[to] {
                     let source = &self.cells[&nodes[from]].amounts;
@@ -232,7 +268,7 @@ impl World {
                 }
             }
             next.fill(0.0);
-            for &(i, j, _, f, r) in &transfers {
+            for &(i, j, _, f, r, _) in &transfers {
                 if fixed[i] || fixed[j] {
                     continue;
                 }
@@ -246,17 +282,52 @@ impl World {
                 break;
             }
         }
+        // Finish gas transport first. Compute conduction from a common snapshot;
+        // limiting each face to 1/6 of equilibration prevents overshoot at junctions.
+        for (value, residual) in result.iter_mut().zip(&remaining) {
+            *value += residual;
+        }
+        for (i, p) in nodes.iter().enumerate() {
+            if fixed[i] {
+                result[i * width..(i + 1) * width].copy_from_slice(&self.cells[p].amounts);
+            }
+        }
+        let mut heat_delta = vec![0.0; nodes.len()];
+        for (i, j, k) in thermal_faces {
+            let a = &result[i * width..(i + 1) * width];
+            let b = &result[j * width..(j + 1) * width];
+            let ca = capacity(&self.heats, a);
+            let cb = capacity(&self.heats, b);
+            if ca > 0.0 && cb > 0.0 {
+                let heat = k.min(1.0) / 6.0 * (b[width - 1] * ca - a[width - 1] * cb) / (ca + cb);
+                heat_delta[i] += heat;
+                heat_delta[j] -= heat;
+            }
+        }
         let mut output = Vec::new();
         for (i, p) in nodes.into_iter().enumerate() {
             if fixed[i] {
                 continue;
             }
             let values = &mut result[i * width..(i + 1) * width];
-            for k in 0..width {
-                values[k] += remaining[i * width + k]
-            }
-            let temp = self.temperature(values);
+            values[width - 1] += heat_delta[i];
             let cell = self.cells.get_mut(&p).unwrap();
+            let mut fire = 0.0;
+            if let Some(reaction) = &self.chemistry {
+                if cell.ignition > 0
+                    || (cell.ignition == 0
+                        && temperature(&self.heats, values) >= reaction.flashpoint)
+                {
+                    fire =
+                        reaction.burn(values, self.burn_fraction, self.fuel_energy, 2500.0, true);
+                    cell.ignition = i8::from(fire > 0.0);
+                    if fire > 0.0 {
+                        self.active.extend(cell.neighbors.iter().flatten());
+                        self.active.insert(p);
+                    }
+                }
+            }
+            let temp = temperature(&self.heats, values);
             cell.amounts.copy_from_slice(values);
             let (axis, force) = velocity[i]
                 .iter()
@@ -265,13 +336,14 @@ impl World {
                 .unwrap();
             let direction = DIR[axis * 2 + usize::from(*force < 0.0)];
             let mut line = format!(
-                "{},{},{} {:.9e} {} {:.9e}",
+                "{},{},{} {:.9e} {} {:.9e} {:.9e}",
                 p.0,
                 p.1,
                 p.2,
                 temp,
                 direction,
-                force.abs()
+                force.abs(),
+                fire
             );
             for (k, moles) in values[..width - 1].iter().enumerate() {
                 if *moles > 0.0 {

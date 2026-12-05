@@ -1,19 +1,6 @@
-/*
-
-Making Bombs with ZAS:
-Get gas to react in an air tank so that it gains pressure. If it gains enough pressure, it goes boom.
-The more pressure, the more boom.
-If it gains pressure too slowly, it may leak or just rupture instead of exploding.
-*/
-
-#define FIRE_LIGHT_1	2 //These defines are the power of the light given off by fire at various stages
-#define FIRE_LIGHT_2	4
-#define FIRE_LIGHT_3	5
-
-//The absolute minimum temperature, below which a fire will go out. In Kelvins
-#define MINIMUM_HEAT_THRESHOLD 220
-
-/turf
+#define FIRE_LIGHT_1 2
+#define FIRE_LIGHT_2 4
+#define FIRE_LIGHT_3 5
 
 //Some legacy definitions so fires can be started.
 /atom/proc/temperature_expose(datum/gas_mixture/air, exposed_temperature, exposed_volume)
@@ -34,7 +21,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
  * Returns boolean and/or executes create_fire(exposed_temperature).
  */
 /turf/simulated/hotspot_expose(exposed_temperature, exposed_volume)
-	if(fire_protection > world.time-300)
+	if(fire_protection && fire_protection > world.time-300)
 		return FALSE
 	if(locate(/obj/hotspot) in src)
 		return TRUE
@@ -44,9 +31,8 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 	var/igniting = FALSE
 	var/obj/effect/decal/cleanable/liquid_fuel/liquid = locate() in src
-	var/is_cmb = liquid ? CMB_LIQUID_FUEL : 0
-	CHECK_COMBUSTIBLE(is_cmb, air_contents)
-	if(liquid && is_cmb)
+	var/has_oxidizer = air_contents.get_by_flag(XGM_GAS_OXIDIZER) * GLOB.vsc.fire_consuption_rate >= 0.1
+	if(liquid && has_oxidizer)
 		IgniteTurf(liquid.amount * 10)
 		igniting = TRUE
 		QDEL_NULL(liquid)
@@ -56,7 +42,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		igniting = TRUE
 		napalm.Ignite()
 
-	if(is_cmb)
+	if(has_oxidizer && air_contents.get_by_flag(XGM_GAS_FUEL) * GLOB.vsc.fire_consuption_rate >= 0.005)
 		igniting = TRUE
 		create_fire(exposed_temperature)
 
@@ -67,12 +53,12 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 /turf/simulated/create_fire(fl)
 
-	if(hotspot)
+	if(!QDELETED(hotspot))
 		hotspot.firelevel = max(fl, hotspot.firelevel)
 		return TRUE
 
-	if(blocks_air & AIR_BLOCKED)
-		return TRUE
+	if((blocks_air & AIR_BLOCKED) || milla_ignition() < 0)
+		return FALSE
 
 	hotspot = new(src, fl)
 
@@ -105,7 +91,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	light_color = LIGHT_COLOR_FIRE
 	layer = FIRE_LAYER
 
-	var/firelevel = 1 //Calculated by gas_mixture.calculate_firelevel()
+	var/firelevel = 1 // Reaction intensity reported by MILLA.
 
 /obj/hotspot/process()
 	. = 1
@@ -118,13 +104,6 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		return PROCESS_KILL
 
 	var/datum/gas_mixture/air_contents = my_tile.return_air()
-
-	var/datum/gas_mixture/burning = air_contents.remove_ratio(GLOB.vsc.fire_consuption_rate)
-	firelevel = burning?.react(1, TRUE)
-	air_contents.merge(burning)
-	if(!firelevel)
-		qdel(src)
-		return PROCESS_KILL
 
 	if(firelevel > 6)
 		set_light(9, FIRE_LIGHT_3)	// We set color later in the proc, that should trigger an update.
@@ -139,37 +118,12 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		L?.FireBurn(firelevel, air_contents.temperature, XGM_PRESSURE(air_contents))
 		A.fire_act(air_contents.temperature, air_contents.volume)
 
-	//spread
-	for(var/direction in GLOB.cardinals)
-		var/turf/simulated/enemy_tile = get_step(my_tile, direction)
-
-		if(istype(enemy_tile))
-			if(my_tile.open_directions & direction) //Grab all valid bordering tiles
-				if(enemy_tile.blocks_air & AIR_BLOCKED || enemy_tile.hotspot)
-					continue
-
-				var/datum/gas_mixture/acs = enemy_tile.return_air()
-				if(!acs)
-					continue
-
-				var/is_cmb = 0
-				CHECK_COMBUSTIBLE(is_cmb, acs)
-
-				if(!is_cmb)
-					continue
-
-				//If extinguisher mist passed over the turf it's trying to spread to, don't spread and
-				//reduce firelevel.
-				if(enemy_tile.fire_protection > world.time-30)
-					firelevel -= 1.5
-					continue
-
-				//Spread the fire.
-				if(prob( 50 + 50 * (firelevel/GLOB.vsc.fire_firelevel_multiplier) ) && my_tile.CanPass(null, enemy_tile, 0,0) && enemy_tile.CanPass(null, my_tile, 0,0))
-					enemy_tile.create_fire(firelevel)
-
-			else
-				enemy_tile.adjacent_fire_act(loc, air_contents, air_contents.temperature, air_contents.volume)
+	// Apply contact damage to structures on the far side of a hot face.
+	for(var/d in GLOB.cardinals)
+		if(!(my_tile.open_directions & d))
+			var/turf/simulated/N = get_step(my_tile, d)
+			if(istype(N))
+				N.adjacent_fire_act(my_tile, air_contents, air_contents.temperature, air_contents.volume)
 
 	set_light(l_color = fire_color(air_contents.temperature, TRUE))
 	var/list/animate_targets = get_above_oo() + src
@@ -204,7 +158,9 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 /obj/hotspot/Destroy()
 	var/turf/T = loc
-	if (istype(T))
+	if(istype(T) && T.hotspot == src)
+		if(istype(T, /turf/simulated))
+			SSair.milla_dirty[T] = TRUE
 		set_light(0)
 		T.hotspot = null
 	SSair.active_hotspots.Remove(src)
@@ -217,101 +173,20 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	return
 
 /turf/simulated/apply_fire_protection()
+	SSair.milla_finish()
+	QDEL_NULL(hotspot)
 	fire_protection = world.time
+	SSair.milla_dirty[src] = TRUE
+	SSair.milla_protected[src] = TRUE
 
-//Returns the firelevel
-/datum/gas_mixture/proc/react(burning_tiles, force_burn, no_check = 0)
-	. = 0
-	var/is_cmb = no_check ? TRUE : 0
-	if(!is_cmb)
-		CHECK_COMBUSTIBLE(is_cmb, src)
-	if((temperature > PHORON_MINIMUM_BURN_TEMPERATURE || force_burn) && is_cmb)
-
-		#ifdef ZASDBG
-		log_subsystem_zas_debug("***************** FIREDBG *****************")
-		log_subsystem_zas_debug("Burning [burning_tiles ? "tile" : "container"]!")
-		#endif
-
-		var/gas_fuel = 0
-		var/total_fuel = 0
-		var/total_oxidizers = 0
-
-		//*** Get the fuel and oxidizer amounts
-		for(var/g in gas)
-			if(gas_data.flags[g] & XGM_GAS_FUEL)
-				gas_fuel += gas[g]
-			if(gas_data.flags[g] & XGM_GAS_OXIDIZER)
-				total_oxidizers += gas[g]
-		gas_fuel *= group_multiplier
-		total_oxidizers *= group_multiplier
-
-		total_fuel = gas_fuel
-		if(total_fuel <= 0.005)
-			return 0
-
-		//*** Determine how fast the fire burns
-
-		//get the current thermal energy of the gas mix
-		//this must be taken here to prevent the addition or deletion of energy by a changing heat capacity
-		var/starting_energy = temperature * heat_capacity()
-
-		//determine how far the reaction can progress
-		var/reaction_limit = min(total_oxidizers*(FIRE_REACTION_FUEL_AMOUNT/FIRE_REACTION_OXIDIZER_AMOUNT), total_fuel) //stoichiometric limit
-
-		//vapour fuels are extremely volatile! The reaction progress is a percentage of the total fuel (similar to old zburn).)
-		var/gas_firelevel = calculate_firelevel(gas_fuel, total_oxidizers, reaction_limit, volume*group_multiplier) / GLOB.vsc.fire_firelevel_multiplier
-		var/min_burn = 0.30*volume*group_multiplier/CELL_VOLUME //in moles - so that fires with very small gas concentrations burn out fast
-		var/gas_reaction_progress = min(max(min_burn, gas_firelevel*gas_fuel)*FIRE_GAS_BURNRATE_MULT, gas_fuel)
-
-		var/firelevel = (gas_fuel*gas_firelevel)/total_fuel
-
-		var/total_reaction_progress = gas_reaction_progress
-		var/used_fuel = min(total_reaction_progress, reaction_limit)
-		var/used_oxidizers = used_fuel*(FIRE_REACTION_OXIDIZER_AMOUNT/FIRE_REACTION_FUEL_AMOUNT)
-
-		#ifdef ZASDBG
-		log_subsystem_zas_debug("gas_fuel = [gas_fuel], total_oxidizers = [total_oxidizers]")
-		log_subsystem_zas_debug("total_fuel = [total_fuel], reaction_limit = [reaction_limit]")
-		log_subsystem_zas_debug("firelevel -> [firelevel] (gas: [gas_firelevel])")
-		log_subsystem_zas_debug("gas_reaction_progress = [gas_reaction_progress]")
-		log_subsystem_zas_debug("total_reaction_progress = [total_reaction_progress]")
-		log_subsystem_zas_debug("used_fuel = [used_fuel], used_oxidizers = [used_oxidizers]; ")
-		#endif
-
-		//if the reaction is progressing too slow then it isn't self-sustaining anymore and burns out
-		if(burning_tiles) //be less restrictive with canister and tank reactions
-			if((!gas_fuel || used_fuel <= FIRE_GAS_MIN_BURNRATE*burning_tiles))
-				return 0
-
-
-		//*** Remove fuel and oxidizer, add carbon dioxide and heat
-
-		//remove and add gasses as calculated
-		var/used_gas_fuel = min(max(0.25, used_fuel*(gas_reaction_progress/total_reaction_progress)), gas_fuel) //remove in proportion to the relative reaction progress
-
-		//remove_by_flag() and adjust_gas() handle the group_multiplier for us.
-		remove_by_flag(XGM_GAS_OXIDIZER, used_oxidizers)
-		remove_by_flag(XGM_GAS_FUEL, used_gas_fuel)
-		adjust_gas(GAS_CO2, used_oxidizers)
-
-		//calculate the energy produced by the reaction and then set the new temperature of the mix
-		temperature = (starting_energy + GLOB.vsc.fire_fuel_energy_release * (used_gas_fuel)) / heat_capacity()
-		total_moles = 0
-		for(var/g in gas)
-			if(gas[g] <= 0)
-				gas -= g
-			else
-				total_moles += gas[g]
-
-		#ifdef ZASDBG
-		log_subsystem_zas_debug("used_gas_fuel = [used_gas_fuel]; total = [used_fuel]")
-		log_subsystem_zas_debug("new temperature = [temperature]; new pressure = [XGM_PRESSURE(src)]")
-		#endif
-
-		if (temperature < MINIMUM_HEAT_THRESHOLD)
-			firelevel = 0
-
-		return firelevel
+// Enclosed mixtures (tanks, canisters and pipe networks) use the native reaction
+// immediately, since machinery uses the resulting pressure in the same proc.
+/datum/gas_mixture/proc/react(burning_tiles, force_burn, no_check = FALSE)
+	if(!force_burn && temperature <= PHORON_MINIMUM_BURN_TEMPERATURE)
+		return 0
+	if(!get_by_flag(XGM_GAS_FUEL) || !get_by_flag(XGM_GAS_OXIDIZER))
+		return 0
+	return SSair.milla_react_mixture("react", src, 1, GLOB.vsc.fire_fuel_energy_release)
 
 /datum/gas_mixture/proc/check_recombustability(list/fuel_objs)
 	. = 0
@@ -331,44 +206,6 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		if(gas_data.flags[g] & XGM_GAS_FUEL && gas[g] >= 0.1)
 			. = 1
 			break
-
-//returns a value between 0 and vsc.fire_firelevel_multiplier
-/datum/gas_mixture/proc/calculate_firelevel(total_fuel, total_oxidizers, reaction_limit, gas_volume)
-	//Calculates the firelevel based on one equation instead of having to do this multiple times in different areas.
-	var/firelevel = 0
-
-	var/total_combustables = (total_fuel + total_oxidizers)
-	var/active_combustables = (FIRE_REACTION_OXIDIZER_AMOUNT/FIRE_REACTION_FUEL_AMOUNT + 1)*reaction_limit
-
-	if(total_combustables > 0)
-		//slows down the burning when the concentration of the reactants is low
-		var/damping_multiplier
-		if(!total_moles || !group_multiplier)
-			damping_multiplier = min(1, active_combustables)
-		else if(!total_moles)
-			damping_multiplier = min(1, active_combustables / group_multiplier)
-		else if(!group_multiplier)
-			damping_multiplier = min(1, active_combustables / total_moles)
-		else
-			damping_multiplier = min(1, active_combustables / (total_moles/group_multiplier))
-
-		//weight the damping mult so that it only really brings down the firelevel when the ratio is closer to 0
-		damping_multiplier = 2*damping_multiplier - (damping_multiplier*damping_multiplier)
-
-		//calculates how close the mixture of the reactants is to the optimum
-		//fires burn better when there is more oxidizer -- too much fuel will choke the fire out a bit, reducing firelevel.
-		var/mix_multiplier = 1 / (1 + (5 * ((total_fuel / total_combustables) ** 2)))
-
-		#ifdef ZASDBG
-		ASSERT(damping_multiplier <= 1)
-		ASSERT(mix_multiplier <= 1)
-		#endif
-
-		//toss everything together -- should produce a value between 0 and fire_firelevel_multiplier
-		firelevel = GLOB.vsc.fire_firelevel_multiplier * mix_multiplier * damping_multiplier
-
-	return max( 0, firelevel)
-
 
 /mob/living/proc/FireBurn(firelevel, last_temperature, pressure)
 	var/mx = 5 * firelevel/GLOB.vsc.fire_firelevel_multiplier * min(pressure / ONE_ATMOSPHERE, 1)
@@ -422,5 +259,3 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 #undef FIRE_LIGHT_1
 #undef FIRE_LIGHT_2
 #undef FIRE_LIGHT_3
-
-#undef MINIMUM_HEAT_THRESHOLD

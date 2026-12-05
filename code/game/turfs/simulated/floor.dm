@@ -77,6 +77,8 @@
 	if (!mapload)
 		make_plating(defer_icon_update = 1)
 	flooring = newflooring
+	if(!mapload && !isnull(flooring?.apply_thermal_conductivity))
+		SSair.mark_for_update(src)
 	if (mapload)
 		queue_icon_update()
 	else
@@ -100,6 +102,8 @@
 	color = base_color
 
 	if(flooring)
+		if(!isnull(flooring.apply_thermal_conductivity))
+			SSair.mark_for_update(src)
 		flooring.on_remove()
 		if(flooring.build_type && place_product)
 			new flooring.build_type(src)

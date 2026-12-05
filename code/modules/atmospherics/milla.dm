@@ -4,6 +4,7 @@
 // reading and mutating its local XGM mixture between frames.
 /datum/controller/subsystem/air
 	var/list/milla_dirty = list()
+	var/list/milla_protected = list()
 	var/list/milla_rows = list()
 	var/list/milla_gases
 	var/list/milla_gas_indices
@@ -37,6 +38,11 @@
 		fields += "[milla_gas_indices[g]]:[num2text(mix.gas[g], 20)]"
 	return jointext(fields, " ")
 
+/turf/simulated/proc/milla_ignition()
+	if(fire_protection && world.time < fire_protection + 300)
+		return -1
+	return !QDELETED(hotspot)
+
 /datum/controller/subsystem/air/proc/milla_geometry(turf/T)
 	var/key = T.milla_key()
 	var/turf/simulated/S = T
@@ -53,40 +59,54 @@
 	var/list/ports = list()
 	for(var/d in GLOB.gzn_check)
 		var/turf/N = get_zstep(S, d)
-		if(!N || !milla_can_flow(S, N, d))
-			ports += "-"
+		var/conductivity = N ? milla_face(S, N, d) : 0
+		if(conductivity < 1)
+			ports += conductivity > 0 && istype(N, /turf/simulated) ? "[conductivity]@[N.milla_key()]" : "-"
 			continue
 		S.open_directions |= d
 		ports += N.milla_key()
 		if(!istype(N, /turf/simulated))
 			milla_queue("[N.milla_key()] F [milla_mixture(N.return_air())]")
-	milla_queue("[key] M [jointext(ports, " ")] [milla_mixture(S.air)]")
+	var/area/A = S.loc
+	milla_queue("[key] M [S.milla_ignition()] [A.has_gravity() ? 1 : 0] [jointext(ports, " ")] [milla_mixture(S.air)]")
 
 /datum/controller/subsystem/air/proc/milla_can_flow(turf/T, turf/N, direction)
-	if((T.blocks_air | N.blocks_air) & AIR_BLOCKED)
-		return FALSE
-	if(direction == UP || direction == DOWN)
-		var/turf/upper = direction == UP ? N : T
-		// Reservation decks can be adjacent logically while sharing a physical z.
-		if(!(upper.z_flags & ZM_ALLOW_ATMOS))
-			return FALSE
-	return !T.milla_obstructed(N) && !N.milla_obstructed(T)
+	return milla_face(T, N, direction) == 1
 
-/turf/proc/milla_obstructed(turf/neighbor)
+/// One denotes a gas port, zero an insulator, intermediate values a heat-only face.
+/datum/controller/subsystem/air/proc/milla_face(turf/T, turf/N, direction)
+	if((T.blocks_air | N.blocks_air) & AIR_BLOCKED)
+		return 0 // Aurora's mapped solid walls are insulating.
+	var/conductivity = min(T.milla_obstacle_conductivity(N), N.milla_obstacle_conductivity(T))
+	if(conductivity && (direction == UP || direction == DOWN))
+		var/turf/upper = direction == UP ? N : T
+		if(!(upper.z_flags & ZM_ALLOW_ATMOS))
+			conductivity = min(conductivity, upper.milla_deck_conductivity())
+	return conductivity
+
+/turf/proc/milla_deck_conductivity()
+	return thermal_conductivity
+
+/turf/simulated/floor/milla_deck_conductivity()
+	return isnull(flooring?.apply_thermal_conductivity) ? thermal_conductivity : flooring.apply_thermal_conductivity
+
+/turf/proc/milla_obstacle_conductivity(turf/neighbor)
+	var/conductivity = 1
 	for(var/atom/movable/obstacle in contents)
 		switch(obstacle.atmos_canpass)
 			if(CANPASS_NEVER)
-				return TRUE
+				return 0
 			if(CANPASS_DENSITY)
 				if(obstacle.density)
-					return TRUE
+					return 0
 			if(CANPASS_PROC)
 				if(obstacle.c_airblock(neighbor) & AIR_BLOCKED)
-					return TRUE
-	return FALSE
+					if(!istype(obstacle, /obj/structure/window))
+						return 0
+					conductivity = WINDOW_HEAT_TRANSFER_COEFFICIENT
+	return conductivity
 
-/datum/controller/subsystem/air/proc/milla_initialize(settle)
-	milla_finish()
+/datum/controller/subsystem/air/proc/milla_setup_registry()
 	milla_library = world.system_type == UNIX ? "./libaurora_milla.so" : "aurora_milla.dll"
 	milla_gases = gas_data.gases.Copy()
 	milla_gas_indices = list()
@@ -94,8 +114,12 @@
 	for(var/i in 1 to length(milla_gases))
 		var/g = milla_gases[i]
 		milla_gas_indices[g] = i - 1
-		heats += num2text(gas_data.specific_heat[g], 20)
-	milla_call("init", jointext(heats, " "))
+		heats += "[num2text(gas_data.specific_heat[g], 20)]:[gas_data.flags[g] & (XGM_GAS_FUEL | XGM_GAS_OXIDIZER)]"
+	milla_call("init", "[milla_gas_indices[GAS_CO2]] [PHORON_FLASHPOINT] [FIRE_REACTION_OXIDIZER_AMOUNT / FIRE_REACTION_FUEL_AMOUNT] [FIRE_GAS_MIN_BURNRATE] [jointext(heats, " ")]")
+
+/datum/controller/subsystem/air/proc/milla_initialize(settle)
+	milla_finish()
+	milla_setup_registry()
 	milla_rows.Cut()
 	for(var/turf/simulated/T in world)
 		if(!(T.blocks_air & AIR_BLOCKED))
@@ -121,14 +145,19 @@
 				refresh[N] = TRUE
 	for(var/turf/T as anything in refresh)
 		milla_geometry(T)
+	for(var/turf/simulated/T as anything in milla_protected)
+		if(!istype(T) || T.milla_ignition() != -1)
+			milla_protected -= T
+			if(istype(T))
+				milla_dirty[T] = TRUE
 	var/list/dirty = milla_dirty
 	milla_dirty = list()
 	for(var/turf/simulated/T as anything in dirty)
 		if(istype(T) && T.air && !(T.blocks_air & AIR_BLOCKED))
-			milla_queue("[T.milla_key()] S [milla_mixture(T.air)]")
+			milla_queue("[T.milla_key()] S [T.milla_ignition()] [milla_mixture(T.air)]")
 			T.milla_update_effects()
 	milla_flush()
-	milla_call("begin")
+	milla_call("begin", "[GLOB.vsc.fire_consuption_rate] [num2text(GLOB.vsc.fire_fuel_energy_release, 20)]")
 	milla_pending = TRUE
 	if(!async)
 		milla_finish()
@@ -151,14 +180,7 @@
 			var/turf/simulated/T = locate(text2num(xyz[1]), text2num(xyz[2]), text2num(xyz[3]))
 			if(!istype(T) || !T.air)
 				continue
-			T.air.temperature = text2num(fields[2])
-			T.air.gas.Cut()
-			for(var/j in 5 to length(fields))
-				var/pair = fields[j]
-				var/colon = findtext(pair, ":")
-				var/g = milla_gases[1 + text2num(copytext(pair, 1, colon))]
-				T.air.gas[g] = text2num(copytext(pair, colon + 1))
-			T.air.update_values()
+			milla_apply_mixture(T.air, fields, 2, 6)
 			if(T.milla_planet_air && !T.air.compare(T.milla_planet_air))
 				T.air.remove_ratio(0.05)
 				var/datum/gas_mixture/makeup = new
@@ -166,7 +188,7 @@
 				makeup.multiply(0.05)
 				T.air.merge(makeup)
 				milla_dirty[T] = TRUE
-			effects += T
+			effects[T] = text2num(fields[5])
 			milla_changed++
 			var/force = text2num(fields[4])
 			if(force >= GLOB.vsc.airflow_lightest_pressure && length(T.contents))
@@ -174,12 +196,38 @@
 	// Movement may read another tile or trigger a pressure door. Publish all gas first.
 	for(var/turf/simulated/T as anything in effects)
 		T.milla_update_effects()
+		var/level = effects[T]
+		if(level > 0 && T.milla_ignition() >= 0)
+			if(QDELETED(T.hotspot))
+				T.create_fire(level)
+			if(!QDELETED(T.hotspot))
+				T.hotspot.firelevel = level
+				T.hotspot.process()
+		else if(!QDELETED(T.hotspot))
+			qdel(T.hotspot)
 	for(var/turf/simulated/T as anything in pushes)
 		var/list/push = pushes[T]
 		T.milla_push(push[1], push[2])
-	for(var/obj/hotspot/H as anything in active_hotspots.Copy())
-		if(!QDELETED(H))
-			H.process()
+
+/datum/controller/subsystem/air/proc/milla_apply_mixture(datum/gas_mixture/mix, list/fields, temp_index, gas_start)
+	mix.temperature = text2num(fields[temp_index])
+	mix.gas.Cut()
+	for(var/j in gas_start to length(fields))
+		var/pair = fields[j]
+		var/colon = findtext(pair, ":")
+		var/g = milla_gases[1 + text2num(copytext(pair, 1, colon))]
+		mix.gas[g] = text2num(copytext(pair, colon + 1))
+	mix.update_values()
+
+/datum/controller/subsystem/air/proc/milla_react_mixture(operation, datum/gas_mixture/mix, rate, energy)
+	if(!milla_gases)
+		milla_setup_registry()
+	var/response = milla_call(operation, "[mix.volume] [num2text(rate, 20)] [num2text(energy, 20)] [milla_mixture(mix)]")
+	if(response == "0")
+		return 0
+	var/list/fields = splittext(response, " ")
+	milla_apply_mixture(mix, fields, 2, 3)
+	return text2num(fields[1])
 
 /turf/simulated/proc/milla_update_effects()
 	if(!air)
@@ -188,11 +236,6 @@
 	var/list/removed = list()
 	if(air.check_tile_graphic(added, removed))
 		update_graphic(added, removed)
-	if(!hotspot && air.temperature >= PHORON_FLASHPOINT)
-		var/combustible = FALSE
-		CHECK_COMBUSTIBLE(combustible, air)
-		if(combustible)
-			create_fire(GLOB.vsc.fire_firelevel_multiplier)
 
 /turf/simulated/proc/milla_push(direction, force)
 	var/turf/destination = get_zstep(src, direction)

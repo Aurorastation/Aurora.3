@@ -100,3 +100,108 @@
 		return UNIT_TEST_FAILED
 	TEST_PASS("Mapped pressurized tiles have no open faces to vacuum.")
 	return UNIT_TEST_PASSED
+
+/datum/unit_test/milla_shaft_fire
+	name = "MILLA: Constructed deck contains fire until the shaft reopens"
+	groups = list("map", "milla")
+
+/datum/unit_test/milla_shaft_fire/start_test()
+	var/datum/turf_reservation/R = SSmapping.request_turf_block_reservation(3, 3, 2, turf_type_override = /turf/simulated/wall)
+	if(!R)
+		TEST_FAIL("Could not reserve two decks.")
+		return UNIT_TEST_FAILED
+	var/turf/corner = R.bottom_left_turfs[1]
+	var/turf/simulated/top = locate(corner.x+1, corner.y+1, corner.z)
+	top = top.ChangeTurf(/turf/simulated/open/airless)
+	corner = R.bottom_left_turfs[2]
+	var/turf/simulated/bottom = locate(corner.x+1, corner.y+1, corner.z)
+	bottom = bottom.ChangeTurf(/turf/simulated/floor/airless)
+	var/mob/living/carbon/human/operator = new(bottom)
+	var/obj/item/stack/tile/floor/full_stack/tiles = new(operator)
+	var/obj/item/stack/rods/rods = new(operator)
+	var/list/problems = list()
+	var/original_tiles = tiles.get_amount()
+	top.attackby(tiles, operator)
+	if(!isopenspace(top) || tiles.get_amount() != original_tiles)
+		problems += "An unsupported tile sealed the shaft."
+	var/datum/gas_mixture/upper_air = top.return_air()
+	var/datum/gas_mixture/lower_air = bottom.return_air()
+	lower_air.adjust_gas_temp(GAS_PHORON, 1, T20C)
+	if(bottom.hotspot_expose(1000, 1000) || !QDELETED(bottom.hotspot))
+		problems += "A spark ignited gas without an oxidizer."
+	lower_air.adjust_gas(GAS_PHORON, -1)
+	for(var/datum/gas_mixture/mix in list(upper_air, lower_air))
+		mix.adjust_multi_temp(GAS_OXYGEN, 75, T20C, GAS_PHORON, 8, T20C, GAS_NITROGEN, 15, T20C)
+	var/obj/item/assembly/igniter/spark = new(bottom)
+	spark.activate()
+	qdel(spark)
+	SSair.milla_frame()
+	if(QDELETED(bottom.hotspot) || lower_air.get_gas(GAS_CO2) <= 0 || !QDELETED(top.hotspot))
+		problems += "The initial ignition was not confined to the lower deck."
+	top.attackby(rods, operator)
+	top.attackby(tiles, operator)
+	if(!istype(top, /turf/simulated/floor) || tiles.get_amount() != original_tiles - 1)
+		problems += "Lattice and plating failed to seal the shaft."
+	qdel(tiles)
+	qdel(rods)
+	qdel(operator)
+	var/lower_burned = FALSE
+	var/upper_burned = FALSE
+	for(var/i in 1 to 5)
+		SSair.milla_frame()
+		lower_burned ||= !QDELETED(bottom.hotspot)
+		upper_burned ||= !QDELETED(top.hotspot)
+	var/sealed_temp = upper_air.temperature
+	if(!lower_burned || lower_air.get_gas(GAS_CO2) < 1)
+		problems += "Igniter failed to sustain a lower-deck fire."
+	if(upper_burned || upper_air.get_gas(GAS_CO2) > 0.001 || abs(upper_air.get_gas(GAS_PHORON)-8) > 0.001 || sealed_temp >= PHORON_FLASHPOINT)
+		problems += "Fire crossed the sealed deck ([sealed_temp] K)."
+	if(sealed_temp <= T20C + 0.1)
+		problems += "The solid deck conducted no measurable heat."
+	top.ReplaceWithLattice()
+	for(var/i in 1 to 8)
+		SSair.milla_frame()
+		if(!QDELETED(top.hotspot))
+			upper_burned = TRUE
+			break
+	var/reopened_temp = top.return_air().temperature
+	if(!upper_burned || reopened_temp <= sealed_temp || top.air.get_gas(GAS_CO2) < 1)
+		problems += "Reopening the shaft failed to carry heat and ignite the upper deck."
+	else
+		var/singleton/reagent/water/water = GET_SINGLETON(/singleton/reagent/water)
+		water.touch_turf(top, 10)
+		SSair.milla_frame()
+		if(!QDELETED(top.hotspot) || top.hotspot_expose(1000, 1000))
+			problems += "The extinguished upper deck reignited during fire protection."
+	qdel(R)
+	if(length(problems))
+		TEST_FAIL(jointext(problems, " "))
+		return UNIT_TEST_FAILED
+	TEST_PASS("Upper deck after five sealed frames: [round(sealed_temp, 0.1)] K, no combustion. After reopening: [round(reopened_temp, 0.1)] K and active fire. Water suppressed reignition.")
+	return UNIT_TEST_PASSED
+
+/datum/unit_test/milla_canister_fire
+	name = "MILLA: Closed canister reacts independently of room air"
+	groups = list("map", "milla")
+
+/datum/unit_test/milla_canister_fire/start_test()
+	var/turf/T = locate(1, 1, 1)
+	var/obj/structure/machinery/portable_atmospherics/canister/C = new(T)
+	var/datum/gas_mixture/mix = C.air_contents
+	mix.adjust_multi_temp(GAS_N2O, 6, T20C, GAS_HYDROGEN, 2, T20C)
+	C.process()
+	var/cold_product = mix.get_gas(GAS_CO2)
+	var/initial_oxidizer = mix.get_gas(GAS_N2O)
+	mix.temperature = HYDROGEN_FLASHPOINT + 1
+	var/initial_energy = mix.temperature * mix.heat_capacity()
+	C.process()
+	var/fuel_used = 2 - mix.get_gas(GAS_HYDROGEN)
+	var/oxidizer_used = initial_oxidizer - mix.get_gas(GAS_N2O)
+	var/product = mix.get_gas(GAS_CO2)
+	var/energy_error = abs(mix.temperature * mix.heat_capacity() - initial_energy - fuel_used * GLOB.vsc.fire_fuel_energy_release)
+	qdel(C)
+	if(cold_product || fuel_used <= 0 || abs(oxidizer_used - 1.5 * fuel_used) > 0.001 || abs(product - oxidizer_used) > 0.001 || energy_error > 2)
+		TEST_FAIL("Canister reacted incorrectly: cold CO2 [cold_product], fuel [fuel_used], oxidizer [oxidizer_used], product [product], energy error [energy_error] J.")
+		return UNIT_TEST_FAILED
+	TEST_PASS("A closed canister stayed inert at room temperature, then burned hydrogen with nitrous oxide and retained the reaction heat and products.")
+	return UNIT_TEST_PASSED
