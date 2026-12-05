@@ -1,6 +1,6 @@
 /obj/structure/machinery/supply_endpoint/receiver
-	name = "shipboard supply receiver"
-	desc = "A heavy cargo receiver capable of manufacturing and transferring orbital supply pods."
+	name = "shipboard pod dock"
+	desc = "A shipboard dock capable of manufacturing and transferring cargo and personnel pods."
 
 	var/obj/structure/supply_pod/active_pod
 	var/stored_metal = 0
@@ -41,6 +41,16 @@
 
 /obj/structure/machinery/supply_endpoint/receiver/get_assigned_pod()
 	return active_pod
+
+/// The shared controller advertised to planetside computers.
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_connection_receiver()
+	return src
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/can_accept_platform(obj/structure/machinery/supply_endpoint/platform/platform)
+	return is_operational() && !busy && !linked_endpoint && platform && !platform.busy && !platform.linked_endpoint && !platform.linked_horizon && within_supply_range(platform)
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/release_pod_route(obj/structure/supply_pod/pod)
+	return
 
 /obj/structure/machinery/supply_endpoint/receiver/handle_control_action(action, list/params, mob/user)
 	if(!is_operational())
@@ -113,7 +123,7 @@
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/launch_drop(obj/effect/shuttle_landmark/zone, mob/user)
 	if(!is_operational() || busy || !active_pod || active_pod.pod_state != SUPPLY_POD_DOCKED || active_pod.current_endpoint != src)
-		to_chat(user, SPAN_WARNING("A supply pod must be docked at an operational, idle receiver."))
+		to_chat(user, SPAN_WARNING("A supply pod must be docked at an operational, idle shipboard pod dock."))
 		return FALSE
 	var/list/zones = get_drop_zones()
 	var/datum/shuttle/shuttle = zones[zone]
@@ -185,7 +195,7 @@
 		return FALSE
 
 	if(!has_clear_docking_area())
-		to_chat(user, SPAN_WARNING("The receiver's docking area is obstructed."))
+		to_chat(user, SPAN_WARNING("The pod dock's landing area is obstructed."))
 		return FALSE
 
 	busy = TRUE
@@ -225,7 +235,7 @@
 		return
 
 	if(active_pod.current_endpoint != src)
-		to_chat(user, SPAN_WARNING("The pod is not currently docked at this receiver."))
+		to_chat(user, SPAN_WARNING("The pod is not currently docked at this shipboard pod dock."))
 		return
 
 	launch_pod(src, linked_endpoint, user)
@@ -284,7 +294,7 @@
 		to_chat(user, SPAN_WARNING("The connection cannot be broken while the pod is in transit."))
 		return
 	if(active_pod && active_pod.current_endpoint != src)
-		to_chat(user, SPAN_WARNING("Return the supply pod to this receiver before disconnecting."))
+		to_chat(user, SPAN_WARNING("Return the supply pod to this shipboard pod dock before disconnecting."))
 		return
 
 	var/obj/structure/machinery/supply_endpoint/old_endpoint = linked_endpoint

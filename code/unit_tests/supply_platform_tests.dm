@@ -134,6 +134,9 @@
 /obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/within_supply_range(obj/structure/machinery/supply_endpoint/target)
 	return TRUE
 
+/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/warn_pod_arrival(obj/structure/supply_pod/pod)
+	return
+
 /datum/unit_test/supply_horizon_receiver
 	name = "CARGO: Horizon receiver supports two independent pods through one nearby computer"
 	groups = list("map", "overmap")
@@ -179,8 +182,20 @@
 
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/first_platform = new(locate(18, 8, test_z))
 	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/second_platform = new(locate(24, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/third_platform = new(locate(30, 8, test_z))
+	var/list/available = first_platform.get_control_data(null)
+	var/receiver_choices = 0
+	for(var/list/choice in available["receivers"])
+		TEST_ASSERT(choice["ref"] != REF(second_bay), "The platform advertised a specific Horizon bay.")
+		if(choice["ref"] == REF(receiver))
+			receiver_choices++
+	TEST_ASSERT_EQUAL(receiver_choices, 1, "The platform did not offer exactly one shared Horizon receiver.")
 	TEST_ASSERT(receiver.connect_endpoint(first_platform, null), "Bay 1 could not establish its connection.")
 	TEST_ASSERT(second_bay.connect_endpoint(second_platform, null), "Bay 2 could not establish an independent connection.")
+	TEST_ASSERT_EQUAL(first_platform.linked_horizon, receiver, "The first platform did not connect to the shared controller.")
+	TEST_ASSERT_EQUAL(second_platform.linked_horizon, receiver, "The second platform did not connect to the shared controller.")
+	TEST_ASSERT_NULL(first_platform.linked_endpoint, "Connecting a platform permanently assigned it to a bay.")
+	TEST_ASSERT(!receiver.connect_platform(third_platform, null), "The shared computer accepted more than two platforms.")
 	var/obj/structure/supply_pod/first_pod = new(get_turf(receiver))
 	var/obj/structure/supply_pod/second_pod = new /obj/structure/supply_pod/personnel(get_turf(second_bay))
 	receiver.active_pod = first_pod
@@ -191,8 +206,25 @@
 	second_pod.current_endpoint = second_bay
 	TEST_ASSERT(computer.refuel_pod(receiver, null), "The shared computer could not refuel Bay 1's pod.")
 	TEST_ASSERT(computer.refuel_pod(second_bay, null), "The shared computer could not refuel Bay 2's pod.")
-	TEST_ASSERT(receiver.launch_pod(receiver, first_platform, null), "Bay 1 could not launch its pod.")
-	TEST_ASSERT(second_bay.launch_pod(second_bay, second_platform, null), "Bay 1's flight blocked Bay 2's launch.")
+	TEST_ASSERT(!computer.delayed_launch, "Delayed launch was enabled by default.")
+	computer.delayed_launch = TRUE
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list("ref" = REF(first_platform)), null), "The shared controller could not schedule a launch.")
+	TEST_ASSERT_EQUAL(first_pod.get_remaining_launch_delay(), 10, "The scheduled launch does not wait ten seconds.")
+	TEST_ASSERT(computer.landing_alarm.on, "The shared beacon did not start for a scheduled departure.")
+	TEST_ASSERT(!receiver.launch_to_platform(second_bay, first_platform, null), "A countdown did not reserve its selected destination.")
+	TEST_ASSERT(computer.schedule_launch(second_bay, "send", list("ref" = REF(second_platform)), null), "The other bay could not schedule its own departure.")
+	TEST_ASSERT(first_pod.cancel_scheduled_launch(), "The shared controller's countdown could not be cancelled.")
+	TEST_ASSERT(computer.landing_alarm.on, "Cancelling one bay stopped the other bay's departure warning.")
+	TEST_ASSERT(second_pod.cancel_scheduled_launch(), "The other bay's countdown could not be cancelled.")
+	TEST_ASSERT(!computer.landing_alarm.on, "The shared beacon stayed on after both departures were cancelled.")
+	TEST_ASSERT_NULL(first_platform.linked_endpoint, "Cancelling a countdown did not free its destination.")
+	TEST_ASSERT_EQUAL(first_platform.linked_horizon, receiver, "Cancelling a countdown disconnected its platform.")
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list("ref" = REF(first_platform)), null), "A cancelled launch could not be scheduled again.")
+	first_pod.scheduled_launch_time = -1
+	TEST_ASSERT(first_pod.complete_scheduled_launch(), "The shared controller could not launch after its countdown.")
+	TEST_ASSERT(!computer.landing_alarm.on, "The shared departure warning did not stop at takeoff.")
+	computer.delayed_launch = FALSE
+	TEST_ASSERT(receiver.launch_to_platform(second_bay, second_platform, null), "Bay 1's flight blocked Bay 2's launch.")
 	TEST_ASSERT(receiver.busy && second_bay.busy, "Both flights did not reserve their respective bays.")
 	data = computer.ui_data(null)
 	var/list/bays = data["bays"]
@@ -206,6 +238,10 @@
 	TEST_ASSERT(!receiver.busy && second_bay.busy, "Landing at Bay 1's destination released Bay 2's busy state.")
 	second_pod.finish_transit(second_platform)
 	second_pod.finish_landing()
+	var/obj/structure/machinery/supply_console/platform_computer = new(first_platform.get_console_turf())
+	TEST_ASSERT(platform_computer.schedule_launch(first_platform, "send", list(), null), "A planetside platform could not schedule a return.")
+	TEST_ASSERT(first_pod.cancel_scheduled_launch(), "A queued return could not be cancelled.")
+	TEST_ASSERT(receiver.has_valid_connection(first_platform), "Cancelling a return stranded its away-site pod.")
 	TEST_ASSERT(receiver.launch_pod(first_platform, receiver, null), "The first pod could not return to Bay 1.")
 	TEST_ASSERT(second_bay.launch_pod(second_platform, second_bay, null), "The second pod could not return to Bay 2.")
 	first_pod.finish_transit(receiver)
@@ -217,15 +253,51 @@
 	TEST_ASSERT(!computer.landing_alarm.on, "The shared beacon remained on after both pods landed.")
 	TEST_ASSERT_EQUAL(first_pod.current_endpoint, receiver, "The first pod landed in the wrong bay.")
 	TEST_ASSERT_EQUAL(second_pod.current_endpoint, second_bay, "The second pod landed in the wrong bay.")
+	TEST_ASSERT_NULL(receiver.linked_endpoint, "Returning home did not release Bay 1's temporary route.")
+	TEST_ASSERT_NULL(first_platform.linked_endpoint, "Returning home left its platform assigned to a bay.")
+	TEST_ASSERT_EQUAL(length(receiver.connected_platforms), 2, "Completing a trip removed a persistent platform connection.")
+	TEST_ASSERT(computer.refuel_pod(receiver, null) && computer.refuel_pod(second_bay, null), "The pods could not refuel for cross-bay deliveries.")
+	TEST_ASSERT(receiver.launch_to_platform(receiver, second_platform, null), "Bay 1 could not send to the other platform.")
+	TEST_ASSERT(!receiver.launch_to_platform(second_bay, second_platform, null), "Both pods reserved the same destination.")
+	TEST_ASSERT_NULL(second_bay.linked_endpoint, "A refused destination left the other bay reserved.")
+	TEST_ASSERT(receiver.launch_to_platform(second_bay, first_platform, null), "Bay 2 could not send to the other platform.")
+	TEST_ASSERT(!receiver.disconnect_platform(second_platform, null), "A platform was disconnected with a pod still in flight.")
+	first_pod.finish_transit(second_platform)
+	first_pod.finish_landing()
+	second_pod.finish_transit(first_platform)
+	second_pod.finish_landing()
+	TEST_ASSERT(receiver.launch_pod(second_platform, receiver, null), "The cross-bay delivery could not return to Bay 1.")
+	TEST_ASSERT(second_bay.launch_pod(first_platform, second_bay, null), "The cross-bay delivery could not return to Bay 2.")
+	first_pod.finish_transit(receiver)
+	first_pod.finish_landing()
+	second_pod.finish_transit(second_bay)
+	second_pod.finish_landing()
+	TEST_ASSERT(receiver.disconnect_platform(first_platform, null), "An idle platform could not be disconnected from the shared controller.")
+	TEST_ASSERT(receiver.connect_platform(first_platform, null), "A disconnected platform could not reconnect.")
+	first_pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	TEST_ASSERT(receiver.launch_to_platform(receiver, first_platform, null), "The recovery test delivery could not depart.")
+	qdel(first_platform)
+	TEST_ASSERT_EQUAL(first_pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "Deleting a connected platform did not recover its pod.")
+	TEST_ASSERT_EQUAL(length(receiver.connected_platforms), 1, "Deleting a platform did not free its connection slot.")
+	TEST_ASSERT_EQUAL(second_platform.linked_horizon, receiver, "Deleting one platform disconnected the other platform.")
+	first_pod.arrival_time = world.time
+	first_pod.process(1)
+	first_pod.arrival_time = world.time
+	first_pod.process(1)
+	TEST_ASSERT_EQUAL(first_pod.current_endpoint, receiver, "The deleted platform's pod did not return home.")
+	first_platform = new(locate(18, 8, test_z))
+	TEST_ASSERT(receiver.connect_platform(first_platform, null), "A replacement platform could not use the freed connection slot.")
 
 	qdel(second_bay)
 	TEST_ASSERT(computer.controls_pad(receiver), "Deleting Bay 2 detached the computer from Bay 1.")
-	TEST_ASSERT_EQUAL(receiver.linked_endpoint, first_platform, "Deleting Bay 2 broke Bay 1's connection.")
+	TEST_ASSERT_EQUAL(first_platform.linked_horizon, receiver, "Deleting Bay 2 broke the shared controller's connection.")
 	TEST_ASSERT_NULL(second_platform.linked_endpoint, "Deleting Bay 2 left a stale remote connection.")
 	second_bay = new(locate(8, 10, test_z))
 	TEST_ASSERT_EQUAL(receiver.second_bay, second_bay, "A replacement mapped landing pad could not join the surviving receiver.")
 	TEST_ASSERT(computer.controls_pad(second_bay), "The existing computer did not gain control of the replacement landing pad.")
 	qdel(receiver)
+	TEST_ASSERT_NULL(first_platform.linked_horizon, "Deleting the shared controller left the first platform connected.")
+	TEST_ASSERT_NULL(second_platform.linked_horizon, "Deleting the shared controller left the second platform connected.")
 	TEST_ASSERT(!QDELETED(second_bay), "Deleting Bay 1 deleted the separately mapped second landing pad.")
 	TEST_ASSERT_NULL(second_bay.assembly, "Deleting Bay 1 left a stale assembly reference on Bay 2.")
 	TEST_ASSERT(!QDELETED(computer), "Deleting the receiver deleted its separate computer.")
@@ -241,6 +313,8 @@
 	qdel(computer)
 	qdel(first_platform)
 	qdel(second_platform)
+	qdel(third_platform)
+	qdel(platform_computer)
 	TEST_PASS("The two bays transfer independently, share a five-tile computer link and arrival beacon, and clean up their connections.")
 	return TRUE
 
@@ -263,6 +337,86 @@
 
 /obj/structure/machinery/supply_endpoint/platform/transfer_test/warn_pod_arrival(obj/structure/supply_pod/pod)
 	arrival_warnings++
+
+/datum/unit_test/supply_pod_delayed_launch
+	name = "CARGO: Optional ten-second launch delays preserve boarding, reservations, and cancellation"
+	groups = list("map", "overmap")
+	var/pod_type = /obj/structure/supply_pod
+
+/datum/unit_test/supply_pod_delayed_launch/personnel
+	name = "CARGO: Personnel can board during the optional launch countdown"
+	pod_type = /obj/structure/supply_pod/personnel
+
+/datum/unit_test/supply_pod_delayed_launch/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the delayed launch test.")
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 14, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(18, 14, test_z))
+	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
+	var/obj/structure/machinery/supply_console/return_computer = new(platform.get_console_turf())
+	TEST_ASSERT(!computer.delayed_launch, "The launch delay did not start disabled.")
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/structure/supply_pod/pod = new pod_type(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list(), null), "The computer could not schedule a transfer.")
+	TEST_ASSERT(computer.landing_alarm.on, "Scheduling a launch did not start the origin's rotating alarm.")
+	TEST_ASSERT(!return_computer.landing_alarm.on, "The destination sounded its arrival alarm before the pod departed.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "Scheduling a launch moved the pod before the delay elapsed.")
+	TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_CAPACITY, "Scheduling a launch consumed fuel early.")
+	TEST_ASSERT(receiver.busy && platform.busy, "The countdown did not reserve both pads.")
+	TEST_ASSERT(!pod.complete_scheduled_launch(), "The pod departed before its ten-second deadline.")
+	var/mob/living/carbon/human/passenger
+	if(istype(pod, /obj/structure/supply_pod/personnel))
+		var/obj/structure/supply_pod/personnel/personnel = pod
+		passenger = new(get_step(receiver, SOUTH))
+		TEST_ASSERT(personnel.board_person(passenger, passenger), "A passenger could not board during the countdown.")
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(pod.complete_scheduled_launch(), "The countdown did not launch its pod after the deadline.")
+	TEST_ASSERT(!computer.landing_alarm.on, "The departure alarm did not stop after takeoff.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_LAUNCHING, "The delayed launch did not enter the normal launch animation.")
+	TEST_ASSERT_EQUAL(pod.fuel, SUPPLY_POD_FUEL_PER_FLIGHT, "The delayed launch consumed the wrong fuel quantity.")
+	pod.finish_transit(platform)
+	pod.finish_landing()
+	TEST_ASSERT(return_computer.schedule_launch(platform, "send", list(), null), "The return countdown could not start.")
+	TEST_ASSERT(return_computer.landing_alarm.on, "The return countdown did not start its origin alarm.")
+	TEST_ASSERT(pod.cancel_scheduled_launch(), "The return countdown could not be cancelled.")
+	TEST_ASSERT(!return_computer.landing_alarm.on, "Cancelling the return countdown left its alarm running.")
+	TEST_ASSERT(!receiver.busy && !platform.busy, "Cancelling the countdown left a pad busy.")
+	TEST_ASSERT(platform.has_valid_connection(receiver), "Cancelling a return disconnected its pod.")
+	TEST_ASSERT(return_computer.schedule_launch(platform, "send", list(), null), "The return could not be scheduled again.")
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(pod.complete_scheduled_launch(), "The delayed return did not launch.")
+	pod.finish_transit(receiver)
+	pod.finish_landing()
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list(), null), "The late-validation countdown could not start.")
+	// Simulate fuel being lost after the countdown was armed.
+	pod.fuel = 0
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(!pod.complete_scheduled_launch(), "The delayed launch did not recheck its fuel at departure.")
+	TEST_ASSERT(!computer.landing_alarm.on, "A refused delayed launch left its departure alarm running.")
+	TEST_ASSERT(!receiver.busy && !platform.busy && !pod.scheduled_launch_timer, "A refused delayed launch left reservations or its timer behind.")
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list(), null), "The computer deletion countdown could not start.")
+	qdel(computer)
+	TEST_ASSERT(!pod.scheduled_launch_timer && !receiver.busy && !platform.busy, "Deleting the controlling computer left its launch armed.")
+	computer = new(receiver.get_console_turf())
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list(), null), "The platform deletion countdown could not start.")
+	qdel(platform)
+	TEST_ASSERT(!pod.scheduled_launch_timer && !receiver.busy, "Deleting the destination left its delayed launch armed.")
+	TEST_ASSERT(!computer.landing_alarm.on, "Deleting the destination left the departure alarm running.")
+	TEST_ASSERT_EQUAL(pod.current_endpoint, receiver, "A cancelled countdown moved the pod away from its origin.")
+	qdel(pod)
+	if(passenger)
+		qdel(passenger)
+	qdel(computer)
+	qdel(return_computer)
+	qdel(receiver)
+	TEST_PASS("Launch delays wait ten seconds, allow boarding, preserve return routes, recheck fuel, and clean up on cancellation/deletion.")
+	return TRUE
 
 /datum/unit_test/supply_pod_fuel
 	name = "CARGO: Computers refuel pods from replaceable hydrogen tanks and preserve return fuel"
@@ -868,7 +1022,19 @@
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "A refused drop changed the pod's state.")
 	TEST_ASSERT_EQUAL(pod.get_remaining_flights(), 1, "A refused drop consumed fuel.")
 	QDEL_LIST(obstructions)
-	TEST_ASSERT(receiver.launch_drop(zone, null), "The pod could not depart for an existing clear landing zone.")
+	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
+	computer.delayed_launch = TRUE
+	TEST_ASSERT(computer.schedule_launch(receiver, "drop", list("ref" = REF(zone)), null), "The one-way delivery could not be scheduled.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The one-way delivery departed before its countdown.")
+	site.forceMove(locate(9, 5, test_z))
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(!pod.complete_scheduled_launch(), "The delayed delivery launched after its site moved out of range.")
+	TEST_ASSERT_EQUAL(pod.get_remaining_flights(), 1, "The cancelled delivery consumed fuel.")
+	TEST_ASSERT(!receiver.busy, "The cancelled delivery left its receiver busy.")
+	site.forceMove(locate(6, 5, test_z))
+	TEST_ASSERT(computer.schedule_launch(receiver, "drop", list("ref" = REF(zone)), null), "The one-way delivery could not be scheduled again.")
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(pod.complete_scheduled_launch(), "The pod could not depart for an existing clear landing zone after its countdown.")
 	TEST_ASSERT_EQUAL(pod.get_fuel_amount(), 0, "A one-way drop did not consume exactly one flight's fuel.")
 	TEST_ASSERT(pod.drop_landing_turf in expected_turfs, "The randomly selected landing tile was outside the zone.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure lost the delivery's cargo.")
@@ -917,6 +1083,7 @@
 	qdel(returning)
 	qdel(cargo)
 	qdel(pod)
+	qdel(computer)
 	qdel(receiver)
 	qdel(zone)
 	qdel(source_nav)
@@ -1000,6 +1167,97 @@
 	qdel(second)
 	qdel(third)
 	TEST_PASS("Personnel pods carry two people with equipment, reject cargo, provide breathing air, and release passengers on destruction.")
+	return TRUE
+
+/mob/living/atom_say_test_listener/supply_pod/finish_say_message(datum/say_message/msg)
+	return
+
+/datum/unit_test/personnel_pod_speech
+	name = "CARGO: Airborne personnel pods contain local speech but preserve radio communication"
+	groups = list("map", "overmap", "speech")
+
+/datum/unit_test/personnel_pod_speech/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the pod speech test.")
+	var/turf/location = locate(8, 8, test_z)
+	var/obj/structure/supply_pod/personnel/pod = new(location)
+	var/mob/living/atom_say_test_listener/supply_pod/speaker = new(pod)
+	var/mob/living/atom_say_test_listener/supply_pod/passenger = new(pod)
+	var/mob/living/atom_say_test_listener/supply_pod/outsider = new(get_step(location, EAST))
+	var/obj/atom_say_test_receiver/microphone = new(location)
+	speaker.add_language(LANGUAGE_TCB)
+	passenger.add_language(LANGUAGE_TCB)
+	outsider.add_language(LANGUAGE_TCB)
+	var/datum/say_message/message = speaker.build_say_message("Docked cabin speech", GLOB.all_languages[LANGUAGE_TCB])
+	message.message_range = 1
+	TEST_ASSERT(speaker.send_speech(message, list(), 0), "The docked passenger could not speak.")
+	TEST_ASSERT_EQUAL(length(outsider.messages), 1, "The docked pod unexpectedly blocked local speech.")
+	for(var/flight_state in list(SUPPLY_POD_LAUNCHING, SUPPLY_POD_IN_TRANSIT, SUPPLY_POD_ARRIVING, SUPPLY_POD_RECOVERY_PENDING))
+		pod.pod_state = flight_state
+		speaker.messages.Cut()
+		passenger.messages.Cut()
+		outsider.messages.Cut()
+		microphone.received = 0
+		message = speaker.build_say_message("Sealed cabin speech", GLOB.all_languages[LANGUAGE_TCB])
+		message.message_range = 1
+		TEST_ASSERT(speaker.send_speech(message, list(), 0), "An airborne passenger could not speak inside the cabin.")
+		TEST_ASSERT_EQUAL(length(passenger.messages), 1, "The other passenger could not hear speech inside the same pod.")
+		TEST_ASSERT_EQUAL(length(outsider.messages), 0, "Speech escaped the airborne pod.")
+		TEST_ASSERT_EQUAL(microphone.received, 0, "An outside microphone picked up speech from the airborne pod.")
+		passenger.messages.Cut()
+		message = outsider.build_say_message("Outside cabin speech", GLOB.all_languages[LANGUAGE_TCB])
+		message.message_range = 1
+		TEST_ASSERT(outsider.send_speech(message, list(), 0), "The outside speaker could not speak.")
+		TEST_ASSERT_EQUAL(length(passenger.messages), 0, "Outside local speech entered the airborne pod.")
+		message = speaker.build_say_message("Radio transmission", GLOB.all_languages[LANGUAGE_TCB])
+		message.say_mode = SAYMODE_RADIO
+		TEST_ASSERT(outsider.get_clarity(message, FALSE) != CLARITY_NONE, "The sealed cabin also blocked radio speech.")
+	pod.pod_state = SUPPLY_POD_DOCKED
+	TEST_ASSERT(outsider.can_receive_local_speech(speaker), "Touchdown did not restore local speech propagation.")
+	qdel(pod)
+	qdel(speaker)
+	qdel(passenger)
+	qdel(outsider)
+	qdel(microphone)
+	TEST_PASS("Local speech stays inside an airborne pod, including launch/descent/recovery, while passengers retain radio communication.")
+	return TRUE
+
+/datum/unit_test/personnel_pod_internal_mobs
+	name = "CARGO: Personnel pods count installed IPC brains and gestalt nymphs as part of their passenger"
+	groups = list("map", "overmap")
+
+/datum/unit_test/personnel_pod_internal_mobs/start_test()
+	var/test_z = SSatlas.current_map.overmap_z
+	TEST_ASSERT(test_z, "An initialized overmap is required for the internal passenger test.")
+	var/turf/pod_turf = locate(8, 8, test_z)
+	var/obj/structure/supply_pod/personnel/pod = new(pod_turf)
+	var/mob/living/carbon/human/ipc = new(get_step(pod_turf, SOUTH), SPECIES_IPC_G1)
+	var/obj/item/organ/internal/machine/posibrain/brain = ipc.internal_organs_by_name[BP_BRAIN]
+	TEST_ASSERT(istype(brain), "The G1 passenger did not receive a positronic brain.")
+	TEST_ASSERT_NOTNULL(brain.stored_mmi?.brainmob, "The G1 passenger has no internal MMI brain mob.")
+	TEST_ASSERT(pod.board_person(ipc, ipc), "The G1 passenger could not board.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 1, "The G1's brain occupied an extra seat.")
+	TEST_ASSERT(length(pod.get_all_contents_of_type(/mob/living)) > 1, "The regression fixture did not include the G1's nested brain mob.")
+	TEST_ASSERT(pod.can_launch_payload(null), "The G1's installed positronic brain prevented launch.")
+	var/obj/item/mmi/digital/posibrain/carried_brain = new(ipc)
+	TEST_ASSERT(!pod.can_launch_payload(null), "A separately carried positronic brain was mistaken for an installed organ.")
+	qdel(carried_brain)
+	var/mob/living/carbon/human/carried_person = new(ipc)
+	TEST_ASSERT(!pod.can_launch_payload(null), "A carried person bypassed the separate-seat requirement.")
+	qdel(carried_person)
+	var/mob/living/carbon/human/gestalt = new(get_step(pod_turf, EAST), SPECIES_DIONA)
+	gestalt.topup_nymphs()
+	TEST_ASSERT(length(gestalt.get_all_contents_of_type(/mob/living)) > 1, "The gestalt passenger has no constituent nymphs.")
+	TEST_ASSERT(pod.board_person(gestalt, gestalt), "The gestalt passenger could not board.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "The body components changed the number of seated passengers.")
+	TEST_ASSERT(pod.can_launch_payload(null), "The gestalt's own nymphs prevented launch.")
+	var/mob/living/carbon/alien/diona/foreign_nymph = new(gestalt)
+	TEST_ASSERT(!pod.can_launch_payload(null), "A carried foreign nymph was mistaken for part of the gestalt.")
+	qdel(foreign_nymph)
+	qdel(pod)
+	qdel(ipc)
+	qdel(gestalt)
+	TEST_PASS("Installed brain mobs and constituent nymphs do not occupy seats; separately carried mobs remain rejected.")
 	return TRUE
 
 /datum/unit_test/personnel_pod_pad_transfer

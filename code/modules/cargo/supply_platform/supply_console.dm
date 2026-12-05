@@ -1,6 +1,6 @@
 /obj/structure/machinery/supply_console
-	name = "supply control computer"
-	desc = "A control computer for a nearby cargo transfer pad."
+	name = "pod control computer"
+	desc = "A control computer for a nearby pod dock or landing platform."
 	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
 	icon_state = "receiver"
 	anchored = TRUE
@@ -10,6 +10,8 @@
 	var/obj/structure/machinery/supply_endpoint/linked_pad
 	var/obj/structure/machinery/rotating_alarm/supply_console/landing_alarm
 	var/obj/item/tank/fuel_tank
+	var/delayed_launch = FALSE
+	var/automatically_named_horizon = FALSE
 
 /obj/structure/machinery/supply_console/Initialize(mapload, d = 0)
 	. = ..()
@@ -125,8 +127,8 @@
 	if(active)
 		AddOverlays(image('icons/obj/machinery/telecomms.dmi', "hub_lights"))
 		AddOverlays(emissive_appearance('icons/obj/machinery/telecomms.dmi', "hub_lights"))
-	var/warn_landing = active && linked_pad.has_incoming_pod()
-	if(landing_alarm && landing_alarm.on != !!warn_landing)
+	var/warn_pod = active && (linked_pad.has_incoming_pod() || linked_pad.has_scheduled_departure())
+	if(landing_alarm && landing_alarm.on != !!warn_pod)
 		landing_alarm.toggle_state()
 
 /obj/structure/machinery/supply_console/proc/is_operational()
@@ -159,6 +161,9 @@
 		return FALSE
 
 	linked_pad = pad
+	if(istype(pad, /obj/structure/machinery/supply_endpoint/receiver/horizon) && name == initial(name))
+		name = "Horizon pod control"
+		automatically_named_horizon = TRUE
 	for(var/obj/structure/machinery/supply_endpoint/bay in pad.get_controlled_pads())
 		bay.linked_console = src
 	power_change()
@@ -167,12 +172,53 @@
 /obj/structure/machinery/supply_console/proc/unlink_pad()
 	var/obj/structure/machinery/supply_endpoint/old_pad = linked_pad
 	linked_pad = null
+	if(automatically_named_horizon)
+		if(name == "Horizon pod control")
+			name = initial(name)
+		automatically_named_horizon = FALSE
 	if(old_pad)
 		for(var/obj/structure/machinery/supply_endpoint/bay in old_pad.get_controlled_pads())
+			var/obj/structure/supply_pod/pod = bay.get_assigned_pod()
+			if(pod?.scheduled_console == src)
+				pod.cancel_scheduled_launch()
 			if(bay.linked_console == src)
 				bay.linked_console = null
 	power_change()
 	return old_pad
+
+/obj/structure/machinery/supply_console/proc/schedule_launch(obj/structure/machinery/supply_endpoint/origin, action, list/params, mob/user)
+	if(!origin || QDELETED(origin))
+		return FALSE
+	var/obj/structure/supply_pod/pod = origin.get_assigned_pod()
+	var/obj/structure/machinery/supply_endpoint/receiver/receiver = pod?.owning_receiver
+	if(!pod || !receiver || !controls_pad(origin) || pod.pod_state != SUPPLY_POD_DOCKED || pod.current_endpoint != origin)
+		return FALSE
+	if(action == "drop")
+		var/obj/effect/shuttle_landmark/zone = locate(params["ref"])
+		var/list/zones = receiver.get_drop_zones()
+		if(origin != receiver || !zones[zone])
+			return FALSE
+		return pod.schedule_launch(src, origin, null, zone, user)
+	var/obj/structure/machinery/supply_endpoint/destination
+	if(origin == receiver)
+		var/obj/structure/machinery/supply_endpoint/receiver/horizon/controller = receiver.get_connection_receiver()
+		if(istype(controller))
+			destination = locate(params["ref"])
+			if(!controller.reserve_platform(receiver, destination, user))
+				return FALSE
+		else
+			destination = receiver.linked_endpoint
+	else
+		destination = receiver
+	if(!destination || !origin.has_valid_connection(destination))
+		if(origin == receiver)
+			receiver.release_pod_route(pod)
+		return FALSE
+	if(!pod.schedule_launch(src, origin, destination, null, user))
+		if(origin == receiver)
+			receiver.release_pod_route(pod)
+		return FALSE
+	return TRUE
 
 /obj/structure/machinery/supply_console/attack_hand(mob/user)
 	. = ..()
@@ -203,6 +249,8 @@
 	data["pad_linked"] = pad_linked
 	data["pad_name"] = linked_pad?.name
 	data["computer_operational"] = is_operational()
+	data["computer_name"] = name
+	data["delayed_launch"] = delayed_launch
 	data["fuel_available"] = get_available_fuel()
 	data["fuel_hydrogen"] = get_available_fuel(GAS_HYDROGEN)
 	data["fuel_phoron"] = get_available_fuel(GAS_PHORON)
@@ -242,12 +290,18 @@
 		return
 	if(action == "eject_fuel_tank")
 		return eject_fuel_tank(ui.user)
+	if(action == "toggle_launch_delay")
+		delayed_launch = !delayed_launch
+		return TRUE
 
 	if(action == "link_pad")
 		var/obj/structure/machinery/supply_endpoint/pad = locate(params["ref"])
 		return link_to_pad(pad, ui.user)
 	if(!has_linked_pad())
 		return
+	if(action == "disconnect_platform" && istype(linked_pad, /obj/structure/machinery/supply_endpoint/receiver/horizon))
+		var/obj/structure/machinery/supply_endpoint/receiver/horizon/receiver = linked_pad
+		return receiver.disconnect_platform(locate(params["ref"]), ui.user)
 	if(action == "unlink_pad")
 		if(linked_pad.any_bay_busy())
 			to_chat(ui.user, SPAN_WARNING("The computer cannot be unlinked while the pad is busy."))
@@ -255,16 +309,23 @@
 		unlink_pad()
 		return TRUE
 	var/obj/structure/machinery/supply_endpoint/target = linked_pad.get_control_target(params)
+	if(action == "cancel_launch")
+		var/obj/structure/supply_pod/pod = target?.get_assigned_pod()
+		if(pod?.scheduled_console == src && pod.scheduled_origin == target)
+			return pod.cancel_scheduled_launch()
+		return FALSE
 	if(!target || target.busy || !target.is_operational())
 		return
+	if(delayed_launch && (action == "send" || action == "drop"))
+		return schedule_launch(target, action, params, ui.user)
 	if(action == "refuel")
 		return refuel_pod(target, ui.user)
 	return target.handle_control_action(action, params, ui.user)
 
 /// A console-mounted beacon, powered by the same supply as its computer.
 /obj/structure/machinery/rotating_alarm/supply_console
-	name = "supply pod landing beacon"
-	desc = "A rotating amber light warning of an incoming supply pod."
+	name = "supply pod warning beacon"
+	desc = "A rotating amber light warning of incoming pods and scheduled launches."
 	dir = NORTH
 	use_power = POWER_USE_OFF
 	density = FALSE

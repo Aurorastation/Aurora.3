@@ -30,6 +30,9 @@
 /obj/structure/supply_pod/personnel/return_air()
 	return cabin_air
 
+/obj/structure/supply_pod/personnel/blocks_local_speech()
+	return pod_state != SUPPLY_POD_DOCKED
+
 /obj/structure/supply_pod/personnel/update_icon()
 	if(get_used_capacity())
 		open = FALSE
@@ -87,9 +90,21 @@
 		if(!ishuman(load))
 			to_chat(user, SPAN_WARNING("[src] only accepts passengers and their carried equipment. Remove loose cargo before launch."))
 			return FALSE
-	if(length(get_all_contents_of_type(/mob/living)) != get_used_capacity())
-		to_chat(user, SPAN_WARNING("Each passenger must occupy their own seat."))
-		return FALSE
+	var/list/seated_mobs = list()
+	for(var/mob/living/carbon/human/person in contents)
+		seated_mobs |= person
+		// Installed organs can contain living implementation mobs, such as an IPC's MMI brain.
+		for(var/obj/item/organ/internal/organ in person.internal_organs)
+			if(organ.owner == person && organ.loc == person)
+				seated_mobs |= organ.get_all_contents_of_type(/mob/living)
+		// A gestalt's constituent nymphs are part of the passenger, not extra passengers.
+		for(var/mob/living/carbon/alien/diona/nymph in person.contents)
+			if(nymph.gestalt == person)
+				seated_mobs |= nymph
+	for(var/mob/living/extra in get_all_contents_of_type(/mob/living))
+		if(!(extra in seated_mobs))
+			to_chat(user, SPAN_WARNING("Each passenger must occupy their own seat."))
+			return FALSE
 	return TRUE
 
 /obj/structure/supply_pod/personnel/attack_hand(mob/user)

@@ -1,9 +1,31 @@
 /obj/structure/machinery/supply_endpoint/platform
-	name = "planetside supply platform"
-	desc = "A deployable cargo platform designed to exchange supply pods with an orbital receiver."
+	name = "planetside pod platform"
+	desc = "A deployable landing platform designed to exchange cargo and personnel pods with a shipboard pod dock."
 	use_power = POWER_USE_OFF
 	requires_external_power = FALSE
 	interact_offline = TRUE
+	/// Persistent controller link; linked_endpoint is only the bay reserved for an active pod visit.
+	var/obj/structure/machinery/supply_endpoint/receiver/horizon/linked_horizon
+
+/obj/structure/machinery/supply_endpoint/platform/Destroy()
+	linked_horizon?.disconnect_platform(src, null, TRUE)
+	return ..()
+
+/obj/structure/machinery/supply_endpoint/platform/is_connected()
+	return linked_horizon || ..()
+
+/obj/structure/machinery/supply_endpoint/platform/connect_endpoint(obj/structure/machinery/supply_endpoint/target, mob/user)
+	if(istype(target, /obj/structure/machinery/supply_endpoint/receiver))
+		var/obj/structure/machinery/supply_endpoint/receiver/receiver = target
+		var/obj/structure/machinery/supply_endpoint/receiver/horizon/controller = receiver.get_connection_receiver()
+		if(istype(controller))
+			return controller.connect_platform(src, user)
+	return ..()
+
+/obj/structure/machinery/supply_endpoint/platform/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint)
+	if(linked_horizon)
+		return linked_horizon.has_bay_route(target, src)
+	return ..()
 
 /obj/structure/machinery/supply_endpoint/platform/is_valid_endpoint_type(obj/structure/machinery/supply_endpoint/target)
 	return istype(target, /obj/structure/machinery/supply_endpoint/receiver)
@@ -18,9 +40,12 @@
 	. = ..()
 	.["endpoint_type"] = "platform"
 	.["receivers"] = list()
+	if(linked_horizon)
+		.["linked"] = TRUE
+		.["linked_id"] = linked_horizon.network_id
 
 	for(var/obj/structure/machinery/supply_endpoint/receiver/receiver in GLOB.supply_receivers)
-		if(!receiver.is_operational() || receiver.linked_endpoint || !within_supply_range(receiver))
+		if(receiver.get_connection_receiver() != receiver || !receiver.can_accept_platform(src) || !within_supply_range(receiver))
 			continue
 		.["receivers"] += list(list(
 			"name" = receiver.name,
@@ -40,6 +65,9 @@
 		if("connect")
 			var/obj/structure/machinery/supply_endpoint/receiver/receiver = locate(params["ref"])
 			if(receiver in GLOB.supply_receivers)
+				receiver = receiver.get_connection_receiver()
+				if(!receiver)
+					return FALSE
 				receiver.begin_alignment(src, user)
 				return TRUE
 		if("disconnect")
@@ -56,6 +84,8 @@
 			return TRUE
 
 /obj/structure/machinery/supply_endpoint/platform/proc/request_disconnect(mob/user)
+	if(linked_horizon)
+		return linked_horizon.disconnect_platform(src, user)
 	if(!linked_endpoint)
 		to_chat(user, SPAN_WARNING("[src] is not connected."))
 		return
@@ -66,7 +96,7 @@
 		to_chat(user, SPAN_WARNING("The connection cannot be broken while a pod is in transit."))
 		return
 	if(receiver.active_pod && receiver.active_pod.current_endpoint != receiver)
-		to_chat(user, SPAN_WARNING("Return the supply pod to the shipboard receiver before disconnecting."))
+		to_chat(user, SPAN_WARNING("Return the supply pod to the shipboard pod dock before disconnecting."))
 		return
 
 	disconnect_endpoint()

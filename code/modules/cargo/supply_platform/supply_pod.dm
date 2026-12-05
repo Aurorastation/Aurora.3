@@ -37,10 +37,19 @@
 	var/fuel = 0
 	/// A pod may contain either hydrogen or phoron, never both.
 	var/phoron_fuel = 0
+	var/scheduled_launch_timer
+	var/scheduled_launch_time = 0
+	var/obj/structure/machinery/supply_console/scheduled_console
+	var/obj/structure/machinery/supply_endpoint/scheduled_origin
+	var/obj/structure/machinery/supply_endpoint/scheduled_destination
+	var/obj/effect/shuttle_landmark/scheduled_drop_zone
+	var/mob/scheduled_user
 
 /obj/structure/supply_pod/Destroy()
+	cancel_scheduled_launch(FALSE)
 	clear_transfer_timers()
 	set_transfer_busy(FALSE)
+	owning_receiver?.release_pod_route(src)
 	if(owning_receiver && owning_receiver.active_pod == src)
 		owning_receiver.active_pod = null
 
@@ -190,6 +199,8 @@
 	return used_capacity
 
 /obj/structure/supply_pod/proc/get_state_name()
+	if(scheduled_launch_time)
+		return "Launch scheduled"
 	switch(pod_state)
 		if(SUPPLY_POD_DOCKED)
 			return "Docked"
@@ -204,6 +215,10 @@
 	return "Unknown"
 
 /obj/structure/supply_pod/proc/get_destination_name()
+	if(scheduled_drop_zone)
+		return scheduled_drop_zone.clean_name
+	if(scheduled_destination)
+		return "[scheduled_destination.name] ([scheduled_destination.network_id])"
 	if(drop_zone)
 		return "[drop_site?.name] - [drop_zone.clean_name]"
 	return transit_destination?.name
@@ -306,8 +321,90 @@
 	to_chat(user, SPAN_NOTICE("Unloaded [unloaded_objects] object\s from [src]."))
 	return TRUE
 
+/obj/structure/supply_pod/proc/get_remaining_launch_delay()
+	return scheduled_launch_time ? CEILING(max(scheduled_launch_time - world.time, 0) / (1 SECOND), 1) : 0
+
+/obj/structure/supply_pod/proc/schedule_launch(obj/structure/machinery/supply_console/computer, obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination, obj/effect/shuttle_landmark/zone, mob/user)
+	if(scheduled_launch_time || pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin || !isturf(loc) || get_turf(src) != origin?.get_docking_turf())
+		return FALSE
+	if(!computer?.is_operational() || !computer.controls_pad(origin) || !origin.is_operational() || origin.busy)
+		return FALSE
+	if(!owning_receiver || QDELETED(owning_receiver) || owning_receiver.active_pod != src || !owning_receiver.is_operational() || owning_receiver.busy)
+		return FALSE
+	if(destination && (zone || destination.busy || !origin.has_valid_connection(destination)))
+		return FALSE
+	if(!destination && (!zone || origin != owning_receiver))
+		return FALSE
+	if(!can_launch_payload(user) || !has_launch_fuel(origin, destination, user))
+		return FALSE
+	scheduled_console = computer
+	scheduled_origin = origin
+	scheduled_destination = destination
+	scheduled_drop_zone = zone
+	scheduled_user = user
+	scheduled_launch_time = world.time + SUPPLY_POD_LAUNCH_DELAY
+	origin.busy = TRUE
+	if(destination)
+		destination.busy = TRUE
+	owning_receiver.busy = TRUE
+	scheduled_launch_timer = addtimer(CALLBACK(src, PROC_REF(complete_scheduled_launch)), SUPPLY_POD_LAUNCH_DELAY, TIMER_STOPPABLE|TIMER_DELETE_ME)
+	computer.update_icon()
+	visible_message(SPAN_NOTICE("[src] is scheduled to launch in [SUPPLY_POD_LAUNCH_DELAY / (1 SECOND)] seconds."))
+	return TRUE
+
+/obj/structure/supply_pod/proc/cancel_scheduled_launch(notify = TRUE, release_route = TRUE)
+	if(!scheduled_launch_time)
+		return FALSE
+	var/obj/structure/machinery/supply_console/computer = scheduled_console
+	if(scheduled_launch_timer)
+		deltimer(scheduled_launch_timer)
+	scheduled_launch_timer = null
+	scheduled_launch_time = 0
+	if(scheduled_origin && !QDELETED(scheduled_origin))
+		scheduled_origin.busy = FALSE
+	if(scheduled_destination && !QDELETED(scheduled_destination))
+		scheduled_destination.busy = FALSE
+	if(owning_receiver && !QDELETED(owning_receiver))
+		owning_receiver.busy = FALSE
+		if(release_route && current_endpoint == owning_receiver)
+			owning_receiver.release_pod_route(src)
+	scheduled_console = null
+	scheduled_origin = null
+	scheduled_destination = null
+	scheduled_drop_zone = null
+	scheduled_user = null
+	if(computer && !QDELETED(computer))
+		computer.update_icon()
+	if(notify)
+		visible_message(SPAN_NOTICE("[src]'s scheduled launch is cancelled."))
+	return TRUE
+
+/obj/structure/supply_pod/proc/complete_scheduled_launch()
+	if(!scheduled_launch_time || world.time < scheduled_launch_time)
+		return FALSE
+	var/obj/structure/machinery/supply_console/computer = scheduled_console
+	var/obj/structure/machinery/supply_endpoint/origin = scheduled_origin
+	var/obj/structure/machinery/supply_endpoint/destination = scheduled_destination
+	var/obj/effect/shuttle_landmark/zone = scheduled_drop_zone
+	var/obj/structure/machinery/supply_endpoint/receiver/receiver = owning_receiver
+	var/mob/user = scheduled_user
+	if(QDELETED(computer) || QDELETED(origin) || QDELETED(receiver) || receiver.active_pod != src)
+		cancel_scheduled_launch()
+		return FALSE
+	if(!computer.is_operational() || !computer.controls_pad(origin) || !origin.is_operational() || current_endpoint != origin || pod_state != SUPPLY_POD_DOCKED || !isturf(loc) || get_turf(src) != origin.get_docking_turf())
+		cancel_scheduled_launch()
+		return FALSE
+	// Unlock only for the existing launch procedures, which revalidate fuel, payload, and destination.
+	cancel_scheduled_launch(FALSE, FALSE)
+	var/launched = zone ? receiver.launch_drop(zone, user) : receiver.launch_pod(origin, destination, user)
+	if(!launched)
+		if(current_endpoint == receiver)
+			receiver.release_pod_route(src)
+		visible_message(SPAN_WARNING("[src]'s scheduled launch is cancelled because its departure checks failed."))
+	return launched
+
 /obj/structure/supply_pod/proc/begin_transit(obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination)
-	if(pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin)
+	if(scheduled_launch_time || pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin)
 		return FALSE
 	if(!can_launch_payload(null))
 		return FALSE
@@ -605,6 +702,7 @@
 	transit_origin = null
 	transit_destination = null
 	remember_recovery_turf(docking_turf)
+	destination?.pod_returned(src)
 	if(drop_zone)
 		one_way_delivery = TRUE
 		if(owning_receiver?.active_pod == src)

@@ -18,6 +18,11 @@ type Receiver = {
   ref: string;
 };
 
+type SupplyPlatform = Receiver & {
+  can_send: BooleanLike;
+  can_disconnect: BooleanLike;
+};
+
 type DropZone = {
   name: string;
   site: string;
@@ -28,6 +33,8 @@ type SupplyEndpointData = {
   pad_linked: BooleanLike;
   pad_name?: string;
   computer_operational: BooleanLike;
+  computer_name: string;
+  delayed_launch: BooleanLike;
   fuel_available: number;
   fuel_hydrogen: number;
   fuel_phoron: number;
@@ -41,6 +48,8 @@ type SupplyEndpointData = {
   busy: BooleanLike;
   linked: BooleanLike;
   linked_id?: string;
+  shared_receiver?: BooleanLike;
+  platforms?: SupplyPlatform[];
   receivers?: Receiver[];
   drop_zones?: DropZone[];
   stored_metal?: number;
@@ -51,6 +60,8 @@ type SupplyEndpointData = {
   pod_exists?: BooleanLike;
   pod_docked: BooleanLike;
   pod_state?: string;
+  pod_launch_scheduled: BooleanLike;
+  pod_launch_eta: number;
   pod_eta: number;
   pod_incoming: BooleanLike;
   pod_destination?: string;
@@ -81,12 +92,12 @@ export const SupplyEndpoint = (props) => {
 
   if (!data.pad_linked) {
     return (
-      <Window theme="hephaestus">
+      <Window title={data.computer_name} theme="hephaestus">
         <Window.Content scrollable>
           <Section
             title={
               <SupplySectionTitle
-                title="Nearby Supply Pads"
+                title="Nearby Landing Pads"
                 hint="Link this computer to a nearby landing pad to operate it."
               />
             }
@@ -115,7 +126,7 @@ export const SupplyEndpoint = (props) => {
   }
 
   return (
-    <Window theme="hephaestus">
+    <Window title={data.computer_name} theme="hephaestus">
       <Window.Content scrollable>
         {!!backendData.bays?.length && (
           <Section title="Receiver Bays">
@@ -148,9 +159,15 @@ export const SupplyEndpoint = (props) => {
                   ? 'Operational'
                   : 'Offline'}
             </LabeledList.Item>
-            <LabeledList.Item label="Linked endpoint">
-              {data.linked_id || 'None'}
-            </LabeledList.Item>
+            {data.shared_receiver ? (
+              <LabeledList.Item label="Connected platforms">
+                {data.platforms?.length || 0} / 2
+              </LabeledList.Item>
+            ) : (
+              <LabeledList.Item label="Linked endpoint">
+                {data.linked_id || 'None'}
+              </LabeledList.Item>
+            )}
           </LabeledList>
           <Button
             mt={1}
@@ -159,7 +176,15 @@ export const SupplyEndpoint = (props) => {
             icon="unlink"
             onClick={() => act('unlink_pad')}
           />
-          {!!data.linked && (
+          <Button.Checkbox
+            mt={1}
+            checked={!!data.delayed_launch}
+            content="Delayed Launch (10s)"
+            tooltip="Wait ten seconds before takeoff. Applies to future launch orders."
+            disabled={!data.computer_operational}
+            onClick={() => act('toggle_launch_delay')}
+          />
+          {!!data.linked && !data.shared_receiver && (
             <Button
               mt={1}
               color="bad"
@@ -169,10 +194,30 @@ export const SupplyEndpoint = (props) => {
               onClick={() => act('disconnect')}
             />
           )}
+          {!!data.shared_receiver && (
+            <Stack vertical mt={1}>
+              {data.platforms?.map((platform) => (
+                <Stack.Item key={platform.ref}>
+                  <Button
+                    fluid
+                    content={`Disconnect ${platform.network_id}`}
+                    tooltip={platform.name}
+                    icon="unlink"
+                    disabled={
+                      !data.computer_operational || !platform.can_disconnect
+                    }
+                    onClick={() =>
+                      act('disconnect_platform', { ref: platform.ref })
+                    }
+                  />
+                </Stack.Item>
+              ))}
+            </Stack>
+          )}
         </Section>
 
         {data.endpoint_type === 'platform' && !data.linked && (
-          <Section title="Available Receivers">
+          <Section title="Available Shipboard Docks">
             {!data.receivers?.length && (
               <NoticeBox>No receiver is currently in range.</NoticeBox>
             )}
@@ -286,6 +331,16 @@ export const SupplyEndpoint = (props) => {
               <LabeledList.Item label="State">
                 {data.pod_state || 'Unavailable'}
               </LabeledList.Item>
+              {!!data.pod_launch_scheduled && (
+                <>
+                  <LabeledList.Item label="Launch in">
+                    {data.pod_launch_eta} seconds
+                  </LabeledList.Item>
+                  <LabeledList.Item label="Destination">
+                    {data.pod_destination}
+                  </LabeledList.Item>
+                </>
+              )}
               {data.pod_eta > 0 && (
                 <>
                   <LabeledList.Item
@@ -320,6 +375,16 @@ export const SupplyEndpoint = (props) => {
             </LabeledList>
             {!!data.pod_docked && (
               <>
+                {!!data.pod_launch_scheduled && (
+                  <Button
+                    mt={1}
+                    color="bad"
+                    icon="ban"
+                    content="Cancel Launch"
+                    disabled={!data.computer_operational}
+                    onClick={() => act('cancel_launch')}
+                  />
+                )}
                 <Stack mt={1}>
                   {!data.pod_personnel && (
                     <Stack.Item>
@@ -341,17 +406,42 @@ export const SupplyEndpoint = (props) => {
                       onClick={() => act('unload')}
                     />
                   </Stack.Item>
-                  <Stack.Item grow>
-                    <Button
-                      fluid
-                      color="good"
-                      content="Send Pod"
-                      disabled={disabled || !data.linked || !data.pod_can_send}
-                      icon="rocket"
-                      onClick={() => act('send')}
-                    />
-                  </Stack.Item>
+                  {!data.shared_receiver && (
+                    <Stack.Item grow>
+                      <Button
+                        fluid
+                        color="good"
+                        content="Send Pod"
+                        disabled={disabled || !data.linked || !data.pod_can_send}
+                        icon="rocket"
+                        onClick={() => act('send')}
+                      />
+                    </Stack.Item>
+                  )}
                 </Stack>
+                {!!data.shared_receiver && (
+                  <Stack vertical mt={1}>
+                    {!data.platforms?.length && (
+                      <Stack.Item>
+                        <NoticeBox>
+                          No planetside platforms are connected.
+                        </NoticeBox>
+                      </Stack.Item>
+                    )}
+                    {data.platforms?.map((platform) => (
+                      <Stack.Item key={platform.ref}>
+                        <Button
+                          fluid
+                          color="good"
+                          content={`Send to ${platform.name} — ${platform.network_id}`}
+                          icon="rocket"
+                          disabled={disabled || !platform.can_send}
+                          onClick={() => act('send', { ref: platform.ref })}
+                        />
+                      </Stack.Item>
+                    ))}
+                  </Stack>
+                )}
               </>
             )}
           </Section>

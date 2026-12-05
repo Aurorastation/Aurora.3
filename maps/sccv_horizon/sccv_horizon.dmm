@@ -12919,6 +12919,19 @@
 /area/horizon/maintenance/deck_1/operations/starboard)
 "bGL" = (
 /obj/structure/railing/mapped,
+/obj/structure/platform/ledge{
+	dir = 1
+	},
+/obj/structure/platform/ledge,
+/obj/structure/platform/ledge{
+	dir = 4
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 5
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 10
+	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/starboard)
 "bGP" = (
@@ -14837,6 +14850,10 @@
 	},
 /obj/structure/table/steel,
 /obj/structure/machinery/cell_charger,
+/obj/item/asteroid_tether_beacon_kit{
+	pixel_y = 9;
+	pixel_x = 3
+	},
 /turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
 "bUa" = (
@@ -17246,6 +17263,19 @@
 	},
 /area/centcom/specops)
 "ckB" = (
+/obj/structure/platform/ledge,
+/obj/structure/platform/ledge{
+	dir = 1
+	},
+/obj/structure/platform/ledge{
+	dir = 8
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 9
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 6
+	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/starboard)
 "ckI" = (
@@ -26522,6 +26552,9 @@
 /obj/structure/machinery/recharger{
 	pixel_x = 6;
 	pixel_y = 6
+	},
+/obj/item/supply_platform_kit{
+	pixel_y = 2
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
@@ -79135,6 +79168,16 @@
 /obj/effect/floor_decal/industrial/warning/full,
 /turf/simulated/floor/plating,
 /area/horizon/operations/mining_main/refinery)
+"khm" = (
+/obj/structure/railing/mapped,
+/obj/structure/platform/ledge{
+	dir = 1
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 4
+	},
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/starboard)
 "khq" = (
 /obj/effect/floor_decal/spline/plain{
 	dir = 4
@@ -94277,6 +94320,19 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/xenoarch/presentation)
+"mch" = (
+/obj/structure/railing/mapped,
+/obj/structure/platform/ledge{
+	dir = 1
+	},
+/obj/structure/platform/ledge{
+	dir = 8
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 6
+	},
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/starboard)
 "mci" = (
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
@@ -137364,6 +137420,16 @@
 "rBJ" = (
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/reactor/indra/smes)
+"rBN" = (
+/obj/structure/platform/ledge,
+/obj/structure/platform/ledge{
+	dir = 8
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 9
+	},
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/starboard)
 "rBO" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/random/maintenance_junk_or_loot,
@@ -142050,6 +142116,19 @@
 /obj/structure/machinery/camera/network/third_deck{
 	c_tag = "Third Deck - Starboard Lounge Entrance";
 	dir = 1
+	},
+/obj/structure/platform/ledge,
+/obj/structure/platform/ledge{
+	dir = 1
+	},
+/obj/structure/platform/ledge{
+	dir = 4
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 10
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 5
 	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/starboard)
@@ -185667,6 +185746,10 @@
 /area/horizon/security/forensic_laboratory)
 "xDB" = (
 /obj/structure/machinery/light,
+/obj/structure/platform/ledge,
+/obj/structure/platform/ledge{
+	dir = 1
+	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/starboard)
 "xDC" = (
@@ -187008,6 +187091,16 @@
 	},
 /turf/simulated/floor/holofloor/wood,
 /area/horizon/holodeck/source_chapel)
+"xMN" = (
+/obj/structure/platform/ledge,
+/obj/structure/platform/ledge{
+	dir = 4
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 5
+	},
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/starboard)
 "xMO" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/alarm/east,
@@ -346330,8 +346423,8 @@ sAQ
 jIL
 aYG
 cRZ
-ckB
-bGL
+xMN
+khm
 kWI
 mec
 xDB
@@ -346587,8 +346680,8 @@ axH
 jIL
 aaK
 jWm
-ckB
-bGL
+rBN
+mch
 dni
 mec
 ckB

@@ -1,6 +1,6 @@
 /obj/item/supply_platform_kit
-	name = "folded supply platform"
-	desc = "A compact deployment pack containing a planetside supply pad and its control computer. It requires a clear five-by-five area."
+	name = "folded planetside pod platform"
+	desc = "A compact deployment pack containing a planetside pod platform and its control computer. It requires a clear five-by-five area."
 	icon = 'icons/obj/hoists.dmi'
 	icon_state = "hoist_case"
 	w_class = WEIGHT_CLASS_BULKY
@@ -11,8 +11,8 @@
 	var/list/placement_preview_images = list()
 
 /obj/item/supply_platform_kit/receiver
-	name = "folded supply receiver"
-	desc = "A compact deployment pack containing a shipboard supply pad and its control computer. It requires a clear five-by-five area."
+	name = "folded shipboard pod dock"
+	desc = "A compact deployment pack containing a shipboard pod dock and its control computer. It requires a clear five-by-five area."
 	pad_type = /obj/structure/machinery/supply_endpoint/receiver
 
 /obj/item/supply_platform_kit/Destroy()

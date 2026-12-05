@@ -41,6 +41,9 @@
 		computer.link_to_pad(src)
 
 /obj/structure/machinery/supply_endpoint/Destroy()
+	var/obj/structure/supply_pod/scheduled_pod = get_assigned_pod()
+	if(scheduled_pod && (scheduled_pod.scheduled_origin == src || scheduled_pod.scheduled_destination == src))
+		scheduled_pod.cancel_scheduled_launch()
 	var/obj/structure/machinery/supply_endpoint/receiver/receiver
 	if(istype(src, /obj/structure/machinery/supply_endpoint/receiver))
 		receiver = src
@@ -210,11 +213,11 @@
 		to_chat(user, SPAN_WARNING("One of the endpoints is currently busy."))
 		return FALSE
 
-	if(linked_endpoint)
+	if(is_connected())
 		to_chat(user, SPAN_WARNING("[src] is already connected to another endpoint."))
 		return FALSE
 
-	if(target.linked_endpoint)
+	if(target.is_connected())
 		to_chat(user, SPAN_WARNING("[target] is already connected to another endpoint."))
 		return FALSE
 
@@ -227,6 +230,9 @@
 		return FALSE
 
 	return TRUE
+
+/obj/structure/machinery/supply_endpoint/proc/is_connected()
+	return !!linked_endpoint
 
 /obj/structure/machinery/supply_endpoint/proc/connect_endpoint(obj/structure/machinery/supply_endpoint/target, mob/user)
 	if(!can_connect_to(target, user))
@@ -322,6 +328,8 @@
 	data["pod_exists"] = !!pod
 	data["pod_docked"] = pod && pod.pod_state == SUPPLY_POD_DOCKED && pod.current_endpoint == src
 	data["pod_state"] = pod?.get_state_name()
+	data["pod_launch_scheduled"] = !!pod?.scheduled_launch_time
+	data["pod_launch_eta"] = pod ? pod.get_remaining_launch_delay() : 0
 	data["pod_open"] = pod?.open
 	data["pod_personnel"] = istype(pod, /obj/structure/supply_pod/personnel)
 	data["pod_capacity"] = pod ? pod.get_used_capacity() : 0
@@ -340,6 +348,9 @@
 
 /obj/structure/machinery/supply_endpoint/proc/get_assigned_pod()
 	return null
+
+/obj/structure/machinery/supply_endpoint/proc/pod_returned(obj/structure/supply_pod/pod)
+	return
 
 /// A multi-bay receiver exposes each bay as an independent transfer endpoint.
 /obj/structure/machinery/supply_endpoint/proc/get_controlled_pads()
@@ -368,6 +379,13 @@
 	for(var/obj/structure/machinery/supply_endpoint/pad in get_controlled_pads())
 		var/obj/structure/supply_pod/pod = pad.get_assigned_pod()
 		if(pod && pod.arrival_warned && pod.transit_destination == pad)
+			return TRUE
+	return FALSE
+
+/obj/structure/machinery/supply_endpoint/proc/has_scheduled_departure()
+	for(var/obj/structure/machinery/supply_endpoint/pad in get_controlled_pads())
+		var/obj/structure/supply_pod/pod = pad.get_assigned_pod()
+		if(pod && pod.scheduled_launch_time && pod.scheduled_origin == pad)
 			return TRUE
 	return FALSE
 
