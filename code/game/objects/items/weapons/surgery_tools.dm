@@ -273,7 +273,7 @@
 	update_icon()
 
 /obj/item/storage/box/fancy/tray/attack_hand(mob/user as mob)
-	. = ..()
+	SHOULD_CALL_PARENT(FALSE) // Clicking opens the tray; dragging handles pickup.
 	if(ishuman(user))
 		src.open(user)
 

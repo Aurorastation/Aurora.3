@@ -69,8 +69,10 @@ movement. Both turfs' `CanZPass()` and destination collision checks must allow
 the crossing. Blocked or anchored targets stay behind and their grips release.
 The client movement hook handles ordinary horizontal dragging only.
 Stair ascents use the opening above the lower step and the stair exit, so a solid
-floor beside the opening does not prevent following the staircase. Stairs do not
-run a second independent grab-moving loop.
+floor beside the opening does not prevent following the staircase. When a load
+reaches the lower step before its holder, a valid grip on that unanchored load
+allows the holder to descend onto the same step. Other obstacles still block the
+descent. Stairs do not run a second independent grab-moving loop.
 
 Hand rendering resolves handedness from the slot's sprite mapping or the species'
 limb mapping. All occupied slots on a side contribute overlays; an empty or

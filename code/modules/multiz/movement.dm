@@ -350,9 +350,15 @@
 	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
 		return FALSE
 
+	// A load can reach the lower step first when falling processes it before its holder.
+	var/mob/living/holder = astype(src)
+	var/descending_stairs = locate(/obj/structure/stairs, below)
 	// See if something prevents us from falling.
 	for (var/atom/A in below)
 		if(!A.CanPass(src, dest))
+			var/atom/movable/load = astype(A)
+			if(descending_stairs && holder && load && !load.anchored && !load.buckled_to && load.has_push_grip(holder))
+				continue
 			return FALSE
 
 	// True otherwise.

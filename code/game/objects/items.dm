@@ -123,6 +123,8 @@
 
 	/// Boolean, mostly for Ninja code at this point but basically will not allow the item to be removed if set to `FALSE`
 	var/canremove = TRUE
+	/// Allow dropping a non-removable deployed tool to run its dropped() retraction.
+	var/can_drop_to_retract = FALSE
 
 	/// If `FALSE`, this item/weapon cannot become embedded in people when you hit them with it
 	var/can_embed = TRUE
@@ -408,7 +410,8 @@
 
 /// Shared pickup path, without item-specific activation or manipulation.
 /obj/item/proc/try_pickup(mob/user)
-	if(!user)
+	// Mounted items may still handle clicks, but must never enter a carrying slot.
+	if(!user || anchored)
 		return
 	if(ishuman(user))
 		if(iszombie(user))
@@ -426,7 +429,8 @@
 			return
 	if(!user.can_fine_manipulate() && !mob_can_equip(user, user.get_active_held_item_slot()))
 		return
-	if(!do_additional_pickup_checks(user))
+	// Additional checks may sleep; the item could be secured or deleted meanwhile.
+	if(!do_additional_pickup_checks(user) || QDELETED(src) || anchored)
 		return
 	var/obj/item/storage/S
 	var/storage_depth_matters = TRUE
@@ -853,7 +857,7 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 	return TRUE
 
 /obj/item/proc/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
-	return slot && M && canremove && M.slot_is_accessible(slot, src, disable_warning ? null : M)
+	return slot && M && (canremove || (dropping && can_drop_to_retract)) && M.slot_is_accessible(slot, src, disable_warning ? null : M)
 
 // override for give shenanigans
 /obj/item/proc/on_give(var/mob/giver, var/mob/receiver)

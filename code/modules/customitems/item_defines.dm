@@ -248,7 +248,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/fluff)
 		icon_state = "stand"
 
 /obj/item/fluff/tokash_spear/attack_hand(var/mob/user)
-	. = ..()
+	SHOULD_CALL_PARENT(FALSE) // Remove the spearhead without picking up its stand; dragging handles pickup.
 	if(has_spear)
 		to_chat(user, SPAN_NOTICE("You remove the spearhead from \the [src]."))
 		var/obj/item/fluff/tokash_spearhead/piece = new(get_turf(user))

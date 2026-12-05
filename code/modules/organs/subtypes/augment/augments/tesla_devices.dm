@@ -945,6 +945,7 @@
 	var/obj/item/robotanalyzer/augment/tesla/probe = new(owner)
 	probe.source_augment = src
 	probe.canremove = FALSE
+	probe.can_drop_to_retract = TRUE
 	if(!owner.put_in_hands(probe))
 		to_chat(owner, SPAN_WARNING("You need an empty hand to deploy your diagnostic probe."))
 		return FALSE

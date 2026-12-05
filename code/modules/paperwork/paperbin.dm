@@ -56,7 +56,7 @@
 	return
 
 /obj/item/paper_bin/attack_hand(mob/user as mob)
-	. = ..()
+	SHOULD_CALL_PARENT(FALSE) // Dispense paper without picking up the bin; dragging handles pickup.
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/obj/item/organ/external/temp = H.get_active_hand_organ()

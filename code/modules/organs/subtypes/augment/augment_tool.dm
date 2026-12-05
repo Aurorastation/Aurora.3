@@ -31,6 +31,7 @@
 
 	var/obj/item/M = new augment_type(owner)
 	M.canremove = FALSE
+	M.can_drop_to_retract = TRUE
 	M.item_flags |= ITEM_FLAG_NO_MOVE
 	owner.equip_to_slot(M, aug_slot)
 	var/obj/item/organ/O = owner.organs_by_name[parent_organ]

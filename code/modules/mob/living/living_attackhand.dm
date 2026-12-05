@@ -61,7 +61,8 @@
 	return TRUE
 
 /mob/living/proc/try_awaken(mob/living/user)
-	if(!istype(user))
+	// Animals and other non-humanoids handle help interactions in their own handlers.
+	if(!ishuman(src) || !istype(user))
 		return FALSE
 
 	var/obj/item/uniform = get_equipped_item(slot_w_uniform_str)
@@ -70,9 +71,7 @@
 
 	var/mob/living/carbon/human/human_src = src
 	var/mob/living/carbon/human/tapper = user
-	var/show_ssd = TRUE
-	if(istype(human_src))
-		show_ssd = human_src.species.show_ssd
+	var/show_ssd = human_src.species.show_ssd
 
 	if(!client && !teleop && show_ssd)
 		if(human_src.bg)

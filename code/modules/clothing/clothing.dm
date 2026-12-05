@@ -503,10 +503,11 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 	set_dir(O.dir)
 
 /obj/item/clothing/ears/offear/attack_hand(mob/living/carbon/human/H)
-	. = ..()
-	var/obj/item/clothing/ears/OE = (H.l_ear == src ? H.r_ear : H.l_ear)
-	OE.attack_hand(H)
-	qdel(src)
+	SHOULD_CALL_PARENT(FALSE) // The real ear item handles removing both occupied ear slots.
+	if(!istype(H) || loc != H || (H.l_ear != src && H.r_ear != src))
+		return
+	var/obj/item/OE = (H.l_ear == src ? H.r_ear : H.l_ear)
+	return OE?.attack_hand(H)
 
 /obj/item/clothing/ears/offear/attackby(obj/item/attacking_item, mob/user)
 	var/mob/living/carbon/human/H = loc // we will never not be on a humanoid
