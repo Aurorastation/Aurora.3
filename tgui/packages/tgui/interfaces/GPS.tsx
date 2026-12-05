@@ -73,7 +73,7 @@ export const GPS = (props) => {
             <LabeledList>
               <LabeledList.Item label="Modes">
                 <Button
-                  icon="upload"
+                  icon="tower-broadcast"
                   selected={data.transmitting}
                   color={data.transmitting ? 'good' : 'bad'}
                   content="TX"
@@ -88,7 +88,7 @@ export const GPS = (props) => {
                   mr={1}
                 />
                 <Button
-                  icon="download"
+                  icon="satellite"
                   selected={data.receiving}
                   color={data.receiving ? 'good' : 'bad'}
                   content="RX"
@@ -119,7 +119,6 @@ export const GPS = (props) => {
             <LabeledControls.Item label="Set New Tag">
               <Input
                 placeholder={data.own_tag}
-                disabled={!data.powered}
                 onChange={(value) => act('tag', { tag: value })}
               />
             </LabeledControls.Item>

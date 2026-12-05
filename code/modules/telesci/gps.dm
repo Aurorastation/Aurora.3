@@ -338,11 +338,6 @@ GLOBAL_LIST_EMPTY(gps_list)
 			if(uses_device_cell)
 				set_modes(transmitting, !receiving, usr)
 			return TRUE
-
-	if(!is_operational())
-		return FALSE
-
-	switch(action)
 		if("tag")
 			var/set_tag = uppertext(copytext(sanitize(params["tag"]), 1, 8))
 
@@ -367,6 +362,10 @@ GLOBAL_LIST_EMPTY(gps_list)
 
 			return TRUE
 
+	if(!is_operational())
+		return FALSE
+
+	switch(action)
 		if("add_tag")
 			if(!is_receiving())
 				return FALSE
