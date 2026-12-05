@@ -126,8 +126,8 @@
 	/// `> 100`: 1 guaranteed dirt per 100, plus the remainder as a chance for an extra (150 = 1 guaranteed + 50% chance for a 2nd).
 	var/generate_dirt = null
 
-	/// Mapped floors in this area start without gas unless they override map_airless.
-	var/turfs_airless = FALSE
+	/// TRUE starts mapped floors in vacuum, FALSE keeps their normal gas, null inherits the template default.
+	var/turfs_airless
 
 /**
  * Don't move this to Initialize(). Things in here need to run before SSatoms does.
