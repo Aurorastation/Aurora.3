@@ -54,8 +54,9 @@
  *
  * preferred_skill_component is used by specialized planners to ask whether a
  * step can be performed using their skill. Live surgery leaves it unset.
+ * tool is the actual item used in live surgery, including donor organs and limbs.
  */
-/singleton/surgery_step/proc/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component)
+/singleton/surgery_step/proc/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
 	var/list/effective_skill_requirements = get_skill_requirements(user, target)
 	if(preferred_skill_component && (!effective_skill_requirements || isnull(effective_skill_requirements[preferred_skill_component])))
 		return null
@@ -86,6 +87,24 @@
 	var/list/requirements = list()
 	requirements[selected_skill] = required_level
 	return requirements
+
+/** Selects skills from the organ being handled, independently of its owner's species. */
+/singleton/surgery_step/proc/get_organ_surgery_skill_requirements(mob/living/user, obj/item/organ/organ, required_level, preferred_skill_component)
+	if(!istype(organ))
+		return null
+	var/list/permitted_skills = list()
+	add_organ_surgery_skills(organ, permitted_skills)
+	return get_alternative_surgery_skill_requirements(user, permitted_skills, required_level, preferred_skill_component)
+
+/singleton/surgery_step/proc/add_organ_surgery_skills(obj/item/organ/organ, list/permitted_skills)
+	if(BP_IS_ROBOTIC(organ) || organ.robotic >= ROBOTIC_MECHANICAL)
+		permitted_skills |= ROBOTICS_SKILL_COMPONENT
+	else if(organ.organ_tag == BP_BRAIN \
+		|| (organ.status & ORGAN_ASSISTED) \
+		|| organ.robotic >= ROBOTIC_ASSISTED)
+		permitted_skills |= list(SURGERY_SKILL_COMPONENT, ROBOTICS_SKILL_COMPONENT)
+	else
+		permitted_skills |= SURGERY_SKILL_COMPONENT
 
 /// Returns the time required to perform this step after step-specific user and target modifiers.
 /singleton/surgery_step/proc/get_surgery_time(mob/living/user, mob/living/carbon/human/target)
@@ -183,7 +202,9 @@
 		if(!S.tool_quality(tool))
 			continue
 		is_surgery_tool = TRUE
-		if(S.can_use(user, M, zone, tool))
+		var/can_use = S.can_use(user, M, zone, tool)
+		// SURGERY_FAILURE is negative and must not be treated as permission to operate.
+		if(can_use && can_use != SURGERY_FAILURE)
 			LAZYSET(possible_surgeries, S, TRUE)
 
 	// Which surgery, if any, do we actually want to do?
@@ -247,7 +268,7 @@
 			SEND_SIGNAL(user, COMSIG_GET_SURGERY_SUCCESS_MODIFIERS, M, &success_rate, &duration)
 
 			// Skill modifier checks
-			var/list/effective_skill_requirements = S.get_surgery_skill_requirements(user, M, zone)
+			var/list/effective_skill_requirements = S.get_surgery_skill_requirements(user, M, zone, null, tool)
 			for (var/skill_comp, required_level in effective_skill_requirements)
 				var/skill_level = GET_SKILL_LEVEL(user, skill_comp)
 				// Null condition handles NPCs and Antags that won't have the skill setup.

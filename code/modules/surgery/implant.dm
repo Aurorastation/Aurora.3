@@ -8,6 +8,9 @@
 	priority = 1
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
+/singleton/surgery_step/cavity/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
+	return get_organ_surgery_skill_requirements(user, target.get_organ(target_zone), SKILL_LEVEL_TRAINED, preferred_skill_component)
+
 /singleton/surgery_step/cavity/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
 		return FALSE
@@ -157,7 +160,7 @@
 	base_surgery_time = 8 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
-/singleton/surgery_step/cavity/implant_removal/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component)
+/singleton/surgery_step/cavity/implant_removal/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
 	// Implant, embedded-object, and shrapnel extraction can all use either
 	// organic surgical training or robotics training.
 	return get_alternative_surgery_skill_requirements(
