@@ -1,0 +1,5 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Fixed commanded animals, including Columbo, failing to acquire and attack targets when ordered."
+  - bugfix: "Stay, stop, and follow orders now cancel an animal's previous target."

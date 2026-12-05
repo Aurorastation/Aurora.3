@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/voidtamer_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "voidtamer_crew"
 	name = "Voidtamer Crew"
 	desc = "Dionae crew of a Voidtamer vessel."
@@ -31,6 +32,7 @@
 	return list(/datum/access/away/voidtamer_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/voidtamer_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "voidtamer_captain"
 	name = "Voidtamer Captain"
 	desc = "Captain of a Voidtamer vessel."

@@ -76,8 +76,50 @@
 		if(car.flying)
 			buckled_to.Move(destination)
 			return TRUE
-	// Actually move.
-	Move(destination)
+
+	// Keep each load's horizontal position while moving it to the connected deck.
+	var/list/loads = list()
+	if(pulling)
+		loads |= pulling
+	for(var/obj/item/grab/G in list(l_hand, r_hand))
+		if(G.affecting && G.affecting.buckled_to != src)
+			loads |= G.affecting
+	var/list/load_destinations = list()
+	for(var/atom/movable/load in loads)
+		if(!isturf(load.loc) || load.z != start.z || get_dist(src, load) > 1 || load.anchored || load.buckled_to)
+			to_chat(src, SPAN_WARNING("You cannot bring \the [load] with you."))
+			return FALSE
+		var/turf/load_start = get_turf(load)
+		var/turf/load_destination = direction == UP ? GET_TURF_ABOVE(load_start) : GET_TURF_BELOW(load_start)
+		if(!load_destination || load_destination.z != destination.z || !load_start.CanZPass(load, direction) || !load_destination.CanZPass(load, direction))
+			to_chat(src, SPAN_WARNING("There is no clear passage for \the [load]."))
+			return FALSE
+		for(var/atom/blocker in load_destination)
+			if(!blocker.CanPass(load, load_start, 1.5, 0))
+				to_chat(src, SPAN_WARNING("\The [blocker] blocks \the [load]."))
+				return FALSE
+		load_destinations[load] = load_destination
+
+	// Move() handles planar dragging, which would otherwise drop or move the pull incorrectly.
+	var/atom/movable/vertical_pull = pulling
+	pulling = null
+	var/moved = Move(destination, direction)
+	if(!QDELETED(vertical_pull) && vertical_pull.pulledby == src && !pulling)
+		pulling = vertical_pull
+		if(pullin)
+			pullin.icon_state = "pull1"
+	if(!moved)
+		return FALSE
+	for(var/atom/movable/load in load_destinations)
+		if(QDELETED(load))
+			continue
+		var/turf/load_destination = load_destinations[load]
+		if(load.loc == load_destination)
+			continue
+		if(!load.Move(load_destination, direction))
+			to_chat(src, SPAN_WARNING("You could not bring \the [load] with you."))
+			if(pulling == load)
+				stop_pulling()
 	return TRUE
 
 /mob/living/carbon/human/zMove(direction)
@@ -85,13 +127,7 @@
 		var/mob/living/heavy_vehicle/mech = loc
 		mech.zMove(direction)
 		return
-	. = ..()
-	if(.)
-		for(var/obj/item/grab/G in list(l_hand, r_hand))
-			if(G.state >= GRAB_NECK) //strong grip
-				if(G.affecting && !(G.affecting.buckled_to))
-					G.affecting.Move(get_turf(src))
-					visible_message(SPAN_WARNING("[src] pulls [G.affecting] [direction & UP ? "upwards" : "downwards"]!"))
+	return ..()
 
 /mob/living/zMove(direction)
 	if (is_ventcrawling)
@@ -306,6 +342,9 @@
 	if(anchored)
 		return FALSE
 
+	if(is_supported_by_holder(dest))
+		return FALSE
+
 	// Lattices, ladders, and stairs stop things from falling.
 	if(locate(/obj/structure/lattice, dest) || locate(/obj/structure/stairs, dest))
 		return FALSE
@@ -324,6 +363,37 @@
 
 	// True otherwise.
 	return TRUE
+
+/// Prevent circular pulls or grabs from providing their own fall support.
+/atom/movable/var/tmp/checking_holder_support = FALSE
+
+/atom/movable/proc/is_supported_by_holder(turf/dest = src.loc)
+	if(checking_holder_support || !isturf(dest))
+		return FALSE
+	var/list/holders = list()
+	if(ismob(pulledby))
+		var/mob/puller = pulledby
+		if(puller.pulling == src)
+			holders |= puller
+	if(ismob(src))
+		var/mob/held_mob = src
+		for(var/obj/item/grab/G in held_mob.grabbed_by)
+			if(!QDELETED(G) && G.affecting == src && G.assailant && (G.assailant.l_hand == G || G.assailant.r_hand == G))
+				holders |= G.assailant
+	checking_holder_support = TRUE
+	var/supported = FALSE
+	for(var/mob/holder in holders)
+		if(holder == src || QDELETED(holder) || !isturf(holder.loc) || holder.z != dest.z || get_dist(holder, dest) > 1 || holder.incapacitated())
+			continue
+		var/turf/holder_turf = get_turf(holder)
+		var/turf/holder_below = GET_TURF_BELOW(holder_turf)
+		if(!holder.has_gravity() || !holder_below || !holder.can_fall(holder_below, holder_turf))
+			supported = TRUE
+			break
+		// The holder may have left fall processing while its stabilizers were working.
+		ADD_FALLING_ATOM(holder)
+	checking_holder_support = FALSE
+	return supported
 
 /obj/effect/can_fall()
 	return FALSE
@@ -389,10 +459,6 @@
 			!lying && thrust.allow_thrust(0.01, src))
 			return FALSE
 
-	for(var/grab in grabbed_by)
-		var/obj/item/grab/G = grab
-		if(G.state >= GRAB_AGGRESSIVE)
-			return FALSE
 	return ..()
 
 /mob/abstract/eye/can_fall()

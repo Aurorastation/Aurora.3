@@ -67,6 +67,10 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 			commanded_stop()
 
 /mob/living/simple_animal/hostile/commanded/change_stance(var/new_stance)
+	if(new_stance in list(HOSTILE_STANCE_IDLE, COMMANDED_STOP, COMMANDED_FOLLOW, COMMANDED_MISC))
+		unset_last_found_target()
+		GLOB.move_manager.stop_looping(src)
+
 	if(following_mob_ref)
 		var/mob/mob_to_follow = following_mob_ref.resolve()
 		UnregisterSignal(mob_to_follow, COMSIG_MOB_POINT)
@@ -105,13 +109,14 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		if(mode == "specific")
 			if(!(A in allowed_targets))
 				continue
-			change_stance(new_stance)
-			return A
 		else
 			if(M == master || (M in friends))
 				continue
-			change_stance(new_stance)
-			return A
+		stop_automated_movement = FALSE
+		if(set_last_found_target(A))
+			FoundTarget()
+		change_stance(new_stance)
+		return A
 
 
 /mob/living/simple_animal/hostile/commanded/proc/follow_target()
@@ -169,8 +174,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 /mob/living/simple_animal/hostile/commanded/proc/attack_command(var/mob/speaker, var/text, var/mob/mob_target)
 	unset_last_found_target() //want me to attack something? Well I better forget my old target.
 	walk_to(src,0)
-	change_stance(HOSTILE_STANCE_ATTACKING)
-	if(text == "attack" || findtext(text,"everyone") || findtext(text,"anybody") || findtext(text, "somebody") || findtext(text, "someone")) //if its just 'attack' then just attack anybody, same for if they say 'everyone', somebody, anybody. Assuming non-pickiness.
+	change_stance(HOSTILE_STANCE_IDLE) // Search for an allowed target before trying to attack it.
+	if(trimtext(text) == "attack" || findtext(text,"everyone") || findtext(text,"anybody") || findtext(text, "somebody") || findtext(text, "someone")) //if its just 'attack' then just attack anybody, same for if they say 'everyone', somebody, anybody. Assuming non-pickiness.
 		allowed_targets = list("everyone")//everyone? EVERYONE
 		return 1
 
@@ -181,7 +186,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		allowed_targets += get_targets_by_name(text)
 	if(emote_hear && emote_hear.len)
 		audible_emote("[pick(emote_hear)].",0)
-	return targets.len != 0
+	return allowed_targets.len != 0
 
 /mob/living/simple_animal/hostile/commanded/proc/stay_command(var/mob/speaker,var/text)
 	unset_last_found_target()
@@ -202,9 +207,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 	return 1
 
 /mob/living/simple_animal/hostile/commanded/proc/follow_command(var/mob/speaker, var/text, var/mob/mob_target)
-	allowed_targets = list()
-	walk_to(src, 0)
-
 	if(emote_hear && emote_hear.len)
 		audible_emote("[pick(emote_hear)].",0)
 
@@ -217,7 +219,10 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 				return FALSE
 			mob_target = targets[1]
 
+	allowed_targets = list()
+	walk_to(src, 0)
 	change_stance(COMMANDED_FOLLOW) //GOT SOMEBODY. BETTER FOLLOW EM.
+	stop_automated_movement = TRUE
 	following_mob_ref = WEAKREF(mob_target)
 	friends |= mob_target
 	RegisterSignal(mob_target, COMSIG_MOB_POINT, PROC_REF(point_command))

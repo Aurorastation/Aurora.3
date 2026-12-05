@@ -125,7 +125,7 @@
 
 // Cooking Skill Signals
 
-/// Raised against a food item when someone takes a bite out of it: (mob/eater, mob/feeder)
+/// Raised against food or a loaded utensil when its food is eaten: (mob/eater, mob/feeder)
 #define COMSIG_FOOD_EATEN "food_eaten"
 
 // Pharmacology Skill Signals

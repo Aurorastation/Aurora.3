@@ -78,7 +78,9 @@
 
 /datum/category_item/player_setup_item/skills/sanitize_character(var/sql_load = 0)
 	//todomatt
-	if(!istext(pref.education) || !ispath(text2path(pref.education), /singleton/education))
+	var/education_type = istext(pref.education) ? text2path(pref.education) : null
+	var/singleton/education/selected_education = ispath(education_type, /singleton/education) ? GET_SINGLETON(education_type) : null
+	if(!selected_education?.selectable)
 		var/singleton/education/ED = find_suitable_education()
 		if(ED)
 			pref.education = "[ED.type]"
@@ -261,6 +263,8 @@
 		var/list/singleton/education/education_list = GET_SINGLETON_SUBTYPE_MAP(/singleton/education)
 		for(var/singleton_type in education_list)
 			var/singleton/education/ED = education_list[singleton_type]
+			if(!ED.selectable)
+				continue
 			if(length(ED.species_restriction))
 				if(pref.species in ED.species_restriction)
 					continue
@@ -301,6 +305,8 @@
 	var/list/singleton/education/education_list = GET_SINGLETON_SUBTYPE_MAP(/singleton/education)
 	for(var/singleton_type in education_list)
 		var/singleton/education/ED = education_list[singleton_type]
+		if(!ED.selectable)
+			continue
 		if(length(ED.species_restriction))
 			if(pref.species in ED.species_restriction)
 				continue

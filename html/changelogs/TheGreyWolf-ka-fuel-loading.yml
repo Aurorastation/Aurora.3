@@ -1,0 +1,5 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Fixed uranium, phoron, and metallic hydrogen loading KA cells rejecting their fuel sheets."
+  - qol: "Added KA fuel loading and compatibility hints, and clarified that uranium charging cells recharge automatically without sheets."

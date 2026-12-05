@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/gadpathur_patrol
+	starting_education = /singleton/education/offship/soldier
 	short_name = "gadpathur_patroller"
 	name = "Gadpathurian Patrol Corvette Security Cadre Member"
 	desc = "Crew a Gadpathurian patrol vessel, and ensure the Coalition and Gadpathur never again falls to its enemies."
@@ -40,6 +41,7 @@
 	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/generic_away_site::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id, /datum/access/away/gadpathur_navy::id)
 
 /datum/ghostspawner/human/gadpathur_patrol/medical
+	starting_education = /singleton/education/offship/doctor
 	short_name = "gadpathur_patroller_surgeon"
 	name = "Gadpathurian Patrol Corvette Medical Cadre Member"
 	desc = "Practice medicine on the crew of a Gadpathurian patrol vessel, and ensure your comrades are healthy enough to ensure the Coalition and Gadpathur never again falls to its enemies."
@@ -87,6 +89,7 @@
 	color = "#008080"
 
 /datum/ghostspawner/human/gadpathur_patrol/section_leader
+	starting_education = /singleton/education/offship/officer
 	short_name = "gadpathur_patroller_section_leader"
 	name = "Gadpathurian Patrol Corvette Section Leader"
 	desc = "Command the crew of a Gadpathurian patrol vessel, and ensure the Coalition and Gadpathur never again falls to its enemies."

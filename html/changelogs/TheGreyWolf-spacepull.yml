@@ -1,0 +1,5 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Moving between decks with a jetpack now brings along ordinary grabs and pulled objects, including air bubbles, when their passage is clear."
+  - bugfix: "Grabbed and pulled people or objects stay supported in gravity while their holder has footing or working jetpack stabilizers. Releasing the hold or losing support lets them fall normally."
