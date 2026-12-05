@@ -53,7 +53,7 @@ fn update(world: &mut World, line: &str) -> Option<()> {
         world.set_outdoor_air(pos, Some(target));
         return Some(());
     }
-    if matches!(mode, "M" | "F") {
+    if matches!(mode, "M" | "F" | "V") {
         world.set_outdoor_air(pos, None);
     }
     if mode == "X" {
@@ -63,7 +63,7 @@ fn update(world: &mut World, line: &str) -> Option<()> {
     let mut barriers = [0.0; 6];
     let mut gravity = false;
     let mut ignition = 0;
-    let (fixed, neighbors) = match mode {
+    let (fixed, space, neighbors) = match mode {
         "S" => {
             let Some(old) = world.cells.get(&pos) else {
                 return Some(());
@@ -71,9 +71,9 @@ fn update(world: &mut World, line: &str) -> Option<()> {
             ignition = fields.next()?.parse().ok()?;
             gravity = old.gravity;
             barriers = old.barriers;
-            (old.fixed, old.neighbors)
+            (old.fixed, old.space, old.neighbors)
         }
-        "F" => (true, [None; 6]),
+        "F" | "V" => (true, mode == "V", [None; 6]),
         "M" => {
             ignition = fields.next()?.parse().ok()?;
             gravity = fields.next()? == "1";
@@ -88,7 +88,7 @@ fn update(world: &mut World, line: &str) -> Option<()> {
                     *neighbor = Some(position(field)?);
                 }
             }
-            (false, neighbors)
+            (false, false, neighbors)
         }
         _ => return None,
     };
@@ -101,6 +101,7 @@ fn update(world: &mut World, line: &str) -> Option<()> {
         pos,
         Cell {
             fixed,
+            space,
             gravity,
             barriers,
             ignition,
@@ -629,11 +630,40 @@ mod tests {
     fn hull_breach_pushes_towards_space_on_the_first_frame() {
         let mut w = World::new(vec![20.]);
         tile(&mut w, "1,1,1 M 0 1 - - 2,1,1 - - - 300 0:100");
-        tile(&mut w, "2,1,1 F 3");
+        tile(&mut w, "2,1,1 V 3");
         let rows = w.step();
         assert_eq!(rows[0].1.direction, 4); // EAST
         assert!(rows[0].1.force > 65.);
     }
+    #[test]
+    fn opened_hull_drains_immediately_and_keeps_sealed_compartments_pressurized() {
+        fn test_room(boundary: &str) -> World {
+            let mut w = World::new(vec![20.]);
+            tile(&mut w, "1,1,1 M 0 1 - - 2,1,1 - - - 300 0:100");
+            tile(&mut w, "2,1,1 M 0 1 - - 3,1,1 1,1,1 - - 300 0:100");
+            tile(&mut w, "3,1,1 M 0 1 - - 4,1,1 2,1,1 - - 300 0:100");
+            tile(&mut w, boundary);
+            tile(&mut w, "2,2,1 M 0 1 - - - - - - 300 0:100");
+            w
+        }
+        let mut breach = test_room("4,1,1 V 3");
+        let mut reservoir = test_room("4,1,1 F 3");
+        breach.step();
+        reservoir.step();
+        let near = Position(3, 1, 1);
+        let far = Position(1, 1, 1);
+        assert!(breach.cells[&near].amounts[0] < 20.);
+        assert!(breach.cells[&far].amounts[0] < 50.);
+        assert!(reservoir.cells[&near].amounts[0] > 40.);
+        for _ in 0..4 {
+            breach.step();
+            reservoir.step();
+        }
+        assert!(breach.cells[&far].amounts[0] < 15.);
+        assert!(breach.cells[&far].amounts[0] < reservoir.cells[&far].amounts[0]);
+        assert_eq!(breach.cells[&Position(2, 2, 1)].amounts[0], 100.);
+    }
+
     #[test]
     fn absent_link_between_adjacent_decks_stays_sealed() {
         let mut w = World::new(vec![20.]);

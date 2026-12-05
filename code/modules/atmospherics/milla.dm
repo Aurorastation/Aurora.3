@@ -73,7 +73,7 @@
 		milla_queue("[key] X")
 		return
 	if(!istype(S))
-		milla_queue("[key] F [milla_mixture(T.return_air())]")
+		milla_queue("[key] [milla_reservoir(T)]")
 		return
 	if(S.milla_registered && S.milla_epoch != milla_epoch)
 		S.milla_read_air()
@@ -88,13 +88,17 @@
 		S.open_directions |= d
 		ports += N.milla_key()
 		if(!istype(N, /turf/simulated))
-			milla_queue("[N.milla_key()] F [milla_mixture(N.return_air())]")
+			milla_queue("[N.milla_key()] [milla_reservoir(N)]")
 	var/area/A = S.loc
 	// A newly mapped tile can seed Rust directly from the map.
 	var/seed = S.air ? milla_mixture(S.air) : milla_gas_record(S.temperature, S.initial_gas)
 	milla_queue("[key] M [S.milla_ignition()] [A.has_gravity() ? 1 : 0] [jointext(ports, " ")] [seed]")
 	if(S.milla_planet_air)
 		milla_queue("[key] P [milla_mixture(S.milla_planet_air)]")
+
+/datum/controller/subsystem/air/proc/milla_reservoir(turf/T)
+	var/mode = istype(T, /turf/space) ? "V" : "F"
+	return "[mode] [milla_mixture(T.return_air())]"
 
 /datum/controller/subsystem/air/proc/milla_can_flow(turf/T, turf/N, direction)
 	return milla_face(T, N, direction) == 1

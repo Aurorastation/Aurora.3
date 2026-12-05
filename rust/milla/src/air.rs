@@ -2,7 +2,7 @@
 //! Upstream: ParadiseSS13/Paradise, rust/src/milla/{simulate,constants}.rs (AGPL-3.0).
 //! Faces are supplied by the map, including vertical links between reservation decks.
 use crate::chemistry::{capacity, temperature, Chemistry};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
 pub struct Position(pub u16, pub u16, pub u16);
@@ -16,11 +16,18 @@ const MIN_WIND: f64 = 0.001;
 const TRANSPORT_STEP_SCALE: f64 = 2.0;
 // Two updates at 5% leave 0.95 squared of the initial wind error.
 const WIND_RESPONSE: f64 = 0.0975;
+// Vacuum is an open outlet. Rate 16 leaves one seventeenth of an isolated tile's
+// gas after one implicit update through one open face.
+const VACUUM_OUTFLOW: f64 = 16.0;
+// Let the pressure gradient feed that outlet through nearby open faces.
+const BREACH_FLOW: f64 = 8.0;
+const BREACH_REACH: u8 = 8;
 
 #[derive(Clone)]
 pub struct Cell {
     pub neighbors: [Option<Position>; 6],
     pub fixed: bool,
+    pub space: bool,
     // Positive coefficients identify heat-only ports through a solid deck.
     pub barriers: [f64; 6],
     pub gravity: bool,
@@ -127,13 +134,14 @@ impl World {
                 && old.gravity == cell.gravity
                 && old.ignition == cell.ignition
                 && old.fixed == cell.fixed
+                && old.space == cell.space
                 && old.amounts == cell.amounts
             {
                 return;
             }
             // Reservoirs do not have outgoing ports. A change to their boundary
             // condition must wake even a previously equilibrated neighbor.
-            if old.fixed && old.amounts != cell.amounts {
+            if old.fixed && (old.amounts != cell.amounts || old.space != cell.space) {
                 self.active.extend(
                     self.cells
                         .iter()
@@ -152,6 +160,63 @@ impl World {
         self.active.extend(cell.neighbors.iter().flatten().copied());
         self.active.insert(pos);
         self.cells.insert(pos, cell);
+    }
+
+    /// Open routes near a live hull breach participate in this step even when
+    /// they were in equilibrium before the breach opened.
+    fn open_breach_faces(
+        &self,
+        faces: &mut BTreeMap<(Position, Position), usize>,
+    ) -> HashMap<Position, u8> {
+        let mut distances = HashMap::new();
+        let mut frontier = VecDeque::new();
+        for (&(p, q), &dir) in faces.iter() {
+            let a = &self.cells[&p];
+            let b = &self.cells[&q];
+            if a.barriers[dir] > 0.0 || b.barriers[dir ^ 1] > 0.0 {
+                continue;
+            }
+            let room = match (a.space, b.space) {
+                (true, false) => q,
+                (false, true) => p,
+                _ => continue,
+            };
+            let cell = &self.cells[&room];
+            if !cell.fixed && self.pressure(cell) > 0.002 && distances.insert(room, 0).is_none() {
+                frontier.push_back(room);
+            }
+        }
+        while let Some(p) = frontier.pop_front() {
+            let distance = distances[&p];
+            if distance >= BREACH_REACH {
+                continue;
+            }
+            let room = &self.cells[&p];
+            for (dir, neighbor) in room.neighbors.iter().enumerate() {
+                let Some(q) = *neighbor else { continue };
+                let Some(other) = self.cells.get(&q) else {
+                    continue;
+                };
+                if other.fixed
+                    || other.neighbors[dir ^ 1] != Some(p)
+                    || room.barriers[dir] > 0.0
+                    || other.barriers[dir ^ 1] > 0.0
+                {
+                    continue;
+                }
+                if let std::collections::hash_map::Entry::Vacant(entry) = distances.entry(q) {
+                    entry.insert(distance + 1);
+                    frontier.push_back(q);
+                }
+                let (key, direction) = if p < q {
+                    ((p, q), dir)
+                } else {
+                    ((q, p), dir ^ 1)
+                };
+                faces.entry(key).or_insert(direction);
+            }
+        }
+        distances
     }
 
     pub fn step(&mut self) -> Vec<(Position, Change)> {
@@ -194,6 +259,7 @@ impl World {
             }
         }
 
+        let breach_distance = self.open_breach_faces(&mut faces);
         let mut nodes = Vec::new();
         let mut indices = HashMap::new();
         let mut transfers = Vec::new();
@@ -226,6 +292,22 @@ impl World {
             }
             let pa = self.pressure(a);
             let pb = self.pressure(b);
+            if a.space || b.space {
+                let room = if a.space { b } else { a };
+                if room.amounts[..self.heats.len()].iter().all(|n| *n < 1e-6) {
+                    continue;
+                }
+                let i = index(p);
+                let j = index(q);
+                let (forward, reverse, flux) = if b.space {
+                    (VACUUM_OUTFLOW, 0.0, pa)
+                } else {
+                    (0.0, VACUUM_OUTFLOW, -pb)
+                };
+                transfers.push((i, j, dir, forward, reverse, flux));
+                self.active.extend([p, q]);
+                continue;
+            }
             let last = self.winds.get(&(p, q)).copied().unwrap_or_default();
             let bias = if pa + pb > 0.0 {
                 (pa - pb) / (pa + pb)
@@ -233,7 +315,15 @@ impl World {
                 0.0
             };
             let wind = last + WIND_RESPONSE * (8.0 * bias - last);
-            if wind.abs() < MIN_WIND
+            let toward_b = matches!((breach_distance.get(&p), breach_distance.get(&q)), (Some(a), Some(b)) if a > b)
+                && pa >= pb
+                && pa > 0.002;
+            let toward_a = matches!((breach_distance.get(&p), breach_distance.get(&q)), (Some(a), Some(b)) if b > a)
+                && pb >= pa
+                && pb > 0.002;
+            if !toward_a
+                && !toward_b
+                && wind.abs() < MIN_WIND
                 && (pa - pb).abs() < 0.002
                 && (ta - tb).abs() < 0.02
                 && a.amounts[..self.heats.len()]
@@ -265,6 +355,13 @@ impl World {
             let pressure_flux = forward * pa - reverse * pb;
             forward *= TRANSPORT_STEP_SCALE;
             reverse *= TRANSPORT_STEP_SCALE;
+            // A pressure wave can reach all these open faces within one update.
+            // Give equal-pressure faces an initial outward flow along the open path.
+            if toward_b {
+                forward += BREACH_FLOW * ((pa - pb) / pa).max(0.5);
+            } else if toward_a {
+                reverse += BREACH_FLOW * ((pb - pa) / pb).max(0.5);
+            }
             if dir >= 4 && a.gravity && b.gravity && pa > 0.0 && pb > 0.0 {
                 // Displace equal moles in both directions when warm gas lies below cold gas.
                 // Use the logical port direction, since stacked reservations can share a BYOND z.
