@@ -1,7 +1,10 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aK" = (
 /obj/structure/closet/toolcloset,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "aV" = (
 /obj/item/gun/projectile/pirate,
@@ -58,7 +61,10 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "gc" = (
 /mob/living/simple_animal/hostile/rogue_drone,
@@ -97,7 +103,10 @@
 	dir = 4
 	},
 /obj/item/broken_device,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "iD" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -206,7 +215,10 @@
 /area/template_noop)
 "uq" = (
 /obj/random/junk,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "uO" = (
 /obj/structure/cable{
@@ -214,7 +226,10 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "vK" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
@@ -264,7 +279,10 @@
 /area/template_noop)
 "zf" = (
 /obj/random/glowstick,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "zo" = (
 /turf/simulated/floor/airless,
@@ -281,15 +299,24 @@
 /turf/simulated/floor/airless,
 /area/template_noop)
 "AD" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "AQ" = (
 /obj/random/toolbox,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Bt" = (
 /obj/structure/bed/stool/chair/shuttle,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "BK" = (
 /obj/structure/cable{
@@ -298,7 +325,10 @@
 	icon_state = "4-8"
 	},
 /obj/effect/gibspawner/robot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Cq" = (
 /obj/structure/machinery/atmospherics/valve{
@@ -466,7 +496,10 @@
 	dir = 8
 	},
 /obj/item/trash/broken_electronics,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "QU" = (
 /obj/item/mecha_equipment/mounted_system/combat/taser,

@@ -165,7 +165,7 @@
 "ch" = (
 /obj/structure/table/standard,
 /obj/item/storage/box/fancy/tray/machinist,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "ck" = (
 /obj/effect/floor_decal/spline/plain{
@@ -177,7 +177,7 @@
 "cu" = (
 /obj/structure/machinery/vending/engivend,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "cF" = (
 /obj/structure/bed/handrail{
@@ -201,7 +201,7 @@
 "cV" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/closet/secure_closet/freezer/meat,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "dm" = (
 /obj/effect/floor_decal/spline/plain/green{
@@ -297,7 +297,7 @@
 /obj/item/gps/engineering,
 /obj/item/gps/engineering,
 /obj/item/gps/engineering,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "eX" = (
 /obj/structure/machinery/door/airlock/freezer{
@@ -618,7 +618,7 @@
 /obj/item/clothing/accessory/armband/engine,
 /obj/item/clothing/accessory/armband/engine,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "kJ" = (
 /obj/structure/bed/stool/chair/shuttle{
@@ -959,7 +959,7 @@
 "qG" = (
 /obj/structure/closet/secure_closet/freezer/chicken_and_fish,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "qM" = (
 /obj/structure/bed/handrail{
@@ -1093,7 +1093,7 @@
 /obj/item/reagent_containers/food/condiment/sugar,
 /obj/item/reagent_containers/food/condiment/sugar,
 /obj/item/reagent_containers/food/condiment/sugar,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "th" = (
 /obj/structure/machinery/door/airlock/freezer{
@@ -1224,7 +1224,7 @@
 /obj/structure/machinery/light/floor{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "vQ" = (
 /obj/structure/bed/handrail,
@@ -1281,7 +1281,7 @@
 	pixel_x = 8;
 	pixel_y = -2
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "wl" = (
 /obj/structure/closet/crate{
@@ -1302,11 +1302,11 @@
 /obj/item/stock_parts/matter_bin,
 /obj/item/stock_parts/matter_bin,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "wt" = (
 /obj/structure/machinery/fabricator/autolathe,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "ww" = (
 /obj/structure/sign/directions/security{
@@ -1384,7 +1384,7 @@
 	pixel_y = 2;
 	pixel_x = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "xF" = (
 /obj/structure/machinery/light/floor{
@@ -1490,7 +1490,7 @@
 /obj/item/reagent_containers/food/drinks/carton/milk,
 /obj/item/reagent_containers/food/drinks/carton/milk,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "zs" = (
 /obj/item/gun/energy/gun,
@@ -1723,11 +1723,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/scc_event_shuttle)
 "Dg" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Dv" = (
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "DB" = (
 /obj/structure/table/rack/retail_shelf{
@@ -1919,7 +1919,7 @@
 /obj/item/clothing/accessory/armband/operations,
 /obj/item/clothing/accessory/armband/operations,
 /obj/item/clothing/accessory/armband/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Fn" = (
 /obj/item/modular_computer/console/preset/supply,
@@ -1961,7 +1961,7 @@
 /obj/item/stack/material/glass/full{
 	pixel_x = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "FN" = (
 /obj/structure/table/standard,
@@ -2258,7 +2258,7 @@
 "IW" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/fabricator/autolathe,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "IZ" = (
 /obj/structure/machinery/sleeper{
@@ -2295,7 +2295,7 @@
 /obj/item/stack/barbed_wire/full,
 /obj/item/stack/barbed_wire/full,
 /obj/item/stack/barbed_wire/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Jq" = (
 /obj/effect/floor_decal/corner/black{
@@ -2320,7 +2320,7 @@
 /obj/item/wrench,
 /obj/item/wrench,
 /obj/item/wrench,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "JC" = (
 /obj/item/deployable_kit/surgery_table,
@@ -2331,7 +2331,7 @@
 /obj/item/storage/box/fancy/tray/machinist,
 /obj/item/storage/box/fancy/tray/machinist,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "JQ" = (
 /obj/effect/floor_decal/corner/black{
@@ -2487,7 +2487,7 @@
 /obj/item/circuitboard/oven,
 /obj/item/circuitboard/fryer,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Lx" = (
 /obj/structure/sink{
@@ -2521,7 +2521,7 @@
 /obj/item/taperoll/engineering,
 /obj/item/taperoll/engineering,
 /obj/item/taperoll/engineering,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "LL" = (
 /obj/effect/floor_decal/corner/green/diagonal{
@@ -2592,7 +2592,7 @@
 "Nh" = (
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "No" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2622,7 +2622,7 @@
 /obj/item/storage/box/gloves,
 /obj/item/storage/box/gloves,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "NR" = (
 /obj/effect/floor_decal/spline/plain/green{
@@ -2668,7 +2668,7 @@
 "Oh" = (
 /obj/structure/reagent_dispensers/cookingoil,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Op" = (
 /obj/effect/floor_decal/corner/black{
@@ -2756,7 +2756,7 @@
 /obj/item/geiger,
 /obj/item/geiger,
 /obj/item/geiger,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Pe" = (
 /obj/structure/bed/stool/chair/shuttle{
@@ -2857,7 +2857,7 @@
 "QS" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Rs" = (
 /obj/effect/floor_decal/corner/black{
@@ -3021,7 +3021,7 @@
 /obj/item/clothing/accessory/armband/operations,
 /obj/item/clothing/accessory/armband/operations,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Tt" = (
 /obj/structure/table/rack/retail_shelf{
@@ -3051,7 +3051,7 @@
 /obj/item/stack/material/cardboard/full{
 	pixel_x = 12
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Tw" = (
 /obj/structure/table/standard,
@@ -3220,7 +3220,7 @@
 /obj/structure/machinery/light/floor{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "WR" = (
 /obj/effect/floor_decal/corner/red/diagonal,
@@ -3348,17 +3348,17 @@
 /obj/item/reagent_containers/food/drinks/waterbottle/large,
 /obj/item/reagent_containers/food/drinks/waterbottle/large,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Yl" = (
 /obj/structure/machinery/vending/robotics,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Ym" = (
 /obj/structure/machinery/vending/engineering,
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Yu" = (
 /obj/structure/cable{
@@ -3388,7 +3388,7 @@
 /obj/item/stack/material/aluminium/full{
 	pixel_x = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "Zr" = (
 /obj/effect/landmark/scorcher,
@@ -3470,7 +3470,7 @@
 "ZC" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/closet/crate/solar,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/scc_event_shuttle)
 "ZP" = (
 /obj/structure/machinery/iv_drip,

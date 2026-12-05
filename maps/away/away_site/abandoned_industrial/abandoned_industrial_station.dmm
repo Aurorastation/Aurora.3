@@ -3,7 +3,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate/loot,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "ac" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
@@ -88,7 +91,10 @@
 	pixel_x = -20
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "ap" = (
 /obj/random/loot{
@@ -662,7 +668,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/dirt_75,
 /obj/structure/closet/crate/miningcart/ore,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "cb" = (
 /obj/effect/floor_decal/corner/beige{
@@ -837,7 +846,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/inflatable/wall,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "cD" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1037,7 +1049,10 @@
 /area/abandoned_industrial_station/hallways)
 "do" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "dp" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -1233,7 +1248,10 @@
 "dT" = (
 /obj/structure/foamedmetal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "dU" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -1580,7 +1598,9 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_broken,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "fl" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3254,7 +3274,10 @@
 	},
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "kt" = (
 /obj/random/dirt_75,
@@ -3350,7 +3373,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/foamedmetal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "kH" = (
 /obj/random/dirt_75,
@@ -3704,7 +3730,9 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "ma" = (
 /obj/effect/floor_decal/industrial/outline/red,
@@ -4293,7 +4321,9 @@
 /obj/structure/closet/crate/tool,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "nT" = (
 /obj/structure/bed/stool/chair{
@@ -4466,7 +4496,10 @@
 /area/abandoned_industrial_station/maint_a2)
 "op" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "oq" = (
 /obj/structure/closet/firecloset/full,
@@ -4871,7 +4904,9 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "pC" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -6045,7 +6080,10 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "tj" = (
 /obj/effect/floor_decal/corner/orange/full{
@@ -6136,7 +6174,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_industrial_station/docks_east)
 "tD" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -6386,7 +6424,10 @@
 "ul" = (
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "um" = (
 /obj/effect/floor_decal/corner/dark_green{
@@ -7122,7 +7163,9 @@
 /obj/structure/inflatable/wall,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_west)
 "wK" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7711,7 +7754,10 @@
 "yk" = (
 /obj/structure/inflatable/wall,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "ym" = (
 /obj/structure/cable{
@@ -8040,7 +8086,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/abandoned_industrial_station/docks_east)
 "zz" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
@@ -8404,7 +8450,9 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "AG" = (
 /obj/structure/inflatable/door,
@@ -9492,7 +9540,10 @@
 /obj/structure/machinery/light/colored/dying{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "DI" = (
 /obj/effect/floor_decal/corner/beige/full{
@@ -9582,7 +9633,9 @@
 /obj/structure/inflatable/door,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_west)
 "DS" = (
 /obj/structure/barricade/metal/wired{
@@ -10447,7 +10500,10 @@
 /obj/structure/inflatable/wall,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "GU" = (
 /obj/structure/machinery/atmospherics/valve{
@@ -11298,7 +11354,9 @@
 "Jt" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_west)
 "Jv" = (
 /obj/effect/floor_decal/corner/orange{
@@ -12640,7 +12698,10 @@
 "NM" = (
 /obj/random/dirt_75,
 /obj/structure/closet/crate/loot,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "NO" = (
 /obj/structure/machinery/door/airlock/glass{
@@ -13372,7 +13433,9 @@
 /area/abandoned_industrial_station/service)
 "Qr" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "Qu" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -14892,7 +14955,10 @@
 /obj/structure/closet/crate/loot,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "Vm" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -14958,7 +15024,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/ore_box,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "VA" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -15064,7 +15133,10 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "VQ" = (
 /obj/structure/bed/stool/chair,
@@ -15112,7 +15184,10 @@
 "VX" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_west)
 "VY" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -15768,7 +15843,10 @@
 /obj/structure/inflatable/door,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/docks_east)
 "Yf" = (
 /obj/structure/machinery/vending/cola{
@@ -15858,7 +15936,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/loot,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "Yq" = (
 /turf/simulated/floor/plating,
@@ -15893,7 +15974,10 @@
 "Yw" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "Yx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -16183,7 +16267,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/abandoned_industrial_station/operations)
 "Zn" = (
 /obj/effect/floor_decal/industrial/warning/corner{

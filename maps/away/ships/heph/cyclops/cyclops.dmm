@@ -1941,7 +1941,9 @@
 /obj/structure/railing/mapped{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/cyclops_shuttle)
 "rp" = (
 /obj/structure/machinery/mineral/stacking_unit_console{
@@ -2487,7 +2489,9 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/cyclops_shuttle)
 "wt" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{

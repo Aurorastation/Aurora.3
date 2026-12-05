@@ -15,9 +15,6 @@
 	icon_state = "carpet_cyan"
 	initial_flooring = /singleton/flooring/carpet/cyan
 
-/turf/simulated/floor/carpet/cyan/airless
-	initial_gas = null
-
 /turf/simulated/floor/carpet/rubber
 	name = "rubber carpet"
 	icon_state = "rub_carpet"
@@ -76,9 +73,6 @@
 	broken_overlay = "wood"
 	tile_outline_alpha = 75
 	color = WOOD_COLOR_GENERIC
-
-/turf/simulated/floor/wood/airless
-	initial_gas = null
 
 /turf/simulated/floor/wood/birch
 	initial_flooring = /singleton/flooring/wood/birch

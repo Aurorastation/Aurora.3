@@ -49,7 +49,9 @@
 	color = "#6e2c6e"
 	},
 /obj/structure/grille/diagonal,
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "ah" = (
 /obj/structure/bed/stool/chair/office/hover{
@@ -68,7 +70,9 @@
 "aj" = (
 /obj/structure/computerframe,
 /obj/random/dirt_75,
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "ak" = (
 /obj/structure/machinery/door/airlock/skrell{
@@ -105,7 +109,9 @@
 /obj/structure/grille/diagonal{
 	dir = 4
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "ao" = (
 /obj/structure/window/reinforced{
@@ -121,7 +127,9 @@
 	pixel_y = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "ap" = (
 /turf/simulated/wall/shuttle/space_ship{
@@ -166,14 +174,18 @@
 	pixel_x = -3;
 	pixel_y = 3
 	},
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "av" = (
 /obj/structure/bed/stool/chair/office/hover/command{
 	dir = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "aw" = (
 /obj/structure/closet/crate/freezer,
@@ -193,21 +205,27 @@
 	pixel_x = 1;
 	pixel_y = 7
 	},
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "ay" = (
 /obj/random/dirt_75,
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 6
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "az" = (
 /obj/structure/window/reinforced{
 	dir = 4
 	},
 /obj/structure/window/reinforced,
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "aA" = (
 /obj/structure/machinery/bodyscanner,
@@ -231,7 +249,9 @@
 	name = "Bridge"
 	},
 /obj/structure/inflatable/door,
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "aE" = (
 /obj/item/breath_analyzer{
@@ -277,7 +297,9 @@
 	},
 /obj/random/dirt_75,
 /obj/effect/floor_decal/spline/plain/black,
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "aJ" = (
 /obj/structure/machinery/light/skrell,
@@ -432,7 +454,9 @@
 	pixel_x = 2;
 	pixel_y = -7
 	},
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "bb" = (
 /obj/structure/machinery/door/airlock/skrell{
@@ -683,7 +707,9 @@
 	},
 /obj/structure/window/reinforced,
 /obj/random/dirt_75,
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "bG" = (
 /obj/item/t_scanner{
@@ -882,7 +908,9 @@
 	pixel_x = 6
 	},
 /obj/effect/floor_decal/spline/plain/black,
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "ci" = (
 /obj/item/landmine/frag{
@@ -1156,11 +1184,15 @@
 	basecolor = "#0081CD"
 	},
 /obj/effect/floor_decal/spline/plain/black,
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "dQ" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "eR" = (
 /obj/structure/inflatable/door,
@@ -1191,14 +1223,18 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 4
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "hx" = (
 /obj/structure/computerframe,
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 8
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "if" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -1275,7 +1311,9 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 4
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "ud" = (
 /obj/effect/floor_decal/corner/mauve{
@@ -1300,7 +1338,9 @@
 /obj/effect/decal/cleanable/blood/drip{
 	basecolor = "#0081CD"
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "vZ" = (
 /obj/effect/floor_decal/spline/plain/black{
@@ -1390,7 +1430,9 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 4
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "FU" = (
 /obj/random/dirt_75,
@@ -1448,7 +1490,9 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 8
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "La" = (
 /obj/structure/machinery/cryopod,
@@ -1503,7 +1547,9 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 8
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "RX" = (
 /obj/structure/barricade/metal{
@@ -1520,7 +1566,9 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 10
 	},
-/turf/simulated/floor/shuttle/skrell/blue/airless,
+/turf/simulated/floor/shuttle/skrell/blue{
+	map_airless = 1
+},
 /area/template_noop)
 "Sr" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -1536,7 +1584,9 @@
 	pixel_y = 7
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/shuttle/skrell/airless,
+/turf/simulated/floor/shuttle/skrell{
+	map_airless = 1
+},
 /area/template_noop)
 "TH" = (
 /obj/effect/decal/cleanable/blood/drip{

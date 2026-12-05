@@ -19,6 +19,9 @@
 	var/singleton/flooring/flooring
 	var/mineral = MATERIAL_STEEL
 
+	/// TRUE starts this floor in vacuum, FALSE overrides an airless area, null inherits the area default.
+	var/map_airless
+
 	thermal_conductivity = 0.040
 	heat_capacity = 10000
 	var/lava = 0
@@ -57,6 +60,13 @@
 	return !flooring
 
 /turf/simulated/floor/Initialize(mapload, var/floortype)
+	var/area/area = loc
+	// Both compiled maps and dynamically loaded templates go through Initialize before ZAS builds their zones.
+	if(map_airless || (mapload && isnull(map_airless) && area.turfs_airless))
+		map_airless = TRUE
+		initial_gas = null
+		air = null
+
 	. = ..()
 
 	if(!floortype && initial_flooring)
@@ -64,7 +74,6 @@
 	if(floortype)
 		set_flooring(GET_SINGLETON(floortype), mapload)
 
-	var/area/area = loc
 	if(area.generate_dirt > 0)
 		var/dirt_to_spawn = round(area.generate_dirt / 100)
 		if(prob(area.generate_dirt % 100))

@@ -4,7 +4,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "ad" = (
 /obj/structure/machinery/light{
@@ -14,7 +17,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "ae" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
@@ -40,7 +46,10 @@
 "ai" = (
 /obj/structure/table/wood/mahogany,
 /obj/item/reagent_containers/food/drinks/drinkingglass/newglass/coffeecup/idris,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "ap" = (
 /turf/simulated/wall/shuttle/idris,
@@ -48,7 +57,10 @@
 "ar" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "aC" = (
 /obj/structure/machinery/anti_bluespace,
@@ -65,13 +77,19 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "aK" = (
 /obj/structure/machinery/light,
 /obj/item/organ/external/arm,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "aL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -94,7 +112,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "aQ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -107,7 +128,10 @@
 /area/space)
 "aZ" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "bh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -120,7 +144,10 @@
 /area/idris_wreck/armory)
 "bn" = (
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "bo" = (
 /obj/structure/machinery/power/terminal{
@@ -158,7 +185,9 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "bw" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -188,7 +217,9 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "bA" = (
 /obj/effect/floor_decal/corner{
@@ -213,7 +244,10 @@
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "bF" = (
 /obj/effect/floor_decal/industrial/outline/security,
@@ -275,31 +309,44 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "bU" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "bW" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/armory)
 "bX" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /obj/effect/landmark/scorcher,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "cd" = (
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "cj" = (
 /obj/structure/window/reinforced{
@@ -315,21 +362,29 @@
 /obj/structure/plasticflaps/airtight{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "cp" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "cv" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "cx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -343,7 +398,10 @@
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "cF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -377,7 +435,9 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "df" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -420,7 +480,10 @@
 /obj/item/paper_bin,
 /obj/item/pen/fountain/captain,
 /obj/item/stamp/idris,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "dF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -444,7 +507,10 @@
 "dY" = (
 /obj/effect/landmark/scorcher,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "ee" = (
 /obj/random/dirt_75,
@@ -459,7 +525,9 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "ek" = (
 /obj/structure/machinery/porta_turret/stationary{
@@ -496,14 +564,19 @@
 	dir = 8
 	},
 /obj/effect/landmark/scorcher,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "eJ" = (
 /obj/structure/machinery/cryopod,
 /obj/structure/sign/flag/idris/large/east{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "eL" = (
 /obj/structure/cable{
@@ -521,7 +594,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "fg" = (
 /mob/living/simple_animal/hostile/icarus_drone/malf,
@@ -541,7 +617,10 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "fs" = (
 /obj/structure/machinery/light{
@@ -563,7 +642,10 @@
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "fA" = (
 /obj/effect/floor_decal/industrial/outline/security,
@@ -607,12 +689,16 @@
 /obj/structure/machinery/computer/cryopod{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "fJ" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "fK" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -646,14 +732,19 @@
 /turf/simulated/floor/plating,
 /area/idris_wreck/bridge)
 "gd" = (
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "gk" = (
 /obj/effect/landmark/scorcher,
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "gp" = (
 /obj/effect/floor_decal/corner{
@@ -669,7 +760,10 @@
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "gz" = (
 /obj/structure/cable/green{
@@ -679,7 +773,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "gF" = (
 /obj/structure/machinery/light{
@@ -689,7 +786,10 @@
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "gG" = (
 /obj/effect/floor_decal/corner{
@@ -697,7 +797,10 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "gJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -713,7 +816,10 @@
 /area/idris_wreck/central)
 "gK" = (
 /obj/effect/landmark/scorcher,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "gL" = (
 /obj/structure/table/steel,
@@ -776,7 +882,10 @@
 /obj/random/contraband,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "he" = (
 /obj/structure/machinery/hologram/holopad/long_range,
@@ -795,7 +904,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "ht" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -855,7 +967,9 @@
 	},
 /obj/structure/bed/stool/chair/padded/teal,
 /obj/effect/landmark/corpse/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "hQ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -896,7 +1010,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "ia" = (
 /obj/effect/landmark/scorcher,
@@ -916,7 +1033,10 @@
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "ip" = (
 /obj/effect/landmark/corpse/idris,
@@ -933,7 +1053,9 @@
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "iA" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
@@ -958,7 +1080,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/armory)
 "iS" = (
 /obj/effect/floor_decal/corner/full{
@@ -1021,7 +1145,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "jt" = (
 /obj/structure/machinery/turretid/lethal{
@@ -1046,7 +1172,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "jC" = (
 /obj/effect/floor_decal/spline/plain{
@@ -1059,7 +1187,9 @@
 /area/idris_wreck/kitchen)
 "jF" = (
 /obj/structure/machinery/atmospherics/pipe/tank/air,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "jU" = (
 /obj/structure/table/standard,
@@ -1096,7 +1226,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "kl" = (
 /obj/effect/landmark/scorcher,
@@ -1104,7 +1237,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "kH" = (
 /obj/item/toy/desk/dippingbird,
@@ -1112,7 +1248,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "kK" = (
 /obj/structure/machinery/light{
@@ -1126,7 +1265,10 @@
 /area/idris_wreck/afthall)
 "kQ" = (
 /obj/effect/landmark/scorcher,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "kS" = (
 /turf/simulated/wall/shuttle/idris,
@@ -1136,7 +1278,9 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "kZ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -1152,7 +1296,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "ln" = (
 /obj/structure/table/wood/mahogany,
@@ -1163,7 +1309,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "lH" = (
 /obj/effect/floor_decal/corner/full{
@@ -1235,7 +1384,10 @@
 	color = "#4B7A73"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "mn" = (
 /obj/effect/landmark/corpse/idris,
@@ -1243,7 +1395,10 @@
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "mo" = (
 /obj/structure/closet/emcloset,
@@ -1283,7 +1438,9 @@
 "mP" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/phoron_scarce,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "mW" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -1307,7 +1464,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "nb" = (
 /obj/structure/cable/green{
@@ -1319,13 +1479,18 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "nm" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "nw" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -1334,7 +1499,9 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/afthall)
 "nG" = (
 /obj/effect/floor_decal/corner{
@@ -1363,7 +1530,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "oa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
@@ -1422,7 +1592,9 @@
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "oG" = (
 /turf/simulated/wall/shuttle/idris,
@@ -1433,7 +1605,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "oK" = (
 /obj/effect/floor_decal/corner{
@@ -1466,7 +1641,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "oZ" = (
 /obj/structure/sign/flag/idris/large/south{
@@ -1494,7 +1672,9 @@
 	name = "Cryogenics"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "pj" = (
 /turf/simulated/floor/carpet/brown,
@@ -1526,20 +1706,28 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "pF" = (
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "pI" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "pJ" = (
 /obj/structure/cable{
@@ -1566,14 +1754,19 @@
 	name = "Port Nacelle"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "pM" = (
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "pX" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
@@ -1608,7 +1801,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "qt" = (
 /obj/structure/sign/flag/idris/large/north{
@@ -1672,7 +1868,10 @@
 /area/idris_wreck/central)
 "rq" = (
 /obj/item/spacecash/ewallet/lotto,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "rs" = (
 /obj/effect/landmark/scorcher,
@@ -1704,7 +1903,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "rE" = (
 /turf/simulated/floor/tiled,
@@ -1771,7 +1973,10 @@
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "su" = (
 /obj/structure/cable{
@@ -1792,17 +1997,25 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "sI" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/empty/oxygen,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "sO" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/armory)
 "sV" = (
 /obj/effect/floor_decal/corner/diagonal{
@@ -1837,7 +2050,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "to" = (
 /obj/structure/closet/secure_closet{
@@ -1854,7 +2070,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "ty" = (
 /obj/effect/landmark/scorcher,
@@ -1862,7 +2081,10 @@
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "tz" = (
 /obj/effect/landmark/scorcher,
@@ -1870,7 +2092,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "tA" = (
 /obj/structure/cable/green{
@@ -1913,7 +2138,9 @@
 	name = "Cafeteria"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "tJ" = (
 /obj/structure/closet/crate/bin/filled,
@@ -1922,7 +2149,10 @@
 "tQ" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/empty/carbon_dioxide,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "tV" = (
 /turf/simulated/floor/airless,
@@ -1933,7 +2163,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "tY" = (
 /turf/simulated/floor/airless,
@@ -1943,7 +2176,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "ue" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -2016,7 +2252,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "uS" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2092,7 +2331,10 @@
 	dir = 5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "vU" = (
 /obj/structure/closet/secure_closet/refrigerator/standard,
@@ -2119,7 +2361,9 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "wd" = (
 /obj/structure/machinery/door/firedoor/noid{
@@ -2139,7 +2383,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "wn" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2148,7 +2395,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid/closed,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "wo" = (
 /obj/structure/machinery/light{
@@ -2180,7 +2429,10 @@
 	dir = 5
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "wy" = (
 /obj/effect/floor_decal/corner{
@@ -2198,7 +2450,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "wD" = (
 /obj/structure/machinery/light{
@@ -2208,7 +2463,10 @@
 	color = "#4B7A73"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "wI" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -2238,7 +2496,10 @@
 "xf" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/closet/crate,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "xn" = (
 /obj/effect/floor_decal/spline/plain{
@@ -2255,7 +2516,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "xA" = (
 /obj/effect/floor_decal/corner{
@@ -2269,7 +2533,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "xE" = (
 /turf/simulated/floor/tiled,
@@ -2335,14 +2602,19 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "xW" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /obj/structure/sign/flag/idris/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "yb" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -2389,7 +2661,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "yC" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2438,7 +2713,10 @@
 "yW" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/empty/air,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "za" = (
 /obj/structure/window_frame/empty,
@@ -2462,7 +2740,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "zp" = (
 /obj/structure/bed/stool/chair/sofa/right/teal,
@@ -2470,7 +2751,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "zu" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2499,7 +2783,9 @@
 	name = "Reactor Array"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "zG" = (
 /obj/structure/machinery/computer/ship/engines,
@@ -2517,14 +2803,20 @@
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "zL" = (
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "zP" = (
 /obj/effect/floor_decal/corner{
@@ -2532,7 +2824,10 @@
 	dir = 6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "zR" = (
 /obj/structure/cable/green{
@@ -2555,7 +2850,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Ah" = (
 /obj/effect/floor_decal/corner/full{
@@ -2563,14 +2861,20 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "Ai" = (
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "An" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2597,7 +2901,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "AF" = (
 /obj/effect/floor_decal/corner{
@@ -2641,7 +2947,9 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "AO" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/blue{
@@ -2651,7 +2959,10 @@
 	color = "#4B7A73"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "AQ" = (
 /obj/effect/landmark/scorcher,
@@ -2667,7 +2978,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "AU" = (
 /obj/structure/machinery/vending/cola,
@@ -2697,7 +3011,9 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "Bh" = (
 /obj/effect/floor_decal/corner{
@@ -2722,7 +3038,9 @@
 /area/idris_wreck/engi)
 "Bp" = (
 /obj/structure/machinery/door/firedoor/noid/closed,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Bt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2755,7 +3073,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "BB" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -2783,7 +3104,10 @@
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "BX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2823,7 +3147,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "Cj" = (
 /turf/simulated/floor/airless,
@@ -2882,7 +3209,9 @@
 /obj/item/tank/phoron/shuttle,
 /obj/item/tank/phoron/shuttle,
 /obj/structure/closet/crate/secure/phoron,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "Dc" = (
 /obj/structure/table/steel,
@@ -2900,14 +3229,19 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Df" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "Dh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2966,7 +3300,9 @@
 "DN" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "DR" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -2985,7 +3321,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "Ea" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -3006,7 +3345,10 @@
 /area/idris_wreck/central)
 "Ec" = (
 /obj/effect/floor_decal/industrial/outline/grey,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Eg" = (
 /obj/structure/bed/stool/chair/sofa/right/teal{
@@ -3017,7 +3359,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Eh" = (
 /obj/effect/floor_decal/corner{
@@ -3038,7 +3383,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "Eq" = (
 /obj/structure/cable/green{
@@ -3077,7 +3425,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "EG" = (
 /obj/random/spacecash,
@@ -3117,7 +3468,10 @@
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "EZ" = (
 /obj/structure/machinery/light{
@@ -3174,7 +3528,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "FD" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel,
@@ -3204,7 +3561,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "FU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3221,7 +3581,9 @@
 	name = "Engineering"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "Ga" = (
 /turf/simulated/wall/shuttle/idris,
@@ -3238,7 +3600,10 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "Gg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3259,7 +3624,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Gx" = (
 /obj/effect/floor_decal/corner/full{
@@ -3306,13 +3674,19 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "Hf" = (
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Hi" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3342,7 +3716,10 @@
 	dir = 9
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "HC" = (
 /obj/structure/cable/green{
@@ -3370,12 +3747,18 @@
 	dir = 5
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "HI" = (
 /obj/effect/landmark/corpse/idris/robot,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "HJ" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -3392,7 +3775,10 @@
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "HL" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "HM" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3401,7 +3787,10 @@
 /turf/simulated/floor/airless,
 /area/idris_wreck/starbthrust)
 "HQ" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "HR" = (
 /turf/simulated/wall/shuttle/idris,
@@ -3425,7 +3814,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid/closed,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Ib" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3453,7 +3844,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Io" = (
 /obj/effect/landmark/corpse/idris,
@@ -3464,7 +3858,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Ip" = (
 /obj/effect/floor_decal/corner{
@@ -3516,7 +3913,10 @@
 	color = "#4B7A73";
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "IG" = (
 /obj/structure/window_frame/empty,
@@ -3562,7 +3962,9 @@
 /area/idris_wreck/central)
 "Jo" = (
 /obj/structure/machinery/atmospherics/pipe/tank,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "Jr" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel,
@@ -3596,7 +3998,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "JM" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
@@ -3606,7 +4011,10 @@
 /obj/effect/floor_decal/corner/full{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "JQ" = (
 /obj/effect/floor_decal/spline/plain{
@@ -3644,7 +4052,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Kb" = (
 /obj/effect/floor_decal/spline/plain{
@@ -3662,11 +4073,17 @@
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Ke" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Kj" = (
 /obj/structure/cable/green{
@@ -3809,7 +4226,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "Ll" = (
 /obj/structure/machinery/appliance/cooker/fryer,
@@ -3828,7 +4248,10 @@
 /turf/simulated/floor/tiled,
 /area/idris_wreck/engi)
 "Lr" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "Lt" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -3849,11 +4272,17 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "LH" = (
 /obj/structure/machinery/vending/boozeomat/abandoned,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "LI" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3909,7 +4338,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "Mm" = (
 /obj/structure/closet/secure_closet{
@@ -3926,7 +4358,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "Mn" = (
 /obj/structure/cable{
@@ -3939,7 +4374,9 @@
 	icon_state = "1-8"
 	},
 /obj/effect/landmark/corpse/idris/robot,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "Mv" = (
 /obj/effect/landmark/scorcher,
@@ -4078,7 +4515,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "OH" = (
 /obj/structure/cable/green{
@@ -4090,7 +4530,10 @@
 	color = "#4B7A73";
 	dir = 9
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "OP" = (
 /obj/structure/sign/flag/idris/large/east{
@@ -4128,14 +4571,20 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/kitchen)
 "Pc" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Pg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4155,7 +4604,9 @@
 /area/idris_wreck/kitchen)
 "Pj" = (
 /obj/structure/machinery/cryopod,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "Pn" = (
 /obj/effect/floor_decal/corner/full{
@@ -4174,7 +4625,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "PF" = (
 /obj/structure/machinery/door/airlock/vault/bolted{
@@ -4202,7 +4655,9 @@
 	name = "Starboard Nacelle"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/idris,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/mainthall)
 "PU" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -4211,14 +4666,18 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/afthall)
 "Qa" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Qe" = (
 /obj/structure/cable/green{
@@ -4239,7 +4698,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Qw" = (
 /obj/random/civgun/rifle,
@@ -4264,7 +4726,9 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/recharge_station,
 /obj/effect/landmark/scorcher,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/armory)
 "QE" = (
 /turf/simulated/wall/shuttle/idris,
@@ -4343,7 +4807,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Ra" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -4360,7 +4827,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/cryo)
 "Rj" = (
 /obj/structure/cable,
@@ -4378,7 +4848,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "Rp" = (
 /turf/simulated/wall/shuttle/idris,
@@ -4474,7 +4947,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Sf" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
@@ -4515,7 +4991,9 @@
 "St" = (
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/portable_atmospherics/canister/air,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "SB" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
@@ -4528,7 +5006,10 @@
 	color = "#4B7A73";
 	dir = 10
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "SD" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4617,7 +5098,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Tn" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
@@ -4629,7 +5113,10 @@
 "Tr" = (
 /obj/structure/table/wood/mahogany,
 /obj/item/modular_computer/laptop/preset/command,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Tt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4677,7 +5164,10 @@
 	color = "#4B7A73"
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "TO" = (
 /obj/structure/bed/stool/chair/office/bridge/generic,
@@ -4701,7 +5191,10 @@
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "UB" = (
 /obj/structure/cable{
@@ -4743,11 +5236,15 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/idris_wreck/engi)
 "UP" = (
 /obj/structure/machinery/door/firedoor/noid/closed,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "UR" = (
 /obj/effect/floor_decal/corner{
@@ -4780,7 +5277,10 @@
 	dir = 9
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "Vl" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -4817,7 +5317,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "VD" = (
 /obj/effect/floor_decal/corner{
@@ -4850,7 +5353,10 @@
 "VO" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "VP" = (
 /obj/structure/machinery/light{
@@ -4875,7 +5381,10 @@
 	dir = 6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "Wa" = (
 /obj/structure/cable/green{
@@ -4891,14 +5400,20 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/captain)
 "Wf" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "Wi" = (
 /obj/item/grenade/empgrenade,
@@ -4971,13 +5486,18 @@
 	color = "#4B7A73";
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "Wy" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/forehall)
 "WA" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -5039,7 +5559,10 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Xr" = (
 /obj/random/dirt_75,
@@ -5065,11 +5588,17 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "Xy" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "XD" = (
 /obj/effect/floor_decal/corner{
@@ -5077,7 +5606,10 @@
 	dir = 6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "XK" = (
 /obj/item/material/shard,
@@ -5112,7 +5644,10 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "XX" = (
 /obj/structure/machinery/light{
@@ -5123,7 +5658,10 @@
 	color = "#4B7A73";
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "XY" = (
 /obj/effect/floor_decal/corner{
@@ -5148,14 +5686,19 @@
 	pixel_x = -32
 	},
 /obj/structure/machinery/door/firedoor/noid/closed,
-/turf/simulated/floor/tiled/full/airless,
+/turf/simulated/floor/tiled/full{
+	map_airless = 1
+},
 /area/idris_wreck/central)
 "Yt" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
 	dir = 6
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/starbthrust)
 "Yu" = (
 /turf/simulated/floor/tiled,
@@ -5183,7 +5726,10 @@
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/atmos)
 "YO" = (
 /obj/effect/shuttle_landmark/idris_wreck/nav3,
@@ -5265,7 +5811,10 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/idris_wreck/portthrust)
 "ZO" = (
 /obj/item/gun/bang/sec,

@@ -520,7 +520,9 @@
 "bck" = (
 /obj/structure/punching_bag,
 /obj/effect/decal/cleanable/floor_damage/broken5,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "bcm" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -748,7 +750,10 @@
 	},
 /obj/effect/landmark/corpse/sol_marine_husk,
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "bLU" = (
 /obj/effect/decal/cleanable/floor_damage/random_wood_broken,
@@ -1431,7 +1436,10 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "ejH" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
@@ -1571,7 +1579,10 @@
 "eBj" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/table/standard,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "eBn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1685,7 +1696,10 @@
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/head)
 "eTl" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1864,7 +1878,10 @@
 /area/ship/sfa_patrol_ship/custodialammo)
 "foE" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/head)
 "fpk" = (
 /obj/structure/machinery/cryopod{
@@ -1948,7 +1965,10 @@
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "fze" = (
 /obj/structure/girder,
@@ -2000,7 +2020,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "fJh" = (
 /obj/structure/sign/flag/sol,
@@ -2627,7 +2650,9 @@
 "hBs" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/decal/cleanable/blood/gibs/core,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "hCg" = (
 /obj/structure/trash_pile,
@@ -2644,12 +2669,18 @@
 /obj/structure/machinery/computer/operating{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "hGP" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/machinery/optable,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "hJh" = (
 /obj/structure/table/rack,
@@ -3087,7 +3118,9 @@
 /turf/simulated/floor/wood,
 /area/ship/sfa_patrol_ship/Quarters)
 "iTz" = (
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "iWC" = (
 /obj/structure/girder,
@@ -3120,7 +3153,10 @@
 	req_access = null
 	},
 /obj/structure/machinery/sleeper,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "jbh" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -3187,7 +3223,9 @@
 	pixel_y = -9
 	},
 /obj/effect/decal/cleanable/blood/oil,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "jlF" = (
 /turf/simulated/floor/tiled/dark,
@@ -3394,7 +3432,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "jMr" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -3485,7 +3525,10 @@
 	pixel_y = 6
 	},
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "jWJ" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -3632,7 +3675,10 @@
 /area/ship/sfa_patrol_ship/head)
 "kAt" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "kCw" = (
 /obj/structure/ship_weapon_dummy,
@@ -3906,7 +3952,10 @@
 	pixel_y = -5
 	},
 /obj/effect/floor_decal/corner/green/diagonal,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "ltX" = (
 /obj/structure/machinery/light/broken{
@@ -3956,7 +4005,10 @@
 	pixel_x = -6;
 	pixel_y = -6
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "lGR" = (
 /obj/structure/bed/handrail{
@@ -4016,7 +4068,10 @@
 	pixel_x = -3;
 	pixel_y = -3
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "lKy" = (
 /turf/simulated/wall,
@@ -4402,7 +4457,9 @@
 "mUT" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "mWk" = (
 /obj/structure/sign/nosmoking_1{
@@ -4715,7 +4772,9 @@
 "nQA" = (
 /obj/structure/lattice,
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "nQD" = (
 /obj/structure/closet/cabinet,
@@ -4860,7 +4919,9 @@
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "oyS" = (
 /turf/simulated/floor/carpet/art,
@@ -4955,7 +5016,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "oNl" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -4985,7 +5049,10 @@
 	pixel_x = -8;
 	pixel_y = -10
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "oZk" = (
 /obj/structure/girder,
@@ -5256,7 +5323,10 @@
 	pixel_x = 9;
 	pixel_y = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "pJB" = (
 /obj/effect/landmark/entry_point/starboard,
@@ -5265,7 +5335,9 @@
 "pKk" = (
 /obj/effect/decal/cleanable/floor_damage/broken7,
 /obj/structure/weightlifter,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "pOn" = (
 /obj/structure/sign/directions/medical{
@@ -5325,7 +5397,10 @@
 /obj/structure/machinery/door/airlock/hatch/broken{
 	name = "Operating Theater"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "pVO" = (
 /obj/structure/machinery/door/airlock/service{
@@ -5569,7 +5644,9 @@
 	icon_state = "1-2"
 	},
 /obj/effect/map_effect/marker/access/req_all/away/sol_ships,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedammo)
 "qDV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -5632,7 +5709,9 @@
 	pixel_x = -3;
 	pixel_y = -8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "qSk" = (
 /turf/simulated/wall,
@@ -5643,7 +5722,10 @@
 	dir = 4
 	},
 /obj/item/ammo_casing,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "qWe" = (
 /turf/simulated/wall/shuttle/raider,
@@ -5891,7 +5973,9 @@
 "rGn" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/weightlifter,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "rGo" = (
 /obj/structure/sign/poster,
@@ -6213,7 +6297,9 @@
 /area/ship/sfa_patrol_ship/destroyedammo)
 "sPe" = (
 /obj/structure/inflatable/wall,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/SFA_Armory)
 "sQX" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6289,7 +6375,10 @@
 "tpR" = (
 /obj/structure/machinery/stasis_bed,
 /obj/effect/floor_decal/corner/green/diagonal,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "ttY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -6355,7 +6444,9 @@
 	pixel_x = -7;
 	pixel_y = 8
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "tDi" = (
 /obj/structure/machinery/door/airlock/highsecurity{
@@ -6431,7 +6522,10 @@
 /obj/structure/machinery/alarm/west,
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/map_effect/marker/access/req_one/away/sol_ships,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "tOc" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -6657,7 +6751,10 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "uLq" = (
 /obj/structure/closet/crate/trashcart/shark,
@@ -6869,7 +6966,10 @@
 /obj/item/reagent_containers/syringe/antibiotic,
 /obj/item/reagent_containers/glass/bottle/inaprovaline,
 /obj/item/reagent_containers/glass/bottle/perconol,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "vwg" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -6882,7 +6982,10 @@
 /obj/item/reagent_containers/inhaler/pneumalin,
 /obj/item/storage/pill_bottle/kelotane,
 /obj/item/storage/pill_bottle/bicaridine,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "vwF" = (
 /obj/structure/machinery/telecomms/allinone/ship,
@@ -7211,7 +7314,9 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "wTY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -7252,7 +7357,9 @@
 /area/ship/sfa_patrol_ship/kitchenmedbay)
 "xgf" = (
 /obj/effect/floor_decal/corner/green/diagonal,
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "xgJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -7355,7 +7462,9 @@
 	pixel_y = 10;
 	pixel_x = 4
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "xDa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
@@ -7391,7 +7500,10 @@
 "xGB" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/machinery/smartfridge/chemistry,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "xGG" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -7399,7 +7511,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/bodyscanner,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "xHa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -7447,7 +7562,9 @@
 	pixel_x = 3;
 	pixel_y = -1
 	},
-/turf/simulated/floor/tiled/dark/airless,
+/turf/simulated/floor/tiled/dark{
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedrec)
 "xIh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -7493,7 +7610,10 @@
 /obj/structure/machinery/light/broken{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "xLn" = (
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -7501,7 +7621,10 @@
 	pixel_x = 3;
 	pixel_y = -3
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/ship/sfa_patrol_ship/destroyedmedbay)
 "xOs" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{

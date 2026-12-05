@@ -3,62 +3,88 @@
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ab" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ae" = (
 /obj/structure/closet/secure_closet/RD2,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ag" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
 /obj/structure/machinery/door/blast/regular,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ah" = (
 /obj/structure/machinery/door/airlock/centcom{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ai" = (
 /obj/structure/curtain/black,
 /obj/structure/bed,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "aj" = (
 /obj/structure/machinery/shower,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/soap,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ak" = (
 /obj/structure/machinery/door/airlock/centcom{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "am" = (
 /obj/structure/filingcabinet,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ao" = (
 /obj/structure/trash_pile,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ap" = (
 /obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "aq" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
@@ -72,27 +98,38 @@
 /obj/item/stack/material/silver,
 /obj/item/stack/material/silver,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "as" = (
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ax" = (
 /obj/item/paper/crumpled/bloody,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "aF" = (
-/turf/simulated/floor/tiled/airless{
-	icon_state = "steel_broken4"
-	},
+/turf/simulated/floor/tiled{
+	icon_state = "steel_broken4";
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "aM" = (
 /obj/structure/closet/crate/secure/large,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "aP" = (
 /obj/structure/sink/kitchen{
@@ -103,20 +140,29 @@
 "aU" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/structure/machinery/portable_atmospherics/hydroponics,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "aY" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bg" = (
 /obj/structure/bed/stool/chair/folding,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bn" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bs" = (
 /obj/structure/table/reinforced/steel,
@@ -125,7 +171,9 @@
 	},
 /obj/item/stack/cable_coil/random,
 /obj/item/trash/phoroncandy,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bt" = (
 /obj/structure/window/reinforced/tinted{
@@ -133,20 +181,29 @@
 	},
 /obj/structure/bed/stool/chair/plastic,
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bC" = (
 /mob/living/bot/medbot,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bF" = (
 /obj/item/trash/raisins,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bO" = (
 /obj/item/ore/glass,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bP" = (
 /obj/structure/sign/poster{
@@ -158,7 +215,9 @@
 /obj/structure/machinery/door/airlock/glass{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "bV" = (
 /obj/structure/sign/poster{
@@ -172,12 +231,16 @@
 	},
 /obj/item/stack/cable_coil/random,
 /obj/effect/floor_decal/industrial/hatch/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "cd" = (
 /obj/structure/table/reinforced/steel,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ch" = (
 /obj/structure/blocker,
@@ -191,11 +254,15 @@
 "cA" = (
 /obj/item/mecha_equipment/mounted_system/flarelauncher,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "dc" = (
 /obj/item/mecha_equipment/toolset,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "dh" = (
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
@@ -206,7 +273,9 @@
 "dw" = (
 /obj/structure/trash_pile,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "dB" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
@@ -214,14 +283,18 @@
 /area/wrecked_nt_ship)
 "dI" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
-/turf/simulated/floor/tiled/airless{
-	icon_state = "steel_broken4"
-	},
+/turf/simulated/floor/tiled{
+	icon_state = "steel_broken4";
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "dK" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/multitool,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "dP" = (
 /obj/structure/sign/flag/nanotrasen/large/north,
@@ -229,20 +302,28 @@
 /area/wrecked_nt_ship)
 "dR" = (
 /obj/item/mecha_equipment/sleeper,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "dU" = (
 /obj/item/trash/uselessplastic,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "dX" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/shreddedp,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ey" = (
 /obj/item/pickaxe/drill/weak,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "eQ" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
@@ -253,7 +334,10 @@
 /obj/item/bikehorn/rubberducky{
 	name = "Lucie"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fa" = (
 /obj/structure/table/reinforced/steel,
@@ -263,38 +347,52 @@
 "fb" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/lazarus_injector,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fe" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/item/melee/energy/vaurca_zweihander,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fg" = (
 /obj/structure/machinery/recharge_station,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fi" = (
 /obj/structure/machinery/floodlight,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fo" = (
 /obj/structure/machinery/power/smes/batteryrack/makeshift,
 /obj/effect/floor_decal/industrial/hatch/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fv" = (
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnellarge"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "fy" = (
 /obj/item/toy/plushie/slime,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fz" = (
 /obj/item/material/shard,
@@ -304,7 +402,9 @@
 /obj/structure/table/reinforced/steel,
 /obj/item/storage/box/fancy/cigarettes/rugged,
 /obj/item/gun/energy/tesla,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "fG" = (
 /obj/item/stack/rods{
@@ -326,18 +426,24 @@
 "gn" = (
 /obj/structure/machinery/mech_recharger,
 /obj/structure/mech_wreckage,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "gr" = (
 /obj/effect/floor_decal/asteroid,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "gv" = (
 /obj/item/trash/uselessplastic,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "gy" = (
 /obj/item/material/shard/shrapnel{
@@ -356,24 +462,35 @@
 /obj/item/stack/cable_coil/random{
 	icon_state = "coil2"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "gX" = (
 /obj/item/pen/fountain,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "gZ" = (
 /obj/structure/closet/crate/loot,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "hp" = (
 /mob/living/carbon/slime/purple,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "hu" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/artifact,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "hw" = (
 /obj/structure/table/reinforced/steel,
@@ -383,7 +500,9 @@
 "hC" = (
 /obj/structure/machinery/fabricator/autolathe,
 /obj/effect/floor_decal/industrial/hatch/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "hG" = (
 /obj/structure/lattice,
@@ -394,7 +513,9 @@
 /area/wrecked_nt_ship/exterior)
 "hH" = (
 /obj/item/slime_extract/metal,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "hJ" = (
 /obj/structure/mech_wreckage,
@@ -405,7 +526,9 @@
 /area/wrecked_nt_ship)
 "is" = (
 /obj/structure/machinery/vending/cigarette,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iv" = (
 /obj/structure/lattice,
@@ -415,21 +538,30 @@
 /turf/template_noop,
 /area/space)
 "iy" = (
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iz" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iA" = (
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iF" = (
 /obj/structure/machinery/vending/snack,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iI" = (
 /turf/simulated/floor/tiled/ramp{
@@ -438,28 +570,40 @@
 /area/wrecked_nt_ship)
 "iK" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iR" = (
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "iU" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/mecha_equipment/mounted_system/plasmacutter,
 /obj/item/bluespace_crystal/artificial,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "jn" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/paper_bin,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "jw" = (
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "jM" = (
 /turf/simulated/floor/airless/ice,
@@ -470,13 +614,17 @@
 /area/wrecked_nt_ship)
 "jP" = (
 /obj/structure/closet/secure_closet/xenobotany,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "jR" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "jU" = (
 /obj/structure/trash_pile,
@@ -486,7 +634,9 @@
 /obj/structure/bed/stool/chair/plastic{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "kd" = (
 /obj/item/trash/cigbutt,
@@ -494,19 +644,27 @@
 /area/wrecked_nt_ship)
 "ki" = (
 /obj/structure/machinery/slime_extractor,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ko" = (
 /obj/structure/machinery/vending/boozeomat,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "kt" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "kC" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "kD" = (
 /obj/effect/floor_decal/asteroid{
@@ -518,34 +676,45 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/crystal,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "kO" = (
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "lh" = (
 /obj/structure/curtain/black,
 /obj/structure/bed,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless{
-	icon_state = "wood_broken5"
-	},
+/turf/simulated/floor/wood{
+	icon_state = "wood_broken5";
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ll" = (
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "lq" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "lC" = (
 /obj/structure/machinery/light/colored/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "lH" = (
 /obj/item/stack/rods{
@@ -563,12 +732,17 @@
 "lT" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/dispenser/phoron,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "lU" = (
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "lV" = (
 /obj/effect/floor_decal/asteroid,
@@ -580,14 +754,19 @@
 	icon_state = "shrapnelmedium"
 	},
 /obj/structure/trash_pile,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "mt" = (
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "mF" = (
 /obj/structure/table/reinforced/steel,
@@ -596,25 +775,33 @@
 	},
 /obj/item/reagent_containers/food/snacks/soup/kois,
 /obj/item/reagent_containers/chem_disp_cartridge/clean_kois,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "mT" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "mX" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "nf" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ng" = (
 /obj/structure/reagent_dispensers/fueltank,
@@ -625,7 +812,9 @@
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "nq" = (
 /obj/item/material/shard,
@@ -634,20 +823,26 @@
 "nF" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
 /obj/structure/machinery/door/blast/regular/open,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "nI" = (
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "nR" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/seeds/replicapod{
 	icon_state = ""
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "nW" = (
 /obj/effect/floor_decal/asteroid,
@@ -664,7 +859,10 @@
 "nZ" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "os" = (
 /obj/item/airlock_electronics,
@@ -678,11 +876,15 @@
 	icon_state = "shrapnelmedium"
 	},
 /obj/item/ore/glass,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "oz" = (
 /obj/structure/machinery/light/colored/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "oM" = (
 /obj/item/trash/broken_electronics,
@@ -690,21 +892,29 @@
 /area/wrecked_nt_ship/exterior)
 "pg" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ph" = (
 /obj/item/stack/material/silver,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "pi" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/trash/tray,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "pp" = (
-/turf/simulated/floor/tiled/airless{
-	icon_state = "ramptop_broken2"
-	},
+/turf/simulated/floor/tiled{
+	icon_state = "ramptop_broken2";
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ps" = (
 /obj/item/slime_extract/blue,
@@ -717,7 +927,9 @@
 /area/wrecked_nt_ship)
 "pw" = (
 /obj/structure/machinery/vending/tool,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "px" = (
 /obj/structure/table/reinforced/steel,
@@ -732,20 +944,30 @@
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "pE" = (
 /obj/structure/table/rack,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "pF" = (
 /obj/structure/table/rack,
 /obj/item/lazarus_injector,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "pL" = (
 /obj/structure/filingcabinet,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "pM" = (
 /obj/structure/table/reinforced/steel,
@@ -762,13 +984,17 @@
 "qo" = (
 /obj/random/seed,
 /obj/structure/machinery/space_heater,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "qq" = (
 /obj/structure/machinery/door/airlock/highsecurity{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "qw" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -785,14 +1011,18 @@
 "qK" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/storage/backpack/medic,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "qX" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/mecha_equipment/shield,
 /obj/item/stack/cable_coil/random,
 /obj/item/integrated_circuit_printer/upgraded,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "qY" = (
 /obj/effect/decal/remains/human,
@@ -807,15 +1037,19 @@
 	},
 /obj/item/paper_bin,
 /obj/item/pen/fountain,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "rA" = (
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless{
-	icon_state = "steel_broken4"
-	},
+/turf/simulated/floor/tiled{
+	icon_state = "steel_broken4";
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "rE" = (
 /obj/structure/table/reinforced/steel,
@@ -827,17 +1061,23 @@
 	},
 /obj/item/paper_bin,
 /obj/item/pen/fountain,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "rG" = (
 /obj/structure/largecrate/hoverpod,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "rN" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_2"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "rY" = (
 /obj/structure/table/reinforced/steel,
@@ -848,7 +1088,9 @@
 	dir = 1
 	},
 /obj/item/paper_bin,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "sb" = (
 /obj/structure/sign/flag/biesel,
@@ -871,12 +1113,17 @@
 "su" = (
 /obj/item/storage/slimes,
 /obj/structure/table/rack,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "sC" = (
 /obj/structure/table/rack,
 /obj/item/storage/box/gloves,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "sE" = (
 /obj/effect/floor_decal/asteroid,
@@ -895,17 +1142,23 @@
 /obj/structure/curtain/black,
 /obj/structure/bed,
 /obj/structure/closet/crate/loot,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tg" = (
 /obj/structure/machinery/vending/coffee,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "th" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tm" = (
 /mob/living/simple_animal/hostile/giant_spider,
@@ -914,15 +1167,23 @@
 "to" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/phoron_scarce,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tp" = (
 /obj/item/storage/firstaid/surgery,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tr" = (
 /obj/item/trash/broken_electronics,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tt" = (
 /obj/structure/lattice,
@@ -937,12 +1198,16 @@
 "tN" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/trash/uselessplastic,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tU" = (
 /obj/structure/table/steel,
 /obj/item/trash/coffee,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "tY" = (
 /obj/structure/machinery/mech_recharger,
@@ -954,13 +1219,18 @@
 /obj/structure/curtain/black,
 /obj/structure/bed,
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ug" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "uk" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
@@ -972,32 +1242,45 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "uC" = (
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "uD" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/structure/diona/bulb,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "uQ" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/window/reinforced/tinted{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "uR" = (
 /obj/structure/bed/stool/chair/office/bridge,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "uV" = (
 /obj/structure/trash_pile,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "uY" = (
 /obj/structure/trash_pile,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "vm" = (
 /obj/structure/table/reinforced/steel,
@@ -1005,7 +1288,9 @@
 	dir = 1
 	},
 /obj/item/custom_ka_upgrade/barrels/supermatter,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "vx" = (
 /turf/simulated/floor/airless,
@@ -1031,7 +1316,10 @@
 "wj" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "wk" = (
 /obj/item/material/shard,
@@ -1043,7 +1331,9 @@
 	icon_state = ""
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "wT" = (
 /obj/item/material/shard/shrapnel{
@@ -1052,7 +1342,9 @@
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "wY" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
@@ -1063,7 +1355,9 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnellarge"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "xi" = (
 /turf/unsimulated/mineral/asteroid,
@@ -1072,14 +1366,18 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "splinterssmall"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "xy" = (
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelsmall"
 	},
 /obj/item/trash/cigbutt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "xC" = (
 /obj/item/material/shard/shrapnel{
@@ -1091,11 +1389,15 @@
 "xL" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/vaurca/box,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "xQ" = (
 /obj/structure/closet/secure_closet/xenoarchaeologist,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "yd" = (
 /obj/structure/grille/broken,
@@ -1103,28 +1405,38 @@
 /area/wrecked_nt_ship)
 "yh" = (
 /obj/effect/floor_decal/industrial/hatch/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "yq" = (
 /obj/structure/bed/stool/chair/folding,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "yu" = (
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
 /obj/structure/closet/crate/loot,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "yw" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/vending_refill/seeds,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "yK" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/mecha_equipment/mounted_system/rfd,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "yV" = (
 /obj/structure/machinery/atmospherics/unary/outlet_injector,
@@ -1132,18 +1444,24 @@
 /area/wrecked_nt_ship)
 "zc" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "zj" = (
 /turf/simulated/floor/reinforced/airless,
 /area/wrecked_nt_ship)
 "zl" = (
 /obj/item/stack/material/gold,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "zn" = (
 /obj/structure/closet/firecloset,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "zp" = (
 /obj/item/slime_extract/rainbow,
@@ -1156,7 +1474,9 @@
 "zF" = (
 /obj/item/reagent_containers/spray/chemsprayer/xenobiology,
 /obj/structure/table/rack,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "zP" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
@@ -1166,7 +1486,9 @@
 /area/wrecked_nt_ship/exterior)
 "zT" = (
 /obj/item/bluespace_crystal/artificial,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "zZ" = (
 /obj/structure/bed/stool/chair/office/bridge{
@@ -1174,7 +1496,9 @@
 	icon_state = "wooden_chair_item"
 	},
 /obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ab" = (
 /obj/structure/table/reinforced/steel,
@@ -1183,17 +1507,24 @@
 	},
 /obj/item/trash/match,
 /obj/item/trash/uselessplastic,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ak" = (
 /obj/item/storage/firstaid/adv,
 /obj/structure/table/rack,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ao" = (
 /obj/item/trash/spitgum,
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "AD" = (
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
@@ -1202,26 +1533,37 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "Bh" = (
 /obj/item/paper,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Bi" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "BC" = (
 /obj/structure/machinery/door/airlock/centcom{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "BF" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "BO" = (
 /obj/structure/bed/stool/chair/office/bridge{
@@ -1236,21 +1578,29 @@
 /area/wrecked_nt_ship)
 "BS" = (
 /obj/item/trash/cigbutt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "BZ" = (
 /obj/item/trash/sosjerky,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Cb" = (
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelsmall"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Cd" = (
 /obj/structure/machinery/seed_storage/garden/xenobotany,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Cf" = (
 /obj/structure/table/reinforced/steel,
@@ -1258,7 +1608,9 @@
 	dir = 1
 	},
 /obj/item/wrench,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "CI" = (
 /obj/item/melee/vaurca/rock,
@@ -1271,14 +1623,18 @@
 	},
 /obj/item/trash/candy,
 /obj/item/trash/meatsnack,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "CR" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/trash/cigbutt,
 /obj/item/trash/cigbutt,
 /obj/item/trash/cigbutt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Df" = (
 /obj/effect/decal/remains/human,
@@ -1297,15 +1653,22 @@
 /area/wrecked_nt_ship/exterior)
 "Dz" = (
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "DI" = (
 /obj/item/trash/grease,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "DT" = (
 /obj/structure/machinery/vending/cola,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Eg" = (
 /obj/structure/machinery/vending/tool,
@@ -1313,7 +1676,10 @@
 /area/wrecked_nt_ship)
 "Ej" = (
 /obj/item/ore/glass,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ep" = (
 /obj/structure/lattice,
@@ -1325,7 +1691,9 @@
 /area/space)
 "Eq" = (
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Fj" = (
 /obj/item/ammo_casing/a762/spent,
@@ -1336,19 +1704,25 @@
 /obj/structure/machinery/door/airlock/centcom{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/white/airless{
-	icon_state = "freezer"
-	},
+/turf/simulated/floor/tiled/white{
+	icon_state = "freezer";
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "FA" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/trash_pile,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "FE" = (
 /obj/item/clothing/suit/caution,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "FP" = (
 /obj/structure/shuttle/engine/propulsion,
@@ -1359,11 +1733,15 @@
 /obj/item/seeds/replicapod{
 	icon_state = ""
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "FY" = (
 /obj/effect/decal/cleanable/floor_damage/random_wood_broken,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Gk" = (
 /obj/item/stack/material/uranium,
@@ -1371,16 +1749,22 @@
 /obj/item/stack/material/uranium,
 /obj/item/stack/material/uranium,
 /obj/effect/floor_decal/asteroid,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Gl" = (
 /obj/item/trash/coffee,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Gq" = (
 /obj/structure/table/steel,
 /obj/item/reagent_containers/food/snacks/chipplate,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "GH" = (
 /obj/item/ore/glass,
@@ -1390,14 +1774,19 @@
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_2"
 	},
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "GO" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/seeds/random,
 /obj/item/seeds/koisspore,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "GP" = (
 /obj/structure/window/reinforced{
@@ -1413,7 +1802,9 @@
 "Hc" = (
 /obj/item/shreddedp,
 /obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "He" = (
 /obj/structure/table/reinforced/steel,
@@ -1423,7 +1814,9 @@
 /area/wrecked_nt_ship/exterior)
 "Hi" = (
 /obj/random/seed,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Hj" = (
 /obj/effect/decal/remains/human,
@@ -1433,7 +1826,9 @@
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "Hp" = (
 /obj/structure/table/reinforced/steel,
@@ -1441,14 +1836,18 @@
 	dir = 8
 	},
 /obj/item/stack/material/phoron,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Hr" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/item/melee/vaurca/rock,
 /obj/structure/table/reinforced/steel,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "HB" = (
 /obj/structure/lattice,
@@ -1464,25 +1863,35 @@
 /obj/item/trash/cigbutt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/random_wood_broken,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "HM" = (
 /obj/item/robot_parts/robot_component/armor/mech/radproof,
 /obj/item/mecha_equipment/phazon,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "HS" = (
 /obj/item/trash/grease,
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ih" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "Ir" = (
 /obj/item/shreddedp,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "IB" = (
 /obj/structure/table/reinforced/steel,
@@ -1506,7 +1915,9 @@
 /area/wrecked_nt_ship/exterior)
 "IU" = (
 /obj/structure/reagent_dispensers/water_cooler,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "IW" = (
 /obj/structure/bed/stool/chair/office/bridge{
@@ -1516,7 +1927,9 @@
 /obj/effect/decal/remains/human,
 /obj/item/gun/projectile/pistol/sol,
 /obj/item/ammo_casing/a762/spent,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "IY" = (
 /obj/item/material/shard/shrapnel{
@@ -1525,16 +1938,22 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/item/stack/material/phoron,
 /obj/item/stack/material/phoron,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Jc" = (
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Jw" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "JG" = (
 /obj/structure/table/reinforced/steel,
@@ -1543,14 +1962,18 @@
 	},
 /obj/item/trash/uselessplastic,
 /obj/item/storage/box/tactical/anti_photons,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "JI" = (
 /obj/item/stack/rods{
 	icon_state = "rods-1"
 	},
 /obj/effect/golemrune/random_type,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "JZ" = (
 /mob/living/simple_animal/hostile/giant_spider,
@@ -1560,7 +1983,10 @@
 /obj/structure/toilet,
 /mob/living/simple_animal/hostile/giant_spider,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Kh" = (
 /obj/structure/lattice,
@@ -1598,7 +2024,9 @@
 /obj/item/stack/material/gold,
 /obj/item/stack/material/gold,
 /obj/item/stack/material/gold,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Lt" = (
 /obj/item/material/shard/shrapnel{
@@ -1607,42 +2035,61 @@
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_1"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "LI" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "LJ" = (
 /obj/structure/closet/emcloset,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "LQ" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_2"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Mb" = (
 /obj/structure/table/steel,
 /obj/item/trash/plate/steak,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Mc" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/airless{
-	burnt = 3
-	},
+/turf/simulated/floor/tiled{
+	burnt = 3;
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Mn" = (
 /obj/structure/toilet,
 /obj/item/seeds/koisspore,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "MB" = (
 /obj/item/crowbar/rescue_axe/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "MV" = (
 /obj/item/screwdriver,
@@ -1652,17 +2099,23 @@
 "MW" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "MX" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/stack/material/diamond,
 /obj/item/stack/material/diamond,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "MY" = (
 /obj/item/trash/match,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Nf" = (
 /obj/structure/machinery/artifact,
@@ -1671,7 +2124,9 @@
 "Ni" = (
 /obj/item/trash/uselessplastic,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Nj" = (
 /obj/structure/lattice,
@@ -1685,7 +2140,9 @@
 /area/wrecked_nt_ship/exterior)
 "Nr" = (
 /obj/structure/machinery/recharge_station,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ny" = (
 /obj/structure/closet/crate/loot,
@@ -1697,7 +2154,9 @@
 /area/wrecked_nt_ship)
 "NS" = (
 /obj/structure/machinery/seed_extractor,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "NX" = (
 /obj/structure/lattice,
@@ -1711,20 +2170,28 @@
 "On" = (
 /obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Oo" = (
 /obj/structure/closet/firecloset/full,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "OF" = (
 /obj/effect/decal/remains/human,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "OG" = (
 /obj/structure/table/steel,
 /obj/item/trash/grease,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "OH" = (
 /obj/item/material/shard,
@@ -1741,7 +2208,9 @@
 	dir = 4
 	},
 /obj/random/seed,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "OR" = (
 /obj/item/ore/glass,
@@ -1749,11 +2218,15 @@
 /area/wrecked_nt_ship/exterior)
 "OW" = (
 /obj/structure/blocker,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Pg" = (
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ph" = (
 /obj/item/gun/energy/xray/xenoarch,
@@ -1769,7 +2242,9 @@
 /area/wrecked_nt_ship)
 "Px" = (
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Py" = (
 /obj/item/material/shard/shrapnel{
@@ -1787,14 +2262,18 @@
 	dir = 8
 	},
 /obj/item/seeds/koisspore,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "PM" = (
 /obj/structure/bed/stool/chair/office/bridge{
 	dir = 4;
 	icon_state = "wooden_chair_item"
 	},
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "PQ" = (
 /obj/item/stack/rods{
@@ -1807,7 +2286,10 @@
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Qc" = (
 /obj/item/gun/energy/rifle/laser,
@@ -1821,17 +2303,23 @@
 /area/wrecked_nt_ship)
 "Qo" = (
 /obj/structure/machinery/vending/dinnerware,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "QJ" = (
 /obj/structure/closet/crate/loot,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "QK" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/item/anomaly_core,
 /obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "QS" = (
 /obj/structure/table/reinforced/steel,
@@ -1842,7 +2330,9 @@
 /obj/item/stack/material/phoron,
 /obj/item/stack/material/phoron,
 /obj/item/stack/material/phoron,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "QV" = (
 /obj/structure/machinery/mech_recharger,
@@ -1859,7 +2349,9 @@
 "RB" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/toy/mech/phazon,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "RS" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
@@ -1877,36 +2369,50 @@
 /area/wrecked_nt_ship/exterior)
 "Se" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "St" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
 /obj/item/stack/cable_coil/random,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Sv" = (
 /obj/structure/table/steel,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Sw" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/integrated_circuit_printer/upgraded,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "SE" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/paper_bin,
 /obj/item/pen/fountain,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "SJ" = (
 /mob/living/simple_animal/hostile/giant_spider/emp,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "SL" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/storage/belt/utility/alt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Th" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
@@ -1925,14 +2431,18 @@
 	},
 /obj/item/screwdriver,
 /obj/item/gun/custom_ka/frameE/prebuilt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Tw" = (
 /obj/structure/bed/stool/chair/plastic{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "TC" = (
 /obj/item/material/shard,
@@ -1944,16 +2454,23 @@
 	icon_state = "shrapnellarge"
 	},
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "TW" = (
 /obj/item/crowbar,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Ub" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/cell_charger,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Uf" = (
 /obj/structure/flora/rock/pile,
@@ -1967,30 +2484,43 @@
 /area/wrecked_nt_ship/exterior)
 "Uo" = (
 /obj/structure/curtain,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Uu" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/reagent_containers/food/snacks/koisjelly,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "UB" = (
 /obj/structure/trash_pile,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "UH" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/trash/cigbutt/roll,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "UP" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "UR" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "UW" = (
 /obj/structure/machinery/constructable_frame/temp_deco{
@@ -2000,13 +2530,19 @@
 /area/wrecked_nt_ship)
 "Vc" = (
 /obj/item/reagent_containers/blood/OMinus,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Vl" = (
 /obj/structure/machinery/optable,
 /obj/effect/decal/remains/human,
 /obj/item/organ/internal/parasite/kois,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Vr" = (
 /obj/effect/overmap/visitable/wrecked_nt_ship,
@@ -2019,7 +2555,9 @@
 /area/wrecked_nt_ship)
 "VY" = (
 /obj/structure/closet/secure_closet/RD2,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Wb" = (
 /obj/item/material/shard/shrapnel{
@@ -2036,11 +2574,15 @@
 /obj/item/paper_bin,
 /obj/item/pen/fountain,
 /obj/item/stack/telecrystal/five,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Wl" = (
 /obj/structure/machinery/constructable_frame/temp_deco,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "Wo" = (
 /turf/template_noop,
@@ -2053,7 +2595,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "WI" = (
 /obj/structure/lattice,
@@ -2067,11 +2611,15 @@
 /area/space)
 "WM" = (
 /obj/structure/closet/emcloset,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "WS" = (
 /mob/living/simple_animal/hostile/giant_spider,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "WV" = (
 /obj/item/paper/crumpled/bloody,
@@ -2081,7 +2629,9 @@
 /obj/structure/curtain/black,
 /obj/structure/bed,
 /obj/item/gun/projectile/revolver/knife,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Xj" = (
 /obj/structure/table/reinforced/steel,
@@ -2091,7 +2641,9 @@
 	},
 /obj/item/shreddedp,
 /obj/item/trash/match,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Xl" = (
 /obj/structure/sign/poster{
@@ -2106,20 +2658,28 @@
 	},
 /obj/item/shreddedp,
 /obj/item/vaurca/box,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Xs" = (
 /obj/structure/reagent_dispensers/fueltank,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "XR" = (
 /obj/item/material/shard,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship/exterior)
 "Yb" = (
 /obj/effect/decal/remains/human,
 /obj/item/seeds/koisspore,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "YB" = (
 /obj/item/target,
@@ -2130,21 +2690,30 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "YE" = (
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "YN" = (
 /obj/effect/floor_decal/industrial/hatch/red,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "YR" = (
 /obj/structure/table/reinforced/steel,
 /obj/random/seed,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "YT" = (
 /obj/structure/curtain/black,
 /obj/structure/bed,
-/turf/simulated/floor/wood/airless,
+/turf/simulated/floor/wood{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "YY" = (
 /obj/structure/window/reinforced/tinted{
@@ -2152,31 +2721,45 @@
 	},
 /obj/structure/bed/stool/chair/plastic,
 /obj/item/trash/snacktray,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Zh" = (
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "Zq" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/closet/emcloset,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ZC" = (
 /obj/item/surgery/scalpel/manager,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
-/turf/simulated/floor/tiled/white/airless,
+/turf/simulated/floor/tiled/white{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ZE" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ZM" = (
-/turf/simulated/floor/tiled/airless{
-	icon_state = "ramptop_broken0"
-	},
+/turf/simulated/floor/tiled{
+	icon_state = "ramptop_broken0";
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 "ZZ" = (
 /obj/structure/table/reinforced/steel,
@@ -2186,7 +2769,9 @@
 	},
 /obj/item/bluespace_crystal/artificial,
 /obj/item/melee/energy/vaurca,
-/turf/simulated/floor/tiled/steel/airless,
+/turf/simulated/floor/tiled{
+	map_airless = 1
+},
 /area/wrecked_nt_ship)
 
 (1,1,1) = {"

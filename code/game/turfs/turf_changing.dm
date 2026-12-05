@@ -259,6 +259,10 @@
 
 /turf/simulated/floor/copy_turf(turf/simulated/floor/other, ignore_air = FALSE)
 	.=..()
+	if(map_airless || other.map_airless)
+		other.initial_gas = initial_gas?.Copy()
+		other.temperature = temperature
+	other.map_airless = map_airless
 	var/flooring_changed = other.flooring != flooring
 	other.change_flooring(flooring)
 	other.update_icon(flooring_changed)

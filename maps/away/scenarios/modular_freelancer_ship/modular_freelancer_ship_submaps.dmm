@@ -99,7 +99,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "aan" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -741,7 +741,7 @@
 /area/ship/modular_freelancer_ship/exterior)
 "acc" = (
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "acd" = (
 /obj/structure/table/rack,
@@ -756,7 +756,7 @@
 /area/ship/modular_freelancer_ship/fore/hallway)
 "acf" = (
 /obj/structure/table/rack/folding_table,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "acg" = (
 /obj/structure/machinery/biogenerator,
@@ -1450,7 +1450,7 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/vending/zora/free,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aen" = (
 /obj/structure/cable{
@@ -2758,7 +2758,7 @@
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
 /obj/structure/closet/emcloset,
 /obj/structure/machinery/light,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "ajD" = (
 /turf/simulated/floor/tiled/gridded,
@@ -3782,7 +3782,7 @@
 /area/template_noop)
 "aqg" = (
 /obj/effect/floor_decal/corner/red/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "aqj" = (
 /obj/structure/table/rack,
@@ -5184,7 +5184,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "ayo" = (
 /obj/structure/machinery/vending/dinnerware/plastic,
@@ -5216,7 +5216,7 @@
 /area/ship/modular_freelancer_ship/misc/maint/aux)
 "ayJ" = (
 /obj/structure/bed/stool/chair,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/port)
 "ayN" = (
 /obj/structure/table/rack,
@@ -5896,7 +5896,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "aCQ" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "aCS" = (
 /obj/structure/cable{
@@ -6119,7 +6119,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "aEm" = (
 /obj/effect/floor_decal/corner/grey{
@@ -6372,7 +6372,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "aFL" = (
 /obj/structure/closet/crate/freezer,
@@ -6632,7 +6632,7 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aHa" = (
 /obj/effect/floor_decal/industrial/outline/operations,
@@ -6793,7 +6793,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "aIa" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -7131,7 +7131,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aJH" = (
 /obj/random/pottedplant,
@@ -7171,7 +7171,7 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/reagent_dispensers/water_cooler,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "aJO" = (
 /obj/effect/floor_decal/corner/mauve/full{
@@ -7481,7 +7481,7 @@
 "aLl" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate/loot,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aLp" = (
 /obj/structure/machinery/atmospherics/unary/engine,
@@ -7523,7 +7523,7 @@
 /obj/effect/floor_decal/corner/red/diagonal,
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
 /obj/structure/closet/firecloset/full,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aLL" = (
 /obj/random/canister,
@@ -8297,7 +8297,7 @@
 	icon_state = "0-2"
 	},
 /obj/structure/machinery/power/apc/noid/north,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aQJ" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -8813,7 +8813,7 @@
 /obj/structure/sign/nosmoking_2{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "aTf" = (
 /obj/structure/closet/secure_closet/guncabinet/sci{
@@ -8887,7 +8887,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aTE" = (
 /obj/effect/floor_decal/industrial/outline_corner/engineering{
@@ -8929,7 +8929,7 @@
 /obj/structure/machinery/vending/coffee/free,
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/effect/floor_decal/industrial/outline/service,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aTR" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
@@ -9531,7 +9531,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aWJ" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
@@ -9960,7 +9960,7 @@
 /area/shuttle/modular_freelancer_shuttle/ferry)
 "aYO" = (
 /obj/effect/floor_decal/industrial/outline/operations,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "aYR" = (
 /obj/random/canister,
@@ -9980,7 +9980,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "aYW" = (
 /obj/structure/bed/padded,
@@ -10183,7 +10183,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "bgw" = (
 /obj/structure/curtain/black,
@@ -10706,7 +10706,7 @@
 /area/ship/modular_freelancer_ship/aux/hallway)
 "bZZ" = (
 /obj/effect/floor_decal/corner/red/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "caA" = (
 /turf/simulated/floor/carpet/darkblue,
@@ -11498,7 +11498,7 @@
 /area/ship/modular_freelancer_ship/fore/port)
 "cZY" = (
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/port)
 "daU" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -12336,7 +12336,7 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/vending/mredispenser/free,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "efN" = (
 /obj/structure/machinery/door/airlock/external,
@@ -12422,7 +12422,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "ekU" = (
 /obj/structure/machinery/computer/general_air_control/large_tank_control/terminal,
@@ -12780,7 +12780,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "eLO" = (
 /turf/simulated/floor/tiled/white,
@@ -13050,7 +13050,7 @@
 /area/ship/modular_freelancer_ship/fore/crew)
 "faC" = (
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "faW" = (
 /obj/effect/floor_decal/corner/grey{
@@ -13174,7 +13174,7 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/reagent_dispensers/water_cooler,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "fhl" = (
 /obj/structure/machinery/atmospherics/portables_connector/aux,
@@ -13359,7 +13359,7 @@
 /area/ship/modular_freelancer_ship/mid/hallway)
 "fxn" = (
 /obj/effect/floor_decal/industrial/outline_door/red,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "fyw" = (
 /obj/random/maintenance_junk_or_loot,
@@ -14550,7 +14550,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "heo" = (
 /obj/structure/machinery/light/small,
@@ -15388,7 +15388,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "imq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -15788,7 +15788,7 @@
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/reagent_dispensers/water_cooler,
 /obj/structure/machinery/alarm/noid/north,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "iMS" = (
 /obj/effect/floor_decal/industrial/outline/engineering,
@@ -16566,7 +16566,7 @@
 /area/ship/modular_freelancer_ship/fore/hallway)
 "jFw" = (
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/hallway)
 "jFS" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -16600,7 +16600,7 @@
 /area/ship/modular_freelancer_ship/misc/maint/shuttles)
 "jIo" = (
 /obj/structure/bed/stool/chair,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "jIs" = (
 /obj/structure/machinery/airlock_sensor{
@@ -16771,7 +16771,7 @@
 "jSH" = (
 /obj/structure/bed/stool/chair,
 /obj/structure/machinery/alarm/noid/north,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/port)
 "jSZ" = (
 /obj/structure/ship_weapon_dummy/barrel,
@@ -16852,7 +16852,7 @@
 /obj/effect/landmark/minimap_poi{
 	name = "Mid, Shipping Containers"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "jYB" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -17052,7 +17052,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "kiE" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -17668,7 +17668,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/hallway)
 "kTj" = (
 /obj/structure/closet/crate/loot,
@@ -17927,7 +17927,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "liH" = (
 /obj/structure/closet/crate/loot,
@@ -17969,7 +17969,7 @@
 /area/ship/modular_freelancer_ship/aft/cic)
 "lkC" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "lkP" = (
 /obj/random/canister,
@@ -18992,7 +18992,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "mFW" = (
 /obj/structure/cable{
@@ -20256,7 +20256,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "okY" = (
 /obj/effect/floor_decal/industrial/outline/service,
@@ -20443,7 +20443,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/port)
 "oAV" = (
 /obj/structure/cable{
@@ -20611,7 +20611,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "oNb" = (
 /obj/effect/floor_decal/industrial/outline_door/red,
@@ -20959,7 +20959,7 @@
 /obj/structure/bed/stool/chair/folding{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "puV" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider/grille/firedoor,
@@ -21655,7 +21655,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "qpn" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -22163,7 +22163,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/port)
 "qYh" = (
 /obj/effect/floor_decal/corner/grey{
@@ -22608,7 +22608,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "ryW" = (
 /turf/simulated/wall/shuttle/space_ship,
@@ -22917,7 +22917,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "rSO" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "rUz" = (
 /obj/structure/lattice/catwalk,
@@ -23006,7 +23006,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "rZD" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/hallway)
 "saR" = (
 /obj/structure/cable{
@@ -23154,7 +23154,7 @@
 /turf/simulated/wall,
 /area/ship/modular_freelancer_ship/aft/engineering)
 "slD" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "slK" = (
 /obj/structure/machinery/atmospherics/portables_connector/aux{
@@ -23684,7 +23684,7 @@
 "sWq" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/table/rack/folding_table,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "sWK" = (
 /obj/effect/floor_decal/corner/grey{
@@ -25091,7 +25091,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "vdW" = (
 /obj/effect/floor_decal/corner/grey{
@@ -25159,13 +25159,13 @@
 /area/ship/modular_freelancer_ship/mid/hallway)
 "viF" = (
 /obj/random/pottedplant,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "viN" = (
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/port)
 "vkv" = (
 /obj/effect/floor_decal/corner/blue{
@@ -26009,7 +26009,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/lounge)
 "wxX" = (
 /obj/structure/cable/yellow{
@@ -26308,7 +26308,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/mid/hallway)
 "wPr" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -26809,7 +26809,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/alarm/noid/north,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/ship/modular_freelancer_ship/fore/starboard)
 "xtZ" = (
 /obj/structure/cable{

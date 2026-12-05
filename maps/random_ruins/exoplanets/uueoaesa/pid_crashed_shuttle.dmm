@@ -9,7 +9,10 @@
 /area/template_noop)
 "bi" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "bX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black{
@@ -21,7 +24,10 @@
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "el" = (
 /obj/structure/machinery/door/airlock/external{
@@ -47,7 +53,10 @@
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "lo" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black{
@@ -61,7 +70,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "lu" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
@@ -69,7 +81,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "nK" = (
 /obj/structure/inflatable/door,
@@ -85,14 +100,20 @@
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/closet/emcloset,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "pE" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/closet/crate/freezer{
 	name = "ration crate"
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "sX" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/black,
@@ -124,12 +145,18 @@
 	dir = 8
 	},
 /obj/item/paper/fluff/pid_shuttle/entry2,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "vZ" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/item/paper/fluff/pid_shuttle/entry1,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "xu" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
@@ -157,7 +184,10 @@
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Aa" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
@@ -165,13 +195,19 @@
 "Bi" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/effect/floor_decal/corner_wide/red/diagonal,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "BW" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "CJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/red{
@@ -191,7 +227,10 @@
 /obj/structure/sign/flag/hegemony/large/east{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "EH" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -211,12 +250,18 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Gk" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Ju" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -242,14 +287,20 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "LA" = (
 /obj/effect/floor_decal/corner_wide/red/diagonal,
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "Ot" = (
 /obj/item/paper/fluff/pid_shuttle/entry4,
@@ -260,7 +311,10 @@
 /obj/structure/computerframe{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "QF" = (
 /obj/item/material/shard/phoron,
@@ -297,7 +351,10 @@
 /obj/structure/bed/stool/chair/office/bridge,
 /obj/item/paper/fluff/pid_shuttle/entry5,
 /obj/effect/landmark/corpse/hegemony_shuttle,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 "YE" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black,
@@ -313,7 +370,10 @@
 /obj/structure/machinery/door/airlock/engineering,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/airless,
+/turf/simulated/floor/tiled{
+	temperature = 2.7;
+	map_airless = 1
+},
 /area/template_noop)
 
 (1,1,1) = {"

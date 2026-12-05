@@ -121,7 +121,3 @@
 	icon_state = "diona0"
 	footstep_sound = SFX_FOOTSTEP_GRASS
 	initial_flooring = /singleton/flooring/diona
-
-/turf/simulated/floor/diona/airless
-	initial_gas = null
-	temperature = TCMB

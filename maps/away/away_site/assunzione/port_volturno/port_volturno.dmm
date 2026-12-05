@@ -8658,7 +8658,7 @@
 /area/port_volturno/exterior)
 "fXL" = (
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/port_volturno/interior/spaceport)
 "fXO" = (
 /obj/effect/decal/curb,
@@ -8721,7 +8721,7 @@
 /turf/simulated/floor/sidewalk/assunzione/flat,
 /area/port_volturno/exterior)
 "gaD" = (
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/port_volturno/interior/spaceport)
 "gaT" = (
 /obj/structure/machinery/door/urban{
@@ -26648,7 +26648,7 @@
 /obj/random/dirt_75,
 /obj/random/dirt_75,
 /obj/structure/extinguisher_cabinet/west,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/port_volturno/interior/spaceport)
 "suT" = (
 /obj/effect/decal/curb,

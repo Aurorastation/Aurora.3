@@ -94,7 +94,7 @@
 	pixel_x = -6
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "at" = (
 /turf/simulated/wall/shuttle/raider,
@@ -170,7 +170,11 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 1
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "aN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -1603,7 +1607,11 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "gK" = (
 /obj/random/dirt_75,
@@ -1888,7 +1896,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "hY" = (
 /obj/random/junk,
@@ -1965,7 +1973,11 @@
 	shuttle_tag = "TCAF Gunship"
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/space)
 "ij" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2129,7 +2141,11 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "iQ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2475,7 +2491,11 @@
 /obj/structure/bed/handrail{
 	dir = 8
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "ks" = (
 /obj/structure/ship_weapon_dummy,
@@ -2501,7 +2521,11 @@
 "kv" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/machinery/iff_beacon/name_change,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol/central)
 "kA" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -2514,7 +2538,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "kD" = (
 /obj/structure/table/reinforced/steel,
@@ -2658,13 +2682,21 @@
 /obj/effect/landmark/entry_point/port{
 	name = "port, nephilim"
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol/central)
 "lk" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "lq" = (
 /obj/random/dirt_75,
@@ -3030,7 +3062,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "mM" = (
 /obj/structure/railing/mapped{
@@ -3568,7 +3600,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "oL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/green{
@@ -3716,7 +3748,7 @@
 	pixel_x = -1
 	},
 /obj/item/portable_whiteboard,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "pw" = (
 /obj/random/dirt_75,
@@ -3739,7 +3771,11 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "pG" = (
 /obj/structure/cable/green{
@@ -3854,7 +3890,11 @@
 /area/himeo_patrol_ship/bridge)
 "qv" = (
 /obj/structure/machinery/atmospherics/unary/engine,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol/central)
 "qy" = (
 /obj/effect/map_effect/marker/large_tank{
@@ -3934,7 +3974,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/hologram/holopad,
 /obj/effect/floor_decal/industrial/outline/security,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "qO" = (
 /obj/effect/floor_decal/corner/brown/full{
@@ -3943,7 +3983,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "qU" = (
 /obj/structure/filingcabinet{
@@ -3972,7 +4012,7 @@
 /obj/structure/machinery/light/colored/decayed/dimmed{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "ra" = (
 /obj/structure/machinery/sparker{
@@ -4345,7 +4385,11 @@
 /turf/simulated/floor/plating,
 /area/himeo_patrol_ship/infirmary)
 "sE" = (
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "sG" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -4399,7 +4443,7 @@
 	},
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "sT" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -5327,7 +5371,11 @@
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, francisca"
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol/central)
 "wY" = (
 /obj/structure/cable/green{
@@ -5658,7 +5706,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "ye" = (
 /obj/structure/machinery/light/colored/decayed/dimmed,
@@ -5963,7 +6011,11 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "zk" = (
 /turf/simulated/wall/shuttle/raider,
@@ -6201,7 +6253,11 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 8
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Ae" = (
 /obj/random/dirt_75,
@@ -6479,7 +6535,11 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Bh" = (
 /obj/structure/machinery/atmospherics/binary/pump/on,
@@ -6868,7 +6928,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "CC" = (
 /obj/structure/cable/green{
@@ -6927,7 +6987,11 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/warning/corner,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "CO" = (
 /obj/effect/floor_decal/spline/plain/yellow{
@@ -7190,7 +7254,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "DT" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel,
@@ -7469,7 +7533,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Fc" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -7534,7 +7598,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/vending/dinnerware,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Fu" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
@@ -7577,7 +7641,11 @@
 	dir = 6
 	},
 /obj/item/hullbeacon/red,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "FB" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7902,7 +7970,11 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "GZ" = (
 /obj/structure/machinery/door/blast/regular/open{
@@ -7984,7 +8056,7 @@
 /obj/effect/floor_decal/industrial/outline_door/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Hs" = (
 /obj/structure/cable/green{
@@ -8303,7 +8375,11 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Ja" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -8497,7 +8573,11 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Ka" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
@@ -8547,7 +8627,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Kj" = (
 /obj/effect/floor_decal/corner/brown{
@@ -8558,7 +8638,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Kl" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
@@ -8696,7 +8776,11 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "KY" = (
 /obj/random/dirt_75,
@@ -8916,7 +9000,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Ml" = (
 /obj/effect/shuttle_landmark/himeo_patrol/nav2,
@@ -9317,7 +9401,7 @@
 	dir = 1
 	},
 /obj/structure/extinguisher_cabinet/west,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "NM" = (
 /obj/effect/floor_decal/industrial/outline_door/engineering,
@@ -9609,7 +9693,7 @@
 	dir = 10
 	},
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "OX" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
@@ -9735,7 +9819,7 @@
 	},
 /obj/structure/bed/stool/chair,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Px" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -9965,7 +10049,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Qo" = (
 /obj/structure/machinery/door/blast/regular/open{
@@ -10166,7 +10250,11 @@
 	pixel_x = -23;
 	dir = 4
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/space)
 "Ra" = (
 /obj/structure/cable/green{
@@ -11088,7 +11176,11 @@
 /area/himeo_patrol_ship/deck_2_office)
 "Ul" = (
 /obj/effect/floor_decal/industrial/warning/corner,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Un" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -11875,7 +11967,11 @@
 	dir = 10
 	},
 /obj/item/hullbeacon/red,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Xv" = (
 /obj/effect/landmark/entry_point/port{
@@ -11900,7 +11996,11 @@
 /obj/structure/bed/handrail{
 	dir = 4
 	},
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol)
 "Xy" = (
 /obj/random/dirt_75,
@@ -12006,7 +12106,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "Yt" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
@@ -12085,7 +12185,7 @@
 	pixel_x = -7
 	},
 /obj/structure/machinery/firealarm/west,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "YJ" = (
 /turf/simulated/open/airless,
@@ -12102,7 +12202,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/junk,
-/turf/simulated/floor/tiled/steel,
+/turf/simulated/floor/tiled,
 /area/himeo_patrol_ship/messhall)
 "YM" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -12413,7 +12513,11 @@
 "ZT" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/machinery/shipsensors/weak,
-/turf/simulated/floor/reinforced/large/airless,
+/turf/simulated/floor/reinforced/large{
+	temperature = 2.7;
+	roof_type = null;
+	map_airless = 1
+},
 /area/shuttle/himeo_patrol/central)
 "ZV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/universal,

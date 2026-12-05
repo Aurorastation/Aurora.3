@@ -5099,7 +5099,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/freebooter_salvager)
 "xD" = (
 /obj/item/reagent_containers/glass/bucket/wood{
@@ -11044,7 +11046,9 @@
 	cycle_to_external_air = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/turf/simulated/floor/tiled/dark/full/airless,
+/turf/simulated/floor/tiled/dark/full{
+	map_airless = 1
+},
 /area/shuttle/freebooter_salvager)
 "ZA" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
