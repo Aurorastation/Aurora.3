@@ -19,12 +19,14 @@ GLOBAL_LIST_EMPTY(gps_list)
 	var/starts_powered = FALSE
 	var/always_powered = FALSE
 	var/datum/device_power_supply/power_supply
-	/// A standard 250 charge device cell lasts two hours while stationary.
+	/// Whether this GPS is broadcasting its position to other GPS units.
+	var/transmitting = FALSE
+	/// Whether this GPS can receive positions broadcast by other GPS units.
+	var/receiving = FALSE
+	/// A standard 250 charge device cell lasts two hours with one mode enabled.
 	var/power_usage_per_second = 250 / (2 * 60 * 60)
-	/// Continuous movement reduces a standard cell's two-hour lifetime to seventy minutes.
-	var/movement_power_multiplier = 12 / 7
-	/// Resolved turf used to detect movement even while the GPS is inside nested storage.
-	var/turf/last_power_location
+	/// Using both modes reduces a standard cell's lifetime to seventy minutes.
+	var/dual_mode_power_multiplier = 12 / 7
 	var/last_broadcast_position = FALSE
 	var/offline_since
 
@@ -44,6 +46,8 @@ GLOBAL_LIST_EMPTY(gps_list)
 	. = ..()
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, starts_powered)
+	transmitting = starts_powered || always_powered
+	receiving = starts_powered || always_powered
 	compass = new(src)
 	gpstag = next_initial_tag()
 	name = "global positioning system ([gpstag])"
@@ -75,7 +79,6 @@ GLOBAL_LIST_EMPTY(gps_list)
 	for(var/gps in GLOB.gps_list)
 		tracking += GLOB.gps_list[gps]["tag"]
 
-	last_power_location = get_turf(src)
 	START_PROCESSING(SSprocessing, src)
 
 /obj/item/gps/Destroy()
@@ -103,7 +106,8 @@ GLOBAL_LIST_EMPTY(gps_list)
 /obj/item/gps/AltClick(mob/user)
 	if(!uses_device_cell || !user.Adjacent(src))
 		return ..()
-	power_supply.toggle_power(user)
+	var/enable_both = !(transmitting || receiving)
+	set_modes(enable_both, enable_both, user)
 
 /obj/item/gps/attack_hand(mob/user)
 	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
@@ -123,13 +127,14 @@ GLOBAL_LIST_EMPTY(gps_list)
 /obj/item/gps/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	if(uses_device_cell)
-		. += "ALT-click to turn the GPS on or off."
+		. += "Use its interface to toggle location transmission and reception separately. ALT-click toggles both modes together."
+		. += "A standard device cell lasts about two hours with one mode enabled, or seventy minutes with both enabled."
 		. += "While holding it, click it with your empty hand to remove its device power cell."
 
 /obj/item/gps/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	if(uses_device_cell && distance <= 1)
-		. += "It is switched <b>[power_supply?.powered ? "on" : "off"]</b>."
+		. += "Its location transmitter is <b>[is_transmitting() ? "on" : "off"]</b>, and its receiver is <b>[is_receiving() ? "on" : "off"]</b>."
 		if(power_supply?.cell)
 			. += "Its power cell has <b>[round(power_supply.cell.percent())]%</b> charge remaining."
 		else
@@ -138,14 +143,45 @@ GLOBAL_LIST_EMPTY(gps_list)
 /obj/item/gps/proc/is_operational()
 	return !emped && (always_powered || power_supply?.powered)
 
-/obj/item/gps/on_device_power_change(powered, mob/user)
-	if(powered)
+/obj/item/gps/proc/is_transmitting()
+	return is_operational() && (always_powered || transmitting)
+
+/obj/item/gps/proc/is_receiving()
+	return is_operational() && (always_powered || receiving)
+
+/obj/item/gps/proc/set_modes(new_transmitting, new_receiving, mob/user, alert_user = TRUE)
+	if(always_powered)
+		return FALSE
+	if((new_transmitting || new_receiving) && !power_supply?.has_charge())
+		if(user)
+			balloon_alert(user, "no usable power cell!")
+		return FALSE
+
+	var/was_transmitting = is_transmitting()
+	transmitting = new_transmitting
+	receiving = new_receiving
+	if(uses_device_cell && !power_supply.set_power(transmitting || receiving, user))
+		transmitting = FALSE
+		receiving = FALSE
+		return FALSE
+
+	if(is_transmitting())
 		offline_since = null
 		update_position()
-	else
+	else if(was_transmitting)
 		mark_offline()
-	if(user)
-		balloon_alert(user, "switched [powered ? "on" : "off"]")
+	update_compass(TRUE)
+	if(user && alert_user)
+		balloon_alert(user, "transmit [transmitting ? "on" : "off"], receive [receiving ? "on" : "off"]")
+	update_icon()
+	SStgui.update_uis(src)
+	return TRUE
+
+/obj/item/gps/on_device_power_change(powered, mob/user)
+	if(!powered)
+		transmitting = FALSE
+		receiving = FALSE
+		mark_offline()
 	update_icon()
 	update_compass(TRUE)
 	SStgui.update_uis(src)
@@ -162,7 +198,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	GLOB.gps_list[gpstag]["offline_since"] = offline_since
 
 /obj/item/gps/proc/expire_offline_position()
-	if(is_operational() || !offline_since || world.time < offline_since + 10 MINUTES)
+	if(is_transmitting() || !offline_since || world.time < offline_since + 10 MINUTES)
 		return
 	GLOB.gps_list -= gpstag
 	last_broadcast_position = FALSE
@@ -230,30 +266,34 @@ GLOBAL_LIST_EMPTY(gps_list)
 /obj/item/gps/proc/post_emp()
 	emped = FALSE
 	update_icon()
-	if(is_operational())
+	if(is_transmitting())
 		offline_since = null
 		update_position()
+	update_compass(TRUE)
 
 /obj/item/gps/ui_data(mob/user)
 	var/list/data = list()
 
 	data["own_tag"] = gpstag
 	data["powered"] = is_operational()
+	data["transmitting"] = is_transmitting()
+	data["receiving"] = is_receiving()
 	data["has_cell"] = !!power_supply?.cell
 	data["charge"] = power_supply?.cell ? power_supply.cell.percent() : 0
 	data["uses_cell"] = uses_device_cell
 
 	var/list/tracking_list = list()
-	for(var/tracking_tag in sortList(tracking))
-		if(!GLOB.gps_list[tracking_tag]) // Another GPS device has changed its tag or been destroyed
-			tracking -= tracking_tag
-			continue
+	if(is_receiving())
+		for(var/tracking_tag in sortList(tracking))
+			if(!GLOB.gps_list[tracking_tag]) // Another GPS device has changed its tag or been destroyed
+				tracking -= tracking_tag
+				continue
 
-		if(AreConnectedZLevels(loc.z, GLOB.gps_list[tracking_tag]["pos_z"]))
-			var/list/tracked_gps_data = GLOB.gps_list[tracking_tag]
-			var/list/gps_data = tracked_gps_data.Copy()
-			gps_data["offline_for"] = gps_data["offline_since"] ? round((world.time - gps_data["offline_since"]) / 10) : 0
-			tracking_list += list(list("tag" = tracking_tag , "gps" = gps_data))
+			if(AreConnectedZLevels(loc.z, GLOB.gps_list[tracking_tag]["pos_z"]))
+				var/list/tracked_gps_data = GLOB.gps_list[tracking_tag]
+				var/list/gps_data = tracked_gps_data.Copy()
+				gps_data["offline_for"] = gps_data["offline_since"] ? round((world.time - gps_data["offline_since"]) / 10) : 0
+				tracking_list += list(list("tag" = tracking_tag , "gps" = gps_data))
 
 	data["tracking_list"] = tracking_list
 	data["compass_list"] = tracking_compass
@@ -267,17 +307,14 @@ GLOBAL_LIST_EMPTY(gps_list)
 		ui.open()
 
 /obj/item/gps/process(seconds_per_tick)
-	var/turf/current_power_location = get_turf(src)
-	var/is_moving = last_power_location && current_power_location != last_power_location
-	last_power_location = current_power_location
 	if(uses_device_cell && power_supply?.powered)
 		var/power_usage = power_usage_per_second * seconds_per_tick
-		if(is_moving)
-			power_usage *= movement_power_multiplier
+		if(transmitting && receiving)
+			power_usage *= dual_mode_power_multiplier
 		power_supply.use(power_usage)
 
 	expire_offline_position()
-	if(!is_operational() || held_by || implanted_into || (world.time < last_process + process_interval))
+	if(!is_transmitting() || held_by || implanted_into || (world.time < last_process + process_interval))
 		return
 	last_process = world.time
 	update_position(FALSE)
@@ -290,7 +327,16 @@ GLOBAL_LIST_EMPTY(gps_list)
 	switch(action)
 		if("toggle_power")
 			if(uses_device_cell)
-				power_supply.toggle_power(usr)
+				var/enable_both = !(transmitting || receiving)
+				set_modes(enable_both, enable_both, usr)
+			return TRUE
+		if("toggle_transmit")
+			if(uses_device_cell)
+				set_modes(!transmitting, receiving, usr)
+			return TRUE
+		if("toggle_receive")
+			if(uses_device_cell)
+				set_modes(transmitting, !receiving, usr)
 			return TRUE
 
 	if(!is_operational())
@@ -322,6 +368,8 @@ GLOBAL_LIST_EMPTY(gps_list)
 			return TRUE
 
 		if("add_tag")
+			if(!is_receiving())
+				return FALSE
 			var/new_tag = uppertext(copytext(sanitize(params["add_tag"]), 1, 8))
 
 			if(GLOB.gps_list[new_tag])
@@ -333,11 +381,15 @@ GLOBAL_LIST_EMPTY(gps_list)
 			return TRUE
 
 		if("remove_tag")
+			if(!is_receiving())
+				return FALSE
 			tracking -= params["remove_tag"]
 			update_compass(TRUE)
 			return TRUE
 
 		if("add_all")
+			if(!is_receiving())
+				return FALSE
 			tracking.Cut()
 			for(var/gps in GLOB.gps_list)
 				tracking += GLOB.gps_list[gps]["tag"]
@@ -345,12 +397,16 @@ GLOBAL_LIST_EMPTY(gps_list)
 			return TRUE
 
 		if("clear_all")
+			if(!is_receiving())
+				return FALSE
 			tracking.Cut()
 			tracking |= gpstag // always want to track ourselves
 			update_compass(TRUE)
 			return TRUE
 
 		if("compass")
+			if(!is_receiving())
+				return FALSE
 			var/tracking_tag = params["compass"]
 			if(LAZYISIN(tracking_compass, tracking_tag))
 				LAZYREMOVE(tracking_compass, tracking_tag)
@@ -362,7 +418,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	return FALSE
 
 /obj/item/gps/proc/update_position(var/check_held_by = TRUE)
-	if(!is_operational())
+	if(!is_transmitting())
 		return
 	var/turf/T = get_turf(src)
 	if(check_held_by && held_by && (held_by.x != T.x || held_by.y != T.y || held_by.z != T.z) && held_by != recursive_loc_turf_check(src, 3, held_by))
@@ -397,20 +453,20 @@ GLOBAL_LIST_EMPTY(gps_list)
 
 /obj/item/gps/proc/update_compass(var/update_compass_icon)
 	compass.hide_waypoints(FALSE)
-	if(!is_operational())
+	if(!is_receiving())
 		compass.rebuild_overlay_lists(update_compass_icon)
 		return
+	var/turf/origin = get_turf(src)
 	if(LAZYLEN(tracking_compass))
 		for(var/tracking_tag in tracking_compass - gpstag)
 			if(!GLOB.gps_list[tracking_tag])
 				continue
 			if(!(tracking_tag in tracking))
 				continue
-			if(GLOB.gps_list[tracking_tag]["pos_x"] == GLOB.gps_list[gpstag]["pos_x"] && GLOB.gps_list[tracking_tag]["pos_y"] == GLOB.gps_list[gpstag]["pos_y"])
+			if(origin && GLOB.gps_list[tracking_tag]["pos_x"] == origin.x && GLOB.gps_list[tracking_tag]["pos_y"] == origin.y)
 				continue
 			compass.set_waypoint(tracking_tag, tracking_tag, GLOB.gps_list[tracking_tag]["pos_x"], GLOB.gps_list[tracking_tag]["pos_y"], GLOB.gps_list[tracking_tag]["pos_z"], GLOB.gps_list[tracking_tag]["compass_color"])
-			var/turf/origin = get_turf(src)
-			if(!emped && GLOB.gps_list[tracking_tag]["powered"] && !GLOB.gps_list[tracking_tag]["emped"] && origin.z == GLOB.gps_list[tracking_tag]["pos_z"])
+			if(origin && !emped && GLOB.gps_list[tracking_tag]["powered"] && !GLOB.gps_list[tracking_tag]["emped"] && origin.z == GLOB.gps_list[tracking_tag]["pos_z"])
 				compass.show_waypoint(tracking_tag)
 	compass.rebuild_overlay_lists(update_compass_icon)
 

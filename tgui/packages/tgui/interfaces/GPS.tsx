@@ -17,6 +17,8 @@ export type GPSData = {
   tracking_list: Tracking[];
   compass_list: string[];
   powered: BooleanLike;
+  transmitting: BooleanLike;
+  receiving: BooleanLike;
   has_cell: BooleanLike;
   uses_cell: BooleanLike;
   charge: number;
@@ -56,12 +58,12 @@ export const GPS = (props) => {
             <>
               <Button
                 content="Track All"
-                disabled={!data.powered}
+                disabled={!data.receiving}
                 onClick={() => act('add_all')}
               />
               <Button
                 content="Untrack All"
-                disabled={!data.powered}
+                disabled={!data.receiving}
                 onClick={() => act('clear_all')}
               />
             </>
@@ -69,19 +71,36 @@ export const GPS = (props) => {
         >
           <Box mb={1}>
             <LabeledList>
-              <LabeledList.Item label="Power">
-                {data.uses_cell ? (
-                  <Button
-                    icon="power-off"
-                    selected={data.powered}
-                    color={data.powered ? 'good' : 'bad'}
-                    content={data.powered ? 'ON' : 'OFF'}
-                    disabled={!data.has_cell}
-                    onClick={() => act('toggle_power')}
-                  />
-                ) : (
-                  'External power'
-                )}
+              <LabeledList.Item label="Modes">
+                <Button
+                  icon="upload"
+                  selected={data.transmitting}
+                  color={data.transmitting ? 'good' : 'bad'}
+                  content="TX"
+                  tooltip={
+                    `TX: Broadcast this GPS unit's location to other GPS ` +
+                    `receivers.${data.uses_cell ? '' : ' Always on.'}`
+                  }
+                  disabled={data.uses_cell && !data.has_cell}
+                  onClick={
+                    data.uses_cell ? () => act('toggle_transmit') : undefined
+                  }
+                  mr={1}
+                />
+                <Button
+                  icon="download"
+                  selected={data.receiving}
+                  color={data.receiving ? 'good' : 'bad'}
+                  content="RX"
+                  tooltip={
+                    `RX: Receive locations broadcast by other GPS units.` +
+                    `${data.uses_cell ? '' : ' Always on.'}`
+                  }
+                  disabled={data.uses_cell && !data.has_cell}
+                  onClick={
+                    data.uses_cell ? () => act('toggle_receive') : undefined
+                  }
+                />
               </LabeledList.Item>
               {data.uses_cell && (
                 <LabeledList.Item label="Battery">
@@ -106,7 +125,7 @@ export const GPS = (props) => {
             </LabeledControls.Item>
             <LabeledControls.Item label="Track New Tag">
               <Input
-                disabled={!data.powered}
+                disabled={!data.receiving}
                 onChange={(value) => act('add_tag', { add_tag: value })}
               />
             </LabeledControls.Item>
@@ -136,7 +155,7 @@ export const GPS = (props) => {
                   <Button
                     content="Untrack"
                     disabled={
-                      !data.powered || data.own_tag === track.gps.tag
+                      !data.receiving || data.own_tag === track.gps.tag
                     }
                     onClick={() =>
                       act('remove_tag', { remove_tag: track.gps.tag })
@@ -147,7 +166,7 @@ export const GPS = (props) => {
                   <Button
                     content="Compass"
                     disabled={
-                      !data.powered ||
+                      !data.receiving ||
                       data.own_tag === track.gps.tag ||
                       !track.gps.powered
                     }
