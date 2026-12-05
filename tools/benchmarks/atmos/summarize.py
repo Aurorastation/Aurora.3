@@ -33,7 +33,7 @@ def summarize(row):
     def deck_stat(key, fn):
         return "/".join(f"{fn(s[key][i] for s in samples):.1f}" for i in range(3))
 
-    return {
+    result = {
         "run": row["run"], "phase": row["phase"], "seconds": round(duration, 2),
         "cpu_pct_core": round(cpu, 2), "dm_thread_pct_core": round(dm, 2),
         "worker_pct_core": round(worker, 2), "combined_pct_core": round(cpu + worker, 2),
@@ -49,6 +49,11 @@ def summarize(row):
         "peak_flame_tiles_d1_d2_d3": deck_stat("fires", max),
         "peak_K_d1_d2_d3": deck_stat("k", max), "min_kPa_d1_d2_d3": deck_stat("p", min),
     }
+
+    for key in ("native_tiles", "effects", "machine_tiles", "machine_batches"):
+        if key in row:
+            result[key] = row[key]
+    return result
 
 
 def collect(directories, archive):
@@ -81,6 +86,7 @@ if __name__ == "__main__":
         collect(args.collect, args.archive)
     with gzip.open(args.archive, "rt", encoding="utf8") as f:
         rows = [summarize(json.loads(line)) for line in f]
-    writer = csv.DictWriter(sys.stdout, fieldnames=rows[0])
+    fields = dict.fromkeys(key for row in rows for key in row)
+    writer = csv.DictWriter(sys.stdout, fieldnames=fields)
     writer.writeheader()
     writer.writerows(rows)

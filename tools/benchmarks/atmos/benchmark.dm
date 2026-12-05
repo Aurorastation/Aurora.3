@@ -104,9 +104,13 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	var/list/temp = list()
 	var/list/burning = list(0,0,0)
 	for(var/turf/simulated/T as anything in probes)
+#ifdef BENCH_MILLA_EFFECTS
+		T.milla_read_air()
+#else
 #ifdef BENCH_MILLA_WORKER
 		if(SSair.milla_publishing && T.milla_epoch != SSair.milla_epoch)
 			SSair.milla_pull(T)
+#endif
 #endif
 #ifdef BENCH_MILLA
 		var/datum/gas_mixture/mix = T.air
@@ -128,6 +132,12 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	GLOB.atmos_bench_main_us = 0
 	GLOB.atmos_bench_slices = list()
 	#ifdef BENCH_MILLA_WORKER
+#ifdef BENCH_MILLA_EFFECTS
+	var/committed = text2num(SSair.milla_call("committed_tiles"))
+	var/effects = SSair.milla_effect_total
+	var/batches = SSair.milla_batch_total
+	var/machine_tiles = SSair.milla_batched_tiles
+#endif
 	var/frames = SSair.milla_frames
 	var/retries = SSair.milla_retries
 	var/worker_pid = SSair.milla_call("pid")
@@ -161,6 +171,12 @@ GLOBAL_LIST_EMPTY(atmos_bench_slices)
 	result["retries"] = SSair.milla_retries-retries
 	result["worker_cpu_begin_ms"] = worker_cpu_start
 	result["worker_cpu_end_ms"] = call_ext("bench_cpu.dll", "bench_worker_cpu")(worker_pid)
+#endif
+#ifdef BENCH_MILLA_EFFECTS
+	result["native_tiles"] = text2num(SSair.milla_call("committed_tiles")) - committed
+	result["effects"] = SSair.milla_effect_total - effects
+	result["machine_batches"] = SSair.milla_batch_total - batches
+	result["machine_tiles"] = SSair.milla_batched_tiles - machine_tiles
 #endif
 	text2file(json_encode(result), outfile)
 	world.log << "ATMOS BENCH recorded [label]: [length(ticks)] ticks, [result["air_frames"]] air frames."

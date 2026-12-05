@@ -32,6 +32,8 @@ def prepare(root, engine, configure):
         path = "code/modules/atmospherics/milla.dm"
         if prefix + "proc/milla_pull(" in (root / path).read_text():
             defines += "#define BENCH_MILLA_WORKER\n"
+            if "proc/milla_prefetch_machines(" in (root / path).read_text():
+                defines += "#define BENCH_MILLA_EFFECTS\n"
             dme = instrument(root, out, dme, path, prefix + "proc/milla_pull(",
                              prefix + "proc/bench_original_pull(")
         else:
