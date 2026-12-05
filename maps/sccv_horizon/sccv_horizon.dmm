@@ -1341,6 +1341,23 @@
 	icon_state = "dark_preview"
 	},
 /area/centcom/ferry)
+"agA" = (
+/obj/structure/table/reinforced/glass,
+/obj/effect/floor_decal/spline/plain/red,
+/obj/structure/machinery/button/remote/blast_door{
+	id = "machinist_surgery_shutters";
+	pixel_x = -13;
+	name = "Surgical Theatre Viewing Shutters";
+	dir = 6
+	},
+/obj/structure/machinery/power/outlet{
+	pixel_x = -2
+	},
+/obj/structure/closet/walllocker/warning/memorywiper{
+	pixel_y = 30
+	},
+/turf/simulated/floor/carpet/rubber,
+/area/horizon/operations/machinist/surgicalbay)
 "agB" = (
 /obj/structure/sign/directions/security{
 	dir = 4;
@@ -17961,24 +17978,6 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/legion/hangar5)
-"cqb" = (
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/obj/effect/floor_decal/corner/dark_blue/full{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/item/radio/intercom/north,
-/obj/structure/table/reinforced/steel,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/crowbar/red,
-/obj/item/crowbar/red,
-/turf/simulated/floor/tiled/dark,
-/area/horizon/command/bridge/controlroom)
 "cqg" = (
 /obj/structure/machinery/airlock_sensor{
 	dir = 4;
@@ -40390,6 +40389,24 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/hallway)
+"fgN" = (
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner/dark_blue/full{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/item/radio/intercom/north,
+/obj/structure/table/reinforced/steel,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/crowbar/red,
+/obj/item/crowbar/red,
+/turf/simulated/floor/tiled/dark,
+/area/horizon/command/bridge/controlroom)
 "fgP" = (
 /obj/structure/machinery/vending/tacticool/ert,
 /turf/simulated/floor/shuttle/black,
@@ -43415,6 +43432,23 @@
 	icon_state = "wood"
 	},
 /area/centcom/legion)
+"fCz" = (
+/obj/structure/machinery/alarm/west,
+/obj/structure/machinery/newscaster/south,
+/obj/effect/floor_decal/corner/dark_blue/full,
+/obj/structure/table/standard,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/crowbar/red,
+/obj/item/crowbar/red,
+/obj/item/crowbar/red,
+/obj/item/crowbar/red,
+/obj/item/flashlight,
+/obj/item/flashlight,
+/obj/item/flashlight,
+/turf/simulated/floor/tiled,
+/area/horizon/command/bridge/supply)
 "fCE" = (
 /obj/structure/sign/flag/biesel{
 	pixel_x = -5;
@@ -97051,23 +97085,6 @@
 /obj/effect/decal/cleanable/cobweb,
 /turf/simulated/floor/exoplanet/barren/raskara,
 /area/centcom/shared_dream)
-"mtx" = (
-/obj/structure/machinery/alarm/west,
-/obj/structure/machinery/newscaster/south,
-/obj/effect/floor_decal/corner/dark_blue/full,
-/obj/structure/table/standard,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/crowbar/red,
-/obj/item/crowbar/red,
-/obj/item/crowbar/red,
-/obj/item/crowbar/red,
-/obj/item/flashlight,
-/obj/item/flashlight,
-/obj/item/flashlight,
-/turf/simulated/floor/tiled,
-/area/horizon/command/bridge/supply)
 "mty" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /turf/simulated/floor/tiled/dark/full,
@@ -123588,38 +123605,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/commissary)
-"pRv" = (
-/obj/structure/table/steel,
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 6
-	},
-/obj/structure/machinery/firealarm/east,
-/obj/item/radio/off{
-	pixel_x = 8
-	},
-/obj/item/radio/off{
-	pixel_x = 8
-	},
-/obj/item/radio/off{
-	pixel_x = 8
-	},
-/obj/item/radio/off{
-	pixel_x = 8
-	},
-/obj/item/gps/science{
-	pixel_x = -4
-	},
-/obj/item/gps/science{
-	pixel_x = -4
-	},
-/obj/item/gps/science{
-	pixel_x = -4
-	},
-/obj/item/gps/science{
-	pixel_x = -4
-	},
-/turf/simulated/floor/tiled/dark,
-/area/horizon/storage/eva)
 "pRA" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -151629,23 +151614,6 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior/no_shields)
-"tph" = (
-/obj/structure/table/reinforced/glass,
-/obj/effect/floor_decal/spline/plain/red,
-/obj/structure/machinery/button/remote/blast_door{
-	id = "machinist_surgery_shutters";
-	pixel_x = -13;
-	name = "Surgical Theatre Viewing Shutters";
-	dir = 6
-	},
-/obj/structure/machinery/power/outlet{
-	pixel_x = -2
-	},
-/obj/structure/closet/walllocker/warning/memorywiper{
-	pixel_y = 30
-	},
-/turf/simulated/floor/carpet/rubber,
-/area/horizon/operations/machinist/surgicalbay)
 "tpo" = (
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 9
@@ -158063,6 +158031,38 @@
 /obj/effect/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/tiled,
 /area/horizon/security/investigations_hallway)
+"uij" = (
+/obj/structure/table/steel,
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 6
+	},
+/obj/structure/machinery/firealarm/east,
+/obj/item/radio{
+	pixel_x = 8
+	},
+/obj/item/radio{
+	pixel_x = 8
+	},
+/obj/item/radio{
+	pixel_x = 8
+	},
+/obj/item/radio{
+	pixel_x = 8
+	},
+/obj/item/gps/science{
+	pixel_x = -4
+	},
+/obj/item/gps/science{
+	pixel_x = -4
+	},
+/obj/item/gps/science{
+	pixel_x = -4
+	},
+/obj/item/gps/science{
+	pixel_x = -4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/horizon/storage/eva)
 "uis" = (
 /obj/item/storage/box/fancy/matches{
 	pixel_x = -8;
@@ -226115,7 +226115,7 @@ qPX
 sSc
 tzE
 cuP
-pRv
+uij
 wri
 jwV
 vXu
@@ -282680,7 +282680,7 @@ oUN
 rYz
 rZK
 svy
-tph
+agA
 ssk
 eQj
 xWE
@@ -353116,7 +353116,7 @@ sOl
 sOl
 nmM
 cCN
-cqb
+fgN
 prd
 fbw
 eUu
@@ -356452,7 +356452,7 @@ cWD
 wCn
 tdW
 kyE
-mtx
+fCz
 jOs
 ncP
 mMu
