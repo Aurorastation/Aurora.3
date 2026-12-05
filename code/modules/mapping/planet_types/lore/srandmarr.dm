@@ -197,7 +197,7 @@
 			ruin_type_whitelist = list (/datum/map_template/ruin/exoplanet/north_pole_monolith, /datum/map_template/ruin/exoplanet/north_pole_nka_expedition, /datum/map_template/ruin/exoplanet/north_pole_worm)
 			initial_weather_state = /singleton/state/weather/calm/arctic_planet
 
-	if(Holiday == "Shi-rra Arr’Kahata")  // Messa weeps.
+	if(GLOB.Holiday == "Shi-rra Arr’Kahata")  // Messa weeps.
 		if(landing_faction != "North Pole")
 			possible_themes = list(/datum/exoplanet_theme/snow/adhomai/darkest_eclipse)
 		else
@@ -211,7 +211,7 @@
 /obj/effect/overmap/visitable/sector/exoplanet/adhomai/generate_map()
 	if(prob(75))
 		lightlevel = rand(3,10)/10
-	switch(Holiday)	// Handle eclipses
+	switch(GLOB.Holiday)	// Handle eclipses
 		if("Shi-rr’ata") // Messa Eclipse
 			lightlevel = 9/10
 			lightcolor = COLOR_CYAN

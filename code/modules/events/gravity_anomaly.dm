@@ -38,7 +38,7 @@
 	endWhen = rand(240, 720)
 
 /datum/event/gravity_anomaly/announce()
-	command_announcement.Announce(
+	GLOB.command_announcement.Announce(
 		"Feedback surge detected in gravity generation systems due to influx of dark matter. Instability to be expected until clear of the effect; gravity shutdown recommended for the duration of the effect.",
 		"Dark Matter Influx",
 		zlevels = affecting_z
@@ -250,4 +250,4 @@
 /datum/event/gravity_anomaly/announce_end()
 	. = ..()
 	if(.)
-		command_announcement.Announce("Gravimetric sensors indicate reduced levels of dark matter flux; artificial gravity is now safe for regular use.", "Dark Matter Influx", zlevels = affecting_z)
+		GLOB.command_announcement.Announce("Gravimetric sensors indicate reduced levels of dark matter flux; artificial gravity is now safe for regular use.", "Dark Matter Influx", zlevels = affecting_z)

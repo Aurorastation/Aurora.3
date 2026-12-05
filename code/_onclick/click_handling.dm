@@ -16,11 +16,6 @@ if(!click_handlers) { \
 // 	QDEL_LIST(click_handlers)
 // 	return ..()
 
-/// Removes this click handler on `/mob/Logout()`.
-var/global/const/CLICK_HANDLER_REMOVE_ON_MOB_LOGOUT = FLAG(0)
-/// Removes and prevents creation of the click handler if it is not the active handler for the mob.
-var/global/const/CLICK_HANDLER_REMOVE_IF_NOT_TOP    = FLAG(1)
-
 /datum/click_handler
 	/// The mob this click handler is attached to.
 	var/mob/user

@@ -1,6 +1,6 @@
-var/global/image/default_hardpoint_background
-var/global/image/hardpoint_error_icon
-var/global/image/hardpoint_bar_empty
+GLOBAL_DATUM(default_hardpoint_background, /image)
+GLOBAL_DATUM(hardpoint_error_icon, /image)
+GLOBAL_DATUM(hardpoint_bar_empty, /image)
 GLOBAL_LIST_EMPTY(hardpoint_bar_cache)
 GLOBAL_LIST_EMPTY(mecha_damage_overlay_cache)
 

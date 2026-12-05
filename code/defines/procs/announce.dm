@@ -1,5 +1,5 @@
-/var/datum/announcement/priority/priority_announcement
-/var/datum/announcement/priority/command/command_announcement
+GLOBAL_DATUM(priority_announcement, /datum/announcement/priority)
+GLOBAL_DATUM(command_announcement, /datum/announcement/priority/command)
 
 /datum/announcement
 	var/title = "Attention"
@@ -112,13 +112,13 @@
 	if(!length(affecting_z))
 		affecting_z += SSmapping.levels_by_trait(ZTRAIT_STATION)
 
-	command_announcement.Announce("Confirmed outbreak of level 7 biohazard aboard [station_name()]. All personnel must contain the outbreak.", "Biohazard Alert", new_sound = 'sound/AI/level_7_biohazard.ogg', zlevels = affecting_z)
+	GLOB.command_announcement.Announce("Confirmed outbreak of level 7 biohazard aboard [station_name()]. All personnel must contain the outbreak.", "Biohazard Alert", new_sound = 'sound/AI/level_7_biohazard.ogg', zlevels = affecting_z)
 
 /proc/ion_storm_announcement(var/list/affecting_z = list())
 	if(!length(affecting_z))
 		affecting_z += SSmapping.levels_by_trait(ZTRAIT_STATION)
 
-	command_announcement.Announce("It has come to our attention that the ship has passed through an ion storm.  Please monitor all electronic equipment for malfunctions.", "Anomaly Alert", zlevels = affecting_z)
+	GLOB.command_announcement.Announce("It has come to our attention that the ship has passed through an ion storm.  Please monitor all electronic equipment for malfunctions.", "Anomaly Alert", zlevels = affecting_z)
 
 /proc/AnnounceArrival(var/mob/living/carbon/human/character, var/rank, var/join_message)
 	if(SSticker.current_state == GAME_STATE_PLAYING)

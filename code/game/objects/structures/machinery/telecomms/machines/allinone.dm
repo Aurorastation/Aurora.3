@@ -19,7 +19,7 @@
 /obj/structure/machinery/telecomms/allinone/Initialize()
 	. = ..()
 	if(!freq_listening.len)
-		freq_listening = ANTAG_FREQS.Copy()
+		freq_listening = GLOB.ANTAG_FREQS.Copy()
 	LAZYINITLIST(recent_broadcasts)
 	SSmachinery.all_receivers += src
 
@@ -93,9 +93,9 @@
 /obj/structure/machinery/telecomms/allinone/ship/station_relay/LateInitialize()
 	. = ..()
 	desc = replacetext(desc, "%STATIONNAME", SSatlas.current_map.station_name)
-	for(var/ch in AWAY_FREQS_ASSIGNED)
-		freq_listening |= AWAY_FREQS_ASSIGNED[ch]
-	freq_listening |= AWAY_FREQS_UNASSIGNED
-	freq_listening |= ANTAG_FREQS
+	for(var/ch in GLOB.AWAY_FREQS_ASSIGNED)
+		freq_listening |= GLOB.AWAY_FREQS_ASSIGNED[ch]
+	freq_listening |= GLOB.AWAY_FREQS_UNASSIGNED
+	freq_listening |= GLOB.ANTAG_FREQS
 
 /obj/structure/machinery/telecomms/allinone/ship

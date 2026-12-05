@@ -37,10 +37,10 @@
 #define ENG_FREQ 1357
 #define SEC_FREQ 1359
 
-var/list/AWAY_FREQS_UNASSIGNED = list(1491, 1493, 1495, 1497, 1499, 1501, 1503, 1505, 1507, 1509, 1511, 1513, 1515)
-var/list/AWAY_FREQS_ASSIGNED = list("Hailing" = HAIL_FREQ)
+GLOBAL_LIST_INIT(AWAY_FREQS_UNASSIGNED, list(1491, 1493, 1495, 1497, 1499, 1501, 1503, 1505, 1507, 1509, 1511, 1513, 1515))
+GLOBAL_LIST_INIT(AWAY_FREQS_ASSIGNED, list("Hailing" = HAIL_FREQ))
 
-var/list/radiochannels = list(
+GLOBAL_LIST_INIT(radiochannels, list(
 	"Common"		= PUB_FREQ,
 	"Hailing"		= HAIL_FREQ,
 	"Science"		= SCI_FREQ,
@@ -66,9 +66,9 @@ var/list/radiochannels = list(
 	"Security (I)"	= SEC_I_FREQ,
 	"Interrogation" = INT_FREQ,
 	"Expeditionary" = EXP_FREQ
-)
+))
 
-var/list/reverseradiochannels = list(
+GLOBAL_LIST_INIT(reverseradiochannels, list(
 	"[PUB_FREQ]"	= "Common",
 	"[HAIL_FREQ]"	= "Hailing",
 	"[SCI_FREQ]"	= "Science",
@@ -93,42 +93,42 @@ var/list/reverseradiochannels = list(
 	"[MED_I_FREQ]"	= "Medical (I)",
 	"[SEC_I_FREQ]"	= "Security (I)",
 	"[EXP_FREQ]"	= "Expeditionary",
-)
+))
 
 // The assoc variants are separate lists because they need the keys to be strings, but some code expects numbers.
 
 /// central command channels, i.e deathsquad & response teams
-var/list/CENT_FREQS = list(
+GLOBAL_LIST_INIT(CENT_FREQS, list(
 	ERT_FREQ,
 	DTH_FREQ
-)
+))
 
-var/list/CENT_FREQS_ASSOC = list(
+GLOBAL_LIST_INIT(CENT_FREQS_ASSOC, list(
 	"[ERT_FREQ]" = TRUE,
 	"[DTH_FREQ]" = TRUE
-)
+))
 
 /// Antag channels, i.e. Syndicate
-var/list/ANTAG_FREQS = list(
+GLOBAL_LIST_INIT(ANTAG_FREQS, list(
 	SYND_FREQ,
 	RAID_FREQ,
 	NINJ_FREQ,
 	BLSP_FREQ,
 	BURG_FREQ,
 	JOCK_FREQ
-)
+))
 
-var/list/ANTAG_FREQS_ASSOC = list(
+GLOBAL_LIST_INIT(ANTAG_FREQS_ASSOC, list(
 	"[SYND_FREQ]" = TRUE,
 	"[RAID_FREQ]" = TRUE,
 	"[NINJ_FREQ]" = TRUE,
 	"[BURG_FREQ]" = TRUE,
 	"[BLSP_FREQ]" = TRUE,
 	"[JOCK_FREQ]" = TRUE
-)
+))
 
 /// Department channels, arranged lexically
-var/list/DEPT_FREQS = list(
+GLOBAL_LIST_INIT(DEPT_FREQS, list(
 	AI_FREQ,
 	COMM_FREQ,
 	ENG_FREQ,
@@ -138,9 +138,9 @@ var/list/DEPT_FREQS = list(
 	SRV_FREQ,
 	SUP_FREQ,
 	ENT_FREQ
-)
+))
 
-var/list/DEPT_FREQS_ASSOC = list(
+GLOBAL_LIST_INIT(DEPT_FREQS_ASSOC, list(
 	"[AI_FREQ]" = TRUE,
 	"[COMM_FREQ]" = TRUE,
 	"[ENG_FREQ]" = TRUE,
@@ -150,7 +150,7 @@ var/list/DEPT_FREQS_ASSOC = list(
 	"[SRV_FREQ]" = TRUE,
 	"[SUP_FREQ]" = TRUE,
 	"[ENT_FREQ]" = TRUE
-)
+))
 
 /// Wired transmission, unused at the moment
 #define TRANSMISSION_WIRE        0

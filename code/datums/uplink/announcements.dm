@@ -26,7 +26,7 @@
 	return list("title" = strip_html_readd_newlines(title), "message" = strip_html_readd_newlines(message))
 
 /datum/uplink_item/abstract/announcements/fake_centcom/get_goods(var/obj/item/uplink/U, var/loc, var/mob/user, var/list/arguments)
-	command_announcement.Announce(arguments["message"], arguments["title"], do_newscast=1, do_print=1, msg_sanitized=TRUE)
+	GLOB.command_announcement.Announce(arguments["message"], arguments["title"], do_newscast=1, do_print=1, msg_sanitized=TRUE)
 	return TRUE
 
 /datum/uplink_item/abstract/announcements/fake_crew_arrival

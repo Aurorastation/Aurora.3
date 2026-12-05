@@ -1,4 +1,4 @@
-var/list/admin_datums = list()
+GLOBAL_LIST_EMPTY(admin_datums)
 
 /datum/admins
 	var/rank			= "Temporary Admin"
@@ -36,7 +36,7 @@ var/list/admin_datums = list()
 
 	rank = initial_rank
 	rights = initial_rights
-	admin_datums[ckey] = src
+	GLOB.admin_datums[ckey] = src
 
 	if (rights & R_DEBUG)
 		world.SetConfig("APP/admin", ckey, "role=admin")

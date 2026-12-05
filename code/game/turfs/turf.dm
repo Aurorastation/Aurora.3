@@ -405,7 +405,7 @@
 
 /turf/Entered(atom/movable/arrived, atom/old_loc)
 	SEND_SIGNAL(arrived, COMSIG_TURF_ENTERED, src, old_loc)
-	if(movement_disabled)
+	if(GLOB.movement_disabled)
 		to_chat(usr, SPAN_WARNING("Movement is admin-disabled.")) //This is to identify lag problems)
 		return
 
@@ -480,7 +480,7 @@
 		if(!env)
 			return
 		for(var/g in env.gas)
-			if(gas_data.flags[g] & XGM_GAS_CONTAMINANT && env.gas[g] > gas_data.overlay_limit[g] + 1)
+			if(GLOB.gas_data.flags[g] & XGM_GAS_CONTAMINANT && env.gas[g] > GLOB.gas_data.overlay_limit[g] + 1)
 				I.contaminate()
 				break
 

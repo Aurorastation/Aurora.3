@@ -188,7 +188,7 @@
 			if(linked && linked.levi_safeguard)
 				if(!linked.levi_safeguard.opened)
 					linked.levi_safeguard.open()
-					command_announcement.Announce("Commencing connection of Leviathan warp field arrays. All personnel are reminded to seek out a fixed object they can \
+					GLOB.command_announcement.Announce("Commencing connection of Leviathan warp field arrays. All personnel are reminded to seek out a fixed object they can \
 													hold on to in preparation for the firing sequence.", "Leviathan Artillery Control", 'sound/effects/ship_weapons/leviathan_safetyoff.ogg')
 		if("Emergency Evacuation")
 			call_shuttle_proc(user, TRANSFER_EMERGENCY)
@@ -206,11 +206,11 @@ GLOBAL_VAR_INIT(maint_all_access, FALSE)
 
 /proc/make_maint_all_access()
 	GLOB.maint_all_access = TRUE
-	security_announcement.Announce("The maintenance access requirement has been revoked on all airlocks.","Attention!")
+	GLOB.security_announcement.Announce("The maintenance access requirement has been revoked on all airlocks.","Attention!")
 
 /proc/revoke_maint_all_access()
 	GLOB.maint_all_access = FALSE
-	security_announcement.Announce("The maintenance access requirement has been readded on all maintenance airlocks.","Attention!")
+	GLOB.security_announcement.Announce("The maintenance access requirement has been readded on all maintenance airlocks.","Attention!")
 
 /obj/structure/machinery/door/airlock/allowed(mob/M)
 	if(locked)

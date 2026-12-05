@@ -100,22 +100,22 @@
 			value = round(value * BAR_CAP)
 
 	// Draw background.
-	if(!default_hardpoint_background)
-		default_hardpoint_background = image(icon = 'icons/hud/mecha/mecha_hud.dmi', icon_state = "bar_bkg")
-		default_hardpoint_background.pixel_x = 34
-	new_overlays |= default_hardpoint_background
+	if(!GLOB.default_hardpoint_background)
+		GLOB.default_hardpoint_background = image(icon = 'icons/hud/mecha/mecha_hud.dmi', icon_state = "bar_bkg")
+		GLOB.default_hardpoint_background.pixel_x = 34
+	new_overlays |= GLOB.default_hardpoint_background
 
 	if(value == 0)
-		if(!hardpoint_bar_empty)
-			hardpoint_bar_empty = image(icon='icons/hud/mecha/mecha_hud.dmi',icon_state="bar_flash")
-			hardpoint_bar_empty.pixel_x = 24
-			hardpoint_bar_empty.color = "#FF0000"
-		new_overlays |= hardpoint_bar_empty
+		if(!GLOB.hardpoint_bar_empty)
+			GLOB.hardpoint_bar_empty = image(icon='icons/hud/mecha/mecha_hud.dmi',icon_state="bar_flash")
+			GLOB.hardpoint_bar_empty.pixel_x = 24
+			GLOB.hardpoint_bar_empty.color = "#FF0000"
+		new_overlays |= GLOB.hardpoint_bar_empty
 	else if(value < 0)
-		if(!hardpoint_error_icon)
-			hardpoint_error_icon = image(icon='icons/hud/mecha/mecha_hud.dmi',icon_state="bar_error")
-			hardpoint_error_icon.pixel_x = 34
-		new_overlays |= hardpoint_error_icon
+		if(!GLOB.hardpoint_error_icon)
+			GLOB.hardpoint_error_icon = image(icon='icons/hud/mecha/mecha_hud.dmi',icon_state="bar_error")
+			GLOB.hardpoint_error_icon.pixel_x = 34
+		new_overlays |= GLOB.hardpoint_error_icon
 	else
 		value = min(value, BAR_CAP)
 		// Draw statbar.

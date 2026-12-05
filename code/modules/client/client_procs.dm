@@ -464,11 +464,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	// Automatic admin rights for people connecting locally.
 	// Concept stolen from /tg/ with deepest gratitude.
 	// And ported from Nebula with love.
-	if(local_connection && !admin_datums[ckey])
+	if(local_connection && !GLOB.admin_datums[ckey])
 		new /datum/admins("Local Host", R_ALL, ckey)
 
 	//Admin Authorisation
-	holder = admin_datums[ckey]
+	holder = GLOB.admin_datums[ckey]
 	if(holder)
 		GLOB.staff += src
 		holder.owner = src

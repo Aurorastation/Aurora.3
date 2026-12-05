@@ -24,8 +24,8 @@
 	var/list/data = list()
 	var/list/admins = list()
 
-	for (var/admin_ckey in admin_datums)
-		var/datum/admins/D = admin_datums[admin_ckey]
+	for (var/admin_ckey in GLOB.admin_datums)
+		var/datum/admins/D = GLOB.admin_datums[admin_ckey]
 		if(!D)
 			continue
 
@@ -48,7 +48,7 @@
 		return
 
 	var/admin_ckey = ckey(params["ckey"])
-	var/datum/admins/D = admin_datums[admin_ckey]
+	var/datum/admins/D = GLOB.admin_datums[admin_ckey]
 
 	if (action != "add" && (!admin_ckey || !D))
 		to_chat(usr, SPAN_NOTICE("No ckey specified or no such admin found."))
@@ -73,7 +73,7 @@
 /datum/tgui_module/permissions_panel/proc/_remove_admin(admin_ckey, datum/admins/D)
 	PRIVATE_PROC(TRUE)
 
-	admin_datums -= admin_ckey
+	GLOB.admin_datums -= admin_ckey
 	D.disassociate()
 
 	log_and_message_admins("removed [admin_ckey] from the admins list.")
@@ -152,7 +152,7 @@
 	if(!new_ckey)
 		return ""
 
-	if(new_ckey in admin_datums)
+	if(new_ckey in GLOB.admin_datums)
 		to_chat(usr, SPAN_ALERT("[new_ckey] is already an admin."))
 		return ""
 

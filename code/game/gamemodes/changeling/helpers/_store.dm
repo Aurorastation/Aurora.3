@@ -1,5 +1,5 @@
-var/list/powers = typesof(/datum/power/changeling) - /datum/power/changeling	//needed for the badmin verb for now
-var/list/datum/power/changeling/powerinstances = list()
+GLOBAL_LIST_INIT(powers, typesof(/datum/power/changeling) - /datum/power/changeling) //needed for the badmin verb for now
+GLOBAL_LIST_INIT_TYPED(powerinstances, /datum/power/changeling, list())
 
 /datum/power
 	var/name = "Power"
@@ -296,9 +296,9 @@ var/list/datum/power/changeling/powerinstances = list()
 		return
 	src = changeling
 
-	if(!powerinstances.len)
-		for(var/P in powers)
-			powerinstances += new P()
+	if(!GLOB.powerinstances.len)
+		for(var/P in GLOB.powers)
+			GLOB.powerinstances += new P()
 
 	var/dat = "<html><head><title>Changeling Evolution Menu</title></head>"
 
@@ -492,7 +492,7 @@ var/list/datum/power/changeling/powerinstances = list()
 		<table width='560' align='center' cellspacing='0' cellpadding='5' id='maintable_data'>"}
 
 	var/i = 1
-	for(var/datum/power/changeling/P in powerinstances)
+	for(var/datum/power/changeling/P in GLOB.powerinstances)
 		var/ownsthis = 0
 
 		if(P in purchasedpowers)
@@ -557,7 +557,7 @@ var/list/datum/power/changeling/powerinstances = list()
 
 	var/datum/power/changeling/power = power_name
 
-	for (var/datum/power/changeling/P in powerinstances)
+	for (var/datum/power/changeling/P in GLOB.powerinstances)
 		if(P.name == power_name)
 			power = P
 			break

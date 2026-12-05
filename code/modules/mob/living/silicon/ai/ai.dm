@@ -307,8 +307,8 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 
 /mob/living/silicon/ai/proc/setup_icon()
 	var/datum/custom_synth/sprite = null
-	if(robot_custom_icons)
-		sprite = robot_custom_icons[name]
+	if(GLOB.robot_custom_icons)
+		sprite = GLOB.robot_custom_icons[name]
 
 	if(istype(sprite) && sprite.synthckey == ckey)
 		custom_sprite = TRUE
@@ -721,7 +721,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 			switch(input)
 				if("custom")
 					if(custom_sprite)
-						var/datum/custom_synth/sprite = robot_custom_icons[name]
+						var/datum/custom_synth/sprite = GLOB.robot_custom_icons[name]
 						if(istype(sprite) && sprite.synthckey == ckey && sprite.aiholoicon)
 							set_hologram_unique(icon("icons/mob/custom_synths/customhologram.dmi", "[sprite.aiholoicon]"))
 					else

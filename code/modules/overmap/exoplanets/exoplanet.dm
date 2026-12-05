@@ -454,7 +454,7 @@
 		if(S.consume_gasses)
 			S.consume_gasses = list(pick(atmosphere.gas)) // ensure that if the plant consumes a gas, the atmosphere will have it
 		for(var/g in atmosphere.gas)
-			if(gas_data.flags[g] & XGM_GAS_CONTAMINANT)
+			if(GLOB.gas_data.flags[g] & XGM_GAS_CONTAMINANT)
 				SET_SEED_TRAIT(S, TRAIT_TOXINS_TOLERANCE, rand(10,15))
 
 /obj/effect/overmap/visitable/sector/exoplanet/proc/adapt_animal(var/mob/living/simple_animal/A)
@@ -471,14 +471,14 @@
 	if(atmosphere)
 		//Set up gases for living things
 		if(!LAZYLEN(breathgas))
-			var/list/goodgases = gas_data.gases.Copy()
+			var/list/goodgases = GLOB.gas_data.gases.Copy()
 			var/gasnum = min(rand(1,3), goodgases.len)
 			for(var/i = 1 to gasnum)
 				var/gas = pick(goodgases)
 				breathgas[gas] = round(0.4*goodgases[gas], 0.1)
 				goodgases -= gas
 		if(!badgas)
-			var/list/badgases = gas_data.gases.Copy()
+			var/list/badgases = GLOB.gas_data.gases.Copy()
 			badgases -= atmosphere.gas
 			badgas = pick(badgases)
 
@@ -556,7 +556,7 @@
 		atmosphere.adjust_gas(GAS_OXYGEN, MOLES_O2STANDARD, 0)
 		atmosphere.adjust_gas(GAS_NITROGEN, MOLES_N2STANDARD)
 	else //let the fuckery commence
-		var/list/newgases = gas_data.gases.Copy()
+		var/list/newgases = GLOB.gas_data.gases.Copy()
 		newgases -= GAS_PHORON
 		newgases -= GAS_DEUTERIUM
 		newgases -= GAS_TRITIUM
@@ -580,13 +580,13 @@
 		while(i <= gasnum && total_moles && newgases.len)
 			if(badflag && sanity)
 				for(var/g in newgases)
-					if(gas_data.flags[g] & badflag)
+					if(GLOB.gas_data.flags[g] & badflag)
 						newgases -= g
 			var/ng = pick_n_take(newgases)	//pick a gas
 			if(sanity) //make sure atmosphere is not flammable... always
-				if(gas_data.flags[ng] & XGM_GAS_OXIDIZER)
+				if(GLOB.gas_data.flags[ng] & XGM_GAS_OXIDIZER)
 					badflag |= XGM_GAS_FUEL
-				if(gas_data.flags[ng] & XGM_GAS_FUEL)
+				if(GLOB.gas_data.flags[ng] & XGM_GAS_FUEL)
 					badflag |= XGM_GAS_OXIDIZER
 				sanity = 0
 
@@ -625,7 +625,7 @@
 		var/list/gases = list()
 		for(var/g in atmosphere.gas)
 			if(atmosphere.gas[g] > atmosphere.total_moles * 0.05)
-				gases += gas_data.name[g]
+				gases += GLOB.gas_data.name[g]
 		extra_data += "<b>Atmosphere composition:</b> [english_list(gases)]"
 		var/inaccuracy = rand(8,12)/10
 		extra_data += "<b>Atmosphere pressure:</b> [XGM_PRESSURE(atmosphere)*inaccuracy] kPa, <b>temperature:</b> [atmosphere.temperature*inaccuracy] K"
@@ -655,8 +655,8 @@
 /obj/effect/overmap/visitable/sector/exoplanet/proc/get_atmosphere_color()
 	var/list/colors = list()
 	for(var/g in atmosphere.gas)
-		if(gas_data.tile_overlay_color[g])
-			colors += gas_data.tile_overlay_color[g]
+		if(GLOB.gas_data.tile_overlay_color[g])
+			colors += GLOB.gas_data.tile_overlay_color[g]
 	if(colors.len)
 		return MixColors(colors)
 

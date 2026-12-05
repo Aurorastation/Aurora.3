@@ -100,7 +100,7 @@ GLOBAL_DATUM(changelings, /datum/antagonist/changeling)
 	. = ..()
 	if(.)
 		remove_verb(player.current, /datum/changeling/proc/EvolutionMenu)
-		for(var/datum/power/changeling/P in powerinstances)
+		for(var/datum/power/changeling/P in GLOB.powerinstances)
 			remove_verb(player.current, P.verbpath)
 
 /datum/antagonist/changeling/is_obvious_antag(datum/mind/player)

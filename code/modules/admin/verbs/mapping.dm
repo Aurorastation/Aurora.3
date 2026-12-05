@@ -373,7 +373,7 @@ GLOBAL_LIST_INIT(debug_verbs, list(
 	to_chat(usr, SPAN_WARNING("Proc disabled."))
 
 //This proc is intended to detect lag problems relating to communication procs
-var/global/say_disabled = 0
+GLOBAL_VAR_INIT(say_disabled, 0)
 /client/proc/disable_communication()
 	set category = "Mapping"
 	set name = "Disable all communication verbs"
@@ -387,8 +387,8 @@ var/global/say_disabled = 0
 		message_admins("[src.ckey] used 'Disable all communication verbs', restoring all communication methods.")*/
 
 //This proc is intended to detect lag problems relating to movement
-var/global/movement_disabled = 0
-var/global/movement_disabled_exception //This is the client that calls the proc, so he can continue to run around to gauge any change to lag.
+GLOBAL_VAR_INIT(movement_disabled, 0)
+GLOBAL_VAR(movement_disabled_exception) //This is the client that calls the proc, so he can continue to run around to gauge any change to lag.
 /client/proc/disable_movement()
 	set category = "Mapping"
 	set name = "Disable all movement"

@@ -303,7 +303,7 @@
 		return
 
 	examinate(user, src)
-	if(rigged && (Holiday == "April Fool's Day"))
+	if(rigged && (GLOB.Holiday == "April Fool's Day"))
 		if(last_honk <= world.time - 20) //Spam limiter.
 			last_honk = world.time
 			playsound(src.loc, 'sound/items/bikehorn.ogg', 50, 1)

@@ -163,10 +163,10 @@ GLOBAL_LIST_INIT(pipe_colors, list(
 #define CHECK_COMBUSTIBLE(cmb, xgm) \
 	do { \
 		for(var/g in xgm.gas) { \
-			if(!(cmb & 1) && gas_data.flags[g] & XGM_GAS_OXIDIZER && QUANTIZE(xgm.gas[g] * GLOB.vsc.fire_consuption_rate) >= 0.1) { \
+			if(!(cmb & 1) && GLOB.gas_data.flags[g] & XGM_GAS_OXIDIZER && QUANTIZE(xgm.gas[g] * GLOB.vsc.fire_consuption_rate) >= 0.1) { \
 				cmb |= (1 << 0); \
 			} \
-			else if(!(cmb & 2) && gas_data.flags[g] & XGM_GAS_FUEL && QUANTIZE(xgm.gas[g] * GLOB.vsc.fire_consuption_rate) >= 0.005) { \
+			else if(!(cmb & 2) && GLOB.gas_data.flags[g] & XGM_GAS_FUEL && QUANTIZE(xgm.gas[g] * GLOB.vsc.fire_consuption_rate) >= 0.005) { \
 				cmb |= (1 << 1); \
 			} \
 		} \

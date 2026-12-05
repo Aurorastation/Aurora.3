@@ -187,7 +187,7 @@
 
 
 /mob/living/silicon/pai/proc/set_custom_sprite()
-	var/datum/custom_synth/sprite = robot_custom_icons[name]
+	var/datum/custom_synth/sprite = GLOB.robot_custom_icons[name]
 	if(istype(sprite) && sprite.synthckey == ckey)
 		possible_chassis["Custom"] = "[sprite.paiicon]"
 		pai_holder_types["Custom"] = /obj/item/holder/pai/custom

@@ -146,7 +146,7 @@ pixel_x = 8;
 /obj/item/radio/intercom/interrogation/Initialize()
 	. = ..()
 	set_frequency(INT_FREQ)
-	internal_channels = default_interrogation_channels
+	internal_channels = GLOB.default_interrogation_channels
 
 /obj/item/radio/intercom/interrogation/broadcasting/north
 	PRESET_NORTH
@@ -183,7 +183,7 @@ pixel_x = 8;
 /obj/item/radio/intercom/expedition/Initialize()
 	. = ..()
 	set_frequency(EXP_FREQ)
-	internal_channels = default_expedition_channels
+	internal_channels = GLOB.default_expedition_channels
 
 /obj/item/radio/intercom/expedition/hailing/north
 	PRESET_NORTH
@@ -200,7 +200,7 @@ pixel_x = 8;
 /obj/item/radio/intercom/expedition/hailing/Initialize()
 	. = ..()
 	set_frequency(HAIL_FREQ)
-	internal_channels = default_expedition_channels
+	internal_channels = GLOB.default_expedition_channels
 
 /obj/item/radio/intercom/private
 	name = "intercom (private)"
@@ -278,7 +278,7 @@ pixel_x = 8;
 /obj/item/radio/intercom/department/medbay/Initialize()
 	. = ..()
 	set_frequency(MED_I_FREQ)
-	internal_channels = default_medbay_channels.Copy()
+	internal_channels = GLOB.default_medbay_channels.Copy()
 
 /obj/item/radio/intercom/department/security
 	name = "intercom (security)"
@@ -396,7 +396,7 @@ pixel_x = 8;
 		if(!istype(position) || !(position.z in levels))
 			return FALSE
 
-	if((input_frequency in ANTAG_FREQS) && !syndie)
+	if((input_frequency in GLOB.ANTAG_FREQS) && !syndie)
 		return FALSE//Prevents broadcast of messages over devices lacking the encryption
 
 	return TRUE
