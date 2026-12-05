@@ -142,7 +142,7 @@
 	platform_railings += railing
 
 /obj/structure/machinery/supply_endpoint/proc/generate_supply_network_id()
-	return uppertext(copytext(md5("\ref[src]-[world.time]-[rand()]"), 1, 7))
+	return uppertext(copytext(md5("[REF(src)]-[world.time]-[rand()]"), 1, 7))
 
 /obj/structure/machinery/supply_endpoint/proc/register_supply_endpoint()
 	return
