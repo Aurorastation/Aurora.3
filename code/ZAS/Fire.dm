@@ -92,6 +92,7 @@
 	layer = FIRE_LAYER
 
 	var/firelevel = 1 // Reaction intensity reported by MILLA.
+	var/milla_created_epoch
 
 /obj/hotspot/process()
 	. = 1
@@ -137,6 +138,7 @@
 	if(!isturf(loc))
 		return INITIALIZE_HINT_QDEL
 
+	milla_created_epoch = SSair.milla_epoch
 	set_dir(pick(GLOB.cardinals))
 
 	var/datum/gas_mixture/air_contents = loc.return_air()
@@ -173,7 +175,7 @@
 	return
 
 /turf/simulated/apply_fire_protection()
-	SSair.milla_finish()
+	return_air()
 	QDEL_NULL(hotspot)
 	fire_protection = world.time
 	SSair.milla_dirty[src] = TRUE

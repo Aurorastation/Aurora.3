@@ -54,11 +54,17 @@
 	return 1
 
 /turf/simulated/return_air()
-	SSair.milla_finish()
 	if(!air)
 		make_air()
-	SSair.milla_dirty[src] = TRUE
+	milla_watch_air(air)
 	return air
+
+/turf/simulated/proc/milla_watch_air(datum/gas_mixture/mix)
+	if(air != mix)
+		return
+	if(SSair.milla_publishing && milla_epoch != SSair.milla_epoch)
+		SSair.milla_pull(src)
+	SSair.milla_watch(src)
 
 /turf/proc/make_air()
 	air = new/datum/gas_mixture
@@ -66,3 +72,5 @@
 	if(initial_gas)
 		air.gas = initial_gas.Copy()
 	air.update_values()
+	if(istype(src, /turf/simulated))
+		air.milla_turf = src

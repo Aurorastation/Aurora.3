@@ -1,7 +1,12 @@
 /turf/simulated/var/datum/gas_mixture/milla_planet_air
 
-// Native tile transport. A frame commits without yielding so machinery can keep
-// reading and mutating its local XGM mixture between frames.
+/turf/simulated/var/tmp/milla_epoch = 0
+/turf/simulated/var/tmp/milla_watch_temperature
+/turf/simulated/var/tmp/milla_watch_ignition
+/atom/movable/var/tmp/milla_push_epoch
+
+// Gameplay reads the last published frame. A tile requested during publication
+// can fetch its own result before the budgeted background drain reaches it.
 /datum/controller/subsystem/air
 	var/list/milla_dirty = list()
 	var/list/milla_protected = list()
@@ -11,11 +16,17 @@
 	var/milla_library
 	var/milla_changed = 0
 	var/milla_pending = FALSE
+	var/milla_publishing = FALSE
+	var/milla_epoch = 0
+	var/milla_retries = 0
+	var/milla_frames = 0
 
 /datum/controller/subsystem/air/proc/milla_call(operation, data = "")
 	var/result = call_ext(milla_library, "milla")(operation, data)
 	if(isnull(result) || findtext(result, "ERR ") == 1)
 		can_fire = FALSE
+		milla_pending = FALSE
+		milla_publishing = FALSE
 		CRASH("MILLA [operation] failed: [result]")
 	return result
 
@@ -111,11 +122,14 @@
 	milla_gases = gas_data.gases.Copy()
 	milla_gas_indices = list()
 	var/list/heats = list()
+	var/list/visuals = list(CARBON_LIFEFORM_FIRE_RESISTANCE, FOGGING_TEMPERATURE)
 	for(var/i in 1 to length(milla_gases))
 		var/g = milla_gases[i]
 		milla_gas_indices[g] = i - 1
+		visuals += isnull(gas_data.overlay_limit[g]) ? -1 : gas_data.overlay_limit[g]
 		heats += "[num2text(gas_data.specific_heat[g], 20)]:[gas_data.flags[g] & (XGM_GAS_FUEL | XGM_GAS_OXIDIZER)]"
 	milla_call("init", "[milla_gas_indices[GAS_CO2]] [PHORON_FLASHPOINT] [FIRE_REACTION_OXIDIZER_AMOUNT / FIRE_REACTION_FUEL_AMOUNT] [FIRE_GAS_MIN_BURNRATE] [jointext(heats, " ")]")
+	milla_call("visuals", jointext(visuals, " "))
 
 /datum/controller/subsystem/air/proc/milla_initialize(settle)
 	milla_finish()
@@ -133,6 +147,11 @@
 
 /datum/controller/subsystem/air/proc/milla_frame(async = FALSE)
 	milla_finish()
+	milla_begin()
+	if(!async)
+		milla_finish()
+
+/datum/controller/subsystem/air/proc/milla_begin()
 	var/list/geometry = tiles_to_update
 	tiles_to_update = list()
 	var/list/refresh = list()
@@ -150,64 +169,116 @@
 			milla_protected -= T
 			if(istype(T))
 				milla_dirty[T] = TRUE
+	milla_flush()
+	milla_collect_edits("put")
+	milla_call("begin", "[GLOB.vsc.fire_consuption_rate] [num2text(GLOB.vsc.fire_fuel_energy_release, 20)]")
+	milla_pending = TRUE
+
+/// XGM exposes mutable mixtures even to readers. Save the small gas list on
+/// first access so an analyzer read does not upload a tile or wake its neighbors.
+/datum/controller/subsystem/air/proc/milla_watch(turf/simulated/T)
+	if(!milla_dirty[T])
+		milla_dirty[T] = T.air.gas.Copy()
+		T.milla_watch_temperature = T.air.temperature
+		T.milla_watch_ignition = T.milla_ignition()
+
+/datum/controller/subsystem/air/proc/milla_modified(turf/simulated/T, list/original)
+	if(!islist(original) || T.milla_watch_temperature != T.air.temperature || T.milla_watch_ignition != T.milla_ignition() || length(original) != length(T.air.gas))
+		return TRUE
+	for(var/g in original)
+		if(original[g] != T.air.gas[g])
+			return TRUE
+	return FALSE
+
+/datum/controller/subsystem/air/proc/milla_collect_edits(command)
+	var/list/rows = list()
 	var/list/dirty = milla_dirty
 	milla_dirty = list()
 	for(var/turf/simulated/T as anything in dirty)
-		if(istype(T) && T.air && !(T.blocks_air & AIR_BLOCKED))
-			milla_queue("[T.milla_key()] S [T.milla_ignition()] [milla_mixture(T.air)]")
-			T.milla_update_effects()
-	milla_flush()
-	milla_call("begin", "[GLOB.vsc.fire_consuption_rate] [num2text(GLOB.vsc.fire_fuel_energy_release, 20)]")
-	milla_pending = TRUE
-	if(!async)
-		milla_finish()
-
-/// The worker owns only native data. A read or map change fences the pending
-/// frame before exposing live XGM mixtures to DM. No DM callback runs on Rust's thread.
-/datum/controller/subsystem/air/proc/milla_finish()
-	if(!milla_pending)
-		return
-	milla_pending = FALSE
-	milla_changed = 0
-	var/pages = text2num(milla_call("finish"))
-	var/list/effects = list()
-	var/list/pushes = list()
-	for(var/i in 1 to pages)
-		var/list/rows = splittext(milla_call("page"), "\n")
-		for(var/row in rows)
-			var/list/fields = splittext(row, " ")
-			var/list/xyz = splittext(fields[1], ",")
-			var/turf/simulated/T = locate(text2num(xyz[1]), text2num(xyz[2]), text2num(xyz[3]))
-			if(!istype(T) || !T.air)
-				continue
-			milla_apply_mixture(T.air, fields, 2, 6)
-			if(T.milla_planet_air && !T.air.compare(T.milla_planet_air))
-				T.air.remove_ratio(0.05)
-				var/datum/gas_mixture/makeup = new
-				makeup.copy_from(T.milla_planet_air)
-				makeup.multiply(0.05)
-				T.air.merge(makeup)
-				milla_dirty[T] = TRUE
-			effects[T] = text2num(fields[5])
-			milla_changed++
-			var/force = text2num(fields[4])
-			if(force >= GLOB.vsc.airflow_lightest_pressure && length(T.contents))
-				pushes[T] = list(text2num(fields[3]), force)
-	// Movement may read another tile or trigger a pressure door. Publish all gas first.
-	for(var/turf/simulated/T as anything in effects)
+		if(!istype(T) || !T.air || (T.blocks_air & AIR_BLOCKED) || !milla_modified(T, dirty[T]))
+			continue
+		rows += "[T.milla_key()] S [T.milla_ignition()] [milla_mixture(T.air)]"
 		T.milla_update_effects()
-		var/level = effects[T]
+		if(length(rows) >= 32)
+			milla_call(command, jointext(rows, "\n"))
+			rows.Cut()
+	if(length(rows))
+		milla_call(command, jointext(rows, "\n"))
+
+/datum/controller/subsystem/air/proc/milla_publish()
+	milla_collect_edits("edit")
+	if(milla_call("finish") == "retry")
+		milla_retries++
+		return FALSE
+	milla_pending = FALSE
+	milla_publishing = TRUE
+	milla_epoch++
+	milla_changed = 0
+	return TRUE
+
+/// Explicit flush for initialization, reinitialization and deterministic tests.
+/datum/controller/subsystem/air/proc/milla_finish()
+	while(milla_pending)
+		milla_publish()
+	while(milla_publishing)
+		milla_drain_page()
+
+/datum/controller/subsystem/air/proc/milla_pull(turf/simulated/T)
+	var/list/row = json_decode(milla_call("tile", T.milla_key()))
+	if(length(row))
+		milla_install(T, row)
+	else
+		T.milla_epoch = milla_epoch
+
+/datum/controller/subsystem/air/proc/milla_install(turf/simulated/T, list/row)
+	T.milla_epoch = milla_epoch
+	var/datum/gas_mixture/mix = T.air
+	mix.temperature = row[4]
+	mix.gas.Cut()
+	var/total = 0
+	for(var/i = 9, i < length(row), i += 2)
+		var/amount = row[i+1]
+		mix.gas[milla_gases[row[i]]] = amount
+		total += amount
+	mix.total_moles = total
+	if(T.milla_planet_air && !mix.compare(T.milla_planet_air))
+		mix.remove_ratio(0.05)
+		var/datum/gas_mixture/makeup = new
+		makeup.copy_from(T.milla_planet_air)
+		makeup.multiply(0.05)
+		mix.merge(makeup)
+		milla_dirty[T] = TRUE
+
+/datum/controller/subsystem/air/proc/milla_drain_page()
+	var/list/rows = json_decode(milla_call("page"))
+	if(!length(rows))
+		milla_publishing = FALSE
+		milla_frames++
+		return
+	// Install every mixture in this page before a fire or movement callback
+	// can read it. Other pages are still individually accessible in Rust.
+	for(var/list/row as anything in rows)
+		var/turf/simulated/T = locate(row[1], row[2], row[3])
+		if(istype(T) && T.air && T.milla_epoch != milla_epoch)
+			milla_install(T, row)
+	for(var/list/row as anything in rows)
+		var/turf/simulated/T = locate(row[1], row[2], row[3])
+		if(!istype(T) || !T.air || T.milla_epoch != milla_epoch)
+			continue
+		milla_changed++
+		if(row[8] || length(T.air.graphic) || milla_dirty[T])
+			T.milla_update_effects()
+		var/level = row[7]
 		if(level > 0 && T.milla_ignition() >= 0)
 			if(QDELETED(T.hotspot))
 				T.create_fire(level)
 			if(!QDELETED(T.hotspot))
 				T.hotspot.firelevel = level
 				T.hotspot.process()
-		else if(!QDELETED(T.hotspot))
+		else if(level == 0 && !QDELETED(T.hotspot) && T.hotspot.milla_created_epoch != milla_epoch)
 			qdel(T.hotspot)
-	for(var/turf/simulated/T as anything in pushes)
-		var/list/push = pushes[T]
-		T.milla_push(push[1], push[2])
+		if(row[6] >= GLOB.vsc.airflow_lightest_pressure && length(T.contents))
+			T.milla_push(row[5], row[6])
 
 /datum/controller/subsystem/air/proc/milla_apply_mixture(datum/gas_mixture/mix, list/fields, temp_index, gas_start)
 	mix.temperature = text2num(fields[temp_index])
@@ -242,13 +313,14 @@
 	if(!destination || !SSair.milla_can_flow(src, destination, direction))
 		return
 	for(var/atom/movable/M in contents)
-		if(!M.simulated || M.anchored || istype(M, /obj/effect) || M.last_airflow == world.time)
+		if(!M.simulated || M.anchored || istype(M, /obj/effect) || (M.last_airflow == world.time || M.milla_push_epoch == SSair.milla_epoch))
 			continue
 		if(!M.check_airflow_movable(force) || !M.AirflowCanMove(force))
 			continue
 		if(direction == UP || direction == DOWN)
 			if(!CanZPass(M, direction) || !destination.CanZPass(M, direction))
 				continue
+		M.milla_push_epoch = SSair.milla_epoch
 		M.last_airflow = world.time
 		if(M.Move(destination, direction) && ismob(M) && force >= GLOB.vsc.airflow_stun_pressure)
 			var/mob/blown = M

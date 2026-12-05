@@ -1,4 +1,6 @@
 /datum/gas_mixture
+	/// Set only on the live turf mixture, including when machinery retains this datum across a tick.
+	var/turf/simulated/milla_turf
 	///Associative list of gas moles.
 	///Gases with 0 moles are not tracked and are pruned by update_values()
 	var/list/gas
@@ -33,6 +35,7 @@
 
 ///Takes a gas string and the amount of moles to adjust by.  Calls update_values() if update isn't 0.
 /datum/gas_mixture/proc/adjust_gas(gasid, moles, update = 1)
+	milla_turf?.milla_watch_air(src)
 	if(moles == 0)
 		return
 
@@ -47,6 +50,7 @@
 
 ///Same as adjust_gas(), but takes a temperature which is mixed in with the gas.
 /datum/gas_mixture/proc/adjust_gas_temp(gasid, moles, temp, update = 1)
+	milla_turf?.milla_watch_air(src)
 	if(moles == 0)
 		return
 
@@ -89,6 +93,7 @@
 ///Merges all the gas from another mixture into this one.  Respects group_multipliers and adjusts temperature correctly.
 ///Does not modify giver in any way.
 /datum/gas_mixture/proc/merge(const/datum/gas_mixture/giver)
+	milla_turf?.milla_watch_air(src)
 	if(!giver)
 		return
 
@@ -110,6 +115,8 @@
 
 /// Used to equalize the mixture between two zones before sleeping an edge.
 /datum/gas_mixture/proc/equalize(datum/gas_mixture/sharer)
+	milla_turf?.milla_watch_air(src)
+	sharer.milla_turf?.milla_watch_air(sharer)
 	var/our_heatcap = heat_capacity()
 	var/share_heatcap = sharer.heat_capacity()
 
@@ -144,6 +151,7 @@
 
 ///Adds or removes thermal energy. Returns the actual thermal energy change, as in the case of removing energy we can't go below TCMB.
 /datum/gas_mixture/proc/add_thermal_energy(var/thermal_energy)
+	milla_turf?.milla_watch_air(src)
 
 	if (total_moles == 0)
 		return 0
@@ -218,6 +226,7 @@
 
 ///Removes moles from the gas mixture and returns a gas_mixture containing the removed air.
 /datum/gas_mixture/proc/remove(amount)
+	milla_turf?.milla_watch_air(src)
 	amount = min(amount, total_moles * group_multiplier) //Can not take more air than the gas mixture has!
 	if(amount <= 0)
 		return null
@@ -237,6 +246,7 @@
 
 ///Removes a ratio of gas from the mixture and returns a gas_mixture containing the removed air.
 /datum/gas_mixture/proc/remove_ratio(ratio, out_group_multiplier = 1)
+	milla_turf?.milla_watch_air(src)
 	if(ratio <= 0)
 		return null
 	out_group_multiplier = between(1, out_group_multiplier, group_multiplier)
@@ -265,6 +275,7 @@
 
 ///Removes moles from the gas mixture, limited by a given flag.  Returns a gax_mixture containing the removed air.
 /datum/gas_mixture/proc/remove_by_flag(flag, amount)
+	milla_turf?.milla_watch_air(src)
 	if(!flag || amount <= 0)
 		return
 
@@ -296,6 +307,7 @@
 ///Copies gas and temperature from another gas_mixture.
 /// If fast is TRUE, use a less accurate method that doesn't involve list iteraton.
 /datum/gas_mixture/proc/copy_from(const/datum/gas_mixture/sample, fast = FALSE)
+	milla_turf?.milla_watch_air(src)
 	gas = sample.gas.Copy()
 	temperature = sample.temperature
 	if (fast)
@@ -414,6 +426,7 @@
 
 ///Simpler version of merge(), adjusts gas amounts directly and doesn't account for temperature or group_multiplier.
 /datum/gas_mixture/proc/add(datum/gas_mixture/right_side)
+	milla_turf?.milla_watch_air(src)
 	for(var/g in right_side.gas)
 		gas[g] += right_side.gas[g]
 
@@ -423,6 +436,7 @@
 
 ///Simpler version of remove(), adjusts gas amounts directly and doesn't account for group_multiplier.
 /datum/gas_mixture/proc/subtract(datum/gas_mixture/right_side)
+	milla_turf?.milla_watch_air(src)
 	for(var/g in right_side.gas)
 		gas[g] -= right_side.gas[g]
 
@@ -432,6 +446,7 @@
 
 ///Multiply all gas amounts by a factor.
 /datum/gas_mixture/proc/multiply(factor)
+	milla_turf?.milla_watch_air(src)
 	for(var/g in gas)
 		gas[g] *= factor
 
@@ -441,6 +456,7 @@
 
 ///Divide all gas amounts by a factor.
 /datum/gas_mixture/proc/divide(factor)
+	milla_turf?.milla_watch_air(src)
 	for(var/g in gas)
 		gas[g] /= factor
 
@@ -450,6 +466,8 @@
 
 ///Shares gas with another gas_mixture based on the amount of connecting tiles and a fixed lookup table.
 /datum/gas_mixture/proc/share_ratio(datum/gas_mixture/other, connecting_tiles, share_size = null, one_way = 0)
+	milla_turf?.milla_watch_air(src)
+	other.milla_turf?.milla_watch_air(other)
 	var/static/list/sharing_lookup_table = list(0.30, 0.40, 0.48, 0.54, 0.60, 0.66)
 	//Shares a specific ratio of gas between mixtures using simple weighted averages.
 	var/ratio = sharing_lookup_table[6]

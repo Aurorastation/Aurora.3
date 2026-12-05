@@ -24,7 +24,13 @@
 	var/obj/item/pen/secured = new(bottom)
 	secured.anchored = TRUE
 	SSair.milla_frame(async = TRUE)
-	bottom.return_air() // Machinery and breathing read through the same worker barrier.
+	gas.adjust_gas_temp(GAS_NITROGEN, 3, T20C) // Retained by machinery before the worker started.
+	bottom.return_air()
+	if(!SSair.milla_pending)
+		TEST_FAIL("Reading the live mixture joined the worker.")
+		return UNIT_TEST_FAILED
+	SSair.milla_finish()
+	initial_energy += 3 * gas_data.specific_heat[GAS_NITROGEN] * T20C
 	var/fail_reason
 	if(tracer.loc != middle)
 		fail_reason = "The pressure pulse failed to carry a loose pen up one deck."
@@ -36,12 +42,14 @@
 		SSair.milla_frame()
 	var/mol_sum = 0
 	var/energy_sum = 0
+	var/nitrogen_sum = 0
 	for(var/turf/simulated/T as anything in decks)
 		var/datum/gas_mixture/sample = T.return_air()
 		mol_sum += sample.get_gas(GAS_HELIUM)
+		nitrogen_sum += sample.get_gas(GAS_NITROGEN)
 		energy_sum += sample.heat_capacity() * sample.temperature
 	var/datum/gas_mixture/top_air = top.return_air()
-	if(top_air.get_gas(GAS_HELIUM) < 1 || abs(mol_sum - 90) > 0.01 || abs(energy_sum - initial_energy) > 5)
+	if(top_air.get_gas(GAS_HELIUM) < 1 || abs(mol_sum - 90) > 0.01 || abs(nitrogen_sum - 3) > 0.01 || abs(energy_sum - initial_energy) > 5)
 		fail_reason = "Open shaft: [top_air.get_gas(GAS_HELIUM)] mol at top, [mol_sum] mol total, energy delta [energy_sum-initial_energy] J"
 	var/trapped = top_air.get_gas(GAS_HELIUM)
 	// A solid floor on the upper tile seals that face while retaining room air.

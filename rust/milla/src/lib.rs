@@ -1,11 +1,14 @@
 mod air;
 mod chemistry;
+mod worker;
 use air::{Cell, Position, World};
 use chemistry::{temperature, Chemistry};
 use std::cell::RefCell;
-use std::collections::VecDeque;
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::ffi::{c_char, c_int, CStr, CString};
 use std::fmt::Write;
+pub use worker::run_worker;
+use worker::{Batch, TileResult, Worker};
 
 fn position(s: &str) -> Option<Position> {
     let mut n = s.split(',');
@@ -99,56 +102,182 @@ fn update(world: &mut World, line: &str) -> Option<()> {
     Some(())
 }
 
+fn registry(data: &str) -> Result<(Vec<f64>, Chemistry), &'static str> {
+    let mut fields = data.split_ascii_whitespace();
+    let co2 = fields
+        .next()
+        .and_then(|s| s.parse().ok())
+        .ok_or("invalid product")?;
+    let number = |s: Option<&str>| {
+        s.and_then(|v| v.parse::<f64>().ok())
+            .filter(|v| v.is_finite() && *v > 0.0)
+            .ok_or("invalid reaction constant")
+    };
+    let mut chemistry = Chemistry {
+        co2,
+        fuels: vec![],
+        oxidizers: vec![],
+        flashpoint: number(fields.next())?,
+        oxygen_ratio: number(fields.next())?,
+        minimum_burn: number(fields.next())?,
+    };
+    let mut heats = Vec::new();
+    for (index, gas) in fields.enumerate() {
+        let (heat, role) = gas.split_once(':').ok_or("invalid gas registry")?;
+        heats.push(number(Some(heat))?);
+        match role {
+            "1" => chemistry.fuels.push(index),
+            "2" => chemistry.oxidizers.push(index),
+            "0" => (),
+            _ => return Err("invalid combustion role"),
+        }
+    }
+    if co2 >= heats.len() {
+        return Err("unknown combustion product");
+    }
+    Ok((heats, chemistry))
+}
+
 #[derive(Default)]
 struct Server {
-    world: Option<World>,
+    backend: Option<Worker>,
+    inputs: Vec<String>,
+    tuning: String,
+    pid: u32,
+    visuals: Vec<f64>,
     registry: Option<(Vec<f64>, Chemistry)>,
-    pages: VecDeque<String>,
-    worker: Option<std::thread::JoinHandle<(World, Vec<String>)>>,
+    published: HashMap<Position, TileResult>,
+    order: VecDeque<Position>,
+    worker: Option<std::thread::JoinHandle<Result<(Worker, Batch), String>>>,
+    edits: Vec<String>,
+    discarded: HashSet<Position>,
 }
+
 impl Server {
+    fn start_frame(&mut self, rollback: bool) -> Result<(), &'static str> {
+        let mut backend = self.backend.take().ok_or("solver busy or uninitialized")?;
+        let inputs = std::mem::take(&mut self.inputs);
+        let tuning = self.tuning.clone();
+        let heats = self.registry.as_ref().ok_or("no registry")?.0.clone();
+        let visuals = self.visuals.clone();
+        self.worker = Some(std::thread::spawn(move || {
+            let frame = backend
+                .exchange(rollback, &tuning, inputs, &heats, &visuals)
+                .map_err(|e| e.to_string())?;
+            Ok((backend, frame))
+        }));
+        Ok(())
+    }
+
+    // A compatible local edit and the worker's transport are additive in moles and joules.
+    // If both consumed the same stock, replay from the edited snapshot instead of clamping
+    // negative inventory (which would create gas or heat).
+    fn publish(&mut self) -> Result<String, &'static str> {
+        let worker = self.worker.take().ok_or("no pending frame")?;
+        let (backend, mut frame) = worker
+            .join()
+            .map_err(|_| "solver I/O thread panicked")?
+            .map_err(|e| {
+                eprintln!("MILLA worker: {e}");
+                "solver process failed"
+            })?;
+        self.pid = backend.pid();
+        self.backend = Some(backend);
+        let heats = &self.registry.as_ref().ok_or("no registry")?.0;
+        let mut patches = Vec::new();
+        let mut retry = false;
+        for edit in &self.edits {
+            let mut fields = edit.split_ascii_whitespace();
+            let pos =
+                position(fields.next().ok_or("missing position")?).ok_or("invalid position")?;
+            if self.discarded.contains(&pos) {
+                continue;
+            }
+            let Some(c) = frame.changes.get(&pos) else {
+                continue;
+            };
+            if fields.next() != Some("S") {
+                return Err("invalid edit");
+            }
+            let ignition: i8 = fields
+                .next()
+                .and_then(|x| x.parse().ok())
+                .ok_or("invalid ignition")?;
+            let temp = fields
+                .next()
+                .and_then(|x| x.parse().ok())
+                .ok_or("invalid temperature")?;
+            let live = amounts(&mut fields, temp, heats).ok_or("invalid gases")?;
+            let merged: Vec<_> = live
+                .iter()
+                .zip(&c.after)
+                .zip(&c.before)
+                .map(|((live, new), old)| live + (new - old))
+                .collect();
+            if merged.iter().any(|n| *n < 0.0 || !n.is_finite())
+                || (chemistry::capacity(heats, &merged) == 0.0 && merged[heats.len()] != 0.0)
+            {
+                retry = true;
+                break;
+            }
+            patches.push((pos, merged, ignition));
+        }
+        if retry {
+            for edit in self.edits.drain(..) {
+                let pos = edit
+                    .split_ascii_whitespace()
+                    .next()
+                    .and_then(position)
+                    .ok_or("invalid retry record")?;
+                if !self.discarded.contains(&pos) {
+                    self.inputs.push(edit);
+                }
+            }
+            self.start_frame(true)?;
+            return Ok("retry".into());
+        }
+        for edit in self.edits.drain(..) {
+            let pos = position(edit.split_ascii_whitespace().next().ok_or("missing edit")?)
+                .ok_or("invalid edit")?;
+            if !frame.changes.contains_key(&pos) && !self.discarded.contains(&pos) {
+                self.inputs.push(edit);
+            }
+        }
+        for (pos, merged, ignition) in patches {
+            let c = frame.changes.get_mut(&pos).unwrap();
+            c.after = merged;
+            if ignition != c.ignition {
+                c.after_ignition = ignition;
+                c.fire = if ignition > 0 { -1.0 } else { 0.0 };
+            }
+            c.encode(pos, heats, &self.visuals);
+            // Tell the process about this committed correction before its next solve.
+            self.inputs.push(c.state_record(pos, heats));
+        }
+        for p in self.discarded.drain() {
+            frame.changes.remove(&p);
+        }
+        self.order = frame.order;
+        self.published = frame.changes;
+        Ok("OK".into())
+    }
+
     fn request(&mut self, command: &str, data: &str) -> Result<String, &'static str> {
         if command == "init" {
             if self.worker.is_some() {
                 return Err("unfinished frame");
             }
-            let mut fields = data.split_ascii_whitespace();
-            let co2 = fields
-                .next()
-                .and_then(|s| s.parse().ok())
-                .ok_or("invalid product")?;
-            let number = |s: Option<&str>| {
-                s.and_then(|v| v.parse::<f64>().ok())
-                    .filter(|v| v.is_finite() && *v > 0.0)
-                    .ok_or("invalid reaction constant")
-            };
-            let mut chemistry = Chemistry {
-                co2,
-                fuels: vec![],
-                oxidizers: vec![],
-                flashpoint: number(fields.next())?,
-                oxygen_ratio: number(fields.next())?,
-                minimum_burn: number(fields.next())?,
-            };
-            let mut heats = Vec::new();
-            for (index, gas) in fields.enumerate() {
-                let (heat, role) = gas.split_once(':').ok_or("invalid gas registry")?;
-                heats.push(number(Some(heat))?);
-                match role {
-                    "1" => chemistry.fuels.push(index),
-                    "2" => chemistry.oxidizers.push(index),
-                    "0" => (),
-                    _ => return Err("invalid combustion role"),
-                }
-            }
-            if co2 >= heats.len() {
-                return Err("unknown combustion product");
-            }
-            let mut world = World::new(heats.clone());
-            world.chemistry = Some(chemistry.clone());
-            self.registry = Some((heats, chemistry));
-            self.world = Some(world);
-            self.pages.clear();
+            self.registry = Some(registry(data)?);
+            self.backend = Some(Worker::new(data).map_err(|e| {
+                eprintln!("MILLA worker: {e}");
+                "cannot start solver process"
+            })?);
+            self.pid = self.backend.as_ref().unwrap().pid();
+            self.inputs.clear();
+            self.published.clear();
+            self.order.clear();
+            self.edits.clear();
+            self.discarded.clear();
             return Ok("OK".into());
         }
         match command {
@@ -185,54 +314,88 @@ impl Server {
                 Ok(row)
             }
             "put" => {
-                let world = self.world.as_mut().ok_or("solver busy or uninitialized")?;
-                for row in data.lines() {
-                    update(world, row).ok_or("invalid tile record")?;
+                if self.backend.is_none() {
+                    return Err("solver busy or uninitialized");
                 }
+                self.inputs.push(data.to_owned());
                 Ok("OK".into())
             }
             "begin" => {
-                if self.worker.is_some() || !self.pages.is_empty() {
+                if self.worker.is_some() || !self.order.is_empty() {
                     return Err("previous frame not consumed");
                 }
-                let mut world = self.world.take().ok_or("uninitialized")?;
-                let mut tuning = data.split_ascii_whitespace().map(str::parse::<f64>);
-                world.burn_fraction = tuning
-                    .next()
-                    .and_then(Result::ok)
-                    .ok_or("missing burn fraction")?
-                    .clamp(0.0, 1.0);
-                world.fuel_energy = tuning
-                    .next()
-                    .and_then(Result::ok)
-                    .ok_or("missing fuel energy")?
-                    .max(0.0);
-                self.worker = Some(std::thread::spawn(move || {
-                    let rows = world.step();
-                    (world, rows)
-                }));
+                self.tuning = data.to_owned();
+                self.start_frame(false)?;
                 Ok("OK".into())
             }
-            "finish" => {
-                let worker = self.worker.take().ok_or("no pending frame")?;
-                let (world, rows) = worker.join().map_err(|_| "solver thread panicked")?;
-                self.world = Some(world);
-                let mut page = String::new();
-                for row in rows {
-                    if page.len() + row.len() > 24000 && !page.is_empty() {
-                        self.pages.push_back(std::mem::take(&mut page));
-                    }
-                    if !page.is_empty() {
-                        page.push('\n')
-                    }
-                    page.push_str(&row);
+            "visuals" => {
+                let values: Vec<f64> = data
+                    .split_ascii_whitespace()
+                    .map(str::parse)
+                    .collect::<Result<_, _>>()
+                    .map_err(|_| "invalid overlay limit")?;
+                if values.len() != self.registry.as_ref().ok_or("no registry")?.0.len() + 2 {
+                    return Err("overlay registry mismatch");
                 }
-                if !page.is_empty() {
-                    self.pages.push_back(page)
-                }
-                Ok(self.pages.len().to_string())
+                self.visuals = values;
+                Ok("OK".into())
             }
-            "page" => self.pages.pop_front().ok_or("missing frame page"),
+            "pid" => Ok(self.pid.to_string()),
+            "ready" => Ok(if self
+                .worker
+                .as_ref()
+                .ok_or("no pending frame")?
+                .is_finished()
+            {
+                "1"
+            } else {
+                "0"
+            }
+            .into()),
+            "edit" => {
+                if self.worker.is_none() {
+                    return Err("no pending frame");
+                }
+                self.edits.extend(data.lines().map(str::to_owned));
+                Ok("OK".into())
+            }
+            "discard" => {
+                let pos = position(data).ok_or("invalid position")?;
+                if self.worker.is_some() {
+                    self.discarded.insert(pos);
+                }
+                self.published.remove(&pos);
+                Ok("OK".into())
+            }
+            "finish" => self.publish(),
+            "tile" => {
+                let pos = position(data).ok_or("invalid position")?;
+                Ok(self
+                    .published
+                    .get(&pos)
+                    .map_or_else(|| "[]".into(), |c| c.row.clone()))
+            }
+            "page" => {
+                let mut page = String::from("[");
+                while let Some(p) = self.order.front() {
+                    if let Some(c) = self.published.get(p) {
+                        if page.len() + c.row.len() >= 16000 && page.len() > 1 {
+                            break;
+                        }
+                        if page.len() > 1 {
+                            page.push(',');
+                        }
+                        page.push_str(&c.row);
+                    }
+                    self.published.remove(p);
+                    self.order.pop_front();
+                    if page.len() >= 4096 {
+                        break;
+                    }
+                }
+                page.push(']');
+                Ok(page)
+            }
             _ => Err("unknown operation"),
         }
     }
@@ -277,6 +440,60 @@ mod tests {
     fn tile(w: &mut World, record: &str) {
         update(w, record).unwrap();
     }
+    fn running_pair() -> Server {
+        let mut s = Server::default();
+        s.request("init", "0 519 1.5 0.01 20:0 40:0").unwrap();
+        s.request(
+            "put",
+            "1,1,1 M 0 1 - - 2,1,1 - - - 300 0:90\n2,1,1 M 0 1 - - - 1,1,1 - - 300",
+        )
+        .unwrap();
+        s.request("begin", "0.25 866000").unwrap();
+        s
+    }
+
+    #[test]
+    fn concurrent_injection_is_conserved_and_a_tile_lookup_does_not_consume_its_page() {
+        let mut s = running_pair();
+        assert!(matches!(
+            s.request("ready", "").unwrap().as_str(),
+            "0" | "1"
+        ));
+        assert_eq!(s.request("tile", "1,1,1").unwrap(), "[]");
+        s.request("edit", "1,1,1 S 0 300 0:90 1:3").unwrap();
+        assert_eq!(s.request("finish", "").unwrap(), "OK");
+        let cells = &s.published;
+        for (i, want) in [90.0, 3.0, 576000.0].into_iter().enumerate() {
+            let total: f64 = cells.values().map(|c| c.after[i]).sum();
+            assert!((total - want).abs() < 1e-6);
+        }
+        let row = s.request("tile", "1,1,1").unwrap();
+        assert_ne!(row, "[]");
+        assert!(s.request("page", "").unwrap().contains(&row));
+        assert_eq!(s.request("page", "").unwrap(), "[]");
+    }
+
+    #[test]
+    fn draining_a_donor_during_transport_replays_without_creating_gas() {
+        let mut s = running_pair();
+        s.request("edit", "1,1,1 S 0 300").unwrap();
+        assert_eq!(s.request("finish", "").unwrap(), "retry");
+        assert_eq!(s.request("finish", "").unwrap(), "OK");
+        assert!(s.published.is_empty());
+        assert_eq!(s.request("page", "").unwrap(), "[]");
+    }
+
+    #[test]
+    fn replacing_a_turf_discards_only_its_obsolete_publication() {
+        let mut s = running_pair();
+        s.request("discard", "1,1,1").unwrap();
+        assert_eq!(s.request("finish", "").unwrap(), "OK");
+        assert_eq!(s.request("tile", "1,1,1").unwrap(), "[]");
+        assert_ne!(s.request("tile", "2,1,1").unwrap(), "[]");
+        s.request("discard", "2,1,1").unwrap();
+        assert_eq!(s.request("page", "").unwrap(), "[]");
+    }
+
     #[test]
     fn three_decks_conserve_species_and_energy_then_seal_and_vent() {
         let mut w = World::new(vec![20., 40.]);
@@ -319,9 +536,8 @@ mod tests {
         tile(&mut w, "1,1,1 M 0 1 - - 2,1,1 - - - 300 0:100");
         tile(&mut w, "2,1,1 F 3");
         let rows = w.step();
-        let fields: Vec<_> = rows[0].split_whitespace().collect();
-        assert_eq!(fields[2], "4"); // EAST
-        assert!(fields[3].parse::<f64>().unwrap() > 65.);
+        assert_eq!(rows[0].1.direction, 4); // EAST
+        assert!(rows[0].1.force > 65.);
     }
     #[test]
     fn absent_link_between_adjacent_decks_stays_sealed() {

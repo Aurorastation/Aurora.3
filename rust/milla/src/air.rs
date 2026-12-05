@@ -3,7 +3,6 @@
 //! Faces are supplied by the map, including vertical links between reservation decks.
 use crate::chemistry::{capacity, temperature, Chemistry};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::fmt::Write;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
 pub struct Position(pub u16, pub u16, pub u16);
@@ -24,6 +23,46 @@ pub struct Cell {
     pub ignition: i8, // -1 suppressed, 0 ambient, 1 sparked or already burning
     // Moles of each registered gas followed by thermal energy (joules).
     pub amounts: Vec<f64>,
+}
+
+pub struct Change {
+    pub before: Vec<f64>,
+    pub ignition: i8,
+    pub direction: u8,
+    pub force: f64,
+    pub fire: f64,
+}
+
+pub struct Frame {
+    pub world: World,
+    pub changes: Vec<(Position, Change)>,
+    active_before: BTreeSet<Position>,
+    winds_before: HashMap<(Position, Position), f64>,
+}
+
+impl Frame {
+    pub fn solve(mut world: World) -> Self {
+        let active_before = world.active.clone();
+        let winds_before = world.winds.clone();
+        let changes = world.step();
+        Self {
+            world,
+            changes,
+            active_before,
+            winds_before,
+        }
+    }
+
+    pub fn rollback(mut self) -> World {
+        for (p, c) in self.changes {
+            let cell = self.world.cells.get_mut(&p).unwrap();
+            cell.amounts = c.before;
+            cell.ignition = c.ignition;
+        }
+        self.world.active = self.active_before;
+        self.world.winds = self.winds_before;
+        self.world
+    }
 }
 
 pub struct World {
@@ -99,7 +138,7 @@ impl World {
         self.cells.insert(pos, cell);
     }
 
-    pub fn step(&mut self) -> Vec<String> {
+    pub fn step(&mut self) -> Vec<(Position, Change)> {
         // Only inspect faces incident to disturbed cells. Fixed reservoirs never initiate flow.
         let mut faces = BTreeMap::new();
         let mut local_reactions = Vec::new();
@@ -312,6 +351,7 @@ impl World {
             let values = &mut result[i * width..(i + 1) * width];
             values[width - 1] += heat_delta[i];
             let cell = self.cells.get_mut(&p).unwrap();
+            let ignition = cell.ignition;
             let mut fire = 0.0;
             if let Some(reaction) = &self.chemistry {
                 if cell.ignition > 0
@@ -327,30 +367,21 @@ impl World {
                     }
                 }
             }
-            let temp = temperature(&self.heats, values);
-            cell.amounts.copy_from_slice(values);
+            let before = std::mem::replace(&mut cell.amounts, values.to_vec());
             let (axis, force) = velocity[i]
                 .iter()
                 .enumerate()
                 .max_by(|a, b| a.1.abs().total_cmp(&b.1.abs()))
                 .unwrap();
             let direction = DIR[axis * 2 + usize::from(*force < 0.0)];
-            let mut line = format!(
-                "{},{},{} {:.9e} {} {:.9e} {:.9e}",
-                p.0,
-                p.1,
-                p.2,
-                temp,
+            let change = Change {
+                before,
+                ignition,
                 direction,
-                force.abs(),
-                fire
-            );
-            for (k, moles) in values[..width - 1].iter().enumerate() {
-                if *moles > 0.0 {
-                    write!(line, " {}:{:.9e}", k, moles).unwrap()
-                }
-            }
-            output.push(line);
+                force: force.abs(),
+                fire,
+            };
+            output.push((p, change));
         }
         output
     }

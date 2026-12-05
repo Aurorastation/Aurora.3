@@ -2,7 +2,7 @@ SUBSYSTEM_DEF(air)
 	name = "Air"
 	priority = SS_PRIORITY_AIR
 	init_order = INIT_ORDER_AIR
-	flags = SS_POST_FIRE_TIMING
+	flags = NONE
 	runlevels = RUNLEVELS_PLAYING
 
 	var/list/tiles_to_update = list()
@@ -24,7 +24,16 @@ SUBSYSTEM_DEF(air)
 	return milla_initialize(simulate)
 
 /datum/controller/subsystem/air/fire(resumed = FALSE, no_mc_tick = FALSE)
-	milla_frame(async = TRUE)
+	if(!milla_pending && !milla_publishing)
+		milla_begin()
+	if(milla_pending)
+		if(milla_call("ready") != "1" || !milla_publish())
+			pause()
+			return
+	while(milla_publishing)
+		milla_drain_page()
+		if(milla_publishing && MC_TICK_CHECK)
+			return
 
 /// Suppresses or restores temperature graphics on every currently loaded non-station z-level.
 /datum/controller/subsystem/air/proc/set_nonhorizon_temperature_graphics_suppressed(suppress)
