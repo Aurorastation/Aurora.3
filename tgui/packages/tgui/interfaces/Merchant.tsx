@@ -1,11 +1,4 @@
-import {
-  Box,
-  Button,
-  LabeledControls,
-  LabeledList,
-  NoticeBox,
-  Section,
-} from 'tgui-core/components';
+import { Box, Button, LabeledList, NoticeBox, Section } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import { capitalizeAll } from 'tgui-core/string';
 import { useBackend } from '../backend';
@@ -21,7 +14,7 @@ export type MerchantData = {
   traderName: string;
   origin: string;
   hailed: BooleanLike;
-  trades: string[];
+  trades: string[] | null;
 };
 
 export const Merchant = (props) => {
@@ -78,71 +71,60 @@ export const Hailed = (props) => {
             <Button icon="arrow-left" onClick={() => act('PRG_show_trades')} />
           }
         >
-          {data.trades.map((trade) => (
-            <Section key={trade}>
-              <Box fontSize={1.5} textAlign="centre" bold>
+          {data.trades.map((trade, index) => (
+            <Section key={index}>
+              <Box fontSize={1.5} textAlign="center" bold>
                 {capitalizeAll(trade)}
               </Box>
-              <LabeledControls>
-                <LabeledControls.Item label="Trade">
-                  <Button
-                    onClick={() =>
-                      act('PRG_offer_item', {
-                        PRG_offer_item: data.trades.indexOf(trade),
-                      })
-                    }
-                  />
-                </LabeledControls.Item>
-                <LabeledControls.Item label="Money">
-                  <Button
-                    onClick={() =>
-                      act('PRG_offer_money_for_item', {
-                        PRG_offer_money_for_item: data.trades.indexOf(trade),
-                      })
-                    }
-                  />
-                </LabeledControls.Item>
-                <LabeledControls.Item label="Ask Cost">
-                  <Button
-                    onClick={() =>
-                      act('PRG_how_much_do_you_want', {
-                        PRG_how_much_do_you_want: data.trades.indexOf(trade),
-                      })
-                    }
-                  />
-                </LabeledControls.Item>
-                <LabeledControls.Item label="Bulk">
-                  <Button
-                    onClick={() =>
-                      act('PRG_bulk_money_for_item', {
-                        PRG_bulk_money_for_item: data.trades.indexOf(trade),
-                      })
-                    }
-                  />
-                </LabeledControls.Item>
-              </LabeledControls>
+              <Box>
+                <Button
+                  content="Trade"
+                  onClick={() =>
+                    act('PRG_offer_item', {
+                      PRG_offer_item: index,
+                    })
+                  }
+                />
+                <Button
+                  content="Money"
+                  onClick={() =>
+                    act('PRG_offer_money_for_item', {
+                      PRG_offer_money_for_item: index,
+                    })
+                  }
+                />
+                <Button
+                  content="Ask Cost"
+                  onClick={() =>
+                    act('PRG_how_much_do_you_want', {
+                      PRG_how_much_do_you_want: index,
+                    })
+                  }
+                />
+                <Button
+                  content="Bulk"
+                  onClick={() =>
+                    act('PRG_bulk_money_for_item', {
+                      PRG_bulk_money_for_item: index,
+                    })
+                  }
+                />
+              </Box>
             </Section>
           ))}
         </Section>
       ) : (
         <Section title="Communications">
-          <LabeledControls>
-            <LabeledControls.Item label="Trade">
-              <Button onClick={() => act('PRG_show_trades')} />
-            </LabeledControls.Item>
-            <LabeledControls.Item label="Sell Items">
-              <Button onClick={() => act('PRG_sell_items')} />
-            </LabeledControls.Item>
-            <LabeledControls.Item label="Compliment">
-              <Button onClick={() => act('PRG_compliment')} />
-            </LabeledControls.Item>
-            <LabeledControls.Item label="Insult">
-              <Button onClick={() => act('PRG_insult')} />
-            </LabeledControls.Item>
-            <LabeledControls.Item label="Information">
-              <Button onClick={() => act('PRG_what_do_you_want')} />
-            </LabeledControls.Item>
-          </LabeledControls>
+          <Box>
+            <Button content="Trade" onClick={() => act('PRG_show_trades')} />
+            <Button content="Sell Items" onClick={() => act('PRG_sell_items')} />
+            <Button content="Compliment" onClick={() => act('PRG_compliment')} />
+            <Button content="Insult" onClick={() => act('PRG_insult')} />
+            <Button
+              content="Information"
+              onClick={() => act('PRG_what_do_you_want')}
+            />
+          </Box>
           <LabeledList>
             <LabeledList.Item label="Bribe">
               <Button
@@ -153,7 +135,7 @@ export const Hailed = (props) => {
               <Button
                 content="500电"
                 tooltip="This will pay them an amount of credits to stay in the sector longer."
-                onClick={() => act('PRG_bribe', { PRG_bribe: 100 })}
+                onClick={() => act('PRG_bribe', { PRG_bribe: 500 })}
               />
               <Button
                 content="1000电"
@@ -183,31 +165,29 @@ export const MainMenu = (props) => {
 
   return (
     <Section title={`Orion Express Trade Interface (Balance: ${data.bank}电)`}>
-      <LabeledControls>
-        <LabeledControls.Item label="Open Communications">
-          <Button onClick={() => act('PRG_merchant_list')} />
-        </LabeledControls.Item>
-        <LabeledControls.Item label="Test Fire">
-          <Button
-            tooltip="This will test fire your transponder."
-            onClick={() => act('PRG_test_fire')}
-          />
-        </LabeledControls.Item>
-        <LabeledControls.Item label="Connect Pad">
-          <Button onClick={() => act('PRG_connect_pad')} />
-        </LabeledControls.Item>
-        <LabeledControls.Item label="Deposit Credits">
-          <Button onClick={() => act('PRG_transfer_to_bank')} />
-        </LabeledControls.Item>
-        <LabeledControls.Item label="Retrieve Credits">
-          <Button onClick={() => act('PRG_get_money')} />
-        </LabeledControls.Item>
-      </LabeledControls>
+      <Box>
+        <Button
+          content="Open Communications"
+          onClick={() => act('PRG_merchant_list')}
+        />
+        <Button
+          content="Test Fire"
+          tooltip="This will test fire your transponder."
+          onClick={() => act('PRG_test_fire')}
+        />
+        <Button content="Connect Pad" onClick={() => act('PRG_connect_pad')} />
+        <Button
+          content="Deposit Credits"
+          onClick={() => act('PRG_transfer_to_bank')}
+        />
+        <Button content="Retrieve Credits" onClick={() => act('PRG_get_money')} />
+      </Box>
       <LabeledList>
         <LabeledList.Item label="Pad Status">
           {data.pad ? 'Connected' : 'Not Connected'}
         </LabeledList.Item>
       </LabeledList>
+      {!!data.last_comms && <NoticeBox>{data.last_comms}</NoticeBox>}
     </Section>
   );
 };

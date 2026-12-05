@@ -2,10 +2,10 @@
 /datum/unit_test/create_and_destroy
 	name = "Create and Destroy Test"
 	groups = list("create and destroy")
-	var/result = null
 
 GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 /datum/unit_test/create_and_destroy/start_test()
+	var/result = UNIT_TEST_PASSED
 	//We'll spawn everything here
 	var/turf/spawn_at = locate()
 
@@ -197,7 +197,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			//We change it back to prevent baseturfs stacking and hitting the limit
 			spawn_at.ChangeTurf(original_turf_type)
 			if(original_baseturf_count != length(spawn_at.baseturf))
-				TEST_FAIL("[type_path] changed the amount of baseturfs from [original_baseturf_count] to [length(spawn_at.baseturf)]; [english_list(original_baseturf)] to [islist(spawn_at.baseturf) ? english_list(spawn_at.baseturf) : spawn_at.baseturf]")
+				result = TEST_FAIL("[type_path] changed the amount of baseturfs from [original_baseturf_count] to [length(spawn_at.baseturf)]; [english_list(original_baseturf)] to [islist(spawn_at.baseturf) ? english_list(spawn_at.baseturf) : spawn_at.baseturf]")
 				//Warn if it changes again
 				original_baseturf = islist(spawn_at.baseturf) ? spawn_at.baseturf:Copy() : spawn_at.baseturf
 				original_baseturf_count = length(original_baseturf)
@@ -257,6 +257,9 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			var/list/oldest_packet = queue_to_check[1]
 			//Pull out the time we inserted at
 			var/qdeld_at = oldest_packet[GC_QUEUE_ITEM_GCD_DESTROYED]
+			// The packet contains a strong reference to the object. Do not retain it across sleep:
+			// Queue() creates a new packet when advancing queues, so this one can outlive its queue entry.
+			oldest_packet = null
 
 			oldest_packet_creation = min(qdeld_at, oldest_packet_creation)
 
@@ -267,7 +270,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			break
 
 		if(REALTIMEOFDAY > real_start_time + time_needed + 50 MINUTES) //If this gets us gitbanned I'm going to laugh so hard
-			TEST_FAIL("Something has gone horribly wrong, the garbage queue has been processing for well over 30 minutes. What the hell did you do")
+			result = TEST_FAIL("Something has gone horribly wrong, the garbage queue has been processing for well over 30 minutes. What the hell did you do")
 			break
 
 		//Immediately fire the gc right after
@@ -303,4 +306,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	//This shouldn't be needed, but let's be polite
 	SSgarbage.collection_timeout[GC_QUEUE_CHECK] = GC_CHECK_QUEUE
 
-	return result ? result : TEST_PASS("All paths are created and destroyed successfully, without hard deletions or other unwanted behaviors")
+	if(result == UNIT_TEST_PASSED)
+		TEST_PASS("All paths are created and destroyed successfully, without hard deletions or other unwanted behaviors")
+	// TEST_FAIL has already recorded any failures; the runner requires a non-null completion value.
+	return TRUE

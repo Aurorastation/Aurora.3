@@ -487,6 +487,8 @@
 	// They shouldn't get to this proc without legs in the first place, but its okay to guard here.
 	if (!legs || !legs.motivator)
 		return
+	if(trample_on_move && isturf(loc) && isturf(newloc) && loc != newloc)
+		ram_obstacles(newloc)
 	trample_retry = FALSE
 	. = ..()
 	if(!. && trample_retry && loc != newloc)
@@ -515,6 +517,34 @@
 		for (var/mob/pilot in pilots)
 			to_chat(pilot, SPAN_WARNING("Your exosuit's legs spark as you attempt to control them!"))
 		spark(src, 3, GLOB.alldirs)
+
+/mob/living/heavy_vehicle/proc/update_propulsion_pass_flags()
+	pass_flags &= ~(PASSTABLE | PASSRAILING)
+	if(legs)
+		pass_flags |= legs.obstacle_pass_flags
+
+/// Running on harm intent damages low obstacles before attempting to cross them.
+/mob/living/heavy_vehicle/proc/ram_obstacles(turf/destination)
+	if(destination.density)
+		return
+	var/list/obstacles = loc.contents | destination.contents
+	for(var/obj/structure/obstacle in obstacles)
+		if(!obstacle.density)
+			continue
+		if(!istype(obstacle, /obj/structure/table) && !istype(obstacle, /obj/structure/railing) && !istype(obstacle, /obj/structure/platform) && !istype(obstacle, /obj/structure/stairs_railing) && !istype(obstacle, /obj/structure/rod_railing) && !istype(obstacle, /obj/structure/road_barrier))
+			continue
+		// Test the physical barrier without our step-over flags, respecting directional borders.
+		var/saved_pass_flags = pass_flags
+		pass_flags &= ~(PASSTABLE | PASSRAILING)
+		var/blocked = obstacle.loc == loc ? !obstacle.CheckExit(src, destination) : !obstacle.CanPass(src, loc, 1)
+		pass_flags = saved_pass_flags
+		if(blocked)
+			var/ram_damage = max(50, legs.trample_damage * 4)
+			var/obstacle_name = "\the [obstacle]"
+			if(istype(obstacle, /obj/structure/table))
+				obstacle.attack_generic(src, ram_damage, "rams", environment_smash = TRUE)
+			else if(obstacle.add_damage(ram_damage, damage_type = DAMAGE_BRUTE))
+				visible_message(SPAN_DANGER("\The [src] rams [obstacle_name]!"))
 
 /mob/living/heavy_vehicle/Collide(atom/movable/target_movable_atom)
 	if(!trample_on_move || !isliving(target_movable_atom))

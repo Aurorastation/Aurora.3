@@ -3010,7 +3010,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/medbay)
 "jk" = (
@@ -4804,7 +4804,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/atmos_propellant)
 "pA" = (
@@ -4966,7 +4966,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/security)
 "qg" = (
@@ -5798,7 +5798,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/reactor)
 "sQ" = (
@@ -7156,7 +7156,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/engineering)
 "wP" = (
@@ -9241,7 +9241,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/bridge)
 "Du" = (
@@ -9994,7 +9994,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/atmos_propellant)
 "FM" = (
@@ -10034,7 +10034,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/atmos_air)
 "FS" = (
@@ -11566,7 +11566,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/directors_quarters)
 "KP" = (
@@ -12877,7 +12877,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/atmos_air)
 "OV" = (
@@ -13132,7 +13132,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/security)
 "PH" = (
@@ -15966,7 +15966,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access,
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access,
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/directors_quarters)
 "YI" = (

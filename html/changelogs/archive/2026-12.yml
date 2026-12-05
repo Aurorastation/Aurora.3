@@ -1,0 +1,111 @@
+2026-12-02:
+  TheGreyWolf:
+  - bugfix: Fixed a runtime related to radio accessories.
+2026-12-03:
+  DreamySkrell:
+  - code_imp: Moved away site and offship access markers under /away/ subtypes, matching
+      their access datums, and updated all maps to use the new paths.
+  FabianK3:
+  - bugfix: Fixed cryo tube patients getting stuck in the connected pipe manifold.
+  Fenodyree:
+  - bugfix: Fixes being unable to rack a gun until one second after shooting it.
+  - bugfix: Fixes self-ejecting magazines not printing their name in the message when
+      they hit the floor.
+  Geeves & TheGreyWolf:
+  - qol: Replaced the human stripping menu with a compact TGUI equipment grid, with
+      separate buttons for item interactions.
+  - rscadd: You can remove individual uniform accessories, access equipped storage,
+      adjust another person's radio, and activate or deactivate their unlocked RIG
+      through the stripping menu. These interactions take time to perform.
+  - qol: Searching pockets and bags reveals the contents without dumping everything
+      onto the floor, letting you choose what to remove.
+  - qol: Industrial IPCs can unlock their internal storage through Neural Configuration,
+      allowing other people to search it.
+  - qol: Opening an industrial IPC's groin maintenance hatch through robotics surgery
+      physically bypasses its internal-storage lock until the hatch is closed.
+  - qol: Once started, RIG deployment and seal adjustments run automatically. People
+      can move during the process, and an unconscious wearer does not prevent the
+      suit from finishing.
+  GeneralCamo:
+  - bugfix: Communications console announcements now preserve paragraph breaks while
+      retaining speech impediments.
+  - rscadd: Failed communications console speech now broadcasts an ellipsis and shows
+      an awkward silence locally.
+  Hellfirejag:
+  - rscadd: Implemented the Xenobotany skill and associated pointer signals (also
+      integrated with the Morale component), granting progressive bonuses to plant
+      genetics machinery, obfuscated gene mask decoding, floral somatorays and directed
+      mutations, Plant Analyzer diagnostics, tissue sampling, exoplanet flora harvesting,
+      and hazardous/spreading flora handling.
+  - bugfix: Fixed the Xenobiology skill singleton referencing the Xenobotany skill
+      component instead of the Xenobiology skill component.
+  - rscadd: Added UV-Trichromacy as a new colorblindness option.
+  TheGreyWolf:
+  - rscadd: Fixed some recipe issues with the new options in the protolathe.
+  - bugfix: Cartridges installed in pharmacy and chemistry dispensers no longer persist
+      between rounds.
+  - rscadd: The various handguns on the Horizon now come unloaded. The mag is now
+      instead found in the same locker.
+  - rscadd: The Captain and Head of Security receive an energy pistol, while the rest
+      of command receive a .45.
+  - bugfix: Fixes a divide by zero runtime related to fires.
+  - bugfix: Fixed some issues with sparks, hopefully.
+  - bugfix: Fixed antag prefs not loading correctly.
+  - rscadd: Added persistence notes to all persistent objects.
+  - bugfix: Fixed some issues with the vaurca zweihander item.
+  - rscadd: It is now possible to lean on glass panes.
+  - rscadd: Request consoles now beep when low on paper.
+  - bugfix: Fixed some landmark errors on the runtime dev map.
+  - bugfix: Fixed various errors and issues with the merchant console.
+  - bugfix: Fixed a runtime related to ores.
+  TheGreyWolf & ontzaglijk:
+  - rscadd: Added digital cameras.
+  - bugfix: Stopped camears from taking photos when placing them down.
+  - rscadd: Borgs and the AI now use the digital camera UI for stored photos and adjusting
+      photo size.
+  diggiez:
+  - bugfix: Hivenet Echoes are properly synced to give the exact same message for
+      all Vaurcae, and trigger at the same time.
+  rattydew:
+  - rscadd: Spit-polishes the machinist's workshop a little, hopefully making more
+      dynamic use of its space.
+2026-12-04:
+  DreamySkrell:
+  - rscadd: Loadout search now searches all items (names, descriptions and variants
+      like passports), not only the ones shown by the selected tags. It's also instant
+      now.
+  - rscadd: Adds an Identification loadout tag for badges, passports, passcards, visas
+      and dogtags.
+  - rscadd: Loadout items you can't afford are greyed out, and the ones your character
+      can't take say why.
+  - rscadd: Loadout items can be sorted by name, cost or chosen first.
+  - qol: Showing your chosen loadout items no longer clears the selected tags.
+  - code_imp: The loadout item catalog is sent to the UI once, and filtering is done
+      on the client.
+  Geeves & TheGreyWolf:
+  - qol: PDAs now automatically connect to the ringer terminals relevant to their
+      owner's job.
+  Hellfirejag:
+  - rscadd: Forensics audio cues now only play while Noir Vision is active.
+  - rscadd: Noir vision now highlights bullet holes, discarded weapons, severed limbs,
+      and organs
+  - rscadd: Alt-clicking on an item while Noir Vision is active now places a mind
+      palace marker on it visible only to the detective.
+  - rscadd: Characters receiving a speech from Ministry or Leadership are now prompted
+      on if they want to accept the resulting moodlet.
+  - bugfix: Speeches from Ministry and Leadership no longer apply moodlets to characters
+      that cant understand the language used.
+  - rscadd: Implemented the Xenoarchaeology skill. It provides both a variety of QoL
+      features for an actual xenoarchaologist, and also serves as a general purpose
+      'Rogue' skill for expedition focused characters. High ranks in xenoarchaology
+      allow characters to identify, disarm, and occasionally avoid traps.
+  - rscadd: AI mobs now have smooth movement.
+  TheGreyWolf:
+  - bugfix: People can no longer be polymorphed into crates in certain circumstances.
+  - bugfix: Fixed some bugs that might be related to the lack of arrival announcements.
+  - rscadd: Added a surgery wardrobe to the operating theatre and autopsy.
+  - rscadd: Added Kathira's document case custom item.
+  geeves:
+  - rscadd: Build walkable glass floors over open space with reinforced glass sheets.
+      Connected panes share a frame around their perimeter. Glass sprites are from
+      /tg/station.

@@ -37,7 +37,7 @@
 	},
 /obj/structure/machinery/door/firedoor,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/warehouse)
 "ae" = (
@@ -782,7 +782,7 @@
 	},
 /obj/structure/machinery/door/firedoor,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/hangar)
 "cl" = (
@@ -908,7 +908,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/engine)
 "cH" = (
@@ -1307,7 +1307,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/captain_quarters)
 "dO" = (
@@ -1784,7 +1784,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/eva)
 "fY" = (
@@ -2462,7 +2462,7 @@
 /obj/structure/table/standard,
 /obj/item/stack/packageWrap,
 /obj/item/hand_labeler,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3035,7 +3035,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3210,7 +3210,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3352,7 +3352,7 @@
 	dir = 2
 	},
 /obj/effect/floor_decal/spline/plain,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/lino/diamond{
 	temperature = 278.15
 	},
@@ -3437,7 +3437,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/mess)
 "nP" = (
@@ -3639,7 +3639,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -3784,7 +3784,7 @@
 /obj/effect/floor_decal/corner/dark_blue/full{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -4057,7 +4057,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/eva)
 "wi" = (
@@ -4288,7 +4288,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_one/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4468,7 +4468,7 @@
 	name = "Lounge";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant)
 "AB" = (
@@ -4608,7 +4608,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -4699,7 +4699,7 @@
 /obj/effect/floor_decal/corner/dark_blue/full{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -4761,7 +4761,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/freezer{
 	temperature = 278.15
 	},
@@ -5311,7 +5311,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/warehouse)
 "JO" = (
@@ -5331,7 +5331,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/barracks)
 "Ka" = (
@@ -5366,7 +5366,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/nka_merchant_shuttle)
 "Ko" = (
@@ -5526,7 +5526,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/full,
 /area/nka_merchant/engineering)
 "Nq" = (
@@ -5664,7 +5664,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/nka_merchant_shuttle{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/nka_merchant_shuttle)
 "OT" = (
@@ -5674,7 +5674,7 @@
 /obj/effect/floor_decal/corner/dark_blue/full{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/nka,
+/obj/effect/map_effect/marker/access/req_all/away/nka,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},

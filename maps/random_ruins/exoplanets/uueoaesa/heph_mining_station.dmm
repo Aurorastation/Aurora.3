@@ -192,14 +192,14 @@
 	name = "Engineering"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor{
 	temperature = 303.15
 	},
 /area/heph_mining_station)
 "du" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
-/obj/effect/map_effect/marker/access/req_one/hephaestus,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/reinforced{
 	temperature = 303.15
 	},
@@ -374,7 +374,7 @@
 	name = "Infirmary"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/white{
 	temperature = 303.15
 	},
@@ -736,7 +736,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/reinforced{
 	temperature = 303.15
 	},
@@ -906,7 +906,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark{
 	temperature = 303.15
 	},
@@ -1084,7 +1084,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark{
 	temperature = 303.15
 	},
@@ -2353,7 +2353,7 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 303.15
 	},
@@ -3026,7 +3026,7 @@
 	name = "Processing"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark{
 	temperature = 303.15
 	},
@@ -3121,7 +3121,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark{
 	temperature = 303.15
 	},

@@ -13,7 +13,7 @@
 	},
 /obj/structure/closet/crate/loot,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "d" = (
@@ -27,7 +27,7 @@
 	},
 /obj/structure/closet/crate/loot,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "e" = (
@@ -90,7 +90,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/r_n_d/material_silo,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "k" = (
@@ -314,7 +314,7 @@
 	},
 /obj/structure/machinery/chem_master,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access,
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/storage)
 "J" = (

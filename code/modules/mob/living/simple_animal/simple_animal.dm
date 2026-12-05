@@ -262,12 +262,15 @@
 		UnregisterSignal(movement_target, COMSIG_QDELETING)
 		movement_target = null
 
-/mob/living/simple_animal/Move(NewLoc, direct)
+/mob/living/simple_animal/Move(NewLoc, direct, glide_size_override = 0, update_dir = TRUE)
 	// this is a janky way to prevent mobs wandering into chasms, but allows them to be thrown into it by someone else if the mob is dead
 	if(ischasm(NewLoc))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice) in NewLoc
 		if(!L && stat != DEAD)
 			return
+	if(!client && !glide_size_override && !move_packet?.running_loop)
+		var/glide_delay = speed ? movement_delay() : (seek_move_delay + movement_delay())
+		set_glide_size(DELAY_TO_GLIDE_SIZE(glide_delay))
 	. = ..()
 	if(.)
 		if(src.nutrition && src.stat != DEAD && hunger_enabled)

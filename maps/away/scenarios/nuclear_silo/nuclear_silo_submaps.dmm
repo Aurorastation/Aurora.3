@@ -307,7 +307,7 @@
 	},
 /obj/item/gun/projectile/automatic/tommygun,
 /obj/item/gun/projectile/automatic/tommygun,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "fI" = (
@@ -353,7 +353,7 @@
 /obj/item/gun/projectile/automatic/x9,
 /obj/item/gun/projectile/automatic/x9,
 /obj/item/gun/projectile/automatic/x9,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "gz" = (
@@ -363,7 +363,7 @@
 	},
 /obj/item/gun/projectile/automatic/rifle/sts35,
 /obj/item/gun/projectile/automatic/rifle/sts35,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "gB" = (
@@ -409,7 +409,7 @@
 	dir = 6
 	},
 /obj/item/gun/energy/rifle/laser/sniper,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "hC" = (
@@ -628,7 +628,7 @@
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "mX" = (
@@ -752,7 +752,7 @@
 /obj/item/gun/projectile/shotgun/pump/rifle,
 /obj/item/gun/projectile/shotgun/pump/rifle,
 /obj/item/gun/projectile/shotgun/pump/rifle,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "pf" = (
@@ -877,7 +877,7 @@
 	specialfunctions = 4;
 	name = "Armoury Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "qI" = (
@@ -1046,7 +1046,7 @@
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/automatic/rifle/carbine,
 /obj/item/gun/projectile/automatic/rifle/carbine,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "sM" = (
@@ -1062,7 +1062,7 @@
 	specialfunctions = 4;
 	name = "Armoury Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "sS" = (
@@ -1327,7 +1327,7 @@
 	},
 /obj/item/gun/energy/rifle,
 /obj/item/gun/energy/rifle,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "xE" = (
@@ -1367,7 +1367,7 @@
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "zr" = (
@@ -1477,7 +1477,7 @@
 /obj/structure/weapons_rack,
 /obj/item/gun/energy/laser/shotgun,
 /obj/item/gun/energy/laser/shotgun,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "AZ" = (
@@ -1565,7 +1565,7 @@
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/automatic/mini_uzi,
 /obj/item/gun/projectile/automatic/mini_uzi,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "CH" = (
@@ -1704,7 +1704,7 @@
 	specialfunctions = 4;
 	name = "Armoury Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ei" = (
@@ -1755,7 +1755,7 @@
 	dir = 6
 	},
 /obj/item/gun/projectile/automatic/rifle/adhomian,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Fk" = (
@@ -1832,7 +1832,7 @@
 /obj/item/gun/energy/rifle/icelance,
 /obj/item/gun/energy/rifle/icelance,
 /obj/item/gun/energy/rifle/icelance,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "GK" = (
@@ -1914,7 +1914,7 @@
 	specialfunctions = 4;
 	name = "Armoury Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "HI" = (
@@ -2010,7 +2010,7 @@
 "IW" = (
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/dragunov,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "IZ" = (
@@ -2098,7 +2098,7 @@
 	specialfunctions = 4;
 	name = "Armoury Bolts"
 	},
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "KG" = (
@@ -2363,7 +2363,7 @@
 /obj/structure/weapons_rack,
 /obj/item/gun/energy/blaster/guardian,
 /obj/item/gun/energy/blaster/guardian,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ps" = (
@@ -2531,7 +2531,7 @@
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/shotgun/pump/combat,
 /obj/item/gun/projectile/shotgun/pump/combat,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ti" = (
@@ -2782,7 +2782,7 @@
 /obj/item/gun/projectile/tanto,
 /obj/item/gun/projectile/tanto,
 /obj/item/gun/projectile/tanto,
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Xx" = (

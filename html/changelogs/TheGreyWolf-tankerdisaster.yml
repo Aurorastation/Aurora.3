@@ -1,0 +1,4 @@
+author: "TheGreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Fixed the Intrepid docking at the Elyran tanker's starboard dock."
