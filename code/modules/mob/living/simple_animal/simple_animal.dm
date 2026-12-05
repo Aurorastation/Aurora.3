@@ -592,6 +592,8 @@
 
 			if (!attempt_grab(M))
 				return
+			if(!M.pay_grab_cost())
+				return
 
 			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
 

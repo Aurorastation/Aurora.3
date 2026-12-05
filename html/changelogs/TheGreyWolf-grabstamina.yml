@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - balance: "Initiating a grab now costs stamina."
