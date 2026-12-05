@@ -1,0 +1,38 @@
+# Horizon atmos benchmark
+
+The [measured Horizon results](RESULTS.md) compare the MILLA port with the revision of Aurora ZAS it replaced.
+
+This benchmark boots the full SCCV Horizon on Windows in a fresh DreamDaemon process for each incident. The game ticker starts a round, and the normal master controller schedules machinery, atmos and mob life. The test creates eight human mobs in primary hallways on each deck and attempts one step per mob per wall-clock second. After a 15-game-second warm-up it records 60 wall seconds of ordinary operation and 60 wall seconds from the onset of the incident. Test setup and ignition or turf replacement fall outside the timed windows.
+
+Both engines receive the same incident in the mapped starboard stairwell. The fire test adds 8 mol of phoron to each air-permeable simulated turf in the three-deck stairwell, then applies one ignition on deck one at (115,111,1). The severe fire variant first records an additional quiet minute as a time-matched control for the ordinary fire and breach. It then delivers the same fuel at 6,000 K on deck one and room temperature upstairs, with the same single spark. The breach test replaces one hull turf at (116,110,1) with space. Each second, the test counts visible stairwell hotspots on each deck and samples gas at (115,111,1), (115,111,2) and (114,111,3). It reads the exposed tile or zone mixture directly so observation does not force an extra MILLA synchronization.
+
+## Metrics
+
+- **Process CPU** is the difference in Windows user and kernel CPU time over the measurement window, including the worker threads. A value of 100% represents one logical CPU fully occupied. The DM-thread counter uses the same units.
+- **Atmos wall time** sums time inside SSair fire calls and resumed slices. For MILLA it also includes pending frame completions triggered by machinery, breathing or other callers outside SSair. It includes synchronous waits and work applying worker output on the game thread. Background computation that overlaps with unrelated work appears in process CPU. Frames count completed SSair scheduler cycles.
+- **Tick interval** is wall time between wakeups of a probe sleeping for one world tick. It measures the cadence experienced by scheduled game code. The 99th percentile is the nearest-rank statistic over the ticks in each window.
+
+## Reproduction
+
+Use two disposable Aurora directories with the same ordinary runtime dependencies, including built TGUI bundles. Put the baseline revision in one and the port in the other. The configuration step replaces the test pod settings and local server configuration in each directory.
+
+1. From a 32-bit MSVC build environment with the i686 Rust target installed, build the timing DLL with this command. Copy the DLL into the root of both checkouts.
+
+   ~~~powershell
+   rustc --edition 2021 --target i686-pc-windows-msvc -O -C target-feature=+crt-static --crate-type cdylib tools/benchmarks/atmos/cpu.rs -o bench_cpu.dll
+   ~~~
+
+2. Generate each benchmark DME using the scripts in the port checkout. The generator copies the relevant procs into the benchmark build so a production DME never includes instrumentation.
+
+   ~~~powershell
+   python tools/benchmarks/atmos/prepare.py $ZasRoot zas --configure
+   python tools/benchmarks/atmos/prepare.py $MillaRoot milla --configure
+   ~~~
+
+3. In the configured Windows BYOND profile, compile `atmos.bench.test.dme` with Dream Maker from each checkout, then run the following command from the port checkout. The runner alternates engines and incident order over two repetitions and runs one server at a time. Each process writes its phase records to `data/bench-<run>.jsonl`. Use fresh directories or a new repetition number for subsequent runs.
+
+   ~~~powershell
+   ./tools/benchmarks/atmos/run.ps1 -MillaRoot $MillaRoot -ZasRoot $ZasRoot
+   ~~~
+
+4. Run `python tools/benchmarks/atmos/summarize.py` to print per-run statistics from the archived measurements. To archive a repeat, use `python tools/benchmarks/atmos/summarize.py repeat.jsonl.gz --collect "$MillaRoot/data" "$ZasRoot/data"`. Each archived JSON line is an original phase record with its run identifier added.
