@@ -65,6 +65,47 @@
 	origin_tech = list(TECH_MATERIAL = 1, TECH_BIO = 1)
 	attack_verb = list("burnt")
 	tool_behaviour = TOOL_CAUTERY
+	var/cauterize_heat_rate = 38
+	var/cauterize_sweet_width = 26
+	var/cauterize_hit_radius = 16
+	var/cauterize_scar_severity = 1.0
+	var/cauterize_burn_damage = 3
+	var/cauterize_pain = 45
+	var/cauterize_overshoot_pain = 75
+	var/cauterize_cursor_penalty = 0
+	var/cauterize_sway = 0
+
+/obj/item/surgery/cautery/get_cauterize_stats()
+	return list(
+		"heat_rate" = cauterize_heat_rate,
+		"sweet_width" = cauterize_sweet_width,
+		"hit_radius" = cauterize_hit_radius,
+		"scar_severity" = cauterize_scar_severity,
+		"burn_damage" = cauterize_burn_damage,
+		"pain" = cauterize_pain,
+		"overshoot_pain" = cauterize_overshoot_pain,
+		"cursor_penalty" = cauterize_cursor_penalty,
+		"sway" = cauterize_sway,
+		"fuel_cost" = 0,
+		"sound" = surgerysound
+	)
+
+/obj/item/surgery/cautery/attack(mob/living/target_mob, mob/living/user, target_zone)
+	if(ishuman(target_mob) && user.a_intent == I_HELP && user.client)
+		var/mob/living/carbon/human/H = target_mob
+		if((can_operate(H) && do_surgery(H, user, src)) || (user == H && !H.lying && do_surgery(H, user, src, standing_self_surgery_only = TRUE)))
+			return TRUE
+		var/obj/item/organ/external/affecting = H.get_organ(target_zone || user.zone_sel.selecting)
+		if(affecting && affecting.open == 0 && !BP_IS_ROBOTIC(affecting) && (affecting.status & ORGAN_ARTERY_CUT))
+			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+			user.visible_message(
+				SPAN_NOTICE("\The [user] readies \the [src] over [H]'s [affecting.name]."),
+				SPAN_NOTICE("You ready \the [src] to cauterize the severed artery in [H]'s [affecting.name].")
+			)
+			var/datum/tgui_module/cauterize_minigame/minigame = new(H, affecting, src, FALSE)
+			minigame.ui_interact(user)
+			return TRUE
+	return ..()
 
 /*
  * Surgical Drill

@@ -77,6 +77,12 @@
 /mob/living/carbon/human/proc/get_blood_volume()
 	return round((REAGENT_VOLUME(vessel, /singleton/reagent/blood)/species.blood_volume)*100)
 
+/mob/living/carbon/human/proc/get_blood_ml()
+	return round(BLOOD_UNIT_TO_ML(REAGENT_VOLUME(vessel, /singleton/reagent/blood)))
+
+/mob/living/carbon/human/proc/get_max_blood_ml()
+	return round(BLOOD_UNIT_TO_ML(species.blood_volume))
+
 /mob/living/carbon/human/proc/get_blood_circulation()
 	var/obj/item/organ/internal/heart/heart = internal_organs_by_name[BP_HEART]
 

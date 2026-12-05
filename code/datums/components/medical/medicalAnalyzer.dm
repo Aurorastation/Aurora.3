@@ -250,7 +250,7 @@
 			oxygenation_string = SPAN_SCAN_DANGER("[rand(0,10)]%")
 		dat += "Blood pressure: [blood_pressure_string]"
 		dat += "Blood oxygenation: [oxygenation_string]"
-		dat += "Blood volume: [blood_volume_string]"
+		dat += "Blood volume: [blood_volume_string] ([round(H.get_blood_ml() / 1000, 0.01)]L / [round(H.get_max_blood_ml() / 1000, 0.01)]L)"
 		dat += "Blood type: [SPAN_SCAN_GREEN("[H.dna.b_type]")]"
 	else
 		dat += "Blood pressure: N/A"
