@@ -5,6 +5,8 @@
 /turf/simulated/var/tmp/milla_watch_temperature
 /turf/simulated/var/tmp/milla_watch_ignition
 /turf/simulated/var/tmp/obj/particle_emitter/conducted_heat/milla_heat_particles
+/turf/simulated/var/tmp/milla_conducted_heat_direction
+/turf/simulated/var/tmp/milla_conducted_heat_until
 /atom/movable/var/tmp/milla_push_epoch
 
 // Rust owns each committed frame. DM materializes a tile only for a caller or effect.
@@ -323,7 +325,7 @@
 	milla_call("discard", T.milla_key())
 	var/turf/simulated/S = T
 	if(istype(S))
-		QDEL_NULL(S.milla_heat_particles)
+		S.milla_hide_conducted_heat()
 	for(var/i = milla_effect_index, i <= length(milla_effect_page), i++)
 		var/list/row = milla_effect_page[i]
 		if(row[1] == T.x && row[2] == T.y && row[3] == T.z)
@@ -374,12 +376,12 @@
 	return text2num(fields[1])
 
 /turf/simulated/proc/milla_show_conducted_heat(direction)
-	if(!QDELETED(hotspot) || !QDELETED(turf_fire) || (!is_station_level(z) && SSair.suppress_nonhorizon_temperature_graphics))
-		QDEL_NULL(milla_heat_particles)
+	if(!QDELETED(hotspot) || !QDELETED(turf_fire) || !milla_has_conductive_face(direction))
+		milla_hide_conducted_heat()
 		return
-	var/turf/N = get_zstep(src, direction)
-	var/conductivity = N ? SSair.milla_face(src, N, direction) : 0
-	if(conductivity <= 0 || conductivity >= 1)
+	milla_conducted_heat_direction = direction
+	milla_conducted_heat_until = world.time + 2 SECONDS
+	if(!is_station_level(z) && SSair.suppress_nonhorizon_temperature_graphics)
 		QDEL_NULL(milla_heat_particles)
 		return
 	if(QDELETED(milla_heat_particles))
@@ -388,7 +390,14 @@
 	milla_heat_particles.pixel_y = 12 * ((direction == NORTH) - (direction == SOUTH))
 	addtimer(CALLBACK(src, PROC_REF(milla_hide_conducted_heat)), 2 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
+/turf/simulated/proc/milla_has_conductive_face(direction)
+	var/turf/N = get_zstep(src, direction)
+	var/conductivity = N ? SSair.milla_face(src, N, direction) : 0
+	return conductivity > 0 && conductivity < 1
+
 /turf/simulated/proc/milla_hide_conducted_heat()
+	milla_conducted_heat_direction = null
+	milla_conducted_heat_until = null
 	QDEL_NULL(milla_heat_particles)
 
 /turf/simulated/proc/milla_update_effects()
