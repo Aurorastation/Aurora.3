@@ -21,6 +21,10 @@
 	mob_size = 5
 	var/eggsleft = 0
 
+/mob/living/simple_animal/ice_tunneler/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/ice_tunneler/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/reagent_containers/food/snacks/grown)) //feedin' dem chickens
 		var/obj/item/reagent_containers/food/snacks/grown/G = attacking_item
@@ -100,6 +104,10 @@
 
 	gender = FEMALE
 
+/mob/living/simple_animal/fatshouter/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/fatshouter/male
 	icon_state = "fatshouter_m"
 	icon_living = "fatshouter_m"
@@ -140,6 +148,10 @@
 	faction = "Adhomai"
 	gender = FEMALE
 
+/mob/living/simple_animal/hostile/retaliate/rafama/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/hostile/retaliate/rafama/male
 	icon_state = "rafama_m"
 	icon_living = "rafama_m"
@@ -179,6 +191,10 @@
 
 	blood_type = "#281C2D"
 
+/mob/living/simple_animal/scavenger/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/ice_catcher
 	name = "ice catcher"
 	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles."
@@ -197,11 +213,16 @@
 	mob_size = 3
 	pixel_x = -8
 	blood_type = "#281C2D"
+
+/mob/living/simple_animal/scavenger/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 	var/burrowed = FALSE
 	var/chosen_icon
 
 /mob/living/simple_animal/ice_catcher/Initialize()
 	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 	chosen_icon = pick("catcher", "catcher1", "catcher2")
 	icon_state = chosen_icon
 	icon_living = chosen_icon
@@ -293,6 +314,10 @@
 		BOMB = ARMOR_BOMB_MINOR
 	)
 
+/mob/living/simple_animal/climber/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/climber/saddle
 	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai. This one has a saddle mounted on it"
 	icon_state = "climber_s"
@@ -326,6 +351,10 @@
 	faction = "Adhomai"
 	pixel_x = -8
 
+/mob/living/simple_animal/snow_strider/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/nosehorn
 	name = "nose-horn"
 	desc = "A domesticated beast of burden used for hitching and dragging. "
@@ -353,3 +382,7 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	butchering_products = list(/obj/item/stack/material/animalhide = 15, /obj/item/reagent_containers/food/snacks/spreads/lard = 20)
 	faction = "Adhomai"
+
+/mob/living/simple_animal/nosehorn/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
