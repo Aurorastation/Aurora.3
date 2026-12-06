@@ -3,6 +3,12 @@
 	if(!isliving(user))
 		return FALSE
 
+	// Clicking a worn control module in its inventory slot skips afterattack.
+	var/obj/item/voidsuit_modkit/rig/modkit = attacking_item
+	if(istype(modkit))
+		modkit.apply_to_rig(src, user)
+		return TRUE
+
 	if(electrified != 0)
 		if(shock(user)) //Handles removing charge from the cell, as well. No need to do that here.
 			return

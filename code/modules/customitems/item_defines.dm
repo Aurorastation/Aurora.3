@@ -1747,3 +1747,12 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	icon_override = 'icons/obj/custom_items/edgar_labcoat.dmi'
 	icon_state = "edgar_labcoat"
 	item_state = "edgar_labcoat"
+
+/obj/item/voidsuit_modkit/rig/squidqueen // Squidqueen
+	name = "\improper High Visibility Offworlder-Modified Advanced Voidsuit Module"
+	desc = "The High Visibility Offworlder-Modified Advanced Voidsuit Module is a modification of the standard Advanced Rigsuit designed for incredibly hostile environments. \
+	This one is made with complex, long interlocking plates, which make it unable to be worn by non-humans and only truly comfortable to offworlders. \
+	It is painted with a unique snow-white pattern and has corporate-workplace-safety-approved neon hazard stripes for visibility."
+	target_rig_type = /obj/item/rig/ce
+	appearance_icon = 'icons/obj/custom_items/squidqueenrig_emissive.dmi'
+	appearance_state = "squidqueen_ce_rig"
