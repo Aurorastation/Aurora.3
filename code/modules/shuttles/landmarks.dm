@@ -166,6 +166,10 @@
 
 		if(!target)
 			return TRUE //collides with edge of map
+		// The system map is a display, never physical space for a shuttle's hull.
+		// Check the level as well as the turf so this also protects space outside the drawn grid.
+		if(SSmapping.level_trait(target.z, ZTRAIT_OVERMAP) || istype(target, /turf/unsimulated/map) || istype(get_area(target), /area/overmap))
+			return TRUE
 
 		// IMPORTANT: The below area check is commented out as it is not compatible with the Horizon,
 		// which has docking ports with clashing turfs + areas! There's no good reason for this not to

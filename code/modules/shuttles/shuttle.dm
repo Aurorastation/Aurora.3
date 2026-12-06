@@ -174,6 +174,8 @@
 		return FALSE
 
 	if(!destination.is_valid(src))
+		if(SSmapping.level_trait(destination.z, ZTRAIT_OVERMAP))
+			log_world("ERROR: Shuttle [name] refused a move from [current_location.landmark_tag] ([current_location.x], [current_location.y], [current_location.z]) to overmap landmark [destination.landmark_tag] ([destination.x], [destination.y], [destination.z]).")
 		return FALSE
 	if(current_location.cannot_depart(src))
 		return FALSE
