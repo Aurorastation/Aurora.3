@@ -34,8 +34,3 @@
 	var/d = direction_list[direction]
 	var/turf/other_turf = get_zstep(T, d)
 	to_chat(mob, other_turf && SSair.milla_can_flow(T, other_turf, d) ? "Air can pass." : "Air is blocked.")
-
-/client/proc/MILLA_Settings()
-	set category = "Debug"
-
-	GLOB.vsc.SetDefault(mob)

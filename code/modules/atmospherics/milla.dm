@@ -208,7 +208,7 @@
 				milla_dirty[T] = TRUE
 	milla_flush()
 	milla_collect_edits("put")
-	milla_call("begin", "[GLOB.vsc.fire_consuption_rate] [num2text(GLOB.vsc.fire_fuel_energy_release, 20)] [GLOB.vsc.airflow_lightest_pressure]")
+	milla_call("begin", "[MILLA_FIRE_CONSUMPTION_RATE] [num2text(MILLA_FIRE_FUEL_ENERGY_RELEASE, 20)] [MILLA_AIRFLOW_LIGHTEST_PRESSURE]")
 	milla_pending = TRUE
 
 /// XGM exposes mutable mixtures even to readers. Save the small gas list on
@@ -352,7 +352,7 @@
 		qdel(T.hotspot)
 	if(length(row) >= 8 && row[8])
 		T.milla_show_conducted_heat(row[8])
-	if(row[5] >= GLOB.vsc.airflow_lightest_pressure && length(T.contents))
+	if(row[5] >= MILLA_AIRFLOW_LIGHTEST_PRESSURE && length(T.contents))
 		T.milla_push(row[4], row[5])
 
 /datum/controller/subsystem/air/proc/milla_apply_mixture(datum/gas_mixture/mix, list/fields, temp_index, gas_start)
@@ -422,6 +422,6 @@
 				continue
 		M.milla_push_epoch = SSair.milla_epoch
 		M.last_airflow = world.time
-		if(M.Move(destination, direction) && ismob(M) && force >= GLOB.vsc.airflow_stun_pressure)
+		if(M.Move(destination, direction) && ismob(M) && force >= MILLA_AIRFLOW_STUN_PRESSURE)
 			var/mob/blown = M
 			blown.airflow_stun()

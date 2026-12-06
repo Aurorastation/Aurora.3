@@ -644,9 +644,6 @@ var/global/enabled_spooking = 0
 		<A href='byond://?src=[REF(src)];create_object=1'>Create Object</A><br>
 		<A href='byond://?src=[REF(src)];create_turf=1'>Create Turf</A><br>
 		<A href='byond://?src=[REF(src)];create_mob=1'>Create Mob</A><br>
-		<br><A href='byond://?src=[REF(src)];vsc=airflow'>Edit Airflow Settings</A><br>
-		<A href='byond://?src=[REF(src)];vsc=phoron'>Edit Phoron Settings</A><br>
-		<A href='byond://?src=[REF(src)];vsc=default'>Choose a default MILLA setting</A><br>
 		"}
 
 	usr << browse(HTML_SKELETON(dat), "window=admin2;size=210x280")

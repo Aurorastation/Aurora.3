@@ -206,7 +206,7 @@
 	var/fuel_used = 2 - mix.get_gas(GAS_HYDROGEN)
 	var/oxidizer_used = initial_oxidizer - mix.get_gas(GAS_N2O)
 	var/product = mix.get_gas(GAS_CO2)
-	var/energy_error = abs(mix.temperature * mix.heat_capacity() - initial_energy - fuel_used * GLOB.vsc.fire_fuel_energy_release)
+	var/energy_error = abs(mix.temperature * mix.heat_capacity() - initial_energy - fuel_used * MILLA_FIRE_FUEL_ENERGY_RELEASE)
 	qdel(C)
 	if(cold_product || fuel_used <= 0 || abs(oxidizer_used - 1.5 * fuel_used) > 0.001 || abs(product - oxidizer_used) > 0.001 || energy_error > 2)
 		TEST_FAIL("Canister reacted incorrectly: cold CO2 [cold_product], fuel [fuel_used], oxidizer [oxidizer_used], product [product], energy error [energy_error] J.")

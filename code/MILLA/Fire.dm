@@ -31,7 +31,7 @@
 
 	var/igniting = FALSE
 	var/obj/effect/decal/cleanable/liquid_fuel/liquid = locate() in src
-	var/has_oxidizer = air_contents.get_by_flag(XGM_GAS_OXIDIZER) * GLOB.vsc.fire_consuption_rate >= 0.1
+	var/has_oxidizer = air_contents.get_by_flag(XGM_GAS_OXIDIZER) * MILLA_FIRE_CONSUMPTION_RATE >= 0.1
 	if(liquid && has_oxidizer)
 		IgniteTurf(liquid.amount * 10)
 		igniting = TRUE
@@ -42,7 +42,7 @@
 		igniting = TRUE
 		napalm.Ignite()
 
-	if(has_oxidizer && air_contents.get_by_flag(XGM_GAS_FUEL) * GLOB.vsc.fire_consuption_rate >= 0.005)
+	if(has_oxidizer && air_contents.get_by_flag(XGM_GAS_FUEL) * MILLA_FIRE_CONSUMPTION_RATE >= 0.005)
 		igniting = TRUE
 		create_fire(exposed_temperature)
 
@@ -155,7 +155,7 @@
 			F.IgniteTurf(rand(8,22))
 
 /obj/hotspot/proc/fire_color(var/env_temperature)
-	var/temperature = max(4000*sqrt(firelevel/GLOB.vsc.fire_firelevel_multiplier), env_temperature)
+	var/temperature = max(4000*sqrt(firelevel/MILLA_FIRE_LEVEL_MULTIPLIER), env_temperature)
 	return heat2color(temperature)
 
 /obj/hotspot/Destroy()
@@ -190,7 +190,7 @@
 		return 0
 	if(!get_by_flag(XGM_GAS_FUEL) || !get_by_flag(XGM_GAS_OXIDIZER))
 		return 0
-	return SSair.milla_react_mixture("react", src, 1, GLOB.vsc.fire_fuel_energy_release)
+	return SSair.milla_react_mixture("react", src, 1, MILLA_FIRE_FUEL_ENERGY_RELEASE)
 
 /datum/gas_mixture/proc/check_recombustability(list/fuel_objs)
 	. = 0
@@ -212,7 +212,7 @@
 			break
 
 /mob/living/proc/FireBurn(firelevel, last_temperature, pressure)
-	var/mx = 5 * firelevel/GLOB.vsc.fire_firelevel_multiplier * min(pressure / ONE_ATMOSPHERE, 1)
+	var/mx = 5 * firelevel/MILLA_FIRE_LEVEL_MULTIPLIER * min(pressure / ONE_ATMOSPHERE, 1)
 	apply_damage(2.5*mx, DAMAGE_BURN)
 
 /**
@@ -248,7 +248,7 @@
 			if(C.body_parts_covered & ARMS)
 				arms_exposure = 0
 	//minimize this for low-pressure enviroments
-	var/mx = 5 * firelevel/GLOB.vsc.fire_firelevel_multiplier * min(pressure / ONE_ATMOSPHERE, 1)
+	var/mx = 5 * firelevel/MILLA_FIRE_LEVEL_MULTIPLIER * min(pressure / ONE_ATMOSPHERE, 1)
 
 	//Always check these damage procs first if fire damage isn't working. They're probably what's wrong.
 
