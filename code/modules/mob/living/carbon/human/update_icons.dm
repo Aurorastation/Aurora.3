@@ -1038,6 +1038,7 @@ There are several things that need to be remembered:
 		return
 
 	overlays_raw[FACEMASK_LAYER] = null
+	overlays_raw[FACEMASK_LAYER_ALT] = null
 	if(check_draw_mask())
 		var/mob_icon
 		var/mob_state
@@ -1062,7 +1063,7 @@ There are several things that need to be remembered:
 			mob_icon = 'icons/mob/mask.dmi'
 			mob_state = wear_mask.icon_state
 
-		overlays_raw[FACEMASK_LAYER] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
+		overlays_raw[wear_mask.mob_wear_layer] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
 
 	if (recurse)
 		update_inv_head(FALSE, FALSE)

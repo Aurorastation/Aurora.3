@@ -192,6 +192,7 @@
 
 /obj/item/clothing/mask/snood
 	name = "snood"
+	mob_wear_layer = FACEMASK_LAYER_ALT
 	desc = "A warm, cozy snood, for keeping your face and neck warm."
 	icon = 'icons/obj/item/clothing/mask/snood.dmi'
 	icon_state = "snood"
