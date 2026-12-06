@@ -172,7 +172,8 @@
 		if(!QDELETED(top.hotspot))
 			upper_burned = TRUE
 			break
-	var/reopened_temp = top.return_air().temperature
+	upper_air = top.return_air()
+	var/reopened_temp = upper_air.temperature
 	if(!upper_burned || reopened_temp <= sealed_temp || top.air.get_gas(GAS_CO2) < 1)
 		problems += "Reopening the shaft failed to carry heat and ignite the upper deck."
 	else
