@@ -259,6 +259,16 @@
 	var/produces_flash = TRUE
 
 	tool_behaviour = TOOL_WELDER
+	var/cauterize_heat_rate = 62
+	var/cauterize_sweet_width = 9
+	var/cauterize_hit_radius = 11
+	var/cauterize_scar_severity = 1.5
+	var/cauterize_burn_damage = 6
+	var/cauterize_pain = 70
+	var/cauterize_overshoot_pain = 105
+	var/cauterize_cursor_penalty = 18
+	var/cauterize_sway = 0.75
+	var/cauterize_fuel_cost = 1
 
 /obj/item/weldingtool/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -425,6 +435,21 @@
 	if (istype(location, /turf))
 		location.hotspot_expose(700, 5)
 
+/obj/item/weldingtool/get_cauterize_stats()
+	return list(
+		"heat_rate" = cauterize_heat_rate,
+		"sweet_width" = cauterize_sweet_width,
+		"hit_radius" = cauterize_hit_radius,
+		"scar_severity" = cauterize_scar_severity,
+		"burn_damage" = cauterize_burn_damage,
+		"pain" = cauterize_pain,
+		"overshoot_pain" = cauterize_overshoot_pain,
+		"cursor_penalty" = cauterize_cursor_penalty,
+		"sway" = cauterize_sway,
+		"fuel_cost" = cauterize_fuel_cost,
+		"sound" = 'sound/items/Welder.ogg'
+	)
+
 /obj/item/weldingtool/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(ishuman(target_mob))
 		var/mob/living/carbon/human/H = target_mob
@@ -432,6 +457,19 @@
 
 		if(!S)
 			return
+
+		if(user.a_intent == I_HELP && user.client && S.open == 0 && !BP_IS_ROBOTIC(S) && (S.status & ORGAN_ARTERY_CUT))
+			if(!welding)
+				to_chat(user, SPAN_WARNING("You need to light the welding tool first!"))
+				return TRUE
+			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+			user.visible_message(
+				SPAN_WARNING("\The [user] brings \the [src] up to [H]'s [S.name]..."),
+				SPAN_NOTICE("You ready \the [src] to field-cauterize the severed artery in [H]'s [S.name].")
+			)
+			var/datum/tgui_module/cauterize_minigame/minigame = new(H, S, src, TRUE)
+			minigame.ui_interact(user)
+			return TRUE
 
 		if(!(S.status & ORGAN_ASSISTED) || user.a_intent != I_HELP)
 			return ..()
