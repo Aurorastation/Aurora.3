@@ -3327,6 +3327,7 @@
 #include "code\modules\organs\subtypes\augment\augments\mind_blanker.dm"
 #include "code\modules\organs\subtypes\augment\augments\pen.dm"
 #include "code\modules\organs\subtypes\augment\augments\phalanx_facial_plate.dm"
+#include "code\modules\organs\subtypes\augment\augments\phoronic.dm"
 #include "code\modules\organs\subtypes\augment\augments\platelet_factories.dm"
 #include "code\modules\organs\subtypes\augment\augments\psi_receiver.dm"
 #include "code\modules\organs\subtypes\augment\augments\service_jack.dm"

@@ -110,3 +110,39 @@
 	telecrystal_cost = 5
 	desc = "An augment implanter, with a Subdermal Carapace bioaug. ONLY WORKS ON HUMANS!"
 	path = /obj/item/augment_implanter/subdermal_carapace
+
+/datum/uplink_item/item/implants/phoronic_induction
+	name = "Militarized SMES Induction Link Implanter"
+	desc = "Charges the held device's power cell once every five minutes."
+	telecrystal_cost = 2
+	path = /obj/item/augment_implanter/phoronic_induction
+
+/datum/uplink_item/item/implants/phoronic_magattract
+	name = "Militarized MagAttract Implanter"
+	desc = "Draws loose items and people within six tiles toward you after a short windup."
+	telecrystal_cost = 2
+	path = /obj/item/augment_implanter/phoronic_magattract
+
+/datum/uplink_item/item/implants/phoronic_neural_wiring
+	name = "Militarized PhoronBoost Neural Wiring Implanter"
+	desc = "Temporarily boosts combat skills and unlocks a dash. Overclocking again within ten minutes risks a seizure and brain damage."
+	telecrystal_cost = 3
+	path = /obj/item/augment_implanter/phoronic_neural_wiring
+
+/datum/uplink_item/item/implants/phoronic_fangs
+	name = "Organophoronic Fangs Implanter"
+	desc = "Installs single-dose toxic fangs that poison an aggressively grabbed target and their wearer."
+	telecrystal_cost = 3
+	path = /obj/item/augment_implanter/phoronic_fangs
+
+/datum/uplink_item/item/implants/phoronic_ecm
+	name = "Integrated SuperECM Emitter Implanter"
+	desc = "Jams nearby radios for five seconds, once every two minutes."
+	telecrystal_cost = 2
+	path = /obj/item/augment_implanter/phoronic_ecm
+
+/datum/uplink_item/item/implants/phoronic_fang_applicator
+	name = "Organophoronic Fang Applicator"
+	desc = "A single-use refill for an installed Organophoronic Fangs bioaugment."
+	telecrystal_cost = 2
+	path = /obj/item/phoronic_fang_applicator

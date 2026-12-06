@@ -148,6 +148,12 @@
 	/// Assoc list of skill singleton type -> skill level applied to this character.
 	var/list/skills
 
+	/// World time of this body's most recent PhoronBoost activation.
+	var/last_phoronboost_overclock
+
+	/// World time when acute pain from organophoronic toxin ends.
+	var/organophoronic_shock_until = 0
+
 	/// One-time skills configuration menu for antagonists and customizable ghostroles.
 	var/datum/tgui_module/skills_menu/pending_skills_menu
 

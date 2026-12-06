@@ -1,0 +1,6 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Added phoronic augments, including SMES Induction Link, MagAttract, PhoronBoost Neural Wiring, Bluespace FTLCast, Organophoronic Fangs, and SuperECM. Sprites by csharpmin7."
+  - qol: "Phoronic augment buttons show recharge countdowns, and PhoronBoost shows when another overclock will be safe."
+  - bugfix: "Fixed a timer wraparound that could end timed effects early."

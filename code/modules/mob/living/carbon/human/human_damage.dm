@@ -559,7 +559,10 @@ This function restores all organs.
 	if(!can_feel_pain())
 		return 0
 
-	var/traumatic_shock = getHalLoss()                 // Pain.
+	var/traumatic_shock = getHalLoss()
+	if(world.time < organophoronic_shock_until)
+		var/singleton/reagent/toxin/organophoronic/toxin = GET_SINGLETON(/singleton/reagent/toxin/organophoronic)
+		traumatic_shock += toxin.pain_shock
 	traumatic_shock -= chem_effects[CE_PAINKILLER]
 
 	return max(0,traumatic_shock)
