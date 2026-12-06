@@ -24,6 +24,12 @@ SUBSYSTEM_DEF(air)
 /datum/controller/subsystem/air/Initialize(timeofday, simulate = TRUE)
 	return milla_initialize(simulate)
 
+/datum/controller/subsystem/air/Shutdown()
+	can_fire = FALSE
+	// A soft reboot retains the native bridge, so consume any in-flight frame first.
+	milla_finish()
+	return ..()
+
 /datum/controller/subsystem/air/fire(resumed = FALSE, no_mc_tick = FALSE)
 	if(!milla_pending && !milla_publishing)
 		milla_begin()

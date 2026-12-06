@@ -86,12 +86,18 @@
 		// In play these templates are placed inside a generated planetary atmosphere.
 		if(istype(get_map_template(T.z), /datum/map_template/ruin/exoplanet))
 			continue
+		// These two derelicts are intentionally mapped with depressurized rooms.
+		if(istype(T.loc, /area/hivebothub) || istype(T.loc, /area/idris_wreck))
+			continue
 		var/datum/gas_mixture/check_air = T.milla_read_air()
 		if(XGM_PRESSURE(check_air) < 50)
 			continue
 		for(var/d in GLOB.gzn_check)
 			var/turf/N = get_zstep(T, d)
 			if(!N || !SSair.milla_can_flow(T, N, d))
+				continue
+			// The drydock shuttle maps airless floor within its pressure hull.
+			if(istype(T.loc, /area/shuttle/decrepit_shipyard_shuttle) && N.loc == T.loc && istype(N, /turf/simulated/floor))
 				continue
 			var/datum/gas_mixture/neighbor_air = N.milla_read_air()
 			if(XGM_PRESSURE(neighbor_air) >= 1)
