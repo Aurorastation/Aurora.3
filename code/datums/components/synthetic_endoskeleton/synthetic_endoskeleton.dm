@@ -24,6 +24,7 @@
 		return COMPONENT_INCOMPATIBLE
 
 	RegisterSignal(owner, COMSIG_DAMAGE_TO_ENDOSKELETON, PROC_REF(receive_damage))
+	RegisterSignal(owner, COMSIG_LIVING_EMP_CONTENTS, PROC_REF(receive_emp))
 	RegisterSignal(owner, COMSIG_SYNTH_ENDOSKELETON_REPAIR, PROC_REF(heal_damage))
 	RegisterSignal(owner, COMSIG_SYNTH_ENDOSKELETON_FULL_REPAIR, PROC_REF(full_repair))
 
@@ -38,6 +39,17 @@
 	SIGNAL_HANDLER
 	damage = min(damage + amount, max_damage)
 	handle_exoskeleton_damage()
+
+/**
+ * Apply EMP damage once per pulse, independently of the number of installed organs.
+ */
+/datum/component/synthetic_endoskeleton/proc/receive_emp(atom/source, severity)
+	SIGNAL_HANDLER
+	switch(severity)
+		if(EMP_HEAVY)
+			receive_damage(source, 33.34)
+		if(EMP_LIGHT)
+			receive_damage(source, 16.67)
 
 /**
  * Signal handler called when the endoskeleton is repaired.

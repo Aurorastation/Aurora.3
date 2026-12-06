@@ -1,0 +1,7 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "IPC endoskeleton EMP damage is now applied once per pulse rather than once per machine organ."
+  - balance: "Standard and advanced IPC surge protectors now start with five charges and regenerate one charge every five and two minutes respectively."
+  - rscadd: "A full tube of regular nanopaste can recharge an installed IPC surge protector with two or fewer charges to five charges."
+  - qol: "IPC Internal Diagnostics now displays surge protection charges."
