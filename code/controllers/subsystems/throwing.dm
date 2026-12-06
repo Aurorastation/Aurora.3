@@ -183,6 +183,11 @@ SUBSYSTEM_DEF(throwing)
 		if(check_collision(actual_target))
 			return
 
+		// Bounded knockback finishes on arrival, even when this tick only permits one step.
+		if(stop_in_space && (dist_travelled >= maxrange || AM.loc == target_turf))
+			finalize()
+			return
+
 		if (dist_travelled > MAX_THROWING_DIST)
 			finalize()
 			return

@@ -42,8 +42,8 @@
 	icon_state = list("rock1" = 1, "rock2" = 1, "rock3" = 1, "rock4" = 1)
 	width = 160
 	height = 160
-	count = 18
-	spawning = 18
+	count = 32
+	spawning = 32
 	lifespan = 1.4 SECONDS
 	fade = 0.5 SECONDS
 	position = generator("box", list(-8, 0, 0), list(8, 20, 0))
@@ -95,16 +95,11 @@
 	visible_message(SPAN_DANGER("An incoming pod smashes through the overhead plating in a shower of metal fragments!"))
 	playsound(src, 'sound/effects/meteorimpact.ogg', 65, TRUE)
 	new /obj/effect/temp_visual/supply_pod_particles/dust(get_turf(src))
-	var/turf/centre = get_turf(src)
-	var/list/debris_turfs = list()
-	for(var/turf/target in RANGE_TURFS(1, centre))
-		if(get_area(target) == get_area(centre) && can_land_supply_pod(target, allow_shuttle_area = TRUE))
-			debris_turfs += target
-	for(var/i in 1 to min(3, length(debris_turfs)))
-		var/turf/target = pick_n_take(debris_turfs)
-		if(!(locate(/obj/effect/decal/cleanable/supply_pod_roof_fragments) in target))
-			new /obj/effect/decal/cleanable/supply_pod_roof_fragments(target)
+	scatter_shrapnel()
 	addtimer(CALLBACK(src, PROC_REF(seal_entry)), 0.8 SECONDS, TIMER_DELETE_ME)
+
+/obj/effect/temp_visual/supply_pod_particles/roof_entry/proc/scatter_shrapnel()
+	spawn_radial_spalling(src, rand(10, 14), SUPPLY_POD_ROOF_SHRAPNEL_RADIUS, /obj/projectile/bullet/pellet/fragment/spall/radial/supply_pod)
 
 /obj/effect/temp_visual/supply_pod_particles/roof_entry/proc/seal_entry()
 	if(sealed)
@@ -113,7 +108,6 @@
 	new /obj/effect/temp_visual/supply_pod_seal(get_turf(src))
 	playsound(src, 'sound/effects/air_seal.ogg', 50, TRUE)
 	visible_message(SPAN_NOTICE("The pod's automatic sealant closes the entry overhead with a hiss, preserving the compartment's atmosphere."))
-	GLOB.global_announcer?.autosay("Supply pod roof-entry seal complete at [get_area(src)]. Compartment integrity preserved.", "Supply Pod Oversight", "Operations")
 	return TRUE
 
 /obj/effect/temp_visual/supply_pod_seal
@@ -129,16 +123,18 @@
 	animate(src, alpha = 0, time = duration)
 
 /obj/effect/decal/cleanable/supply_pod_roof_fragments
+	parent_type = /obj/effect/decal/cleanable/spall
 	name = "roof fragments"
 	desc = "Small metal fragments torn from the overhead plating by an incoming pod."
-	icon = 'icons/obj/shards.dmi'
-	icon_state = "shrapnelsmall"
-	random_icon_states = list("shrapnelsmall", "shrapnelmedium")
-	color = "#A6AFB8"
 
-/obj/effect/decal/cleanable/supply_pod_roof_fragments/Initialize(mapload)
-	. = ..()
-	var/matrix/scatter = matrix()
-	scatter.Turn(rand(0, 359))
-	scatter.Scale(0.6)
-	transform = scatter
+/// Short-range roof debris can cut people, but cannot open the hull or ricochet away.
+/obj/projectile/bullet/pellet/fragment/spall/radial/supply_pod
+	name = "flying roof fragment"
+	damage = SUPPLY_POD_ROOF_SHRAPNEL_DAMAGE
+	agony = 0
+	eyeblur = 0
+	armor_penetration = 0
+	anti_materiel_potential = 1
+	scatter_radius = SUPPLY_POD_ROOF_SHRAPNEL_RADIUS
+	debris_type = /obj/effect/decal/cleanable/supply_pod_roof_fragments
+	damage_structures = FALSE

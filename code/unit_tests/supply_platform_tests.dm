@@ -726,6 +726,51 @@
 	TEST_PASS("Transit preserves cargo, clears the launch tile, warns once, and prevents a disconnect from stranding the pod.")
 	return TRUE
 
+/datum/unit_test/radial_spalling
+	name = "PROJECTILES: Radial spall leaves cleanable fragments within its configured radius"
+	groups = list("map", "overmap")
+	var/scatter_radius = 2
+
+/datum/unit_test/radial_spalling/one_turf
+	name = "PROJECTILES: Radial spall supports a smaller full-circle burst"
+	scatter_radius = 1
+
+/datum/unit_test/radial_spalling/start_test()
+	var/test_z = get_supply_test_z()
+	var/turf/centre = locate(14, 8, test_z)
+	var/obj/effect/source = new(centre)
+	source.pixel_y = 32
+	spawn_radial_spalling(source, 8, scatter_radius)
+	var/list/projectiles = list()
+	var/list/directions = list()
+	for(var/turf/T in RANGE_TURFS(scatter_radius, centre))
+		for(var/obj/projectile/bullet/pellet/fragment/spall/radial/fragment in T)
+			if(fragment.firer == source)
+				projectiles += fragment
+				directions |= get_dir(centre, fragment)
+	TEST_ASSERT_EQUAL(length(projectiles), 8, "The reusable spalling burst did not launch its requested number of fragments.")
+	if(scatter_radius == 1)
+		TEST_ASSERT_EQUAL(length(directions), 8, "A full radial burst did not fire in all eight directions.")
+	for(var/obj/projectile/bullet/pellet/fragment/spall/radial/fragment as anything in projectiles)
+		TEST_ASSERT(fragment.scatter_radius >= 1 && fragment.scatter_radius <= scatter_radius, "A radial fragment received a travel limit outside the requested range.")
+		for(var/step in 1 to 4)
+			if(QDELETED(fragment))
+				break
+			TEST_ASSERT(get_dist(fragment, centre) <= fragment.scatter_radius, "A radial fragment escaped its individual travel limit.")
+			fragment.pixel_move(1)
+		TEST_ASSERT(QDELETED(fragment), "A radial fragment did not stop at its range limit.")
+	var/debris_count = 0
+	for(var/turf/T in RANGE_TURFS(scatter_radius + 1, centre))
+		for(var/obj/effect/decal/cleanable/spall/debris in T)
+			TEST_ASSERT(get_dist(debris, centre) <= scatter_radius, "Radial spall left debris beyond its configured radius.")
+			TEST_ASSERT(!debris.density, "Spent spall blocked the floor.")
+			TEST_ASSERT(debris.clean_with_basic_cleaner(), "Spent spall could not be swept away.")
+			debris_count++
+	TEST_ASSERT(debris_count > 0, "The reusable radial spall subtype did not leave floor fragments.")
+	qdel(source)
+	TEST_PASS("Radial spall launches around an elevated source, respects its configured radius, and leaves cleanable floor fragments.")
+	return TRUE
+
 /datum/unit_test/supply_pod_roof_entry
 	name = "CARGO: Unprepared indoor drops show roof entry and sealing without changing hull or atmosphere"
 	groups = list("map", "overmap")
@@ -755,12 +800,27 @@
 	var/original_pressure = XGM_PRESSURE(original_air)
 	var/obj/effect/temp_visual/supply_pod_particles/roof_entry/entry = new(target)
 	TEST_ASSERT_NOTNULL(entry.particles, "Roof entry did not produce flying fragments.")
+	var/list/flying_fragments = list()
+	for(var/turf/T in RANGE_TURFS(SUPPLY_POD_ROOF_SHRAPNEL_RADIUS, target))
+		for(var/obj/projectile/bullet/pellet/fragment/spall/radial/supply_pod/fragment in T)
+			if(fragment.firer == entry)
+				flying_fragments += fragment
+	TEST_ASSERT(length(flying_fragments) >= 10 && length(flying_fragments) <= 14, "Roof entry did not scatter its larger burst of flying fragments.")
+	for(var/obj/projectile/bullet/pellet/fragment/spall/radial/supply_pod/fragment as anything in flying_fragments)
+		TEST_ASSERT(fragment.scatter_radius == 1 || fragment.scatter_radius == 2, "A roof fragment did not receive a one- or two-turf travel limit.")
+		for(var/step in 1 to 4)
+			if(QDELETED(fragment))
+				break
+			TEST_ASSERT(get_dist(fragment, target) <= fragment.scatter_radius, "A roof fragment travelled beyond its individual limit.")
+			fragment.pixel_move(1)
+		TEST_ASSERT(QDELETED(fragment), "A roof fragment outlived its short flight.")
 	var/list/fragments = list()
-	for(var/turf/T in RANGE_TURFS(1, target))
+	for(var/turf/T in RANGE_TURFS(SUPPLY_POD_ROOF_SHRAPNEL_RADIUS + 1, target))
 		for(var/obj/effect/decal/cleanable/supply_pod_roof_fragments/fragment in T)
 			TEST_ASSERT(!fragment.density, "Roof debris blocked movement or unloading.")
+			TEST_ASSERT(get_dist(fragment, target) <= SUPPLY_POD_ROOF_SHRAPNEL_RADIUS, "Roof debris landed beyond two turfs from the entry.")
 			fragments += fragment
-	TEST_ASSERT(length(fragments) > 0, "Roof entry did not leave sweepable fragments.")
+	TEST_ASSERT(length(fragments) > 0, "The roof fragments did not leave debris where they stopped.")
 	TEST_ASSERT(entry.seal_entry(), "The pod's roof entry did not seal.")
 	TEST_ASSERT(!entry.seal_entry(), "The sealing sequence repeated after completion.")
 	TEST_ASSERT_EQUAL(target.type, floor_type, "Roof entry changed the compartment's floor.")
@@ -774,6 +834,61 @@
 	qdel(pod)
 	qdel(zone)
 	TEST_PASS("Roof entry only occurs indoors without a pad, leaves cleanable debris, seals once, and preserves hull and pressure.")
+	return TRUE
+
+/datum/unit_test/supply_pod_roof_shrapnel
+	name = "CARGO: Roof-entry shrapnel injures bystanders within two turfs but stops at intact cover"
+	groups = list("map", "overmap")
+	var/bystander_species = SPECIES_HUMAN
+
+/datum/unit_test/supply_pod_roof_shrapnel/ipc
+	name = "CARGO: Roof-entry shrapnel also injures exposed IPC bystanders"
+	bystander_species = SPECIES_IPC_G1
+
+/datum/unit_test/supply_pod_roof_shrapnel/start_test()
+	var/test_z = get_supply_test_z()
+	var/turf/entry_turf = locate(14, 8, test_z)
+	var/turf/target_turf = locate(16, 8, test_z)
+	var/mob/living/carbon/human/bystander = new(target_turf, bystander_species)
+	var/obj/projectile/bullet/pellet/fragment/spall/radial/supply_pod/fragment = new(entry_turf)
+	TEST_ASSERT(fragment.preparePixelProjectile(bystander, entry_turf), "The test roof fragment could not be aimed.")
+	fragment.def_zone = BP_CHEST
+	fragment.fire()
+	for(var/step in 1 to 4)
+		if(QDELETED(fragment))
+			break
+		fragment.pixel_move(1)
+	TEST_ASSERT(bystander.getBruteLoss() > 0, "Flying roof debris did not injure an exposed bystander.")
+	TEST_ASSERT(bystander.getBruteLoss() <= SUPPLY_POD_ROOF_SHRAPNEL_DAMAGE, "A single roof fragment inflicted excessive damage.")
+	qdel(fragment)
+	qdel(bystander)
+
+	bystander = new(target_turf, bystander_species)
+	var/obj/structure/window/reinforced/full/cover = new(locate(15, 8, test_z))
+	var/original_health = cover.health
+	fragment = new(entry_turf)
+	TEST_ASSERT(fragment.preparePixelProjectile(bystander, entry_turf), "The covered test shot could not be aimed.")
+	fragment.def_zone = BP_CHEST
+	fragment.fire()
+	for(var/step in 1 to 4)
+		if(QDELETED(fragment))
+			break
+		fragment.pixel_move(1)
+	TEST_ASSERT(QDELETED(fragment), "Cover did not stop the roof fragment.")
+	TEST_ASSERT_EQUAL(cover.health, original_health, "Roof debris damaged the compartment's glazing.")
+	TEST_ASSERT_EQUAL(bystander.getBruteLoss(), 0, "Roof debris passed through cover to injure a bystander.")
+	qdel(cover)
+	qdel(bystander)
+
+	fragment = new(entry_turf)
+	var/turf/out_of_range = locate(17, 8, test_z)
+	TEST_ASSERT(fragment.preparePixelProjectile(out_of_range, entry_turf), "The boundary test fragment could not be aimed.")
+	TEST_ASSERT(!fragment.Move(out_of_range, EAST), "A roof fragment could move outside its two-turf boundary.")
+	TEST_ASSERT(QDELETED(fragment), "An out-of-range roof fragment remained active.")
+	for(var/turf/T in RANGE_TURFS(SUPPLY_POD_ROOF_SHRAPNEL_RADIUS, entry_turf))
+		for(var/obj/effect/decal/cleanable/supply_pod_roof_fragments/debris in T)
+			qdel(debris)
+	TEST_PASS("Roof fragments injure exposed bystanders, respect the two-turf boundary, and stop at undamaged windows.")
 	return TRUE
 
 /datum/unit_test/supply_pod_failed_delivery
@@ -885,12 +1000,17 @@
 			TEST_ASSERT(chest.get_damage() > limb.get_damage(), "The chest did not receive the largest share of impact damage.")
 	TEST_ASSERT_NOTNULL(victim.throwing, "The impact did not throw the victim clear of the pod.")
 	TEST_ASSERT_EQUAL(victim.throwing.target_turf, clear_target, "The throw targeted an obstructed or non-adjacent tile.")
-	// Allow enough simulated travel time to move and finalize the throw in zero gravity.
+	// The throw must finish on arrival, even if the tick's movement budget is only one tile.
 	TEST_ASSERT(!victim.has_gravity(landing_turf), "The knockback test requires a zero-gravity landing area.")
-	victim.throwing.start_time = world.time - 1 SECOND
-	victim.throwing.tick()
+	var/datum/thrownthing/knockback = victim.throwing
+	knockback.start_time = world.time - 1 SECOND
+	knockback.tick()
 	TEST_ASSERT_EQUAL(victim.loc, clear_target, "The victim did not land on the free adjacent tile.")
 	TEST_ASSERT_NULL(victim.throwing, "The victim kept flying beyond the adjacent tile in zero gravity.")
+	TEST_ASSERT(QDELETED(knockback), "The completed knockback retained its throw datum.")
+	TEST_ASSERT(!(victim in SSthrowing.processing), "The landed victim remained registered for throwing.")
+	TEST_ASSERT_EQUAL(victim.inertia_dir, NONE, "The landed victim retained zero-gravity momentum.")
+	TEST_ASSERT_NULL(victim.GetComponent(/datum/component/drift), "The landed victim retained an active drift component.")
 	TEST_ASSERT_EQUAL(escaping.getBruteLoss(), 0, "The pod injured someone who moved clear before touchdown.")
 	var/impact_damage = victim.getBruteLoss()
 	pod.process(1)
@@ -1877,8 +1997,13 @@
 	return TRUE
 
 /datum/unit_test/supply_pod_salvage
-	name = "CARGO: Empty one-way pods salvage half their construction cost without losing payloads"
+	name = "CARGO: Empty docked pods salvage half their construction cost without losing payloads"
 	groups = list("map", "overmap")
+	var/one_way_delivery = FALSE
+
+/datum/unit_test/supply_pod_salvage/one_way
+	name = "CARGO: Empty one-way pods salvage half their construction cost without losing payloads"
+	one_way_delivery = TRUE
 
 /datum/unit_test/supply_pod_salvage/start_test()
 	var/test_z = get_supply_test_z()
@@ -1888,8 +2013,8 @@
 		for(var/construction_cost in list(SUPPLY_POD_METAL_COST, 12))
 			var/obj/structure/supply_pod/pod = new pod_type(pod_turf)
 			pod.construction_metal_cost = construction_cost
-			TEST_ASSERT(!pod.salvage_pod(null), "An undelivered pod could be salvaged as a one-way delivery.")
-			pod.one_way_delivery = TRUE
+			pod.one_way_delivery = one_way_delivery
+			TEST_ASSERT(pod.can_salvage(), "An empty landed pod was not eligible for disassembly.")
 			var/atom/movable/payload
 			if(istype(pod, /obj/structure/supply_pod/personnel))
 				payload = new /mob/living/carbon/human(pod)
@@ -1905,7 +2030,7 @@
 			var/list/existing_steel = list()
 			for(var/obj/item/stack/material/steel/stack in pod_turf)
 				existing_steel += stack
-			TEST_ASSERT(pod.salvage_pod(null), "An empty delivered pod could not be salvaged.")
+			TEST_ASSERT(pod.salvage_pod(null), "An empty landed pod could not be salvaged.")
 			TEST_ASSERT(QDELETED(pod), "Salvage left the pod available for another refund.")
 			var/recovered_sheets = 0
 			for(var/obj/item/stack/material/steel/stack in pod_turf)
@@ -1913,5 +2038,5 @@
 					recovered_sheets += stack.amount
 					qdel(stack)
 			TEST_ASSERT_EQUAL(recovered_sheets, FLOOR(construction_cost / 2, 1), "The pod did not return half its recorded construction cost, rounded down, in steel.")
-	TEST_PASS("Cargo and personnel pods return half their recorded steel cost only after an empty, completed one-way delivery.")
+	TEST_PASS("Empty landed cargo and personnel pods return half their recorded steel cost while occupied and airborne pods remain protected.")
 	return TRUE

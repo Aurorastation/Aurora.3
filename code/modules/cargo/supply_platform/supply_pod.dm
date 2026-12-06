@@ -81,7 +81,7 @@
 		open_pod(user)
 
 /obj/structure/supply_pod/attackby(obj/item/attacking_item, mob/user, params)
-	if(one_way_delivery && istype(attacking_item, /obj/item/weldingtool))
+	if(istype(attacking_item, /obj/item/weldingtool))
 		if(!can_salvage())
 			to_chat(user, SPAN_WARNING("The pod must be landed and completely empty before it can be dismantled."))
 			return TRUE
@@ -99,11 +99,10 @@
 
 /obj/structure/supply_pod/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	if(one_way_delivery)
-		. += "Once empty, this pod can be cut apart with a lit welding tool to recover half its construction cost in steel sheets."
+	. += "Once landed and completely empty, this pod can be cut apart with a lit welding tool to recover half its construction cost in steel sheets."
 
 /obj/structure/supply_pod/proc/can_salvage()
-	return !QDELETED(src) && one_way_delivery && pod_state == SUPPLY_POD_DOCKED && isturf(loc) && !length(contents)
+	return !QDELETED(src) && pod_state == SUPPLY_POD_DOCKED && isturf(loc) && !length(contents)
 
 /obj/structure/supply_pod/proc/salvage_pod(mob/user)
 	// Recheck after tool use: contents or state may have changed during the cutting delay.
@@ -710,11 +709,11 @@
 	clear_transfer_timers()
 	forceMove(docking_turf)
 	release_transit_container()
+	// The pod is still airborne; allow people and roof fragments to pass beneath it.
+	density = FALSE
 	if(needs_roof_entry(docking_turf, destination))
 		new /obj/effect/temp_visual/supply_pod_particles/roof_entry(docking_turf)
 	new /obj/effect/temp_visual/supply_pod_particles/dust(docking_turf)
-	// The pod is still airborne; allow people to move out from under it until touchdown.
-	density = FALSE
 	landing_pixel_y = pixel_y
 	landing_alpha = alpha
 	landing_appearance_flags = appearance_flags
