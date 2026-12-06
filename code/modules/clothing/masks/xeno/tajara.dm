@@ -1,5 +1,5 @@
 /obj/item/clothing/mask/tajara
-	name = "sun sister veil"
+	name = "\improper Sun Sister veil"
 	desc = "A veil worn by the female priests of the S'rand'Marr religion."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "veil"
