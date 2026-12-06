@@ -197,6 +197,8 @@
 	var/list/dat = list()
 	var/b = "<b>"
 	var/endb = "</b>"
+	if(H.virology_case?.stage_at(world.realtime))
+		dat += SPAN_SCAN_WARNING("Unusual symptom pattern. Collect a sealed sample for the virology bench.")
 
 	if(H.stat == DEAD || H.status_flags & FAKEDEATH)
 		dat += SPAN_SCAN_WARNING("[b]Time of Death:[endb] [worldtime2text(H.timeofdeath)]")

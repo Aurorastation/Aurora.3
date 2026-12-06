@@ -422,6 +422,8 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 	new_character.key = key		//Manually transfer the key to log them in
 
 	new_character.client.init_verbs()
+	if(new_character.character_id)
+		INVOKE_ASYNC(SSdisease, TYPE_PROC_REF(/datum/controller/subsystem/processing/disease, restore_case), new_character)
 
 	return new_character
 

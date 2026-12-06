@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Restores virology on the Horizon with a diagnostic bench for screening samples, identifying illnesses, and preparing matched treatment."

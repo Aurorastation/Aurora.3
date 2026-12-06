@@ -85347,6 +85347,7 @@
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_3/port)
 "kUO" = (
+/obj/structure/machinery/virology_bench,
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},

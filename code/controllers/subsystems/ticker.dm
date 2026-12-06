@@ -700,6 +700,7 @@ SUBSYSTEM_DEF(ticker)
 
 	current_state = GAME_STATE_PLAYING
 	create_characters() //Create player characters and transfer them
+	INVOKE_ASYNC(SSdisease, TYPE_PROC_REF(/datum/controller/subsystem/processing/disease, refresh_rotation))
 	collect_minds()
 	equip_characters()
 	SSrecords.build_records()
