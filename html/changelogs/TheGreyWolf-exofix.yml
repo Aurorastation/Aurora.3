@@ -1,0 +1,5 @@
+author: "TheGreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Exosuit megaspeakers now enlarge floating speech text when enabled."
+  - bugfix: "Premade and mismatched exosuits now contain removable vehicle software boards matching their installed software."
