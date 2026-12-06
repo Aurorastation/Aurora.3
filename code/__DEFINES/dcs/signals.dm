@@ -206,6 +206,19 @@
 // Crafting Signals
 #define COMSIG_GET_CRAFTING_MODIFIERS "get_crafting_modifiers"
 
+// Scavenging Skill Signals
+/// Signal raised against a mob searching a trash pile: (atom/pile, &search_time, &find_chance, &injury_chance, list/modifiers)
+#define COMSIG_TRASH_PILE_SEARCH "trash_pile_search"
+/// Signal raised against a mob after successfully finding an item in a trash pile: (obj/structure/trash_pile/pile, obj/item/found_item)
+#define COMSIG_TRASH_PILE_SEARCHED "trash_pile_searched"
+
+// Searchable Element Signals
+/// Signal raised against a searchable atom when a user begins searching it: (mob/user)
+#define COMSIG_SEARCHABLE_SEARCH_START "searchable_search_start"
+/// Signal raised against a searchable atom when a user finishes the search delay: (mob/user)
+#define COMSIG_SEARCHABLE_SEARCH_FINISH "searchable_search_finish"
+	#define COMPONENT_CANCEL_SEARCH (1<<0)
+
 /// Signal raised on a person attempting to repair a mech.
 #define COMSIG_GET_MECH_WELD_MODIFIERS "mech_weld_modifiers"
 

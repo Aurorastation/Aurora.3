@@ -1,0 +1,10 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Scavenging Skill: Faster searching of trash piles, additional chances of bonus items when searching. Bonus items have expanded loot lists based on your character's occupational skills."
+  - balance: "Searching trash piles now takes twice as long without ranks in Scavenging."
+  - balance: "Searching trash piles is no longer guaranteed to find an item. The base chance with no modifiers is 60% (down from 100%)"
+  - rscadd: "Both Scavenging Skill and Morale contribute to the chances of finding items when searching trash piles."
+  - rscadd: "Shift clicking to examine a trash pile now gives information on if its searchable, and the odds of finding an item."
+  - refactor: "Reworked trash piles to use modular Elements that can be attached to any arbitrary object."
+  - rscadd: "Failing to find an item in a trash pile now has a risk of injury, down to a minimum of 5% with a 35% base. Wearing gloves cuts this risk in half."

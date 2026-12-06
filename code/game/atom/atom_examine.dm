@@ -286,6 +286,7 @@
  */
 /atom/proc/mechanics_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_MECHANICS_HINTS, user, ., distance, is_adjacent)
 
 /*
  * Children of assembly_hints() and disassembly_hints() should check the current state of the object, whether it
