@@ -89,6 +89,10 @@
 	/// The chance per successful hit of triggering an ADPI message on the target.
 	var/adpi_chance = 5
 
+/mob/living/simple_animal/hostile/psiren/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /**
  * Psirens have a unique ability to telepathically retaliate against anyone who tries to examine them.
  * It only works if the psiren is alive, and the target isn't mindshielded.
