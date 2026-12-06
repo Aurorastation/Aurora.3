@@ -112,6 +112,30 @@
 
 #define COMSIG_MECH_TOGGLE_POWER "mech_toggle_power"
 
+/**
+ * Relayed to a mech's pilots when making melee attacks.
+ * PARAMS:
+ * mob/living/heavy_vehicle/mech -- Reference to the mech being piloted.
+ * &melee_damage -- float Pointer, defaulted to the original unmodified melee damage.
+ * &attack_delay -- float Pointer, defaulted to the click delay (in ticks) for a mech's limbs. Cannot go below 1, and defaults to 15.
+ **/
+#define COMSIG_MECH_MELEE_ATTACK "mech_melee_attack"
+
+/**
+ * Sent to a mech when an incoming attack would hit the cockpit, useful for checking if mech components want to roll to prevent the pilot's injury.
+ * PARAMS:
+ * &cancelled -- Boolean Pointer, set to true via signal registree to prevent a pilot hit.
+ **/
+#define COMSIG_MECH_AVOID_PILOT_HIT "mech_avoid_pilot_hit"
+
+/**
+ * Relayed to a mech's pilots when an incoming attack would hit the cockpit, useful for checking if pilot skills or equipment want to roll to prevent the pilot's injury.
+ * PARAMS:
+ * mob/living/heavy_vehicle/mech -- Reference to the mech being piloted.
+ * &cancelled -- Boolean Pointer, set to true via signal registree to prevent a pilot hit.
+ **/
+#define COMSIG_MECH_AVOID_PILOT_HIT_RELAYED "mech_avoid_pilot_hit_relayed"
+
 // Unarmed Combat Signals
 
 #define COMSIG_UNARMED_HARM_ATTACKER "unarmed_harm_attacker"
@@ -125,7 +149,7 @@
 
 // Cooking Skill Signals
 
-/// Raised against a food item when someone takes a bite out of it: (mob/eater, mob/feeder)
+/// Raised against food or a loaded utensil when its food is eaten: (mob/eater, mob/feeder)
 #define COMSIG_FOOD_EATEN "food_eaten"
 
 // Pharmacology Skill Signals
@@ -184,6 +208,10 @@
 
 /// Signal raised on a person attempting to repair a mech.
 #define COMSIG_GET_MECH_WELD_MODIFIERS "mech_weld_modifiers"
+
+// Trap Disarming Signals
+/// Signal raised against a mob attempting to disarm a trap or defuse a landmine, to query components for chance and duration modifiers.
+#define COMSIG_GET_TRAP_DISARM_MODIFIERS "get_trap_disarm_modifiers"
 
 // Forensics Skill Signals
 /// Signal raised on a mob attempting to collect a forensic sample (fibers, prints, swabs): (atom/target, &delay, &preserve_evidence, &reconstruct_prints, &botch_sample)

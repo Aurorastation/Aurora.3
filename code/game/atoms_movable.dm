@@ -144,6 +144,10 @@
 	ENFORCE_POSITIVE_MASS(mass)
 	update_emissive_blocker()
 
+	// Spawning directly on a turf doesn't call Entered() like movement does.
+	if(!mapload && isturf(loc) && !(z_flags & ZMM_IGNORE))
+		loc.update_above()
+
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
 	if(light_system == MOVABLE_LIGHT)
@@ -582,15 +586,8 @@
 	loc.Entered(src, oldloc)
 	Moved(oldloc, get_dir(oldloc, destination), TRUE)
 
-	//Zmimic
 	if(bound_overlay)
-		// The overlay will handle cleaning itself up on non-openspace turfs.
-		if (isturf(destination))
-			bound_overlay.forceMove(get_step(src, UP))
-			if (dir != bound_overlay.dir)
-				bound_overlay.set_dir(dir)
-		else	// Not a turf, so we need to destroy immediately instead of waiting for the destruction timer to proc.
-			qdel(bound_overlay)
+		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
@@ -609,6 +606,11 @@
  **/
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
+
+	// Pulling only applies on turfs. Mob swapping must never follow a pulled atom into a container.
+	if(!isturf(loc) && ismob(pulledby))
+		var/mob/puller = pulledby
+		puller.stop_pulling()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
@@ -1195,21 +1197,11 @@
 	if(oldarea != newarea)
 		newarea.Entered(src, oldarea)
 
-	// Openturf.
 	if(bound_overlay)
-		// The overlay will handle cleaning itself up on non-openspace turfs.
-		bound_overlay.forceMove(get_step(src, UP))
-		if(bound_overlay.dir != dir)
-			bound_overlay.set_dir(dir)
+		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
-
-	//Mimics
-	if(bound_overlay)
-		bound_overlay.forceMove(get_step(src, UP))
-		if(bound_overlay.dir != dir)
-			bound_overlay.set_dir(dir)
 
 	src.move_speed = world.time - src.l_move_time
 	src.l_move_time = world.time
@@ -1227,6 +1219,9 @@
 
 	if(!loc || !newloc)
 		return FALSE
+
+	if(glide_size_override)
+		set_glide_size(glide_size_override)
 
 	if(loc != newloc)
 		if (!(direct & (direct - 1))) //Cardinal move

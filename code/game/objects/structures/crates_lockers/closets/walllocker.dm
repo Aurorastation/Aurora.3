@@ -111,3 +111,17 @@
 /obj/structure/closet/walllocker/medical/secure/donor_blood/fill()
 	for(var/i = 0 to 3)
 		new /obj/item/reagent_containers/blood/OMinus(src)
+
+/obj/structure/closet/walllocker/warning
+	icon_state = "wiper"
+
+/obj/structure/closet/walllocker/warning/memorywiper
+	desc = "A wall-mounted equipment locker with a fitted compartment for a portable IPC memory wiper. A prominent warning label is affixed to the door.\
+		<br><span class='danger'>WARNING: Command authorization required for use.\
+		<br>Improper use may constitute automacide or sabotage charges.</span>"
+	locked = TRUE
+	secure = TRUE
+	req_access = list(/datum/access/horizon/robotics::id)
+
+/obj/structure/closet/walllocker/warning/memorywiper/fill()
+	new /obj/item/memorywiper(src)

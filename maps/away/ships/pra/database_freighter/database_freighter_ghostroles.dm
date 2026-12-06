@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/database_freighter_crew
+	starting_education = /singleton/education/offship/surveyor
 	short_name = "database_freighter_crew"
 	name = "Database Freighter Surveyor"
 	desc = "Crew the Orbital Fleet Database Freighter and survey nearby planets."
@@ -34,6 +35,7 @@
 	return list(/datum/access/away/pra::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/database_freighter_crew/captain
+	starting_education = /singleton/education/offship/science_command
 	short_name = "database_freighter_captain"
 	name = "Database Head Surveyor"
 	desc = "Command the Orbital Fleet Database Freighter in its mission of surveying nearby planets."

@@ -30,7 +30,6 @@
 	new /obj/item/clothing/accessory/holster/waist(src)
 	new /obj/item/storage/belt/utility/full(src)
 	new /obj/item/multitool(src)
-	new /obj/item/memorywiper(src)
 	new /obj/item/price_scanner(src)
 	new /obj/item/robotanalyzer(src)
 

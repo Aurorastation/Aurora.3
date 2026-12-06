@@ -312,6 +312,10 @@
 /atom/proc/get_cell()
 	return DEVICE_NO_CELL
 
+/// Portable analyzers override this; integrated analyzer components remain free.
+/atom/proc/consume_analyzer_power(mob/user)
+	return TRUE
+
 //Checks if the item is being held by a mob, and if so, updates the held icons
 /obj/item/proc/update_held_icon()
 	if(ismob(src.loc))
@@ -553,7 +557,8 @@
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED, user)
 	in_inventory = FALSE
 
-	SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
+	if(user)
+		SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
 
 	user?.update_equipment_speed_mods()
 	try_make_persistent_trash()
@@ -777,9 +782,9 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 			if(!O || !O.is_usable() || O.is_malfunctioning())
 				return FALSE
 		if(slot_l_store, slot_r_store)
-			if(!H.w_uniform && (slot_w_uniform in mob_equip))
+			if(!H.w_uniform && !H.pants && (slot_w_uniform in mob_equip))
 				if(!disable_warning)
-					to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
+					to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
 				return 0
 			if( w_class > 2 && !(slot_flags & SLOT_POCKET) )
 				return 0
