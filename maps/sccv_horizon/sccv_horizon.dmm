@@ -410,9 +410,6 @@
 /turf/simulated/floor/holofloor/tiled/dark,
 /area/tdome/tdome2)
 "acv" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /obj/structure/platform/ledge,
 /obj/structure/platform/ledge{
 	dir = 8
@@ -6633,7 +6630,6 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/gen_treatment)
 "aRO" = (
-/obj/structure/railing/mapped,
 /obj/structure/lattice,
 /obj/structure/platform/ledge{
 	dir = 1
@@ -16046,6 +16042,18 @@
 	},
 /turf/simulated/floor/holofloor/wood,
 /area/horizon/holodeck/source_sauna)
+"cdI" = (
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 9
+	},
+/obj/structure/machinery/light/floor{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/hallway/primary/deck_2/central)
 "cdN" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/disposalpipe/segment{
@@ -59212,7 +59220,6 @@
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior)
 "hCo" = (
-/obj/structure/railing/mapped,
 /obj/structure/platform/ledge{
 	dir = 1
 	},
@@ -72809,10 +72816,6 @@
 /turf/simulated/floor/grass/no_edge,
 /area/horizon/service/cafeteria)
 "jpz" = (
-/obj/structure/railing/mapped,
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /obj/structure/lattice,
 /obj/structure/platform/ledge{
 	dir = 1
@@ -89463,6 +89466,9 @@
 	id = "medbay_ringer";
 	pixel_x = -19;
 	pixel_y = 22
+	},
+/obj/structure/railing/mapped{
+	dir = 1
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
@@ -135007,9 +135013,6 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/rnd/xenobiology/xenoflora)
 "rkO" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /obj/structure/platform/ledge{
 	dir = 8
 	},
@@ -135884,7 +135887,6 @@
 /turf/simulated/floor/reinforced,
 /area/horizon/rnd/xenoarch/isolation_b)
 "rqb" = (
-/obj/structure/railing/mapped,
 /obj/structure/platform/ledge{
 	dir = 1
 	},
@@ -135892,9 +135894,6 @@
 	dir = 8
 	},
 /obj/structure/lattice,
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_2/central)
 "rqd" = (
@@ -136042,9 +136041,6 @@
 /turf/simulated/floor/plating,
 /area/horizon/engineering/atmos/air)
 "rro" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /obj/structure/lattice,
 /obj/structure/platform/ledge,
 /obj/structure/platform/ledge{
@@ -142097,7 +142093,7 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 5
 	},
-/obj/structure/machinery/light/floor{
+/obj/structure/railing/mapped{
 	dir = 1
 	},
 /turf/simulated/floor/tiled,
@@ -152480,6 +152476,15 @@
 	icon_state = "desert"
 	},
 /area/centcom/shared_dream)
+"ttC" = (
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 9
+	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/hallway/primary/deck_2/central)
 "ttN" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -166256,6 +166261,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/firealarm/west,
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/obj/structure/machinery/light/floor{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
 "vfC" = (
@@ -172882,7 +172893,6 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/xenoarch/presentation)
 "wad" = (
-/obj/structure/railing/mapped,
 /obj/structure/platform/ledge{
 	dir = 1
 	},
@@ -188179,7 +188189,6 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/atmos/propulsion/starboard)
 "xTB" = (
-/obj/structure/railing/mapped,
 /obj/structure/lattice,
 /obj/structure/platform/ledge{
 	dir = 1
@@ -288855,7 +288864,7 @@ nfp
 xTB
 vfA
 xoN
-xoN
+bgW
 lXD
 lSg
 sHq
@@ -289106,11 +289115,11 @@ eMD
 vKv
 vKv
 hCo
-dvo
+seI
 njU
 wKJ
 aRO
-dvo
+seI
 eRE
 uHp
 ota
@@ -289363,7 +289372,7 @@ eMD
 vKv
 vKv
 hCo
-dvo
+seI
 rBm
 wKJ
 aRO
@@ -289620,11 +289629,11 @@ acv
 rkO
 rkO
 rqb
-dvo
+seI
 njU
 rro
 jpz
-dvo
+seI
 jhi
 pZM
 qZz
@@ -289873,14 +289882,14 @@ lbf
 gJw
 pLM
 fKW
-xoN
-bgW
-xoN
-xoN
+ttC
+cdI
+ttC
+ttC
 iKu
 upa
-xoN
-xoN
+ttC
+ttC
 iKu
 pyU
 pdg
