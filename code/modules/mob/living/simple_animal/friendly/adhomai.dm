@@ -213,10 +213,6 @@
 	mob_size = 3
 	pixel_x = -8
 	blood_type = "#281C2D"
-
-/mob/living/simple_animal/scavenger/Initialize()
-	. = ..()
-	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 	var/burrowed = FALSE
 	var/chosen_icon
 
