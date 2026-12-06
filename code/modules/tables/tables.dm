@@ -7,6 +7,7 @@
 	anchored = TRUE
 	pass_flags_self = PASSTABLE | LETPASSTHROW
 	climbable = TRUE
+	surface_height = 12
 	supports_painting = TRUE
 	layer = TABLE_LAYER
 	build_amt = 1
@@ -150,6 +151,9 @@
 		AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_KNIVES, BULLET = ARMOR_BALLISTIC_MINOR))
 
 	. = ..()
+
+	if(flipped != 1 && !istype(src, /obj/structure/table/rack))
+		AddElement(/datum/element/climb_walkable)
 
 	// One table per turf.
 	for(var/obj/structure/table/T in loc)

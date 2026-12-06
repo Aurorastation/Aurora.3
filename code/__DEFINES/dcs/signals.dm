@@ -24,7 +24,10 @@
 // /turf signals
 /// Sent from what entered the turf
 #define COMSIG_TURF_ENTERED "turf_entered"
-/// From base of turf/ChangeTurf(): (path)
+// Aurora supplies null for new_baseturfs and NONE for flags because ChangeTurf takes neither argument.
+/// from base of turf/ChangeTurf(): (path, list/new_baseturfs, flags, list/post_change_callbacks).
+/// `post_change_callbacks` is a list that signal handlers can mutate to append `/datum/callback` objects.
+/// They will be called with the new turf after the turf has changed.
 #define COMSIG_TURF_CHANGE "turf_change"
 
 // /atom/movable signals

@@ -432,7 +432,7 @@
 					if(!problem_railing.turf_is_crowded(TRUE))
 						visible_message(SPAN_DANGER("[H] shoves [src] over the railing!"), SPAN_DANGER("[H] shoves you over the railing!"))
 						apply_effect(5, WEAKEN)
-						forceMove(same_loc ? problem_railing.loc : problem_railing.get_destination_turf(src))
+						forceMove(same_loc ? problem_railing.loc : problem_railing.get_climb_destination(src))
 						return
 					else
 						to_chat(H, SPAN_NOTICE("It's too crowded, you can't push [src] off the railing!")) //No return is intentional - it'll continue with a normal shove.
