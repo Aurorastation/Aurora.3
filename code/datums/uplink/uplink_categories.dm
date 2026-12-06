@@ -76,8 +76,7 @@
 	name = "Specialised Items"
 
 /datum/uplink_category/ninja_modules
-	name = "Infiltration Items"
-	antag_roles = list(MODE_NINJA)
+	name = "Ninja Modules"
 
 /datum/uplink_category/gear_loadout
 	name = "Gear Loadout"
