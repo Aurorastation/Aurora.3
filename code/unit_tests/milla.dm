@@ -82,6 +82,10 @@
 		CHECK_TICK
 		if(T.blocks_air & AIR_BLOCKED)
 			continue
+		// Standalone ruin fixtures are loaded onto bare z-levels with a synthetic vacuum.
+		// In play these templates are placed inside a generated planetary atmosphere.
+		if(istype(get_map_template(T.z), /datum/map_template/ruin/exoplanet))
+			continue
 		var/datum/gas_mixture/check_air = T.milla_read_air()
 		if(XGM_PRESSURE(check_air) < 50)
 			continue
@@ -166,16 +170,25 @@
 		problems += "Fire crossed the sealed deck ([sealed_temp] K)."
 	if(sealed_temp <= T20C + 0.1)
 		problems += "The solid deck conducted no measurable heat."
+	// The reserved wall block does not define what should be underneath this plating.
+	// Give the fixture the baseturf of an open shaft before dismantling the deck.
+	top.baseturf = /turf/simulated/open/airless
 	top.ReplaceWithLattice()
+	if(!SSair.milla_can_flow(bottom, top, UP))
+		problems += "Removing the plating failed to reopen the air path."
+	upper_burned = FALSE
+	var/reopened_temp = sealed_temp
+	var/reopened_co2 = 0
 	for(var/i in 1 to 8)
 		SSair.milla_frame()
-		if(!QDELETED(top.hotspot))
+		upper_air = top.return_air()
+		reopened_temp = upper_air.temperature
+		reopened_co2 = upper_air.get_gas(GAS_CO2)
+		if(!QDELETED(top.hotspot) && reopened_temp > sealed_temp && reopened_co2 >= 1)
 			upper_burned = TRUE
 			break
-	upper_air = top.return_air()
-	var/reopened_temp = upper_air.temperature
-	if(!upper_burned || reopened_temp <= sealed_temp || top.air.get_gas(GAS_CO2) < 1)
-		problems += "Reopening the shaft failed to carry heat and ignite the upper deck."
+	if(!upper_burned || reopened_temp <= sealed_temp || reopened_co2 < 1)
+		problems += "Reopening the shaft failed to carry heat and ignite the upper deck ([sealed_temp] to [reopened_temp] K, [reopened_co2] mol CO2)."
 	else
 		var/singleton/reagent/water/water = GET_SINGLETON(/singleton/reagent/water)
 		water.touch_turf(top, 10)
