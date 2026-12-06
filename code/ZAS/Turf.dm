@@ -4,6 +4,12 @@
 /turf/var/needs_air_update = 0
 /turf/var/datum/gas_mixture/air
 
+/// Keep outdoor zone registration in sync without periodically scanning the map.
+/turf/proc/update_outdoor_atmosphere()
+	if(TURF_HAS_VALID_ZONE(src))
+		var/turf/simulated/T = src
+		T.zone.update_outdoor_atmosphere(T)
+
 /turf/simulated/proc/update_graphic(list/graphic_add = null, list/graphic_remove = null)
 	if(graphic_add && LAZYLEN(graphic_add))
 		if(SSair.suppress_nonhorizon_temperature_graphics && !is_station_level(z))
