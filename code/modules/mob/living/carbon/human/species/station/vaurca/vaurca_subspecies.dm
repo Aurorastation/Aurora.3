@@ -107,11 +107,6 @@
 	..()
 	default_emotes += /singleton/emote/audible/rattle // Appends an emote unique to Attendants.
 
-/datum/species/bug/type_b/type_bb/can_hold_s_store(obj/item/I)
-	if(I.w_class <= WEIGHT_CLASS_NORMAL)
-		return TRUE
-	return FALSE
-
 /datum/species/bug/type_c
 	restricted_grasp_slots = null // Gynes retain full manipulation with all four hands.
 	name = SPECIES_VAURCA_BREEDER

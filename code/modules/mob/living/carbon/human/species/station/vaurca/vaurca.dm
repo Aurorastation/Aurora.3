@@ -212,11 +212,6 @@
 /datum/species/bug/is_naturally_insulated()
 	return TRUE
 
-/datum/species/bug/can_hold_s_store(obj/item/I)
-	if(I.w_class <= WEIGHT_CLASS_SMALL)
-		return TRUE
-	return FALSE
-
 /datum/species/bug/sleep_msg(var/mob/M)
 	M.visible_message(SPAN_NOTICE("\The [M] locks [M.get_pronoun("his")] carapace in place, becoming completely still."))
 	to_chat(M, SPAN_NOTICE("You lock your carapace into place, becoming completely still."))
