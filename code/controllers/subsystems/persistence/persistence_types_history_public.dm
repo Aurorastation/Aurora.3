@@ -267,4 +267,80 @@
 	else
 		return result
 
+/**
+ * Retrieves up to PERSISTENCE_INTERNAL_MAX_RECORD_QUERY_COUNT history records for a type,
+ * grouped by attribute (with character names resolved in the same query when applicable),
+ * and merged with any unsaved in-round records from history_cache.
+ */
+/datum/controller/subsystem/persistence/proc/historyGetPanelRecordsForType(var/singleton/persistent_type/history/target_type)
+	if(!target_type)
+		return list()
+
+	var/singleton/persistent_type/history/type_instance = GET_SINGLETON(target_type)
+	if(!type_instance)
+		return list()
+
+	var/is_char_type = istype(type_instance, /singleton/persistent_type/history/character)
+	var/list/db_rows = historyDatabaseGetRecordsForType(
+		type_instance.database_id,
+		PERSISTENCE_INTERNAL_MAX_RECORD_QUERY_COUNT,
+		is_char_type
+	)
+
+	var/list/groups_by_key = list()
+	for(var/alist/row as anything in db_rows)
+		CHECK_TICK
+		var/attr = row["attribute"]
+		var/attr_key = length("[attr]") > 0 ? "[attr]" : ""
+		var/list/group = groups_by_key[attr_key]
+		if(!group)
+			var/display_attr = attr
+			if(is_char_type)
+				if(row["char_name"])
+					char_cache[attr_key] = row["char_name"]
+					display_attr = row["char_name"]
+				else
+					display_attr = historyGetCharnameByID(attr)
+			group = list(
+				"attribute" = display_attr,
+				"records" = list()
+			)
+			groups_by_key[attr_key] = group
+
+		group["records"] += list(list(
+			"created_at" = row["created_at"],
+			"game_id" = row["game_id"],
+			"value" = "[row["value"]]"
+		))
+
+	// Merge unsaved in-round records from history_cache
+	for(var/cache_key in history_cache)
+		CHECK_TICK
+		var/datum/persistent_record_container/container = history_cache[cache_key]
+		if(!container || container.type_define != type_instance.type)
+			continue
+		for(var/datum/persistent_record/record as anything in container.records)
+			if(record.id <= history_last_database_id)
+				continue
+			var/attr = container.attribute
+			var/attr_key = length("[attr]") > 0 ? "[attr]" : ""
+			var/list/group = groups_by_key[attr_key]
+			if(!group)
+				var/display_attr = is_char_type ? historyGetCharnameByID(attr) : attr
+				group = list(
+					"attribute" = display_attr,
+					"records" = list()
+				)
+				groups_by_key[attr_key] = group
+			group["records"] += list(list(
+				"created_at" = record.created_at,
+				"game_id" = record.game_id,
+				"value" = "[record.value]"
+			))
+
+	var/list/result = list()
+	for(var/attr_key in groups_by_key)
+		result += list(groups_by_key[attr_key])
+	return result
+
 #undef PERSISTENCE_INTERNAL_MAX_RECORD_QUERY_COUNT
