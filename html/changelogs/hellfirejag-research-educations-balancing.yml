@@ -4,5 +4,5 @@ changes:
   - balance: "Tweaked the skills provided by all of the Science related educations to provide a wider range of basic skills, plus guaranteeing basic shuttle piloting for scientists."
   - rscadd: "All Command jobs and other roles that previously hard-required piloting skills no longer do so. Characters that spawn as those roles can always operate ship and shuttle consoles (poorly, if uninvested in the skill)."
   - rscadd: "Pilot: Spacecraft now continuously scales combat maneuver startup delays and cooldowns, thruster power efficiency, manual overmap steering accuracy, active helm meteor wave evasion, and shuttle warmup times and fuel consumption."
-  - tweak: "Removed the random 13-second lockout when unfamiliar characters open shuttle consoles."
+  - rscdel: "Removed the random 13-second lockout when unfamiliar characters open shuttle consoles."
   - bugfix: "Fixed helm burns ignoring confusion checks."
