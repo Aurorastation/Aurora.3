@@ -38486,10 +38486,8 @@
 "eSD" = (
 /obj/structure/machinery/power/apc/west,
 /obj/structure/cable/green,
-/obj/effect/floor_decal/industrial/outline/grey,
-/turf/simulated/floor/tiled/dark/full{
-	temperature = 278
-	},
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/turf/simulated/floor/plating,
 /area/horizon/service/kitchen/freezer)
 "eSI" = (
 /obj/effect/floor_decal/carpet{
@@ -47327,23 +47325,27 @@
 "gaZ" = (
 /obj/structure/table/stone/marble,
 /obj/item/stack/packageWrap{
-	pixel_x = 4;
-	pixel_y = -1
+	pixel_x = -4
 	},
 /obj/item/reagent_containers/food/condiment/sugar{
 	pixel_x = 8;
 	pixel_y = 16
 	},
 /obj/item/destTagger{
-	pixel_x = -4;
-	pixel_y = 6
+	pixel_x = -6;
+	pixel_y = 9
 	},
 /obj/structure/noticeboard{
 	pixel_y = 30
 	},
 /obj/item/reagent_containers/glass/beaker/teapot/lidded{
-	pixel_x = -15;
-	pixel_y = -2
+	pixel_x = -17;
+	pixel_y = -3
+	},
+/obj/item/quikpay{
+	pixel_x = 10;
+	shop_name = "Bar";
+	req_one_access = list(67)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar/backroom)
@@ -68512,6 +68514,11 @@
 	},
 /turf/simulated/floor/lino,
 /area/horizon/service/cafeteria)
+"iNT" = (
+/obj/effect/floor_decal/industrial/outline/service,
+/obj/structure/machinery/biogenerator,
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/service/hydroponics)
 "iNX" = (
 /obj/structure/window/reinforced{
 	dir = 4;
@@ -68856,9 +68863,7 @@
 /obj/effect/floor_decal/spline/plain/green{
 	dir = 4
 	},
-/obj/effect/floor_decal/spline/plain/green{
-	dir = 8
-	},
+/obj/effect/floor_decal/spline/plain/cee/green,
 /turf/simulated/floor/tiled/ridged,
 /area/horizon/service/hydroponics/garden)
 "iPV" = (
@@ -78685,8 +78690,15 @@
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/engineering/atmos/turbine)
 "kdt" = (
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/atmospherics/portables_connector{
+	dir = 1
+	},
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/structure/machinery/firealarm/west,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
 "kdu" = (
@@ -111025,9 +111037,8 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/obj/effect/floor_decal/industrial/outline/service,
-/obj/structure/machinery/biogenerator,
-/turf/simulated/floor/tiled/dark/full,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/turf/simulated/floor/plating,
 /area/horizon/service/hydroponics)
 "oiu" = (
 /obj/structure/cable/green{
@@ -120932,9 +120943,6 @@
 /obj/effect/floor_decal/spline/plain/corner/red{
 	dir = 4
 	},
-/obj/structure/machinery/light{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/ridged,
 /area/horizon/service/hydroponics)
 "pyI" = (
@@ -125279,6 +125287,7 @@
 "qbP" = (
 /obj/effect/floor_decal/industrial/loading/service,
 /obj/effect/floor_decal/industrial/outline_straight/service,
+/obj/structure/machinery/firealarm/west,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
 "qbQ" = (
@@ -132347,6 +132356,12 @@
 	pixel_y = -3
 	},
 /obj/structure/table/reinforced/glass,
+/obj/item/quikpay{
+	pixel_y = 5;
+	pixel_x = -6;
+	shop_name = "Kitchen";
+	req_one_access = list(28)
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/kitchen)
 "qUq" = (
@@ -148420,11 +148435,11 @@
 	},
 /obj/item/holomenu{
 	pixel_y = 10;
-	pixel_x = 5
+	pixel_x = 4
 	},
 /obj/item/holomenu{
 	pixel_y = 5;
-	pixel_x = 5
+	pixel_x = 4
 	},
 /obj/item/clothing/accessory/badge/shotgun_permit{
 	pixel_x = -11;
@@ -172970,8 +172985,8 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/obj/effect/floor_decal/spline/plain/cee/green,
-/turf/simulated/floor/tiled/ridged,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/turf/simulated/floor/plating,
 /area/horizon/service/hydroponics/garden)
 "waW" = (
 /obj/structure/disposalpipe/segment,
@@ -291664,7 +291679,7 @@ waO
 jHq
 rjz
 qsy
-txY
+kdt
 nBM
 nBM
 tev
@@ -291926,8 +291941,8 @@ pyH
 leF
 aRw
 htN
-npY
-kdt
+xpn
+jwk
 qbP
 lQn
 qCF
@@ -292433,7 +292448,7 @@ fPn
 sjI
 obQ
 nBM
-jwk
+iNT
 rIn
 aKc
 orA
@@ -292690,7 +292705,7 @@ aoE
 mXk
 leN
 nBM
-xpn
+npY
 jjj
 aKc
 orA
