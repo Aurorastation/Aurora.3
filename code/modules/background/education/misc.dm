@@ -158,8 +158,7 @@ ABSTRACT_TYPE(/singleton/education/offship)
 		/singleton/skill/atmospherics_systems = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/reactor_systems = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/firearms = SKILL_LEVEL_TRAINED,
-		/singleton/skill/armed_combat = SKILL_LEVEL_TRAINED,
-		/singleton/skill/unarmed_combat = SKILL_LEVEL_TRAINED,
+		/singleton/skill/melee_combat = SKILL_LEVEL_TRAINED,
 		/singleton/skill/conditioning = SKILL_LEVEL_FAMILIAR
 	)
 
@@ -174,8 +173,7 @@ ABSTRACT_TYPE(/singleton/education/offship)
 		/singleton/skill/atmospherics_systems = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/reactor_systems = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/firearms = SKILL_LEVEL_TRAINED,
-		/singleton/skill/armed_combat = SKILL_LEVEL_TRAINED,
-		/singleton/skill/unarmed_combat = SKILL_LEVEL_TRAINED,
+		/singleton/skill/melee_combat = SKILL_LEVEL_TRAINED,
 		/singleton/skill/conditioning = SKILL_LEVEL_FAMILIAR
 	)
 
@@ -261,7 +259,7 @@ ABSTRACT_TYPE(/singleton/education/offship)
 		/singleton/skill/ministry = SKILL_LEVEL_PROFESSIONAL,
 		/singleton/skill/medicine = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/firearms = SKILL_LEVEL_FAMILIAR,
-		/singleton/skill/armed_combat = SKILL_LEVEL_FAMILIAR
+		/singleton/skill/melee_combat = SKILL_LEVEL_FAMILIAR
 	)
 
 /singleton/education/offship/robotics
@@ -310,8 +308,7 @@ ABSTRACT_TYPE(/singleton/education/offship)
 	skills = list(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/conditioning = SKILL_LEVEL_PROFESSIONAL,
-		/singleton/skill/armed_combat = SKILL_LEVEL_TRAINED,
-		/singleton/skill/unarmed_combat = SKILL_LEVEL_TRAINED
+		/singleton/skill/melee_combat = SKILL_LEVEL_TRAINED
 	)
 
 /singleton/education/offship/mech_pilot
@@ -321,7 +318,7 @@ ABSTRACT_TYPE(/singleton/education/offship)
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/pilot_mechs = SKILL_LEVEL_PROFESSIONAL,
 		/singleton/skill/firearms = SKILL_LEVEL_TRAINED,
-		/singleton/skill/armed_combat = SKILL_LEVEL_TRAINED,
+		/singleton/skill/melee_combat = SKILL_LEVEL_TRAINED,
 		/singleton/skill/conditioning = SKILL_LEVEL_TRAINED,
 		/singleton/skill/electrical_engineering = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/mechanical_engineering = SKILL_LEVEL_FAMILIAR
