@@ -75,6 +75,23 @@
 /mob/living/atom_say_test_listener/on_hear_message(message)
 	messages += message
 
+/datum/unit_test/automated_radio
+	name = "SPEECH: Automated announcers start connected to Common"
+	groups = list("generic", "speech")
+
+/datum/unit_test/automated_radio/start_test()
+	var/obj/item/radio/all_channels/announcer = new
+	var/list/common_radios = SSradio.get_devices(PUB_FREQ, RADIO_CHAT)
+	var/connected = announcer.is_on() && announcer.get_listening() && announcer.radio_connection?.frequency == PUB_FREQ && (announcer in common_radios)
+	// Check the actual startup singleton as well as a newly created announcer.
+	var/global_connected = GLOB.global_announcer.is_on() && GLOB.global_announcer.radio_connection?.frequency == PUB_FREQ && (GLOB.global_announcer in common_radios)
+	qdel(announcer)
+	if(!connected || !global_connected)
+		TEST_FAIL("Automated announcers must retain the Common connection used by arrival broadcasts without being manually switched on.")
+		return FALSE
+	TEST_PASS("New and global automated announcers start ready to transmit on Common.")
+	return TRUE
+
 /datum/unit_test/atom_say
 	name = "SPEECH: Atom delivery, modifiers, language comprehension, and range"
 	groups = list("mob", "speech")
