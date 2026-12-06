@@ -531,7 +531,7 @@
 	density = TRUE
 	opacity = TRUE
 
-//These are playing merry hell on ZAS.  Sorry fellas :(
+// Border-only firedoors require directional airflow handling.
 
 /*/obj/structure/machinery/door/firedoor/border_only
 

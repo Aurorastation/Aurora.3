@@ -1,4 +1,4 @@
-/// Pre-check proc for passing things over the turf. Passes more advanced checks for AMs to turf/enter(...), otherwise handles ZAS.
+/// Pre-check proc for passing things over the turf. Passes more advanced checks for AMs to turf/enter(...), otherwise handles air passage.
 /turf/CanPass(atom/movable/mover, turf/target, height=1.5,air_group=0)
 	if(!target)
 		return FALSE
@@ -40,7 +40,7 @@
  * - BLOCKED - Blocked, zone boundaries will not cross even if opened.
  */
 /atom/proc/c_airblock(turf/other)
-	#ifdef ZASDBG
+	#ifdef MILLA_DEBUG
 	ASSERT(isturf(other))
 	#endif
 	return (AIR_BLOCKED*!CanPass(null, other, 0, 0))|(ZONE_BLOCKED*!CanPass(null, other, 1.5, 1))

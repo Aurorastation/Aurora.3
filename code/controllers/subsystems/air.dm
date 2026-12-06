@@ -67,13 +67,13 @@ SUBSYSTEM_DEF(air)
 			CHECK_TICK
 
 /datum/controller/subsystem/air/proc/mark_for_update(turf/T)
-	#ifdef ZASDBG
+	#ifdef MILLA_DEBUG
 	ASSERT(isturf(T))
 	#endif
 	if(T.needs_air_update)
 		return
 	tiles_to_update += T
-	#ifdef ZASDBG
+	#ifdef MILLA_DEBUG
 	T.AddOverlays(GLOB.mark)
 	#endif
 	T.needs_air_update = 1

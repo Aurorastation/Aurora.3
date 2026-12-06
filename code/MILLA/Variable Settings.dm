@@ -193,7 +193,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 
 /vs_control/proc/SetDefault(var/mob/user)
 	var/list/setting_choices = list("Phoron - Standard", "Phoron - Low Hazard", "Phoron - High Hazard", "Phoron - Oh Shit!",\
-	"ZAS - Normal", "ZAS - Forgiving", "ZAS - Dangerous", "ZAS - Hellish", "ZAS/Phoron - Initial")
+	"MILLA - Normal", "MILLA - Forgiving", "MILLA - Dangerous", "MILLA - Hellish", "MILLA/Phoron - Initial")
 	var/def = input(user, "Which of these presets should be used?") as null|anything in setting_choices
 	if(!def)
 		return
@@ -234,7 +234,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 			plc.PHORON_HALLUCINATION = 1
 			plc.CONTAMINATION_LOSS = 0.075
 
-		if("ZAS - Normal")
+		if("MILLA - Normal")
 			airflow_lightest_pressure = 20
 			airflow_light_pressure = 35
 			airflow_medium_pressure = 50
@@ -248,7 +248,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 			airflow_delay = 30
 			airflow_mob_slowdown = 0.5
 
-		if("ZAS - Forgiving")
+		if("MILLA - Forgiving")
 			airflow_lightest_pressure = 45
 			airflow_light_pressure = 60
 			airflow_medium_pressure = 120
@@ -262,7 +262,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 			airflow_delay = 50
 			airflow_mob_slowdown = 0
 
-		if("ZAS - Dangerous")
+		if("MILLA - Dangerous")
 			airflow_lightest_pressure = 15
 			airflow_light_pressure = 30
 			airflow_medium_pressure = 45
@@ -276,7 +276,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 			airflow_delay = 25
 			airflow_mob_slowdown = 1
 
-		if("ZAS - Hellish")
+		if("MILLA - Hellish")
 			airflow_lightest_pressure = 20
 			airflow_light_pressure = 30
 			airflow_medium_pressure = 40
@@ -291,7 +291,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 			airflow_mob_slowdown = 1.5
 			connection_insulation = 0
 
-		if("ZAS/Phoron - Initial")
+		if("MILLA/Phoron - Initial")
 			fire_consuption_rate 			= initial(fire_consuption_rate)
 			fire_firelevel_multiplier 		= initial(fire_firelevel_multiplier)
 			fire_fuel_energy_release 		= initial(fire_fuel_energy_release)
@@ -322,7 +322,7 @@ GLOBAL_DATUM_INIT(vsc, /vs_control, new())
 			plc.N2O_HALLUCINATION 			= initial(plc.N2O_HALLUCINATION)
 
 
-	to_world(SPAN_NOTICE("<b>[key_name(user)] changed the global phoron/ZAS settings to \"[def]\"</b>"))
+	to_world(SPAN_NOTICE("<b>[key_name(user)] changed the global phoron/MILLA settings to \"[def]\"</b>"))
 
 /pl_control/var/list/settings = list()
 

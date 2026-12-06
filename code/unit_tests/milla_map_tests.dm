@@ -1,6 +1,6 @@
 /*
  *
- *  Zas Unit Tests.
+ *  MILLA map tests.
  *  Shuttle Pressurized.
  *
  *
@@ -29,14 +29,14 @@ GLOBAL_LIST_EMPTY(turfs_to_map_type)
 // Generic check for an area.
 //
 
-/datum/unit_test/zas_area_test
+/datum/unit_test/milla_area_test
 	name = "MILLA: Area Test Template"
 	groups = list("map")
 
 	var/area_path = null                    // Put the area you are testing here.
 	var/expectation = UT_NORMAL             // See defines above.
 
-/datum/unit_test/zas_area_test/start_test()
+/datum/unit_test/milla_area_test/start_test()
 	var/list/test = test_air_in_area(area_path, expectation)
 
 	if(isnull(test))
@@ -115,20 +115,20 @@ GLOBAL_LIST_EMPTY(turfs_to_map_type)
 
 // ==================================================================================================
 
-/datum/unit_test/zas_area_test/supply_centcomm
+/datum/unit_test/milla_area_test/supply_centcomm
 	name = "MILLA: Supply Shuttle (CentComm)"
 	area_path = /area/supply/dock
 
-/datum/unit_test/zas_area_test/ai_chamber
+/datum/unit_test/milla_area_test/ai_chamber
 	name = "MILLA: AI Chamber"
 	area_path = /area/horizon/ai/chamber
 
-/datum/unit_test/zas_area_test/xenobio
+/datum/unit_test/milla_area_test/xenobio
 	name = "MILLA: Xenobiology"
 	area_path = /area/horizon/rnd/xenobiology
 
 /*
-/datum/unit_test/zas_area_test/mining_area
+/datum/unit_test/milla_area_test/mining_area
 	name = "MILLA: Mining Area (Vacuum)"
 	area_path = /area/mine/explored
 	expectation = UT_VACUUM
@@ -141,7 +141,7 @@ GLOBAL_LIST_EMPTY(turfs_to_map_type)
 
 // Here we move a shuttle then test it's area once the shuttle has arrived.
 
-/datum/unit_test/zas_supply_shuttle_moved
+/datum/unit_test/milla_supply_shuttle_moved
 	name = "MILLA: Supply Shuttle (When Moved)"
 	groups = list("map")
 
@@ -151,7 +151,7 @@ GLOBAL_LIST_EMPTY(turfs_to_map_type)
 
 	var/testtime = 0	//Used as a timer.
 
-/datum/unit_test/zas_supply_shuttle_moved/start_test()
+/datum/unit_test/milla_supply_shuttle_moved/start_test()
 	if(!SSshuttle)
 		TEST_FAIL("The shuttle controller is not setup at time of test.")
 		return 1
@@ -173,7 +173,7 @@ GLOBAL_LIST_EMPTY(turfs_to_map_type)
 
 	return 1
 
-/datum/unit_test/zas_supply_shuttle_moved/check_result()
+/datum/unit_test/milla_supply_shuttle_moved/check_result()
 	if(!shuttle)
 		TEST_PASS("This map has no supply shuttle.")
 		return 1

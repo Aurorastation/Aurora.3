@@ -1,4 +1,4 @@
-/client/proc/Zone_Info(turf/T as null|turf)
+/client/proc/MILLA_Tile_Info(turf/T as null|turf)
 	set category = "Debug"
 	if(T)
 		var/datum/gas_mixture/mix = T.return_air()
@@ -6,7 +6,7 @@
 		for(var/g in mix.gas)
 			to_chat(mob, "[g]: [mix.gas[g]] mol")
 
-/client/proc/Test_ZAS_Connection(var/turf/simulated/T as turf)
+/client/proc/Test_MILLA_Connection(var/turf/simulated/T as turf)
 	set category = "Debug"
 	if(!istype(T))
 		return
@@ -35,7 +35,7 @@
 	var/turf/other_turf = get_zstep(T, d)
 	to_chat(mob, other_turf && SSair.milla_can_flow(T, other_turf, d) ? "Air can pass." : "Air is blocked.")
 
-/client/proc/ZASSettings()
+/client/proc/MILLA_Settings()
 	set category = "Debug"
 
 	GLOB.vsc.SetDefault(mob)

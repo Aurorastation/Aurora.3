@@ -1,4 +1,4 @@
-//#define ZASDBG
+//#define MILLA_DEBUG
 
 #define AIR_BLOCKED 1
 #define ZONE_BLOCKED 2

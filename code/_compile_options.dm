@@ -86,7 +86,7 @@
 	#define TIMER_DEBUG
 
 	//If you really are lost with atmos issues
-	// #define ZASDBG
+	// #define MILLA_DEBUG
 
 	#define SQL_PREF_DEBUG
 #endif //UNIT_TEST
