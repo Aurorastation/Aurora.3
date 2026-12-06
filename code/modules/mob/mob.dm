@@ -318,6 +318,9 @@
 /mob/proc/reset_view(atom/A)
 	if (client)
 		A = A ? A : eyeobj
+		var/list/view_target = list(A)
+		SEND_SIGNAL(src, COMSIG_MOB_RESET_VIEW, view_target)
+		A = view_target[1]
 		if (istype(A, /atom/movable))
 			client.perspective = EYE_PERSPECTIVE
 			client.eye = A
@@ -338,7 +341,7 @@
 	return client && istype(client.eye, /obj/structure/machinery/camera)
 
 /mob/proc/is_viewing_overmap()
-	return client && istype(client.eye, /obj/effect/overmap)
+	return client && (istype(client.eye, /obj/effect/overmap) || istype(client.eye, /obj/effect/supply_pod_overmap_marker))
 
 /mob/proc/is_viewing_remote_view()
 	return is_viewing_camera() || is_viewing_overmap()

@@ -2024,6 +2024,7 @@
 #include "code\modules\cargo\supply_platform\supply_platform.dm"
 #include "code\modules\cargo\supply_platform\supply_platform_kit.dm"
 #include "code\modules\cargo\supply_platform\supply_pod.dm"
+#include "code\modules\cargo\supply_platform\supply_pod_effects.dm"
 #include "code\modules\cargo\supply_platform\supply_receiver.dm"
 #include "code\modules\cargo\supply_platform\supply_receiver_horizon.dm"
 #include "code\modules\cciaa\cciaa.dm"

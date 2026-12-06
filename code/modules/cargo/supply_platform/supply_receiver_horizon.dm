@@ -138,15 +138,15 @@
 	to_chat(user, SPAN_NOTICE("The platform's connection to Horizon pod control has been terminated."))
 	return TRUE
 
-/obj/structure/machinery/supply_endpoint/receiver/horizon/proc/has_bay_route(obj/structure/machinery/supply_endpoint/receiver/bay, obj/structure/machinery/supply_endpoint/platform/platform)
+/obj/structure/machinery/supply_endpoint/receiver/horizon/proc/has_bay_route(obj/structure/machinery/supply_endpoint/receiver/bay, obj/structure/machinery/supply_endpoint/platform/platform, check_range = TRUE)
 	if(!(bay in get_controlled_pads()) || !(platform in connected_platforms))
 		return FALSE
 	if(platform.linked_horizon != src || bay.linked_endpoint != platform || platform.linked_endpoint != bay)
 		return FALSE
-	return bay.is_operational() && platform.is_operational() && bay.within_supply_range(platform) && platform.within_supply_range(bay)
+	return bay.is_operational() && platform.is_operational() && (!check_range || (bay.within_supply_range(platform) && platform.within_supply_range(bay)))
 
-/obj/structure/machinery/supply_endpoint/receiver/horizon/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint)
-	return has_bay_route(src, target)
+/obj/structure/machinery/supply_endpoint/receiver/horizon/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint, check_range = TRUE)
+	return has_bay_route(src, target, check_range)
 
 /obj/structure/machinery/supply_endpoint/receiver/horizon/proc/can_send_to_platform(obj/structure/machinery/supply_endpoint/receiver/bay, obj/structure/machinery/supply_endpoint/platform/platform)
 	if(!(bay in get_controlled_pads()) || !(platform in connected_platforms) || platform.linked_horizon != src)
@@ -238,8 +238,8 @@
 /obj/structure/machinery/supply_endpoint/receiver/horizon_bay/connect_endpoint(obj/structure/machinery/supply_endpoint/target, mob/user)
 	return assembly?.connect_platform(target, user)
 
-/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint)
-	return assembly?.has_bay_route(src, target)
+/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint, check_range = TRUE)
+	return assembly?.has_bay_route(src, target, check_range)
 
 /obj/structure/machinery/supply_endpoint/receiver/horizon_bay/get_control_data(mob/user)
 	. = ..()

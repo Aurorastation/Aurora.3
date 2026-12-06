@@ -186,7 +186,7 @@
 
 	return get_dist(our_sector, target_sector) <= max_teleport_range
 
-/obj/structure/machinery/supply_endpoint/proc/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint)
+/obj/structure/machinery/supply_endpoint/proc/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint, check_range = TRUE)
 	if(!target || QDELETED(target))
 		return FALSE
 	if(linked_endpoint != target || target.linked_endpoint != src)
@@ -195,7 +195,7 @@
 		return FALSE
 	if(!is_operational() || !target.is_operational())
 		return FALSE
-	return within_supply_range(target)
+	return !check_range || within_supply_range(target)
 
 /obj/structure/machinery/supply_endpoint/proc/can_connect_to(obj/structure/machinery/supply_endpoint/target, mob/user)
 	if(!target || QDELETED(target))

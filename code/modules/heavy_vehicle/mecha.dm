@@ -121,6 +121,8 @@
 
 	hardpoints = null
 
+	var/obj/structure/supply_pod/personnel/carrier = loc
+	var/atom/pilot_destination = istype(carrier) ? carrier : get_turf(src)
 	for(var/thing in pilots)
 		var/mob/pilot = thing
 		if(pilot.client)
@@ -129,7 +131,10 @@
 		if (!QDELETED(pilot)) // Forcemove doesn't accept QDELETED inputs.
 			remove_verb(pilot, /mob/proc/toggle_exosuit_camera)
 			remove_verb(pilot, /mob/proc/change_exosuit_camera_network)
-			pilot.forceMove(get_turf(src))
+			pilot.forceMove(pilot_destination)
+			if(istype(carrier))
+				LAZYREMOVE(pilot.additional_vision_handlers, src)
+				carrier.update_passenger_view(pilot, boarding = TRUE)
 	pilots = null
 
 	QDEL_LIST(hud_elements)

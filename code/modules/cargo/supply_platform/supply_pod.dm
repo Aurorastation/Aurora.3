@@ -21,6 +21,7 @@
 	var/arrival_warned = FALSE
 	var/list/recovery_coordinates
 	var/obj/effect/temp_visual/supply_pod_launch/launch_visual
+	var/obj/effect/temp_visual/supply_pod_particles/exhaust/landing_exhaust
 	var/obj/effect/supply_pod_transit/transit_container
 	var/obj/effect/supply_pod_overmap_marker/overmap_marker
 	/// Resting appearance to restore if another transfer interrupts the landing animation.
@@ -350,6 +351,7 @@
 	owning_receiver.busy = TRUE
 	scheduled_launch_timer = addtimer(CALLBACK(src, PROC_REF(complete_scheduled_launch)), SUPPLY_POD_LAUNCH_DELAY, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	computer.update_icon()
+	playsound(origin, 'sound/machines/warning-buzzer.ogg', 50)
 	visible_message(SPAN_NOTICE("[src] is scheduled to launch in [SUPPLY_POD_LAUNCH_DELAY / (1 SECOND)] seconds."))
 	return TRUE
 
@@ -480,20 +482,23 @@
 /obj/structure/supply_pod/proc/has_valid_drop_route()
 	if(!drop_site || QDELETED(drop_site) || !drop_target || QDELETED(drop_target))
 		return FALSE
-	if(!owning_receiver || QDELETED(owning_receiver) || !owning_receiver.is_operational() || !owning_receiver.can_target_drop_site(drop_site))
+	// Range limits acquisition and launch, not pursuit of an already accepted destination.
+	if(!owning_receiver || QDELETED(owning_receiver) || !owning_receiver.is_operational() || !owning_receiver.can_target_drop_site(drop_site, check_range = FALSE))
 		return FALSE
 	if(istype(drop_target, /obj/structure/machinery/bluespace_beacon))
-		return owning_receiver.can_target_drop_beacon(drop_target) && owning_receiver.get_drop_site(drop_target) == drop_site
+		return owning_receiver.can_target_drop_beacon(drop_target, check_range = FALSE) && owning_receiver.get_drop_site(drop_target) == drop_site
 	if(!drop_shuttle || QDELETED(drop_shuttle))
 		return FALSE
-	var/list/zones = owning_receiver.get_drop_zones()
-	return zones[drop_target] == drop_shuttle
+	// Revalidate the saved navpoint directly; discovery only lists sites still within launch range.
+	return (drop_target.z in drop_site.map_z) && owning_receiver.get_drop_site(drop_target) == drop_site && (drop_target in drop_site.get_waypoints(drop_shuttle.name)) && !(get_area(drop_target) in SSshuttle.shuttle_areas)
 
 // Use the same deadline as the UI countdown to complete a flight, including recovery.
 // Processing continues inside the mapped transit container without a separate arrival callback.
 /obj/structure/supply_pod/process(seconds_per_tick)
 	if(!arrival_time || pod_state == SUPPLY_POD_DOCKED)
 		return PROCESS_KILL
+	if(overmap_marker)
+		update_transit_view(overmap_marker)
 	if(world.time < arrival_time)
 		return
 	if(pod_state == SUPPLY_POD_LAUNCHING)
@@ -521,6 +526,7 @@
 /// A separate visual follows the flight; the real pod and its passengers retain their mapped area.
 /obj/structure/supply_pod/proc/start_overmap_marker(obj/effect/overmap/visitable/origin, obj/effect/overmap/visitable/destination)
 	if(!destination || QDELETED(destination) || !isturf(destination.loc) || arrival_time <= world.time)
+		update_transit_view(null)
 		QDEL_NULL(overmap_marker)
 		return
 	if(!overmap_marker || QDELETED(overmap_marker))
@@ -529,7 +535,14 @@
 		overmap_marker = new(get_turf(origin))
 		overmap_marker.name = "[name] in transit"
 	if(!overmap_marker.plot_route(destination, arrival_time))
+		update_transit_view(null)
 		QDEL_NULL(overmap_marker)
+		return
+	update_transit_view(overmap_marker)
+
+/// Personnel pods use the flight marker as their occupants' remote eye.
+/obj/structure/supply_pod/proc/update_transit_view(atom/view_target)
+	return
 
 /obj/structure/supply_pod/proc/get_remaining_travel_time()
 	return CEILING(max(arrival_time - world.time, 0) / (1 SECOND), 1)
@@ -547,7 +560,9 @@
 
 /obj/structure/supply_pod/proc/clear_transfer_timers(keep_overmap_marker = FALSE)
 	STOP_PROCESSING(SSprocessing, src)
+	QDEL_NULL(landing_exhaust)
 	if(!keep_overmap_marker)
+		update_transit_view(null)
 		QDEL_NULL(overmap_marker)
 	for(var/timer_id in list(launch_timer, warning_timer))
 		if(timer_id)
@@ -629,7 +644,7 @@
 	if(!destination || QDELETED(destination) || !transit_origin || QDELETED(transit_origin))
 		begin_recovery()
 		return
-	if(!transit_origin.has_valid_connection(destination) || !destination.can_accept_pod_arrival())
+	if(!transit_origin.has_valid_connection(destination, check_range = FALSE) || !destination.can_accept_pod_arrival())
 		begin_recovery()
 		return
 
@@ -695,6 +710,9 @@
 	clear_transfer_timers()
 	forceMove(docking_turf)
 	release_transit_container()
+	if(needs_roof_entry(docking_turf, destination))
+		new /obj/effect/temp_visual/supply_pod_particles/roof_entry(docking_turf)
+	new /obj/effect/temp_visual/supply_pod_particles/dust(docking_turf)
 	// The pod is still airborne; allow people to move out from under it until touchdown.
 	density = FALSE
 	landing_pixel_y = pixel_y
@@ -703,6 +721,8 @@
 	appearance_flags &= ~TILE_BOUND
 	pixel_y += 2 * world.icon_size
 	alpha = 0
+	landing_exhaust = new(src)
+	vis_contents += landing_exhaust
 	animate(src, pixel_y = landing_pixel_y, alpha = landing_alpha, time = SUPPLY_POD_LANDING_TIME, easing = QUAD_EASING|EASE_OUT)
 	playsound(src, 'sound/machines/thruster.ogg', 45)
 	arrival_time = world.time + SUPPLY_POD_LANDING_TIME
@@ -710,6 +730,12 @@
 	destination?.linked_console?.update_icon()
 	START_PROCESSING(SSprocessing, src)
 	return TRUE
+
+/// A prepared pad has an approach aperture; an unprepared indoor drop must seal its entry.
+/obj/structure/supply_pod/proc/needs_roof_entry(turf/docking_turf, obj/structure/machinery/supply_endpoint/destination)
+	if(!drop_target || destination || !docking_turf || docking_turf.is_outside())
+		return FALSE
+	return !(locate(/obj/structure/machinery/supply_endpoint) in docking_turf)
 
 /obj/structure/supply_pod/proc/finish_landing()
 	if(pod_state != SUPPLY_POD_ARRIVING)
@@ -848,10 +874,10 @@
 	simulated = FALSE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	var/obj/effect/overmap/visitable/destination
-	var/departure_time
+	var/last_update_time
 	var/arrival_time
-	var/start_x
-	var/start_y
+	var/flight_x
+	var/flight_y
 
 /obj/effect/supply_pod_overmap_marker/Initialize()
 	. = ..()
@@ -869,10 +895,10 @@
 	// Retarget recovery from the current flight position, rather than jumping back to a pad.
 	if(destination)
 		process(0)
-	start_x = x + pixel_x / world.icon_size
-	start_y = y + pixel_y / world.icon_size
+	flight_x = x + pixel_x / world.icon_size
+	flight_y = y + pixel_y / world.icon_size
 	destination = target
-	departure_time = world.time
+	last_update_time = world.time
 	arrival_time = deadline
 	START_PROCESSING(SSfast_process, src)
 	return TRUE
@@ -880,24 +906,30 @@
 /obj/effect/supply_pod_overmap_marker/process(seconds_per_tick)
 	if(!destination || QDELETED(destination) || !isturf(destination.loc) || destination.z != z)
 		return
-	var/progress = clamp((world.time - departure_time) / max(arrival_time - departure_time, 1), 0, 1)
+	// Close the remaining distance within the remaining time. A moving target changes speed
+	// from the current position, rather than snapping the dot to a newly interpolated route.
+	var/progress = clamp((world.time - last_update_time) / max(arrival_time - last_update_time, 1), 0, 1)
 	var/map_span = SSatlas.current_map.overmap_size - 1
-	var/delta_x = WRAP(destination.x - start_x + map_span / 2, 0, map_span) - map_span / 2
-	var/delta_y = WRAP(destination.y - start_y + map_span / 2, 0, map_span) - map_span / 2
+	var/delta_x = WRAP(destination.x - flight_x + map_span / 2, 0, map_span) - map_span / 2
+	var/delta_y = WRAP(destination.y - flight_y + map_span / 2, 0, map_span) - map_span / 2
 	// Re-evaluate the moving destination and take the short route across either map edge.
-	var/map_x = WRAP(start_x + delta_x * progress - 0.5, 0, map_span) + 0.5
-	var/map_y = WRAP(start_y + delta_y * progress - 0.5, 0, map_span) + 0.5
+	var/map_x = WRAP(flight_x + delta_x * progress - 0.5, 0, map_span) + 0.5
+	var/map_y = WRAP(flight_y + delta_y * progress - 0.5, 0, map_span) + 0.5
 	var/turf/position = locate(round(map_x + 0.5), round(map_y + 0.5), z)
 	if(!position)
 		return
 	if(loc != position)
 		forceMove(position)
+	flight_x = map_x
+	flight_y = map_y
+	last_update_time = world.time
 	pixel_x = round((map_x - position.x) * world.icon_size + 0.5)
 	pixel_y = round((map_y - position.y) * world.icon_size + 0.5)
 
 /obj/effect/temp_visual/supply_pod_launch
 	duration = SUPPLY_POD_LAUNCH_TIME
 	randomdir = FALSE
+	var/obj/effect/temp_visual/supply_pod_particles/exhaust/exhaust
 
 /obj/effect/temp_visual/supply_pod_launch/Initialize(mapload, new_dir, obj/structure/supply_pod/pod)
 	. = ..()
@@ -908,7 +940,14 @@
 	appearance_flags &= ~TILE_BOUND
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	opacity = FALSE
+	exhaust = new(src)
+	vis_contents += exhaust
+	new /obj/effect/temp_visual/supply_pod_particles/dust(get_turf(src))
 	animate(src, pixel_y = pixel_y + 2 * world.icon_size, alpha = 0, time = duration, easing = QUAD_EASING|EASE_IN)
+
+/obj/effect/temp_visual/supply_pod_launch/Destroy()
+	QDEL_NULL(exhaust)
+	return ..()
 
 /// Keeps in-flight pods off the landing tile's contents list while preserving a real turf and area.
 /obj/effect/supply_pod_transit

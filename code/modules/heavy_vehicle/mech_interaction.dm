@@ -264,6 +264,10 @@
 /mob/living/heavy_vehicle/proc/eject(var/mob/user, var/silent)
 	if(!user || !(user in src.contents))
 		return
+	var/obj/structure/supply_pod/personnel/pod = loc
+	if(istype(pod) && pod.pod_state != SUPPLY_POD_DOCKED)
+		to_chat(user, SPAN_WARNING("The pod must touch down before you can leave."))
+		return
 	if(remote)
 		usr.body_return()
 	if(hatch_closed)
@@ -278,6 +282,8 @@
 		if(!silent)
 			to_chat(user, SPAN_NOTICE("You climb out of \the [src]."))
 
+	if(istype(pod) && !pod.eject_person(src))
+		return
 	user.forceMove(get_turf(src))
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
@@ -389,6 +395,11 @@
 
 /mob/living/heavy_vehicle/relaymove(mob/living/user, direction, var/turn_only = FALSE)
 	. = ..()
+	if(istype(loc, /obj/structure/supply_pod/personnel))
+		if(user?.loc == src && (user in pilots) && !user.incapacitated() && !user.restrained())
+			var/obj/structure/supply_pod/personnel/pod = loc
+			pod.relaymove(src, direction)
+		return
 
 	var/delay_modifier = 0
 	SEND_SIGNAL(user, COMSIG_MECH_MOVE_WASD, &direction, &delay_modifier)
@@ -487,6 +498,9 @@
 	Move(src.loc, direction, 0, TRUE)
 
 /mob/living/heavy_vehicle/Move(atom/newloc, direct, glide_size_override = 0, update_dir = TRUE)
+	// Contained exosuits must use their carrier's exit controls, including when strafing.
+	if(istype(loc, /obj/structure/supply_pod/personnel))
+		return FALSE
 	// They shouldn't get to this proc without legs in the first place, but its okay to guard here.
 	if (!legs || !legs.motivator)
 		return

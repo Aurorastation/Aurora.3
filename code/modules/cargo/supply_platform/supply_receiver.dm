@@ -94,13 +94,13 @@
 	var/turf/target = get_turf(zone)
 	return target ? get_map_sector(target) : null
 
-/obj/structure/machinery/supply_endpoint/receiver/proc/can_target_drop_site(obj/effect/overmap/visitable/site)
+/obj/structure/machinery/supply_endpoint/receiver/proc/can_target_drop_site(obj/effect/overmap/visitable/site, check_range = TRUE)
 	var/obj/effect/overmap/visitable/origin = get_drop_origin_sector()
 	if(!origin || !site || QDELETED(site) || site == origin || !isturf(origin.loc) || !isturf(site.loc))
 		return FALSE
-	return origin.z == site.z && get_dist(origin, site) <= SUPPLY_POD_DROP_RANGE
+	return origin.z == site.z && (!check_range || get_dist(origin, site) <= SUPPLY_POD_DROP_RANGE)
 
-/obj/structure/machinery/supply_endpoint/receiver/proc/can_target_drop_beacon(obj/structure/machinery/bluespace_beacon/beacon)
+/obj/structure/machinery/supply_endpoint/receiver/proc/can_target_drop_beacon(obj/structure/machinery/bluespace_beacon/beacon, check_range = TRUE)
 	if(!istype(beacon) || QDELETED(beacon) || !(beacon in GLOB.bluespace_beacons) || !isturf(beacon.loc) || !beacon.anchored || beacon.z == z)
 		return FALSE
 	if((beacon.stat & BROKEN) || !beacon.beacon || QDELETED(beacon.beacon) || !(beacon.beacon in GLOB.teleportbeacons) || get_turf(beacon.beacon) != get_turf(beacon))
@@ -108,7 +108,7 @@
 	if(!isAdminLevel(z) && isAdminLevel(beacon.z))
 		return FALSE
 	var/obj/effect/overmap/visitable/site = get_drop_site(beacon)
-	return can_target_drop_site(site) && (beacon.z in site.map_z)
+	return can_target_drop_site(site, check_range) && (beacon.z in site.map_z)
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/is_valid_drop_target(atom/target)
 	if(istype(target, /obj/structure/machinery/bluespace_beacon))

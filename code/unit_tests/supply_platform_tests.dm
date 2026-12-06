@@ -358,9 +358,10 @@
 /obj/structure/machinery/supply_endpoint/receiver/transfer_test
 	requires_external_power = FALSE
 	var/arrival_warnings = 0
+	var/test_in_range = TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/transfer_test/within_supply_range(obj/structure/machinery/supply_endpoint/target)
-	return TRUE
+	return test_in_range
 
 /obj/structure/machinery/supply_endpoint/receiver/transfer_test/warn_pod_arrival(obj/structure/supply_pod/pod)
 	arrival_warnings++
@@ -666,6 +667,8 @@
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure removed the pod's cargo.")
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_LAUNCHING, "The departure skipped its launch phase.")
 	TEST_ASSERT_NOTNULL(pod.launch_visual, "Departure did not create the takeoff visual.")
+	var/obj/effect/temp_visual/supply_pod_particles/exhaust/launch_exhaust = pod.launch_visual.exhaust
+	TEST_ASSERT_NOTNULL(launch_exhaust?.particles, "Takeoff did not provide thruster particles.")
 	TEST_ASSERT(receiver.busy && platform.busy, "Departure did not reserve both pads.")
 	TEST_ASSERT(pod in SSprocessing.processing, "Departure did not start processing the flight deadline.")
 	var/list/receiver_data = receiver.get_control_data(null)
@@ -679,6 +682,7 @@
 	pod.finish_launch()
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_IN_TRANSIT, "The pod did not finish launching.")
 	TEST_ASSERT_NULL(pod.launch_visual, "The departure visual survived the launch phase.")
+	TEST_ASSERT(QDELETED(launch_exhaust), "The takeoff thrusters survived the launch visual.")
 	TEST_ASSERT(!computer.landing_alarm.on, "The landing beacon started before the ten-second warning.")
 	deltimer(pod.warning_timer)
 	pod.arrival_time = world.time + SUPPLY_POD_WARNING_TIME
@@ -693,11 +697,15 @@
 	pod.arrival_time = world.time
 	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod skipped its descent phase.")
+	var/obj/effect/temp_visual/supply_pod_particles/exhaust/landing_exhaust = pod.landing_exhaust
+	TEST_ASSERT_NOTNULL(landing_exhaust?.particles, "The descent did not provide braking thruster particles.")
 	TEST_ASSERT(receiver.busy && platform.busy, "The controls were released before touchdown.")
 	TEST_ASSERT(computer.landing_alarm.on, "The landing beacon stopped before touchdown.")
 	pod.arrival_time = world.time
 	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.current_endpoint, platform, "The pod failed to dock at its destination.")
+	TEST_ASSERT(QDELETED(landing_exhaust), "Braking thrusters remained active after touchdown.")
+	TEST_ASSERT_NULL(pod.landing_exhaust, "Touchdown retained a stale braking emitter.")
 	TEST_ASSERT_EQUAL(pod.loc, get_turf(platform), "The pod did not physically arrive on the destination pad.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Arrival lost the pod's cargo.")
 	TEST_ASSERT(!receiver.busy && !platform.busy, "Arrival did not release both pads.")
@@ -716,6 +724,56 @@
 	qdel(platform)
 	qdel(receiver)
 	TEST_PASS("Transit preserves cargo, clears the launch tile, warns once, and prevents a disconnect from stranding the pod.")
+	return TRUE
+
+/datum/unit_test/supply_pod_roof_entry
+	name = "CARGO: Unprepared indoor drops show roof entry and sealing without changing hull or atmosphere"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_roof_entry/start_test()
+	var/test_z = get_supply_test_z()
+	var/turf/target = locate(14, 8, test_z)
+	target = target.ChangeTurf(/turf/simulated/floor/plating)
+	target.set_outside(OUTSIDE_NO, TRUE)
+	var/obj/structure/supply_pod/pod = new(locate(8, 8, test_z))
+	var/obj/effect/shuttle_landmark/supply_drop_test/zone = new(target)
+	TEST_ASSERT(!pod.needs_roof_entry(target, null), "An ordinary flight triggered one-way roof entry.")
+	pod.drop_target = zone
+	TEST_ASSERT(pod.needs_roof_entry(target, null), "An unprepared indoor drop did not require roof entry.")
+	target.set_outside(OUTSIDE_YES, TRUE)
+	TEST_ASSERT(!pod.needs_roof_entry(target, null), "An outdoor drop triggered roof entry.")
+	target.set_outside(OUTSIDE_NO, TRUE)
+	var/obj/structure/machinery/supply_endpoint/platform/pad = new(target)
+	TEST_ASSERT(!pod.needs_roof_entry(target, null), "A physically prepared landing pad triggered roof entry.")
+	TEST_ASSERT(!pod.needs_roof_entry(target, pad), "A pad transfer triggered roof entry.")
+	qdel(pad)
+	var/turf/roof = GET_TURF_ABOVE(target)
+	var/roof_type = roof?.type
+	var/floor_type = target.type
+	var/datum/gas_mixture/original_air = target.return_air()
+	TEST_ASSERT_NOTNULL(original_air, "The roof-entry fixture has no atmosphere.")
+	var/original_pressure = XGM_PRESSURE(original_air)
+	var/obj/effect/temp_visual/supply_pod_particles/roof_entry/entry = new(target)
+	TEST_ASSERT_NOTNULL(entry.particles, "Roof entry did not produce flying fragments.")
+	var/list/fragments = list()
+	for(var/turf/T in RANGE_TURFS(1, target))
+		for(var/obj/effect/decal/cleanable/supply_pod_roof_fragments/fragment in T)
+			TEST_ASSERT(!fragment.density, "Roof debris blocked movement or unloading.")
+			fragments += fragment
+	TEST_ASSERT(length(fragments) > 0, "Roof entry did not leave sweepable fragments.")
+	TEST_ASSERT(entry.seal_entry(), "The pod's roof entry did not seal.")
+	TEST_ASSERT(!entry.seal_entry(), "The sealing sequence repeated after completion.")
+	TEST_ASSERT_EQUAL(target.type, floor_type, "Roof entry changed the compartment's floor.")
+	roof = GET_TURF_ABOVE(target)
+	TEST_ASSERT_EQUAL(roof?.type, roof_type, "Roof entry damaged the overhead hull.")
+	TEST_ASSERT_EQUAL(target.return_air(), original_air, "Roof entry replaced the compartment's atmosphere.")
+	TEST_ASSERT_EQUAL(XGM_PRESSURE(original_air), original_pressure, "Roof entry vented the compartment.")
+	for(var/obj/effect/decal/cleanable/supply_pod_roof_fragments/fragment in fragments)
+		TEST_ASSERT(fragment.clean_with_basic_cleaner(), "Roof fragments could not be cleaned normally.")
+	qdel(entry)
+	qdel(pod)
+	qdel(zone)
+	TEST_PASS("Roof entry only occurs indoors without a pad, leaves cleanable debris, seals once, and preserves hull and pressure.")
 	return TRUE
 
 /datum/unit_test/supply_pod_failed_delivery
@@ -949,6 +1007,93 @@
 /obj/structure/supply_pod/overmap_test/get_overmap_sector(atom/source)
 	return test_sectors[source] || ..()
 
+/obj/structure/supply_pod/personnel/overmap_test
+	var/list/test_sectors = list()
+
+/obj/structure/supply_pod/personnel/overmap_test/get_overmap_sector(atom/source)
+	return test_sectors[source] || ..()
+
+/datum/unit_test/personnel_pod_overmap_view
+	name = "CARGO: Personnel pod passengers and carried companions follow their flight dot"
+	groups = list("map", "overmap")
+	var/use_mech = FALSE
+
+/datum/unit_test/personnel_pod_overmap_view/mech
+	name = "CARGO: Podded mech occupants follow their flight dot and regain their cabin view"
+	use_mech = TRUE
+
+/datum/unit_test/personnel_pod_overmap_view/start_test()
+	var/test_z = get_supply_test_z()
+	var/obj/effect/overmap/visitable/supply_drop_test/home = new(locate(5, 5, test_z))
+	var/obj/effect/overmap/visitable/supply_drop_test/site = new(locate(6, 5, test_z))
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/structure/supply_pod/personnel/overmap_test/pod = new(get_turf(receiver))
+	pod.test_sectors[receiver] = home
+	pod.test_sectors[platform] = site
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	var/mob/living/carbon/human/person = new(locate(7, 8, test_z), SPECIES_IPC_G1)
+	var/obj/item/mmi/digital/posibrain/brain = new(person)
+	TEST_ASSERT(person.put_in_hands(brain), "The passenger could not carry the test brain.")
+	var/obj/item/holder/diona/holder = new(person)
+	var/mob/living/carbon/alien/diona/nymph = new(holder)
+	holder.contained = nymph
+	TEST_ASSERT(person.put_in_hands(holder), "The passenger could not carry the test nymph.")
+	var/mob/living/heavy_vehicle/premade/ripley/mech
+	if(use_mech)
+		mech = new(locate(8, 7, test_z))
+		mech.hatch_closed = FALSE
+		TEST_ASSERT(mech.enter(person, TRUE), "The passenger could not enter the test mech.")
+		new /mob/living/carbon/human(mech)
+		TEST_ASSERT(pod.board_mech(mech), "The mech could not board the pod.")
+	else
+		TEST_ASSERT(pod.board_person(person, person), "The passenger could not board the pod.")
+	var/list/occupants = pod.get_all_contents_of_type(/mob/living)
+	TEST_ASSERT(pod.begin_transit(receiver, platform), "The occupied pod could not depart.")
+	TEST_ASSERT_NULL(pod.transit_view_target, "Passengers viewed the overmap before takeoff completed.")
+	pod.finish_launch()
+	var/obj/effect/supply_pod_overmap_marker/marker = pod.overmap_marker
+	TEST_ASSERT_NOTNULL(marker, "The occupied pod did not create its flight dot.")
+	TEST_ASSERT_EQUAL(pod.transit_view_target, marker, "Passengers did not view their own flight dot.")
+	for(var/mob/living/viewer as anything in occupants)
+		TEST_ASSERT(viewer in pod.transit_viewers, "A nested passenger was excluded from the flight camera.")
+		var/list/view_target = list(viewer.loc)
+		SEND_SIGNAL(viewer, COMSIG_MOB_RESET_VIEW, view_target)
+		TEST_ASSERT_EQUAL(view_target[1], marker, "A life or mech camera reset displaced a passenger's flight view.")
+	pod.begin_recovery()
+	TEST_ASSERT_EQUAL(pod.transit_view_target, marker, "Recovery interrupted the passenger's overmap view.")
+	pod.finish_transit(receiver)
+	pod.finish_landing()
+	TEST_ASSERT_NULL(pod.transit_view_target, "Landing kept the passenger camera on a deleted flight dot.")
+	TEST_ASSERT_EQUAL(length(pod.transit_viewers), 0, "Landing retained flight-view subscriptions.")
+	for(var/mob/living/viewer as anything in occupants)
+		var/list/view_target = list(viewer.loc)
+		SEND_SIGNAL(viewer, COMSIG_MOB_RESET_VIEW, view_target)
+		TEST_ASSERT_EQUAL(view_target[1], viewer.loc, "Landing did not release a passenger's normal view.")
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	TEST_ASSERT(pod.begin_transit(receiver, platform), "The pod could not start a second flight.")
+	pod.finish_launch()
+	marker = pod.overmap_marker
+	qdel(pod)
+	TEST_ASSERT(QDELETED(marker), "Deleting an occupied pod left its flight camera behind.")
+	for(var/mob/living/viewer as anything in occupants)
+		TEST_ASSERT(!QDELETED(viewer), "Deleting the pod destroyed an occupant.")
+		var/list/view_target = list(viewer.loc)
+		SEND_SIGNAL(viewer, COMSIG_MOB_RESET_VIEW, view_target)
+		TEST_ASSERT_EQUAL(view_target[1], viewer.loc, "Deleting the pod retained a passenger's remote eye.")
+	qdel(person)
+	qdel(mech)
+	qdel(platform)
+	qdel(receiver)
+	qdel(site)
+	qdel(home)
+	TEST_PASS("Passengers, mech occupants, and carried companions follow their pod during flight and recovery, then regain normal views.")
+	return TRUE
+
 /datum/unit_test/supply_pod_overmap_marker
 	name = "CARGO: Overmap pod dots follow flights, moving destinations, recovery, and map wrapping"
 	groups = list("map", "overmap")
@@ -976,13 +1121,16 @@
 	TEST_ASSERT_NOTNULL(marker, "Takeoff did not create an overmap dot.")
 	TEST_ASSERT_EQUAL(get_turf(marker), get_turf(home), "The flight dot did not start at the departure sector.")
 	TEST_ASSERT_EQUAL(marker.destination, site, "The flight dot targeted the wrong sector.")
-	marker.departure_time = world.time - 10 SECONDS
+	marker.last_update_time = world.time - 10 SECONDS
 	marker.arrival_time = world.time + 10 SECONDS
 	marker.process(0)
 	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, 5.5 * world.icon_size, "The dot did not move halfway along its route.")
 	site.forceMove(locate(7, 5, test_z))
 	marker.process(0)
-	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, 6 * world.icon_size, "The dot did not follow its moving destination.")
+	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, 5.5 * world.icon_size, "The dot teleported when its destination moved.")
+	marker.last_update_time = world.time - 10 SECONDS
+	marker.process(0)
+	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, 6.25 * world.icon_size, "The dot did not accelerate toward its moving destination.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Moving the dot displaced the pod's cargo.")
 	var/marker_position = marker.x * world.icon_size + marker.pixel_x
 	pod.begin_recovery()
@@ -997,8 +1145,12 @@
 	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The pod could not begin another flight.")
 	pod.finish_launch()
-	pod.finish_transit(platform)
+	receiver.test_in_range = FALSE
+	TEST_ASSERT(!receiver.has_valid_connection(platform), "An out-of-range route remained available for new launches.")
+	pod.attempt_arrival()
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "A launched pad transfer aborted when its target left launch range.")
 	pod.finish_landing()
+	receiver.test_in_range = TRUE
 	TEST_ASSERT(pod.begin_transit(platform, receiver), "The pod could not return from its platform.")
 	pod.finish_launch()
 	TEST_ASSERT_EQUAL(get_turf(pod.overmap_marker), get_turf(site), "The return dot did not start at the away site.")
@@ -1021,13 +1173,20 @@
 	marker = new(locate(map_span, map_span, test_z))
 	site.forceMove(locate(1, 1, test_z))
 	TEST_ASSERT(marker.plot_route(site, world.time + 20 SECONDS), "An edge-crossing route was rejected.")
-	marker.departure_time = world.time - 10 SECONDS
+	marker.last_update_time = world.time - 10 SECONDS
 	marker.arrival_time = world.time + 10 SECONDS
 	marker.process(0)
 	TEST_ASSERT_EQUAL(marker.x, 1, "The edge-crossing dot took the long route across the map.")
 	TEST_ASSERT_EQUAL(marker.pixel_x, -world.icon_size / 2, "The edge-crossing dot was not halfway through its short wrapped route.")
 	TEST_ASSERT_EQUAL(marker.y, 1, "The edge-crossing dot did not wrap vertically.")
 	TEST_ASSERT_EQUAL(marker.pixel_y, -world.icon_size / 2, "The dot did not follow the short route across the map's corner.")
+	site.forceMove(locate(3, 2, test_z))
+	marker.last_update_time = world.time - 1 SECOND
+	marker.arrival_time = world.time
+	marker.process(0)
+	TEST_ASSERT_EQUAL(get_turf(marker), get_turf(site), "The dot did not catch its moving destination by the arrival deadline.")
+	TEST_ASSERT_EQUAL(marker.pixel_x, 0, "The dot finished its flight short of its target.")
+	TEST_ASSERT_EQUAL(marker.pixel_y, 0, "The dot finished its flight short of its target vertically.")
 	qdel(marker)
 	qdel(cargo)
 	qdel(zone)
@@ -1174,6 +1333,10 @@
 	TEST_ASSERT_EQUAL(pod.get_fuel_amount(), 0, "A one-way drop did not consume exactly one flight's fuel.")
 	TEST_ASSERT(pod.drop_landing_turf in expected_turfs, "The randomly selected landing tile was outside the zone.")
 	TEST_ASSERT_EQUAL(cargo.loc, pod, "Departure lost the delivery's cargo.")
+	site.forceMove(locate(9, 5, test_z))
+	pod.warn_arrival()
+	TEST_ASSERT(pod.has_valid_drop_route(), "An accepted landing zone became invalid after moving out of launch range.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_LAUNCHING, "The landing warning recalled an out-of-range pod.")
 	// Block the selected tile during transit: the pod must find another tile in the same zone.
 	var/turf/blocked_target = pod.drop_landing_turf
 	var/obj/structure/closet/crate/late_obstruction = new(blocked_target)
@@ -1194,7 +1357,8 @@
 	TEST_ASSERT(get_dist(cargo, pod) <= SUPPLY_PAD_RADIUS, "The delivered cargo was unloaded outside the local area.")
 	qdel(late_obstruction)
 
-	// Losing range in flight must return the next pod with cargo and its assignment intact.
+	// An existing out-of-range destination is valid; removal of its landing zone still recovers.
+	site.forceMove(locate(6, 5, test_z))
 	var/obj/structure/supply_pod/returning = new pod_type(get_turf(receiver))
 	receiver.active_pod = returning
 	returning.owning_receiver = receiver
@@ -1204,9 +1368,11 @@
 	var/atom/movable/returning_cargo = new payload_type(returning)
 	TEST_ASSERT(receiver.launch_drop(zone, null), "The receiver could not launch another pod after its one-way delivery.")
 	site.forceMove(locate(9, 5, test_z))
+	TEST_ASSERT(returning.has_valid_drop_route(), "Losing launch range invalidated a flight already underway.")
+	site.generic_waypoints = list()
 	returning.arrival_time = world.time
 	returning.process(1)
-	TEST_ASSERT_EQUAL(returning.pod_state, SUPPLY_POD_RECOVERY_PENDING, "Losing drop range did not start recovery.")
+	TEST_ASSERT_EQUAL(returning.pod_state, SUPPLY_POD_RECOVERY_PENDING, "Removing the destination landing zone did not start recovery.")
 	TEST_ASSERT_NULL(returning.drop_target, "Recovery retained the cancelled drop target.")
 	returning.arrival_time = world.time
 	returning.process(1)
@@ -1347,6 +1513,9 @@
 	TEST_ASSERT(computer.schedule_launch(receiver, "drop", list("ref" = REF(beacon)), null), "The final beacon delivery could not be scheduled.")
 	pod.scheduled_launch_time = -1
 	TEST_ASSERT(pod.complete_scheduled_launch(), "The scheduled beacon delivery did not depart.")
+	site.forceMove(locate(9, 5, test_z))
+	pod.warn_arrival()
+	TEST_ASSERT(pod.has_valid_drop_route(), "A beacon moving out of launch range cancelled its accepted delivery.")
 	var/turf/original_landing_turf = pod.drop_landing_turf
 	obstruction = new(original_landing_turf)
 	pod.arrival_time = world.time
@@ -1505,7 +1674,7 @@
 	return TRUE
 
 /datum/unit_test/personnel_pod_internal_mobs
-	name = "CARGO: Personnel pods count installed IPC brains and gestalt nymphs as part of their passenger"
+	name = "CARGO: Personnel pods allow installed brains, carried positronics, and carried nymphs without extra seats"
 	groups = list("map", "overmap")
 
 /datum/unit_test/personnel_pod_internal_mobs/start_test()
@@ -1522,8 +1691,24 @@
 	TEST_ASSERT(length(pod.get_all_contents_of_type(/mob/living)) > 1, "The regression fixture did not include the G1's nested brain mob.")
 	TEST_ASSERT(pod.can_launch_payload(null), "The G1's installed positronic brain prevented launch.")
 	var/obj/item/mmi/digital/posibrain/carried_brain = new(ipc)
-	TEST_ASSERT(!pod.can_launch_payload(null), "A separately carried positronic brain was mistaken for an installed organ.")
+	TEST_ASSERT(ipc.put_in_hands(carried_brain), "The IPC could not hold the positronic brain.")
+	TEST_ASSERT(pod.can_launch_payload(null), "A carried positronic brain prevented the passenger from launching.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 1, "A carried positronic brain occupied a passenger slot.")
 	qdel(carried_brain)
+	var/obj/item/mmi/digital/posibrain/loose_brain = new(pod)
+	TEST_ASSERT(!pod.can_launch_payload(null), "A loose positronic brain bypassed the requirement to be carried.")
+	qdel(loose_brain)
+	var/obj/item/holder/diona/held_nymph = new(ipc)
+	var/mob/living/carbon/alien/diona/nymph = new(held_nymph)
+	held_nymph.contained = nymph
+	TEST_ASSERT(ipc.put_in_hands(held_nymph), "The IPC could not hold the nymph.")
+	TEST_ASSERT(pod.can_launch_payload(null), "A nymph carried in a holder prevented launch.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 1, "A carried nymph occupied a passenger slot.")
+	nymph.forceMove(pod)
+	TEST_ASSERT(!pod.can_launch_payload(null), "A loose nymph bypassed the requirement to be carried.")
+	nymph.forceMove(held_nymph)
+	qdel(nymph)
+	qdel(held_nymph)
 	var/mob/living/carbon/human/carried_person = new(ipc)
 	TEST_ASSERT(!pod.can_launch_payload(null), "A carried person bypassed the separate-seat requirement.")
 	qdel(carried_person)
@@ -1534,12 +1719,113 @@
 	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "The body components changed the number of seated passengers.")
 	TEST_ASSERT(pod.can_launch_payload(null), "The gestalt's own nymphs prevented launch.")
 	var/mob/living/carbon/alien/diona/foreign_nymph = new(gestalt)
-	TEST_ASSERT(!pod.can_launch_payload(null), "A carried foreign nymph was mistaken for part of the gestalt.")
+	TEST_ASSERT(pod.can_launch_payload(null), "A carried foreign nymph prevented launch.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "A carried foreign nymph occupied a third passenger slot.")
 	qdel(foreign_nymph)
 	qdel(pod)
 	qdel(ipc)
 	qdel(gestalt)
-	TEST_PASS("Installed brain mobs and constituent nymphs do not occupy seats; separately carried mobs remain rejected.")
+	TEST_PASS("Installed brains, carried positronics, and carried nymphs do not occupy seats; loose cargo and hidden people remain rejected.")
+	return TRUE
+
+/datum/unit_test/personnel_pod_mechs
+	name = "CARGO: A mech fills the personnel pod and carries all its internal occupants without extra slots"
+	groups = list("map", "overmap")
+
+/datum/unit_test/personnel_pod_mechs/start_test()
+	var/test_z = get_supply_test_z()
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/structure/supply_pod/personnel/pod = new(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	var/mob/living/carbon/human/passenger = new(locate(7, 8, test_z))
+	TEST_ASSERT(pod.board_person(passenger, passenger), "The human passenger could not board.")
+	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
+	TEST_ASSERT(computer.schedule_launch(receiver, "send", list(), null), "The launch could not be scheduled.")
+	var/mob/living/heavy_vehicle/premade/ripley/mech = new(locate(8, 7, test_z))
+	var/mob/living/carbon/human/pilot = new(locate(8, 6, test_z), SPECIES_IPC_G1)
+	mech.hatch_closed = FALSE
+	TEST_ASSERT(mech.enter(pilot, TRUE), "The IPC pilot could not enter the test mech.")
+	var/obj/item/mmi/digital/posibrain/carried_brain = new(pilot)
+	TEST_ASSERT(pilot.put_in_hands(carried_brain), "The mech pilot could not hold the positronic brain.")
+	var/obj/item/holder/diona/held_nymph = new(pilot)
+	var/mob/living/carbon/alien/diona/nymph = new(held_nymph)
+	held_nymph.contained = nymph
+	TEST_ASSERT(pilot.put_in_hands(held_nymph), "The mech pilot could not hold the nymph.")
+	mech.Move(get_turf(pod), NORTH)
+	TEST_ASSERT(mech.loc != pod, "A mech boarded a pod that already held a human passenger.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 1, "A rejected mech changed the occupied pod's capacity.")
+	TEST_ASSERT(pod.eject_person(passenger), "The human could not leave during the countdown.")
+	passenger.forceMove(locate(7, 8, test_z))
+	mech.Move(get_turf(pod), NORTH)
+	TEST_ASSERT_EQUAL(mech.loc, pod, "The mech did not board the empty pod during its countdown.")
+	TEST_ASSERT_EQUAL(pilot.loc, mech, "Boarding the pod removed the mech's pilot.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "The mech did not occupy both passenger slots.")
+	TEST_ASSERT(pod.can_launch_payload(null), "A legitimate mech pilot or their carried companions prevented launch.")
+	var/examine_text = jointext(pod.get_examine_text(passenger, 1, TRUE), "\n")
+	TEST_ASSERT(findtext(examine_text, "examine_passenger=[REF(mech)]"), "The pod's examine text did not list its mech passenger.")
+	var/obj/item/storage/backpack/compartment = new(mech)
+	var/mob/living/carbon/human/inside_passenger = new(compartment)
+	TEST_ASSERT(pod.can_launch_payload(null), "An additional person inside a mech compartment prevented launch.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 2, "The mech's internal passenger was counted separately.")
+	TEST_ASSERT(!pod.board_person(passenger, passenger), "A human could board alongside a mech that fills the pod.")
+	passenger.forceMove(pod)
+	TEST_ASSERT(!pod.can_launch_payload(null), "A forced human passenger outside the mech bypassed its full capacity.")
+	passenger.forceMove(locate(7, 8, test_z))
+	var/mob/living/heavy_vehicle/premade/ripley/second_mech = new(locate(9, 8, test_z))
+	second_mech.Move(get_turf(pod), WEST)
+	TEST_ASSERT(second_mech.loc != pod, "A full pod admitted another mech.")
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(pod.complete_scheduled_launch(), "The pod could not launch with a mech and its internal occupants.")
+	mech.relaymove(pilot, NORTH)
+	TEST_ASSERT_EQUAL(mech.loc, pod, "The pilot drove the mech out of an airborne pod.")
+	TEST_ASSERT(!mech.Move(get_turf(receiver), SOUTH), "Direct movement escaped the airborne pod.")
+	mech.eject(pilot, TRUE)
+	TEST_ASSERT_EQUAL(pilot.loc, mech, "The pilot ejected through an airborne pod.")
+	TEST_ASSERT_EQUAL(get_area(pilot), get_area(receiver), "The mech pilot lost their mapped transit area.")
+	pod.arrival_time = world.time
+	pod.process(1)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.current_endpoint, platform, "The mech pod did not land at its destination.")
+	TEST_ASSERT_EQUAL(pilot.loc, mech, "Landing removed the pilot from the mech.")
+	TEST_ASSERT_EQUAL(inside_passenger.loc, compartment, "The mech's internal passenger was lost during transit.")
+	mech.relaymove(pilot, NORTH)
+	TEST_ASSERT_EQUAL(mech.loc, get_turf(platform), "The pilot could not leave the docked pod with their mech.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 0, "The departing mech did not release both passenger slots.")
+	TEST_ASSERT(pod.open && !pod.density, "The emptied personnel pod did not reopen.")
+	inside_passenger.forceMove(get_turf(platform))
+	qdel(compartment)
+	TEST_ASSERT(pod.board_mech(mech), "The mech could not board again while docked.")
+	pod.pod_state = SUPPLY_POD_IN_TRANSIT
+	qdel(mech)
+	TEST_ASSERT(!QDELETED(pilot) && pilot.loc == pod, "Destroying a contained mech lost its pilot or ejected them outside the airborne pod.")
+	TEST_ASSERT_EQUAL(pod.get_used_capacity(), 1, "The destroyed mech did not release its slot to its surviving pilot.")
+	pod.pod_state = SUPPLY_POD_DOCKED
+	second_mech.forceMove(get_step(platform, EAST))
+	TEST_ASSERT(!pod.board_mech(second_mech), "Another mech boarded alongside the surviving human pilot.")
+	TEST_ASSERT(pod.eject_person(pilot), "The surviving pilot could not leave the pod.")
+	TEST_ASSERT(pod.board_mech(second_mech), "Another mech could not board after the pod was emptied.")
+	qdel(pod)
+	TEST_ASSERT(!QDELETED(second_mech) && !QDELETED(pilot), "Deleting the pod destroyed its mech or passenger.")
+	TEST_ASSERT_EQUAL(second_mech.loc, get_turf(platform), "Deleting the pod did not release its mech.")
+	TEST_ASSERT_EQUAL(pilot.loc, get_turf(platform), "Deleting the pod did not release its surviving passenger.")
+	qdel(nymph)
+	qdel(held_nymph)
+	qdel(carried_brain)
+	qdel(mech)
+	qdel(second_mech)
+	qdel(pilot)
+	qdel(inside_passenger)
+	qdel(passenger)
+	qdel(computer)
+	qdel(platform)
+	qdel(receiver)
+	TEST_PASS("A mech requires an empty pod, fills both slots, and carries every internal occupant without counting them separately.")
 	return TRUE
 
 /datum/unit_test/personnel_pod_pad_transfer

@@ -22,9 +22,9 @@
 			return controller.connect_platform(src, user)
 	return ..()
 
-/obj/structure/machinery/supply_endpoint/platform/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint)
+/obj/structure/machinery/supply_endpoint/platform/has_valid_connection(obj/structure/machinery/supply_endpoint/target = linked_endpoint, check_range = TRUE)
 	if(linked_horizon)
-		return linked_horizon.has_bay_route(target, src)
+		return linked_horizon.has_bay_route(target, src, check_range)
 	return ..()
 
 /obj/structure/machinery/supply_endpoint/platform/is_valid_endpoint_type(obj/structure/machinery/supply_endpoint/target)
