@@ -33,3 +33,4 @@
 	H.drop_r_hand()
 	to_chat(H, SPAN_DANGER("Your mind is filled by an acute pain making you drop what you're holding!"))
 	H.flash_pain(50)
+	try_deal_psychic_damage(H, user, psi_damage = -6, psi_sensitivity_multiplier = -1, adpi_chance = 5, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)

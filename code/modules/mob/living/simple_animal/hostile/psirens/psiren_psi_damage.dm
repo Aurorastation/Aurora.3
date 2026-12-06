@@ -56,6 +56,24 @@
 		"The nearest airlock suddenly seems very important.",
 		"Someone is calling for help outside!")
 
+/// Generic psi-damage variant used by psionic powers (Loners/event psions) rather than Psirens.
+/datum/moodlet/psiren_psi_damage/psionic_assault
+	moodlet_descriptor = "telepathic trauma."
+	duration = 10.0 MINUTES
+	cursed_messages = list(
+		"YOUR THOUGHTS ARE NOT YOUR OWN.",
+		"SOMETHING IS SCRAPING AGAINST THE INSIDE OF YOUR SKULL.",
+		"EVERYONE AROUND YOU CAN HEAR WHAT YOU ARE THINKING.",
+		"YOU CANNOT TRUST YOUR OWN EYES.",
+		"YOUR HANDS ARE SHAKING AND YOU DON'T KNOW WHY.",
+		"THERE IS A STATIC HISS BEHIND YOUR THOUGHTS.",
+		"YOU FORGOT WHAT YOU WERE DOING A SECOND AGO.",
+		"SOMEONE IS WATCHING FROM BEHIND YOUR EYES.",
+		"YOUR HEAD FEELS LIKE IT IS SPLITTING OPEN.",
+		"YOU NEED TO GET OUT OF HERE RIGHT NOW.",
+		"EVERY SOUND IS TOO LOUD.",
+		"YOUR MEMORY IS SLIPPING THROUGH YOUR FINGERS.")
+
 /datum/moodlet/psiren_psi_damage/get_moodlet_descriptor()
 	// This SHOULD exist but I'm doing my due diligence in checking.
 	var/mob/grandparent = astype(astype(morale_component?.resolve(), MORALE_COMPONENT)?.parent, /mob)
@@ -80,6 +98,11 @@
 	// Immunity from telepathy will fully negate the psychic damage (but not physical damage) component.
 	// This is getting checked before the morale_comp because I want to give Active Psi Protection a chance to give the player feedback that a psychic effect occurred.
 	if (!istype(victim) || victim.stat == DEAD || victim.is_psi_blocked(attacker, FALSE))
+		return FALSE
+
+	var/cancelled = FALSE
+	SEND_SIGNAL(victim, COMSIG_PSI_DAMAGE_INCOMING, attacker, &psi_damage, &psi_sensitivity_multiplier, &adpi_chance, &cancelled)
+	if (cancelled)
 		return FALSE
 
 	// A morale component is also required for psychic damage.

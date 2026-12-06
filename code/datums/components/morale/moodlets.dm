@@ -42,9 +42,9 @@ ABSTRACT_TYPE(/datum/moodlet)
 	VAR_PRIVATE/datum/weakref/morale_component
 
 /datum/moodlet/New(datum/component/morale/_morale_component, set_points)
-	time_to_die = duration + REALTIMEOFDAY
 	morale_component = WEAKREF(_morale_component)
 	if (set_points) morale_modifier = set_points
+	time_to_die = get_effective_duration() + REALTIMEOFDAY
 	_morale_component.add_morale_points(morale_modifier)
 	send_initial_description(_morale_component.parent)
 
@@ -84,8 +84,16 @@ ABSTRACT_TYPE(/datum/moodlet)
 	// Then set the current morale points to the new ones.
 	morale_modifier = new_modifier
 
+/datum/moodlet/proc/get_effective_duration()
+	if (morale_modifier >= 0)
+		return duration
+	var/datum/component/morale/parent = morale_component?.resolve()
+	if (!parent)
+		return duration
+	return duration * max(0.1, parent.negative_moodlet_duration_mod)
+
 /datum/moodlet/proc/refresh_moodlet()
-	time_to_die = REALTIMEOFDAY + duration
+	time_to_die = REALTIMEOFDAY + get_effective_duration()
 
 /**
  * Returns a descriptor for the moodlet.

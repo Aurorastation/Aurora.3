@@ -1,3 +1,8 @@
+/datum/moodlet/emotional_suggestion
+	moodlet_descriptor = SPAN_GOOD("Experienced a soothing emotional suggestion.")
+	initial_descriptor = null
+	duration = 15 MINUTES
+
 /singleton/psionic_power/emotional_suggestion
 	name = "Emotional Suggestion"
 	desc = "Allows you to psionically commune with the target."
@@ -75,3 +80,15 @@
 		// 25% of the message is scrambled per negative point of psi-sensitivity. Allowing fractional points.
 		var/scrambled_message = stars(text, (abs(target_sensitivity) * 25))
 		to_chat(H, SPAN_NOTICE("A half-formed emotion passes through your mind: <b>[scrambled_message]</b>."))
+
+	switch(text)
+		if("calm", "happiness")
+			var/datum/component/morale/morale_comp = H.GetComponent(MORALE_COMPONENT)
+			if(morale_comp)
+				var/datum/moodlet/suggestion = morale_comp.load_moodlet(/datum/moodlet/emotional_suggestion, 5)
+				suggestion.refresh_moodlet()
+				suggestion.moodlet_descriptor = SPAN_GOOD("Felt a wave of [text] from an outside mind.")
+		if("fear", "stress")
+			try_deal_psychic_damage(H, user, psi_damage = -6, psi_sensitivity_multiplier = -1, adpi_chance = 5, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)
+		if("sadness", "anger", "confusion")
+			try_deal_psychic_damage(H, user, psi_damage = -4, psi_sensitivity_multiplier = -0.5, adpi_chance = 0, moodlet_type = /datum/moodlet/psiren_psi_damage/psionic_assault)
