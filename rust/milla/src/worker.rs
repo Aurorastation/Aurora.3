@@ -17,6 +17,7 @@ pub struct TileResult {
     pub ignition: i8,
     pub after_ignition: i8,
     direction: u8,
+    conducted_from: u8,
     force: f64,
     pub fire: f64,
     pub event: Option<String>,
@@ -44,6 +45,7 @@ impl TileResult {
             && !visuals.is_empty()
             && (overlay(&self.before) || overlay(&self.after));
         if !visual
+            && self.conducted_from == 0
             && self.fire <= 0.0
             && !(self.ignition > 0 && self.after_ignition == 0)
             && self.force < wind_limit
@@ -51,7 +53,7 @@ impl TileResult {
             return None;
         }
         Some(format!(
-            "[{},{},{},{},{:.6e},{:.6e},{}]",
+            "[{},{},{},{},{:.6e},{:.6e},{},{}]",
             p.0,
             p.1,
             p.2,
@@ -62,7 +64,8 @@ impl TileResult {
             } else {
                 self.fire
             },
-            u8::from(visual)
+            u8::from(visual),
+            self.conducted_from
         ))
     }
 
@@ -111,7 +114,7 @@ impl Batch {
                 u16::from_le_bytes(bytes(reader)?),
                 u16::from_le_bytes(bytes(reader)?),
             );
-            let [ignition, after_ignition, direction] = bytes(reader)?;
+            let [ignition, after_ignition, direction, conducted_from] = bytes(reader)?;
             let mut number = || -> io::Result<f64> { Ok(f64::from_le_bytes(bytes(reader)?)) };
             let force = number()?;
             let fire = number()?;
@@ -127,6 +130,7 @@ impl Batch {
                 ignition: ignition as i8,
                 after_ignition: after_ignition as i8,
                 direction,
+                conducted_from,
                 force,
                 fire,
                 event: None,
@@ -200,7 +204,12 @@ impl Solver {
             for n in [p.0, p.1, p.2] {
                 out.write_all(&n.to_le_bytes())?;
             }
-            out.write_all(&[c.ignition as u8, cell.ignition as u8, c.direction])?;
+            out.write_all(&[
+                c.ignition as u8,
+                cell.ignition as u8,
+                c.direction,
+                c.conducted_from,
+            ])?;
             for n in [c.force, c.fire]
                 .iter()
                 .chain(&c.before)
@@ -354,6 +363,7 @@ mod tests {
             ignition: 0,
             after_ignition: 0,
             direction: 4,
+            conducted_from: 0,
             force: 0.0,
             fire: 0.0,
             event: None,
@@ -361,9 +371,15 @@ mod tests {
         assert!(tile
             .effect(pos, &heats, &visuals, 10.0)
             .unwrap()
-            .ends_with(",1]"));
+            .ends_with(",1,0]"));
         tile.before = tile.after.clone();
         assert!(tile.effect(pos, &heats, &visuals, 10.0).is_none());
+        tile.conducted_from = 32;
+        assert!(tile
+            .effect(pos, &heats, &visuals, 10.0)
+            .unwrap()
+            .ends_with(",0,32]"));
+        tile.conducted_from = 0;
         tile.ignition = 1;
         assert!(tile.effect(pos, &heats, &visuals, 10.0).is_some());
         tile.ignition = 0;

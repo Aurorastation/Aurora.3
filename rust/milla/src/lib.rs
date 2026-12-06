@@ -769,7 +769,20 @@ mod tests {
         tile(&mut w, "7,1,1 M 0 1 - - - - - 0.04@1,1,1 300 1:100");
         let a = Position(1, 1, 1);
         let b = Position(7, 1, 1);
-        for _ in 0..20 {
+        let changes = w.step();
+        let receiving = &changes.iter().find(|(p, _)| *p == b).unwrap().1;
+        assert_eq!(receiving.conducted_from, 32); // The hot tile is logically DOWN.
+        assert_eq!(receiving.fire, 0.);
+        assert_eq!(
+            changes
+                .iter()
+                .find(|(p, _)| *p == a)
+                .unwrap()
+                .1
+                .conducted_from,
+            0
+        );
+        for _ in 1..20 {
             w.step();
         }
         let hot = &w.cells[&a].amounts;

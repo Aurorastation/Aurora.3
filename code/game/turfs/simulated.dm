@@ -131,6 +131,7 @@
 		new /obj/effect/decal/cleanable/blood/oil(src)
 
 /turf/simulated/Destroy()
+	QDEL_NULL(milla_heat_particles)
 	// Letting this timer continue to exist can cause runtimes, so we delete it.
 	if (unwet_timer)
 		// deltimer will no-op if the timer is already deleted, so we don't need to check the timer still exists.

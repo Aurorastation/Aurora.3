@@ -22,6 +22,9 @@ const VACUUM_OUTFLOW: f64 = 16.0;
 // Let the pressure gradient feed that outlet through nearby open faces.
 const BREACH_FLOW: f64 = 8.0;
 const BREACH_REACH: u8 = 8;
+// Only show the visual when a hot source is measurably warming the sealed side.
+const CONDUCTED_HEAT_SOURCE_K: f64 = 473.15;
+const CONDUCTED_HEAT_MIN_WARMING_K: f64 = 0.1;
 
 #[derive(Clone)]
 pub struct Cell {
@@ -42,6 +45,7 @@ pub struct Change {
     pub direction: u8,
     pub force: f64,
     pub fire: f64,
+    pub conducted_from: u8,
 }
 
 pub struct Frame {
@@ -289,7 +293,7 @@ impl World {
                     && capacity(&self.heats, &a.amounts) > 0.0
                     && capacity(&self.heats, &b.amounts) > 0.0
                 {
-                    thermal_faces.push((index(p), index(q), barrier));
+                    thermal_faces.push((index(p), index(q), barrier, Some(dir)));
                     self.active.extend([p, q]);
                 }
                 continue;
@@ -376,7 +380,7 @@ impl World {
                 forward += exchange / na;
                 reverse += exchange / nb;
             }
-            thermal_faces.push((i, j, 0.4));
+            thermal_faces.push((i, j, 0.4, None));
             transfers.push((i, j, dir, forward, reverse, pressure_flux));
         }
         let width = self.heats.len() + 1;
@@ -493,7 +497,8 @@ impl World {
         }
 
         let mut heat_delta = vec![0.0; nodes.len()];
-        for (i, j, k) in thermal_faces {
+        let mut conducted = vec![(0, CONDUCTED_HEAT_MIN_WARMING_K); nodes.len()];
+        for (i, j, k, sealed_direction) in thermal_faces {
             let a = &result[i * width..(i + 1) * width];
             let b = &result[j * width..(j + 1) * width];
             let ca = capacity(&self.heats, a);
@@ -502,6 +507,16 @@ impl World {
                 let heat = k.min(1.0) / 6.0 * (b[width - 1] * ca - a[width - 1] * cb) / (ca + cb);
                 heat_delta[i] += heat;
                 heat_delta[j] -= heat;
+                if let Some(dir) = sealed_direction {
+                    let (recipient, source_temp, increase, from) = if heat > 0.0 {
+                        (i, b[width - 1] / cb, heat / ca, DIR[dir])
+                    } else {
+                        (j, a[width - 1] / ca, -heat / cb, DIR[dir ^ 1])
+                    };
+                    if source_temp >= CONDUCTED_HEAT_SOURCE_K && increase > conducted[recipient].1 {
+                        conducted[recipient] = (from, increase);
+                    }
+                }
             }
         }
         let mut output = Vec::new();
@@ -554,6 +569,7 @@ impl World {
                 direction,
                 force,
                 fire,
+                conducted_from: conducted[i].0,
             };
             output.push((p, change));
         }

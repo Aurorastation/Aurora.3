@@ -15,12 +15,12 @@ fn child_transports_then_replays_and_exits_on_eof() {
     assert!(out.status.success());
     let bytes = &out.stdout;
     assert_eq!(u32::from_le_bytes(bytes[..4].try_into().unwrap()), 2);
-    // XYZ + ignition/direction + force/fire + two one-species (moles, energy) vectors.
-    let stride = 6 + 3 + 16 + 2 * 16;
+    // XYZ + ignition/direction/heat source + force/fire + two one-species (moles, energy) vectors.
+    let stride = 6 + 4 + 16 + 2 * 16;
     assert_eq!(bytes.len(), 4 + 2 * stride + 4);
     let mut total = 0.0;
     for tile in bytes[4..4 + 2 * stride].chunks_exact(stride) {
-        let moles = f64::from_le_bytes(tile[41..49].try_into().unwrap());
+        let moles = f64::from_le_bytes(tile[42..50].try_into().unwrap());
         assert!(moles > 0.0 && moles < 90.0);
         total += moles;
     }
