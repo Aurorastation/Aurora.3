@@ -113,6 +113,10 @@
 	. = ..()
 
 	if(viewing_overmap(user) && connected)
+		var/pilot_level = user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+		if(!HAS_TRAIT(user, TRAIT_CAN_PILOT_SHIPS) && pilot_level && (pilot_level - connected.pilot_class) <= 0 && prob(35))
+			direction = turn(direction, pick(45, -45))
+			to_chat(user, SPAN_WARNING("The helm's manual controls buck, veering your burn slightly off-course!"))
 		connected.relaymove(user, direction, accellimit)
 		return 1
 
@@ -262,9 +266,11 @@
 			if(new_turf.x > SSatlas.current_map.overmap_size || new_turf.y > SSatlas.current_map.overmap_size)
 				to_chat(H, SPAN_WARNING("Automated piloting safeties prevent you from going into deep space."))
 				return
-			if(do_after(H, 1 SECOND) && connected.can_combat_roll())
+			var/maneuver_delay = get_combat_maneuver_delay(H)
+			if((!maneuver_delay || do_after(H, maneuver_delay)) && connected.can_combat_roll())
 				visible_message(SPAN_DANGER("[H] tilts the yoke all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
-				connected.combat_roll(ndir)
+				connected.combat_roll(ndir, get_pilot_burn_modifier(H))
+				apply_combat_cooldown_reduction(H, is_roll = TRUE)
 				if(pilot_level && piloting_difference <= 0 && prob(60)) //A lack of difference means skill level (1-4) is less than pilot_class (1-3)
 					ndir = pick(NORTH, SOUTH)
 					connected.forceMove(get_step(connected, ndir))
@@ -316,11 +322,9 @@
 						H.visible_message(SPAN_WARNING("[H] motions strongly at \the [src]"), SPAN_WARNING("The speed picks up faster than anticipated."))
 				else
 					return
-			if(prob(H.confused * 5))
-				params["turn"] = pick("45", "-45")
-			else
-				connected.relaymove(usr, connected.dir, accellimit)
-				addtimer(CALLBACK(src, PROC_REF(refresh_ui)), connected.burn_delay + 1)
+			var/burn_dir = prob(H.confused * 5) ? turn(connected.dir, pick(45, -45)) : connected.dir
+			connected.relaymove(usr, burn_dir, accellimit)
+			addtimer(CALLBACK(src, PROC_REF(refresh_ui)), connected.burn_delay + 1)
 
 		if (action == "turn")
 			var/ndir = text2num(params["turn"])
@@ -329,29 +333,30 @@
 				var/pilot_level = H.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 				var/piloting_difference =  pilot_level - connected.pilot_class
 
+				var/burn_mod = get_pilot_burn_modifier(H)
 				if(connected.can_turn() && pilot_level && piloting_difference <= 0)
 					to_chat(H, SPAN_NOTICE("You feel you can work a turn [ndir == WEST ? "left" : "right"] here..."))
 					if((connected.pilot_class != PILOTING_CLASS_TWO && do_after(H, 3 SECONDS))  || (connected.pilot_class == PILOTING_CLASS_TWO && do_after(H, 1 SECOND)))
-						connected.turn_ship(ndir)
+						connected.turn_ship(ndir, burn_mod)
 						if(prob(60))
-							connected.turn_ship(ndir)
+							connected.turn_ship(ndir, burn_mod)
 							if(connected.pilot_class == PILOTING_CLASS_MAX && prob(70))
-								connected.turn_ship(ndir)
+								connected.turn_ship(ndir, burn_mod)
 								to_chat(H, SPAN_DANGER("Too far!"))
 							H.visible_message(SPAN_WARNING("[H] swerves inaccurately on \the [src]"), SPAN_WARNING("You're imprecise and make a wider turn."))
 						addtimer(CALLBACK(src, PROC_REF(refresh_ui)), min(connected.vessel_mass / 10, 1) SECONDS + 1)
 
 					else // When moving/interrupted mid-action, always get worse result
-						connected.turn_ship(ndir)
-						connected.turn_ship(ndir)
+						connected.turn_ship(ndir, burn_mod)
+						connected.turn_ship(ndir, burn_mod)
 						if(prob(70))
-							connected.turn_ship(ndir)
+							connected.turn_ship(ndir, burn_mod)
 							to_chat(H, SPAN_DANGER("Damn it!"))
 						H.visible_message(SPAN_WARNING("[H] swerves loosely on \the [src]."), SPAN_WARNING("Your negligence overshoots the turning."))
 						addtimer(CALLBACK(src, PROC_REF(refresh_ui)), min(connected.vessel_mass / 10, 1) SECONDS + 1)
 
 				else if(connected.can_turn()) // Normal, w/o penalty
-					connected.turn_ship(ndir)
+					connected.turn_ship(ndir, burn_mod)
 					addtimer(CALLBACK(src, PROC_REF(refresh_ui)), min(connected.vessel_mass / 10, 1) SECONDS + 1)
 			else if(connected.can_turn()) // For AI and robots
 				connected.turn_ship(ndir)
@@ -361,9 +366,11 @@
 			var/ndir = text2num(params["combat_turn"])
 			if(ishuman(usr))
 				var/mob/living/carbon/human/H = usr
-				if(do_after(H, 1 SECOND) && connected.can_combat_turn())
+				var/maneuver_delay = get_combat_maneuver_delay(H)
+				if((!maneuver_delay || do_after(H, maneuver_delay)) && connected.can_combat_turn())
 					visible_message(SPAN_DANGER("[H] twists the yoke all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
-					connected.combat_turn(ndir)
+					connected.combat_turn(ndir, get_pilot_burn_modifier(H))
+					apply_combat_cooldown_reduction(H, is_roll = FALSE)
 			if(issilicon(usr))
 				var/mob/living/silicon/H = usr
 				if(do_after(H, 1 SECOND) && connected.can_combat_turn())
@@ -410,6 +417,30 @@
 
 /obj/structure/machinery/computer/ship/helm/proc/refresh_ui()
 	SStgui.update_uis(src)
+
+/obj/structure/machinery/computer/ship/helm/proc/get_pilot_burn_modifier(mob/user)
+	var/pilot_level = user?.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+	if(isnull(pilot_level))
+		return 1
+	return max(0.5, 1 - (pilot_level - SKILL_LEVEL_FAMILIAR) * 0.15)
+
+/obj/structure/machinery/computer/ship/helm/proc/get_combat_maneuver_delay(mob/user)
+	var/pilot_level = user?.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+	if(isnull(pilot_level))
+		return 1 SECOND
+	return max(0, (SKILL_LEVEL_PROFESSIONAL - pilot_level) * 0.5 SECONDS)
+
+/obj/structure/machinery/computer/ship/helm/proc/apply_combat_cooldown_reduction(mob/user, is_roll = FALSE)
+	var/pilot_level = user?.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+	if(isnull(pilot_level) || pilot_level <= SKILL_LEVEL_UNFAMILIAR)
+		return
+	var/reduction_ratio = clamp((pilot_level - SKILL_LEVEL_UNFAMILIAR) * 0.1, 0, 0.5)
+	if(is_roll)
+		var/cooldown = min(connected.vessel_mass / 100, 100) SECONDS
+		connected.last_combat_roll -= cooldown * reduction_ratio
+	else
+		var/cooldown = min(connected.vessel_mass / 200, 20) SECONDS
+		connected.last_combat_turn -= cooldown * reduction_ratio
 
 /obj/structure/machinery/computer/ship/navigation
 	name = "navigation console"

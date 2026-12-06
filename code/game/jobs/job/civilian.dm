@@ -354,10 +354,6 @@
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
-	)
-
 /obj/outfit/job/operations_manager
 	name = "Operations Manager"
 	jobtype = /datum/job/operations_manager
@@ -457,9 +453,7 @@
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
-	)
+	can_pilot_ships = TRUE
 
 /obj/outfit/job/mining
 	name = "Shaft Miner"
