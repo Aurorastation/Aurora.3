@@ -109,9 +109,7 @@
 
 	var/datum/say_message/msg = owner.build_say_message(speech_text)
 	for (var/mob/player_mob in listening)
-		if (!player_mob.client || !player_mob.GetComponent(MORALE_COMPONENT))
-			continue
-		if (!listener_understands_speech(owner, player_mob, msg))
+		if (!player_mob.client || !player_mob.GetComponent(MORALE_COMPONENT) || !listener_understands_speech(owner, player_mob, msg))
 			continue
 		UNLINT(offer_moodlet(owner, player_mob, moodlet_value, is_targeted = FALSE, trigger_stand_fast = trigger_stand_fast))
 
