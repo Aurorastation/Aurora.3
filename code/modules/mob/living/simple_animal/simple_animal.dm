@@ -590,8 +590,6 @@
 
 			if (!try_make_grab(M))
 				return
-			if(!M.pay_grab_cost())
-				return
 
 			LAssailant = WEAKREF(M)
 

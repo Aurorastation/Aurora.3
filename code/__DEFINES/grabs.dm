@@ -1,5 +1,3 @@
-#define GRAB_STAMINA_COST 10
-
 #define GRAB_STOP_MOVE 		BITFLAG(0)	// Stops the grabbed person from moving.
 #define GRAB_FORCE_STAND	BITFLAG(1)  // Forces the grabbed person to stand.
 #define GRAB_REVERSE_FACING	BITFLAG(2)	// Forces the grabbed person to face away from the assailant.
