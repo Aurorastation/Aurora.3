@@ -217,6 +217,7 @@
 			species_restricted = (S.name in job.blacklisted_species)
 
 		var/datum/citizenship/C = SSrecords.citizenships[pref.citizenship]
+		var/disability_restriction = job.get_disability_restriction(pref)
 		if(!species_restricted && C.job_species_blacklist[job.title] && (pref.species in C.job_species_blacklist[job.title]))
 			species_restricted = TRUE
 
@@ -224,6 +225,13 @@
 			status = "SPECIES RESTRICTED"
 		else if(job.check_citizenship_in_preferences && job.blacklisted_citizenship && (C.name in job.blacklisted_citizenship))
 			status = "BACKGROUND RESTRICTED"
+		else if(disability_restriction)
+			status = disability_restriction
+			display_title = pref.GetPlayerAltTitle(job)
+			for(var/title in available)
+				if(!job.get_disability_restriction(pref, title))
+					alt_title_ref = REF(job)
+					break
 		else
 			var/list/missing_skills = list()
 			for(var/key, value in job.skill_requirements)
@@ -328,10 +336,15 @@
 		if (!job)
 			return ..()
 		var/list/choices = pref.GetValidTitles(job)
+		for(var/title in choices)
+			if(job.get_disability_restriction(pref, title))
+				choices -= title
 		if(!LAZYLEN(choices))
-			return ..()// should never happen
-		var/choice = input("Choose a title for [job.title]. Be aware that choosing an alternative title does not absolve you from the job's regular duties!", "Choose Title", pref.GetPlayerAltTitle(job)) as anything in choices|null
-		if(choice && CanUseTopic(user))
+			return ..()
+		var/current_title = pref.GetPlayerAltTitle(job)
+		var/default_title = (current_title in choices) ? current_title : choices[1]
+		var/choice = input("Choose a title for [job.title]. Be aware that choosing an alternative title does not absolve you from the job's regular duties!", "Choose Title", default_title) as anything in choices|null
+		if(choice && CanUseTopic(user) && (choice in pref.GetValidTitles(job)) && !job.get_disability_restriction(pref, choice))
 			SetPlayerAltTitle(job, choice)
 			return TOPIC_REFRESH_UPDATE_PREVIEW
 
