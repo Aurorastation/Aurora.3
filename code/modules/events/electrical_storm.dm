@@ -34,16 +34,63 @@
 	for(var/obj/structure/machinery/power/apc/valid_apc in SSmachinery.apc_units)
 		if((valid_apc.z in affecting_z) && !valid_apc.is_critical)
 			valid_apcs += valid_apc
-	for(var/mob/living/carbon/human/victim_ipc in GLOB.human_mob_list)
-		if(!isipc(victim_ipc))
+	for(var/mob/living/carbon/human/victim in GLOB.human_mob_list)
+		if(victim.stat == DEAD)
 			continue
-		if(!(victim_ipc.z in affecting_z))
+		var/turf/victim_turf = get_turf(victim)
+		if(!victim_turf || !(victim_turf.z in affecting_z))
 			continue
-		var/obj/item/organ/internal/machine/posibrain/brain = victim_ipc.internal_organs_by_name[BP_BRAIN]
-		if(istype(brain))
-			to_chat(victim_ipc, SPAN_MACHINE_WARNING("A jolt of ambient electricity rumbles through your circuitry! Your processors go to work putting the bits back together..."))
-			brain.brain_scrambling += rand(severity * 35, severity * 45)
+		affect_victim(victim)
 	endWhen = (severity * 35) + startWhen
+
+/// Applies electrical storm interference to synthetic brains, assisted brains, cybernetic eyes, and mechanical hearts.
+/datum/event/electrical_storm/proc/affect_victim(mob/living/carbon/human/victim)
+	var/obj/item/organ/internal/brain = victim.internal_organs_by_name[BP_BRAIN]
+	if(isipc(victim) && istype(brain, /obj/item/organ/internal/machine/posibrain))
+		var/obj/item/organ/internal/machine/posibrain/posibrain = brain
+		to_chat(victim, SPAN_MACHINE_WARNING("A jolt of ambient electricity rumbles through your circuitry! Your processors go to work putting the bits back together..."))
+		posibrain.brain_scrambling += rand(severity * 35, severity * 45)
+		return // IPCs ONLY do this. They would otherwise get spammed even more.
+	else if(istype(brain, /obj/item/organ/internal/brain) && (brain.status & ORGAN_ASSISTED))
+		to_chat(victim, SPAN_WARNING("A jolt of ambient electricity surges through your [brain.name], scrambling your thoughts!"))
+		victim.confused += rand(severity * 6, severity * 12)
+		victim.make_dizzy(rand(severity * 110, severity * 160))
+		victim.make_jittery(rand(severity * 110, severity * 160))
+		victim.hallucination += rand(severity * 8, severity * 15)
+
+	var/obj/item/organ/internal/eyes/eyes = victim.internal_organs_by_name[BP_EYES]
+	if(istype(eyes) && BP_IS_ROBOTIC(eyes))
+		to_chat(victim, SPAN_WARNING("Static crackles across your vision as ambient electricity interferes with your [eyes.name]!"))
+		eyes.take_surge_damage(rand(severity * 8, severity * 15) * eyes.emp_coeff)
+
+	var/obj/item/organ/internal/heart/heart = victim.internal_organs_by_name[BP_HEART]
+	if(istype(heart) && BP_IS_ROBOTIC(heart))
+		to_chat(victim, SPAN_DANGER("Your [heart.name] skips a beat and sputters as ambient electricity surges through your chest!"))
+		heart.take_surge_damage(rand(severity * 10, severity * 20) * heart.emp_coeff)
+
+	for(var/list/arm_check in list(list(victim.l_hand, BP_L_ARM, BP_L_HAND), list(victim.r_hand, BP_R_ARM, BP_R_HAND)))
+		var/obj/item/held_item = arm_check[1]
+		if(!held_item)
+			continue
+		for(var/i = 2, i <= length(arm_check), i++)
+			var/obj/item/organ/external/arm = victim.get_organ(arm_check[i])
+			if(arm && BP_IS_ROBOTIC(arm))
+				victim.visible_message(
+					SPAN_DANGER("[victim] drops \the [held_item] as their [arm.name] spasms from the electrical surge!"),
+					SPAN_DANGER("Your [arm.name] spasms from the electrical surge, making you drop \the [held_item]!")
+				)
+				victim.drop_from_inventory(held_item)
+				break
+
+	for(var/leg_tag in list(BP_L_LEG, BP_R_LEG, BP_L_FOOT, BP_R_FOOT))
+		var/obj/item/organ/external/leg = victim.get_organ(leg_tag)
+		if(leg && BP_IS_ROBOTIC(leg))
+			victim.visible_message(
+				SPAN_DANGER("[victim]'s [leg.name] gives out, sending them crashing to the floor!"),
+				SPAN_DANGER("Your [leg.name] locks up from the electrical surge, sending you crashing to the floor!")
+			)
+			victim.Weaken(rand(severity * 2, severity * 4))
+			break
 
 /datum/event/electrical_storm/end(faked)
 	..()
