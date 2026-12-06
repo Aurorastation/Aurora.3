@@ -85,7 +85,8 @@
 		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
 		return
 
-	owner.say(speech_text)
+	if (!owner.say(speech_text))
+		return
 	var/datum/component/skill/leadership/leadership_skill = owner.GetComponent(LEADERSHIP_SKILL_COMPONENT)
 	if (!leadership_skill)
 		return
@@ -106,37 +107,18 @@
 		leadership_skill.next_stand_fast = world.time + leadership_skill.stand_fast_cooldown
 		leadership_skill.rallied_allies.Cut()
 
-	var/rallied_count = 0
-	var/stand_fast_tagged = FALSE
+	var/datum/say_message/msg = owner.build_say_message(speech_text)
 	for (var/mob/player_mob in listening)
-		var/datum/component/morale/receiver_morale = player_mob.GetComponent(MORALE_COMPONENT)
-		if (!receiver_morale)
+		if (!player_mob.client || !player_mob.GetComponent(MORALE_COMPONENT))
 			continue
-
-		rallied_count++
-		if (astype((locate(/datum/moodlet/leadership) in receiver_morale.moodlets), /datum/moodlet)?.get_morale_modifier() >= moodlet_value)
-			receiver_morale.load_moodlet(/datum/moodlet/leadership)?.refresh_moodlet()
-		else
-			var/datum/moodlet/speech = receiver_morale.load_moodlet(/datum/moodlet/leadership, moodlet_value)
-			speech.refresh_moodlet()
-			speech.moodlet_descriptor += " from [owner.name]."
-
-		if (trigger_stand_fast)
-			apply_stand_fast(player_mob, receiver_morale)
-			if (ishuman(player_mob))
-				leadership_skill.rallied_allies |= WEAKREF(player_mob)
-				stand_fast_tagged = TRUE
+		if (!listener_understands_speech(owner, player_mob, msg))
+			continue
+		UNLINT(offer_moodlet(owner, player_mob, moodlet_value, is_targeted = FALSE, trigger_stand_fast = trigger_stand_fast))
 
 	if (trigger_stand_fast)
 		var/datum/component/morale/owner_morale = owner.GetComponent(MORALE_COMPONENT)
 		if (owner_morale)
 			apply_stand_fast(owner, owner_morale)
-		if (stand_fast_tagged)
-			leadership_skill.stand_fast_end = world.time + 90 SECONDS
-			START_PROCESSING(SSprocessing, leadership_skill)
-
-	if (rallied_count)
-		to_chat(owner, SPAN_NOTICE("Your speech rallies [rallied_count] [rallied_count == 1 ? "person" : "people"]."))
 
 /datum/action/leadership/proc/apply_stand_fast(mob/living/target, datum/component/morale/morale_comp)
 	var/datum/moodlet/rally = morale_comp.load_moodlet(/datum/moodlet/leadership_rally, 2)
@@ -162,6 +144,9 @@
 
 	owner.visible_message(SPAN_NOTICE("[owner] prepares to deliver a speech."))
 	var/speech_type = GET_SPEECH_TYPE(owner)
+	if (!speech_type)
+		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
+		return
 	var/speech_text = GET_SPEECH_TEXT(owner)
 	if (!speech_text)
 		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
@@ -172,17 +157,25 @@
 			if (get_dist(owner, target) >= 7)
 				to_chat(owner, SPAN_NOTICE("You must be closer to [target] to give them words of encouragement"))
 				return
-			owner.say(speech_text)
+			if (!owner.say(speech_text))
+				return
 		if ("Whisper")
 			if (get_dist(owner, target) >= 2)
 				to_chat(owner, SPAN_NOTICE("You must be adjacent to [target] to whisper them words of encouragement"))
 				return
-			owner.whisper(speech_text)
+			if (!owner.whisper(speech_text))
+				return
 		if ("Emote")
 			if (get_dist(owner, target) >= 7)
 				to_chat(owner, SPAN_NOTICE("You must be closer to [target] to give them words of encouragement"))
 				return
 			owner.emote(speech_text)
+
+	if (speech_type != "Emote")
+		var/datum/say_message/msg = owner.build_say_message(speech_text)
+		if (!listener_understands_speech(owner, target, msg))
+			to_chat(owner, SPAN_NOTICE("[target] cannot understand your speech."))
+			return
 
 	var/datum/component/skill/leadership/leadership_skill = owner.GetComponent(LEADERSHIP_SKILL_COMPONENT)
 	if (!leadership_skill)
@@ -191,6 +184,19 @@
 	var/moodlet_value = leadership_skill.moodlet_value_per_rank * (leadership_skill.skill_level - 1) * leadership_skill.single_target_bonus_mod
 	SEND_SIGNAL(owner, COMSIG_GET_LEADERSHIP_MODIFIERS, &moodlet_value)
 	if (!moodlet_value)
+		return
+
+	UNLINT(offer_moodlet(owner, target, moodlet_value, is_targeted = TRUE))
+
+/datum/action/leadership/proc/offer_moodlet(mob/owner, mob/target, moodlet_value, is_targeted = FALSE, trigger_stand_fast = FALSE)
+	set waitfor = FALSE
+	if (!target?.client || !owner)
+		return
+
+	if (tgui_alert(target.client, "Would you like to accept the morale modifier from [owner]'s speech?", "Accept Encouragement", list("Yes", "No")) != "Yes")
+		return
+
+	if (QDELETED(target) || QDELETED(owner))
 		return
 
 	var/datum/component/morale/target_morale = target.GetComponent(MORALE_COMPONENT)
@@ -204,19 +210,30 @@
 		speech.refresh_moodlet()
 		speech.moodlet_descriptor += " from [owner.name]."
 
-	// Trained+: Second Wind targeted stamina & pain recovery (and Professional psychic cleanse)
-	if (leadership_skill.skill_level >= SKILL_LEVEL_TRAINED && world.time >= leadership_skill.next_second_wind && ishuman(target))
-		var/mob/living/carbon/human/H = target
-		leadership_skill.next_second_wind = world.time + leadership_skill.second_wind_cooldown
-		if (H.max_stamina > 0)
-			H.stamina = clamp(H.stamina + 25, 0, H.max_stamina)
-			H.hud_used?.move_intent?.update_move_icon(H)
-		H.adjustHalLoss(-10)
-		H.balloon_alert(H, "Second wind!")
-		to_chat(H, SPAN_GOOD("You catch your second wind from [owner]'s encouragement!"))
-		if (leadership_skill.skill_level >= SKILL_LEVEL_PROFESSIONAL && target_morale.cleanse_worst_negative_moodlet())
-			to_chat(H, SPAN_GOOD("Your mind clears as [owner]'s words steady your resolve!"))
-			to_chat(owner, SPAN_NOTICE("Your words help [H] shake off a bout of psychic trauma."))
+	var/datum/component/skill/leadership/leadership_skill = owner.GetComponent(LEADERSHIP_SKILL_COMPONENT)
+	if (QDELETED(leadership_skill))
+		return
+
+	if (is_targeted)
+		// Trained+: Second Wind targeted stamina & pain recovery (and Professional psychic cleanse)
+		if (leadership_skill.skill_level >= SKILL_LEVEL_TRAINED && world.time >= leadership_skill.next_second_wind && ishuman(target))
+			var/mob/living/carbon/human/H = target
+			leadership_skill.next_second_wind = world.time + leadership_skill.second_wind_cooldown
+			if (H.max_stamina > 0)
+				H.stamina = clamp(H.stamina + 25, 0, H.max_stamina)
+				H.hud_used?.move_intent?.update_move_icon(H)
+			H.adjustHalLoss(-10)
+			H.balloon_alert(H, "Second wind!")
+			to_chat(H, SPAN_GOOD("You catch your second wind from [owner]'s encouragement!"))
+			if (leadership_skill.skill_level >= SKILL_LEVEL_PROFESSIONAL && target_morale.cleanse_worst_negative_moodlet())
+				to_chat(H, SPAN_GOOD("Your mind clears as [owner]'s words steady your resolve!"))
+				to_chat(owner, SPAN_NOTICE("Your words help [H] shake off a bout of psychic trauma."))
+	else if (trigger_stand_fast)
+		apply_stand_fast(target, target_morale)
+		if (ishuman(target))
+			leadership_skill.rallied_allies |= WEAKREF(target)
+			leadership_skill.stand_fast_end = max(leadership_skill.stand_fast_end, world.time + 90 SECONDS)
+			START_PROCESSING(SSprocessing, leadership_skill)
 
 /**
  * Component used for the Leadership Skill.

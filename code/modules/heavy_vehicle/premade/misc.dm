@@ -26,6 +26,7 @@
 
 /obj/item/mech_component/propulsion/tracks
 	name = "tracks"
+	obstacle_pass_flags = NONE
 	exosuit_desc_string = "armored tracks"
 	desc = "A classic brought back. The Hephaestus' Landmaster class tracks are impervious to most damage and can maintain top speed regardless of load. Watch out for corners."
 	icon_state = "tracks"

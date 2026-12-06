@@ -354,6 +354,11 @@
 				usr.client.drop_item()
 
 		if("up hint")
+			if(modifiers["alt"])
+				if(isliving(usr))
+					var/mob/living/looker = usr
+					looker.look_down_open_space(get_turf(looker))
+				return
 			if(modifiers["shift"])
 				if(ishuman(usr))
 					var/mob/living/carbon/human/H = usr

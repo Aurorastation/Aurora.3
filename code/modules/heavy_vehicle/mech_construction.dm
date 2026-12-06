@@ -50,8 +50,6 @@
 	if(!legs)
 		return
 
-	pass_flags &= PASSRAILING //if previously was hoverthrusters, need to update pass flag
-
 	var/obj/structure/heavy_vehicle_frame/frame = dest
 
 	if(istype(frame))
@@ -59,6 +57,7 @@
 
 	legs.forceMove(dest)
 	legs = null
+	update_propulsion_pass_flags()
 
 /mob/living/heavy_vehicle/proc/remove_body(atom/dest)
 	if(!body)

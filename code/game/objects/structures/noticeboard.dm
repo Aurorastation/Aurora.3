@@ -9,6 +9,10 @@
 	var/notice_limit = 20
 	var/base_icon = "nboard"
 
+/obj/structure/noticeboard/get_persistence_hint()
+	var/obj/item/paper/paper_type = /obj/item/paper
+	return persistence_hint("Written paper pinned here remains available between rounds aboard the SCCV Horizon. Blank paper is not saved. Removing a notice cancels its persistence.", initial(paper_type.persistent_objects_expiration_time_days))
+
 /obj/structure/noticeboard/Initialize(mapload)
 	if (mapload)
 		add_papers_from_turf()
@@ -36,7 +40,9 @@
 		user.drop_from_inventory(attacking_item, src)
 		notices++
 		update_icon()
-		SSpersistence.objectsRegisterTrack(attacking_item, ckey(usr.key)) // Add paper to persistent tracker
+		var/obj/item/paper/paper = attacking_item
+		if(!paper.is_blank())
+			SSpersistence.objectsRegisterTrack(paper, ckey(user.key)) // Add non-blank paper to persistent tracker
 		to_chat(user, SPAN_NOTICE("You pin the paper to the noticeboard."))
 	else
 		to_chat(user, SPAN_NOTICE("\The [src] is already full of papers and can not fit another."))
@@ -47,6 +53,7 @@
 // Since Topic() never seems to interact with usr on more than a superficial
 // level, it should be fine to let anyone mess with the board other than ghosts.
 /obj/structure/noticeboard/examine(mob/user, distance, is_adjacent, infix, suffix, show_extended)
+	. = ..()
 	if(is_adjacent)
 		user.face_atom(src)
 		var/dat = "<B>Noticeboard</B><BR>"
@@ -55,8 +62,6 @@
 		user << browse("<HEAD><TITLE>Notices</TITLE></HEAD>[dat]","window=noticeboard")
 		onclose(user, "noticeboard")
 		return TRUE
-	else
-		. = ..()
 
 /obj/structure/noticeboard/Topic(href, href_list)
 	..()
@@ -98,7 +103,7 @@
 	desc = "A board for command to pin actually important information on. As if. Can be locked and unlocked with an appropiate ID."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "comboard0"
-	req_one_access = list(/datum/access/captain::id, /datum/access/cmo::id, /datum/access/hos::id, /datum/access/qm::id, /datum/access/hos::id, /datum/access/ce::id)
+	req_one_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/cmo::id, /datum/access/horizon/hos::id, /datum/access/horizon/qm::id, /datum/access/horizon/hos::id, /datum/access/horizon/ce::id)
 	base_icon = "comboard"
 	notice_limit = 6
 	var/open

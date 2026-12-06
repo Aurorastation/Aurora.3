@@ -43,7 +43,7 @@
 	landmark_tag = "nav_crashed_elyran_tanker_dock_aft_intrepid"
 
 /obj/effect/shuttle_landmark/nav_crashed_elyran_tanker/dock_starboard
-	name = "Aft Dock"
+	name = "Starboard Dock"
 	landmark_tag = "nav_crashed_elyran_tanker_dock_starboard"
 
 /obj/effect/shuttle_landmark/nav_crashed_elyran_tanker/east

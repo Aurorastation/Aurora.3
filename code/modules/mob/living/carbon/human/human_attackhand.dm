@@ -146,6 +146,8 @@
 
 			if (!attempt_grab(M))
 				return
+			if(!M.pay_grab_cost())
+				return
 
 			if(w_uniform)
 				w_uniform.add_fingerprint(M)

@@ -75,7 +75,7 @@
 /obj/item/custom_ka_upgrade/cells/cell04
 	name = "uranium charging KA cell"
 	build_name = "recharging"
-	desc = "A pumpless cell assembly that containes a miniaturized nuclear reactor housed safely inside the assembly. Recharges the cell shortly over time, however deals slightly reduced damage."
+	desc = "A pumpless cell assembly containing a sealed miniaturized nuclear reactor. Recharges automatically without uranium sheets, but deals slightly reduced damage."
 	icon_state = "cell04"
 	firedelay_increase = 0.1 SECONDS
 	damage_increase = -5
@@ -236,8 +236,14 @@
 
 	origin_tech = list(TECH_MATERIAL = 5,TECH_ENGINEERING = 6,TECH_MAGNET = 5,TECH_POWER = 6, TECH_PHORON = 5)
 
-	var/type_to_take = "phoron"
+	var/type_to_take = MATERIAL_PHORON
 	var/charge_per_sheet = 100
+
+/obj/item/custom_ka_upgrade/cells/loader/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	var/singleton/material/fuel = SSmaterials.get_material_by_id(type_to_take)
+	. += "Click this module, or the kinetic accelerator containing it, with [fuel.name] sheets to recharge it. Each click consumes one sheet and adds [charge_per_sheet] charge."
+	. += "It stores up to [cell_increase] charge and only accepts a sheet if there is room for its entire charge. Current charge: [stored_charge]."
 
 /obj/item/custom_ka_upgrade/cells/loader/attackby(obj/item/attacking_item, mob/user)
 
@@ -245,22 +251,19 @@
 
 	if(istype(the_sheet) && the_sheet.default_type == type_to_take)
 
-		var/amount_to_take = 1
 		if(stored_charge + charge_per_sheet > cell_increase)
 			to_chat(user,SPAN_NOTICE("You can't put any more [attacking_item] into \the [src]."))
 			return
 
-		amount_to_take = min(amount_to_take,the_sheet.amount)
-		the_sheet.amount -= amount_to_take
-		stored_charge += amount_to_take*charge_per_sheet
+		var/fuel_name = the_sheet.material.name
+		if(!the_sheet.use(1))
+			return TRUE
+		stored_charge += charge_per_sheet
 
-		user.visible_message(SPAN_NOTICE("\The [user] inserts a sheet [attacking_item] into \the [src]."), \
-			SPAN_NOTICE("You insert a sheet of [attacking_item]s into \the [src]."), \
+		user.visible_message(SPAN_NOTICE("\The [user] inserts a sheet of [fuel_name] into \the [src]."), \
+			SPAN_NOTICE("You insert a sheet of [fuel_name] into \the [src], charging it to [stored_charge]/[cell_increase]."), \
 			SPAN_NOTICE("You hear mechanical whirring."))
-
-
-		if(the_sheet.amount <= 0)
-			qdel(attacking_item)
+		return TRUE
 
 /obj/item/custom_ka_upgrade/cells/loader/uranium
 	name = "uranium loading KA cell"
@@ -275,7 +278,7 @@
 
 	origin_tech = list(TECH_MATERIAL = 5,TECH_ENGINEERING = 6,TECH_MAGNET = 5,TECH_POWER = 6)
 
-	type_to_take = "uranium"
+	type_to_take = MATERIAL_URANIUM
 	charge_per_sheet = 75
 
 /obj/item/custom_ka_upgrade/cells/loader/hydrogen
@@ -292,5 +295,5 @@
 
 	origin_tech = list(TECH_MATERIAL = 4,TECH_ENGINEERING = 5,TECH_MAGNET = 4,TECH_POWER = 4)
 
-	type_to_take = "metallic hydrogen"
+	type_to_take = MATERIAL_HYDROGEN_METALLIC
 	charge_per_sheet = 90

@@ -99,6 +99,10 @@ emp_act
 
 /mob/living/carbon/human/get_armors_by_zone(obj/item/organ/external/def_zone, damage_type, damage_flags)
 	. = ..()
+	// Synthetic chassis plating is the innermost armor layer and is reached after worn protection.
+	var/datum/component/armor/synthetic/chassis_plating = GetComponent(/datum/component/armor/synthetic)
+	if(chassis_plating)
+		. -= chassis_plating
 	if(!def_zone)
 		def_zone = ran_zone()
 	if(!istype(def_zone))
@@ -117,6 +121,8 @@ emp_act
 			var/armor = gear.GetComponent(/datum/component/armor)
 			if(armor)
 				. += armor
+	if(chassis_plating)
+		. += chassis_plating
 
 //this proc returns the Siemens coefficient of electrical resistivity for a particular external organ.
 /mob/living/carbon/human/proc/get_siemens_coefficient_organ(var/obj/item/organ/external/def_zone)
@@ -459,7 +465,7 @@ emp_act
 		var/mob/living/carbon/human/H = hitting_atom
 		H.Weaken(3)
 		Weaken(3)
-		visible_message(SPAN_WARNING("[src] get knocked over by [H]!"), SPAN_WARNING("You get knocked over by [H]!"))
+		visible_message(SPAN_WARNING("[src] gets knocked over by [H]!"), SPAN_WARNING("You get knocked over by [H]!"))
 
 /mob/living/carbon/human/embed(obj/O, def_zone=null, datum/wound/supplied_wound)
 	if(!def_zone) ..()
@@ -555,6 +561,8 @@ emp_act
 			return
 
 	if (!attempt_grab(user))
+		return
+	if(!user.pay_grab_cost())
 		return
 
 	if(src.w_uniform)
