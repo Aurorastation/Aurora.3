@@ -110,6 +110,10 @@
 	/// If a number, transition between the lobby screens with this delay instead of picking just one.
 	var/lobby_transitions = FALSE
 
+	/// If TRUE and `lobby_transitions` is set, a render of the galactic starmap around the current position
+	/// is added as one of the rotating lobby screens. See add_lobby_starmap().
+	var/lobby_starmap = TRUE
+
 	/// If overmap should be used (including overmap space travel override)
 	var/use_overmap = FALSE
 	/// Dimensions of overmap zlevel if overmap is used.

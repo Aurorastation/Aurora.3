@@ -1,6 +1,7 @@
 // internal modules
 mod mapmanip;
 mod misc;
+mod starmap;
 
 use byondapi::prelude::*;
 use eyre::{Context, ContextCompat};
@@ -29,6 +30,72 @@ fn setup_panic_handler() {
         let _ = std::fs::write("./bapi_panic.txt", msg.clone());
         crate::dm_call_stack_trace(msg);
     }))
+}
+
+/// Renders the galactic starmap to a PNG file.
+/// Args: starmap data json, render params json, output png path. See `starmap::RenderParams`.
+/// Returns 1 on success, null on error.
+#[no_mangle]
+pub unsafe extern "C" fn render_starmap_ffi(
+    argc: byondapi::sys::u4c,
+    argv: *mut byondapi::value::ByondValue,
+) -> byondapi::value::ByondValue {
+    setup_panic_handler();
+    let args = unsafe { ::byondapi::parse_args(argc, argv) };
+    let arg = |i: usize| args.get(i).map(ByondValue::clone).unwrap_or_default();
+    match render_starmap(arg(0), arg(1), arg(2)) {
+        Ok(val) => val,
+        Err(info) => {
+            crate::dm_call_stack_trace(format!(
+                "RUST BAPI ERROR render_starmap_ffi() \n {info:#?}"
+            ));
+            ByondValue::null()
+        }
+    }
+}
+
+/// Not to be called from the game server; used by `tools/bapi/starmap.ps1`.
+/// Renders all starmap variants from `tools/bapi/starmap_variants.jsonc` into `out_dir`.
+/// Returns the number of rendered files, or -1 on error (printed to stderr).
+///
+/// # Safety
+/// Both args must be valid null-terminated C strings.
+#[no_mangle]
+pub unsafe extern "system" fn starmap_variants_ffi(
+    repo_root: *const libc::c_char,
+    out_dir: *const libc::c_char,
+) -> i32 {
+    let repo_root = unsafe { std::ffi::CStr::from_ptr(repo_root) }.to_string_lossy();
+    let out_dir = unsafe { std::ffi::CStr::from_ptr(out_dir) }.to_string_lossy();
+    match starmap::variants::render_variants(
+        std::path::Path::new(repo_root.as_ref()),
+        std::path::Path::new(out_dir.as_ref()),
+    ) {
+        Ok(rendered) => {
+            for path in &rendered {
+                println!("rendered: {}", path.display());
+            }
+            rendered.len() as i32
+        }
+        Err(info) => {
+            eprintln!("starmap variants render failed:\n{info:?}");
+            -1
+        }
+    }
+}
+
+fn render_starmap(
+    data: ByondValue,
+    params: ByondValue,
+    out_path: ByondValue,
+) -> eyre::Result<ByondValue> {
+    let data = data.get_string().wrap_err("data arg is not a string")?;
+    let params = params.get_string().wrap_err("params arg is not a string")?;
+    let out_path = out_path
+        .get_string()
+        .wrap_err("out_path arg is not a string")?;
+    starmap::render_to_file(&data, &params, &out_path)?;
+    Ok(ByondValue::new_num(1.0))
 }
 
 ///
