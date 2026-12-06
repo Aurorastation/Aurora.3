@@ -338,7 +338,7 @@
 	if(isturf(loc))
 		var/turf/T = loc
 
-		var/datum/gas_mixture/Environment = T.return_air()
+		var/datum/gas_mixture/Environment = T.milla_read_air()
 
 		if(Environment)
 			if (abs(Environment.temperature - bodytemperature) > 40)

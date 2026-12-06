@@ -68,8 +68,8 @@ GLOBAL_LIST_EMPTY(gamemode_cache)
 	"log_subsystems_fail2topic" = TRUE, // Fail2Topic
 	"log_subsystems_mapfinalization" = TRUE, // Map Finalization
 	"log_subsystems_tgui" = TRUE, // TGUI
-	"log_subsystems_zas" = FALSE, // ZAS
-	"log_subsystems_zas_debug" = FALSE, // ZAS debug
+	"log_subsystems_milla" = FALSE, // MILLA
+	"log_subsystems_milla_debug" = FALSE, // MILLA debug
 	"log_subsystems_http" = TRUE, //HTTP Log
 	"log_subsystems_sentry" = TRUE, //Sentry subsystem self-diagnostics
 
@@ -129,8 +129,8 @@ GLOBAL_LIST_EMPTY(gamemode_cache)
 	"world_subsystems_fail2topic_log" = "subsystems/fail2topic.log",
 	"world_subsystems_mapfinalization_log" = "subsystems/mapfinalization.log",
 	"world_subsystems_tgui" = "subsystems/tgui.log",
-	"world_subsystems_zas" = "subsystems/zas.log",
-	"world_subsystems_zas_debug" = "subsystems/zas.log",
+	"world_subsystems_milla" = "subsystems/milla.log",
+	"world_subsystems_milla_debug" = "subsystems/milla.log",
 	"world_subsystems_http" = "subsystems/http.log",
 	"world_subsystems_sentry_log" = "subsystems/sentry.log",
 
@@ -1249,6 +1249,23 @@ GENERAL_PROTECT_DATUM(/datum/configuration)
 
 		if((rustg_file_exists("config/logging_files.json") == "true"))
 			src.logfiles = json_decode(rustg_file_read("config/logging_files.json"))
+
+		// Preserve logging preferences from servers upgrading their config files.
+		for(var/suffix in list("", "_debug"))
+			var/old_setting = "log_subsystems_zas[suffix]"
+			var/new_setting = "log_subsystems_milla[suffix]"
+			if(old_setting in logsettings)
+				if(!(new_setting in logsettings))
+					logsettings[new_setting] = logsettings[old_setting]
+				logsettings -= old_setting
+
+			var/old_file = "world_subsystems_zas[suffix]"
+			var/new_file = "world_subsystems_milla[suffix]"
+			if(old_file in logfiles)
+				if(!(new_file in logfiles))
+					var/filename = logfiles[old_file]
+					logfiles[new_file] = filename == "subsystems/zas.log" ? "subsystems/milla.log" : filename
+				logfiles -= old_file
 
 	catch(var/exception/e)
 		WARNING("Unable to read or restore log config from the configuration files. Exception: [json_encode(e)]")

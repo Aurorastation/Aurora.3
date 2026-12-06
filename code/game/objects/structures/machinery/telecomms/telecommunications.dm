@@ -200,7 +200,7 @@
 /obj/structure/machinery/telecomms/proc/check_heat()
 	// Checks heat from the environment and applies any integrity damage
 	if(!loc) return
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 	// Percent based chance of applying 1 integrity damage this tick
 	var/damage_chance = 0
 	switch(environment.temperature)

@@ -65,7 +65,7 @@
 		var/datum/gas_mixture/int_air = return_air()
 		int_pressure = SAFE_XGM_PRESSURE(int_air)
 
-	var/datum/gas_mixture/env_air = loc.return_air()
+	var/datum/gas_mixture/env_air = loc.return_air_for_machinery()
 	var/env_pressure = SAFE_XGM_PRESSURE(env_air)
 	var/skill = get_atmospherics_skill(user)
 	var/exerted = ((int_pressure - env_pressure) > PRESSURE_EXERTED)

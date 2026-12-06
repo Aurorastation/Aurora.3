@@ -10,6 +10,13 @@
 /// Tick limit for MC while running
 #define TICK_LIMIT_MC 70
 
+/// Initial share of a tick for newly queued subsystem work after initialization.
+#define MC_BURST_TICK_LIMIT 35
+/// Allow ordinary bursts to drain over several ticks before increasing that share.
+#define MC_BURST_GRACE (0.2 SECONDS)
+/// Additional percentage points per decisecond of continuous backlog past the grace period.
+#define MC_BACKLOG_RAMP 15
+
 /// for general usage of tick_usage
 #define TICK_USAGE world.tick_usage
 /// to be used where the result isn't checked

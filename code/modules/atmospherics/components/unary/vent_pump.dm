@@ -230,7 +230,7 @@
 
 	if(!loc) return FALSE
 
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 
 	var/power_draw = -1
 

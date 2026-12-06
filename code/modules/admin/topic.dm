@@ -1458,15 +1458,6 @@
 		src.admincaster_screen = 20
 		src.access_news_network()
 
-	else if(href_list["vsc"])
-		if(check_rights(R_ADMIN|R_SERVER))
-			if(href_list["vsc"] == "airflow")
-				GLOB.vsc.ChangeSettingsDialog(usr, GLOB.vsc.settings)
-			if(href_list["vsc"] == GAS_PHORON)
-				GLOB.vsc.ChangeSettingsDialog(usr, GLOB.vsc.plc.settings)
-			if(href_list["vsc"] == "default")
-				GLOB.vsc.SetDefault(usr)
-
 	else if(href_list["toglang"])
 		if(check_rights(R_SPAWN))
 			var/mob/M = locate(href_list["toglang"])

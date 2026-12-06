@@ -194,7 +194,7 @@
  * * atom/movable/mover - The moving atom (can be null)
  * * turf/target - Target turf
  * * height - "height", whatever that means.
- * * air_group - air group (ZAS bullshit)
+ * * air_group - whether this is an airflow passage check
  *
  * Returns Boolean if can pass.
  */

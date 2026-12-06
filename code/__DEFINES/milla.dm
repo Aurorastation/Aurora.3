@@ -1,0 +1,32 @@
+//#define MILLA_DEBUG
+
+#define AIR_BLOCKED 1
+#define ZONE_BLOCKED 2
+#define BLOCKED 3
+
+#define CANPASS_ALWAYS 1
+#define CANPASS_DENSITY 2
+#define CANPASS_PROC 3
+#define CANPASS_NEVER 4
+
+// Fixed fire and airflow baselines. Pressure thresholds are in kPa and delays are in deciseconds.
+#define MILLA_FIRE_CONSUMPTION_RATE 0.25
+#define MILLA_FIRE_LEVEL_MULTIPLIER 25
+#define MILLA_FIRE_FUEL_ENERGY_RELEASE 866000 // J per mole of fuel burned.
+#define MILLA_AIRFLOW_LIGHTEST_PRESSURE 20
+#define MILLA_AIRFLOW_LIGHT_PRESSURE 35
+#define MILLA_AIRFLOW_MEDIUM_PRESSURE 50
+#define MILLA_AIRFLOW_HEAVY_PRESSURE 65
+#define MILLA_AIRFLOW_DENSE_PRESSURE 85
+#define MILLA_AIRFLOW_STUN_PRESSURE 60
+#define MILLA_AIRFLOW_STUN_COOLDOWN 60
+#define MILLA_AIRFLOW_IMPACT_STUN 1
+#define MILLA_AIRFLOW_IMPACT_DAMAGE 2
+#define MILLA_AIRFLOW_SPEED_DECAY 1.5
+#define MILLA_AIRFLOW_RETRIGGER_DELAY 30
+#define MILLA_AIRFLOW_MOB_SLOWDOWN 0.5
+
+// Burn damage per contaminated garment and covered body part per life tick.
+#define PHORON_CONTAMINATION_DAMAGE 0.2
+
+GLOBAL_LIST_INIT(gzn_check, list(NORTH, SOUTH, EAST, WEST, UP, DOWN))
