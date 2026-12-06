@@ -1,6 +1,0 @@
-author: TheGreyWolf
-
-delete-after: True
-
-changes:
-  - bugfix: "Mechs and other large mobs are no longer kickable, except cyborgs and Vaurca Bulwarks. Cyborgs use the same mass as a G2 IPC when checking kick knockback."

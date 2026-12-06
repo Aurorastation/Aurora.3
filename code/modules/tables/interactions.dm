@@ -129,6 +129,8 @@
 		if(existing_grab.assailant == user)
 			to_chat(user, SPAN_NOTICE("You already have hold of [target]."))
 			return TRUE
+	if(!user.pay_grab_cost())
+		return TRUE
 
 	user.visible_message(
 		SPAN_WARNING("[user] reaches beneath \the [src] and pulls [target] out from under it!"),

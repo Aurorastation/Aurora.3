@@ -34,7 +34,7 @@
 
 	return ..()
 
-/turf/proc/CanZPass(atom/A, direction)
+/turf/proc/CanZPass(atom/A, direction, climbing = FALSE)
 	if(z == A.z) //moving FROM this turf
 		return direction == UP //can't go below
 	else
@@ -46,8 +46,9 @@
 /turf/proc/GetZPassBlocker()
 	return src
 
-/turf/simulated/open/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/simulated/open/CanZPass(atom/A, direction, climbing = FALSE)
+	// Climbers can pull themselves over a catwalk's edge; falling and flight still treat it as a floor.
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return FALSE
@@ -61,8 +62,8 @@
 		return catwalk
 	return src
 
-/turf/space/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/space/CanZPass(atom/A, direction, climbing = FALSE)
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return 0

@@ -190,6 +190,27 @@
 			if(Check_Shoegrip(FALSE))
 				return TRUE
 
+/// Check the vertical passage beside a wall separately from the landing above/below it.
+/mob/living/carbon/human/proc/can_climb_to(direction, turf/source)
+	if(!isturf(loc) || !source || source.z != z || get_dist(src, source) > 1 || (direction != UP && direction != DOWN))
+		return FALSE
+	var/turf/start = direction == UP ? get_turf(src) : source
+	var/turf/passage = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	var/turf/destination = direction == UP ? GET_TURF_ABOVE(source) : passage
+	if(!passage || !destination || destination.density)
+		return FALSE
+	if(!start.CanZPass(src, direction, climbing = TRUE) || !passage.CanZPass(src, direction, climbing = TRUE))
+		return FALSE
+	for(var/obj/O in destination)
+		if(!O.density)
+			continue
+		// Climbable borders are part of the edge being scaled, rather than a solid obstruction.
+		var/obj/structure/S = O
+		if(istype(S) && S.climbable && (S.atom_flags & ATOM_FLAG_CHECKS_BORDER))
+			continue
+		return FALSE
+	return TRUE
+
 /mob/living/carbon/human/proc/climb(var/direction, var/turf/source, var/climb_bonus)
 	var/turf/destination
 	if(direction == UP)
@@ -203,14 +224,9 @@
 	if(stat || paralysis || stunned || weakened || lying || restrained() || buckled_to)
 		return
 
-	if(destination.density)
+	if(!can_climb_to(direction, source))
 		to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
 		return
-
-	for(var/obj/O in destination)
-		if(O.density)
-			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
-			return
 
 	visible_message(SPAN_NOTICE("The [src] begins to climb [(direction == UP) ? "upwards" : "downwards"]."),
 		SPAN_NOTICE("You begin to climb [(direction == UP) ? "upwards" : "downwards"]."))
@@ -243,6 +259,9 @@
 		will_succeed = TRUE
 
 	if(do_after(src, climb_speed))
+		if(!can_climb_to(direction, source))
+			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
+			return
 		if(will_succeed)
 			visible_message(SPAN_NOTICE("\The [src] climbs [(direction == UP) ? "upwards" : "downwards"]."),
 				SPAN_NOTICE("You climb [(direction == UP) ? "upwards" : "downwards"]."))
@@ -864,33 +883,45 @@
 	. = ..()
 	owner = user
 	target_turf = given_turf
-	follow()
+	if(!owner || !target_turf)
+		return INITIALIZE_HINT_QDEL
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(follow))
+	if(!update_position())
+		return INITIALIZE_HINT_QDEL
 
 /atom/movable/z_observer/proc/follow()
+	if(!update_position())
+		qdel(src)
 
-/atom/movable/z_observer/z_up/follow()
-	forceMove(get_step(owner, UP))
-	if(isturf(src.loc))
-		var/turf/T = src.loc
-		if(T && TURF_IS_MIMICING(T))
-			return
-	owner.reset_view(null)
-	owner.z_eye = null
-	qdel(src)
+/atom/movable/z_observer/proc/update_position()
+	return FALSE
 
-/atom/movable/z_observer/z_down/follow()
+/atom/movable/z_observer/z_up/update_position()
+	var/turf/current_turf = get_turf(owner)
+	var/turf/above = GET_TURF_ABOVE(current_turf)
+	if(!TURF_IS_MIMICING(above))
+		return FALSE
+	// Follow with the same animation and speed as the mob instead of snapping between tiles.
+	animate_movement = owner.animate_movement
+	set_glide_size(owner.glide_size)
+	forceMove(above)
+	return TRUE
+
+/atom/movable/z_observer/z_down/update_position()
 	var/turf/down_step = GET_TURF_BELOW(target_turf)
 	if(down_step && TURF_IS_MIMICING(target_turf))
 		if(get_turf(owner) == target_turf || (owner.Adjacent(target_turf) && (get_dir(owner, target_turf) & owner.dir)))
 			forceMove(down_step)
-			return
-	owner.reset_view(null)
-	owner.z_eye = null
-	qdel(src)
+			return TRUE
+	return FALSE
 
 /atom/movable/z_observer/Destroy()
-	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	if(owner)
+		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+		if(owner.z_eye == src)
+			owner.z_eye = null
+			if(owner.client?.eye == src)
+				owner.reset_view(null)
 	owner = null
 	target_turf = null
 	. = ..()

@@ -108,6 +108,8 @@
 	if(!grown_seed)
 		to_chat(user, SPAN_DANGER("[src] can tell you nothing about \the [target]."))
 		return
+	if(!consume_analyzer_power(user))
+		return
 
 	var/botany_skill = GET_SKILL_LEVEL(user, XENOBOTANY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR
 
