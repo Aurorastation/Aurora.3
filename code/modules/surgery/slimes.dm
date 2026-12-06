@@ -87,6 +87,11 @@
 
 	if(target.cores >= 0)
 		new target.coretype(target.loc)
+		var/bonus_core_chance = 0
+		SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_EXTRACT, target, null, &bonus_core_chance, null)
+		if(bonus_core_chance && prob(bonus_core_chance))
+			new target.coretype(target.loc)
+			to_chat(user, SPAN_NOTICE("Your precision lets you salvage an intact bonus core from \the [target]!"))
 	if(target.cores < 0)
 		target.icon_state = "[target.colour] baby slime dead-nocore"
 

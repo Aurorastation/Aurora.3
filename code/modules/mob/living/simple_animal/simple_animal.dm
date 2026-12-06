@@ -1137,7 +1137,10 @@
 		to_chat(user, SPAN_WARNING("The [container] is full."))
 		return
 	user.visible_message("<b>\The [user]</b> milks \the [src] using \the [container].")
-	udder.trans_type_to(container, milk_type, rand(milk_regeneration[1], milk_regeneration[2]))
+	var/yield_bonus = 0
+	if(HAS_TRAIT(src, TRAIT_MC_SPACE_FAUNA))
+		SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_HARVEST, src, &yield_bonus, null)
+	udder.trans_type_to(container, milk_type, rand(milk_regeneration[1], milk_regeneration[2]) + yield_bonus)
 
 /// Removes holographic animals from the holodeck
 /mob/living/simple_animal/proc/derez()

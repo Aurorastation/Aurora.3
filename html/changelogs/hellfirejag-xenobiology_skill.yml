@@ -1,0 +1,6 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Expanded the Xenobiology skill with scaling perks for slime husbandry, wrestling feeding slimes off, calming agitated slimes, slime examine and Slime Scanner diagnostics, Slime Core Extractor speed and bonus core recovery, Extract Enhancer bonus uses, Stasis Cage and Dociler efficiency, and xenofauna milking and tissue sampling."
+  - rscadd: "Added the Bond / Command Xenofauna active ability at Professional Xenobiology, allowing you to bond with one subdued or dociled tameable xenofauna creature as a defensive companion."
+  - bugfix: "Fixed Xenobiology's melee damage bonus against xenofauna applying at the Unfamiliar rank."
