@@ -1,4 +1,5 @@
 /obj/item/organ/internal/machine/wireless_access
+	default_action_type = /datum/action/item_action/organ/internal_control
 	name = "wireless access point"
 	desc = "A module that allows a Bishop frame to wirelessly access machines that it is authorized to interact with."
 	organ_tag = BP_WIRELESS_ACCESS
