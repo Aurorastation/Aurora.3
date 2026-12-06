@@ -185,6 +185,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 
 /obj/item/gun/projectile/post_fire(mob/user)
 	..()
+	var/turf/muzzle = get_turf(src)
+	muzzle?.hotspot_expose(1000, 100)
 	if(chambered)
 		chambered.expend()
 		process_chambered(user)
