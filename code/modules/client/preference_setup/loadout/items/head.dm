@@ -1,7 +1,7 @@
 /datum/gear/head
 	display_name = "headwear, circuitry (empty)"
 	path = /obj/item/clothing/head/circuitry
-	slot = slot_head
+	slot = slot_head_str
 
 /datum/gear/head/New()
 	..()

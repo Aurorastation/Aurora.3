@@ -169,6 +169,7 @@
 	return ..()
 
 /obj/structure/machinery/airlock_sensor/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(usr)
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied."))
@@ -225,6 +226,7 @@
 	command = "cycle_exterior"
 
 /obj/structure/machinery/access_button
+	allow_restricted_hand_interaction = TRUE
 	name = "access button"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_button_standby"
@@ -256,6 +258,7 @@
 	return ..()
 
 /obj/structure/machinery/access_button/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(usr)
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied"))

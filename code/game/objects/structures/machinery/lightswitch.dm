@@ -2,6 +2,7 @@
 // can have multiple per area
 // can also operate on non-loc area through "otherarea" var
 /obj/structure/machinery/light_switch
+	allow_restricted_hand_interaction = TRUE
 	name = "light switch"
 	desc = "It turns lights on and off. What are you, simple?"
 	icon = 'icons/obj/machinery/button.dmi'
@@ -46,6 +47,7 @@
 		set_light(FALSE)
 
 /obj/structure/machinery/light_switch/attack_hand(mob/user)
+	. = ..()
 	playsound(src, SFX_SWITCH, 30)
 	on = !on
 	sync_lights()
@@ -120,6 +122,7 @@
 		area.lightswitch = TRUE
 
 /obj/structure/machinery/light_switch/idris/attack_hand(mob/user)
+	. = ..()
 	if(stat & NOPOWER)
 		to_chat(user, SPAN_WARNING("\The [src] is not responding."))
 		return

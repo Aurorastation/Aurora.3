@@ -46,7 +46,6 @@
 	pain_mod = 1				// Standard pain
 	fall_mod = 0.9				// Acclimated to quick movement through trees
 	grab_mod = 1				// Lithe and wily variants
-	resist_mod = 1.5 			// Physically the weakest sinta, but still big lizardmen
 	toxins_mod = 1.1			// They pump blood very quickly
 	bleed_mod = 1.1				// They pump blood very quickly
 	metabolism_mod = 1.1		// They pump blood very quickly
@@ -147,7 +146,6 @@
 
 	pain_mod = 1				// Standard pain
 	grab_mod = 1.25				// Easier to grab than Urawani
-	resist_mod = 2				// Not as strong as Azaziba but still fairly buff
 	flash_mod = 1.1				// Parietal eye sensitivity
 
 	natural_armor = list(

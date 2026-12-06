@@ -94,8 +94,9 @@
 	if(!slot_check() && slot_flags)
 		to_chat(user, SPAN_WARNING("You need to equip [src] before taking out [paddles]."))
 	else
-		if(!usr.put_in_any_hand_if_possible(paddles)) //Detach the paddles into the user's hands
+		if(!usr.put_in_hands(paddles)) //Detach the paddles into the user's hands
 			to_chat(user, SPAN_WARNING("You need a free hand to hold the paddles!"))
+			reattach_paddles()
 		update_icon() //success
 
 /obj/item/defibrillator/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -150,9 +151,9 @@
 		var/mob/M = loc
 		if(!istype(M))
 			return FALSE //not equipped
-		if((slot_flags & SLOT_BACK) && M.get_equipped_item(slot_back) == src)
+		if((slot_flags & SLOT_BACK) && M.get_equipped_item(slot_back_str) == src)
 			return TRUE
-		if((slot_flags & SLOT_BELT) && M.get_equipped_item(slot_belt) == src)
+		if((slot_flags & SLOT_BELT) && M.get_equipped_item(slot_belt_str) == src)
 			return TRUE
 	return FALSE
 
@@ -252,37 +253,27 @@
 
 /obj/item/shockpaddles/proc/wield()
 	var/mob/living/carbon/human/M = loc
-	if(istype(M))
-		var/obj/A = M.get_inactive_hand()
-		if(A)
-			to_chat(M, SPAN_WARNING("Your other hand is occupied!"))
-			return
-		if(!wielded)
-			wielded = TRUE
-			name = "[initial(name)] (wielded)"
-			var/obj/item/offhand/O = new(M)
-			O.name = "[initial(name)] - offhand"
-			O.desc = "The second set of paddles."
-			M.put_in_inactive_hand(O)
-			update_icon()
+	if(!istype(M) || wielded)
+		return
+	if(!reserve_support_hand(M))
+		to_chat(M, SPAN_WARNING("You need a free hand for this!"))
+		return
+	wielded = TRUE
+	name = "[initial(name)] (wielded)"
+	update_icon()
 
 /obj/item/shockpaddles/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
-	if(ismob(loc))
-		var/mob/living/M = loc
-		var/obj/item/offhand/O = M.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
 	name = initial(name)
 	update_icon()
 
+/obj/item/shockpaddles/on_support_lost()
+	unwield()
+
 /obj/item/shockpaddles/dropped(mob/user)
 	..()
-	if(user)
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-		return unwield()
+	unwield()
 
 /obj/item/shockpaddles/can_swap_hands(var/mob/user)
 	if(wielded)

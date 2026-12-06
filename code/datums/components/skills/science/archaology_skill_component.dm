@@ -197,5 +197,3 @@
 		to_chat(L, SPAN_WARNING("You spot \the [trap] beneath your feet at the last second and avoid triggering it!"))
 		return TRUE
 	return FALSE
-
-

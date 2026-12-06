@@ -4,7 +4,7 @@
 	cooldown = 10
 	activable = TRUE
 	var/obj/item/augment_type
-	var/aug_slot = slot_r_hand
+	var/aug_slot = BP_R_HAND
 
 /obj/item/organ/internal/augment/tool/attack_self(var/mob/user)
 	. = ..()
@@ -31,6 +31,7 @@
 
 	var/obj/item/M = new augment_type(owner)
 	M.canremove = FALSE
+	M.can_drop_to_retract = TRUE
 	M.item_flags |= ITEM_FLAG_NO_MOVE
 	owner.equip_to_slot(M, aug_slot)
 	var/obj/item/organ/O = owner.organs_by_name[parent_organ]
