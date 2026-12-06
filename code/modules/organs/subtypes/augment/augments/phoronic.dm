@@ -31,6 +31,9 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		SPECIES_VAURCA_BREEDER,
 	)
 
+/obj/item/organ/internal/augment/phoronic/proc/get_safe_activation_remaining()
+	return 0
+
 /obj/item/organ/internal/augment/phoronic/induction
 	name = "SMES Induction Link"
 	desc = "A NanoTrasen palm implant that uses phoronic superconducting coils to charge a held device."
@@ -72,13 +75,13 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	name = "Superconductive MagAttract Cybernetic"
 	desc = "NanoTrasen's phoronic palm magnets can draw a loose, hand-sized item toward the wearer."
 	icon_state = "phoronic_augment_1"
-	action_button_name = "Target MagAttract"
+	default_action_type = /datum/action/item_action/organ/phoronic/targeted/magattract
+	action_button_name = "MagAttract"
 	action_button_icon = "magattract_ability"
 	organ_tag = "phoronic_magattract"
 	parent_organ = BP_L_HAND
 	var/pull_range = 4
 	var/area_pull = FALSE
-	var/targeting = FALSE
 	var/channeling = FALSE
 
 /obj/item/organ/internal/augment/phoronic/magattract/military
@@ -88,36 +91,15 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	area_pull = TRUE
 
 /obj/item/organ/internal/augment/phoronic/magattract/attack_self(mob/user)
-	if(targeting && user == owner)
-		clear_targeting()
-		to_chat(user, SPAN_NOTICE("You lower your MagAttract."))
-		return TRUE
-	if(channeling || !can_activate(user))
-		return FALSE
-	targeting = TRUE
-	RegisterSignal(user, COMSIG_MOB_CLICKON, PROC_REF(select_target))
-	if(area_pull)
-		to_chat(user, SPAN_NOTICE("Click yourself to pull nearby people and items. Click a loose item to try to catch it as well."))
-	else
-		to_chat(user, SPAN_NOTICE("Click a loose small or medium item within [pull_range] tiles to pull it toward you."))
-	return TRUE
-
-/obj/item/organ/internal/augment/phoronic/magattract/proc/clear_targeting()
-	if(targeting && owner)
-		UnregisterSignal(owner, COMSIG_MOB_CLICKON)
-	targeting = FALSE
+	if(owner == user && loc == user)
+		return action?.Trigger()
+	return FALSE
 
 /obj/item/organ/internal/augment/phoronic/magattract/removed()
-	clear_targeting()
+	// Release middle-click before the HUD next updates its list of actions.
+	var/datum/action/item_action/organ/phoronic/targeted/magattract/mag_action = action
+	mag_action?.Deactivate()
 	return ..()
-
-/obj/item/organ/internal/augment/phoronic/magattract/proc/select_target(mob/living/carbon/human/user, atom/target, list/modifiers)
-	SIGNAL_HANDLER
-	if(!LAZYACCESS(modifiers, LEFT_CLICK) || LAZYACCESS(modifiers, CTRL_CLICK) || LAZYACCESS(modifiers, SHIFT_CLICK) || LAZYACCESS(modifiers, ALT_CLICK))
-		return
-	clear_targeting()
-	INVOKE_ASYNC(src, PROC_REF(channel_pull), user, target)
-	return COMSIG_MOB_CANCEL_CLICKON
 
 /obj/item/organ/internal/augment/phoronic/magattract/proc/can_pull(atom/movable/target)
 	return !QDELETED(target) && !target.anchored && !target.throwing && isturf(target.loc)
@@ -128,16 +110,21 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 /obj/item/organ/internal/augment/phoronic/magattract/proc/channel_pull(mob/living/carbon/human/user, atom/target)
 	if(channeling || !can_activate(user) || !isturf(user.loc))
 		return
+	var/pull_nearby = area_pull && target == user
 	var/obj/item/selected_item
-	if(!(area_pull && target == user))
+	if(!pull_nearby)
 		selected_item = target
 		if(!valid_item(user, selected_item))
 			to_chat(user, SPAN_WARNING("Choose a loose, visible item within range."))
 			return
 
+	var/charge_time = 3 SECONDS
 	channeling = TRUE
-	user.visible_message(SPAN_NOTICE("\The [user]'s MagAttract coils begin to hum."), SPAN_NOTICE("You begin charging your MagAttract coils."))
-	var/completed = do_after(user, 3 SECONDS, target)
+	var/obj/effect/temp_visual/magattract_field/charge = new(user.loc, charge_time, pull_nearby)
+	playsound(user, 'sound/effects/magnetclamp.ogg', 25, FALSE)
+	user.visible_message(SPAN_NOTICE("Glowing motes gather around \the [user]'s palm as their MagAttract coils begin to hum."), SPAN_NOTICE("Glowing motes gather around your palm as your MagAttract coils charge."), SPAN_NOTICE("You hear a rising magnetic hum."))
+	var/completed = do_after(user, charge_time, target)
+	qdel(charge)
 	channeling = FALSE
 	if(!completed || !can_activate(user) || !isturf(user.loc))
 		return
@@ -147,26 +134,104 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 	start_recharge()
 	var/turf/destination = user.loc
+	new /obj/effect/temp_visual/magattract_field(destination, 0, pull_nearby)
+	playsound(user, 'sound/effects/projectile_impact/ion_any.ogg', pull_nearby ? 50 : 30, TRUE)
 	if(selected_item)
+		var/turf/item_origin = selected_item.loc
 		pull_toward(selected_item, destination)
-		if(selected_item.loc == destination || selected_item.Adjacent(user))
-			user.put_in_any_hand_if_possible(selected_item)
+		var/turf/item_end = get_turf(selected_item)
+		if(!item_end)
+			to_chat(user, SPAN_NOTICE("Your MagAttract pulses, but its target slips out of reach."))
+			return TRUE
+		var/caught = (selected_item.loc == destination || selected_item.Adjacent(user)) && user.put_in_any_hand_if_possible(selected_item)
+		if(caught || item_end != item_origin)
+			new /obj/effect/temp_visual/magattract_trace(item_origin, caught ? destination : item_end)
+		if(caught)
+			user.visible_message(SPAN_NOTICE("\The [user]'s MagAttract pulls \the [selected_item] into their hand!"), SPAN_NOTICE("Your MagAttract pulls \the [selected_item] into your hand!"))
+		else if(item_end != item_origin)
+			user.visible_message(SPAN_NOTICE("The air ripples as \the [selected_item] skids toward \the [user]."), SPAN_NOTICE("Your MagAttract pulls \the [selected_item] closer."))
+		else
+			user.visible_message(SPAN_NOTICE("A blue-green flash bursts from \the [user]'s palm."), SPAN_NOTICE("Your MagAttract pulses, but \the [selected_item] stays put."))
 
-	if(area_pull)
+	if(pull_nearby)
+		new /obj/effect/shockwave(destination, pull_range, 2)
+		user.visible_message(SPAN_NOTICE("A violet magnetic wave bursts out from \the [user]!"), SPAN_NOTICE("You release a wide magnetic pulse!"), SPAN_NOTICE("You hear a sharp electromagnetic crack."))
 		for(var/atom/movable/nearby in view(pull_range, user))
-			if(nearby == user || nearby == selected_item || !can_pull(nearby))
+			if(nearby == user || !can_pull(nearby))
 				continue
 			if(isitem(nearby))
 				pull_toward(nearby, destination)
 			else if(isliving(nearby))
 				var/mob/living/subject = nearby
 				if(!subject.buckled_to)
+					var/atom/previous_location = subject.loc
 					pull_toward(subject, destination)
+					if(subject.loc != previous_location)
+						to_chat(subject, SPAN_WARNING("\The [user]'s MagAttract pulls you toward them!"))
+	return TRUE
 
 /obj/item/organ/internal/augment/phoronic/magattract/proc/pull_toward(atom/movable/target, turf/destination)
 	for(var/i in 1 to pull_range)
 		if(!can_pull(target) || get_dist(target, destination) <= 1 || !step(target, get_dir(target, destination)))
 			break
+
+/obj/effect/temp_visual/magattract_field
+	name = "MagAttract field"
+	duration = 0.6 SECONDS
+	randomdir = FALSE
+	blend_mode = BLEND_ADD
+	appearance_flags = PIXEL_SCALE
+
+/obj/effect/temp_visual/magattract_field/Initialize(mapload, charge_time, wide)
+	if(charge_time)
+		duration = charge_time
+	. = ..()
+	color = wide ? "#A37CFF" : "#5FFFF0"
+	particles = new /particles
+	particles.icon = 'icons/effects/particles.dmi'
+	particles.icon_state = "dot"
+	particles.width = 320
+	particles.height = 320
+	particles.friction = 0.12
+	particles.scale = 0.65
+	if(charge_time)
+		particles.count = 70
+		particles.spawning = 5
+		particles.lifespan = 14
+		particles.fade = 7
+		particles.fadein = 3
+		particles.position = generator("circle", 9, 23, UNIFORM_RAND)
+		particles.velocity = generator("circle", 0, 1.5, NORMAL_RAND)
+		set_light(1.5, 0.55, color)
+	else
+		particles.count = wide ? 140 : 90
+		particles.spawning = wide ? 45 : 28
+		particles.lifespan = 15
+		particles.fade = 10
+		particles.position = generator("circle", 2, 10, UNIFORM_RAND)
+		particles.velocity = generator("circle", wide ? 4 : 2, wide ? 11 : 7, UNIFORM_RAND)
+		set_light(wide ? 3 : 2, 1, color)
+		addtimer(CALLBACK(src, PROC_REF(stop_emitting)), 0.12 SECONDS)
+
+/obj/effect/temp_visual/magattract_field/proc/stop_emitting()
+	particles.spawning = 0
+
+/obj/effect/temp_visual/magattract_trace
+	name = "MagAttract distortion"
+	icon = 'icons/effects/light_overlays/shockwave.dmi'
+	icon_state = "shockwave"
+	plane = DISPLACEMENT_PLATE_RENDER_LAYER
+	pixel_x = -496
+	pixel_y = -496
+	vis_flags = 0
+	duration = 0.45 SECONDS
+	randomdir = FALSE
+
+/obj/effect/temp_visual/magattract_trace/Initialize(mapload, turf/destination)
+	. = ..()
+	var/turf/origin = loc
+	transform = matrix().Scale(40 / 1024)
+	animate(src, pixel_x = pixel_x + (destination.x - origin.x) * ICON_SIZE_X, pixel_y = pixel_y + (destination.y - origin.y) * ICON_SIZE_Y, transform = matrix().Scale(85 / 1024), alpha = 0, time = duration, easing = QUAD_EASING | EASE_OUT)
 
 /obj/item/organ/internal/augment/phoronic/neural_wiring
 	name = "NT PhoronBoost Neural Wiring"
@@ -183,7 +248,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	var/boost_all_combat_skills = FALSE
 	var/dash_range = 2
 	var/overclock_timer
-	var/datum/action/item_action/organ/phoronic/dash/dash_action
+	var/datum/action/item_action/organ/phoronic/targeted/dash/dash_action
 	/// Components raised for this activation, with a true value for temporary components.
 	var/list/datum/component/skill/boosted_components
 
@@ -219,9 +284,14 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	apply_overclock(eligible)
 	return TRUE
 
+/obj/item/organ/internal/augment/phoronic/neural_wiring/get_safe_activation_remaining()
+	var/last_overclock = owner?.last_phoronboost_overclock
+	if(isnull(last_overclock))
+		return 0
+	return max(0, last_overclock + side_effect_interval - world.time)
+
 /obj/item/organ/internal/augment/phoronic/neural_wiring/proc/apply_overclock(list/eligible)
-	var/last_overclock = owner.last_phoronboost_overclock
-	risk_side_effects = !isnull(last_overclock) && world.time - last_overclock < side_effect_interval
+	risk_side_effects = get_safe_activation_remaining() > 0
 	owner.last_phoronboost_overclock = world.time
 	if(risk_side_effects)
 		to_chat(owner, SPAN_WARNING("Your neural wiring has not fully recovered. This overclock risks a seizure and brain damage."))
@@ -277,41 +347,81 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	stop_overclock()
 	return ..()
 
-/datum/action/item_action/organ/phoronic/dash
-	name = "PhoronBoost Dash"
-	button_icon_state = "neural_overclock_ability"
+/datum/action/item_action/organ/phoronic/targeted/Trigger()
+	if(active)
+		Deactivate()
+		to_chat(owner, SPAN_NOTICE("[name] deselected."))
+		return TRUE
+	if(Checks())
+		return Activate()
+	return FALSE
 
-/datum/action/item_action/organ/phoronic/dash/Trigger()
-	if(!Checks())
-		return
-	active = !active
-	button_icon_color = active ? "#C3FF62" : null
+/datum/action/item_action/organ/phoronic/targeted/Activate()
+	for(var/datum/action/item_action/organ/phoronic/targeted/other in owner.actions)
+		if(other != src && other.active)
+			other.Deactivate()
+	active = TRUE
+	button_icon_color = "#C3FF62"
 	button?.update_icon()
-	if(active)
-		RegisterSignal(owner, COMSIG_MOB_CLICKON, PROC_REF(on_middle_click))
-		var/obj/item/organ/internal/augment/phoronic/neural_wiring/wiring = target
-		to_chat(owner, SPAN_NOTICE("PhoronBoost Dash selected. Middle-click a clear tile within [wiring.dash_range] tiles."))
-	else
-		UnregisterSignal(owner, COMSIG_MOB_CLICKON)
-		to_chat(owner, SPAN_NOTICE("PhoronBoost Dash deselected."))
+	RegisterSignal(owner, COMSIG_MOB_CLICKON, PROC_REF(on_middle_click))
+	return TRUE
 
-/datum/action/item_action/organ/phoronic/dash/Remove(mob/living/user)
+/datum/action/item_action/organ/phoronic/targeted/Deactivate()
 	if(active)
-		UnregisterSignal(user, COMSIG_MOB_CLICKON)
+		UnregisterSignal(owner, COMSIG_MOB_CLICKON)
 		active = FALSE
 		button_icon_color = null
+		button?.update_icon()
+
+/datum/action/item_action/organ/phoronic/targeted/Remove(mob/living/user)
+	Deactivate()
 	return ..()
 
-/datum/action/item_action/organ/phoronic/dash/proc/on_middle_click(mob/living/user, atom/clicked, list/modifiers)
+/datum/action/item_action/organ/phoronic/targeted/proc/on_middle_click(mob/living/user, atom/clicked, list/modifiers)
 	SIGNAL_HANDLER
 	if(!LAZYACCESS(modifiers, MIDDLE_CLICK) || LAZYACCESS(modifiers, CTRL_CLICK) || LAZYACCESS(modifiers, SHIFT_CLICK) || LAZYACCESS(modifiers, ALT_CLICK))
 		return
-	INVOKE_ASYNC(src, PROC_REF(dash_to), get_turf(clicked))
+	INVOKE_ASYNC(src, PROC_REF(use_target), clicked)
 	return COMSIG_MOB_CANCEL_CLICKON
 
-/datum/action/item_action/organ/phoronic/dash/proc/dash_to(turf/destination)
+/datum/action/item_action/organ/phoronic/targeted/proc/use_target(atom/clicked)
+	return
+
+/datum/action/item_action/organ/phoronic/targeted/magattract/Activate()
+	var/obj/item/organ/internal/augment/phoronic/magattract/magnet = target
+	if(magnet.channeling || !magnet.can_activate(owner))
+		return FALSE
+	. = ..()
+	if(magnet.area_pull)
+		to_chat(owner, SPAN_NOTICE("MagAttract selected. Middle-click a loose item to pull it toward you. Middle-click yourself to pull nearby people and items."))
+	else
+		to_chat(owner, SPAN_NOTICE("MagAttract selected. Middle-click a loose small or medium item within [magnet.pull_range] tiles to pull it toward you."))
+
+/datum/action/item_action/organ/phoronic/targeted/magattract/use_target(atom/clicked)
+	if(!active || !Checks())
+		return
+	var/obj/item/organ/internal/augment/phoronic/magattract/magnet = target
+	if(magnet.channel_pull(owner, clicked) && active)
+		Deactivate()
+
+/datum/action/item_action/organ/phoronic/targeted/dash
+	name = "PhoronBoost Dash"
+	button_icon_state = "neural_overclock_ability"
+
+/datum/action/item_action/organ/phoronic/targeted/dash/get_recharge_remaining()
+	return 0
+
+/datum/action/item_action/organ/phoronic/targeted/dash/get_safe_activation_remaining()
+	return 0
+
+/datum/action/item_action/organ/phoronic/targeted/dash/Activate()
+	. = ..()
+	var/obj/item/organ/internal/augment/phoronic/neural_wiring/wiring = target
+	to_chat(owner, SPAN_NOTICE("PhoronBoost Dash selected. Middle-click a clear tile within [wiring.dash_range] tiles."))
+
+/datum/action/item_action/organ/phoronic/targeted/dash/use_target(atom/clicked)
 	if(active && Checks())
-		owner.perform_maneuver(/singleton/maneuver/phoronboost_dash, destination)
+		owner.perform_maneuver(/singleton/maneuver/phoronboost_dash, get_turf(clicked))
 
 /singleton/maneuver/phoronboost_dash
 	name = "dash"
@@ -458,10 +568,16 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 /obj/item/organ/internal/augment/phoronic/ftlcast/attack_self(mob/user)
 	if(!can_activate(user))
 		return FALSE
+	if(!SSatlas.current_map.use_overmap)
+		to_chat(user, SPAN_WARNING("The overmap is disabled on this map. Your FTLCast cannot broadcast here."))
+		return FALSE
 	var/turf/origin = get_turf(user)
 	var/obj/effect/overmap/visitable/sector = origin ? get_map_sector(origin) : null
-	if(!istype(sector) || sector.has_called_distress_beacon)
-		to_chat(user, SPAN_WARNING("No distress signal can be sent from your current location."))
+	if(!istype(sector))
+		to_chat(user, SPAN_WARNING("Your FTLCast cannot find an overmap vessel or site at your location."))
+		return FALSE
+	if(sector.has_called_distress_beacon)
+		to_chat(user, SPAN_WARNING("This vessel or site has already sent a distress signal."))
 		return FALSE
 	if(tgui_alert(user, "Broadcast an emergency evacuation request to nearby vessels?", "FTLCast", list("Broadcast", "Cancel")) != "Broadcast")
 		return FALSE

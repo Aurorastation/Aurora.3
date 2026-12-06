@@ -1,9 +1,11 @@
 /// Controls how many buckets should be kept, each representing a tick. (1 minutes worth)
 #define BUCKET_LEN (world.fps*1*60)
+/// Zero-based tick offset from the first bucket, before wrapping around the ring.
+#define TIMER_BUCKET_OFFSET(timer) ROUND_UP(((timer).timeToRun - (timer).timer_subsystem.head_offset) / world.tick_lag)
 /// Helper for getting the correct bucket for a given timer
-#define BUCKET_POS(timer) (((ROUND_UP((timer.timeToRun - timer.timer_subsystem.head_offset) / world.tick_lag)+1) % BUCKET_LEN) || BUCKET_LEN)
-/// Gets the maximum time at which timers will be invoked from buckets, used for deferring to secondary queue
-#define TIMER_MAX(timer_ss) (timer_ss.head_offset + TICKS2DS(BUCKET_LEN + timer_ss.practical_offset - 1))
+#define BUCKET_POS(timer) (((TIMER_BUCKET_OFFSET(timer) + 1) % BUCKET_LEN) || BUCKET_LEN)
+/// Use the rounded offset so a timer in the next rotation cannot enter a bucket before its current turn.
+#define TIMER_FITS_BUCKETS(timer) (TIMER_BUCKET_OFFSET(timer) < BUCKET_LEN + (timer).timer_subsystem.practical_offset - 1)
 
 /**
  * # Timer Subsystem
@@ -195,7 +197,7 @@ SUBSYSTEM_DEF(timer)
 			var/i = 0
 			for (i in 1 to length(second_queue))
 				timer = second_queue[i]
-				if (timer.timeToRun >= TIMER_MAX(src))
+				if (!TIMER_FITS_BUCKETS(timer))
 					i--
 					break
 
@@ -299,7 +301,7 @@ SUBSYSTEM_DEF(timer)
 			continue
 
 		// Check that the TTR is within the range covered by buckets, when exceeded we've finished
-		if (timer.timeToRun >= TIMER_MAX(src))
+		if (!TIMER_FITS_BUCKETS(timer))
 			i--
 			break
 
@@ -472,9 +474,7 @@ SUBSYSTEM_DEF(timer)
 	if(bucket_pos > 0)
 		buckethead = bucket_list[bucket_pos]
 
-	// Decrement the number of timers in buckets if the timed event is
-	// the head of the bucket, or has a TTR less than TIMER_MAX implying it fits
-	// into an existing bucket, or is otherwise not present in the secondary queue
+	// Decrement the bucket count for timers tracked in buckets rather than the secondary queue.
 	if(buckethead == src)
 		bucket_list[bucket_pos] = next
 		timer_subsystem.bucket_count--
@@ -560,7 +560,7 @@ SUBSYSTEM_DEF(timer)
 	var/list/L
 	if (flags & TIMER_CLIENT_TIME)
 		L = timer_subsystem.clienttime_timers
-	else if (timeToRun >= TIMER_MAX(timer_subsystem))
+	else if (!TIMER_FITS_BUCKETS(src))
 		L = timer_subsystem.second_queue
 	if(L)
 		BINARY_INSERT(src, L, /datum/timedevent, src, timeToRun, COMPARE_KEY)
@@ -734,4 +734,5 @@ SUBSYSTEM_DEF(timer)
 
 #undef BUCKET_LEN
 #undef BUCKET_POS
-#undef TIMER_MAX
+#undef TIMER_BUCKET_OFFSET
+#undef TIMER_FITS_BUCKETS
