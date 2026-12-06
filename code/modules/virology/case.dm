@@ -2,6 +2,27 @@
 #define VIROLOGY_PEAK 2
 #define VIROLOGY_RECOVERY 3
 
+
+/// Keep wall-clock seconds as text. DM numbers cannot preserve modern Unix timestamps to the second.
+/proc/virology_wall_time()
+	var/stamp = RUSTG_CALL(RUST_G, "unix_timestamp")()
+	return copytext(stamp, 1, findtext(stamp, "."))
+
+/// Split the timestamp so the high and low parts both fit exactly in a DM number.
+/proc/virology_seconds_between(later, earlier)
+	var/later_split = length(later) - 4
+	var/earlier_split = length(earlier) - 4
+	var/high_delta = text2num(copytext(later, 1, later_split)) - text2num(copytext(earlier, 1, earlier_split))
+	var/low_delta = text2num(copytext(later, later_split)) - text2num(copytext(earlier, earlier_split))
+	return high_delta * 100000 + low_delta
+
+/proc/virology_time_after(stamp, delay)
+	var/split = length(stamp) - 4
+	var/high = text2num(copytext(stamp, 1, split))
+	var/low = text2num(copytext(stamp, split)) + round(delay / (1 SECONDS))
+	high += round(low / 100000)
+	return "[high][add_zero(num2text(low % 100000), 5)]"
+
 /mob/living/carbon/human
 	var/datum/virology_case/virology_case
 	/// A database operation is already reading or changing this character's case.
@@ -39,11 +60,12 @@
 	return ..()
 
 /datum/virology_case/proc/stage_at(now)
-	if(now >= recovery_at)
+	if(virology_seconds_between(now, recovery_at) >= 0)
 		return 0
-	if(treated_at || now >= onset_at + illness.early_duration + illness.peak_duration)
+	var/elapsed = virology_seconds_between(now, onset_at) SECONDS
+	if(treated_at || elapsed >= illness.early_duration + illness.peak_duration)
 		return VIROLOGY_RECOVERY
-	if(now >= onset_at + illness.early_duration)
+	if(elapsed >= illness.early_duration)
 		return VIROLOGY_PEAK
 	return VIROLOGY_EARLY
 
@@ -53,8 +75,8 @@
 	if(QDELETED(patient) || patient.stat == DEAD)
 		qdel(src)
 		return
-	var/now = world.realtime
-	var/stage = stage_at(now)
+	var/now = world.time
+	var/stage = stage_at(virology_wall_time())
 	if(!stage)
 		to_chat(patient, SPAN_NOTICE("The last of your symptoms have cleared."))
 		qdel(src)
@@ -85,11 +107,13 @@
 			symptom.pulse(patient, current_symptoms[symptom_path])
 
 /datum/virology_case/proc/treat(illness_id)
-	var/now = world.realtime
+	var/now = virology_wall_time()
 	if(busy || treated_at || !stage_at(now) || illness.id != illness_id || !illness.treated_recovery_duration)
 		return FALSE
 	busy = TRUE
-	var/new_recovery = min(recovery_at, now + illness.treated_recovery_duration)
+	var/new_recovery = virology_time_after(now, illness.treated_recovery_duration)
+	if(virology_seconds_between(new_recovery, recovery_at) > 0)
+		new_recovery = recovery_at
 	var/saved = SSdisease.update_case(src, now, new_recovery)
 	busy = FALSE
 	if(!saved)
@@ -102,7 +126,7 @@
 	if(busy)
 		return FALSE
 	busy = TRUE
-	var/saved = SSdisease.update_case(src, treated_at, world.realtime)
+	var/saved = SSdisease.update_case(src, treated_at, virology_wall_time())
 	busy = FALSE
 	if(!saved)
 		return FALSE

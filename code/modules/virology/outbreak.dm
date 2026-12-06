@@ -21,8 +21,8 @@
 		if("Inspect active cases")
 			for(var/mob/living/carbon/human/patient in GLOB.living_mob_list)
 				var/datum/virology_case/case = patient.virology_case
-				if(case?.stage_at(world.realtime))
-					to_chat(user, SPAN_NOTICE("[patient.real_name] (#[patient.character_id]) — [case.illness.name], stage [case.stage_at(world.realtime)]."))
+				if(case?.stage_at(virology_wall_time()))
+					to_chat(user, SPAN_NOTICE("[patient.real_name] (#[patient.character_id]) — [case.illness.name], stage [case.stage_at(virology_wall_time())]."))
 			to_chat(user, SPAN_NOTICE("Current outbreak: [SSdisease.outbreak_illness?.name || "none"]. Follow-up cases added: [SSdisease.outbreak_follow_ups]."))
 			return TRUE
 		if("Stop outbreak")

@@ -28,7 +28,7 @@
 		return TRUE
 	patient_label = target.real_name
 	var/datum/virology_case/case = target.virology_case
-	if(case?.stage_at(world.realtime))
+	if(case?.stage_at(virology_wall_time()))
 		illness_id = case.illness.id
 	name = "sample vial ([patient_label])"
 	desc = "A sealed diagnostic sample. Insert it into a virology bench."
@@ -47,7 +47,7 @@
 	if(administering)
 		return TRUE
 	var/datum/virology_case/case = istype(target) && target.stat != DEAD ? target.virology_case : null
-	if(!case || case.illness.id != illness_id || case.treated_at || !case.stage_at(world.realtime))
+	if(!case || case.illness.id != illness_id || case.treated_at || !case.stage_at(virology_wall_time()))
 		to_chat(user, SPAN_WARNING("This dose does not match an untreated active case in [target]."))
 		return TRUE
 	administering = TRUE
