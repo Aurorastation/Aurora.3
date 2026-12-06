@@ -665,6 +665,35 @@ mod tests {
     }
 
     #[test]
+    fn breach_push_follows_outgoing_gas_from_inside_the_room() {
+        for (outlet_x, direction) in [(1, 8), (5, 4)] {
+            let mut w = World::new(vec![20.]);
+            for x in 2..=4 {
+                let east = if x + 1 <= 4 || x + 1 == outlet_x {
+                    format!("{},1,1", x + 1)
+                } else {
+                    "-".into()
+                };
+                let west = if x - 1 >= 2 || x - 1 == outlet_x {
+                    format!("{},1,1", x - 1)
+                } else {
+                    "-".into()
+                };
+                tile(
+                    &mut w,
+                    &format!("{x},1,1 M 0 1 - - {east} {west} - - 300 0:100"),
+                );
+            }
+            tile(&mut w, &format!("{outlet_x},1,1 V 3"));
+            let inside = Position(3, 1, 1);
+            let changes = w.step();
+            let push = &changes.iter().find(|(p, _)| *p == inside).unwrap().1;
+            assert_eq!(push.direction, direction);
+            assert!(push.force > 20.);
+        }
+    }
+
+    #[test]
     fn absent_link_between_adjacent_decks_stays_sealed() {
         let mut w = World::new(vec![20.]);
         tile(&mut w, "3,3,1 M 0 1 - - - - - - 300 0:100");

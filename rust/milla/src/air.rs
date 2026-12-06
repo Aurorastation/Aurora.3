@@ -102,8 +102,12 @@ impl World {
     }
 
     fn pressure(&self, cell: &Cell) -> f64 {
-        cell.amounts[..self.heats.len()].iter().sum::<f64>()
-            * temperature(&self.heats, &cell.amounts)
+        self.mixture_pressure(&cell.amounts)
+    }
+
+    fn mixture_pressure(&self, amounts: &[f64]) -> f64 {
+        amounts[..self.heats.len()].iter().sum::<f64>()
+            * temperature(&self.heats, amounts)
             * R_OVER_VOLUME
     }
 
@@ -454,6 +458,40 @@ impl World {
                 result[i * width..(i + 1) * width].copy_from_slice(&self.cells[p].amounts);
             }
         }
+        // During decompression, push along the gas actually leaving a tile on
+        // its way to space. A pressure pulse from a different face can point
+        // away from the breach even while the room is draining through it.
+        let mut breach_pushes = Vec::new();
+        if !breach_distance.is_empty() {
+            breach_pushes.resize(nodes.len(), (0, 0.0));
+            let settled_pressure: Vec<_> = result
+                .chunks_exact(width)
+                .map(|mix| self.mixture_pressure(mix))
+                .collect();
+            for &(i, j, dir, forward, reverse, _) in &transfers {
+                let a = &self.cells[&nodes[i]];
+                let b = &self.cells[&nodes[j]];
+                let a_distance = breach_distance.get(&nodes[i]);
+                let b_distance = breach_distance.get(&nodes[j]);
+                let (donor, direction, force) = if b.space {
+                    (i, dir, self.pressure(a))
+                } else if a.space {
+                    (j, dir ^ 1, self.pressure(b))
+                } else if matches!((a_distance, b_distance), (Some(a), Some(b)) if a > b) {
+                    let flux = forward * settled_pressure[i] - reverse * settled_pressure[j];
+                    (i, dir, flux.min(self.pressure(a)))
+                } else if matches!((a_distance, b_distance), (Some(a), Some(b)) if b > a) {
+                    let flux = reverse * settled_pressure[j] - forward * settled_pressure[i];
+                    (j, dir ^ 1, flux.min(self.pressure(b)))
+                } else {
+                    continue;
+                };
+                if force > breach_pushes[donor].1 {
+                    breach_pushes[donor] = (DIR[direction], force);
+                }
+            }
+        }
+
         let mut heat_delta = vec![0.0; nodes.len()];
         for (i, j, k) in thermal_faces {
             let a = &result[i * width..(i + 1) * width];
@@ -505,12 +543,16 @@ impl World {
                 .enumerate()
                 .max_by(|a, b| a.1.abs().total_cmp(&b.1.abs()))
                 .unwrap();
-            let direction = DIR[axis * 2 + usize::from(*force < 0.0)];
+            let (direction, force) = if breach_distance.contains_key(&p) {
+                breach_pushes[i]
+            } else {
+                (DIR[axis * 2 + usize::from(*force < 0.0)], force.abs())
+            };
             let change = Change {
                 before,
                 ignition,
                 direction,
-                force: force.abs(),
+                force,
                 fire,
             };
             output.push((p, change));
