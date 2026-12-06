@@ -85,15 +85,15 @@
 
 	if(istype(attacking_item, /obj/item/cell))
 		if(!anchored)
-			to_chat(user, SPAN_WARNING("You need to secure \the [src] first."))
+			balloon_alert(user, "secure the charger first!")
 			return TRUE
 
 		if(charging)
-			to_chat(user, SPAN_WARNING("There is already a cell in \the [src]."))
+			balloon_alert(user, "there's already a cell!")
 			return TRUE
 
 		if(panel_open)
-			to_chat(user, SPAN_WARNING("You need to close the maintenance panel on \the [src] first."))
+			balloon_alert(user, "close the maintenance panel!")
 			return TRUE
 
 		user.drop_from_inventory(attacking_item, src)
@@ -105,12 +105,12 @@
 		return TRUE
 
 	if(charging)
-		to_chat(user, SPAN_WARNING("Remove the cell first!"))
+		balloon_alert(user, "remove the cell first!")
 		return TRUE
 
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		anchored = !anchored
-		to_chat(user, "You [anchored ? "" : "un"]secure \the [src].")
+		balloon_alert(user, anchored ? "secured!" : "unsecured!")
 		attacking_item.play_tool_sound(src, 50)
 		return TRUE
 
@@ -444,7 +444,7 @@
 			return TRUE
 
 	if(cell_count())
-		to_chat(user, SPAN_WARNING("Remove the stored batteries first!"))
+		balloon_alert(user, "remove the stored batteries first!")
 		return TRUE
 
 	. = ..()
