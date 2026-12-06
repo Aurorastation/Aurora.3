@@ -382,13 +382,13 @@
 /// Checks whether the rack can currently accept a battery, telling the user why if not.
 /obj/structure/machinery/cell_charger/rack/proc/can_load(mob/user)
 	if(!anchored)
-		to_chat(user, SPAN_WARNING("You need to secure \the [src] first."))
+		balloon_alert(user, "secure the rack first!")
 		return FALSE
 	if(panel_open)
-		to_chat(user, SPAN_WARNING("You need to close the maintenance panel on \the [src] first."))
+		balloon_alert(user, "close the maintenance panel!")
 		return FALSE
 	if(cell_count() >= max_cells)
-		to_chat(user, SPAN_WARNING("There is no room for another battery in \the [src]."))
+		balloon_alert(user, "no more room!")
 		return FALSE
 	return TRUE
 
