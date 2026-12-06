@@ -209,7 +209,7 @@
 	var/injury_reduction = injury_chance_reduction_per_rank * ranks_above_unfamiliar
 	var/bonus_chance = bonus_item_chance_per_rank * ranks_above_unfamiliar
 	*search_time = max(*search_time - time_reduction, 1 SECOND)
-	*find_chance = min(*find_chance + find_bonus, 100)
+	*find_chance = *find_chance + find_bonus
 	*injury_chance = *injury_chance - injury_reduction
 	if(modifiers && ranks_above_unfamiliar > 0)
 		modifiers += "Scavenging (-[round(time_reduction / (1 SECOND), 0.1)]s, +[find_bonus]% find, -[injury_reduction]% injury, +[bonus_chance]% bonus item)"

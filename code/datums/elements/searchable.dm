@@ -133,6 +133,14 @@ ABSTRACT_TYPE(/datum/element/searchable)
 	SEND_SIGNAL(user, COMSIG_TRASH_PILE_SEARCH, source, search_time, find_chance, &injury_chance, modifiers)
 	return clamp(injury_chance, min_injury_chance, 95)
 
+/// Rolls the modified injury chance for [user] interacting with [source] and inflicts a search injury if triggered.
+/datum/element/searchable/proc/try_inflict_injury(mob/living/carbon/human/user, atom/source)
+	var/injury_chance = get_injury_chance(user, source)
+	if(prob(injury_chance))
+		inflict_search_injury(user, source)
+		return TRUE
+	return FALSE
+
 /// Inflicts a weighted hand injury consequence to the searcher's active hand, accounting for armor and prosthetics.
 /datum/element/searchable/proc/inflict_search_injury(mob/living/carbon/human/user, atom/source)
 	var/hand_zone = user.hand ? BP_L_HAND : BP_R_HAND

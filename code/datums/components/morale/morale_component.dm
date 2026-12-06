@@ -494,7 +494,7 @@
 	SIGNAL_HANDLER
 	var/find_mod = round(scavenging_find_chance_contribution * morale_ratio, 0.1)
 	var/injury_mod = round(-scavenging_injury_chance_contribution * morale_ratio, 0.1)
-	*find_chance = clamp(*find_chance + (scavenging_find_chance_contribution * morale_ratio), 0, 100)
+	*find_chance = *find_chance + scavenging_find_chance_contribution * morale_ratio
 	*injury_chance = *injury_chance - (scavenging_injury_chance_contribution * morale_ratio)
 	if(modifiers && (find_mod || injury_mod))
 		var/label = morale_ratio < 0 ? "Psychic Damage" : "Morale"

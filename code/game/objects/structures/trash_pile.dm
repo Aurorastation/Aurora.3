@@ -35,10 +35,9 @@
 		user.forceMove(src)
 		user.set_fullscreen(TRUE, "closet_impaired", /atom/movable/screen/fullscreen/closet_impaired)
 		hider = user
-		if(ishuman(user) && prob(5))
-			var/mob/living/carbon/human/H = user
-			H.take_overall_damage(5, 0, DAMAGE_FLAG_SHARP, src)
-			to_chat(user, SPAN_WARNING("You cut yourself while climbing into \the [src]!"))
+		if(ishuman(user))
+			var/datum/element/searchable/trash_pile/trash_ele = SSdcs.GetElement(list(/datum/element/searchable/trash_pile))
+			trash_ele?.try_inflict_injury(user, src)
 
 /obj/structure/trash_pile/relaymove(mob/living/user, direction)
 	. = ..()
