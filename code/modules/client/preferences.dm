@@ -118,6 +118,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/list/skills = list()
 	/// The character's current spent skill points. Assoc list of SKILL_CATEGORY define to number of remaining skill points.
 	var/list/skill_points_remaining
+	/// Selected quirks, keyed by quirk type. Values are TRUE or a selector value.
+	var/list/quirks = list()
 
 	/// The character's psionics. JSON.
 	var/list/psionics = list()
@@ -179,8 +181,6 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/exploit_record = ""
 	var/ccia_record = ""
 	var/list/ccia_actions = list()
-	var/list/disabilities = list()
-
 	var/economic_status = ECONOMICALLY_AVERAGE
 	var/starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
 
@@ -630,8 +630,6 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	// Destroy/cyborgize organs & setup body markings
 	character.sync_organ_prefs_to_mob(src)
 
-	character.sync_trait_prefs_to_mob(src)
-
 	character.all_underwear.Cut()
 	character.all_underwear_metadata.Cut()
 	for(var/underwear_category_name in all_underwear)
@@ -680,6 +678,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	for(var/singleton/skill/required_skill as anything in SSskills.required_skills)
 		character.LoadComponent(required_skill.component_type, SKILL_LEVEL_UNFAMILIAR)
 
+	apply_spawn_quirks(character)
+
 	if(icon_updates)
 		character.force_update_limbs()
 		character.update_mutations(0)
@@ -687,6 +687,29 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		character.update_hair(0)
 		character.update_underwear(0)
 		character.update_icon()
+
+/// Applies early-stage quirk hooks (elements, components, traits) during character creation.
+/datum/preferences/proc/apply_spawn_quirks(mob/character)
+	apply_quirk_stage(character, post_spawn = FALSE)
+
+/**
+ * Applies late-stage quirk hooks after skills, equipment, loadout items, custom items,
+ * augments, and other organ replacements have finished spawning.
+ */
+/datum/preferences/proc/apply_quirks(mob/character)
+	apply_quirk_stage(character, post_spawn = TRUE)
+
+/datum/preferences/proc/apply_quirk_stage(mob/character, post_spawn = FALSE)
+	if(!ishuman(character))
+		return
+	for(var/quirk_type in quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		if(!istype(quirk) || !quirk.can_select(src))
+			continue
+		if(post_spawn)
+			quirk.on_post_spawn(character, quirks[quirk_type])
+		else
+			quirk.on_spawn(character, quirks[quirk_type])
 
 /datum/preferences/proc/get_character_slot_data(mob/user)
 	var/list/slots = list()
@@ -829,7 +852,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		flavour_texts_robot = list()
 
 		ccia_actions = list()
-		disabilities = list()
+		quirks = list()
 		psionics = list()
 
 		economic_status = ECONOMICALLY_AVERAGE
