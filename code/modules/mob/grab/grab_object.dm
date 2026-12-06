@@ -522,6 +522,10 @@
 	return current_grab.damage_stage
 
 /obj/item/grab/proc/grab_slowdown()
+	// Medical beds roll freely; do not impose the generic minimum dragging delay.
+	var/obj/structure/bed/roller/roller = astype(grabbed)
+	if(roller)
+		return roller.slowdown
 	. = ceil(grabbed?.get_object_size() * current_grab.grab_slowdown)
 	. /= (grabbed?.movable_flags & MOVABLE_FLAG_WHEELED) ? 2 : 1
 	. = max(., 1)

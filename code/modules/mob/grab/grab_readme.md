@@ -68,6 +68,10 @@ already-arrived targets are skipped to terminate cycles and avoid duplicate
 movement. Both turfs' `CanZPass()` and destination collision checks must allow
 the crossing. Blocked or anchored targets stay behind and their grips release.
 The client movement hook handles ordinary horizontal dragging only.
+Help-intent swaps preflight their participants and loads, then advance loads before
+forced movement can invalidate their grips. A dense load takes its holder's old
+tile while the passer steps into the load's vacated tile. Blocked arrangements
+leave everyone in place, and the initiating client's hook applies grab effects once.
 Stair ascents use the opening above the lower step and the stair exit, so a solid
 floor beside the opening does not prevent following the staircase. When a load
 reaches the lower step before its holder, a valid grip on that unanchored load

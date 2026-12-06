@@ -71,11 +71,7 @@ default behaviour is:
 			now_pushing = FALSE
 			return
 
-		if(can_swap_with(target_mob)) // mutual brohugs all around!
-			var/turf/target_mob_oldloc = get_turf(target_mob)
-			var/turf/src_oldloc = get_turf(src)
-			forceMove(target_mob_oldloc)
-			target_mob.forceMove(src_oldloc)
+		if(can_swap_with(target_mob) && swap_with_grabs(target_mob)) // mutual brohugs all around!
 			now_pushing = FALSE
 			for(var/mob/living/carbon/slime/slime in view(2, target_mob))
 				if(slime.victim == target_mob)
@@ -182,6 +178,105 @@ default behaviour is:
 		return FALSE
 
 	return can_move_mob(target_mob, TRUE, FALSE)
+
+/// Check a local swap path without treating the participants or their moving loads as obstacles.
+/mob/living/proc/can_follow_swap_path(atom/movable/mover, turf/start, turf/destination, list/moving_atoms)
+	if(!start || !destination || start.z != destination.z || get_dist(start, destination) > 1)
+		return FALSE
+	if(start == destination)
+		return TRUE
+	if(start.x != destination.x && start.y != destination.y)
+		// Match ordinary diagonal movement: at least one pair of cardinal steps must be clear.
+		var/turf/horizontal = locate(destination.x, start.y, start.z)
+		var/turf/vertical = locate(start.x, destination.y, start.z)
+		return (can_follow_swap_path(mover, start, horizontal, moving_atoms) && can_follow_swap_path(mover, horizontal, destination, moving_atoms)) || (can_follow_swap_path(mover, start, vertical, moving_atoms) && can_follow_swap_path(mover, vertical, destination, moving_atoms))
+	if(!destination.CanPass(mover, start))
+		return FALSE
+	for(var/atom/blocker in destination)
+		if(!(blocker in moving_atoms) && !blocker.CanPass(mover, start))
+			return FALSE
+	for(var/obj/blocker in start)
+		if(blocker.atom_flags & ATOM_FLAG_CHECKS_BORDER && !blocker.CheckExit(mover, destination))
+			return FALSE
+	return TRUE
+
+/// Advance loads before swapping holders so forced movement never sees a transient broken grip.
+/mob/living/proc/swap_with_grabs(mob/living/other)
+	var/list/holders = list(src, other)
+	var/list/moves = list()
+	moves[src] = get_turf(other)
+	moves[other] = get_turf(src)
+	var/list/loads = list()
+	var/list/grips = list()
+	var/list/waypoints = list()
+	var/list/moving_atoms = holders.Copy()
+	var/atom/movable/dense_load
+	var/mob/living/dense_holder
+	for(var/mob/living/holder as anything in holders)
+		for(var/obj/item/grab/G as anything in holder.get_active_grabs())
+			if(!G.validate_grab())
+				continue
+			grips |= G
+			var/atom/movable/load = G.grabbed
+			// Carries follow their holder through Moved(); the other participant moves separately.
+			if(load in holders)
+				continue
+			if(load.buckled_to == holder)
+				moving_atoms |= load
+				continue
+			if(load.anchored || load.buckled_to || load.z != holder.z)
+				return FALSE
+			if(load in loads)
+				continue
+			loads += load
+			moves[load] = get_turf(holder)
+			moving_atoms |= load
+			if(load.buckled)
+				moving_atoms |= load.buckled
+			if(load.density)
+				// A dense load needs the vacated tile; the passer steps into its old tile.
+				if(dense_load)
+					return FALSE
+				dense_load = load
+				dense_holder = holder
+
+	if(dense_load)
+		var/mob/living/passer = dense_holder == src ? other : src
+		moves[passer] = get_turf(dense_load)
+		waypoints[passer] = get_turf(dense_holder)
+		for(var/atom/movable/load as anything in loads)
+			moves[load] = get_turf(dense_holder)
+
+	// Check the complete arrangement before moving anything. Unrelated obstacles still block it.
+	for(var/atom/movable/mover as anything in moves)
+		var/turf/destination = moves[mover]
+		var/turf/start = get_turf(mover)
+		var/turf/waypoint = waypoints[mover]
+		if(waypoint)
+			if(!can_follow_swap_path(mover, start, waypoint, moving_atoms))
+				return FALSE
+			start = waypoint
+		if(!can_follow_swap_path(mover, start, destination, moving_atoms))
+			return FALSE
+	for(var/obj/item/grab/G as anything in grips)
+		if(G.grabbed.buckled_to == G.grabber)
+			continue
+		var/turf/load_destination = moves[G.grabbed]
+		if(!load_destination)
+			load_destination = get_turf(G.grabbed)
+		if(get_dist(moves[G.grabber], load_destination) > 1)
+			return FALSE
+
+	for(var/atom/movable/load as anything in loads)
+		if(load.loc != moves[load])
+			load.forceMove(moves[load])
+	forceMove(moves[src])
+	other.forceMove(moves[other])
+	// The initiating client's normal movement hook handles its grab effects once.
+	for(var/obj/item/grab/G as anything in grips)
+		if(!QDELETED(G) && !(G.grabber == src && client?.moving) && G.validate_grab())
+			G.grabber_moved()
+	return TRUE
 
 /mob/living/verb/succumb()
 	set hidden = 1
