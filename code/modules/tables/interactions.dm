@@ -406,32 +406,41 @@ Note: This proc can be overwritten to allow for different types of auto-alignmen
 
 	if(!W.center_of_mass)
 		W.randpixel_xy()
-		W.layer = initial(W.layer) + ((32 - W.pixel_y) / 1000)
-		return TRUE
+	else if(!W.align_to_grid(click_parameters, animate))
+		return FALSE
+	W.layer = initial(W.layer) + ((32 - W.pixel_y) / 1000)
+	return TRUE
 
+/// Position this item's center of mass on the same grid used for table placement.
+/obj/item/proc/align_to_grid(click_parameters, animate = FALSE)
 	if(!click_parameters)
 		return FALSE
 
 	var/list/mouse_control = mouse_safe_xy(click_parameters)
-	var/mouse_x = mouse_control["icon-x"]
-	var/mouse_y = mouse_control["icon-y"]
+	var/mouse_x = mouse_control[ICON_X]
+	var/mouse_y = mouse_control[ICON_Y]
+	if(!isnum(mouse_x) || !isnum(mouse_y))
+		return FALSE
 
-	if(isnum(mouse_x) && isnum(mouse_y))
-		var/cell_x = max(0, min(CELLS-1, round(mouse_x/CELLSIZE)))
-		var/cell_y = max(0, min(CELLS-1, round(mouse_y/CELLSIZE)))
-
-		var/target_x = (CELLSIZE * (cell_x + 0.5)) - W.center_of_mass["x"]
-		var/target_y = (CELLSIZE * (cell_y + 0.5)) - W.center_of_mass["y"]
-		if(animate)
-			var/dist_x = abs(W.pixel_x - target_x)
-			var/dist_y = abs(W.pixel_y - target_y)
-			var/dist = sqrt((dist_x*dist_x)+(dist_y*dist_y))
-			animate(W, pixel_x=target_x, pixel_y=target_y,time=dist*0.5)
-		else
-			W.pixel_x = target_x
-			W.pixel_y = target_y
-		W.layer = initial(W.layer) + ((32 - W.pixel_y) / 1000)
-		return TRUE
+	var/center_x = LAZYACCESS(center_of_mass, "x")
+	var/center_y = LAZYACCESS(center_of_mass, "y")
+	if(!isnum(center_x))
+		center_x = ICON_SIZE_X / 2
+	if(!isnum(center_y))
+		center_y = ICON_SIZE_Y / 2
+	var/cell_x = clamp(round(mouse_x / CELLSIZE), 0, CELLS - 1)
+	var/cell_y = clamp(round(mouse_y / CELLSIZE), 0, CELLS - 1)
+	var/target_x = (CELLSIZE * (cell_x + 0.5)) - center_x
+	var/target_y = (CELLSIZE * (cell_y + 0.5)) - center_y
+	if(animate)
+		var/dist_x = abs(pixel_x - target_x)
+		var/dist_y = abs(pixel_y - target_y)
+		var/dist = sqrt((dist_x * dist_x) + (dist_y * dist_y))
+		animate(src, pixel_x = target_x, pixel_y = target_y, time = dist * 0.5)
+	else
+		pixel_x = target_x
+		pixel_y = target_y
+	return TRUE
 
 #undef CELLS
 #undef CELLSIZE

@@ -725,14 +725,15 @@ SUBSYSTEM_DEF(jobs)
 			else
 				metadata = list()
 
-			var/obj/item/CI = G.spawn_item(H, metadata, H)
+			// Failed attachments must not leave an unequipped item hidden in the mob.
+			var/obj/item/CI = G.spawn_item(null, metadata, H)
 			var/equip_slot = G.slot
 			var/handled_accessory = FALSE
 
 			if(isaccessory(CI))
 				var/datum/gear_tweak/accessory_slot/accessory_slot = locate(/datum/gear_tweak/accessory_slot) in G.gear_tweaks
-				if(accessory_slot && metadata["[accessory_slot]"])
-					var/selected_slot = metadata["[accessory_slot]"]
+				if(accessory_slot)
+					var/selected_slot = metadata["[accessory_slot]"] || accessory_slot.get_default()
 					switch(selected_slot)
 						if(GEAR_TWEAK_ACCESSORY_SLOT_UNDER)
 							if(isclothing(H.w_uniform))
@@ -757,6 +758,9 @@ SUBSYSTEM_DEF(jobs)
 					used_slots += equip_slot
 					log_loadout("ECD/([H]): Equipped [thing] successfully.")
 				else
+					// A missing slot returns before equip_to_slot_or_del() can delete it.
+					if(!QDELETED(CI))
+						qdel(CI)
 					. += thing
 					log_loadout("ECD/([H]): Unable to equip [thing]; dumping into overflow.")
 

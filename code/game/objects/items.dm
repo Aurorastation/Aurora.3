@@ -689,10 +689,9 @@
 	in_inventory = TRUE
 
 	if(!initial)
-		if(isliving(user))
-			var/mob/living/L = user
-			if(slot in L.held_item_slots)
-				playsound(src, pickup_sound, PICKUP_SOUND_VOLUME)
+		var/mob/living/L = astype(user)
+		if(L && (slot in L.held_item_slots))
+			playsound(src, pickup_sound, PICKUP_SOUND_VOLUME)
 		else if(slot_flags && slot)
 			if(equip_sound)
 				playsound(src, equip_sound, EQUIP_SOUND_VOLUME, TRUE, ignore_walls = FALSE)

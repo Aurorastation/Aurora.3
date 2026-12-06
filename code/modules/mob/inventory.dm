@@ -205,10 +205,10 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	if(length(held_obj))
 		LAZYADD(., held_obj.Copy())
 
-/mob/proc/get_empty_hand_slot()
+/mob/proc/get_empty_hand_slot(active_pair_only = FALSE)
 	return
 
-/mob/proc/get_empty_hand_slots()
+/mob/proc/get_empty_hand_slots(active_pair_only = FALSE)
 	return
 
 /// Returns the first result matching type (or a subtype), preferring the active hand
@@ -245,7 +245,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	. = equip_to_slot_if_possible(item_to_equip, get_active_held_item_slot(), disable_warning = TRUE)
 
 /**
- * Puts the item in (one of) our inactive hands, if possible
+ * Puts the item in an inactive hand of the selected pair, if possible
  *
  * * item_to_equip - An `/obj/item` to try to equip in the hand(s)
  *
@@ -254,7 +254,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 /mob/proc/put_in_inactive_hand(obj/item/item_to_equip)
 	SHOULD_NOT_SLEEP(TRUE)
 	var/active_slot = get_active_held_item_slot()
-	for(var/slot in get_empty_hand_slots())
+	for(var/slot in get_empty_hand_slots(active_pair_only = TRUE))
 		if(slot == active_slot)
 			continue
 		. = equip_to_slot_if_possible(item_to_equip, slot, disable_warning = TRUE)

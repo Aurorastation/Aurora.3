@@ -25,6 +25,13 @@ Delayed callbacks must capture `state_version` and revalidate it after yielding.
 Changing target zones increments the version even when the selector later returns
 to the original zone. A retargeted struggle starts new upgrade/resistance timers.
 
+With a loose item grabbed, clicking its current turf snaps its center of mass
+to the table placement grid within that tile. Both paths use the shared item
+`align_to_grid()` helper. Grab positioning changes only pixel offsets and keeps
+the grip. Structures, mobs, anchored items, and
+buckled items are excluded. Object offsets persist through dragging and release;
+mobs retain their normal grab poses.
+
 The unused `ProcessGrabs()` and `handle_grab_damage()` stubs have been removed.
 This lifecycle does not add dragging injuries; that behavior requires a separate
 movement/damage implementation and gameplay validation.

@@ -133,6 +133,16 @@
 	var/list/pairs = get_held_item_slot_pairs()
 	return length(pairs) ? pairs[1] : list()
 
+/// Automatic hand placement stays in the selected pair; an unpaired grip stands alone.
+/mob/living/proc/get_active_held_item_slots()
+	var/active_slot = get_active_held_item_slot()
+	if(!LAZYACCESS(held_item_slots, active_slot))
+		return list()
+	for(var/list/pair in get_held_item_slot_pairs())
+		if(active_slot in pair)
+			return pair & held_item_slots
+	return list(active_slot)
+
 /mob/living/swap_hand()
 	. = ..()
 	if(!length(held_item_slots))
@@ -150,16 +160,15 @@
 		if(LAZYACCESS(held_item_slots, slot))
 			return select_held_item_slot(slot)
 
-/mob/living/get_empty_hand_slot()
-	for(var/bp in held_item_slots)
-		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
-		if(!inv_slot?.holding)
-			return bp
+/mob/living/get_empty_hand_slot(active_pair_only = FALSE)
+	for(var/slot in get_empty_hand_slots(active_pair_only))
+		return slot
 
-/mob/living/get_empty_hand_slots()
-	for(var/bp in held_item_slots)
+/mob/living/get_empty_hand_slots(active_pair_only = FALSE)
+	var/list/slots = active_pair_only ? get_active_held_item_slots() : held_item_slots
+	for(var/bp in slots)
 		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
-		if(!inv_slot?.holding)
+		if(inv_slot && !inv_slot.holding)
 			LAZYADD(., bp)
 
 /mob/living/get_inventory_slot(obj/item/I)

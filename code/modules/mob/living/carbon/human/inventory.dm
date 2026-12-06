@@ -233,6 +233,15 @@ This saves us from having to call add_fingerprint() any time something is put in
 	if(!W.check_equipped(src, slot, assisted_equip))
 		return
 
+	// Attachment handles removing the item from the hand and its HUD itself.
+	// Keep the hand populated until then, and do not restore a HUD slot afterwards.
+	if(slot == slot_tie_str)
+		var/obj/item/clothing/under/uniform = w_uniform
+		if(!uniform)
+			return FALSE
+		uniform.attackby(W, src)
+		return W.loc == uniform
+
 	// TODO: unify this block with below when inventory rewrite is done
 	u_equip(W)
 	var/obj/item/old_item = get_equipped_item(slot)
@@ -369,9 +378,6 @@ This saves us from having to call add_fingerprint() any time something is put in
 			if(src.get_active_hand() == W)
 				src.remove_from_mob(W)
 			W.forceMove(src.belt)
-		if(slot_tie_str)
-			var/obj/item/clothing/under/uniform = src.w_uniform
-			uniform.attackby(W,src)
 		else
 			to_chat(src, SPAN_DANGER("You are trying to equip this item to an unsupported inventory slot. If possible, please write a ticket with steps to reproduce. Slot was: [slot]"))
 			return

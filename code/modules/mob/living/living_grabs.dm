@@ -137,6 +137,6 @@
 		if(QDELETED(G) || QDELETED(G.grabbed) || !G.has_grab_flags(GRAB_SHARE_TILE))
 			continue
 		G.grabbed.set_dir(dir)
-		if(!G.bench_pressing)
+		if(ismob(G.grabbed) && !G.bench_pressing)
 			G.grabbed.reset_offsets()
 		G.grabbed.reset_plane_and_layer()

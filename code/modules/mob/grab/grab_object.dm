@@ -230,9 +230,24 @@
 		return TRUE
 	if(!validate_grab())
 		return TRUE
+	if(isturf(A) && shift_grabbed_item(A, user, click_parameters))
+		return TRUE
 	if(A.grab_attack(src, user) || current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))
 		return TRUE
 	. = ..()
+
+/// After grab validation, clicking a loose item's own turf aligns it to the table grid.
+/obj/item/grab/proc/shift_grabbed_item(turf/target, mob/user, click_parameters)
+	var/obj/item/item = astype(grabbed)
+	if(!item || item.loc != target || item.anchored || item.buckled_to || item.buckled)
+		return FALSE
+	if(user != grabber || !user.Adjacent(target))
+		return FALSE
+	if(!item.align_to_grid(click_parameters))
+		return FALSE
+	item.add_fingerprint(user)
+	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
+	return TRUE
 
 /obj/item/grab/dropped()
 	. = ..()
@@ -266,7 +281,8 @@
 	current_grab = null
 	. = ..()
 	if(!QDELETED(old_grabbed))
-		old_grabbed.reset_offsets(5)
+		if(ismob(old_grabbed))
+			old_grabbed.reset_offsets(5)
 		old_grabbed.reset_plane_and_layer()
 	if(!QDELETED(old_victim))
 		old_victim.update_canmove()
@@ -505,7 +521,8 @@
 		if(QDELETED(src) || QDELETED(grabbed))
 			return FALSE
 		grabbed.set_dir(grabber.dir)
-	if(!bench_pressing)
+	// Grabs control mob poses; dragged objects keep their existing pixel offsets.
+	if(ismob(grabbed) && !bench_pressing)
 		grabbed.reset_offsets(5)
 	grabbed.reset_plane_and_layer()
 	return TRUE
