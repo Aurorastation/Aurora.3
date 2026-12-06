@@ -38,6 +38,11 @@
 	for(var/obj/effect/shuttle_landmark/zone in zones)
 		var/obj/effect/overmap/visitable/site = get_drop_site(zone)
 		.["drop_zones"] += list(list("name" = zone.clean_name, "site" = site.name, "ref" = REF(zone)))
+	.["drop_beacons"] = list()
+	for(var/obj/structure/machinery/bluespace_beacon/beacon in GLOB.bluespace_beacons)
+		if(can_target_drop_beacon(beacon))
+			var/obj/effect/overmap/visitable/site = get_drop_site(beacon)
+			.["drop_beacons"] += list(list("name" = get_supply_drop_target_name(beacon), "site" = site.name, "ref" = REF(beacon)))
 
 /obj/structure/machinery/supply_endpoint/receiver/get_assigned_pod()
 	return active_pod
@@ -85,7 +90,7 @@
 	var/turf/origin = get_turf(src)
 	return origin ? get_map_sector(origin) : null
 
-/obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_site(obj/effect/shuttle_landmark/zone)
+/obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_site(atom/zone)
 	var/turf/target = get_turf(zone)
 	return target ? get_map_sector(target) : null
 
@@ -94,6 +99,24 @@
 	if(!origin || !site || QDELETED(site) || site == origin || !isturf(origin.loc) || !isturf(site.loc))
 		return FALSE
 	return origin.z == site.z && get_dist(origin, site) <= SUPPLY_POD_DROP_RANGE
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/can_target_drop_beacon(obj/structure/machinery/bluespace_beacon/beacon)
+	if(!istype(beacon) || QDELETED(beacon) || !(beacon in GLOB.bluespace_beacons) || !isturf(beacon.loc) || !beacon.anchored || beacon.z == z)
+		return FALSE
+	if((beacon.stat & BROKEN) || !beacon.beacon || QDELETED(beacon.beacon) || !(beacon.beacon in GLOB.teleportbeacons) || get_turf(beacon.beacon) != get_turf(beacon))
+		return FALSE
+	if(!isAdminLevel(z) && isAdminLevel(beacon.z))
+		return FALSE
+	var/obj/effect/overmap/visitable/site = get_drop_site(beacon)
+	return can_target_drop_site(site) && (beacon.z in site.map_z)
+
+/obj/structure/machinery/supply_endpoint/receiver/proc/is_valid_drop_target(atom/target)
+	if(istype(target, /obj/structure/machinery/bluespace_beacon))
+		return can_target_drop_beacon(target)
+	if(!istype(target, /obj/effect/shuttle_landmark))
+		return FALSE
+	var/list/zones = get_drop_zones()
+	return !!zones[target]
 
 /// Use this ship's shuttle navpoints to define existing landing-zone footprints.
 /obj/structure/machinery/supply_endpoint/receiver/proc/get_drop_shuttles()
@@ -121,28 +144,30 @@
 					zones[zone] = shuttle
 	return zones
 
-/obj/structure/machinery/supply_endpoint/receiver/proc/launch_drop(obj/effect/shuttle_landmark/zone, mob/user)
+/obj/structure/machinery/supply_endpoint/receiver/proc/launch_drop(atom/target, mob/user)
 	if(!is_operational() || busy || !active_pod || active_pod.pod_state != SUPPLY_POD_DOCKED || active_pod.current_endpoint != src)
 		to_chat(user, SPAN_WARNING("A supply pod must be docked at an operational, idle shipboard pod dock."))
 		return FALSE
-	var/list/zones = get_drop_zones()
-	var/datum/shuttle/shuttle = zones[zone]
-	if(!shuttle)
-		to_chat(user, SPAN_WARNING("That landing zone is no longer within one overmap tile of this ship."))
+	if(!is_valid_drop_target(target))
+		to_chat(user, SPAN_WARNING("That drop target is no longer available on a nearby ship or away site."))
 		return FALSE
 	if(!active_pod.can_launch_payload(user))
 		return FALSE
 	if(!active_pod.has_launch_fuel(src, null, user))
 		return FALSE
-	var/list/candidates = get_supply_drop_turfs(zone, shuttle)
+	var/datum/shuttle/shuttle
+	if(istype(target, /obj/effect/shuttle_landmark))
+		var/list/zones = get_drop_zones()
+		shuttle = zones[target]
+	var/list/candidates = get_supply_drop_turfs(target, shuttle)
 	if(!length(candidates))
-		to_chat(user, SPAN_WARNING("There is no clear ground for a supply pod in that landing zone."))
+		to_chat(user, SPAN_WARNING("There is no clear ground for a supply pod at that drop target."))
 		return FALSE
-	var/obj/effect/overmap/visitable/site = get_drop_site(zone)
-	if(!can_target_drop_site(site) || !active_pod.begin_drop(src, site, zone, shuttle, pick(candidates)))
+	var/obj/effect/overmap/visitable/site = get_drop_site(target)
+	if(!can_target_drop_site(site) || !active_pod.begin_drop(src, site, target, shuttle, pick(candidates)))
 		return FALSE
-	visible_message(SPAN_NOTICE("[src] launches a one-way supply delivery toward [site], [zone.clean_name]."))
-	log_game("[key_name(user)] launched [active_pod] on a one-way delivery to [site], [zone.clean_name], from [get_area(src)] ([x], [y], [z]).")
+	visible_message(SPAN_NOTICE("[src] launches a one-way supply delivery toward [site], [get_supply_drop_target_name(target)]."))
+	log_game("[key_name(user)] launched [active_pod] on a one-way delivery to [site], [get_supply_drop_target_name(target)], from [get_area(src)] ([x], [y], [z]).")
 	return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/proc/begin_alignment(obj/structure/machinery/supply_endpoint/platform/platform, mob/user)

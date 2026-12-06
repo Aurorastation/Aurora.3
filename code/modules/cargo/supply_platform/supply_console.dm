@@ -194,11 +194,10 @@
 	if(!pod || !receiver || !controls_pad(origin) || pod.pod_state != SUPPLY_POD_DOCKED || pod.current_endpoint != origin)
 		return FALSE
 	if(action == "drop")
-		var/obj/effect/shuttle_landmark/zone = locate(params["ref"])
-		var/list/zones = receiver.get_drop_zones()
-		if(origin != receiver || !zones[zone])
+		var/atom/drop_target = locate(params["ref"])
+		if(origin != receiver || !receiver.is_valid_drop_target(drop_target))
 			return FALSE
-		return pod.schedule_launch(src, origin, null, zone, user)
+		return pod.schedule_launch(src, origin, null, drop_target, user)
 	var/obj/structure/machinery/supply_endpoint/destination
 	if(origin == receiver)
 		var/obj/structure/machinery/supply_endpoint/receiver/horizon/controller = receiver.get_connection_receiver()

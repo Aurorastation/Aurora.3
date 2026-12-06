@@ -8208,15 +8208,8 @@
 	},
 /area/horizon/holodeck/source_konyang)
 "bdp" = (
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 6
-	},
-/obj/structure/table/reinforced/glass,
-/obj/item/modular_computer/laptop/preset/command/teleporter{
-	pixel_y = 12
-	},
 /obj/item/radio/intercom/east,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "bdq" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -10711,11 +10704,12 @@
 /turf/simulated/floor,
 /area/horizon/ai/upload_foyer)
 "bsv" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
+/obj/structure/table/wood,
+/obj/random/pottedplant_small{
+	pixel_x = 4;
+	pixel_y = 4
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "bsw" = (
 /obj/structure/cryofeed,
@@ -11950,14 +11944,12 @@
 /turf/simulated/floor/reinforced,
 /area/horizon/command/bridge/controlroom)
 "bAg" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/industrial/warning/corner{
-	dir = 4
+/obj/structure/table/wood,
+/obj/item/flashlight/lamp/green{
+	pixel_x = -4;
+	pixel_y = 12
 	},
-/obj/effect/floor_decal/spline/plain/blue{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "bAi" = (
 /obj/effect/floor_decal/spline/plain{
@@ -22438,23 +22430,10 @@
 /turf/unsimulated/floor/blue_circuit,
 /area/antag/wizard)
 "cRz" = (
-/obj/item/modular_computer/console/preset/command/teleporter,
-/obj/structure/machinery/button/remote/airlock{
-	dir = 10;
-	id = "teleporter";
-	name = "Teleporter Bolt Control";
-	pixel_x = -8;
-	pixel_y = 25;
-	specialfunctions = 4
+/obj/structure/bed/stool/chair/sofa/corner/convex/blue{
+	dir = 4
 	},
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 1;
-	id = "teleporter";
-	name = "Teleporter Shutters";
-	pixel_y = 25;
-	pixel_x = 6
-	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "cRD" = (
 /obj/structure/machinery/newscaster/east,
@@ -25465,9 +25444,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_1/main/port)
 "dkb" = (
-/obj/structure/machinery/light/floor,
-/obj/effect/floor_decal/industrial/outline/security,
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "dkf" = (
 /turf/simulated/wall/shuttle/unique/tcfl{
@@ -27746,16 +27723,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 9
-	},
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/obj/effect/floor_decal/spline/plain/blue{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "dyf" = (
 /obj/structure/machinery/power/apc/east,
@@ -48918,7 +48889,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/machinery/firealarm/east,
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "goc" = (
 /obj/structure/noticeboard/command,
@@ -60043,6 +60014,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/tiled/full,
 /area/horizon/engineering/hallway/interior)
+"hJR" = (
+/obj/structure/table/wood,
+/turf/simulated/floor/wood,
+/area/horizon/command/teleporter)
 "hJU" = (
 /obj/structure/table/rack,
 /obj/item/suit_cooling_unit,
@@ -60649,17 +60624,13 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/break_room)
 "hNT" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/spline/plain/corner/blue{
-	dir = 4
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "hNW" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -68601,11 +68572,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/industrial/loading/security{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "iPd" = (
 /turf/simulated/floor/holofloor/lino,
@@ -93245,11 +93212,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_1/teleporter)
 "lVR" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "lVS" = (
 /obj/effect/floor_decal/corner/teal{
@@ -114082,10 +114048,9 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_3/aft/starboard)
 "oFc" = (
-/obj/effect/floor_decal/corner/dark_blue/full,
 /obj/structure/machinery/power/apc/south,
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "oFi" = (
 /turf/simulated/floor/beach/sand{
@@ -124704,12 +124669,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
-"pZQ" = (
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 6
-	},
-/turf/simulated/floor/tiled/dark,
-/area/horizon/command/teleporter)
 "pZW" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
@@ -126557,9 +126516,8 @@
 /turf/unsimulated/floor/plating,
 /area/centcom/specops)
 "qmq" = (
-/obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
-/obj/structure/machinery/door/blast/shutters/open{
-	id = "teleporter"
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/firedoor{
+	id = "chapel"
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/command/teleporter)
@@ -130660,31 +130618,9 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
 "qKU" = (
-/obj/effect/floor_decal/corner/dark_blue/full{
-	dir = 4
-	},
-/obj/structure/table/reinforced/glass,
-/obj/item/storage/box/large/flares{
-	pixel_y = 18
-	},
-/obj/item/hand_tele{
-	pixel_x = -5;
-	pixel_y = 7
-	},
-/obj/item/radio/beacon{
-	pixel_x = 8;
-	pixel_y = 6
-	},
-/obj/item/radio/beacon{
-	pixel_x = 8;
-	pixel_y = 3
-	},
-/obj/item/radio/beacon{
-	pixel_x = 8;
-	pixel_y = -1
-	},
 /obj/structure/machinery/alarm/east,
-/turf/simulated/floor/tiled/dark,
+/obj/structure/table/wood,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "qKW" = (
 /obj/item/clothing/mask/gas/syndicate{
@@ -132105,14 +132041,11 @@
 /turf/simulated/floor/wood,
 /area/horizon/service/bar)
 "qTq" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark,
+/obj/structure/bed/stool/chair/sofa/left/blue,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "qTs" = (
 /obj/structure/machinery/light,
@@ -139320,10 +139253,10 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/starboard)
 "rOh" = (
-/obj/structure/bed/stool/chair/office/dark{
+/obj/structure/bed/stool/chair/sofa/right/blue{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "rOj" = (
 /obj/effect/floor_decal/corner/red/full{
@@ -141013,17 +140946,11 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/reception)
 "rYO" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/effect/floor_decal/spline/plain/blue{
-	dir = 8
-	},
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark,
+/obj/structure/bed/stool/chair/sofa/blue,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "rYP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -148419,7 +148346,6 @@
 	name = "Teleporter";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/heads,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/command/teleporter)
 "sVq" = (
@@ -157472,8 +157398,8 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/aft)
 "ufu" = (
-/obj/structure/machinery/teleport/pad,
-/turf/simulated/floor/bluegrid,
+/obj/structure/bed/stool/chair/sofa/blue,
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "ufx" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -165338,8 +165264,12 @@
 	dir = 1;
 	network = list("Command","Security")
 	},
-/obj/effect/floor_decal/industrial/outline/security,
-/turf/simulated/floor/tiled/dark/full,
+/obj/structure/table/wood,
+/obj/item/toy/comic/outlandish_tales,
+/obj/item/toy/comic/stormman{
+	pixel_x = -4
+	},
+/turf/simulated/floor/wood,
 /area/horizon/command/teleporter)
 "vbt" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -169819,13 +169749,6 @@
 /obj/effect/map_effect/marker/access/req_one/lawyer,
 /turf/simulated/floor/tiled/full,
 /area/horizon/command/bridge/minibar)
-"vHn" = (
-/obj/effect/floor_decal/corner/dark_blue/diagonal,
-/obj/effect/floor_decal/industrial/warning/corner{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark,
-/area/horizon/command/teleporter)
 "vHJ" = (
 /obj/structure/cable/green{
 	icon_state = "1-4"
@@ -189184,14 +189107,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/auxiliary)
-"ydD" = (
-/obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
-/obj/structure/machinery/door/blast/shutters/open{
-	id = "teleporter";
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/horizon/command/teleporter)
 "ydJ" = (
 /obj/effect/floor_decal/corner/red/diagonal,
 /obj/effect/floor_decal/spline/fancy{
@@ -293211,10 +293126,10 @@ pIF
 peo
 aCw
 ovv
-ydD
-ydD
+qmq
+qmq
 sVk
-ydD
+qmq
 ovv
 gBM
 cHF
@@ -294240,9 +294155,9 @@ xTJ
 ovK
 qmq
 qTq
-vHn
-lVR
 dkb
+lVR
+hJR
 qmq
 emu
 fZA
@@ -294497,7 +294412,7 @@ kFC
 ovK
 ovv
 goa
-pZQ
+dkb
 bdp
 qKU
 ovv

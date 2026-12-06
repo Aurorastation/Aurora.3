@@ -7,10 +7,11 @@
 
 /// Keep equipment off the live overmap and provide actual ground at the away-drop navpoints.
 /// The asynchronous flight test uses its own level so later tests cannot disturb its flight.
-/datum/unit_test/proc/get_supply_test_z()
+/datum/unit_test/proc/get_supply_test_z(test_key)
 	var/static/list/test_levels = list()
 	var/static/list/test_areas = list()
-	var/test_key = async ? "async" : "sync"
+	if(!test_key)
+		test_key = async ? "async" : "sync"
 	var/test_z = test_levels[test_key]
 	var/area/supply_platform_test/test_area = test_areas[test_key]
 	if(!test_z)
@@ -244,6 +245,7 @@
 	computer.delayed_launch = TRUE
 	TEST_ASSERT(computer.schedule_launch(receiver, "send", list("ref" = REF(first_platform)), null), "The shared controller could not schedule a launch.")
 	TEST_ASSERT_EQUAL(first_pod.get_remaining_launch_delay(), 10, "The scheduled launch does not wait ten seconds.")
+	TEST_ASSERT_NULL(first_pod.overmap_marker, "A delayed launch appeared on the overmap before departure.")
 	TEST_ASSERT(computer.landing_alarm.on, "The shared beacon did not start for a scheduled departure.")
 	TEST_ASSERT(!receiver.launch_to_platform(second_bay, first_platform, null), "A countdown did not reserve its selected destination.")
 	TEST_ASSERT(computer.schedule_launch(second_bay, "send", list("ref" = REF(second_platform)), null), "The other bay could not schedule its own departure.")
@@ -941,6 +943,102 @@
 	TEST_PASS("The real processing subsystem lands the pod and releases the endpoints after the flight deadline.")
 	return TRUE
 
+/obj/structure/supply_pod/overmap_test
+	var/list/test_sectors = list()
+
+/obj/structure/supply_pod/overmap_test/get_overmap_sector(atom/source)
+	return test_sectors[source] || ..()
+
+/datum/unit_test/supply_pod_overmap_marker
+	name = "CARGO: Overmap pod dots follow flights, moving destinations, recovery, and map wrapping"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_overmap_marker/start_test()
+	var/test_z = get_supply_test_z()
+	var/obj/effect/overmap/visitable/supply_drop_test/home = new(locate(5, 5, test_z))
+	var/obj/effect/overmap/visitable/supply_drop_test/site = new(locate(6, 5, test_z))
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/structure/supply_pod/overmap_test/pod = new(get_turf(receiver))
+	pod.test_sectors[receiver] = home
+	pod.test_sectors[platform] = site
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	var/obj/item/cargo = new(pod)
+	TEST_ASSERT_NULL(pod.overmap_marker, "A docked pod appeared as an active flight.")
+	TEST_ASSERT(pod.begin_transit(receiver, platform), "The test pod could not depart.")
+	TEST_ASSERT_NULL(pod.overmap_marker, "The flight dot appeared before takeoff finished.")
+	pod.finish_launch()
+	var/obj/effect/supply_pod_overmap_marker/marker = pod.overmap_marker
+	TEST_ASSERT_NOTNULL(marker, "Takeoff did not create an overmap dot.")
+	TEST_ASSERT_EQUAL(get_turf(marker), get_turf(home), "The flight dot did not start at the departure sector.")
+	TEST_ASSERT_EQUAL(marker.destination, site, "The flight dot targeted the wrong sector.")
+	marker.departure_time = world.time - 10 SECONDS
+	marker.arrival_time = world.time + 10 SECONDS
+	marker.process(0)
+	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, 5.5 * world.icon_size, "The dot did not move halfway along its route.")
+	site.forceMove(locate(7, 5, test_z))
+	marker.process(0)
+	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, 6 * world.icon_size, "The dot did not follow its moving destination.")
+	TEST_ASSERT_EQUAL(cargo.loc, pod, "Moving the dot displaced the pod's cargo.")
+	var/marker_position = marker.x * world.icon_size + marker.pixel_x
+	pod.begin_recovery()
+	TEST_ASSERT_EQUAL(pod.overmap_marker, marker, "Recovery replaced the in-flight dot instead of redirecting it.")
+	TEST_ASSERT_EQUAL(marker.x * world.icon_size + marker.pixel_x, marker_position, "Recovery teleported the dot to a pad.")
+	TEST_ASSERT_EQUAL(marker.destination, home, "Recovery did not turn the dot toward home.")
+	pod.finish_transit(receiver)
+	TEST_ASSERT(QDELETED(marker), "The dot remained on the map during landing.")
+	TEST_ASSERT_NULL(pod.overmap_marker, "Landing retained a stale flight dot.")
+	pod.finish_landing()
+
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	TEST_ASSERT(pod.begin_transit(receiver, platform), "The pod could not begin another flight.")
+	pod.finish_launch()
+	pod.finish_transit(platform)
+	pod.finish_landing()
+	TEST_ASSERT(pod.begin_transit(platform, receiver), "The pod could not return from its platform.")
+	pod.finish_launch()
+	TEST_ASSERT_EQUAL(get_turf(pod.overmap_marker), get_turf(site), "The return dot did not start at the away site.")
+	TEST_ASSERT_EQUAL(pod.overmap_marker.destination, home, "The return dot did not target home.")
+	pod.finish_transit(receiver)
+	pod.finish_landing()
+
+	var/obj/effect/shuttle_landmark/supply_drop_test/zone = new(locate(25, 25, test_z))
+	var/datum/shuttle/supply_drop_test/shuttle = new
+	pod.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	TEST_ASSERT(pod.begin_drop(receiver, site, zone, shuttle, get_turf(zone)), "The pod could not begin a one-way flight.")
+	pod.finish_launch()
+	marker = pod.overmap_marker
+	TEST_ASSERT_NOTNULL(marker, "The one-way delivery did not create a flight dot.")
+	TEST_ASSERT_EQUAL(marker.destination, site, "The one-way dot did not target its away site.")
+	qdel(pod)
+	TEST_ASSERT(QDELETED(marker), "Deleting an airborne pod left a phantom dot.")
+
+	var/map_span = SSatlas.current_map.overmap_size - 1
+	marker = new(locate(map_span, map_span, test_z))
+	site.forceMove(locate(1, 1, test_z))
+	TEST_ASSERT(marker.plot_route(site, world.time + 20 SECONDS), "An edge-crossing route was rejected.")
+	marker.departure_time = world.time - 10 SECONDS
+	marker.arrival_time = world.time + 10 SECONDS
+	marker.process(0)
+	TEST_ASSERT_EQUAL(marker.x, 1, "The edge-crossing dot took the long route across the map.")
+	TEST_ASSERT_EQUAL(marker.pixel_x, -world.icon_size / 2, "The edge-crossing dot was not halfway through its short wrapped route.")
+	TEST_ASSERT_EQUAL(marker.y, 1, "The edge-crossing dot did not wrap vertically.")
+	TEST_ASSERT_EQUAL(marker.pixel_y, -world.icon_size / 2, "The dot did not follow the short route across the map's corner.")
+	qdel(marker)
+	qdel(cargo)
+	qdel(zone)
+	qdel(shuttle)
+	qdel(platform)
+	qdel(receiver)
+	qdel(site)
+	qdel(home)
+	TEST_PASS("Flight dots track normal and one-way deliveries, redirect recovery, wrap map edges, and disappear on landing or deletion.")
+	return TRUE
+
 // Test-only sectors and navpoints avoid registering fabricated maps or shuttle routes globally.
 /obj/effect/overmap/visitable/supply_drop_test/Initialize()
 	SHOULD_CALL_PARENT(FALSE)
@@ -970,7 +1068,7 @@
 /obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_origin_sector()
 	return test_home
 
-/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_site(obj/effect/shuttle_landmark/zone)
+/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_site(atom/zone)
 	return test_site
 
 /obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/get_drop_shuttles()
@@ -1109,7 +1207,7 @@
 	returning.arrival_time = world.time
 	returning.process(1)
 	TEST_ASSERT_EQUAL(returning.pod_state, SUPPLY_POD_RECOVERY_PENDING, "Losing drop range did not start recovery.")
-	TEST_ASSERT_NULL(returning.drop_zone, "Recovery retained the cancelled drop target.")
+	TEST_ASSERT_NULL(returning.drop_target, "Recovery retained the cancelled drop target.")
 	returning.arrival_time = world.time
 	returning.process(1)
 	returning.arrival_time = world.time
@@ -1132,6 +1230,152 @@
 		source.change_area(footprint, old_areas[source])
 	qdel(footprint)
 	TEST_PASS("One-way drops respect range and shuttle footprints, unload without a pad, free the receiver, and recover failed deliveries.")
+	return TRUE
+
+/datum/unit_test/supply_pod_beacon_delivery
+	name = "CARGO: Pods target remote fixed bluespace beacons and recover from lost or blocked targets"
+	groups = list("map", "overmap")
+	var/pod_type = /obj/structure/supply_pod
+	var/payload_type = /obj/item
+
+/datum/unit_test/supply_pod_beacon_delivery/personnel
+	name = "CARGO: Personnel pods deliver passengers to remote fixed bluespace beacons"
+	pod_type = /obj/structure/supply_pod/personnel
+	payload_type = /mob/living/carbon/human
+
+/datum/unit_test/supply_pod_beacon_delivery/start_test()
+	var/test_z = get_supply_test_z()
+	var/target_z = get_supply_test_z("beacons")
+	var/obj/effect/overmap/visitable/supply_drop_test/home = new(locate(5, 5, test_z))
+	var/obj/effect/overmap/visitable/supply_drop_test/site = new(locate(6, 5, test_z))
+	home.map_z = list(test_z)
+	site.map_z = list(target_z)
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/receiver = new(locate(8, 8, test_z))
+	receiver.test_home = home
+	receiver.test_site = site
+	var/obj/structure/machinery/bluespace_beacon/local_beacon = new(locate(12, 12, test_z))
+	TEST_ASSERT(!receiver.can_target_drop_beacon(local_beacon), "A beacon on the sending z-level was accepted.")
+	var/obj/item/radio/beacon/portable_beacon = new(locate(12, 12, target_z))
+	TEST_ASSERT(!receiver.is_valid_drop_target(portable_beacon), "A portable radio beacon was accepted as a fixed pod destination.")
+	var/obj/structure/machinery/bluespace_beacon/beacon = new(locate(14, 14, target_z))
+	TEST_ASSERT(receiver.can_target_drop_beacon(beacon), "A fixed beacon on an adjacent site's separate z-level was rejected.")
+	receiver.test_site = home
+	TEST_ASSERT(!receiver.can_target_drop_beacon(beacon), "A beacon on another deck of the sending ship was accepted.")
+	receiver.test_site = site
+	site.forceMove(locate(7, 5, test_z))
+	TEST_ASSERT(!receiver.can_target_drop_beacon(beacon), "A beacon more than one overmap tile away was accepted.")
+	site.forceMove(locate(6, 5, test_z))
+	beacon.stat |= BROKEN
+	TEST_ASSERT(!receiver.can_target_drop_beacon(beacon), "A broken beacon was accepted.")
+	beacon.stat &= ~BROKEN
+	qdel(beacon.beacon)
+	TEST_ASSERT(!receiver.can_target_drop_beacon(beacon), "A fixed beacon without its teleporter signal was accepted.")
+	beacon.beacon = new /obj/item/radio/beacon/fixed(get_turf(beacon))
+	var/list/data = receiver.get_control_data(null)
+	var/list/beacons = data["drop_beacons"]
+	TEST_ASSERT_EQUAL(length(beacons), 1, "The receiver did not list exactly its eligible remote fixed beacon.")
+	var/list/beacon_data = beacons[1]
+	TEST_ASSERT_EQUAL(beacon_data["ref"], REF(beacon), "The receiver advertised a different beacon.")
+	// The Intrepid's fixed beacon is inside a registered shuttle area.
+	var/area/beacon_area = get_area(beacon)
+	SSshuttle.shuttle_areas |= beacon_area
+	TEST_ASSERT(!can_land_supply_pod(get_turf(beacon)), "Untargeted shuttle-zone drops were allowed inside another shuttle.")
+	var/list/candidates = get_supply_drop_turfs(beacon, null)
+	TEST_ASSERT_EQUAL(length(candidates), 25, "The beacon did not provide its full five-by-five landing region.")
+	TEST_ASSERT(get_turf(beacon) in candidates, "The beacon's own clear tile was excluded from its landing region.")
+	for(var/turf/target in candidates)
+		TEST_ASSERT(target.z == beacon.z && get_dist(beacon, target) <= 2, "The beacon offered a turf more than two tiles away.")
+	var/turf/dense_ground = get_step(beacon, NORTH)
+	dense_ground.density = TRUE
+	var/list/clear_candidates = get_supply_drop_turfs(beacon, null)
+	TEST_ASSERT(!(dense_ground in clear_candidates), "The beacon offered a dense turf as a landing spot.")
+	dense_ground.density = FALSE
+	var/obj/structure/closet/crate/obstruction = new(get_turf(beacon))
+	clear_candidates = get_supply_drop_turfs(beacon, null)
+	TEST_ASSERT_EQUAL(length(clear_candidates), 24, "Blocking one beacon-region tile blocked the remaining clear tiles.")
+	TEST_ASSERT(!(get_turf(beacon) in clear_candidates), "The beacon offered a tile occupied by a dense object.")
+	qdel(obstruction)
+
+	var/obj/structure/supply_pod/pod = new pod_type(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	var/atom/movable/payload = new payload_type(pod)
+	var/list/obstructions = list()
+	for(var/turf/target in candidates)
+		obstructions += new /obj/structure/closet/crate(target)
+	TEST_ASSERT(!receiver.launch_drop(beacon, null), "The pod departed for a fully obstructed beacon region.")
+	TEST_ASSERT_EQUAL(pod.get_remaining_flights(), 1, "A refused beacon drop consumed fuel.")
+	QDEL_LIST(obstructions)
+	var/obj/structure/machinery/supply_console/computer = new(receiver.get_console_turf())
+	TEST_ASSERT(computer.schedule_launch(receiver, "drop", list("ref" = REF(beacon)), null), "A beacon delivery could not be scheduled.")
+	site.forceMove(locate(8, 5, test_z))
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(!pod.complete_scheduled_launch(), "The delayed delivery launched after its beacon moved out of range.")
+	TEST_ASSERT_EQUAL(pod.get_remaining_flights(), 1, "An invalidated delayed beacon delivery consumed fuel.")
+	TEST_ASSERT(!receiver.busy, "The cancelled beacon delivery left its dock busy.")
+	site.forceMove(locate(6, 5, test_z))
+	TEST_ASSERT(receiver.launch_drop(beacon, null), "The pod could not depart for an eligible beacon.")
+	for(var/turf/target in candidates)
+		obstructions += new /obj/structure/closet/crate(target)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "A fully obstructed beacon region did not initiate recovery.")
+	QDEL_LIST(obstructions)
+	pod.arrival_time = world.time
+	pod.process(1)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.current_endpoint, receiver, "A failed beacon delivery did not return home.")
+	TEST_ASSERT_EQUAL(payload.loc, pod, "Recovery lost the beacon delivery's payload.")
+
+	pod.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	TEST_ASSERT(receiver.launch_drop(beacon, null), "The recovered pod could not depart again.")
+	qdel(beacon)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "Deleting the destination beacon did not initiate recovery.")
+	pod.arrival_time = world.time
+	pod.process(1)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.current_endpoint, receiver, "Deleting the beacon stranded the pod away from home.")
+
+	beacon = new(locate(14, 14, target_z))
+	pod.fuel = SUPPLY_POD_FUEL_PER_FLIGHT
+	TEST_ASSERT(computer.schedule_launch(receiver, "drop", list("ref" = REF(beacon)), null), "The final beacon delivery could not be scheduled.")
+	pod.scheduled_launch_time = -1
+	TEST_ASSERT(pod.complete_scheduled_launch(), "The scheduled beacon delivery did not depart.")
+	var/turf/original_landing_turf = pod.drop_landing_turf
+	obstruction = new(original_landing_turf)
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod did not find an alternative clear tile near the beacon.")
+	TEST_ASSERT(pod.loc != original_landing_turf, "The pod did not avoid its newly obstructed landing tile.")
+	TEST_ASSERT(pod.z == beacon.z && get_dist(pod, beacon) <= 2, "The pod descended more than two tiles from its beacon.")
+	pod.arrival_time = world.time
+	pod.process(1)
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The beacon delivery did not finish landing.")
+	TEST_ASSERT(pod.one_way_delivery && !pod.owning_receiver && !receiver.active_pod, "A completed beacon delivery did not release its shipboard dock.")
+	TEST_ASSERT_EQUAL(payload.loc, pod, "The successful beacon delivery lost its payload.")
+	TEST_ASSERT_EQUAL(pod.get_fuel_amount(), 0, "The beacon delivery did not consume exactly one flight's fuel.")
+	pod.open_pod(null)
+	TEST_ASSERT(pod.open, "The delivered pod could not be opened inside the shuttle.")
+	TEST_ASSERT(isturf(payload.loc) && get_area(payload) == beacon_area, "The delivery could not unload its payload inside the target shuttle.")
+	qdel(obstruction)
+	SSshuttle.shuttle_areas -= beacon_area
+	qdel(payload)
+	qdel(pod)
+	qdel(computer)
+	qdel(receiver)
+	qdel(beacon)
+	TEST_ASSERT(!(beacon in GLOB.bluespace_beacons), "The destroyed beacon remained available as a pod target.")
+	qdel(local_beacon)
+	qdel(portable_beacon)
+	qdel(site)
+	qdel(home)
+	TEST_PASS("Beacon deliveries choose clear ground within two tiles, avoid late obstructions, and preserve payloads on recovery.")
 	return TRUE
 
 /datum/unit_test/personnel_pod_boarding

@@ -52,6 +52,7 @@ type SupplyEndpointData = {
   platforms?: SupplyPlatform[];
   receivers?: Receiver[];
   drop_zones?: DropZone[];
+  drop_beacons?: DropZone[];
   stored_metal?: number;
   pod_metal_cost?: number;
   metal_capacity?: number;
@@ -279,8 +280,9 @@ export const SupplyEndpoint = (props) => {
               <SupplySectionTitle
                 title="Away-site Delivery"
                 hint={
-                  'Launch a one-way delivery to a shuttle landing zone within one ' +
-                  'overmap tile. The pod lands at a random clear spot and stays there.' +
+                  'Launch a one-way delivery within one overmap tile. Shuttle zones ' +
+                  'use a random clear spot. Beacon drops land within two tiles of ' +
+                  'the beacon, on another z-level and another ship or site. The pod stays there.' +
                   (data.pod_personnel
                     ? ' Occupants can leave after touchdown.'
                     : ' Open it to unload the cargo.')
@@ -288,8 +290,8 @@ export const SupplyEndpoint = (props) => {
               />
             }
           >
-            {!data.drop_zones?.length && (
-              <NoticeBox>No shuttle landing zones are in drop range.</NoticeBox>
+            {!data.drop_zones?.length && !data.drop_beacons?.length && (
+              <NoticeBox>No landing zones or beacons are in drop range.</NoticeBox>
             )}
             <Stack vertical>
               {data.drop_zones?.map((zone) => (
@@ -302,6 +304,19 @@ export const SupplyEndpoint = (props) => {
                     }
                     icon="parachute-box"
                     onClick={() => act('drop', { ref: zone.ref })}
+                  />
+                </Stack.Item>
+              ))}
+              {data.drop_beacons?.map((beacon) => (
+                <Stack.Item key={beacon.ref}>
+                  <Button
+                    fluid
+                    content={`Launch to ${beacon.site} - ${beacon.name}`}
+                    disabled={
+                      disabled || !data.pod_docked || !data.pod_can_drop
+                    }
+                    icon="broadcast-tower"
+                    onClick={() => act('drop', { ref: beacon.ref })}
                   />
                 </Stack.Item>
               ))}
