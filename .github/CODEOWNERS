@@ -59,9 +59,9 @@
 /.drone.yml @Arrow768
 /flyway.conf @Arrow768
 
-# ZAS, the dreaded and esoteric atmos system. Notify matt
+# Atmospherics
 /code/__defines/ZAS.dm @NonQueueingMatt
-/code/ZAS/ @NonQueueingMatt
+/code/MILLA/ @NonQueueingMatt
 
 # Spatial gridmap, Wildkins
 /code/__defines/spatial_gridmap.dm @JohnWildkins
