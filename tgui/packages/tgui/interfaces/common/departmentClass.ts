@@ -7,6 +7,10 @@ type DepartmentStyle = CSSProperties & {
 };
 
 const departmentColorByName: Record<string, string> = {
+  armsmen: COLORS.department.security,
+  fabrication: COLORS.department.science,
+  logistics: COLORS.department.cargo,
+  reserve: COLORS.department.other,
   cargo: COLORS.department.cargo,
   operations: COLORS.department.cargo,
   command: COLORS.department.command,
