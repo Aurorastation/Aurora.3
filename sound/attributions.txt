@@ -228,3 +228,49 @@ sound/items/movement/gear_jiggle1 to 4.ogg -- github.com/budg3/CDDA-Soundpack/en
 sound/items/rattle_* --
 sound/effects/creatures/spider_walk.ogg -- https://freesound.org/people/dasrealized/sounds/266014, licensed under CC0
 ATTRIBUTIONS SECTOR END
+ATTRIBUTIONS SECTION START
+sound/ambience/sif/sif1.ogg and sound/ambience/unholy/unholy1.ogg - Ported unchanged from Polaris (https://github.com/PolarisSS13/Polaris), licensed under CC BY-SA 3.0 per its README.md. Original authors are not specified in the source checkout.
+sound/ambience/maintenance/maintenance1.ogg through maintenance5.ogg and sound/ambience/foreboding/foreboding7.ogg - Ported unchanged from Polaris (https://github.com/PolarisSS13/Polaris), licensed under CC BY-SA 3.0 per its README.md. Original authors are not specified in the source checkout.
+ATTRIBUTIONS SECTION END
+
+ATTRIBUTIONS SECTION START
+Additional ambience ported unchanged from VOREStation master a1e5a5284ff81414afc12ea72d64e4780fc85c7f.
+Source: https://github.com/VOREStation/VOREStation/tree/a1e5a5284ff81414afc12ea72d64e4780fc85c7f/sound/ambience
+License: CC BY-SA 3.0 per VOREStation README.md, except shuttle startup/shutdown (CC BY 3.0; see sound/ambience/shuttle/attributions.txt).
+casino/casino_1.ogg through casino_3.ogg: spliced extracts from Casino - Las Vegas Slot Machines by martialway47 on freesound.org, credited in VOREStation code/__defines/sound.dm.
+Other original authors are not specified in the source attribution files.
+Files (source and destination paths relative to sound/ambience):
+alarm4.ogg -> alarm4.ogg
+alarm4old.ogg -> alarm4old.ogg
+ambiatm1.ogg -> ambiatm1.ogg
+ambieng1.ogg -> ambieng1.ogg
+ambigen13.ogg -> ambigen13.ogg
+approaching_planet.ogg -> approaching_planet.ogg
+boy.ogg -> boy.ogg
+fluorescentlight.ogg -> fluorescentlight.ogg
+shipambience.ogg -> shipambience_vorestation.ogg
+shutdown.ogg -> shuttle/shutdown.ogg
+song_game.ogg -> song_game.ogg
+startup.ogg -> shuttle/startup.ogg
+casino/casino_1.ogg -> casino/casino_1.ogg
+casino/casino_2.ogg -> casino/casino_2.ogg
+casino/casino_3.ogg -> casino/casino_3.ogg
+space/space_serithi.ogg -> space/space_serithi_vorestation.ogg
+star_dog/dark-cold-main-menu-loop-mild-mountain-sickness-marb7e.ogg -> star_dog/dark-cold-main-menu-loop-mild-mountain-sickness-marb7e.ogg
+star_dog/dougcockpit.ogg -> star_dog/dougcockpit.ogg
+star_dog/long_awoo.ogg -> star_dog/long_awoo.ogg
+star_dog/ominous-ambience.ogg -> star_dog/ominous-ambience.ogg
+star_dog/woof.ogg -> star_dog/woof.ogg
+star_dog/woof2.ogg -> star_dog/woof2.ogg
+thor/birds_stinger1.ogg -> birds/birds_stinger1.ogg
+thor/birds_stinger2.ogg -> birds/birds_stinger2.ogg
+thor/birds_stinger3.ogg -> birds/birds_stinger3.ogg
+thor/jungle_night_loop1.ogg -> ambience_jungle_night/jungle_night_loop1.ogg
+thor/jungle_night_loop2.ogg -> ambience_jungle_night/jungle_night_loop2.ogg
+thor/jungle_night_loop3.ogg -> ambience_jungle_night/jungle_night_loop3.ogg
+thor/jungle_night_loop4.ogg -> ambience_jungle_night/jungle_night_loop4.ogg
+ATTRIBUTIONS SECTION END
+
+ATTRIBUTIONS SECTION START
+sound/ambience/cave/AmbCaveDebriA.ogg through AmbCaveDebriD.ogg, sound/ambience/desert/desertnight1.ogg through desertnight4.ogg, sound/ambience/snow_and_ice/Snowbirds_loop1.ogg through Snowbirds_loop4.ogg, and sound/ambience/underground/underground_synthrumble1.ogg through underground_synthrumble3.ogg - Ported unchanged from the local CHOMPStation2 checkout (https://github.com/CHOMPStation2/CHOMPStation2), licensed under CC BY-SA 3.0 per its README.md. Original authors are not specified in its attribution file.
+ATTRIBUTIONS SECTION END

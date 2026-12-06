@@ -1,5 +1,6 @@
 // Ambience presets.
-// All you need to do to make an area play one of these is set their ambience var to one of these lists.
+// Put continuous backgrounds in forced_ambience and occasional clips in ambience.
+// Assign these lists to an area's ambience or forced_ambience as appropriate.
 // You can even combine them by adding them together, since they're just lists, however you'd have to do that in initialization.
 
 // For weird alien places like Srom.
@@ -84,8 +85,7 @@
 	'sound/ambience/maintenance/maintenance8.ogg',\
 	'sound/ambience/maintenance/maintenance9.ogg',\
 	'sound/ambience/maintenance/maintenance10.ogg',\
-	'sound/ambience/maintenance/maintenance11.ogg',\
-	'sound/ambience/maintenance/maintenance12.ogg'\
+	'sound/ambience/maintenance/maintenance11.ogg'\
 	)
 
 // Life support machinery at work, keeping everyone breathing.
@@ -130,7 +130,28 @@
 // Concerning sounds, for when one discovers something horrible happened in a PoI.
 #define AMBIENCE_FOREBODING list(\
 	'sound/ambience/foreboding/foreboding1.ogg',\
-	'sound/ambience/foreboding/foreboding2.ogg'\
+	'sound/ambience/foreboding/foreboding2.ogg',\
+	'sound/ambience/foreboding/foreboding3.ogg',\
+	'sound/ambience/foreboding/foreboding4.ogg',\
+	'sound/ambience/foreboding/foreboding5.ogg',\
+	'sound/ambience/foreboding/foreboding6.ogg',\
+	'sound/ambience/foreboding/foreboding7.ogg',\
+	'sound/ambience/foreboding_old/foreboding1.ogg',\
+	'sound/ambience/foreboding_old/foreboding2.ogg'\
+	)
+
+// Creepy sounds, when a functional ship has lost power for an extended period.
+#define AMBIENCE_CREEPY list(\
+	'sound/ambience/foreboding_old/foreboding2.ogg',\
+	'sound/ambience/foreboding/foreboding1.ogg',\
+	'sound/ambience/foreboding/foreboding2.ogg',\
+	'sound/ambience/foreboding/foreboding3.ogg',\
+	'sound/ambience/foreboding/foreboding4.ogg'\
+	)
+
+// Outdoor ambience from Polaris's Sif wilderness.
+#define AMBIENCE_SIF list(\
+	'sound/ambience/sif/sif1.ogg'\
 	)
 
 // If we ever add geothermal PoIs or other places that are really hot, this will do.
@@ -225,10 +246,56 @@
 	)
 
 #define AMBIENCE_JUNGLE list(\
-	'sound/effects/wind/wind_2_1.ogg',\
-	'sound/effects/wind/wind_2_2.ogg',\
-	'sound/effects/wind/wind_3_1.ogg',\
-	'sound/effects/wind/wind_4_1.ogg',\
 	'sound/ambience/eeriejungle2.ogg',\
 	'sound/ambience/eeriejungle1.ogg'\
 )
+
+#define AMBIENCE_JUNGLE_LOOP list(\
+	'sound/ambience/jungle.ogg'\
+	)
+
+#define AMBIENCE_CASINO list(\
+	'sound/ambience/casino/casino_1.ogg',\
+	'sound/ambience/casino/casino_2.ogg',\
+	'sound/ambience/casino/casino_3.ogg'\
+	)
+
+#define AMBIENCE_BIRDS list(\
+	'sound/ambience/birds/birds_stinger1.ogg',\
+	'sound/ambience/birds/birds_stinger2.ogg',\
+	'sound/ambience/birds/birds_stinger3.ogg'\
+	)
+
+#define AMBIENCE_JUNGLE_NIGHT list(\
+	'sound/ambience/ambience_jungle_night/jungle_night_loop1.ogg',\
+	'sound/ambience/ambience_jungle_night/jungle_night_loop2.ogg',\
+	'sound/ambience/ambience_jungle_night/jungle_night_loop3.ogg',\
+	'sound/ambience/ambience_jungle_night/jungle_night_loop4.ogg'\
+	)
+
+#define AMBIENCE_CAVE list(\
+	'sound/ambience/cave/AmbCaveDebriA.ogg',\
+	'sound/ambience/cave/AmbCaveDebriB.ogg',\
+	'sound/ambience/cave/AmbCaveDebriC.ogg',\
+	'sound/ambience/cave/AmbCaveDebriD.ogg'\
+	)
+
+#define AMBIENCE_DESERT_NIGHT list(\
+	'sound/ambience/desert/desertnight1.ogg',\
+	'sound/ambience/desert/desertnight2.ogg',\
+	'sound/ambience/desert/desertnight3.ogg',\
+	'sound/ambience/desert/desertnight4.ogg'\
+	)
+
+#define AMBIENCE_SNOWBIRDS list(\
+	'sound/ambience/snow_and_ice/Snowbirds_loop1.ogg',\
+	'sound/ambience/snow_and_ice/Snowbirds_loop2.ogg',\
+	'sound/ambience/snow_and_ice/Snowbirds_loop3.ogg',\
+	'sound/ambience/snow_and_ice/Snowbirds_loop4.ogg'\
+	)
+
+#define AMBIENCE_UNDERGROUND list(\
+	'sound/ambience/underground/underground_synthrumble1.ogg',\
+	'sound/ambience/underground/underground_synthrumble2.ogg',\
+	'sound/ambience/underground/underground_synthrumble3.ogg'\
+	)

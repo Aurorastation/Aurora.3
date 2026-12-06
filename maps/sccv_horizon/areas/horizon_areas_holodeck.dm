@@ -8,6 +8,10 @@
 	area_blurb = "One of the SCCV Horizon's very expensive holodecks."
 	department = LOC_CREW
 	lightswitch = FALSE
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_scifi_02.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 20
+	sound_environment = SOUND_AREA_ROOM
 
 /area/horizon/holodeck_control/beta
 	name = "Holodeck Beta"
@@ -22,6 +26,8 @@
 	horizon_deck = 3
 	area_blurb = "One of the SCCV Horizon's very expensive holodecks."
 	department = LOC_CREW
+	ambient_roomtone = null
+	ambient_vent_vol = 0
 
 /area/horizon/holodeck/alphadeck
 	name = "Holodeck Alpha"
@@ -37,38 +43,38 @@
 
 /area/horizon/holodeck/source_gym
 	name = "Holodeck - Gym"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_range
 	name = "Holodeck - Range"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_emptycourt
 	name = "Holodeck - Empty Court"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_boxingcourt
 	name = "Holodeck - Boxing Court"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_basketball
 	name = "Holodeck - Basketball Court"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_thunderdomecourt
 	name = "Holodeck - Thunderdome Court"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_courtroom
 	name = "Holodeck - Courtroom"
-	sound_environment = SOUND_ENVIRONMENT_AUDITORIUM
+	sound_environment = SOUND_AREA_AUDITORIUM
 
 /area/horizon/holodeck/source_wildlife
 	name = "Holodeck - Wildlife Simulation"
 
 /area/horizon/holodeck/source_meetinghall
 	name = "Holodeck - Meeting Hall"
-	sound_environment = SOUND_ENVIRONMENT_AUDITORIUM
+	sound_environment = SOUND_AREA_AUDITORIUM
 
 /area/horizon/holodeck/source_theatre
 	name = "Holodeck - Callistean Theatre"
@@ -97,7 +103,7 @@
 
 /area/horizon/holodeck/source_battlemonsters
 	name = "Holodeck - Battlemonsters Arena"
-	sound_environment = SOUND_ENVIRONMENT_ARENA
+	sound_environment = SOUND_AREA_ARENA
 
 /area/horizon/holodeck/source_adhomai
 	name = "Holodeck - Adhomian Campfire"

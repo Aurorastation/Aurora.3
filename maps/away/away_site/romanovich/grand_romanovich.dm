@@ -37,7 +37,8 @@
 /area/grand_romanovich/outdoors
 	name = "Grand Romanovich Casino - Outdoors"
 	icon_state = "away1"
-	ambience = AMBIENCE_WINDY
+	ambience = list()
+	forced_ambience = AMBIENCE_WINDY
 
 //items
 /obj/structure/casino/roulette
