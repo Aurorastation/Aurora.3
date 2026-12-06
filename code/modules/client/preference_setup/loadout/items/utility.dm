@@ -1,7 +1,7 @@
 /datum/gear/utility
 	display_name = "clipboard"
 	path = /obj/item/clipboard
-	sort_category = "Utility"
+	misc_tags = list("Utility")
 
 /datum/gear/utility/briefcase
 	display_name = "briefcase selection"
@@ -64,7 +64,7 @@
 /datum/gear/utility/stickynote
 	display_name = "sticky note pad"
 	description = "A pad full of sticky notes, to stick notes to places with."
-	path = /obj/item/paper/stickynotes/pad
+	path = /obj/item/stickynote_pad
 	flags = GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/utility/fountainpen
@@ -121,6 +121,10 @@
 /datum/gear/utility/camera
 	display_name = "camera"
 	path = /obj/item/camera
+
+/datum/gear/utility/digital_camera
+	display_name = "digital camera"
+	path = /obj/item/camera/digital
 
 /datum/gear/utility/himeo_kit
 	display_name = "himean voidsuit kit"

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/tcaf_crewman
+	starting_education = /singleton/education/offship/soldier
 	name = "TCAF Republic Astroforce Enlisted Crew"
 	short_name = "tcaf_crewman"
 	desc = "You are an enlisted crewmember aboard a Republic Astroforce patrol vessel. \
@@ -61,9 +62,10 @@
 			tag.modify_tag_data()
 
 /obj/outfit/admin/tcaf_crewman/get_id_access()
-	return list(/datum/access/tcaf::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/centcomm/tcaf::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/tcaf_crewman/espatier
+	starting_education = /singleton/education/offship/soldier
 	name = "TCAF Republic Astroforce Espatier"
 	short_name = "tcaf_espatier"
 	max_count = 2
@@ -87,6 +89,7 @@
 	gloves = /obj/item/clothing/gloves/tcaf
 
 /datum/ghostspawner/human/tcaf_crewman/nco
+	starting_education = /singleton/education/offship/officer
 	name = "TCAF Republic Astroforce Prefect"
 	short_name = "tcaf_nco"
 	max_count = 1
@@ -109,6 +112,7 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife = 1, /obj/item/clothing/accessory/badge/tcaf_papers/service = 1, /obj/item/clothing/accessory/tcaf/pauldron/prefect = 1)
 
 /datum/ghostspawner/human/tcaf_crewman/officer
+	starting_education = /singleton/education/offship/officer
 	name = "TCAF Republic Astroforce Astrarch"
 	short_name = "tcaf_officer"
 	max_count = 1

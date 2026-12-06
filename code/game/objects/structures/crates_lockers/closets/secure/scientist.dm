@@ -1,6 +1,6 @@
 /obj/structure/closet/secure_closet/scientist
 	name = "scientist's locker"
-	req_access = list(/datum/access/tox_storage::id)
+	req_access = list(/datum/access/horizon/tox_storage::id)
 	icon_state = "science"
 
 /obj/structure/closet/secure_closet/scientist/fill()
@@ -30,7 +30,7 @@
 
 /obj/structure/closet/secure_closet/RD
 	name = "research director's locker"
-	req_access = list(/datum/access/rd::id)
+	req_access = list(/datum/access/horizon/rd::id)
 	icon_state = "rd"
 
 /obj/structure/closet/secure_closet/RD/fill()
@@ -56,7 +56,9 @@
 	new /obj/item/paicard(src)
 	new /obj/item/storage/box/tethers(src)
 	new /obj/item/taperoll/science(src)
-	new /obj/item/gun/projectile/sec(src)
+	new /obj/item/gun/projectile/sec/unloaded(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/clothing/accessory/holster/waist(src)
 	new /obj/item/storage/box/unique/freezer/organcooler/psireceiver(src)
 	new /obj/item/megaphone/sci(src)
@@ -68,14 +70,14 @@
 /// Used for when we want to populate the contents of this locker ourself. Good for away sites
 /obj/structure/closet/secure_closet/RD/empty
 	name = "research director's locker"
-	req_access = list(/datum/access/rd::id)
+	req_access = list(/datum/access/horizon/rd::id)
 	icon_state = "rd"
 
 /obj/structure/closet/secure_closet/RD/empty/fill()
 
 /obj/structure/closet/secure_closet/RD2
 	name = "research director's attire"
-	req_access = list(/datum/access/rd::id)
+	req_access = list(/datum/access/horizon/rd::id)
 	icon_state = "rd"
 
 /obj/structure/closet/secure_closet/RD2/fill()

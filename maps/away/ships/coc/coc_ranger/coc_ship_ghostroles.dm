@@ -1,6 +1,7 @@
 //rangers
 
 /datum/ghostspawner/human/ranger
+	starting_education = /singleton/education/offship/soldier
 	short_name = "ranger"
 	name = "Coalition Ranger"
 	desc = "Crew the Ranger gunboat. Protect the interests of the Coalition of Colonies and your member-state."
@@ -32,10 +33,11 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1)
 
 /obj/outfit/admin/ranger/get_id_access()
-	return list(/datum/access/external_airlocks::id, /datum/access/coalition::id, /datum/access/coalition_navy::id)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id)
 
 // Only one role, to represent that synthetics are uncommon in the Rangers. As of 13/09/2024, Tajara or Skrell being available here isn't wanted by lore.
 /datum/ghostspawner/human/ranger/ranger_synthetic
+	starting_education = /singleton/education/offship/soldier
 	short_name = "ranger_synthetic"
 	name = "Coalition Ranger Synthetic"
 	desc = "You are a self-owned synthetic serving with the Frontier Protection Bureau, one of few in the human-dominated organization. Protect the interests of the Coalition of Colonies and your member-state."
@@ -63,6 +65,7 @@
 			tag.citizenship_info = CITIZENSHIP_COALITION
 
 /datum/ghostspawner/human/ranger/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "ranger_leader"
 	name = "Coalition Ranger Leader"
 	desc = "Lead the Ranger gunboat. Protect the interests of the Coalition of Colonies and your member-state."
@@ -84,4 +87,4 @@
 
 /obj/item/card/id/ranger_ship
 	name = "ranger ship id"
-	access = list(/datum/access/external_airlocks::id, /datum/access/coalition::id, /datum/access/coalition_navy::id)
+	access = list(/datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id)

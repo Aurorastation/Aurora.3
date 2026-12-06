@@ -96,6 +96,11 @@
 
 	category = MODULE_UTILITY
 
+/obj/item/rig_module/device/drill/engage(atom/target, mob/user)
+	if(!target || !device || !target.Adjacent(user) || !..())
+		return FALSE
+	return handle_device_engage(target, user)
+
 /obj/item/rig_module/device/basicdrill
 	name = "hardsuit drill mount"
 	desc = "A very heavy basic drill."
@@ -108,6 +113,11 @@
 	device_type = /obj/item/pickaxe/drill
 
 	category = MODULE_UTILITY
+
+/obj/item/rig_module/device/basicdrill/engage(atom/target, mob/user)
+	if(!target || !device || !target.Adjacent(user) || !..())
+		return FALSE
+	return handle_device_engage(target, user)
 
 /obj/item/rig_module/device/anomaly_scanner
 	name = "hardsuit anomaly scanner"

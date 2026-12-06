@@ -31,7 +31,16 @@
 		/obj/item/inductive_charger/handheld,
 		/obj/item/auto_cpr,
 		/obj/item/personal_shield,
-		/obj/item/electronic_assembly
+		/obj/item/electronic_assembly,
+		/obj/item/radio,
+		/obj/item/gps,
+		/obj/item/geiger,
+		/obj/item/ore_detector,
+		/obj/item/healthanalyzer,
+		/obj/item/analyzer,
+		/obj/item/robotanalyzer,
+		/obj/item/depth_scanner,
+		/obj/item/ano_scanner
 	)
 	var/icon_state_charged = "recharger100"
 	var/icon_state_charging = "recharger"
@@ -43,7 +52,7 @@
 
 /obj/structure/machinery/recharger/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "This device can recharge power cells, various handheld computers, energy weapons and stun batons, flashlights, ecigarettes, handheld inductive chargers, and more."
+	. += "This device can recharge power cells, various handheld computers, energy weapons and stun batons, flashlights, radios, GPS units, portable scanners and detectors, ecigarettes, handheld inductive chargers, and more."
 
 /obj/structure/machinery/recharger/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -133,7 +142,7 @@
 		return TRUE
 	else
 		if(is_type_in_list(attacking_item, allowed_devices))
-			if (attacking_item.get_cell() == DEVICE_NO_CELL)
+			if(!istype(attacking_item.get_cell(), /obj/item/cell))
 				if (attacking_item.charge_failure_message)
 					to_chat(user, SPAN_WARNING("\The [attacking_item][attacking_item.charge_failure_message]"))
 				return TRUE
