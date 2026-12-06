@@ -10,7 +10,7 @@
 	usage_flags = PROGRAM_CONSOLE
 	tgui_id = "Merchant"
 	var/obj/structure/machinery/merchant_pad/pad
-	var/current_merchant = 0
+	var/datum/trader/current_merchant
 	var/show_trades = 0
 	var/hailed_merchant = 0
 	var/last_comms
@@ -19,19 +19,26 @@
 
 /datum/computer_file/program/merchant/Destroy()
 	pad = null
+	current_merchant = null
 	. = ..()
 
-/datum/computer_file/program/merchant/proc/get_merchant(var/num)
-	if(num > SStrade.traders.len)
-		num = SStrade.traders.len
-	if(num)
-		return SStrade.traders[num]
+/datum/computer_file/program/merchant/proc/select_merchant(datum/trader/trader)
+	current_merchant = trader
+	show_trades = FALSE
+	hailed_merchant = FALSE
+	last_comms = null
+
+/datum/computer_file/program/merchant/proc/get_merchant()
+	if(current_merchant && (QDELETED(current_merchant) || !(current_merchant in SStrade.traders)))
+		select_merchant(null)
+		last_comms = "CONNECTION LOST: TRADER NO LONGER IN RANGE"
+	return current_merchant
 
 /datum/computer_file/program/merchant/ui_data(mob/user)
 	var/list/data = initial_data()
 	var/show_trade = 0
 	var/hailed = 0
-	var/datum/trader/T
+	var/datum/trader/T = get_merchant()
 	data["temp"] = temp
 	data["mode"] = !!current_merchant
 	data["last_comms"] = last_comms
@@ -39,7 +46,6 @@
 	data["bank"] = bank
 	show_trade = show_trades
 	hailed = hailed_merchant
-	T = get_merchant(current_merchant)
 	data["mode"] = !!T
 	if(T)
 		data["traderName"] = T.name
@@ -78,18 +84,31 @@
 	last_comms = "PAD NOT CONNECTED"
 
 /datum/computer_file/program/merchant/proc/bulk_offer(var/datum/trader/T, var/num, var/mob/user)
-	var/BulkAmount = tgui_input_number(usr, "How many items? (Buy 1-50 items. 0 to cancel.)", "Merchant", 1, 50, 0)
-	if(istext(BulkAmount))
+	var/item_type = T.trading_items[num]
+	var/BulkAmount = tgui_input_number(user, "How many items? (Buy 1-50 items. 0 to cancel.)", "Merchant", 1, 50, 0)
+	if(isnull(BulkAmount) || BulkAmount == 0)
+		return
+	if(!isnum(BulkAmount))
 		last_comms = "ERROR: NUMBER EXPECTED"
 		return
-	if(BulkAmount < 0 || BulkAmount > 50)
+	if(BulkAmount < 0 || BulkAmount > 50 || BulkAmount != round(BulkAmount))
 		last_comms = "ERROR: POSITIVE NUMBER UP TO 50 EXPECTED"
+		return
+	if(QDELETED(T) || get_merchant() != T)
+		last_comms = "CONNECTION LOST: TRADER CHANGED OR NO LONGER IN RANGE"
+		return
+	if(num > T.trading_items.len || T.trading_items[num] != item_type)
+		last_comms = "ERROR: TRADE NO LONGER AVAILABLE"
+		return
+	if(!T.can_hail(user))
+		last_comms = T.get_response("hail_deny", "No, I'm not speaking with you.")
 		return
 	if(pad)
 		for(var/BulkCounter = 0, BulkCounter < BulkAmount, BulkCounter++)
 			var/response = T.offer_money_for_trade(num, bank, user)
 			if(istext(response))
 				last_comms = T.get_response(response, "No thank you.")
+				break
 			else
 				last_comms = T.get_response("trade_complete", "Thank you!")
 				T.trade(null,num, get_turf(pad))
@@ -98,23 +117,35 @@
 	last_comms = "PAD NOT CONNECTED"
 
 /datum/computer_file/program/merchant/proc/bribe(var/datum/trader/T, var/amt)
+	if(!isnum(amt) || !(amt in list(100, 500, 1000)))
+		last_comms = "ERROR: INVALID BRIBE AMOUNT."
+		return
 	if(bank < amt)
 		last_comms = "ERROR: NOT ENOUGH FUNDS."
 		return
 
-	bank -= amt
-	last_comms = T.bribe_to_stay_longer(amt)
+	var/list/result = T.bribe_to_stay_longer(amt)
+	last_comms = result["message"]
+	if(result["accepted"])
+		bank -= amt
+
+/datum/computer_file/program/merchant/proc/can_transmit(list/targets)
+	for(var/target in targets)
+		if(!computer_emagged && istype(target, /mob/living/carbon/human))
+			last_comms = "SAFETY LOCK ENABLED: SENTIENT MATTER UNTRANSMITTABLE"
+			return FALSE
+	return TRUE
 
 /datum/computer_file/program/merchant/proc/offer_item(var/datum/trader/T, var/num, var/mob/user)
 	if(pad)
 		var/list/targets = pad.get_targets()
-		for(var/target in targets)
-			if(!computer_emagged && istype(target,/mob/living/carbon/human))
-				last_comms = "SAFETY LOCK ENABLED: SENTIENT MATTER UNTRANSMITTABLE"
-				return
+		if(!can_transmit(targets))
+			return
 		var/response = T.offer_items_for_trade(targets,num, get_turf(pad), user=user)
 		if(istext(response))
 			last_comms = T.get_response(response,"No, a million times no.")
+		else if(!response)
+			last_comms = T.get_response("trade_blacklist", "I don't deal in this.")
 		else
 			last_comms = T.get_response("trade_complete","Thanks for your business!")
 
@@ -124,6 +155,8 @@
 /datum/computer_file/program/merchant/proc/sell_items(var/datum/trader/T)
 	if(pad)
 		var/list/targets = pad.get_targets()
+		if(!can_transmit(targets))
+			return
 		var/response = T.sell_items(targets)
 		if(istext(response))
 			last_comms = T.get_response(response, "Nope. Nope nope nope.")
@@ -174,16 +207,14 @@
 			get_money()
 		if("PRG_main_menu")
 			. = TRUE
-			current_merchant = 0
+			select_merchant(null)
 		if("PRG_merchant_list")
 			if(SStrade.traders.len == 0)
 				. = TRUE
 				temp = "Cannot find any traders within broadcasting range."
 			else
 				. = TRUE
-				current_merchant = 1
-				hailed_merchant = 0
-				last_comms = null
+				select_merchant(SStrade.traders[1])
 		if("PRG_test_fire")
 			. = TRUE
 			if(test_fire())
@@ -192,19 +223,30 @@
 				temp = "Test Fire Unsuccessful"
 		if("PRG_scroll")
 			. = TRUE
+			if(!get_merchant())
+				return TRUE
 			var/scrolled = 0
 			switch(params["PRG_scroll"])
 				if("right")
 					scrolled = 1
 				if("left")
 					scrolled = -1
-			var/new_merchant  = clamp(current_merchant + scrolled, 1, SStrade.traders.len)
-			if(new_merchant != current_merchant)
-				hailed_merchant = 0
-				last_comms = null
-			current_merchant = new_merchant
-	if(current_merchant)
-		var/datum/trader/T = get_merchant(current_merchant)
+			var/new_merchant = clamp(SStrade.traders.Find(current_merchant) + scrolled, 1, SStrade.traders.len)
+			if(SStrade.traders[new_merchant] != current_merchant)
+				select_merchant(SStrade.traders[new_merchant])
+	if(.)
+		return
+	var/datum/trader/T = get_merchant()
+	if(T)
+		var/trade_num
+		if(action in list("PRG_offer_item", "PRG_how_much_do_you_want", "PRG_offer_money_for_item", "PRG_bulk_money_for_item"))
+			var/trade_index = params[action]
+			if(istext(trade_index))
+				trade_index = text2num(trade_index)
+			if(!isnum(trade_index) || trade_index != round(trade_index) || trade_index < 0 || trade_index >= T.trading_items.len)
+				last_comms = "ERROR: TRADE NO LONGER AVAILABLE"
+				return TRUE
+			trade_num = trade_index + 1
 		if(!T.can_hail(user))
 			if(T.get_bias(user) == TRADER_BIAS_DENY)
 				last_comms = T.hail(user)
@@ -228,16 +270,16 @@
 				last_comms = T.compliment()
 			if(action == "PRG_offer_item")
 				. = TRUE
-				offer_item(T,text2num(params["PRG_offer_item"]) + 1, user)
+				offer_item(T, trade_num, user)
 			if(action == "PRG_how_much_do_you_want")
 				. = TRUE
-				last_comms = T.how_much_do_you_want(text2num(params["PRG_how_much_do_you_want"]) + 1, user)
+				last_comms = T.how_much_do_you_want(trade_num, user)
 			if(action == "PRG_offer_money_for_item")
 				. = TRUE
-				offer_money(T, text2num(params["PRG_offer_money_for_item"])+1, user)
+				offer_money(T, trade_num, user)
 			if (action == "PRG_bulk_money_for_item")
 				. = TRUE
-				bulk_offer(T, text2num(params["PRG_bulk_money_for_item"])+1, user)
+				bulk_offer(T, trade_num, user)
 			if(action == "PRG_what_do_you_want")
 				. = TRUE
 				last_comms = T.what_do_you_want()
@@ -246,16 +288,21 @@
 				sell_items(T)
 			if(action == "PRG_bribe")
 				. = TRUE
-				bribe(T, text2num(params["PRG_bribe"]))
+				var/amount = params["PRG_bribe"]
+				if(istext(amount))
+					amount = text2num(amount)
+				bribe(T, amount)
+	else
+		return TRUE
 
 /datum/computer_file/program/merchant/nka
-	required_access_run = list(/datum/access/nka::id)
-	required_access_download = list(/datum/access/nka::id)
+	required_access_run = list(/datum/access/away/nka::id)
+	required_access_download = list(/datum/access/away/nka::id)
 
 /datum/computer_file/program/merchant/guild
-	required_access_run = list(/datum/access/merchants_guild::id)
-	required_access_download = list(/datum/access/merchants_guild::id)
+	required_access_run = list(/datum/access/away/merchants_guild::id)
+	required_access_download = list(/datum/access/away/merchants_guild::id)
 
 /datum/computer_file/program/merchant/golden_deep
-	required_access_run = list(/datum/access/golden_deep::id, /datum/access/golden_deep_owned::id)
-	required_access_download = list(/datum/access/golden_deep::id, /datum/access/golden_deep_owned::id)
+	required_access_run = list(/datum/access/away/golden_deep::id, /datum/access/away/golden_deep_owned::id)
+	required_access_download = list(/datum/access/away/golden_deep::id, /datum/access/away/golden_deep_owned::id)

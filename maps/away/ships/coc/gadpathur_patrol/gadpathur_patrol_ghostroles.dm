@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/gadpathur_patrol
+	starting_education = /singleton/education/offship/soldier
 	short_name = "gadpathur_patroller"
 	name = "Gadpathurian Patrol Corvette Security Cadre Member"
 	desc = "Crew a Gadpathurian patrol vessel, and ensure the Coalition and Gadpathur never again falls to its enemies."
@@ -37,9 +38,10 @@
 
 
 /obj/outfit/admin/gadpathur_patrol/get_id_access()
-	return list(/datum/access/external_airlocks::id, /datum/access/generic_away_site::id, /datum/access/coalition::id, /datum/access/coalition_navy::id, /datum/access/gadpathur_navy::id)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/generic_away_site::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id, /datum/access/away/gadpathur_navy::id)
 
 /datum/ghostspawner/human/gadpathur_patrol/medical
+	starting_education = /singleton/education/offship/doctor
 	short_name = "gadpathur_patroller_surgeon"
 	name = "Gadpathurian Patrol Corvette Medical Cadre Member"
 	desc = "Practice medicine on the crew of a Gadpathurian patrol vessel, and ensure your comrades are healthy enough to ensure the Coalition and Gadpathur never again falls to its enemies."
@@ -68,7 +70,7 @@
 	backpack_contents = list(/obj/item/storage/box/survival/engineer = 1)
 
 /obj/outfit/admin/gadpathur_patrol/medic/get_id_access()
-	return list(/datum/access/external_airlocks::id, /datum/access/generic_away_site::id, /datum/access/coalition::id, /datum/access/coalition_navy::id, /datum/access/gadpathur_navy::id, /datum/access/gadpathur_navy_officer::id)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/generic_away_site::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id, /datum/access/away/gadpathur_navy::id, /datum/access/away/gadpathur_navy_officer::id)
 
 /obj/item/clothing/suit/storage/toggle/labcoat/accent/alt/gadpathur
 	name = "\improper Gadpathur medical cadre labcoat"
@@ -87,6 +89,7 @@
 	color = "#008080"
 
 /datum/ghostspawner/human/gadpathur_patrol/section_leader
+	starting_education = /singleton/education/offship/officer
 	short_name = "gadpathur_patroller_section_leader"
 	name = "Gadpathurian Patrol Corvette Section Leader"
 	desc = "Command the crew of a Gadpathurian patrol vessel, and ensure the Coalition and Gadpathur never again falls to its enemies."
@@ -106,4 +109,4 @@
 	suit = /obj/item/clothing/suit/storage/toggle/trench/gadpathur/leather
 
 /obj/outfit/admin/gadpathur_patrol/section_leader/get_id_access()
-	return list(/datum/access/external_airlocks::id, /datum/access/generic_away_site::id, /datum/access/coalition::id, /datum/access/coalition_navy::id, /datum/access/gadpathur_navy::id, /datum/access/gadpathur_navy_officer::id)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/generic_away_site::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id, /datum/access/away/gadpathur_navy::id, /datum/access/away/gadpathur_navy_officer::id)

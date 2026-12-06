@@ -15,6 +15,8 @@
 		if (I_GRAB)
 			if (M == src)
 				return
+			if(!M.pay_grab_cost())
+				return
 			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
 
 			M.put_in_active_hand(G)

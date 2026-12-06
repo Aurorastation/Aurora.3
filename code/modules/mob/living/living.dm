@@ -54,6 +54,10 @@ default behaviour is:
 		return FALSE
 
 /mob/living/Collide(atom/movable/target_movable_atom)
+	// Resolve thrown impacts before normal swapping and pushing can consume the collision.
+	if(throwing)
+		return ..()
+
 	if(now_pushing || !loc)
 		return
 

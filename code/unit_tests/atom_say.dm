@@ -62,7 +62,7 @@
 	return TRUE
 
 /// Existing states exercise appearance transitions without adding production artwork.
-/obj/item/radio/atom_say_test_shortwave
+/obj/item/radio/atom_say_test_radio/shortwave
 	overlay_power_on = "intercom_screen"
 	overlay_power_emissive = "intercom_screen"
 
@@ -94,6 +94,7 @@
 	var/obj/atom_say_test_receiver/device = new(location)
 	var/mob/living/atom_say_test_listener/listener = new(location)
 	var/obj/item/radio/atom_say_test_radio/radio = new(location)
+	radio.power_supply.set_power(TRUE)
 	radio.set_broadcasting(TRUE)
 	var/obj/item/radio/intercom/atom_say_test_intercom/intercom = new(location)
 	intercom.set_on(TRUE)
@@ -144,8 +145,8 @@
 		TEST_FAIL("Radio identity must be captured at transmission time")
 	if(radio.received != 1 || intercom.received != 1)
 		TEST_FAIL("Radios and intercoms must not retransmit received radio speech")
-	if(radio.presented != 1 || intercom.presented != 1 || !(listener in intercom.presentation_listeners))
-		TEST_FAIL("Each receiving radio and intercom must present relayed speech to nearby listeners")
+	if(radio.presented || intercom.presented != 1 || !(listener in intercom.presentation_listeners))
+		TEST_FAIL("Only receivers with runechat_on_receive enabled must present relayed speech")
 	if(intercom.presented_message?.speaker != speaker || intercom.presented_message?.say_mode != SAYMODE_RADIO)
 		TEST_FAIL("Intercom presentation must retain the transmitted speaker and radio transport")
 	intercom.ImmediateOverlayUpdate()
@@ -217,7 +218,6 @@
 	if(!("notice" in device.last_message.spans))
 		TEST_FAIL("Human speech overrides must forward spans to the shared speech path")
 
-	// A carried receiver must not anchor incoming radio chatter to its holder.
 	var/datum/say_message/radio_echo = device.last_message.copy()
 	radio_echo.say_mode = SAYMODE_RADIO
 	radio.forceMove(human)
@@ -237,8 +237,8 @@
 		TEST_FAIL("A radio inside a carried container must not present speech above its holder")
 	radio.forceMove(location)
 	radio.on_receive_message(list(), radio_echo, list(listener, human))
-	if(radio.presented != presented_before + 1)
-		TEST_FAIL("A separate receiving radio must still present the transmitted speech")
+	if(radio.presented != presented_before)
+		TEST_FAIL("A radio without runechat_on_receive must not present speech when placed on the ground")
 
 	// Understanding is computed independently for each language segment and listener.
 	var/mob/living/atom_say_test_listener/other = new(location)
@@ -280,21 +280,51 @@
 	if(speaker.say("private channel", speaking = private_language))
 		TEST_FAIL("A normal object must not acquire private language broadcasting")
 
-	var/obj/item/radio/atom_say_test_shortwave/shortwave = new(location)
+	var/obj/item/radio/atom_say_test_radio/shortwave/shortwave = new(location)
 	fixtures += shortwave
+	shortwave.power_supply.set_power(TRUE)
 	shortwave.ImmediateOverlayUpdate()
 	if(!length(shortwave.overlays) || shortwave.icon_state != initial(shortwave.icon_state))
 		TEST_FAIL("A powered shortwave must layer its on appearance over the unchanged off body")
-	shortwave.set_on(FALSE)
+	shortwave.power_supply.set_power(FALSE)
 	shortwave.ImmediateOverlayUpdate()
 	if(length(shortwave.overlays))
 		TEST_FAIL("Turning off a shortwave must remove its powered and emissive overlays")
-	shortwave.set_on(TRUE)
+	shortwave.power_supply.set_power(TRUE)
 	shortwave.ImmediateOverlayUpdate()
 	if(!length(shortwave.overlays))
 		TEST_FAIL("Restoring shortwave power must restore its powered and emissive overlays")
 	if(shortwave.get_radio_overlay("missing-shortwave-art") || intercom.shortwave_overlays)
 		TEST_FAIL("Missing artwork must be optional and intercoms must keep their own appearance handling")
+
+	// A wearable audio accessory stays connected through containers, but not over a distance.
+	var/obj/item/radio/headset/audio_accessory = new(location)
+	var/obj/item/storage/backpack/audio_accessory_bag = new(location)
+	var/obj/item/storage/backpack/carried_shortwave_bag = new(human)
+	fixtures += list(audio_accessory, audio_accessory_bag, carried_shortwave_bag)
+	shortwave.forceMove(carried_shortwave_bag)
+	audio_accessory.forceMove(human)
+	human.l_ear = audio_accessory
+	shortwave.connect_audio_accessory(audio_accessory, human)
+	var/shortwave_transmissions = shortwave.received
+	audio_accessory.talk_into(human, "department fixture", "department", say_message = radio_echo)
+	audio_accessory.talk_into(human, "common fixture", "headset", say_message = radio_echo)
+	if(shortwave.received != shortwave_transmissions + 2)
+		TEST_FAIL("Department and common shortcuts must transmit through a connected shortwave inside a carried container")
+	human.l_ear = null
+	shortwave.forceMove(location)
+	audio_accessory.forceMove(audio_accessory_bag)
+	if(!shortwave.validate_audio_accessory_distance() || shortwave.connected_audio_accessory?.resolve() != audio_accessory)
+		TEST_FAIL("Containers on the same turf must not disconnect a shortwave audio accessory")
+	var/turf/distant_radio_turf
+	for(var/turf/candidate in range(2, location))
+		if(candidate.z == location.z && get_dist(location, candidate) > 1)
+			distant_radio_turf = candidate
+			break
+	TEST_ASSERT(distant_radio_turf, "A turf two tiles away must exist for radio accessory testing")
+	audio_accessory_bag.forceMove(distant_radio_turf)
+	if(shortwave.validate_audio_accessory_distance() || shortwave.connected_audio_accessory || audio_accessory.linked_shortwave)
+		TEST_FAIL("Separating a shortwave and its audio accessory by more than one tile must disconnect both ends")
 
 	var/obj/item/lore_radio/atom_say_test_lore_radio/lore = new(location)
 	fixtures += lore
