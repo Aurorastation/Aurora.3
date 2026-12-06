@@ -1,6 +1,7 @@
 /turf/unsimulated/beach
 	name = "Beach"
 	icon = 'icons/misc/beach.dmi'
+	icon_state = ""
 	footstep_sound = SFX_FOOTSTEP_SAND
 
 /turf/unsimulated/beach/sand
