@@ -9,8 +9,8 @@
 	var/obj/item/ship_ammunition/ammunition
 	/// The target is the actual overmap object we're hitting.
 	var/atom/target
-	/// The submap target is passed by the targetting console, it is the landmark selected on that console. This is the point on the submap (eg. The Horizon's Bridge) that the projectile will aim for when it enters.
-	var/obj/submap_target
+	/// The submap target is passed by the targetting console, it is the landmark selected on that console. This is the point on the submap (eg. The Horizon's Bridge) that the projectile will aim for when it enters, replaced by a random turf if the landmark disappears in flight.
+	var/atom/submap_target
 	var/range = OVERMAP_PROJECTILE_RANGE_MEDIUM
 	var/current_range_counter = 0
 	// A projectile with 0 speed does not move. Note that this is the 'lag' variable on walk_towards! Lower speed is better.
@@ -119,12 +119,27 @@
 			continue
 		if(istype(A, /obj/effect/overmap/visitable))
 			var/obj/effect/overmap/visitable/V = A
-			if((V.check_ownership(submap_target)) || (V == target)) //If the visitable is owned by the target landmark, or is the target itself, we can hit it.
+			if((submap_target && !QDELETED(submap_target) && V.check_ownership(submap_target)) || (V == target)) //If the visitable is owned by the target landmark,  or is the target itself, we can hit it.
 				if(!ammunition.fired_projectile_type)
 					// This carrier was not produced by a valid ship projectile transition.
 					qdel(src)
 					return TRUE
-				var/turf/target_turf = get_turf(submap_target)
+				var/turf/target_turf
+				if(submap_target && !QDELETED(submap_target))
+					target_turf = get_turf(submap_target)
+				if(!target_turf)
+					var/list/target_map_z_levels = V.map_z.Copy()
+					while(length(target_map_z_levels))
+						var/target_z = pick_n_take(target_map_z_levels)
+						var/list/target_map_turfs = Z_TURFS(target_z)
+						if(length(target_map_turfs))
+							target_turf = pick(target_map_turfs)
+							submap_target = target_turf
+							break
+				if(!target_turf)
+					stack_trace("Could not find a target turf on [V] for projectile [src].")
+					qdel(src)
+					return TRUE
 				var/obj/projectile/ship_ammo/widowmaker = new ammunition.fired_projectile_type
 				prepare_for_entry()
 				widowmaker.ammo = ammunition
@@ -155,6 +170,7 @@
 	var/turf/nearest_valid_turf
 
 	if (!(nearest_valid_turf = get_random_turf_in_range(entry_turf, 1, 5, TRUE, FALSE))) //Get a random empty turf between 1 and 5 tiles away from the target, if this fails call on_hit directly on the target turf.
+		widowmaker.on_translate(entry_turf, entry_turf)
 		widowmaker.forceMove(submap_target)
 		widowmaker.on_hit(laze, is_landmark_hit = TRUE)
 		log_and_message_admins("A ([widowmaker.name]) landed at ([entry_turf.x], [entry_turf.y], [entry_turf.z]) aimed at [submap_target.name]! (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[widowmaker.x];Y=[widowmaker.y];Z=[widowmaker.z]'>JMP</a>)")
@@ -163,7 +179,7 @@
 		qdel(src)
 
 	else //If there's an empty turf, spawn our projectile there and aim it at the target.
-		widowmaker.on_translate(entry_turf, nearest_valid_turf)
+		widowmaker.on_translate(nearest_valid_turf, entry_turf)
 		log_and_message_admins("A ([widowmaker.name]) landed at ([entry_turf.x], [entry_turf.y], [entry_turf.z]) aimed at [submap_target.name]! (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[widowmaker.x];Y=[widowmaker.y];Z=[widowmaker.z]'>JMP</a>)")
 		say_dead_direct("A ([widowmaker.name]) landed at ([entry_turf.x], [entry_turf.y], [entry_turf.z]) aimed at [submap_target.name]!")
 		widowmaker.preparePixelProjectile(nearest_valid_turf, entry_turf)
