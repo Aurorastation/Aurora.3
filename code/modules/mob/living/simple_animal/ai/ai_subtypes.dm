@@ -250,13 +250,25 @@
 /datum/ai_holder/simple_animal/hivebot/support
 	hostile = FALSE
 	retaliate = FALSE
-	cooperative = FALSE
 	can_breakthrough = FALSE
 	violent_breakthrough = FALSE
 	follow_distance = 3
 
+/datum/ai_holder/simple_animal/hivebot/support/on_attacked(atom/attacker)
+	. = ..()
+	request_help(attacker)
+
+/datum/ai_holder/simple_animal/hivebot/support/help_requested(mob/living/friend, atom/attacker)
+	// Support movement is controlled by the support profile.
+	return
+
 /datum/ai_holder/simple_animal/hivebot/support/commander
 	say_list_type = /datum/ai_say_list/hivebot/commander
+
+/datum/ai_holder/simple_animal/hivebot/support/logistics/build_faction_friends()
+	. = ..()
+	for(var/mob/living/simple_animal/hostile/hivebot/bomber/bomber in faction_friends.Copy())
+		faction_friends -= bomber
 
 /datum/ai_holder/simple_animal/slime
 	hostile = FALSE
