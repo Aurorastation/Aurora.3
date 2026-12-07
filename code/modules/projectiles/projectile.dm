@@ -233,6 +233,8 @@
 	var/embed = 0
 	/// A flat bonus to the % chance to embed
 	var/embed_chance = 0
+	/// Number of independent embedding attempts on a successful hit, used for shotguns and other multi-projectile weapons.
+	var/embed_attempts = 1 //Could also be used for frangible bullets that break apart inside the wound, and other such warcrimes.
 
 	/// For maiming. Factor that the recipiant will be maimed by the projectile (NOT OUT OF 100%.)
 	var/maim_rate = 0

@@ -87,6 +87,7 @@
 		def_zone = old_zone //restore the original zone the projectile was aimed at
 
 	pellets -= hits //each hit reduces the number of pellets left
+	embed_attempts = hits
 	// if (hits >= total_pellets || pellets <= 0)
 	// 	return TRUE
 	if(hits)
@@ -209,7 +210,6 @@
 /obj/projectile/bullet/shotgun
 	name = "slug"
 	damage = 55
-	armor_penetration = 5
 
 /obj/projectile/bullet/shotgun/beanbag		//because beanbags are not bullets
 	name = "beanbag"
@@ -247,16 +247,17 @@
 /obj/projectile/bullet/shotgun/moghes
 	name = "wall shot"
 
-//Should do about 80 damage at 1 tile distance (adjacent), and 50 damage at 3 tiles distance.
+//Should do about 81 damage at 1 tile distance (adjacent), and 54 damage at 3 tiles distance.
 //Overall less damage than slugs in exchange for more damage at very close range and more embedding
 /obj/projectile/bullet/pellet/shotgun
 	name = "pellet"
-	damage = 25
-	pellets = 3
+	damage = 9
+	pellets = 9
 	range_step = 1
 	spread_step = 10
 
 /obj/projectile/bullet/pellet/shotgun/canister
+	damage = 25
 	pellets = 15
 	range_step = 3
 	spread_step = 15

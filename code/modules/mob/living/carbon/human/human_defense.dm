@@ -42,8 +42,9 @@ emp_act
 		if(!(hitting_projectile.damage_flags() & DAMAGE_FLAG_BULLET)) //If our armour blocked the bullet it should be less likely to embed.
 			embed_chance = (20 + hitting_projectile.damage - armor + hitting_projectile.embed_chance) //Stripped bullet flags remove the minimum chance.
 		embed_chance = max(embed_chance, 0) //No negative embed chances.
-		if(prob(embed_chance))
-			hitting_projectile.do_embed(organ)
+		for(var/i in 1 to hitting_projectile.embed_attempts)
+			if(prob(embed_chance))
+				hitting_projectile.do_embed(organ)
 
 /mob/living/carbon/human/stun_effect_act(var/stun_amount, var/agony_amount, var/damage_type, var/def_zone, var/used_weapon, var/damage_flags, var/check_armor)
 	var/obj/item/organ/external/affected = get_organ(check_zone(def_zone))
