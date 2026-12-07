@@ -9,20 +9,26 @@
 	return TRUE
 
 /datum/ai_holder/proc/walk_to_destination()
+	if(QDELETED(holder))
+		return
 	if(!destination)
 		set_stance(stance == AI_STANCE_REPOSITION ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
 		return
 	if(holder.z == destination.z && get_dist(holder, destination) <= min_distance_to_destination)
 		if(!z_path_goal)
 			check_use_ladder()
+		if(QDELETED(holder))
+			return
 		destination = null
 		forget_path()
 		set_stance(stance == AI_STANCE_REPOSITION ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
 		return
-	if(walk_path(destination, min_distance_to_destination) == AI_MOVEMENT_FAILED && holder.z != destination?.z && !length(path))
+	if(walk_path(destination, min_distance_to_destination) == AI_MOVEMENT_FAILED && !QDELETED(holder) && holder.z != destination?.z && !length(path))
 		give_up_movement()
 
 /datum/ai_holder/proc/walk_path(atom/goal, get_to = 1)
+	if(QDELETED(holder))
+		return AI_MOVEMENT_FAILED
 	if(!holder.AICanMove() || world.time < next_movement)
 		return AI_MOVEMENT_ON_COOLDOWN
 
@@ -57,6 +63,8 @@
 
 	var/vertical_step = holder.z != next_step.z
 	var/result = vertical_step ? move_between_decks(next_step) : holder.AIMove(next_step)
+	if(QDELETED(holder))
+		return AI_MOVEMENT_FAILED
 	if(result == AI_MOVEMENT_SUCCESS)
 		next_movement = world.time + holder.AIMovementDelay()
 		if(length(path) && get_turf(holder) == next_step)
@@ -73,6 +81,8 @@
 			return AI_MOVEMENT_ON_COOLDOWN
 		if(can_breakthrough)
 			var/breakthrough_result = breakthrough(next_step)
+			if(QDELETED(holder))
+				return AI_MOVEMENT_FAILED
 			if(breakthrough_result == AI_ATTACK_SUCCESS)
 				failed_steps = 0
 				failed_breakthroughs = 0
@@ -101,7 +111,7 @@
 		var/obj/structure/stairs/stairs = origin.AIPathStairsTo(landing)
 		if(stairs && landing.Enter(holder, origin))
 			stairs.move_on_stairs(holder, landing)
-	return holder.loc == landing ? AI_MOVEMENT_SUCCESS : AI_MOVEMENT_FAILED
+	return holder?.loc == landing ? AI_MOVEMENT_SUCCESS : AI_MOVEMENT_FAILED
 
 /datum/ai_holder/proc/should_go_home()
 	if(commanding_spell || !returns_home || !home_turf || stance != AI_STANCE_IDLE)
@@ -118,7 +128,7 @@
 	return wander && !commanding_spell && stance == AI_STANCE_IDLE && !leader
 
 /datum/ai_holder/proc/handle_wander_movement()
-	if(!holder.AICanMove() || (!wander_when_pulled && (holder.pulledby || length(holder.grabbed_by))))
+	if(QDELETED(holder) || !holder.AICanMove() || (!wander_when_pulled && (holder.pulledby || length(holder.grabbed_by))))
 		return
 	if(wander_delay-- > 0)
 		return
@@ -135,7 +145,7 @@
 	holder.AIMove(chosen_step)
 
 /datum/ai_holder/proc/check_use_ladder()
-	if(!holder.AICanMove() || !target || can_see_target(target) || intelligence_level < AI_INTELLIGENCE_SMART)
+	if(QDELETED(holder) || !holder.AICanMove() || !target || can_see_target(target) || intelligence_level < AI_INTELLIGENCE_SMART)
 		return FALSE
 	var/obj/structure/ladder/ladder = locate() in get_turf(holder)
 	if(!ladder || !holder.may_climb_ladders(ladder))

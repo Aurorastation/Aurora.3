@@ -8,7 +8,7 @@
 	crab.regenerate_icons()
 
 /datum/ai_holder/simple_animal/passive/crab/handle_special_strategical()
-	if(stance != AI_STANCE_IDLE || world.time < next_crab_move || !holder.AICanMove())
+	if(stance != AI_STANCE_IDLE || world.time < next_crab_move || QDELETED(holder) || !holder.AICanMove())
 		return
 	holder.AIMove(get_step(holder, pick(EAST, WEST)))
 	next_crab_move = world.time + 5 SECONDS
