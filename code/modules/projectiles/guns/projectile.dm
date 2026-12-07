@@ -125,6 +125,13 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 			MA.pixel_y = suppressor_y_offset
 		underlays += MA
 
+/// Inspect the next round without drawing it from the feed.
+/obj/item/gun/projectile/proc/peek_next_projectile()
+	if(persistent_chamber)
+		return chambered?.BB
+	var/obj/item/ammo_casing/casing = loaded.len ? loaded[1] : ammo_magazine?.stored_ammo?[1]
+	return casing?.BB
+
 /obj/item/gun/projectile/consume_next_projectile()
 	if(jam_num)
 		return FALSE

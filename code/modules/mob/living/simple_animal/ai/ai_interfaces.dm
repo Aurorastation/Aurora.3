@@ -119,8 +119,14 @@
 			return maneuver
 	return null
 
-/mob/living/proc/AICheckFire(atom/target, conserve_ammo = FALSE)
+/mob/living/proc/AICheckFire(atom/target, conserve_ammo = FALSE, turf/firing_turf)
 	return TRUE
+
+/mob/living/proc/AIAllowGunShot(obj/item/gun/gun, atom/target, datum/ai_cover_fire_order/order, dispersion)
+	return TRUE
+
+/mob/living/proc/AICanCoverFire(atom/target)
+	return FALSE
 
 /mob/living/proc/AIBreakObstacles(atom/towards, violent = TRUE, demolish = FALSE)
 	return AI_ATTACK_FAILED
@@ -412,18 +418,30 @@
 	visible_message(SPAN_DANGER("[capitalize_first_letters(name)] fires at \the [target]!"))
 	hostile_last_attack = world.time
 	if(rapid)
-		var/datum/callback/shoot_callback = CALLBACK(src, PROC_REF(shoot_wrapper), target, loc, src)
+		var/datum/callback/shoot_callback = CALLBACK(src, PROC_REF(shoot_wrapper), target, loc, src, ai_holder?.cover_fire_order)
 		addtimer(shoot_callback, 1, TIMER_STOPPABLE|TIMER_DELETE_ME)
 		addtimer(shoot_callback, 4, TIMER_STOPPABLE|TIMER_DELETE_ME)
 		addtimer(shoot_callback, 6, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	else
-		shoot_wrapper(target, loc, src)
+		shoot_wrapper(target, loc, src, ai_holder?.cover_fire_order)
 	return AI_ATTACK_SUCCESS
 
-/mob/living/simple_animal/hostile/AICheckFire(atom/target, conserve_ammo = FALSE)
-	if(!smart_ranged && !conserve_ammo)
+/mob/living/simple_animal/hostile/AICheckFire(atom/target, conserve_ammo = FALSE, turf/firing_turf)
+	if(!smart_ranged && !conserve_ammo && !ai_holder?.firing_lanes)
 		return TRUE
-	return check_fire(target)
+	return check_fire(target, firing_turf)
+
+/mob/living/simple_animal/hostile/AIAllowGunShot(obj/item/gun/gun, atom/target, datum/ai_cover_fire_order/order, dispersion)
+	if(gun != npc_firearm)
+		return TRUE
+	if(client)
+		return !order
+	return stat == CONSCIOUS && !incapacitated(INCAPACITATION_ALL) && gun.loc == src && !npc_reloading && !QDELETED(target) && get_dist(src, target) <= AIRangedRange(target) && see_target(target) && (!order || order.can_fire(ai_holder, target)) && check_fire(target, extra_spread = dispersion)
+
+/mob/living/simple_animal/hostile/AICanCoverFire(atom/target)
+	if(npc_firearm_type)
+		return npc_firearm?.loc == src && !npc_reloading && !npc_firearm.jam_num && !QDELETED(npc_firearm.peek_next_projectile())
+	return AICheckRangedAttack(target)
 
 /mob/living/simple_animal/hostile/AIBreakObstacles(atom/towards, violent = TRUE, demolish = FALSE)
 	if(!isturf(loc) || !towards)

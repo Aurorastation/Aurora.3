@@ -471,31 +471,101 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	change_stance(HOSTILE_STANCE_IDLE)
 	unset_last_found_target()
 
-/mob/living/simple_animal/hostile/proc/check_fire(atom/target)
-	if(!target)
+/mob/living/simple_animal/hostile/proc/check_fire(atom/target, turf/firing_turf, extra_spread = 0)
+	var/turf/origin = firing_turf || get_turf(src)
+	var/turf/aim = get_turf(target)
+	if(QDELETED(target) || !origin || !aim || origin.z != aim.z || (origin == aim && isturf(target)))
 		return FALSE
+	if(AIIsAlly(target))
+		return FALSE
+	if(origin == aim)
+		return !firing_lane_has_ally(aim)
 
-	var/target_hit = FALSE
-	var/flags = ispath(projectiletype, /obj/projectile/beam) ? PASSTABLE|PASSGLASS|PASSGRILLE : PASSTABLE
-	for(var/V in check_trajectory(target, src, pass_flags=flags))
-		if(V == target)
-			target_hit = TRUE
-		if(ismob(V))
-			var/mob/M = V
-			if((M.faction == faction) || (M in friends))
-				return FALSE
-		if(validator_e_field(V, null))
-			target_hit = TRUE
+	var/obj/projectile/round = npc_firearm?.peek_next_projectile()
+	var/obj/projectile/round_type = projectiletype
+	var/pass_flags_for_shot = round ? round.pass_flags : (round_type ? initial(round_type.pass_flags) : NONE)
+	var/phasing_for_shot = round ? round.projectile_phasing : (round_type ? initial(round_type.projectile_phasing) : NONE)
+	var/shot_spread = abs(round ? round.spread : (round_type ? initial(round_type.spread) : 0)) + extra_spread
+	if(shot_spread && firing_cone_has_ally(origin, aim, shot_spread / 2))
+		return FALSE
+	var/turf/previous = origin
+	var/list/lane = get_line(origin, aim)
+	for(var/index in 2 to length(lane))
+		var/turf/tile = lane[index]
+		if(firing_lane_has_ally(tile) || firing_lane_blocked(previous, tile, target, origin, pass_flags_for_shot, phasing_for_shot))
+			return FALSE
+		// /tg/ checks both shoulders of a diagonal to account for shots clipping a corner.
+		var/direction = get_dir(previous, tile)
+		if(ISDIAGONALDIR(direction))
+			for(var/cardinal in GLOB.cardinals)
+				if((direction & cardinal) && firing_lane_has_ally(get_step(previous, cardinal)))
+					return FALSE
+		previous = tile
+	return TRUE
 
-	return target_hit
+/mob/living/simple_animal/hostile/proc/firing_lane_has_ally(turf/tile)
+	for(var/mob/other in tile)
+		if(other != src && (AIIsAlly(other) || (other in friends)))
+			return TRUE
+	return FALSE
 
-/mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user)
-	if(!isturf(loc))
+/mob/living/simple_animal/hostile/proc/firing_cone_has_ally(turf/origin, turf/aim, half_spread)
+	var/aim_angle = get_angle(origin, aim)
+	for(var/mob/other in range(get_dist(origin, aim) + 1, origin))
+		if(other == src || !AIIsAlly(other) || get_turf(other) == origin)
+			continue
+		var/delta = abs(get_angle(origin, other) - aim_angle) % 360
+		delta = min(delta, 360 - delta)
+		// Include the ally's tile edges, not just its centre.
+		if(delta <= half_spread + 45 / max(1, get_dist(origin, other)))
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/proc/firing_lane_blocked(turf/from, turf/to, atom/target, turf/origin, shot_pass_flags, shot_phasing)
+	if(to.density && to != target && !(shot_phasing & to.pass_flags_self))
+		return TRUE
+	for(var/turf/side as anything in list(from, to))
+		var/crossing_dir = get_dir(side, side == from ? to : from)
+		for(var/obj/obstacle in side)
+			if(obstacle == target || (shot_phasing & obstacle.pass_flags_self))
+				continue
+			if(istype(obstacle, /obj/structure/barricade))
+				var/obj/structure/barricade/barricade = obstacle
+				if(side == to && barricade.barrier_block_chance() >= 100 && get_dist(origin, barricade) > 1)
+					return TRUE
+				continue
+			if(!obstacle.density)
+				continue
+			if(istype(obstacle, /obj/structure/table))
+				continue
+			if(istype(obstacle, /obj/structure/window))
+				var/obj/structure/window/window = obstacle
+				if(!(shot_pass_flags & PASSGLASS) && (window.is_full_window() || (window.dir & crossing_dir)))
+					return TRUE
+				continue
+			if(istype(obstacle, /obj/structure/grille) && (shot_pass_flags & PASSGRILLE))
+				continue
+			if(istype(obstacle, /obj/structure/machinery/door) && !obstacle.opacity && (shot_pass_flags & PASSGLASS) && !istype(obstacle, /obj/structure/machinery/door/window))
+				continue
+			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) ? (obstacle.dir & crossing_dir) : (side == to))
+				return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/proc/can_fire_queued_shot(atom/target, datum/ai_cover_fire_order/order)
+	if(!isturf(loc) || QDELETED(target) || stat != CONSCIOUS || incapacitated(INCAPACITATION_ALL))
+		return FALSE
+	if(order && !order.can_fire(ai_holder, target))
+		return FALSE
+	if(rapid || npc_firearm_type || smart_ranged || ai_holder?.firing_lanes || order)
+		return get_dist(src, target) <= AIRangedRange(target) && see_target(target) && check_fire(target)
+	return TRUE
+
+/mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user, datum/ai_cover_fire_order/order)
+	if(!can_fire_queued_shot(target, order))
 		return
 	if(npc_firearm_type)
-		if(stat == CONSCIOUS && !incapacitated(INCAPACITATION_ALL) && !npc_reloading && npc_firearm?.loc == src && !npc_firearm.jam_num && npc_firearm.get_ammo())
-			if(!QDELETED(target) && see_target(target) && AICheckFire(target, TRUE))
-				npc_firearm.fire_gun(target, src)
+		if(!npc_reloading && npc_firearm?.loc == src && !npc_firearm.jam_num && npc_firearm.get_ammo())
+			npc_firearm.fire_gun(target, src)
 		return
 	Shoot(target, location, user)
 	if(casingtype)

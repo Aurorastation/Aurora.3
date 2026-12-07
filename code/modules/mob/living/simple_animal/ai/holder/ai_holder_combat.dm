@@ -28,15 +28,36 @@
 			on_engagement(target)
 			ranged_attack(target)
 			return
-		var/turf/reposition_turf = get_step(holder, pick(GLOB.cardinals))
-		holder.AIMove(reposition_turf)
-		holder.face_atom(target)
+		reposition_for_firing_lane(target)
+		return
 
 	if(!stand_ground)
 		set_stance(AI_STANCE_APPROACH)
 
 /datum/ai_holder/proc/test_projectile_safety(atom/the_target)
 	return holder.AICheckFire(the_target, conserve_ammo)
+
+/// Adapted from /tg/'s basic ranged AI. Prefer a nearby passable tile with a viable firing lane.
+/datum/ai_holder/proc/reposition_for_firing_lane(atom/the_target)
+	if(!holder.AICanMove() || world.time < next_movement)
+		return FALSE
+	var/best_distance = min(get_dist(holder, the_target), max_range(the_target))
+	var/turf/best_tile
+	for(var/direction in GLOB.alldirs)
+		var/turf/candidate = get_step(holder, direction)
+		if(!candidate)
+			continue
+		var/distance = get_dist(candidate, the_target)
+		if(distance > best_distance || !holder.AICanStepTo(candidate) || !holder.AICheckFire(the_target, TRUE, candidate))
+			continue
+		best_distance = distance
+		best_tile = candidate
+	if(!best_tile || holder.AIMove(best_tile) != AI_MOVEMENT_SUCCESS || QDELETED(holder))
+		return FALSE
+	next_movement = world.time + holder.AIMovementDelay()
+	if(!QDELETED(the_target))
+		holder.face_atom(the_target)
+	return TRUE
 
 /datum/ai_holder/proc/within_range(atom/the_target)
 	if(get_dist(holder, the_target) <= holder.AIMeleeRange())

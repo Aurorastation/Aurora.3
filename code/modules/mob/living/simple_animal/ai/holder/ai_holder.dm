@@ -69,6 +69,7 @@
 	var/next_cover_search = 0
 	var/turf/combat_cover
 	var/cover_until = 0
+	var/datum/ai_cover_fire_order/cover_fire_order
 	/// Skips blind fire at a lost target and requests stricter checks when firing lanes are checked.
 	var/conserve_ammo = FALSE
 	/// Prefers an available ranged attack over melee against adjacent targets.
@@ -294,7 +295,7 @@
 		return
 	if((stance in AI_STANCES_COMBAT) && escape_confinement())
 		return
-	if(handle_combat_cover())
+	if(handle_covering_fire() || handle_combat_cover())
 		return
 	switch(stance)
 		if(AI_STANCE_ALERT)
