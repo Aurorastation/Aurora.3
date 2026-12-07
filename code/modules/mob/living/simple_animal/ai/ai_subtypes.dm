@@ -200,6 +200,7 @@
 	retaliate = TRUE
 	threaten = TRUE
 	firing_lanes = TRUE
+	seeks_cover = TRUE
 	conserve_ammo = TRUE
 	cooperative = TRUE
 	returns_home = TRUE

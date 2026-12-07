@@ -62,6 +62,13 @@
 	// Combat.
 	/// Asks the mob to check its firing lane before shooting.
 	var/firing_lanes = TRUE
+	/// Lets armed mobs reposition into ballistic cover after taking hostile fire.
+	var/seeks_cover = FALSE
+	/// Minimum intelligence needed to choose cover. Profiles can raise or lower this.
+	var/min_cover_intelligence = AI_INTELLIGENCE_NORMAL
+	var/next_cover_search = 0
+	var/turf/combat_cover
+	var/cover_until = 0
 	/// Skips blind fire at a lost target and requests stricter checks when firing lanes are checked.
 	var/conserve_ammo = FALSE
 	/// Prefers an available ranged attack over melee against adjacent targets.
@@ -286,6 +293,8 @@
 	if(QDELETED(holder))
 		return
 	if((stance in AI_STANCES_COMBAT) && escape_confinement())
+		return
+	if(handle_combat_cover())
 		return
 	switch(stance)
 		if(AI_STANCE_ALERT)

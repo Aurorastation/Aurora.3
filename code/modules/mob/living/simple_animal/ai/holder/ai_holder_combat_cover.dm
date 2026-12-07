@@ -1,0 +1,134 @@
+// Adapted from the CM-SS13 PvE human AI cover scan and take-cover action.
+// https://github.com/cmss13-devs/cmss13-pve/blob/bd1277f17e78a284adf926b293069159ce29ebdb/code/modules/mob/living/carbon/human/ai/brain/ai_brain_cover.dm
+
+/datum/ai_holder/proc/can_seek_combat_cover(atom/attacker)
+	if(!seeks_cover || intelligence_level < min_cover_intelligence || QDELETED(holder) || QDELETED(attacker))
+		return FALSE
+	if(target != attacker || stand_ground || commanding_spell || combat_cover || world.time < next_cover_search || (holder.client && !autopilot))
+		return FALSE
+	return holder.AICanMove() && holder.AICheckRangedAttack(attacker)
+
+/datum/ai_holder/proc/seek_combat_cover(obj/projectile/shot)
+	if(QDELETED(shot) || QDELETED(holder))
+		return
+	if(combat_cover && holder.loc == combat_cover && shot.firer == target)
+		cover_until = world.time
+		return
+	if(!can_seek_combat_cover(shot.firer))
+		return
+	var/turf/origin = holder.loc
+	var/turf/shot_origin = shot.starting
+	if(!istype(origin) || !shot_origin || shot_origin.z != origin.z || get_dist(origin, shot_origin) > vision_range * 2)
+		return
+
+	var/list/tanks = list()
+	for(var/obj/structure/reagent_dispensers/fueltank/tank in range(10, origin))
+		if(tank.reagents?.total_volume > 50)
+			tanks += tank
+
+	var/list/cover_scores = list()
+	select_combat_cover(shot, tanks, cover_scores)
+	for(var/mob/living/ally in range(2, origin))
+		if(ally != holder && holder.AIIsAlly(ally) && ally.ai_holder?.can_seek_combat_cover(shot.firer))
+			ally.ai_holder.select_combat_cover(shot, tanks, cover_scores)
+
+/datum/ai_holder/proc/select_combat_cover(obj/projectile/shot, list/tanks, list/cover_scores)
+	next_cover_search = world.time + 10 SECONDS
+	var/turf/origin = holder.loc
+	if(!istype(origin) || should_flee())
+		return
+	var/best_score = combat_cover_score(origin, shot, tanks, cover_scores)
+	var/turf/best_tile
+	var/list/best_path
+	for(var/turf/candidate in range(4, origin))
+		if(candidate == origin || !candidate.AIPathSafe(holder))
+			continue
+		if(locate(/mob/living) in candidate)
+			continue
+		var/score = combat_cover_score(candidate, shot, tanks, cover_scores)
+		if(score - get_dist(origin, candidate) <= best_score)
+			continue
+		var/list/route = get_path(candidate, 0, 6)
+		if(!length(route) || score - length(route) <= best_score)
+			continue
+		for(var/turf/step_turf as anything in route)
+			if(!step_turf.AIPathSafe(holder))
+				route = null
+				break
+		if(!route)
+			continue
+		best_score = score - length(route)
+		best_tile = candidate
+		best_path = route
+
+	if(best_tile && give_destination(best_tile, 0, TRUE))
+		combat_cover = best_tile
+		cover_until = world.time + 6 SECONDS
+		path = best_path
+		// Reserve this tile for this search so responding allies spread out.
+		cover_scores[best_tile] = -INFINITY
+
+/datum/ai_holder/proc/combat_cover_score(turf/candidate, obj/projectile/shot, list/tanks, list/cover_scores)
+	if(candidate in cover_scores)
+		return cover_scores[candidate]
+
+	// Projectile collision procs can damage scenery. Estimate interception without firing a test shot.
+	var/protection = 0
+	var/turf/previous
+	var/pierce_flags = shot.projectile_phasing
+	if(shot.penetrating > shot.pierces)
+		pierce_flags |= shot.projectile_piercing
+	for(var/turf/tile as anything in get_line(shot.starting, candidate))
+		if(!previous)
+			previous = tile
+			continue
+		if(tile.density && !(pierce_flags & tile.pass_flags_self))
+			protection = 90
+			break
+		for(var/obj/structure/obstacle in tile)
+			if(pierce_flags & obstacle.pass_flags_self)
+				continue
+			if(istype(obstacle, /obj/structure/barricade) && get_dist(shot.starting, tile) > 1)
+				var/obj/structure/barricade/barricade = obstacle
+				protection = max(protection, barricade.barrier_block_chance() / 2)
+			else if(istype(obstacle, /obj/structure/table))
+				var/obj/structure/table/table = obstacle
+				protection = max(protection, table.projectile_cover_chance(shot.starting, previous, candidate))
+			else if(istype(obstacle, /obj/structure/machinery/door) && !istype(obstacle, /obj/structure/machinery/door/window) && obstacle.density)
+				if(obstacle.opacity || !(shot.pass_flags & PASSGLASS))
+					protection = 90
+			else if(istype(obstacle, /obj/structure/reagent_dispensers/fueltank) && obstacle.density)
+				protection = max(protection, 60)
+		previous = tile
+
+	var/score = protection
+	for(var/obj/structure/reagent_dispensers/fueltank/tank as anything in tanks)
+		var/volume = tank.reagents.total_volume
+		var/hazard_radius = volume > 500 ? 4 : (volume > 100 ? 3 : 2)
+		if(get_dist(candidate, tank) <= hazard_radius)
+			// A full tank's blast risk alone outweighs even solid cover.
+			score -= volume > 500 ? 120 : (volume > 100 ? 80 : 45)
+
+	cover_scores[candidate] = score
+	return score
+
+/datum/ai_holder/proc/handle_combat_cover()
+	if(!combat_cover)
+		return FALSE
+	if(stance != AI_STANCE_REPOSITION || destination != combat_cover || commanding_spell)
+		combat_cover = null
+		return FALSE
+	if(!target || world.time >= cover_until || should_flee())
+		combat_cover = null
+		give_up_movement()
+		set_stance(target ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
+		return TRUE
+	if(holder.loc != combat_cover)
+		if(walk_path(combat_cover, 0) == AI_MOVEMENT_FAILED)
+			cover_until = world.time
+		return TRUE
+
+	cover_until = min(cover_until, world.time + 2 SECONDS)
+	if(can_attack(target) && holder.AICheckRangedAttack(target) && get_dist(holder, target) <= max_range(target) && (!firing_lanes || test_projectile_safety(target)))
+		ranged_attack(target)
+	return TRUE

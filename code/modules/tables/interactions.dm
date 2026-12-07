@@ -32,36 +32,25 @@
 
 //checks if projectile 'P' from turf 'from' can hit whatever is behind the table. Returns 1 if it can, 0 if bullet stops.
 /obj/structure/table/proc/check_cover(obj/projectile/P, turf/from)
-	var/turf/cover
-	if(flipped==1)
-		cover = get_turf(src)
-	else if(flipped==0)
-		cover = get_step(loc, get_dir(from, loc))
-	if(!cover)
-		return 1
-	if (get_dist(P.starting, loc) <= 1) //Tables won't help you if people are THIS close
-		return 1
-	if (get_turf(P.original) == cover)
-		var/chance = 20
-		if (ismob(P.original))
-			var/mob/M = P.original
-			if (M.lying)
-				chance += 20				//Lying down lets you catch less bullets
-		if(flipped==1)
-			if(get_dir(loc, from) == dir)	//Flipped tables catch mroe bullets
-				chance += 20
-			else
-				return 1					//But only from one side
-		if(prob(chance))
-			health -= P.damage/2
-			if (health > 0)
-				visible_message(SPAN_WARNING("[P] hits \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
-				return 0
-			else
-				visible_message(SPAN_WARNING("[src] breaks down!"), visible_message_flags = LOCAL_MESSAGE)
-				break_to_parts()
-				return 1
-	return 1
+	var/mob/victim = P.original
+	var/chance = projectile_cover_chance(P.starting, from, get_turf(P.original), ismob(victim) && victim.lying)
+	if(prob(chance))
+		health -= P.damage / 2
+		if(health > 0)
+			visible_message(SPAN_WARNING("[P] hits \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+			return FALSE
+		visible_message(SPAN_WARNING("[P] breaks down!"), visible_message_flags = LOCAL_MESSAGE)
+		break_to_parts()
+	return TRUE
+
+/// Read-only interception odds for a projectile on this line.
+/obj/structure/table/proc/projectile_cover_chance(turf/shot_origin, turf/from, turf/victim_turf, victim_lying = FALSE)
+	var/turf/cover = flipped ? get_turf(src) : get_step(loc, get_dir(from, loc))
+	if(!cover || victim_turf != cover || get_dist(shot_origin, loc) <= 1)
+		return 0
+	if(flipped && get_dir(loc, from) != dir)
+		return 0
+	return 20 + (victim_lying ? 20 : 0) + (flipped ? 20 : 0)
 
 /obj/structure/table/CheckExit(atom/movable/O as mob|obj, target as turf)
 	if(istype(O) && O.pass_flags & PASSTABLE)

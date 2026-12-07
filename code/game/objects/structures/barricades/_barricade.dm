@@ -86,9 +86,12 @@
 	..()
 ///Rolls a chance based on the percentage of the barricade's health remaining. Returns TRUE if the chance succeeds, FALSE if it fails. The chance is divided by the optional chance_divisor parameter, which defaults to 1.
 /obj/structure/barricade/proc/handle_barrier_chance(chance_divisor = 1)
+	return prob(barrier_block_chance() / chance_divisor)
+
+/obj/structure/barricade/proc/barrier_block_chance()
 	if(!anchored)
-		return FALSE
-	return prob(max(30,(100.0*health)/maxhealth) / chance_divisor)
+		return 0
+	return max(30, (100.0 * health) / maxhealth)
 
 /obj/structure/barricade/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(mover?.movement_type & PHASING)

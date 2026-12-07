@@ -3040,6 +3040,7 @@
 #include "code\modules\mob\living\simple_animal\ai\holder\_ai_holder.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_combat.dm"
+#include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_combat_cover.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_combat_unseen.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_communication.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_cooperation.dm"

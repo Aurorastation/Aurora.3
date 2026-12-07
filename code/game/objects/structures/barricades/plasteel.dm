@@ -38,7 +38,7 @@
 						overlays += image('icons/obj/barricades.dmi', icon_state = "[src.barricade_type]_connection_[get_dir(src, cade)]")
 					continue
 
-/obj/structure/barricade/plasteel/handle_barrier_chance(mob/living/M)
+/obj/structure/barricade/plasteel/barrier_block_chance()
 	if(!closed) // Closed = gate down for plasteel for some reason
 		return ..()
 	else
