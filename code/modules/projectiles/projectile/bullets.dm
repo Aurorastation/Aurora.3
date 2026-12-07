@@ -489,17 +489,28 @@
 
 /obj/projectile/bullet/gauss/highex/on_hit(atom/target, blocked, def_zone)
 	. = ..()
+	if(QDELETED(src) || QDELETED(target))
+		return
+
+	// The shell still detonates on impact, but a blocked hit must not apply direct-hit effects.
 	explosion(get_turf(target), -1, 0, 2, spreading = TRUE)
-	if(ismob(target))
+	if(. != BULLET_ACT_HIT)
+		return
+
+	if(isliving(target))
 		var/mob/living/exploding_mob = target  //This damage is dealt directly, instead of using ex_act, so that floors aren't destroyed and the target isnt stunned.
 		exploding_mob.apply_damage(40, DAMAGE_BRUTE, def_zone, "Explosive blast", DAMAGE_FLAG_EXPLODE)
 		exploding_mob.apply_damage(40, DAMAGE_BURN, def_zone, "Explosive blast", DAMAGE_FLAG_EXPLODE)
 		exploding_mob.apply_damage(15, DAMAGE_BRUTE, null, "Explosive blast", DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED)
 		exploding_mob.apply_damage(15, DAMAGE_BURN, null, "Explosive blast", DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED)
-	if(ismovable(target))
+	if(ismovable(target) && !QDELETED(target))
 		var/atom/movable/T = target
-		var/throwdir = get_dir(firer,target)
-		INVOKE_ASYNC(T, TYPE_PROC_REF(/atom/movable, throw_at), get_edge_target_turf(target, throwdir), 3, 3)
+		if(T.anchored)
+			return
+		// Use the shell's impact direction even if its firer moved or was deleted in flight.
+		var/throwdir = isnull(Angle) ? get_dir(starting, target) : angle2dir(SIMPLIFY_DEGREES(Angle))
+		if(throwdir)
+			INVOKE_ASYNC(T, TYPE_PROC_REF(/atom/movable, throw_at), get_ranged_target_turf(T, throwdir, 3), 3, 3)
 
 /obj/projectile/bullet/cannonball
 	name = "cannonball"
