@@ -38,9 +38,9 @@ emp_act
 	//Shrapnel
 	if(!(species.flags & NO_EMBED) && hitting_projectile.can_embed())
 		var/armor = get_blocked_ratio(def_zone, DAMAGE_BRUTE, hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, damage = hitting_projectile.damage)*100
-		var/embed_chance = 20 + max(hitting_projectile.damage - armor, -10) + hitting_projectile.embed_chance
+		var/embed_chance = 20 + max(hitting_projectile.damage / hitting_projectile.embed_attempts - armor, -10) + hitting_projectile.embed_chance
 		if(!(hitting_projectile.damage_flags() & DAMAGE_FLAG_BULLET)) //If our armour blocked the bullet it should be less likely to embed.
-			embed_chance = (20 + hitting_projectile.damage - armor + hitting_projectile.embed_chance) //Stripped bullet flags remove the minimum chance.
+			embed_chance = (20 + hitting_projectile.damage / hitting_projectile.embed_attempts - armor + hitting_projectile.embed_chance) //Stripped bullet flags remove the minimum chance.
 		embed_chance = max(embed_chance, 0) //No negative embed chances.
 		for(var/i in 1 to hitting_projectile.embed_attempts)
 			if(prob(embed_chance))

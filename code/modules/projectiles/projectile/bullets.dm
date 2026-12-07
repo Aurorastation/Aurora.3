@@ -42,7 +42,7 @@
 	var/spread_step = 10
 
 /obj/projectile/bullet/pellet/proc/get_pellets(var/distance)
-	var/pellet_loss = round((distance - 1)/range_step) //pellets lost due to distance
+	var/pellet_loss = round(max(distance - 1, 0)/range_step) //pellets lost due to distance
 	return max(pellets - pellet_loss, 1)
 
 /obj/projectile/bullet/pellet/on_hit(atom/target, blocked, def_zone)
