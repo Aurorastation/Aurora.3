@@ -13,6 +13,8 @@
 	var/hunt_range = 7
 	/// Enables nearby members with the same hunter profile and faction to join a hunt.
 	var/hunts_in_pack = FALSE
+	/// Allows feeding on found prey carcasses and defeated combat targets.
+	var/scavenges = FALSE
 	/// Radius from home in which this predator warns off intruders. Zero disables territorial defense.
 	var/territory_radius = 0
 	var/datum/weakref/territorial_target
@@ -56,6 +58,29 @@
 	// A conscious opponent alone doesn't make a hunter retreat.
 	return FALSE
 
+/datum/ai_holder/simple_animal/passive/hunter/handle_alert()
+	if(target && territorial_target?.resolve() == target && can_attack(target) && should_flee())
+		stand_down()
+		set_stance(AI_STANCE_FLEE)
+		flee_from_target()
+		return
+	return ..()
+
+/datum/ai_holder/simple_animal/passive/hunter/get_outmatched_threshold()
+	if(!hunts_in_pack || !target)
+		return ..()
+
+	var/pack_size = 1
+	for(var/mob/living/ally in view(4, holder))
+		if(ally == holder || !holder.AIIsAlly(ally) || !ally.AICanThink() || !ally.AICanMove())
+			continue
+		var/datum/ai_holder/simple_animal/passive/hunter/packmate = ally.ai_holder
+		if(!istype(packmate) || packmate.type != type || !packmate.hunts_in_pack || packmate.target != target)
+			continue
+		if(packmate.stance in list(AI_STANCE_ALERT, AI_STANCE_APPROACH, AI_STANCE_FIGHT))
+			pack_size++
+	return ..() * pack_size
+
 /datum/ai_holder/simple_animal/passive/hunter/on_attacked(atom/attacker)
 	end_hunt()
 	if(stance == AI_STANCE_ALERT && target == attacker && territorial_target?.resolve() == attacker)
@@ -83,12 +108,23 @@
 		return
 	next_hunt = world.time + 3 SECONDS
 	var/mob/living/simple_animal/nearest_prey
+	var/mob/living/simple_animal/nearest_carcass
 	var/nearest_distance = INFINITY
+	var/nearest_carcass_distance = INFINITY
 	for(var/mob/living/simple_animal/prey in view(hunt_range, holder))
+		if(!can_hunt(prey))
+			continue
 		var/distance = get_dist(holder, prey)
-		if(distance < nearest_distance && can_hunt(prey) && prey.stat != DEAD)
+		if(prey.stat == DEAD)
+			if(scavenges && !prey.mind && !prey.key && distance < nearest_carcass_distance)
+				nearest_carcass = prey
+				nearest_carcass_distance = distance
+		else if(distance < nearest_distance)
 			nearest_prey = prey
 			nearest_distance = distance
+	if(nearest_carcass)
+		start_hunt(nearest_carcass)
+		return
 	if(!nearest_prey)
 		return
 	start_hunt(nearest_prey)
@@ -102,6 +138,12 @@
 
 /datum/ai_holder/simple_animal/passive/hunter/handle_special_tactic()
 	if(QDELETED(holder))
+		return
+	var/mob/living/defeated_target = target
+	if(scavenges && istype(defeated_target) && !QDELETED(defeated_target) && defeated_target.stat == DEAD && (stance == AI_STANCE_FIGHT || stance == AI_STANCE_APPROACH) && holder.AICanMove() && isturf(defeated_target.loc) && holder.Adjacent(defeated_target) && !defeated_target.isSynthetic())
+		next_hunt = max(next_hunt, world.time + rand(15 MINUTES, 30 MINUTES))
+		feed_on_corpse(defeated_target)
+		remove_target(FALSE)
 		return
 	if(territorial_target)
 		var/atom/intruder = territorial_target.resolve()
@@ -147,9 +189,12 @@
 	end_hunt(rand(15 MINUTES, 30 MINUTES))
 	if(prey.mind || prey.key)
 		return
-	holder.visible_message(SPAN_WARNING("\The [holder] eats \the [prey]."))
-	holder.adjustNutritionLoss(-5 * prey.maxhealth)
+	feed_on_corpse(prey)
 	qdel(prey)
+
+/datum/ai_holder/simple_animal/passive/hunter/proc/feed_on_corpse(mob/living/corpse)
+	holder.visible_message(SPAN_WARNING("\The [holder] feeds on \the [corpse]."))
+	holder.adjustNutritionLoss(-5 * corpse.maxhealth)
 
 /datum/ai_holder/simple_animal/passive/prey/proc/notice_predator(mob/living/predator)
 	if(QDELETED(holder) || holder.client || target || stance != AI_STANCE_IDLE || commanding_spell || !can_act() || !can_attack(predator))

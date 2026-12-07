@@ -11,7 +11,10 @@
 		return TRUE
 	if(flee_when_dying && holder.health / holder.maxhealth <= dying_threshold)
 		return TRUE
-	return flee_when_outmatched && holder.AIThreatLevel() >= outmatched_threshold
+	return flee_when_outmatched && holder.AIThreatLevel() >= get_outmatched_threshold()
+
+/datum/ai_holder/proc/get_outmatched_threshold()
+	return outmatched_threshold
 
 /datum/ai_holder/proc/special_flee_check()
 	return holder.AIShouldSpecialFlee(target)

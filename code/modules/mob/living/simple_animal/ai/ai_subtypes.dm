@@ -60,6 +60,7 @@
 /datum/ai_holder/simple_animal/passive/hunter/diyaab
 	prey_types = list(/mob/living/simple_animal/rat, /mob/living/simple_animal/chicken)
 	hunts_in_pack = TRUE
+	scavenges = TRUE
 	territory_radius = 3
 	returns_home = TRUE
 	max_home_distance = 3
@@ -77,6 +78,7 @@
 	)
 	prey_types_override_size_and_faction = TRUE
 	hunts_in_pack = TRUE
+	scavenges = TRUE
 	territory_radius = 3
 	returns_home = TRUE
 	threaten = TRUE
