@@ -1,6 +1,0 @@
-author: "TheGreyWolf"
-delete-after: True
-changes:
-  - bugfix: "Ninja modules now appear in a clearly labeled uplink category for everyone who can purchase them."
-  - bugfix: "Hardsuit self-destruct modules now reliably trigger on death."
-  - bugfix: "Cybersuit gloves now activate touch modules, allowing the power sink to drain APCs."
