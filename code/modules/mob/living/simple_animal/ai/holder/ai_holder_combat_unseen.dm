@@ -1,46 +1,19 @@
-// Combat hooks, unseen-target behavior, and obstacle handling.
-
-/datum/ai_holder/proc/melee_attack(atom/the_target)
-	pre_melee_attack(the_target)
-	var/result = holder.AIMeleeAttack(the_target)
-	if(result == AI_ATTACK_SUCCESS)
-		post_melee_attack(the_target)
-	return result
-
-/datum/ai_holder/proc/ranged_attack(atom/the_target)
-	pre_ranged_attack(the_target)
-	var/result = holder.AIRangedAttack(the_target)
-	if(result == AI_ATTACK_SUCCESS)
-		post_ranged_attack(the_target)
-	return result
-
-/datum/ai_holder/proc/special_attack(atom/the_target)
-	pre_special_attack(the_target)
-	var/result = holder.AISpecialAttack(the_target)
-	if(result == AI_ATTACK_SUCCESS)
-		post_special_attack(the_target)
-	return result
-
-/datum/ai_holder/proc/on_engagement(atom/the_target)
-	return
-
-/datum/ai_holder/proc/pre_melee_attack(atom/the_target)
-	return
-
-/datum/ai_holder/proc/post_melee_attack(atom/the_target)
-	return
-
-/datum/ai_holder/proc/pre_ranged_attack(atom/the_target)
-	return
-
-/datum/ai_holder/proc/post_ranged_attack(atom/the_target)
-	return
-
-/datum/ai_holder/proc/pre_special_attack(atom/the_target)
-	return
-
-/datum/ai_holder/proc/post_special_attack(atom/the_target)
-	return
+/datum/ai_holder/proc/engage_unseen_target()
+	if(world.time >= lose_target_time + lose_target_timeout || !target_last_seen_turf)
+		remove_target()
+		return
+	if(hostile && find_target())
+		return
+	if(!holder.AICheckRangedAttack(target_last_seen_turf) || conserve_ammo)
+		if(get_dist(holder, target_last_seen_turf) > 1)
+			return give_destination(target_last_seen_turf, 1, TRUE)
+		if(melee_on_tile(target_last_seen_turf) != AI_ATTACK_SUCCESS && intelligence_level >= AI_INTELLIGENCE_NORMAL)
+			var/atom/escape_route = find_escape_route()
+			if(escape_route)
+				return give_destination(get_turf(escape_route), 0, TRUE)
+			return find_target()
+		return
+	return shoot_near_turf(target_last_seen_turf)
 
 /datum/ai_holder/proc/engage_unseen_enemy()
 	return engage_unseen_target()
@@ -87,20 +60,3 @@
 		else if(route_distance == closest_distance)
 			closest_routes += route
 	return length(closest_routes) ? pick(closest_routes) : null
-
-/datum/ai_holder/proc/breakthrough(atom/towards)
-	if(!can_breakthrough || !isturf(holder.loc))
-		return FALSE
-	if(destroy_surroundings(get_dir(holder, towards), FALSE))
-		return TRUE
-	if(can_violently_breakthrough())
-		return destroy_surroundings(get_dir(holder, towards), TRUE)
-	return FALSE
-
-/datum/ai_holder/proc/destroy_surroundings(direction, violent = TRUE)
-	if(!direction)
-		direction = pick(GLOB.cardinals)
-	return holder.AIBreakObstacles(get_step(holder, direction), violent, can_demolish)
-
-/datum/ai_holder/proc/can_violently_breakthrough()
-	return violent_breakthrough

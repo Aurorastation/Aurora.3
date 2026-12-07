@@ -1,0 +1,119 @@
+// Combat decisions, attack hooks, and obstacle handling.
+
+/datum/ai_holder/proc/engage_target()
+	if(!target || !can_attack(target))
+		lose_target()
+		return
+	if(should_flee())
+		set_stance(AI_STANCE_FLEE)
+		return
+
+	holder.face_atom(target)
+	if(holder.AICheckSpecialAttack(target))
+		on_engagement(target)
+		if(special_attack(target) == AI_ATTACK_SUCCESS)
+			return
+
+	var/distance = get_dist(holder, target)
+	if(distance <= holder.AIMeleeRange() && (!pointblank || !holder.AICheckRangedAttack(target)))
+		on_engagement(target)
+		melee_attack(target)
+		return
+
+	if(holder.AICheckRangedAttack(target) && distance <= max_range(target))
+		if(!firing_lanes || test_projectile_safety(target))
+			on_engagement(target)
+			ranged_attack(target)
+			return
+		var/turf/reposition_turf = get_step(holder, pick(GLOB.cardinals))
+		holder.AIMove(reposition_turf)
+		holder.face_atom(target)
+
+	if(!stand_ground)
+		set_stance(AI_STANCE_APPROACH)
+
+/datum/ai_holder/proc/test_projectile_safety(atom/the_target)
+	return holder.AICheckFire(the_target, conserve_ammo)
+
+/datum/ai_holder/proc/within_range(atom/the_target)
+	if(get_dist(holder, the_target) <= holder.AIMeleeRange())
+		return TRUE
+	return holder.AICheckRangedAttack(the_target) && get_dist(holder, the_target) <= max_range(the_target)
+
+/datum/ai_holder/proc/closest_distance(atom/the_target)
+	if(holder.AICheckRangedAttack(the_target))
+		return max(max_range(the_target) - 1, 1)
+	return holder.AIMeleeRange()
+
+/datum/ai_holder/proc/max_range(atom/the_target)
+	return holder.AIRangedRange(the_target)
+
+/datum/ai_holder/proc/walk_to_target()
+	if(!target || !can_attack(target))
+		lose_target()
+		return
+	if(within_range(target) || holder.AICheckSpecialAttack(target))
+		forget_path()
+		set_stance(AI_STANCE_FIGHT)
+		return
+	if(!stand_ground)
+		walk_path(target, closest_distance(target))
+
+/datum/ai_holder/proc/melee_attack(atom/the_target)
+	pre_melee_attack(the_target)
+	var/result = holder.AIMeleeAttack(the_target)
+	if(result == AI_ATTACK_SUCCESS)
+		post_melee_attack(the_target)
+	return result
+
+/datum/ai_holder/proc/ranged_attack(atom/the_target)
+	pre_ranged_attack(the_target)
+	var/result = holder.AIRangedAttack(the_target)
+	if(result == AI_ATTACK_SUCCESS)
+		post_ranged_attack(the_target)
+	return result
+
+/datum/ai_holder/proc/special_attack(atom/the_target)
+	pre_special_attack(the_target)
+	var/result = holder.AISpecialAttack(the_target)
+	if(result == AI_ATTACK_SUCCESS)
+		post_special_attack(the_target)
+	return result
+
+/datum/ai_holder/proc/on_engagement(atom/the_target)
+	return
+
+/datum/ai_holder/proc/pre_melee_attack(atom/the_target)
+	return
+
+/datum/ai_holder/proc/post_melee_attack(atom/the_target)
+	return
+
+/datum/ai_holder/proc/pre_ranged_attack(atom/the_target)
+	return
+
+/datum/ai_holder/proc/post_ranged_attack(atom/the_target)
+	return
+
+/datum/ai_holder/proc/pre_special_attack(atom/the_target)
+	return
+
+/datum/ai_holder/proc/post_special_attack(atom/the_target)
+	return
+
+/datum/ai_holder/proc/breakthrough(atom/towards)
+	if(!can_breakthrough || !isturf(holder.loc))
+		return FALSE
+	if(destroy_surroundings(get_dir(holder, towards), FALSE))
+		return TRUE
+	if(can_violently_breakthrough())
+		return destroy_surroundings(get_dir(holder, towards), TRUE)
+	return FALSE
+
+/datum/ai_holder/proc/destroy_surroundings(direction, violent = TRUE)
+	if(!direction)
+		direction = pick(GLOB.cardinals)
+	return holder.AIBreakObstacles(get_step(holder, direction), violent, can_demolish)
+
+/datum/ai_holder/proc/can_violently_breakthrough()
+	return violent_breakthrough
