@@ -257,6 +257,9 @@
 /mob/living/simple_animal/hostile/hivebotbeacon/AICanMove()
 	return FALSE
 
+/mob/living/simple_animal/hostile/hivebotbeacon/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
+	return
+
 /mob/living/simple_animal/hostile/hivebotbeacon/AirflowCanMove(n)
 	return 0
 
