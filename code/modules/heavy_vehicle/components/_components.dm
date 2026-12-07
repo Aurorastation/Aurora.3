@@ -185,8 +185,31 @@
 			playsound(src, 'sound/mecha/betty_internal_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
 			playsound(src, 'sound/mecha/betty_critical_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
 		spark(src, 8)
+		if(istype(RC, /obj/item/robot_parts/robot_component/actuator))
+			spray_hydraulic_fluid()
 		qdel(RC)
 		update_components()
+
+/// Sprays pressurized hydraulic fluid (oil) in a directional jet when an actuator ruptures.
+/obj/item/mech_component/proc/spray_hydraulic_fluid()
+	var/turf/origin = get_turf(src)
+	if(!origin)
+		return
+
+	var/atom/source_atom = istype(loc, /mob/living/heavy_vehicle) ? loc : src
+	source_atom.visible_message(SPAN_DANGER("Pressurized hydraulic fluid sprays violently from \the [source_atom]'s ruptured [name] actuators!"))
+	playsound(origin, 'sound/mecha/hydraulic.ogg', 100, 1)
+
+	blood_splatter(origin, null, large = TRUE, sourceless_color = COLOR_OIL)
+	var/spray_dir = pick(GLOB.alldirs)
+	var/turf/spray_turf = origin
+	for(var/i = 1 to 3)
+		spray_turf = get_step(spray_turf, spray_dir)
+		if(!istype(spray_turf) || (spray_turf.density && !iswall(spray_turf)))
+			break
+		blood_splatter(spray_turf, null, large = TRUE, spray_dir = spray_dir, sourceless_color = COLOR_OIL)
+		if(iswall(spray_turf))
+			break
 
 /obj/item/mech_component/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)

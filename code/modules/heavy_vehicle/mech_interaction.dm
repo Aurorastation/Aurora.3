@@ -284,6 +284,8 @@
 
 	if(istype(pod) && !pod.eject_person(src))
 		return
+
+	spill_cockpit_blood()
 	user.forceMove(get_turf(src))
 	remove_pilot(user)
 
@@ -796,6 +798,8 @@
 	hatch_closed = !hatch_closed
 	playsound(loc, hatch_closed ? 'sound/effects/metal_close.ogg' : 'sound/effects/air_seal.ogg', 75, 1)
 	to_chat(user, SPAN_NOTICE("You [hatch_closed ? "close" : "open"] the [body.hatch_descriptor]."))
+	if(!hatch_closed)
+		spill_cockpit_blood()
 	hud_open.update_icon()
 	update_icon()
 	return
