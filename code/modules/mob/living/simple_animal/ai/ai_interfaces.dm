@@ -185,9 +185,17 @@
 /mob/living/proc/AIThreatLevel()
 	var/threat = 0
 	for(var/mob/living/possible_threat in view(world.view, src))
-		if(possible_threat == src || AIIsAlly(possible_threat) || possible_threat.stat == DEAD)
+		if(possible_threat == src || AIIsAlly(possible_threat) || possible_threat.stat != CONSCIOUS || possible_threat.incapacitated(INCAPACITATION_DISABLED))
 			continue
-		threat += possible_threat.maxhealth
+		var/threat_value = possible_threat.maxhealth
+		if(ishuman(possible_threat))
+			var/obj/item/active_item = possible_threat.get_active_hand()
+			var/obj/item/inactive_item = possible_threat.get_inactive_hand()
+			var/active_weapon = istype(active_item, /obj/item/gun) || (active_item && active_item.force >= 10)
+			var/inactive_weapon = istype(inactive_item, /obj/item/gun) || (inactive_item && inactive_item.force >= 10)
+			if(!active_weapon && !inactive_weapon)
+				threat_value *= 0.5
+		threat += threat_value
 	return threat
 
 // Optional xenobiology-slime interfaces. Aurora's pet slimes do not currently
