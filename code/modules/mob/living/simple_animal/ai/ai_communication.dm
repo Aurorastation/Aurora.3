@@ -42,6 +42,8 @@
 	say_stand_down = list("Good.")
 	say_escalate = list("Your funeral!", "Bring it!")
 	say_retreat = list("Pulling back!", "Fall back!")
+	threaten_sound = 'sound/weapons/TargetOn.ogg'
+	stand_down_sound = 'sound/weapons/TargetOff.ogg'
 
 /datum/ai_say_list/android_scientist
 	speak = list("Resuming task: collect data.", "No anomalies found.", "Error: no data sources found.")
@@ -55,6 +57,8 @@
 	say_stand_down = list("Stand-down accepted. Disengaging.")
 	say_escalate = list("Threat detected. Rectifying.", "Verification expired. Engaging.")
 	say_retreat = list("Disengaging.")
+	threaten_sound = 'sound/weapons/TargetOn.ogg'
+	stand_down_sound = 'sound/weapons/TargetOff.ogg'
 
 /datum/ai_say_list/hivebot
 	speak = list("Resuming task: protect area.", "No threats found.", "Error: no targets found.")
@@ -68,6 +72,8 @@
 	say_stand_down = list("Stand-down accepted. Disengaging.")
 	say_escalate = list("Warning expired. Engaging.", "Threat removal engaged.")
 	say_retreat = list("Disengaging.")
+	threaten_sound = 'sound/effects/creatures/hivebot/synth_possessed_ping.ogg'
+	stand_down_sound = 'sound/effects/creatures/hivebot/synth_possessed_sigh.ogg'
 
 /datum/ai_holder/proc/should_threaten(atom/the_target = target)
 	if(!threaten || !will_threaten(the_target) || check_attacker(the_target))
@@ -163,13 +169,22 @@
 /datum/ai_holder/proc/on_hear_say(mob/living/speaker, message)
 	return
 
+/datum/ai_holder/proc/acknowledge_order(mob/living/speaker, accepted)
+	if(!can_act() || (holder.client && !autopilot))
+		return
+	var/list/lines = accepted ? say_list?.say_understood : say_list?.say_cannot
+	if(length(lines))
+		delayed_say(pick(lines), speaker)
+	else
+		holder.AIVisualEmote(accepted ? "nods." : "shakes its head.")
+
 /datum/ai_holder/proc/delayed_say(message, mob/living/speak_to)
 	if(!message)
 		return
 	addtimer(CALLBACK(src, PROC_REF(finish_delayed_say), message, speak_to), rand(1 SECOND, 2 SECONDS), TIMER_DELETE_ME)
 
 /datum/ai_holder/proc/finish_delayed_say(message, mob/living/speak_to)
-	if(QDELETED(src) || QDELETED(holder) || !can_act())
+	if(QDELETED(src) || QDELETED(holder) || (holder.client && !autopilot) || !can_act())
 		return
 	if(speak_to)
 		holder.face_atom(speak_to)
