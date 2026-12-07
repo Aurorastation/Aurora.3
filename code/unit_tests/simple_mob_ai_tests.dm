@@ -162,6 +162,7 @@
 	var/mob/living/simple_animal/hostile/hivebot/support/commander/commander = new(test_turf)
 	var/mob/living/simple_animal/hostile/hivebot/playable/overseer/unit_test_hivebot_support/overseer = new(test_turf)
 	var/mob/living/simple_animal/hostile/hivebot/support/logistics/logistics = new(test_turf)
+	var/mob/living/simple_animal/hostile/hivebot/bomber/bomber = new(test_turf)
 	var/mob/living/simple_animal/hostile/hivebot/range/ally = new(test_turf)
 	var/mob/living/simple_animal/hostile/hivebot/enemy = new(test_turf)
 	enemy.faction = "enemy"
@@ -173,6 +174,7 @@
 	overseer.Life(2, 1)
 	commander.process_support()
 	var/overseer_priority = ally.ai_holder.leader == overseer && ally.get_linked_commander() == overseer && ally.get_hostile_attack_delay() < commander_delay && !enemy.get_linked_commander()
+	var/bomber_ignored_by_commanders = !bomber.ai_holder.leader && !bomber.get_linked_commander()
 	COOLDOWN_START(ally, logistics_overcharge, 6 SECONDS)
 	var/strongest_only = ally.get_support_speed_multiplier() == overseer.command_speed_multiplier
 	COOLDOWN_RESET(ally, logistics_overcharge)
@@ -185,12 +187,18 @@
 	COOLDOWN_RESET(ally, logistics_overcharge)
 	logistics.process_support()
 	var/expired_and_on_cooldown = ally.get_support_speed_multiplier() == 1
-	qdel(logistics)
 	qdel(ally)
+	COOLDOWN_RESET(logistics, resupply_cooldown)
+	logistics.process_support()
+	var/bomber_ignored_by_logistics = COOLDOWN_FINISHED(bomber, logistics_overcharge)
+	qdel(logistics)
 	qdel(enemy)
+	qdel(bomber)
 
 	if(!rallied || !overseer_priority || !strongest_only || !signal_lost || !overcharged || !expired_and_on_cooldown)
 		return TEST_FAIL("Hivebot support must affect allies only, apply the strongest boost, and respect overcharge expiration and cooldown.")
+	if(!bomber_ignored_by_commanders || !bomber_ignored_by_logistics)
+		return TEST_FAIL("Commanders, Overseers, and logistics units must ignore bombers.")
 	return TEST_PASS("Hivebot commanders, overseers, and logistics units support nearby allies.")
 
 /datum/unit_test/hivebot_beacon_reinforcements
