@@ -32,14 +32,18 @@
 	UnregisterSignal(creature, list(COMSIG_QDELETING, COMSIG_MOB_LOGIN, COMSIG_LIVING_DEATH))
 	controlled_mobs -= creature
 	creature.CutOverlays(control_overlay)
-	if(creature.ai_holder?.commanding_spell == src)
-		creature.ai_holder.commanding_spell = null
-		creature.ai_holder.forget_everything()
+	var/datum/ai_holder/ai = creature.ai_holder
+	if(ai?.commanding_spell == src)
+		ai.commanding_spell = null
+		ai.lose_follow()
+		ai.clear_target()
+		ai.attackers.Cut()
 
 /obj/item/spell/control/on_use_cast(mob/user)
 	if(!..() || !length(controlled_mobs))
 		return
-	if(alert(user, "Release all creatures under your control?", "Release Control", "No", "Yes") == "Yes" && !QDELETED(src) && owner == user)
+	var/choice = tgui_alert(user, "Release all creatures under your control?", "Release Control", list("No", "Yes"))
+	if(choice == "Yes" && !QDELETED(src) && owner == user)
 		release_all()
 		to_chat(user, SPAN_NOTICE("You release all creatures under your control."))
 
