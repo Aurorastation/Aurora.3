@@ -97,6 +97,47 @@
 	damage_state = clamp(round((total_damage/max_damage) * 4), MECH_COMPONENT_DAMAGE_UNDAMAGED, MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
 	if(damage_state != old_damage_state || (burn_damage > brute_damage) != old_burn_dominant)
 		on_damage_visual_change()
+	if(damage_state > old_damage_state && istype(loc, /mob/living/heavy_vehicle))
+		var/list/alarm_data = get_damage_alarm_sound(damage_state)
+		if(alarm_data)
+			var/mob/living/heavy_vehicle/mech = loc
+			mech.queue_voice_alarm(alarm_data[1], alarm_data[2], 12 SECONDS)
+
+/// Returns list(sound_file, duration) for a component-specific damage alarm tier, or null.
+/obj/item/mech_component/proc/get_damage_alarm_sound(var/damage_tier)
+	return null
+
+/obj/item/mech_component/chassis/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_hull_damaged.ogg', 2.2 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_hull_critical.ogg', 1.9 SECONDS)
+	return null
+
+/obj/item/mech_component/sensors/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_sensors_damaged.ogg', 2.1 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_sensors_critical.ogg', 2.1 SECONDS)
+	return null
+
+/obj/item/mech_component/manipulators/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_arms_damaged.ogg', 2.4 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_arms_critical.ogg', 2.0 SECONDS)
+	return null
+
+/obj/item/mech_component/propulsion/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_legs_damaged.ogg', 2.2 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_legs_critical.ogg', 2.3 SECONDS)
+	return null
 
 /// Refreshes the parent mech or frame appearance when this component crosses a damage visual threshold.
 /obj/item/mech_component/proc/on_damage_visual_change()
@@ -136,8 +177,13 @@
 	if(!damageable_components.len) return
 	var/obj/item/robot_parts/robot_component/RC = pick(damageable_components)
 	if(RC.take_damage(brute, burn))
-		playsound(src, 'sound/mecha/internaldmgalarm.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
-		playsound(src, 'sound/mecha/critdestr.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+		if(istype(loc, /mob/living/heavy_vehicle))
+			var/mob/living/heavy_vehicle/mech = loc
+			mech.queue_voice_alarm('sound/mecha/betty_internal_damage.ogg', 2.2 SECONDS, 10 SECONDS)
+			mech.queue_voice_alarm('sound/mecha/betty_critical_damage.ogg', 1.9 SECONDS, 15 SECONDS)
+		else
+			playsound(src, 'sound/mecha/betty_internal_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+			playsound(src, 'sound/mecha/betty_critical_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
 		spark(src, 8)
 		qdel(RC)
 		update_components()

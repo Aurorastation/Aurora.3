@@ -93,6 +93,32 @@ GLOBAL_LIST_EMPTY(mecha_icon_cache)
 			return MECH_EYES_DISABLED
 	return null
 
+/// Returns the damage decal state name from mech_damage_decals.dmi for a component's damage tier and type.
+/proc/get_mech_damage_decal_state(var/obj/item/mech_component/comp)
+	if(!comp || comp.damage_state <= MECH_COMPONENT_DAMAGE_UNDAMAGED)
+		return null
+	var/burn_dominant = (comp.burn_damage > comp.brute_damage)
+	return "[burn_dominant ? "burn" : "brute"]_[comp.damage_state]"
+
+/// Returns a cached silhouette-masked crack/scorch overlay image for a damaged component.
+/proc/get_mech_damage_overlay(var/cache_key, var/cache_icon, var/obj/item/mech_component/comp, var/overlay_layer)
+	var/dmg_state = get_mech_damage_decal_state(comp)
+	if(!dmg_state)
+		return null
+	var/use_key = "dmg2-[cache_key]-[cache_icon]-[dmg_state]-[overlay_layer]"
+	if(!GLOB.mecha_image_cache[use_key])
+		var/icon/base_icon = new /icon(cache_icon, cache_key)
+		var/icon/dmg_icon = new /icon('icons/mecha/mech_damage_decals.dmi', dmg_state)
+		if(base_icon.Width() != dmg_icon.Width() || base_icon.Height() != dmg_icon.Height())
+			dmg_icon.Scale(base_icon.Width(), base_icon.Height())
+		base_icon.Blend(rgb(255, 255, 255), ICON_ADD)
+		base_icon.Blend(dmg_icon, ICON_MULTIPLY)
+		var/image/I = image(icon = base_icon)
+		I.layer = overlay_layer + 0.001
+		I.plane = FLOAT_PLANE
+		GLOB.mecha_image_cache[use_key] = I
+	return GLOB.mecha_image_cache[use_key]
+
 /proc/get_mech_image(var/cache_key, var/cache_icon, var/image_colour, var/overlay_layer = FLOAT_LAYER, var/colour_cache_key)
 	var/colour_id = colour_cache_key ? colour_cache_key : (image_colour ? "[image_colour]" : "none")
 	var/use_key = "[cache_key]-[cache_icon]-[colour_id]-[overlay_layer]"
@@ -120,15 +146,27 @@ GLOBAL_LIST_EMPTY(mecha_icon_cache)
 		new_overlays += pilot_overlays
 	if(body)
 		new_overlays += get_mech_image("[body.icon_state]_overlay[hatch_closed ? "" : "_open"]", body.on_mech_icon, get_mech_component_damage_color(body), MECH_COCKPIT_LAYER, get_mech_component_damage_key(body))
+		var/image/body_dmg = get_mech_damage_overlay("[body.icon_state]_overlay[hatch_closed ? "" : "_open"]", body.on_mech_icon, body, MECH_COCKPIT_LAYER)
+		if(body_dmg)
+			new_overlays += body_dmg
 	if(head)
 		new_overlays += get_mech_image("[head.icon_state]", head.on_mech_icon, get_mech_component_damage_color(head), MECH_HEAD_LAYER, get_mech_component_damage_key(head))
+		var/image/head_dmg = get_mech_damage_overlay("[head.icon_state]", head.on_mech_icon, head, MECH_HEAD_LAYER)
+		if(head_dmg)
+			new_overlays += head_dmg
 		var/eye_colour = get_mech_eye_damage_color(head)
 		if(eye_colour != MECH_EYES_DISABLED)
 			new_overlays += get_mech_image("[head.icon_state]_eyes", head.on_mech_icon, eye_colour, EYE_GLOW_LAYER)
 	if(arms)
 		new_overlays += get_mech_image(arms.icon_state, arms.on_mech_icon, get_mech_component_damage_color(arms), MECH_ARM_LAYER, get_mech_component_damage_key(arms))
+		var/image/arms_dmg = get_mech_damage_overlay(arms.icon_state, arms.on_mech_icon, arms, MECH_ARM_LAYER)
+		if(arms_dmg)
+			new_overlays += arms_dmg
 	if(legs)
 		new_overlays += get_mech_image(legs.icon_state, legs.on_mech_icon, get_mech_component_damage_color(legs), MECH_LEG_LAYER, get_mech_component_damage_key(legs))
+		var/image/legs_dmg = get_mech_damage_overlay(legs.icon_state, legs.on_mech_icon, legs, MECH_LEG_LAYER)
+		if(legs_dmg)
+			new_overlays += legs_dmg
 
 	var/list/mecha_decal_overlays = list()
 	mecha_decal_overlays = icon_states('icons/mecha/mecha_decals.dmi')
