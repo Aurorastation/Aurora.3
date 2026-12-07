@@ -274,6 +274,8 @@
 		track_target_position()
 
 	handle_tactics()
+	if(QDELETED(holder))
+		return
 	if(world.time >= last_strategic + strategic_interval)
 		last_strategic = world.time
 		handle_strategicals()
@@ -281,6 +283,8 @@
 /// Cheap decisions which need combat-speed processing.
 /datum/ai_holder/proc/handle_tactics()
 	handle_special_tactic()
+	if(QDELETED(holder))
+		return
 	if((stance in AI_STANCES_COMBAT) && escape_confinement())
 		return
 	switch(stance)
@@ -307,8 +311,12 @@
 /// More expensive decisions made on the normal AI tick.
 /datum/ai_holder/proc/handle_strategicals()
 	handle_special_strategical()
+	if(QDELETED(holder))
+		return
 	if(lose_target_time && world.time >= lose_target_time + lose_target_timeout)
 		remove_target()
+		if(QDELETED(holder))
+			return
 
 	if(stance in AI_STANCES_COMBAT)
 		request_help()
@@ -316,6 +324,8 @@
 	switch(stance)
 		if(AI_STANCE_IDLE)
 			handle_idle_speaking()
+			if(QDELETED(holder))
+				return
 			if(hostile && find_target())
 				return
 			if(should_go_home())
