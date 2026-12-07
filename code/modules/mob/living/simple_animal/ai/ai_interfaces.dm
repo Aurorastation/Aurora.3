@@ -128,6 +128,12 @@
 /mob/living/proc/AIGetID()
 	return GetIdCard()
 
+/mob/living/proc/AICanPathAcrossZ()
+	return FALSE
+
+/mob/living/simple_animal/AICanPathAcrossZ()
+	return TRUE
+
 /mob/living/proc/AISetLegacyStance(new_stance)
 	return
 

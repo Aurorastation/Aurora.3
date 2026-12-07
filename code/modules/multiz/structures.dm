@@ -158,7 +158,7 @@
 	var/turf/T = get_turf(target_ladder)
 	var/turf/LAD = get_turf(src)
 	var/direction = UP
-	if(istype(target_ladder, target_down))
+	if(target_ladder == target_down)
 		direction = DOWN
 	if(!LAD.CanZPass(M, direction))
 		to_chat(M, SPAN_NOTICE("\The [LAD.GetZPassBlocker()] is blocking \the [src]."))
@@ -285,17 +285,22 @@
 	if(target.z > (z + 1)) //Prevents wheelchair fuckery. Basically, you teleport twice because both the wheelchair + your mob collide with the stairs.
 		return
 	if(target.Enter(AM) && AM.dir == dir)
-		AM.forceMove(target)
-		if(isliving(AM))
-			var/mob/living/living_mob = AM
-			if(living_mob.pulling)
-				living_mob.pulling.forceMove(target)
-			for(var/obj/item/grab/grab in living_mob)
-				if(grab.affecting)
-					grab.affecting.forceMove(target)
-			if(ishuman(living_mob))
-				playsound(src, 'sound/effects/stairs_step.ogg', 50)
-				playsound(target, 'sound/effects/stairs_step.ogg', 50)
+		move_on_stairs(AM, target)
+
+/obj/structure/stairs/proc/move_on_stairs(atom/movable/mover, turf/target)
+	if(!mover.forceMove(target))
+		return FALSE
+	if(isliving(mover))
+		var/mob/living/climber = mover
+		if(climber.pulling)
+			climber.pulling.forceMove(target)
+		for(var/obj/item/grab/grab in climber)
+			if(grab.affecting)
+				grab.affecting.forceMove(target)
+		if(ishuman(climber))
+			playsound(src, 'sound/effects/stairs_step.ogg', 50)
+			playsound(target, 'sound/effects/stairs_step.ogg', 50)
+	return TRUE
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)
 	return (T == loc)

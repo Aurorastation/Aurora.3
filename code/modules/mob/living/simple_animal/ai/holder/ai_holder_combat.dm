@@ -1,6 +1,9 @@
 // Combat decisions, attack hooks, and obstacle handling.
 
 /datum/ai_holder/proc/engage_target()
+	if(target && holder.z != target.z && holder.AICanPathAcrossZ() && !stand_ground && can_attack(target, FALSE))
+		set_stance(AI_STANCE_APPROACH)
+		return
 	if(!target || !can_attack(target))
 		lose_target()
 		return
@@ -49,6 +52,16 @@
 	return holder.AIRangedRange(the_target)
 
 /datum/ai_holder/proc/walk_to_target()
+	if(target && holder.z != target.z && holder.AICanPathAcrossZ() && !stand_ground && can_attack(target, FALSE))
+		if(walk_path(target, closest_distance(target)) == AI_MOVEMENT_FAILED && !length(path))
+			lose_target()
+		return
+	if(target && !stand_ground && z_path_goal?.z == holder.z && can_attack(target, FALSE) && !can_see_target(target))
+		// Finish the planned approach before looking for the target on this deck.
+		if(length(path) && walk_path(z_path_goal, closest_distance(target)) != AI_MOVEMENT_FAILED)
+			return
+		remove_target()
+		return
 	if(!target || !can_attack(target))
 		lose_target()
 		return

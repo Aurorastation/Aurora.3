@@ -108,6 +108,10 @@
 	var/use_astar = FALSE
 	/// Remaining A* path. The first entry is the next turf to enter.
 	var/list/path = list()
+	/// Destination used to plan the current cross-deck path.
+	var/turf/z_path_goal
+	/// Failed landing to avoid on the next cross-deck search.
+	var/turf/z_path_avoid
 	/// Turfs to exclude when calculating an A* path.
 	var/list/obstacles = list()
 	/// Failed movement steps since the last success or reset. Three failures clear the cached path.
@@ -321,7 +325,7 @@
 			else if(should_wander())
 				handle_wander_movement()
 		if(AI_STANCE_APPROACH)
-			if(target && uses_astar())
+			if(target && target.z == holder.z && uses_astar() && (!z_path_goal || can_see_target(target)))
 				calculate_path(target, closest_distance(target))
 		if(AI_STANCE_MOVE)
 			if(hostile)
@@ -329,7 +333,7 @@
 		if(AI_STANCE_FOLLOW)
 			if(hostile && find_target())
 				return
-			if(leader && use_astar)
+			if(leader && leader.z == holder.z && use_astar)
 				calculate_path(leader, follow_distance)
 
 /// Extension points retained from Polaris for profiles with extra decisions.
