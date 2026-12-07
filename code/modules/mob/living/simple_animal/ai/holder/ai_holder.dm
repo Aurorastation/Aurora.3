@@ -10,7 +10,7 @@
 	var/mob/living/holder
 	/// Current behavior state, such as idle, following, or fighting.
 	var/stance = AI_STANCE_IDLE
-	/// Enables more capable reactions at higher levels, including pursuit after losing sight and ladder use.
+	/// Baseline intelligence. Use get_intelligence_level() for behavior checks.
 	var/intelligence_level = AI_INTELLIGENCE_NORMAL
 	/// Lets the AI keep thinking while a client controls the mob.
 	var/autopilot = FALSE
@@ -363,6 +363,9 @@
 /// Extension points retained from Polaris for profiles with extra decisions.
 /datum/ai_holder/proc/handle_special_tactic()
 	return
+
+/datum/ai_holder/proc/get_intelligence_level()
+	return intelligence_level
 
 /datum/ai_holder/proc/handle_special_strategical()
 	return

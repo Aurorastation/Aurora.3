@@ -2,7 +2,7 @@
 // https://github.com/cmss13-devs/cmss13-pve/blob/bd1277f17e78a284adf926b293069159ce29ebdb/code/modules/mob/living/carbon/human/ai/brain/ai_brain_cover.dm
 
 /datum/ai_holder/proc/can_seek_combat_cover(atom/attacker)
-	if(!seeks_cover || intelligence_level < min_cover_intelligence || QDELETED(holder) || QDELETED(attacker))
+	if(!seeks_cover || QDELETED(holder) || QDELETED(attacker) || get_intelligence_level() < min_cover_intelligence)
 		return FALSE
 	if(target != attacker || stand_ground || commanding_spell || combat_cover || cover_fire_order || world.time < next_cover_search || (holder.client && !autopilot))
 		return FALSE
