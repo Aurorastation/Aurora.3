@@ -54,6 +54,8 @@
 	updatehealth()
 	if(health <= 0 && stat != DEAD)
 		death()
+	else if(damage_visual_tier >= MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL && prob(8))
+		spark(src, 2)
 
 	..()
 

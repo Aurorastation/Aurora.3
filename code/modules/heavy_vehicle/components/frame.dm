@@ -92,16 +92,18 @@
 	AddOverlays(get_mech_icon(list(body), MECH_BASE_LAYER))
 	if(body)
 		density = TRUE
-		AddOverlays(get_mech_image("[body.icon_state]_cockpit", body.on_mech_icon, MECH_BASE_LAYER))
+		AddOverlays(get_mech_image("[body.icon_state]_cockpit", body.on_mech_icon, null, MECH_BASE_LAYER))
 	else
 		density = FALSE
 	if(head)
-		AddOverlays(get_mech_image("[head.icon_state]", head.on_mech_icon, head.color, MECH_HEAD_LAYER))
-		AddOverlays(get_mech_image("[head.icon_state]_eyes", head.on_mech_icon, null, EYE_GLOW_LAYER))
+		AddOverlays(get_mech_image("[head.icon_state]", head.on_mech_icon, get_mech_component_damage_color(head), MECH_HEAD_LAYER, get_mech_component_damage_key(head)))
+		var/eye_colour = get_mech_eye_damage_color(head)
+		if(eye_colour != MECH_EYES_DISABLED)
+			AddOverlays(get_mech_image("[head.icon_state]_eyes", head.on_mech_icon, eye_colour, EYE_GLOW_LAYER))
 	if(arms)
-		AddOverlays(get_mech_image(arms.icon_state, arms.on_mech_icon, arms.color, MECH_ARM_LAYER))
+		AddOverlays(get_mech_image(arms.icon_state, arms.on_mech_icon, get_mech_component_damage_color(arms), MECH_ARM_LAYER, get_mech_component_damage_key(arms)))
 	if(legs)
-		AddOverlays(get_mech_image(legs.icon_state, legs.on_mech_icon, legs.color, MECH_LEG_LAYER))
+		AddOverlays(get_mech_image(legs.icon_state, legs.on_mech_icon, get_mech_component_damage_color(legs), MECH_LEG_LAYER, get_mech_component_damage_key(legs)))
 	if(density != opacity)
 		set_opacity(density)
 

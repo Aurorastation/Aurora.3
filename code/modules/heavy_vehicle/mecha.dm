@@ -19,6 +19,11 @@
 	var/offset_x = -8
 	var/offset_y = 0
 
+	/// Vis-contents particle emitter used to display smoke/steam when damaged.
+	var/obj/particle_emitter/mech_damage/damage_emitter
+	/// Cached worst component damage_state used to avoid redundant particle/filter updates.
+	var/damage_visual_tier = MECH_COMPONENT_DAMAGE_UNDAMAGED
+
 	var/obj/item/radio/exosuit/radio
 	var/obj/structure/machinery/camera/camera
 	/// Whether pilots want the external camera to broadcast while its hardware is functional
@@ -148,6 +153,9 @@
 	QDEL_NULL(hud_health)
 	QDEL_NULL(hud_open)
 	QDEL_NULL(hud_power)
+	if(damage_emitter)
+		remove_vis_contents(damage_emitter)
+		QDEL_NULL(damage_emitter)
 	QDEL_NULL(hud_power_control)
 
 	QDEL_NULL(camera)
@@ -261,6 +269,7 @@
 
 	// Build icon.
 	update_icon()
+	update_damage_visuals()
 
 	add_language(LANGUAGE_TCB)
 	default_language = GLOB.all_languages[LANGUAGE_TCB]

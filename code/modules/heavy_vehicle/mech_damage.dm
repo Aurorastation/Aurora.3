@@ -89,7 +89,7 @@
 
 /mob/living/heavy_vehicle/adjustFireLoss(var/amount, var/obj/item/mech_component/C)
 	if(C)
-		C.take_brute_damage(amount)
+		C.take_burn_damage(amount)
 		C.update_component_damage()
 	else
 		var/list/components = list(body, arms, legs, head)
@@ -107,7 +107,7 @@
 		var/list/components = list(body, arms, legs, head)
 		components = shuffle(components)
 		for(var/obj/item/mech_component/MC in components)
-			MC.take_burn_damage(amount)
+			MC.take_brute_damage(amount)
 			MC.update_component_damage()
 			break
 
@@ -159,6 +159,7 @@
 			playsound(src, 'sound/mecha/critdestrnano.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
 		spark(src, 3)
 	updatehealth()
+	play_damage_hit_visual(damage, damagetype)
 
 	return 1
 
@@ -198,6 +199,71 @@
 		emp_damage += round((12 - (severity*3))*( 1 - ratio))
 
 	update_emp_protection()
+
+/// Updates ambient damage particles and heat-shimmer filters based on component damage.
+/mob/living/heavy_vehicle/proc/update_damage_visuals()
+	if(QDELETED(src))
+		return
+
+	var/worst_state = MECH_COMPONENT_DAMAGE_UNDAMAGED
+	for(var/obj/item/mech_component/MC in list(body, head, arms, legs))
+		if(MC && MC.damage_state > worst_state)
+			worst_state = MC.damage_state
+
+	if(worst_state != damage_visual_tier)
+		damage_visual_tier = worst_state
+		if(worst_state <= MECH_COMPONENT_DAMAGE_UNDAMAGED)
+			if(damage_emitter)
+				remove_vis_contents(damage_emitter)
+				QDEL_NULL(damage_emitter)
+		else
+			if(!damage_emitter)
+				damage_emitter = new(null)
+				damage_emitter.pixel_x = -offset_x
+				damage_emitter.pixel_y = -offset_y
+				add_vis_contents(damage_emitter)
+			var/particle_key
+			switch(worst_state)
+				if(MECH_COMPONENT_DAMAGE_DAMAGED)
+					particle_key = "mech damage light"
+					damage_emitter.alpha = 140
+				if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+					particle_key = "mech damage medium"
+					damage_emitter.alpha = 190
+				if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+					particle_key = "mech damage critical"
+					damage_emitter.alpha = 225
+			if(particle_key && GLOB.all_particles[particle_key])
+				damage_emitter.particles = GLOB.all_particles[particle_key]
+
+	var/heavy_burn = (maxhealth > 0 && getFireLoss() >= maxhealth * 0.4)
+	if(heavy_burn)
+		if(!get_filter("mech_heat_shimmer"))
+			add_filter("mech_heat_shimmer", 5, wave_filter(x = 0, y = 1, size = 1, offset = 0))
+			animate(get_filter("mech_heat_shimmer"), offset = 1, time = 1 SECOND, loop = -1)
+	else
+		remove_filter("mech_heat_shimmer")
+
+/// Plays a brief impact shake and color flash when the mech takes significant damage.
+/mob/living/heavy_vehicle/proc/play_damage_hit_visual(var/damage, var/damagetype)
+	if(QDELETED(src) || damage < 5)
+		return
+
+	var/shake_x = rand(-2, 2)
+	var/shake_y = rand(-1, 1)
+	if(shake_x || shake_y)
+		animate(src, pixel_x = offset_x + shake_x, pixel_y = offset_y + shake_y, time = 0.5, flags = ANIMATION_PARALLEL)
+		animate(pixel_x = offset_x, pixel_y = offset_y, time = 1)
+
+	var/list/flash_matrix
+	if(damagetype == DAMAGE_BURN)
+		flash_matrix = list(1.4,0,0,0, 0,1.15,0,0, 0,0,0.9,0, 0,0,0,1, 0.2,0.08,0,0)
+	else
+		flash_matrix = list(1.3,0,0,0, 0,1.3,0,0, 0,0,1.3,0, 0,0,0,1, 0.15,0.15,0.15,0)
+
+	add_filter("mech_hit", 10, color_matrix_filter(flash_matrix))
+	transition_filter("mech_hit", list("color" = COLOR_MATRIX_IDENTITY), 2)
+	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, remove_filter), "mech_hit"), 2.5, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 /mob/living/heavy_vehicle/fall_impact(levels_fallen, stopped_early = FALSE, var/damage_mod = 1)
 	// No gravity, stop falling into spess!
