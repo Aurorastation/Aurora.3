@@ -207,6 +207,7 @@
 //hunters have the most poison and move the fastest, so they can find prey
 /mob/living/simple_animal/hostile/giant_spider/hunter
 	ai_holder_type = /datum/ai_holder/simple_animal/melee/evasive
+	available_maneuvers = list(/singleton/maneuver/leap/spider)
 	name = "greimorian hunter"
 	desc = "A vicious, hostile red Greimorian. This one holds a mighty stinger to impale its prey."
 	icon_state = "greimorian_hunter"
@@ -221,6 +222,9 @@
 	venom_per_bite = 5
 	speed = 4
 	sample_data = list("Genetic markers identified as being linked with stem cell differentiaton", "Cellular biochemistry shows high metabolic capacity")
+
+/mob/living/simple_animal/hostile/giant_spider/hunter/get_jump_distance()
+	return 3
 
 /mob/living/simple_animal/hostile/giant_spider/emp
 	name = "greimorian jackal"

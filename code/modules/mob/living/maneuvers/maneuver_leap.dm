@@ -69,6 +69,9 @@
 /singleton/maneuver/leap/spider
 	stamina_cost = 0
 
+/singleton/maneuver/leap/spider/ai_should_use(mob/living/user, atom/target)
+	return isliving(target) && !user.AIIsAlly(target) && get_dist(user, target) > user.AIMeleeRange() && user.AIIsSafeTurf(get_turf(target))
+
 /singleton/maneuver/leap/spider/show_initial_message(var/mob/living/user, var/atom/target)
 	user.visible_message(SPAN_WARNING("\The [user] reels back and prepares to launch itself at \the [target]!"))
 
