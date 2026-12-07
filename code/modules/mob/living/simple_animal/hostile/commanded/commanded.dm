@@ -129,25 +129,33 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 	return
 
 /mob/living/simple_animal/hostile/commanded/proc/listen(var/mob/speaker, var/text)
+	var/recognized = FALSE
 	for(var/command in known_commands)
-		if(findtext(text,command))
-			switch(command)
-				if("stay")
-					if(stay_command(speaker,text)) //find a valid command? Stop. Dont try and find more.
-						break
-				if("stop")
-					if(stop_command(speaker,text))
-						break
-				if("attack")
-					if(attack_command(speaker,text))
-						break
-				if("follow")
-					if(follow_command(speaker,text))
-						break
-				else
-					misc_command(speaker,text) //for specific commands
+		if(!findtext(text, command))
+			continue
+		recognized = TRUE
+		if(execute_order(command, speaker, text))
+			ai_holder?.acknowledge_order(speaker, TRUE)
+			return TRUE
+	if(recognized)
+		ai_holder?.acknowledge_order(speaker, FALSE)
+	return FALSE
 
-	return 1
+/mob/living/simple_animal/hostile/commanded/proc/execute_order(command, mob/speaker, text, mob/target)
+	switch(command)
+		if("stay")
+			return stay_command(speaker, text)
+		if("stop")
+			return stop_command(speaker, text)
+		if("attack")
+			return attack_command(speaker, text, target)
+		if("follow")
+			return follow_command(speaker, text, target)
+	return misc_command(speaker, text)
+
+/mob/living/simple_animal/hostile/commanded/proc/execute_pointed_order(command, mob/speaker, mob/target)
+	var/accepted = execute_order(command, speaker, null, target)
+	ai_holder?.acknowledge_order(speaker, accepted)
 
 //returns a list of everybody we wanna do stuff with.
 /mob/living/simple_animal/hostile/commanded/proc/get_targets_by_name(var/text, var/filter_friendlies = 0)
@@ -236,9 +244,9 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		return
 	var/mob_to_follow = following_mob_ref?.resolve()
 	if(stance != COMMANDED_FOLLOW || mob_to_follow != pointer)
-		follow_command(pointer, mob_target = pointer)
+		execute_pointed_order("follow", pointer, pointer)
 	else
-		stop_command(pointer)
+		execute_pointed_order("stop", pointer)
 
 /mob/living/simple_animal/hostile/commanded/proc/point_command(var/mob/pointer, var/atom/pointed_at)
 	SIGNAL_HANDLER
@@ -248,10 +256,10 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 
 	switch(pointer.a_intent)
 		if(I_GRAB)
-			INVOKE_ASYNC(src, PROC_REF(follow_command), pointer, null, pointed_at)
+			INVOKE_ASYNC(src, PROC_REF(execute_pointed_order), "follow", pointer, pointed_at)
 		if(I_HURT)
 			if(pointed_at != master || (!(pointed_at in friends) || pointer == master))
-				INVOKE_ASYNC(src, PROC_REF(attack_command), pointer, null, pointed_at)
+				INVOKE_ASYNC(src, PROC_REF(execute_pointed_order), "attack", pointer, pointed_at)
 
 /mob/living/simple_animal/hostile/commanded/hit_with_weapon(obj/item/O, mob/living/user, var/effective_force, var/hit_zone)
 	//if they attack us, we want to kill them. None of that "you weren't given a command so free kill" bullshit.

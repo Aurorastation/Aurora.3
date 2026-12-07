@@ -53,6 +53,9 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/hostile_time_between_attacks = 10
 	var/hostile_last_attack = 0
 
+/mob/living/simple_animal/hostile/proc/get_hostile_attack_delay()
+	return hostile_time_between_attacks
+
 /mob/living/simple_animal/hostile/Initialize()
 	. = ..()
 	setup_target_type_validators()

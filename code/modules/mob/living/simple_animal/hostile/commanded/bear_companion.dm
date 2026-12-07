@@ -60,6 +60,7 @@
 	stay_command()
 	change_stance(COMMANDED_MISC) //nothing can stop this ride
 	INVOKE_ASYNC(src, PROC_REF(command_dance))
+	return TRUE
 
 /mob/living/simple_animal/hostile/commanded/bear/proc/command_dance()
 	visible_message("\The [src] starts to dance!.")
