@@ -3048,6 +3048,7 @@
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_disabled.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_fleeing.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_follow.dm"
+#include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_hunting.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_movement.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_pathfinding.dm"
 #include "code\modules\mob\living\simple_animal\ai\holder\ai_holder_targeting.dm"

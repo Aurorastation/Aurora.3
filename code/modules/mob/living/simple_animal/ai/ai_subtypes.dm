@@ -54,6 +54,36 @@
 	can_flee = TRUE
 	violent_breakthrough = FALSE
 
+/datum/ai_holder/simple_animal/passive/prey
+	var/datum/weakref/feared_predator
+
+/datum/ai_holder/simple_animal/passive/hunter/diyaab
+	prey_types = list(/mob/living/simple_animal/rat, /mob/living/simple_animal/chicken)
+	hunts_in_pack = TRUE
+	territory_radius = 3
+	returns_home = TRUE
+	max_home_distance = 3
+	threaten = TRUE
+	retaliate = TRUE
+	cooperative = TRUE
+	mauling = TRUE
+
+/datum/ai_holder/simple_animal/passive/hunter/harron
+	prey_types = list(
+		/mob/living/simple_animal/snow_strider,
+		/mob/living/simple_animal/climber,
+		/mob/living/simple_animal/fatshouter,
+		/mob/living/simple_animal/ice_tunneler,
+	)
+	prey_types_override_size_and_faction = TRUE
+	hunts_in_pack = TRUE
+	territory_radius = 3
+	returns_home = TRUE
+	threaten = TRUE
+	retaliate = TRUE
+	cooperative = TRUE
+	mauling = TRUE
+
 /datum/ai_holder/simple_animal/hostile
 	hostile = TRUE
 	retaliate = TRUE

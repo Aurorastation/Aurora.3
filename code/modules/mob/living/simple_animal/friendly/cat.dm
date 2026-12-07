@@ -1,33 +1,18 @@
 //Cat
 /datum/ai_holder/simple_animal/passive/cat
-	use_astar = TRUE
+	parent_type = /datum/ai_holder/simple_animal/passive/hunter
+	prey_types = list(/mob/living/simple_animal/rat)
 
-/datum/ai_holder/simple_animal/passive/cat/should_flee(force = FALSE)
-	if(istype(target, /mob/living/simple_animal/rat))
-		return FALSE
-	return ..()
+/datum/ai_holder/simple_animal/passive/cat/attack_prey(mob/living/simple_animal/rat/prey)
+	prey.splat()
+	holder?.AIVisualEmote(pick("bites \the [prey]!", "toys with \the [prey].", "chomps on \the [prey]!"))
 
-/datum/ai_holder/simple_animal/passive/cat/handle_special_tactic()
-	if(!istype(target, /mob/living/simple_animal/rat))
-		return
-	var/mob/living/simple_animal/rat/rat = target
-	if(rat.stat == DEAD)
-		remove_target()
-		return
-	if(holder.Adjacent(rat))
-		var/mob/living/simple_animal/cat/cat = holder
-		cat.attack_mice()
-		remove_target(FALSE)
+/datum/ai_holder/simple_animal/passive/cat/finish_hunt(mob/living/simple_animal/prey)
+	end_hunt(rand(1 SECONDS, 10 SECONDS))
 
 /datum/ai_holder/simple_animal/passive/cat/handle_special_strategical()
-	if(stance == AI_STANCE_IDLE && !target)
-		for(var/mob/living/simple_animal/rat/snack in oview(holder, 7))
-			if(snack.stat != DEAD && prob(65))
-				if(prob(15))
-					holder.AIAudibleEmote(pick("hisses and spits!", "mrowls fiercely!", "eyes [snack] hungrily."))
-				give_target(snack, TRUE)
-				break
-	if(prob(2))
+	. = ..()
+	if(!hunt_target && prob(2))
 		var/mob/abstract/ghost/observer/spook = locate() in range(holder, 5)
 		if(spook)
 			var/list/visible_objects = list()
@@ -41,7 +26,7 @@
 /datum/ai_holder/simple_animal/passive/cat/fluff/handle_special_strategical()
 	. = ..()
 	var/mob/living/simple_animal/cat/fluff/cat = holder
-	if(QDELETED(cat.friend) || target || (stance in AI_STANCES_COMBAT))
+	if(QDELETED(cat.friend) || target || hunt_target || (stance in AI_STANCES_COMBAT))
 		return
 	var/follow_trigger_distance = 5
 	if(cat.friend.stat >= DEAD || cat.friend.health <= GLOB.config.health_threshold_softcrit)

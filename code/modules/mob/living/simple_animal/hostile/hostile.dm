@@ -305,7 +305,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/atom/target
 	if(isliving(last_found_target))
 		var/mob/living/L = last_found_target
-		if(L.paralysis)
+		if(L.paralysis && !ai_holder?.mauling)
 			return
 		on_attack_mob(L, L.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, environment_smash, armor_penetration, attack_flags, damage_type))
 		target = L
@@ -794,7 +794,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		return FALSE
 	if(L in friends)
 		return FALSE
-	if(!L.stat)
+	if(L.stat == CONSCIOUS || (L.stat == UNCONSCIOUS && ai_holder?.mauling))
 		var/current_health = INFINITY
 		if (isliving(current))
 			var/mob/living/M = current

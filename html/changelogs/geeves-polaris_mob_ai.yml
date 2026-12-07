@@ -14,3 +14,5 @@ changes:
   - rscadd: "Added Control for Technomancers. It lets them temporarily command AI-controlled creatures to move or attack."
   - rscadd: "Technomancers can now move an existing Illusion by targeting a tile. The scepter makes the illusion solid enough to intercept attacks."
   - bugfix: "Fix issues with simplemob corpses not showing their correct icon for a few moments."
+  - rscadd: "Ported predator/prey behavior from Nebula, made cats use it."
+  - rscadd: "Harrons and diyaabs now use the new predator behavior, and are now territorial animals rather than innately hostile; they will warn off intruders into their territory before attacking them."
