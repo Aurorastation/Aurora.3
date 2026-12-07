@@ -71,8 +71,7 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 	//rod time!
 	var/obj/effect/immovablerod/immrod = new /obj/effect/immovablerod(locate(startx, starty, 1))
 	var/end = locate(endx, endy, 1)
-	spawn(0)
-		walk_towards(immrod, end,1)
+	GLOB.move_manager.move_towards_legacy(immrod, end, world.tick_lag)
 	sleep(1)
 	while(immrod)
 		if(!is_station_level(immrod.z))
