@@ -350,16 +350,31 @@
 	return AI_ATTACK_SUCCESS
 
 /mob/living/simple_animal/hostile/AICheckRangedAttack(atom/target)
+	if(npc_firearm_type)
+		return npc_firearm?.loc == src && (npc_firearm.get_ammo() || npc_firearm.find_reload_magazine(contents) || (npc_unlimited_ammo && npc_firearm.get_default_reload_magazine_type()))
 	return ranged && projectiletype
 
 /mob/living/simple_animal/hostile/AIRangedRange(atom/target)
-	return ranged ? ranged_attack_range : melee_reach
+	return (ranged || npc_firearm_type) ? ranged_attack_range : melee_reach
 
 /mob/living/simple_animal/hostile/AIRangedAttack(atom/target)
 	if(QDELETED(target) || ON_ATTACK_COOLDOWN(src) || !see_target(target))
 		return AI_ATTACK_FAILED
 	if(smart_ranged && !check_fire(target))
 		return AI_ATTACK_FAILED
+	if(npc_firearm_type)
+		if(npc_reloading)
+			return AI_ATTACK_ON_COOLDOWN
+		if(!AICheckRangedAttack(target) || incapacitated(INCAPACITATION_ALL) || !isturf(loc))
+			return AI_ATTACK_FAILED
+		if(npc_firearm.jam_num)
+			npc_firearm.toggle_firing_mode(src)
+			return AI_ATTACK_ON_COOLDOWN
+		if(!npc_firearm.get_ammo())
+			npc_reloading = TRUE
+			visible_message(SPAN_NOTICE("\The [src] starts reloading \the [npc_firearm]."))
+			addtimer(CALLBACK(src, PROC_REF(finish_npc_reload)), npc_reload_delay)
+			return AI_ATTACK_ON_COOLDOWN
 
 	visible_message(SPAN_DANGER("[capitalize_first_letters(name)] fires at \the [target]!"))
 	hostile_last_attack = world.time

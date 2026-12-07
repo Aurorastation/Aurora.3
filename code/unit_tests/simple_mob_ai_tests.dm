@@ -111,6 +111,45 @@
 	qdel(target_mob)
 	return TEST_PASS("Polaris AI holders acquire, attack, and flee through Aurora simple mob interfaces.")
 
+/mob/living/simple_animal/hostile/syndicate/ranged/unit_test_reload
+	npc_firearm_type = /obj/item/gun/projectile/automatic/mini_uzi
+
+/datum/unit_test/npc_firearm_reload
+	name = "SIMPLE MOBS: NPC reloads a configured firearm with compatible ammunition"
+	groups = list("generic", "simple mob ai")
+
+/datum/unit_test/npc_firearm_reload/start_test()
+	var/turf/test_turf = locate(2, 2, 1)
+	var/mob/living/simple_animal/hostile/syndicate/ranged/unit_test_reload/operative = new(test_turf)
+	var/obj/item/gun/projectile/gun = operative.npc_firearm
+	new /obj/item/ammo_magazine/a10mm(operative)
+	var/obj/item/ammo_magazine/spare = gun?.find_reload_magazine(operative.contents)
+	if(!gun?.get_ammo() || !istype(spare, /obj/item/ammo_magazine/c45uzi))
+		qdel(operative)
+		return TEST_FAIL("The configured gun did not spawn loaded with a compatible spare magazine.")
+
+	var/obj/item/ammo_magazine/empty_magazine = gun.ammo_magazine
+	QDEL_LIST(empty_magazine.stored_ammo)
+	QDEL_NULL(gun.chambered)
+	operative.finish_npc_reload()
+	var/reloaded = gun.ammo_magazine == spare && !gun.find_reload_magazine(operative.contents) && gun.get_ammo()
+	var/ejected = empty_magazine.loc == test_turf
+	qdel(empty_magazine)
+	QDEL_LIST(spare.stored_ammo)
+	QDEL_NULL(gun.chambered)
+	var/exhausted = !operative.AICheckRangedAttack(test_turf)
+	operative.npc_unlimited_ammo = TRUE
+	var/has_reserve = operative.AICheckRangedAttack(test_turf)
+	operative.finish_npc_reload()
+	var/resupplied = QDELETED(spare) && istype(gun.ammo_magazine, /obj/item/ammo_magazine/c45uzi) && gun.get_ammo() == gun.ammo_magazine.max_ammo
+	qdel(operative)
+
+	if(!reloaded || !ejected || !exhausted)
+		return TEST_FAIL("Reloading must eject the empty magazine, consume the real spare, and leave no ranged attack after ammunition runs out.")
+	if(!has_reserve || !resupplied)
+		return TEST_FAIL("Unlimited reserves must restore a compatible finite magazine after the carried spares are exhausted.")
+	return TEST_PASS("The operative reloads from both finite magazines and optional unlimited reserves.")
+
 /datum/unit_test/simple_mob_ai_tactics
 	name = "SIMPLE MOBS: Polaris AI tactics and memory"
 	groups = list("generic", "simple mob ai")
