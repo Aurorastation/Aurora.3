@@ -8,6 +8,7 @@
 		guardian.wander = TRUE
 
 /datum/ai_holder/simple_animal/hivebot/bomber
+	intelligence_level = AI_INTELLIGENCE_NORMAL
 
 /datum/ai_holder/simple_animal/hivebot/bomber/post_melee_attack(atom/the_target)
 	. = ..()
