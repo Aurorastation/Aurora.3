@@ -247,7 +247,15 @@
 	pointblank = TRUE
 	conserve_ammo = TRUE
 
-/datum/ai_holder/simple_animal/hivebot/commander
+/datum/ai_holder/simple_animal/hivebot/support
+	hostile = FALSE
+	retaliate = FALSE
+	cooperative = FALSE
+	can_breakthrough = FALSE
+	violent_breakthrough = FALSE
+	follow_distance = 3
+
+/datum/ai_holder/simple_animal/hivebot/support/commander
 	say_list_type = /datum/ai_say_list/hivebot/commander
 
 /datum/ai_holder/simple_animal/slime
