@@ -144,6 +144,7 @@
 			var/mob/living/pilot = pick(pilots)
 			if(prob(body.cockpit_hatch_size))
 				visible_message(SPAN_DANGER("\The [used_weapon] pierces the mangled cockpit of \the [src], striking the pilot inside!"))
+				queue_voice_alarm('sound/mecha/betty_cockpit_breach.ogg', 1.6 SECONDS, 15 SECONDS)
 				pilot.apply_damage(damage * body.cockpit_pilot_damage_multiplier, damagetype, def_zone, used_weapon, damage_flags, armor_pen * body.cockpit_pilot_armour_piercing_multiplier, silent = FALSE)
 
 	//Only 2 types of damage concern mechs and vehicles
@@ -155,8 +156,8 @@
 
 	if((damagetype == DAMAGE_BRUTE || damagetype == DAMAGE_BURN) && prob(25+(damage*2)))
 		if(prob(damage))
-			playsound(src, 'sound/mecha/internaldmgalarm.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
-			playsound(src, 'sound/mecha/critdestrnano.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+			queue_voice_alarm('sound/mecha/betty_internal_damage.ogg', 2.2 SECONDS, 10 SECONDS)
+			queue_voice_alarm('sound/mecha/betty_critical_damage.ogg', 1.9 SECONDS, 15 SECONDS)
 		spark(src, 3)
 	updatehealth()
 	play_damage_hit_visual(damage, damagetype)
@@ -197,6 +198,7 @@
 	else
 		var/ratio = get_blocked_ratio(null, DAMAGE_BURN, null, (4-severity) * 20)
 		emp_damage += round((12 - (severity*3))*( 1 - ratio))
+		queue_voice_alarm('sound/mecha/betty_emp.ogg', 2.9 SECONDS, 12 SECONDS)
 
 	update_emp_protection()
 
@@ -226,13 +228,13 @@
 			switch(worst_state)
 				if(MECH_COMPONENT_DAMAGE_DAMAGED)
 					particle_key = "mech damage light"
-					damage_emitter.alpha = 140
+					damage_emitter.alpha = 90
 				if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
 					particle_key = "mech damage medium"
-					damage_emitter.alpha = 190
+					damage_emitter.alpha = 120
 				if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
 					particle_key = "mech damage critical"
-					damage_emitter.alpha = 225
+					damage_emitter.alpha = 150
 			if(particle_key && GLOB.all_particles[particle_key])
 				damage_emitter.particles = GLOB.all_particles[particle_key]
 
@@ -241,6 +243,7 @@
 		if(!get_filter("mech_heat_shimmer"))
 			add_filter("mech_heat_shimmer", 5, wave_filter(x = 0, y = 1, size = 1, offset = 0))
 			animate(get_filter("mech_heat_shimmer"), offset = 1, time = 1 SECOND, loop = -1)
+			queue_voice_alarm('sound/mecha/betty_overheat.ogg', 2.0 SECONDS, 15 SECONDS)
 	else
 		remove_filter("mech_heat_shimmer")
 

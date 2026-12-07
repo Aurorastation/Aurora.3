@@ -167,7 +167,7 @@
 			if(ME)
 				ME.deactivate()
 			if(power == MECH_POWER_ON)
-				playsound(src, 'sound/mecha/mech-shutdown.ogg', 100, 0)
+				queue_voice_alarm('sound/mecha/mech-shutdown.ogg', 2 SECONDS, 6 SECONDS)
 				power = MECH_POWER_OFF
 				update_emp_protection()
 				if(hud_power_control)
@@ -182,7 +182,7 @@
 			if(ME)
 				ME.deactivate()
 			if(power == MECH_POWER_ON)
-				playsound(src, 'sound/mecha/mech-shutdown.ogg', 100, 0)
+				queue_voice_alarm('sound/mecha/mech-shutdown.ogg', 2 SECONDS, 6 SECONDS)
 				power = MECH_POWER_OFF
 				update_emp_protection()
 				if(hud_power_control)
@@ -216,3 +216,39 @@
 	if(MC)
 		return MC.name
 	return ..()
+
+/// Queues a Bitchin' Betty voice alarm clip with per-alarm cooldown and max queue length.
+/mob/living/heavy_vehicle/proc/queue_voice_alarm(var/sound_file, var/duration = 2 SECONDS, var/cooldown = 10 SECONDS, var/cooldown_key)
+	if(QDELETED(src) || stat == DEAD || !sound_file)
+		return FALSE
+
+	if(!cooldown_key)
+		cooldown_key = "[sound_file]"
+
+	if(voice_alarm_cooldowns && voice_alarm_cooldowns[cooldown_key] > world.time)
+		return FALSE
+
+	if(LAZYLEN(voice_alarm_queue) >= MAX_MECH_VOICE_QUEUE)
+		return FALSE
+
+	LAZYSET(voice_alarm_cooldowns, cooldown_key, world.time + cooldown)
+	LAZYADD(voice_alarm_queue, list(list("sound" = sound_file, "duration" = duration)))
+
+	if(!voice_alarm_playing)
+		play_next_voice_alarm()
+
+	return TRUE
+
+/// Plays the next queued voice alarm clip and schedules the subsequent one.
+/mob/living/heavy_vehicle/proc/play_next_voice_alarm()
+	if(QDELETED(src) || stat == DEAD || !LAZYLEN(voice_alarm_queue))
+		voice_alarm_playing = FALSE
+		voice_alarm_timer_id = null
+		return
+
+	var/list/entry = voice_alarm_queue[1]
+	voice_alarm_queue.Cut(1, 2)
+	voice_alarm_playing = TRUE
+
+	playsound(src, entry["sound"], 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT + 4))
+	voice_alarm_timer_id = addtimer(CALLBACK(src, PROC_REF(play_next_voice_alarm)), entry["duration"], TIMER_STOPPABLE)

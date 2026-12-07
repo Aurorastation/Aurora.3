@@ -36,8 +36,11 @@
 		body.update_air(hatch_closed && use_air)
 
 	var/powered = FALSE
-	if(get_cell())
+	var/obj/item/cell/C = get_cell()
+	if(C)
 		powered = drain_cell_power(calc_power_draw()) > 0
+		if(powered && C.percent() <= 15)
+			queue_voice_alarm('sound/mecha/betty_low_power.ogg', 1.9 SECONDS, 30 SECONDS)
 
 	if(!powered)
 		//Shut down all systems

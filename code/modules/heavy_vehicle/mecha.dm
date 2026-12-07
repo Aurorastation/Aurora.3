@@ -24,6 +24,15 @@
 	/// Cached worst component damage_state used to avoid redundant particle/filter updates.
 	var/damage_visual_tier = MECH_COMPONENT_DAMAGE_UNDAMAGED
 
+	/// Sequential queue of Bitchin' Betty voice alarm clips.
+	var/list/voice_alarm_queue
+	/// Whether a queued voice alarm clip is currently playing.
+	var/voice_alarm_playing = FALSE
+	/// Cooldown timestamps per alarm key to prevent audio spam.
+	var/list/voice_alarm_cooldowns
+	/// Active timer ID for advancing the voice alarm queue.
+	var/voice_alarm_timer_id
+
 	var/obj/item/radio/exosuit/radio
 	var/obj/structure/machinery/camera/camera
 	/// Whether pilots want the external camera to broadcast while its hardware is functional
@@ -156,6 +165,11 @@
 	if(damage_emitter)
 		remove_vis_contents(damage_emitter)
 		QDEL_NULL(damage_emitter)
+	if(voice_alarm_timer_id)
+		deltimer(voice_alarm_timer_id)
+		voice_alarm_timer_id = null
+	voice_alarm_queue = null
+	voice_alarm_cooldowns = null
 	QDEL_NULL(hud_power_control)
 
 	QDEL_NULL(camera)

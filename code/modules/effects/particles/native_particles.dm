@@ -102,13 +102,13 @@
 	lifespan = 1.2 SECONDS
 	fade = 0.8 SECONDS
 	fadein = 0.2 SECONDS
-	position = generator("box", list(-8, 4, 0), list(8, 12, 0), UNIFORM_RAND)
+	position = generator("box", list(-8, 8, 0), list(8, 16, 0), UNIFORM_RAND)
 	velocity = list(0, 0.3, 0)
 	gravity = list(0, 0.4)
 	drift = generator("sphere", 0, 0.8, NORMAL_RAND)
 	friction = 0.2
 	color = "#bbbbbb"
-	grow = 0.02
+	grow = 0.01
 
 /particles/mech_damage_medium
 	name = "mech damage medium"
@@ -118,16 +118,16 @@
 	height = 112
 	count = 60
 	spawning = 2
-	lifespan = 1.6 SECONDS
-	fade = 0.9 SECONDS
+	lifespan = 1.4 SECONDS
+	fade = 0.8 SECONDS
 	fadein = 0.15 SECONDS
-	position = generator("box", list(-10, 2, 0), list(10, 14, 0), UNIFORM_RAND)
+	position = generator("box", list(-10, 8, 0), list(10, 18, 0), UNIFORM_RAND)
 	velocity = list(0, 0.35, 0)
 	gravity = list(0, 0.65)
 	drift = generator("sphere", 0, 1.1, NORMAL_RAND)
 	friction = 0.2
 	color = "#666666"
-	grow = 0.03
+	grow = 0.015
 
 /particles/mech_damage_critical
 	name = "mech damage critical"
@@ -136,17 +136,17 @@
 	width = 128
 	height = 128
 	count = 100
-	spawning = 4
-	lifespan = 2 SECONDS
-	fade = 1 SECOND
+	spawning = 3
+	lifespan = 1.6 SECONDS
+	fade = 0.9 SECONDS
 	fadein = 0.1 SECONDS
-	position = generator("box", list(-12, 0, 0), list(12, 16, 0), UNIFORM_RAND)
+	position = generator("box", list(-10, 8, 0), list(10, 20, 0), UNIFORM_RAND)
 	velocity = list(0, 0.4, 0)
 	gravity = list(0, 0.85)
 	drift = generator("sphere", 0, 1.4, NORMAL_RAND)
 	friction = 0.2
 	color = "#333333"
-	grow = 0.04
+	grow = 0.02
 
 /obj/particle_emitter/mech_damage
 	layer = ABOVE_HUMAN_LAYER
