@@ -1,4 +1,7 @@
-author: Geeves
+author: Geeves, GeneralCamo
 delete-after: True
 changes:
   - rscadd: "Ported Polaris-style AI holders to simple animals and slimes, improving their movement, targeting, combat, retaliation, social behavior, and specialized abilities."
+  - rscadd: "Added Summon Monitor Ward for Technomancers. The drone reports nearby creatures, alerts its summoner when attacked, and disrupts active hardsuit cloaks."
+  - rscadd: "Added Control for Technomancers. It lets them temporarily command AI-controlled creatures to move or attack."
+  - rscadd: "Technomancers can now move an existing Illusion by targeting a tile. The scepter makes the illusion solid enough to intercept attacks."

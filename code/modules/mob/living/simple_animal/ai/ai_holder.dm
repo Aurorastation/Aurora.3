@@ -52,6 +52,7 @@
 	var/home_low_priority = FALSE
 	var/max_home_distance = 3
 	var/wander = FALSE
+	var/obj/item/spell/control/commanding_spell
 	var/wander_when_pulled = FALSE
 	var/wander_delay = 0
 	var/base_wander_delay = 2
@@ -270,7 +271,7 @@
 	return possible_targets
 
 /datum/ai_holder/proc/find_target(list/possible_targets)
-	if(!hostile)
+	if(!hostile || commanding_spell)
 		return
 	if(!islist(possible_targets))
 		possible_targets = list_targets()
@@ -432,6 +433,8 @@
 	target_last_seen_turf = null
 
 /datum/ai_holder/proc/react_to_attack(atom/attacker)
+	if(commanding_spell)
+		return
 	if(QDELETED(attacker) || holder.stat == DEAD || (holder.client && !autopilot))
 		return FALSE
 	if(holder.AIIsAlly(attacker))
@@ -648,7 +651,7 @@
 	destination = null
 
 /datum/ai_holder/proc/should_go_home()
-	if(!returns_home || !home_turf || stance != AI_STANCE_IDLE)
+	if(commanding_spell || !returns_home || !home_turf || stance != AI_STANCE_IDLE)
 		return FALSE
 	if(get_dist(holder, home_turf) <= max_home_distance)
 		return FALSE
@@ -659,7 +662,7 @@
 	give_destination(home_turf, max_home_distance)
 
 /datum/ai_holder/proc/should_wander()
-	return wander && stance == AI_STANCE_IDLE && !leader
+	return wander && !commanding_spell && stance == AI_STANCE_IDLE && !leader
 
 /datum/ai_holder/proc/handle_wander_movement()
 	if(!holder.AICanMove() || (!wander_when_pulled && (holder.pulledby || length(holder.grabbed_by))))
@@ -736,6 +739,8 @@
 			faction_friends |= candidate
 
 /datum/ai_holder/proc/request_help(atom/attacker = target)
+	if(commanding_spell)
+		return
 	if(!cooperative || !attacker || world.time < last_help_request + help_cooldown)
 		return
 	last_help_request = world.time
@@ -749,6 +754,8 @@
 			friend.ai_holder?.help_requested(holder, attacker)
 
 /datum/ai_holder/proc/help_requested(mob/living/friend, atom/attacker)
+	if(commanding_spell)
+		return
 	if(!cooperative || stance == AI_STANCE_SLEEP || (stance in AI_STANCES_COMBAT) || !can_act())
 		return
 	if(target || !holder.AIIsAlly(friend))
