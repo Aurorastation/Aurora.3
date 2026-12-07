@@ -115,13 +115,17 @@
 	return
 
 /datum/ai_holder/proc/breakthrough(atom/towards)
-	if(!can_breakthrough || !isturf(holder.loc))
-		return FALSE
-	if(destroy_surroundings(get_dir(holder, towards), FALSE))
-		return TRUE
+	if(!can_breakthrough || !isturf(holder.loc) || !towards || towards.z != holder.z || get_dist(holder, towards) > 1)
+		return AI_ATTACK_FAILED
+	var/direction = get_dir(holder, towards)
+	if(!direction)
+		return AI_ATTACK_FAILED
+	var/result = destroy_surroundings(direction, FALSE)
+	if(result != AI_ATTACK_FAILED)
+		return result
 	if(can_violently_breakthrough())
-		return destroy_surroundings(get_dir(holder, towards), TRUE)
-	return FALSE
+		return destroy_surroundings(direction, TRUE)
+	return AI_ATTACK_FAILED
 
 /datum/ai_holder/proc/destroy_surroundings(direction, violent = TRUE)
 	if(!direction)

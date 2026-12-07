@@ -123,7 +123,7 @@
 	return TRUE
 
 /mob/living/proc/AIBreakObstacles(atom/towards, violent = TRUE, demolish = FALSE)
-	return FALSE
+	return AI_ATTACK_FAILED
 
 /mob/living/proc/AIGetID()
 	return GetIdCard()
@@ -427,44 +427,47 @@
 
 /mob/living/simple_animal/hostile/AIBreakObstacles(atom/towards, violent = TRUE, demolish = FALSE)
 	if(!isturf(loc) || !towards)
-		return FALSE
+		return AI_ATTACK_FAILED
 	var/target_direction = get_dir(src, towards)
 	var/list/directions = list(target_direction, turn(target_direction, 45), turn(target_direction, -45))
 	for(var/direction in directions)
-		if(AIClearDirection(direction, violent, demolish))
-			return TRUE
-	return FALSE
+		var/result = AIClearDirection(direction, violent, demolish)
+		if(result != AI_ATTACK_FAILED)
+			return result
+	return AI_ATTACK_FAILED
 
 /mob/living/simple_animal/hostile/proc/AIClearDirection(direction, violent, demolish)
 	var/turf/problem_turf = get_step(src, direction)
 	if(!problem_turf)
-		return FALSE
+		return AI_ATTACK_FAILED
 
 	if(!violent)
 		for(var/obj/structure/machinery/door/door in problem_turf)
 			if(!door.density)
 				continue
 			if(door.operating)
-				return TRUE
+				return AI_ATTACK_ON_COOLDOWN
 			if(door.allowed(src) && door.operable())
 				door.open()
 				// Opening runs asynchronously. A started cycle is a successful attempt.
 				if(door.operating || !door.density)
-					return TRUE
-		return FALSE
+					return AI_ATTACK_SUCCESS
+		return AI_ATTACK_FAILED
 
 	for(var/obj/effect/energy_field/field in problem_turf)
 		if(field.density && !field.invisibility)
+			if(ON_ATTACK_COOLDOWN(src))
+				return AI_ATTACK_ON_COOLDOWN
 			field.damage_field(rand(0.5, 1.5))
 			do_attack_animation(field)
 			visible_message(SPAN_DANGER("\The [src] [attacktext] \the [field]!"))
 			hostile_last_attack = world.time
-			return TRUE
+			return AI_ATTACK_SUCCESS
 
 	var/obj/obstacle
 	for(var/obj/candidate in problem_turf)
 		var/obj/structure/machinery/door/door = candidate
-		if(istype(door) && door.operating)
+		if(istype(door) && (door.operating || melee_damage_upper < 10))
 			continue
 		if(istype(candidate, /obj/structure/window) || istype(candidate, /obj/structure/window_frame) || istype(candidate, /obj/structure/closet) || istype(candidate, /obj/structure/table) || istype(candidate, /obj/structure/grille) || istype(candidate, /obj/structure/machinery/door))
 			if(candidate.density)
@@ -478,19 +481,24 @@
 
 	if(demolish && (istype(problem_turf, /turf/simulated/wall) || istype(problem_turf, /turf/simulated/mineral)))
 		return AIAttackObstacle(problem_turf)
-	return FALSE
+	return AI_ATTACK_FAILED
 
 /mob/living/simple_animal/hostile/proc/AIAttackObstacle(atom/obstacle)
-	if(QDELETED(obstacle) || ON_ATTACK_COOLDOWN(src))
-		return FALSE
+	if(QDELETED(obstacle))
+		return AI_ATTACK_FAILED
+	if(ON_ATTACK_COOLDOWN(src))
+		return AI_ATTACK_ON_COOLDOWN
+	var/damage = rand(melee_damage_lower, melee_damage_upper)
+	if(damage <= 0)
+		return AI_ATTACK_FAILED
 	setClickCooldown(attack_delay)
 	face_atom(obstacle)
 	do_attack_animation(obstacle)
-	obstacle.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE, armor_penetration, attack_flags, damage_type)
+	obstacle.attack_generic(src, damage, attacktext, TRUE, armor_penetration, attack_flags, damage_type)
 	if(attack_sound)
 		playsound(loc, attack_sound, 50, TRUE)
 	hostile_last_attack = world.time
-	return TRUE
+	return AI_ATTACK_SUCCESS
 
 /mob/living/simple_animal/hostile/AISetLegacyStance(new_stance)
 	switch(new_stance)

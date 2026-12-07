@@ -48,7 +48,12 @@
 		next_step = get_step_to(holder, goal, get_to)
 
 	if(!next_step)
-		return AI_MOVEMENT_FAILED
+		if(!can_breakthrough || holder.z != goal_turf.z || get_dist(holder, goal_turf) <= get_to)
+			return AI_MOVEMENT_FAILED
+		// A blocked route can leave get_step_to without even a first step.
+		next_step = get_step(holder, get_dir(holder, goal_turf))
+		if(!next_step)
+			return AI_MOVEMENT_FAILED
 
 	var/vertical_step = holder.z != next_step.z
 	var/result = vertical_step ? move_between_decks(next_step) : holder.AIMove(next_step)
@@ -57,6 +62,7 @@
 		if(length(path) && get_turf(holder) == next_step)
 			path.Cut(1, 2)
 		failed_steps = 0
+		failed_breakthroughs = 0
 		return result
 
 	if(result == AI_MOVEMENT_FAILED)
@@ -65,12 +71,16 @@
 			z_path_avoid = next_step
 			next_movement = world.time + strategic_interval
 			return AI_MOVEMENT_ON_COOLDOWN
-		failed_steps++
 		if(can_breakthrough)
-			if(!breakthrough(next_step))
-				failed_breakthroughs++
-			else
+			var/breakthrough_result = breakthrough(next_step)
+			if(breakthrough_result == AI_ATTACK_SUCCESS)
+				failed_steps = 0
 				failed_breakthroughs = 0
+			if(breakthrough_result != AI_ATTACK_FAILED)
+				next_movement = world.time + holder.AIMovementDelay()
+				return AI_MOVEMENT_ON_COOLDOWN
+			failed_breakthroughs++
+		failed_steps++
 		if(failed_breakthroughs >= 5)
 			give_up_movement()
 			failed_breakthroughs = 0

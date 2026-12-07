@@ -334,6 +334,7 @@
 	rally_nearby_hivebots()
 
 /mob/living/simple_animal/hostile/hivebot/support/logistics
+	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/support/logistics
 	name = "Hivebot logistics unit"
 	desc = "A support hivebot that can briefly overcharge an allied unit."
 	icon_state = "hivebotlogistic"
