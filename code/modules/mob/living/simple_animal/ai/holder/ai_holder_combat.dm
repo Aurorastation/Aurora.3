@@ -155,3 +155,70 @@
 
 /datum/ai_holder/proc/can_violently_breakthrough()
 	return violent_breakthrough
+
+/// Finite-ammo profiles get a short chance to recover equipment before falling back to melee.
+/datum/ai_holder/proc/find_weapon_supply()
+	if(QDELETED(holder) || !target || commanding_spell || stand_ground || cover_fire_order || combat_cover || weapon_supply || world.time < next_weapon_supply_search)
+		return
+	if((stance != AI_STANCE_APPROACH && stance != AI_STANCE_FIGHT) || !holder.AICanMove() || !holder.AINeedsWeaponSupplies() || should_flee())
+		return
+
+	next_weapon_supply_search = world.time + 3 SECONDS
+	var/obj/item/best_supply
+	var/best_priority = 0
+	var/best_steps = INFINITY
+	var/list/best_path
+	for(var/obj/item/supply in view(5, holder))
+		if(supply.z != holder.z)
+			continue
+		var/priority = holder.AIWeaponSupplyPriority(supply)
+		if(!priority || priority < best_priority)
+			continue
+		var/turf/supply_turf = supply.loc
+		var/list/route
+		if(!holder.Adjacent(supply))
+			route = get_path(supply_turf, 1, 7)
+			if(!length(route))
+				continue
+			for(var/turf/step_turf as anything in route)
+				if(!step_turf.AIPathSafe(holder))
+					route = null
+					break
+			if(!route)
+				continue
+		if(priority == best_priority && length(route) >= best_steps)
+			continue
+		best_supply = supply
+		best_priority = priority
+		best_steps = length(route)
+		best_path = route
+
+	if(!best_supply)
+		return
+	if(holder.Adjacent(best_supply))
+		holder.AIRecoverWeaponSupply(best_supply)
+		return
+	if(give_destination(get_turf(best_supply), 1, TRUE))
+		weapon_supply = WEAKREF(best_supply)
+		weapon_supply_timeout = world.time + 6 SECONDS
+		path = best_path
+
+/datum/ai_holder/proc/handle_weapon_supply()
+	if(!weapon_supply)
+		return FALSE
+	if(stance != AI_STANCE_REPOSITION || commanding_spell)
+		weapon_supply = null
+		return FALSE
+
+	var/obj/item/supply = weapon_supply.resolve()
+	if(!QDELETED(supply) && supply.loc == destination && world.time < weapon_supply_timeout && target && holder.AINeedsWeaponSupplies() && holder.AIWeaponSupplyPriority(supply) && !should_flee())
+		if(holder.Adjacent(supply))
+			holder.AIRecoverWeaponSupply(supply)
+			if(QDELETED(holder))
+				return TRUE
+		else if(walk_path(destination, 1) != AI_MOVEMENT_FAILED)
+			return TRUE
+	weapon_supply = null
+	give_up_movement()
+	set_stance(target ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
+	return TRUE
