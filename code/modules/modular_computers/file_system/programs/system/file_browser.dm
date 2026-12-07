@@ -112,7 +112,7 @@
 		if(screen == FMS_EDIT)
 			data["file_data"] = file.stored_data
 		else
-			data["file_data"] = pencode2html(prepare_file_pencode(file.stored_data))
+			data["file_data"] = sanitize_ui_html(pencode2html(prepare_file_pencode(file.stored_data)))
 	return data
 
 /// Preserve supported legacy HTML as pencode, then escape any remaining HTML.

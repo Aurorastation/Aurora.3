@@ -115,7 +115,8 @@ GLOBAL_VAR_INIT(report_signature_uid, 0)
 	form_id = id
 	form_name = name
 	form_department = department
-	form_template = template
+	// Snapshot supported formatting as pencode, never executable HTML from a database row.
+	form_template = html_encode(html_decode(html2pencode(template, TRUE)))
 	created_by = author || "Unknown"
 	created_at = worldtime2text()
 	modified_at = created_at

@@ -282,7 +282,7 @@ GLOBAL_LIST_EMPTY(case_dossier_cases)
 		rendered_content += P.stamps
 
 	// Part 3: Done
-	R.content = rendered_content
+	R.content = sanitize_ui_html(rendered_content)
 
 	report_refs += R
 	touch()

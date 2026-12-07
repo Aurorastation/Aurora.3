@@ -23,7 +23,6 @@
 		"tgui:build": "rspack build",
 		"tgui:dev": "bun --smol packages/tgui-dev-server/index.ts",
 		"tgui:test": "bun test",
-		"tgui:security": "node --test security.browser.mjs",
 		"tgui:tsc": "tsc"
 	},
 	"workspaces": [

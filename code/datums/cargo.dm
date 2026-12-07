@@ -250,23 +250,23 @@
 	order_data += "<h4>[invoice_type] Invoice #[order_id]</h4>"
 	order_data += "<hr>"
 	//List the personnel involved in the order
-	order_data += "<u>Ordered by:</u> [ordered_by]<br>"
-	order_data += "<u>Submitted at:</u> [time_submitted]<br>"
+	order_data += "<u>Ordered by:</u> [html_encode(html_decode(ordered_by))]<br>"
+	order_data += "<u>Submitted at:</u> [html_encode(html_decode(time_submitted))]<br>"
 	if(authorized_by)
-		order_data += "<u>Authorized by: </u> [authorized_by]<br>"
-		order_data += "<u>Approved at: </u> [time_approved]<br>"
+		order_data += "<u>Authorized by: </u> [html_encode(html_decode(authorized_by))]<br>"
+		order_data += "<u>Approved at: </u> [html_encode(html_decode(time_approved))]<br>"
 	if(time_shipped)
-		order_data += "<u>Shipped at:</u> [time_shipped]<br>"
+		order_data += "<u>Shipped at:</u> [html_encode(html_decode(time_shipped))]<br>"
 	if(received_by)
-		order_data += "<u>Received by:</u> [received_by]<br>"
-		order_data += "<u>Delivered at:</u> [time_delivered]<br>"
+		order_data += "<u>Received by:</u> [html_encode(html_decode(received_by))]<br>"
+		order_data += "<u>Delivered at:</u> [html_encode(html_decode(time_delivered))]<br>"
 	order_data += "<hr>"
 	order_data += "<u>Order ID:</u> [order_id]<br>"
 	order_data += "<u>Tracking Code:</u> [get_tracking_code()]<br>"
 	order_data += "<u>Order Status:</u> [get_order_status(1)]<br>"
 	order_data += "<u>Payment Status:</u> [get_payment_status(1)]<br>"
 	if(paid_by)
-		order_data += "<u>Paid at:</u> [time_paid]<br>"
+		order_data += "<u>Paid at:</u> [html_encode(html_decode(time_paid))]<br>"
 	order_data += "<hr>"
 	if(length(required_access))
 		order_data += "<u>Required Access:</u><br>"
@@ -285,7 +285,7 @@
 	order_data += "<u>Order Fees:</u><br>"
 	order_data += "<ul>"
 	for(var/item in get_item_list())
-		order_data += "<li>[item["name"]]: [item["price"]]电</li>"
+		order_data += "<li>[html_encode(html_decode(item["name"]))]: [item["price"]]电</li>"
 	order_data += "<li>Crate Fee: [SScargo.get_cratefee()]电</li>"
 	order_data += "<li>Handling Fee: [SScargo.get_handlingfee_cost(get_value(2))]电</li>"
 	var/supplier_fee = get_shipment_cost()
@@ -293,7 +293,7 @@
 		order_data += "<li>Supplier Fee: [supplier_fee]电</li>"
 	order_data += "</ul>"
 
-	return order_data.Join("")
+	return sanitize_ui_html(order_data.Join(""))
 
 // Returns a Delivery Order for the Crate
 /datum/cargo_order/proc/get_report_delivery_order()

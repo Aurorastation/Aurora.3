@@ -58,7 +58,12 @@
 	data["def_SEC_LEVEL_GREEN"] = SEC_LEVEL_GREEN
 
 	var/datum/comm_message_listener/l = obtain_message_listener()
-	data["messages"] = l.messages
+	var/list/messages = list()
+	for(var/list/stored_message in l.messages)
+		var/list/message = stored_message.Copy()
+		message["contents"] = sanitize_ui_html(message["contents"])
+		messages += list(message)
+	data["messages"] = messages
 	data["message_deletion_allowed"] = l != GLOB.global_message_listener
 
 	var/list/processed_evac_options = list()
@@ -258,6 +263,7 @@ GLOBAL_VAR_INIT(last_message_id, 0)
 	return GLOB.last_message_id
 
 /proc/post_comm_message(var/message_title, var/message_text)
+	message_text = sanitize_ui_html(message_text)
 	var/list/message = list()
 	message["id"] = get_comm_message_id()
 	message["title"] = message_title
@@ -286,7 +292,9 @@ GLOBAL_VAR_INIT(last_message_id, 0)
 	. = ..()
 
 /datum/comm_message_listener/proc/Add(var/list/message)
-	messages[++messages.len] = message
+	var/list/stored_message = message.Copy()
+	stored_message["contents"] = sanitize_ui_html(stored_message["contents"])
+	messages[++messages.len] = stored_message
 
 /datum/comm_message_listener/proc/Remove(var/message)
 	if(isnum(message))

@@ -29,7 +29,6 @@ const Linkify = ({ text }) => {
     'u',
     'br',
     'p',
-    'span',
   ]);
   return <Box key={text} dangerouslySetInnerHTML={{ __html: html }} />;
 };

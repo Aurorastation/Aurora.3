@@ -150,7 +150,7 @@
 	return list(
 		"scanned_item" = scanned_item ? scanned_item.name : "",
 		"scanned_item_desc" = scanned_item ? (scanned_item.desc ? scanned_item.desc : "No information on record.") : "",
-		"last_scan_data" = last_scan_data,
+		"last_scan_data" = sanitize_ui_html(last_scan_data),
 		"scan_progress" = round(scanner_progress),
 		"scanning" = scanning,
 		"scanner_seal_integrity" = round(scanner_seal_integrity),
@@ -299,7 +299,8 @@
 		report_paper.overlays = list("paper_stamped")
 
 		//work out data
-		var/data = " - Mundane object: [scanned_item.desc ? scanned_item.desc : "No information on record."]<br>"
+		// Escape item-authored text before storing the report or copying it onto paper.
+		var/data = " - Mundane object: [scanned_item.desc ? html_encode(html_decode(scanned_item.desc)) : "No information on record."]<br>"
 		var/datum/geosample/geosample_data
 		switch(scanned_item.type)
 			if(/obj/item/ore)
@@ -337,14 +338,15 @@
 
 			if(geosample_data.artifact_id && geosample_data.artifact_distance >= 0)
 				anom_found = TRUE
-				data += " - Hyperspectral imaging reveals exotic energy wavelength detected with ID: [geosample_data.artifact_id]<br>"
+				data += " - Hyperspectral imaging reveals exotic energy wavelength detected with ID: [html_encode(html_decode(geosample_data.artifact_id))]<br>"
 				data += " - Fourier transform analysis on anomalous energy absorption indicates energy source located inside emission radius of [geosample_data.artifact_distance]m<br>"
 
 		if(!anom_found)
 			data += " - No anomalous data<br>"
 
-		report_paper.info = "<b>[src] analysis report #[report_num]</b><br>"
-		report_paper.info += "<b>Scanned item:</b> [scanned_item.name]<br><br>" + data
+		report_paper.info = "<b>[html_encode(html_decode(name))] analysis report #[report_num]</b><br>"
+		report_paper.info += "<b>Scanned item:</b> [html_encode(html_decode(scanned_item.name))]<br><br>" + data
+		report_paper.info = sanitize_ui_html(report_paper.info)
 		last_scan_data = report_paper.info
 		report_paper.forceMove(src.loc)
 
