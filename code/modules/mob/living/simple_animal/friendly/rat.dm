@@ -61,7 +61,7 @@
 	if(..())
 
 		if(client)
-			walk_to(src,0)
+			GLOB.move_manager.stop_looping(src)
 
 			//Player-animals don't do random speech normally, so this is here
 			//Player-controlled rats will still squeak, but less often than NPC rats

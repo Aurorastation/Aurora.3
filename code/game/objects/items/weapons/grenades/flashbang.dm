@@ -93,8 +93,8 @@
 	active = 1
 	var/stepdist = rand(1,4)//How far to step
 	var/temploc = src.loc//Saves the current location to know where to step away from
-	walk_away(src,temploc,stepdist)//I must go, my people need me
 	var/dettime = rand(15,60)
+	GLOB.move_manager.move_away(src, temploc, stepdist, world.tick_lag, timeout = dettime)
 	addtimer(CALLBACK(src, PROC_REF(prime)), dettime)
 	..()
 
@@ -117,8 +117,8 @@
 	active = 1
 	var/stepdist = rand(1,3)
 	var/temploc = src.loc
-	walk_away(src,temploc,stepdist)
 	var/dettime = rand(15,60)
+	GLOB.move_manager.move_away(src, temploc, stepdist, world.tick_lag, timeout = dettime)
 	addtimer(CALLBACK(src, PROC_REF(prime)), dettime)
 	..()
 

@@ -18,6 +18,7 @@
 	var/empowered = 0
 
 	var/mob/living/sacrifice //Holds a reference to a mob that is a pending sacrifice
+	var/datum/move_loop/sacrifice_movement
 	var/mob/living/sacrificer //A reference to the last mob that attempted to sacrifice something. So we can message them
 	//Sacrifier is also used in target handling. the pylon will not bite the hand that feeds it. Noncultist colleagues are fair game though
 
@@ -78,6 +79,7 @@
 
 /obj/structure/cult/pylon/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
+	QDEL_NULL(sacrifice_movement)
 	last_target_loc = null
 	target = null
 	sacrifice = null
@@ -239,19 +241,20 @@
 			finalize_sacrifice()
 		if(-1)
 			speak_to(sacrificer, "Fool! Your offering has escaped. Bring it back, or find us another...")
+			QDEL_NULL(sacrifice_movement)
 			sacrifice = null
 			pylonmode = PYLON_IDLE
 			update_icon()
-			if(sacrifice)
-				walk_to(sacrifice, 0)
 		else
 			if(istype(sacrifice.loc, /turf) && !sacrifice.is_ventcrawling && !sacrifice.buckled_to)
 				//Suck the creature towards the pylon if possible
-				walk_towards(sacrifice, src, 10)
+				if(QDELETED(sacrifice_movement))
+					sacrifice_movement = GLOB.move_manager.move_towards_legacy(sacrifice, src, 10 * world.tick_lag)
 			else
-				walk_to(sacrifice, 0) //If we're not in a valid situation, cancel walking to prevent bugginess
+				QDEL_NULL(sacrifice_movement)
 
 /obj/structure/cult/pylon/proc/finalize_sacrifice()
+	QDEL_NULL(sacrifice_movement)
 	sacrifice.visible_message(SPAN_DANGER("\The [sacrifice]'s physical form unwinds as its soul is extracted from the remains, and drawn into the pylon!"))
 	if(istype(sacrifice.loc, /obj/item/holder))
 		var/obj/item/holder/H = sacrifice.loc

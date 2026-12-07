@@ -96,7 +96,7 @@
 	icon_state = "primer_med_obj"
 	w_class = WEIGHT_CLASS_HUGE
 	var/primer_state = "primer_med" //This is the overlay state when it gets applied to the projectile.
-	var/speed = 30 //Somewhat of a misleading name. This is the lag in world ticks between each walk() called by the overmap projectile. Lower is better.
+	var/speed = 30 // Delay in world ticks between overmap projectile moves.
 
 /obj/item/primer/low
 	name = "low power primer"
