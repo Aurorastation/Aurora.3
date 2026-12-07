@@ -14,6 +14,11 @@
 	wander = FALSE
 	var/activation_started = FALSE
 
+/datum/ai_holder/simple_animal/hivebot/beacon/set_follow(mob/living/new_leader, follow_for = 0)
+	if(new_leader)
+		return FALSE
+	return ..()
+
 /datum/ai_holder/simple_animal/hivebot/beacon/handle_special_tactic()
 	var/mob/living/simple_animal/hostile/hivebotbeacon/beacon = holder
 	if(beacon.activated != 0)
@@ -248,6 +253,9 @@
 		return
 	activated = 1
 	warpbots()
+
+/mob/living/simple_animal/hostile/hivebotbeacon/AICanMove()
+	return FALSE
 
 /mob/living/simple_animal/hostile/hivebotbeacon/AirflowCanMove(n)
 	return 0
