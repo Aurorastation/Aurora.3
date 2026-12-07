@@ -9,6 +9,7 @@ import {
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeText } from '../sanitize';
 
 type GeoScannerData = {
   scanned_item: string;
@@ -241,7 +242,9 @@ export const GeoScanner = (props) => {
             <Section title="Last Scan Report">
               <Box
                 /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-                dangerouslySetInnerHTML={{ __html: data.last_scan_data }}
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeText(data.last_scan_data),
+                }}
                 style={{ fontFamily: 'monospace', fontSize: '0.85em' }}
               />
             </Section>

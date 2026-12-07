@@ -298,8 +298,7 @@ export const MessageList = (props) => {
                   disabled={!data.have_printer}
                   onClick={() =>
                     act('printmessage', {
-                      contents: message.contents,
-                      title: message.title,
+                      messageid: message.id,
                     })
                   }
                 />

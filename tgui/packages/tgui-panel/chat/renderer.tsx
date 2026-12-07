@@ -25,6 +25,7 @@ import {
 } from './constants';
 import { canPageAcceptType, createMessage, isSameMessage } from './model';
 import { highlightNode, linkifyNode } from './replaceInTextNode';
+import { sanitizeChatHtml } from './sanitize';
 
 const logger = createLogger('chatRenderer');
 
@@ -63,7 +64,6 @@ function createReconnectedNode() {
   node.className = 'Chat__reconnected';
   return node;
 }
-
 
 function handleImageError(e) {
   setTimeout(() => {
@@ -376,6 +376,9 @@ class ChatRenderer {
     let node;
     for (const payload of batch) {
       const message = createMessage(payload);
+      if (message.html) {
+        message.html = sanitizeChatHtml(message.html);
+      }
       // Combine messages
       const combinable = this.getCombinableMessage(message);
       if (combinable) {
@@ -560,10 +563,7 @@ class ChatRenderer {
     }
     // All messages
     {
-      const fromIndex = Math.max(
-        0,
-        this.messages.length - this.maxMessages,
-      );
+      const fromIndex = Math.max(0, this.messages.length - this.maxMessages);
       if (fromIndex > 0) {
         this.messages = this.messages.slice(fromIndex);
         logger.log(`pruned ${fromIndex} stored messages`);
@@ -576,10 +576,7 @@ class ChatRenderer {
       return;
     }
     // Make a copy of messages
-    const fromIndex = Math.max(
-      0,
-      this.messages.length - this.maxMessages,
-    );
+    const fromIndex = Math.max(0, this.messages.length - this.maxMessages);
     const messages = this.messages.slice(fromIndex);
     // Remove existing nodes
     for (const message of messages) {

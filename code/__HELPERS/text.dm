@@ -576,6 +576,7 @@
 #define strip_improper(input_text) replacetext(replacetext(input_text, "\proper", ""), "\improper", "")
 
 
+/// Converts pencode to HTML, preserving existing HTML. Callers must HTML-encode untrusted text first.
 /proc/pencode2html(t, limited = 0)
 	t = replacetext(t, "\[b\]", "<B>")
 	t = replacetext(t, "\[/b\]", "</B>")

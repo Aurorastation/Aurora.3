@@ -1,6 +1,7 @@
 import { Box, Button, Section, Stack } from 'tgui-core/components';
 import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeText } from '../sanitize';
 
 type LoreEntry = {
   title?: string;
@@ -59,7 +60,7 @@ export const LoreConsole = (props) => {
           <Box
             className="LoreConsole__entryText"
             /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-            dangerouslySetInnerHTML={{ __html: entry.body }}
+            dangerouslySetInnerHTML={{ __html: sanitizeText(entry.body) }}
           />
         </Stack.Item>
       </Stack>

@@ -112,8 +112,13 @@
 		if(screen == FMS_EDIT)
 			data["file_data"] = file.stored_data
 		else
-			data["file_data"] = pencode2html(file.stored_data)
+			data["file_data"] = pencode2html(prepare_file_pencode(file.stored_data))
 	return data
+
+/// Preserve supported legacy HTML as pencode, then escape any remaining HTML.
+/// Convert before decoding entities so escaped HTML remains literal text.
+/datum/computer_file/program/filemanager/proc/prepare_file_pencode(contents)
+	return html_encode(html_decode(html2pencode(contents, TRUE)))
 
 /datum/computer_file/program/filemanager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
@@ -252,7 +257,7 @@
 				// This is mostly intended to prevent people from losing texts they spent lot of time working on due to running out of space.
 				// They will be able to copy-paste the text from error screen and store it in notepad or something.
 				if(!HDD.store_file(F))
-					error = "I/O error: Unable to overwrite file. Hard drive is probably full. You may want to backup your changes before closing this window:<br><br>[html_decode(F.stored_data)]<br><br>"
+					error = "I/O error: Unable to overwrite file. Hard drive is probably full. You may want to backup your changes before closing this window:<br><br>[html_encode(html_decode(F.stored_data))]<br><br>"
 					HDD.store_file(backup)
 
 		if("PRG_print_file")
@@ -270,11 +275,12 @@
 			if(!F)
 				return TRUE
 			if(istype(F))
-				if(!computer.nano_printer.print_text(F.stored_data, F.filename))
+				// Use the same safe pencode as the preview; paper converts it to HTML.
+				if(!computer.nano_printer.print_text(prepare_file_pencode(F.stored_data), F.filename))
 					error = "Hardware error: Printer was unable to print the file. It may be out of paper."
 					return FALSE
 			else if(istype(S))
-				if(!computer.nano_printer.print_text(S.code, S.filename))
+				if(!computer.nano_printer.print_text(html_encode(S.code), S.filename))
 					error = "Hardware error: Printer was unable to print the file. It may be out of paper."
 					return FALSE
 
