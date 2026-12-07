@@ -273,7 +273,6 @@
 	rapid = 1
 
 /mob/living/simple_animal/hostile/hivebot/support
-	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/support
 	melee_damage_lower = 2
 	melee_damage_upper = 2
 	armor_penetration = 0
@@ -281,9 +280,6 @@
 
 /mob/living/simple_animal/hostile/hivebot/support/proc/process_support()
 	return
-
-/datum/ai_holder/simple_animal/hivebot/support
-	threaten = TRUE
 
 /datum/ai_holder/simple_animal/hivebot/support/handle_special_strategical()
 	if(is_disabled() || stance == AI_STANCE_SPECIAL)
@@ -294,7 +290,8 @@
 /mob/living/simple_animal/hostile/hivebot/support/commander
 	name = "Hivebot commander"
 	desc = "A command hivebot that coordinates and accelerates nearby units."
-	icon_state = "hivebotguardian"
+	icon_state = "hivebotcommander"
+	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/commander
 	health = 150
 	maxhealth = 150
 	command_radius = 4
@@ -306,7 +303,7 @@
 /mob/living/simple_animal/hostile/hivebot/support/logistics
 	name = "Hivebot logistics unit"
 	desc = "A support hivebot that can briefly overcharge an allied unit."
-	icon_state = "hivebotranged"
+	icon_state = "hivebotlogistic"
 	health = 90
 	maxhealth = 90
 	COOLDOWN_DECLARE(resupply_cooldown)

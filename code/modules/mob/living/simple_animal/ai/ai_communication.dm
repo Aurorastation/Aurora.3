@@ -75,6 +75,14 @@
 	threaten_sound = 'sound/effects/creatures/hivebot/synth_possessed_ping.ogg'
 	stand_down_sound = 'sound/effects/creatures/hivebot/synth_possessed_sigh.ogg'
 
+/datum/ai_say_list/hivebot/commander
+	speak = list("Updating tactical data.", "Triangulating positional data.", "Analyzing protected area.")
+	say_maybe_target = list("Disseminating threat data.", "Requesting observational confirmation.", "Preparing optimal tactic.")
+	say_got_target = list("Uploading target data.", "Calculating optimal threat removal vector.", "Sending engagement order.")
+	say_stand_down = list("Ordering stand-down.", "Sending stand-down order.")
+	say_escalate = list("Adding new threat.", "Relaying warning expiration.")
+	say_retreat = list("Ordering tactical retreat.", "Ordering immediate disengagement.")
+
 /datum/ai_holder/proc/should_threaten(atom/the_target = target)
 	if(!threaten || !will_threaten(the_target) || check_attacker(the_target))
 		return FALSE

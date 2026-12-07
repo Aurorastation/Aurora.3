@@ -247,6 +247,9 @@
 	pointblank = TRUE
 	conserve_ammo = TRUE
 
+/datum/ai_holder/simple_animal/hivebot/commander
+	say_list_type = /datum/ai_say_list/hivebot/commander
+
 /datum/ai_holder/simple_animal/slime
 	hostile = FALSE
 	retaliate = FALSE
