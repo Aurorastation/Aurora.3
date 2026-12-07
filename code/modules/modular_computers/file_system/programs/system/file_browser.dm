@@ -257,7 +257,8 @@
 				// This is mostly intended to prevent people from losing texts they spent lot of time working on due to running out of space.
 				// They will be able to copy-paste the text from error screen and store it in notepad or something.
 				if(!HDD.store_file(F))
-					error = "I/O error: Unable to overwrite file. Hard drive is probably full. You may want to backup your changes before closing this window:<br><br>[html_encode(html_decode(F.stored_data))]<br><br>"
+					// The UI renders this as React text. Preserve the exact contents for recovery.
+					error = "I/O error: Unable to overwrite file. Hard drive is probably full. You may want to backup your changes before closing this window:\n\n[F.stored_data]"
 					HDD.store_file(backup)
 
 		if("PRG_print_file")

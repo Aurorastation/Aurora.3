@@ -580,7 +580,8 @@
  * Limits an HTML fragment to display-only markup before sending it to TGUI.
  * Text is encoded and tags/attributes are rebuilt from allowlists; original tags
  * are never copied. This is a second boundary after encoding player input at
- * its source, not a replacement for doing so. Images are opt-in for sensor data.
+ * its source, not a replacement for doing so. Images are opt-in for sensor data
+ * and medical treatment indicators.
  */
 /proc/sanitize_ui_html(text, allow_images = FALSE)
 	if(!istext(text) || !length(text))
@@ -631,7 +632,10 @@
 			else if((tag in list("table", "td", "th")) && (key in list("border", "cellspacing", "cellpadding", "colspan", "rowspan", "width", "height")))
 				allowed = number_attribute.Find(value)
 			else if(tag == "img" && key == "src")
-				allowed = findtext(lowertext(value), "https://") == 1 || local_image.Find(value) || data_image.Find(value)
+				// Also retain the configured asset transport (e.g. a local HTTP webroot).
+				var/asset_url = GLOB.config.asset_cdn_url
+				var/is_asset_url = length(asset_url) && findtext(value, asset_url) == 1 && (findtext(lowertext(value), "https://") == 1 || findtext(lowertext(value), "http://") == 1)
+				allowed = is_asset_url || findtext(lowertext(value), "https://") == 1 || local_image.Find(value) || data_image.Find(value)
 			if(allowed)
 				clean_attributes[key] = value
 		if(tag == "img" && !clean_attributes["src"])
@@ -644,12 +648,12 @@
 	return output.Join("")
 
 /// Sanitized copies of cached analyzer lines or label/value rows, ready for TGUI.
-/proc/sanitize_ui_html_results(list/results)
+/proc/sanitize_ui_html_results(list/results, allow_images = FALSE)
 	var/list/output = list()
 	for(var/entry in results)
 		if(islist(entry))
 			var/list/row = entry
-			output += list(list("label" = sanitize_ui_html(row["label"]), "value" = sanitize_ui_html(row["value"])))
+			output += list(list("label" = sanitize_ui_html(row["label"]), "value" = sanitize_ui_html(row["value"], allow_images)))
 		else
 			output += sanitize_ui_html(entry)
 	return output

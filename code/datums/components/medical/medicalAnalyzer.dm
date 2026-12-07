@@ -96,7 +96,7 @@
 	data["scan_title"] = scan_title
 	data["status_results"] = sanitize_ui_html_results(status_results)
 	data["trauma_results"] = sanitize_ui_html_results(trauma_results)
-	data["limb_results"] = sanitize_ui_html_results(limb_results)
+	data["limb_results"] = sanitize_ui_html_results(limb_results, allow_images = TRUE)
 	data["internal_results"] = sanitize_ui_html_results(internal_results)
 	data["reagent_results"] = sanitize_ui_html_results(reagent_results)
 	return data

@@ -234,7 +234,7 @@ export const ShowFile = (props) => {
       }
     >
       {data.error ? (
-      <NoticeBox danger>
+      <NoticeBox danger style={{ whiteSpace: 'pre-wrap' }}>
         {data.error}
       </NoticeBox>
       ) : <>

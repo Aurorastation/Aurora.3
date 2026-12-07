@@ -1,7 +1,7 @@
 import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { sanitizeText } from '../sanitize';
+import { sanitizeAnalyzerText } from '../sanitize';
 
 type AnalyzerResult = {
   label: string;
@@ -28,7 +28,7 @@ const ResultLines = (props: { results: string[] }) => {
       {results.map((line, index) => (
         <Stack.Item key={index}>
           <Box
-            dangerouslySetInnerHTML={{ __html: sanitizeText(line) }}
+            dangerouslySetInnerHTML={{ __html: sanitizeAnalyzerText(line) }}
           />
         </Stack.Item>
       ))}
@@ -51,12 +51,16 @@ const ResultList = (props: { results: AnalyzerResult[] }) => {
           label={
             <Box
               bold
-              dangerouslySetInnerHTML={{ __html: sanitizeText(result.label) }}
+              dangerouslySetInnerHTML={{
+                __html: sanitizeAnalyzerText(result.label),
+              }}
             />
           }
         >
           <Box
-            dangerouslySetInnerHTML={{ __html: sanitizeText(result.value) }}
+            dangerouslySetInnerHTML={{
+              __html: sanitizeAnalyzerText(result.value),
+            }}
           />
         </LabeledList.Item>
       ))}

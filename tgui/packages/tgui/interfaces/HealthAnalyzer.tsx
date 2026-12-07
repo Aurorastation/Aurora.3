@@ -1,7 +1,7 @@
 import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { sanitizeText } from '../sanitize';
+import { sanitizeAnalyzerText } from '../sanitize';
 
 type HealthAnalyzerData = {
   can_clear: boolean;
@@ -55,7 +55,9 @@ export const HealthAnalyzer = (props) => {
                 <Stack.Item key={i}>
                   <Box
                     className="HealthAnalyzer__line"
-                    dangerouslySetInnerHTML={{ __html: sanitizeText(line) }}
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeAnalyzerText(line),
+                    }}
                   />
                 </Stack.Item>
               ))}
@@ -78,7 +80,7 @@ export const HealthAnalyzer = (props) => {
                         <Box
                           className="HealthAnalyzer__line"
                           dangerouslySetInnerHTML={{
-                            __html: sanitizeText(line),
+                            __html: sanitizeAnalyzerText(line),
                           }}
                         />
                       </Stack.Item>
@@ -97,7 +99,7 @@ export const HealthAnalyzer = (props) => {
                             <Box
                               className="HealthAnalyzer__line"
                               dangerouslySetInnerHTML={{
-                                __html: sanitizeText(entry),
+                                __html: sanitizeAnalyzerText(entry),
                               }}
                             />
                           </LabeledList.Item>
@@ -109,7 +111,7 @@ export const HealthAnalyzer = (props) => {
                               <Box
                                 bold
                                 dangerouslySetInnerHTML={{
-                                  __html: sanitizeText(entry.label),
+                                  __html: sanitizeAnalyzerText(entry.label),
                                 }}
                               />
                             }
@@ -117,7 +119,7 @@ export const HealthAnalyzer = (props) => {
                             <Box
                               className="HealthAnalyzer__line"
                               dangerouslySetInnerHTML={{
-                                __html: sanitizeText(entry.value),
+                                __html: sanitizeAnalyzerText(entry.value, true),
                               }}
                             />
                           </LabeledList.Item>
@@ -136,7 +138,7 @@ export const HealthAnalyzer = (props) => {
                         <Box
                           className="HealthAnalyzer__line"
                           dangerouslySetInnerHTML={{
-                            __html: sanitizeText(line),
+                            __html: sanitizeAnalyzerText(line),
                           }}
                         />
                       </Stack.Item>
@@ -157,7 +159,9 @@ export const HealthAnalyzer = (props) => {
                 <Stack.Item key={i}>
                   <Box
                     className="HealthAnalyzer__line"
-                    dangerouslySetInnerHTML={{ __html: sanitizeText(line) }}
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeAnalyzerText(line),
+                    }}
                   />
                 </Stack.Item>
               ))}
