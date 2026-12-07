@@ -109,14 +109,21 @@
 		var/mob/living/simple_animal/hostile/hivebot/previous_commander = ally.linked_commander?.resolve()
 		ally.linked_commander = WEAKREF(src)
 		var/datum/ai_holder/ally_ai = ally.ai_holder
-		if(!ally.client && ally_ai?.can_act() && ally_ai.stance != AI_STANCE_SPECIAL && !ally_ai.target && !ally_ai.commanding_spell && (!ally_ai.leader || ally_ai.leader == previous_commander))
+		if(!istype(ally, /mob/living/simple_animal/hostile/hivebot/support) && !ally.client && ally_ai?.can_act() && ally_ai.stance != AI_STANCE_SPECIAL && !ally_ai.target && !ally_ai.commanding_spell && (!ally_ai.leader || ally_ai.leader == previous_commander))
 			ally_ai.set_follow(src, 4 SECONDS)
 
 /mob/living/simple_animal/hostile/hivebot/Initialize(mapload, mob/living/simple_animal/hostile/hivebotbeacon/beacon)
 	. = ..()
+	add_language(LANGUAGE_HIVEBOT)
+	default_language = GLOB.all_languages[LANGUAGE_HIVEBOT]
 	parent_beacon = WEAKREF(beacon)
 	if(!mapload)
 		spark(get_turf(src), 2, GLOB.alldirs)
+
+/mob/living/simple_animal/hostile/hivebot/AIContextSpeak(message)
+	var/datum/language/network = GLOB.all_languages[LANGUAGE_HIVEBOT]
+	if(message && network)
+		say(message, network)
 
 /mob/living/simple_animal/hostile/hivebot/Destroy()
 	astype(parent_beacon?.resolve(), /mob/living/simple_animal/hostile/hivebotbeacon)?.linked_bots.Remove(src)
@@ -273,6 +280,8 @@
 	rapid = 1
 
 /mob/living/simple_animal/hostile/hivebot/support
+	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/support
+	wander = FALSE
 	melee_damage_lower = 2
 	melee_damage_upper = 2
 	armor_penetration = 0
@@ -281,17 +290,41 @@
 /mob/living/simple_animal/hostile/hivebot/support/proc/process_support()
 	return
 
+/mob/living/simple_animal/hostile/hivebot/support/AICanAttack(atom/target)
+	return FALSE
+
 /datum/ai_holder/simple_animal/hivebot/support/handle_special_strategical()
 	if(is_disabled() || stance == AI_STANCE_SPECIAL)
 		return
 	var/mob/living/simple_animal/hostile/hivebot/support/support = holder
 	support.process_support()
+	if(commanding_spell || (stance != AI_STANCE_IDLE && stance != AI_STANCE_FOLLOW))
+		return
+
+	var/mob/living/simple_animal/hostile/hivebot/frontline
+	var/closest_distance = INFINITY
+	for(var/mob/living/simple_animal/hostile/hivebot/ally in view(vision_range, support))
+		if(!support.can_support_hivebot(ally) || istype(ally, /mob/living/simple_animal/hostile/hivebot/support) || !ally.ai_holder?.target)
+			continue
+		var/distance = get_dist(support, ally)
+		if(distance < closest_distance)
+			frontline = ally
+			closest_distance = distance
+
+	if(!frontline)
+		if(leader)
+			lose_follow()
+		return
+
+	if(leader != frontline)
+		forget_path()
+		set_follow(frontline)
 
 /mob/living/simple_animal/hostile/hivebot/support/commander
 	name = "Hivebot commander"
 	desc = "A command hivebot that coordinates and accelerates nearby units."
 	icon_state = "hivebotcommander"
-	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/commander
+	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/support/commander
 	health = 150
 	maxhealth = 150
 	command_radius = 4
@@ -340,13 +373,11 @@
 
 /mob/living/simple_animal/hostile/hivebot/playable/Initialize(mapload)
 	. = ..()
-	add_language(LANGUAGE_HIVEBOT)
 	var/number = rand(1000,9999)
 	name = initial(name) + " ([number])"
 	real_name = name
 	if(playable && !ckey && !client)
 		SSghostroles.add_spawn_atom("hivebotdestroyer", src)
-	default_language = GLOB.all_languages[LANGUAGE_HIVEBOT]
 
 /mob/living/simple_animal/hostile/hivebot/playable/Destroy()
 	SSghostroles.remove_spawn_atom("hivebotdestroyer", src)
@@ -368,13 +399,11 @@
 
 /mob/living/simple_animal/hostile/hivebot/playable/ranged/Initialize(mapload)
 	. = ..()
-	add_language(LANGUAGE_HIVEBOT)
 	var/number = rand(1000,9999)
 	name = initial(name) + " ([number])"
 	real_name = name
 	if(playable && !ckey && !client)
 		SSghostroles.add_spawn_atom("hivebotmarksman", src)
-	default_language = GLOB.all_languages[LANGUAGE_HIVEBOT]
 
 /mob/living/simple_animal/hostile/hivebot/playable/ranged/Destroy()
 	SSghostroles.remove_spawn_atom("hivebotmarksman", src)
@@ -397,13 +426,11 @@
 
 /mob/living/simple_animal/hostile/hivebot/playable/overseer/Initialize(mapload)
 	. = ..()
-	add_language(LANGUAGE_HIVEBOT)
 	var/number = rand(1000,9999)
 	name = initial(name) + " ([number])"
 	real_name = name
 	if(playable && !ckey && !client)
 		SSghostroles.add_spawn_atom("hivebotoverseer", src)
-	default_language = GLOB.all_languages[LANGUAGE_HIVEBOT]
 
 /mob/living/simple_animal/hostile/hivebot/playable/overseer/Destroy()
 	SSghostroles.remove_spawn_atom("hivebotoverseer", src)
