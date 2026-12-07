@@ -90,9 +90,23 @@
 	return 1
 
 /obj/item/mech_component/proc/update_component_damage()
+	var/old_damage_state = damage_state
+	var/old_burn_dominant = (burn_damage > brute_damage)
 	total_damage = brute_damage + burn_damage
 	if(total_damage > max_damage) total_damage = max_damage
 	damage_state = clamp(round((total_damage/max_damage) * 4), MECH_COMPONENT_DAMAGE_UNDAMAGED, MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+	if(damage_state != old_damage_state || (burn_damage > brute_damage) != old_burn_dominant)
+		on_damage_visual_change()
+
+/// Refreshes the parent mech or frame appearance when this component crosses a damage visual threshold.
+/obj/item/mech_component/proc/on_damage_visual_change()
+	if(istype(loc, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = loc
+		mech.update_icon()
+		mech.update_damage_visuals()
+	else if(istype(loc, /obj/structure/heavy_vehicle_frame))
+		var/obj/structure/heavy_vehicle_frame/frame = loc
+		frame.update_icon()
 
 /obj/item/mech_component/proc/ready_to_install()
 	return 1
