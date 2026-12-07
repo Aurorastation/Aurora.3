@@ -313,7 +313,6 @@ export const MessageList = (props) => {
             }
           >
             <Box
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify.
               dangerouslySetInnerHTML={processMessage(message.contents)}
             />
           </Section>

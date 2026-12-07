@@ -59,7 +59,6 @@ export const LoreConsole = (props) => {
           <h1>{entry.title && entry.title}</h1>
           <Box
             className="LoreConsole__entryText"
-            /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
             dangerouslySetInnerHTML={{ __html: sanitizeText(entry.body) }}
           />
         </Stack.Item>

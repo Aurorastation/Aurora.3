@@ -31,7 +31,6 @@ const Linkify = ({ text }) => {
     'p',
     'span',
   ]);
-  /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
   return <Box key={text} dangerouslySetInnerHTML={{ __html: html }} />;
 };
 

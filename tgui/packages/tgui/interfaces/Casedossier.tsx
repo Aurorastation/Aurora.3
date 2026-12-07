@@ -1530,7 +1530,6 @@ const ReportEntry = (props: {
 
           <Box className="CaseDossier__paperScan">
             {report.content ? (
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify.
               <Box
                 className="CaseDossier__paperContent"
                 dangerouslySetInnerHTML={contentHtml}

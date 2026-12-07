@@ -28,7 +28,6 @@ const ResultLines = (props: { results: string[] }) => {
       {results.map((line, index) => (
         <Stack.Item key={index}>
           <Box
-            /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
             dangerouslySetInnerHTML={{ __html: sanitizeText(line) }}
           />
         </Stack.Item>
@@ -52,13 +51,11 @@ const ResultList = (props: { results: AnalyzerResult[] }) => {
           label={
             <Box
               bold
-              /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
               dangerouslySetInnerHTML={{ __html: sanitizeText(result.label) }}
             />
           }
         >
           <Box
-            /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
             dangerouslySetInnerHTML={{ __html: sanitizeText(result.value) }}
           />
         </LabeledList.Item>

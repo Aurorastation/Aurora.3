@@ -241,7 +241,6 @@ export const GeoScanner = (props) => {
           data.last_scan_data !== 'No scans on record.' && (
             <Section title="Last Scan Report">
               <Box
-                /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
                 dangerouslySetInnerHTML={{
                   __html: sanitizeText(data.last_scan_data),
                 }}

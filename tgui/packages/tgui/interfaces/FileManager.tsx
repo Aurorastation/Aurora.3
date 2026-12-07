@@ -12,7 +12,7 @@ import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 import { sanitizeText } from '../sanitize';
 import TextEditor from './common/TextEditor';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 // Screen constants (must match DM defines)
 const FMS_FILEBROWSER = 0;
@@ -139,7 +139,10 @@ export const FileBrowser = (props) => {
               ) : (
               <Button
                 content= {file.password? "Decrypt" : "Encrypt"}
-                onClick={() => {setEncrypting(true), setFileEncrypt(file.name)}}
+                onClick={() => {
+                  setEncrypting(true);
+                  setFileEncrypt(file.name);
+                }}
               />
               )}
               {data.usb_connected ? (

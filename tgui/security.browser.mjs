@@ -1,4 +1,5 @@
-// Run without building (Node 23.5+ and Edge/Chromium): node --test tgui/security.test.mjs
+// Run without building (Node 23.5+ and Edge/Chromium): node --test tgui/security.browser.mjs
+// Kept outside Bun's *.test.* discovery because this harness requires Node and a real browser.
 // Set SECURITY_TEST_BROWSER to use another Chromium executable.
 import nodeAssert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
