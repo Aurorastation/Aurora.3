@@ -128,6 +128,15 @@
 /mob/living/proc/AICanCoverFire(atom/target)
 	return FALSE
 
+/mob/living/proc/AINeedsWeaponSupplies()
+	return FALSE
+
+/mob/living/proc/AIWeaponSupplyPriority(obj/item/supply)
+	return 0
+
+/mob/living/proc/AIRecoverWeaponSupply(obj/item/supply)
+	return FALSE
+
 /mob/living/proc/AIBreakObstacles(atom/towards, violent = TRUE, demolish = FALSE)
 	return AI_ATTACK_FAILED
 
@@ -390,7 +399,7 @@
 
 /mob/living/simple_animal/hostile/AICheckRangedAttack(atom/target)
 	if(npc_firearm_type)
-		return npc_firearm?.loc == src && (npc_firearm.get_ammo() || npc_firearm.find_reload_magazine(contents) || (npc_unlimited_ammo && npc_firearm.get_default_reload_magazine_type()))
+		return npc_firearm?.loc == src && (npc_firearm.get_ammo() || find_npc_reload_ammo() || (npc_unlimited_ammo && npc_firearm.get_default_reload_magazine_type()))
 	return ranged && projectiletype
 
 /mob/living/simple_animal/hostile/AIRangedRange(atom/target)
@@ -410,20 +419,18 @@
 			npc_firearm.toggle_firing_mode(src)
 			return AI_ATTACK_ON_COOLDOWN
 		if(!npc_firearm.get_ammo())
-			npc_reloading = TRUE
-			visible_message(SPAN_NOTICE("\The [src] starts reloading \the [npc_firearm]."))
-			addtimer(CALLBACK(src, PROC_REF(finish_npc_reload)), npc_reload_delay)
+			begin_npc_reload()
 			return AI_ATTACK_ON_COOLDOWN
 
 	visible_message(SPAN_DANGER("[capitalize_first_letters(name)] fires at \the [target]!"))
 	hostile_last_attack = world.time
 	if(rapid)
-		var/datum/callback/shoot_callback = CALLBACK(src, PROC_REF(shoot_wrapper), target, loc, src, ai_holder?.cover_fire_order)
+		var/datum/callback/shoot_callback = CALLBACK(src, PROC_REF(shoot_wrapper), target, loc, src, ai_holder?.cover_fire_order, npc_firearm)
 		addtimer(shoot_callback, 1, TIMER_STOPPABLE|TIMER_DELETE_ME)
 		addtimer(shoot_callback, 4, TIMER_STOPPABLE|TIMER_DELETE_ME)
 		addtimer(shoot_callback, 6, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	else
-		shoot_wrapper(target, loc, src, ai_holder?.cover_fire_order)
+		shoot_wrapper(target, loc, src, ai_holder?.cover_fire_order, npc_firearm)
 	return AI_ATTACK_SUCCESS
 
 /mob/living/simple_animal/hostile/AICheckFire(atom/target, conserve_ammo = FALSE, turf/firing_turf)
@@ -433,7 +440,7 @@
 
 /mob/living/simple_animal/hostile/AIAllowGunShot(obj/item/gun/gun, atom/target, datum/ai_cover_fire_order/order, dispersion)
 	if(gun != npc_firearm)
-		return TRUE
+		return !npc_firearm_type || !!client
 	if(client)
 		return !order
 	return stat == CONSCIOUS && !incapacitated(INCAPACITATION_ALL) && gun.loc == src && !npc_reloading && !QDELETED(target) && get_dist(src, target) <= AIRangedRange(target) && see_target(target) && (!order || order.can_fire(ai_holder, target)) && check_fire(target, extra_spread = dispersion)

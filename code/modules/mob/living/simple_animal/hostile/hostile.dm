@@ -76,6 +76,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 			npc_firearm.forceMove(drop_turf)
 		for(var/obj/item/ammo_magazine/magazine in contents)
 			magazine.forceMove(drop_turf)
+		for(var/obj/item/ammo_casing/casing in contents)
+			casing.forceMove(drop_turf)
 	return ..()
 
 /mob/living/simple_animal/hostile/Destroy()
@@ -560,7 +562,9 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		return get_dist(src, target) <= AIRangedRange(target) && see_target(target) && check_fire(target)
 	return TRUE
 
-/mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user, datum/ai_cover_fire_order/order)
+/mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user, datum/ai_cover_fire_order/order, obj/item/gun/expected_gun)
+	if(npc_firearm_type && npc_firearm != expected_gun)
+		return
 	if(!can_fire_queued_shot(target, order))
 		return
 	if(npc_firearm_type)
@@ -572,26 +576,112 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		new casingtype(loc)
 		playsound(src, SFX_CASING_DROP, 50, TRUE)
 
+/mob/living/simple_animal/hostile/proc/begin_npc_reload()
+	if(npc_reloading || npc_firearm?.loc != src)
+		return
+	npc_reloading = TRUE
+	visible_message(SPAN_NOTICE("\The [src] starts reloading \the [npc_firearm]."))
+	addtimer(CALLBACK(src, PROC_REF(finish_npc_reload)), npc_reload_delay)
+
 /mob/living/simple_animal/hostile/proc/finish_npc_reload()
 	npc_reloading = FALSE
 	if(stat != CONSCIOUS || incapacitated(INCAPACITATION_ALL) || !isturf(loc) || npc_firearm?.loc != src || npc_firearm.get_ammo())
 		return
-	var/obj/item/ammo_magazine/magazine = npc_firearm.find_reload_magazine(contents)
-	if(!magazine)
+	var/obj/item/ammo = find_npc_reload_ammo()
+	if(!ammo)
 		var/magazine_type = npc_unlimited_ammo ? npc_firearm.get_default_reload_magazine_type() : null
 		if(!magazine_type)
 			return
-		magazine = new magazine_type(src)
+		ammo = new magazine_type(src)
 		// A virtual reserve replaces the empty magazine without issuing extra loot.
 		QDEL_NULL(npc_firearm.ammo_magazine)
-	if(npc_firearm.ammo_magazine)
+	if(istype(ammo, /obj/item/ammo_casing) && !(npc_firearm.load_method & SINGLE_CASING))
+		var/obj/item/ammo_magazine/refill = find_npc_casing_magazine(ammo)
+		if(!refill)
+			return
+		refill.attackby(ammo, src)
+		if(QDELETED(src) || ammo.loc != refill || npc_firearm?.loc != src)
+			return
+		ammo = refill == npc_firearm.ammo_magazine ? null : refill
+	var/obj/item/ammo_magazine/magazine = ammo
+	if(istype(magazine) && magazine.mag_type == MAGAZINE && npc_firearm.ammo_magazine)
 		npc_firearm.unload_ammo(src, drop_mag = TRUE)
-	npc_firearm.load_ammo(magazine, src)
-	if(npc_firearm.ammo_magazine == magazine && npc_firearm.persistent_chamber)
+	if(ammo)
+		npc_firearm.load_ammo(ammo, src)
+	if(npc_firearm.persistent_chamber && QDELETED(npc_firearm.peek_next_projectile()))
 		npc_firearm.chamber_locked_open = FALSE
 		npc_firearm.feed_chamber()
 		npc_firearm.update_icon()
 		npc_firearm.update_maptext()
+
+/// Use the gun's own compatibility rules, while ignoring spent casings.
+/mob/living/simple_animal/hostile/proc/can_npc_load_ammo(obj/item/ammo)
+	if(npc_firearm?.loc != src || QDELETED(ammo))
+		return FALSE
+	if(istype(ammo, /obj/item/ammo_magazine))
+		var/obj/item/ammo_magazine/magazine = ammo
+		if(!npc_firearm.accepts_ammo_magazine(magazine))
+			return FALSE
+		for(var/obj/item/ammo_casing/casing in magazine.stored_ammo)
+			if(!QDELETED(casing.BB) && casing.caliber == npc_firearm.caliber)
+				return TRUE
+		return FALSE
+	if(istype(ammo, /obj/item/ammo_casing))
+		var/obj/item/ammo_casing/casing = ammo
+		if(casing.caliber != npc_firearm.caliber || QDELETED(casing.BB))
+			return FALSE
+		return (npc_firearm.load_method & SINGLE_CASING) || find_npc_casing_magazine(casing)
+	return FALSE
+
+/// A magazine-fed gun can reuse its empty magazine if the NPC finds a loose round.
+/mob/living/simple_animal/hostile/proc/find_npc_casing_magazine(obj/item/ammo_casing/casing)
+	var/obj/item/ammo_magazine/seated = npc_firearm.ammo_magazine
+	if(seated && seated.caliber == casing.caliber && length(seated.stored_ammo) < seated.max_ammo && npc_firearm.accepts_ammo_magazine(seated))
+		return seated
+	for(var/obj/item/ammo_magazine/magazine in contents)
+		if(magazine.caliber == casing.caliber && length(magazine.stored_ammo) < magazine.max_ammo && npc_firearm.accepts_ammo_magazine(magazine))
+			return magazine
+	return null
+
+/mob/living/simple_animal/hostile/proc/find_npc_reload_ammo()
+	for(var/obj/item/ammo_magazine/magazine in contents)
+		if(can_npc_load_ammo(magazine))
+			return magazine
+	for(var/obj/item/ammo_casing/casing in contents)
+		if(can_npc_load_ammo(casing))
+			return casing
+	return null
+
+/mob/living/simple_animal/hostile/AINeedsWeaponSupplies()
+	return npc_firearm_type && !npc_unlimited_ammo && !npc_reloading && (npc_firearm?.loc != src || (!npc_firearm.get_ammo() && !find_npc_reload_ammo()))
+
+/mob/living/simple_animal/hostile/AIWeaponSupplyPriority(obj/item/supply)
+	if(QDELETED(supply) || !isturf(supply.loc) || supply.anchored || supply.throwing)
+		return 0
+	if(can_npc_load_ammo(supply))
+		return 2
+	var/obj/item/gun/projectile/replacement = supply
+	if(!istype(replacement) || replacement == npc_firearm || replacement.jam_num || QDELETED(replacement.peek_next_projectile()))
+		return 0
+	if(replacement.needspin && (!replacement.pin || (!replacement.pin.emagged && !replacement.pin.pin_auth(src))))
+		return 0
+	return 1
+
+/mob/living/simple_animal/hostile/AIRecoverWeaponSupply(obj/item/supply)
+	if(!AINeedsWeaponSupplies() || !AICanMove() || !Adjacent(supply))
+		return FALSE
+	var/priority = AIWeaponSupplyPriority(supply)
+	if(!priority || !supply.forceMove(src) || supply.loc != src || QDELETED(src))
+		return FALSE
+	if(priority == 2)
+		begin_npc_reload()
+		return TRUE
+	var/obj/item/gun/projectile/old_gun = npc_firearm
+	npc_firearm = supply
+	if(old_gun?.loc == src)
+		old_gun.forceMove(get_turf(src))
+	visible_message(SPAN_NOTICE("\The [src] picks up \the [npc_firearm]."))
+	return TRUE
 
 /mob/living/simple_animal/hostile/proc/Shoot(var/target, var/start, var/mob/user, var/bullet = 0)
 	if(target == start)
