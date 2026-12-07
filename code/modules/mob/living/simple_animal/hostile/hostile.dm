@@ -170,6 +170,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 
 	if(ai_holder && ismob(hitting_projectile.firer))
 		ai_holder.react_to_attack(hitting_projectile.firer)
+		ai_holder?.seek_combat_cover(hitting_projectile)
 		return .
 
 	if (ismob(hitting_projectile.firer) && last_found_target != hitting_projectile.firer)
