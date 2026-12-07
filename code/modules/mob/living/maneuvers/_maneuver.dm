@@ -40,6 +40,10 @@
 /singleton/maneuver/proc/can_activate_with_intent(var/intent)
 	return !required_intent || intent == required_intent
 
+/// Maneuvers opt in to autonomous use and decide when to try it.
+/singleton/maneuver/proc/ai_should_use(mob/living/user, atom/target)
+	return FALSE
+
 /singleton/maneuver/proc/show_initial_message(var/mob/user, var/atom/target)
 	return
 

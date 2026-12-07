@@ -78,10 +78,17 @@
 		return
 	if(wander_delay-- > 0)
 		return
-	var/direction = pick(GLOB.cardinals)
-	holder.face_atom(get_step(holder, direction))
-	holder.AIMove(get_step(holder, direction))
 	wander_delay = base_wander_delay
+	var/list/candidates = list()
+	for(var/direction in GLOB.cardinals)
+		var/turf/step_turf = get_step(holder, direction)
+		if(holder.AICanStepTo(step_turf))
+			candidates += step_turf
+	if(!length(candidates))
+		return
+	var/turf/chosen_step = pick(candidates)
+	holder.face_atom(chosen_step)
+	holder.AIMove(chosen_step)
 
 /datum/ai_holder/proc/check_use_ladder()
 	if(!target || can_see_target(target) || intelligence_level < AI_INTELLIGENCE_SMART)
