@@ -334,7 +334,9 @@
 	last_prospect_target = null
 	last_prospect_loc = null
 
-/mob/living/simple_animal/hostile/retaliate/hivebotharvester/shoot_wrapper(target, location, user)
+/mob/living/simple_animal/hostile/retaliate/hivebotharvester/shoot_wrapper(target, location, user, datum/ai_cover_fire_order/order)
+	if(!can_fire_queued_shot(target, order))
+		return
 	set_last_found_target(target)
 	Shoot(target, location, user)
 	unset_last_found_target()

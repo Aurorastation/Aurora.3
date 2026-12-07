@@ -488,6 +488,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	//actually attempt to shoot
 	var/turf/targloc = get_turf(target) //cache this in case target gets deleted during shooting, e.g. if it was a securitron that got destroyed.
+	var/datum/ai_cover_fire_order/cover_order = user && !user.client ? user.ai_holder?.cover_fire_order : null
 	var/fired = FALSE
 	var/user_revision = gun_user_revision
 	for(var/i in 1 to burst)
@@ -499,13 +500,15 @@ ABSTRACT_TYPE(/obj/item/gun)
 			break
 		if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
 			break
+		var/disp = max(0, dispersion[min(i, dispersion.len)] + dispersion_increase)
+		if(user && !user.AIAllowGunShot(src, target, cover_order, disp))
+			break
 		var/obj/projectile = consume_next_projectile(user)
 		if(!projectile)
 			handle_click_empty(user, null, TRUE)
 			break
 
 		var/acc = burst_accuracy[min(i, burst_accuracy.len)] - accuracy_decrease
-		var/disp = max(0, dispersion[min(i, dispersion.len)] + dispersion_increase)
 		process_accuracy(projectile, user, target, acc, disp)
 
 		if(pointblank)
