@@ -63,7 +63,7 @@
 	if(!holstered)
 		return
 
-	if(!user.get_empty_hand_slot())
+	if(!user.can_fine_manipulate() || !user.get_empty_hand_slot(active_pair_only = TRUE))
 		to_chat(user, SPAN_WARNING("You need an empty hand to draw \the [holstered]!"))
 	else if (use_check(user))
 		to_chat(user, SPAN_WARNING("You can't draw \the [holstered] in your current state!"))

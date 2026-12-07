@@ -383,11 +383,12 @@
 	return ..()
 
 /obj/item/rig_module/device/door_hack/activate(mob/user)
-	..()
+	if(!..())
+		return
 
 	var/mob/living/M = holder.wearer
 
-	if(!M.get_empty_hand_slot())
+	if(!M || !M.can_fine_manipulate() || !M.get_empty_hand_slot(active_pair_only = TRUE))
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
@@ -397,7 +398,9 @@
 
 	var/obj/item/multitool/hacktool/rig/hacktool = new(M)
 	hacktool.creator = M
-	M.put_in_hands(hacktool)
+	if(!M.put_in_hands(hacktool))
+		qdel(hacktool)
+		deactivate()
 
 /obj/item/rig_module/device/door_hack/deactivate()
 	..()

@@ -28,7 +28,7 @@ BREATH ANALYZER
 
 /obj/item/healthanalyzer/Initialize(mapload, ...)
 	. = ..()
-	if(istype(loc, /obj/item/robot_module) || issilicon(loc))
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
 		uses_device_cell = FALSE
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, FALSE)
@@ -175,7 +175,7 @@ BREATH ANALYZER
 
 /obj/item/analyzer/Initialize()
 	. = ..()
-	if(istype(loc, /obj/item/robot_module) || issilicon(loc))
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
 		uses_device_cell = FALSE
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, FALSE)

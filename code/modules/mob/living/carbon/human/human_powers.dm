@@ -135,7 +135,7 @@
 		to_chat(src, SPAN_NOTICE("You're too tired to leap!"))
 		return FALSE
 
-	if (status_flags & LEAPING)
+	if(throwing || (status_flags & LEAPING))
 		to_chat(src, SPAN_WARNING("You're already leaping!"))
 		return FALSE
 
@@ -143,7 +143,7 @@
 		to_chat(src, SPAN_WARNING("You cannot leap in your current state."))
 		return FALSE
 
-	if (!T || issilicon(T)) // Silicon targets require us to rebuild the list.
+	if(!T)
 		var/list/choices = list()
 		for(var/mob/living/M in view(max_range, src))
 			if(!istype(M,/mob/living/silicon))
@@ -152,43 +152,61 @@
 
 		T = input(src,"Who do you wish to leap at?") as null|anything in choices
 
-	if(!T || QDELETED(src) || stat)
+	if(QDELETED(src) || QDELETED(T) || T == src || issilicon(T) || !isturf(loc) || !isturf(T.loc))
 		return FALSE
 
-	if(get_dist(get_turf(T), get_turf(src)) > max_range)
+	// Choosing a target can yield; validate the wearer again before launching.
+	if((restrict_special && last_special > world.time) || !canClick() || stat || paralysis || stunned || weakened || lying || restrained() || buckled_to || throwing || (status_flags & LEAPING))
+		return FALSE
+
+	if(T.z != z || get_dist(src, T) > max_range)
 		to_chat(src, SPAN_WARNING("[T] is too far away!"))
 		return FALSE
 
-	if (restrict_special)
+	if(!can_fine_manipulate() || !get_empty_hand_slot(active_pair_only = TRUE))
+		to_chat(src, SPAN_WARNING("You need a free, unrestricted hand in your selected pair to grab someone."))
+		return FALSE
+	if(!can_grab(T, get_target_zone(), defer_hand = TRUE) || !T.can_be_grabbed(src, get_target_zone()))
+		return FALSE
+
+	if(restrict_special)
 		last_special = world.time + 75
 
+	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	status_flags |= LEAPING
 
 	visible_message(SPAN_DANGER("[src] leaps at [T]!"),
 					SPAN_DANGER("You leap at [T]!"))
 
-	throw_at(get_step(get_turf(T), get_turf(src)), 4, 1, src, spin = FALSE)
-
-	sleep(5)
-
-	if(status_flags & LEAPING)
+	var/turf/destination = get_step_towards(get_turf(T), get_turf(src))
+	if(!throw_at(destination, max_range, 1, src, spin = FALSE, callback = CALLBACK(src, PROC_REF(finish_leap_grab), WEAKREF(T))))
 		status_flags &= ~LEAPING
+		return FALSE
+	return TRUE
 
-	if(!src.Adjacent(T))
+/// Complete the grapple when the throw actually lands, rather than after a fixed delay.
+/mob/living/carbon/human/proc/finish_leap_grab(datum/weakref/target_ref)
+	if(QDELETED(src))
+		return FALSE
+	status_flags &= ~LEAPING
+	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+
+	var/mob/living/T = target_ref.resolve()
+	if(QDELETED(T) || stat || paralysis || stunned || weakened || lying || restrained() || buckled_to || !isturf(loc))
+		return FALSE
+	if(!Adjacent(T))
 		to_chat(src, SPAN_WARNING("You miss!"))
 		return FALSE
+	if(!can_fine_manipulate() || !get_empty_hand_slot(active_pair_only = TRUE))
+		to_chat(src, SPAN_WARNING("You need a free, unrestricted hand in your selected pair to grab someone."))
+		return FALSE
 
+	var/obj/item/grab/G = make_grab(T, /singleton/grab/normal/aggressive, defer_hand = TRUE)
+	if(QDELETED(G))
+		return FALSE
 	T.Weaken(3)
-
-	if(!get_empty_hand_slot())
-		to_chat(src, SPAN_WARNING("You need to have one hand free to grab someone."))
-		return TRUE
-
 	visible_message(SPAN_WARNING("<b>[src]</b> seizes [T] aggressively!"),
 					SPAN_WARNING("You aggressively seize [T]!"))
-
-	make_grab(T, defer_hand = TRUE)
-
 	return TRUE
 
 /mob/living/carbon/human/proc/gut()

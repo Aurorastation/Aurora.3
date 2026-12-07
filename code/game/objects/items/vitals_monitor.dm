@@ -86,8 +86,14 @@
 		return bed.CtrlClick(user)
 	return ..()
 
-/obj/item/vitals_monitor/Click() // attack_hand doesn't work here because it's inside the rollerbed
+/obj/item/vitals_monitor/Click(location, control, params) // attack_hand doesn't work here because it's inside the rollerbed
 	if(bed && bed.Adjacent(usr))
+		var/list/modifiers = params2list(params)
+		// Preserve Ctrl-click's bed grip and the usual modified-click actions.
+		if(modifiers[CTRL_CLICK] || modifiers[SHIFT_CLICK] || modifiers[ALT_CLICK] || modifiers[RIGHT_CLICK] || modifiers[MIDDLE_CLICK])
+			return ..()
+		if(!usr.can_fine_manipulate())
+			return
 		var/datum/component/health_analyzer/vitals/analyzer = GetComponent(/datum/component/health_analyzer/vitals)
 		analyzer.ui_interact(usr)
 		return

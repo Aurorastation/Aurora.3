@@ -398,40 +398,49 @@
 		return TRUE
 	return FALSE
 
-/// Move every additional row by the same amount, preserving the species' layout.
-/mob/living/proc/get_held_item_storage_offset()
-	if(!s_active)
-		return 0
+/// Move every additional row together to clear visible gun controls and open storage.
+/mob/living/proc/get_held_item_hud_offset()
 	var/list/primary_slots = get_primary_held_item_slots()
 	var/lowest_extra_y
+	var/current_view = client?.view || world.view
 	for(var/slot in held_item_slots)
 		if(slot in primary_slots)
 			continue
 		var/datum/inventory_slot/hand_slot = held_item_slots[slot]
 		if(length(splittext(hand_slot.ui_loc, ",")) != 2)
 			continue
-		var/list/offsets = screen_loc_to_offset(hand_slot.ui_loc, client?.view || world.view)
+		var/list/offsets = screen_loc_to_offset(hand_slot.ui_loc, current_view)
 		lowest_extra_y = isnull(lowest_extra_y) ? offsets[2] : min(lowest_extra_y, offsets[2])
 	if(isnull(lowest_extra_y))
 		return 0
-	return max(0, s_active.get_hud_top(client?.view || world.view) + 2 - lowest_extra_y)
 
-/// Keep the saved hand layout unchanged so closing storage restores it exactly.
-/mob/living/proc/get_held_item_screen_loc(slot, storage_offset)
+	var/clearance_y = 0
+	if(s_active)
+		clearance_y = s_active.get_hud_top(current_view) + 2
+	for(var/atom/movable/screen/gun_action/button in hud_used?.gun_actions)
+		if(!button.master || button.master != get_active_hand() || !button.screen_loc)
+			continue
+		var/list/offsets = screen_loc_to_offset(button.screen_loc, current_view)
+		var/list/bounds = button.get_sprite_bounds()
+		clearance_y = max(clearance_y, offsets[2] + bounds[2] + bounds[4] + 2)
+	return max(0, clearance_y - lowest_extra_y)
+
+/// Keep the saved hand layout unchanged so closing storage or hiding gun controls restores it.
+/mob/living/proc/get_held_item_screen_loc(slot, hud_offset)
 	var/datum/inventory_slot/hand_slot = LAZYACCESS(held_item_slots, slot)
 	if(!hand_slot)
 		return
-	if(!s_active || (slot in get_primary_held_item_slots()))
+	if(slot in get_primary_held_item_slots())
 		return hand_slot.ui_loc
-	if(isnull(storage_offset))
-		storage_offset = get_held_item_storage_offset()
-	if(!storage_offset)
+	if(isnull(hud_offset))
+		hud_offset = get_held_item_hud_offset()
+	if(!hud_offset)
 		return hand_slot.ui_loc
 	var/list/coordinates = splittext(hand_slot.ui_loc, ",")
 	if(length(coordinates) != 2)
 		return hand_slot.ui_loc
 	var/list/offsets = screen_loc_to_offset(hand_slot.ui_loc, client?.view || world.view)
-	var/height = offsets[2] + storage_offset
+	var/height = offsets[2] + hud_offset
 	return "[coordinates[1]],[round(height / ICON_SIZE_Y)]:[height % ICON_SIZE_Y]"
 
 /mob/proc/update_held_item_screen_locs()
@@ -439,10 +448,10 @@
 
 /// Move the buttons and their items together, without rebuilding selection or sprites.
 /mob/living/update_held_item_screen_locs()
-	var/storage_offset = get_held_item_storage_offset()
+	var/hud_offset = get_held_item_hud_offset()
 	for(var/atom/movable/screen/inventory/hand/button in hud_used?.hand_hud_objects)
-		button.screen_loc = get_held_item_screen_loc(button.slot_id, storage_offset)
+		button.screen_loc = get_held_item_screen_loc(button.slot_id, hud_offset)
 	for(var/slot in held_item_slots)
 		var/datum/inventory_slot/hand_slot = held_item_slots[slot]
 		if(hand_slot?.holding)
-			hand_slot.holding.screen_loc = get_held_item_screen_loc(slot, storage_offset)
+			hand_slot.holding.screen_loc = get_held_item_screen_loc(slot, hud_offset)

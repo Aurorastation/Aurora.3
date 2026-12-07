@@ -631,6 +631,12 @@
 		var/obj/item/organ/external/groin/lower_body = H.organs_by_name[BP_GROIN]
 		lower_body?.register_tail_grip()
 
+	// Select after registration so limb creation order cannot leave an extra grip active.
+	var/list/starting_slots = list(BP_L_HAND) | H.get_primary_held_item_slots()
+	for(var/slot in starting_slots)
+		if(H.select_held_item_slot(slot))
+			break
+
 	for(var/organ_tag in has_organ)
 		var/organ_type = has_organ[organ_tag]
 		var/obj/item/organ/O = new organ_type(H,1)

@@ -8,6 +8,11 @@ Each stage of the grab is a child of the grab datum for that grab type. For norm
 there's /singleton/grab/normal/passive, /singleton/grab/normal/aggressive etc. and they
 get their general behaviours from their parent /singleton/grab/normal.
 
+Grab intent starts grips on movable objects and mobs. Ctrl-click also creates
+a grip, or releases an existing grip on the target. After registering a humanoid
+body's hand slots, initial selection prefers the left hand, then another hand in
+the primary pair.
+
 State changes go through `/obj/item/grab/proc/change_grab_state()`. The grab object
 owns its state version, action guards, and participant signals. The singleton
 contains shared behavior only. A transition invalidates pending actions, calls the
@@ -99,10 +104,11 @@ handedness, registration order, and `restricted_grasp_slots`, so full and restri
 hands can use the same configuration. Other living mob types can override
 `get_held_item_slot_pairs()` to provide their own pairs.
 
-When storage is open, all non-primary slots and their held items shift upward by
-the same pixel offset to clear the panel. Additional rows preserve their relative
-spacing, and closing storage restores the saved positions. Custom primary slot
-IDs work without changing the HUD code.
+Extra slots normally sit just above the main hands. All non-primary slots and
+their held items shift upward together to clear visible gun controls or open
+storage, whichever is higher. Additional rows preserve their relative spacing;
+hiding gun controls or closing storage returns them to the lowest clear position.
+Custom primary slot IDs work without changing the HUD code.
 
 Rebuilds preserve one button per slot; deleting
 the HUD deletes its hand buttons.
@@ -150,7 +156,7 @@ Before release, validate these scenarios in game:
 
 Vaurca species inheriting `/datum/species/bug` have four playable hands. The upper
 graspers share their side's arm parent and existing hand artwork, with distinct
-organ tags, inventory slots, and HUD buttons above the swap/gun-control row.
+organ tags, inventory slots, and HUD buttons above the main hands or gun controls.
 Left/right limb mappings include both graspers on each side. Dedicated upper-hand
 art remains a visual follow-up; runtime validation is still required. Dragging
 injuries remain a separate gameplay change; this implementation adds no damage.
