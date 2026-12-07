@@ -21,6 +21,14 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/projectiletype
 	var/projectilesound
 	var/casingtype
+	/// Optional carried gun. When configured, the mob uses its actual ammunition.
+	var/obj/item/gun/projectile/npc_firearm_type
+	var/npc_starting_spare_magazines = 0
+	/// Replenish the gun's default magazine after carried spares run out.
+	var/npc_unlimited_ammo = FALSE
+	var/npc_reload_delay = 2 SECONDS
+	var/obj/item/gun/projectile/npc_firearm
+	var/npc_reloading = FALSE
 	var/attack_delay = DEFAULT_ATTACK_COOLDOWN
 	var/list/friends = list()
 	var/break_stuff_probability = 10
@@ -48,8 +56,27 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 /mob/living/simple_animal/hostile/Initialize()
 	. = ..()
 	setup_target_type_validators()
+	if(npc_firearm_type)
+		npc_firearm = new npc_firearm_type(src)
+		var/magazine_type = npc_firearm.magazine_type
+		if(ispath(magazine_type, /obj/item/ammo_magazine))
+			for(var/index in 1 to npc_starting_spare_magazines)
+				new magazine_type(src)
+
+/mob/living/simple_animal/hostile/IsAdvancedToolUser()
+	return !!npc_firearm_type || ..()
+
+/mob/living/simple_animal/hostile/death(gibbed, deathmessage = "dies!")
+	var/turf/drop_turf = get_turf(src)
+	if(npc_firearm_type && drop_turf)
+		if(npc_firearm?.loc == src)
+			npc_firearm.forceMove(drop_turf)
+		for(var/obj/item/ammo_magazine/magazine in contents)
+			magazine.forceMove(drop_turf)
+	return ..()
 
 /mob/living/simple_animal/hostile/Destroy()
+	npc_firearm = null
 	GLOB.move_manager.stop_looping(src)
 	unset_last_found_target()
 	friends.Cut()
@@ -410,6 +437,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 
 	if(!isturf(loc) || captured)
 		return
+	if(npc_firearm_type)
+		return AIRangedAttack(target)
 
 	if(QDELETED(target))
 		LoseTarget()
@@ -459,10 +488,36 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 /mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user)
 	if(!isturf(loc))
 		return
+	if(npc_firearm_type)
+		if(stat == CONSCIOUS && !incapacitated(INCAPACITATION_ALL) && !npc_reloading && npc_firearm?.loc == src && !npc_firearm.jam_num && npc_firearm.get_ammo())
+			if(!QDELETED(target) && see_target(target) && AICheckFire(target, TRUE))
+				npc_firearm.fire_gun(target, src)
+		return
 	Shoot(target, location, user)
 	if(casingtype)
 		new casingtype(loc)
 		playsound(src, SFX_CASING_DROP, 50, TRUE)
+
+/mob/living/simple_animal/hostile/proc/finish_npc_reload()
+	npc_reloading = FALSE
+	if(stat != CONSCIOUS || incapacitated(INCAPACITATION_ALL) || !isturf(loc) || npc_firearm?.loc != src || npc_firearm.get_ammo())
+		return
+	var/obj/item/ammo_magazine/magazine = npc_firearm.find_reload_magazine(contents)
+	if(!magazine)
+		var/magazine_type = npc_unlimited_ammo ? npc_firearm.get_default_reload_magazine_type() : null
+		if(!magazine_type)
+			return
+		magazine = new magazine_type(src)
+		// A virtual reserve replaces the empty magazine without issuing extra loot.
+		QDEL_NULL(npc_firearm.ammo_magazine)
+	if(npc_firearm.ammo_magazine)
+		npc_firearm.unload_ammo(src, drop_mag = TRUE)
+	npc_firearm.load_ammo(magazine, src)
+	if(npc_firearm.ammo_magazine == magazine && npc_firearm.persistent_chamber)
+		npc_firearm.chamber_locked_open = FALSE
+		npc_firearm.feed_chamber()
+		npc_firearm.update_icon()
+		npc_firearm.update_maptext()
 
 /mob/living/simple_animal/hostile/proc/Shoot(var/target, var/start, var/mob/user, var/bullet = 0)
 	if(target == start)

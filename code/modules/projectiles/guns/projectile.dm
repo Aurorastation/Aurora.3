@@ -272,13 +272,40 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	return cached_casing_gravity
 
 
+/// Checks magazine or speedloader compatibility independently of the current ammo count.
+/obj/item/gun/projectile/proc/accepts_ammo_magazine(obj/item/ammo_magazine/magazine)
+	return (load_method & magazine.mag_type) && caliber == magazine.caliber && (!allowed_magazines || is_type_in_list(magazine, allowed_magazines))
+
+/// Finds a compatible, nonempty detachable magazine in the supplied inventory.
+/obj/item/gun/projectile/proc/find_reload_magazine(list/inventory)
+	for(var/obj/item/ammo_magazine/magazine in inventory)
+		if(magazine.mag_type == MAGAZINE && length(magazine.stored_ammo) && accepts_ammo_magazine(magazine))
+			return magazine
+	return null
+
+/// Returns the default detachable magazine type if it spawns loaded and fits this gun.
+/obj/item/gun/projectile/proc/get_default_reload_magazine_type()
+	var/obj/item/ammo_magazine/default_magazine = magazine_type
+	if(!(load_method & MAGAZINE) || !ispath(default_magazine, /obj/item/ammo_magazine))
+		return null
+	if(initial(default_magazine.mag_type) != MAGAZINE || initial(default_magazine.caliber) != caliber)
+		return null
+	if(allowed_magazines && !is_path_in_list(default_magazine, allowed_magazines))
+		return null
+	var/round_count = initial(default_magazine.initial_ammo)
+	if(isnull(round_count))
+		round_count = initial(default_magazine.max_ammo)
+	if(round_count <= 0 || !ispath(initial(default_magazine.ammo_type), /obj/item/ammo_casing))
+		return null
+	return default_magazine
+
 //Attempts to load A into src, depending on the type of thing being loaded and the load_method
 //Maybe this should be broken up into separate procs for each load method?
 /obj/item/gun/projectile/proc/load_ammo(var/obj/item/A, mob/user)
 	var/internal_capacity = max_shells - (persistent_chamber && chamber_from_internal_feed && chambered ? 1 : 0)
 	if(istype(A, /obj/item/ammo_magazine))
 		var/obj/item/ammo_magazine/AM = A
-		if(!(load_method & AM.mag_type) || caliber != AM.caliber || (allowed_magazines && !is_type_in_list(A, allowed_magazines)))
+		if(!accepts_ammo_magazine(AM))
 			to_chat(user,SPAN_WARNING("[AM] won't load into [src]!"))
 			return
 		switch(AM.mag_type)

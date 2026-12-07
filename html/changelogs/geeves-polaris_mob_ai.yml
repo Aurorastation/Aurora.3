@@ -1,6 +1,8 @@
 author: Geeves, GeneralCamo
 delete-after: True
 changes:
+  - rscadd: "Hostile NPCs can use carried firearms and reload from compatible magazines, and fall back to melee when out of ammunition."
+  - rscadd: "NPC loadouts can opt into unlimited ammunition reserves while keeping normal magazine sizes and reload delays."
   - refactor: "Removed remaining byond walk procs in favor of our own."
   - rscadd: "Ported Polaris-style AI holders to simple animals and slimes, improving their movement, targeting, combat, retaliation, social behavior, and specialized abilities."
   - rscadd: "Added Summon Monitor Ward for Technomancers. The drone reports nearby creatures, alerts its summoner when attacked, and disrupts active hardsuit cloaks."
