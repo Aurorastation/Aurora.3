@@ -128,6 +128,9 @@
 	. += ..()
 	. += "There [(stored_ammo.len == 1)? "is" : "are"] <b>[stored_ammo.len] round\s</b> left!"
 
+/obj/item/ammo_magazine/proc/is_detachable_magazine()
+	return mag_type == MAGAZINE
+
 /obj/item/ammo_magazine/Initialize()
 	. = ..()
 	if(multiple_sprites)

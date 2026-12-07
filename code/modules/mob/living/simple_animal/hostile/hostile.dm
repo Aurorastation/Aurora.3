@@ -595,7 +595,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		ammo = new magazine_type(src)
 		// A virtual reserve replaces the empty magazine without issuing extra loot.
 		QDEL_NULL(npc_firearm.ammo_magazine)
-	if(istype(ammo, /obj/item/ammo_casing) && !(npc_firearm.load_method & SINGLE_CASING))
+	if(istype(ammo, /obj/item/ammo_casing) && !npc_firearm.accepts_loose_rounds())
 		var/obj/item/ammo_magazine/refill = find_npc_casing_magazine(ammo)
 		if(!refill)
 			return
@@ -604,7 +604,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 			return
 		ammo = refill == npc_firearm.ammo_magazine ? null : refill
 	var/obj/item/ammo_magazine/magazine = ammo
-	if(istype(magazine) && magazine.mag_type == MAGAZINE && npc_firearm.ammo_magazine)
+	if(istype(magazine) && magazine.is_detachable_magazine() && npc_firearm.ammo_magazine)
 		npc_firearm.unload_ammo(src, drop_mag = TRUE)
 	if(ammo)
 		npc_firearm.load_ammo(ammo, src)
@@ -630,7 +630,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		var/obj/item/ammo_casing/casing = ammo
 		if(casing.caliber != npc_firearm.caliber || QDELETED(casing.BB))
 			return FALSE
-		return (npc_firearm.load_method & SINGLE_CASING) || find_npc_casing_magazine(casing)
+		return npc_firearm.accepts_loose_rounds() || find_npc_casing_magazine(casing)
 	return FALSE
 
 /// A magazine-fed gun can reuse its empty magazine if the NPC finds a loose round.

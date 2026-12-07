@@ -127,6 +127,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 
 /// Inspect the next round without drawing it from the feed.
 /obj/item/gun/projectile/proc/peek_next_projectile()
+	RETURN_TYPE(/obj/projectile)
 	if(persistent_chamber)
 		return chambered?.BB
 	var/obj/item/ammo_casing/casing = loaded.len ? loaded[1] : ammo_magazine?.stored_ammo?[1]
@@ -282,6 +283,9 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 /// Checks magazine or speedloader compatibility independently of the current ammo count.
 /obj/item/gun/projectile/proc/accepts_ammo_magazine(obj/item/ammo_magazine/magazine)
 	return (load_method & magazine.mag_type) && caliber == magazine.caliber && (!allowed_magazines || is_type_in_list(magazine, allowed_magazines))
+
+/obj/item/gun/projectile/proc/accepts_loose_rounds()
+	return (load_method & SINGLE_CASING) != 0
 
 /// Finds a compatible, nonempty detachable magazine in the supplied inventory.
 /obj/item/gun/projectile/proc/find_reload_magazine(list/inventory)
