@@ -65,11 +65,10 @@
 	on_target_acquired(new_target, old_target)
 	if(target != new_target)
 		return TRUE
-	emit_context(say_list?.say_got_target, new_target)
-
 	if(!urgent && should_threaten(new_target))
 		set_stance(AI_STANCE_ALERT)
 	else
+		emit_context(say_list?.say_got_target, new_target)
 		set_stance(within_range(target) ? AI_STANCE_FIGHT : AI_STANCE_APPROACH)
 	return TRUE
 

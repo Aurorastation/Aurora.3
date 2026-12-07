@@ -115,7 +115,8 @@
 
 	threatening = FALSE
 	last_conflict_time = world.time
-	emit_context(say_list?.say_escalate, target)
+	if(!emit_context(say_list?.say_escalate, target))
+		emit_context(say_list?.say_got_target, target)
 	play_context_sound(say_list?.attack_sound, target)
 	set_stance(within_range(target) ? AI_STANCE_FIGHT : AI_STANCE_APPROACH)
 
