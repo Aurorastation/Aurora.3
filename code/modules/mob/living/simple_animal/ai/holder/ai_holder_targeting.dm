@@ -76,7 +76,7 @@
 	if(!target)
 		return remove_target()
 
-	if(can_attack(target, FALSE) && target_last_seen_turf && intelligence_level >= AI_INTELLIGENCE_NORMAL)
+	if(can_attack(target, FALSE) && target_last_seen_turf && get_intelligence_level() >= AI_INTELLIGENCE_NORMAL)
 		var/atom/old_target = target
 		target = null
 		lose_target_time = world.time

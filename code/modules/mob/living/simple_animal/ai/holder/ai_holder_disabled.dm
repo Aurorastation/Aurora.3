@@ -39,7 +39,7 @@
 	if(!isturf(holder.loc) || world.time < next_movement)
 		return
 
-	if(intelligence_level >= AI_INTELLIGENCE_SMART)
+	if(get_intelligence_level() >= AI_INTELLIGENCE_SMART)
 		for(var/direction in GLOB.cardinals)
 			var/turf/test_turf = get_step(holder, direction)
 			if(!holder.AIIsSafeTurf(test_turf))

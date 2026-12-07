@@ -145,7 +145,7 @@
 	holder.AIMove(chosen_step)
 
 /datum/ai_holder/proc/check_use_ladder()
-	if(QDELETED(holder) || !holder.AICanMove() || !target || can_see_target(target) || intelligence_level < AI_INTELLIGENCE_SMART)
+	if(QDELETED(holder) || !holder.AICanMove() || !target || can_see_target(target) || get_intelligence_level() < AI_INTELLIGENCE_SMART)
 		return FALSE
 	var/obj/structure/ladder/ladder = locate() in get_turf(holder)
 	if(!ladder || !holder.may_climb_ladders(ladder))

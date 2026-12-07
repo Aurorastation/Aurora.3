@@ -7,7 +7,7 @@
 	if(!holder.AICheckRangedAttack(target_last_seen_turf) || conserve_ammo)
 		if(get_dist(holder, target_last_seen_turf) > 1)
 			return give_destination(target_last_seen_turf, 1, TRUE)
-		if(melee_on_tile(target_last_seen_turf) != AI_ATTACK_SUCCESS && intelligence_level >= AI_INTELLIGENCE_NORMAL)
+		if(melee_on_tile(target_last_seen_turf) != AI_ATTACK_SUCCESS && get_intelligence_level() >= AI_INTELLIGENCE_NORMAL)
 			var/atom/escape_route = find_escape_route()
 			if(escape_route)
 				return give_destination(get_turf(escape_route), 0, TRUE)
@@ -40,6 +40,7 @@
 	return AI_ATTACK_FAILED
 
 /datum/ai_holder/proc/find_escape_route()
+	var/is_smart = get_intelligence_level() >= AI_INTELLIGENCE_SMART
 	var/list/closest_routes = list()
 	var/closest_distance = vision_range + 1
 	for(var/atom/route in view(vision_range, holder))
@@ -49,9 +50,9 @@
 			continue
 		if(istype(route, /obj/structure/machinery/door))
 			var/obj/structure/machinery/door/door = route
-			if(door.glass || (door.density && intelligence_level < AI_INTELLIGENCE_SMART))
+			if(door.glass || (door.density && !is_smart))
 				continue
-		if(istype(route, /obj/structure/ladder) && intelligence_level < AI_INTELLIGENCE_SMART)
+		if(istype(route, /obj/structure/ladder) && !is_smart)
 			continue
 		var/route_distance = get_dist(holder, route)
 		if(route_distance < closest_distance)

@@ -239,10 +239,17 @@
 /datum/ai_holder/simple_animal/humanoid/android/hostile
 
 /datum/ai_holder/simple_animal/hivebot
+	intelligence_level = AI_INTELLIGENCE_DUMB
 	hostile = TRUE
 	retaliate = TRUE
 	cooperative = TRUE
 	say_list_type = /datum/ai_say_list/hivebot
+
+/datum/ai_holder/simple_animal/hivebot/get_intelligence_level()
+	var/mob/living/simple_animal/hostile/hivebot/bot = holder
+	if(istype(bot) && bot.get_linked_commander())
+		return AI_INTELLIGENCE_SMART
+	return ..()
 
 /datum/ai_holder/simple_animal/hivebot/ranged
 	pointblank = TRUE
