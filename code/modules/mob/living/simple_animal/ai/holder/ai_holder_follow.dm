@@ -5,6 +5,8 @@
 	if(!new_leader)
 		lose_follow()
 		return FALSE
+	if(new_leader != leader)
+		forget_path()
 	leader = new_leader
 	follow_until_time = follow_for ? world.time + follow_for : 0
 	set_stance(AI_STANCE_FOLLOW)
@@ -23,16 +25,16 @@
 	if(follow_until_time && world.time > follow_until_time)
 		lose_follow()
 		return FALSE
-	return get_dist(holder, leader) > follow_distance
+	return holder.z != leader.z || get_dist(holder, leader) > follow_distance
 
 /datum/ai_holder/proc/walk_to_leader()
-	if(QDELETED(leader) || holder.z != leader.z)
+	if(QDELETED(leader) || (holder.z != leader.z && !holder.AICanPathAcrossZ()))
 		lose_follow()
 		return
 	if(follow_until_time && world.time > follow_until_time)
 		lose_follow()
 		return
-	if(get_dist(holder, leader) <= follow_distance)
+	if(holder.z == leader.z && get_dist(holder, leader) <= follow_distance)
 		give_up_movement()
 		set_stance(AI_STANCE_IDLE)
 		return
