@@ -1,6 +1,10 @@
 author: Geeves, GeneralCamo
 delete-after: True
 changes:
+  - rscadd: "Hivebot beacons can warp in a Logistics unit after a minute and then a Commander at least 45 seconds later."
+  - rscadd: "Hivebot Overseers now rally nearby allies and boost their movement and attack speed more than standard commanders."
+  - rscadd: "Commandable NPCs acknowledge or refuse orders, and supported NPC profiles play warning and stand-down sounds."
+  - rscadd: "Added commander and logistics hivebots. Commanders rally allies, and logistics units briefly overcharge an allied hivebot to boost its movement and attack speed."
   - rscadd: "Hostile NPCs can use carried firearms and reload from compatible magazines, and fall back to melee when out of ammunition."
   - rscadd: "NPC loadouts can opt into unlimited ammunition reserves while keeping normal magazine sizes and reload delays."
   - refactor: "Removed remaining byond walk procs in favor of our own."

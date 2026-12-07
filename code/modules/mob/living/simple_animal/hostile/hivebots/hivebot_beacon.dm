@@ -4,6 +4,8 @@
 #define BOMBER 4
 #define GUARDIAN 8
 #define HARVESTER 16
+#define LOGISTICS 32
+#define COMMANDER 64
 
 /datum/ai_holder/simple_animal/hivebot/beacon
 	stand_ground = TRUE
@@ -130,6 +132,12 @@
 	var/activated = 0
 	/// Only the next animation stage is queued; Destroy cancels it immediately.
 	var/activation_timer
+	/// Delay from activation before the first support bot is eligible to spawn.
+	var/logistics_reinforcement_delay = 1 MINUTE
+	/// Delay measured from the logistics unit's actual spawn.
+	var/commander_reinforcement_delay = 45 SECONDS
+	var/next_support_reinforcement = LOGISTICS
+	var/support_reinforcement_at
 
 	///Boolean, if the maximum number of bots has been reached, internal use only
 	VAR_PRIVATE/maximum_linked_and_alive_hivebots_reached
@@ -295,6 +303,9 @@
 		QDEL_IN(src, 0)
 		return
 
+	if(isnull(support_reinforcement_at))
+		support_reinforcement_at = world.time + logistics_reinforcement_delay
+
 	if(linked_bots.len < maximum_linked_and_alive_hivebots)
 		visible_message(SPAN_WARNING("[src] radiates with energy!"))
 
@@ -316,6 +327,8 @@
 
 		if(guard_amt == 4 && !harvester_amt && stance == HOSTILE_STANCE_IDLE && prob(10))
 			bot_type = HARVESTER
+		if(next_support_reinforcement && world.time >= support_reinforcement_at)
+			bot_type = next_support_reinforcement
 
 		if(latest_area != get_area(src))
 			generate_warp_destinations()
@@ -349,6 +362,15 @@
 			if(HARVESTER)
 				Destination = pick(close_destinations)
 				latest_child = new /mob/living/simple_animal/hostile/retaliate/hivebotharvester(Destination, src)
+			if(LOGISTICS)
+				Destination = pick(close_destinations)
+				latest_child = new /mob/living/simple_animal/hostile/hivebot/support/logistics(Destination, src)
+				next_support_reinforcement = COMMANDER
+				support_reinforcement_at = world.time + commander_reinforcement_delay
+			if(COMMANDER)
+				Destination = pick(close_destinations)
+				latest_child = new /mob/living/simple_animal/hostile/hivebot/support/commander(Destination, src)
+				next_support_reinforcement = null
 
 		linked_bots += latest_child //Adds the spawned hivebot to the list of the beacon's children.
 		latest_child.faction = faction
@@ -384,3 +406,5 @@
 #undef BOMBER
 #undef GUARDIAN
 #undef HARVESTER
+#undef LOGISTICS
+#undef COMMANDER
