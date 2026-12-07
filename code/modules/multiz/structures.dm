@@ -162,7 +162,7 @@
 	var/turf/T = get_turf(target_ladder)
 	var/turf/LAD = get_turf(src)
 	var/direction = UP
-	if(istype(target_ladder, target_down))
+	if(target_ladder == target_down)
 		direction = DOWN
 	if(!LAD.CanZPass(M, direction))
 		to_chat(M, SPAN_NOTICE("\The [LAD.GetZPassBlocker()] is blocking \the [src]."))
@@ -298,6 +298,15 @@
 	if(ishuman(climber))
 		playsound(src, 'sound/effects/stairs_step.ogg', 50)
 		playsound(landing, 'sound/effects/stairs_step.ogg', 50)
+
+	return TRUE
+
+/obj/structure/stairs/proc/move_on_stairs(atom/movable/mover, turf/target)
+	if(!mover.forceMove(target))
+		return FALSE
+	if(ishuman(mover))
+		playsound(src, 'sound/effects/stairs_step.ogg', 50)
+		playsound(target, 'sound/effects/stairs_step.ogg', 50)
 	return TRUE
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)

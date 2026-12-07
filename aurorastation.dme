@@ -144,7 +144,6 @@
 #include "code\__DEFINES\ship_weapons.dm"
 #include "code\__DEFINES\shuttle.dm"
 #include "code\__DEFINES\si.dm"
-#include "code\__DEFINES\simple_mob_ai.dm"
 #include "code\__DEFINES\singletons.dm"
 #include "code\__DEFINES\simple_mob_ai.dm"
 #include "code\__DEFINES\skills.dm"
