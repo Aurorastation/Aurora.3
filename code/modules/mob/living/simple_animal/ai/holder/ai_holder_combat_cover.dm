@@ -4,7 +4,7 @@
 /datum/ai_holder/proc/can_seek_combat_cover(atom/attacker)
 	if(!seeks_cover || intelligence_level < min_cover_intelligence || QDELETED(holder) || QDELETED(attacker))
 		return FALSE
-	if(target != attacker || stand_ground || commanding_spell || combat_cover || world.time < next_cover_search || (holder.client && !autopilot))
+	if(target != attacker || stand_ground || commanding_spell || combat_cover || cover_fire_order || world.time < next_cover_search || (holder.client && !autopilot))
 		return FALSE
 	return holder.AICanMove() && holder.AICheckRangedAttack(attacker)
 
@@ -67,6 +67,7 @@
 		path = best_path
 		// Reserve this tile for this search so responding allies spread out.
 		cover_scores[best_tile] = -INFINITY
+		request_covering_fire()
 
 /datum/ai_holder/proc/combat_cover_score(turf/candidate, obj/projectile/shot, list/tanks, list/cover_scores)
 	if(candidate in cover_scores)
@@ -131,4 +132,49 @@
 	cover_until = min(cover_until, world.time + 2 SECONDS)
 	if(can_attack(target) && holder.AICheckRangedAttack(target) && get_dist(holder, target) <= max_range(target) && (!firing_lanes || test_projectile_safety(target)))
 		ranged_attack(target)
+	return TRUE
+
+/// Short-lived order to hold a firing position while one ally moves into cover.
+/datum/ai_cover_fire_order
+	var/datum/weakref/moving_ally
+	var/turf/landing
+	var/expires_at
+
+/datum/ai_cover_fire_order/New(datum/ai_holder/mover, turf/destination)
+	moving_ally = WEAKREF(mover)
+	landing = destination
+	expires_at = world.time + 3 SECONDS
+	return ..()
+
+/datum/ai_cover_fire_order/proc/can_fire(datum/ai_holder/shooter, atom/target)
+	if(QDELETED(shooter?.holder) || shooter.cover_fire_order != src || world.time >= expires_at || QDELETED(target))
+		return FALSE
+	var/datum/ai_holder/mover = moving_ally?.resolve()
+	if(QDELETED(mover?.holder) || mover.stance != AI_STANCE_REPOSITION || mover.destination != landing || mover.combat_cover != landing)
+		return FALSE
+	return mover.holder.loc != landing && mover.target == target && shooter.target == target && shooter.can_attack(target) && !shooter.commanding_spell && shooter.holder.AICanCoverFire(target) && get_dist(shooter.holder, target) <= shooter.max_range(target)
+
+/datum/ai_holder/proc/request_covering_fire()
+	if(QDELETED(holder) || QDELETED(target))
+		return
+	for(var/mob/living/ally in view(vision_range, holder))
+		if(ally == holder || ally.client || !holder.AIIsAlly(ally))
+			continue
+		var/datum/ai_holder/shooter = ally.ai_holder
+		if(!shooter?.seeks_cover || shooter.target != target || shooter.cover_fire_order || shooter.combat_cover || shooter.commanding_spell)
+			continue
+		if(shooter.stance != AI_STANCE_FIGHT && shooter.stance != AI_STANCE_APPROACH)
+			continue
+		if(!shooter.can_act() || !shooter.can_attack(target) || !ally.AICanCoverFire(target) || get_dist(ally, target) > shooter.max_range(target) || !ally.AICheckFire(target, TRUE))
+			continue
+		shooter.cover_fire_order = new(src, combat_cover)
+		return
+
+/datum/ai_holder/proc/handle_covering_fire()
+	if(!cover_fire_order)
+		return FALSE
+	if(!cover_fire_order.can_fire(src, target) || is_disabled() || should_flee() || !holder.AICheckFire(target, TRUE))
+		cover_fire_order = null
+		return FALSE
+	ranged_attack(target)
 	return TRUE

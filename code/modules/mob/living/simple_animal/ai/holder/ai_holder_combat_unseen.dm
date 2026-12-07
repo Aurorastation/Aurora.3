@@ -22,12 +22,12 @@
 	if(!targeted_turf || get_dist(holder, targeted_turf) > max_range(targeted_turf))
 		return AI_ATTACK_FAILED
 	var/turf/actual_target = pick(RANGE_TURFS(2, targeted_turf))
-	on_engagement(actual_target)
-	if(firing_lanes && !holder.AICheckFire(actual_target, conserve_ammo))
-		var/turf/random_step = get_step(holder, pick(GLOB.cardinals))
-		holder.AIMove(random_step)
-		holder.face_atom(actual_target)
+	if(!actual_target || get_dist(holder, actual_target) > max_range(actual_target))
 		return AI_ATTACK_FAILED
+	if(firing_lanes && !holder.AICheckFire(actual_target, conserve_ammo))
+		reposition_for_firing_lane(actual_target)
+		return AI_ATTACK_FAILED
+	on_engagement(actual_target)
 	return ranged_attack(actual_target)
 
 /datum/ai_holder/proc/melee_on_tile(turf/targeted_turf)
