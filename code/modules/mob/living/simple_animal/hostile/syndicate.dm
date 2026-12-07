@@ -120,7 +120,8 @@
 	projectilesound = 'sound/weapons/gunshot/gunshot_light.ogg'
 	projectiletype = /obj/projectile/bullet/pistol/medium
 
-	weapon1 = /obj/item/gun/projectile/automatic/c20r
+	npc_firearm_type = /obj/item/gun/projectile/automatic/c20r
+	npc_starting_spare_magazines = 1
 
 /mob/living/simple_animal/hostile/syndicate/ranged/space
 	icon_state = "syndicaterangedpsace"
