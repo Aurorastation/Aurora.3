@@ -13,3 +13,4 @@ changes:
   - rscadd: "Added Summon Monitor Ward for Technomancers. The drone reports nearby creatures, alerts its summoner when attacked, and disrupts active hardsuit cloaks."
   - rscadd: "Added Control for Technomancers. It lets them temporarily command AI-controlled creatures to move or attack."
   - rscadd: "Technomancers can now move an existing Illusion by targeting a tile. The scepter makes the illusion solid enough to intercept attacks."
+  - bugfix: "Fix issues with simplemob corpses not showing their correct icon for a few moments."
