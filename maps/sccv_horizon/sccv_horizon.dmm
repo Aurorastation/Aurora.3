@@ -398,6 +398,16 @@
 	},
 /turf/simulated/floor/lino,
 /area/horizon/service/chapel/main)
+"acs" = (
+/obj/effect/floor_decal/industrial/hatch/red,
+/obj/structure/machinery/disposal,
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/full{
+	temperature = 278
+	},
+/area/horizon/service/kitchen/freezer)
 "act" = (
 /obj/effect/landmark/thunderdome2,
 /obj/structure/machinery/camera/network/thunder{
@@ -31386,9 +31396,6 @@
 /area/horizon/medical/reception)
 "dWj" = (
 /obj/structure/table/stone/marble,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
 /obj/structure/machinery/reagentgrinder{
 	pixel_y = 1;
 	pixel_x = 8
@@ -38534,6 +38541,7 @@
 /obj/structure/machinery/power/apc/west,
 /obj/structure/cable/green,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/horizon/service/kitchen/freezer)
 "eSI" = (
@@ -46774,9 +46782,6 @@
 /turf/simulated/wall/shuttle/scc_space_ship/cardinal,
 /area/horizon/security/firing_range)
 "fXw" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
@@ -46796,6 +46801,9 @@
 	},
 /obj/structure/cable/green{
 	icon_state = "1-4"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
 	},
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/bar/backroom)
@@ -48331,6 +48339,7 @@
 /obj/effect/floor_decal/spline/plain/corner/grey{
 	dir = 1
 	},
+/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/freezer{
 	name = "cold storage tiles";
 	temperature = 278
@@ -71489,11 +71498,11 @@
 /area/horizon/rnd/xenobiology/xenoflora)
 "jgH" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
 /obj/effect/floor_decal/spline/plain/green{
 	dir = 10
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
 	},
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/bar/backroom)
@@ -72569,6 +72578,9 @@
 /obj/effect/floor_decal/spline/plain/green,
 /obj/structure/cable/green{
 	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
 	},
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/bar/backroom)
@@ -98775,6 +98787,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/bar/backroom)
 "mEa" = (
@@ -109063,9 +109078,6 @@
 /turf/simulated/floor/tiled,
 /area/horizon/rnd/hallway/secondary)
 "nVa" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/chem_heater,
 /obj/structure/machinery/firealarm/west,
@@ -132195,6 +132207,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/grey,
+/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278
 	},
@@ -138936,6 +138949,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/bar/backroom)
 "rKv" = (
@@ -140324,7 +140340,6 @@
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment{
-	dir = 8;
 	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/tiled/freezer{
@@ -156086,6 +156101,16 @@
 /obj/effect/floor_decal/spline/fancy/wood,
 /turf/simulated/floor/holofloor/lino,
 /area/horizon/holodeck/source_courtroom)
+"tTh" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 6
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/exterior)
 "tTn" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -168791,9 +168816,6 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/wing/starboard/far)
 "vxY" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
 /obj/effect/floor_decal/industrial/outline_straight/service{
 	dir = 8
 	},
@@ -170148,6 +170170,16 @@
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/commissary)
+"vGL" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 10
+	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped,
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/exterior)
 "vGM" = (
 /turf/simulated/wall/elevator,
 /area/centcom/legion)
@@ -176188,8 +176220,6 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/spline/plain/corner/grey,
-/obj/structure/disposalpipe/trunk,
-/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/tiled/freezer{
 	name = "cold storage tiles";
 	temperature = 278
@@ -284845,8 +284875,8 @@ dbd
 czM
 dbd
 dbd
-dbd
-hoE
+hjP
+jdz
 eSV
 eSV
 eSV
@@ -285104,7 +285134,7 @@ khx
 mgm
 pyI
 tGt
-dbd
+hjP
 rRl
 hjP
 hjP
@@ -286394,7 +286424,7 @@ aYa
 uQw
 pyI
 pyI
-uYQ
+ayE
 eSV
 eSV
 eSV
@@ -286651,7 +286681,7 @@ kaB
 mwq
 pyI
 bxu
-lEF
+tTh
 eSV
 eSV
 eSV
@@ -287936,7 +287966,7 @@ nhT
 mCT
 pyI
 yaF
-hoE
+vGL
 eSV
 eSV
 eSV
@@ -292305,7 +292335,7 @@ eby
 eby
 eby
 xUt
-uYQ
+ayE
 eSV
 eSV
 eSV
@@ -292560,7 +292590,7 @@ rSs
 giD
 eSD
 qSg
-sjt
+acs
 cHP
 uYQ
 eSV
@@ -293076,7 +293106,7 @@ sjt
 sjt
 nxk
 nxk
-uYQ
+ayE
 eSV
 eSV
 eSV
@@ -293333,7 +293363,7 @@ fYO
 nxk
 nxk
 pWB
-lEF
+tTh
 eSV
 eSV
 eSV
@@ -293589,7 +293619,7 @@ nJe
 nxk
 nxk
 pWB
-lEF
+tTh
 eSV
 eSV
 eSV
@@ -293845,7 +293875,7 @@ inw
 inw
 nxk
 pWB
-lEF
+tTh
 eSV
 eSV
 eSV
@@ -294100,8 +294130,8 @@ hCm
 hCm
 hCm
 bEE
-hCm
-lEF
+xKD
+tTh
 eSV
 eSV
 eSV
