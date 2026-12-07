@@ -33,6 +33,13 @@
 	/// Active timer ID for advancing the voice alarm queue.
 	var/voice_alarm_timer_id
 
+	/// Units of pilot blood pooled inside a closed cockpit.
+	var/stored_cockpit_blood = 0
+	/// Cached blood data from the bleeding pilot for spilling when opened.
+	var/list/stored_cockpit_blood_data
+	/// Whether the stored cockpit fluid is synthetic oil rather than organic blood.
+	var/stored_cockpit_blood_is_synth = FALSE
+
 	var/obj/item/radio/exosuit/radio
 	var/obj/structure/machinery/camera/camera
 	/// Whether pilots want the external camera to broadcast while its hardware is functional
@@ -170,6 +177,7 @@
 		voice_alarm_timer_id = null
 	voice_alarm_queue = null
 	voice_alarm_cooldowns = null
+	stored_cockpit_blood_data = null
 	QDEL_NULL(hud_power_control)
 
 	QDEL_NULL(camera)

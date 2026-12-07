@@ -137,6 +137,7 @@
 	explosion(get_turf(loc), 0, 0, 1, 3)
 
 	// Eject the pilot.
+	spill_cockpit_blood()
 	if(LAZYLEN(pilots))
 		hatch_locked = 0 // So they can get out.
 		for(var/mob/pilot in pilots)

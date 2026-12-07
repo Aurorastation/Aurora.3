@@ -278,6 +278,7 @@
 		if(!silent)
 			to_chat(user, SPAN_NOTICE("You climb out of \the [src]."))
 
+	spill_cockpit_blood()
 	user.forceMove(get_turf(src))
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
@@ -777,6 +778,8 @@
 	hatch_closed = !hatch_closed
 	playsound(loc, hatch_closed ? 'sound/effects/metal_close.ogg' : 'sound/effects/air_seal.ogg', 75, 1)
 	to_chat(user, SPAN_NOTICE("You [hatch_closed ? "close" : "open"] the [body.hatch_descriptor]."))
+	if(!hatch_closed)
+		spill_cockpit_blood()
 	hud_open.update_icon()
 	update_icon()
 	return

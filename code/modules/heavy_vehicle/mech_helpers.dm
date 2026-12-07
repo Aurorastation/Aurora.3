@@ -252,3 +252,42 @@
 
 	playsound(src, entry["sound"], 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT + 4))
 	voice_alarm_timer_id = addtimer(CALLBACK(src, PROC_REF(play_next_voice_alarm)), entry["duration"], TIMER_STOPPABLE)
+
+/// Stores pilot blood inside a closed cockpit until it is opened or ejected.
+/mob/living/heavy_vehicle/proc/store_cockpit_blood(var/amt, var/mob/living/carbon/human/donor)
+	if(!amt || !istype(donor))
+		return
+	stored_cockpit_blood += amt
+	stored_cockpit_blood_is_synth = donor.isSynthetic()
+	if(!stored_cockpit_blood_is_synth)
+		var/list/bdata = donor.get_blood_data()
+		if(islist(bdata))
+			stored_cockpit_blood_data = bdata
+
+/// Spills any pooled cockpit blood onto the turf when the hatch opens or the pilot ejects.
+/mob/living/heavy_vehicle/proc/spill_cockpit_blood()
+	if(stored_cockpit_blood <= 0)
+		return
+	var/turf/T = get_turf(src)
+	if(!T)
+		return
+
+	var/amount = stored_cockpit_blood
+	var/list/bdata = stored_cockpit_blood_data
+	var/is_synth = stored_cockpit_blood_is_synth
+	stored_cockpit_blood = 0
+	stored_cockpit_blood_data = null
+	stored_cockpit_blood_is_synth = FALSE
+
+	var/sourceless = is_synth ? COLOR_OIL : null
+	var/source_arg = is_synth ? null : bdata
+	blood_splatter(T, source_arg, large = (amount >= 10), sourceless_color = sourceless)
+
+	if(amount >= 30)
+		var/turf/front = get_step(T, dir)
+		if(front && !front.density)
+			blood_splatter(front, source_arg, large = TRUE, spray_dir = dir, sourceless_color = sourceless)
+
+	var/hatch_name = body ? body.hatch_descriptor : "cockpit"
+	var/fluid_name = is_synth ? "hydraulic fluid" : "blood"
+	visible_message(SPAN_DANGER("A pool of [fluid_name] spills out of \the [src]'s [hatch_name]!"))
