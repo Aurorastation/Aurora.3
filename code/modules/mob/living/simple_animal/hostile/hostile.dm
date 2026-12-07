@@ -523,17 +523,17 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 			return TRUE
 	return FALSE
 
-/mob/living/simple_animal/hostile/proc/firing_lane_blocked(turf/from, turf/to, atom/target, turf/origin, shot_pass_flags, shot_phasing)
-	if(to.density && to != target && !(shot_phasing & to.pass_flags_self))
+/mob/living/simple_animal/hostile/proc/firing_lane_blocked(turf/previous_turf, turf/next_turf, atom/target, turf/origin, shot_pass_flags, shot_phasing)
+	if(next_turf.density && next_turf != target && !(shot_phasing & next_turf.pass_flags_self))
 		return TRUE
-	for(var/turf/side as anything in list(from, to))
-		var/crossing_dir = get_dir(side, side == from ? to : from)
+	for(var/turf/side as anything in list(previous_turf, next_turf))
+		var/crossing_dir = get_dir(side, side == previous_turf ? next_turf : previous_turf)
 		for(var/obj/obstacle in side)
 			if(obstacle == target || (shot_phasing & obstacle.pass_flags_self))
 				continue
 			if(istype(obstacle, /obj/structure/barricade))
 				var/obj/structure/barricade/barricade = obstacle
-				if(side == to && barricade.barrier_block_chance() >= 100 && get_dist(origin, barricade) > 1)
+				if(side == next_turf && barricade.barrier_block_chance() >= 100 && get_dist(origin, barricade) > 1)
 					return TRUE
 				continue
 			if(!obstacle.density)
@@ -549,7 +549,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				continue
 			if(istype(obstacle, /obj/structure/machinery/door) && !obstacle.opacity && (shot_pass_flags & PASSGLASS) && !istype(obstacle, /obj/structure/machinery/door/window))
 				continue
-			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) ? (obstacle.dir & crossing_dir) : (side == to))
+			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) ? (obstacle.dir & crossing_dir) : (side == next_turf))
 				return TRUE
 	return FALSE
 
