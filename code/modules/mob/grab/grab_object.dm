@@ -243,7 +243,7 @@
 		return FALSE
 	if(user != grabber || !user.Adjacent(target))
 		return FALSE
-	if(!item.align_to_grid(click_parameters))
+	if(!item.align_to_grid(click_parameters, animate = TRUE))
 		return FALSE
 	item.add_fingerprint(user)
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
