@@ -29,7 +29,7 @@
 /obj/item/grenade/Destroy()
 	// Stop all animations to prevent a hard delete.
 	animate(src)
-	walk(src, 0)
+	GLOB.move_manager.stop_looping(src)
 	return ..()
 
 /obj/item/grenade/feedback_hints(mob/user, distance, is_adjacent)
@@ -124,7 +124,7 @@
 		to_chat(victim, SPAN_HIGHDANGER("\The [src] goes off on you!"))
 
 /obj/item/grenade/attack_hand()
-	walk(src, null, null)
+	GLOB.move_manager.stop_looping(src)
 	..()
 	return
 

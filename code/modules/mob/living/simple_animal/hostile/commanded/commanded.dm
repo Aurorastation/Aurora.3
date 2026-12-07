@@ -173,7 +173,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 
 /mob/living/simple_animal/hostile/commanded/proc/attack_command(var/mob/speaker, var/text, var/mob/mob_target)
 	unset_last_found_target() //want me to attack something? Well I better forget my old target.
-	walk_to(src,0)
 	change_stance(HOSTILE_STANCE_IDLE) // Search for an allowed target before trying to attack it.
 	if(trimtext(text) == "attack" || findtext(text,"everyone") || findtext(text,"anybody") || findtext(text, "somebody") || findtext(text, "someone")) //if its just 'attack' then just attack anybody, same for if they say 'everyone', somebody, anybody. Assuming non-pickiness.
 		allowed_targets = list("everyone")//everyone? EVERYONE
@@ -193,14 +192,12 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 	change_stance(COMMANDED_STOP)
 	ai_holder?.set_leader(null)
 	stop_automated_movement = 1
-	walk_to(src, 0)
 	if(emote_hear && emote_hear.len)
 		audible_emote("[pick(emote_hear)].",0)
 	return 1
 
 /mob/living/simple_animal/hostile/commanded/proc/stop_command(var/mob/speaker,var/text)
 	allowed_targets = list()
-	walk_to(src, 0)
 	ai_holder?.set_leader(null)
 	change_stance(HOSTILE_STANCE_IDLE)
 	stop_automated_movement = 0
@@ -222,7 +219,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 			mob_target = targets[1]
 
 	allowed_targets = list()
-	walk_to(src, 0)
 	change_stance(COMMANDED_FOLLOW) //GOT SOMEBODY. BETTER FOLLOW EM.
 	stop_automated_movement = TRUE
 	following_mob_ref = WEAKREF(mob_target)
