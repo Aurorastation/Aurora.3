@@ -61,7 +61,6 @@
 	stand_down_sound = 'sound/weapons/TargetOff.ogg'
 
 /datum/ai_say_list/hivebot
-	speak = list("Resuming task: protect area.", "No threats found.", "Error: no targets found.")
 	emote_hear = list("hums ominously", "whirrs softly", "grinds a gear")
 	emote_see = list("looks around the area", "turns from side to side")
 	say_understood = list("Affirmative.", "Positive.")
@@ -76,7 +75,6 @@
 	stand_down_sound = 'sound/effects/creatures/hivebot/synth_possessed_sigh.ogg'
 
 /datum/ai_say_list/hivebot/commander
-	speak = list("Updating tactical data.", "Triangulating positional data.", "Analyzing protected area.")
 	say_maybe_target = list("Disseminating threat data.", "Requesting observational confirmation.", "Preparing optimal tactic.")
 	say_got_target = list("Uploading target data.", "Calculating optimal threat removal vector.", "Sending engagement order.")
 	say_stand_down = list("Ordering stand-down.", "Sending stand-down order.")
