@@ -2108,6 +2108,10 @@
 /obj/effect/step_trigger/cargo_elevator,
 /turf/simulated/floor/plating/cargo_elevator,
 /area/horizon/hangar/operations)
+"it" = (
+/obj/item/frame/access_button,
+/turf/simulated/floor/plating,
+/area/runtime/floor_one/construction)
 "iv" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/vending/hydronutrients/hydroponics,
@@ -7797,6 +7801,10 @@
 "Pb" = (
 /turf/simulated/floor/reinforced/phoron,
 /area/runtime/floor_one/atmospherics)
+"Pc" = (
+/obj/item/frame/airlock_sensor,
+/turf/simulated/floor/plating,
+/area/runtime/floor_one/construction)
 "Pe" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -9227,6 +9235,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/yellow,
 /turf/simulated/floor/tiled/gridded,
 /area/runtime/floor_one/atmospherics)
+"WL" = (
+/obj/item/frame/airlock_controller,
+/turf/simulated/floor/plating,
+/area/runtime/floor_one/construction)
 "WM" = (
 /obj/effect/floor_decal/spline/fancy/wood,
 /obj/effect/landmark/start{
@@ -17420,10 +17432,10 @@ ir
 fG
 dc
 dt
+fG
 dt
 dt
-dt
-dt
+fG
 dt
 dt
 dt
@@ -17938,7 +17950,7 @@ dt
 dt
 dt
 dt
-dt
+it
 dt
 dt
 dt
@@ -18191,11 +18203,11 @@ jp
 fG
 TT
 dt
+fG
 dt
 dt
-dt
-dt
-dt
+fG
+Pc
 dt
 dt
 dt
@@ -18452,7 +18464,7 @@ dt
 dt
 dt
 dC
-dt
+WL
 dt
 dt
 dt

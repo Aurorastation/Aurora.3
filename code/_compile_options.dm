@@ -96,12 +96,3 @@
 	#define CBT
 #endif //TGS
 
-
-//Poor man's code to try to catch people that are running the codebase without compiling tgui, aka in an unsupported way
-//Basically, this tells you to use a supported compilation as defined in the repo's README
-#if !defined(CBT) && !defined(SPACEMAN_DMM) && !defined(OPENDREAM) && !defined(CIBUILDING)
-	#warn Building with Dream Maker is no longer supported and will result in errors.
-	#warn In order to build, run BUILD.bat in the root directory.
-	#warn Consider switching to VSCode editor instead, where you can press Ctrl+Shift+B to build.
-	#error Not compiling in a supported environment! Use Visual Studio Code or BUILD.bat!
-#endif

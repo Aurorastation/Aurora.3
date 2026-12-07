@@ -92,6 +92,21 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller
 	name = "Airlock Controller"
 	tag_secure = TRUE
+	var/we_work = FALSE
+	var/buildstage
+
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/Initialize(mapload, dir, building = 0)
+	. = ..()
+	if(!building)
+		return
+
+	we_work = TRUE
+	if(dir)
+		src.set_dir(dir)
+	buildstage = 0
+	panel_open = 1
+	pixel_x = ((dir & (NORTH|SOUTH)) ? 0 : (dir == EAST ? 22 : -22))
+	pixel_y = ((dir & (NORTH|SOUTH)) ? (dir == NORTH ? 32 : -19) : 0)
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
