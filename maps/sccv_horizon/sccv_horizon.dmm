@@ -398,16 +398,6 @@
 	},
 /turf/simulated/floor/lino,
 /area/horizon/service/chapel/main)
-"acs" = (
-/obj/effect/floor_decal/industrial/hatch/red,
-/obj/structure/machinery/disposal,
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/full{
-	temperature = 278
-	},
-/area/horizon/service/kitchen/freezer)
 "act" = (
 /obj/effect/landmark/thunderdome2,
 /obj/structure/machinery/camera/network/thunder{
@@ -79013,6 +79003,16 @@
 	icon_state = "beachcorner"
 	},
 /area/horizon/holodeck/source_desert)
+"kfr" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 6
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/exterior)
 "kft" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -99659,6 +99659,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/wing/port/far)
+"mJH" = (
+/obj/effect/floor_decal/industrial/hatch/red,
+/obj/structure/machinery/disposal,
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/full{
+	temperature = 278
+	},
+/area/horizon/service/kitchen/freezer)
 "mJN" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -156101,16 +156111,6 @@
 /obj/effect/floor_decal/spline/fancy/wood,
 /turf/simulated/floor/holofloor/lino,
 /area/horizon/holodeck/source_courtroom)
-"tTh" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 6
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/exterior)
 "tTn" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -170170,16 +170170,6 @@
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/commissary)
-"vGL" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 10
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/exterior)
 "vGM" = (
 /turf/simulated/wall/elevator,
 /area/centcom/legion)
@@ -285134,7 +285124,7 @@ khx
 mgm
 pyI
 tGt
-hjP
+dbd
 rRl
 hjP
 hjP
@@ -286424,7 +286414,7 @@ aYa
 uQw
 pyI
 pyI
-ayE
+uYQ
 eSV
 eSV
 eSV
@@ -286681,7 +286671,7 @@ kaB
 mwq
 pyI
 bxu
-tTh
+lEF
 eSV
 eSV
 eSV
@@ -287966,7 +287956,7 @@ nhT
 mCT
 pyI
 yaF
-vGL
+hoE
 eSV
 eSV
 eSV
@@ -292590,7 +292580,7 @@ rSs
 giD
 eSD
 qSg
-acs
+mJH
 cHP
 uYQ
 eSV
@@ -293363,7 +293353,7 @@ fYO
 nxk
 nxk
 pWB
-tTh
+kfr
 eSV
 eSV
 eSV
@@ -293619,7 +293609,7 @@ nJe
 nxk
 nxk
 pWB
-tTh
+kfr
 eSV
 eSV
 eSV
@@ -293875,7 +293865,7 @@ inw
 inw
 nxk
 pWB
-tTh
+kfr
 eSV
 eSV
 eSV
@@ -294131,7 +294121,7 @@ hCm
 hCm
 bEE
 xKD
-tTh
+kfr
 eSV
 eSV
 eSV
