@@ -27,6 +27,21 @@
 		return FALSE
 	return TRUE
 
+/// Screen out visible obstructions before attempting a step through AIMove.
+/mob/living/proc/AICanStepTo(turf/new_location)
+	var/turf/current_location = loc
+	if(!istype(current_location) || throwing || !AIIsSafeTurf(new_location))
+		return FALSE
+	if(!new_location.CanPass(src, current_location, 1, 0))
+		return FALSE
+	for(var/obj/obstacle in current_location)
+		if(obstacle.density && (obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && !obstacle.CanPass(src, new_location, 1, 0))
+			return FALSE
+	for(var/atom/movable/obstacle as anything in new_location)
+		if(obstacle != src && obstacle.density && !obstacle.CanPass(src, get_step(obstacle, get_dir(obstacle, src)), 1, 0))
+			return FALSE
+	return TRUE
+
 /mob/living/proc/AIMovementDelay()
 	return max(1, movement_delay())
 
@@ -87,10 +102,22 @@
 	return AI_ATTACK_FAILED
 
 /mob/living/proc/AICheckSpecialAttack(atom/target)
-	return FALSE
+	return !isnull(AISelectManeuver(target))
 
 /mob/living/proc/AISpecialAttack(atom/target)
+	var/singleton/maneuver/maneuver = AISelectManeuver(target)
+	if(maneuver && perform_maneuver(maneuver, target))
+		return AI_ATTACK_SUCCESS
 	return AI_ATTACK_FAILED
+
+/mob/living/proc/AISelectManeuver(atom/target)
+	if(QDELETED(target))
+		return null
+	for(var/maneuver_type in available_maneuvers)
+		var/singleton/maneuver/maneuver = GET_SINGLETON(maneuver_type)
+		if(maneuver.ai_should_use(src, target) && maneuver.can_be_used_by(src, target, silent = TRUE))
+			return maneuver
+	return null
 
 /mob/living/proc/AICheckFire(atom/target, conserve_ammo = FALSE)
 	return TRUE
@@ -409,8 +436,15 @@
 
 	if(!violent)
 		for(var/obj/structure/machinery/door/door in problem_turf)
-			if(door.density && door.allowed(src) && door.operable())
-				return door.open()
+			if(!door.density)
+				continue
+			if(door.operating)
+				return TRUE
+			if(door.allowed(src) && door.operable())
+				door.open()
+				// Opening runs asynchronously. A started cycle is a successful attempt.
+				if(door.operating || !door.density)
+					return TRUE
 		return FALSE
 
 	for(var/obj/effect/energy_field/field in problem_turf)
@@ -423,6 +457,9 @@
 
 	var/obj/obstacle
 	for(var/obj/candidate in problem_turf)
+		var/obj/structure/machinery/door/door = candidate
+		if(istype(door) && door.operating)
+			continue
 		if(istype(candidate, /obj/structure/window) || istype(candidate, /obj/structure/window_frame) || istype(candidate, /obj/structure/closet) || istype(candidate, /obj/structure/table) || istype(candidate, /obj/structure/grille) || istype(candidate, /obj/structure/machinery/door))
 			if(candidate.density)
 				obstacle = candidate
