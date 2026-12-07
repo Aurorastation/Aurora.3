@@ -150,6 +150,83 @@
 		return TEST_FAIL("Unlimited reserves must restore a compatible finite magazine after the carried spares are exhausted.")
 	return TEST_PASS("The operative reloads from both finite magazines and optional unlimited reserves.")
 
+/mob/living/simple_animal/hostile/hivebot/playable/overseer/unit_test_hivebot_support
+	playable = FALSE
+
+/datum/unit_test/hivebot_support
+	name = "SIMPLE MOBS: Hivebot support rallies and overcharges eligible allies"
+	groups = list("generic", "simple mob ai")
+
+/datum/unit_test/hivebot_support/start_test()
+	var/turf/test_turf = locate(2, 2, 1)
+	var/mob/living/simple_animal/hostile/hivebot/support/commander/commander = new(test_turf)
+	var/mob/living/simple_animal/hostile/hivebot/playable/overseer/unit_test_hivebot_support/overseer = new(test_turf)
+	var/mob/living/simple_animal/hostile/hivebot/support/logistics/logistics = new(test_turf)
+	var/mob/living/simple_animal/hostile/hivebot/range/ally = new(test_turf)
+	var/mob/living/simple_animal/hostile/hivebot/enemy = new(test_turf)
+	enemy.faction = "enemy"
+
+	commander.process_support()
+	var/rallied = ally.ai_holder.leader == commander && ally.get_linked_commander() == commander && !enemy.get_linked_commander()
+	var/commander_delay = ally.get_hostile_attack_delay()
+	MOB_STOP_THINKING(overseer)
+	overseer.Life(2, 1)
+	commander.process_support()
+	var/overseer_priority = ally.ai_holder.leader == overseer && ally.get_linked_commander() == overseer && ally.get_hostile_attack_delay() < commander_delay && !enemy.get_linked_commander()
+	COOLDOWN_START(ally, logistics_overcharge, 6 SECONDS)
+	var/strongest_only = ally.get_support_speed_multiplier() == overseer.command_speed_multiplier
+	COOLDOWN_RESET(ally, logistics_overcharge)
+	qdel(commander)
+	qdel(overseer)
+	var/signal_lost = !ally.get_linked_commander()
+
+	logistics.process_support()
+	var/overcharged = ally.get_support_speed_multiplier() == 1.4 && enemy.get_support_speed_multiplier() == 1
+	COOLDOWN_RESET(ally, logistics_overcharge)
+	logistics.process_support()
+	var/expired_and_on_cooldown = ally.get_support_speed_multiplier() == 1
+	qdel(logistics)
+	qdel(ally)
+	qdel(enemy)
+
+	if(!rallied || !overseer_priority || !strongest_only || !signal_lost || !overcharged || !expired_and_on_cooldown)
+		return TEST_FAIL("Hivebot support must affect allies only, apply the strongest boost, and respect overcharge expiration and cooldown.")
+	return TEST_PASS("Hivebot commanders, overseers, and logistics units support nearby allies.")
+
+/datum/unit_test/hivebot_beacon_reinforcements
+	name = "SIMPLE MOBS: Hivebot beacon delays and orders support reinforcements"
+	groups = list("generic", "simple mob ai")
+
+/datum/unit_test/hivebot_beacon_reinforcements/start_test()
+	var/turf/test_turf = locate(2, 2, 1)
+	var/mob/living/simple_animal/hostile/hivebotbeacon/beacon = new(test_turf)
+	beacon.activated = TRUE
+	beacon.close_destinations = list(test_turf)
+	beacon.warpbots()
+	var/initial_delay = beacon.support_reinforcement_at > world.time && !(locate(/mob/living/simple_animal/hostile/hivebot/support) in beacon.linked_bots)
+
+	beacon.support_reinforcement_at = world.time
+	beacon.maximum_linked_and_alive_hivebots = length(beacon.linked_bots)
+	beacon.warpbots()
+	var/respected_cap = !(locate(/mob/living/simple_animal/hostile/hivebot/support) in beacon.linked_bots)
+
+	beacon.maximum_linked_and_alive_hivebots += 3
+	beacon.warpbots()
+	var/logistics_first = (locate(/mob/living/simple_animal/hostile/hivebot/support/logistics) in beacon.linked_bots) && beacon.support_reinforcement_at == world.time + beacon.commander_reinforcement_delay
+	beacon.warpbots()
+	var/commander_delayed = !(locate(/mob/living/simple_animal/hostile/hivebot/support/commander) in beacon.linked_bots)
+	beacon.support_reinforcement_at = world.time
+	beacon.warpbots()
+	var/commander_second = locate(/mob/living/simple_animal/hostile/hivebot/support/commander) in beacon.linked_bots
+
+	for(var/mob/living/bot as anything in beacon.linked_bots.Copy())
+		qdel(bot)
+	qdel(beacon)
+
+	if(!initial_delay || !respected_cap || !logistics_first || !commander_delayed || !commander_second)
+		return TEST_FAIL("Beacon support must respect spawn caps and deploy Logistics before Commander with separate delays.")
+	return TEST_PASS("Beacon reinforcements spawn in the delayed support order.")
+
 /datum/unit_test/simple_mob_ai_tactics
 	name = "SIMPLE MOBS: Polaris AI tactics and memory"
 	groups = list("generic", "simple mob ai")

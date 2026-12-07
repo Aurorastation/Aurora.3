@@ -65,6 +65,48 @@
 
 	/// Weakref to the beacon that potentially spawned us.
 	var/datum/weakref/parent_beacon
+	var/command_radius = 0
+	var/command_speed_multiplier = 1
+	var/datum/weakref/linked_commander
+	COOLDOWN_DECLARE(logistics_overcharge)
+
+/mob/living/simple_animal/hostile/hivebot/proc/can_broadcast_command_signal()
+	return !QDELETED(src) && command_radius > 0 && stat == CONSCIOUS && !AIIsDisabled() && ai_holder?.stance != AI_STANCE_SPECIAL
+
+/mob/living/simple_animal/hostile/hivebot/proc/get_linked_commander()
+	var/mob/living/simple_animal/hostile/hivebot/commander = linked_commander?.resolve()
+	if(commander?.can_broadcast_command_signal() && commander.z == z && get_dist(src, commander) <= commander.command_radius && AIIsAlly(commander))
+		return commander
+	return null
+
+/mob/living/simple_animal/hostile/hivebot/AIMovementDelay()
+	. = ..()
+	var/support_multiplier = get_support_speed_multiplier()
+	if(support_multiplier > 1)
+		return max(world.tick_lag, . / support_multiplier)
+
+/mob/living/simple_animal/hostile/hivebot/get_hostile_attack_delay()
+	return ..() / get_support_speed_multiplier()
+
+/mob/living/simple_animal/hostile/hivebot/proc/get_support_speed_multiplier()
+	var/mob/living/simple_animal/hostile/hivebot/commander = get_linked_commander()
+	var/overcharge_multiplier = COOLDOWN_FINISHED(src, logistics_overcharge) ? 1 : 1.4
+	return commander ? max(commander.command_speed_multiplier, overcharge_multiplier) : overcharge_multiplier
+
+/mob/living/simple_animal/hostile/hivebot/proc/rally_nearby_hivebots()
+	if(!can_broadcast_command_signal())
+		return
+	for(var/mob/living/simple_animal/hostile/hivebot/ally in range(command_radius, src))
+		if(ally.command_radius || ally.stat != CONSCIOUS || !AIIsAlly(ally))
+			continue
+		var/mob/living/simple_animal/hostile/hivebot/current_commander = ally.get_linked_commander()
+		if(current_commander && current_commander != src && current_commander.command_speed_multiplier >= command_speed_multiplier)
+			continue
+		var/mob/living/simple_animal/hostile/hivebot/previous_commander = ally.linked_commander?.resolve()
+		ally.linked_commander = WEAKREF(src)
+		var/datum/ai_holder/ally_ai = ally.ai_holder
+		if(!ally.client && ally_ai?.can_act() && ally_ai.stance != AI_STANCE_SPECIAL && !ally_ai.target && !ally_ai.commanding_spell && (!ally_ai.leader || ally_ai.leader == previous_commander))
+			ally_ai.set_follow(src, 4 SECONDS)
 
 /mob/living/simple_animal/hostile/hivebot/Initialize(mapload, mob/living/simple_animal/hostile/hivebotbeacon/beacon)
 	. = ..()
@@ -226,6 +268,56 @@
 	projectiletype = /obj/projectile/bullet/pistol/hivebotspike/needle
 	rapid = 1
 
+/mob/living/simple_animal/hostile/hivebot/support
+	ai_holder_type = /datum/ai_holder/simple_animal/hivebot/support
+	melee_damage_lower = 2
+	melee_damage_upper = 2
+	armor_penetration = 0
+	attacktext = "prods"
+
+/mob/living/simple_animal/hostile/hivebot/support/proc/process_support()
+	return
+
+/datum/ai_holder/simple_animal/hivebot/support
+	threaten = TRUE
+
+/datum/ai_holder/simple_animal/hivebot/support/handle_special_strategical()
+	if(is_disabled() || stance == AI_STANCE_SPECIAL)
+		return
+	var/mob/living/simple_animal/hostile/hivebot/support/support = holder
+	support.process_support()
+
+/mob/living/simple_animal/hostile/hivebot/support/commander
+	name = "Hivebot commander"
+	desc = "A command hivebot that coordinates and accelerates nearby units."
+	icon_state = "hivebotguardian"
+	health = 150
+	maxhealth = 150
+	command_radius = 4
+	command_speed_multiplier = 1.3
+
+/mob/living/simple_animal/hostile/hivebot/support/commander/process_support()
+	rally_nearby_hivebots()
+
+/mob/living/simple_animal/hostile/hivebot/support/logistics
+	name = "Hivebot logistics unit"
+	desc = "A support hivebot that can briefly overcharge an allied unit."
+	icon_state = "hivebotranged"
+	health = 90
+	maxhealth = 90
+	COOLDOWN_DECLARE(resupply_cooldown)
+
+/mob/living/simple_animal/hostile/hivebot/support/logistics/process_support()
+	if(!COOLDOWN_FINISHED(src, resupply_cooldown))
+		return
+	for(var/mob/living/simple_animal/hostile/hivebot/ally in view(5, src))
+		if(ally == src || ally.stat != CONSCIOUS || !AIIsAlly(ally) || !COOLDOWN_FINISHED(ally, logistics_overcharge))
+			continue
+		COOLDOWN_START(ally, logistics_overcharge, 6 SECONDS)
+		COOLDOWN_START(src, resupply_cooldown, 4 SECONDS)
+		to_chat(ally, SPAN_NOTICE("\The [src] overcharges your systems."))
+		break
+
 /mob/living/simple_animal/hostile/hivebot/playable
 	name = "Hivebot destroyer"
 	desc = "A primitive-yet-sturdy hovering robot, with some menacing looking blades jutting out from it. This one seems unusually aware of its surroundings."
@@ -293,6 +385,8 @@
 	icon_state = "hivebotoverseer"
 	health = 300
 	maxhealth = 300
+	command_radius = 6
+	command_speed_multiplier = 1.5
 	melee_damage_lower = 10
 	melee_damage_upper = 10
 	armor_penetration = 10
@@ -313,6 +407,11 @@
 /mob/living/simple_animal/hostile/hivebot/playable/overseer/Destroy()
 	SSghostroles.remove_spawn_atom("hivebotoverseer", src)
 	return ..()
+
+/mob/living/simple_animal/hostile/hivebot/playable/overseer/Life(seconds_per_tick, times_fired)
+	. = ..()
+	if(.)
+		rally_nearby_hivebots()
 
 /mob/living/simple_animal/hostile/hivebot/playable/overseer/verb/build_bot()
 	set name = "Assemble hivebot"
