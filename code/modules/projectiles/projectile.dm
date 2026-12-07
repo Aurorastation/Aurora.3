@@ -235,6 +235,8 @@
 	var/embed_chance = 0
 	/// Number of independent embedding attempts on a successful hit, used for shotguns and other multi-projectile weapons.
 	var/embed_attempts = 1 //Could also be used for frangible bullets that break apart inside the wound, and other such warcrimes.
+	/// Wound created by the latest living-target hit, for embedding projectiles into it.
+	var/datum/wound/last_hit_wound
 
 	/// For maiming. Factor that the recipiant will be maimed by the projectile (NOT OUT OF 100%.)
 	var/maim_rate = 0
@@ -1245,14 +1247,14 @@
 	return FALSE
 
 /// Because I don't want to rewrite half the world to use embed_data just yet, this is left as is, praise be the omnissiah
-/obj/projectile/proc/do_embed(var/obj/item/organ/external/organ)
+/obj/projectile/proc/do_embed(var/obj/item/organ/external/organ, datum/wound/supplied_wound)
 	var/obj/item/SP = new shrapnel_type(organ)
 	SP.edge = TRUE
 	SP.sharp = TRUE
 	SP.name = (name != "shrapnel") ? "[name] shrapnel" : "shrapnel"
 	SP.desc += " It looks like it came from from \a [fired_from]."
 	SP.forceMove(organ)
-	organ.embed(SP)
+	organ.embed(SP, supplied_wound = supplied_wound)
 	return SP
 
 /obj/projectile/proc/old_style_target(atom/target, atom/source)

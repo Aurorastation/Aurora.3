@@ -59,3 +59,4 @@ changes:
   - balance: "Increases the number of pellets in a shotgun shell from 3 to 9, reduces the damage of each pellet from 25 to 9. Overall they are longer range, worse against armor, slightly better against flesh."
   - bugfix: "Fixes buckshot and other pellets only counting as one projectile for embedding. Now each pellet rolls to embed."
   - bugfix: "Fixes buckshot and other pellets including negative distance in their calculation. 3 shotgun pellets no longer pretend to be 5 at point blank range."
+  - bugfix: "Fixes embedding projectiles creating a new wound, instead of embedding in the wound that the bullet made."

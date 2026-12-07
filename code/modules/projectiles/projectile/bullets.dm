@@ -235,8 +235,8 @@
 	agony = 20
 	shrapnel_type = /obj/item/implant/tracking
 
-/obj/projectile/bullet/tracking/do_embed(obj/item/organ/external/organ)
-	. = ..()
+/obj/projectile/bullet/tracking/do_embed(obj/item/organ/external/organ, datum/wound/supplied_wound)
+	. = ..(organ, supplied_wound)
 	if(.)
 		var/obj/item/implant/tracking/T = .
 		T.implanted = TRUE
