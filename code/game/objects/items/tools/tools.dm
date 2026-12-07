@@ -553,6 +553,10 @@
 		potential_viewers += user
 
 	for(var/mob/living/onlooker in potential_viewers)
+		if(ishuman(onlooker))
+			var/mob/living/carbon/human/human = onlooker
+			if(human.get_equipment_flash_protection() >= FLASH_PROTECTION_MAJOR)
+				continue
 		// Someone sharing the arc's turf cannot meaningfully look away from it.
 		if(get_turf(onlooker) == welding_turf || (onlooker.dir & get_dir(onlooker, welding_turf)))
 			onlooker.flash_act(FLASH_PROTECTION_MAJOR)

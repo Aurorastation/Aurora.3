@@ -125,6 +125,7 @@ ABSTRACT_TYPE(/obj/effect/map_effect/marker/access)
 			thing.req_access = (thing.req_access || list()) | req_access
 		if(length(req_one_access))
 			thing.req_one_access = (thing.req_one_access || list()) | req_one_access
+		SEND_SIGNAL(thing, COMSIG_ATOM_ACCESS_MARKER_APPLIED)
 
 	qdel(src)
 
