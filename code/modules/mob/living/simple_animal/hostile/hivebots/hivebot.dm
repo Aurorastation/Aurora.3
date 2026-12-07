@@ -93,11 +93,15 @@
 	var/overcharge_multiplier = COOLDOWN_FINISHED(src, logistics_overcharge) ? 1 : 1.4
 	return commander ? max(commander.command_speed_multiplier, overcharge_multiplier) : overcharge_multiplier
 
+/// Keep explosive bombers away from support formations.
+/mob/living/simple_animal/hostile/hivebot/proc/can_support_hivebot(mob/living/simple_animal/hostile/hivebot/ally)
+	return ally != src && ally.stat == CONSCIOUS && !istype(ally, /mob/living/simple_animal/hostile/hivebot/bomber) && AIIsAlly(ally)
+
 /mob/living/simple_animal/hostile/hivebot/proc/rally_nearby_hivebots()
 	if(!can_broadcast_command_signal())
 		return
 	for(var/mob/living/simple_animal/hostile/hivebot/ally in range(command_radius, src))
-		if(ally.command_radius || ally.stat != CONSCIOUS || !AIIsAlly(ally))
+		if(ally.command_radius || !can_support_hivebot(ally))
 			continue
 		var/mob/living/simple_animal/hostile/hivebot/current_commander = ally.get_linked_commander()
 		if(current_commander && current_commander != src && current_commander.command_speed_multiplier >= command_speed_multiplier)
@@ -311,7 +315,7 @@
 	if(!COOLDOWN_FINISHED(src, resupply_cooldown))
 		return
 	for(var/mob/living/simple_animal/hostile/hivebot/ally in view(5, src))
-		if(ally == src || ally.stat != CONSCIOUS || !AIIsAlly(ally) || !COOLDOWN_FINISHED(ally, logistics_overcharge))
+		if(!can_support_hivebot(ally) || !COOLDOWN_FINISHED(ally, logistics_overcharge))
 			continue
 		COOLDOWN_START(ally, logistics_overcharge, 6 SECONDS)
 		COOLDOWN_START(src, resupply_cooldown, 4 SECONDS)
