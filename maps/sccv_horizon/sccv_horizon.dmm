@@ -10893,10 +10893,10 @@
 /obj/structure/sign/flag/idris{
 	pixel_y = 32
 	},
-/obj/structure/table/wood,
 /obj/structure/machinery/appliance/cooker/microwave{
 	pixel_y = 8
 	},
+/obj/structure/table/steel,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "btM" = (
@@ -31406,6 +31406,7 @@
 	pixel_x = -6;
 	pixel_y = 3
 	},
+/obj/structure/machinery/fabricator/microlathe/bartender,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar/backroom)
 "dWm" = (
@@ -57374,7 +57375,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/structure/machinery/vending/ramen,
+/obj/structure/machinery/vending/mredispenser,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "hqr" = (
@@ -69776,8 +69777,11 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/starboard_nacelle)
 "iVr" = (
-/obj/effect/floor_decal/industrial/hatch/service,
-/obj/structure/machinery/vending/dinnerware/metal,
+/obj/structure/machinery/fabricator/microlathe/preloaded{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/obj/structure/table/reinforced/glass,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "iVt" = (
@@ -82196,11 +82200,18 @@
 /turf/simulated/floor/tiled,
 /area/horizon/maintenance/deck_2/wing/starboard)
 "kzL" = (
-/obj/effect/floor_decal/industrial/hatch/service,
-/obj/structure/machinery/vending/mredispenser,
 /obj/structure/machinery/holosign/service/kitchen{
 	pixel_y = -32;
 	id = "kitchen"
+	},
+/obj/structure/table/reinforced/glass,
+/obj/item/reagent_containers/glass/rag{
+	pixel_x = -4;
+	pixel_y = 18
+	},
+/obj/item/lore_radio{
+	pixel_x = 1;
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
@@ -117788,7 +117799,6 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/rnd/xenobiology/xenoflora)
 "pbp" = (
-/obj/structure/table/wood,
 /obj/structure/machinery/power/outlet{
 	pixel_y = 6
 	},
@@ -117804,10 +117814,7 @@
 	pixel_x = 11;
 	pixel_y = 2
 	},
-/obj/item/lore_radio{
-	pixel_x = -3;
-	pixel_y = 3
-	},
+/obj/structure/table/steel,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "pbC" = (
@@ -163683,6 +163690,14 @@
 /obj/structure/table/wood,
 /obj/structure/machinery/power/outlet{
 	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/condiment/shaker/salt{
+	pixel_x = -13;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/condiment/shaker/peppermill{
+	pixel_x = -8;
+	pixel_y = 9
 	},
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/mess_hall)
