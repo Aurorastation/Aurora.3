@@ -62,19 +62,17 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		if(should_use_health && isnull(maxhealth))
 			// Convert textile integrity to item health. Standard cloth (5) has 200 health.
 			maxhealth = clothing_material.integrity * 40
-		if(use_material_armor)
-			armor = list()
-	if(fire_armor)
-		armor = armor ? armor.Copy() : list()
-		armor[FIRE] = fire_armor
 	. = ..(mapload)
 	if(use_material_armor)
 		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
 		armor_component.calculate_material_armor_values(clothing_material, material_armor_modifer, TRUE)
-		if(fire_armor)
-			armor_component.set_value(FIRE, fire_armor)
+		armor_component.hidden = FALSE
 	if(material_key)
 		set_material(material_key)
+	if(fire_armor)
+		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
+		armor_component.set_value(FIRE, fire_armor)
+		armor_component.hidden = FALSE
 	if(starting_accessories)
 		for(var/T in starting_accessories)
 			var/obj/item/clothing/accessory/tie = new T(src)
