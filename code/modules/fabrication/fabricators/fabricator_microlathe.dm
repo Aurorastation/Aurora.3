@@ -42,9 +42,8 @@
 	stored_material[MATERIAL_BAMBOO] = storage_capacity[MATERIAL_BAMBOO]
 
 // Subtype for mapping, can print everything and it begins preloaded!
-// For now, only loads half the full capacity.
+// Only loads a quarter of the full capacity.
 /obj/structure/machinery/fabricator/microlathe/preloaded/Initialize(mapload)
 	. = ..()
-	stored_material[MATERIAL_PLASTIC] = 0.5*storage_capacity[MATERIAL_PLASTIC]
-	stored_material[MATERIAL_BAMBOO] = 0.5*storage_capacity[MATERIAL_BAMBOO]
-	stored_material[MATERIAL_GLASS] = 0.5*storage_capacity[MATERIAL_GLASS]
+	stored_material[MATERIAL_PLASTIC] = 0.25*storage_capacity[MATERIAL_PLASTIC]
+	stored_material[MATERIAL_GLASS] = 0.25*storage_capacity[MATERIAL_GLASS]
