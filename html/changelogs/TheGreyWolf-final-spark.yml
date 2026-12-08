@@ -1,4 +1,4 @@
-author: TGW
+author: TheGreyWolf
 delete-after: True
 changes:
   - bugfix: "Fixed duplicate movement notifications when objects are forcibly moved."
