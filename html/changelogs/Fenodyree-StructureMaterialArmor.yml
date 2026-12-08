@@ -13,4 +13,5 @@ changes:
   - refactor: "Refactors the material armor calculations to be accessable by anything with an armor component."
   - balance: "Nerfs the health on reinforced walls. Plasteel 800 to 450, Plastitanium (ship hull) 2400 to 900. Each now get armor instead."
   - rscadd: "Adds a default armor path, objects and structures with materials, but no armor calculate their armor values from what they are made of."
+  - rscadd: "Defaults machinery material to be steel, computers to be reinforced glass."
   - bugfix: "Fixes damage overlay calculations for walls. It now respects changes to max health, instead of calculating from the materials it is made of."
