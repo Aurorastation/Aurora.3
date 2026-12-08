@@ -38,6 +38,7 @@
 /obj/structure/machinery/vending/battlemonsters
 	name = "\improper Battlemonsters vendor"
 	desc = "A good place to dump all your rent money."
+	persistent_stock = TRUE
 	icon_state = "battlemonsters"
 	icon_vend = "battlemonsters-vend"
 	vend_id = "battlemonsters"
@@ -85,6 +86,7 @@
 	name = "GwokBuzz Vendor"
 	desc = "An entertainment software machine supplied by Gwok Software, a member of the Gwok Group."
 	desc_extended = "Previously the realm of amateur programmers and niche companies, the Gwok Group acquired and amalgamated a number of popular Port Verdant overloader brands in order to capitalize on the growing industry. Seeing untapped markets abroad, the corporation has begun exporting to nations with free IPC populations."
+	persistent_stock = TRUE
 	icon_state = "synth"
 	icon_vend = "synth-vend"
 	product_slogans = "GwokBuzz, to take the edge off!;Try our new Rainbow Essence flavour!;Safe and sanctioned by the authorities!"
