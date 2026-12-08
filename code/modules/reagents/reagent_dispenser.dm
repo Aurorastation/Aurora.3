@@ -189,6 +189,8 @@
 	is_persistent = TRUE
 
 /obj/structure/reagent_dispensers/extinguisher/junk
+	name = "old extinguisher tank"
+	desc = "A tank filled with extinguisher fluid. It looks old and ready to be scrapped."
 	is_persistent = FALSE
 
 /obj/structure/reagent_dispensers/extinguisher/junk/Initialize()
@@ -208,13 +210,14 @@
 	is_persistent = TRUE
 
 /obj/structure/reagent_dispensers/watertank/junk
+	name = "old water tank"
+	desc = "A tank filled with water. It looks old and ready to be scrapped."
 	is_persistent = FALSE
 
 /obj/structure/reagent_dispensers/watertank/junk/Initialize()
-	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents.total_volume = rand_amount
-	update_icon()
+	reagents_to_add = list(/singleton/reagent/water = rand_amount)
+	. = ..()
 
 /obj/structure/reagent_dispensers/lube
 	name = "lube tank"
@@ -225,13 +228,14 @@
 	reagents_to_add = list(/singleton/reagent/lube = 1000)
 
 /obj/structure/reagent_dispensers/lube/junk
+	name = "old lube tank"
+	desc = "A tank filled with a silly amount of lube. It looks old and ready to be scrapped."
 	is_persistent = FALSE
 
 /obj/structure/reagent_dispensers/lube/junk/Initialize()
-	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents.total_volume = rand_amount
-	update_icon()
+	reagents_to_add = list(/singleton/reagent/lube = rand_amount)
+	. = ..()
 
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
@@ -355,13 +359,14 @@
 	ex_act(2.0)
 
 /obj/structure/reagent_dispensers/fueltank/junk
+	name = "old fuel tank"
+	desc = "A tank filled with welding fuel. It looks old and ready to be scrapped."
 	is_persistent = FALSE
 
 /obj/structure/reagent_dispensers/fueltank/junk/Initialize()
-	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents.total_volume = rand_amount
-	update_icon()
+	reagents_to_add = list(/singleton/reagent/fuel = rand_amount)
+	. = ..()
 
 //Fertilizer tank
 /obj/structure/reagent_dispensers/fertilizer
