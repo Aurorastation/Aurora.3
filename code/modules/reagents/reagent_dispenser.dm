@@ -194,7 +194,8 @@
 /obj/structure/reagent_dispensers/extinguisher/junk/Initialize()
 	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents_to_add = list(/singleton/reagent/toxin/fertilizer/monoammoniumphosphate = rand_amount)
+	reagents.total_volume = rand_amount
+	update_icon()
 
 // Tanks
 /obj/structure/reagent_dispensers/watertank
@@ -212,7 +213,8 @@
 /obj/structure/reagent_dispensers/watertank/junk/Initialize()
 	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents_to_add = list(/singleton/reagent/water = rand_amount)
+	reagents.total_volume = rand_amount
+	update_icon()
 
 /obj/structure/reagent_dispensers/lube
 	name = "lube tank"
@@ -228,7 +230,8 @@
 /obj/structure/reagent_dispensers/lube/junk/Initialize()
 	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents_to_add = list(/singleton/reagent/lube = rand_amount)
+	reagents.total_volume = rand_amount
+	update_icon()
 
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
@@ -357,7 +360,8 @@
 /obj/structure/reagent_dispensers/fueltank/junk/Initialize()
 	. = ..()
 	var/rand_amount = rand(0, 200)
-	reagents_to_add = list(/singleton/reagent/fuel = rand_amount)
+	reagents.total_volume = rand_amount
+	update_icon()
 
 //Fertilizer tank
 /obj/structure/reagent_dispensers/fertilizer
