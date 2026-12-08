@@ -117,6 +117,8 @@
 				key = LASER
 			else if(damage_flags & DAMAGE_FLAG_EXPLODE)
 				key = BOMB
+			else if(damage_flags & DAMAGE_FLAG_FIRE)
+				key = FIRE
 			else
 				key = ENERGY
 		if (DAMAGE_TOXIN)

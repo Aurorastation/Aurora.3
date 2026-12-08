@@ -1,4 +1,5 @@
 /obj/structure/grille
+	uses_material_fire_damage = FALSE
 	name = "grille"
 	desc = "A flimsy lattice of metal rods."
 	icon = 'icons/obj/structures.dmi'

@@ -19,6 +19,7 @@
 	siemens_coefficient = pick(0, 0.1, 0.3, 0.5, 0.5, 0.75, 1.35)
 
 /obj/item/clothing/gloves/black
+	fire_armor = 10
 	name = "work gloves"
 	desc = "These work gloves are thick and fire-resistant."
 	icon_state = "black"

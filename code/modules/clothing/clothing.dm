@@ -36,6 +36,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/applies_material_color = TRUE
 	var/unbreakable = FALSE
 	var/default_material = null // Set this to something else if you want material attributes on init.
+	/// Fire armor added to the garment's existing armor profile.
+	var/fire_armor = 0
 	var/material_armor_modifer = 1 // Adjust if you want seperate types of armor made from the same material to have different protectiveness (e.g. makeshift vs real armor)
 	var/refittable = TRUE // If false doesn't let the clothing be refit in suit cyclers
 	var/no_overheat = FALSE  // Checks to see if the clothing is ignored for the purpose of overheating messages.
@@ -52,6 +54,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/refit_initialize = null
 
 /obj/item/clothing/Initialize(var/mapload, var/material_key)
+	if(fire_armor)
+		armor = armor ? armor.Copy() : list()
+		armor[FIRE] = fire_armor
 	. = ..(mapload)
 	if(!material_key)
 		material_key = default_material
@@ -325,6 +330,36 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 /obj/item/clothing/proc/shows_damage()
 	return material_worn || (should_use_health && maxhealth && health <= 0.4 * maxhealth)
+
+/obj/item/clothing/apply_fire_exposure(temperature, seconds_per_tick = 1)
+	if(QDELETED(src) || unbreakable || seconds_per_tick <= 0 || temperature <= max_heat_protection_temperature)
+		return
+
+	var/singleton/material/garment_material = material ? material : SSmaterials.get_material_by_id(default_material, FALSE)
+	if(!garment_material)
+		return
+	var/damage_temperature = garment_material.melting_point
+	if(!isnull(garment_material.ignition_point))
+		damage_temperature = min(damage_temperature, garment_material.ignition_point)
+	var/excess_heat = temperature - damage_temperature
+	if(excess_heat <= 0)
+		return
+
+	// Scale damage with exposure time and cap it so extreme hotspot temperatures do not erase clothing in one tick.
+	var/burn_damage = clamp(excess_heat / 50, 1, 20) * seconds_per_tick
+	take_worn_fire_damage(burn_damage)
+
+/obj/item/clothing/proc/take_worn_fire_damage(burn_damage)
+	if(material && !should_use_health)
+		// Custom material clothing uses integrity / 10 rather than integrity * 40 for health.
+		health = max(0, health - burn_damage / 400)
+		if(!health)
+			shatter()
+		else if(!material_worn)
+			material_worn = TRUE
+			refresh_damage_overlay()
+		return
+	add_damage(burn_damage, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 /obj/item/clothing/update_health()
 	. = ..()

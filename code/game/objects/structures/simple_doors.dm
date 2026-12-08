@@ -1,4 +1,5 @@
 /obj/structure/simple_door
+	uses_material_fire_damage = FALSE
 	name = "door"
 	density = 1
 	anchored = 1

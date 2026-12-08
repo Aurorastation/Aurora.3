@@ -6,6 +6,7 @@
 	siemens_coefficient = 1.0
 
 /obj/item/clothing/gloves/swat
+	fire_armor = 10
 	desc = "These tactical gloves are somewhat fire and impact-resistant."
 	name = "\improper SWAT gloves"
 	icon_state = "black"
@@ -29,6 +30,7 @@
 	species_restricted = null
 
 /obj/item/clothing/gloves/combat //Combined effect of SWAT gloves and insulated gloves
+	fire_armor = 10
 	desc = "These tactical gloves are somewhat fire and impact resistant."
 	name = "combat gloves"
 	icon_state = "black"

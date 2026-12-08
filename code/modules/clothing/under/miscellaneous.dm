@@ -614,8 +614,11 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 //Xanu
 
 /obj/item/clothing/under/xanu
+	fire_armor = 10
+	heat_protection = UPPER_TORSO | LOWER_TORSO | ARMS | LEGS
+	max_heat_protection_temperature = 1000
 	name = "xanu armed forces fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by enlisted personnel of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by enlisted personnel of the All-Xanu Armed Forces."
 	icon = 'icons/obj/item/clothing/under/human/coc/xanu.dmi'
 	icon_state = "xanu"
 	item_state = "xanu"
@@ -629,25 +632,25 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 
 /obj/item/clothing/under/xanu/med
 	name = "xanu armed forces medic fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by medics of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by medics of the All-Xanu Armed Forces."
 	icon_state = "xanu_med"
 	item_state = "xanu_med"
 
 /obj/item/clothing/under/xanu/engi
 	name = "xanu armed forces engineer fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by engineers of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by engineers of the All-Xanu Armed Forces."
 	icon_state = "xanu_engi"
 	item_state = "xanu_engi"
 
 /obj/item/clothing/under/xanu/maa
 	name = "xanu armed forces master-at-arms fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by masters-at-arms of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by masters-at-arms of the All-Xanu Armed Forces."
 	icon_state = "xanu_maa"
 	item_state = "xanu_maa"
 
 /obj/item/clothing/under/xanu/pilot
 	name = "xanu armed forces pilot fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by pilots of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by pilots of the All-Xanu Armed Forces."
 	icon_state = "xanu_pilot"
 	item_state = "xanu_pilot"
 

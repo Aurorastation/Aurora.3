@@ -1,4 +1,5 @@
 /obj/structure/window
+	uses_material_fire_damage = FALSE
 	name = "glass pane"
 	desc = "A glass pane."
 	icon = 'icons/obj/structure/window/window_panes.dmi'

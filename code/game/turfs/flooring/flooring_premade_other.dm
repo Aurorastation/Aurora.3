@@ -49,7 +49,9 @@
 										SPAN_WARNING(FONT_LARGE(SPAN_DANGER("You step on \the [src], feel instant pain, and the skin on your [organ.name] begins to burn away!"))),
 										SPAN_WARNING("<b>You instant pain, and the skin on your [organ.name] begins to burn away!</b>"))
 		return TRUE
-	..()
+	. = ..()
+	if(!QDELETED(AM) && AM.loc == src && isitem(AM) && !has_lattice())
+		AM.fire_act(5000)
 
 /turf/simulated/floor/airless/lava/Exited(atom/movable/AM, atom/newloc)
 	if(has_lattice())	// Should prevent people above lava from seeing messages about exiting it.

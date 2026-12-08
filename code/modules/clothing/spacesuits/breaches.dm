@@ -236,3 +236,6 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 	. = ..()
 	if(can_breach && damage)
 		. = min(1, . + damage * 0.1)
+
+/obj/item/clothing/suit/space/take_worn_fire_damage(burn_damage)
+	create_breaches(DAMAGE_BURN, burn_damage)
