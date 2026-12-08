@@ -344,3 +344,5 @@
 	var/client/my_client // Need to keep track of this ourselves, since by the time Logout() is called the client has already been nulled
 
 	var/thinking_enabled = FALSE
+	/// Whether this mob is registered with the fast AI processor.
+	var/is_fast_processing = FALSE
