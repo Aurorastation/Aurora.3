@@ -800,7 +800,6 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_x = 32;
 	pixel_y = 10
 	},
@@ -1140,7 +1139,6 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -9
 	},
@@ -1467,7 +1465,6 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -1951,12 +1948,10 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -1972,7 +1967,6 @@
 	req_access = null
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = 22;
 	pixel_x = 6
 	},

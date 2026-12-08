@@ -337,7 +337,7 @@
 "bef" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	frequency = 2137
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -488,6 +488,7 @@
 	name = "interior access button";
 	pixel_x = 25;
 	pixel_y = 10;
+	dir = 1;
 	frequency = 1379
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/cyan{
@@ -624,7 +625,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "orion_traveler_n_port";
@@ -850,7 +850,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 8;
+	dir = 4;
 	frequency = 2137
 	},
 /obj/effect/map_effect/marker/airlock/docking/orion_express_ship/shuttle{
@@ -1374,7 +1374,6 @@
 "enf" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/docking/orion_express_ship/port,
@@ -1411,7 +1410,6 @@
 /area/ship/orion/atmos)
 "eCy" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -1667,7 +1665,6 @@
 "fCv" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -9
 	},
@@ -1938,7 +1935,6 @@
 	id_tag = "orion_shuttle_ex"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	command = "cycle_exterior";
 	master_tag = "orion_shuttle";
 	name = "exterior access button";
@@ -1995,7 +1991,7 @@
 /area/ship/orion/docking2)
 "gXD" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = -20;
 	frequency = 1380
@@ -2004,7 +2000,7 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -2548,7 +2544,6 @@
 "iOG" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/docking/orion_express_ship/starboard,
@@ -2687,7 +2682,6 @@
 "jmN" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3063,7 +3057,6 @@
 "kJM" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3156,7 +3149,6 @@
 "ldP" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/docking/orion_express_ship/starboard,
@@ -3225,7 +3217,6 @@
 	req_one_access = list(201)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 25
 	},
 /turf/simulated/floor,
@@ -3284,7 +3275,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -25
 	},
 /obj/effect/map_effect/marker/airlock/docking/orion_express_ship/aft,
@@ -4145,7 +4136,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "orion_traveler_n_port";
@@ -4166,7 +4156,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = -20;
 	tag_interior_sensor = "orion_shuttle_interior";
@@ -5576,7 +5566,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/access_button/airlock_interior{
-	dir = 8;
+	dir = 4;
 	pixel_x = 8;
 	pixel_y = 30
 	},
@@ -5628,7 +5618,6 @@
 "sGV" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/docking/orion_express_ship/port,
@@ -5899,7 +5888,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -8;
 	pixel_y = 30
 	},

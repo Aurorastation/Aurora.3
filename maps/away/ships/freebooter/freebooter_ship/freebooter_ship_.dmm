@@ -828,7 +828,6 @@
 "cCu" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2821,7 +2820,6 @@
 	master_tag = "freebooter_port_2"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -4540,7 +4538,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 27;
 	pixel_y = 8
 	},
@@ -4927,7 +4924,6 @@
 "sVT" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -27;
 	pixel_y = -2
 	},
@@ -4936,7 +4932,6 @@
 	dir = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = -40;
 	pixel_y = -3
 	},
@@ -5656,7 +5651,6 @@
 	master_tag = "freebooter_port_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6336,7 +6330,6 @@
 	master_tag = "freebooter_port_1"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,

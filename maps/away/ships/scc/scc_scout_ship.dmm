@@ -198,7 +198,6 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/scc_scout_ship,
@@ -438,7 +437,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 32
 	},
@@ -1650,7 +1648,6 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/cable{
@@ -1782,7 +1779,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -1847,7 +1843,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -1912,13 +1907,13 @@
 	name = "airlock_scc_scout_aft_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -2264,7 +2259,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -2324,7 +2318,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -2668,13 +2661,13 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = -20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/scc_scout_ship/shuttle_hangar,
@@ -3212,7 +3205,6 @@
 "tj" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -3318,7 +3310,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -3461,7 +3452,6 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/cable{
@@ -4612,7 +4602,6 @@
 /area/ship/scc_scout_ship/hydroponics)
 "Dl" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -5331,7 +5320,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -5526,11 +5514,11 @@
 "JP" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -6062,7 +6050,6 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/cable{
@@ -6456,7 +6443,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -6759,7 +6746,7 @@
 "Tm" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/scc_scout_ship/dock/aft,
@@ -7725,7 +7712,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},

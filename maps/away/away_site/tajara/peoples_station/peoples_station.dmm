@@ -224,7 +224,6 @@
 "be" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -276,7 +275,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -285,7 +283,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -12
 	},
@@ -425,7 +422,6 @@
 /area/peoples_station/mess_hall)
 "bH" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -724,7 +720,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = 28;
-	dir = 4;
+	dir = 8;
 	pixel_x = -10
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -1663,7 +1659,7 @@
 /area/peoples_station/transport_hangar)
 "fU" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -1728,7 +1724,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = 32;
 	pixel_x = -6
 	},
@@ -1990,7 +1985,7 @@
 "ha" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/floor_decal/industrial/outline_door/red{
@@ -3838,7 +3833,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 26;
 	pixel_y = -4
 	},
@@ -3883,7 +3877,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 32
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -4449,7 +4442,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = 28;
-	dir = 8;
+	dir = 4;
 	pixel_x = 10
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -5659,12 +5652,12 @@
 	name = "peoples_station_fang"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /turf/simulated/floor/plating{
@@ -5863,7 +5856,6 @@
 /area/peoples_station/visitor)
 "vt" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -5964,6 +5956,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
+	dir = 1;
 	pixel_y = 10
 	},
 /obj/structure/machinery/door/airlock/external,
@@ -7005,7 +6998,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -8508,7 +8501,6 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/peoples_station/dock/fore,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -12
 	},
@@ -9723,7 +9715,7 @@
 /area/peoples_station/restroom)
 "KU" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -10010,7 +10002,6 @@
 /area/peoples_station/transport_hangar)
 "LP" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -10538,7 +10529,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 24;
 	pixel_y = -27
 	},
@@ -10917,7 +10908,7 @@
 "Px" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -12816,7 +12807,6 @@
 	name = "peoples_station_fang"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -13451,7 +13441,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{

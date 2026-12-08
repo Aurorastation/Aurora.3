@@ -1613,7 +1613,6 @@
 /area/magshield/smes_storage)
 "eG" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -25;
 	pixel_y = 25
 	},
@@ -1892,7 +1891,6 @@
 /area/magshield/west)
 "fC" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -25;
 	pixel_y = 25
 	},
@@ -2432,11 +2430,9 @@
 /area/magshield/east)
 "hh" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/airless,
@@ -3301,7 +3297,6 @@
 /area/magshield/east)
 "jZ" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -25;
 	pixel_y = -25
 	},

@@ -1169,12 +1169,10 @@
 /area/miners_guild_outpost/quarters)
 "wG" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -1553,7 +1551,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 24;
 	pixel_y = 24
 	},
@@ -1861,7 +1858,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -12;
 	pixel_y = 28
 	},

@@ -1064,7 +1064,6 @@
 /area/tajaran_smuggler/atmos)
 "fjf" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -1232,7 +1231,6 @@
 /area/shuttle/tajaran_smuggler)
 "fVv" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2107,7 +2105,6 @@
 	master_tag = "airlock_tajaran_smuggler_dock_port_south"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -25;
 	pixel_y = 28
 	},
@@ -2705,7 +2702,6 @@
 "mEc" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -3139,7 +3135,6 @@
 /area/tajaran_smuggler)
 "pGP" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -3808,13 +3803,13 @@
 /area/tajaran_smuggler)
 "tIo" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -4411,7 +4406,6 @@
 /area/tajaran_smuggler/power)
 "xQL" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

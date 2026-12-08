@@ -3974,7 +3974,6 @@
 "NZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_x = 32
 	},
 /turf/simulated/floor/airless,
@@ -4855,7 +4854,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/foamedmetal,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_x = 32
 	},
 /turf/simulated/floor/airless,

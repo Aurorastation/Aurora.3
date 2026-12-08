@@ -96,12 +96,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -371,7 +371,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
@@ -517,12 +516,10 @@
 	name = "airlock_pirate_base_maint"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -1116,7 +1113,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = -32
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -3225,6 +3221,7 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = 12
 	},
@@ -3816,7 +3813,6 @@
 	name = "airlock_pirate_base_main"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -4907,6 +4903,7 @@
 "yv" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -6538,7 +6535,6 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -6910,7 +6906,6 @@
 /area/piratebase/hallway_south)
 "IX" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -21;
 	pixel_x = -6
 	},
@@ -7481,12 +7476,12 @@
 /area/piratebase/hallway_south)
 "LK" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -8668,7 +8663,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /turf/simulated/floor/plating,
@@ -8951,7 +8945,6 @@
 	name = "airlock_pirate_base_main"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -9216,7 +9209,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /turf/simulated/floor/plating,

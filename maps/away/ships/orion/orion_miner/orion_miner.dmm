@@ -7,13 +7,13 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/bed/handrail{
@@ -117,12 +117,10 @@
 /obj/effect/map_effect/marker/airlock/shuttle/orion_miner,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = 25;
 	pixel_y = 31
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 25;
 	pixel_y = 25
 	},
@@ -290,12 +288,10 @@
 /obj/structure/bed/handrail,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -395,7 +391,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 21;
-	dir = 4;
+	dir = 8;
 	pixel_y = 9
 	},
 /turf/simulated/floor/reinforced/airless,
@@ -514,6 +510,7 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -20
 	},
 /turf/simulated/floor/tiled/dark,
@@ -648,7 +645,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 22
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_port,
@@ -919,7 +915,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 24;
 	pixel_y = 23
 	},
@@ -1836,12 +1831,10 @@
 /obj/structure/bed/handrail,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2224,12 +2217,10 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2392,7 +2383,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_starboard,
@@ -2969,7 +2959,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 22
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_starboard,
@@ -3258,7 +3247,6 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 29
 	},
@@ -4106,7 +4094,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_port,
@@ -5201,7 +5188,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -24;
 	pixel_y = 23
 	},
@@ -5440,7 +5426,6 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},

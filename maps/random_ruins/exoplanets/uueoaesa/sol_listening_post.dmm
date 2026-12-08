@@ -50,7 +50,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = 28
 	},
@@ -265,7 +265,6 @@
 	name = "airlock_sol_uueoa"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -10
 	},
@@ -534,12 +533,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = 6
 	},

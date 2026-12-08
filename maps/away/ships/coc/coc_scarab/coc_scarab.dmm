@@ -328,7 +328,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -2471,7 +2470,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -4275,7 +4273,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -4754,7 +4751,7 @@
 /area/ship/coc_scarab/forehallway)
 "ua" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 23
 	},
 /turf/simulated/wall/shuttle/raider,
@@ -6767,7 +6764,7 @@
 "AW" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 25
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -6849,7 +6846,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -7023,7 +7019,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -7396,7 +7391,6 @@
 /obj/structure/bed/handrail,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -8358,7 +8352,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = 25;
-	dir = 4;
+	dir = 8;
 	pixel_y = -4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -9004,7 +8998,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 23
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -9505,7 +9499,6 @@
 /obj/structure/bed/handrail,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -9541,7 +9534,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -9763,7 +9755,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -10365,7 +10356,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 26
 	},
@@ -10447,7 +10437,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /turf/simulated/floor/plating,
@@ -10537,7 +10526,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -10684,7 +10672,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -11567,7 +11554,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -11650,7 +11636,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -11765,7 +11750,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 26
 	},
@@ -12212,7 +12196,7 @@
 "Wk" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = -27
 	},
 /obj/structure/lattice/catwalk/indoor,

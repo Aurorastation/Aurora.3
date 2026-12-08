@@ -533,12 +533,12 @@
 /area/ship/fsf_patrol_ship/mess)
 "aPe" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -700,7 +700,6 @@
 /area/ship/fsf_patrol_ship/starboardhallway)
 "bbK" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -8
 	},
@@ -1842,12 +1841,10 @@
 	name = "airlock_fsf_dock"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -2418,12 +2415,12 @@
 "ipI" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -3622,7 +3619,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 26;
 	pixel_y = -4
 	},
@@ -4798,6 +4794,7 @@
 "rzD" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -4958,7 +4955,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = 32;
 	pixel_x = -6
 	},
@@ -5213,7 +5209,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{

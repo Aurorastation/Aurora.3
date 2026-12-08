@@ -316,6 +316,7 @@
 	landmark_tag = "diner_a2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -22
 	},
@@ -628,12 +629,10 @@
 	landmark_tag = "diner_a2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 29;
 	pixel_x = -7
 	},
@@ -1278,12 +1277,10 @@
 	landmark_tag = "diner_b2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 29;
 	pixel_x = -7
 	},
@@ -1759,13 +1756,13 @@
 	landmark_tag = "diner_a1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = 8
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 22;
-	dir = 4;
+	dir = 8;
 	pixel_y = -3
 	},
 /turf/simulated/floor/plating,
@@ -1845,7 +1842,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 32;
 	pixel_y = 28
 	},
@@ -2435,7 +2431,7 @@
 	landmark_tag = "diner_a2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -2467,13 +2463,13 @@
 	landmark_tag = "diner_b1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = 8
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 22;
-	dir = 4;
+	dir = 8;
 	pixel_y = -3
 	},
 /turf/simulated/floor/plating,
@@ -2772,7 +2768,6 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/light/colored/decayed,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 5
 	},
@@ -2781,7 +2776,6 @@
 	master_tag = "diner_engi"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 29;
 	pixel_x = -7
 	},
@@ -3656,7 +3650,7 @@
 	landmark_tag = "diner_b2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -12;
 	pixel_y = 27
 	},
@@ -3729,7 +3723,6 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 22;
 	pixel_x = -24
 	},
@@ -3835,7 +3828,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -4598,7 +4591,7 @@
 	landmark_tag = "diner_a1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22;
 	pixel_y = 28
 	},
@@ -4704,7 +4697,6 @@
 	landmark_tag = "diner_a1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4769,6 +4761,7 @@
 	landmark_tag = "diner_b1"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -5912,7 +5905,7 @@
 	landmark_tag = "diner_b1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = -28
 	},

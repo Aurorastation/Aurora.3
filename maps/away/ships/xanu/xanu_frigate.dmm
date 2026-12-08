@@ -329,7 +329,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	req_access = list(222)
 	},
@@ -537,6 +536,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -597,7 +597,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -12;
 	pixel_y = -28;
 	req_access = list(222)
@@ -1252,12 +1252,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 29;
 	pixel_x = -6
 	},
@@ -2057,7 +2055,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2334,7 +2332,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2642,7 +2640,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -3171,7 +3169,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = 28;
 	req_access = list(222)
@@ -3593,6 +3591,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -5687,12 +5686,10 @@
 /area/ship/xanu_frigate/crew_quarters)
 "tC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 29;
 	pixel_x = -6
 	},
@@ -5871,7 +5868,6 @@
 /area/shuttle/xanu_boarder/cockpit)
 "uk" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -6229,7 +6225,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 12;
 	pixel_y = 28;
 	req_access = list(222)
@@ -6373,7 +6369,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -6556,7 +6552,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5;
 	req_access = list(222)
@@ -9737,7 +9732,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 28;
 	req_access = list(222)
@@ -10041,6 +10035,7 @@
 "IC" = (
 /obj/effect/floor_decal/industrial/warning/corner,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 3;
 	pixel_y = -26
 	},
@@ -10074,6 +10069,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -21;
 	req_access = list(222)
@@ -10335,6 +10331,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -10466,7 +10463,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = 33;
 	pixel_x = -29
 	},
@@ -10848,7 +10844,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -12150,6 +12146,7 @@
 /area/ship/xanu_frigate/hangar)
 "Pu" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -12351,7 +12348,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -12404,7 +12401,7 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = 28;
 	req_access = list(222)
@@ -12930,7 +12927,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -13090,7 +13087,6 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -13165,7 +13161,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -13193,7 +13188,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 22;
 	pixel_y = -28;
 	req_access = list(222)
@@ -13752,7 +13747,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -14166,6 +14161,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -14696,7 +14692,6 @@
 /area/ship/xanu_frigate/weapon/grauwolf)
 "XZ" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -15155,7 +15150,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = -20;
 	req_access = list(222)
 	},

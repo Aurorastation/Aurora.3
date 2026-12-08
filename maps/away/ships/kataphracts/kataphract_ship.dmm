@@ -3,13 +3,13 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -3802,7 +3802,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 27
 	},
 /obj/effect/map_effect/marker/airlock/docking/kataphract_shuttle/hangar,
@@ -5146,14 +5145,12 @@
 /obj/effect/map_effect/marker/airlock/shuttle/kataphract_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -8
 	},
@@ -5171,12 +5168,10 @@
 	req_one_access = list(113,13)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6042,12 +6037,10 @@
 	req_one_access = list(113,13)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6407,13 +6400,13 @@
 /area/kataphract_chapter/mess)
 "Pk" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor/grate,

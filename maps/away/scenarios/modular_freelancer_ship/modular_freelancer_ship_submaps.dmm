@@ -1705,11 +1705,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -2087,7 +2085,6 @@
 /area/template_noop)
 "agh" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -2098,7 +2095,6 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -7934,12 +7930,10 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -10143,7 +10137,6 @@
 "bbP" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -11329,12 +11322,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -11578,12 +11569,10 @@
 /area/ship/modular_freelancer_ship/mid/lounge)
 "deB" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -11610,7 +11599,6 @@
 "deU" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/docking/modular_freelancer_ship/dock/fore_a,
@@ -11797,7 +11785,6 @@
 "drN" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/external/modular_freelancer_ship/mid_b,
@@ -11906,12 +11893,10 @@
 /area/ship/modular_freelancer_ship/aft/engineering)
 "dAi" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -13125,12 +13110,10 @@
 /area/ship/modular_freelancer_ship/fore/hallway)
 "fev" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -14031,7 +14014,7 @@
 "gAm" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -14809,7 +14792,6 @@
 /area/ship/modular_freelancer_ship/aux/hallway)
 "huv" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -14890,7 +14872,7 @@
 "hyV" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -14906,12 +14888,10 @@
 /area/ship/modular_freelancer_ship/mid/hallway)
 "hzP" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -14981,11 +14961,11 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -15603,7 +15583,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 32
 	},
@@ -15648,7 +15627,6 @@
 /area/ship/modular_freelancer_ship/aft/atmos)
 "iCS" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -15703,12 +15681,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -16113,10 +16089,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -16170,7 +16148,6 @@
 "jhS" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/docking/modular_freelancer_ship/dock/fore_b,
@@ -16254,13 +16231,13 @@
 /area/ship/modular_freelancer_ship/aft/hallway)
 "jlE" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -16628,11 +16605,11 @@
 "jIs" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -17127,7 +17104,6 @@
 "kjP" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/modular_freelancer_ship/dock/fore_b,
@@ -17345,7 +17321,7 @@
 /area/ship/modular_freelancer_ship/shuttles/hallway)
 "kxf" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -17702,7 +17678,6 @@
 "kTo" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/modular_freelancer_ship/dock/fore_a,
@@ -17840,13 +17815,13 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -17891,7 +17866,6 @@
 "lfb" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/modular_freelancer_ship/dock/fore_a,
@@ -18014,12 +17988,10 @@
 "lop" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -18048,7 +18020,7 @@
 "lqr" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -18142,12 +18114,10 @@
 /area/ship/modular_freelancer_ship/shuttles/hallway)
 "lxk" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -18457,7 +18427,6 @@
 "lSs" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/docking/modular_freelancer_ship/dock/fore_a,
@@ -18478,7 +18447,6 @@
 /area/template_noop)
 "lXM" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -18892,7 +18860,7 @@
 "mxZ" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -19549,7 +19517,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 32
 	},
@@ -19708,10 +19675,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
@@ -19897,7 +19866,6 @@
 "nJP" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/external/modular_freelancer_ship/aux_b,
@@ -20036,13 +20004,13 @@
 /area/ship/modular_freelancer_ship/fore/hallway)
 "nSi" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -20176,7 +20144,6 @@
 /area/ship/modular_freelancer_ship/fore/hallway)
 "nZL" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -20443,12 +20410,10 @@
 /area/ship/modular_freelancer_ship/mid/hallway)
 "oxe" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -21523,7 +21488,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 32
 	},
@@ -21789,10 +21753,12 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -21865,7 +21831,6 @@
 "qCj" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/docking/modular_freelancer_ship/dock/fore_b,
@@ -21885,12 +21850,10 @@
 /area/ship/modular_freelancer_ship/misc/maint/aux)
 "qDq" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -21937,7 +21900,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /turf/simulated/floor/plating,
@@ -21990,7 +21952,6 @@
 "qJa" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/modular_freelancer_ship/dock/fore_c,
@@ -22014,7 +21975,7 @@
 /area/ship/modular_freelancer_ship/misc/maint/aux)
 "qKM" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -22239,7 +22200,7 @@
 /area/ship/modular_freelancer_ship/shuttles/hallway)
 "rdh" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -22603,14 +22564,14 @@
 "rwG" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -22777,12 +22738,10 @@
 /area/ship/modular_freelancer_ship/mid/hallway)
 "rIl" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -22975,7 +22934,6 @@
 "rVB" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/modular_freelancer_ship/dock/fore_b,
@@ -23080,7 +23038,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/map_effect/marker/airlock/external/modular_freelancer_ship/fore_a,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -23851,12 +23808,10 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -23958,11 +23913,11 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -24061,12 +24016,10 @@
 /area/ship/modular_freelancer_ship/shuttles/hallway)
 "tvM" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -24240,7 +24193,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 32
 	},
@@ -25327,13 +25279,13 @@
 /area/ship/modular_freelancer_ship/aft/atmos)
 "vuE" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = -20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -25521,7 +25473,6 @@
 "vHl" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/docking/modular_freelancer_ship/dock/fore_c,
@@ -26152,12 +26103,10 @@
 /area/ship/modular_freelancer_ship/aft/atmos)
 "wCu" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -26842,7 +26791,7 @@
 /area/ship/modular_freelancer_ship/fore/hallway)
 "xtp" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -26889,11 +26838,11 @@
 "xvG" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -26959,12 +26908,10 @@
 "xCZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

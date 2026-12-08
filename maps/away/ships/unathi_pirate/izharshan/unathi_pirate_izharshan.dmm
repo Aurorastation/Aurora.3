@@ -126,7 +126,6 @@
 /area/shuttle/unathi_pirate_izharshan/operations)
 "dy" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "unathi_pirate_izharshan_shuttle";

@@ -1058,7 +1058,6 @@
 	master_tag = "airlock_prison_base"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 8;
 	pixel_x = -28
 	},
@@ -1527,7 +1526,6 @@
 "sZ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
@@ -3538,7 +3536,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = 20
 	},
 /obj/effect/decal/cleanable/dirt,

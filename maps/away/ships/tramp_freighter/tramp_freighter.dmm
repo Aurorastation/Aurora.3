@@ -534,7 +534,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -8
 	},
@@ -800,7 +799,6 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 29;
 	pixel_y = -5
 	},
@@ -1872,7 +1870,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = -32
 	},
@@ -1934,7 +1931,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -2613,7 +2609,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -2969,7 +2964,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -3868,7 +3863,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 28;
 	pixel_x = 32
 	},
@@ -4150,7 +4144,6 @@
 /area/tramp_freighter/equipment)
 "uU" = (
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_x = -32;
 	pixel_y = -5
 	},
@@ -4474,12 +4467,10 @@
 	frequency = 1337
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external/tramp_freighter/port_small,
@@ -4966,7 +4957,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 28
 	},
@@ -5747,7 +5737,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -6248,7 +6237,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -7276,7 +7264,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -7308,7 +7295,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -7321,7 +7307,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -8112,7 +8097,6 @@
 	dir = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -8510,7 +8494,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -8898,7 +8882,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -9290,7 +9273,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -9353,7 +9336,6 @@
 /area/tramp_freighter/port_docking_processing)
 "Wc" = (
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -9550,7 +9532,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 28
 	},
@@ -9783,12 +9764,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external/tramp_freighter/starboard_small,
@@ -9965,7 +9944,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/decal/cleanable/dirt,

@@ -580,7 +580,7 @@
 	frequency = 1004
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = -25
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -2585,7 +2585,6 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -9
 	},

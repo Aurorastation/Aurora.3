@@ -693,7 +693,6 @@
 	name = "trawler_starboard_dock"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor,
@@ -835,7 +834,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_y = 2;
 	pixel_x = -24
 	},
@@ -935,7 +934,6 @@
 	name = "trawler_port_dock"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = 21
 	},
 /turf/simulated/floor,
@@ -1042,7 +1040,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 21
 	},
 /turf/template_noop,
@@ -1730,7 +1727,6 @@
 	name = "trawler_starboard_dock"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor,
@@ -1931,7 +1927,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_y = 2;
 	pixel_x = -24
 	},
@@ -2637,7 +2633,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_x = 30
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -2927,6 +2922,7 @@
 "wc" = (
 /obj/structure/machinery/firealarm/south,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -21
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3226,7 +3222,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
-	dir = 8;
+	dir = 4;
 	pixel_x = 9
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -3589,7 +3585,7 @@
 	pixel_x = -11
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_y = 2;
 	pixel_x = -24
 	},
@@ -3669,7 +3665,6 @@
 	name = "trawler_port_dock"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor,
@@ -4669,7 +4664,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_x = 27
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -4837,7 +4831,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -32;
 	pixel_y = -8
 	},
@@ -5083,7 +5076,6 @@
 "ML" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = -3;
 	pixel_x = 24
 	},
@@ -5527,7 +5519,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 24
 	},
 /turf/template_noop,
