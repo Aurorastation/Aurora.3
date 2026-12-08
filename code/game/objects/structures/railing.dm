@@ -4,6 +4,7 @@
 	icon = 'icons/obj/structure/blocker/railing_basic.dmi'
 	icon_state = "railing0-1"
 	density = TRUE
+	rad_resistance_modifier = 0 // Open railings do not provide a solid radiation barrier.
 	climbable = TRUE
 	layer = OBJ_LAYER
 	anchored = FALSE
