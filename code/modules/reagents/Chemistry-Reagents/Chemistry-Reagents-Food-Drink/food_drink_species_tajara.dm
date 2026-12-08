@@ -91,11 +91,12 @@
 	name = "Nirmel's Energy Tincture"
 	description = "A potent caffeinated concentrate brewed and distilled from San'rhimy Shaan fruit by the Nirmel Alchemical Company."
 	color = "#238F91"
+	metabolism = REM * 0.5 // 0.1u per tick, before species modifiers.
 	adj_drowsy = -3
 	adj_sleepy = -2
-	caffeine = 0.8
-	overdose = 10
-	od_minimum_dose = 1
+	caffeine = 0.4
+	overdose = 5
+	od_minimum_dose = 0
 	taste_description = "intensely sour fruit"
 	taste_mult = 2
 	value = 0.3
@@ -103,11 +104,24 @@
 	glass_name = "glass of Nirmel's Energy Tincture"
 	glass_desc = "A potent blue-green drink distilled from caffeinated San'rhimy Shaan fruit."
 
+/singleton/reagent/drink/nirmel_tincture/get_overdose(mob/living/carbon/M, location, datum/reagents/holder)
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(H.species.reagent_tag == IS_TAJARA)
+			return overdose
+	return 1
+
+/singleton/reagent/drink/nirmel_tincture/is_overdosing(mob/living/carbon/M, location, datum/reagents/holder)
+	if(location == CHEM_TOUCH)
+		return FALSE
+	// Effects begin at the threshold, without waiting for a minimum metabolized dose.
+	return REAGENT_VOLUME(holder, type) >= get_overdose(M, location, holder)
+
 /singleton/reagent/drink/nirmel_tincture/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	..()
 	if(alien == IS_DIONA)
 		return
-	M.add_chemical_effect(CE_PULSE, caffeine * 2)
+	M.add_chemical_effect(CE_PULSE, 1.6) // Keep the pulse effect independent of the movement boost.
 	M.make_jittery(4)
 
 /singleton/reagent/drink/nirmel_tincture/overdose(var/mob/living/carbon/M, var/alien, var/removed = 0, var/scale = 1, var/datum/reagents/holder)
@@ -115,10 +129,12 @@
 		return
 	M.add_chemical_effect(CE_PULSE, 3)
 	M.make_jittery(8)
-	M.adjustToxLoss(removed)
-	M.adjustHalLoss(2 * removed)
 	if(prob(10))
-		to_chat(M, SPAN_WARNING(pick("Your heart is racing painfully!", "Your hands won't stop shaking!", "A pounding headache makes it difficult to focus!")))
+		to_chat(M, SPAN_WARNING(pick("Your heart is racing!", "Your hands won't stop shaking!", "You feel overstimulated and can't focus!")))
+	var/cardiac_threshold = alien == IS_TAJARA ? 10 : 5
+	if(ishuman(M) && REAGENT_VOLUME(holder, type) >= cardiac_threshold && prob(2))
+		var/mob/living/carbon/human/H = M
+		H.trigger_heart_attack()
 
 /singleton/reagent/drink/midynhr_water
 	name = "Midynhr Water"
