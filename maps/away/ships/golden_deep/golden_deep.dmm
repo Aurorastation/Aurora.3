@@ -375,6 +375,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/shuttle/golden_deep,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -5;
 	pixel_x = -30
 	},
@@ -460,7 +461,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 4;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock2,
@@ -522,6 +523,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock2,
@@ -990,6 +992,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -32
 	},
@@ -1223,7 +1226,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	pixel_y = 27;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock4,
@@ -1238,6 +1241,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 32
 	},
@@ -1483,7 +1487,6 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock3,
 /turf/simulated/floor/plating,
@@ -1533,7 +1536,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 29;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external,
@@ -2327,13 +2329,13 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -25;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/fore_port,
 /turf/simulated/floor/plating,
@@ -2892,7 +2894,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/golden_deep,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3213,7 +3215,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = -27;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock1,
@@ -3335,7 +3337,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = 27;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock5,
@@ -3386,6 +3388,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/shuttle_hangar,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -5;
 	pixel_x = -27
 	},
@@ -3917,7 +3920,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -25;
 	pixel_y = -26;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/external/golden_deep/d2_port_starboard,
@@ -4217,6 +4220,7 @@
 "rw" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -5194,7 +5198,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -6;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -5816,7 +5820,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock1,
@@ -6391,13 +6394,13 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -25;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/fore_starboard,
 /turf/simulated/floor/plating,
@@ -6666,7 +6669,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/light/small{
@@ -6787,6 +6790,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = 28
 	},
@@ -6880,7 +6884,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock5,
 /turf/simulated/floor/plating,
@@ -6893,7 +6897,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock1,
 /turf/simulated/floor/plating,
@@ -6946,7 +6950,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock1,
@@ -7762,6 +7766,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 28
 	},
@@ -8051,7 +8056,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = -26;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/external/golden_deep/d2_aft_starboard,
@@ -8160,6 +8165,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock3,
@@ -8421,7 +8427,7 @@
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/shuttle_hangar,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/light/small{
 	dir = 8;
@@ -8731,7 +8737,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock4,
@@ -8945,7 +8951,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 6;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/bridge,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -9029,7 +9035,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock4,
 /turf/simulated/floor/plating,
@@ -9179,6 +9185,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/shuttle/golden_deep,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6
 	},
@@ -9275,7 +9282,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/light/small{
@@ -9428,6 +9435,7 @@
 "MZ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -10265,7 +10273,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 6;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/fore_port,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -10301,6 +10309,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/golden_deep,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor/reinforced/airless,
@@ -10327,7 +10336,7 @@
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/shuttle_hangar,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /turf/simulated/floor/plating,
@@ -10427,6 +10436,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = 28
 	},
@@ -10467,7 +10477,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 29;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/golden_deep/d2_aft_starboard,
@@ -10510,7 +10519,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/dark/full,
@@ -10522,7 +10530,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock5,
@@ -11218,7 +11226,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -11901,7 +11909,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -29;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/golden_deep/d2_port_starboard,
@@ -11932,7 +11939,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -5;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock3,
@@ -12290,13 +12297,13 @@
 	must_start_working = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -25;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/bridge,
 /turf/simulated/floor/plating,
@@ -12711,7 +12718,6 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/golden_deep/dock2,
 /turf/simulated/floor/plating,

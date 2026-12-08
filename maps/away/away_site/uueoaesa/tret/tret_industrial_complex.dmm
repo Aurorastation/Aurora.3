@@ -428,7 +428,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_1,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -590,7 +590,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -1113,6 +1113,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -2232,7 +2233,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -2933,7 +2934,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -3379,7 +3379,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -4210,7 +4210,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -4254,6 +4253,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -4426,6 +4426,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/random/dirt_75,
@@ -4540,7 +4541,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -4822,6 +4823,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 5
 	},
@@ -4873,7 +4875,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -4919,13 +4921,13 @@
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -4969,7 +4971,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = -28;
-	dir = 8;
+	dir = 4;
 	req_one_access = list(216)
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -5165,6 +5167,7 @@
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -5317,6 +5320,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 29
 	},
@@ -5997,7 +6001,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -6038,6 +6042,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_4,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6296,7 +6301,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -6371,6 +6376,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -6967,7 +6973,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -7004,7 +7009,6 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_2,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -7060,7 +7064,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -7146,7 +7149,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -7635,10 +7637,12 @@
 "dMQ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -7721,7 +7725,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -7873,6 +7876,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -8007,7 +8011,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -19;
 	pixel_x = -39
 	},
@@ -8101,7 +8104,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 9
@@ -8124,6 +8127,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan,
@@ -8317,6 +8321,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -8499,7 +8504,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 1
@@ -8629,7 +8633,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -8667,6 +8670,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_3,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -8771,7 +8775,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -8892,7 +8895,7 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -8984,7 +8987,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 5
@@ -9188,7 +9190,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -9272,6 +9274,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_4,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -9310,6 +9313,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 29
 	},
@@ -9517,7 +9521,6 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_1,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -9543,6 +9546,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28
 	},
 /turf/simulated/floor/exoplanet/plating/tret,
@@ -9619,13 +9623,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -9645,6 +9649,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -9665,7 +9670,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -9724,7 +9729,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_1,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -9941,7 +9946,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 1
@@ -10085,6 +10089,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_3,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -10577,6 +10582,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
@@ -10634,7 +10640,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -10678,7 +10683,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -10727,7 +10732,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -10777,6 +10782,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 26
 	},
@@ -10809,7 +10815,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -10838,7 +10844,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 28
 	},
@@ -10947,6 +10952,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 26
 	},
@@ -10985,6 +10991,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -10998,6 +11005,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -11040,7 +11048,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -26
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -11069,7 +11077,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -11198,7 +11206,6 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
@@ -11229,6 +11236,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -11272,7 +11280,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_2,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -11297,7 +11305,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -11621,6 +11628,7 @@
 "snM" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/green,
@@ -11665,7 +11673,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 8
@@ -11849,7 +11857,7 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -11908,6 +11916,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_4,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -12409,7 +12418,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -12458,6 +12467,7 @@
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -12540,6 +12550,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -12603,6 +12614,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -12653,6 +12665,7 @@
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -12695,6 +12708,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 32
 	},
@@ -12743,7 +12757,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = -28;
-	dir = 4;
+	dir = 8;
 	req_one_access = list(216)
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -12886,7 +12900,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee,
@@ -12946,7 +12960,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -26
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{

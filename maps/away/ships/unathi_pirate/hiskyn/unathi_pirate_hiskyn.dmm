@@ -206,6 +206,7 @@
 /area/hiskyn_ship/cargobay)
 "aat" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -553,10 +554,12 @@
 /area/hiskyn_ship/cargobay)
 "abt" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -990,7 +993,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -1436,7 +1439,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -1695,7 +1698,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -24;
 	pixel_y = 28
 	},
@@ -2784,7 +2787,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -3121,6 +3124,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = -24
 	},
@@ -3157,7 +3161,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -3227,7 +3231,6 @@
 "fmN" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -22;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -3762,7 +3765,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = -28
 	},
@@ -3875,10 +3878,12 @@
 /area/hiskyn_ship/thrusts)
 "hIu" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -4736,7 +4741,6 @@
 /area/hiskyn_ship/crew)
 "lBJ" = (
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/lattice/catwalk,
@@ -5445,7 +5449,6 @@
 "osR" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = -20;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -5640,7 +5643,7 @@
 	name = "airlock_hiskyn_dock2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -5863,7 +5866,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -5914,7 +5917,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21
 	},
 /obj/structure/bed/handrail{
@@ -6041,10 +6044,12 @@
 /area/hiskyn_ship/trophy)
 "ruT" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
@@ -6335,7 +6340,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -6366,13 +6371,13 @@
 /area/hiskyn_ship/bridge)
 "sSP" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6500,6 +6505,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/door/blast/regular/open{
@@ -6837,7 +6843,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},

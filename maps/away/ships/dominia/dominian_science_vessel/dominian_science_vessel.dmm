@@ -76,6 +76,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -113,7 +114,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = 5
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -331,7 +331,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 22;
-	dir = 4;
+	dir = 8;
 	pixel_y = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -705,7 +705,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -19;
-	dir = 1
 	},
 /obj/structure/machinery/light{
 	icon_state = "tube_empty"
@@ -1212,7 +1211,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -1231,7 +1230,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -1946,7 +1945,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -1970,6 +1969,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -2040,6 +2040,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -2449,6 +2450,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -28
 	},
@@ -2476,6 +2478,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -2667,7 +2670,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -2764,7 +2767,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -19;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -2776,7 +2779,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/light{
@@ -2893,7 +2896,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = -19
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -3310,7 +3312,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -3572,6 +3573,7 @@
 	name = "airlock_dominian_science_dock_port"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	pixel_x = -6
 	},
@@ -3620,7 +3622,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	pixel_y = 5
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -3752,7 +3753,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_dominian_science_shuttle";
@@ -3984,7 +3985,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/light{
@@ -4146,6 +4147,7 @@
 	name = "airlock_dominian_science_dock_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 20
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -4397,7 +4399,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -4960,6 +4962,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -4997,6 +5000,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -24;
 	pixel_y = 28
 	},
@@ -5150,6 +5154,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5217,6 +5222,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5289,6 +5295,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5306,7 +5313,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -5483,7 +5490,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = 21
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -6395,7 +6402,6 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -6767,7 +6773,6 @@
 /obj/structure/machinery/airlock_sensor/airlock_interior{
 	pixel_y = -20;
 	pixel_x = 4;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_dominian_science_shuttle";
@@ -6796,7 +6801,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -6846,6 +6851,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 28
 	},
@@ -7529,7 +7535,7 @@
 	name = "airlock_dominian_science_dock_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 19
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7632,7 +7638,6 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/shuttle_landmark/dominian_science_vessel/dock/aft,

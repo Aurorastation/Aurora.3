@@ -154,7 +154,7 @@
 /area/shuttle/air_konyang/atmos)
 "ep" = (
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = 24;
 	pixel_y = -5
 	},
@@ -321,12 +321,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -396,6 +396,7 @@
 	pixel_y = 20
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 22
 	},
 /turf/simulated/floor/plating,
@@ -597,7 +598,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/air_konyang/mainroom)
@@ -672,7 +673,7 @@
 "sl" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 23;
 	pixel_y = -24
 	},
@@ -713,6 +714,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = 10
 	},
@@ -1019,7 +1021,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/air_konyang/mainroom)
@@ -1249,6 +1251,7 @@
 	name = "air_konyang_1"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 22
 	},
 /turf/simulated/floor/plating,
@@ -1500,7 +1503,6 @@
 "MB" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -1526,7 +1528,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/air_konyang/mainroom)

@@ -1101,6 +1101,7 @@
 	frequency = 2502
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -1485,7 +1486,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -24
 	},
@@ -1752,7 +1753,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -26;
 	req_access = list(218)
@@ -2010,7 +2011,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -26;
 	req_access = list(218)
@@ -2190,7 +2191,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -23;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -2433,6 +2433,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -4
 	},
@@ -3317,7 +3318,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = -18;
 	pixel_x = -6
 	},
@@ -3489,6 +3489,7 @@
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "uo" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3849,7 +3850,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -23;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -4207,7 +4207,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28;
 	req_access = list(218)
@@ -4861,7 +4861,6 @@
 /area/ship/kasf_corvette/atmos)
 "BT" = (
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = -18;
 	pixel_x = -6
 	},
@@ -5370,6 +5369,7 @@
 	frequency = 2502
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -5511,6 +5511,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -5835,6 +5836,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -6161,6 +6163,7 @@
 /area/ship/kasf_corvette/brig)
 "Io" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -6209,6 +6212,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -7296,7 +7300,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28;
 	req_access = list(218)
@@ -7579,7 +7583,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28;
 	req_access = list(218)
@@ -7641,6 +7645,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 27;
 	pixel_x = -37
 	},
@@ -7666,6 +7671,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -8656,6 +8662,7 @@
 	frequency = 2501
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -8932,7 +8939,6 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 26;
 	pixel_y = 6
 	},
@@ -9034,7 +9040,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28;
 	req_access = list(218)

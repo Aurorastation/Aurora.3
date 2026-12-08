@@ -72,7 +72,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 7;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/east,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -165,7 +165,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 7;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/west,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -503,7 +503,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 7;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/maintenance3,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -786,7 +786,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -7;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/west,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -875,7 +875,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -6;
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/south,
 /turf/simulated/floor/plating,
@@ -1060,7 +1060,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/north,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -1074,6 +1073,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -6
 	},
@@ -1124,7 +1124,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -6;
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/north,
 /obj/random/dirt_75,
@@ -1240,7 +1240,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/south,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -1307,13 +1307,13 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = -24;
 	pixel_x = -7
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -25;
 	pixel_x = 5;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/west,
 /obj/random/dirt_75,
@@ -1404,7 +1404,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -7;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/east,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -1429,7 +1429,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -7;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/maintenance3,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -1482,6 +1482,7 @@
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 27;
 	pixel_x = -8
 	},
@@ -1563,6 +1564,7 @@
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 27;
 	pixel_x = -8
 	},
@@ -1770,7 +1772,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 7;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/maintenance2,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -2038,7 +2040,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 6;
 	pixel_y = 27;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/maintenance1,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2202,7 +2204,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -7;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/maintenance2,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2239,13 +2241,13 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = -24;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -25;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/east,
 /obj/random/dirt_75,
@@ -2293,6 +2295,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = 26
 	},
@@ -2416,7 +2419,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/hegemony_waypoint/north,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2820,6 +2823,7 @@
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 27;
 	pixel_x = -8
 	},
