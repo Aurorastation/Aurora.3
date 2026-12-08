@@ -531,7 +531,7 @@
 	reagents_to_add = list(/singleton/reagent/drink/hrozamal_soda = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/arclight
-	name = "\improper ArcLight can"
+	name = "\improper ArcLight Energy can"
 	desc = "A can of sour, caffeinated beer brewed with San'rhimy Shaan fruit. The slogan reads, \"ArcLight. The future burns bright.\""
 	desc_extended = "ArcLight combines a lightly alcoholic malt beer with the naturally caffeinated fruit of the San'rhimy Shaan. Its sour taste, invigorating effect, and low alcohol content have made it a popular soft drink among young urban Tajara, shift workers, and students."
 	// Temporary until ArcLight receives its own can sprite.
