@@ -103,11 +103,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 	. = ..()
 	. += "The feed cover is [cover_open ? "open" : "closed"]."
 
-/obj/item/gun/projectile/heavy_machinegun/model_3
-	name = "\improper HMG-3 heavy machine gun"
+/obj/item/gun/projectile/heavy_machinegun/pyrenees
+	name = "\improper Pyrénées heavy machine gun"
 	desc = "An air-cooled tripod-mounted heavy machine gun. Brutally simple, as it is effective for area denial."
-	desc_extended = "Produced by the San Colette Interstellar Armaments Company (CAISC), the Colletish Armaments Heavy Machine Gun Model 3 is a heavy piece of equipment, perfect for area denial and suppressive fire. Brutally simple as it is effective, the HMG-3 excelled as the perfect emplacement weapon to secure outposts, convoys and as a secondary vehicle armament, due to its easy maintenance and low jam probability. Chambered in 12.5mm to shred even your best protected enemy."
-	icon = 'icons/obj/guns/faction/caisc/hmg_3.dmi'
+	desc_extended = "The Pyrénées HMG is a heavy machine gun chambered in 12.5mm. Designed for area denial and suppressive fire, it is amongst the heaviest weapons that Kumar Arms sells through Zavodskoi. Much like the dog breed it is named after, it has established a reputation amongst PMCs for its reliable efficiency, and sees usage in the most heated of theatres to defend forward operating bases, convoys, and even both primary and secondary armament on armored vehicles. Due to its weight however, it is generally not carried by general operatives, relegating it to a primarily defensive role when not vehicle mounted."
+	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/pyrenees.dmi'
 	icon_state = "hmg0"
 	item_state = "hmg"
 	caliber = "12.5mm"
@@ -118,18 +118,18 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 	vary_fire_sound = FALSE
 	chamber_rack_sound = SFX_CHAMBER_HMG
 
-/obj/item/gun/projectile/heavy_machinegun/model_3/Initialize(mapload)
+/obj/item/gun/projectile/heavy_machinegun/pyrenees/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/mountable_weapon, GUN_MOUNT_HEAVY, 'icons/obj/guns/faction/caisc/hmg_3_deployed.dmi', "hmg", "hmg_ammo", 'sound/weapons/hmg_setup.ogg', 'sound/weapons/hmg_rotate.ogg')
+	AddElement(/datum/element/mountable_weapon, GUN_MOUNT_HEAVY, 'icons/obj/guns/faction/zavodskoi_interstellar/pyrenees_deployed.dmi', "hmg", "hmg_ammo", 'sound/weapons/hmg_setup.ogg', 'sound/weapons/hmg_rotate.ogg')
 
-/obj/item/gun/projectile/heavy_machinegun/model_3/update_icon()
+/obj/item/gun/projectile/heavy_machinegun/pyrenees/update_icon()
 	icon_state = ammo_magazine ? "hmg1" : "hmg0"
 	return ..()
 
 /obj/item/ammo_magazine/heavy_machinegun
 	name = "12.5mm belt box"
 	desc = "A heavy stamped metal ammunition box containing a linked belt of 12.5mm rounds."
-	icon = 'icons/obj/guns/faction/caisc/hmg_3_ammo.dmi'
+	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/pyrenees_ammo.dmi'
 	icon_state = "hmg_box"
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = 0
