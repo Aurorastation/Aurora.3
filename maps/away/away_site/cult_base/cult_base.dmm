@@ -450,6 +450,7 @@
 	name = "airlock_cult_base_5"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -2268,6 +2269,7 @@
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -5214,7 +5216,7 @@
 	},
 /obj/random/junk,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -7021,7 +7023,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -10114,6 +10116,7 @@
 	name = "airlock_cult_base_4"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

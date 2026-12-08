@@ -828,6 +828,7 @@
 "cCu" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -5651,6 +5652,7 @@
 	master_tag = "freebooter_port_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},

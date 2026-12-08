@@ -2768,6 +2768,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/light/colored/decayed,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 5
 	},

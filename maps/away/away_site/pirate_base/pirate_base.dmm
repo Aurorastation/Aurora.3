@@ -516,6 +516,7 @@
 	name = "airlock_pirate_base_maint"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -3813,6 +3814,7 @@
 	name = "airlock_pirate_base_main"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

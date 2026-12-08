@@ -328,6 +328,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -4273,6 +4274,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -7019,6 +7021,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -7391,6 +7394,7 @@
 /obj/structure/bed/handrail,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -9499,6 +9503,7 @@
 /obj/structure/bed/handrail,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -9755,6 +9760,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -12196,7 +12202,7 @@
 "Wk" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -27
 	},
 /obj/structure/lattice/catwalk/indoor,

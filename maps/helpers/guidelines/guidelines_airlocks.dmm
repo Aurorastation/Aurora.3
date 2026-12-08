@@ -206,41 +206,41 @@
 /area/template_noop)
 "mo" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
@@ -251,18 +251,18 @@
 /area/template_noop)
 "nz" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external,
@@ -369,7 +369,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external,
@@ -607,6 +607,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/external,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -683,7 +684,7 @@
 /area/template_noop)
 "Ij" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external,
@@ -834,7 +835,7 @@
 /area/template_noop)
 "QL" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external,
@@ -899,7 +900,7 @@
 /area/template_noop)
 "SH" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -944,7 +945,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external,

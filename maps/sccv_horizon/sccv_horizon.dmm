@@ -1850,7 +1850,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -9838,6 +9838,7 @@
 /area/horizon/holodeck/source_tribunal)
 "bod" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -10285,7 +10286,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -10664,6 +10665,7 @@
 	req_one_access = list(19)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -23765,7 +23767,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = 5
 	},
@@ -23812,6 +23814,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -49817,7 +49820,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = -6
 	},
@@ -60809,7 +60812,7 @@
 /area/shuttle/syndicate_elite)
 "hOu" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -118690,6 +118693,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -142739,7 +142743,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -151508,7 +151512,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -154313,7 +154317,6 @@
 	pixel_y = -20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_x = 6;
 	pixel_y = -20
 	},
@@ -154892,7 +154895,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -162070,7 +162073,7 @@
 /area/horizon/operations/break_room)
 "uGF" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -186595,6 +186598,7 @@
 "xJI" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -187561,6 +187565,7 @@
 	},
 /obj/structure/machinery/light/small/red,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

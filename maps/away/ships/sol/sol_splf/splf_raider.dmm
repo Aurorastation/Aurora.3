@@ -2086,7 +2086,6 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2749,7 +2748,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -3781,7 +3780,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -5865,7 +5864,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -7681,7 +7680,6 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{

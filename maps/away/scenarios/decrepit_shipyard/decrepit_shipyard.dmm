@@ -7204,6 +7204,7 @@
 /area/decrepit_shipyard/main_workshop)
 "faB" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 7
 	},
@@ -9253,7 +9254,6 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -28;
 	pixel_x = 7;
-	dir = 1
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/west,
@@ -13241,7 +13241,6 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -28;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/north_east,
 /turf/simulated/floor,
@@ -15533,7 +15532,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -7;
 	pixel_x = -22;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/secondary,
 /turf/simulated/floor,
@@ -20006,6 +20005,7 @@
 "nzm" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -21453,6 +21453,7 @@
 /area/decrepit_shipyard/west_dry_dock_west_maintenance)
 "ouO" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = 7
 	},
@@ -25683,7 +25684,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -7;
 	pixel_x = -22;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/workshop,
 /turf/simulated/floor,

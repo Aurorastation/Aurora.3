@@ -2430,6 +2430,7 @@
 /area/magshield/east)
 "hh" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/airlock_sensor{

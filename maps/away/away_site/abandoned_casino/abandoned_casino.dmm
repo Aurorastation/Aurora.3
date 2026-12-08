@@ -11188,7 +11188,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -6;
 	pixel_x = 22;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8

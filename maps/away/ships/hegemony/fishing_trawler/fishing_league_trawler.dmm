@@ -3107,7 +3107,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_port)
@@ -5048,7 +5048,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_starboard)

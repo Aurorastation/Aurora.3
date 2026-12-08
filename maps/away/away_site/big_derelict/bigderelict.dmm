@@ -584,6 +584,7 @@
 	},
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	id_tag = "constructionsite_airlock";
 	pixel_y = -25;
 	tag_airpump = "constructionsite_vent";

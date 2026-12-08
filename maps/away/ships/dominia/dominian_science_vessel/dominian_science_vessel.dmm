@@ -471,7 +471,7 @@
 	master_tag = "portext"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -1608,7 +1608,7 @@
 	master_tag = "shipexterior"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -3204,6 +3204,7 @@
 	master_tag = "starboardext"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,

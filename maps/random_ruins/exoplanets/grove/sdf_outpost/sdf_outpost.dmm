@@ -450,6 +450,7 @@
 /area/grove_sdf_outpost)
 "yR" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 27
 	},
 /obj/structure/machinery/airlock_sensor{

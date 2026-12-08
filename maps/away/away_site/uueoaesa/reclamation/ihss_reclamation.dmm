@@ -205,7 +205,7 @@
 	req_one_access = list(113)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -4316,6 +4316,7 @@
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},

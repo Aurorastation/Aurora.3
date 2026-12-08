@@ -131,6 +131,7 @@
 /area/template_noop)
 "aw" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1353;
 	id_tag = "digsite_airlock";
 	pixel_y = -25;

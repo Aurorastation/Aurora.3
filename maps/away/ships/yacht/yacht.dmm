@@ -1263,6 +1263,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1439;
 	id_tag = "yacht_airlock";
 	pixel_y = 24;

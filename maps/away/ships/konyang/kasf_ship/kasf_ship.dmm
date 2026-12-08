@@ -1051,6 +1051,7 @@
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "fK" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -6084,6 +6085,7 @@
 /area/ship/kasf_corvette/medbay)
 "Ia" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{

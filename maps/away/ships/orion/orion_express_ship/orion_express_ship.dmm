@@ -2682,6 +2682,7 @@
 "jmN" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3217,6 +3218,7 @@
 	req_one_access = list(201)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /turf/simulated/floor,

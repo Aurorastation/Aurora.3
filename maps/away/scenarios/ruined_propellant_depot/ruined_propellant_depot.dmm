@@ -5611,7 +5611,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -7735,7 +7735,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -8169,7 +8169,7 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -8698,7 +8698,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -9961,7 +9961,7 @@
 "FE" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -16431,7 +16431,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},

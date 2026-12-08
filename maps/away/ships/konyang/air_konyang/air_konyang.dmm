@@ -392,6 +392,7 @@
 	name = "air_konyang_1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 20
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -1122,6 +1123,7 @@
 	name = "air_konyang_1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 20
 	},
 /turf/simulated/floor/plating,

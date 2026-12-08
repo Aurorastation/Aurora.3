@@ -14971,6 +14971,7 @@
 /obj/random/dirt_75,
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23;
 	pixel_x = 5
 	},

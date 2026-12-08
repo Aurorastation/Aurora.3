@@ -858,7 +858,7 @@
 /obj/effect/map_effect/marker/airlock/external/sol_bunker,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = 7;
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /turf/simulated/floor/tiled/full,

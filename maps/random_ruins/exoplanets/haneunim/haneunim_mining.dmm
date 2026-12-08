@@ -506,7 +506,7 @@
 	frequency = 1131
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /turf/simulated/floor/plating,

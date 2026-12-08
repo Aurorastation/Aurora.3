@@ -1654,7 +1654,7 @@
 	pixel_y = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -6
 	},

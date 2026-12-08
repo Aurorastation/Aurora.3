@@ -2328,7 +2328,6 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -6393,7 +6392,6 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -6676,7 +6674,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/d2_port_starboard,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = 6
 	},
@@ -9286,7 +9284,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/external/golden_deep/d2_aft_starboard,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -24;
 	pixel_y = 6
 	},
@@ -12293,7 +12291,6 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{

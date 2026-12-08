@@ -19,6 +19,7 @@
 /area/mine/unexplored)
 "ae" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1351;
 	id_tag = "listening_post_airlock";
 	pixel_y = 25;
