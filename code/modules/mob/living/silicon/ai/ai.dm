@@ -853,13 +853,17 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Augment visual feed with internal sensor overlays"
 	toggle_sensor_mode()
 
+/// Check remote control availability without exposing this file's local flags.
+/mob/living/silicon/ai/proc/can_remote_control()
+	return !check_unable(AI_CHECK_WIRELESS)
+
 /// Retrieves all mobs assigned to REMOTE_AI_ROBOT or REMOTE_AI_MECH and allows the user to select one to control using SSvirtualreality
 /mob/living/silicon/ai/proc/remote_control()
 	set name = "Remote Control"
 	set category = "AI Commands"
 	set desc = "Remotely control any active shells or mechs on your AI network."
 
-	if(check_unable(AI_CHECK_WIRELESS))
+	if(!can_remote_control())
 		return
 
 	// Grab from relevant networks
@@ -875,7 +879,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	// Recheck availability after the prompt, including location and network membership.
-	if(QDELETED(src) || !client || vr_mob || check_unable(AI_CHECK_WIRELESS))
+	if(QDELETED(src) || !client || vr_mob || !can_remote_control())
 		return
 	var/list/available_shells = SSvirtualreality.bound_choices(src, REMOTE_AI_ROBOT)
 	var/list/available_mechs = SSvirtualreality.mech_choices(src, REMOTE_AI_MECH)

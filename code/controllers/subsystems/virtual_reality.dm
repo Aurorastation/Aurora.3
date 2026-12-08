@@ -137,7 +137,7 @@ SUBSYSTEM_DEF(virtualreality)
 		return FALSE
 	if(isAI(M))
 		var/mob/living/silicon/ai/AI = M
-		if(AI.check_unable(AI_CHECK_WIRELESS))
+		if(!AI.can_remote_control())
 			return FALSE
 
 	var/new_ckey = M.ckey
