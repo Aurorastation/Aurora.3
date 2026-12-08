@@ -52,21 +52,32 @@
 	glass_desc = "A carbonated version of the herbal tea made with Hro'zamal Ras'Nifs powder."
 
 /singleton/reagent/alcohol/arclight
-	name = "ArcLight"
-	description = "A sour, caffeinated beer brewed with San'rhimy Shaan fruit."
+	name = "Arclight Energy"
+	description = "A potent energy drink created from San'rhimy Shaan in the People's Republic of Adhomai. Infamous for its high caffeine content, alcohol content, and divisive taste."
 	color = "#687D84"
-	strength = 5
+	strength = 10
 	nutriment_factor = 1
 	caffeine = 0.4
-	taste_description = "sour fruit and toasted grain"
+	taste_description = "intensely sour fruit and alcohol"
 	carbonated = TRUE
 
 	value = 0.15
 
 	// Temporary until ArcLight receives its own glass sprite.
 	glass_icon_state = "hrozamal_soda_glass"
-	glass_name = "glass of ArcLight"
-	glass_desc = "A cloudy blue-grey beer brewed with caffeinated San'rhimy Shaan fruit."
+	glass_name = "glass of Arclight Energy"
+	glass_desc = "A cloudy blue-grey energy drink from the People's Republic of Adhomai, infamous for its caffeine, alcohol, and divisive taste."
+
+/singleton/reagent/alcohol/arclight/initial_effect(mob/living/carbon/M, alien, datum/reagents/holder)
+	. = ..()
+	if(alien != IS_DIONA)
+		M.add_movespeed_modifier(/datum/movespeed_modifier/reagent/caffeine)
+		M.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/reagent/caffeine, TRUE, -caffeine)
+
+/singleton/reagent/alcohol/arclight/final_effect(mob/living/carbon/M, alien, removed, datum/reagents/holder)
+	if(alien != IS_DIONA)
+		M.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/caffeine)
+	. = ..()
 
 /singleton/reagent/alcohol/arclight/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	..()
@@ -80,14 +91,34 @@
 	name = "Nirmel's Energy Tincture"
 	description = "A potent caffeinated concentrate brewed and distilled from San'rhimy Shaan fruit by the Nirmel Alchemical Company."
 	color = "#238F91"
-	adj_sleepy = -1
+	adj_drowsy = -3
+	adj_sleepy = -2
 	caffeine = 0.8
+	overdose = 10
+	od_minimum_dose = 1
 	taste_description = "intensely sour fruit"
 	taste_mult = 2
 	value = 0.3
 
 	glass_name = "glass of Nirmel's Energy Tincture"
 	glass_desc = "A potent blue-green drink distilled from caffeinated San'rhimy Shaan fruit."
+
+/singleton/reagent/drink/nirmel_tincture/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
+	..()
+	if(alien == IS_DIONA)
+		return
+	M.add_chemical_effect(CE_PULSE, caffeine * 2)
+	M.make_jittery(4)
+
+/singleton/reagent/drink/nirmel_tincture/overdose(var/mob/living/carbon/M, var/alien, var/removed = 0, var/scale = 1, var/datum/reagents/holder)
+	if(alien == IS_DIONA)
+		return
+	M.add_chemical_effect(CE_PULSE, 3)
+	M.make_jittery(8)
+	M.adjustToxLoss(removed)
+	M.adjustHalLoss(2 * removed)
+	if(prob(10))
+		to_chat(M, SPAN_WARNING(pick("Your heart is racing painfully!", "Your hands won't stop shaking!", "A pounding headache makes it difficult to focus!")))
 
 /singleton/reagent/drink/midynhr_water
 	name = "Midynhr Water"

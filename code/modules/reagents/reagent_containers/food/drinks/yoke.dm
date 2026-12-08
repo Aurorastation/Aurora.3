@@ -148,6 +148,9 @@
 /obj/item/storage/box/fancy/yoke/thirteenloko
 	starts_with = list(/obj/item/reagent_containers/food/drinks/cans/thirteenloko = 6)
 
+/obj/item/storage/box/fancy/yoke/arclight
+	starts_with = list(/obj/item/reagent_containers/food/drinks/cans/arclight = 6)
+
 /obj/item/storage/box/fancy/yoke/dr_gibb
 	starts_with = list(/obj/item/reagent_containers/food/drinks/cans/dr_gibb = 6)
 

@@ -996,6 +996,18 @@
 	container_type = "crate"
 	groupable = TRUE
 
+/singleton/cargo_item/arclight
+	category = "hospitality"
+	name = "Arclight Energy (x6)"
+	supplier = "getmore"
+	description = "A 6-pack yoke of Arclight Energy, a potent caffeinated alcoholic drink from the People's Republic of Adhomai."
+	price = 16
+	items = list(
+		/obj/item/storage/box/fancy/yoke/arclight
+	)
+	container_type = "crate"
+	groupable = TRUE
+
 /singleton/cargo_item/dr_gibb
 	category = "hospitality"
 	name = "Getmore Root-Cola (x6)"

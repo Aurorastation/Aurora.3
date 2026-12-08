@@ -68,7 +68,7 @@
 		/obj/item/reagent_containers/food/drinks/cans/koispunch = 5.00,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 2.25,
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 3.00,
-		/obj/item/reagent_containers/food/drinks/cans/arclight = 3.00,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 4.00,
 		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3.00,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk = 1.80,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 1.80,

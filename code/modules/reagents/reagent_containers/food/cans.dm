@@ -531,15 +531,16 @@
 	reagents_to_add = list(/singleton/reagent/drink/hrozamal_soda = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/arclight
-	name = "\improper ArcLight Energy can"
-	desc = "A can of sour, caffeinated beer brewed with San'rhimy Shaan fruit. The slogan reads, \"ArcLight. The future burns bright.\""
-	desc_extended = "ArcLight combines a lightly alcoholic malt beer with the naturally caffeinated fruit of the San'rhimy Shaan. Its sour taste, invigorating effect, and low alcohol content have made it a popular soft drink among young urban Tajara, shift workers, and students."
+	name = "\improper Arclight Energy can"
+	desc = "A potent energy drink created from San'rhimy Shaan in the People's Republic of Adhomai. The slogan reads, \"Arclight. The future burns bright.\""
+	desc_extended = "A potent energy drink created from San'rhimy Shaan in the People's Republic of Adhomai. Infamous for its high caffeine content, alcohol content, and divisive taste. Commonly distributed as a stronger stimulant than Hro'zamal Ras'nif drinks, albeit at a higher price."
 	// Temporary until ArcLight receives its own can sprite.
 	icon_state = "ArcLight_drink"
 	item_state = "ArcLight_drink"
 	center_of_mass = list("x"=16, "y"=10)
+	volume = 50
 
-	reagents_to_add = list(/singleton/reagent/alcohol/arclight = 30)
+	reagents_to_add = list(/singleton/reagent/alcohol/arclight = 45)
 
 /obj/item/reagent_containers/food/drinks/cans/diet_cola
 	name = "diet cola can"

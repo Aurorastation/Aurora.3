@@ -303,25 +303,40 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 
 /obj/item/reagent_containers/food/drinks/nirmel_tincture
 	name = "Nirmel's Energy Tincture"
-	desc = "A potent drink and additive brewed and distilled by the Nirmel Alchemical Company. Sold in shot-sized glasses, it is rarely drunk neat due to its strength. As one of the few domestic options for caffeine, the tincture is universal across the Kingdom, even across social classes."
-	desc_extended = "The tincture is made from the sour, naturally caffeinated fruit of the San'rhimy Shaan, a tree native to the coastal forests of Adhomai. The same fruit is used to brew ArcLight Energy."
+	desc = "A potent drink and additive brewed and distilled by the Nirmel Alchemical Company. Sold in metal-reinforced flasks, it is rarely drunk neat due to its strength. As one of the few domestic options for caffeine, the tincture is universal across the Kingdom, even across social classes."
+	desc_extended = "The tincture is made from the sour, naturally caffeinated fruit of the San'rhimy Shaan, a tree native to the coastal forests of Adhomai. The same fruit is used to brew ArcLight Energy. Its concentrated stimulant content can be dangerous when consumed in excess."
 	icon = 'icons/obj/item/reagent_containers/food/drinks/soda.dmi'
-	icon_state = "nirmel_tincture"
-	drink_flags = IS_GLASS
-	volume = 30
+	icon_state = "nirmel_flask"
+	atom_flags = 0 // Starts with the cap closed.
+	volume = 5
 	amount_per_transfer_from_this = 1
 	possible_transfer_amounts = list(1,2,3,4,5)
-	filling_states = "10;20;30;40;50;60;70;80;90;95;100"
+	filling_states = "20;40;60;80;100"
 	center_of_mass = list("x"=16, "y"=8)
 	reagents_to_add = list(/singleton/reagent/drink/nirmel_tincture = 5)
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/attack_self(mob/user)
+	if(is_open_container())
+		atom_flags &= ~ATOM_FLAG_OPEN_CONTAINER
+		to_chat(user, SPAN_NOTICE("You screw \the [src]'s cap closed."))
+	else
+		atom_flags |= ATOM_FLAG_OPEN_CONTAINER
+		to_chat(user, SPAN_NOTICE("You unscrew \the [src]'s cap."))
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Click the flask in your hand to open or close its cap."
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(distance <= 1)
+		. += SPAN_NOTICE("Its cap is [is_open_container() ? "open" : "closed"].")
 
 /obj/item/reagent_containers/food/drinks/nirmel_tincture/update_icon()
 	ClearOverlays()
 	if(reagents?.total_volume)
 		var/fill_state = get_filling_state()
-		// The supplied sprite's 70% fill state omits the final 'e' in tincture.
-		var/overlay_state = fill_state == 70 ? "nirmel_tinctur70" : "[icon_state][fill_state]"
-		var/mutable_appearance/filling = mutable_appearance(icon, overlay_state)
+		var/mutable_appearance/filling = mutable_appearance(icon, "[icon_state][fill_state]")
 		filling.color = reagents.get_color()
 		AddOverlays(filling)
 
