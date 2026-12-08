@@ -142,7 +142,8 @@
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/generate_warp_destinations()
 
 	destinations.Cut()
-	for(var/turf/simulated/floor/T in circle_range(src,10))
+	// Only candidate turfs are needed; do not collect nearby mobs and effects.
+	for(var/turf/simulated/floor/T in circle_range_turfs(src,10))
 		if(turf_clear(T))
 			destinations += T
 	var/area/A = get_area(src)

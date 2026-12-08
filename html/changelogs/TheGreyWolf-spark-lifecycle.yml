@@ -1,0 +1,5 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - code_imp: "Rewrote spark particles with a fixed lifetime, one movement attempt, and timer-driven fading independent of the effects visual queue."
+  - sounddel: "Spark sounds now play once per burst instead of once per particle."
