@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Shaft Miners choosing wristbound PDAs or tablets now start with the Shuttle Manifest program installed."
