@@ -237,6 +237,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	return ..()
 
 /mob/living/silicon/ai/Destroy()
+	exit_vr()
 	GLOB.cameranet.remove_source(src)
 
 	QDEL_NULL(ai_multi)
@@ -873,11 +874,21 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!choice)
 		return
 
-	// Transfer
+	// Recheck availability after the prompt, including location and network membership.
+	if(QDELETED(src) || !client || vr_mob || check_unable(AI_CHECK_WIRELESS))
+		return
+	var/list/available_shells = SSvirtualreality.bound_choices(src, REMOTE_AI_ROBOT)
+	var/list/available_mechs = SSvirtualreality.mech_choices(src, REMOTE_AI_MECH)
 	if(choice in remote_mech)
 		var/mob/living/heavy_vehicle/chosen_mech = remote_mech[choice]
+		if(QDELETED(chosen_mech) || available_mechs[choice] != chosen_mech)
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, chosen_mech.pilots[1]) // the first pilot
 	else
+		if(!(choice in available_shells))
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, choice)
 
 /// AI verb to toggle `hologram_follow`
