@@ -7796,10 +7796,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/effect/floor_decal/spline/plain/corner/green{
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/disposalpipe/segment{
+/obj/effect/floor_decal/spline/plain/corner/black{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -9362,15 +9362,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/rnd/xenobiology/xenoflora)
-"bkw" = (
-/obj/effect/floor_decal/spline/plain/green{
-	dir = 8
-	},
-/obj/effect/floor_decal/spline/plain/green{
-	dir = 4
-	},
-/turf/simulated/floor/lino/diamond,
-/area/horizon/service/kitchen)
 "bkD" = (
 /obj/structure/window/reinforced/crescent{
 	dir = 8
@@ -15460,6 +15451,19 @@
 	icon_state = "dark_preview"
 	},
 /area/centcom/holding)
+"bZe" = (
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 5
+	},
+/obj/effect/floor_decal/spline/plain/lime{
+	dir = 1
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
+/turf/simulated/floor/tiled/dark,
+/area/horizon/service/chapel/main)
 "bZf" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/trashcart{
@@ -30602,7 +30606,7 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 8
 	},
-/obj/effect/floor_decal/spline/plain/green{
+/obj/effect/floor_decal/spline/plain/black{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
@@ -41647,13 +41651,6 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/control)
-"foo" = (
-/obj/structure/bookcase/libraryspawn/religion,
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/horizon/service/chapel/main)
 "fou" = (
 /turf/simulated/floor/carpet/magenta,
 /area/horizon/holodeck/source_cafe)
@@ -58639,19 +58636,6 @@
 /obj/random/junk,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_3/aft/port/far)
-"hyy" = (
-/obj/effect/floor_decal/corner/dark_green{
-	dir = 5
-	},
-/obj/effect/floor_decal/spline/plain/lime{
-	dir = 1
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/dark,
-/area/horizon/service/chapel/main)
 "hyz" = (
 /obj/structure/machinery/atmospherics/binary/pump/fuel{
 	max_pressure_setting = 5000;
@@ -69616,6 +69600,15 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_1/operations/starboard)
+"iTW" = (
+/obj/effect/floor_decal/spline/plain/green{
+	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/green{
+	dir = 4
+	},
+/turf/simulated/floor/lino/diamond,
+/area/horizon/service/kitchen)
 "iUf" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -73512,7 +73505,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/effect/floor_decal/spline/plain/corner/green{
+/obj/effect/floor_decal/spline/plain/corner/black{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -97536,6 +97529,16 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/operations)
+"muP" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 10
+	},
+/obj/structure/railing/mapped,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/wood,
+/area/horizon/service/chapel/main)
 "muQ" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /turf/simulated/floor/tiled/dark,
@@ -99253,7 +99256,7 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/obj/effect/floor_decal/spline/plain/corner/green{
+/obj/effect/floor_decal/spline/plain/corner/black{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
@@ -105194,6 +105197,13 @@
 /obj/effect/map_effect/marker/access/req_all/janitor,
 /turf/simulated/floor/tiled/full,
 /area/horizon/service/custodial/auxiliary)
+"nwc" = (
+/obj/structure/bookcase/libraryspawn/religion,
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/service/chapel/main)
 "nwj" = (
 /turf/simulated/wall,
 /area/horizon/operations/break_room)
@@ -108810,11 +108820,11 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 9
 	},
-/obj/effect/floor_decal/spline/plain/green{
-	dir = 10
-	},
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hallway/primary/deck_2/fore)
@@ -138217,11 +138227,11 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 9
 	},
-/obj/effect/floor_decal/spline/plain/green{
-	dir = 9
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 9
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hallway/primary/deck_2/fore)
@@ -189631,16 +189641,6 @@
 /obj/effect/map_effect/marker/access/req_all/syndicate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/mercenary)
-"ydv" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 10
-	},
-/obj/structure/railing/mapped,
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/wood,
-/area/horizon/service/chapel/main)
 "ydy" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled,
@@ -190814,7 +190814,7 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 5
 	},
-/obj/effect/floor_decal/spline/plain/green{
+/obj/effect/floor_decal/spline/plain/black{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
@@ -291903,7 +291903,7 @@ haT
 nIs
 ebr
 dkS
-bkw
+iTW
 arK
 vIx
 urZ
@@ -292617,8 +292617,8 @@ dRo
 usn
 hjg
 dRo
-foo
-hyy
+nwc
+bZe
 dfF
 ula
 iKs
@@ -293651,7 +293651,7 @@ nCW
 acp
 vRV
 hrX
-ydv
+muP
 oyk
 pIF
 peo
