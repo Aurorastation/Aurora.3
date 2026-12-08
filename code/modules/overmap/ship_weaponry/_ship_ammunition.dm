@@ -316,9 +316,11 @@
 		..()
 	// Preserve only the concrete type needed at the destination. The ammunition
 	// has already moved into the overmap carrier, so this physical shell is spent.
-	ammo.fired_projectile_type = type
-	if(ammo.touch_map_edge(z))
-		qdel(src)
+	if(ammo) //There should always be an ammo type, except in the case where the admin test gun is firing fake shells. In which case they should not cross to the overmap.
+		if(type)
+			ammo.fired_projectile_type = type
+		if(ammo.touch_map_edge(z))
+			qdel(src)
 
 /obj/projectile/ship_ammo/on_hit(atom/target, blocked, def_zone, var/is_landmark_hit = FALSE) //is_landmark_hit is TRUE when we hit a landmark on a visitable non-ship overmap object.
 	if(target && !hit_target)
