@@ -21,7 +21,7 @@
 	LAZYDISTINCTADD(SSticker.mode.antag_templates, src)
 	if(ishuman(target.current))
 		var/mob/living/carbon/human/H = target.current
-		H.offer_skills_menu(bonus_skill_points)
+		H.offer_skills_menu(bonus_skill_points, choose_education = TRUE)
 
 /datum/antagonist/proc/create_default(var/mob/source)
 	var/mob/living/M

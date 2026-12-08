@@ -33,7 +33,10 @@ type SkillCategory = {
 
 type SkillsMenuData = {
   admin_mode?: BooleanLike;
+  can_choose_education?: BooleanLike;
   categories?: SkillCategory[];
+  education?: string;
+  education_description?: string;
   initialized: BooleanLike;
 };
 
@@ -61,7 +64,9 @@ export const SkillsMenu = () => {
                   <Box color="label" mt={0.5}>
                     {data.admin_mode
                       ? 'Point limits and education restrictions do not apply. Click Confirm Skills when finished to apply changes.'
-                      : 'Education restrictions do not apply. Pre-existing skills cannot be lowered. Click Confirm Skills when finished to apply your choices.'}
+                      : data.can_choose_education
+                        ? 'Choose your education, then configure your skills. Education grants free starting skills. Your choices replace the skills inherited from your readied character when confirmed.'
+                        : 'Education restrictions do not apply. Pre-existing skills cannot be lowered. Click Confirm Skills when finished to apply your choices.'}
                   </Box>
                 </Stack.Item>
                 <Stack.Item>
@@ -77,6 +82,21 @@ export const SkillsMenu = () => {
                 </Stack.Item>
               </Stack>
             </Box>
+
+            {!!data.can_choose_education && (
+              <Box mb={2}>
+                <Button icon="graduation-cap" onClick={() => act('education')}>
+                  Education: {data.education}
+                </Button>
+                <Box color="label" mt={0.5}>
+                  {data.education_description}
+                </Box>
+                <Box color="label" mt={0.5}>
+                  Changing education resets your pending skill choices. Education
+                  does not limit which other skills you can buy.
+                </Box>
+              </Box>
+            )}
 
             {data.categories?.map((category) => (
               <Box className="skill-category" key={category.name}>
