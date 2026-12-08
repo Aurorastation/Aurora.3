@@ -97,6 +97,8 @@
 	 * -1 -> beacon is disabled and should not be activated (usually for mapping purposes)
 	 */
 	var/activated = 0
+	/// Only the next animation stage is queued; Destroy cancels it immediately.
+	var/activation_timer
 
 	///Boolean, if the maximum number of bots has been reached, internal use only
 	VAR_PRIVATE/maximum_linked_and_alive_hivebots_reached
@@ -127,6 +129,9 @@
 	set_light(6,0.5,LIGHT_COLOR_GREEN)
 
 /mob/living/simple_animal/hostile/hivebotbeacon/Destroy()
+	if(activation_timer)
+		deltimer(activation_timer)
+		activation_timer = null
 	linked_bots.Cut()
 	destinations.Cut()
 	close_destinations.Cut()
@@ -191,17 +196,22 @@
 			OpenFire(last_found_target)
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/activate_beacon()
-	if(activated != 1)
-		if(activated == -1)
-			return
-		else
-			visible_message(SPAN_WARNING("[src] suddenly activates!"))
-			icon_state = "hivebotbeacon_raising"
-			sleep(16)
-			icon_state = "hivebotbeacon_active"
-			sleep(4)
-			activated = 1
-			warpbots()
+	if(QDELETED(src) || stat != CONSCIOUS || activated != 0 || activation_timer)
+		return
+	visible_message(SPAN_WARNING("[src] suddenly activates!"))
+	icon_state = "hivebotbeacon_raising"
+	activation_timer = addtimer(CALLBACK(src, PROC_REF(advance_activation), FALSE), 16, TIMER_STOPPABLE | TIMER_DELETE_ME)
+
+/mob/living/simple_animal/hostile/hivebotbeacon/proc/advance_activation(finish)
+	activation_timer = null
+	if(QDELETED(src) || stat != CONSCIOUS || activated != 0)
+		return
+	if(!finish)
+		icon_state = "hivebotbeacon_active"
+		activation_timer = addtimer(CALLBACK(src, PROC_REF(advance_activation), TRUE), 4, TIMER_STOPPABLE | TIMER_DELETE_ME)
+		return
+	activated = 1
+	warpbots()
 
 /mob/living/simple_animal/hostile/hivebotbeacon/AirflowCanMove(n)
 	return 0
@@ -242,14 +252,14 @@
 	activate_beacon()
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/warpbots()
+	if(QDELETED(src) || stat != CONSCIOUS || activated != 1)
+		return
+
 	if(!total_hivebots_to_spawn)
 		visible_message(SPAN_DANGER("[src] disappears in a cloud of smoke!"))
 		playsound(src.loc, 'sound/effects/teleport.ogg', 25, 1)
 		new /obj/effect/decal/cleanable/greenglow(src.loc)
 		QDEL_IN(src, 0)
-		return
-
-	if(activated == -1)
 		return
 
 	if(linked_bots.len < maximum_linked_and_alive_hivebots)

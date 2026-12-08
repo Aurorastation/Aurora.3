@@ -1,0 +1,7 @@
+author: TGW
+delete-after: True
+changes:
+  - bugfix: "Fixed duplicate movement notifications when objects are forcibly moved."
+  - bugfix: "Fixed smoke effects and hivebot activation retaining references or continuing pending work after deletion."
+  - bugfix: "Fixed mobs remaining in fast AI processing after their AI is stopped."
+  - bugfix: "Fixed stopping aim unnecessarily creating a new aiming datum."
