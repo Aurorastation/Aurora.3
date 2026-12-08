@@ -161,12 +161,12 @@
 		/obj/item/storage/chewables/tobacco = 8,
 		/obj/item/storage/cigfilters = 6,
 		/obj/item/storage/box/fancy/cigpaper = 6,
-		/obj/item/storage/box/fancy/matches = 10,
+		/obj/item/storage/box/fancy/matches = 6,
 		/obj/item/flame/lighter/random = 4,
-		/obj/item/spacecash/ewallet/lotto = 30,
+		/obj/item/spacecash/ewallet/lotto = 20,
 		/obj/item/clothing/mask/smokable/ecig/simple = 2,
-		/obj/item/reagent_containers/ecig_cartridge/med_nicotine = 10,
-		/obj/item/reagent_containers/ecig_cartridge/high_nicotine = 10
+		/obj/item/reagent_containers/ecig_cartridge/med_nicotine = 6,
+		/obj/item/reagent_containers/ecig_cartridge/high_nicotine = 6
 	)
 
 /obj/structure/machinery/vending/cigarette/all_currencies

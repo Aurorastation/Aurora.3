@@ -42,15 +42,15 @@
 	icon_vend = "battlemonsters-vend"
 	vend_id = "battlemonsters"
 	products = list(
-		/obj/item/book/manual/wiki/battlemonsters = 10,
-		/obj/item/battle_monsters/wrapped/basic = 20,
-		/obj/item/battle_monsters/wrapped = 20,
-		/obj/item/battle_monsters/wrapped/pro = 20,
-		/obj/item/battle_monsters/wrapped/species = 10, //Human monsters
-		/obj/item/battle_monsters/wrapped/species/lizard = 10, //Reptile Monsters
-		/obj/item/battle_monsters/wrapped/species/cat = 10, //Feline Monsters
-		/obj/item/battle_monsters/wrapped/species/ant = 10, //Ant Monsters
-		/obj/item/battle_monsters/wrapped/rare = 10
+		/obj/item/book/manual/wiki/battlemonsters = 5,
+		/obj/item/battle_monsters/wrapped/basic = 5,
+		/obj/item/battle_monsters/wrapped = 5,
+		/obj/item/battle_monsters/wrapped/pro = 5,
+		/obj/item/battle_monsters/wrapped/species = 5, //Human monsters
+		/obj/item/battle_monsters/wrapped/species/lizard = 5, //Reptile Monsters
+		/obj/item/battle_monsters/wrapped/species/cat = 5, //Feline Monsters
+		/obj/item/battle_monsters/wrapped/species/ant = 5, //Ant Monsters
+		/obj/item/battle_monsters/wrapped/rare = 5
 	)
 	prices = list(
 		/obj/item/book/manual/wiki/battlemonsters = 15.00,
@@ -136,13 +136,13 @@
 		/obj/item/reagent_containers/food/drinks/flask/vacuumflask/mouthwash = 5.00
 	)
 	products = list(
-		/obj/item/soap = 12,
-		/obj/item/mirror = 8,
+		/obj/item/soap = 6,
+		/obj/item/mirror = 4,
 		/obj/item/haircomb/random = 8,
 		/obj/item/towel/random = 6,
 		/obj/item/reagent_containers/spray/cleaner/deodorant = 5,
-		/obj/item/reagent_containers/toothpaste = 5,
-		/obj/item/reagent_containers/toothbrush = 12,
+		/obj/item/reagent_containers/toothpaste = 6,
+		/obj/item/reagent_containers/toothbrush = 6,
 		/obj/item/reagent_containers/food/drinks/flask/vacuumflask/mouthwash = 5
 	)
 	premium = list(
