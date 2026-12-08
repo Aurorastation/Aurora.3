@@ -2086,6 +2086,7 @@
 	icon_state = "2-4"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "adhomian_circus_shuttle_dock";
 	tag_door = "circus_hangar_door";

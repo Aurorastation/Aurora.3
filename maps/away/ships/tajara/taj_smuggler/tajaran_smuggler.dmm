@@ -16,6 +16,7 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/railing/mapped,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajaran_smuggler_cargo";
 	pixel_y = 24;
@@ -1890,6 +1891,7 @@
 /area/tajaran_smuggler)
 "iXM" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajaran_smuggler_cargo_dock";
 	tag_door = "tajara_smuggler_ship_hatch";
@@ -4485,6 +4487,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "tajaran_smuggler_shuttle_dock";
 	pixel_y = 25;

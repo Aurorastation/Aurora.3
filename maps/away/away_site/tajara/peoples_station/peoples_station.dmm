@@ -9585,6 +9585,7 @@
 /area/peoples_station/hangar)
 "Kj" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "peoples_station_fang_dock";
 	pixel_y = 28
@@ -13036,6 +13037,7 @@
 	icon_state = "2-8"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "peoples_station_transport_dock";
 	pixel_y = 25

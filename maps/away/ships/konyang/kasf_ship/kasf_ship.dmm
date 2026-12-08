@@ -3186,7 +3186,6 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	pixel_y = -18;
-	dir = 1;
 	frequency = 1380;
 	name = "\improper KASF Shuttle docking port controller";
 	id_tag = "kasf_shuttle_dock"

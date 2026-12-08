@@ -1969,6 +1969,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajara_scrapper";
 	pixel_y = 24;
@@ -4215,6 +4216,7 @@
 /area/scrapper_base)
 "XU" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajaran_scrapper_shuttle_dock";
 	pixel_y = -28;

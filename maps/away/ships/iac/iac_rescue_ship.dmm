@@ -4601,7 +4601,6 @@
 	name = "Port docking controller";
 	pixel_x = -6;
 	pixel_y = -21;
-	dir = 1
 	},
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/hangar)

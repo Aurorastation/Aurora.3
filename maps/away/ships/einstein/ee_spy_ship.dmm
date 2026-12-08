@@ -569,6 +569,7 @@
 /area/ship/ee_spy_ship)
 "iiZ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_shuttle";
 	name = "Port docking controller";
@@ -746,6 +747,7 @@
 /area/ship/ee_spy_ship)
 "mEc" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "orion_express_shuttle_dock";
 	pixel_y = 24

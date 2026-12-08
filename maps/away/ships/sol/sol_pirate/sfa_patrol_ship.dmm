@@ -7175,7 +7175,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	id_tag = "sfa_shuttle_dock";
-	dir = 8;
+	dir = 4;
 	name = "SFA Shuttle docking port controller";
 	frequency = 1380;
 	pixel_x = 26

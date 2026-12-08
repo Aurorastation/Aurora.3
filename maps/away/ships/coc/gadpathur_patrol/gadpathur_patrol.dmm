@@ -5168,7 +5168,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 8;
+	dir = 4;
 	id_tag = "gadpathur_hangar_dock";
 	pixel_x = 18;
 	frequency = 1385

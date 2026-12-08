@@ -5553,7 +5553,6 @@
 	frequency = 1380;
 	id_tag = "guild_shuttle_dock";
 	pixel_y = -24;
-	dir = 1;
 	name = "Shuttle hangar docking controller"
 	},
 /obj/structure/cable/green{

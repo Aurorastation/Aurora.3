@@ -312,6 +312,7 @@
 /area/ship/dominian_science_vessel/research)
 "aHP" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = -25;
 	id_tag = "dominian_science_shuttle_dock";
 	frequency = 1380

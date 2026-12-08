@@ -703,7 +703,7 @@
 	id_tag = "airlock_yacht_civ_shuttle_dock";
 	pixel_y = -6;
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	tag_door = "airlock_yacht_civ_shuttle_dock_door"
 	},
 /obj/effect/floor_decal/industrial/outline_door/red{

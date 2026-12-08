@@ -2918,7 +2918,7 @@
 	frequency = 1380;
 	id_tag = "surveyor_shuttle_dock";
 	pixel_x = 25;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/coc_survey_ship/hangar)
@@ -4284,6 +4284,7 @@
 /area/coc_survey_ship/captain)
 "Jg" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1385;
 	id_tag = "surveyor_shuttle_dock";
 	tag_door = "hegemony_dock_doors";

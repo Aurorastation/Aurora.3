@@ -2297,6 +2297,7 @@
 /area/ship/ranger_corvette/engine1)
 "iQH" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = 21;
 	pixel_x = -4;
 	id_tag = "ranger_shuttle_dock";
@@ -6652,7 +6653,7 @@
 	pixel_x = 24;
 	id_tag = "ranger_shuttle_dock";
 	name = "Ranger Shuttle docking port controller";
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)

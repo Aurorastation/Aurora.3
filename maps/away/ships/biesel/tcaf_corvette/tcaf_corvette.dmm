@@ -13280,6 +13280,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	name = "TCAF Gunship Hangar Docking Controller";
 	id_tag = "tcaf_shuttle_dock";

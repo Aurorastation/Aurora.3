@@ -4200,6 +4200,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = -25;
 	frequency = 1380;
 	id_tag = "nav_voidtamer_shuttle_dock";

@@ -51,6 +51,7 @@
 /area/mining_jack_outpost/atmos)
 "aK" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajara_mining_jack_shuttle_dock";
 	pixel_y = -28
@@ -2454,7 +2455,7 @@
 	id_tag = "tajara_mining_jack";
 	tag_door = "tajara_mining_jack_hatch";
 	pixel_x = 24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8;

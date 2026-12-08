@@ -5096,7 +5096,7 @@
 	tag_exterior_door = "xenobot_haz_exterior";
 	tag_interior_door = "xenobot_haz_interior";
 	pixel_y = 2;
-	pixel_x = -38;
+	pixel_x = -38
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark/full,
@@ -5654,6 +5654,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1386;
 	id_tag = "canary_dock";
 	name = "\improper Canary docking port controller";
@@ -6119,6 +6120,7 @@
 /area/horizon/command/bridge/aibunker)
 "aOr" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_4";
 	pixel_y = 25;
@@ -8317,7 +8319,7 @@
 /area/horizon/holodeck/source_sauna)
 "bdU" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	id_tag = "escape_pod_4_berth";
 	pixel_x = -25;
@@ -11737,7 +11739,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 8;
+	dir = 4;
 	frequency = 1386;
 	id_tag = "canary";
 	name = "port docking controller";
@@ -14624,6 +14626,7 @@
 /area/horizon/shuttle/intrepid/main_compartment)
 "bSN" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "elite_shuttle_origin";
 	name = "dock controller";
@@ -16446,8 +16449,7 @@
 	id_tag = "pirate_hideout";
 	pixel_x = 30;
 	pixel_y = -23;
-	tag_door = "pirate_hideout_door";
-	dir = 1
+	tag_door = "pirate_hideout_door"
 	},
 /turf/unsimulated/floor/plating,
 /area/antag/raider)
@@ -21692,7 +21694,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 1;
 	frequency = 1380;
 	id_tag = "mining_shuttle_dock";
 	name = "\improper Spark docking port controller";
@@ -21983,7 +21984,7 @@
 	id_tag = "merc_base";
 	pixel_x = -25;
 	pixel_y = -5;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/unsimulated/floor/monotile,
@@ -22436,6 +22437,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "quark_dock";
 	name = "\improper Quark docking port controller";
@@ -27485,6 +27487,7 @@
 /area/horizon/engineering/hallway/fore)
 "dwG" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "crescent_shuttle_bay";
 	name = "shuttle bay controller";
@@ -28738,7 +28741,7 @@
 	name = "sccv_intrepid_port"
 	},
 /obj/structure/machinery/airlock_sensor{
-	pixel_y = -24;
+	pixel_y = -24
 	},
 /obj/structure/machinery/light/small/red,
 /turf/simulated/floor/plating,
@@ -30018,6 +30021,7 @@
 /area/horizon/engineering/break_room)
 "dMV" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle";
 	pixel_x = 6;
@@ -32886,6 +32890,7 @@
 /area/horizon/operations/warehouse)
 "efp" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "intrepid_dock";
 	name = "\improper Intrepid docking port controller";
@@ -35581,7 +35586,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	pixel_y = 12;
+	pixel_y = 12
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external{
@@ -37192,6 +37197,7 @@
 /area/horizon/engineering/hallway/interior)
 "eJO" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_setup";
 	name = "docking port controller";
@@ -45073,6 +45079,7 @@
 	req_access = list(111)
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "legion_shuttle";
 	name = "Legion dropship hatch controller";
@@ -48176,7 +48183,6 @@
 "giH" = (
 /obj/structure/closet/secure_closet/merchant,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_shuttle";
 	pixel_y = -19;
@@ -54322,6 +54328,7 @@
 	pixel_x = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_2";
 	pixel_x = -9;
@@ -55567,6 +55574,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "loner_basement";
 	name = "hangar controller";
@@ -57532,7 +57540,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	pixel_y = 12;
+	pixel_y = 12
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_shuttle_quark";
@@ -58090,6 +58098,7 @@
 /area/horizon/ai/upload)
 "hww" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_station";
 	pixel_y = -28;
@@ -63459,6 +63468,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle_bay";
 	name = "shuttle bay controller";
@@ -63979,6 +63989,7 @@
 /area/horizon/hangar/operations)
 "iki" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_shuttle_port";
 	name = "port docking hatch controller";
@@ -96683,6 +96694,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "cargo_shuttle";
 	name = "cargo elevator docking controller";
@@ -97431,6 +97443,7 @@
 	req_access = list(150)
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "burglar_shuttle";
 	name = "airlock controller";
@@ -99854,6 +99867,7 @@
 /area/antag/actor)
 "mMs" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_shuttle_fore";
 	name = "forward docking hatch controller";
@@ -116651,6 +116665,7 @@
 	},
 /obj/structure/extinguisher_cabinet/east,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "distress_shuttle_aft";
 	name = "Aft docking controller";
@@ -116659,6 +116674,7 @@
 	tag_door = "distress_shuttle_hatch_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "distress_shuttle_fore";
 	name = "Port docking controller";
@@ -118432,6 +118448,7 @@
 /area/horizon/stairwell/port/deck_3)
 "pjd" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "elite_shuttle_starboard";
 	name = "starboard docking controller";
@@ -118440,6 +118457,7 @@
 	tag_door = "elite_shuttle_hatch_starboard"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "elite_shuttle_port";
 	name = "port docking controller";
@@ -119191,7 +119209,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	pixel_y = -24;
+	pixel_y = -24
 	},
 /obj/effect/map_effect/marker/airlock/external{
 	master_tag = "sccv_intrepid_starboard";
@@ -123058,7 +123076,7 @@
 /area/horizon/tcommsat/entrance)
 "pOq" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	id_tag = "escape_pod_3_berth";
 	pixel_x = -25;
@@ -133277,7 +133295,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 1;
 	frequency = 1380;
 	id_tag = "cargo_shuttle_dock";
 	name = "cargo elevator docking controller";
@@ -144754,7 +144771,7 @@
 /area/horizon/security/firing_range)
 "swm" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
-	dir = 8;
+	dir = 4;
 	frequency = 1380;
 	id_tag = "escape_pod_1_berth";
 	pixel_x = 25;
@@ -149258,6 +149275,7 @@
 /area/horizon/hallway/primary/deck_3/starboard/docks)
 "sZm" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "distress_shuttle_origin";
 	name = "dock controller";
@@ -163198,6 +163216,7 @@
 /area/horizon/crew/washroom/deck_3)
 "uNk" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_centcom_dock";
 	name = "docking port controller";
@@ -165088,6 +165107,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "legion_hangar";
 	pixel_x = -28;
@@ -165682,6 +165702,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_3";
 	pixel_y = 25;
@@ -175517,6 +175538,7 @@
 /area/antag/ninja)
 "wqJ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "burglar_hideout";
 	name = "hangar controller";
@@ -182271,6 +182293,7 @@
 /area/shuttle/merchant)
 "xgA" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_1";
 	pixel_x = -9;
@@ -182508,6 +182531,7 @@
 "xie" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_2_berth";
 	pixel_x = 25;

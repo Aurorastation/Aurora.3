@@ -4567,6 +4567,7 @@
 "ps" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	id_tag = "xanufrigate_hangar";
 	name = "\improper Xanu Fighter docking port controller";
 	pixel_y = 28;

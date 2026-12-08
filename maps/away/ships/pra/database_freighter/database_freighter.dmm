@@ -1984,6 +1984,7 @@
 /area/shuttle/database_freighter_shuttle)
 "iK" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	pixel_x = -25;
 	id_tag = "database_freighter_shuttle_dock"

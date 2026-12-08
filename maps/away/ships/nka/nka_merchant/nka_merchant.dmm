@@ -4821,6 +4821,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "nka_merchant_shuttle_dock";
 	pixel_y = 25

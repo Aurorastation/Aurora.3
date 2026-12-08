@@ -8811,6 +8811,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "cargo_shuttle";
 	name = "cargo elevator docking controller";

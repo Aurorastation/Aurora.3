@@ -4814,7 +4814,6 @@
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	id_tag = "airlock_cyclops_hangar";
 	pixel_y = -28;
-	dir = 1;
 	name = "Cyclops Shuttle docking port controller";
 	frequency = 1380
 	},

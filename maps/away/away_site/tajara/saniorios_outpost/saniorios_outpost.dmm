@@ -3326,7 +3326,6 @@
 	frequency = 1380;
 	id_tag = "tajara_saniorios_outpost_dock";
 	tag_door = "saniorios_dock_doors";
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/binary/pump/high_power{

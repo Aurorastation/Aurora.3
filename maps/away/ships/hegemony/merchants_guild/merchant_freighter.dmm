@@ -2680,6 +2680,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1313;
 	id_tag = "merchant_guild_shuttle";
 	pixel_y = 25
@@ -3228,6 +3229,7 @@
 /area/merchants_guild/bridge)
 "ST" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1313;
 	id_tag = "merchant_guild_shuttle_dock";
 	pixel_y = -25

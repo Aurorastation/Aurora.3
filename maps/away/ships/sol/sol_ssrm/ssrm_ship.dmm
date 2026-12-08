@@ -7829,6 +7829,7 @@
 /area/ship/ssrm_corvette/starboard_battery)
 "rFs" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	name = "SSRM Shuttle Docking Controller";
 	id_tag = "ssrm_shuttle_dock";
 	pixel_y = 58

@@ -4454,6 +4454,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = 26;
 	name = "\improper Elyran Shuttle docking port controller";
 	id_tag = "elyran_shuttle_dock";

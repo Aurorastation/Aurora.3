@@ -2436,7 +2436,7 @@
 	pixel_x = 24;
 	id_tag = "ranger_shuttle_dock";
 	name = "Ranger Shuttle docking port controller";
-	dir = 8
+	dir = 4
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/full,
