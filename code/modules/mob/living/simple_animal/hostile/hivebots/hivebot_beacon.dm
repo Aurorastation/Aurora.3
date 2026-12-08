@@ -252,7 +252,12 @@
 	activate_beacon()
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/warpbots()
-	if(QDELETED(src) || stat != CONSCIOUS || activated != 1)
+	if(QDELETED(src) || stat == DEAD || activated != 1)
+		return
+	if(stat != CONSCIOUS)
+		// Keep the reinforcement chain alive while temporarily incapacitated.
+		calc_spawn_delay()
+		addtimer(CALLBACK(src, PROC_REF(warpbots)), spawn_delay, TIMER_STOPPABLE | TIMER_DELETE_ME)
 		return
 
 	if(!total_hivebots_to_spawn)
