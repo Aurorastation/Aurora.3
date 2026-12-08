@@ -188,6 +188,14 @@
 	has_fill_levels = TRUE
 	is_persistent = TRUE
 
+/obj/structure/reagent_dispensers/extinguisher/junk
+	is_persistent = FALSE
+
+/obj/structure/reagent_dispensers/extinguisher/junk/Initialize()
+	. = ..()
+	var/rand_amount = rand(0, 200)
+	reagents_to_add = list(/singleton/reagent/toxin/fertilizer/monoammoniumphosphate = rand_amount)
+
 // Tanks
 /obj/structure/reagent_dispensers/watertank
 	name = "water tank"
@@ -198,6 +206,14 @@
 	has_fill_levels = TRUE
 	is_persistent = TRUE
 
+/obj/structure/reagent_dispensers/watertank/junk
+	is_persistent = FALSE
+
+/obj/structure/reagent_dispensers/watertank/junk/Initialize()
+	. = ..()
+	var/rand_amount = rand(0, 200)
+	reagents_to_add = list(/singleton/reagent/water = rand_amount)
+
 /obj/structure/reagent_dispensers/lube
 	name = "lube tank"
 	desc = "A tank filled with a silly amount of lube."
@@ -205,6 +221,14 @@
 	amount_per_transfer_from_this = 30
 	has_fill_levels = TRUE
 	reagents_to_add = list(/singleton/reagent/lube = 1000)
+
+/obj/structure/reagent_dispensers/lube/junk
+	is_persistent = FALSE
+
+/obj/structure/reagent_dispensers/lube/junk/Initialize()
+	. = ..()
+	var/rand_amount = rand(0, 200)
+	reagents_to_add = list(/singleton/reagent/lube = rand_amount)
 
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
@@ -326,6 +350,14 @@
 /obj/structure/reagent_dispensers/fueltank/tesla_act()
 	..()
 	ex_act(2.0)
+
+/obj/structure/reagent_dispensers/fueltank/junk
+	is_persistent = FALSE
+
+/obj/structure/reagent_dispensers/fueltank/junk/Initialize()
+	. = ..()
+	var/rand_amount = rand(0, 200)
+	reagents_to_add = list(/singleton/reagent/fuel = rand_amount)
 
 //Fertilizer tank
 /obj/structure/reagent_dispensers/fertilizer

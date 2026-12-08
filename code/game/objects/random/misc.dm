@@ -461,6 +461,7 @@
 		/obj/random/dirt_75 = 1,
 		/obj/random/loot = 1.2,
 		/obj/structure/trash_pile = 1.1,
+		/obj/random/reagentdispenser/junk = 0.7,
 		/obj/random/tool = 0.5,
 		/obj/random/tech_supply = 0.2,
 		/obj/structure/girder = 0.2,
