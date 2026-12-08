@@ -3764,7 +3764,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/full,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "axr" = (
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,73);
@@ -5278,6 +5278,9 @@
 /obj/structure/machinery/door/window/westright{
 	name = "Oxygen Supplies Access"
 	},
+/obj/effect/map_effect/marker/access/req_all/mining,
+/obj/effect/map_effect/marker/access/req_one/cargo,
+/obj/effect/map_effect/marker/access/req_one/bridge_crew,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/mining_main/refinery)
 "aIt" = (
@@ -7177,6 +7180,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/shuttle/intrepid/medical)
+"aWE" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/full,
+/area/horizon/operations/mining_main/refinery)
 "aWI" = (
 /obj/effect/floor_decal/spline/plain/corner{
 	dir = 4
@@ -8506,9 +8518,8 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/obj/structure/machinery/light,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "bfC" = (
 /turf/simulated/open,
 /area/horizon/stairwell/starboard/deck_3)
@@ -10553,7 +10564,7 @@
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "brJ" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/pipedispenser/disposal,
@@ -19162,14 +19173,11 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/wing/starboard)
 "cxm" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/effect/floor_decal/corner/brown{
-	dir = 5
+	dir = 1
 	},
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "cxs" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
@@ -20799,8 +20807,11 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plating,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "cHs" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
@@ -21698,7 +21709,7 @@
 /obj/effect/map_effect/marker/access/req_one/mining,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "cNg" = (
 /obj/effect/floor_decal/corner/green{
 	dir = 9
@@ -23031,12 +23042,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/horizon/rnd/xenobiology)
-"cUv" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
 "cUw" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /obj/effect/floor_decal/corner_wide/yellow{
@@ -25249,6 +25254,13 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/horizon/stairwell/engineering/deck_1)
+"diO" = (
+/obj/structure/table/standard,
+/obj/item/stack/rods/full{
+	pixel_y = 7
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/operations/mining_main/refinery)
 "diT" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -34770,6 +34782,10 @@
 /obj/effect/shuttle_landmark/escape_pod/transit/pod4,
 /turf/space/transit/east,
 /area/template_noop)
+"erK" = (
+/obj/structure/table/standard,
+/turf/simulated/floor/tiled,
+/area/horizon/operations/mining_main/refinery)
 "erL" = (
 /turf/simulated/floor/plating,
 /area/turbolift/research/deck_1)
@@ -38670,7 +38686,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "eUt" = (
 /turf/simulated/floor/reinforced/carbon_dioxide,
 /area/horizon/engineering/atmos)
@@ -44501,11 +44517,24 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 1
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_mining{
+	dir = 4;
+	name = "Operations Hangar"
+	},
+/obj/effect/map_effect/marker/access/req_one/cargo,
+/obj/effect/map_effect/marker/access/req_one/janitor,
+/obj/effect/map_effect/marker/access/req_one/journalist,
+/obj/effect/map_effect/marker/access/req_one/mining,
+/obj/effect/map_effect/marker/access/req_one/paramedic,
+/obj/effect/map_effect/marker/access/req_one/robotics,
+/obj/structure/cable/green{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled/full,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "fJr" = (
 /obj/structure/table/reinforced/steel,
 /obj/random/toolbox,
@@ -45153,23 +45182,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/crew/lounge)
-"fMW" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 5
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	id = "miningbay";
-	name = "Mining Bay Entrance";
-	pixel_x = 22;
-	pixel_y = 29;
-	dir = 1
-	},
-/obj/effect/map_effect/marker/access/req_all/mining,
-/turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
 "fMY" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/table/rack,
@@ -49653,7 +49665,7 @@
 	},
 /obj/structure/machinery/power/apc/super/critical/north,
 /obj/structure/cable/green{
-	icon_state = "0-4"
+	icon_state = "0-2"
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/operations)
@@ -51049,9 +51061,8 @@
 /turf/simulated/floor/marble,
 /area/horizon/holodeck/source_trinary)
 "gCq" = (
-/obj/structure/machinery/light,
-/obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/mech_recharger,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/mining_main/refinery)
 "gCs" = (
@@ -62025,19 +62036,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/atmos)
-"hWm" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	id = "miningbay";
-	name = "Mining Bay Entrance";
-	pixel_x = 22;
-	pixel_y = -18
-	},
-/obj/effect/map_effect/marker/access/req_all/mining,
-/turf/simulated/floor/tiled,
-/area/horizon/operations/mining_main/refinery)
 "hWn" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
@@ -62712,7 +62710,8 @@
 /obj/item/gun/energy/gun,
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/closet/secure_closet/guncabinet{
-	name = "Weaponry (Energy Carbines and .45 Pistols)"
+	name = "Weaponry (Energy Carbines and .45 Pistols)";
+	req_access = list(60)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/command/bridge/aibunker)
@@ -69130,15 +69129,8 @@
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
 "iSe" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 5
-	},
-/obj/structure/machinery/newscaster/north,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "iSf" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -70536,6 +70528,19 @@
 	},
 /turf/simulated/wall/r_wall,
 /area/horizon/gunnery/weapon_systems/fire_control)
+"jaY" = (
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/floor_decal/industrial/hatch_door/yellow{
+	dir = 8
+	},
+/obj/structure/machinery/door/firedoor,
+/obj/effect/map_effect/marker/access/req_one/cargo,
+/obj/effect/map_effect/marker/access/req_one/janitor,
+/obj/effect/map_effect/marker/access/req_one/mining,
+/obj/effect/map_effect/marker/access/req_one/paramedic,
+/obj/effect/map_effect/marker/access/req_one/robotics,
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/operations/mining_main/refinery)
 "jbb" = (
 /obj/structure/window/shuttle/unique/tcfl{
 	icon_state = "17,3"
@@ -72449,10 +72454,8 @@
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/structure/machinery/firealarm/north,
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/operations)
 "jow" = (
@@ -72695,6 +72698,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/wing/port/far)
+"jpY" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
+/turf/simulated/floor/plating,
+/area/horizon/operations/mining_main/refinery)
 "jqe" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
@@ -75346,6 +75359,12 @@
 	name = "Oxygen Supplies Access"
 	},
 /obj/effect/map_effect/marker/access/req_all/mining,
+/obj/structure/machinery/camera/network/supply{
+	c_tag = "Operations - Mining Entrance";
+	dir = 8
+	},
+/obj/effect/map_effect/marker/access/req_one/cargo,
+/obj/effect/map_effect/marker/access/req_one/bridge_crew,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/mining_main/refinery)
 "jId" = (
@@ -76691,6 +76710,21 @@
 /obj/item/laser_pointer/red,
 /turf/unsimulated/floor/monotile,
 /area/antag/mercenary)
+"jRg" = (
+/obj/effect/floor_decal/corner/brown{
+	dir = 10
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/hangar/operations)
 "jRn" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, compartment"
@@ -80022,17 +80056,19 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/hallway/interior)
 "knx" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/obj/structure/machinery/light{
-	dir = 1
+/obj/structure/engineer_maintenance/pipe/wall{
+	pixel_y = 28
+	},
+/obj/structure/engineer_maintenance/electric/wall,
+/obj/structure/machinery/firealarm/west,
+/obj/structure/machinery/light/floor{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "knz" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -84649,21 +84685,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/merchant)
 "kQR" = (
-/obj/structure/machinery/door/firedoor,
-/obj/structure/machinery/door/airlock/glass_mining{
-	dir = 1;
-	name = "Mining"
+/obj/structure/machinery/newscaster/east,
+/obj/structure/machinery/light/floor{
+	dir = 4
 	},
-/obj/effect/map_effect/door_helper/unres{
-	dir = 1
+/obj/effect/floor_decal/corner/brown{
+	dir = 6
 	},
-/obj/effect/floor_decal/industrial/hatch_door/yellow{
-	dir = 8
-	},
-/obj/effect/map_effect/marker/access/req_one/cargo,
-/obj/effect/map_effect/marker/access/req_one/mining,
-/obj/effect/map_effect/marker/access/req_one/paramedic,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
 "kQT" = (
 /obj/structure/railing/mapped{
@@ -90674,6 +90703,7 @@
 /obj/effect/map_effect/marker/access/req_one/mining,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
 /obj/effect/map_effect/marker/access/req_one/robotics,
+/obj/effect/map_effect/marker/access/req_one/bridge_crew,
 /turf/simulated/floor/tiled/full,
 /area/horizon/stairwell/starboard/deck_1)
 "lEt" = (
@@ -95101,11 +95131,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/machinery/light/small{
-	dir = 4
-	},
+/obj/structure/machinery/alarm/east,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "mhg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -97304,15 +97332,15 @@
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 1
 	},
-/obj/structure/machinery/alarm/north,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
+/obj/item/radio/intercom/north,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "muQ" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /turf/simulated/floor/tiled/dark,
@@ -106373,12 +106401,6 @@
 	},
 /turf/simulated/open,
 /area/horizon/operations/office)
-"nFL" = (
-/obj/effect/floor_decal/corner/brown/full{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/operations/mining_main/refinery)
 "nFM" = (
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 5
@@ -110076,16 +110098,10 @@
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/central)
 "odx" = (
-/obj/structure/machinery/door/blast/shutters{
-	dir = 2;
-	id = "miningbay";
-	name = "Mining Bay"
-	},
-/obj/structure/machinery/door/firedoor,
-/obj/effect/floor_decal/industrial/hatch_door/yellow{
+/obj/structure/machinery/light/floor{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
 "odE" = (
 /obj/effect/decal/cleanable/dirt,
@@ -114912,15 +114928,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/medical/surgery)
-"oKm" = (
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
 "oKn" = (
 /turf/unsimulated/floor{
 	icon_state = "ramptop"
@@ -117776,18 +117783,6 @@
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/reinforced/reactor,
 /area/horizon/engineering/reactor/supermatter/mainchamber)
-"pex" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 5
-	},
-/obj/structure/machinery/camera/network/supply{
-	c_tag = "Operations - Mining Entrance"
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
 "peB" = (
 /obj/structure/bed/stool/padded/brown{
 	dir = 8
@@ -118262,8 +118257,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/tiled/full,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "pil" = (
 /obj/structure/lattice/catwalk/indoor/planks,
 /obj/structure/rope_post,
@@ -119704,8 +119702,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/structure/cable/green{
+	icon_state = "1-8"
+	},
 /turf/simulated/floor/tiled/full,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "psA" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -128104,7 +128105,7 @@
 /obj/effect/map_effect/marker/access/req_one/bridge_crew,
 /obj/effect/map_effect/marker/access/req_one/mining,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "qvu" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/cable/green{
@@ -150862,9 +150863,6 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/lab)
 "tky" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/survey_probe/ground,
 /turf/simulated/floor/tiled,
@@ -155891,11 +155889,11 @@
 	},
 /area/centcom/legion/hangar5)
 "tUo" = (
+/obj/structure/survey_probe/magnet,
 /obj/effect/floor_decal/corner/brown{
-	dir = 10
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/survey_probe/magnet,
 /turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
 "tUq" = (
@@ -157151,17 +157149,10 @@
 /area/horizon/command/bridge/controlroom)
 "ucW" = (
 /obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 5
-	},
-/obj/item/radio/intercom/north,
-/obj/structure/cable/green{
 	icon_state = "2-4"
 	},
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "ucX" = (
 /obj/structure/table/steel,
 /obj/structure/machinery/recharger{
@@ -163133,6 +163124,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/xenobiology/foyer)
+"uMK" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/floor_decal/corner/brown{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/operations/mining_main/refinery)
 "uML" = (
 /obj/structure/machinery/door/blast/shutters{
 	dir = 2;
@@ -165850,8 +165850,8 @@
 /area/horizon/shuttle/intrepid/port_nacelle)
 "vdU" = (
 /obj/structure/machinery/mineral/rigpress,
-/obj/effect/floor_decal/corner/brown/full,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/effect/floor_decal/corner/brown/full,
 /turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
 "vdV" = (
@@ -169018,24 +169018,6 @@
 /obj/random/maintenance_junk_or_loot,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_1/operations/starboard)
-"vBY" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/obj/structure/machinery/camera/network/mining{
-	c_tag = "Mining - Suit Storage";
-	dir = 1
-	},
-/obj/structure/table/standard,
-/obj/item/stack/rods/full{
-	pixel_y = 7
-	},
-/obj/item/storage/toolbox/mechanical{
-	pixel_y = 1;
-	pixel_x = -1
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/operations/mining_main/refinery)
 "vCe" = (
 /obj/structure/sign/nosmoking_2{
 	pixel_x = 32
@@ -169948,6 +169930,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/intrepid)
+"vIe" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/operations/mining_main/refinery)
 "vIf" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/industrial/warning{
@@ -177097,19 +177085,6 @@
 	icon_state = "6,6"
 	},
 /area/horizon/shuttle/canary)
-"wAl" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/corner/brown{
-	dir = 5
-	},
-/obj/structure/engineer_maintenance/electric/wall,
-/obj/structure/engineer_maintenance/pipe/wall{
-	pixel_y = 28
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
 "wAn" = (
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
@@ -181325,8 +181300,9 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/obj/structure/cable/green{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/operations)
@@ -183200,12 +183176,8 @@
 /turf/unsimulated/floor,
 /area/antag/mercenary)
 "xne" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/survey_probe,
-/obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
 "xnj" = (
@@ -183275,7 +183247,7 @@
 	},
 /obj/structure/machinery/portable_atmospherics/canister/air,
 /turf/simulated/floor/tiled,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "xnL" = (
 /obj/structure/machinery/light/small{
 	dir = 8
@@ -183798,6 +183770,21 @@
 	icon_state = "desert"
 	},
 /area/centcom/shared_dream)
+"xqX" = (
+/obj/structure/table/standard,
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = 1;
+	pixel_x = -1
+	},
+/obj/structure/machinery/camera/network/mining{
+	c_tag = "Mining - Suit Storage";
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/brown{
+	dir = 9
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/operations/mining_main/refinery)
 "xrb" = (
 /obj/structure/machinery/camera/network/first_deck{
 	c_tag = "First Deck - Hangar 5";
@@ -183900,8 +183887,11 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plating,
-/area/horizon/hangar/operations)
+/area/horizon/operations/mining_main/refinery)
 "xrI" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
@@ -188735,9 +188725,6 @@
 /area/horizon/maintenance/deck_2/wing/port)
 "xZT" = (
 /obj/structure/machinery/door/firedoor,
-/obj/effect/map_effect/door_helper/unres{
-	dir = 1
-	},
 /obj/structure/machinery/door/airlock/glass_mining{
 	dir = 1;
 	name = "Cargo Bay"
@@ -216106,7 +216093,7 @@ jbh
 dlj
 jgx
 grP
-ofT
+jRg
 wtA
 sWR
 cUJ
@@ -216619,9 +216606,9 @@ mVG
 aRo
 vdU
 krH
-wAl
+krH
 fJq
-oKm
+krH
 sWR
 sWR
 wjB
@@ -216875,10 +216862,10 @@ eaT
 feN
 pOj
 gCq
-nZx
+krH
 knx
 xrE
-cUv
+chK
 wjB
 mTr
 rKR
@@ -217123,7 +217110,7 @@ tJW
 tJW
 tJW
 aBx
-nZx
+jaY
 gJJ
 jee
 luR
@@ -217132,7 +217119,7 @@ rEN
 lQb
 rTP
 tUo
-nZx
+xqX
 cxm
 cHm
 cNd
@@ -217389,10 +217376,10 @@ nZx
 lQb
 rTP
 tky
-krH
+diO
 iSe
 pik
-cUv
+chK
 dxf
 mho
 cRW
@@ -217646,7 +217633,7 @@ guR
 sXP
 rTP
 xne
-krH
+erK
 ucW
 psv
 eUo
@@ -217902,9 +217889,9 @@ rGj
 vJI
 fGA
 ieE
-chK
+iSe
 odx
-cxm
+vIe
 axm
 bfB
 sWR
@@ -218159,11 +218146,11 @@ bTZ
 rTP
 wHo
 rTP
-hWm
-odx
-fMW
-xrE
-cUv
+iSe
+iSe
+vIe
+jpY
+chK
 sxn
 ajQ
 oes
@@ -218416,10 +218403,10 @@ dpZ
 rTP
 xXF
 rTP
-vBY
-krH
-pex
-xrE
+iSe
+iSe
+vIe
+jpY
 qvs
 sxn
 hnL
@@ -218673,10 +218660,10 @@ rCb
 ofw
 jGT
 lAW
-nFL
+lAW
 kQR
-cxm
-pik
+uMK
+aWE
 xnI
 sWR
 jyc
@@ -219191,7 +219178,7 @@ krH
 krH
 lEr
 vDX
-sWR
+krH
 sWR
 sWR
 sWR
