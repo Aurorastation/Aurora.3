@@ -69782,6 +69782,11 @@
 	pixel_y = 3
 	},
 /obj/structure/table/reinforced/glass,
+/obj/structure/machinery/light_switch/idris{
+	dir = 6;
+	pixel_x = -7;
+	pixel_y = -10
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "iVt" = (
@@ -82206,12 +82211,12 @@
 	},
 /obj/structure/table/reinforced/glass,
 /obj/item/reagent_containers/glass/rag{
-	pixel_x = -4;
-	pixel_y = 18
+	pixel_x = 6;
+	pixel_y = 21
 	},
 /obj/item/lore_radio{
-	pixel_x = 1;
-	pixel_y = 3
+	pixel_x = -2;
+	pixel_y = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
