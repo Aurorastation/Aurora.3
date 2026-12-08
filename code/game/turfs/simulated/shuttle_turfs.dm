@@ -22,7 +22,7 @@
 	)
 
 /turf/simulated/wall/shuttle/Initialize(mapload)
-	. = ..(mapload, MATERIAL_SHUTTLE, MATERIAL_STEEL)
+	. = ..(mapload, MATERIAL_SHUTTLE, MATERIAL_PLASTEEL)
 
 /turf/simulated/wall/shuttle/disassembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
