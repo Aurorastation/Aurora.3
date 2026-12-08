@@ -2376,7 +2376,6 @@
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},

@@ -3764,7 +3764,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -11184,7 +11183,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/starboard,

@@ -2329,7 +2329,6 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
@@ -6394,7 +6393,6 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
@@ -12297,7 +12295,6 @@
 	must_start_working = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},

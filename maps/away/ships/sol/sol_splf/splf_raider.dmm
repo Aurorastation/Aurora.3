@@ -2085,7 +2085,6 @@
 "mm" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = -6
 	},
@@ -7680,7 +7679,6 @@
 "Sp" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},

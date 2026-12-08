@@ -3332,7 +3332,6 @@
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_fore,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
@@ -4278,7 +4277,6 @@
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_fore,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
@@ -5427,7 +5425,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},
@@ -9050,7 +9047,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -23;
 	pixel_x = 5
 	},

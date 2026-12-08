@@ -212,7 +212,6 @@
 	pixel_x = 20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -243,7 +242,6 @@
 	pixel_x = -20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
@@ -258,7 +256,6 @@
 	pixel_x = 20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{

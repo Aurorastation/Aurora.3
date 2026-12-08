@@ -3877,7 +3877,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -28;
 	},
 /obj/structure/machinery/airlock_sensor{
