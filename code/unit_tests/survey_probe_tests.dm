@@ -115,8 +115,8 @@
 
 /datum/unit_test/research_firearm_bounties/start_test()
 	var/datum/research/R = new(null)
-	if(length(R.active_bounties) != 18)
-		fail("Expected 18 active bounties (3 firearm, 3 xenobotany, 3 xenobiology, 3 circuit, 3 survey, 3 xenoarch) on research initialization")
+	if(length(R.active_bounties) != 24)
+		fail("Expected 24 active bounties (3 firearm, 3 xenobotany, 3 xenobiology, 3 tutorial circuit, 3 moderate circuit, 3 hard circuit, 3 survey, 3 xenoarch) on research initialization")
 		qdel(R)
 		return 1
 
