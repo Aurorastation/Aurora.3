@@ -126,6 +126,39 @@
 			key = RAD
 	return key
 
+///Helper proc for calculating material armor values.
+/datum/component/armor/proc/calculate_material_armor(amount)
+	var/result = 1 - MATERIAL_ARMOR_COEFFICENT * amount / (1 + MATERIAL_ARMOR_COEFFICENT * abs(amount))
+	result = result * 100
+	result = abs(result - 100)
+	return round(result)
+
+///Calculates and sets the armor values based on the material an object is made from. Parameters are a material, a multiplier and if it should overwrite existing values.
+/datum/component/armor/proc/calculate_material_armor_values(singleton/material/material, armor_modifier = 1, overwrite = FALSE)
+	var/melee_armor = calculate_material_armor(material.protectiveness * armor_modifier)
+	var/bullet_armor = calculate_material_armor((material.protectiveness * (material.hardness / 100) * armor_modifier) * 0.7)
+	var/laser_armor = calculate_material_armor((material.protectiveness * (material.reflectivity + 1) * armor_modifier) * 0.7)
+	if(material.opacity != 1)
+		laser_armor *= max(material.opacity - 0.3, 0) // Glass and such has an opacity of 0.3, but lasers should go through glass armor entirely.
+
+	var/list/material_armor_values = list(
+		MELEE = melee_armor,
+		BULLET = bullet_armor,
+		LASER = laser_armor,
+		ENERGY = calculate_material_armor((material.protectiveness * armor_modifier) * 0.4),
+		BOMB = calculate_material_armor((material.protectiveness * armor_modifier) * 0.5),
+		RAD = calculate_material_armor(((material.weight * armor_modifier) * 5) - 70) //Weight 15 (glass): 5%, Weight 23(steel): 45%, Weight 32 (lead): 90%. Material armour doesn't cover limbs, so 90% isn't as good as it seems.
+	)
+
+	if(overwrite) //Prepare a fresh list
+		armor_values = list()
+	else if(!islist(armor_values)) //If list of values exist, make one.
+		armor_values = list()
+
+	for(var/armor_type in material_armor_values)
+		if(overwrite || isnull(armor_values[armor_type])) //If we're overwriting, or the value doesn't exist
+			set_value(armor_type, material_armor_values[armor_type])
+
 // Used for natural armor for species.
 /datum/component/armor/natural
 	full_block_message = "Your natural armor blocks the blow!"
