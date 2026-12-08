@@ -970,10 +970,10 @@ window "mapwindow"
 		anchor1 = 0,0
 		anchor2 = 100,100
 		font-family = "Grand9K Pixel"
-		font-size = 7pt
+		font-size = 6pt
 		is-default = true
 		saved-params = "letterbox;zoom-mode"
-		style = ".center { text-align: center; } .maptext { font-family: 'Grand9K Pixel'; font-size: 6pt; -dm-text-outline: 1px black; color: white; line-height: 1.0; } .command_headset { font-weight: bold; } .context { font-family: 'Pixellari'; font-size: 12pt; -dm-text-outline: 1px black; }  .subcontext { font-family: 'TinyUnicode'; font-size: 12pt; line-height: 0.75; } .small { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; } .big { font-family: 'Pixellari'; font-size: 12pt; } .reallybig { font-size: 12pt; } .extremelybig { font-size: 12pt; } .greentext { color: #00FF00; font-size: 6pt; } .redtext { color: #FF0000; font-size: 6pt; } .clown { color: #FF69BF; font-weight: bold; } .his_grace { color: #15D512; } .hypnophrase { color: #0d0d0d; font-weight: bold; } .yell { font-weight: bold; } .italics { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; }"
+		style = ".mecha_label { -dm-text-outline: 1px #242424; } .mecha_active { color: #d1d1d1; } .mecha_inactive { color: #525252; } img.icon { width: auto; height: auto; } .center { text-align: center; } .maptext { font-family: 'Grand9K Pixel'; font-size: 6pt; -dm-text-outline: 1px black; color: white; line-height: 1.0; } .command_headset { font-weight: bold; } .context { font-family: 'Pixellari'; font-size: 12pt; -dm-text-outline: 1px black; }  .subcontext { font-family: 'TinyUnicode'; font-size: 12pt; line-height: 0.75; } .small { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; } .big { font-family: 'Pixellari'; font-size: 12pt; } .reallybig { font-size: 12pt; } .extremelybig { font-size: 12pt; } .greentext { color: #00FF00; font-size: 6pt; } .redtext { color: #FF0000; font-size: 6pt; } .clown { color: #FF69BF; font-weight: bold; } .his_grace { color: #15D512; } .hypnophrase { color: #0d0d0d; font-weight: bold; } .yell { font-weight: bold; } .italics { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; }"
 	elem "status_bar"
 		type = LABEL
 		pos = 0,470
@@ -1284,32 +1284,6 @@ window "output_browser"
 		background-color = none
 		saved-params = ""
 
-window "preferences_window"
-	elem "preferences_window"
-		type = MAIN
-		pos = 281,0
-		size = 1280x1000
-		anchor1 = -1,-1
-		anchor2 = -1,-1
-		is-visible = false
-		saved-params = "pos;size;is-minimized;is-maximized"
-		statusbar = false
-	elem "preferences_browser"
-		type = BROWSER
-		pos = 0,0
-		size = 960x1000
-		anchor1 = 0,0
-		anchor2 = 75,100
-		saved-params = ""
-	elem "character_preview_map"
-		type = MAP
-		pos = 960,0
-		size = 320x1000
-		anchor1 = 75,0
-		anchor2 = 100,100
-		right-click = true
-		saved-params = "zoom;letterbox;zoom-mode"
-
 window "statwindow"
 	elem "statwindow"
 		type = MAIN
@@ -1343,4 +1317,50 @@ window "tgui_say"
 		size = 380x30
 		anchor1 = 0,0
 		anchor2 = 0,0
+		saved-params = ""
+
+window "tgui-window-5"
+	elem "tgui-window-5"
+		type = MAIN
+		pos = 0,0
+		size = 1280x900
+		is-visible = false
+		saved-params = ""
+		statusbar = false
+		titlebar = false
+		can-minimize = false
+		can-resize = false
+		background-color = #11151c
+		on-show = ".winset \"tgui-window-5.is-visible=false\""
+	elem "browser"
+		type = BROWSER
+		pos = 0,0
+		size = 1280x900
+		anchor1 = 0,0
+		anchor2 = 100,100
+		background-color = #11151c
+		saved-params = ""
+	elem "character_setup_preview_north"
+		type = MAP
+		pos = 0,0
+		size = 1x1
+		is-visible = false
+		saved-params = ""
+	elem "character_setup_preview_south"
+		type = MAP
+		pos = 0,0
+		size = 1x1
+		is-visible = false
+		saved-params = ""
+	elem "character_setup_preview_east"
+		type = MAP
+		pos = 0,0
+		size = 1x1
+		is-visible = false
+		saved-params = ""
+	elem "character_setup_preview_west"
+		type = MAP
+		pos = 0,0
+		size = 1x1
+		is-visible = false
 		saved-params = ""

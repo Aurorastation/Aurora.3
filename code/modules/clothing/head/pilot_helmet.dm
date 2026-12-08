@@ -135,7 +135,7 @@
 		hud_overlay.screen_loc = "CENTER:-80,NORTH:-6" // text longer than 26 usually breaks into two lines, we need to shift the screen_loc else it looks weird
 	else
 		hud_overlay.screen_loc = initial(screen_loc)
-	hud_overlay.maptext = SMALL_FONTS(7, "<center>[text]</center>")
+	hud_overlay.maptext = MAPTEXT_SPESSFONT("<center>[text]</center>")
 
 /obj/item/clothing/head/helmet/pilot/scc
 	name = "conglomerate flight helmet"
@@ -150,13 +150,6 @@
 	sprite_sheets = null // Can be filled in with unique species-specific sprites for races with snouts, see parent type. Keep null until sprites are implemented.
 	icon_state = "tcaf_pilot"
 	item_state = "tcaf_pilot"
-
-/obj/item/clothing/head/helmet/pilot/legion
-	name = "foreign legion flight helmet"
-	desc = "A helmet clearly belonging to a TCFL pilot, it has aged pilot visor attached to it. The visor feeds its wearer in-flight information via an integrated heads-up display."
-	icon_state = "legion_pilot"
-	item_state = "legion_pilot"
-	camera = /obj/structure/machinery/camera/network/tcaf
 
 /obj/item/clothing/head/helmet/pilot/himeo
 	name = "himean naval flight helmet"

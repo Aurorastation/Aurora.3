@@ -34,4 +34,4 @@
 	r_pocket = /obj/item/storage/wallet/random
 
 /obj/outfit/admin/saniorios_outpost_crew/get_id_access()
-	return list(ACCESS_DPRA, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/dpra::id, /datum/access/horizon/external_airlocks::id)

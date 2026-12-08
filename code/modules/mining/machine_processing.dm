@@ -5,8 +5,10 @@
 #define SMELTER_MODE_SMELTING BITFLAG(3)
 
 /obj/structure/machinery/mineral/proc/load_mining_point_balance(obj/item/card/id/ID)
-	var/mob/living/carbon/human/card_owner = ID?.mob_id?.resolve()
-	if(!card_owner?.character_id)
+	if(!istype(ID))
+		return FALSE
+	var/mob/living/carbon/human/card_owner = ID.mob_id?.resolve()
+	if(!istype(card_owner) || !card_owner.character_id)
 		return FALSE
 
 	var/datum/persistent_record/saved_balance = SSpersistence.historyGetLastRecord(
@@ -179,6 +181,7 @@
 
 /obj/structure/machinery/mineral/processing_unit_console/ui_data(mob/user)
 	var/list/data = list()
+	data["carryoverMax"] = MINING_POINTS_CARRYOVER_MAX
 	var/obj/item/card/id/ID = user.GetIdCard()
 	if(ID)
 		data["hasId"] = TRUE
@@ -286,7 +289,7 @@
 	var/dat
 	var/facility_name
 	if(SSatlas.current_map.use_overmap)
-		var/obj/effect/overmap/visitable/sector/S = GLOB.map_sectors["[GET_Z(src)]"]
+		var/obj/effect/overmap/visitable/sector/S = get_map_sector(GET_Z(src))
 		if(!S) //Blueprints are useless now, but keep them around for fluff
 			facility_name = "If you're seeing this, report it on the GitHub issues tracker; include your current location in-game."
 		facility_name = "<b>[S.name]</b><br<br>"

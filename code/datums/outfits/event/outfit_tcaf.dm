@@ -54,7 +54,7 @@
 			tag.modify_tag_data()
 
 /obj/outfit/admin/tcaf/get_id_access()
-	return list(ACCESS_TCAF, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/centcomm/tcaf::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/tcaf/co
 	name = "TCAF Republic Astroforce Astrarch (Equipped)"

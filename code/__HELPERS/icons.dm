@@ -555,6 +555,20 @@ world
 	else return BlendRGB(tone, "#ffffff", (gray-tone_gray)/((255-tone_gray) || 1))
 
 
+/// Build an explicitly oriented overlay without leaving SOUTH ambiguous to
+/// getFlatIcon. Cache the selected sprite so frequently rebuilt tracks and
+/// pipe underlays do not repeatedly extract icons. Direction zero still inherits.
+/proc/fixed_direction_image(icon_file, icon_state, direction)
+	if(!direction)
+		return image(icon_file, icon_state, dir = direction)
+	var/static/list/directional_icons = list()
+	var/cache_key = "[icon_file]|[icon_state]|[direction]"
+	var/icon/directional_icon = directional_icons[cache_key]
+	if(!directional_icon)
+		directional_icon = icon(icon_file, icon_state, direction)
+		directional_icons[cache_key] = directional_icon
+	return image(directional_icon, dir = direction)
+
 /// Create a single [/icon] from a given [/atom] or [/image].
 ///
 /// Very low-performance. Should usually only be used for HTML, where BYOND's
@@ -887,7 +901,17 @@ lighting determines lighting capturing (optional), suppress_errors suppreses err
 	cap.Blend("#000", ICON_OVERLAY)
 	for(var/atom/A in atoms)
 		if(A)
-			var/icon/img = getFlatIcon(A)
+			var/icon/img
+			var/turf/T = A
+			if(istype(T) && length(T.decals))
+				var/image/turf_without_decals = image(T)
+				turf_without_decals.overlays -= T.decals
+				img = getFlatIcon(turf_without_decals)
+				for(var/image/decal as anything in T.decals)
+					var/icon/decal_icon = getFlatIcon(decal)
+					img.Blend(decal_icon, blendMode2iconMode(decal.blend_mode), decal.pixel_x + 1, decal.pixel_y + 1)
+			else
+				img = getFlatIcon(A)
 			if(istype(img, /icon))
 				if(istype(A, /mob/living))
 					var/mob/living/L = A

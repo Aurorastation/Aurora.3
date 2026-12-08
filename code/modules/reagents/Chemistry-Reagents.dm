@@ -22,6 +22,8 @@
 	var/scannable = 0
 	/// Doesn't show up on basic mass spectrometers, only shows on the advanced variant
 	var/spectro_hidden = FALSE
+	/// Minimum Pharmacology skill level required to recognize this reagent (defaults to TRAINED if scannable, PROFESSIONAL otherwise).
+	var/pharmacology_skill_required = null
 	var/affects_dead = 0
 	var/glass_icon_state = null
 	var/glass_name = null
@@ -118,8 +120,9 @@
 		removed = breathe_met
 
 	removed = M.get_metabolism(removed)
+	removed = min(removed, REAGENT_VOLUME(holder, type)) //Don't remove more reagent than actually exists.
 
-	// ctual overdose threshold now = overdose + od_minimum_dose. ie. Synaptizine; 5u OD threshold + 1 unit min. metab'd dose = 6u actual OD threshold.
+	// Actual overdose threshold now = overdose + od_minimum_dose. ie. Synaptizine; 5u OD threshold + 1 unit min. metab'd dose = 6u actual OD threshold.
 	if(is_overdosing(M, location, holder))
 		overdose(M, alien, removed, LAZYACCESS(M.chem_doses, type)/get_overdose(M, location, holder), holder)
 

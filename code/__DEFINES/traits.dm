@@ -122,6 +122,7 @@
 #define DISABILITY_TRAIT "disability"
 
 #define TRAIT_SOURCE_INHERENT "t_s_inherent"
+#define TRAIT_SOURCE_FLOORING "t_s_flooring"
 /// cannot be removed without admin intervention
 #define ROUNDSTART_TRAIT "roundstart"
 #define CULTURE_TRAIT "culture"
@@ -204,6 +205,9 @@
 /// Apply this to make a mob passable by other mobs.
 #define TRAIT_UNDENSE "undense"
 
+/// The mob is being moved without placing its feet on the ground.
+#define TRAIT_NO_FOOTFALL "no_footfall"
+
 /// Trait comes from leaning on a wall.
 #define TRAIT_SOURCE_WALL_LEANING "wall_leaning"
 
@@ -229,3 +233,5 @@
 #define TRAIT_SOURCE_MOB_CATEGORY "mob_category"
 /// All "Space Fauna" EG: Space Carp
 #define TRAIT_MC_SPACE_FAUNA "space_fauna"
+/// All living plant/fungal fauna EG: Pine Trees, Walking Mushrooms, Killer Tomatoes
+#define TRAIT_MC_PLANT "plant_fauna"

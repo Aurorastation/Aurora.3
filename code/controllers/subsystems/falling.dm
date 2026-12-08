@@ -79,6 +79,17 @@ SUBSYSTEM_DEF(falling)
 				victim.fall_impact(falling[victim], TRUE)
 				victim.fall_collateral(falling[victim], TRUE)
 
+			// Holds only support a load while the holder remains supported. Keep checking
+			// so releasing it or losing jetpack stabilization allows gravity to resume.
+			var/has_holder = ismob(victim.pulledby)
+			if(ismob(victim))
+				var/mob/held_mob = victim
+				has_holder = has_holder || length(held_mob.grabbed_by)
+			if(has_holder)
+				falling[victim] = 0
+				if(MC_TICK_CHECK)
+					return
+				continue
 			REMOVE_AND_CONTINUE
 
 		// Iterate the falling counter. This is how many levels the mob has fallen

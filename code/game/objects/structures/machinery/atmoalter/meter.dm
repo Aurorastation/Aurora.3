@@ -111,28 +111,28 @@
 
 /obj/structure/machinery/meter/process()
 	update_icon()
-	if (!target || (stat & (BROKEN|NOPOWER)))
+	if (!target || (stat & (BROKEN|NOPOWER)) || !frequency)
 		return FALSE
 	var/datum/gas_mixture/environment = target.return_air()
 	if(!environment)
 		return FALSE
 	var/env_pressure = XGM_PRESSURE(environment)
 
-	if(frequency)
-		var/datum/radio_frequency/radio_connection = SSradio.return_frequency(frequency)
+	var/datum/radio_frequency/radio_connection = SSradio.return_frequency(frequency)
 
-		if(!radio_connection) return
+	if(!radio_connection)
+		return
 
-		var/datum/signal/signal = new
-		signal.source = src
-		signal.transmission_method = TRANSMISSION_RADIO
-		signal.data = list(
-			"tag" = id,
-			"device" = "AM",
-			"pressure" = round(env_pressure),
-			"sigtype" = "status"
-		)
-		radio_connection.post_signal(src, signal)
+	var/datum/signal/signal = new
+	signal.source = src
+	signal.transmission_method = TRANSMISSION_RADIO
+	signal.data = list(
+		"tag" = id,
+		"device" = "AM",
+		"pressure" = round(env_pressure),
+		"sigtype" = "status"
+	)
+	radio_connection.post_signal(src, signal)
 
 /obj/structure/machinery/meter/Click()
 	if(istype(usr, /mob/living/silicon/ai)) // ghosts can call ..() for examine
@@ -142,16 +142,18 @@
 	return ..()
 
 /obj/structure/machinery/meter/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.tool_behaviour != TOOL_WRENCH)
+	if(attacking_item.tool_behaviour != TOOL_WRENCH && !istype(attacking_item, /obj/item/pipewrench))
 		return ..()
+	var/unfasten_delay = get_pipe_unfasten_delay(user)
 	to_chat(user, SPAN_NOTICE("You begin to unfasten \the [src]..."))
-	if(attacking_item.use_tool(src, user, 40, volume = 50))
+	if(attacking_item.use_tool(src, user, unfasten_delay, volume = 50))
 		user.visible_message( \
 			SPAN_NOTICE("\The [user] unfastens \the [src]."), \
 			SPAN_NOTICE("You have unfastened \the [src]."), \
 			"You hear ratchet.")
 		new /obj/item/pipe_meter(src.loc)
 		qdel(src)
+	return TRUE
 
 // TURF METER - REPORTS A TILE'S AIR CONTENTS
 

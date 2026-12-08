@@ -25,12 +25,12 @@
 
 	var/total_sparks = 1
 	if (location)
-		var/obj/effect/visual/sparks/S = new(location, src, 0) //Trigger one on the tile it's on
+		var/obj/effect/visual/sparks/S = new(location) //Trigger one on the tile it's on
 		S.start()
 		playsound(location, SFX_SPARKS, 100, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 		QUEUE_VISUAL(S)	// Queue it.
 
-		while (total_sparks <= src.amount)
+		while (total_sparks < src.amount)
 			playsound(location, SFX_SPARKS, 100, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 			var/direction = 0
 
@@ -39,7 +39,7 @@
 			else
 				direction = 0
 
-			S = new /obj/effect/visual/sparks(location, src)
+			S = new /obj/effect/visual/sparks(location)
 			S.start(direction)
 			QUEUE_VISUAL(S)
 			total_sparks++

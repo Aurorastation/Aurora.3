@@ -156,7 +156,14 @@
 	//Atoms on your person
 	// A is your location but is not a turf; or is on you (backpack); or is on something on you (box in backpack); sdepth is needed here because contents depth does not equate inventory storage depth.
 	var/sdepth = A.storage_depth(src)
-	if((!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
+	// An open, adjacent storage HUD allows interaction with its direct contents.
+	var/open_storage_access = FALSE
+	if(s_active && (A == s_active || A.loc == s_active))
+		if(!s_active.Adjacent(src))
+			s_active.close(src)
+			return
+		open_storage_access = TRUE
+	if(open_storage_access || (!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
 		if(W)
 			var/resolved = W.resolve_attackby(A, src, params)
 			if(!resolved && A && W)
@@ -191,12 +198,15 @@
 			trigger_aiming(TARGET_CAN_CLICK)
 			return
 		else // non-adjacent click
+			var/performed_ranged_action = FALSE
 			if(W)
-				W.afterattack(A, src, 0, params) // 0: not Adjacent
+				performed_ranged_action = W.afterattack(A, src, 0, params) // 0: not Adjacent
+				performed_ranged_action ||= istype(W, /obj/item/gun)
 			else
-				RangedAttack(A, params)
+				performed_ranged_action = RangedAttack(A, params)
 
-			trigger_aiming(TARGET_CAN_CLICK)
+			if(performed_ranged_action)
+				trigger_aiming(TARGET_CAN_CLICK)
 	return 1
 
 	/* END AURORA SNOWFLAKE CODE */
@@ -259,9 +269,8 @@
 		return TRUE
 
 	if((mutations & LASER_EYES) && a_intent == I_HURT)
-		LaserEyes(A, modifiers) // moved into a proc below
-		return
-	A.attack_ranged(src, modifiers)
+		return LaserEyes(A, modifiers) // moved into a proc below
+	return A.attack_ranged(src, modifiers)
 
 /*
 	Restrained ClickOn
@@ -315,6 +324,8 @@
 	Unused except for AI
 */
 /mob/proc/AltClickOn(atom/A)
+	if(SEND_SIGNAL(src, COMSIG_MOB_ALTCLICKON, A) & COMSIG_MOB_CANCEL_CLICKON)
+		return
 	A.AltClick(src)
 	return
 
@@ -393,14 +404,16 @@
 	var/turf/T = get_turf(src)
 	src.visible_message(SPAN_DANGER("\The [src]'s eyes flare with ruby light!"))
 	fire_projectile(/obj/projectile/beam, T, 'sound/weapons/wave.ogg', firer = src)
+	return TRUE
 
 /mob/living/carbon/human/LaserEyes(atom/A, params)
 	if(nutrition <= 0)
 		to_chat(src, SPAN_WARNING("You're out of energy!  You need food!"))
-		return
-	..()
+		return FALSE
+	. = ..()
 	adjustNutritionLoss(rand(1,5))
 	handle_regular_hud_updates()
+	return .
 
 // Simple helper to face what you clicked on, in case it should be needed in more than one place
 /mob/proc/face_atom(var/atom/A, var/force_face = FALSE)

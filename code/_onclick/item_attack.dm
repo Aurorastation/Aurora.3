@@ -71,7 +71,7 @@ This calls [atom/proc/tool_act], among others.
 		if(attacking_item.force && should_use_health && maxhealth)
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			user.do_attack_animation(src)
-			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"))
+			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			add_damage(attacking_item.force, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 			if(hitsound)
 				playsound(src, hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)
@@ -94,22 +94,20 @@ This calls [atom/proc/tool_act], among others.
 		return FALSE
 
 	var/selected_zone = user.zone_sel ? user.zone_sel.selecting : BP_CHEST
-	var/operating = can_operate(src)
-	if(operating == SURGERY_SUCCESS)
-		if(do_surgery(src, user, attacking_item))
-			return TRUE
-		else
-			return attacking_item.attack(src, user, selected_zone) //This is necessary to make things like health analyzers work. -mattatlas
-	if(operating == SURGERY_FAIL)
-		if(do_surgery(src, user, attacking_item, TRUE))
-			return TRUE
-		else
-			return attacking_item.attack(src, user, selected_zone)
-	else
-		return attacking_item.attack(src, user, selected_zone)
+	if(can_operate(src) && do_surgery(src, user, attacking_item))
+		return TRUE
+	return attacking_item.attack(src, user, selected_zone) //This is necessary to make things like health analyzers work. -mattatlas
 
 /// Handles DEVOURING THINGS! Used when on Grab intent and targeting your own mouth!
 /mob/living/carbon/human/attackby(obj/item/attacking_item, mob/user, params)
+	if(user == src && !lying && do_surgery(src, user, attacking_item, standing_self_surgery_only = TRUE))
+		return TRUE
+
+	if(user == src && user.a_intent == I_HELP && istype(attacking_item, /obj/item/organ/external))
+		var/obj/item/organ/external/prosthetic = attacking_item
+		if(prosthetic.robotic)
+			return manually_attach_prosthetic(prosthetic)
+
 	if(user == src && user.a_intent == I_GRAB && zone_sel?.selecting == BP_MOUTH && can_devour(attacking_item, silent = TRUE))
 		var/obj/item/blocked = src.check_mouth_coverage()
 		if(blocked)

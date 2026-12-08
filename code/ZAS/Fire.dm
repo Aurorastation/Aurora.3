@@ -314,7 +314,12 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		adjust_gas(GAS_CO2, used_oxidizers)
 
 		//calculate the energy produced by the reaction and then set the new temperature of the mix
-		temperature = (starting_energy + GLOB.vsc.fire_fuel_energy_release * (used_gas_fuel)) / heat_capacity()
+		var/remaining_heat_capacity = heat_capacity()
+		if(remaining_heat_capacity > 0)
+			temperature = (starting_energy + GLOB.vsc.fire_fuel_energy_release * (used_gas_fuel)) / remaining_heat_capacity
+		else
+			//The reaction can consume the last of the gas, leaving nothing to heat.
+			firelevel = 0
 		total_moles = 0
 		for(var/g in gas)
 			if(gas[g] <= 0)

@@ -262,12 +262,15 @@
 		UnregisterSignal(movement_target, COMSIG_QDELETING)
 		movement_target = null
 
-/mob/living/simple_animal/Move(NewLoc, direct)
+/mob/living/simple_animal/Move(NewLoc, direct, glide_size_override = 0, update_dir = TRUE)
 	// this is a janky way to prevent mobs wandering into chasms, but allows them to be thrown into it by someone else if the mob is dead
 	if(ischasm(NewLoc))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice) in NewLoc
 		if(!L && stat != DEAD)
 			return
+	if(!client && !glide_size_override && !move_packet?.running_loop)
+		var/glide_delay = speed ? movement_delay() : (seek_move_delay + movement_delay())
+		set_glide_size(DELAY_TO_GLIDE_SIZE(glide_delay))
 	. = ..()
 	if(.)
 		if(src.nutrition && src.stat != DEAD && hunger_enabled)
@@ -589,6 +592,8 @@
 
 			if (!attempt_grab(M))
 				return
+			if(!M.pay_grab_cost())
+				return
 
 			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
 
@@ -876,9 +881,10 @@
 /mob/living/simple_animal/proc/reset_sound_time()
 	sound_time = TRUE
 
-/mob/living/simple_animal/say(var/text, var/datum/language/speaking = null, var/verb="says", var/alt_name="", var/ghost_hearing = GHOSTS_ALL_HEAR, var/whisper = FALSE, var/skip_edit = FALSE)
+/mob/living/simple_animal/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
+	message_mods = message_mods ? message_mods.Copy() : list()
 	if(speak_emote.len)
-		verb = pick(speak_emote)
+		message_mods[SAY_MOD_VERB] = pick(speak_emote)
 
 	if(LAZYLEN(emote_sounds))
 		var/sound_chance = TRUE
@@ -886,8 +892,8 @@
 			sound_chance = prob(50)
 		make_noise(sound_chance)
 
-	var/can_ghosts_hear = client ? GHOSTS_ALL_HEAR : ONLY_GHOSTS_IN_VIEW
-	..(text, speaking, verb, ghost_hearing = can_ghosts_hear)
+	var/can_ghosts_hear = client ? ghost_hearing : ONLY_GHOSTS_IN_VIEW
+	return ..(text, speaking, message_mods, can_ghosts_hear, whisper, skip_edit, message_range, spans, sanitize)
 
 /mob/living/simple_animal/get_speech_ending(verb, var/ending)
 	return verb

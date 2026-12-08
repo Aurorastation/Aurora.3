@@ -41,15 +41,15 @@
 	var/list/out_list = list()
 
 	if(GLOB.config.assistant_maint)
-		out_list += list(ACCESS_MAINT_TUNNELS)
+		out_list += list(/datum/access/horizon/maint_tunnels::id)
 
 	switch(selected_title)
 		if("Lab Assistant")
-			out_list += list(ACCESS_RESEARCH)
+			out_list += list(/datum/access/horizon/research::id)
 		if("Technical Assistant")
-			out_list += list(ACCESS_ENGINE)
+			out_list += list(/datum/access/horizon/engine::id)
 		if("Medical Orderly")
-			out_list += list(ACCESS_MEDICAL, ACCESS_MORGUE)
+			out_list += list(/datum/access/horizon/medical::id, /datum/access/horizon/morgue::id)
 	return out_list
 
 /obj/outfit/job/assistant

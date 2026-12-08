@@ -24,6 +24,7 @@
 	buckle_dir = SOUTH
 	buckle_lying = 1
 	build_amt = 2
+	supports_painting = TRUE
 	pass_flags_self = PASSTABLE
 	var/singleton/material/padding_material
 
@@ -276,9 +277,12 @@
 	if(buckled && !istype(src, /obj/structure/bed/roller))
 		var/mob/living/occupant = buckled
 		if(!driving)
+			var/footfall_trait_source = REF(src)
+			ADD_TRAIT(occupant, TRAIT_NO_FOOTFALL, footfall_trait_source)
 			occupant.buckled_to = null
 			occupant.Move(src.loc)
 			occupant.buckled_to = src
+			REMOVE_TRAIT(occupant, TRAIT_NO_FOOTFALL, footfall_trait_source)
 			if (occupant && (src.loc != occupant.loc))
 				if (propelled)
 					for (var/mob/O in src.loc)
@@ -409,6 +413,8 @@
 		/obj/item/reagent_containers/glass/bottle)
 	var/patient_shift = 9 //How much are mobs moved up when they are buckled_to.
 	slowdown = 0
+	surgery_surface = TRUE
+	surgery_odds_modifier = -20
 
 /obj/structure/bed/roller/Initialize()
 	. = ..()
@@ -530,11 +536,16 @@
 
 /obj/structure/bed/roller/proc/remove_vitals(mob/user)
 	to_chat(user, SPAN_NOTICE("You detach \the [vitals] from \the [src]."))
+	var/obj/item/vitals_monitor/detached_monitor = vitals
 	vitals.bed = null
 	vitals.update_monitor()
-	user.put_in_hands(vitals)
+	vitals.dropInto(get_turf(src))
 	vitals = null
 	update_icon()
+	if(!user.get_active_hand() && !user.get_inactive_hand())
+		detached_monitor.attack_hand(user)
+	else
+		to_chat(user, SPAN_NOTICE("You set \the [detached_monitor] down because both of your hands are not free."))
 
 /obj/structure/bed/roller/proc/remove_paper(mob/user)
 	to_chat(user, SPAN_NOTICE("You detach \the [medscan] from \the [src]."))

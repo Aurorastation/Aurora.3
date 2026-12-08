@@ -272,6 +272,9 @@
 	base_surgery_time = 14 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)
 
+/singleton/surgery_step/amputate/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
+	return get_organ_surgery_skill_requirements(user, target.get_organ(target_zone), SKILL_LEVEL_FAMILIAR, preferred_skill_component)
+
 /singleton/surgery_step/amputate/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
 		return FALSE
@@ -295,7 +298,7 @@
 			return FALSE
 
 	if(affected.limb_flags & ORGAN_CAN_AMPUTATE)
-		var/confirmation = alert("You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", "Yes", "No")
+		var/confirmation = tgui_alert(usr, "You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", list("Yes", "No"))
 		return confirmation == "Yes"
 
 /singleton/surgery_step/amputate/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

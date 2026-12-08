@@ -89,8 +89,14 @@
 
 	/* START ACCESS VARS */
 	/// Required access.
+	/// All of these accesses are required at the same time.
+	/// Can be either numeric access ids or `/datum/access/...` paths or a mix of both.
+	/// Can be a single item.
 	var/list/req_access
+	/// Required access.
 	/// Only require one of these accesses.
+	/// Can be either numeric access ids or `/datum/access/...` paths or a mix of both.
+	/// Can be a single item.
 	var/list/req_one_access
 	/* END ACCESS VARS */
 
@@ -121,12 +127,40 @@
 	/// Allow overriding rad resistance.
 	var/rad_resistance_modifier = 1
 
+/obj/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	if(SSpersistence.map_supports_persistence)
+		var/persistence_hint = get_persistence_hint()
+		if(persistence_hint)
+			. += persistence_hint
+
+/// Override to describe a persistence mechanic, including how to enable or disable it.
+/// Tracked objects without a specific description still receive a marker.
+/obj/proc/get_persistence_hint()
+	if(persistent_objects_track_active)
+		return persistence_hint("This object remains available between rounds when left aboard the SCCV Horizon.")
+
+/// Shared calendar marker and tooltip for both persistent objects and persistent machine stock.
+/obj/proc/persistence_hint(description, expiration_days = null, refreshes_each_round = FALSE)
+	if(isnull(expiration_days))
+		expiration_days = persistent_objects_expiration_time_days
+	var/duration = "[expiration_days] day[(expiration_days != 1) ? "s" : ""]"
+	var/label = "<i class='fa-solid [FA_ICON_CALENDAR_DAYS]'></i> [duration]"
+	var/expiration_description
+	if(refreshes_each_round)
+		expiration_description = "The expiry timer resets whenever this stock is saved at round end. It only expires after [duration] without a round-end save, so it can carry over indefinitely during regular rounds."
+	else
+		expiration_description = "The expiry timer starts when first saved and resets when the saved contents or location change. It expires after [duration] without such an update, rather than after a fixed total lifetime."
+	return SPAN_TOOLTIP("This is a persistence mechanic. [description] [expiration_description]", label)
+
 /obj/Initialize(mapload, ...)
 	. = ..()
+
 	if(maxhealth)
 		if(!health)
 			// Allows you to set dynamic health states on initialize.
 			health = maxhealth
+
 	if(islist(armor))
 		for(var/type in armor)
 			if(armor[type])
@@ -134,6 +168,15 @@
 				break
 	else if(should_use_health)
 		AddComponent(/datum/component/armor, GLOB.default_object_armor, TRUE)
+
+	if(req_access)
+		if(!islist(req_access))
+			req_access = list(req_access)
+		req_access = resolve_access_list(req_access)
+	if(req_one_access)
+		if(!islist(req_one_access))
+			req_one_access = list(req_one_access)
+		req_one_access = resolve_access_list(req_one_access)
 
 /obj/Destroy()
 	if(persistent_objects_track_active) // Prevent hard deletion of references in the persistence register by removing it preemptively
@@ -286,7 +329,7 @@
 /obj/proc/hides_under_flooring()
 	return level == 1
 
-/obj/proc/hear_talk(mob/M as mob, text, verb, datum/language/speaking)
+/obj/proc/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
 	if(talking_atom)
 		talking_atom.catchMessage(text, M)
 
@@ -295,7 +338,7 @@
 
 /obj/proc/tesla_act(var/power, var/melt = FALSE)
 	if(melt)
-		visible_message(SPAN_DANGER("\The [src] melts down until ashes are left!"))
+		visible_message(SPAN_DANGER("\The [src] melts down until ashes are left!"), visible_message_flags = LOCAL_MESSAGE)
 		new /obj/effect/decal/cleanable/ash(loc)
 		qdel(src)
 		return
@@ -308,7 +351,7 @@
 	being_shocked = 0
 
 
-/obj/show_message(msg, type, alt, alt_type)//Message, type of message (1 or 2), alternative message, alt message type (1 or 2)
+/obj/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	return
 
 //To be called from things that spill objects on the floor.
@@ -398,24 +441,6 @@
 /obj/proc/clean()
 	clean_blood()
 	color = initial(color)
-
-/obj/proc/output_spoken_message(var/message, var/message_verb = "transmits", var/display_overhead = TRUE, var/overhead_time = 2 SECONDS, var/display_chat = TRUE)
-	if(display_chat)
-		var/rendered_message = "\The <b>[src.name]</b> [message_verb], \"[message]\""
-		rendered_message = format_spoken_chat_message(rendered_message)
-		audible_message(rendered_message)
-	if(display_overhead)
-		var/list/hearers = get_hearers_in_view(7, src)
-		var/list/clients_in_hearers = list()
-		for(var/mob/mob in hearers)
-			if(mob.client)
-				clients_in_hearers += mob.client
-		if(length(clients_in_hearers))
-			langchat_speech(message, hearers)
-
-/// Override to apply object-specific formatting to spoken chat output without affecting overhead messages.
-/obj/proc/format_spoken_chat_message(var/message)
-	return message
 
 /// Override this to customize the effects an activated signaler has.
 /obj/proc/do_signaler()

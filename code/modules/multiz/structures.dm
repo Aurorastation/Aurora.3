@@ -95,9 +95,10 @@
 	"You begin climbing [direction] \the [src]!",
 	"You hear the grunting and clanging of a metal ladder being used.")
 
-	target_ladder.audible_message(SPAN_NOTICE("You hear something coming [direction] \the [src]"))
+	target_ladder.audible_message(SPAN_NOTICE("You hear something coming [direction] \the [src]"), audible_message_flags = LOCAL_MESSAGE)
 
-	if(do_after(M, istype(G) ? (climb_time*2) : climb_time))
+	var/adjusted_climb_time = M.get_conditioning_action_delay(climb_time)
+	if(do_after(M, istype(G) ? (adjusted_climb_time * 2) : adjusted_climb_time))
 		climbLadder(M, target_ladder)
 
 /obj/structure/ladder/attack_ghost(var/mob/M)
@@ -110,7 +111,7 @@
 		to_chat(M, SPAN_NOTICE("\The [src] is incomplete and can't be climbed."))
 		return
 	if(target_down && target_up)
-		var/direction = alert(M,"Do you want to go up or down?", "Ladder", "Up", "Down", "Cancel")
+		var/direction = tgui_alert(M, "Do you want to go up or down?", "Ladder", list("Up", "Down", "Cancel"))
 
 		if(direction == "Cancel")
 			return
@@ -452,6 +453,8 @@
 		return TRUE
 	if(!istype(mover) || mover.pass_flags & PASSRAILING)
 		return TRUE
+	if(mover.throwing)
+		return TRUE
 	if(get_dir(mover, target) == REVERSE_DIR(dir))
 		return FALSE
 	if(height && (mover.dir == dir))
@@ -477,7 +480,7 @@
 			LAZYADD(climbers, user)
 			user.visible_message(SPAN_NOTICE("[user] starts climbing [climb_text] \the [src]..."), SPAN_NOTICE("You start climbing [climb_text] \the [src]..."))
 
-			if(!do_after(user, 1 SECOND) || !can_climb(user, TRUE))
+			if(!do_after(user, user.get_conditioning_action_delay(1 SECOND)) || !can_climb(user, TRUE))
 				LAZYREMOVE(climbers, user) // Prevents early-cancellation not clearing the climber off the list
 				return
 
@@ -497,9 +500,9 @@
 	if(get_dir(src, bumped_atom) == REVERSE_DIR(dir))
 		var/atom/movable/bumped_movable = bumped_atom
 		if(ismob(bumped_movable))
-			visible_message(SPAN_NOTICE("[bumped_movable] hops down the platform."))
+			visible_message(SPAN_NOTICE("[bumped_movable] hops down the platform."), visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message(SPAN_NOTICE("[bumped_movable] goes over the platform."))
+			visible_message(SPAN_NOTICE("[bumped_movable] goes over the platform."), visible_message_flags = LOCAL_MESSAGE)
 		bumped_movable.forceMove(src.loc)
 
 /obj/structure/platform/ledge
@@ -512,6 +515,9 @@
 /obj/structure/platform/rock
 	icon_state = "colorable_rock_platform"
 	color = COLOR_GRAY40
+
+/obj/structure/platform/rock/icy
+	color = "#97A7AA"
 
 // ---------- Non-colourable platforms
 
@@ -593,6 +599,9 @@
 /obj/structure/platform_deco/rock
 	icon_state = "colorable_rock_platform_deco"
 	color = COLOR_GRAY40
+
+/obj/structure/platform_deco/rock/icy
+	color = "#97A7AA"
 
 // ---------- Non-colourable platform decos
 

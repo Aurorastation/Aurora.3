@@ -11,7 +11,7 @@
 	icon_state = "inactive_CENTCOM"
 	//icon_state = "inactive"
 	w_class = WEIGHT_CLASS_NORMAL
-	req_access = list(ACCESS_CENT_SPECOPS)
+	req_access = list(/datum/access/centcomm/cent_specops::id)
 	health = 150
 
 	var/department = "CENTCOM"
@@ -49,18 +49,18 @@
 /obj/item/magnetic_lock/security
 	department = "Security"
 	icon_state = "inactive_Security"
-	req_access = list(ACCESS_SECURITY)
+	req_access = list(/datum/access/horizon/security::id)
 
 /obj/item/magnetic_lock/engineering
 	department = "Engineering"
 	icon_state = "inactive_Engineering"
 	req_access = null
-	req_one_access = list(ACCESS_ENGINE_EQUIP, ACCESS_ATMOSPHERICS)
+	req_one_access = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/atmospherics::id)
 
 /obj/item/magnetic_lock/security/tcaf
 	name = "tcaf magnetic door lock"
 	req_access = null
-	req_one_access = list(ACCESS_TCAF)
+	req_one_access = list(/datum/access/centcomm/tcaf::id)
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/magnetic_lock/security/tcaf/Initialize()
@@ -165,7 +165,7 @@
 				var/obj/item/card/emag/emagcard = attacking_item
 				emagcard.uses--
 				visible_message(SPAN_DANGER("[src] sparks and falls off the door!"),
-								SPAN_DANGER("You emag [src], frying its circuitry[status == STATUS_ACTIVE ? " and making it drop onto the floor" : ""]!"))
+								SPAN_DANGER("You emag [src], frying its circuitry[status == STATUS_ACTIVE ? " and making it drop onto the floor" : ""]!"), visible_message_flags = LOCAL_MESSAGE)
 
 
 				status = STATUS_BROKEN
@@ -260,10 +260,10 @@
 			C.charge -= drainamount
 		else
 			C.charge = 0
-			visible_message(SPAN_DANGER("[src] beeps loudly and falls off \the [target]; its powercell having run out of power."))
+			visible_message(SPAN_DANGER("[src] beeps loudly and falls off \the [target]; its powercell having run out of power."), visible_message_flags = LOCAL_MESSAGE)
 			detach(0)
 	if (!C)
-		visible_message(SPAN_DANGER("[src] gives two shrill beeps and falls off \the [target]. No cell appears to be installed."))
+		visible_message(SPAN_DANGER("[src] gives two shrill beeps and falls off \the [target]. No cell appears to be installed."), visible_message_flags = LOCAL_MESSAGE)
 		detach(0)
 	last_process_time = world.time
 
@@ -315,7 +315,7 @@
 					return
 
 		if (locate(/obj/structure/machinery/door/airlock) in oview(1, newtarget))
-			if (alert("Brace adjacent airlocks?",,"Yes", "No") == "Yes")
+			if (tgui_alert(usr, "Brace adjacent airlocks?", , list("Yes", "No")) == "Yes")
 				if (!check_target(newtarget, user)) return
 				for (var/obj/structure/machinery/door/airlock/A in get_step(newtarget.loc, turn(direction, -90)))
 					if (istype(A, newtarget.type))
@@ -444,7 +444,7 @@
 		health = 0
 
 	if (health <= 0)
-		visible_message(SPAN_DANGER("[src] sparks[target ? " and falls off of \the [target]!" : "!"] It is now completely unusable!"))
+		visible_message(SPAN_DANGER("[src] sparks[target ? " and falls off of \the [target]!" : "!"] It is now completely unusable!"), visible_message_flags = LOCAL_MESSAGE)
 		detach(0)
 		status = STATUS_BROKEN
 		update_icon()
@@ -457,7 +457,7 @@
 	name = "magnetic door lock"
 	desc = "A large, passcode locked device used for completely locking down airlocks."
 
-	req_access = list(ACCESS_NONE)
+	req_access = list(/datum/access/away/none::id)
 
 	var/passcode = "open"
 	var/configurable = TRUE

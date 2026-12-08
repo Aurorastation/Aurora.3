@@ -62,7 +62,7 @@
 		return
 
 	//All good, load the person
-	visible_message(SPAN_NOTICE("\The [src] begins loading \the [target] into \the [src]."))
+	visible_message(SPAN_NOTICE("\The [src] begins loading \the [target] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 	sleeper.go_in(person_to_load, user)
 
 /obj/item/mecha_equipment/sleeper/get_hardpoint_maptext()
@@ -329,6 +329,7 @@
 
 /// Special health analyzer used by the exosuit health analyzer.
 /obj/item/healthanalyzer/mech
+	uses_device_cell = FALSE
 	name = "mounted health analyzer"
 	var/obj/structure/machinery/body_scanconsole/connected = null
 	/// Toggle whether to do full or basic scan
