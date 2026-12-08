@@ -76,6 +76,19 @@
 	M.sleeping = max(0, M.sleeping - 1)
 	M.make_jittery(2)
 
+/singleton/reagent/drink/nirmel_tincture
+	name = "Nirmel's Energy Tincture"
+	description = "A potent caffeinated concentrate brewed and distilled from San'rhimy Shaan fruit by the Nirmel Alchemical Company."
+	color = "#238F91"
+	adj_sleepy = -1
+	caffeine = 0.8
+	taste_description = "intensely sour fruit"
+	taste_mult = 2
+	value = 0.3
+
+	glass_name = "glass of Nirmel's Energy Tincture"
+	glass_desc = "A potent blue-green drink distilled from caffeinated San'rhimy Shaan fruit."
+
 /singleton/reagent/drink/midynhr_water
 	name = "Midynhr Water"
 	description = "A soft drink made from honey and tree syrup."

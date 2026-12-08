@@ -535,8 +535,8 @@
 	desc = "A can of sour, caffeinated beer brewed with San'rhimy Shaan fruit. The slogan reads, \"ArcLight. The future burns bright.\""
 	desc_extended = "ArcLight combines a lightly alcoholic malt beer with the naturally caffeinated fruit of the San'rhimy Shaan. Its sour taste, invigorating effect, and low alcohol content have made it a popular soft drink among young urban Tajara, shift workers, and students."
 	// Temporary until ArcLight receives its own can sprite.
-	icon_state = "hrozamal_soda"
-	item_state = "hrozamal_soda"
+	icon_state = "ArcLight_drink"
+	item_state = "ArcLight_drink"
 	center_of_mass = list("x"=16, "y"=10)
 
 	reagents_to_add = list(/singleton/reagent/alcohol/arclight = 30)

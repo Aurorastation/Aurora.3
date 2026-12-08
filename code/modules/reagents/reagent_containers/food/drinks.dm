@@ -301,6 +301,30 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	It was hailed by the Hiveships and preserved for over 2000 years. A tiny disclaimer informs that each bottle is actually purified municipal water with 'droplets' of the Klox Vitu reserve."
 	icon_state = "sedantis_water"
 
+/obj/item/reagent_containers/food/drinks/nirmel_tincture
+	name = "Nirmel's Energy Tincture"
+	desc = "A potent drink and additive brewed and distilled by the Nirmel Alchemical Company. Sold in shot-sized glasses, it is rarely drunk neat due to its strength. As one of the few domestic options for caffeine, the tincture is universal across the Kingdom, even across social classes."
+	desc_extended = "The tincture is made from the sour, naturally caffeinated fruit of the San'rhimy Shaan, a tree native to the coastal forests of Adhomai. The same fruit is used to brew ArcLight Energy."
+	icon = 'icons/obj/item/reagent_containers/food/drinks/soda.dmi'
+	icon_state = "nirmel_tincture"
+	drink_flags = IS_GLASS
+	volume = 30
+	amount_per_transfer_from_this = 1
+	possible_transfer_amounts = list(1,2,3,4,5)
+	filling_states = "10;20;30;40;50;60;70;80;90;95;100"
+	center_of_mass = list("x"=16, "y"=8)
+	reagents_to_add = list(/singleton/reagent/drink/nirmel_tincture = 5)
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/update_icon()
+	ClearOverlays()
+	if(reagents?.total_volume)
+		var/fill_state = get_filling_state()
+		// The supplied sprite's 70% fill state omits the final 'e' in tincture.
+		var/overlay_state = fill_state == 70 ? "nirmel_tinctur70" : "[icon_state][fill_state]"
+		var/mutable_appearance/filling = mutable_appearance(icon, overlay_state)
+		filling.color = reagents.get_color()
+		AddOverlays(filling)
+
 /obj/item/reagent_containers/food/drinks/sillycup
 	name = "paper cup"
 	desc = "A paper water cup."
