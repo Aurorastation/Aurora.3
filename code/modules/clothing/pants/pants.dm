@@ -4,6 +4,7 @@
 
 // Pants Parent Item
 ABSTRACT_TYPE(/obj/item/clothing/pants)
+	tearable = TRUE
 	name = "pants parent item"
 	desc = DESC_PARENT
 	icon = 'icons/obj/item/clothing/pants/pants.dmi'

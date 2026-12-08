@@ -26,7 +26,7 @@
 	if(!health)
 		if(destroy_sound)
 			playsound(src, destroy_sound, 75)
-		on_death()
+		on_death(damage, damage_flags, damage_type, armor_penetration, weapon)
 	return TRUE
 
 /**

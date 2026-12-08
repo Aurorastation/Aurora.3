@@ -9,6 +9,8 @@
 	var/obj/item/clothing/suit/space/holder // Suit containing the list of breaches holding this instance.
 
 /obj/item/clothing/suit/space
+	should_use_health = FALSE
+	maxhealth = null
 
 	var/can_breach = 1                      // Set to 0 to disregard all breaching.
 	var/list/breaches = list()              // Breach datum container.
@@ -146,6 +148,7 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 
 	if(!can_breach || !breaches || !breaches.len)
 		name = base_name
+		refresh_damage_overlay()
 		return 0
 
 	for(var/datum/breach/B in breaches)
@@ -169,6 +172,7 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 	else
 		name = "[base_name]"
 
+	refresh_damage_overlay()
 	return damage
 
 //Handles repairs (and also upgrades).
@@ -186,7 +190,8 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 		if(!repair_power)
 			return
 
-		if(istype(src.loc,/mob/living))
+		var/mob/living/carbon/human/wearer = loc
+		if(istype(wearer) && wearer.wear_suit == src)
 			to_chat(user, SPAN_WARNING("How do you intend to patch a voidsuit while someone is wearing it?"))
 			return
 
@@ -202,7 +207,8 @@ GLOBAL_LIST_INIT(breach_burn_descriptors, list(
 
 	else if(attacking_item.tool_behaviour == TOOL_WELDER)
 
-		if(istype(src.loc,/mob/living))
+		var/mob/living/carbon/human/wearer = loc
+		if(istype(wearer) && wearer.wear_suit == src)
 			to_chat(user, SPAN_WARNING("How do you intend to patch a voidsuit while someone is wearing it?"))
 			return
 

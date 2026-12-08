@@ -1,5 +1,7 @@
 ABSTRACT_TYPE(/obj/item/clothing)
 	name = "clothing"
+	should_use_health = TRUE
+	maxhealth = 200
 	siemens_coefficient = 0.9
 	drop_sound = 'sound/items/drop/clothing.ogg'
 	pickup_sound = 'sound/items/pickup/clothing.ogg'
@@ -8,6 +10,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/list/species_restricted = null 				//Only these species can wear this kit.
 	var/list/gunshot_residue //Used by forensics.
 
+	var/material_worn = FALSE
+	var/tearable = FALSE
+	var/icon/damage_overlay
 	var/list/accessories
 	var/list/valid_accessory_slots
 	var/list/restricted_accessory_slots
@@ -294,6 +299,102 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if("[UNDERSCORE_OR_NULL(species_short)][icon_state]" in all_icon_states)
 		icon_state = "[UNDERSCORE_OR_NULL(species_short)][icon_state]"
 		item_state = icon_state
+
+/obj/item/clothing/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
+	if((damage_flags & DAMAGE_FLAG_EXPLODE) || istype(weapon, /obj/item))
+		var/turf/T = get_turf(src)
+		if(T)
+			new /obj/effect/decal/cleanable/clothing_shreds(T)
+	return ..()
+
+/obj/item/clothing/ex_act(severity)
+	if(!should_use_health)
+		return ..()
+	switch(severity)
+		if(1)
+			add_damage(rand(1000, 2000), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
+		if(2)
+			add_damage(rand(100, 150), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
+		if(3)
+			add_damage(rand(10, 90), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
+
+/obj/item/clothing/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
+	. = ..()
+	if(. == BULLET_ACT_HIT && !QDELETED(src) && !QDELETED(hitting_projectile))
+		add_damage(hitting_projectile.damage, hitting_projectile.damage_flags(), hitting_projectile.damage_type, hitting_projectile.armor_penetration, hitting_projectile)
+
+/obj/item/clothing/proc/shows_damage()
+	return material_worn || (should_use_health && maxhealth && health <= 0.4 * maxhealth)
+
+/obj/item/clothing/update_health()
+	. = ..()
+	refresh_damage_overlay()
+
+/obj/item/clothing/add_health(repair_amount)
+	. = ..()
+	if(.)
+		update_health()
+
+/obj/item/clothing/set_health(new_health)
+	. = ..()
+	if(.)
+		update_health()
+
+/obj/item/clothing/set_maxhealth(new_maxhealth, update_current_health)
+	. = ..()
+	if(.)
+		update_health()
+
+/obj/item/clothing/suit/space/shows_damage()
+	return ..() || damage >= 3
+
+/obj/item/clothing/update_icon()
+	. = ..()
+	refresh_damage_overlay()
+
+/obj/item/clothing/proc/refresh_damage_overlay()
+	var/icon/new_overlay
+	if(shows_damage())
+		var/static/list/damage_icons = list()
+		var/key = "[REF(icon)]-[icon_state]"
+		new_overlay = damage_icons[key]
+		if(!new_overlay)
+			new_overlay = icon(icon, icon_state, , 1)
+			new_overlay.Blend("#fff", ICON_ADD)
+			new_overlay.Blend(icon('icons/effects/item_damage.dmi', "itemdamaged"), ICON_MULTIPLY)
+			damage_icons[key] = new_overlay
+	if(new_overlay == damage_overlay)
+		return
+	CutOverlays(damage_overlay, ATOM_ICON_CACHE_PROTECTED)
+	damage_overlay = new_overlay
+	AddOverlays(damage_overlay, ATOM_ICON_CACHE_PROTECTED)
+	update_clothing_icon()
+
+/obj/item/clothing/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
+	var/image/result = ..()
+	if(!shows_damage() || !result)
+		return result
+	var/state
+	switch(slot)
+		if(slot_w_uniform_str)
+			state = "damageduniform"
+		if(slot_pants_str)
+			state = "damagedpants"
+		if(slot_wear_suit_str)
+			var/obj/item/clothing/suit/suit = src
+			state = istype(suit) ? "damaged[suit.blood_overlay_type]" : "damagedsuit"
+		if(slot_gloves_str)
+			state = "damagedgloves"
+		if(slot_head_str)
+			state = "damagedhelmet"
+		if(slot_wear_mask_str)
+			state = "damagedmask"
+		if(slot_shoes_str)
+			state = "damagedshoe"
+	if(state)
+		result.AddOverlays(overlay_image('icons/effects/item_damage.dmi', state, flags = RESET_COLOR))
+	return result
+
 //material related procs
 
 /obj/item/clothing/get_material()
@@ -305,7 +406,11 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		qdel(src)
 	else
 		name = "[material.display_name] [initial(name)]"
+		should_use_health = FALSE // Material clothing uses hardness and shatters on its own damage path.
+		maxhealth = null
 		health = round(material.integrity/10)
+		material_worn = FALSE
+		refresh_damage_overlay()
 		if(applies_material_color)
 			color = material.icon_colour
 		if(material.products_need_process())
@@ -332,6 +437,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		health = 0
 	else if(!prob(material.hardness))
 		health--
+		if(health > 0 && !material_worn)
+			material_worn = TRUE
+			refresh_damage_overlay()
 
 	if(health <= 0)
 		shatter()
@@ -1175,6 +1283,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit)
 ///////////////////////////////////////////////////////////////////////
 //Under clothing
 ABSTRACT_TYPE(/obj/item/clothing/under)
+	tearable = TRUE
 	icon = 'icons/obj/item/clothing/uniforms.dmi'
 	item_icons = list(
 		BP_L_HAND = 'icons/mob/items/clothing/lefthand_uniforms.dmi',

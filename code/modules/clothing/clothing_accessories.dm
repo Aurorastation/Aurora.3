@@ -82,6 +82,28 @@
 	attached_radio.flip_attached_side(usr)
 
 /obj/item/clothing/attackby(obj/item/attacking_item, mob/user)
+	if(should_use_health && health > 0 && shows_damage() && istype(attacking_item, /obj/item/stack/material/cloth))
+		var/obj/item/stack/material/cloth/cloth = attacking_item
+		if(cloth.use(1))
+			add_health(maxhealth)
+			to_chat(user, SPAN_NOTICE("You mend \the [src]."))
+		return TRUE
+
+	if(tearable && !material && user.a_intent == I_HURT && is_sharp(attacking_item) && !attacking_item.noslice)
+		if(length(contents))
+			to_chat(user, SPAN_WARNING("Empty \the [src] and remove its attachments first."))
+			return TRUE
+		if(!isturf(loc) && src != user.get_inactive_hand())
+			to_chat(user, SPAN_WARNING("Hold \the [src] or place it on the ground first."))
+			return TRUE
+		var/atom/start_loc = loc
+		user.visible_message(SPAN_NOTICE("\The [user] begins tearing \the [src] into strips."))
+		if(do_after(user, 5 SECONDS, src) && !QDELETED(src) && loc == start_loc && (isturf(loc) || src == user.get_inactive_hand()) && !length(contents) && user.get_active_hand() == attacking_item)
+			new /obj/item/stack/material/cloth(get_turf(src))
+			user.visible_message(SPAN_NOTICE("\The [user] tears \the [src] into strips."))
+			qdel(src)
+		return TRUE
+
 	if(istype(attacking_item, /obj/item/radio/headset/wrist/clip))
 		var/obj/item/radio/headset/wrist/clip/radio = attacking_item
 		if(!(ACCESSORY_SLOT_RADIO in valid_accessory_slots))
