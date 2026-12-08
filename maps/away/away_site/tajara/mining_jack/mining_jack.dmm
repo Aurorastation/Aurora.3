@@ -2157,6 +2157,7 @@
 /area/mining_jack_outpost/hangar)
 "LK" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2425,6 +2426,7 @@
 "SQ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2611,6 +2613,7 @@
 /area/mining_jack_outpost/smelter)
 "Xq" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -2694,6 +2697,7 @@
 "YK" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

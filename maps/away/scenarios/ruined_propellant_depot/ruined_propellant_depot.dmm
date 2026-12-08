@@ -120,7 +120,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -648,7 +648,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -1551,7 +1551,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -2045,7 +2045,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -2462,6 +2462,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/ruined_propellant_depot/dock/south_west,
@@ -4094,6 +4095,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/ruined_propellant_depot/dock/south_mid,
@@ -5611,7 +5613,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -5646,7 +5648,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -5664,6 +5666,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/ruined_propellant_depot/dock/south_east,
@@ -6257,6 +6260,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -6284,6 +6288,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -6595,6 +6600,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 32
 	},
@@ -7535,7 +7541,6 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
@@ -7735,7 +7740,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -8169,7 +8174,7 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -8698,7 +8703,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -8731,7 +8736,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -8877,6 +8882,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -9194,6 +9200,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -9658,7 +9665,6 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -9686,7 +9692,7 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -9699,7 +9705,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -9961,7 +9967,7 @@
 "FE" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -10454,6 +10460,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -11423,6 +11430,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -11463,7 +11471,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -11502,6 +11510,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -11667,7 +11676,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -11747,7 +11756,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -11871,6 +11880,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -12076,7 +12086,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -12276,7 +12286,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -13815,7 +13825,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -14088,7 +14098,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -14956,7 +14966,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -15579,7 +15589,7 @@
 "Xw" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -16431,7 +16441,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},

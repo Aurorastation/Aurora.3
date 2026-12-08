@@ -25,7 +25,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = 22;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/decrepit_shipyard_shuttle,
@@ -107,7 +107,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = 8
 	},
@@ -378,10 +378,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -7;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 7
 	},
@@ -756,7 +758,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = 22;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -895,7 +897,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = 8
 	},
@@ -926,7 +928,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = -8
 	},
@@ -996,7 +998,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = 22;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/decrepit_shipyard_shuttle,
@@ -1039,10 +1041,12 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 3;
 	pixel_x = 27
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = -6;
 	pixel_x = 27
 	},
@@ -1314,11 +1318,13 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 3;
 	pixel_x = 27
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = -6;
 	pixel_x = 27
 	},
@@ -1760,7 +1766,7 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = -8
 	},
@@ -1976,7 +1982,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = 8
 	},
@@ -2037,7 +2043,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = -8
 	},

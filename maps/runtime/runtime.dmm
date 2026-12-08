@@ -3218,7 +3218,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 10
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3813,6 +3813,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -2
 	},
@@ -4684,6 +4685,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_x = 9;
 	pixel_y = 27
 	},
@@ -4837,6 +4839,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -9;
 	pixel_y = 26
 	},
@@ -5130,6 +5133,7 @@
 "zK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -9;
 	pixel_y = 26
 	},
@@ -5826,7 +5830,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 10
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -7211,6 +7215,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24;
 	pixel_x = 10
 	},
@@ -7717,6 +7722,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -2
 	},
@@ -9022,7 +9028,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 10
 	},
 /obj/effect/map_effect/marker/airlock/docking/runtime/dock/south,
@@ -9213,6 +9219,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -2
 	},

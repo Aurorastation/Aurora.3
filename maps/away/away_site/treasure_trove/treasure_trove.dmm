@@ -128,6 +128,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5
 	},
@@ -280,6 +281,7 @@
 /area/trove/vault)
 "br" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -5;
 	pixel_x = -30
 	},
@@ -870,7 +872,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -2064,6 +2066,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6
 	},
@@ -2111,7 +2114,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2280,6 +2283,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 33;
 	pixel_x = -29
 	},
@@ -2357,7 +2361,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2558,7 +2562,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -3233,7 +3236,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -5801,6 +5804,7 @@
 /area/trove/beach)
 "HK" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
@@ -5843,10 +5847,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	frequency = 1395
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	frequency = 1395
 	},
@@ -5918,7 +5924,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -7351,7 +7357,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -8525,6 +8530,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/random/dirt_75,

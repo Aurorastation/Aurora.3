@@ -1240,6 +1240,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1439;
 	master_tag = "yacht_airlock";
@@ -1263,6 +1264,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1439;
 	id_tag = "yacht_airlock";
 	pixel_y = 24;
@@ -1276,6 +1278,7 @@
 	id_tag = "yacht_pump"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1439;
 	id_tag = "yacht_sensor";
 	pixel_y = -24
@@ -1311,6 +1314,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1439;
 	master_tag = "yacht_airlock";

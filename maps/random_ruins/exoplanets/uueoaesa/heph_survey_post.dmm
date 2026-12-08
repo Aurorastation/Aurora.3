@@ -1068,7 +1068,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -1149,6 +1149,7 @@
 "Zr" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},

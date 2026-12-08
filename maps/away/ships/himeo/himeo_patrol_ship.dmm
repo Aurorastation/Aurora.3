@@ -961,6 +961,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -6;
 	req_access = list(253)
@@ -1032,6 +1033,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/starboard,
@@ -1361,7 +1363,7 @@
 "fv" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -23
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -2248,6 +2250,7 @@
 "jj" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -2983,7 +2986,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 23;
-	dir = 8;
+	dir = 4;
 	pixel_y = 7
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
@@ -3763,10 +3766,10 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/fore{
@@ -5076,7 +5079,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_y = -28;
-	dir = 4;
+	dir = 8;
 	pixel_x = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/fore{
@@ -5548,7 +5551,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_y = -24;
-	dir = 1;
 	pixel_x = 32
 	},
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/starboard,
@@ -5814,6 +5816,7 @@
 "yG" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -6080,6 +6083,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -6493,7 +6497,6 @@
 "Bk" = (
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -24;
 	pixel_y = -24;
 	req_access = list(253)
@@ -7225,7 +7228,7 @@
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/starboard,
 /obj/structure/machinery/access_button{
 	pixel_y = 28;
-	dir = 8;
+	dir = 4;
 	pixel_x = -8
 	},
 /obj/structure/machinery/door/airlock/external/himeo_patrol{
@@ -7743,7 +7746,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 32;
 	pixel_y = 8
 	},
@@ -7756,6 +7758,7 @@
 "FZ" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -8616,6 +8619,7 @@
 "KB" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -8862,6 +8866,7 @@
 "Mb" = (
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	req_access = list(222);
 	pixel_y = -8
@@ -8978,6 +8983,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(253);
 	pixel_y = -8
@@ -10062,6 +10068,7 @@
 "QF" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -10240,6 +10247,7 @@
 "Rr" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -11182,7 +11190,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker/airlock/external/himeo_patrol/starboard,
@@ -11207,7 +11214,7 @@
 /area/himeo_patrol_ship)
 "UK" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -23
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/himeo_patrol_ship{
@@ -11244,7 +11251,6 @@
 "UT" = (
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 24;
 	pixel_y = -24;
 	req_access = list(253)
@@ -11439,7 +11445,6 @@
 "Vr" = (
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 8;
 	req_access = list(253)

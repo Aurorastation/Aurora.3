@@ -357,12 +357,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = 6
 	},
@@ -1160,7 +1158,7 @@
 	name = "airlock_sadar_scout_port_3"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = 28
 	},
@@ -1327,7 +1325,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -1582,12 +1580,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -1675,12 +1673,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = 6
 	},
@@ -1925,12 +1921,10 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = -20;
-	dir = 1;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -22;
-	dir = 1;
 	pixel_x = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -1945,7 +1939,7 @@
 /area/ship/sadar_scout/eva)
 "ox" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -2354,6 +2348,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -2474,7 +2469,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -2513,7 +2508,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/bed/handrail{
@@ -2723,7 +2718,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/bed/handrail{
@@ -3064,7 +3059,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/bed/handrail{
@@ -3229,6 +3224,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -10;
 	pixel_y = 24
 	},
@@ -3292,7 +3288,7 @@
 /area/shuttle/sadar_shuttle)
 "yf" = (
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -3889,7 +3885,7 @@
 	name = "airlock_sadar_scout_port_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = 28
 	},
@@ -3927,7 +3923,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -4019,7 +4015,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 8;
 	pixel_y = -28
 	},
@@ -4059,12 +4055,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = 6
 	},
@@ -4192,7 +4186,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -4661,12 +4654,10 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = 6
 	},
@@ -4745,7 +4736,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/bed/handrail{
@@ -4824,6 +4815,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -5135,7 +5127,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -5151,7 +5143,7 @@
 "MK" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -5215,7 +5207,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5286,7 +5277,7 @@
 	name = "airlock_sadar_scout_starboard_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -10;
 	pixel_y = 28
 	},
@@ -5297,6 +5288,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = 10
 	},
@@ -5535,7 +5527,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -8;
 	pixel_y = -28
 	},
@@ -5892,7 +5884,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -6059,7 +6051,7 @@
 	name = "airlock_sadar_scout_starboard_3"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -10;
 	pixel_y = 28
 	},
@@ -6195,7 +6187,7 @@
 /area/shuttle/sadar_shuttle)
 "TV" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -6286,7 +6278,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = -28
 	},

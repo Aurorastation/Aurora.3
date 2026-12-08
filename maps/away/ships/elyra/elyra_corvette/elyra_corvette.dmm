@@ -106,6 +106,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -198,7 +199,7 @@
 	name = "airlock_elyra_corvette_port_2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -10;
 	pixel_y = 28
 	},
@@ -1024,7 +1025,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -24;
-	dir = 1;
 	pixel_x = -11
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -1721,7 +1721,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 37;
-	dir = 1;
 	pixel_y = 7
 	},
 /obj/effect/landmark/entry_point/aft{
@@ -2319,7 +2318,7 @@
 	name = "airlock_elyra_corvette_starboard_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = -28
 	},
@@ -2548,7 +2547,7 @@
 	name = "airlock_elyra_corvette_starboard_2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = 28
 	},
@@ -3711,7 +3710,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = 25;
-	dir = 8;
+	dir = 4;
 	pixel_x = -11
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -4088,7 +4087,7 @@
 	name = "airlock_elyra_corvette_starboard_2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -10;
 	pixel_y = -28
 	},
@@ -4880,7 +4879,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -24;
-	dir = 1;
 	pixel_x = 11
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -5059,6 +5057,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 32;
 	pixel_x = -6
 	},
@@ -5743,7 +5742,7 @@
 	name = "airlock_elyra_corvette_port_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -10;
 	pixel_y = -28
 	},
@@ -6302,7 +6301,6 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6980,7 +6978,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = 25;
-	dir = 4;
+	dir = 8;
 	pixel_x = 11
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7173,7 +7171,6 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -7334,7 +7331,7 @@
 	name = "airlock_elyra_corvette_starboard_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -10;
 	pixel_y = 28
 	},
@@ -7533,7 +7530,7 @@
 	name = "airlock_elyra_corvette_port_2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = -28
 	},
@@ -8336,7 +8333,7 @@
 	name = "airlock_elyra_corvette_port_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = 28
 	},
@@ -8489,6 +8486,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -4
 	},

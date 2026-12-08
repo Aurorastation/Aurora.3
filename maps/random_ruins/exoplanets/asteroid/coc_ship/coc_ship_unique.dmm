@@ -1042,6 +1042,7 @@
 "vQ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "coc_skipjack";
@@ -1763,6 +1764,7 @@
 	locked = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "coc_skipjack";

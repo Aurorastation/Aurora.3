@@ -19,6 +19,7 @@
 /area/mine/unexplored)
 "ae" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1351;
 	id_tag = "listening_post_airlock";
 	pixel_y = 25;
@@ -43,6 +44,7 @@
 /area/dungeon/syndie_listening_post)
 "ag" = (
 /obj/structure/machinery/access_button/airlock_interior{
+	dir = 1;
 	frequency = 1351;
 	master_tag = "listening_post_airlock";
 	pixel_x = -25
@@ -155,6 +157,7 @@
 /area/dungeon/syndie_listening_post)
 "ax" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1351;
 	id_tag = "listening_post_sensor";
 	pixel_y = -25
@@ -358,6 +361,7 @@
 /area/mine/unexplored)
 "bc" = (
 /obj/structure/machinery/access_button/airlock_exterior{
+	dir = 1;
 	frequency = 1351;
 	master_tag = "listening_post_airlock";
 	pixel_x = 25

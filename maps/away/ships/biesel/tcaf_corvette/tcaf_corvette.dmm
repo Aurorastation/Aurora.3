@@ -1465,6 +1465,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 25
 	},
@@ -1928,6 +1929,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = 25
 	},
@@ -2378,6 +2380,7 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_fore,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = 28
 	},
@@ -3330,10 +3333,10 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_fore,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -4276,10 +4279,10 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_fore,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -4683,12 +4686,12 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor,
@@ -4966,7 +4969,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
@@ -4992,10 +4995,12 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27
 	},
 /obj/structure/cable/green{
@@ -5424,10 +5429,10 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -5542,6 +5547,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
@@ -5574,6 +5580,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -32
 	},
@@ -7590,6 +7597,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
@@ -7993,7 +8001,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
@@ -9046,10 +9054,10 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -11921,6 +11929,7 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_fore,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 28
 	},
@@ -12609,6 +12618,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -12986,6 +12996,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 32
 	},

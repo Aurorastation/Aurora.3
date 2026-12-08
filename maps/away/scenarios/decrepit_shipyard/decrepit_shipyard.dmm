@@ -903,6 +903,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -1412,6 +1413,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -1651,7 +1653,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2b,
@@ -2434,7 +2435,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2a,
@@ -3222,7 +3223,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1a,
@@ -3943,7 +3943,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -7
 	},
@@ -5034,7 +5034,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/secondary,
@@ -7204,6 +7204,7 @@
 /area/decrepit_shipyard/main_workshop)
 "faB" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 7
 	},
@@ -8056,6 +8057,7 @@
 "fDf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -9992,7 +9994,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/main,
@@ -11845,6 +11846,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -12178,6 +12180,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -14082,6 +14085,7 @@
 "jzs" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 7;
 	pixel_y = 28
 	},
@@ -14246,7 +14250,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2a,
@@ -15395,7 +15398,7 @@
 "kpL" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = -7
 	},
@@ -16251,6 +16254,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -2
 	},
@@ -16352,7 +16356,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1a,
@@ -16375,6 +16379,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -3
 	},
@@ -18464,7 +18469,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
-	dir = 4;
+	dir = 8;
 	pixel_y = 30
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2b,
@@ -19116,6 +19121,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 7
 	},
@@ -19130,6 +19136,7 @@
 /area/decrepit_shipyard/atmospherics)
 "mYu" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -7;
 	pixel_y = 26
 	},
@@ -20006,6 +20013,7 @@
 "nzm" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -20636,7 +20644,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1b,
@@ -21453,6 +21460,7 @@
 /area/decrepit_shipyard/west_dry_dock_west_maintenance)
 "ouO" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = 7
 	},
@@ -22079,12 +22087,14 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller{
+	dir = 1;
 	pixel_y = 1;
 	pixel_x = -28;
 	frequency = 1756;
 	id_tag = "decrepit_shipyard_engine_airlock"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -38;
 	frequency = 1756;
 	master_tag = "decrepit_shipyard_engine_airlock";
@@ -23262,6 +23272,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -23552,7 +23563,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/workshop,
@@ -24374,7 +24385,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 22;
-	dir = 8;
+	dir = 4;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1c,
@@ -24655,7 +24666,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -23;
-	dir = 4;
+	dir = 8;
 	pixel_y = 30
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/secondary,
@@ -24974,6 +24985,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 30
 	},
@@ -25317,7 +25329,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
-	dir = 4;
+	dir = 8;
 	pixel_y = 30
 	},
 /obj/effect/shuttle_landmark/decrepit_shipyard/upper/dock_1b,
@@ -27032,6 +27044,7 @@
 "srB" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 7;
 	pixel_y = 28
 	},
@@ -28043,7 +28056,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -7
 	},
@@ -32210,7 +32223,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller{
 	pixel_y = -25;
-	dir = 8;
+	dir = 4;
 	frequency = 1756;
 	id_tag = "decrepit_shipyard_engine_airlock";
 	tag_exterior_door = "decrepit_shipyard_engine_ext";
@@ -32218,7 +32231,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -38;
-	dir = 8;
+	dir = 4;
 	pixel_x = -1;
 	frequency = 1756;
 	master_tag = "decrepit_shipyard_engine_airlock";

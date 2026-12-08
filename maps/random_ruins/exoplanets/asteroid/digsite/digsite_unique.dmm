@@ -12,6 +12,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/access_button/airlock_exterior{
+	dir = 1;
 	frequency = 1353;
 	master_tag = "digsite_airlock";
 	pixel_x = -6;
@@ -131,6 +132,7 @@
 /area/template_noop)
 "aw" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1353;
 	id_tag = "digsite_airlock";
 	pixel_y = -25;
@@ -277,6 +279,7 @@
 /area/dungeon/anomaly_outpost)
 "aU" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1353;
 	id_tag = "digsite_sensor";
 	pixel_y = -25
@@ -348,6 +351,7 @@
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/access_button/airlock_interior{
+	dir = 1;
 	frequency = 1353;
 	master_tag = "digsite_airlock";
 	pixel_x = -25

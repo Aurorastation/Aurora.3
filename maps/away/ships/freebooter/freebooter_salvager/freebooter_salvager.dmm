@@ -83,6 +83,7 @@
 "av" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -1318,7 +1319,6 @@
 "ga" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -2692,6 +2692,7 @@
 "mK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -2792,6 +2793,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
@@ -5043,10 +5045,12 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -37;
 	pixel_y = -8
 	},
@@ -7713,6 +7717,7 @@
 /area/ship/freebooter_salvager/afthallway)
 "Jn" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -25;
 	pixel_y = 2
 	},
@@ -8299,7 +8304,6 @@
 "Mf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
