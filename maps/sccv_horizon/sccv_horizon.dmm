@@ -84246,6 +84246,7 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/bar,
+/obj/effect/map_effect/marker/access/req_all/janitor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "kLQ" = (
@@ -138051,6 +138052,7 @@
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Bar Preparations"
 	},
+/obj/effect/map_effect/marker/access/req_all/janitor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "rDZ" = (
@@ -139552,6 +139554,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_door/service,
 /obj/effect/map_effect/marker/access/req_all/bar,
+/obj/effect/map_effect/marker/access/req_all/janitor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "rNx" = (
@@ -147462,6 +147465,7 @@
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Galley Preparations"
 	},
+/obj/effect/map_effect/marker/access/req_all/janitor,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/kitchen)
 "sNe" = (
