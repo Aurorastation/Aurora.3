@@ -9,6 +9,7 @@
 		"rome.rome",
 		"dbaeumer.vscode-eslint",
 		"editorconfig.editorconfig",
-		"biomejs.biome"
+		"biomejs.biome",
+		"sohpea.auxtools"
 	]
 }
