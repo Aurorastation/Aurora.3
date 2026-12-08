@@ -11,6 +11,12 @@
 /obj/item/tape_roll/attack(mob/living/target_mob, mob/living/user, target_zone)
 	var/mob/living/carbon/human/H = target_mob
 	if(istype(H))
+		if(target_zone == BP_CHEST || target_zone == BP_GROIN)
+			var/obj/item/clothing/suit/space/suit = H.wear_suit
+			if(istype(suit) && suit.can_breach)
+				suit.patch_breach(src, user)
+				return TRUE
+
 		if(target_zone == BP_EYES)
 
 			if(!H.organs_by_name[BP_HEAD])

@@ -126,6 +126,7 @@
 	desc = "A pair of hide boots with a shining, scaled appearance, this is produced from the mantle of a Vysokan Gurmori - oftentimes to the memory of a rider's past mount and companion."
 	icon_state = "gurmori"
 	item_state = "gurmori"
+	default_material = MATERIAL_HIDE
 
 /obj/item/clothing/under/vysoka
 	name = "thin temperwear"

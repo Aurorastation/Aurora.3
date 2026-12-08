@@ -36,6 +36,7 @@
 	item_state = "void_jacket"
 	icon_override = 'icons/obj/diona_items.dmi'
 	contained_sprite = TRUE
+	default_material = MATERIAL_LEATHER
 	build_from_parts = TRUE
 
 

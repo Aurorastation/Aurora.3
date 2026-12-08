@@ -6,11 +6,11 @@
 	siemens_coefficient = 1.0
 
 /obj/item/clothing/gloves/swat
-	fire_armor = 10
 	desc = "These tactical gloves are somewhat fire and impact-resistant."
 	name = "\improper SWAT gloves"
 	icon_state = "black"
 	item_state = "black"
+	default_material = MATERIAL_LEATHER
 	siemens_coefficient = 0.50
 	permeability_coefficient = 0.05
 
@@ -18,6 +18,7 @@
 	min_cold_protection_temperature = GLOVES_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = HANDS
 	max_heat_protection_temperature = GLOVES_MAX_HEAT_PROTECTION_TEMPERATURE
+	fire_armor = 10
 
 /obj/item/clothing/gloves/swat/ert
 	species_restricted = null
@@ -30,17 +31,18 @@
 	species_restricted = null
 
 /obj/item/clothing/gloves/combat //Combined effect of SWAT gloves and insulated gloves
-	fire_armor = 10
 	desc = "These tactical gloves are somewhat fire and impact resistant."
 	name = "combat gloves"
 	icon_state = "black"
 	item_state = "black"
+	default_material = MATERIAL_LEATHER
 	siemens_coefficient = 0
 	permeability_coefficient = 0.05
 	cold_protection = HANDS
 	min_cold_protection_temperature = GLOVES_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = HANDS
 	max_heat_protection_temperature = GLOVES_MAX_HEAT_PROTECTION_TEMPERATURE
+	fire_armor = 10
 
 /obj/item/clothing/ring/ninja
 	desc = "A pair of plain black infiltration gloves. Too thin to protect anything, but can fit underneath a hardsuit gauntlet."
@@ -64,6 +66,7 @@
 	icon_state = "latex"
 	item_state = "latex"
 	contained_sprite = TRUE
+	default_material = MATERIAL_RUBBER
 	siemens_coefficient = 1.0 //thin latex gloves, much more conductive than fabric gloves (basically a capacitor for AC)
 	permeability_coefficient = 0.01
 	germ_level = 0
@@ -149,6 +152,7 @@
 	icon_state = "leather"
 	item_state = "leather"
 	contained_sprite = TRUE
+	default_material = MATERIAL_LEATHER
 	permeability_coefficient = 0.05
 	siemens_coefficient = 0.50 //thick work gloves
 	drop_sound = 'sound/items/drop/leather.ogg'
@@ -173,6 +177,7 @@
 	icon_state = "janitor"
 	item_state = "janitor"
 	contained_sprite = TRUE
+	default_material = MATERIAL_RUBBER
 	permeability_coefficient = 0.01 //Prevents chemical seepage as well as latex, but without any of the sterility or protection
 	siemens_coefficient = 0.50
 	drop_sound = 'sound/items/drop/rubber.ogg'

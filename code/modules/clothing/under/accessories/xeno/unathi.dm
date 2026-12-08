@@ -79,6 +79,7 @@
 	item_state = "mantle-unathi"
 	icon_override = null
 	contained_sprite = TRUE
+	default_material = MATERIAL_HIDE
 	build_from_parts = TRUE
 	worn_overlay = "desert"
 

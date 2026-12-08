@@ -1,9 +1,9 @@
 /obj/structure/simple_door
-	uses_material_fire_damage = FALSE
 	name = "door"
 	density = 1
 	anchored = 1
 	maxhealth = OBJECT_HEALTH_VERY_LOW
+	uses_material_fire_damage = FALSE
 
 	icon = 'icons/obj/doors/material_doors.dmi'
 	icon_state = "metal"

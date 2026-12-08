@@ -1,5 +1,4 @@
 /obj/structure/window
-	uses_material_fire_damage = FALSE
 	name = "glass pane"
 	desc = "A glass pane."
 	icon = 'icons/obj/structure/window/window_panes.dmi'
@@ -13,6 +12,7 @@
 	atom_flags = ATOM_FLAG_CHECKS_BORDER
 	obj_flags = OBJ_FLAG_ROTATABLE|OBJ_FLAG_MOVES_UNSUPPORTED
 	maxhealth = OBJECT_HEALTH_FRAGILE
+	uses_material_fire_damage = FALSE
 	hitsound = 'sound/effects/glass_hit.ogg'
 	supports_painting = TRUE
 

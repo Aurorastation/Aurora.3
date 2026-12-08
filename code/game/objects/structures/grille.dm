@@ -1,5 +1,4 @@
 /obj/structure/grille
-	uses_material_fire_damage = FALSE
 	name = "grille"
 	desc = "A flimsy lattice of metal rods."
 	icon = 'icons/obj/structures.dmi'
@@ -11,6 +10,7 @@
 	explosion_resistance = 1
 	layer = BELOW_WINDOW_LAYER
 	maxhealth = OBJECT_HEALTH_FRAGILE
+	uses_material_fire_damage = FALSE
 	supports_painting = TRUE
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,

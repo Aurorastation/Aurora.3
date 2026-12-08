@@ -486,6 +486,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	icon_state = "hunter_coat"
 	item_state = "hunter_coat"
 	contained_sprite = TRUE
+	default_material = MATERIAL_HIDE
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 	cold_protection = UPPER_TORSO|LOWER_TORSO|ARMS
 	min_cold_protection_temperature = MODERATE_MIN_COLD_PROTECTION_TEMPERATURE

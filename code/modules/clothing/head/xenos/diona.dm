@@ -25,6 +25,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/diona)
 	contained_sprite = TRUE
 	item_state = "void_hood"
 	icon_state = "void_hood"
+	default_material = MATERIAL_LEATHER
 
 /obj/item/clothing/head/diona/voidtamer/open
 	name = "open carp hood"

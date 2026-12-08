@@ -5,6 +5,7 @@
 	contained_sprite = TRUE
 	icon_state = "jackboots"
 	item_state = "jackboots"
+	default_material = MATERIAL_LEATHER
 	force = 3
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -61,6 +62,7 @@
 	contained_sprite = TRUE
 	icon_state = "workboots"
 	item_state = "workboots"
+	default_material = MATERIAL_LEATHER
 	force = 3
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -163,6 +165,7 @@
 	contained_sprite = TRUE
 	icon_state = "winterboots"
 	item_state = "winterboots"
+	default_material = MATERIAL_LEATHER
 	cold_protection = FEET|LEGS
 	min_cold_protection_temperature = WINTER_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = FEET|LEGS

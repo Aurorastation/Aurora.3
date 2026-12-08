@@ -230,7 +230,5 @@ ABSTRACT_TYPE(/obj/effect/decal/cleanable/greenglow/radioactive)
 /obj/effect/decal/cleanable/clothing_shreds
 	name = "clothing shreds"
 	desc = "The shredded remains of a garment."
-	icon = 'icons/effects/clothing_shreds.png'
-	icon_state = ""
+	icon_state = "shreds"
 	gender = PLURAL
-

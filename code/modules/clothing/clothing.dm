@@ -1,18 +1,14 @@
 ABSTRACT_TYPE(/obj/item/clothing)
 	name = "clothing"
-	should_use_health = TRUE
-	maxhealth = 200
 	siemens_coefficient = 0.9
 	drop_sound = 'sound/items/drop/clothing.ogg'
 	pickup_sound = 'sound/items/pickup/clothing.ogg'
+	should_use_health = TRUE
 	var/flash_protection = FLASH_PROTECTION_NONE	// Sets the item's level of flash protection.
 	var/tint = TINT_NONE							// Sets the item's level of visual impairment tint.
 	var/list/species_restricted = null 				//Only these species can wear this kit.
 	var/list/gunshot_residue //Used by forensics.
 
-	var/material_worn = FALSE
-	var/tearable = FALSE
-	var/icon/damage_overlay
 	var/list/accessories
 	var/list/valid_accessory_slots
 	var/list/restricted_accessory_slots
@@ -33,12 +29,18 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 	//material things
 	var/singleton/material/material = null
+	/// Material used to supply default integrity and armor for this garment.
+	var/default_material = MATERIAL_CLOTH
 	var/applies_material_color = TRUE
+	var/material_armor_modifer = 1 // Adjust if you want seperate types of armor made from the same material to have different protectiveness (e.g. makeshift vs real armor)
+
 	var/unbreakable = FALSE
-	var/default_material = null // Set this to something else if you want material attributes on init.
+	var/tearable = FALSE
+	var/material_worn = FALSE
+	var/icon/damage_overlay
 	/// Fire armor added to the garment's existing armor profile.
 	var/fire_armor = 0
-	var/material_armor_modifer = 1 // Adjust if you want seperate types of armor made from the same material to have different protectiveness (e.g. makeshift vs real armor)
+
 	var/refittable = TRUE // If false doesn't let the clothing be refit in suit cyclers
 	var/no_overheat = FALSE  // Checks to see if the clothing is ignored for the purpose of overheating messages.
 
@@ -54,13 +56,24 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/refit_initialize = null
 
 /obj/item/clothing/Initialize(var/mapload, var/material_key)
+	var/singleton/material/clothing_material = SSmaterials.get_material_by_id(default_material)
+	var/use_material_armor = clothing_material && !material_key && isnull(armor)
+	if(clothing_material && !material_key)
+		if(should_use_health && isnull(maxhealth))
+			// Convert textile integrity to item health. Standard cloth (5) has 200 health.
+			maxhealth = clothing_material.integrity * 40
+		if(use_material_armor)
+			armor = list()
 	if(fire_armor)
 		armor = armor ? armor.Copy() : list()
 		armor[FIRE] = fire_armor
 	. = ..(mapload)
-	if(!material_key)
-		material_key = default_material
-	if(material_key) // May still be null if a material was not specified as a default.
+	if(use_material_armor)
+		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
+		armor_component.calculate_material_armor_values(clothing_material, material_armor_modifer, TRUE)
+		if(fire_armor)
+			armor_component.set_value(FIRE, fire_armor)
+	if(material_key)
 		set_material(material_key)
 	if(starting_accessories)
 		for(var/T in starting_accessories)
@@ -309,7 +322,10 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if((damage_flags & DAMAGE_FLAG_EXPLODE) || istype(weapon, /obj/item))
 		var/turf/T = get_turf(src)
 		if(T)
-			new /obj/effect/decal/cleanable/clothing_shreds(T)
+			// Let the explosion finish processing the tile before creating debris.
+			spawn(1)
+				if(T)
+					new /obj/effect/decal/cleanable/clothing_shreds(T)
 	return ..()
 
 /obj/item/clothing/ex_act(severity)
@@ -323,9 +339,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		if(3)
 			add_damage(rand(10, 90), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
 
-/obj/item/clothing/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
+/obj/item/clothing/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit, apply_projectile_effects = TRUE)
 	. = ..()
-	if(. == BULLET_ACT_HIT && !QDELETED(src) && !QDELETED(hitting_projectile))
+	if(apply_projectile_effects && . == BULLET_ACT_HIT && !QDELETED(src) && !QDELETED(hitting_projectile))
 		add_damage(hitting_projectile.damage, hitting_projectile.damage_flags(), hitting_projectile.damage_type, hitting_projectile.armor_penetration, hitting_projectile)
 
 /obj/item/clothing/proc/shows_damage()
@@ -381,7 +397,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		update_health()
 
 /obj/item/clothing/suit/space/shows_damage()
-	return ..() || damage >= 3
+	return ..() || brute_damage + burn_damage >= 3
 
 /obj/item/clothing/update_icon()
 	. = ..()
@@ -407,7 +423,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 /obj/item/clothing/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
 	var/image/result = ..()
-	if(!shows_damage() || !result)
+	if(!shows_damage() || !result?.icon)
 		return result
 	var/state
 	switch(slot)
@@ -427,7 +443,27 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		if(slot_shoes_str)
 			state = "damagedshoe"
 	if(state)
-		result.AddOverlays(overlay_image('icons/effects/item_damage.dmi', state, flags = RESET_COLOR))
+		var/static/list/worn_damage_icons = list()
+		var/key = "[REF(result.icon)]-[result.icon_state]-[state]"
+		// Alpha-masked item sprites may be newly generated on each call.
+		var/icon/damage_icon = alpha_mask ? null : worn_damage_icons[key]
+		if(!damage_icon)
+			damage_icon = new
+			for(var/facing in GLOB.cardinals)
+				var/icon/silhouette = icon(result.icon, result.icon_state, facing, 1)
+				var/icon/marks = icon('icons/effects/item_damage.dmi', state, facing, 1)
+				var/width = silhouette.Width()
+				var/height = silhouette.Height()
+				if(width != marks.Width() || height != marks.Height())
+					var/offset_x = floor((width - marks.Width()) / 2)
+					var/offset_y = floor((height - marks.Height()) / 2)
+					marks.Crop(1 - offset_x, 1 - offset_y, width - offset_x, height - offset_y)
+				silhouette.Blend("#fff", ICON_ADD)
+				silhouette.Blend(marks, ICON_MULTIPLY)
+				damage_icon.Insert(silhouette, dir = facing)
+			if(!alpha_mask)
+				worn_damage_icons[key] = damage_icon
+		result.AddOverlays(overlay_image(damage_icon, flags = RESET_COLOR))
 	return result
 
 //material related procs
@@ -1318,7 +1354,6 @@ ABSTRACT_TYPE(/obj/item/clothing/suit)
 ///////////////////////////////////////////////////////////////////////
 //Under clothing
 ABSTRACT_TYPE(/obj/item/clothing/under)
-	tearable = TRUE
 	icon = 'icons/obj/item/clothing/uniforms.dmi'
 	item_icons = list(
 		BP_L_HAND = 'icons/mob/items/clothing/lefthand_uniforms.dmi',
@@ -1331,6 +1366,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 	permeability_coefficient = 0.90
 	slot_flags = SLOT_ICLOTHING
+	tearable = TRUE
 	armor = null
 	w_class = WEIGHT_CLASS_NORMAL
 	equip_sound = 'sound/items/equip/jumpsuit.ogg'

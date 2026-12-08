@@ -118,6 +118,7 @@
 	desc = "A rubber pig mask."
 	icon_state = "pig"
 	item_state = "pig"
+	default_material = MATERIAL_RUBBER
 	flags_inv = HIDEFACE|BLOCKHAIR
 	w_class = WEIGHT_CLASS_SMALL
 	siemens_coefficient = 0.9

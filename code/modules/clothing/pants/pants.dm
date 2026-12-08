@@ -4,7 +4,6 @@
 
 // Pants Parent Item
 ABSTRACT_TYPE(/obj/item/clothing/pants)
-	tearable = TRUE
 	name = "pants parent item"
 	desc = DESC_PARENT
 	icon = 'icons/obj/item/clothing/pants/pants.dmi'
@@ -12,6 +11,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 	slot_flags = SLOT_PANTS
 	contained_sprite = TRUE
 	body_parts_covered = LOWER_TORSO | LEGS
+	tearable = TRUE
 	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_PA
 	gender = PLURAL // some pants vs. a skirt
 	valid_accessory_slots = list(ACCESSORY_SLOT_PANTS)

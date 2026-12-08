@@ -699,6 +699,22 @@
 	stack_type = null
 	shard_type = SHARD_NONE
 
+/singleton/material/rubber
+	name = "rubber"
+	stack_type = /obj/item/stack/material/rubber
+	flags = MATERIAL_PADDING
+	icon_colour = "#55545A"
+	hardness = 2
+	weight = 2
+	integrity = 6
+	protectiveness = 2
+	conductive = FALSE
+	conductivity = 0
+	ignition_point = T0C + 300
+	melting_point = T0C + 250
+	drop_sound = 'sound/items/drop/rubber.ogg'
+	pickup_sound = 'sound/items/pickup/rubber.ogg'
+
 /singleton/material/mhydrogen
 	name = "metallic hydrogen"
 	display_name = "metallic hydrogen"

@@ -13,6 +13,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/pj)
 	icon_state = "harness"
 	worn_state = "harness"
 	item_state = "w_suit"
+	default_material = MATERIAL_LEATHER
 	body_parts_covered = 0
 	species_restricted = null
 	sprite_sheets = list(
@@ -614,9 +615,6 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 //Xanu
 
 /obj/item/clothing/under/xanu
-	fire_armor = 10
-	heat_protection = UPPER_TORSO | LOWER_TORSO | ARMS | LEGS
-	max_heat_protection_temperature = 1000
 	name = "xanu armed forces fatigues"
 	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by enlisted personnel of the All-Xanu Armed Forces."
 	icon = 'icons/obj/item/clothing/under/human/coc/xanu.dmi'
@@ -624,6 +622,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	item_state = "xanu"
 	contained_sprite = TRUE
 	siemens_coefficient = 0.5
+	heat_protection = UPPER_TORSO | LOWER_TORSO | ARMS | LEGS
+	max_heat_protection_temperature = 1000
+	fire_armor = 10
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
 		BULLET = ARMOR_BALLISTIC_MINOR,
