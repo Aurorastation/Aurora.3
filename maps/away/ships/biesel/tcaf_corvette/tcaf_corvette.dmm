@@ -10204,7 +10204,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/tiled/dark/full/airless,
 /area/tcaf_corvette/engine)
 "PT" = (
 /obj/structure/machinery/hologram/holopad/long_range,
