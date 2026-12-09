@@ -47,6 +47,12 @@ ABSTRACT_TYPE(/obj/structure/cart)
 
 	user.set_glide_size(glide_size)
 
+	if(!can_step_with_grabbers(user, direction))
+		// Keep collision interactions (including opening doors), but leave handlers in place.
+		step(src, direction)
+		set_dir(direction)
+		return
+
 	// move driver
 	if(LAZYLEN(grabbed_by))
 		for(var/obj/item/grab/G as anything in grabbed_by)

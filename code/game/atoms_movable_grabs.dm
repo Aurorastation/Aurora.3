@@ -5,6 +5,23 @@
 			return TRUE
 	return FALSE
 
+/// A blocked push must bump its obstacle before advancing the handlers into this tile.
+/atom/movable/proc/can_step_with_grabbers(mob/living/user, direction)
+	var/turf/start = get_turf(src)
+	var/list/moving_atoms = list(src)
+	if(buckled)
+		moving_atoms |= buckled
+	for(var/obj/item/grab/grip as anything in grabbed_by)
+		if(!QDELETED(grip) && !QDELETED(grip.grabber))
+			moving_atoms |= grip.grabber
+	// Handlers vacate their tiles during a reverse step, so they are not obstacles.
+	var/vertical = direction & (NORTH | SOUTH)
+	var/horizontal = direction & (EAST | WEST)
+	if(vertical && horizontal)
+		// A diagonal can still advance by one cardinal step if its second leg is blocked.
+		return user.can_follow_swap_path(src, start, get_step(start, vertical), moving_atoms) || user.can_follow_swap_path(src, start, get_step(start, horizontal), moving_atoms)
+	return user.can_follow_swap_path(src, start, get_step(start, direction), moving_atoms)
+
 /// Fires when a mob attempts to grab this movable, and passes their own can_grab check. Returns TRUE if this movable is grabbable. If not, it MUST return FALSE,
 /// and present a message to the mob/grabber that explains why they cannot grab the object unless it is plainly obvious. (Object deleted, etc.)
 /atom/movable/proc/can_be_grabbed(mob/grabber, target_zone)

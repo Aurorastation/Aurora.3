@@ -35,6 +35,12 @@
 		to_chat(user, SPAN_WARNING("You cannot drive while being pushed."))
 		return
 
+	if(user != buckled && !can_step_with_grabbers(user, direction))
+		// A blocked chair may open a door without moving either its pusher or occupant.
+		step(src, direction)
+		set_dir(direction)
+		return
+
 	// previously this section had a "let's roll" comment
 	// fuck you, nothing rolls about this shitcode
 	driving = TRUE

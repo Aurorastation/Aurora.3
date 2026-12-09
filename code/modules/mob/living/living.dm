@@ -712,7 +712,8 @@ default behaviour is:
 			else if(!AM.anchored && !AM.buckled_to && old_loc.Adjacent(AM))
 				if(AM.z > z)
 					move_grab_target_z(AM, DOWN)
-				else if(AM.z == z)
+				// Match old pulling: directly adjacent targets stay put until offset or out of reach.
+				else if(AM.z == z && (get_dist(src, AM) > 1 || ISDIAGONALDIR(get_dir(src, AM))))
 					step(AM, get_dir(get_turf(AM), old_loc))
 
 	// Range and state effects are checked only after targets have finished following.

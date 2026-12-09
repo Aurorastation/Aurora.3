@@ -80,6 +80,9 @@ already-arrived targets are skipped to terminate cycles and avoid duplicate
 movement. Both turfs' `CanZPass()` and destination collision checks must allow
 the crossing. Blocked or anchored targets stay behind and their grips release.
 The client movement hook handles ordinary horizontal dragging only.
+Horizontal following uses the old pulling rule: a target stays put when it is
+directly adjacent after the step. Targets farther away or diagonally offset
+attempt to follow toward the holder's previous turf.
 Help-intent swaps preflight their participants and loads, then advance loads before
 forced movement can invalidate their grips. A dense load takes its holder's old
 tile while the passer steps into the load's vacated tile. Blocked arrangements
