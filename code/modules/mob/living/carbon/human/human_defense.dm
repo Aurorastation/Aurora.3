@@ -110,7 +110,7 @@ emp_act
 		def_zone = get_organ(check_zone(def_zone, src))
 	if(!def_zone)
 		return
-	var/list/protective_gear = list(head, wear_mask, wear_suit, w_uniform, gloves, shoes)
+	var/list/protective_gear = list(head, wear_mask, wear_suit, pants, w_uniform, gloves, shoes)
 	for(var/obj/item/clothing/gear in protective_gear)
 		if(gear.accessories && length(gear.accessories))
 			for(var/obj/item/clothing/accessory/bling in gear.accessories)

@@ -8,3 +8,4 @@ changes:
   - code_imp: "Added DAMAGE_FLAG_FIRE so damage from flames and lava uses fire armor separately from lasers and other energy damage."
   - rscadd: "Duct tape temporarily seals the largest open breach in a spacesuit. Later damage can reopen the patch, and welding or sheets are still needed for a permanent repair."
   - bugfix: "Spacesuits now apply their breach threshold once per hit and use the actual ambient pressure when calculating protection."
+  - bugfix: "Worn pants now provide armor to the body parts they cover."

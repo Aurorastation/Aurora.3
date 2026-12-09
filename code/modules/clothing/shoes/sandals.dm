@@ -8,6 +8,7 @@
 	body_parts_covered = FALSE
 	contained_sprite = TRUE
 	default_material = MATERIAL_WOOD
+	maxhealth = 150
 	icon_auto_adapt = TRUE
 	icon_supported_species_tags = list("taj")
 	color = WOOD_COLOR_GENERIC
@@ -24,6 +25,7 @@
 	icon_state = "clogs"
 	item_state = "clogs"
 	default_material = MATERIAL_RUBBER
+	maxhealth = null
 
 /obj/item/clothing/shoes/sandals/caligae
 	name = "caligae"
@@ -40,6 +42,7 @@
 	icon_state = "caligae"
 	item_state = "caligae"
 	default_material = MATERIAL_LEATHER
+	maxhealth = null
 	force = 11
 	armor = list(
 			MELEE = ARMOR_MELEE_KNIVES
