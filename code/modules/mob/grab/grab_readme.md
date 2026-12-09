@@ -13,6 +13,12 @@ a grip, or releases an existing grip on the target. After registering a humanoid
 body's hand slots, initial selection prefers the left hand, then another hand in
 the primary pair.
 
+People can return a passive hold on the person holding them. Both passive grips
+retain their normal sprite offsets and permit movement. A reciprocal passive
+grip checks range after the moving holder's follow hook has run, so the temporary
+separation during a step does not break the embrace. A blocked follow still
+breaks an out-of-range grip; stronger incoming holds still prevent new grabs.
+
 State changes go through `/obj/item/grab/proc/change_grab_state()`. The grab object
 owns its state version, action guards, and participant signals. The singleton
 contains shared behavior only. A transition invalidates pending actions, calls the

@@ -318,9 +318,24 @@
 		return
 	current_grab.let_go(src)
 
+/obj/item/grab/proc/is_passive_grab()
+	return istype(current_grab, /singleton/grab/normal/passive) || current_grab?.type == /singleton/grab/simple
+
 /obj/item/grab/proc/on_grabbed_move()
-	if(!grabbed || !isturf(grabbed.loc) || (get_dist_3d(grabber, grabbed) > 1 && grabbed.moving_diagonally != FIRST_DIAG_STEP))
+	if(QDELETED(grabbed) || !isturf(grabbed.loc))
 		force_drop()
+		return
+	if(get_dist_3d(grabber, grabbed) <= 1 || grabbed.moving_diagonally == FIRST_DIAG_STEP)
+		return
+	var/mob/living/moving_holder = astype(grabbed)
+	if(is_passive_grab() && moving_holder)
+		for(var/obj/item/grab/reciprocal as anything in moving_holder.get_active_grabs())
+			if(!QDELETED(reciprocal) && reciprocal.grabbed == grabber && reciprocal.is_passive_grab())
+				// The moving holder's follow hook runs after Moved(). Let both people arrive
+				// before checking the reverse grip's range, including diagonal and vertical steps.
+				addtimer(CALLBACK(src, PROC_REF(validate_grab)), 1, TIMER_UNIQUE | TIMER_OVERRIDE)
+				return
+	force_drop()
 
 /obj/item/grab/proc/force_drop()
 	if(grabber)

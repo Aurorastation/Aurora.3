@@ -26,7 +26,12 @@
 		return FALSE
 	if(!check_grab_hand(defer_hand))
 		return FALSE
-	if(LAZYLEN(grabbed_by))
+	for(var/obj/item/grab/incoming as anything in grabbed_by)
+		if(QDELETED(incoming) || incoming.grabber == src)
+			continue
+		// A loose hold can be returned without treating it as a restraint.
+		if(incoming.grabber == target && incoming.is_passive_grab())
+			continue
 		to_chat(src, SPAN_WARNING("You're already being grappled!"))
 		return FALSE
 	for(var/obj/item/grab/G as anything in get_active_grabs())
