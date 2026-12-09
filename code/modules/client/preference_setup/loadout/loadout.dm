@@ -440,7 +440,7 @@ GLOBAL_VAR(loadout_ui_catalog)
 				"label" = html_decode(strip_html(html_decode(tweak.get_contents(tweak_metadata)))) || "Customize",
 				"preview_color" = istype(tweak, /datum/gear_tweak/color) ? tweak_metadata : null,
 				"checkbox" = is_insulation_tweak,
-				"checked" = tweak_metadata == GEAR_TWEAK_INSULATION_DISABLED,
+				"checked" = tweak_metadata == GEAR_TWEAK_INSULATION_REMOVED,
 				"topic" = list("gear" = G.display_name, "tweak" = REF(tweak))
 			))
 		chosen += list(list(
@@ -760,7 +760,7 @@ GLOBAL_VAR(loadout_ui_catalog)
 	var/obj/item/item_type = item_path
 	return initial(item_type.cold_protection) && !isnull(initial(item_type.min_cold_protection_temperature))
 
-/// Adds the tweak to disable thermal insulation, if the gear or any of its path options is insulated
+/// Adds the tweak to remove thermal insulation, if the gear or any of its path options is insulated
 /datum/gear/proc/add_thermal_insulation_tweak()
 	var/list/possible_paths = list(path)
 	for(var/datum/gear_tweak/path/path_tweak in gear_tweaks)

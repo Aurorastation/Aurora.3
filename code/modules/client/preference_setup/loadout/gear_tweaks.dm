@@ -402,17 +402,17 @@ Added to gear that protects against the cold, see /datum/gear/proc/add_thermal_i
 GLOBAL_DATUM_INIT(gear_tweak_thermal_insulation, /datum/gear_tweak/thermal_insulation, new())
 
 /datum/gear_tweak/thermal_insulation/get_contents(var/metadata)
-	return "Disable Thermal Insulation"
+	return "Remove Thermal Insulation"
 
 /datum/gear_tweak/thermal_insulation/get_default()
 	return GEAR_TWEAK_INSULATION_ENABLED
 
 /// There is nothing to ask the user, as this is a checkbox: just flip the current value
 /datum/gear_tweak/thermal_insulation/get_metadata(var/user, var/metadata)
-	return metadata == GEAR_TWEAK_INSULATION_DISABLED ? GEAR_TWEAK_INSULATION_ENABLED : GEAR_TWEAK_INSULATION_DISABLED
+	return metadata == GEAR_TWEAK_INSULATION_REMOVED ? GEAR_TWEAK_INSULATION_ENABLED : GEAR_TWEAK_INSULATION_REMOVED
 
 /datum/gear_tweak/thermal_insulation/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
-	if(metadata != GEAR_TWEAK_INSULATION_DISABLED)
+	if(metadata != GEAR_TWEAK_INSULATION_REMOVED)
 		return
 	I.remove_thermal_insulation()
 	// Hooded clothing keeps its hood, a separate item with its own insulation, inside itself

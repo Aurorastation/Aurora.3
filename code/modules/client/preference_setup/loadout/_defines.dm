@@ -8,7 +8,7 @@
 
 // Values of /datum/gear_tweak/thermal_insulation. Strings, as falsy tweak metadata is treated as unset.
 #define GEAR_TWEAK_INSULATION_ENABLED "Insulated"
-#define GEAR_TWEAK_INSULATION_DISABLED "Uninsulated"
+#define GEAR_TWEAK_INSULATION_REMOVED "Uninsulated"
 
 // Loadout tag groups. Each group is a header in the loadout UI containing its tags.
 #define LOADOUT_TAG_GROUP_MISC "Misc"
