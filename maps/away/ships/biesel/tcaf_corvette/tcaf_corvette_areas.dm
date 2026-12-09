@@ -6,25 +6,31 @@
 	base_turf = /turf/space
 	area_flags = AREA_FLAG_RAD_SHIELDED
 	ambience = AMBIENCE_ENGINEERING
+	allow_nightmode = TRUE
+	generate_dirt = 15
 
 /area/tcaf_corvette/grauwolf
 	name = "Republic Astroforce Patrol Vessel - Flak Battery"
 	icon_state = "Tactical"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	ambience = AMBIENCE_HIGHSEC
 
 /area/tcaf_corvette/autocannon
 	name = "Republic Astroforce Patrol Vessel - Autocannon Emplacement"
 	icon_state = "Tactical"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	ambience = AMBIENCE_HIGHSEC
 
 /area/tcaf_corvette/ammo1
 	name = "Republic Astroforce Patrol Vessel - Portside Ammunition Storage"
 	icon_state = "Tactical"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	ambience = AMBIENCE_HIGHSEC
 
 /area/tcaf_corvette/ammo2
 	name = "Republic Astroforce Patrol Vessel - Starboard Ammunition Storage"
 	icon_state = "Tactical"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	ambience = AMBIENCE_HIGHSEC
 
 /area/tcaf_corvette/cic
@@ -50,11 +56,13 @@
 
 /area/tcaf_corvette/engineering
 	name = "Republic Astroforce Patrol Vessel - Engineering"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	icon_state = "engineering"
 
 /area/tcaf_corvette/hangar
 	name = "Republic Astroforce Patrol Vessel - Hangar"
 	icon_state = "exit"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	ambience = AMBIENCE_HANGAR
 
 /area/tcaf_corvette/messhall
@@ -67,18 +75,22 @@
 
 /area/tcaf_corvette/storage
 	name = "Republic Astroforce Patrol Vessel - Equipment Storage"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	icon_state = "storage"
 
 /area/tcaf_corvette/cargo_bay
 	name = "Republic Astroforce Patrol Vessel - Cargo Bay"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	icon_state = "storage"
 
 /area/tcaf_corvette/forensics
 	name = "Republic Astroforce Patrol Vessel - Forensics"
+	area_lighting = LIGHT_HIGHSEC_COLORS
 	icon_state = "investigations"
 
 /area/tcaf_corvette/brig
 	name = "Republic Astroforce Patrol Vessel - Holding Cells"
+	area_lighting = LIGHT_HIGHSEC_COLORS
 	icon_state = "brig"
 
 /area/tcaf_corvette/central_ring
@@ -91,6 +103,7 @@
 
 /area/tcaf_corvette/engine
 	name = "Republic Astroforce Patrol Vessel - Engine Room"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	icon_state = "engine"
 
 /area/tcaf_corvette/washroom
@@ -107,6 +120,7 @@
 
 /area/tcaf_corvette/central_lift
 	name = "Republic Astroforce Patrol Vessel - Central Lift"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	icon_state = "blue2"
 
 /area/tcaf_corvette/hydroponics
@@ -115,6 +129,7 @@
 
 /area/tcaf_corvette/workshop
 	name = "Republic Astroforce Patrol Vessel - Workshop"
+	area_lighting = LIGHT_ENGINEERING_COLORS
 	icon_state = "machinist_workshop"
 
 /area/tcaf_corvette/exterior
