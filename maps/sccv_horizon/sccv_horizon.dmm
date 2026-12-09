@@ -44533,6 +44533,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/door_helper/unres{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/mining_main/refinery)
 "fJr" = (
@@ -188738,6 +188741,9 @@
 /obj/effect/map_effect/marker/access/req_one/mining,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
 /obj/effect/map_effect/marker/access/req_one/robotics,
+/obj/effect/map_effect/door_helper/unres{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/loading)
 "xZU" = (
