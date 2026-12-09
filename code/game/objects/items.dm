@@ -380,13 +380,14 @@
 	if((armor_component && !armor_component.hidden) || get_cold_protection_rating())
 		. += FONT_SMALL(SPAN_NOTICE("\[?\] This item has protection values. <a href='byond://?src=[REF(src)];examine_armor=1'>\[Show Protection Values\]</a>"))
 
-/// Removes the item's protection against the cold. Does nothing if it has none.
+/// Removes the item's protection against the cold. Does nothing if it has none. Returns TRUE if the insulation was removed.
 /obj/item/proc/remove_thermal_insulation()
 	if(!cold_protection || isnull(min_cold_protection_temperature))
-		return
+		return FALSE
 	// null is what disables cold protection, 0 is not an acceptable value
 	min_cold_protection_temperature = null
 	thermal_insulation_removed = TRUE
+	return TRUE
 
 /obj/item/proc/get_cold_protection_rating()
 	if(!cold_protection || isnull(min_cold_protection_temperature))

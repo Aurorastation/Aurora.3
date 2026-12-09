@@ -96,6 +96,12 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		.["port-enabled"] = "Has a dedicated injection port for syringes and hypo-sprays to be used on the wearer."
 
 //Updates the icons of the mob wearing the clothing item, if any.
+/obj/item/clothing/remove_thermal_insulation()
+	. = ..()
+	// Without its insulation it should no longer make the wearer feel overheated
+	if(.)
+		no_overheat = TRUE
+
 /obj/item/clothing/proc/update_clothing_icon()
 	return
 
