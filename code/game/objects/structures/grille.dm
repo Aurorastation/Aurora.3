@@ -318,7 +318,7 @@
 /obj/structure/grille/fire_act(exposed_temperature, exposed_volume)
 	if(!destroyed)
 		if(exposed_temperature > T0C + 1500)
-			add_damage(1)
+			add_damage(1, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 	..()
 
 // Used in mapping to avoid

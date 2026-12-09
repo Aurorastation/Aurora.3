@@ -347,7 +347,7 @@ update_flag
 	. = ..()
 
 	if(exposed_temperature > temperature_resistance)
-		add_damage(5)
+		add_damage(5, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 /obj/structure/machinery/portable_atmospherics/canister/add_damage(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
 	. = ..()

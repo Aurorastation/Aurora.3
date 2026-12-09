@@ -510,7 +510,9 @@ This function restores all organs.
 	if(!organ)
 		return FALSE
 
-	handle_suit_punctures(damagetype, damage, def_zone)
+	// Direct fire scorches the suit through material exposure.
+	if(!(damage_flags & DAMAGE_FLAG_FIRE))
+		handle_suit_punctures(damagetype, damage, def_zone)
 
 	var/list/after_armor = modify_damage_by_armor(def_zone, damage, damagetype, damage_flags, src, armor_pen, silent)
 	damage = after_armor[1]

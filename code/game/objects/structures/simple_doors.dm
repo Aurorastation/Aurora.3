@@ -3,7 +3,6 @@
 	density = 1
 	anchored = 1
 	maxhealth = OBJECT_HEALTH_VERY_LOW
-	uses_material_fire_damage = FALSE
 
 	icon = 'icons/obj/doors/material_doors.dmi'
 	icon_state = "metal"
@@ -21,15 +20,6 @@
 	. += ..()
 	if(lock)
 		. += SPAN_NOTICE("It appears to have a lock.")
-
-/obj/structure/simple_door/fire_act(exposed_temperature, exposed_volume)
-	. = ..()
-
-	TemperatureAct(exposed_temperature)
-
-/obj/structure/simple_door/proc/TemperatureAct(temperature)
-	health -= material.combustion_effect(get_turf(src),temperature, 0.3)
-	CheckHealth()
 
 /obj/structure/simple_door/New(var/newloc, var/newmaterial, var/locked)
 	..()

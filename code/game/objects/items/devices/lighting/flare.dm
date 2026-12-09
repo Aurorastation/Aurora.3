@@ -86,6 +86,11 @@
 		force = initial(force)
 		damtype = initial(damtype)
 
+/obj/item/flashlight/flare/damage_flags()
+	. = ..()
+	if(on && damtype == DAMAGE_BURN)
+		. |= DAMAGE_FLAG_FIRE
+
 /obj/item/flashlight/flare/torch
 	name = "torch"
 	desc = "A rustic source of light."

@@ -1043,11 +1043,11 @@
 				B.update_icon()
 
 
-/mob/living/simple_animal/handle_fire(seconds_per_tick)
+/mob/living/simple_animal/handle_fire(seconds_per_tick, datum/gas_mixture/environment)
 	if(..())
 		return
 
-	var/burn_temperature = fire_burn_temperature()
+	var/burn_temperature = fire_burn_temperature(environment)
 	var/thermal_protection = get_heat_protection()
 
 	if (thermal_protection < 1 && bodytemperature < burn_temperature)
@@ -1058,7 +1058,8 @@
 	if(burn_temperature < 1)
 		return
 
-	adjustBruteLoss(log(10, (burn_temperature + 10)))
+	// Simple animals convert burn damage into brute loss at half strength.
+	apply_damage(2 * log(10, burn_temperature + 10), DAMAGE_BURN, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE, silent = TRUE)
 
 /mob/living/simple_animal/update_fire()
 	. = ..()
