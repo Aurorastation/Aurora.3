@@ -18,16 +18,6 @@
 	icon_state = "tcaf_cap"
 	item_state = "tcaf_cap"
 
-// Intended for espatiers/marines of the TCAF's Astroforces
-/obj/item/clothing/under/dressshirt/tcaf/espatier
-	name = "\improper TCAF espatier shirt"
-	desc = "A black longsleeved shirt issued to the espatiers of the TCAF's Republic Astroforce."
-	icon = 'icons/obj/item/clothing/under/human/biesel/tcaf_uniform.dmi'
-	contained_sprite = TRUE
-	icon_state = "tcaf_espatier_shirt"
-	item_state = "tcaf_espatier_shirt"
-	worn_state = "tcaf_espatier_shirt"
-
 ABSTRACT_TYPE(/obj/item/clothing/under/tcaf)
 
 // Intended for enlisted vessel crew of the TCAF's Astroforces
@@ -53,25 +43,6 @@ ABSTRACT_TYPE(/obj/item/clothing/under/tcaf)
 	icon_state = "tcaf_raf_espatier"
 	item_state = "tcaf_raf_espatier"
 	worn_state = "tcaf_raf_espatier"
-
-// Crew Shirts
-/obj/item/clothing/under/dressshirt/tcaf/crew
-	name = "\improper TCAF astroforces crew shirt"
-	desc = "A longsleeved shirt issued to the crew of the TCAF's Republic Astroforce."
-	icon = 'icons/obj/item/clothing/under/human/biesel/tcaf_uniform.dmi'
-	contained_sprite = TRUE
-	icon_state = "tcaf_raf_shirt"
-	item_state = "tcaf_raf_shirt"
-	worn_state = "tcaf_raf_shirt"
-
-/obj/item/clothing/under/dressshirt/tcaf/crew/foreign_legion
-	name = "\improper TCAF astroforces foreign legion crew shirt"
-	desc = "A longsleeved shirt issued to the crew of the TCAF's Republic Astroforce Foreign Legions."
-	icon = 'icons/obj/item/clothing/under/human/biesel/tcaf_uniform.dmi'
-	contained_sprite = TRUE
-	icon_state = "tcaf_raf_foreign_legion_shirt"
-	item_state = "tcaf_raf_foreign_legion_shirt"
-	worn_state = "tcaf_raf_foreign_legion_shirt"
 
 // Medallions
 ABSTRACT_TYPE(/obj/item/clothing/accessory/tcaf/medallion)
