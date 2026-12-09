@@ -157,6 +157,7 @@
 
 	if(!can_breach || !breaches || !breaches.len)
 		name = base_name
+		damaged_clothes = CLOTHING_PRISTINE
 		refresh_damage_overlay()
 		return 0
 
@@ -184,6 +185,7 @@
 	else
 		name = "[base_name]"
 
+	damaged_clothes = brute_damage + burn_damage >= 3 ? CLOTHING_DAMAGED : CLOTHING_PRISTINE
 	refresh_damage_overlay()
 	return damage
 

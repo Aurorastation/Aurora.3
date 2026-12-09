@@ -2,6 +2,10 @@
 
 #define CANDLE_LUM 3 // For how bright candles are.
 
+#define CLOTHING_PRISTINE 0
+#define CLOTHING_DAMAGED 1
+#define CLOTHING_SHREDDED 2
+
 // Item inventory slot bitmasks.
 #define SLOT_OCLOTHING  BITFLAG(0)
 #define SLOT_ICLOTHING  BITFLAG(1)

@@ -36,7 +36,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 	var/unbreakable = FALSE
 	var/tearable = FALSE
-	var/material_worn = FALSE
+	var/damaged_clothes = CLOTHING_PRISTINE
+	var/name_before_shredding
 	var/icon/damage_overlay
 	/// Fire armor added to the garment's existing armor profile.
 	var/fire_armor = 0
@@ -82,6 +83,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 			refit_contained(refit_initialize)
 		else
 			refit_for_species(refit_initialize)
+	update_health()
 	update_icon()
 
 /obj/item/clothing/mechanics_hints(mob/user, distance, is_adjacent)
@@ -115,6 +117,17 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		.["thick"] = "Stops or slows minor piercing effects, such as from injectors."
 	if(item_flags & ITEM_FLAG_INJECTION_PORT)
 		.["port-enabled"] = "Has a dedicated injection port for syringes and hypo-sprays to be used on the wearer."
+
+/obj/item/clothing/condition_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	var/singleton/material/garment_material = get_material()
+	if(!garment_material)
+		garment_material = SSmaterials.get_material_by_id(default_material, FALSE)
+	if(garment_material)
+		. += SPAN_NOTICE("You see that this garment is made of [garment_material.display_name]")
+
+	if(damaged_clothes == CLOTHING_SHREDDED)
+		. += SPAN_DANGER("\The [src] is shredded and provides no protection until it is repaired.")
 
 //Updates the icons of the mob wearing the clothing item, if any.
 /obj/item/clothing/proc/update_clothing_icon()
@@ -316,34 +329,60 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		icon_state = "[UNDERSCORE_OR_NULL(species_short)][icon_state]"
 		item_state = icon_state
 
-/obj/item/clothing/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
-	if((damage_flags & DAMAGE_FLAG_EXPLODE) || istype(weapon, /obj/item))
-		var/turf/T = get_turf(src)
-		if(T)
-			// Let the explosion finish processing the tile before creating debris.
-			spawn(1)
-				if(T)
-					new /obj/effect/decal/cleanable/clothing_shreds(T)
+/obj/item/clothing/add_damage(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
+	if(damaged_clothes == CLOTHING_SHREDDED)
+		return FALSE
 	return ..()
+
+/obj/item/clothing/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
+	shred_clothing()
 
 /obj/item/clothing/ex_act(severity)
 	if(!should_use_health)
-		return ..()
+		if(severity == 1)
+			return ..()
+		return
 	switch(severity)
 		if(1)
 			add_damage(rand(1000, 2000), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
+			if(damaged_clothes == CLOTHING_SHREDDED)
+				var/turf/T = get_turf(src)
+				if(T)
+					// Leave debris after the explosion finishes processing this tile.
+					addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(leave_clothing_shreds), T), 1)
+				qdel(src)
 		if(2)
 			add_damage(rand(100, 150), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
 		if(3)
 			add_damage(rand(10, 90), DAMAGE_FLAG_EXPLODE, DAMAGE_BRUTE)
+
+/proc/leave_clothing_shreds(turf/location)
+	if(!QDELETED(location))
+		new /obj/effect/decal/cleanable/clothing_shreds(location)
 
 /obj/item/clothing/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit, apply_projectile_effects = TRUE)
 	. = ..()
 	if(apply_projectile_effects && . == BULLET_ACT_HIT && !QDELETED(src) && !QDELETED(hitting_projectile))
 		add_damage(hitting_projectile.damage, hitting_projectile.damage_flags(), hitting_projectile.damage_type, hitting_projectile.armor_penetration, hitting_projectile)
 
-/obj/item/clothing/proc/shows_damage()
-	return material_worn || (should_use_health && maxhealth && health <= 0.4 * maxhealth)
+/obj/item/clothing/proc/shred_clothing()
+	if(damaged_clothes == CLOTHING_SHREDDED)
+		return
+	damaged_clothes = CLOTHING_SHREDDED
+	name_before_shredding = name
+	name = "shredded [name]"
+	refresh_damage_overlay()
+
+/obj/item/clothing/proc/get_repair_maxhealth()
+	if(material && !should_use_health)
+		return max(1, round(material.integrity / 10))
+	if(should_use_health)
+		return maxhealth
+	return 0
+
+/obj/item/clothing/get_damage_condition_hints(mob/user, distance, is_adjacent)
+	if(damaged_clothes != CLOTHING_SHREDDED)
+		return ..()
 
 /obj/item/clothing/apply_fire_exposure(temperature, seconds_per_tick = 1)
 	if(QDELETED(src) || unbreakable || seconds_per_tick <= 0 || temperature <= max_heat_protection_temperature)
@@ -361,6 +400,17 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 	// Scale damage with exposure time and cap it so extreme hotspot temperatures do not erase clothing in one tick.
 	var/burn_damage = clamp(excess_heat / 50, 1, 20) * seconds_per_tick
+	if(damaged_clothes == CLOTHING_SHREDDED)
+		if(!isnull(garment_material.ignition_point) && temperature >= garment_material.ignition_point)
+			// Once shredded, combustible material can take a further quarter of its integrity before burning away.
+			health -= should_use_health ? burn_damage : burn_damage / 400
+			if(health <= -get_repair_maxhealth() * 0.25)
+				visible_message(SPAN_WARNING("\The [src] burns to ash!"))
+				var/turf/location = get_turf(src)
+				if(location)
+					new /obj/effect/decal/cleanable/ash(location)
+				qdel(src)
+		return
 	take_worn_fire_damage(burn_damage)
 
 /obj/item/clothing/proc/take_worn_fire_damage(burn_damage)
@@ -369,14 +419,25 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		health = max(0, health - burn_damage / 400)
 		if(!health)
 			shatter()
-		else if(!material_worn)
-			material_worn = TRUE
-			refresh_damage_overlay()
+		else
+			update_health()
 		return
 	add_damage(burn_damage, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 /obj/item/clothing/update_health()
 	. = ..()
+	var/repair_maxhealth = get_repair_maxhealth()
+	if(repair_maxhealth)
+		if(health <= 0)
+			shred_clothing()
+			return
+		if(damaged_clothes == CLOTHING_SHREDDED)
+			if(health < repair_maxhealth)
+				return
+			name = name_before_shredding
+			name_before_shredding = null
+		var/damage_threshold = should_use_health ? repair_maxhealth * 0.4 : repair_maxhealth
+		damaged_clothes = health < repair_maxhealth && health <= damage_threshold ? CLOTHING_DAMAGED : CLOTHING_PRISTINE
 	refresh_damage_overlay()
 
 /obj/item/clothing/add_health(repair_amount)
@@ -394,16 +455,13 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if(.)
 		update_health()
 
-/obj/item/clothing/suit/space/shows_damage()
-	return ..() || brute_damage + burn_damage >= 3
-
 /obj/item/clothing/update_icon()
 	. = ..()
 	refresh_damage_overlay()
 
 /obj/item/clothing/proc/refresh_damage_overlay()
 	var/icon/new_overlay
-	if(shows_damage())
+	if(damaged_clothes != CLOTHING_PRISTINE)
 		var/static/list/damage_icons = list()
 		var/key = "[REF(icon)]-[icon_state]"
 		new_overlay = damage_icons[key]
@@ -421,7 +479,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 /obj/item/clothing/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
 	var/image/result = ..()
-	if(!shows_damage() || !result?.icon)
+	if(damaged_clothes == CLOTHING_PRISTINE || !result?.icon)
 		return result
 	var/state
 	switch(slot)
@@ -474,12 +532,11 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if(!material)
 		qdel(src)
 	else
-		name = "[material.display_name] [initial(name)]"
 		should_use_health = FALSE // Material clothing uses hardness and shatters on its own damage path.
 		maxhealth = null
-		health = round(material.integrity/10)
-		material_worn = FALSE
-		refresh_damage_overlay()
+		health = get_repair_maxhealth()
+		update_health()
+		name = "[material.display_name] [initial(name)]"
 		if(applies_material_color)
 			color = material.icon_colour
 		if(material.products_need_process())
@@ -493,7 +550,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		material_impact(source, damage)
 
 /obj/item/clothing/proc/material_impact(var/obj/source, var/damage)
-	if(!material || unbreakable)
+	if(!material || unbreakable || damaged_clothes == CLOTHING_SHREDDED)
 		return
 
 	if(istype(source, /obj/projectile))
@@ -506,12 +563,11 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		health = 0
 	else if(!prob(material.hardness))
 		health--
-		if(health > 0 && !material_worn)
-			material_worn = TRUE
-			refresh_damage_overlay()
 
 	if(health <= 0)
 		shatter()
+	else
+		update_health()
 
 /obj/item/clothing/proc/shatter()
 	if(!material)
@@ -525,7 +581,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 			M.embed(S)
 
 	playsound(src.loc, SFX_BREAK_GLASS, 70, 1)
-	qdel(src)
+	shred_clothing()
 
 /obj/item/clothing/suit/armor/handle_shield(mob/user, var/on_back, var/damage, atom/damage_source = null, mob/attacker = null, var/def_zone = null, var/attack_text = "the attack")
 	if(!material) // No point checking for reflection.

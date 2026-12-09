@@ -114,11 +114,11 @@ emp_act
 	for(var/obj/item/clothing/gear in protective_gear)
 		if(gear.accessories && length(gear.accessories))
 			for(var/obj/item/clothing/accessory/bling in gear.accessories)
-				if(bling.body_parts_covered & def_zone.body_part)
+				if(bling.damaged_clothes != CLOTHING_SHREDDED && (bling.body_parts_covered & def_zone.body_part))
 					var/armor = bling.GetComponent(/datum/component/armor)
 					if(armor)
 						. += armor
-		if(gear.body_parts_covered & def_zone.body_part)
+		if(gear.damaged_clothes != CLOTHING_SHREDDED && (gear.body_parts_covered & def_zone.body_part))
 			var/armor = gear.GetComponent(/datum/component/armor)
 			if(armor)
 				. += armor
@@ -178,6 +178,9 @@ emp_act
 	var/result = BULLET_ACT_HIT
 	for(var/obj/item/shield in get_held_items() + list(wear_suit, back))
 		if(!shield)
+			continue
+		var/obj/item/clothing/garment = shield
+		if(istype(garment) && garment.damaged_clothes == CLOTHING_SHREDDED)
 			continue
 		var/is_on_back = FALSE
 		if(back && back == shield)
