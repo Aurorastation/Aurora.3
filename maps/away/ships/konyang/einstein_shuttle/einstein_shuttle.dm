@@ -84,7 +84,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/einstein_shuttle
 	name = "shuttle control console"
 	shuttle_tag = "Einstein Shuttle"
-	req_access = list(/datum/access/ee_spy_ship::id)
+	req_access = list(/datum/access/away/ee_spy_ship::id)
 
 /datum/shuttle/autodock/overmap/einstein_shuttle
 	name = "Einstein Shuttle"
@@ -107,6 +107,8 @@
 
 //Ghostroles
 /datum/ghostspawner/human/einstein_crew
+	starting_education = /singleton/education/offship/crew
+	starting_skills = list(/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL)
 	short_name = "einstein_pilot"
 	name = "Einstein Engines Pilot"
 	desc = "Pilot an Einstein Engines shuttle near Konyang, carrying two mid-ranking corporate employees on a business trip."
@@ -141,7 +143,7 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1)
 
 /obj/outfit/admin/einstein_crew/get_id_access()
-	return list(/datum/access/ee_spy_ship::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/ee_spy_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/einstein_crew/post_equip(mob/living/carbon/human/H, visualsOnly)
 	var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
@@ -151,6 +153,8 @@
 		tag.citizenship_info = CITIZENSHIP_COALITION
 
 /datum/ghostspawner/human/einstein_crew/suit
+	starting_education = /singleton/education/offship/passenger
+	starting_skills = list()
 	short_name = "einstein_suit"
 	name = "Einstein Engines Corporate Representative"
 	desc = "You are a representative of minor importance working for Einstein Engines, one of the Spur's largest megacorporations. Currently, you are on a business trip via shuttle in the vicinity of Konyang."

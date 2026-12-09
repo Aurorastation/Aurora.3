@@ -49,6 +49,7 @@ SUBSYSTEM_DEF(explosives)
 		else
 			explosion(data)
 
+		data.completion_callback?.Invoke()
 		work_queue -= data
 
 /datum/controller/subsystem/explosives/proc/start_cellular_explosion(datum/explosiondata/data)
@@ -456,6 +457,8 @@ SUBSYSTEM_DEF(explosives)
 	var/max_damage_range
 	var/mob/source_mob
 	var/source_name = "an explosion"
+	/// Invoked after this explosion has finished applying damage.
+	var/datum/callback/completion_callback
 
 #undef EXPLFX_BOTH
 #undef EXPLFX_SOUND

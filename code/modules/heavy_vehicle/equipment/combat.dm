@@ -279,10 +279,10 @@
 	proj_gen_time = 200
 
 /obj/item/gun/launcher/mech/get_hardpoint_maptext()
-	return "[proj]/[max_proj]"
+	return MAPTEXT_TINY_UNICODE("[proj]/[max_proj]")
 
 /obj/item/gun/energy/get_hardpoint_maptext()
-	return "[round(power_supply.charge / charge_cost)]/[max_shots]"
+	return MAPTEXT_TINY_UNICODE("[round(power_supply.charge / charge_cost)]/[max_shots]")
 
 /obj/item/gun/energy/get_hardpoint_status_value()
 	var/obj/item/cell/C = get_cell()
@@ -388,7 +388,7 @@
 	return charge / max_charge
 
 /obj/item/mecha_equipment/shield/get_hardpoint_maptext()
-	return "[(aura && aura.active) ? "ONLINE" : "OFFLINE"]: [round((charge / max_charge) * 100)]%"
+	return "[(aura && aura.active) ? "ONLINE" : "OFFLINE"]: " + MAPTEXT_TINY_UNICODE("[round((charge / max_charge) * 100)]%")
 
 /obj/item/mecha_equipment/shield/Destroy()
 	aura = null
@@ -449,7 +449,7 @@
 		damage = projectile.damage
 
 	projectile.damage = shields.stop_damage(damage)
-	user.visible_message(SPAN_WARNING("\The [shields.owner]'s shields flash and crackle."))
+	user.visible_message(SPAN_WARNING("\The [shields.owner]'s shields flash and crackle."), visible_message_flags = (ismob(user) ? NONE : LOCAL_MESSAGE))
 	flick("shield_impact", src)
 	playsound(user, 'sound/effects/basscannon.ogg', 35, TRUE)
 	//light up the night.
@@ -473,7 +473,7 @@
 		damage = hitting_projectile.damage
 
 	hitting_projectile.damage = shields.stop_damage(damage)
-	user.visible_message(SPAN_WARNING("\The [shields.owner]'s shields flash and crackle."))
+	user.visible_message(SPAN_WARNING("\The [shields.owner]'s shields flash and crackle."), visible_message_flags = (ismob(user) ? NONE : LOCAL_MESSAGE))
 	flick("shield_impact", src)
 	playsound(user, 'sound/effects/basscannon.ogg', 35, TRUE)
 	//light up the night.
@@ -487,7 +487,7 @@
 	if(!active)
 		return
 	if(shields.charge && throwingdatum.speed <= 5)
-		user.visible_message(SPAN_WARNING("\The [shields.owner]'s shields flash briefly as they deflect \the [hitting_atom]."))
+		user.visible_message(SPAN_WARNING("\The [shields.owner]'s shields flash briefly as they deflect \the [hitting_atom]."), visible_message_flags = (ismob(user) ? NONE : LOCAL_MESSAGE))
 		flick("shield_impact", src)
 		playsound(user, 'sound/effects/basscannon.ogg', 10, TRUE)
 		return AURA_FALSE|AURA_CANCEL

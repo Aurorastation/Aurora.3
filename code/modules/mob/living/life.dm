@@ -150,7 +150,7 @@
 		eyeobj.apply_visual(src)
 		if(eyeobj.owner != src)
 			reset_view(null)
-	else if(!client.adminobs)
+	else if(!client.adminobs && !is_viewing_z_eye())
 		reset_view(null)
 
 /mob/living/proc/handle_hearing()

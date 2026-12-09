@@ -4,24 +4,24 @@ var/global/list/default_internal_channels = list(
 	num2text(PUB_FREQ) = list(),
 	num2text(ENT_FREQ) = list(),
 	num2text(EXP_FREQ) = list(),
-	num2text(AI_FREQ)  = list(/datum/access/equipment::id),
-	num2text(ERT_FREQ) = list(/datum/access/cent_specops::id),
-	num2text(COMM_FREQ)= list(/datum/access/heads::id),
-	num2text(ENG_FREQ) = list(/datum/access/engine_equip::id, /datum/access/atmospherics::id),
-	num2text(MED_FREQ) = list(/datum/access/medical_equip::id),
-	num2text(MED_I_FREQ)=list(/datum/access/medical_equip::id),
-	num2text(SEC_FREQ) = list(/datum/access/security::id),
-	num2text(SEC_I_FREQ)=list(/datum/access/security::id),
-	num2text(PEN_FREQ) = list(/datum/access/armory::id),
-	num2text(SCI_FREQ) = list(/datum/access/tox::id,/datum/access/robotics::id,/datum/access/xenobiology::id,/datum/access/xenobotany::id),
-	num2text(SUP_FREQ) = list(/datum/access/cargo::id),
-	num2text(SRV_FREQ) = list(/datum/access/janitor::id, /datum/access/hydroponics::id)
+	num2text(AI_FREQ)  = list(/datum/access/away/equipment::id),
+	num2text(ERT_FREQ) = list(/datum/access/centcomm/cent_specops::id),
+	num2text(COMM_FREQ)= list(/datum/access/horizon/heads::id),
+	num2text(ENG_FREQ) = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/atmospherics::id),
+	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id),
+	num2text(MED_I_FREQ)=list(/datum/access/horizon/medical_equip::id),
+	num2text(SEC_FREQ) = list(/datum/access/horizon/security::id),
+	num2text(SEC_I_FREQ)=list(/datum/access/horizon/security::id),
+	num2text(PEN_FREQ) = list(/datum/access/horizon/armory::id),
+	num2text(SCI_FREQ) = list(/datum/access/horizon/tox::id,/datum/access/horizon/robotics::id,/datum/access/horizon/xenobiology::id,/datum/access/horizon/xenobotany::id),
+	num2text(SUP_FREQ) = list(/datum/access/horizon/cargo::id),
+	num2text(SRV_FREQ) = list(/datum/access/horizon/janitor::id, /datum/access/horizon/hydroponics::id)
 )
 
 var/global/list/default_medbay_channels = list(
 	num2text(PUB_FREQ) = list(),
-	num2text(MED_FREQ) = list(/datum/access/medical_equip::id),
-	num2text(MED_I_FREQ) = list(/datum/access/medical_equip::id)
+	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id),
+	num2text(MED_I_FREQ) = list(/datum/access/horizon/medical_equip::id)
 )
 
 var/global/list/default_expedition_channels = list(
@@ -59,8 +59,25 @@ var/global/list/default_interrogation_channels = list(
 	/// volume of clicksound
 	var/clickvol = 10
 
-	var/obj/item/cell/cell = /obj/item/cell/device
+	/// Only handheld shortwaves opt into this. Other radio families override it.
+	var/uses_device_cell = TRUE
+	var/datum/device_power_supply/power_supply
+	/// A standard 250 charge device cell lasts two hours in standby.
+	var/power_usage_per_second = 250 / (2 * 60 * 60)
+	/// A full standard cell supports 500 transmissions before standby drain.
+	var/transmit_power_cost = 250 / 500
+	/// A full standard cell supports 1000 received messages before standby drain.
+	var/receive_power_cost = 250 / 1000
+	/// Optional wearable radio used as this shortwave's microphone and speaker.
+	var/datum/weakref/connected_audio_accessory
+	var/route_audio_to_accessory = FALSE
 	var/last_radio_sound = -INFINITY
+
+	/// Whether to show screen overlays or not.
+	var/shortwave_overlays = TRUE
+	/// Optional icon state or mutable appearance shown when on; art can be supplied by subtypes.
+	var/overlay_power_on = "shortwave-on"
+	var/overlay_power_emissive = "shortwave-emis"
 
 	/// If FALSE, broadcasting and listening don't matter and this radio does nothing
 	VAR_PRIVATE/on = TRUE
@@ -86,12 +103,12 @@ var/global/list/default_interrogation_channels = list(
 
 	/// Both the range around the radio in which mobs can hear what it receives and the range the radio can hear
 	var/canhear_range = 3
+	/// Runechat above the radio
+	var/runechat_on_receive = FALSE
 
 	var/last_transmission
 	/// tune to frequency to unlock traitor supplies
 	var/traitor_frequency = 0
-	/// used in autosay, held by the radio for re-use
-	var/mob/living/announcer/announcer = null
 	var/datum/wires/radio/wires = null
 	var/show_modify_on_examine = TRUE
 	var/b_stat = 0
@@ -119,9 +136,19 @@ var/global/list/default_interrogation_channels = list(
 		. += "The following channels are available:"
 		. += radio_desc
 
+	if(uses_device_cell && distance <= 1)
+		. += "It is switched <b>[power_supply?.powered ? "on" : "off"]</b>."
+		if(power_supply?.cell)
+			. += "Its power cell has <b>[round(power_supply.cell.percent())]%</b> charge remaining."
+		else
+			. += SPAN_WARNING("It has no power cell installed.")
+
 /obj/item/radio/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "The radio key .i will allow you to speak into a nearby intercom, .r will speak into a radio in your right hand, and .l will speak into your left. The microphone does not need to be enabled for this to work."
+	if(uses_device_cell)
+		. += "ALT-click to turn the radio on or off. While holding it, click it with your empty hand to remove its device power cell."
+		. += "Use a headset, wristbound radio, or clip-on radio on the shortwave to connect or disconnect it as the shortwave's microphone and speaker."
 
 /obj/item/radio/proc/set_frequency(new_frequency)
 	SSradio.remove_object(src, frequency)
@@ -135,6 +162,8 @@ var/global/list/default_interrogation_channels = list(
 
 /obj/item/radio/Initialize()
 	. = ..()
+	if(uses_device_cell)
+		power_supply = new(src, /obj/item/cell/device, FALSE)
 
 	wires = new(src)
 	internal_channels = set_internal_channels()
@@ -148,13 +177,29 @@ var/global/list/default_interrogation_channels = list(
 	set_listening(listening)
 	set_broadcasting(broadcasting)
 	set_frequency(default_frequency)
-	set_on(on)
+	set_on(uses_device_cell ? FALSE : on)
+	if(uses_device_cell)
+		START_PROCESSING(SSprocessing, src)
 
 /obj/item/radio/Destroy()
 	SSradio.remove_object_all(src)
-	QDEL_NULL(announcer)
+	disconnect_audio_accessory()
+	STOP_PROCESSING(SSprocessing, src)
+	QDEL_NULL(power_supply)
 	QDEL_NULL(wires)
 	return ..()
+
+/obj/item/radio/update_icon()
+	if(!shortwave_overlays)
+		return ..()
+	ClearOverlays()
+	if(is_on())
+		var/mutable_appearance/powered_overlay = mutable_appearance(icon, overlay_power_on)
+		if(powered_overlay)
+			AddOverlays(powered_overlay)
+		var/mutable_appearance/emissive_overlay = mutable_appearance(icon, overlay_power_emissive);
+		if(emissive_overlay)
+			AddOverlays(emissive_appearance(emissive_overlay.icon, emissive_overlay.icon_state))
 
 /obj/item/radio/proc/is_on()
 	return on
@@ -162,11 +207,113 @@ var/global/list/default_interrogation_channels = list(
 /obj/item/radio/proc/get_frequency()
 	return frequency
 
+/// Resolve the holder or wearer; clip-ons also resolve through their worn clothing.
+/obj/item/radio/proc/get_radio_wearer()
+	if(ismob(loc))
+		return loc
+	return null
+
 /obj/item/radio/proc/get_broadcasting()
 	return broadcasting
 
 /obj/item/radio/proc/get_listening()
 	return listening
+
+/obj/item/radio/proc/get_connected_audio_wearer()
+	if(!validate_audio_accessory_distance())
+		return
+	var/obj/item/radio/headset/accessory = connected_audio_accessory?.resolve()
+	if(!istype(accessory))
+		return
+	var/mob/living/carbon/human/wearer = accessory.get_radio_wearer()
+	if(!istype(wearer))
+		return
+	if(wearer.l_ear != accessory && wearer.r_ear != accessory && wearer.wrists != accessory)
+		var/obj/item/radio/headset/wrist/clip/clip = accessory
+		if(!istype(clip) || !clip.attached_clothing || clip.attached_clothing.attached_radio != clip || clip.loc != clip.attached_clothing)
+			return
+	if(get_atom_on_turf(src) != wearer)
+		return
+	return wearer
+
+/// Disconnect audio accessories which are no longer close enough to have a physical connection.
+/obj/item/radio/proc/validate_audio_accessory_distance()
+	if(!connected_audio_accessory)
+		return TRUE
+
+	var/obj/item/radio/headset/accessory = connected_audio_accessory.resolve()
+	if(!istype(accessory))
+		disconnect_audio_accessory()
+		return FALSE
+
+	var/turf/radio_turf = get_turf(src)
+	var/turf/accessory_turf = get_turf(accessory)
+	if(!radio_turf || !accessory_turf || radio_turf.z != accessory_turf.z || get_dist(radio_turf, accessory_turf) > 1)
+		disconnect_audio_accessory()
+		return FALSE
+
+	return TRUE
+
+/obj/item/radio/proc/connect_audio_accessory(obj/item/radio/headset/accessory, mob/user)
+	if(!uses_device_cell)
+		return FALSE
+	if(connected_audio_accessory?.resolve() == accessory)
+		disconnect_audio_accessory()
+		to_chat(user, SPAN_NOTICE("You disconnect \the [accessory] from \the [src]."))
+		return TRUE
+
+	accessory.disconnect_shortwave()
+	disconnect_audio_accessory()
+	connected_audio_accessory = WEAKREF(accessory)
+	accessory.linked_shortwave = WEAKREF(src)
+	route_audio_to_accessory = TRUE
+	canhear_range = accessory.canhear_range
+	to_chat(user, SPAN_NOTICE("You connect \the [accessory] to \the [src]."))
+	SStgui.update_uis(src)
+	return TRUE
+
+/obj/item/radio/proc/disconnect_audio_accessory(preserve_route = FALSE)
+	var/obj/item/radio/headset/accessory = connected_audio_accessory?.resolve()
+	connected_audio_accessory = null
+	if(accessory?.linked_shortwave?.resolve() == src)
+		accessory.linked_shortwave = null
+	if(!preserve_route)
+		route_audio_to_accessory = FALSE
+	canhear_range = route_audio_to_accessory ? 0 : initial(canhear_range)
+	SStgui.update_uis(src)
+
+/obj/item/radio/get_cell()
+	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
+
+/obj/item/radio/process(seconds_per_tick)
+	validate_audio_accessory_distance()
+	if(!uses_device_cell || !power_supply?.powered)
+		return
+	power_supply.use(power_usage_per_second * seconds_per_tick)
+
+/obj/item/radio/AltClick(mob/user)
+	if(!uses_device_cell || !user.Adjacent(src))
+		return ..()
+	power_supply.toggle_power(user)
+
+/obj/item/radio/attack_hand(mob/user)
+	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+		power_supply.eject_cell(user)
+		return
+	return ..()
+
+/obj/item/radio/on_device_power_change(powered, mob/user)
+	set_on(powered)
+	if(user)
+		balloon_alert(user, "switched [powered ? "on" : "off"]")
+	else if(!powered)
+		audible_message(SPAN_WARNING("\The [src] emits a low-power chirp and switches off."), hearing_distance = 1)
+	update_icon()
+	SStgui.update_uis(src)
+
+/obj/item/radio/on_device_cell_changed()
+	update_icon()
+	SStgui.update_uis(src)
 
 /**
  * setter for the listener var, adds or removes this radio from the global radio list if we are also on
@@ -218,6 +365,7 @@ var/global/list/default_interrogation_channels = list(
 	else
 		set_broadcasting(FALSE, actual_setting = FALSE)//fake set them to off
 		set_listening(FALSE, actual_setting = FALSE)
+	update_icon()
 
 /obj/item/radio/attack_self(mob/user as mob)
 	user.set_machine(src)
@@ -245,6 +393,14 @@ var/global/list/default_interrogation_channels = list(
 	data["freq"] = frequency
 	data["default_freq"] = default_frequency
 	data["rawfreq"] = frequency
+	data["powered"] = uses_device_cell ? power_supply?.powered : on
+	data["uses_cell"] = uses_device_cell
+	data["has_cell"] = !!power_supply?.cell
+	data["charge"] = power_supply?.cell ? power_supply.cell.percent() : 0
+	var/obj/item/radio/headset/audio_accessory = connected_audio_accessory?.resolve()
+	data["audio_accessory"] = audio_accessory ? audio_accessory.name : null
+	data["route_to_accessory"] = route_audio_to_accessory
+	data["audio_accessory_available"] = !!get_connected_audio_wearer()
 
 	data["mic_cut"] = (wires.is_cut(WIRE_TRANSMIT) || wires.is_cut(WIRE_SIGNAL))
 	data["spk_cut"] = (wires.is_cut(WIRE_RECEIVE) || wires.is_cut(WIRE_SIGNAL))
@@ -269,6 +425,8 @@ var/global/list/default_interrogation_channels = list(
 /obj/item/radio/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return TRUE
+	if(uses_device_cell && !power_supply?.powered && action != "toggle_power" && action != "toggle_audio_route")
+		return FALSE
 
 	if(action == "start_track")
 		var/mob/target = locate(params["target"])
@@ -288,6 +446,18 @@ var/global/list/default_interrogation_channels = list(
 		. = TRUE
 	else if (action == "toggle_talk")
 		set_broadcasting(!broadcasting)
+		. = TRUE
+	else if(action == "toggle_power")
+		if(uses_device_cell)
+			power_supply.toggle_power(usr)
+		. = TRUE
+	else if(action == "toggle_audio_route")
+		route_audio_to_accessory = !route_audio_to_accessory
+		if(route_audio_to_accessory)
+			var/obj/item/radio/headset/audio_accessory = connected_audio_accessory?.resolve()
+			canhear_range = audio_accessory ? audio_accessory.canhear_range : 0
+		else
+			canhear_range = initial(canhear_range)
 		. = TRUE
 	else if (action == "toggle_listen")
 		var/channel_name = num2text(params["channel_name"])
@@ -389,8 +559,11 @@ var/global/list/default_interrogation_channels = list(
 			"}
 
 /obj/item/radio/ui_status(mob/user, datum/ui_state/state)
-	if(!on)
+	if(!on && !uses_device_cell)
 		return UI_CLOSE
+	// An adjacent user can operate an open radio menu even when somebody else carries it.
+	if(isliving(user) && !issilicon(user) && Adjacent(user))
+		return user.shared_ui_interaction(src)
 	return ..()
 
 /obj/item/radio/proc/autosay(var/message, var/from, var/channel) //BS12 EDIT
@@ -412,17 +585,12 @@ var/global/list/default_interrogation_channels = list(
 	if (!istype(connection))
 		return
 
-	if(!istype(announcer))
-		announcer = new()
-
-	announcer.PrepareBroadcast(from)
-	var/datum/weakref/speaker_weakref = WEAKREF(announcer)
-	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, speaker_weakref, announcer.default_language, message, "states")
+	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, WEAKREF(src), get_default_language(), message, "states")
+	signal.data["name"] = from
 	signal.send_to_receivers()
-	announcer.ResetAfterBroadcast()
 
 // Interprets the message mode when talking into a radio, possibly returning a connection datum
-/obj/item/radio/proc/handle_message_mode(mob/living/M as mob, message, message_mode)
+/obj/item/radio/proc/handle_message_mode(atom/movable/M, message, message_mode)
 	// If a channel isn't specified, send to common.
 	if(!message_mode || message_mode == "headset")
 		return radio_connection
@@ -443,13 +611,15 @@ var/global/list/default_interrogation_channels = list(
 	// If we were to send to a channel we don't have, drop it.
 	return null
 
-/obj/item/radio/talk_into(mob/living/M, message, channel, var/say_verb = "says", var/datum/language/speaking = null, var/ignore_restrained, var/datum/say_message/say_message = null)
+/obj/item/radio/talk_into(atom/movable/M, message, channel, var/say_verb = "says", var/datum/language/speaking = null, var/ignore_restrained, var/datum/say_message/say_message = null)
 	if(!on)
 		return FALSE
 	if(!M || !message)
 		return FALSE
 	if(wires.is_cut(WIRE_TRANSMIT)) // The device has to have all its wires and shit intact
 		return FALSE
+	if(!speaking)
+		speaking = M.get_default_language()
 
 	if (iscarbon(M))
 		var/mob/living/carbon/C = M
@@ -460,17 +630,15 @@ var/global/list/default_interrogation_channels = list(
 			to_chat(M, SPAN_WARNING("Try as you might, you cannot will your decaying body into operating \the [src]."))
 			return FALSE
 
-	if(istype(M))
-		if(M.restrained() && !ignore_restrained)
+	if(ismob(M))
+		var/mob/speaker_mob = M
+		if(speaker_mob.restrained() && !ignore_restrained)
 			to_chat(M, SPAN_WARNING("You can't speak into \the [src.name] while restrained."))
 			return FALSE
-		M.trigger_aiming(TARGET_CAN_RADIO)
+		speaker_mob.trigger_aiming(TARGET_CAN_RADIO)
 
 	if(!radio_connection)
 		set_frequency(frequency)
-
-	if(loc == M)
-		playsound(loc, 'sound/effects/walkietalkie.ogg', 5, 0, -1, required_asfx_toggles = ASFX_RADIO)
 
 	/*
 		Roughly speaking, radios attempt to make a subspace transmission (which
@@ -485,6 +653,11 @@ var/global/list/default_interrogation_channels = list(
 	var/datum/radio_frequency/connection = handle_message_mode(M, message, channel)
 	if (!istype(connection))
 		return FALSE
+	if(uses_device_cell && !power_supply.use(transmit_power_cost))
+		return FALSE
+
+	if(get_radio_wearer() == M || (route_audio_to_accessory && get_connected_audio_wearer() == M))
+		play_transmit_sound(M)
 
 	// Determine the identify information attached to the signal
 	var/datum/weakref/speaker_weakref = WEAKREF(M)
@@ -500,7 +673,13 @@ var/global/list/default_interrogation_channels = list(
 	// Non-subspace radios will check in a couple of seconds, and if the signal was never received, we send a mundane broadcast
 	addtimer(CALLBACK(src, PROC_REF(backup_transmission), signal), 2 SECONDS)
 
+/// Play activation feedback at the speaker, including when an accessory operates a carried shortwave.
+/obj/item/radio/proc/play_transmit_sound(atom/movable/speaker)
+	playsound(speaker, 'sound/effects/walkietalkie.ogg', 5, 0, -1, required_asfx_toggles = ASFX_RADIO)
+
 /obj/item/radio/proc/backup_transmission(datum/signal/subspace/vocal/signal)
+	if(!on)
+		return
 	var/turf/T = get_turf(src)
 	if (signal.data["done"] && (T.z in signal.levels))
 		return
@@ -511,16 +690,61 @@ var/global/list/default_interrogation_channels = list(
 	signal.levels = GetConnectedZlevels(T.z)
 	signal.broadcast()
 
-/obj/item/radio/hear_talk(mob/M as mob, msg, var/verb = "says", var/datum/language/speaking = null)
-	if (!broadcasting || get_dist(src, M) > canhear_range)
+/obj/item/radio/hear_talk(atom/movable/M, msg, var/verb = "says", var/datum/language/speaking = null, datum/say_message/say_message = null)
+	if (say_message?.say_mode == SAYMODE_RADIO || !broadcasting || get_dist(src, M) > canhear_range)
 		return
 
-	return talk_into(M, msg, null, verb, speaking, ignore_restrained = TRUE)
+	return talk_into(M, msg, null, verb, speaking, ignore_restrained = TRUE, say_message = say_message)
+
+/// Received speech is presented at the receiver, while the payload retains the original speaker.
+/obj/item/radio/proc/on_receive_message(list/data, datum/say_message/msg, list/recipients)
+	if(!on || !listening || !get_turf(src))
+		return
+	if(uses_device_cell && !power_supply.use(receive_power_cost))
+		return
+	SEND_SIGNAL(src, COMSIG_RADIO_RECEIVE_MESSAGE, data)
+	if(QDELETED(src) || !runechat_on_receive)
+		return
+	// Use this receiver's range and LOS, and retain the broadcast's preference/access filtering.
+	var/list/local_listeners = get_hearers_in_radio_ranges(list(src)) & recipients
+	// Radio transport bypasses pressure checks, but its local speaker still needs air.
+	if(!(msg.single_language?.flags & PRESSUREPROOF))
+		var/turf/origin = get_turf(src)
+		var/datum/gas_mixture/source_air = origin.return_air()
+		for(var/mob/listener in local_listeners.Copy())
+			if(get_dist(src, listener) <= 1)
+				continue
+			if(SAFE_XGM_PRESSURE(source_air) < SOUND_MINIMUM_PRESSURE)
+				local_listeners -= listener
+				continue
+			if(isghost(listener))
+				continue
+			var/turf/destination = get_turf(listener)
+			var/datum/gas_mixture/listener_air = destination.return_air()
+			if(SAFE_XGM_PRESSURE(listener_air) < SOUND_MINIMUM_PRESSURE)
+				local_listeners -= listener
+	present_say_message(msg, local_listeners)
+
+/// Resolve a radio screen appearance, allowing subtypes to apply their own treatment.
+/obj/item/radio/proc/get_radio_overlay(overlay)
+	return resolve_radio_overlay(overlay)
+
+/// Resolve raw art without subtype-specific screen effects, for independent layers such as scanlines.
+/obj/item/radio/proc/resolve_radio_overlay(overlay)
+	if(!overlay)
+		return null
+	if(istext(overlay))
+		if(!(overlay in icon_states(icon)))
+			return null
+		return mutable_appearance(icon, overlay)
+	return overlay
 
 /obj/item/radio/proc/can_receive(input_frequency, list/levels)
 	// check if the radio can receive on the given frequency
 	if (!listening)
 		return
+	if(route_audio_to_accessory && !get_connected_audio_wearer())
+		return FALSE
 
 	if (levels != RADIO_NO_Z_LEVEL_RESTRICTION)
 		var/turf/position = get_turf(src)
@@ -550,6 +774,12 @@ var/global/list/default_interrogation_channels = list(
 	return get_hearers_in_view(canhear_range, src)
 
 /obj/item/radio/attackby(obj/item/attacking_item, mob/user)
+	if(uses_device_cell && istype(attacking_item, /obj/item/radio/headset))
+		connect_audio_accessory(attacking_item, user)
+		return
+	if(uses_device_cell && istype(attacking_item, /obj/item/cell))
+		power_supply.install_cell(attacking_item, user)
+		return
 	..()
 	user.set_machine(src)
 	if (!( attacking_item.tool_behaviour == TOOL_SCREWDRIVER ))
@@ -567,6 +797,8 @@ var/global/list/default_interrogation_channels = list(
 
 /obj/item/radio/emp_act(severity)
 	. = ..()
+	if(uses_device_cell)
+		power_supply.emp_act(severity)
 
 	set_broadcasting(FALSE)
 	set_listening(FALSE)
@@ -578,6 +810,8 @@ var/global/list/default_interrogation_channels = list(
 //
 
 /obj/item/radio/borg
+	uses_device_cell = FALSE
+	shortwave_overlays = FALSE
 	var/mob/living/silicon/robot/myborg = null // Cyborg which owns this radio. Used for power checks
 	var/obj/item/encryptionkey/keyslot = null//Borg radios can handle a single encryption key
 	var/shut_up = 1
@@ -595,7 +829,7 @@ var/global/list/default_interrogation_channels = list(
 /obj/item/radio/borg/list_channels(var/mob/user)
 	return list_secure_channels(user)
 
-/obj/item/radio/borg/talk_into(mob/living/M, message, channel, verb, datum/language/speaking, var/ignore_restrained, var/datum/say_message/say_message = null)
+/obj/item/radio/borg/talk_into(atom/movable/M, message, channel, verb, datum/language/speaking, var/ignore_restrained, var/datum/say_message/say_message = null)
 	. = ..()
 	if (isrobot(src.loc))
 		var/mob/living/silicon/robot/R = src.loc
@@ -785,49 +1019,26 @@ var/global/list/default_interrogation_channels = list(
 	)
 	return ..()
 
-// Radio (Off)
-/obj/item/radio/off/Initialize()
-	. = ..()
-	set_listening(FALSE)
-
 // Medical
 /obj/item/radio/med
 	icon_state = "walkietalkie-med"
-
-// Medical (Off)
-/obj/item/radio/med/off/Initialize()
-	. = ..()
-	set_listening(FALSE)
 
 // Security
 /obj/item/radio/sec
 	icon_state = "walkietalkie-sec"
 
-// Security (Off)
-/obj/item/radio/sec/off/Initialize()
-	. = ..()
-	set_listening(FALSE)
-
 // Engineering
 /obj/item/radio/eng
 	icon_state = "walkietalkie-eng"
-
-// Engineering (Off)
-/obj/item/radio/eng/off/Initialize()
-	. = ..()
-	set_listening(FALSE)
 
 // Science
 /obj/item/radio/sci
 	icon_state = "walkietalkie-sci"
 
-// Science (Off)
-/obj/item/radio/sci/off/Initialize()
-	. = ..()
-	set_listening(FALSE)
-
 // Phone
 /obj/item/radio/phone
+	uses_device_cell = FALSE
+	shortwave_overlays = FALSE
 	icon = 'icons/obj/radio.dmi'
 	icon_state = "red_phone"
 	name = "phone"
@@ -845,6 +1056,11 @@ var/global/list/default_interrogation_channels = list(
 	internal_channels = default_medbay_channels.Copy()
 
 // All-channel Radio
+/obj/item/radio/all_channels
+	// Automated announcements must stay online without a handheld radio's battery or power switch.
+	uses_device_cell = FALSE
+	shortwave_overlays = FALSE
+
 /obj/item/radio/all_channels/Initialize()
 	channels = ALL_RADIO_CHANNELS.Copy()
 	. = ..()

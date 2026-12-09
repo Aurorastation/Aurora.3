@@ -142,19 +142,8 @@ SUBSYSTEM_DEF(throwing)
 		return
 
 	var/atom/movable/actual_target = initial_target?.resolve()
-	var/mob/mob_thrower = get_thrower()
-
-	if(dist_travelled) //to catch sneaky things moving on our tile while we slept
-		for(var/atom/movable/obstacle as anything in get_turf(thrownthing))
-			if (obstacle == thrownthing || (obstacle == mob_thrower && !ismob(thrownthing)))
-				continue
-			if(ismob(obstacle) && thrownthing.pass_flags & PASSMOB && (obstacle != actual_target))
-				continue
-			if(obstacle.pass_flags_self & LETPASSTHROW)
-				continue
-			if (obstacle == actual_target || (obstacle.density)) //Different from TG
-				finalize(TRUE, obstacle)
-				return
+	if(dist_travelled && check_collision(actual_target)) //to catch sneaky things moving on our tile while we slept
+		return
 
 	var/atom/step
 
@@ -188,13 +177,29 @@ SUBSYSTEM_DEF(throwing)
 
 		dist_travelled++
 
-		if(actual_target && !(actual_target.pass_flags_self & LETPASSTHROW) && actual_target.loc == AM.loc) // we crossed a movable with no density (e.g. a mouse or APC) we intend to hit anyway.
-			finalize(TRUE, actual_target)
+		// Check each tile before landing or moving again, including when a prone thrown mob passes into another mob.
+		if(check_collision(actual_target))
 			return
 
 		if (dist_travelled > MAX_THROWING_DIST)
 			finalize()
 			return
+
+/// Checks the current tile for an impact, including non-dense intended targets.
+/datum/thrownthing/proc/check_collision(atom/movable/actual_target)
+	var/mob/mob_thrower = get_thrower()
+	for(var/atom/movable/obstacle as anything in get_turf(thrownthing))
+		if(obstacle == thrownthing || (obstacle == mob_thrower && !ismob(thrownthing)))
+			continue
+		if(ismob(obstacle) && thrownthing.pass_flags & PASSMOB && obstacle != actual_target)
+			continue
+		if(obstacle.pass_flags_self & LETPASSTHROW)
+			continue
+		// Dense border objects use their directional movement checks instead.
+		if(obstacle == actual_target || (obstacle.density && !(obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER)))
+			finalize(TRUE, obstacle)
+			return TRUE
+	return FALSE
 
 /datum/thrownthing/proc/finalize(hit = FALSE, target=null)
 	set waitfor = FALSE

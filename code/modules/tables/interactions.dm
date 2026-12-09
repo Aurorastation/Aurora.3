@@ -14,17 +14,21 @@
 			return 1
 	if(istype(mover, /obj/structure/closet/crate))
 		return TRUE
-	if(istype(mover) && mover.pass_flags & PASSTABLE)
-		if(ishuman(mover))
-			var/mob/living/carbon/human/human_mover = mover
-			if(human_mover.attempting_table_crawl && !can_crawl_under())
-				return FALSE
-		return 1
-	if(!can_crawl_under())
-		return FALSE
-	if(locate(/obj/structure/table) in get_turf(mover))
-		return 1
-	return 0
+	if(mover?.throwing)
+		return TRUE
+
+	var/mob/living/carbon/human/human_mover = ishuman(mover) ? mover : null
+	if(mover?.pass_flags & PASSTABLE)
+		if(human_mover?.attempting_table_crawl && !can_crawl_under())
+			return FALSE
+		return TRUE
+
+	if(mover && locate(/obj/structure/table) in mover.loc)
+		if(human_mover && (human_mover.crawling_under_table || human_mover.attempting_table_crawl))
+			return can_crawl_under()
+		return TRUE
+
+	return FALSE
 
 //checks if projectile 'P' from turf 'from' can hit whatever is behind the table. Returns 1 if it can, 0 if bullet stops.
 /obj/structure/table/proc/check_cover(obj/projectile/P, turf/from)
@@ -51,10 +55,10 @@
 		if(prob(chance))
 			health -= P.damage/2
 			if (health > 0)
-				visible_message(SPAN_WARNING("[P] hits \the [src]!"))
+				visible_message(SPAN_WARNING("[P] hits \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 				return 0
 			else
-				visible_message(SPAN_WARNING("[src] breaks down!"))
+				visible_message(SPAN_WARNING("[src] breaks down!"), visible_message_flags = LOCAL_MESSAGE)
 				break_to_parts()
 				return 1
 	return 1
@@ -89,7 +93,7 @@
 		INVOKE_ASYNC(src, PROC_REF(throw_things), arrived)
 
 /obj/structure/table/proc/rustle_from_crawler()
-	visible_message(SPAN_NOTICE("\The [src] rustles slightly."), blind_message = SPAN_NOTICE("You hear a faint rustling."))
+	visible_message(SPAN_NOTICE("\The [src] rustles slightly."), blind_message = SPAN_NOTICE("You hear a faint rustling."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(src, SFX_RUSTLE, 15, TRUE, -5)
 	var/list/rustling_atoms = list(src)
 	for(var/obj/item/item in get_turf(src))
@@ -125,6 +129,8 @@
 		if(existing_grab.assailant == user)
 			to_chat(user, SPAN_NOTICE("You already have hold of [target]."))
 			return TRUE
+	if(!user.pay_grab_cost())
+		return TRUE
 
 	user.visible_message(
 		SPAN_WARNING("[user] reaches beneath \the [src] and pulls [target] out from under it!"),
@@ -291,7 +297,7 @@
 					if (prob(30 * (1 - blocked)))
 						M.Weaken(5)
 					M.apply_damage(8, DAMAGE_BRUTE, BP_HEAD)
-					visible_message(SPAN_DANGER("[G.assailant] slams [G.affecting]'s face against \the [src]!"))
+					visible_message(SPAN_DANGER("[G.assailant] slams [G.affecting]'s face against \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 					if(material)
 						playsound(loc, material.tableslam_noise, 50, 1)
 					else
@@ -310,7 +316,7 @@
 				else
 					G.affecting.forceMove(src.loc)
 					G.affecting.Weaken(rand(2,4))
-					visible_message(SPAN_DANGER("[G.assailant] puts [G.affecting] on \the [src]."))
+					visible_message(SPAN_DANGER("[G.assailant] puts [G.affecting] on \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 					qdel(attacking_item)
 				return
 			else
@@ -413,7 +419,7 @@
 				if(do_after(user, 2 SECONDS) && health < maxhealth)
 					if(D.use(1))
 						health = maxhealth
-						visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."))
+						visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 
 	if(!attacking_item.dropsafety())
 		return

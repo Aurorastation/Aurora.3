@@ -51,6 +51,17 @@
 	/// The maximum amount of money the account can spawn with
 	var/idris_account_max = 500
 
+	/// Bonus skill points granted to customizable humanoid ghostroles when configuring their skills.
+	var/list/bonus_skill_points = list(
+		SKILL_CATEGORY_EVERYDAY = 8,
+		SKILL_CATEGORY_OCCUPATIONAL = 8,
+		SKILL_CATEGORY_COMBAT = 4
+	)
+	/// Education whose skills form this role's starting baseline, independent of player preferences.
+	var/starting_education
+	/// Additional minimum skill levels for this role, keyed by skill singleton type.
+	var/list/starting_skills = list()
+
 //Return a error message if the user CANT spawn. Otherwise FALSE
 /datum/ghostspawner/human/cant_spawn(mob/user)
 	//If whitelist is required, check if user can spawn in ANY of the possible species
@@ -216,4 +227,38 @@
 	M.regenerate_icons()
 	M.ghost_spawner = WEAKREF(src)
 
+	apply_starting_skills(M)
+	if(allow_appearance_change)
+		M.offer_skills_menu(bonus_skill_points)
+
 	return M
+
+/// Apply role training before the one-time menu snapshots its minimum skill levels.
+/datum/ghostspawner/human/proc/apply_starting_skills(mob/living/carbon/human/target)
+	if(!starting_education && !length(starting_skills))
+		return
+	var/list/granted_skills = starting_skills.Copy()
+	if(starting_education)
+		var/singleton/education/education = GET_SINGLETON(starting_education)
+		for(var/skill_type in education.skills)
+			granted_skills[skill_type] = max(granted_skills[skill_type], education.skills[skill_type])
+
+	for(var/skill_type in granted_skills)
+		var/singleton/skill/skill = GET_SINGLETON(skill_type)
+		var/datum/component/skill/existing_component
+		if(skill.component_type)
+			existing_component = target.GetComponent(skill.component_type)
+		var/old_level = max(target.skills?[skill_type], existing_component?.skill_level, SKILL_LEVEL_UNFAMILIAR)
+		var/new_level = clamp(granted_skills[skill_type], SKILL_LEVEL_UNFAMILIAR, skill.maximum_level)
+		if(new_level <= old_level)
+			continue
+		LAZYSET(target.skills, skill_type, new_level)
+		if(istype(skill, /singleton/skill/resolve))
+			var/singleton/skill/resolve/resolve_skill = skill
+			resolve_skill.on_spawn(target, new_level, old_level)
+		else
+			qdel(existing_component)
+			skill.on_spawn(target, new_level)
+
+	for(var/singleton/skill/required_skill as anything in SSskills.required_skills)
+		target.LoadComponent(required_skill.component_type, SKILL_LEVEL_UNFAMILIAR)

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/tirakqi_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "tirakqi_crew"
 	name = "Ti'Rakqi Lu'fup"
 	desc = "You crew the ship, mop the floors, cook the meals, and shoot whoever gets too close to the goods. Try to show some initiative!"
@@ -70,7 +71,7 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1)
 
 /obj/outfit/admin/tirakqi_crew/get_id_access()
-	return list(/datum/access/skrell::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/skrell::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/tirakqi_crew/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -99,6 +100,7 @@
 		H.b_facial = H.b_hair
 
 /datum/ghostspawner/human/tirakqi_captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "tirakqi_captain"
 	name = "Ti'Rakqi Qu'qrot"
 	desc = "Lead the Lu'fup and Qu'oot under your command. Smuggle, cheat, lie, and profit. You've got a crew and a ship to maintain."
@@ -129,6 +131,7 @@
 
 
 /datum/ghostspawner/human/tirakqi_medic
+	starting_education = /singleton/education/offship/doctor
 	short_name = "tirakqi_medic"
 	name = "Ti'Rakqi Medic"
 	desc = "You're a trained doctor serving as a Qu'oot with the Ti'Rakqi! Try to keep the crew alive or you may find yourself stranded in space."
@@ -162,6 +165,7 @@
 	glasses = /obj/item/clothing/glasses/hud/health
 
 /datum/ghostspawner/human/tirakqi_engineer
+	starting_education = /singleton/education/offship/engineer
 	short_name = "tirakqi_engineer"
 	name = "Ti'Rakqi Engineer"
 	desc = "You're a trained engineer serving as a Qu'oot with the Ti'Rakqi! Try to keep the ship functioning or you may find yourself stranded in space."

@@ -8,7 +8,7 @@
 	icon_state = "ce"
 	anchored = TRUE
 	canbemoved = TRUE
-	req_access = list(/datum/access/ce::id)
+	req_access = list(/datum/access/horizon/ce::id)
 
 /obj/structure/closet/secure_closet/engineering_chief/fill()
 	new /obj/item/storage/backpack/satchel/locker_clothing/ce(src)
@@ -21,13 +21,15 @@
 	new /obj/item/flash(src)
 	new /obj/item/taperoll/engineering(src)
 	new /obj/item/rfd/piping(src)
-	new /obj/item/gun/projectile/sec(src)
+	new /obj/item/gun/projectile/sec/unloaded(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/clothing/accessory/holster/waist(src)
 	new /obj/item/gps/engineering(src)
 	new /obj/item/pipewrench(src)
 	new /obj/item/grenade/chem_grenade/large/phoroncleaner(src)
 	new /obj/item/crowbar/rescue_axe/red(src)
-	new /obj/item/radio/eng/off(src)
+	new /obj/item/radio/eng(src)
 	new /obj/item/grenade/chem_grenade/antifuel(src)
 	new /obj/item/storage/lockbox/shuttle_blueprints(src)
 	new /obj/item/blueprints/outpost(src)
@@ -60,7 +62,7 @@
 // Engineer
 /obj/structure/closet/secure_closet/engineering_personal
 	name = "engineer's locker"
-	req_access = list(/datum/access/engine_equip::id)
+	req_access = list(/datum/access/horizon/engine_equip::id)
 	icon_state = "eng_secure"
 
 /obj/structure/closet/secure_closet/engineering_personal/fill()
@@ -74,7 +76,7 @@
 	new /obj/item/clothing/mask/gas/alt(src)
 	new /obj/item/clothing/mask/gas/half(src)
 	new /obj/item/taperoll/engineering(src)
-	new /obj/item/radio/eng/off(src)
+	new /obj/item/radio/eng(src)
 	new /obj/item/storage/belt/utility(src)
 	new /obj/item/storage/belt/utility/alt(src)
 	new /obj/item/gps/engineering(src)
@@ -91,7 +93,7 @@
 // Atmospherics Technician
 /obj/structure/closet/secure_closet/atmos_personal
 	name = "atmospheric technician's locker"
-	req_access = list(/datum/access/atmospherics::id)
+	req_access = list(/datum/access/horizon/atmospherics::id)
 	icon_state = "atmos"
 
 /obj/structure/closet/secure_closet/atmos_personal/fill()
@@ -108,7 +110,7 @@
 	new /obj/item/taperoll/engineering(src)
 	new /obj/item/reagent_containers/extinguisher_refill(src)
 	new /obj/item/rfd/piping(src)
-	new /obj/item/radio/eng/off(src)
+	new /obj/item/radio/eng(src)
 	new /obj/item/storage/belt/utility(src)
 	new /obj/item/storage/belt/utility/alt(src)
 	new /obj/item/gps/engineering(src)
@@ -124,7 +126,7 @@
 // Electrical Supplies
 /obj/structure/closet/secure_closet/engineering_electrical
 	name = "electrical supplies"
-	req_access = list(/datum/access/engine_equip::id)
+	req_access = list(/datum/access/horizon/engine_equip::id)
 	icon_state = "eng"
 	icon_door = "eng_elec"
 
@@ -153,7 +155,7 @@
 // Welding Supplies
 /obj/structure/closet/secure_closet/engineering_welding
 	name = "welding supplies"
-	req_access = list(/datum/access/construction::id)
+	req_access = list(/datum/access/horizon/construction::id)
 	icon_state = "eng"
 	icon_door = "eng_weld"
 

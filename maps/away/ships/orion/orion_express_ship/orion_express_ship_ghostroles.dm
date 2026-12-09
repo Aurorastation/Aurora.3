@@ -1,6 +1,7 @@
 //orion express ship
 
 /datum/ghostspawner/human/orion_express_courier
+	starting_education = /singleton/education/offship/generalist
 	short_name = "orion_express_courier"
 	name = "Orion Express Station Crew"
 	desc = "Crew the Orion Express mobile refueling station."
@@ -59,9 +60,10 @@
 			tag.modify_tag_data()
 
 /obj/outfit/admin/orion_express_courier/get_id_access()
-	return list(/datum/access/exress_ship::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/exress_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/orion_express_courier/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "orion_express_captain"
 	name = "Orion Express Captain"
 	desc = "Pilot and command the Orion Express mobile refueling station."
@@ -94,4 +96,4 @@
 
 /obj/item/card/id/orion_ship
 	name = "orion express ship id"
-	access = list(/datum/access/exress_ship::id, /datum/access/external_airlocks::id)
+	access = list(/datum/access/away/exress_ship::id, /datum/access/horizon/external_airlocks::id)

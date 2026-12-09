@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/freighter_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "freighter_crew"
 	name = "Freighter Crewman"
 	desc = "Crew the tramp freighter. Be a tramp - carry cargo, do some mining, go salvaging, and try not to get into anything you can't get out of!"
@@ -57,9 +58,10 @@
 			tag.modify_tag_data(TRUE) //Shady smugglers might well have untagged IPCs
 
 /obj/outfit/admin/freighter_crew/get_id_access()
-	return list(/datum/access/external_airlocks::id, /datum/access/tramp_freighter_access::id)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/tramp_freighter_access::id)
 
 /datum/ghostspawner/human/freighter_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "freighter_crew_captain"
 	name = "Freighter Captain"
 	desc = "Captain the tramp freighter. Be a tramp - carry cargo, do some mining, go salvaging, and try not to get into anything you can't get out of!"
@@ -92,4 +94,4 @@
 
 /obj/item/card/id/freighter_crew_ship
 	name = "freight ship id"
-	access = list(/datum/access/external_airlocks::id, /datum/access/tramp_freighter_access::id)
+	access = list(/datum/access/horizon/external_airlocks::id, /datum/access/away/tramp_freighter_access::id)

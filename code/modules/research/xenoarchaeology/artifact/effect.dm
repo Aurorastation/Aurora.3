@@ -69,7 +69,7 @@
 			var/atom/toplevelholder = holder
 			while(!istype(toplevelholder.loc, /turf))
 				toplevelholder = toplevelholder.loc
-			toplevelholder.visible_message(SPAN_WARNING("[icon2html(toplevelholder, viewers(get_turf(toplevelholder)))] [toplevelholder] [display_msg]"))
+			toplevelholder.visible_message(SPAN_WARNING("[icon2html(toplevelholder, viewers(get_turf(toplevelholder)))] [toplevelholder] [display_msg]"), visible_message_flags = (ismob(toplevelholder) ? NONE : LOCAL_MESSAGE))
 
 /datum/artifact_effect/proc/DoEffectTouch(var/mob/living/user)
 /datum/artifact_effect/proc/DoEffectAura(var/atom/holder)
@@ -103,6 +103,10 @@
 
 	for(var/obj/item/clothing/C in clothing)
 		protected += C.anomaly_protection
+
+	var/arch_skill = GET_SKILL_LEVEL(H, ARCHAOLOGY_SKILL_COMPONENT)
+	if(arch_skill > SKILL_LEVEL_UNFAMILIAR)
+		protected += 0.05 * (arch_skill - SKILL_LEVEL_UNFAMILIAR)
 
 	/*
 	If you have Anomaly Suit, Anomaly Hood, Latex Gloves AND Science Goggles, you will have

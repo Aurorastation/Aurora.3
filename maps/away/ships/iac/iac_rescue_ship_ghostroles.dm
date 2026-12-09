@@ -1,6 +1,7 @@
 //iac volunteers
 
 /datum/ghostspawner/human/iac_volunteer
+	starting_education = /singleton/education/offship/medical_support
 	short_name = "iac_volunteer"
 	name = "IAC Volunteer"
 	desc = "Crew the IAC Rescue Ship. Act as either a physician, surgeon, first responder (not all three), or as a fresh-faced trainee! Help those in need and respond to medical emergencies or distress calls. Try to raise funds and donations while staying out of trouble. Remember, you're a strictly neutral aid worker sworn to offer assistance to anyone who needs it! Don't get involved in interstellar politics."
@@ -60,9 +61,10 @@
 			tag.modify_tag_data()
 
 /obj/outfit/admin/iac_volunteer/get_id_access()
-	return list(/datum/access/iac_rescue_shit::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/iac_rescue_shit::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/iac_volunteer/technician
+	starting_education = /singleton/education/offship/technical_support
 	short_name = "iac_technician"
 	name = "IAC Technician"
 	desc = "Crew the IAC Rescue Ship. Act as the ship's Engineering or Pharmacy personnel (not both). Carry out ship maintenance and service damaged IPCs, or produce medications and drugs for the medical staff. Help those in need and respond to medical emergencies or distress calls. Try to raise funds and donations while staying out of trouble. Remember, you're a strictly neutral aid worker sworn to offer assistance to anyone who needs it! Don't get involved in interstellar politics."
@@ -94,6 +96,7 @@
 	)
 
 /datum/ghostspawner/human/iac_volunteer/coordinator
+	starting_education = /singleton/education/offship/doctor
 	short_name = "iac_coordinator"
 	name = "IAC Coordinator"
 	desc = "Command the IAC Rescue Ship. Act as the ship's chief doctor. Train your volunteers. Help those in need and respond to medical emergencies or distress calls. Try to raise funds and donations while staying out of trouble. Remember, you're a strictly neutral aid worker sworn to offer assistance to anyone who needs it! Don't get involved in interstellar politics."
@@ -127,4 +130,4 @@
 
 /obj/item/card/id/iac_rescue_ship
 	name = "iac ship id"
-	access = list(/datum/access/iac_rescue_shit::id, /datum/access/external_airlocks::id)
+	access = list(/datum/access/away/iac_rescue_shit::id, /datum/access/horizon/external_airlocks::id)

@@ -4,8 +4,8 @@
 	program_icon_state = "comm"
 	program_key_icon_state = "lightblue_key"
 	extended_desc = "Used to command and control the station. Can relay long-range communications."
-	required_access_run = /datum/access/heads::id
-	required_access_download = /datum/access/heads::id
+	required_access_run = /datum/access/horizon/heads::id
+	required_access_download = /datum/access/horizon/heads::id
 	requires_ntnet = TRUE
 	size = 12
 	usage_flags = PROGRAM_CONSOLE | PROGRAM_LAPTOP | PROGRAM_SILICON_AI
@@ -110,26 +110,35 @@
 					feedback_inc("alert_comms_maintGrant",1)
 					log_and_message_admins("enabled emergency maintenance access")
 		if("announce")
-			if(is_authenticated(user) && !issilicon(usr) && ntn_comm)
+			if(is_authenticated(user) && !issilicon(user) && ntn_comm)
 				if(user)
 					var/obj/item/card/id/id_card = user.GetIdCard()
 					crew_announcement.announcer = GetNameAndAssignmentFromId(id_card)
 				else
 					crew_announcement.announcer = "Unknown"
 				if(announcement_cooldown)
-					to_chat(usr, "Please allow at least one minute to pass between announcements")
+					to_chat(user, "Please allow at least one minute to pass between announcements")
 					return
-				var/input = tgui_input_text(usr, "Please write a message to announce to the [station_name()] crew.", "Priority Announcement", multiline = TRUE, encode = FALSE)
-				if(!input || computer.use_check_and_message(usr))
+				var/input = tgui_input_text(user, "Please write a message to announce to the [station_name()] crew.", "Priority Announcement", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
+				if(!input || computer.use_check_and_message(user))
 					return FALSE
-				var/was_hearing = HAS_TRAIT(computer, TRAIT_HEARING_SENSITIVE)
-				if(!was_hearing)
-					computer.become_hearing_sensitive()
-				usr.say(STRIP_HTML_FULL(input, MAX_MESSAGE_LEN))
-				if(!was_hearing)
-					computer.lose_hearing_sensitivity()
+				var/mob/living/speaker = user
+				var/datum/say_message/message = speaker.build_announcement_message(input)
+				var/announcement_text = "..."
+				if(message)
+					announcement_text = message.to_string()
+					message.message_mods[SAY_MOD_VERB] = "broadcasts"
+					speaker.send_speech(message.copy(), list(), GHOSTS_ALL_HEAR)
+				else
+					user.visible_message(
+						SPAN_NOTICE("\The [user] holds down \the [computer]'s announcement button, leaving the microphone on in an awkward silence."),
+						SPAN_NOTICE("You leave the microphone on in an awkward silence..."),
+						vision_distance = 4,
+						visible_message_flags = LOCAL_MESSAGE | EMOTE_MESSAGE,
+						emote_message = "<b>[user]</b> leaves the microphone on in an awkward silence."
+					)
 				var/affected_zlevels = GetConnectedZlevels(GET_Z(computer))
-				crew_announcement.Announce(computer.registered_message, zlevels = affected_zlevels)
+				crew_announcement.Announce(nl2br(announcement_text), msg_sanitized = TRUE, zlevels = affected_zlevels)
 				set_announcement_cooldown(TRUE)
 				addtimer(CALLBACK(src, PROC_REF(set_announcement_cooldown), FALSE), 600) //One minute cooldown
 		if("message")
@@ -218,7 +227,7 @@
 					if(!computer.nano_printer.print_text(params["contents"], params["title"]))
 						to_chat(usr, SPAN_WARNING("Hardware error: Printer was unable to print the file. It may be out of paper."))
 					else
-						computer.visible_message(SPAN_NOTICE("\The [computer] prints out paper."))
+						computer.visible_message(SPAN_NOTICE("\The [computer] prints out paper."), visible_message_flags = LOCAL_MESSAGE)
 		if("toggleintercept")
 			if(is_authenticated(user) && ntn_comm)
 				if(computer?.nano_printer)

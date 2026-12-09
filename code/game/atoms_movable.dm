@@ -31,6 +31,16 @@
 	var/moved_recently = 0
 	var/atom/movable/pulledby = null
 
+	/// Default speech attribution; punctuation and language may override it.
+	var/verb_say = "says"
+	var/verb_ask = "asks"
+	var/verb_exclaim = "exclaims"
+	var/verb_whisper = "whispers"
+	var/verb_sing = "sings"
+	var/verb_yell = "yells"
+	/// Default language for non-mob speech. Override for configured devices.
+	var/speech_language = LANGUAGE_TCB
+
 	///Base name of the image used for when the item is in someone's hand. Suffixes are added to this. Doubles as legacy overlay_state.
 	var/item_state = null
 
@@ -133,6 +143,10 @@
 	. = ..()
 	ENFORCE_POSITIVE_MASS(mass)
 	update_emissive_blocker()
+
+	// Spawning directly on a turf doesn't call Entered() like movement does.
+	if(!mapload && isturf(loc) && !(z_flags & ZMM_IGNORE))
+		loc.update_above()
 
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
@@ -294,6 +308,15 @@
 	if(SEND_SIGNAL(hit_atom, COMSIG_ATOM_PREHITBY, src, throwingdatum) & COMSIG_HIT_PREVENTED)
 		return
 	SEND_SIGNAL(src, COMSIG_MOVABLE_IMPACT, hit_atom, throwingdatum)
+	if(isliving(src) && isobj(hit_atom))
+		var/obj/obstacle = hit_atom
+		if(obstacle.density && obstacle.anchored)
+			var/mob/living/thrown_mob = src
+			var/impact_speed = throwingdatum ? throwingdatum.speed : THROWFORCE_SPEED_DIVISOR
+			if(istype(obstacle, /obj/structure/window))
+				thrown_mob.turf_collision(obstacle, impact_speed, SFX_GLASS_CRACK)
+			else
+				thrown_mob.turf_collision(obstacle, impact_speed)
 	return hit_atom.hitby(src, throwingdatum=throwingdatum, hitpush=hitpush)
 
 //decided whether a movable atom being thrown can pass through the turf it is in.
@@ -563,15 +586,8 @@
 	loc.Entered(src, oldloc)
 	Moved(oldloc, get_dir(oldloc, destination), TRUE)
 
-	//Zmimic
 	if(bound_overlay)
-		// The overlay will handle cleaning itself up on non-openspace turfs.
-		if (isturf(destination))
-			bound_overlay.forceMove(get_step(src, UP))
-			if (dir != bound_overlay.dir)
-				bound_overlay.set_dir(dir)
-		else	// Not a turf, so we need to destroy immediately instead of waiting for the destruction timer to proc.
-			qdel(bound_overlay)
+		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
@@ -590,6 +606,11 @@
  **/
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
+
+	// Pulling only applies on turfs. Mob swapping must never follow a pulled atom into a container.
+	if(!isturf(loc) && ismob(pulledby))
+		var/mob/puller = pulledby
+		puller.stop_pulling()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
@@ -1066,7 +1087,7 @@
 /atom/movable/proc/begin_falling(var/lastloc, var/below)
 	return
 
-/atom/movable/proc/show_message(msg, type, alt, alt_type) //Message, type of message (1 or 2), alternative message, alt message type (1 or 2)
+/atom/movable/proc/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	return
 
 /**
@@ -1176,21 +1197,11 @@
 	if(oldarea != newarea)
 		newarea.Entered(src, oldarea)
 
-	// Openturf.
 	if(bound_overlay)
-		// The overlay will handle cleaning itself up on non-openspace turfs.
-		bound_overlay.forceMove(get_step(src, UP))
-		if(bound_overlay.dir != dir)
-			bound_overlay.set_dir(dir)
+		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
-
-	//Mimics
-	if(bound_overlay)
-		bound_overlay.forceMove(get_step(src, UP))
-		if(bound_overlay.dir != dir)
-			bound_overlay.set_dir(dir)
 
 	src.move_speed = world.time - src.l_move_time
 	src.l_move_time = world.time
@@ -1208,6 +1219,9 @@
 
 	if(!loc || !newloc)
 		return FALSE
+
+	if(glide_size_override)
+		set_glide_size(glide_size_override)
 
 	if(loc != newloc)
 		if (!(direct & (direct - 1))) //Cardinal move
@@ -1299,9 +1313,11 @@
 	set_light_color(color)
 
 /**
- * Called when a movable is moved by a shuttle. Eventually, God willing, replace this with the TG shuttle version.
+ * Called when a movable is moved by a shuttle.
  */
-/atom/movable/proc/afterShuttleMove(obj/effect/shuttle_landmark/destination)
+/atom/movable/proc/afterShuttleMove(obj/effect/shuttle_landmark/destination, rotation = 0)
+	if(rotation && isturf(loc))
+		shuttleRotate(rotation)
 	if(light)
 		update_light()
 

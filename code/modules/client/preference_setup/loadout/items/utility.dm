@@ -1,7 +1,7 @@
 /datum/gear/utility
 	display_name = "clipboard"
 	path = /obj/item/clipboard
-	sort_category = "Utility"
+	misc_tags = list("Utility")
 
 /datum/gear/utility/briefcase
 	display_name = "briefcase selection"
@@ -43,6 +43,12 @@
 	folders["yellow folder"] = /obj/item/folder/yellow
 	gear_tweaks += new /datum/gear_tweak/path(folders)
 
+/datum/gear/utility/colorable_folder
+	display_name = "colorable folder"
+	description = "Holds loose sheets of paper and is a bureaucrat's best friend."
+	path = /obj/item/folder/colorable
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
 /datum/gear/utility/journal
 	display_name = "journal"
 	description = "A journal, kind of like a folder, but bigger! And personal."
@@ -58,7 +64,7 @@
 /datum/gear/utility/stickynote
 	display_name = "sticky note pad"
 	description = "A pad full of sticky notes, to stick notes to places with."
-	path = /obj/item/paper/stickynotes/pad
+	path = /obj/item/stickynote_pad
 	flags = GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/utility/fountainpen
@@ -115,6 +121,10 @@
 /datum/gear/utility/camera
 	display_name = "camera"
 	path = /obj/item/camera
+
+/datum/gear/utility/digital_camera
+	display_name = "digital camera"
+	path = /obj/item/camera/digital
 
 /datum/gear/utility/himeo_kit
 	display_name = "himean voidsuit kit"

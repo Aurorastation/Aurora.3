@@ -101,6 +101,17 @@ This saves us from having to call add_fingerprint() any time something is put in
 		if(slot_pants)
 			return has_organ(BP_GROIN) || has_organ(BP_L_LEG) || has_organ(BP_R_LEG)
 
+/// Drops the items that need a uniform or pants to stay on: pocket contents, ID and belt.
+/mob/living/carbon/human/proc/drop_waist_items()
+	if (r_store)
+		drop_from_inventory(r_store)
+	if (l_store)
+		drop_from_inventory(l_store)
+	if (wear_id)
+		drop_from_inventory(wear_id)
+	if (belt)
+		drop_from_inventory(belt)
+
 /mob/living/carbon/human/u_equip(obj/W as obj)
 	if(!W)	return 0
 
@@ -128,14 +139,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 		if (update_uniform)
 			update_inv_w_uniform(0)
 	else if (W == w_uniform)
-		if (r_store)
-			drop_from_inventory(r_store)
-		if (l_store)
-			drop_from_inventory(l_store)
-		if (wear_id)
-			drop_from_inventory(wear_id)
-		if (belt)
-			drop_from_inventory(belt)
+		if (!pants) // pants can hold these on their own
+			drop_waist_items()
 		w_uniform = null
 		update_inv_w_uniform()
 	else if (W == gloves)
@@ -145,6 +150,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 		wrists = null
 		update_inv_wrists()
 	else if (W == pants)
+		if (!w_uniform) // nothing else left to hold these
+			drop_waist_items()
 		pants = null
 		update_inv_pants()
 	else if (W == glasses)

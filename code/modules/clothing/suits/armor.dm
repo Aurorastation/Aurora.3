@@ -46,6 +46,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 		..()
 
 /obj/item/clothing/suit/armor/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/radio/headset/wrist/clip))
+		return ..()
 	..()
 	if(istype(attacking_item, /obj/item/clothing/accessory/armor_plate))
 		if(attacking_item in accessories) //We already attached this. Don't try to put it in our pockets
@@ -59,9 +61,12 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 	if (pockets)
 		pockets.emp_act(severity)
 
-/obj/item/clothing/suit/armor/hear_talk(mob/M, var/msg, verb, datum/language/speaking)
+/obj/item/clothing/suit/armor/hear_talk(atom/movable/M, var/msg, verb, datum/language/speaking, datum/say_message/say_message = null)
 	if (pockets)
-		pockets.hear_talk(M, msg, verb, speaking)
+		if(say_message)
+			pockets.Hear(say_message)
+		else
+			pockets.hear_talk(M, msg, verb, speaking)
 	..()
 
 /obj/item/clothing/suit/armor/vest
@@ -190,6 +195,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 	return ..()
 
 /obj/item/clothing/suit/armor/tactical/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/radio/headset/wrist/clip))
+		return ..()
 	..()
 	holster.attackby(attacking_item, user)
 

@@ -80,6 +80,15 @@
 		beaker = null
 	return ..()
 
+/obj/structure/machinery/atmospherics/unary/cryo_cell/relaymove(mob/living/user, direction)
+	// Disable vent crawling, derived from atmospherics parent type
+	SHOULD_CALL_PARENT(FALSE)
+	return
+
+/obj/structure/machinery/atmospherics/unary/cryo_cell/can_crawl_through()
+	// Disable vent crawling, derived from atmospherics parent type
+	return FALSE
+
 /obj/structure/machinery/atmospherics/unary/cryo_cell/atmos_init()
 	if(node) return
 	var/node_connect = dir
@@ -250,7 +259,7 @@
 			return TRUE
 
 		user.visible_message(SPAN_NOTICE("[user] starts putting [L] into [src]."),
-								SPAN_NOTICE("You start putting [L] into [src]."), range = 3)
+								SPAN_NOTICE("You start putting [L] into [src]."), vision_distance = 3)
 
 		if(do_mob(user, L, 30, needhand = 0))
 			for(var/mob/living/carbon/slime/M in range(1, L))
@@ -259,7 +268,7 @@
 					return TRUE
 			if(put_mob(L))
 				user.visible_message(SPAN_NOTICE("[user] puts [L] into [src]."),
-										SPAN_NOTICE("You put [L] into [src]."), range = 3)
+										SPAN_NOTICE("You put [L] into [src]."), vision_distance = 3)
 				qdel(attacking_item)
 				addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon)), 2.5 SECONDS)
 
@@ -289,11 +298,11 @@
 
 	if(L == user)
 		user.visible_message(SPAN_NOTICE("[user] starts climbing into [src]."),
-								SPAN_NOTICE("<span class='notice'>You start climbing into [src]."), range = 3)
+								SPAN_NOTICE("<span class='notice'>You start climbing into [src]."), vision_distance = 3)
 
 	else
 		user.visible_message(SPAN_NOTICE("[user] starts putting [L] into the cryopod."),
-								SPAN_NOTICE("<span class='notice'>You start putting [L] into [src]."), range = 3)
+								SPAN_NOTICE("<span class='notice'>You start putting [L] into [src]."), vision_distance = 3)
 
 	if (do_mob(user, L, 30, needhand = 0))
 		if (bucklestatus == 2)
@@ -302,11 +311,11 @@
 		if(put_mob(L))
 			if(L == user)
 				user.visible_message(SPAN_NOTICE("[user] climbs into [src]."),
-										SPAN_NOTICE("<span class='notice'>You climb into [src]."), range = 3)
+										SPAN_NOTICE("<span class='notice'>You climb into [src]."), vision_distance = 3)
 
 			else
 				user.visible_message(SPAN_NOTICE("[user] puts [L] into [src]."),
-										SPAN_NOTICE("<span class='notice'>You put [L] into [src]."), range = 3)
+										SPAN_NOTICE("<span class='notice'>You put [L] into [src]."), vision_distance = 3)
 
 				if(user.pulling == L)
 					user.pulling = null
@@ -457,7 +466,7 @@
 	if (usr.stat != 0)
 		return
 	usr.visible_message(SPAN_NOTICE("[usr] climbs into [src]."),
-						SPAN_NOTICE("You climb into [src]."), range = 3)
+						SPAN_NOTICE("You climb into [src]."), vision_distance = 3)
 
 	put_mob(usr)
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon)), 2.5 SECONDS)
