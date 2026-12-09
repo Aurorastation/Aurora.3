@@ -1,14 +1,6 @@
 // This file contains assets for the Tau Ceti Armed Forces.
 
 // Generic
-/obj/item/clothing/pants/tcaf
-	name = "\improper TCAF uniform pants"
-	desc = "A pair of two-tone trousers, blue on the inside and black on the outside, issued to Tau Ceti Armed Forces service members."
-	icon = 'icons/obj/item/clothing/under/human/biesel/tcaf_uniform.dmi'
-	contained_sprite = TRUE
-	icon_state = "tcaf_trousers"
-	item_state = "tcaf_trousers"
-
 /obj/item/clothing/gloves/tcaf
 	name = "\improper TCAF combat gloves"
 	desc = "A pair of khaki tactical gloves with reinforcement at the knuckles and an adjustable strap at the wrist. Designed for use by the TCAF's Republic Espatiers and Home Defence Forces."
@@ -54,6 +46,13 @@ ABSTRACT_TYPE(/obj/item/clothing/under/tcaf)
 	icon_state = "tcaf_raf_foreign_legion"
 	item_state = "tcaf_raf_foreign_legion"
 	worn_state = "tcaf_raf_foreign_legion"
+
+/obj/item/clothing/under/tcaf/crew/espatier
+	name = "\improper TCAF espatier jumpsuit"
+	desc = "A black jumpsuit with blue accenting. Issued to the espatiers of the TCAF's Republic Astroforce."
+	icon_state = "tcaf_raf_espatier"
+	item_state = "tcaf_raf_espatier"
+	worn_state = "tcaf_raf_espatier"
 
 // Crew Shirts
 /obj/item/clothing/under/dressshirt/tcaf/crew

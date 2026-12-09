@@ -930,20 +930,10 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	republic_of_biesel_bodyguard_accessories["TCAF Lgn/I rank medallions"] = /obj/item/clothing/accessory/tcaf/medallion/immunis
 	gear_tweaks += new /datum/gear_tweak/path(republic_of_biesel_bodyguard_accessories)
 
-/datum/gear/faction/tcaf_pants
-	display_name = "TCAF pants"
-	description = "A pair of two-tone trousers, blue on the inside and black on the outside, issued to Tau Ceti Armed Forces service members."
-	path = /obj/item/clothing/pants/tcaf
-	slot = slot_pants
-	faction = "Independent"
-	allowed_roles = list("Diplomatic Bodyguard")
-	origin_restriction = ORIGINS_BIESEL
-	flags = null
-
-/datum/gear/faction/espatier_shirt
-	display_name = "TCAF espatier shirt"
-	description = "A black longsleeved shirt issued to the espatiers of the TCAF's Republic Astroforce."
-	path = /obj/item/clothing/under/dressshirt/tcaf/espatier
+/datum/gear/faction/espatier_uniform
+	display_name = "TCAF espatier uniform"
+	description = "A black and blue uniform issued to the espatiers of the TCAF's Republic Astroforce."
+	path = /obj/item/clothing/under/tcaf/crew/espatier
 	slot = slot_w_uniform
 	faction = "Independent"
 	allowed_roles = list("Diplomatic Bodyguard")
