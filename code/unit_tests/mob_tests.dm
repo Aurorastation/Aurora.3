@@ -1616,8 +1616,11 @@
 	second_target.mass = user.get_lift_capacity() * 3
 	var/obj/item/grab/first = new(user, first_target, /singleton/grab/simple)
 	var/obj/item/grab/duplicate = new(user, first_target, /singleton/grab/simple, TRUE)
-	var/obj/item/grab/second = new(user, second_target, /singleton/grab/simple, TRUE)
-	var/obj/item/grab/self = new(user, user, /singleton/grab/simple, TRUE)
+	// Automatic placement stays in the selected pair; fill extra slots explicitly.
+	user.select_held_item_slot("test_hand_3")
+	var/obj/item/grab/second = new(user, second_target, /singleton/grab/simple)
+	user.select_held_item_slot("test_hand_4")
+	var/obj/item/grab/self = new(user, user, /singleton/grab/simple)
 	TEST_ASSERT(!QDELETED(first) && !QDELETED(duplicate) && !QDELETED(second) && !QDELETED(self), "Could not establish the load fixtures.")
 	var/expected = user.get_load_movement_delay(first_target) + user.get_load_movement_delay(second_target)
 	TEST_ASSERT_EQUAL(user.get_grab_load_movement_delay(), expected, "Multiple grips or a self-grip counted a physical load twice.")
