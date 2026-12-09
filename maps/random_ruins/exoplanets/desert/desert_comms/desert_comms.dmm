@@ -91,7 +91,7 @@
 	dir = 6;
 	pixel_y = 3
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/desert_comms)
 "cP" = (

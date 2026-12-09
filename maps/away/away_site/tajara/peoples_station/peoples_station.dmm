@@ -127,7 +127,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -307,7 +307,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -382,7 +382,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/peoples_station_transport)
 "bB" = (
@@ -555,7 +555,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -689,7 +689,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -968,7 +968,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1241,7 +1241,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -1313,7 +1313,7 @@
 	name = "Crew Hangar";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -1908,7 +1908,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2208,7 +2208,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	temperature = 278.15
 	},
@@ -2373,7 +2373,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -2466,7 +2466,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2519,7 +2519,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2622,7 +2622,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2681,7 +2681,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2828,7 +2828,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3327,7 +3327,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3352,7 +3352,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3456,7 +3456,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3481,7 +3481,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -3501,7 +3501,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -4173,7 +4173,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4307,7 +4307,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -4393,7 +4393,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -4472,7 +4472,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4634,7 +4634,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/peoples_station_transport)
 "qJ" = (
@@ -4887,7 +4887,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -5293,7 +5293,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/wood{
 	temperature = 278.15
 	},
@@ -5525,7 +5525,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -5784,7 +5784,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -6185,7 +6185,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -6578,7 +6578,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	temperature = 278.15
 	},
@@ -6950,7 +6950,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -7149,7 +7149,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/fang)
 "AD" = (
@@ -7307,7 +7307,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -7429,7 +7429,7 @@
 /obj/structure/machinery/atmospherics/portables_connector/aux,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -7454,7 +7454,7 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -7812,7 +7812,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8012,7 +8012,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -8097,7 +8097,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8338,7 +8338,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -8705,7 +8705,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/peoples_station_transport)
 "Gq" = (
@@ -8716,7 +8716,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8761,7 +8761,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8943,7 +8943,7 @@
 	name = "Kitchen"
 	},
 /obj/effect/floor_decal/corner/grey/diagonal,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -8963,7 +8963,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/wood{
 	temperature = 278.15
 	},
@@ -9085,7 +9085,7 @@
 /obj/structure/machinery/atmospherics/portables_connector/aux,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/door/window/southleft,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -9197,7 +9197,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9436,7 +9436,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9667,7 +9667,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9825,7 +9825,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/peoples_station_transport)
 "Lq" = (
@@ -9847,7 +9847,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9967,7 +9967,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -10319,7 +10319,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -10578,7 +10578,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -10997,7 +10997,7 @@
 	name = "Ammunition Storage";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -11267,7 +11267,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/peoples_station_transport)
 "QX" = (
@@ -11415,7 +11415,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -11487,7 +11487,7 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/pra,
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -11742,7 +11742,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12292,7 +12292,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	name = "cooled floor";
 	temperature = 278
@@ -12477,7 +12477,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12905,7 +12905,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12963,7 +12963,7 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -13036,7 +13036,7 @@
 	id_tag = "peoples_station_transport_dock";
 	pixel_y = 25
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -13471,7 +13471,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -13526,7 +13526,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},

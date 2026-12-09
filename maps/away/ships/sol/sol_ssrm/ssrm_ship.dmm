@@ -158,7 +158,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/safe_room)
 "aCd" = (
@@ -1102,7 +1102,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/port_battery)
 "cuR" = (
@@ -1408,7 +1408,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/starboard_battery)
 "dcV" = (
@@ -1446,7 +1446,7 @@
 	name = "Pharmacy";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/infirmary)
 "dhF" = (
@@ -1661,7 +1661,7 @@
 	name = "Docking Port";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/docking_port)
 "dEU" = (
@@ -1759,7 +1759,7 @@
 	dir = 2;
 	name = "Infirmary"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/infirmary)
 "dKX" = (
@@ -1790,7 +1790,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/eva_preperation)
 "dPz" = (
@@ -2226,7 +2226,7 @@
 	name = "Port Magazine";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/port_gunnery)
 "ewW" = (
@@ -2564,7 +2564,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/garage)
 "fka" = (
@@ -2927,7 +2927,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/meter,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/ssrm_corvette/engineering)
 "fWG" = (
@@ -3045,7 +3045,7 @@
 /obj/structure/machinery/door/window{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/ssrm_corvette/canteen)
 "gjo" = (
@@ -3395,7 +3395,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/head)
 "gSP" = (
@@ -3569,7 +3569,7 @@
 	name = "Captain's Cabin";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/captain_cabin)
 "hqY" = (
@@ -3749,7 +3749,7 @@
 	name = "Infirmary";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/infirmary)
 "hMI" = (
@@ -3819,7 +3819,7 @@
 /obj/effect/floor_decal/industrial/outline_segment/grey{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor,
 /area/ship/ssrm_corvette/docking_port)
 "hTa" = (
@@ -3928,7 +3928,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/infirmary)
 "icA" = (
@@ -3990,7 +3990,7 @@
 "inf" = (
 /obj/effect/floor_decal/industrial/hatch/engineering,
 /obj/structure/machinery/vending/tool,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/engineering)
 "inu" = (
@@ -4076,7 +4076,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/port_thrusters)
 "iwE" = (
@@ -4387,7 +4387,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/bunks)
 "iXb" = (
@@ -4724,7 +4724,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/port_gunnery)
 "kaR" = (
@@ -4839,7 +4839,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/meter,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/ssrm_corvette/atmospherics)
 "kxJ" = (
@@ -5031,7 +5031,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/atmospherics)
 "kSe" = (
@@ -5111,7 +5111,7 @@
 	dir = 10;
 	pixel_y = -1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/cic)
 "laP" = (
@@ -5149,7 +5149,7 @@
 /obj/structure/machinery/door/blast/regular/open{
 	id = "ssrm_reactor"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/reactor)
 "ldU" = (
@@ -5309,7 +5309,7 @@
 	pixel_x = 7;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/reactor)
 "lsg" = (
@@ -5414,7 +5414,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/armoury)
 "lGF" = (
@@ -5928,7 +5928,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/starboard_gunnery)
 "mMN" = (
@@ -6282,7 +6282,7 @@
 /obj/effect/floor_decal/industrial/outline_corner/grey{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/ssrm_corvette/docking_port)
 "nBW" = (
@@ -6465,7 +6465,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/atmospherics)
 "nVK" = (
@@ -6640,7 +6640,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/garage)
 "opd" = (
@@ -7202,7 +7202,7 @@
 	pixel_y = 2;
 	pixel_x = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/captain_cabin)
 "pTu" = (
@@ -7284,7 +7284,7 @@
 	name = "Secure Storage";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/safe_room)
 "qcA" = (
@@ -7487,7 +7487,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/head)
 "qHm" = (
@@ -7554,7 +7554,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/plating,
 /area/ship/ssrm_corvette/docking_port)
 "qSe" = (
@@ -7592,7 +7592,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/cryo)
 "qXz" = (
@@ -7888,7 +7888,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	pixel_y = 3
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/crew_lounge)
 "rIN" = (
@@ -8060,7 +8060,7 @@
 	dir = 4;
 	id = "ssrm_bridge_lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/cic)
 "sri" = (
@@ -8079,7 +8079,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/brig)
 "sru" = (
@@ -8388,7 +8388,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette)
 "tra" = (
@@ -8426,7 +8426,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/reactor)
 "txv" = (
@@ -8759,7 +8759,7 @@
 	dir = 8;
 	name = "Mess Hall"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/canteen)
 "upw" = (
@@ -9394,7 +9394,7 @@
 "vGl" = (
 /obj/structure/table/steel,
 /obj/structure/machinery/door/window/desk,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/armoury)
 "vIs" = (
@@ -9453,7 +9453,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/starboard_thrusters)
 "vOO" = (
@@ -9563,7 +9563,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/captain_office)
 "vXZ" = (
@@ -9666,7 +9666,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/engineering)
 "wfR" = (
@@ -9696,7 +9696,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/captain_cabin)
 "wfT" = (
@@ -9711,7 +9711,7 @@
 	dir = 1;
 	id_tag = "cpo_door"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/cpo_cabin)
 "wgo" = (
@@ -10179,7 +10179,7 @@
 	d1 = 1;
 	d2 = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/synthroom)
 "xkU" = (
@@ -10288,7 +10288,7 @@
 	name = "Starboard Magazine";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ssrm_corvette/starboard_gunnery)
 "xzH" = (
@@ -10479,7 +10479,7 @@
 	name = "Door Bolt";
 	id = "cap_office"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/carpet/darkblue,
 /area/ship/ssrm_corvette/captain_office)
 "xRX" = (
@@ -10617,7 +10617,7 @@
 	name = "Bridge";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ssrm_corvette/cic)
 "yeM" = (

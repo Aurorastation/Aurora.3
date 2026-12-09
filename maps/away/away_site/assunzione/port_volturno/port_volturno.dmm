@@ -77,7 +77,7 @@
 /obj/item/gun/energy/taser,
 /obj/item/gun/energy/taser,
 /obj/item/gun/energy/taser,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark,
 /area/port_volturno/interior/police/brig)
 "acM" = (
@@ -1739,7 +1739,7 @@
 	pixel_x = 26
 	},
 /obj/effect/decal/rolling_fog,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/exoplanet/assunzione,
 /area/port_volturno/interior/maintenance)
 "brX" = (
@@ -1927,7 +1927,7 @@
 	pixel_y = -32
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/maple,
 /area/port_volturno/interior/riad)
 "bzx" = (
@@ -2163,7 +2163,7 @@
 	req_one_access = null
 	},
 /obj/effect/floor_decal/corner/mauve/diagonal,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/clinic)
 "bHE" = (
@@ -2219,7 +2219,7 @@
 	pixel_x = 20;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police/brig)
 "bII" = (
@@ -2433,7 +2433,7 @@
 	dir = 1
 	},
 /obj/effect/decal/rolling_fog,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/assunzione/flat,
 /area/port_volturno/exterior)
 "bQN" = (
@@ -4344,7 +4344,7 @@
 	pixel_y = 4
 	},
 /obj/effect/floor_decal/industrial/warning,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/dark/full,
 /area/port_volturno/interior/witch_hand/bar)
 "dbx" = (
@@ -4397,7 +4397,7 @@
 /obj/item/storage/belt/security/full,
 /obj/item/storage/belt/security/full,
 /obj/item/storage/belt/security/full,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark,
 /area/port_volturno/interior/police/brig)
 "dcp" = (
@@ -4913,7 +4913,7 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police/brig)
 "dso" = (
@@ -5821,7 +5821,7 @@
 	pixel_y = 24;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/lino,
 /area/port_volturno/interior/minimart)
 "dVk" = (
@@ -5988,7 +5988,7 @@
 	pixel_y = -2;
 	pixel_x = 7
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/carpet/lightblue,
 /area/port_volturno/interior/police/overseer)
 "eaV" = (
@@ -6375,7 +6375,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = null
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/hotel)
 "eqg" = (
@@ -7167,7 +7167,7 @@
 	pixel_y = 1
 	},
 /obj/structure/machinery/door/window/desk/northright,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/clothing_store)
 "eXf" = (
@@ -7299,7 +7299,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/window/northleft,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/birch,
 /area/port_volturno/interior/liquor_store)
 "faV" = (
@@ -7561,7 +7561,7 @@
 	name = "Store Shutters";
 	pixel_y = -19
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/exoplanet/assunzione,
 /area/port_volturno/interior/maintenance)
 "fiG" = (
@@ -9109,7 +9109,7 @@
 /obj/structure/machinery/door/blast/shutters{
 	id = "police1"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police)
 "gpz" = (
@@ -9972,7 +9972,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/port_volturno/interior/hotel)
 "gTV" = (
@@ -10701,7 +10701,7 @@
 	pixel_y = 27;
 	pixel_x = 26
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police/brig)
 "htL" = (
@@ -10971,7 +10971,7 @@
 /obj/structure/machinery/light/spot{
 	pixel_y = -2
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/freezer,
 /area/port_volturno/interior/clinic/pharmacy)
 "hDF" = (
@@ -12106,7 +12106,7 @@
 "izk" = (
 /obj/structure/table/stone/marble,
 /obj/structure/machinery/door/window/desk/southright,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/port_volturno/interior/music_store)
 "izv" = (
@@ -12124,7 +12124,7 @@
 	id = "police3";
 	name = "Armory and Equipment"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/police/brig)
 "izA" = (
@@ -12398,7 +12398,7 @@
 	dir = 5
 	},
 /obj/effect/decal/rolling_fog,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/grass1/no_edge,
 /area/port_volturno/exterior)
 "iLE" = (
@@ -13047,7 +13047,7 @@
 	dir = 4;
 	id_tag = "cell1"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/police/brig)
 "jhq" = (
@@ -13423,7 +13423,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = null
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/clinic)
 "jBx" = (
@@ -13441,7 +13441,7 @@
 	pixel_x = -20
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/riad)
 "jCN" = (
@@ -14021,7 +14021,7 @@
 	dir = 1;
 	pixel_x = -1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/ridged,
 /area/port_volturno/interior/stafylia)
 "jZy" = (
@@ -15338,7 +15338,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/door/window/desk/northleft,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/clothing_store)
 "kOd" = (
@@ -15600,7 +15600,7 @@
 	pixel_y = 24;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/white,
 /area/port_volturno/interior/minimart)
 "kTZ" = (
@@ -15766,7 +15766,7 @@
 	dir = 4;
 	pixel_x = 19
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/exoplanet/assunzione,
 /area/port_volturno/interior/maintenance)
 "kYT" = (
@@ -17095,7 +17095,7 @@
 /area/port_volturno/exterior)
 "lRu" = (
 /obj/structure/machinery/door/window/northright,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/birch,
 /area/port_volturno/interior/liquor_store)
 "lRM" = (
@@ -17317,7 +17317,7 @@
 	id = "assun_police_spaceport";
 	name = "Safety Shutter"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/spaceport/security_office)
 "mat" = (
@@ -17452,7 +17452,7 @@
 	pixel_x = -8;
 	pixel_y = 11
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/spaceport/security_office)
 "meu" = (
@@ -17672,7 +17672,7 @@
 /obj/structure/machinery/door/blast/shutters{
 	id = "mechanic1"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/robotics)
 "moP" = (
@@ -17751,7 +17751,7 @@
 /obj/effect/landmark/minimap_poi{
 	name = "Liquor Store"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/birch,
 /area/port_volturno/interior/liquor_store)
 "msj" = (
@@ -18636,7 +18636,7 @@
 	dir = 4;
 	req_one_access = null
 	},
-/obj/effect/map_effect/marker/access/req_one/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/hotel)
 "neV" = (
@@ -18955,7 +18955,7 @@
 	},
 /obj/effect/decal/rolling_fog,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/assunzione/flat,
 /area/port_volturno/exterior)
 "nps" = (
@@ -19310,7 +19310,7 @@
 	dir = 4;
 	id_tag = "cell2"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/police/brig)
 "nDw" = (
@@ -19625,7 +19625,7 @@
 	pixel_x = -10;
 	pixel_y = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/maple,
 /area/port_volturno/interior/clothing_store)
 "nNO" = (
@@ -19792,7 +19792,7 @@
 	pixel_x = -7
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police)
 "nTf" = (
@@ -22587,7 +22587,7 @@
 	door_color = "#46334d";
 	name = "Spaceport Security Office"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/concrete,
 /area/port_volturno/interior/parking)
 "pEn" = (
@@ -25619,7 +25619,7 @@
 	pixel_x = -5;
 	pixel_y = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/port_volturno/interior/music_store)
 "rLc" = (
@@ -25761,7 +25761,7 @@
 	pixel_x = 20;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police/brig)
 "rQd" = (
@@ -25929,7 +25929,7 @@
 	name = "igs - assunzione_cop";
 	identifier = "assunzione_cop"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/wood/maple,
 /area/port_volturno/interior/police)
 "rVp" = (
@@ -26046,7 +26046,7 @@
 	pixel_x = 20;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/port_volturno/interior/police/brig)
 "rZh" = (
@@ -26065,7 +26065,7 @@
 	req_one_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/freezer,
 /area/port_volturno/interior/clinic/pharmacy)
 "sbL" = (
@@ -26358,7 +26358,7 @@
 	door_color = "#46334d";
 	name = "Spaceport Security Office"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/police)
 "slz" = (
@@ -26901,7 +26901,7 @@
 /obj/item/taperoll/police,
 /obj/item/taperoll/police,
 /obj/item/taperoll/police,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police/brig)
 "sKP" = (
@@ -27284,7 +27284,7 @@
 	pixel_y = -35;
 	pixel_x = 7
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/wood/maple,
 /area/port_volturno/interior/police)
 "sWV" = (
@@ -27691,7 +27691,7 @@
 	pixel_y = 5;
 	pixel_x = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/maple,
 /area/port_volturno/interior/clothing_store)
 "tpP" = (
@@ -27781,7 +27781,7 @@
 	dir = 8;
 	pixel_x = -20
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/port_volturno/interior/stafylia)
 "tsR" = (
@@ -28334,7 +28334,7 @@
 	dir = 4;
 	pixel_x = 20
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/ridged,
 /area/port_volturno/interior/stafylia)
 "tKe" = (
@@ -28780,7 +28780,7 @@
 /obj/structure/machinery/door/window/eastright{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/port_volturno/interior/music_store)
 "tXs" = (
@@ -29559,7 +29559,7 @@
 "uvY" = (
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/robotics)
 "uwu" = (
@@ -30303,7 +30303,7 @@
 	dir = 4;
 	id_tag = "cell4"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/police/brig)
 "uXF" = (
@@ -30686,7 +30686,7 @@
 /obj/structure/machinery/door/blast/shutters{
 	id = "mechanic1"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/robotics)
 "vop" = (
@@ -30740,7 +30740,7 @@
 	dir = 4;
 	pixel_x = 22
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/port_volturno/interior/music_store)
 "vqh" = (
@@ -31133,7 +31133,7 @@
 	door_color = "#46334d";
 	name = "Spaceport Security Office"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/spaceport/security_office)
 "vDZ" = (
@@ -31218,7 +31218,7 @@
 /obj/structure/machinery/door/blast/shutters{
 	id = "police1"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/port_volturno/interior/police)
 "vHM" = (
@@ -31619,7 +31619,7 @@
 	dir = 4;
 	name = "Infirmary"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/clinic)
 "wbc" = (
@@ -31972,7 +31972,7 @@
 	dir = 4;
 	id_tag = "cell3"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/police/brig)
 "wpx" = (
@@ -32054,7 +32054,7 @@
 /obj/structure/machinery/door/window/southright,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/white,
 /area/port_volturno/interior/minimart)
 "wri" = (
@@ -32867,7 +32867,7 @@
 	name = "Store Shutters";
 	pixel_y = -20
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/assunzione/flat,
 /area/port_volturno/interior)
 "wVD" = (
@@ -33038,7 +33038,7 @@
 	pixel_y = 32;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/birch,
 /area/port_volturno/interior/liquor_store)
 "xcO" = (
@@ -33643,7 +33643,7 @@
 	dir = 8;
 	pixel_x = -20
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood/maple,
 /area/port_volturno/interior/riad)
 "xEu" = (
@@ -33876,7 +33876,7 @@
 	dir = 1;
 	pixel_x = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/assunzione,
 /area/port_volturno/exterior)
 "xMN" = (
@@ -33894,7 +33894,7 @@
 	id = "assun_police_spaceport";
 	name = "Safety Shutter"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/cargo/brass/full,
 /area/port_volturno/interior/spaceport/security_office)
 "xMR" = (

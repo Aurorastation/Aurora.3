@@ -559,6 +559,10 @@
 		potential_viewers += user
 
 	for(var/mob/living/onlooker in potential_viewers)
+		if(ishuman(onlooker))
+			var/mob/living/carbon/human/human = onlooker
+			if(human.get_equipment_flash_protection() >= FLASH_PROTECTION_MAJOR)
+				continue
 		// Someone sharing the arc's turf cannot meaningfully look away from it.
 		if(get_turf(onlooker) == welding_turf || (onlooker.dir & get_dir(onlooker, welding_turf)))
 			onlooker.flash_act(FLASH_PROTECTION_MAJOR)
@@ -746,6 +750,9 @@
 	origin_tech = list(TECH_MATERIAL = 1, TECH_ENGINEERING = 2)
 	matter = list(MATERIAL_STEEL = 150)
 	attack_verb = list("bashed", "battered", "bludgeoned", "whacked")
+	usesound = 'sound/items/wrench.ogg'
+	drop_sound = 'sound/items/drop/wrench.ogg'
+	pickup_sound = 'sound/items/pickup/wrench.ogg'
 	tool_behaviour = TOOL_PIPEWRENCH
 
 /obj/item/pipewrench/Initialize()

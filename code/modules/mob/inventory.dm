@@ -179,15 +179,24 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	if(.)
 		return
 
-	var/obj/item/organ/internal/augment/tesla_device/pda/augment = internal_organs_by_name[BP_AUG_TESLA_PDA]
-	if(augment?.internal_pda)
-		return augment.internal_pda
+	for(var/obj/item/modular_computer/internal_pda in get_internal_pdas())
+		return internal_pda
 
 	if(istype(wear_id, /obj/item/modular_computer))
 		return wear_id
 
 	if(istype(wrists, /obj/item/modular_computer))
 		return wrists
+
+/// Returns every internal PDA installed in this human.
+/mob/living/carbon/human/proc/get_internal_pdas()
+	. = list()
+	var/obj/item/organ/internal/augment/tesla_device/pda/augment = internal_organs_by_name[BP_AUG_TESLA_PDA]
+	if(augment?.internal_pda)
+		. += augment.internal_pda
+	var/obj/item/organ/internal/machine/wireless_access/wireless_access = internal_organs_by_name[BP_WIRELESS_ACCESS]
+	if(wireless_access?.internal_pda)
+		. += wireless_access.internal_pda
 
 //Returns the thing if it's a subtype of the requested thing, taking priority of the active hand
 /mob/proc/get_type_in_hands(var/type)
@@ -448,7 +457,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	if(istype(item, /obj/item/grab))
 		var/obj/item/grab/G = item
 		item = G.throw_held() //throw the person instead of the grab
-		if(ismob(item) && G.state >= GRAB_NECK)
+		var/is_fireman_carry = G.wielded && G.affecting?.buckled_to == src
+		if(ismob(item) && (G.state >= GRAB_NECK || is_fireman_carry))
 			var/mob/M = item
 			var/grabber_strength = get_lift_capacity()
 			var/target_mass = M.get_effective_mass()
@@ -463,8 +473,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 			if(start_T && end_T)
 				if(is_pacified())
 					to_chat(src, SPAN_NOTICE("You gently let go of [M]."))
-					src.remove_from_mob(item)
-					item.loc = src.loc
+					qdel(G)
+					M.forceMove(loc)
 					return TRUE
 				var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [get_area(start_T)]</font>"
 				var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [get_area(end_T)]</font>"

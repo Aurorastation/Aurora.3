@@ -443,7 +443,7 @@
 	name = "Power Room";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -822,7 +822,7 @@
 /obj/item/clothing/suit/space/void/mining,
 /obj/item/clothing/head/helmet/space/void/mining,
 /obj/item/gps/mining,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},
@@ -1093,7 +1093,7 @@
 /obj/item/clothing/head/helmet/space/void/mining,
 /obj/structure/machinery/light,
 /obj/item/gps/mining,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},
@@ -1641,7 +1641,7 @@
 	name = "Equipment Storage";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},
@@ -1770,7 +1770,7 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},
@@ -1787,7 +1787,7 @@
 	name = "Atmospherics";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},
@@ -1897,7 +1897,7 @@
 	name = "Smelter";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -2067,7 +2067,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},
@@ -2686,7 +2686,7 @@
 	name = "Crew Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/rust{
 	temperature = 278.15
 	},

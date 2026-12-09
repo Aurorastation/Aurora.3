@@ -1,4 +1,6 @@
 /singleton/education
+	/// Whether players can select this background in character preferences.
+	var/selectable = TRUE
 	/// The name of this education type.
 	var/name
 	/// The description of this education type. It should ideally match what's on the Aurora wiki, but from an IC point of view.

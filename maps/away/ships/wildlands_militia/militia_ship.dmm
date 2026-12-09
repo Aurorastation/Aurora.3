@@ -222,7 +222,7 @@
 /obj/structure/machinery/computer/ship/helm{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/militia_ship)
 "bdy" = (
@@ -1493,7 +1493,7 @@
 	name = "Kitchen"
 	},
 /obj/effect/floor_decal/corner/black/diagonal,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/militia_ship)
 "vDJ" = (

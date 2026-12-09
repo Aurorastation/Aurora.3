@@ -315,6 +315,10 @@
 /atom/proc/get_cell()
 	return DEVICE_NO_CELL
 
+/// Portable analyzers override this; integrated analyzer components remain free.
+/atom/proc/consume_analyzer_power(mob/user)
+	return TRUE
+
 //Checks if the item is being held by a mob, and if so, updates the held icons
 /obj/item/proc/update_held_icon()
 	if(ismob(src.loc))
@@ -438,6 +442,12 @@
 	var/storage_depth_matters = TRUE
 	if(istype(src.loc, /obj/item/storage))
 		S = src.loc
+		if(user.s_active == S)
+			if(!S.Adjacent(user))
+				S.close(user)
+				return
+			// Internal compartments can be deeper than ordinary item adjacency permits.
+			storage_depth_matters = FALSE
 		if(!S.care_about_storage_depth)
 			storage_depth_matters = FALSE
 	if(storage_depth_matters && !src.Adjacent(user))
@@ -560,7 +570,8 @@
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED, user)
 	in_inventory = FALSE
 
-	SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
+	if(user)
+		SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
 
 	user?.update_equipment_speed_mods()
 	try_make_persistent_trash()
@@ -569,6 +580,11 @@
 	SHOULD_CALL_PARENT(TRUE)
 	..()
 	try_make_persistent_trash() // Trash that gets thrown into disposal bins and ends up in the disposal areas shouldn't be persistent after all
+
+/obj/item/get_persistence_hint()
+	if(persistency_considered_trash)
+		return persistence_hint("Litter left aboard the SCCV Horizon can remain between rounds. Picking it up or putting it in storage removes it from persistence. Some areas, including disposal areas, do not preserve litter.", 3)
+	return ..()
 
 /obj/item/proc/try_make_persistent_trash()
 	SHOULD_NOT_OVERRIDE(TRUE)
@@ -779,9 +795,9 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 			if(!O || !O.is_usable() || O.is_malfunctioning())
 				return FALSE
 		if(slot_l_store, slot_r_store)
-			if(!H.w_uniform && (slot_w_uniform in mob_equip))
+			if(!H.w_uniform && !H.pants && (slot_w_uniform in mob_equip))
 				if(!disable_warning)
-					to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
+					to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
 				return 0
 			if( w_class > 2 && !(slot_flags & SLOT_POCKET) )
 				return 0
