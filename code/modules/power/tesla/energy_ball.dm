@@ -400,7 +400,7 @@
 	//Alright, we've done our loop, now lets see if was anything interesting in range
 	if(closest_atom)
 		//common stuff
-		source.Beam(closest_atom, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time= 5)
+		source.Beam(closest_atom, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time= 5, beam_datum_type = /datum/beam/held)
 		var/zapdir = get_dir(source, closest_atom)
 		if(zapdir)
 			. = zapdir
