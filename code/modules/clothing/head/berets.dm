@@ -201,14 +201,14 @@
 /obj/item/clothing/head/beret/tcaf/foreign_legion
 	name = "\improper TCAF foreign legions dress beret"
 	desc = "A bright blue, red-rimmed dress beret with a rubber insignia of a torch, surrounded by red stars. Worn by those of the Foreign Legions of one of the TCAF's service branches."
-	icon_state = "tcaf_fl_dress"
-	item_state = "tcaf_fl_dress"
+	icon_state = "tcaf_fl_dress_beret"
+	item_state = "tcaf_fl_dress_beret"
 
 /obj/item/clothing/head/beret/tcaf/foreign_legion/field
 	name = "TCAF foreign legions field beret"
 	desc = "A bright blue, red-rimmed field beret with the bronze badge of one of the TCAF's foreign legions."
-	icon_state = "tcaf_fl_field"
-	item_state = "tcaf_fl_field"
+	icon_state = "tcaf_fl_field_beret"
+	item_state = "tcaf_fl_field_beret"
 
 /obj/item/clothing/head/beret/tcaf/elite_espatier // ONLY FOR TORVALD'S STRONGEST WARRIORS
 	name = "TCAF elite espatier beret"
