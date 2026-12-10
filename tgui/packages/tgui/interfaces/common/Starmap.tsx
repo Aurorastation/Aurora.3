@@ -11,8 +11,20 @@ export type StarmapPoi = {
   /** 'planet' | 'star' | 'station' | 'area' */
   type: string;
   pos: Vec2;
+  /** For star systems, the system's capital world. */
+  planet?: string;
   region?: string;
   desc?: string;
+};
+
+/** A travel route between POIs. */
+export type StarmapLane = {
+  /** POI id. */
+  from: string;
+  /** POI id, or a position for routes leading off the map. */
+  to: string | Vec2;
+  /** 'warp' (default) | 'frontier' | 'bluespace' | 'gate' */
+  type?: string;
 };
 
 export type StarmapRegion = {
@@ -40,6 +52,7 @@ export type StarmapData = {
   };
   regions: StarmapRegion[];
   pois: StarmapPoi[];
+  lanes?: StarmapLane[];
 };
 
 type StarmapProps = {
@@ -71,7 +84,7 @@ const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const formatCoords = (pos: Vec2) =>
   `${pos[0].toFixed(1)}, ${pos[1].toFixed(1)}`;
 
-/** Ray casting point-in-polygon test, on the raw (unsmoothed) region points. */
+/** Ray casting point-in-polygon test. */
 const pointInPolygon = (point: Vec2, polygon: Vec2[]) => {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
@@ -87,23 +100,19 @@ const pointInPolygon = (point: Vec2, polygon: Vec2[]) => {
   return inside;
 };
 
-/** Closed Catmull-Rom spline through the points, as an SVG path (y flipped so north is up). */
-const smoothClosedPath = (points: Vec2[]) => {
-  const p = points.map(([x, y]) => [x, -y]);
-  const n = p.length;
-  let d = `M ${p[0][0]} ${p[0][1]}`;
-  for (let i = 0; i < n; i++) {
-    const p0 = p[(i - 1 + n) % n];
-    const p1 = p[i];
-    const p2 = p[(i + 1) % n];
-    const p3 = p[(i + 2) % n];
-    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += ` C ${c1x} ${c1y} ${c2x} ${c2y} ${p2[0]} ${p2[1]}`;
-  }
-  return `${d} Z`;
+/** Closed polygon through the points, as an SVG path (y flipped so north is up). */
+const polygonPath = (points: Vec2[]) =>
+  `M ${points.map(([x, y]) => `${x} ${-y}`).join(' L ')} Z`;
+
+/** Stroke color, opacity and dash pattern (in screen px) of each lane type. */
+const LANE_STYLES: Record<
+  string,
+  { color: string; opacity: number; dash?: number[] }
+> = {
+  warp: { color: '#c8d7ff', opacity: 0.3 },
+  frontier: { color: '#c8d7ff', opacity: 0.22, dash: [4, 3] },
+  bluespace: { color: '#466eff', opacity: 0.75, dash: [4, 3] },
+  gate: { color: '#5a96ff', opacity: 0.85 },
 };
 
 const centroid = (points: Vec2[]): Vec2 => [
@@ -149,7 +158,7 @@ const makeGrid = (extent: number, spacing: number, majorEvery: number) => {
 
 export const Starmap = (props: StarmapProps) => {
   const { starmap, position, height = 520 } = props;
-  const { grid, regions, pois, background } = starmap;
+  const { grid, regions, pois, background, lanes = [] } = starmap;
   const extent = grid.extent;
 
   const [center, setCenter] = useState<Vec2>(position);
@@ -182,11 +191,26 @@ export const Starmap = (props: StarmapProps) => {
     () =>
       regions.map((region) => ({
         region,
-        path: smoothClosedPath(region.points),
+        path: polygonPath(region.points),
         label: region.label_at || centroid(region.points),
       })),
     [regions],
   );
+  const laneLines = useMemo(() => {
+    const posById: Record<string, Vec2> = {};
+    for (const poi of pois) {
+      posById[poi.id] = poi.pos;
+    }
+    return lanes.flatMap((lane, index) => {
+      const from = posById[lane.from];
+      const to = typeof lane.to === 'string' ? posById[lane.to] : lane.to;
+      if (!from || !to) {
+        return [];
+      }
+      const type = lane.type && LANE_STYLES[lane.type] ? lane.type : 'warp';
+      return [{ key: index, from, to, type }];
+    });
+  }, [lanes, pois]);
   const regionsById = useMemo(() => {
     const result: Record<string, StarmapRegion> = {};
     for (const region of regions) {
@@ -447,6 +471,29 @@ export const Starmap = (props: StarmapProps) => {
               </text>
             ))}
 
+            {/* Travel lanes */}
+            <g
+              fill="none"
+              strokeWidth={1 * u}
+              style={{ pointerEvents: 'none' }}
+            >
+              {laneLines.map(({ key, from, to, type }) => {
+                const style = LANE_STYLES[type];
+                return (
+                  <line
+                    key={key}
+                    x1={from[0]}
+                    y1={-from[1]}
+                    x2={to[0]}
+                    y2={-to[1]}
+                    stroke={style.color}
+                    strokeOpacity={style.opacity}
+                    strokeDasharray={style.dash?.map((d) => d * u).join(' ')}
+                  />
+                );
+              })}
+            </g>
+
             {/* Distance lines to the nearest POIs, and the selected one */}
             <g strokeWidth={1 * u} strokeDasharray={`${4 * u} ${3 * u}`}>
               {[
@@ -650,6 +697,12 @@ export const Starmap = (props: StarmapProps) => {
               <Table.Cell color="label">Distance:</Table.Cell>
               <Table.Cell>{selected.distance.toFixed(1)} LY</Table.Cell>
             </Table.Row>
+            {selected.planet && (
+              <Table.Row>
+                <Table.Cell color="label">Capital world:</Table.Cell>
+                <Table.Cell>{selected.planet}</Table.Cell>
+              </Table.Row>
+            )}
           </Table>
           {selected.desc && <Box mt={1}>{selected.desc}</Box>}
         </Section>

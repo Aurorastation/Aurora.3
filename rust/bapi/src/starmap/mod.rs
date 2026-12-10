@@ -24,6 +24,8 @@ pub struct StarmapData {
     pub regions: Vec<Region>,
     #[serde(default)]
     pub pois: Vec<Poi>,
+    #[serde(default)]
+    pub lanes: Vec<Lane>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -50,10 +52,30 @@ pub struct Region {
 
 #[derive(Deserialize, Debug)]
 pub struct Poi {
+    pub id: String,
     pub name: String,
     #[serde(rename = "type")]
     pub kind: String,
     pub pos: [f32; 2],
+}
+
+/// A travel route between POIs.
+#[derive(Deserialize, Debug)]
+pub struct Lane {
+    /// POI id.
+    pub from: String,
+    pub to: LaneEnd,
+    /// "warp" (default), "frontier", "bluespace" or "gate".
+    #[serde(rename = "type", default)]
+    pub kind: Option<String>,
+}
+
+/// Where a lane ends: a POI id, or a position in LY for routes leading off the map.
+#[derive(Deserialize, Debug)]
+#[serde(untagged)]
+pub enum LaneEnd {
+    Poi(String),
+    Pos([f32; 2]),
 }
 
 /// Extra text to draw on top of everything, e.g. captions.
@@ -134,6 +156,9 @@ pub struct RenderParams {
     /// Whether to draw the current position marker at `center`.
     #[serde(default = "default_true", deserialize_with = "dm_bool")]
     pub show_position: bool,
+    /// Whether to draw the travel lanes between POIs.
+    #[serde(default = "default_true", deserialize_with = "dm_bool")]
+    pub lanes: bool,
     /// Whether to draw the coordinate grid.
     #[serde(default = "default_true", deserialize_with = "dm_bool")]
     pub show_grid: bool,
@@ -186,6 +211,10 @@ const COLOR_STATION: Rgba = (64, 224, 255, 255);
 const COLOR_AREA: Rgba = (140, 255, 150, 255);
 const COLOR_POSITION: Rgba = (255, 90, 74, 255);
 const COLOR_DISTANCE_LINE: Rgba = (255, 90, 74, 170);
+const COLOR_LANE_WARP: Rgba = (200, 215, 255, 70);
+const COLOR_LANE_FRONTIER: Rgba = (200, 215, 255, 55);
+const COLOR_LANE_BLUESPACE: Rgba = (70, 110, 255, 190);
+const COLOR_LANE_GATE: Rgba = (90, 150, 255, 220);
 const COLOR_LABEL: Rgba = (160, 220, 255, 255);
 const COLOR_TITLE: Rgba = (255, 207, 74, 255);
 const COLOR_TEXT_OUTLINE: Rgba = (12, 10, 24, 255);
@@ -257,27 +286,15 @@ fn point_in_polygon(point: [f32; 2], polygon: &[[f32; 2]]) -> bool {
     inside
 }
 
-/// Closed Catmull-Rom spline through the points, same as the tgui starmap does.
-fn smooth_closed_path(points: &[(f32, f32)]) -> Option<tiny_skia::Path> {
-    let n = points.len();
-    if n < 3 {
+/// Closed polygon through the points, same as the tgui starmap does.
+fn polygon_path(points: &[(f32, f32)]) -> Option<tiny_skia::Path> {
+    if points.len() < 3 {
         return None;
     }
     let mut pb = PathBuilder::new();
     pb.move_to(points[0].0, points[0].1);
-    for i in 0..n {
-        let p0 = points[(i + n - 1) % n];
-        let p1 = points[i];
-        let p2 = points[(i + 1) % n];
-        let p3 = points[(i + 2) % n];
-        pb.cubic_to(
-            p1.0 + (p2.0 - p0.0) / 6.0,
-            p1.1 + (p2.1 - p0.1) / 6.0,
-            p2.0 - (p3.0 - p1.0) / 6.0,
-            p2.1 - (p3.1 - p1.1) / 6.0,
-            p2.0,
-            p2.1,
-        );
+    for point in &points[1..] {
+        pb.line_to(point.0, point.1);
     }
     pb.close();
     pb.finish()
@@ -498,7 +515,7 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
         let (r, g, b) = parse_hex_color(&region.color)
             .wrap_err(format!("region '{}' has an invalid color", region.name))?;
         let points: Vec<_> = region.points.iter().map(|p| proj.to_px(*p)).collect();
-        if let Some(path) = smooth_closed_path(&points) {
+        if let Some(path) = polygon_path(&points) {
             map.fill_path(
                 &path,
                 &paint_aa((r, g, b, REGION_FILL_ALPHA), aa),
@@ -513,6 +530,53 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
                 Transform::identity(),
                 None,
             );
+        }
+    }
+
+    // Travel lanes. Lanes referencing unknown POIs are skipped; the DM unit test catches those.
+    if params.lanes {
+        let pos_by_id: std::collections::HashMap<&str, [f32; 2]> =
+            data.pois.iter().map(|p| (p.id.as_str(), p.pos)).collect();
+        let solid = Stroke {
+            width: s as f32,
+            ..Stroke::default()
+        };
+        let dashed = Stroke {
+            width: s as f32,
+            dash: StrokeDash::new(vec![3.0 * s as f32, 2.0 * s as f32], 0.0),
+            ..Stroke::default()
+        };
+        for lane in &data.lanes {
+            let Some(&from) = pos_by_id.get(lane.from.as_str()) else {
+                continue;
+            };
+            let to = match &lane.to {
+                LaneEnd::Poi(id) => match pos_by_id.get(id.as_str()) {
+                    Some(&pos) => pos,
+                    None => continue,
+                },
+                LaneEnd::Pos(pos) => *pos,
+            };
+            let (color, stroke) = match lane.kind.as_deref() {
+                Some("frontier") => (COLOR_LANE_FRONTIER, &dashed),
+                Some("bluespace") => (COLOR_LANE_BLUESPACE, &dashed),
+                Some("gate") => (COLOR_LANE_GATE, &solid),
+                _ => (COLOR_LANE_WARP, &solid),
+            };
+            let (x0, y0) = proj.to_px(from);
+            let (x1, y1) = proj.to_px(to);
+            let mut pb = PathBuilder::new();
+            pb.move_to(x0, y0);
+            pb.line_to(x1, y1);
+            if let Some(path) = pb.finish() {
+                map.stroke_path(
+                    &path,
+                    &paint_aa(color, aa),
+                    stroke,
+                    Transform::identity(),
+                    None,
+                );
+            }
         }
     }
 

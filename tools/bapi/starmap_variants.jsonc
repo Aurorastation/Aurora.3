@@ -15,6 +15,7 @@
 //   background      "#rrggbb" fill, or leave out for a transparent background
 //   stars           number of background stars
 //   show_grid       coordinate grid
+//   lanes           travel routes between planets (default true)
 //   rings           distance rings around Tau Ceti
 //   show_position   the red "current position" cross at `center`
 //   distance_lines  dashed lines with distances from `center` to this many nearest planets

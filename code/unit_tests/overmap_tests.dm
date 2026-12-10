@@ -256,9 +256,25 @@
 		if(poi["region"] && !region_ids[poi["region"]])
 			errors += "POI '[id]' references unknown region '[poi["region"]]'."
 
+	var/static/list/lane_types = list("warp", "frontier", "bluespace", "gate")
+	var/lane_count = 0
+	for(var/list/lane in starmap.data["lanes"])
+		lane_count++
+		var/from = lane["from"]
+		var/to = lane["to"]
+		if(!istext(from) || !poi_ids[from])
+			errors += "Lane #[lane_count] has an unknown 'from' POI '[from]'."
+		if(istext(to))
+			if(!poi_ids[to])
+				errors += "Lane #[lane_count] has an unknown 'to' POI '[to]'."
+		else if(!islist(to) || length(to) != 2 || !isnum(to[1]) || !isnum(to[2]))
+			errors += "Lane #[lane_count] has an invalid 'to'; it must be a POI id or \[x, y\]."
+		if(lane["type"] && !(lane["type"] in lane_types))
+			errors += "Lane #[lane_count] has an unknown type '[lane["type"]]'."
+
 	if(length(errors))
 		return TEST_FAIL("Starmap data is invalid:\n[jointext(errors, "\n")]")
-	TEST_PASS("Starmap data is valid: [length(poi_ids)] POIs, [length(region_ids)] regions.")
+	TEST_PASS("Starmap data is valid: [length(poi_ids)] POIs, [length(region_ids)] regions, [lane_count] lanes.")
 	return TRUE
 
 /datum/unit_test/starmap_shall_render
