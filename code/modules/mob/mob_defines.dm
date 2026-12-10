@@ -92,6 +92,10 @@
 	/// Not actually shown or set normally, the flavor text you actually see in-game is var/list/flavor_texts in human_defines.dm
 	var/flavor_text = ""
 	var/list/additional_vision_handlers = list()
+	/// Temporary minimum visibility levels, keyed by their source.
+	var/list/see_invisible_modifiers
+	/// Visibility without temporary modifiers, retained while any are active.
+	var/base_see_invisible
 	var/blinded = null
 	/// Used by cult ghost mode
 	var/ajourn = 0
