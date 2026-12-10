@@ -1554,7 +1554,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	icon_state = "edgar_labcoat"
 	item_state = "edgar_labcoat"
 
-/obj/item/voidsuit_modkit/rig/squidqueen // Orion Laniakea - Squidqueen
+/obj/item/voidsuit_modkit/rig/fluff/orion_rig_modkit // Orion Laniakea - Squidqueen
 	name = "\improper High Visibility Offworlder-Modified Advanced Voidsuit Module"
 	desc = "The High Visibility Offworlder-Modified Advanced Voidsuit Module is a modification of the standard Advanced Rigsuit designed for incredibly hostile environments. \
 	This one is made with complex, long interlocking plates, which make it unable to be worn by non-humans and only truly comfortable to offworlders. \
