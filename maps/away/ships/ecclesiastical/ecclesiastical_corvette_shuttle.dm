@@ -22,7 +22,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/ecclesiastical
 	name = "shuttle control console"
 	shuttle_tag = "EAV Shuttle"
-	req_access = list(ACCESS_ECCLESIASTICAL)
+	req_access = list(/datum/access/away/ecclesiastical::id)
 // --------
 
 // Controls docking behaviour
