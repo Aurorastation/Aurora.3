@@ -53,9 +53,26 @@
 	. = ..()
 	SSvirtualreality.add_bound(src, remote_network)
 	name = "AI shell"
+	camera?.replace_networks(list(NETWORK_STATION, NETWORK_ROBOTS))
+
+/mob/living/silicon/robot/shell/Destroy()
+	SSvirtualreality.remove_bound(src, remote_network)
+	if(old_mob && old_mob.vr_mob == src)
+		body_return()
+	return ..()
 
 /mob/living/silicon/robot/shell/show_laws()
-	return
+	var/mob/living/silicon/ai/AI = get_controlling_ai()
+	AI?.show_laws()
+
+// Shells use remote control rather than a cyborg's connected_ai link.
+/mob/living/silicon/robot/shell/proc/get_controlling_ai()
+	if(!QDELETED(old_mob) && isAI(old_mob) && old_mob.vr_mob == src)
+		return old_mob
+	return null
+
+/mob/living/silicon/robot/shell/get_photo_ai()
+	return get_controlling_ai()
 
 /mob/living/silicon/robot/shell/choose_icon()
 	return
