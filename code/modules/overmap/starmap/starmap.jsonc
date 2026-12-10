@@ -78,16 +78,17 @@
 	// Points of interest.
 	// "type" is one of: "planet", "star", "station", "area" (named regions of space, drawn smaller).
 	// For star systems, "name" is the system and "planet" (optional) is its capital world.
+	// "capital" is optional; if true, the POI is a national capital and is drawn as a star.
 	// "region" is optional and must match a region id.
 	"pois": [
 		// Biesel
-		{ "id": "tau_ceti", "name": "Tau Ceti", "planet": "Biesel", "type": "planet", "pos": [0.0, 0.0], "region": "biesel", "desc": "Capital of the Republic of Biesel." },
+		{ "id": "tau_ceti", "name": "Tau Ceti", "planet": "Biesel", "type": "planet", "capital": true, "pos": [0.0, 0.0], "region": "biesel", "desc": "Capital of the Republic of Biesel." },
 		{ "id": "mictlan", "name": "Sankta Tereza", "planet": "Mictlan", "type": "planet", "pos": [10.5, -4.4], "region": "biesel" },
 		{ "id": "port_antillia", "name": "Estrella de las Iselas", "planet": "Port Antillia", "type": "planet", "pos": [0.7, -9.1], "region": "biesel" },
 		{ "id": "sadr", "name": "Sadr", "planet": "Sertão", "type": "planet", "pos": [17.1, -7.2], "region": "coalition" },
 
 		// Sol Alliance
-		{ "id": "sol", "name": "Sol", "type": "planet", "pos": [-11.4, -0.1], "region": "sol", "desc": "Capital of the Solarian Alliance." },
+		{ "id": "sol", "name": "Sol", "type": "planet", "capital": true, "pos": [-11.4, -0.1], "region": "sol", "desc": "Capital of the Solarian Alliance." },
 		{ "id": "eridani", "name": "Epsilon Eridani", "planet": "Eridani I", "type": "planet", "pos": [-9.8, -3.0], "region": "sol" },
 		{ "id": "visegrad", "name": "Danube", "planet": "Visegrad", "type": "planet", "pos": [-8.4, -7.6], "region": "sol" },
 		{ "id": "hang_tuahs_rest", "name": "Hang Tuah's Rest", "type": "planet", "pos": [-6.2, -4.0], "region": "hang_tuahs_rest" },
@@ -103,7 +104,7 @@
 
 		// Coalition of Colonies
 		{ "id": "konyang", "name": "Haneunim", "planet": "Konyang", "type": "planet", "pos": [-4.5, 15.3], "region": "coalition" },
-		{ "id": "xanu", "name": "Xanu", "planet": "Xanu Prime", "type": "planet", "pos": [29.7, 16.4], "region": "coalition", "desc": "Capital of the Coalition of Colonies." },
+		{ "id": "xanu", "name": "Xanu", "planet": "Xanu Prime", "type": "planet", "capital": true, "pos": [29.7, 16.4], "region": "coalition", "desc": "Capital of the Coalition of Colonies." },
 		{ "id": "burzsia", "name": "Burzsia", "type": "planet", "pos": [15.3, 19.1], "region": "coalition" },
 		{ "id": "himeo", "name": "Lintukoto", "planet": "Himeo", "type": "planet", "pos": [23.6, 21.4], "region": "coalition" },
 		{ "id": "gadpathur", "name": "Shpanberg", "planet": "Gadpathur", "type": "planet", "pos": [21.6, 13.4], "region": "coalition" },
@@ -115,19 +116,19 @@
 		{ "id": "meropis", "name": "Meropis", "type": "planet", "pos": [38.3, -27.2], "region": "coalition" },
 
 		// Golden Deep, Hieroaetheria and Tagaloa
-		{ "id": "pactolus", "name": "Pactolus", "type": "planet", "pos": [5.7, 24.7], "region": "golden_deep" },
-		{ "id": "titans_rapture", "name": "Titan's Rapture", "planet": "Hieroaetheria", "type": "planet", "pos": [-10.4, 22.8], "region": "hieroaetheria", "desc": "Capital of Hieroaetheria." },
-		{ "id": "tagaloa", "name": "Tagaloa", "planet": "Axiom", "type": "planet", "pos": [11.2, 15.4], "region": "tagaloa" },
+		{ "id": "pactolus", "name": "Pactolus", "type": "planet", "capital": true, "pos": [5.7, 24.7], "region": "golden_deep" },
+		{ "id": "titans_rapture", "name": "Titan's Rapture", "planet": "Hieroaetheria", "type": "planet", "capital": true, "pos": [-10.4, 22.8], "region": "hieroaetheria", "desc": "Capital of Hieroaetheria." },
+		{ "id": "tagaloa", "name": "Tagaloa", "planet": "Axiom", "type": "planet", "capital": true, "pos": [11.2, 15.4], "region": "tagaloa" },
 
 		// Elyra
-		{ "id": "persepolis", "name": "Tabiti", "planet": "Persepolis", "type": "planet", "pos": [0.0, -16.9], "region": "elyra", "desc": "Capital of the Republic of Elyra." },
+		{ "id": "persepolis", "name": "Tabiti", "planet": "Persepolis", "type": "planet", "capital": true, "pos": [0.0, -16.9], "region": "elyra", "desc": "Capital of the Republic of Elyra." },
 		{ "id": "aemaq", "name": "Al-Wakwak", "planet": "Aemaq", "type": "planet", "pos": [4.9, -12.7], "region": "elyra" },
 		{ "id": "medina", "name": "Jedeed-Isfahan", "planet": "Medina", "type": "planet", "pos": [5.4, -20.1], "region": "elyra" },
 		{ "id": "damascus_ii", "name": "Al-Rashid", "planet": "Damascus II", "type": "planet", "pos": [12.6, -15.7], "region": "elyra" },
 		{ "id": "bursa", "name": "Alaz-Khan", "planet": "Bursa", "type": "planet", "pos": [15.5, -20.6], "region": "elyra" },
 
 		// Hegemony
-		{ "id": "moghes", "name": "Uueoa-Esa", "planet": "Moghes", "type": "planet", "pos": [-9.4, -23.6], "region": "hegemony", "desc": "Capital of the Izweski Hegemony." },
+		{ "id": "moghes", "name": "Uueoa-Esa", "planet": "Moghes", "type": "planet", "capital": true, "pos": [-9.4, -23.6], "region": "hegemony", "desc": "Capital of the Izweski Hegemony." },
 		{ "id": "iroue", "name": "Iroue", "type": "planet", "pos": [-9.9, -19.5], "region": "hegemony" },
 		{ "id": "kirinyaga", "name": "Kirinyaga", "type": "planet", "pos": [-4.5, -19.6] },
 		{ "id": "gwim_zala", "name": "Gwim'zala", "type": "planet", "pos": [-2.5, -25.3], "region": "hegemony" },
@@ -138,12 +139,12 @@
 		{ "id": "klax_main", "name": "K'lax Main", "type": "planet", "pos": [-11.5, -33.4], "region": "hegemony" },
 
 		// Adhomai
-		{ "id": "adhomai", "name": "S'rand'marr", "planet": "Adhomai", "type": "planet", "pos": [5.4, -32.6], "region": "adhomai", "desc": "Capital of the People's Republic of Adhomai." },
+		{ "id": "adhomai", "name": "S'rand'marr", "planet": "Adhomai", "type": "planet", "capital": true, "pos": [5.4, -32.6], "region": "adhomai", "desc": "Capital of the People's Republic of Adhomai." },
 		{ "id": "hro_zamal", "name": "Nrrahrahul", "planet": "Hro'zamal", "type": "planet", "pos": [1.6, -32.5], "region": "adhomai" },
 		{ "id": "marrkahal", "name": "Mak'sanhal", "planet": "Marrkahal", "type": "planet", "pos": [11.1, -30.1], "region": "adhomai" },
 
 		// Dominia
-		{ "id": "moroz", "name": "Mira Sancta", "planet": "Moroz", "type": "planet", "pos": [-23.5, -22.2], "region": "dominia", "desc": "Capital of the Empire of Dominia." },
+		{ "id": "moroz", "name": "Mira Sancta", "planet": "Moroz", "type": "planet", "capital": true, "pos": [-23.5, -22.2], "region": "dominia", "desc": "Capital of the Empire of Dominia." },
 		{ "id": "sun_reach", "name": "Mithra", "planet": "Sun Reach", "type": "planet", "pos": [-16.4, -15.9], "region": "dominia" },
 		{ "id": "caria", "name": "Paegilini", "planet": "Caria", "type": "planet", "pos": [-13.1, -15.6], "region": "dominia" },
 		{ "id": "chaldea", "name": "Chaldea", "type": "planet", "pos": [-9.2, -15.9], "region": "dominia" },
@@ -155,7 +156,7 @@
 		{ "id": "alterim_obrirava", "name": "Alterim Obrirava", "type": "planet", "pos": [-23.4, -25.5], "region": "dominia" },
 
 		// Nralakk
-		{ "id": "qerrbalak", "name": "Nralakk", "planet": "Qerrbalak", "type": "planet", "pos": [-31.4, 2.0], "region": "nralakk", "desc": "Capital of the Nralakk Federation." },
+		{ "id": "qerrbalak", "name": "Nralakk", "planet": "Qerrbalak", "type": "planet", "capital": true, "pos": [-31.4, 2.0], "region": "nralakk", "desc": "Capital of the Nralakk Federation." },
 		{ "id": "aweiji", "name": "Roanuae", "planet": "Aweiji", "type": "planet", "pos": [-27.3, 3.5], "region": "nralakk" },
 		{ "id": "glorashi", "name": "Glorashi", "planet": "Diulszi", "type": "planet", "pos": [-26.0, -1.0], "region": "nralakk" },
 		{ "id": "treq", "name": "Treq", "planet": "Yub'fungop", "type": "planet", "pos": [-25.8, -6.0], "region": "nralakk" },

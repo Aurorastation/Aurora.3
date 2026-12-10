@@ -51,7 +51,7 @@ pub struct Region {
     pub label_at: Option<[f32; 2]>,
     pub points: Vec<[f32; 2]>,
     /// Whether to fill the region with diagonal stripes, instead of a flat fill.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "dm_bool")]
     pub hatch: bool,
     /// Optional svg emblem, drawn faded out over the region.
     #[serde(default)]
@@ -81,6 +81,9 @@ pub struct Poi {
     #[serde(rename = "type")]
     pub kind: String,
     pub pos: [f32; 2],
+    /// Whether this is a national capital, drawn as a star.
+    #[serde(default, deserialize_with = "dm_bool")]
+    pub capital: bool,
 }
 
 /// A travel route between POIs.
@@ -206,6 +209,7 @@ fn default_true() -> bool {
 }
 
 /// DM has no real booleans (`TRUE` is just `1`, and is json encoded as such), so accept numbers too.
+/// Note that this applies to the starmap data too, as DM decodes and re-encodes it before passing it here.
 fn dm_bool<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<bool, D::Error> {
     #[derive(Deserialize)]
     #[serde(untagged)]
@@ -247,6 +251,8 @@ const COLOR_POSITION: Rgba = (255, 90, 74, 255);
 const COLOR_DISTANCE_LINE: Rgba = (255, 90, 74, 170);
 const COLOR_LANE_WARP: Rgba = (200, 215, 255, 70);
 const COLOR_LANE_FRONTIER: Rgba = (200, 215, 255, 55);
+const COLOR_LANE_ARROW: Rgba = (200, 215, 255, 120);
+const COLOR_CAPITAL: Rgba = (255, 244, 214, 255);
 const COLOR_LANE_BLUESPACE: Rgba = (70, 110, 255, 190);
 const COLOR_LANE_GATE: Rgba = (90, 150, 255, 220);
 const COLOR_LABEL: Rgba = (160, 220, 255, 255);
@@ -457,6 +463,28 @@ fn hatch_path(
             Transform::identity(),
             Some(&mask),
         );
+    }
+}
+
+/// Draws a 5x5 (times scale) pixel star, centered on the 2x2 POI dot at (x, y), with a dark outline.
+fn draw_capital_star(pixmap: &mut Pixmap, x: i32, y: i32, s: i32) {
+    const STAR: [u8; 5] = [0b00100, 0b11111, 0b01110, 0b01010, 0b10001];
+    let (left, top) = (x - 2 * s + s / 2, y - 2 * s + s / 2);
+    for pass in 0..2 {
+        for (row, bits) in STAR.iter().enumerate() {
+            for col in 0..5 {
+                if bits & (1 << (4 - col)) == 0 {
+                    continue;
+                }
+                let (px, py) = (left + col * s, top + row as i32 * s);
+                if pass == 0 {
+                    fill_px(pixmap, px - s, py, 3 * s, s, COLOR_TEXT_OUTLINE);
+                    fill_px(pixmap, px, py - s, s, 3 * s, COLOR_TEXT_OUTLINE);
+                } else {
+                    fill_px(pixmap, px, py, s, s, COLOR_CAPITAL);
+                }
+            }
+        }
     }
 }
 
@@ -778,6 +806,33 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
                     None,
                 );
             }
+            // Frontier routes lead off the map, so they get an arrowhead at their far end.
+            if lane.kind.as_deref() == Some("frontier") {
+                let (dx, dy) = (x1 - x0, y1 - y0);
+                let length = dx.hypot(dy);
+                if length > 0.0 {
+                    let (ux, uy) = (dx / length, dy / length);
+                    let size = (4 * s) as f32;
+                    // Two barbs, 30 degrees off the line, pointing back from the tip.
+                    let (cos, sin) = (30f32.to_radians().cos(), 30f32.to_radians().sin());
+                    let mut pb = PathBuilder::new();
+                    for side in [-1.0, 1.0] {
+                        let bx = -(ux * cos - uy * sin * side);
+                        let by = -(uy * cos + ux * sin * side);
+                        pb.move_to(x1, y1);
+                        pb.line_to(x1 + bx * size, y1 + by * size);
+                    }
+                    if let Some(path) = pb.finish() {
+                        map.stroke_path(
+                            &path,
+                            &paint_aa(COLOR_LANE_ARROW, aa),
+                            &solid,
+                            Transform::identity(),
+                            None,
+                        );
+                    }
+                }
+            }
         }
     }
 
@@ -821,6 +876,7 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
             "area" => fill_px(&mut map, x, y, s, s, COLOR_AREA),
             "star" => fill_px(&mut map, x, y, 2 * s, 2 * s, COLOR_STAR),
             "station" => fill_px(&mut map, x, y, s, s, COLOR_STATION),
+            _ if poi.capital => draw_capital_star(&mut map, x, y, s),
             _ => fill_px(&mut map, x, y, 2 * s, 2 * s, COLOR_PLANET),
         }
     }
@@ -1048,6 +1104,25 @@ mod test {
         render_to_file(&repo_data(), params, out).expect("render failed");
         let pixmap = Pixmap::load_png(out).expect("output is not a valid png");
         assert_eq!((pixmap.width(), pixmap.height()), size);
+    }
+
+    /// DM decodes and re-encodes the data before passing it to bapi, which turns booleans into numbers.
+    #[test]
+    fn parses_dm_encoded_data() {
+        fn bools_to_numbers(value: &mut serde_json::Value) {
+            match value {
+                serde_json::Value::Bool(b) => *value = serde_json::Value::from(*b as i32),
+                serde_json::Value::Array(items) => items.iter_mut().for_each(bools_to_numbers),
+                serde_json::Value::Object(map) => map.values_mut().for_each(bools_to_numbers),
+                _ => {}
+            }
+        }
+        let mut data: serde_json::Value = serde_json::from_str(&repo_data()).unwrap();
+        bools_to_numbers(&mut data);
+        let data: StarmapData =
+            serde_json::from_value(data).expect("DM encoded starmap data failed to parse");
+        assert!(data.regions.iter().any(|r| r.hatch));
+        assert!(data.pois.iter().any(|p| p.capital));
     }
 
     /// Same params as the stargazer hologram.

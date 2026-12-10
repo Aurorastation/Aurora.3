@@ -13,6 +13,8 @@ export type StarmapPoi = {
   pos: Vec2;
   /** For star systems, the system's capital world. */
   planet?: string;
+  /** National capital, drawn as a star. A number when it comes through DM. */
+  capital?: boolean | number;
   region?: string;
   desc?: string;
 };
@@ -123,6 +125,29 @@ const LANE_STYLES: Record<
   frontier: { color: '#c8d7ff', opacity: 0.22, dash: [4, 3] },
   bluespace: { color: '#466eff', opacity: 0.75, dash: [4, 3] },
   gate: { color: '#5a96ff', opacity: 0.85 },
+};
+
+/** Five-pointed star polygon points around (x, y), for capitals. */
+const starPoints = (x: number, y: number, outer: number, inner: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? inner : outer;
+    const angle = (Math.PI / 5) * i - Math.PI / 2;
+    return `${x + r * Math.cos(angle)},${y + r * Math.sin(angle)}`;
+  }).join(' ');
+
+/** Arrowhead barbs at `to`, pointing away from `from`, as an SVG path. y is flipped. */
+const arrowPath = (from: Vec2, to: Vec2, size: number) => {
+  const [x0, y0, x1, y1] = [from[0], -from[1], to[0], -to[1]];
+  const length = Math.hypot(x1 - x0, y1 - y0) || 1;
+  const [ux, uy] = [(x1 - x0) / length, (y1 - y0) / length];
+  const [cos, sin] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
+  return [-1, 1]
+    .map((side) => {
+      const bx = -(ux * cos - uy * sin * side) * size;
+      const by = -(uy * cos + ux * sin * side) * size;
+      return `M ${x1} ${y1} L ${x1 + bx} ${y1 + by}`;
+    })
+    .join(' ');
 };
 
 /** Default opacity of region emblems. */
@@ -545,16 +570,22 @@ export const Starmap = (props: StarmapProps) => {
               {laneLines.map(({ key, from, to, type }) => {
                 const style = LANE_STYLES[type];
                 return (
-                  <line
-                    key={key}
-                    x1={from[0]}
-                    y1={-from[1]}
-                    x2={to[0]}
-                    y2={-to[1]}
-                    stroke={style.color}
-                    strokeOpacity={style.opacity}
-                    strokeDasharray={style.dash?.map((d) => d * u).join(' ')}
-                  />
+                  <g key={key} stroke={style.color}>
+                    <line
+                      x1={from[0]}
+                      y1={-from[1]}
+                      x2={to[0]}
+                      y2={-to[1]}
+                      strokeOpacity={style.opacity}
+                      strokeDasharray={style.dash?.map((d) => d * u).join(' ')}
+                    />
+                    {type === 'frontier' && (
+                      <path
+                        d={arrowPath(from, to, 7 * u)}
+                        strokeOpacity={style.opacity * 2}
+                      />
+                    )}
+                  </g>
                 );
               })}
             </g>
@@ -636,14 +667,23 @@ export const Starmap = (props: StarmapProps) => {
                         fill={regionColor || '#9fb8ff'}
                         opacity={0.3}
                       />
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r={3.5 * u}
-                        fill="#e8f4ff"
-                        stroke="#000"
-                        strokeWidth={0.5 * u}
-                      />
+                      {poi.capital ? (
+                        <polygon
+                          points={starPoints(x, y, 6.5 * u, 2.8 * u)}
+                          fill="#fff4d6"
+                          stroke="#000"
+                          strokeWidth={0.6 * u}
+                        />
+                      ) : (
+                        <circle
+                          cx={x}
+                          cy={y}
+                          r={3.5 * u}
+                          fill="#e8f4ff"
+                          stroke="#000"
+                          strokeWidth={0.5 * u}
+                        />
+                      )}
                     </>
                   )}
                   {poi.type === 'star' && (

@@ -25,6 +25,9 @@
 	var/starmap_display_time = 1 MINUTE
 	/// Timer for the next automatic hologram switch.
 	var/display_timer_id
+	/// Bumped every time the hologram is updated. The switch timer carries the value it was made with,
+	/// and does nothing if it no longer matches, so a timer that outlived its deltimer() can't flip the hologram back.
+	var/display_timer_token = 0
 
 	/// How many light-years around the current position the starmap hologram shows.
 	var/starmap_radius = 14
@@ -78,7 +81,9 @@
 	update_hologram()
 
 /// Called by the timer to automatically switch to the other hologram.
-/obj/structure/machinery/stargazer/proc/cycle_display_mode()
+/obj/structure/machinery/stargazer/proc/cycle_display_mode(token)
+	if(token != display_timer_token)
+		return // Stale timer, the hologram was updated since it was made.
 	display_timer_id = null
 	set_display_mode(display_mode == STARGAZER_MODE_SECTOR ? STARGAZER_MODE_STARMAP : STARGAZER_MODE_SECTOR)
 
@@ -87,6 +92,7 @@
 	ClearOverlays()
 	deltimer(display_timer_id)
 	display_timer_id = null
+	display_timer_token++
 
 	if(!is_powered())
 		icon_state = "stargazer_off"
@@ -108,7 +114,7 @@
 	set_light(6, 2, stargazer_light_color)
 
 	var/display_time = display_mode == STARGAZER_MODE_STARMAP ? starmap_display_time : sector_display_time
-	display_timer_id = addtimer(CALLBACK(src, PROC_REF(cycle_display_mode)), display_time, TIMER_STOPPABLE)
+	display_timer_id = addtimer(CALLBACK(src, PROC_REF(cycle_display_mode), display_timer_token), display_time, TIMER_STOPPABLE)
 
 /**
  * Returns the starmap hologram for the current position, rendering it if needed.
