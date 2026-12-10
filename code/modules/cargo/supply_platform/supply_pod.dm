@@ -330,8 +330,10 @@
 /obj/structure/supply_pod/proc/get_countdown_seconds(deadline, current_time = world.time)
 	if(deadline <= current_time)
 		return 0
-	var/remaining = round(deadline - current_time + 0.005 SECONDS, 0.01 SECONDS)
-	return max(1, CEILING(remaining / (1 SECOND), 1))
+	// Timestamps use deciseconds. round(x) floors in DM; quantize integer hundredths
+	// before converting to seconds, avoiding a fractional rounding step at the boundary.
+	var/remaining_hundredths = round((deadline - current_time) * 10 + 0.5)
+	return max(1, CEILING(remaining_hundredths / 100, 1))
 
 /obj/structure/supply_pod/proc/schedule_launch(obj/structure/machinery/supply_console/computer, obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination, atom/zone, mob/user)
 	if(scheduled_launch_time || pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin || !isturf(loc) || get_turf(src) != origin?.get_docking_turf())
