@@ -3,7 +3,7 @@ delete-after: True
 changes:
   - rscadd: "Added the Zavodskoi Pyrénées heavy machine gun, using 100-round 12.5mm belt boxes. Secure it to a deployed weapon mount to operate it."
   - rscadd: "Replaced the PEAC cabinet in security with a heavy weapons cabinet, which now also includes the Pyrénées."
-   - rscadd: "Cargo can now order 100-round 12.5mm belt boxes for the Pyrénées heavy machine gun, with live or practice ammunition."
+  - rscadd: "Cargo can now order 100-round 12.5mm belt boxes for the Pyrénées heavy machine gun, with live or practice ammunition."
   - imageadd: "Added sprites for the Pyrénées HMG, its ammunition, and its deployable mount."
   - soundadd: "Added HMG firing, chambering, reloading, setup, and rotation sounds."
   - code_imp: "Added reusable item deployment, weapon attachment, mounted operation, and continuous-feed assistance components, plus shared gun-user tracking."
