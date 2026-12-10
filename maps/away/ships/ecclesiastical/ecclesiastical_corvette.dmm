@@ -3793,7 +3793,6 @@
 	name = "starboard, life support"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/ecclesiastical_corvette/atmospherics)
 "yI" = (
 /obj/structure/lattice/catwalk/indoor,
