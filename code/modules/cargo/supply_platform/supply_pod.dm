@@ -323,7 +323,15 @@
 	return TRUE
 
 /obj/structure/supply_pod/proc/get_remaining_launch_delay()
-	return scheduled_launch_time ? CEILING(max(scheduled_launch_time - world.time, 0) / (1 SECOND), 1) : 0
+	return scheduled_launch_time ? get_countdown_seconds(scheduled_launch_time) : 0
+
+/// Normalize sub-tick floating-point noise before rounding the displayed seconds upward.
+/// Flight and launch deadlines themselves retain their original precision.
+/obj/structure/supply_pod/proc/get_countdown_seconds(deadline, current_time = world.time)
+	if(deadline <= current_time)
+		return 0
+	var/remaining = round(deadline - current_time + 0.005 SECONDS, 0.01 SECONDS)
+	return max(1, CEILING(remaining / (1 SECOND), 1))
 
 /obj/structure/supply_pod/proc/schedule_launch(obj/structure/machinery/supply_console/computer, obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination, atom/zone, mob/user)
 	if(scheduled_launch_time || pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin || !isturf(loc) || get_turf(src) != origin?.get_docking_turf())
@@ -544,7 +552,7 @@
 	return
 
 /obj/structure/supply_pod/proc/get_remaining_travel_time()
-	return CEILING(max(arrival_time - world.time, 0) / (1 SECOND), 1)
+	return get_countdown_seconds(arrival_time)
 
 /obj/structure/supply_pod/proc/remember_recovery_turf(turf/target)
 	recovery_turf = target

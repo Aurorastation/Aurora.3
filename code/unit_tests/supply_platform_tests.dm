@@ -375,6 +375,30 @@
 /obj/structure/machinery/supply_endpoint/platform/transfer_test/warn_pod_arrival(obj/structure/supply_pod/pod)
 	arrival_warnings++
 
+/datum/unit_test/supply_pod_countdown
+	name = "CARGO: Pod countdowns do not add a second from fractional world times"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_pod_countdown/start_test()
+	var/test_z = get_supply_test_z()
+	var/obj/structure/supply_pod/pod = new(locate(8, 8, test_z))
+	for(var/current_time in list(0, 0.1, 1.3, 14.02, 28.04, 123.7, 1000.1, 16384.1, 65536.3))
+		for(var/duration in list(SUPPLY_POD_RECOVERY_DELAY, SUPPLY_POD_LAUNCH_DELAY, SUPPLY_POD_TRAVEL_TIME))
+			var/deadline = current_time + duration
+			TEST_ASSERT_EQUAL(pod.get_countdown_seconds(deadline, current_time), duration / (1 SECOND), "Floating-point time added a spurious countdown second.")
+			deadline += 0.1 SECONDS
+			TEST_ASSERT_EQUAL(pod.get_countdown_seconds(deadline, current_time), duration / (1 SECOND) + 1, "A genuine partial second was not rounded up.")
+	TEST_ASSERT_EQUAL(pod.get_countdown_seconds(100, 100), 0, "An elapsed countdown remained positive.")
+	TEST_ASSERT_EQUAL(pod.get_countdown_seconds(99, 100), 0, "An expired countdown remained positive.")
+	TEST_ASSERT_EQUAL(pod.get_countdown_seconds(100 + 0.001 SECONDS, 100), 1, "An active countdown displayed zero before its deadline.")
+	pod.scheduled_launch_time = world.time + SUPPLY_POD_LAUNCH_DELAY
+	TEST_ASSERT_EQUAL(pod.get_remaining_launch_delay(), SUPPLY_POD_LAUNCH_DELAY / (1 SECOND), "The launch countdown did not use normalized display rounding.")
+	pod.arrival_time = world.time + SUPPLY_POD_RECOVERY_DELAY
+	TEST_ASSERT_EQUAL(pod.get_remaining_travel_time(), SUPPLY_POD_RECOVERY_DELAY / (1 SECOND), "The recovery countdown did not use normalized display rounding.")
+	qdel(pod)
+	TEST_PASS("Launch, flight, and recovery countdowns handle fractional timestamps without hiding genuine partial seconds or finishing early.")
+	return TRUE
+
 /datum/unit_test/supply_pod_delayed_launch
 	name = "CARGO: Optional ten-second launch delays preserve boarding, reservations, and cancellation"
 	groups = list("map", "overmap")
@@ -836,6 +860,10 @@
 	TEST_PASS("Roof entry only occurs indoors without a pad, leaves cleanable debris, seals once, and preserves hull and pressure.")
 	return TRUE
 
+/// Calibrated target: these tests exercise damage and cover, independently of combat miss rolls.
+/mob/living/carbon/human/supply_shrapnel_test/calculate_zone_with_miss_chance(zone, miss_chance_mod)
+	return zone
+
 /datum/unit_test/supply_pod_roof_shrapnel
 	name = "CARGO: Roof-entry shrapnel injures bystanders within two turfs but stops at intact cover"
 	groups = list("map", "overmap")
@@ -849,7 +877,7 @@
 	var/test_z = get_supply_test_z()
 	var/turf/entry_turf = locate(14, 8, test_z)
 	var/turf/target_turf = locate(16, 8, test_z)
-	var/mob/living/carbon/human/bystander = new(target_turf, bystander_species)
+	var/mob/living/carbon/human/supply_shrapnel_test/bystander = new(target_turf, bystander_species)
 	var/obj/projectile/bullet/pellet/fragment/spall/radial/supply_pod/fragment = new(entry_turf)
 	TEST_ASSERT(fragment.preparePixelProjectile(bystander, entry_turf), "The test roof fragment could not be aimed.")
 	fragment.def_zone = BP_CHEST
@@ -1827,8 +1855,10 @@
 	nymph.forceMove(pod)
 	TEST_ASSERT(!pod.can_launch_payload(null), "A loose nymph bypassed the requirement to be carried.")
 	nymph.forceMove(held_nymph)
-	qdel(nymph)
 	qdel(held_nymph)
+	TEST_ASSERT_NULL(held_nymph.loc, "Deleting the nymph holder did not complete its parent cleanup.")
+	TEST_ASSERT(!QDELETED(nymph) && nymph.loc == ipc, "Deleting the nymph holder did not safely release its living occupant.")
+	qdel(nymph)
 	var/mob/living/carbon/human/carried_person = new(ipc)
 	TEST_ASSERT(!pod.can_launch_payload(null), "A carried person bypassed the separate-seat requirement.")
 	qdel(carried_person)
