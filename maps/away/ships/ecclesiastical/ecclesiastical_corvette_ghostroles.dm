@@ -129,4 +129,4 @@
 			tag.citizenship_info = CITIZENSHIP_AXIOM
 
 /obj/outfit/admin/ecclesiastical_missionary/get_id_access()
-	return list(/datum/access/away/ecclesiastical::id, /datum/access/horizon/external_airlocks::id))
+	return list(/datum/access/away/ecclesiastical::id, /datum/access/horizon/external_airlocks::id)
