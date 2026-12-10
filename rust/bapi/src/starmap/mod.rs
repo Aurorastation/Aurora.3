@@ -28,6 +28,61 @@ pub struct StarmapData {
     pub pois: Vec<Poi>,
     #[serde(default)]
     pub lanes: Vec<Lane>,
+    #[serde(default)]
+    pub vignette: Option<Vignette>,
+}
+
+/// Darkness over parts of the map, e.g. its edges and uncharted space.
+/// Drawn over the background and grid, under everything else.
+#[derive(Deserialize, Debug, Default)]
+pub struct Vignette {
+    /// Darkens everything far from the origin.
+    #[serde(default)]
+    pub edge: Option<VignetteEdge>,
+    /// Extra dark patches.
+    #[serde(default)]
+    pub voids: Vec<VignetteVoid>,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct VignetteEdge {
+    /// Distance from the origin where the darkening starts, in LY.
+    pub from: f32,
+    /// Distance from the origin where the darkening reaches `opacity`, in LY.
+    pub to: f32,
+    pub opacity: f32,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct VignetteVoid {
+    pub pos: [f32; 2],
+    /// Radius that is fully dark (at `opacity`), in LY.
+    pub inner: f32,
+    /// Radius where the darkness fades out completely, in LY.
+    pub outer: f32,
+    pub opacity: f32,
+}
+
+impl Vignette {
+    /// How dark the map is at a world position, from 0 to 1.
+    fn darkness_at(&self, pos: [f32; 2]) -> f32 {
+        // Smoothly goes from 0 at `a` to 1 at `b`.
+        let smoothstep = |a: f32, b: f32, x: f32| {
+            let t = ((x - a) / (b - a).max(0.001)).clamp(0.0, 1.0);
+            t * t * (3.0 - 2.0 * t)
+        };
+        let mut light = 1.0;
+        if let Some(edge) = &self.edge {
+            let d = pos[0].hypot(pos[1]);
+            light *= 1.0 - edge.opacity.clamp(0.0, 1.0) * smoothstep(edge.from, edge.to, d);
+        }
+        for void in &self.voids {
+            let d = (pos[0] - void.pos[0]).hypot(pos[1] - void.pos[1]);
+            light *= 1.0
+                - void.opacity.clamp(0.0, 1.0) * (1.0 - smoothstep(void.inner, void.outer, d));
+        }
+        1.0 - light
+    }
 }
 
 #[derive(Deserialize, Debug)]
@@ -311,6 +366,13 @@ impl Projection {
         let (x, y) = self.to_px(pos);
         (x.floor() as i32, y.floor() as i32)
     }
+
+    fn to_world(&self, x: f32, y: f32) -> [f32; 2] {
+        [
+            self.center[0] + (x - self.origin[0]) / self.scale,
+            self.center[1] - (y - self.origin[1]) / (self.scale * self.squash),
+        ]
+    }
 }
 
 /// Ray casting point-in-polygon test.
@@ -463,6 +525,57 @@ fn hatch_path(
             Transform::identity(),
             Some(&mask),
         );
+    }
+}
+
+/// Darkens the map by the vignette. Without anti-aliasing, the gradient is quantized and
+/// ordered-dithered in `s` sized pixels, to fit the pixel-art look.
+fn draw_vignette(map: &mut Pixmap, proj: &Projection, vignette: &Vignette, s: i32, aa: bool) {
+    const BAYER: [[f32; 4]; 4] = [
+        [0.0, 8.0, 2.0, 10.0],
+        [12.0, 4.0, 14.0, 6.0],
+        [3.0, 11.0, 1.0, 9.0],
+        [15.0, 7.0, 13.0, 5.0],
+    ];
+    const LEVELS: f32 = 8.0;
+    let s = s.max(1) as u32;
+    let width = map.width();
+    let pixels = map.pixels_mut();
+    for (i, pixel) in pixels.iter_mut().enumerate() {
+        let (x, y) = (i as u32 % width, i as u32 / width);
+        let mut darkness = if aa {
+            vignette.darkness_at(proj.to_world(x as f32 + 0.5, y as f32 + 0.5))
+        } else {
+            // Sampled once per (scaled) pixel, so the dither is made of whole pixels.
+            let (bx, by) = (x / s, y / s);
+            let level = vignette.darkness_at(proj.to_world(
+                (bx * s) as f32 + s as f32 / 2.0,
+                (by * s) as f32 + s as f32 / 2.0,
+            )) * LEVELS;
+            let threshold = (BAYER[(by % 4) as usize][(bx % 4) as usize] + 0.5) / 16.0;
+            let step = if level.fract() > threshold {
+                level.ceil()
+            } else {
+                level.floor()
+            };
+            step / LEVELS
+        };
+        darkness = darkness.clamp(0.0, 1.0);
+        if darkness <= 0.0 {
+            continue;
+        }
+        // Black drawn over the (premultiplied) pixel with `darkness` alpha.
+        let keep = 1.0 - darkness;
+        let scale = |c: u8| (c as f32 * keep).round() as u8;
+        let a = (pixel.alpha() as f32 * keep + 255.0 * darkness).round() as u8;
+        if let Some(p) = tiny_skia::PremultipliedColorU8::from_rgba(
+            scale(pixel.red()),
+            scale(pixel.green()),
+            scale(pixel.blue()),
+            a,
+        ) {
+            *pixel = p;
+        }
     }
 }
 
@@ -683,6 +796,11 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
         if (0..height_i).contains(&y) {
             fill_px(&mut map, 0, y, width_i, 1, color);
         }
+    }
+
+    // Darkness over the edges of the map and uncharted space.
+    if let Some(vignette) = &data.vignette {
+        draw_vignette(&mut map, &proj, vignette, s, aa);
     }
 
     let stroke = Stroke {

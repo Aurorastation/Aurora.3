@@ -54,6 +54,14 @@ export type StarmapRegion = {
   emblem?: StarmapImage;
 };
 
+/** Darkness over parts of the map, e.g. its edges and uncharted space. */
+export type StarmapVignette = {
+  /** Darkens everything between `from` and `to` LY from the origin, up to `opacity`. */
+  edge?: { from: number; to: number; opacity: number };
+  /** Dark patches: at `opacity` within `inner` LY of `pos`, fading out by `outer` LY. */
+  voids?: { pos: Vec2; inner: number; outer: number; opacity: number }[];
+};
+
 export type StarmapData = {
   grid: {
     spacing: number;
@@ -65,6 +73,7 @@ export type StarmapData = {
   regions: StarmapRegion[];
   pois: StarmapPoi[];
   lanes?: StarmapLane[];
+  vignette?: StarmapVignette;
 };
 
 type StarmapProps = {
@@ -179,6 +188,84 @@ const centroid = (points: Vec2[]): Vec2 => [
   points.reduce((sum, p) => sum + p[1], 0) / points.length,
 ];
 
+/**
+ * Gradient stops for black fading from `opacityAt0` at `from` to `opacityAt1` at `to`,
+ * as fractions of `radius`. Smoothstepped, same as the bapi renderer.
+ */
+const vignetteStops = (
+  from: number,
+  to: number,
+  radius: number,
+  opacityAt0: number,
+  opacityAt1: number,
+) =>
+  [0, 0.25, 0.5, 0.75, 1].map((t) => {
+    const eased = t * t * (3 - 2 * t);
+    return (
+      <stop
+        key={t}
+        offset={(from + (to - from) * t) / radius}
+        stopColor="#000"
+        stopOpacity={opacityAt0 + (opacityAt1 - opacityAt0) * eased}
+      />
+    );
+  });
+
+/** Darkness over the edges of the map and uncharted space. */
+const Vignette = (props: { vignette: StarmapVignette; extent: number }) => {
+  const { vignette, extent } = props;
+  const { edge, voids = [] } = vignette;
+  // Far enough to cover the view when zoomed all the way out.
+  const cover = extent * 4;
+  return (
+    <g style={{ pointerEvents: 'none' }}>
+      <defs>
+        {edge && (
+          <radialGradient
+            id="starmap-vignette-edge"
+            gradientUnits="userSpaceOnUse"
+            cx={0}
+            cy={0}
+            r={edge.to}
+          >
+            {vignetteStops(edge.from, edge.to, edge.to, 0, edge.opacity)}
+          </radialGradient>
+        )}
+        {voids.map((v, i) => (
+          <radialGradient
+            key={i}
+            id={`starmap-vignette-void-${i}`}
+            gradientUnits="userSpaceOnUse"
+            cx={v.pos[0]}
+            cy={-v.pos[1]}
+            r={v.outer}
+          >
+            {vignetteStops(v.inner, v.outer, v.outer, v.opacity, 0)}
+          </radialGradient>
+        ))}
+      </defs>
+      {edge && (
+        <rect
+          x={-cover}
+          y={-cover}
+          width={2 * cover}
+          height={2 * cover}
+          fill="url(#starmap-vignette-edge)"
+        />
+      )}
+      {voids.map((v, i) => (
+        <circle
+          key={i}
+          cx={v.pos[0]}
+          cy={-v.pos[1]}
+          r={v.outer}
+          fill={`url(#starmap-vignette-void-${i})`}
+        />
+      ))}
+    </g>
+  );
+};
+
 /** Deterministic background starfield, so it doesn't flicker between renders. */
 const makeStarfield = (extent: number, count: number) => {
   let seed = 1337;
@@ -217,7 +304,7 @@ const makeGrid = (extent: number, spacing: number, majorEvery: number) => {
 
 export const Starmap = (props: StarmapProps) => {
   const { starmap, position, height = 520 } = props;
-  const { grid, regions, pois, background, lanes = [] } = starmap;
+  const { grid, regions, pois, background, lanes = [], vignette } = starmap;
   const extent = grid.extent;
 
   const [center, setCenter] = useState<Vec2>(position);
@@ -493,6 +580,7 @@ export const Starmap = (props: StarmapProps) => {
                 strokeWidth={1 * u}
               />
             </g>
+            {vignette && <Vignette vignette={vignette} extent={extent} />}
             <g fill="none" stroke={COLOR_RING} strokeWidth={1 * u}>
               <line x1={-extent} y1={0} x2={extent} y2={0} />
               <line x1={0} y1={-extent} x2={0} y2={extent} />

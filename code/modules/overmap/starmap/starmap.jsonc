@@ -22,6 +22,17 @@
 	// "opacity" is optional, 1 by default.
 	"background": { "image": "icons/starmap/starmap_background.png", "x": -50, "y": 50, "width": 100, "height": 100, "opacity": 0.4 },
 
+	// Optional darkness over parts of the map, drawn over the background and grid, under everything else.
+	// "edge" darkens everything further than "from" LY from the origin, smoothly up to "opacity" at "to" LY.
+	// "voids" are extra dark patches: at "opacity" within "inner" LY of "pos", fading out by "outer" LY.
+	"vignette": {
+		"edge": { "from": 40, "to": 66, "opacity": 0.65 },
+		"voids": [
+			// Past the Lemurian Sea, where the stars thin out into nothing.
+			{ "pos": [52, -50], "inner": 16, "outer": 36, "opacity": 1 }
+		]
+	},
+
 	// Regions are drawn as closed polygons through "points", in order, so later regions are drawn on top.
 	// "label_at" is optional; the label is put at the average of the points otherwise.
 	// "hatch" is optional; if true, the region is filled with diagonal stripes instead, e.g. for contested space.
