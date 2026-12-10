@@ -1,6 +1,5 @@
 ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 	name = "heavy machine gun"
-	desc_mechanics = "Secure it to a weapon mount with a wrench and man it from directly behind with empty hands or compatible belt boxes. You can reload while manning it: use the feed-cover button, Eject to remove the old box, and click the mount with a new box to insert it. Close the cover and use Rack to charge it. Ctrl-click also operates the cover; Ctrl-Shift-click ejects ammunition. Put carried boxes down before firing. Hold left-click to fire within its forward arc. Click the mount with an empty hand or resist to release it. A second person can click it from either side with both hands free to feed the belt, reducing firing delay by 25%. Unsecure it while unmanned before removing it."
 	contained_sprite = TRUE
 	w_class = WEIGHT_CLASS_HUGE
 	needspin = FALSE
@@ -17,6 +16,14 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 
 /obj/item/gun/projectile/heavy_machinegun/get_reload_action_name()
 	return "[cover_open ? "Close" : "Open"] Feed Cover"
+
+/obj/item/gun/projectile/heavy_machinegun/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "This gun must be secured to a weapon mount before firing."
+	. += "You can reload while manning the gun."
+	. += "Use the feed-cover button to open the cover."
+	. += "Use Eject Ammo to remove the old belt box, then insert a compatible replacement."
+	. += "Close the feed cover and use Rack to chamber a round."
 
 /obj/item/gun/projectile/heavy_machinegun/reload_action(mob/user)
 	if(!reload_step(user, cover_open ? "closing cover..." : "opening cover..."))
@@ -99,9 +106,9 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 	. = ..()
 	SEND_SIGNAL(src, COMSIG_GUN_FEED_CHANGED)
 
-/obj/item/gun/projectile/heavy_machinegun/feedback_hints(mob/user, distance, is_adjacent)
+/obj/item/gun/projectile/heavy_machinegun/condition_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "The feed cover is [cover_open ? "open" : "closed"]."
+	. += SPAN_NOTICE("The feed cover is [cover_open ? "open" : "closed"].")
 
 /obj/item/gun/projectile/heavy_machinegun/pyrenees
 	name = "\improper Pyrénées heavy machine gun"

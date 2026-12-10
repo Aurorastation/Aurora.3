@@ -34,13 +34,14 @@
 	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(register_for_deploy_signal))
 	RegisterSignal(parent, COMSIG_ITEM_DROPPED, PROC_REF(unregister_signals))
 	RegisterSignal(parent, COMSIG_ITEM_DEPLOY, PROC_REF(self_deploy))
+	RegisterSignal(parent, COMSIG_ATOM_ASSEMBLY_HINTS, PROC_REF(assembly_hints))
 	var/obj/item/attached_item = parent
 	if(attached_item.item_flags & DEPLOY_ON_INITIALIZE)
 		INVOKE_ASYNC(src, PROC_REF(finish_deploy), attached_item, null, get_turf(attached_item), attached_item.dir)
 
 /datum/component/deployable_item/UnregisterFromParent()
 	unregister_signals()
-	UnregisterSignal(parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DROPPED, COMSIG_ITEM_DEPLOY, COMSIG_MOVABLE_MOVED))
+	UnregisterSignal(parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DROPPED, COMSIG_ITEM_DEPLOY, COMSIG_MOVABLE_MOVED, COMSIG_ATOM_ASSEMBLY_HINTS))
 	var/obj/machine = deployed_machine?.resolve()
 	if(machine)
 		unregister_deployed_signals(machine)
@@ -51,6 +52,22 @@
 		qdel(machine)
 	deployed_machine = null
 	return ..()
+
+/datum/component/deployable_item/proc/assembly_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	if(!deployed_machine?.resolve())
+		hints += "Activate it in your hand to deploy it directly in front of you."
+		hints += "Hold it in your active hand and Ctrl-click an adjacent tile to deploy it."
+
+/datum/component/deployable_item/proc/disassembly_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	var/obj/item/item = parent
+	if(!can_undeploy(source, user))
+		return
+	if(item.item_flags & DEPLOYED_WRENCH_DISASSEMBLE)
+		hints += "Use a wrench to undeploy it."
+	else
+		hints += "Drag it onto yourself to undeploy it."
 
 // Equipped signals are sent for both hands and other inventory slots.
 /datum/component/deployable_item/proc/register_for_deploy_signal(obj/item/item_equipped, mob/user, slot)
@@ -141,6 +158,7 @@
 	RegisterSignal(machine, COMSIG_QDELETING, PROC_REF(on_machine_deleted))
 	RegisterSignal(machine, COMSIG_MOUSEDROP_ONTO, PROC_REF(on_mouse_drop))
 	RegisterSignal(machine, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), PROC_REF(on_wrench))
+	RegisterSignal(machine, COMSIG_ATOM_DISASSEMBLY_HINTS, PROC_REF(disassembly_hints))
 	RegisterSignal(item_to_deploy, COMSIG_MOVABLE_MOVED, PROC_REF(on_item_move))
 	changing_state = FALSE
 	machine.update_icon()
@@ -161,7 +179,7 @@
 		qdel(item)
 
 /datum/component/deployable_item/proc/unregister_deployed_signals(obj/machine)
-	UnregisterSignal(machine, list(COMSIG_ITEM_UNDEPLOY, COMSIG_QDELETING, COMSIG_MOUSEDROP_ONTO, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH)))
+	UnregisterSignal(machine, list(COMSIG_ITEM_UNDEPLOY, COMSIG_QDELETING, COMSIG_MOUSEDROP_ONTO, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), COMSIG_ATOM_DISASSEMBLY_HINTS))
 
 /datum/component/deployable_item/proc/on_mouse_drop(obj/source, atom/over, mob/user)
 	SIGNAL_HANDLER

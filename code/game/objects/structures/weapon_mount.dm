@@ -7,7 +7,6 @@
 	w_class = WEIGHT_CLASS_BULKY
 	should_use_health = TRUE
 	maxhealth = OBJECT_HEALTH_LOW
-	desc_mechanics = "Activate it in your hand or Ctrl-click an adjacent tile to deploy it. Drag the deployed stand onto yourself to fold it."
 
 /obj/item/weapon_mount/Initialize(mapload)
 	. = ..()
@@ -29,7 +28,6 @@
 	maxhealth = OBJECT_HEALTH_LOW
 	/// Gun spawned already attached and secured, if this is a populated mount preset.
 	var/initial_weapon_type
-	desc_mechanics = "Place a compatible gun on it, then secure it with a wrench. Stand directly behind the secured gun with empty hands or compatible magazines and click to man it. Click again or resist to release it. Use a wrench while unmanned to unsecure it, then click with an empty hand to remove the gun. Alt-click to rotate while idle and unmanned. Drag the empty stand onto yourself to fold it."
 
 /obj/structure/weapon_mount/Initialize(mapload)
 	. = ..()

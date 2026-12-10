@@ -33,14 +33,17 @@
 	RegisterSignal(parent, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), PROC_REF(on_wrench))
 	RegisterSignal(parent, COMSIG_ITEM_UNDEPLOY_CHECK, PROC_REF(check_undeploy))
 	RegisterSignal(parent, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_direction_change))
-	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_ATOM_ASSEMBLY_HINTS, PROC_REF(assembly_hints))
+	RegisterSignal(parent, COMSIG_ATOM_DISASSEMBLY_HINTS, PROC_REF(disassembly_hints))
+	RegisterSignal(parent, COMSIG_ATOM_MECHANICS_HINTS, PROC_REF(mechanics_hints))
+	RegisterSignal(parent, COMSIG_ATOM_CONDITION_HINTS, PROC_REF(condition_hints))
 	RegisterSignal(parent, COMSIG_QDELETING, PROC_REF(on_mount_deleted))
 	if(installed_gun)
 		bind_weapon(installed_gun, TRUE)
 
 /datum/component/weapon_mount/UnregisterFromParent()
 	release_weapon()
-	UnregisterSignal(parent, list(COMSIG_ATOM_ITEM_INTERACTION, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), COMSIG_ITEM_UNDEPLOY_CHECK, COMSIG_ATOM_DIR_CHANGE, COMSIG_ATOM_EXAMINE, COMSIG_QDELETING))
+	UnregisterSignal(parent, list(COMSIG_ATOM_ITEM_INTERACTION, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), COMSIG_ITEM_UNDEPLOY_CHECK, COMSIG_ATOM_DIR_CHANGE, COMSIG_ATOM_ASSEMBLY_HINTS, COMSIG_ATOM_DISASSEMBLY_HINTS, COMSIG_ATOM_MECHANICS_HINTS, COMSIG_ATOM_CONDITION_HINTS, COMSIG_QDELETING))
 	return ..()
 
 /datum/component/weapon_mount/proc/get_weapon()
@@ -192,14 +195,34 @@
 	if(installed_gun || busy)
 		return COMPONENT_BLOCK_UNDEPLOY
 
-/datum/component/weapon_mount/proc/on_examine(obj/source, mob/user, list/examine_text)
+/datum/component/weapon_mount/proc/assembly_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
-	examine_text += SPAN_SUBTLE("Alt-click to rotate while the mount is idle and the gun is unmanned.")
+	if(!installed_gun)
+		hints += "Place a compatible gun on the mount."
+	else if(!secured)
+		hints += "Use a wrench to secure the attached gun."
+
+/datum/component/weapon_mount/proc/disassembly_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	if(secured)
+		hints += "Use a wrench while the gun is unmanned to unsecure it."
+	else if(installed_gun)
+		hints += "Click the mount with an empty hand to detach the unsecured gun."
+
+/datum/component/weapon_mount/proc/mechanics_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	hints += "Alt-click to rotate while the mount is idle and the gun is unmanned."
+
+/datum/component/weapon_mount/proc/condition_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
 	if(installed_gun)
-		examine_text += "It holds \a [installed_gun], which is [secured ? "secured" : "unsecured"]."
+		hints += SPAN_NOTICE("It holds \a [installed_gun], which is [secured ? "secured" : "unsecured"].")
 	else
-		examine_text += "Its mounting cradle is empty."
+		hints += SPAN_NOTICE("Its mounting cradle is empty.")
 
 /datum/component/weapon_mount/proc/on_direction_change(obj/source, old_dir, new_dir)
 	SIGNAL_HANDLER

@@ -21,10 +21,18 @@
 	sound_setup = _sound_setup
 	sound_rotate = _sound_rotate
 	RegisterSignal(target, COMSIG_GUN_MOUNT_DATA, PROC_REF(get_mount_data))
+	RegisterSignal(target, COMSIG_ATOM_ASSEMBLY_HINTS, PROC_REF(assembly_hints))
 
 /datum/element/mountable_weapon/Detach(datum/target)
 	UnregisterSignal(target, COMSIG_GUN_MOUNT_DATA)
+	UnregisterSignal(target, COMSIG_ATOM_ASSEMBLY_HINTS)
 	return ..()
+
+/datum/element/mountable_weapon/proc/assembly_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	hints += "Place it on a compatible weapon mount."
+	hints += "Use a wrench on the mount to secure it before operating the gun."
 
 /datum/element/mountable_weapon/proc/get_mount_data(datum/source, requested_class, list/mount_data)
 	SIGNAL_HANDLER

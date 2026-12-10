@@ -19,17 +19,32 @@
 /datum/component/weapon_feed_assist/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_GUN_ASSIST_INTERACT, PROC_REF(on_interact))
 	RegisterSignal(parent, COMSIG_GUN_FIRE_DELAY, PROC_REF(adjust_fire_delay))
+	RegisterSignal(parent, COMSIG_ATOM_MECHANICS_HINTS, PROC_REF(mechanics_hints))
+	RegisterSignal(parent, COMSIG_ATOM_CONDITION_HINTS, PROC_REF(condition_hints))
 	RegisterSignals(parent, list(COMSIG_GUN_USER_CHANGED, COMSIG_MOVABLE_MOVED, COMSIG_GUN_RELOAD_STARTED), PROC_REF(stop_assisting))
 	RegisterSignal(parent, COMSIG_QDELETING, PROC_REF(stop_assisting))
 
 /datum/component/weapon_feed_assist/UnregisterFromParent()
 	stop_assisting()
-	UnregisterSignal(parent, list(COMSIG_GUN_ASSIST_INTERACT, COMSIG_GUN_FIRE_DELAY, COMSIG_GUN_USER_CHANGED, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_GUN_RELOAD_STARTED))
+	UnregisterSignal(parent, list(COMSIG_GUN_ASSIST_INTERACT, COMSIG_GUN_FIRE_DELAY, COMSIG_ATOM_MECHANICS_HINTS, COMSIG_ATOM_CONDITION_HINTS, COMSIG_GUN_USER_CHANGED, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_GUN_RELOAD_STARTED))
 	return ..()
 
 /datum/component/weapon_feed_assist/Destroy(force)
 	stop_assisting()
 	return ..()
+
+/datum/component/weapon_feed_assist/proc/mechanics_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	hints += "A second person can click the mounted gun's support from either side with both hands free to feed the belt."
+	hints += "Feeding takes [setup_time / (1 SECOND)] seconds to begin."
+	hints += "An active feeder reduces firing delay by [round((1 - delay_multiplier) * 100)]%."
+
+/datum/component/weapon_feed_assist/proc/condition_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	if(assistant)
+		hints += SPAN_NOTICE(feeding_active ? "[assistant] is feeding its ammunition belt." : "[assistant] is preparing to feed its ammunition belt.")
 
 /datum/component/weapon_feed_assist/proc/can_assist(mob/living/user)
 	PRIVATE_PROC(TRUE)

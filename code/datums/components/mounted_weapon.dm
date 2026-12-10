@@ -36,7 +36,9 @@
 	RegisterSignal(parent, COMSIG_MOUNTED_WEAPON_INTERACT, PROC_REF(on_interact))
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(validate_operator))
 	RegisterSignal(parent, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_support_turn))
-	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_ATOM_MECHANICS_HINTS, PROC_REF(mechanics_hints))
+	RegisterSignal(parent, COMSIG_ATOM_CONDITION_HINTS, PROC_REF(condition_hints))
+	RegisterSignal(parent, COMSIG_ATOM_FEEDBACK_HINTS, PROC_REF(feedback_hints))
 	RegisterSignal(parent, COMSIG_QDELETING, PROC_REF(on_support_deleted))
 	RegisterSignal(parent, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_reload_item))
 	RegisterSignal(parent, COMSIG_MOUNTED_WEAPON_RELOAD, PROC_REF(on_reload_action))
@@ -49,7 +51,7 @@
 
 /datum/component/mounted_weapon/UnregisterFromParent()
 	release_operator()
-	UnregisterSignal(parent, list(COMSIG_MOUNTED_WEAPON_INTERACT, COMSIG_MOVABLE_MOVED, COMSIG_ATOM_DIR_CHANGE, COMSIG_ATOM_EXAMINE, COMSIG_QDELETING, COMSIG_ATOM_ITEM_INTERACTION, COMSIG_MOUNTED_WEAPON_RELOAD, COMSIG_MOUNTED_WEAPON_EJECT))
+	UnregisterSignal(parent, list(COMSIG_MOUNTED_WEAPON_INTERACT, COMSIG_MOVABLE_MOVED, COMSIG_ATOM_DIR_CHANGE, COMSIG_ATOM_MECHANICS_HINTS, COMSIG_ATOM_CONDITION_HINTS, COMSIG_ATOM_FEEDBACK_HINTS, COMSIG_QDELETING, COMSIG_ATOM_ITEM_INTERACTION, COMSIG_MOUNTED_WEAPON_RELOAD, COMSIG_MOUNTED_WEAPON_EJECT))
 	if(weapon)
 		UnregisterSignal(weapon, list(COMSIG_MOVABLE_MOVED, COMSIG_GUN_USER_CHANGED, COMSIG_QDELETING, COMSIG_GUN_FIRE_CHECK, COMSIG_GUN_RELOAD_STARTED))
 	weapon = null
@@ -247,15 +249,35 @@
 	PRIVATE_PROC(TRUE)
 	release_operator()
 
-/datum/component/mounted_weapon/proc/on_examine(obj/source, mob/user, list/examine_text)
+/datum/component/mounted_weapon/proc/condition_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
 	if(operator)
-		examine_text += "[operator] is operating its weapon."
+		hints += SPAN_NOTICE("[operator] is operating its weapon.")
 	else
-		examine_text += "Its weapon is unmanned."
+		hints += SPAN_NOTICE("Its weapon is unmanned.")
+	hints += weapon.condition_hints(user, distance, is_adjacent)
+
+/datum/component/mounted_weapon/proc/mechanics_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	if(reposition_operator)
+		hints += "Stand directly behind the gun and click its support to man it."
+	if(require_free_hands)
+		hints += "You can man the gun with empty hands or compatible magazines in hand."
+		hints += "Put carried magazines down before firing."
+	hints += "Hold left-click to fire within the gun's forward arc."
+	hints += "Click the support with an empty hand or resist to release the gun."
 	if(weapon.get_reload_action_name())
-		examine_text += SPAN_SUBTLE("Ctrl-click to operate its feed cover. Use a magazine on the support to reload; Ctrl-Shift-click to eject ammunition.")
+		hints += "Ctrl-click the support to use the gun's reload action."
+	hints += "Use a compatible magazine on the support to reload."
+	hints += "Ctrl-Shift-click the support to eject ammunition."
+	hints += weapon.mechanics_hints(user, distance, is_adjacent)
+
+/datum/component/mounted_weapon/proc/feedback_hints(obj/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	hints += weapon.feedback_hints(user, distance, is_adjacent)
 
 /datum/component/mounted_weapon/proc/get_controlled_gun(datum/source, list/result)
 	SIGNAL_HANDLER
