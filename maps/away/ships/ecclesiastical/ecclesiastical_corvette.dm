@@ -6,7 +6,6 @@
 	suffix = "ecclesiastical_corvette.dmm"
 
 	sectors = list(ALL_POSSIBLE_SECTORS)
-	template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
 	spawn_weight = 1
 
 	ship_cost = 1
