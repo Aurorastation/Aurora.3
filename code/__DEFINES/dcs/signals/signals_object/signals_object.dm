@@ -120,5 +120,7 @@
 	#define COMPONENT_GUN_ASSIST_HANDLED (1<<0)
 /// Adjust the delay of a trigger request: (&delay).
 #define COMSIG_GUN_FIRE_DELAY "gun_fire_delay"
+/// Sent by a gun before playing the report for a successful shot: ().
+#define COMSIG_GUN_FIRE_SOUND "gun_fire_sound"
 /// A mob started assisting a weapon; other assistance sessions must end: (gun).
 #define COMSIG_MOB_WEAPON_ASSIST_START "mob_weapon_assist_start"

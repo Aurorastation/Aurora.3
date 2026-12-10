@@ -14,10 +14,19 @@
 	VAR_PRIVATE/datum/component/mounted_weapon/mounted_controls
 	VAR_FINAL/attachment_time = 2 SECONDS
 
-/datum/component/weapon_mount/Initialize(_mount_class = GUN_MOUNT_HEAVY)
+/datum/component/weapon_mount/Initialize(_mount_class = GUN_MOUNT_HEAVY, initial_weapon_type)
 	if(!isobj(parent) || isitem(parent))
 		return COMPONENT_INCOMPATIBLE
 	mount_class = _mount_class
+	if(initial_weapon_type)
+		if(!ispath(initial_weapon_type, /obj/item/gun))
+			return COMPONENT_INCOMPATIBLE
+		var/obj/item/gun/gun = new initial_weapon_type(parent)
+		var/list/mount_data = list()
+		if(!(SEND_SIGNAL(gun, COMSIG_GUN_MOUNT_DATA, mount_class, mount_data) & COMPONENT_GUN_MOUNTABLE))
+			qdel(gun)
+			return COMPONENT_INCOMPATIBLE
+		installed_gun = gun
 
 /datum/component/weapon_mount/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_item_interaction))
@@ -26,6 +35,8 @@
 	RegisterSignal(parent, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_direction_change))
 	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 	RegisterSignal(parent, COMSIG_QDELETING, PROC_REF(on_mount_deleted))
+	if(installed_gun)
+		bind_weapon(installed_gun, TRUE)
 
 /datum/component/weapon_mount/UnregisterFromParent()
 	release_weapon()
@@ -104,13 +115,20 @@
 	busy = FALSE
 	if(!transferred || QDELETED(gun) || gun.loc != mount)
 		return
+	bind_weapon(gun)
+	mount.balloon_alert(user, "attached; needs securing")
+
+/datum/component/weapon_mount/proc/bind_weapon(obj/item/gun/gun, initially_secured = FALSE)
+	PRIVATE_PROC(TRUE)
 	installed_gun = gun
-	secured = FALSE
+	secured = initially_secured
 	RegisterSignal(gun, COMSIG_MOVABLE_MOVED, PROC_REF(on_weapon_moved))
 	RegisterSignal(gun, COMSIG_QDELETING, PROC_REF(on_weapon_deleted))
 	RegisterSignal(gun, COMSIG_GUN_FEED_CHANGED, PROC_REF(update_weapon_overlay))
+	if(secured)
+		var/obj/mount = parent
+		mounted_controls = mount.AddComponent(/datum/component/mounted_weapon, gun)
 	update_weapon_overlay()
-	mount.balloon_alert(user, "attached; needs securing")
 
 /datum/component/weapon_mount/proc/on_wrench(obj/source, mob/living/user, obj/item/tool)
 	SIGNAL_HANDLER

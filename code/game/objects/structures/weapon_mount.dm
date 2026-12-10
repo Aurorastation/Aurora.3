@@ -27,11 +27,19 @@
 	anchored = TRUE
 	density = TRUE
 	maxhealth = OBJECT_HEALTH_LOW
+	/// Gun spawned already attached and secured, if this is a populated mount preset.
+	var/initial_weapon_type
 	desc_mechanics = "Place a compatible gun on it, then secure it with a wrench. Stand directly behind the secured gun with empty hands or compatible magazines and click to man it. Click again or resist to release it. Use a wrench while unmanned to unsecure it, then click with an empty hand to remove the gun. Alt-click to rotate while idle and unmanned. Drag the empty stand onto yourself to fold it."
 
 /obj/structure/weapon_mount/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/weapon_mount, GUN_MOUNT_HEAVY)
+	AddComponent(/datum/component/weapon_mount, GUN_MOUNT_HEAVY, initial_weapon_type)
+
+/obj/structure/weapon_mount/pyrenees
+	initial_weapon_type = /obj/item/gun/projectile/heavy_machinegun/pyrenees/loaded
+
+/obj/structure/weapon_mount/pyrenees/unloaded
+	initial_weapon_type = /obj/item/gun/projectile/heavy_machinegun/pyrenees
 
 /obj/structure/weapon_mount/attack_hand(mob/living/user)
 	var/datum/component/weapon_mount/mount = GetComponent(/datum/component/weapon_mount)

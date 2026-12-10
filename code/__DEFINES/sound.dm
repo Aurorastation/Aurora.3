@@ -142,6 +142,7 @@
 #define SFX_GUNSHOT_ANY "gunshot_any"
 #define SFX_GUNSHOT_BALLISTIC "gunshot_ballistic"
 #define SFX_GUNSHOT_ENERGY "gunshot_energy"
+#define SFX_GUNSHOT_HMG "gunshot_hmg"
 #define SFX_HAMMER "hammer"
 #define SFX_HATCH_CLOSE "hatch_close"
 #define SFX_HATCH_OPEN "hatch_open"

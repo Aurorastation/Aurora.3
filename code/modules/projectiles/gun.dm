@@ -601,6 +601,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	update_icon()
 
 /obj/item/gun/proc/play_fire_sound()
+	SEND_SIGNAL(src, COMSIG_GUN_FIRE_SOUND)
 	if(suppressed)
 		playsound(loc, suppressed_sound, suppressed_volume, vary_fire_sound)
 	else

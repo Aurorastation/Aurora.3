@@ -118,17 +118,21 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 	allowed_magazines = list(/obj/item/ammo_magazine/heavy_machinegun)
 	max_shells = 100
 	fire_delay = 1.5
-	fire_sound = 'sound/weapons/gunshot/gunshot_hmg_temp.ogg' // Needs code to better handle firing, temp asset
+	fire_sound = SFX_GUNSHOT_HMG
 	vary_fire_sound = FALSE
 	chamber_rack_sound = SFX_CHAMBER_HMG
 
 /obj/item/gun/projectile/heavy_machinegun/pyrenees/Initialize(mapload)
 	. = ..()
+	AddComponent(/datum/component/gun_audio, 'sound/weapons/gunshot/gunshot_hmg_tail.ogg')
 	AddElement(/datum/element/mountable_weapon, GUN_MOUNT_HEAVY, 'icons/obj/guns/faction/zavodskoi_interstellar/pyrenees_deployed.dmi', "hmg", "hmg_ammo", 'sound/weapons/hmg_setup.ogg', 'sound/weapons/hmg_rotate.ogg')
 
 /obj/item/gun/projectile/heavy_machinegun/pyrenees/update_icon()
 	icon_state = ammo_magazine ? "hmg1" : "hmg0"
 	return ..()
+
+/obj/item/gun/projectile/heavy_machinegun/pyrenees/loaded
+	magazine_type = /obj/item/ammo_magazine/heavy_machinegun
 
 /obj/item/ammo_magazine/heavy_machinegun
 	name = "12.5mm belt box"

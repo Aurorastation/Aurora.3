@@ -622,6 +622,19 @@
 	'sound/weapons/gunshot/slammer.ogg'
 )
 
+/datum/sound_effect/gunshots/hmg
+	key = SFX_GUNSHOT_HMG
+	file_paths = list(
+		'sound/weapons/gunshot/gunshot_hmg_01.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_02.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_03.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_04.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_05.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_06.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_07.ogg',
+		'sound/weapons/gunshot/gunshot_hmg_08.ogg'
+	)
+
 /datum/sound_effect/gunshots/ballistic
 	key = SFX_GUNSHOT_BALLISTIC
 	file_paths = list(
