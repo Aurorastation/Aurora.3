@@ -304,7 +304,7 @@
 	layer = ABOVE_ABOVE_HUMAN_LAYER
 
 ABSTRACT_TYPE(/obj/structure/stairs/urban)
-	icon = 'icons/obj/structure/urban/ledges.dmi'
+	icon = 'icons/turf/flooring/ledges.dmi'
 	icon_state = "stairs-single"
 	layer = 2.01
 	opacity = TRUE

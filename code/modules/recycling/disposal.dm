@@ -940,7 +940,7 @@
  */
 /obj/structure/disposalpipe/proc/update()
 	var/turf/T = src.loc
-	hide(!T.is_plating() && !istype(T,/turf/space))	// space never hides pipes
+	hide(!T.underfloor_accessible() && !istype(T,/turf/space))	// space never hides pipes
 
 /**
  * Hide called by levelupdate if turf intact status changes
@@ -1060,7 +1060,7 @@
  */
 /obj/structure/disposalpipe/attackby(obj/item/attacking_item, mob/user)
 	var/turf/T = src.loc
-	if(!T.is_plating())
+	if(!T.underfloor_accessible())
 		return		// prevent interaction with T-scanner revealed pipes
 	src.add_fingerprint(user)
 	if(attacking_item.tool_behaviour == TOOL_WELDER)
@@ -1529,7 +1529,7 @@
 		return
 
 	var/turf/T = src.loc
-	if(!T.is_plating())
+	if(!T.underfloor_accessible())
 		return		// prevent interaction with T-scanner revealed pipes
 	src.add_fingerprint(user)
 	if(attacking_item.tool_behaviour == TOOL_WELDER)
