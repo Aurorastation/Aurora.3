@@ -24,19 +24,30 @@ GLOBAL_DATUM(starmap, /datum/starmap)
 /**
  * Returns the galactic position of something, as list(x, y) in LY.
  *
- * TODO: it is not yet decided where the galactic position should actually live (the ship? SSatlas?),
- * so for now the objects that show the starmap carry their own test position vars.
- * Once decided, only this proc needs to change.
+ * For now this is just where the current space sector is (see `/datum/space_sector/var/starmap_location`),
+ * the same for everything. Objects that show the starmap can have their position overridden
+ * with their `starmap_x`/`starmap_y` vars, for testing.
+ *
+ * TODO: a proper position, kept across rounds and settable by admins.
  */
 /proc/get_starmap_position(atom/source)
 	if(istype(source, /obj/structure/machinery/computer/ship/navigation))
 		var/obj/structure/machinery/computer/ship/navigation/nav = source
-		return list(nav.starmap_x, nav.starmap_y)
+		if(!isnull(nav.starmap_x) && !isnull(nav.starmap_y))
+			return list(nav.starmap_x, nav.starmap_y)
 	if(istype(source, /obj/structure/machinery/stargazer))
 		var/obj/structure/machinery/stargazer/stargazer = source
-		return list(stargazer.starmap_x, stargazer.starmap_y)
+		if(!isnull(stargazer.starmap_x) && !isnull(stargazer.starmap_y))
+			return list(stargazer.starmap_x, stargazer.starmap_y)
+
 	var/datum/starmap/starmap = get_starmap()
-	return starmap.test_position.Copy()
+	var/location = SSatlas.current_sector?.starmap_location
+	var/list/position = location && starmap.get_location_position(location)
+	if(!position)
+		if(location)
+			log_world("ERROR: Starmap location '[location]' of sector '[SSatlas.current_sector]' not found in the starmap data.")
+		position = list(0, 0) // Tau Ceti, same as SSatlas's own fallback sector.
+	return position
 
 /datum/starmap
 	/// Path the data was loaded from.
@@ -49,8 +60,6 @@ GLOBAL_DATUM(starmap, /datum/starmap)
 	var/load_error
 	/// Rendered starmap icons, keyed by their render params JSON.
 	var/list/rendered_icons = list()
-	/// Position used where there is no object to take it from, like the lobby. Temporary, see get_starmap_position().
-	var/list/test_position = list(-1.5, -6)
 
 /datum/starmap/New(path)
 	..()
@@ -117,6 +126,33 @@ GLOBAL_DATUM(starmap, /datum/starmap)
 			j = i
 		if(inside)
 			. += region["name"]
+
+/**
+ * Returns the position (list(x, y) in LY) of a starmap location id, or null if there is none.
+ * The id is looked up among the POIs first, then the regions; a region resolves to its label position,
+ * or the average of its points if it has none, which is roughly its middle.
+ */
+/datum/starmap/proc/get_location_position(id)
+	for(var/list/poi in get_pois())
+		if(poi["id"] == id)
+			var/list/pos = poi["pos"]
+			return list(pos[1], pos[2])
+	for(var/list/region in get_regions())
+		if(region["id"] != id)
+			continue
+		var/list/label_at = region["label_at"]
+		if(label_at)
+			return list(label_at[1], label_at[2])
+		var/list/points = region["points"]
+		if(!length(points))
+			return null
+		var/sum_x = 0
+		var/sum_y = 0
+		for(var/list/point in points)
+			sum_x += point[1]
+			sum_y += point[2]
+		return list(sum_x / length(points), sum_y / length(points))
+	return null
 
 /// Returns the list of POIs, or an empty list if not loaded.
 /datum/starmap/proc/get_pois()

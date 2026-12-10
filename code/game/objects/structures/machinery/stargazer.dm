@@ -31,10 +31,10 @@
 
 	/// How many light-years around the current position the starmap hologram shows.
 	var/starmap_radius = 14
-	/// Current galactic position on the starmap, in light-years (Tau Ceti is 0,0).
-	/// Temporary, for testing, until it is decided where the galactic position should actually live. See get_starmap_position().
-	var/starmap_x = -1.5
-	var/starmap_y = -6
+	/// Overrides the galactic position on the starmap, in light-years (Tau Ceti is 0,0), when both are set. For testing.
+	/// Otherwise the position of the current space sector is used. See get_starmap_position().
+	var/starmap_x
+	var/starmap_y
 
 /obj/structure/machinery/stargazer/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
