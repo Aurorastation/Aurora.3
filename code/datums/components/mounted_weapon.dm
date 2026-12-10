@@ -263,14 +263,9 @@
 	PRIVATE_PROC(TRUE)
 	if(reposition_operator)
 		hints += "Stand directly behind the gun and click its support to man it."
-	if(require_free_hands)
-		hints += "You can man the gun with empty hands or compatible magazines in hand."
-		hints += "Put carried magazines down before firing."
-	hints += "Hold left-click to fire within the gun's forward arc."
 	hints += "Click the support with an empty hand or resist to release the gun."
 	if(weapon.get_reload_action_name())
 		hints += "Ctrl-click the support to use the gun's reload action."
-	hints += "Use a compatible magazine on the support to reload."
 	hints += "Ctrl-Shift-click the support to eject ammunition."
 	hints += weapon.mechanics_hints(user, distance, is_adjacent)
 

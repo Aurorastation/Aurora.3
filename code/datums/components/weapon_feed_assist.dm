@@ -37,7 +37,6 @@
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
 	hints += "A second person can click the mounted gun's support from either side with both hands free to feed the belt."
-	hints += "Feeding takes [setup_time / (1 SECOND)] seconds to begin."
 	hints += "An active feeder reduces firing delay by [round((1 - delay_multiplier) * 100)]%."
 
 /datum/component/weapon_feed_assist/proc/condition_hints(obj/source, mob/user, distance, is_adjacent, list/hints)

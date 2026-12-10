@@ -20,10 +20,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 /obj/item/gun/projectile/heavy_machinegun/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
 	. += "This gun must be secured to a weapon mount before firing."
-	. += "You can reload while manning the gun."
 	. += "Use the feed-cover button to open the cover."
-	. += "Use Eject Ammo to remove the old belt box, then insert a compatible replacement."
-	. += "Close the feed cover and use Rack to chamber a round."
+	. += "Close the feed cover before firing."
 
 /obj/item/gun/projectile/heavy_machinegun/reload_action(mob/user)
 	if(!reload_step(user, cover_open ? "closing cover..." : "opening cover..."))
