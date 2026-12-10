@@ -444,6 +444,18 @@
 	armor_penetration = 0
 	embed = FALSE
 
+/obj/projectile/bullet/rifle/a125/practice
+	name = "12.5mm practice bullet"
+	icon_state = "gauss_silenced"
+	damage = 5
+	armor_penetration = 0
+	embed = FALSE
+	sharp = FALSE
+	penetrating = 0
+	projectile_piercing = NONE
+	maim_rate = 0
+	anti_materiel_potential = 0
+
 /obj/projectile/bullet/shotgun/practice
 	name = "practice"
 	damage = 5

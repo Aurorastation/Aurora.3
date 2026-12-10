@@ -106,7 +106,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 /obj/item/gun/projectile/heavy_machinegun/pyrenees
 	name = "\improper Pyrénées heavy machine gun"
 	desc = "An air-cooled tripod-mounted heavy machine gun. Brutally simple, as it is effective for area denial."
-	desc_extended = "The Pyrénées HMG is a heavy machine gun chambered in 12.5mm. Designed for area denial and suppressive fire, it is amongst the heaviest weapons that Kumar Arms sells through Zavodskoi. Much like the dog breed it is named after, it has established a reputation amongst PMCs for its reliable efficiency, and sees usage in the most heated of theatres to defend forward operating bases, convoys, and even both primary and secondary armament on armored vehicles. Due to its weight however, it is generally not carried by general operatives, relegating it to a primarily defensive role when not vehicle mounted."
+	desc_extended = "The Pyrénées HMG is a heavy machine gun chambered in 12.5mm. Designed for area denial and suppressive fire, \
+	it is amongst the heaviest weapons that Kumar Arms sells through Zavodskoi. Much like the dog breed it is named after, \
+	it has established a reputation amongst PMCs for its reliable efficiency, and sees usage in the most heated of theatres to defend \
+	forward operating bases, convoys, and even as both a primary and secondary armament on armored vehicles. Due to its weight however, \
+	it is generally not carried by general operatives, relegating it to a primarily defensive role when not vehicle-mounted."
 	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/pyrenees.dmi'
 	icon_state = "hmg0"
 	item_state = "hmg"
@@ -145,3 +149,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 
 /obj/item/ammo_magazine/heavy_machinegun/empty
 	initial_ammo = 0
+
+/obj/item/ammo_magazine/heavy_machinegun/practice
+	name = "12.5mm belt box (practice)"
+	desc = "A heavy stamped metal ammunition box containing a linked belt of 12.5mm practice rounds."
+	ammo_type = /obj/item/ammo_casing/a125/practice

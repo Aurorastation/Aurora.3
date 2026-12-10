@@ -3,7 +3,7 @@
 	desc = "A folded stand for supporting a mounted weapon."
 	icon = 'icons/obj/guns/gun_mount.dmi'
 	icon_state = "stand"
-	contained_sprite = TRUE
+	item_state = "nothing"
 	w_class = WEIGHT_CLASS_BULKY
 	should_use_health = TRUE
 	maxhealth = OBJECT_HEALTH_LOW

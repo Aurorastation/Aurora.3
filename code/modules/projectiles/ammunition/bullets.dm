@@ -299,6 +299,11 @@
 	spent_icon = "heavy_rifle_casing_spent"
 	max_stack = 3
 
+/obj/item/ammo_casing/a125/practice
+	name = "12.5mm practice cartridge"
+	desc = "A 12.5mm machine-gun cartridge for target practice."
+	projectile_type = /obj/projectile/bullet/rifle/a125/practice
+
 /obj/item/ammo_casing/a145
 	name = "shell casing"
 	desc = "A 14.5mm shell."
