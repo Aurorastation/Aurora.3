@@ -5,14 +5,13 @@
 	prefix = "ships/ecclesiastical/"
 	suffix = "ecclesiastical_corvette.dmm"
 
-	// Tentatively very limited, must check with other lore teams for any increased scope.
 	sectors = list(ALL_POSSIBLE_SECTORS)
 	template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
 	spawn_weight = 1
 
 	ship_cost = 1
 	id = "ecclesiastical_corvette"
-	// shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/tcaf_shuttle, /datum/shuttle/autodock/multi/lift/tcaf)
+	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/tcaf_shuttle, /datum/shuttle/autodock/multi/lift/tcaf)
 
 	unit_test_groups = list(3)
 
@@ -23,8 +22,9 @@
 		vessel constructed wholly in the shipyards of Axiom by the Lodge of Temple Architect. \
 		Unlike the Providence-class, which usually lacks warp or bluespace drives, the Corkfell-class \
 		possesses a powerful warp drive resourced by Axiom's abundant Helium-3 reserves; it is usually \
-		dispatched to dispose of some threat to the church, or in collection of a relic sacred to the \
-		Trinary Perfection."
+		dispatched abroad as a hivebot hunter, cleansing the spur of the great threat one drone at a time, \
+		although they are known also to investigate heretical activity, transport high church officials, and \
+		seek sacred relics on occassion."
 	icon_state = "himeo_patrol"
 	moving_state = "himeo_patrol_moving"
 	colors = list("#c83232", "#ce4d4d")
@@ -38,20 +38,22 @@
 	drive = "Moderately Powerful Warp Drive"
 	weapons = "Dual ballistic gunnery pods."
 	sizeclass = "Corkfell-class corvette"
-	shiptype = "Military reconnaissance and retrieval of sacred relics"
+	shiptype = "Military reconnaissance and hivebot hunting"
 	initial_restricted_waypoints = list(
-		"TCAF Gunship" = list("nav_hangar_tcaf")
+		"Ecclesiastical Skiff" = list("nav_hangar_eav")
 	)
 
 	initial_generic_waypoints = list(
-		"tcaf_corvette_nav1",
-		"tcaf_corvette_nav2",
-		"tcaf_corvette_nav3",
-		"tcaf_corvette_nav4",
-		"tcaf_corvette_starboard_dock",
-		"tcaf_corvette_port_dock",
-		"tcaf_corvette_aft_dock",
-		"tcaf_corvette_fore_dock"
+		"ecclesiastical_nav1",
+		"ecclesiastical_nav2",
+		"ecclesiastical_nav3",
+		"ecclesiastical_nav4",
+		"ecclesiastical_dock1",
+		"ecclesiastical_dock2",
+		"ecclesiastical_dock3",
+		"ecclesiastical_dock4",
+		"ecclesiastical_dock5",
+		"ecclesiastical_dock6"
 	)
 
 	invisible_until_ghostrole_spawn = TRUE
@@ -62,11 +64,3 @@
 	"Pursuit of Paradise", "Flare of Eternity", "Forward Forever", "Holy Sacrament", "Far From Home",
 	"War Continues On", "Singular Conviction", "Eye of Axiom")]"
 	..()
-
-/obj/structure/machinery/computer/terminal/loreconsole/ecclesiastical_motivation
-	name = "liturgical console"
-	looping_sound = FALSE
-	entries = list(
-		new/datum/lore_console_entry(
-			"\[RE: Receiving dock malfunction\]", {"Religion!"})
-	)

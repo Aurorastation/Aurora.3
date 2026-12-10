@@ -1,10 +1,14 @@
 /area/ecclesiastical_corvette
 	name = "Ecclesiastical Authority Patrol Vessel"
+	area_blurb = "Cramped. Dim."
 	icon_state = "thrust"
 	requires_power = TRUE
 	no_light_control = FALSE
 	base_turf = /turf/space
 	area_flags = AREA_FLAG_RAD_SHIELDED
+	generate_dirt = 20
+	allow_nightmode = TRUE
+	starts_with_nightmode = TRUE
 	ambience = AMBIENCE_ENGINEERING
 
 /area/ecclesiastical_corvette/bridge
