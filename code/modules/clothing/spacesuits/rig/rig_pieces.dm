@@ -65,17 +65,23 @@
 /obj/item/clothing/head/helmet/space/rig/proc/prevent_track()
 	return 0
 
-/obj/item/clothing/gloves/rig/Touch(var/atom/A, var/proximity)
+/obj/item/clothing/gloves/rig/Touch(atom/A, mob/user, proximity)
+	return rig_touch(A, user, proximity)
+
+/obj/item/clothing/gloves/lightrig/Touch(atom/A, mob/user, proximity)
+	return rig_touch(A, user, proximity)
+
+/obj/item/clothing/gloves/proc/rig_touch(atom/A, mob/user, proximity)
 
 	if(!A || !proximity)
 		return 0
 
 	var/mob/living/carbon/human/H = loc
-	if(!istype(H) || !H.back)
+	if(!istype(H) || user != H || !H.back)
 		return 0
 
 	var/obj/item/rig/suit = H.back
-	if(!suit || !istype(suit) || !suit.installed_modules.len)
+	if(!istype(suit) || suit.gloves != src || !suit.installed_modules.len)
 		return 0
 
 	for(var/obj/item/rig_module/module in suit.installed_modules)

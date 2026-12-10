@@ -211,3 +211,20 @@
       needing a uniform.
   - qol: Removing a uniform no longer drops your pocket items, ID or belt if you are
       wearing pants or shorts.
+2026-12-07:
+  ChangeMe:
+  - bugfix: The Lii'kenka origin for the C'thur Hive can now take the secondary language
+      processor in the loadout, to reflect that some of them are part of Los Azquiles.
+  TheGreyWolf:
+  - bugfix: Another fix for welding glares.
+  - bugfix: Exosuit megaspeakers now enlarge floating speech text when enabled.
+  - bugfix: Premade and mismatched exosuits now contain removable vehicle software
+      boards matching their installed software.
+  - bugfix: Ninja modules now appear in a clearly labeled uplink category for everyone
+      who can purchase them.
+  - bugfix: Hardsuit self-destruct modules now reliably trigger on death.
+  - bugfix: Cybersuit gloves now activate touch modules, allowing the power sink to
+      drain APCs.
+  - bugfix: Weapon racks now start closed and locked.
+  - bugfix: Sensor scans show images on the console properly.
+  - bugfix: Fixed automated radio announcements, including arrivals announcements.

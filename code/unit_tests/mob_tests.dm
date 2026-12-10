@@ -88,9 +88,38 @@
 
 /mob/living/test/langchat
 	var/list/overhead_listeners
+	var/list/overhead_styles
+	var/datum/say_message/last_message
 
 /mob/living/test/langchat/langchat_say_message(datum/say_message/msg, list/mob/listeners, override_color, animation_style, list/additional_styles)
 	overhead_listeners = listeners.Copy()
+	overhead_styles = additional_styles.Copy()
+	last_message = msg
+
+/datum/unit_test/megaspeakers
+	name = "MOB: Exosuit megaspeakers enlarge pilot speech"
+	groups = list("mob", "speech")
+
+/datum/unit_test/megaspeakers/start_test()
+	var/turf/location = get_turf(pick(GLOB.tdome1))
+	var/mob/living/heavy_vehicle/premade/ripley/mech = new(location)
+	var/mob/living/test/langchat/pilot = new(mech)
+	pilot.say("Testing speakers.")
+	if(pilot.last_message.font_size || ("langchat_announce" in pilot.overhead_styles))
+		TEST_FAIL("Disabled megaspeakers enlarged pilot speech.")
+	mech.loudening = TRUE
+	pilot.say("Testing speakers.")
+	if(pilot.last_message.font_size != FONT_SIZE_LARGE || !("langchat_announce" in pilot.overhead_styles))
+		TEST_FAIL("Enabled megaspeakers did not enlarge both chat and overhead speech.")
+	mech.loudening = FALSE
+	pilot.say("Testing speakers.")
+	if(pilot.last_message.font_size || ("langchat_announce" in pilot.overhead_styles))
+		TEST_FAIL("Disabling megaspeakers did not restore ordinary speech.")
+	qdel(pilot)
+	qdel(mech)
+	if(!reported)
+		TEST_PASS("Megaspeakers enlarge pilot speech only while enabled.")
+	return TRUE
 
 /datum/unit_test/langchat_hearing
 	name = "MOB: Overhead speech respects hearing eligibility"

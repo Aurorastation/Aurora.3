@@ -116,6 +116,9 @@
 	var/datum/language/primary = msg.segments[1].language
 	if(primary && (msg.message_mods[SAY_MOD_VERB] in primary.shout_verb))
 		styles = list("langchat_yell")
+	// Megaspeakers also enlarge speech without changing the spoken verb.
+	if(msg.font_size == FONT_SIZE_LARGE)
+		styles |= "langchat_announce"
 	if(msg.message_mods[MODE_AMPLIFIED] || msg.message_mods[MODE_RELAY] || msg.say_mode == SAYMODE_RADIO)
 		styles += "radio"
 	if(msg.message_mods[SAY_MOD_LONG_SPEECH] && msg.single_language && msg.base_clarity == CLARITY_CLEAR)

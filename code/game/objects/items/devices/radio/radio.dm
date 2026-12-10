@@ -1056,6 +1056,11 @@ var/global/list/default_interrogation_channels = list(
 	internal_channels = default_medbay_channels.Copy()
 
 // All-channel Radio
+/obj/item/radio/all_channels
+	// Automated announcements must stay online without a handheld radio's battery or power switch.
+	uses_device_cell = FALSE
+	shortwave_overlays = FALSE
+
 /obj/item/radio/all_channels/Initialize()
 	channels = ALL_RADIO_CHANNELS.Copy()
 	. = ..()
