@@ -1930,6 +1930,7 @@ About the new airlock wires panel:
 					SPAN_NOTICE("You hear a metal clank and some sparks.")\
 				)
 				open(1)
+				set_broken()
 				add_damage(50)
 			ChainSawVar.cutting = 0
 		return TRUE
