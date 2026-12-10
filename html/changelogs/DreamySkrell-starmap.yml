@@ -1,0 +1,10 @@
+
+author: DreamySkrell, nauticall
+
+delete-after: True
+
+changes:
+  - rscadd: "Adds a starmap rendered from `starmap.jsonc`."
+  - rscadd: "Shows the starmap in navigation consoles."
+  - rscadd: "Shows the starmap in the stargazer."
+  - rscadd: "Shows the starmap in lobby titlescreen."
