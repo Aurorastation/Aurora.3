@@ -1181,6 +1181,10 @@
 /mob/living/proc/handle_drugged()
 	if(druggy)
 		druggy = max(druggy-1, 0)
+	if(druggy > 0)
+		sound_environment_override = SOUND_ENVIRONMENT_DRUGGED //not realistic but very immersive
+	else if(sound_environment_override == SOUND_ENVIRONMENT_DRUGGED)
+		sound_environment_override = SOUND_ENVIRONMENT_NONE
 	return druggy
 
 /mob/living/proc/handle_slurring()

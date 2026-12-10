@@ -5,11 +5,14 @@
 	holomap_color = HOLOMAP_AREACOLOR_CIVILIAN
 	department = LOC_CREW
 	area_blurb = "One of the Horizon's many crew areas."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 25
+	sound_environment = SOUND_AREA_ROOM
 
 /// Hallway areas
 /area/horizon/hallway
 	name = "Horizon - Hallway (PARENT AREA - DON'T USE)"
-	sound_environment = SOUND_AREA_LARGE_ENCLOSED
+	sound_environment = SOUND_AREA_HALLWAY
 	icon_state = "hallC"
 	allow_nightmode = TRUE
 	lightswitch = TRUE
@@ -18,6 +21,8 @@
 	department = LOC_PUBLIC
 	subdepartment = SUBLOC_HALLS
 	area_blurb = "One of the Horizon's public areas: either bustling with purpose and noise during the primary shifts, or eerily still during the graveyards."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_01.ogg'
+	ambient_roomtone_vol = 30
 
 /area/horizon/hallway/primary/deck_3
 	name = "Deck 3 Primary Hallway (PARENT AREA - DON'T USE)"
@@ -81,13 +86,15 @@
 	icon_state = "stairwell"
 	area_flags = AREA_FLAG_RAD_SHIELDED
 	holomap_color = HOLOMAP_AREACOLOR_HALLWAYS
-	sound_environment = SOUND_AREA_SMALL_ENCLOSED
+	sound_environment = SOUND_AREA_HARD_ROOM
 	allow_nightmode = TRUE
 	lightswitch = TRUE
 	emergency_lights = TRUE
 	department = LOC_PUBLIC
 	subdepartment = SUBLOC_STAIRS
 	area_blurb = "One of the Horizon's public areas: either bustling with purpose and noise during the primary shifts, or eerily still during the graveyards."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 25
 
 // Starboard Stairwell (Medical/Evac)
 /area/horizon/stairwell/starboard
@@ -153,6 +160,8 @@
 	name = "Engineering Stairwell"
 	horizon_deck = 2
 	area_blurb = "Filled with the sounds of machinery and an atmosphere of meaningful, directed purpose."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_02.ogg'
+	ambient_roomtone_vol = 25
 
 /// Cryogenics
 // This area is the only one post-reorg that isn't used on the actual map and it makes me sad and I refuse to delete the definition.
@@ -163,38 +172,56 @@
 	icon_state = "Sleep"
 	horizon_deck = 3
 	subdepartment = SUBLOC_CRYO
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_02.ogg'
+	ambient_roomtone_vol = 20
+	ambient_vent_vol = 10
+	sound_environment = SOUND_AREA_ROOM
+	ambience = AMBIENCE_ENGINEERING
 
 /// Residential Deck (access)
 /area/horizon/crew/resdeck/living_quarters_lift
 	name = "Living Quarters Lift"
-	sound_environment = SOUND_AREA_SMALL_ENCLOSED
+	sound_environment = SOUND_AREA_ROOM
 	area_flags = AREA_FLAG_RAD_SHIELDED
 	horizon_deck = 1
 	subdepartment = SUBLOC_RESDECK
 	area_blurb = "This compartment is a primary access point between the Operations Decks and the Residential Decks of the SCCV Horizon."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_02.ogg'
+	ambient_roomtone_vol = 20
 
 /// Fitness Center (legacy)
 /area/horizon/crew/fitness
 	name = "Horizon - Fitness Center (PARENT AREA - DON'T USE)"
 	icon_state = "fitness"
 	horizon_deck = 3
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_01.ogg'
+	ambient_roomtone_vol = 25
+	sound_environment = SOUND_AREA_ROOM
 
 /area/horizon/crew/fitness/gym
 	name = "Gym"
 	icon_state = "fitness_gym"
 	area_blurb = "It smells like sweat and sterilizing agents. Get pumped!"
+	sound_environment = SOUND_AREA_ARENA
 
 // This area contains the Cryo pods. Spawn area = rad shielding.
 /area/horizon/crew/fitness/changing
 	name = "Changing Room"
 	area_flags = AREA_FLAG_RAD_SHIELDED
 	icon_state = "fitness_changingroom"
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 20
+	sound_environment = SOUND_AREA_ROOM
 
 /area/horizon/crew/fitness/showers
 	name = "Showers"
 	icon_state = "showers"
 	sound_environment = SOUND_AREA_SMALL_ENCLOSED
 	area_blurb = "Kept cleaner than most communal showers on ResDeck 3."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_01.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 20
 
 /// Representative and Consular offices.
 // Yeah yeah I know, they're technically not 'Crew,' but they're also not Command...
@@ -208,6 +235,9 @@
 	department = LOC_COMMAND
 	area_blurb = "An office well-suited to the powerful: a useful lair for the consular or representative to withdraw with victims found after prowling the ship for themselves."
 	lightswitch = FALSE
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_01.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 10
 
 /area/horizon/repoffice/consular_one
 	name = "Consular Office A"
@@ -228,20 +258,31 @@
 /// Uncategorized/general
 /area/horizon/crew/media_office
 	name = "Media Office"
-	sound_environment = SOUND_AREA_SMALL_SOFTFLOOR
+	sound_environment = SOUND_AREA_MEDIUM_SOFTFLOOR
 	horizon_deck = 3
 	lightswitch = FALSE
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_01.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 10
 
 /area/horizon/crew/lounge
 	name = "Crew Lounge"
 	icon_state = "lounge"
 	horizon_deck = 3
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 10
+	sound_environment = SOUND_AREA_MEDIUM_SOFTFLOOR
 
 /area/horizon/crew/chargebay
 	name = "Charge Bay"
 	icon_state = "mechbay"
 	horizon_deck = 1
 	area_blurb = "A discrete compartment frequented by the ship's many synthetics and IPCs."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_scifi_02.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 20
+	sound_environment = SOUND_AREA_ROOM
 
 // In case we make all the supply closets their own /areas in future.
 /area/horizon/crew/emergency_closet/deck_2/starboard
@@ -249,6 +290,10 @@
 	icon_state = "maintenance"
 	horizon_deck = 2
 	area_blurb = "Contains emergency supplies, surprisingly enough."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 12
+	ambient_vent_vol = 20
+	sound_environment = SOUND_AREA_ROOM
 
 // Rad shielded because common afk area.
 /area/horizon/crew/washroom
@@ -257,6 +302,9 @@
 	area_flags = AREA_FLAG_RAD_SHIELDED
 	sound_environment = SOUND_AREA_SMALL_ENCLOSED
 	lightswitch = FALSE
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_01.ogg'
+	ambient_roomtone_vol = 15
+	ambient_vent_vol = 20
 
 /area/horizon/crew/washroom/deck_2
 	name = "Head"
@@ -275,3 +323,7 @@
 	no_light_control = 0
 	horizon_deck = 3
 	lightswitch = FALSE
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_generic_02.ogg'
+	ambient_roomtone_vol = 12
+	ambient_vent_vol = 10
+	sound_environment = SOUND_AREA_MEDIUM_SOFTFLOOR

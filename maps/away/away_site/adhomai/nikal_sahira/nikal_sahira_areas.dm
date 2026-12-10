@@ -16,7 +16,8 @@
 	icon_state = "dark128"
 	is_outside = OUTSIDE_YES
 	sound_environment = SOUND_ENVIRONMENT_CITY
-	ambience = AMBIENCE_KONYANG_TRAFFIC
+	ambience = list()
+	forced_ambience = AMBIENCE_KONYANG_TRAFFIC
 
 /area/crevus/inside
 	name = "Nikal Sahira Inside - Base Type"

@@ -113,6 +113,8 @@
 	air_contents.volume = ATMOS_DEFAULT_VOLUME_PUMP
 
 	initial_loc = loc.loc
+	LAZYADD(initial_loc.vent_pumps, src)
+	initial_loc.ambient_vent_check_time = null
 	area_uid = initial_loc.uid
 	if (!id_tag)
 		assign_uid()
@@ -137,6 +139,8 @@
 	if(initial_loc)
 		initial_loc.air_vent_info -= id_tag
 		initial_loc.air_vent_names -= id_tag
+		LAZYREMOVE(initial_loc.vent_pumps, src)
+		initial_loc.ambient_vent_check_time = null
 
 	return ..()
 

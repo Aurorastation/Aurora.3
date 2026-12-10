@@ -121,6 +121,7 @@
 /datum/exoplanet_theme/grass/moghes/after_map_generation(obj/effect/overmap/visitable/sector/exoplanet/E)
 	var/area/A = E.planetary_area
 	LAZYDISTINCTADD(A.ambience, AMBIENCE_JUNGLE)
+	A.forced_ambience = AMBIENCE_JUNGLE_LOOP
 	A.area_blurb = "The air is hot and humid, clinging to your skin. An occasional cool breeze offers some small respite. Beneath your feet lies lush grass, and the sounds of strange animals fill the air."
 
 /datum/exoplanet_theme/grass/ouerea //Ouerea theme.

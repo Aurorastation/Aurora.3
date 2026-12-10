@@ -9,6 +9,8 @@
 	area_blurb = "Scarcely lit, cramped, and filled with stale, dusty air. Around you hisses compressed air through the pipes, a buzz of electrical charge through the wires, and muffled rumbles of the hull settling. This place may feel alien compared to the interior of the ship and is a place where one could get lost or badly hurt, but some may find the isolation comforting."
 	ambience = AMBIENCE_MAINTENANCE
 	department = LOC_MAINTENANCE
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_scifi_rumble.ogg'
+	ambient_roomtone_vol = 20
 
 /area/horizon/maintenance/deck_1
 	horizon_deck = 1
@@ -55,12 +57,19 @@
 /area/horizon/maintenance/deck_1/medical/cryo
 	name = "Cryogenics Control"
 	location_ew = LOC_AMIDSHIPS
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_02.ogg'
+	ambient_roomtone_vol = 20
+	ambience = AMBIENCE_ENGINEERING
 
 /area/horizon/maintenance/deck_1/workshop
 	name = "Auxiliary Engineering Maintenance"
 	icon_state = "maint_engineering"
 	department = LOC_ENGINEERING
 	location_ew = LOC_STARBOARD
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_02.ogg'
+	ambient_roomtone_vol = 25
+	sound_environment = SOUND_AREA_ROOM
+	ambience = AMBIENCE_ENGINEERING
 
 /area/horizon/maintenance/deck_1/teleporter
 	name = "Teleporter Maintenance"
@@ -82,6 +91,9 @@
 	name = "Combustion Turbine Maintenance"
 	location_ew = LOC_PORT
 	location_ns = LOC_AFT
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_boilerroom.ogg'
+	ambient_roomtone_vol = 25
+	ambience = AMBIENCE_ATMOS
 
 /area/horizon/maintenance/deck_2
 	horizon_deck = 2
@@ -93,6 +105,9 @@
 /area/horizon/maintenance/deck_2/cryo
 	name = "Cryogenics Control Overlook"
 	location_ew = LOC_STARBOARD
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_02.ogg'
+	ambient_roomtone_vol = 20
+	ambience = AMBIENCE_ENGINEERING
 
 /area/horizon/maintenance/deck_2/service/starboard
 	name = "Service Maintenance"
@@ -154,6 +169,9 @@
 	name = "Auxiliary Atmospherics"
 	subdepartment = SUBLOC_ATMOS
 	location_ew = LOC_STARBOARD
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_03.ogg'
+	ambient_roomtone_vol = 25
+	ambience = AMBIENCE_ATMOS
 
 /area/horizon/maintenance/deck_2/wing/starboard/near
 	name = "Wing Frame Interior"
@@ -232,6 +250,9 @@
 	name = "Auxiliary Atmospherics"
 	subdepartment = SUBLOC_ATMOS
 	location_ew = LOC_PORT
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_03.ogg'
+	ambient_roomtone_vol = 25
+	ambience = AMBIENCE_ATMOS
 
 /area/horizon/maintenance/deck_3/crewlounge
 	name = "Crew Lounge Maintenance"
@@ -243,9 +264,11 @@
 /area/horizon/maintenance/substation
 	name = "Substation"
 	icon_state = "substation"
-	sound_environment = SOUND_AREA_SMALL_ENCLOSED
+	sound_environment = SOUND_AREA_ROOM
 	ambience = AMBIENCE_SUBSTATION
 	area_blurb = "The hum of the substation's machinery fills the room, holding equipment made to transform voltage and manage power supply to various rooms, and to act as an emergency battery. In comparison to the maintenance tunnels, these stations are far less dusty."
+	ambient_roomtone = 'sound/ambience/roomtones/roomtone_hum_01.ogg'
+	ambient_roomtone_vol = 30
 
 /// Engineering (Main)
 /area/horizon/maintenance/substation/engineering

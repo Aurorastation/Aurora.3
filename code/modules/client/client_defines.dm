@@ -17,7 +17,24 @@
 
 // Sounds
 	var/ambient_hum_playing = null // Is the ambient hum playing?
-	var/ambience_last_played_time = null // "world.time".
+	/// Current background loop and volume.
+	var/current_ambient_sound
+	var/current_ambient_volume = 0
+	/// Room-tone crossfade state.
+	var/ambient_roomtone_channel = CHANNEL_ROOMTONE
+	var/ambient_roomtone_outgoing_sound
+	var/ambient_roomtone_outgoing_volume = 0
+	var/ambient_roomtone_target_volume = 0
+	var/ambient_roomtone_fade_from_volume = 0
+	var/ambient_roomtone_fade_from_outgoing = 0
+	var/ambient_roomtone_fade_started
+	var/ambient_roomtone_fade_timer
+	var/ambient_roomtone_fade_generation = 0
+	/// Current vent loop and volume.
+	var/current_vent_sound
+	var/current_vent_volume
+	/// Whether forced ambience is playing.
+	var/forced_ambience_playing = FALSE
 
 // Security
 	var/info_sent = 0

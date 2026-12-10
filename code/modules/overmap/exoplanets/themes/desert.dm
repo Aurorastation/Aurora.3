@@ -73,7 +73,7 @@
 
 /datum/exoplanet_theme/desert/wasteland/after_map_generation(obj/effect/overmap/visitable/sector/exoplanet/E) //irradiate to shit
 	var/area/A = E.planetary_area
-	LAZYDISTINCTADD(A.ambience, AMBIENCE_DESERT)
+	LAZYDISTINCTADD(A.forced_ambience, AMBIENCE_DESERT)
 	A.area_blurb = "The sweltering heat presses down on you from every direction. Clouds of sand swirl around your feet. In the distance, the jagged shapes of broken skyscrapers loom on the horizon. This is the Wasteland of Moghes, a bleeding scar of a war that had no victors."
 	var/radiation_power = rand(10, 37.5)
 	var/num_craters = round(min(0.04, rand()) * 0.02 * E.maxx, E.maxy)

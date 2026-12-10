@@ -3,7 +3,6 @@
 //
 
 #define VOLUME_AMBIENCE 30
-#define VOLUME_AMBIENT_HUM 18
 #define VOLUME_MUSIC 30
 
 /area
@@ -70,9 +69,38 @@
 	var/list/all_doors = list()
 	var/air_doors_activated = FALSE
 
+	/// Random clips on a client timer, controlled by the ambience preference.
 	var/list/ambience = list()
+	/// Minimum and maximum delays between random clips.
+	var/min_ambience_cooldown = 4 SECONDS
+	var/max_ambience_cooldown = 10 SECONDS
+	/// Loop a track alongside random ambience; null or an empty list disables the loop.
 	var/list/forced_ambience = null
+	/// Non-looping track on entry, without a cooldown; uses the separate music preference.
 	var/list/music = list()
+	/// Roomtone, played when a room has equipment and/or environment power; null disables it.
+	var/ambient_roomtone = null
+	var/ambient_roomtone_vol = 35
+	/// Baystation-style hum from powered, operating vents; null disables it.
+	var/ambient_vent = 'sound/ambience/shipambience.ogg'
+	var/ambient_vent_vol = 30
+	/// Vent pumps registered in this area.
+	var/list/obj/structure/machinery/atmospherics/unary/vent_pump/vent_pumps
+	/// Cache vent availability for listeners checked on the same tick.
+	var/tmp/ambient_vent_check_time = null
+	var/tmp/ambient_vent_available = FALSE
+	/// Use creepy ambience during sustained blackouts.
+	var/blackout_ambience = FALSE
+	/// Required duration of complete power loss.
+	var/blackout_ambience_delay = 1 MINUTE
+	/// Require a neighboring area with a qualifying blackout.
+	var/blackout_ambience_requires_neighbor = TRUE
+	/// Exclude never-powered areas; disable for abandoned away sites.
+	var/blackout_ambience_requires_previous_power = TRUE
+	/// Whether this area has ever received power.
+	var/tmp/ambience_has_been_powered = FALSE
+	/// Outage start time, or null while powered.
+	var/tmp/ambience_blackout_started = null
 
 	/// Used to decide what kind of reverb the area makes sound have
 	var/sound_environment = SOUND_AREA_STANDARD_STATION
@@ -171,6 +199,11 @@
 		SEND_SIGNAL(src, COMSIG_AREA_POWER_CHANGE)	// All machines set to current power level.
 
 	. = ..()
+
+	if(blackout_ambience)
+		RegisterSignal(src, COMSIG_AREA_POWER_CHANGE, PROC_REF(update_blackout_ambience))
+		if(apc || !blackout_ambience_requires_previous_power)
+			update_blackout_ambience()
 
 	update_base_lighting()
 
@@ -409,23 +442,13 @@
 	L.lastarea = newarea
 
 	// Start playing ambience.
-	if(length(src.ambience) && L && L.client && (L.client.prefs.sfx_toggles & ASFX_AMBIENCE) && !L.ear_deaf)
+	if((!isnull(forced_ambience) || length(get_ambience())) && L && L.client && (L.client.prefs.sfx_toggles & ASFX_AMBIENCE) && !L.ear_deaf)
 		play_ambience(L)
 	else
 		stop_ambience(L)
 
-	// The dreaded ship ambience hum.
-	// Explanation for the "if" clause: If the area has ambience, the mob exists, has a client, the client has the hum ASFX toggled on, the area the mob is in is a station area,
-	// the mob isn't deaf, and the client doesn't already have the ambient hum playing, then start playing the ambient hum.
-	if(L && L.client && (L.client.prefs.sfx_toggles & ASFX_HUM) && newarea.station_area && !L.ear_deaf)
-		if(!L.client.ambient_hum_playing)
-			L.client.ambient_hum_playing = TRUE
-			L << sound('sound/ambience/shipambience.ogg', repeat = 1, volume = VOLUME_AMBIENT_HUM, channel = 3)
-	// Otherwise, stop playing the ambient hum.
-	else
-		L << sound(null, channel = 3)
-		if(L.client)
-			L.client.ambient_hum_playing = FALSE
+	update_ambient_roomtone(L)
+	update_ambient_vent(L)
 
 	// Start playing music, if it exists.
 	if(src.music.len && L && L.client && (L.client.prefs.sfx_toggles & ASFX_MUSIC))
@@ -449,24 +472,146 @@
 	for(var/atom/movable/recipient as anything in gone.important_recursive_contents[RECURSIVE_CONTENTS_AREA_SENSITIVE])
 		SEND_SIGNAL(recipient, COMSIG_EXIT_AREA, src)
 
-/**
- * Plays ambiance for the provided mob.
- *
- * * mob/living/L - Affected mob.
- */
-/area/proc/play_ambience(var/mob/living/L)
-	if((world.time >= L.client.ambience_last_played_time + 3 MINUTES) && prob(30))
-		var/picked_ambience = pick(ambience)
-		L << sound(picked_ambience, volume = VOLUME_AMBIENCE, channel = CHANNEL_AMBIENCE)
-		L.client.ambience_last_played_time = world.time
+/// Refresh tgstation-style room tone independently of vent noise.
+/area/proc/update_ambient_roomtone(mob/living/listener)
+	if(!listener?.client)
+		return
+	var/client/client = listener.client
+	if(!(client.prefs.sfx_toggles & ASFX_HUM) || !listener.can_hear())
+		client.stop_ambient_roomtone()
+		return
+	if(!ambient_roomtone || ambient_roomtone_vol <= 0)
+		client.set_ambient_roomtone(null, 0)
+		return
+	// Station ambience requires a functioning, charged APC and environment or equipment power.
+	if(requires_power && (always_unpowered || !apc || !apc.operating || !apc.cell?.charge || !(power_environ || power_equip)))
+		client.set_ambient_roomtone(null, 0)
+		return
+	client.set_ambient_roomtone(ambient_roomtone, ambient_roomtone_vol)
+
+/// Refresh Baystation-style vent hum, with a configurable track and volume.
+/area/proc/update_ambient_vent(mob/living/listener)
+	if(!listener?.client)
+		return
+	var/client/client = listener.client
+	if(!ambient_vent || ambient_vent_vol <= 0 || !(client.prefs.sfx_toggles & ASFX_HUM) || !listener.can_hear())
+		client.stop_ambient_vent()
+		return
+
+	var/volume = ambient_vent_vol
+	if(always_unpowered || !power_environ || !length(vent_pumps))
+		client.stop_ambient_vent()
+		return
+	var/turf/listener_turf = get_turf(listener)
+	var/datum/gas_mixture/environment = listener_turf?.return_air()
+	var/pressure_factor = environment ? clamp((XGM_PRESSURE(environment) - SOUND_MINIMUM_PRESSURE) / (ONE_ATMOSPHERE - SOUND_MINIMUM_PRESSURE), 0, 1) : 0
+	if(pressure_factor <= 0.2)
+		client.stop_ambient_vent()
+		return
+	volume *= pressure_factor
+	if(ambient_vent_check_time != world.time)
+		ambient_vent_check_time = world.time
+		ambient_vent_available = FALSE
+		for(var/obj/structure/machinery/atmospherics/unary/vent_pump/vent as anything in vent_pumps)
+			if(vent.can_pump())
+				ambient_vent_available = TRUE
+				break
+	if(!ambient_vent_available)
+		client.stop_ambient_vent()
+		return
+
+	if(!client.ambient_hum_playing || client.current_vent_sound != ambient_vent)
+		SEND_SOUND(listener, sound(ambient_vent, repeat = TRUE, wait = 0, volume = volume, channel = CHANNEL_AMBIENT_VENT))
+		client.ambient_hum_playing = TRUE
+		client.current_vent_sound = ambient_vent
+	else if(client.current_vent_volume != volume)
+		var/sound/volume_update = sound(repeat = TRUE, volume = volume, channel = CHANNEL_AMBIENT_VENT)
+		volume_update.status = SOUND_UPDATE
+		SEND_SOUND(listener, volume_update)
+	client.current_vent_volume = volume
+
+/// Returns the room's current random ambience selection.
+/area/proc/get_ambience()
+	if(has_sustained_ambience_blackout())
+		if(!blackout_ambience_requires_neighbor)
+			return AMBIENCE_CREEPY
+		for(var/turf/room_turf in src)
+			for(var/direction in GLOB.cardinals)
+				var/area/neighbor = get_area(get_step(room_turf, direction))
+				if(neighbor && neighbor != src && neighbor.has_sustained_ambience_blackout())
+					return AMBIENCE_CREEPY
+	return ambience
+
+/// Track complete outages independently of the APC breaker position or its continued existence.
+/area/proc/update_blackout_ambience()
+	SIGNAL_HANDLER
+	if(!blackout_ambience || !requires_power || always_unpowered)
+		ambience_blackout_started = null
+		return
+	if(powered(AREA_USAGE_LIGHT) || powered(AREA_USAGE_EQUIP) || powered(AREA_USAGE_ENVIRON))
+		ambience_has_been_powered = TRUE
+		ambience_blackout_started = null
+	else if((ambience_has_been_powered || !blackout_ambience_requires_previous_power) && isnull(ambience_blackout_started))
+		ambience_blackout_started = world.time
+
+/// True only after every power channel has remained off for the configured delay.
+/area/proc/has_sustained_ambience_blackout()
+	return blackout_ambience && requires_power && !always_unpowered && (ambience_has_been_powered || !blackout_ambience_requires_previous_power) \
+		&& !isnull(ambience_blackout_started) && world.time >= ambience_blackout_started + blackout_ambience_delay \
+		&& !powered(AREA_USAGE_LIGHT) && !powered(AREA_USAGE_EQUIP) && !powered(AREA_USAGE_ENVIRON)
 
 /**
- * Stops ambiance for the provided mob.
+ * Refreshes forced ambience and returns the delay until the next random clip.
+ *
+ * * mob/living/L - Affected mob.
+ * * initial - Area entry refreshes loops; the subsystem calls with FALSE to play a clip.
+ */
+/area/proc/play_ambience(var/mob/living/L, initial = TRUE)
+	// Ambience goes down here -- make sure to list each area seperately for ease of adding things in later, thanks! Note: areas adjacent to each other should have the same sounds to prevent cutoff when possible.- LastyScratch
+	if(!L?.client)
+		return 1 MINUTE
+	if(!(L.client.prefs.sfx_toggles & ASFX_AMBIENCE) || L.ear_deaf)
+		stop_ambience(L)
+		return 1 MINUTE
+
+	// If we previously were in an area with force-played ambiance, stop it.
+	if(L.client.forced_ambience_playing && (initial || !length(forced_ambience)))
+		SEND_SOUND(L, sound(null, channel = CHANNEL_AMBIENCE_FORCED))
+		L.client.forced_ambience_playing = FALSE
+	if(length(forced_ambience) && !L.client.forced_ambience_playing)
+		var/sound/chosen_ambience = pick(forced_ambience)
+		if(!istype(chosen_ambience))
+			chosen_ambience = sound(chosen_ambience, repeat = 1, wait = 0, volume = 25, channel = CHANNEL_AMBIENCE_FORCED)
+		else
+			// Do not mutate a sound datum shared by the area's mapped list.
+			chosen_ambience = sound(chosen_ambience)
+			chosen_ambience.channel = CHANNEL_AMBIENCE_FORCED
+		SEND_SOUND(L, chosen_ambience)
+		L.client.forced_ambience_playing = TRUE
+
+	// Area entry refreshes loops; SSambience schedules random clips independently.
+	if(initial)
+		return
+
+	var/list/current_ambience = get_ambience()
+	if(!length(current_ambience))
+		SEND_SOUND(L, sound(null, channel = CHANNEL_AMBIENCE))
+		return 1 MINUTE
+	var/picked_ambience = pick(current_ambience)
+	SEND_SOUND(L, sound(picked_ambience, volume = VOLUME_AMBIENCE, channel = CHANNEL_AMBIENCE))
+	// TODO: Add clip duration to this cooldown when rust-g is updated with sound_len support.
+	return rand(min_ambience_cooldown, max_ambience_cooldown)
+
+/**
+ * Stops ambience for the provided mob.
  *
  * * mob/living/L - Affected mob.
  */
 /area/proc/stop_ambience(var/mob/living/L)
-	L << sound(null, channel = 2)
+	SEND_SOUND(L, sound(null, channel = CHANNEL_AMBIENCE))
+	SEND_SOUND(L, sound(null, channel = CHANNEL_AMBIENCE_FORCED))
+	if(L.client)
+		L.client.forced_ambience_playing = FALSE
 
 /**
  * Plays music for the provided mob.
@@ -476,7 +621,7 @@
 /area/proc/play_music(var/mob/living/L)
 	if(src.music.len)
 		var/picked_music = pick(music)
-		L << sound(picked_music, volume = VOLUME_MUSIC, channel = 4)
+		SEND_SOUND(L, sound(picked_music, volume = VOLUME_MUSIC, channel = 4))
 
 /**
  * Stops music for the provided mob.
@@ -484,7 +629,7 @@
  * * mob/living/L - Affected mob.
  */
 /area/proc/stop_music(var/mob/living/L)
-	L << sound(null, channel = 4)
+	SEND_SOUND(L, sound(null, channel = 4))
 
 /area/proc/gravitychange(var/gravitystate = 0)
 	has_gravity = gravitystate
@@ -595,5 +740,4 @@
 	else return null
 
 #undef VOLUME_AMBIENCE
-#undef VOLUME_AMBIENT_HUM
 #undef VOLUME_MUSIC
