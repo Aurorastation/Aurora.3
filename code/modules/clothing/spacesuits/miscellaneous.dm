@@ -44,6 +44,7 @@
 /obj/item/clothing/head/helmet/space/santahat
 	name = "Santa's hat"
 	desc = "Ho ho ho. Merrry X-mas!"
+	maxhealth = 200
 	icon = 'icons/obj/item/clothing/hats.dmi'
 	icon_state = "santahat"
 	item_state = "santahat"

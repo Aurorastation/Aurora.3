@@ -103,6 +103,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/tacticool
 	name = "tacticool pants"
 	desc = "A pair of rugged camo pants. Pairs well with canned rations and an SKS."
+	maxhealth = 220
 	icon_state = "tacticoolpants"
 	item_state = "tacticoolpants"
 
@@ -119,6 +120,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/jeans
 	name = "jeans"
 	desc = "A nondescript pair of tough blue jeans."
+	maxhealth = 220
 	icon_state = "jeans"
 	item_state = "jeans"
 

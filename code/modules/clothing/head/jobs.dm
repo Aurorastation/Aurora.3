@@ -27,6 +27,7 @@
 /obj/item/clothing/head/hairnet
 	name = "hairnet"
 	desc = "A hairnet used to keep the hair out of the way and out of the food."
+	maxhealth = 75
 	icon_state = "hairnet"
 	item_state = "hairnet"
 	flags_inv = BLOCKHEADHAIR

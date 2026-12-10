@@ -1,6 +1,7 @@
 // Armbands
 ABSTRACT_TYPE(/obj/item/clothing/accessory/armband)
 	name = "armband parent item"
+	maxhealth = 150
 	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	desc = DESC_PARENT
 	icon = 'icons/obj/item/clothing/accessory/armband.dmi'

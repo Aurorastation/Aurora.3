@@ -177,6 +177,7 @@
 
 /obj/item/clothing/accessory/tie
 	name = "red tie"
+	maxhealth = 150
 	examine_group = ACCESSORY_EX_GROUP_CLOTHING
 	icon = 'icons/obj/item/clothing/accessory/ties.dmi'
 	icon_state = "redtie"

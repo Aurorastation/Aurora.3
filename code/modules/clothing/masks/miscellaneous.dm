@@ -30,6 +30,7 @@
 /obj/item/clothing/mask/surgical
 	name = "surgical mask"
 	desc = "A surgical mask designed to help prevent the spread of diseases."
+	maxhealth = 75
 	icon_state = "surgical"
 	item_state = "surgical"
 	w_class = WEIGHT_CLASS_SMALL

@@ -34,6 +34,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/collectable)
 /obj/item/clothing/head/collectable/paper
 	name = "collectable paper hat"
 	desc = "What looks like an ordinary paper hat, is actually a rare and valuable collector's edition paper hat. Keep away from water, fire and Librarians."
+	default_material = MATERIAL_PAPER
 	icon_state = "paper"
 	item_state = "paper"
 	body_parts_covered = 0

@@ -31,6 +31,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/singleton/material/material = null
 	/// Material used to supply default integrity and armor for this garment.
 	var/default_material = MATERIAL_CLOTH
+	/// Scales material-derived durability for the garment's construction.
+	var/health_material_multiplier = 1
 	var/applies_material_color = TRUE
 	var/material_armor_modifer = 1 // Adjust if you want seperate types of armor made from the same material to have different protectiveness (e.g. makeshift vs real armor)
 
@@ -61,8 +63,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/use_material_armor = clothing_material && !material_key && isnull(armor)
 	if(clothing_material && !material_key)
 		if(should_use_health && isnull(maxhealth))
-			// Convert textile integrity to item health. Standard cloth (5) has 200 health.
-			maxhealth = clothing_material.integrity * 40
+			maxhealth = get_material_maxhealth(clothing_material)
 	. = ..(mapload)
 	if(use_material_armor)
 		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
@@ -374,11 +375,12 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	refresh_damage_overlay()
 
 /obj/item/clothing/proc/get_repair_maxhealth()
-	if(material && !should_use_health)
-		return max(1, round(material.integrity / 10))
-	if(should_use_health)
+	if(should_use_health || material)
 		return maxhealth
 	return 0
+
+/obj/item/clothing/proc/get_material_maxhealth(singleton/material/clothing_material)
+	return max(1, round(clothing_material.base_clothing_health * health_material_multiplier))
 
 /obj/item/clothing/get_damage_condition_hints(mob/user, distance, is_adjacent)
 	if(damaged_clothes != CLOTHING_SHREDDED)
@@ -403,7 +405,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if(damaged_clothes == CLOTHING_SHREDDED)
 		if(!isnull(garment_material.ignition_point) && temperature >= garment_material.ignition_point)
 			// Once shredded, combustible material can take a further quarter of its integrity before burning away.
-			health -= should_use_health ? burn_damage : burn_damage / 400
+			health -= burn_damage
 			if(health <= -get_repair_maxhealth() * 0.25)
 				visible_message(SPAN_WARNING("\The [src] burns to ash!"))
 				var/turf/location = get_turf(src)
@@ -415,8 +417,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 /obj/item/clothing/proc/take_worn_fire_damage(burn_damage)
 	if(material && !should_use_health)
-		// Custom material clothing uses integrity / 10 rather than integrity * 40 for health.
-		health = max(0, health - burn_damage / 400)
+		health = max(0, health - burn_damage)
 		if(!health)
 			shatter()
 		else
@@ -533,8 +534,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		qdel(src)
 	else
 		should_use_health = FALSE // Material clothing uses hardness and shatters on its own damage path.
-		maxhealth = null
-		health = get_repair_maxhealth()
+		maxhealth = get_material_maxhealth(material)
+		health = maxhealth
 		update_health()
 		name = "[material.display_name] [initial(name)]"
 		if(applies_material_color)
@@ -562,7 +563,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if(material.is_brittle())
 		health = 0
 	else if(!prob(material.hardness))
-		health--
+		health = max(0, health - damage)
 
 	if(health <= 0)
 		shatter()

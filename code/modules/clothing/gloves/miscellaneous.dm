@@ -7,6 +7,7 @@
 
 /obj/item/clothing/gloves/swat
 	desc = "These tactical gloves are somewhat fire and impact-resistant."
+	maxhealth = 250
 	name = "\improper SWAT gloves"
 	icon_state = "black"
 	item_state = "black"
@@ -62,6 +63,7 @@
 /obj/item/clothing/gloves/latex
 	name = "latex gloves"
 	desc = "Sterile latex gloves."
+	maxhealth = 75
 	icon = 'icons/obj/item/clothing/gloves/latex.dmi'
 	icon_state = "latex"
 	item_state = "latex"
@@ -360,6 +362,7 @@
 /obj/item/clothing/gloves/ballistic
 	name = "ballistic gauntlet"
 	desc = "A metal gauntlet armed with a wrist-mounted shotgun."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/gloves/ballisticfist.dmi'
 	icon_state = "ballisticfist"
 	item_state = "ballisticfist"

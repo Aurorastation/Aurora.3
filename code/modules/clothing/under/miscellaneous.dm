@@ -440,6 +440,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 /obj/item/clothing/under/medical_gown
 	name = "medical gown"
 	desc = "A loose piece of clothing, commonly worn by medical patients."
+	maxhealth = 150
 	icon_state = "medicalgown"
 	item_state = "medicalgown"
 	has_sensor = SUIT_LOCKED_SENSORS
@@ -617,6 +618,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 /obj/item/clothing/under/xanu
 	name = "xanu armed forces fatigues"
 	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by enlisted personnel of the All-Xanu Armed Forces."
+	maxhealth = 240
 	icon = 'icons/obj/item/clothing/under/human/coc/xanu.dmi'
 	icon_state = "xanu"
 	item_state = "xanu"
@@ -753,6 +755,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 /obj/item/clothing/under/himeo
 	name = "himean planetary guard fatigues"
 	desc = "Reinforced synthetic fibres make up the bulk of this Himean planetary guard uniform, with hard plastic pads around the joints."
+	maxhealth = 240
 	icon = 'icons/obj/item/clothing/under/human/coc/himeo_military.dmi'
 	icon_state = "himeo_fatigues"
 	item_state = "himeo_fatigues"

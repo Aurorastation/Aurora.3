@@ -560,6 +560,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 /obj/item/clothing/glasses/regular
 	name = "prescription glasses"
 	desc = "Made by Nerd. Co."
+	maxhealth = 125
 	icon_state = "glasses"
 	item_state = "glasses"
 	prescription = 7
@@ -590,6 +591,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 /obj/item/clothing/glasses/regular/scanners
 	name = "scanning goggles"
 	desc = "A very oddly shaped pair of goggles with bits of wire poking out the sides. A soft humming sound emanates from it."
+	maxhealth = 200
 	icon_state = "scanning"
 	item_state = "scanning"
 
@@ -611,6 +613,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 
 /obj/item/clothing/glasses/threedglasses
 	desc = "A long time ago, people used these glasses to makes images from screens three-dimensional."
+	maxhealth = 75
 	name = "3D glasses"
 	icon_state = "3d"
 	item_state = "3d"
@@ -655,6 +658,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 /obj/item/clothing/glasses/monocle
 	name = "monocle"
 	desc = "Such a dapper eyepiece!"
+	maxhealth = 100
 	icon_state = "monocle"
 	item_state = "monocle"
 	body_parts_covered = 0

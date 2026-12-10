@@ -34,6 +34,7 @@
 #define MATERIAL_SHUTTLE_SKRELL             /singleton/material/shuttle/skrell
 #define MATERIAL_RUST                       /singleton/material/rust
 #define MATERIAL_CARDBOARD                  /singleton/material/cardboard
+#define MATERIAL_PAPER                      /singleton/material/paper
 #define MATERIAL_GRAPHITE                   /singleton/material/graphite
 #define MATERIAL_DEUTERIUM					/singleton/material/deuterium
 #define MATERIAL_SUPERMATTER				/singleton/material/phoron/supermatter

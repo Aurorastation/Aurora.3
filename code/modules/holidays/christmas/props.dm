@@ -383,6 +383,7 @@
 	name = "festive paper hat"
 	icon_state = "xmashat"
 	desc = "A crappy paper hat that you are REQUIRED to wear."
+	default_material = MATERIAL_PAPER
 	flags_inv = 0
 	body_parts_covered = 0
 	armor = null
@@ -391,6 +392,7 @@
 	name = "santa hat"
 	icon_state = "santahat"
 	desc = "A cheap fabric santa hat."
+	default_material = MATERIAL_CLOTH
 
 /obj/item/clothing/head/festive/santa/beard
 	desc = "A cheap fabric santa hat, this one with a beard."

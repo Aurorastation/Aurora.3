@@ -1,10 +1,12 @@
 author: GeneralCamo
 delete-after: True
 changes:
-  - rscadd: "Clothing now has durability based on its material."
+  - rscadd: "Clothing now has durability based on its material and construction, including crafted clothing."
+  - balance: "Reinforced protective gear lasts longer, while disposable and delicate clothing wears out sooner. Paper and cardboard costumes use their own materials."
   - imageadd: "Heavily damaged clothing now shows tears and scuffs on the ground, in inventory, and while worn."
   - rscadd: "Clothing and armor shred at zero durability and can still be worn. Repair them to restore their armor protection. Major explosions can still destroy clothing outright."
   - rscadd: "You can mend damaged clothing with cloth or use a sharp tool on harm intent to cut eligible uniforms and pants into strips."
+  - rscadd: "Loose sheets of paper can repair paper clothing."
   - rscadd: "Fire can damage exposed clothing and other objects when they get hot enough. Continued fire exposure can burn shredded clothing to ash. Heat-rated outer layers can shield clothing underneath."
   - code_imp: "Added DAMAGE_FLAG_FIRE so damage from flames and lava uses fire armor separately from lasers and other energy damage."
   - rscadd: "Duct tape temporarily seals the largest open breach in a spacesuit. Later damage can reopen the patch, and welding or sheets are still needed for a permanent repair."
