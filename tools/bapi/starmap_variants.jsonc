@@ -16,6 +16,8 @@
 //   stars           number of background stars
 //   show_grid       coordinate grid
 //   lanes           travel routes between planets (default true)
+//   emblems         faded faction emblems over the regions (default true)
+//   background_image  the painted nebula background from the starmap data (default false)
 //   rings           distance rings around Tau Ceti
 //   show_position   the red "current position" cross at `center`
 //   distance_lines  dashed lines with distances from `center` to this many nearest planets
@@ -35,10 +37,10 @@
 		"texts": [{ "text": "Galactic North", "x": 512, "y": 10, "align": "center", "color": "#ffffff" }]
 	}},
 
-	// Whole galaxy, large, smooth outlines.
+	// Whole galaxy, large, smooth outlines, on the painted background.
 	{ "name": "galaxy_2048_smooth", "params": {
 		"center": [0, -2], "radius_ly": 47, "radius_px": 1000, "width": 2048, "height": 2048,
-		"pixel_scale": 3, "anti_alias": true, "background": "#05060d", "stars": 5000,
+		"pixel_scale": 3, "anti_alias": true, "background": "#05060d", "background_image": true,
 		"rings": true, "show_position": false, "labels": 999, "label_areas": true, "region_labels": true, "title": "",
 		"texts": [{ "text": "Galactic North", "x": 1024, "y": 16, "align": "center", "color": "#ffffff" }]
 	}},
@@ -53,7 +55,7 @@
 	// Whole galaxy, wide banner.
 	{ "name": "galaxy_banner_1920x1080", "params": {
 		"center": [-1, -2.5], "radius_ly": 34, "radius_px": 520, "width": 1920, "height": 1080,
-		"pixel_scale": 2, "anti_alias": true, "background": "#05060d", "stars": 2500,
+		"pixel_scale": 2, "anti_alias": true, "background": "#05060d", "background_image": true,
 		"rings": true, "show_position": false, "labels": 999, "label_areas": true, "region_labels": true, "title": ""
 	}},
 

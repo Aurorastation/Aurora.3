@@ -261,16 +261,25 @@
 	for(var/list/lane in starmap.data["lanes"])
 		lane_count++
 		var/from = lane["from"]
-		var/to = lane["to"]
+		var/lane_to = lane["to"]
 		if(!istext(from) || !poi_ids[from])
 			errors += "Lane #[lane_count] has an unknown 'from' POI '[from]'."
-		if(istext(to))
-			if(!poi_ids[to])
-				errors += "Lane #[lane_count] has an unknown 'to' POI '[to]'."
-		else if(!islist(to) || length(to) != 2 || !isnum(to[1]) || !isnum(to[2]))
+		if(istext(lane_to))
+			if(!poi_ids[lane_to])
+				errors += "Lane #[lane_count] has an unknown 'to' POI '[lane_to]'."
+		else if(!islist(lane_to) || length(lane_to) != 2 || !isnum(lane_to[1]) || !isnum(lane_to[2]))
 			errors += "Lane #[lane_count] has an invalid 'to'; it must be a POI id or \[x, y\]."
 		if(lane["type"] && !(lane["type"] in lane_types))
 			errors += "Lane #[lane_count] has an unknown type '[lane["type"]]'."
+
+	var/list/asset_names = list()
+	for(var/path in starmap.get_image_paths())
+		if(!fexists(path))
+			errors += "Starmap image '[path]' does not exist."
+		var/asset_name = starmap_asset_name(path)
+		if(asset_names[asset_name] && asset_names[asset_name] != path)
+			errors += "Starmap images '[path]' and '[asset_names[asset_name]]' have the same file name; they need unique file names to be sent to the UI."
+		asset_names[asset_name] = path
 
 	if(length(errors))
 		return TEST_FAIL("Starmap data is invalid:\n[jointext(errors, "\n")]")

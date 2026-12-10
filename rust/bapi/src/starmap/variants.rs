@@ -74,7 +74,7 @@ pub fn read_jsonc<T: serde::de::DeserializeOwned>(path: &Path) -> eyre::Result<T
 }
 
 /// Renders every variant in the variants file to `<out_dir>/<name>.png`.
-/// Relative `mask` and `overlay` paths in the variants are resolved against `repo_root`.
+/// Relative `mask` and `overlay` paths in the variants, and image paths in the data, are resolved against `repo_root`.
 /// Returns the paths of the rendered files.
 pub fn render_variants(repo_root: &Path, out_dir: &Path) -> eyre::Result<Vec<PathBuf>> {
     let data: StarmapData = read_jsonc(&repo_root.join(DATA_PATH))?;
@@ -95,6 +95,9 @@ pub fn render_variants(repo_root: &Path, out_dir: &Path) -> eyre::Result<Vec<Pat
             .wrap_err(format!("invalid params in variant '{}'", variant.name))?;
         resolve(&mut params.mask);
         resolve(&mut params.overlay);
+        if params.asset_root.is_none() {
+            params.asset_root = Some(repo_root.to_string_lossy().into_owned());
+        }
         let pixmap = render(&data, &params)
             .wrap_err(format!("failed to render variant '{}'", variant.name))?;
         let out_path = out_dir.join(format!("{}.png", variant.name));

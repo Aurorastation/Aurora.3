@@ -126,6 +126,22 @@ GLOBAL_DATUM(starmap, /datum/starmap)
 /datum/starmap/proc/get_regions()
 	return data?["regions"] || list()
 
+/// Returns the paths of all images the data references (background, region emblems), relative to the game's root directory.
+/datum/starmap/proc/get_image_paths()
+	. = list()
+	var/list/background = data?["background"]
+	if(background?["image"])
+		. += background["image"]
+	for(var/list/region in get_regions())
+		var/list/emblem = region["emblem"]
+		if(emblem?["image"])
+			. += emblem["image"]
+
+/// The asset name an image of the starmap data is registered under: just its file name, which tgui looks up too.
+/proc/starmap_asset_name(path)
+	var/slash = findlasttext(path, "/")
+	return slash ? copytext(path, slash + 1) : path
+
 /**
  * Strips `//` line comments and `/* */` block comments from JSONC text, turning it into plain JSON.
  * Comment markers inside strings are left alone.
@@ -218,14 +234,19 @@ GLOBAL_DATUM(starmap, /datum/starmap)
 	lobby_screens += LOBBY_STARMAP_STATE
 
 /**
- * Optional background image for the starmap UI.
- * To add one, put the image in the repo, register it here, and reference its name
- * in `background.asset` in the data file.
+ * Images referenced by the starmap data (background, region emblems), for the starmap UI.
+ * Registered at runtime from the data file, under their file names, so adding one only needs the data file.
  */
 /datum/asset/simple/starmap
-	assets = list(
-		// "starmap_bg.png" = 'icons/starmap/starmap_bg.png',
-	)
+
+/datum/asset/simple/starmap/register()
+	var/datum/starmap/starmap = get_starmap()
+	for(var/path in starmap.get_image_paths())
+		if(!fexists(path))
+			log_world("ERROR: Starmap image '[path]' does not exist.")
+			continue
+		assets[starmap_asset_name(path)] = file(path)
+	return ..()
 
 #undef STARMAP_DATA_FILE
 #undef STARMAP_RENDER_DIR

@@ -21,6 +21,8 @@ use tiny_skia::{
 pub struct StarmapData {
     pub grid: Grid,
     #[serde(default)]
+    pub background: Option<ImageRect>,
+    #[serde(default)]
     pub regions: Vec<Region>,
     #[serde(default)]
     pub pois: Vec<Poi>,
@@ -48,6 +50,28 @@ pub struct Region {
     #[serde(default)]
     pub label_at: Option<[f32; 2]>,
     pub points: Vec<[f32; 2]>,
+    /// Whether to fill the region with diagonal stripes, instead of a flat fill.
+    #[serde(default)]
+    pub hatch: bool,
+    /// Optional svg emblem, drawn faded out over the region.
+    #[serde(default)]
+    pub emblem: Option<ImageRect>,
+}
+
+/// An image placed on the map, like the background or a region emblem.
+#[derive(Deserialize, Debug)]
+pub struct ImageRect {
+    /// Path of the image, relative to `RenderParams::asset_root`.
+    pub image: String,
+    /// Top-left corner, in LY.
+    pub x: f32,
+    pub y: f32,
+    /// Size, in LY.
+    pub width: f32,
+    pub height: f32,
+    /// Opacity; defaults to 1 for the background and `EMBLEM_OPACITY` for emblems.
+    #[serde(default)]
+    pub opacity: Option<f32>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -156,6 +180,16 @@ pub struct RenderParams {
     /// Whether to draw the current position marker at `center`.
     #[serde(default = "default_true", deserialize_with = "dm_bool")]
     pub show_position: bool,
+    /// Whether to draw the data's background image, if it has one.
+    #[serde(default, deserialize_with = "dm_bool")]
+    pub background_image: bool,
+    /// Whether to draw the region emblems.
+    #[serde(default = "default_true", deserialize_with = "dm_bool")]
+    pub emblems: bool,
+    /// Directory that image paths in the data are relative to. Defaults to the current directory,
+    /// which is the repo root when running in game.
+    #[serde(default)]
+    pub asset_root: Option<String>,
     /// Whether to draw the travel lanes between POIs.
     #[serde(default = "default_true", deserialize_with = "dm_bool")]
     pub lanes: bool,
@@ -219,6 +253,10 @@ const COLOR_LABEL: Rgba = (160, 220, 255, 255);
 const COLOR_TITLE: Rgba = (255, 207, 74, 255);
 const COLOR_TEXT_OUTLINE: Rgba = (12, 10, 24, 255);
 const REGION_FILL_ALPHA: u8 = 40;
+/// Alpha of the stripes of hatched regions.
+const REGION_HATCH_ALPHA: u8 = 110;
+/// Default opacity of region emblems.
+const EMBLEM_OPACITY: f32 = 0.25;
 const REGION_OUTLINE_ALPHA: u8 = 210;
 const REGION_LABEL_ALPHA: u8 = 230;
 /// Mask alpha at or above which a pixel counts as visible, for label placement.
@@ -298,6 +336,128 @@ fn polygon_path(points: &[(f32, f32)]) -> Option<tiny_skia::Path> {
     }
     pb.close();
     pb.finish()
+}
+
+/// Resolves an image path from the data against `asset_root`.
+fn asset_path(params: &RenderParams, path: &str) -> std::path::PathBuf {
+    match &params.asset_root {
+        Some(root) => std::path::Path::new(root).join(path),
+        None => std::path::PathBuf::from(path),
+    }
+}
+
+/// Pixel transform mapping a `width` x `height` image onto the map area of `rect`.
+fn image_transform(proj: &Projection, rect: &ImageRect, width: f32, height: f32) -> Transform {
+    let (x, y) = proj.to_px([rect.x, rect.y]);
+    let sx = rect.width * proj.scale / width;
+    let sy = rect.height * proj.scale * proj.squash / height;
+    Transform::from_row(sx, 0.0, 0.0, sy, x, y)
+}
+
+/// Draws a png image onto the map area of `rect`.
+fn draw_png(
+    map: &mut Pixmap,
+    proj: &Projection,
+    params: &RenderParams,
+    rect: &ImageRect,
+    opacity: f32,
+) -> eyre::Result<()> {
+    let path = asset_path(params, &rect.image);
+    let image =
+        Pixmap::load_png(&path).wrap_err(format!("failed to load starmap image {path:?}"))?;
+    let paint = PixmapPaint {
+        opacity: opacity.clamp(0.0, 1.0),
+        quality: tiny_skia::FilterQuality::Bilinear,
+        ..PixmapPaint::default()
+    };
+    let transform = image_transform(proj, rect, image.width() as f32, image.height() as f32);
+    map.draw_pixmap(0, 0, image.as_ref(), &paint, transform, None);
+    Ok(())
+}
+
+/// Draws an svg image onto the map area of `rect`.
+fn draw_svg(
+    map: &mut Pixmap,
+    proj: &Projection,
+    params: &RenderParams,
+    rect: &ImageRect,
+    opacity: f32,
+) -> eyre::Result<()> {
+    let path = asset_path(params, &rect.image);
+    let svg = std::fs::read(&path).wrap_err(format!("failed to read starmap image {path:?}"))?;
+    let tree = resvg::usvg::Tree::from_data(&svg, &resvg::usvg::Options::default())
+        .wrap_err(format!("failed to parse svg {path:?}"))?;
+    let size = tree.size();
+    let transform = image_transform(proj, rect, size.width(), size.height());
+    // Rendered on its own layer, covering only the visible part of the image,
+    // so the opacity applies to the emblem as a whole.
+    let (x0, y0) = proj.to_px([rect.x, rect.y]);
+    let (x1, y1) = proj.to_px([rect.x + rect.width, rect.y - rect.height]);
+    let left = (x0.min(x1).floor() as i32).max(0);
+    let top = (y0.min(y1).floor() as i32).max(0);
+    let right = (x0.max(x1).ceil() as i32).min(map.width() as i32);
+    let bottom = (y0.max(y1).ceil() as i32).min(map.height() as i32);
+    if right <= left || bottom <= top {
+        return Ok(());
+    }
+    let mut layer = Pixmap::new((right - left) as u32, (bottom - top) as u32)
+        .wrap_err("failed to allocate pixmap")?;
+    resvg::render(
+        &tree,
+        transform.post_translate(-left as f32, -top as f32),
+        &mut layer.as_mut(),
+    );
+    let paint = PixmapPaint {
+        opacity: opacity.clamp(0.0, 1.0),
+        ..PixmapPaint::default()
+    };
+    map.draw_pixmap(
+        left,
+        top,
+        layer.as_ref(),
+        &paint,
+        Transform::identity(),
+        None,
+    );
+    Ok(())
+}
+
+/// Fills the path with diagonal stripes, `spacing` pixels apart.
+fn hatch_path(
+    map: &mut Pixmap,
+    path: &tiny_skia::Path,
+    color: Rgba,
+    spacing: f32,
+    width: f32,
+    aa: bool,
+) {
+    let Some(mut mask) = Mask::new(map.width(), map.height()) else {
+        return;
+    };
+    mask.fill_path(path, FillRule::Winding, aa, Transform::identity());
+    let bounds = path.bounds();
+    let (top, bottom) = (bounds.top() - 1.0, bounds.bottom() + 1.0);
+    // Lines going up and to the right (x + y = k), on a fixed grid so neighbouring regions line up.
+    let mut pb = PathBuilder::new();
+    let mut k = ((bounds.left() + top) / spacing).floor() * spacing;
+    while k <= bounds.right() + bottom {
+        pb.move_to(k - bottom, bottom);
+        pb.line_to(k - top, top);
+        k += spacing;
+    }
+    if let Some(stripes) = pb.finish() {
+        let stroke = Stroke {
+            width,
+            ..Stroke::default()
+        };
+        map.stroke_path(
+            &stripes,
+            &paint_aa(color, aa),
+            &stroke,
+            Transform::identity(),
+            Some(&mask),
+        );
+    }
 }
 
 fn fill_px(pixmap: &mut Pixmap, x: i32, y: i32, w: i32, h: i32, color: Rgba) {
@@ -452,6 +612,17 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
         let (r, g, b) = parse_hex_color(background).wrap_err("invalid background color")?;
         map.fill(tiny_skia::Color::from_rgba8(r, g, b, 255));
     }
+    if params.background_image {
+        if let Some(background) = &data.background {
+            draw_png(
+                &mut map,
+                &proj,
+                params,
+                background,
+                background.opacity.unwrap_or(1.0),
+            )?;
+        }
+    }
     let mut rng = Rng(1337);
     for _ in 0..params.stars {
         let x = (rng.next() * width as f32) as i32;
@@ -516,13 +687,24 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
             .wrap_err(format!("region '{}' has an invalid color", region.name))?;
         let points: Vec<_> = region.points.iter().map(|p| proj.to_px(*p)).collect();
         if let Some(path) = polygon_path(&points) {
-            map.fill_path(
-                &path,
-                &paint_aa((r, g, b, REGION_FILL_ALPHA), aa),
-                FillRule::Winding,
-                Transform::identity(),
-                None,
-            );
+            if region.hatch {
+                hatch_path(
+                    &mut map,
+                    &path,
+                    (r, g, b, REGION_HATCH_ALPHA),
+                    (5 * s) as f32,
+                    (2 * s) as f32,
+                    aa,
+                );
+            } else {
+                map.fill_path(
+                    &path,
+                    &paint_aa((r, g, b, REGION_FILL_ALPHA), aa),
+                    FillRule::Winding,
+                    Transform::identity(),
+                    None,
+                );
+            }
             map.stroke_path(
                 &path,
                 &paint_aa((r, g, b, REGION_OUTLINE_ALPHA), aa),
@@ -530,6 +712,25 @@ pub fn render(data: &StarmapData, params: &RenderParams) -> eyre::Result<Pixmap>
                 Transform::identity(),
                 None,
             );
+        }
+    }
+
+    // Region emblems, over the regions.
+    if params.emblems {
+        for region in &data.regions {
+            if let Some(emblem) = &region.emblem {
+                draw_svg(
+                    &mut map,
+                    &proj,
+                    params,
+                    emblem,
+                    emblem.opacity.unwrap_or(EMBLEM_OPACITY),
+                )
+                .wrap_err(format!(
+                    "failed to draw the emblem of region '{}'",
+                    region.name
+                ))?;
+            }
         }
     }
 
@@ -855,6 +1056,7 @@ mod test {
         let params = r#"{
             "center": [-1.5, -6], "radius_ly": 14, "radius_px": 40,
             "width": 96, "height": 96, "origin_px": [48, 44], "squash": 0.85, "title_y": 9,
+            "asset_root": "../..",
             "mask": "../../icons/obj/machinery/stargazer_starmap_mask.png"
         }"#;
         render_and_check(params, "target/starmap_test_stargazer.png", (96, 96));
@@ -865,7 +1067,7 @@ mod test {
     fn renders_titlescreen() {
         let params = r##"{
             "center": [-1.5, -6], "radius_ly": 20, "radius_px": 210,
-            "width": 480, "height": 480, "origin_px": [260, 250], "pixel_scale": 2,
+            "width": 480, "height": 480, "origin_px": [260, 250], "pixel_scale": 2, "asset_root": "../..",
             "background": "#05060d", "stars": 700, "labels": 40, "label_areas": 1,
             "region_labels": 1, "rings": 1, "distance_lines": 3, "title": "",
             "reserved": [[0, 0, 290, 110], [0, 370, 150, 110]],

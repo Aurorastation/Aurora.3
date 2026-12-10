@@ -18,44 +18,60 @@
 	},
 
 	// Optional background image, drawn under everything else.
-	// "asset" is the name registered in /datum/asset/simple/starmap.
-	// x/y are the top-left corner in LY, width/height are in LY.
-	// "background": { "asset": "starmap_bg.png", "x": -50, "y": 50, "width": 100, "height": 100, "opacity": 0.8 },
+	// "image" is the png path from the repo root; x/y are its top-left corner in LY, width/height are in LY.
+	// "opacity" is optional, 1 by default.
+	"background": { "image": "icons/starmap/starmap_background.png", "x": -50, "y": 50, "width": 100, "height": 100, "opacity": 0.4 },
 
-	// Regions are drawn as smoothed closed shapes through "points", in order, so later regions are drawn on top.
+	// Regions are drawn as closed polygons through "points", in order, so later regions are drawn on top.
 	// "label_at" is optional; the label is put at the average of the points otherwise.
+	// "hatch" is optional; if true, the region is filled with diagonal stripes instead, e.g. for contested space.
+	// "emblem" is optional; an svg drawn over the region, white on transparent, faded out.
+	//   "image" is the svg path from the repo root, x/y are its top-left corner in LY, width/height are in LY,
+	//   and "opacity" is optional, 0.25 by default.
 	// "short_name" is optional; used where space is tight, like the stargazer hologram title.
 	"regions": [
 		{ "id": "coalition", "name": "Coalition of Colonies", "short_name": "Coalition", "color": "#20d890", "label_at": [20.1, 7.3],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_coalition.svg", "x": 19.7, "y": 5.7, "width": 16.7, "height": 9.3 },
 			"points": [[18.2, 25.6], [12.7, 23.5], [12.7, 20.6], [13.8, 14.3], [8.9, 14.0], [6.4, 17.8], [-3.1, 17.6], [-7.4, 16.6], [-7.1, 15.1], [8.7, 11.2], [9.2, 6.2], [8.5, 4.3], [9.3, 1.6], [13.1, 0.5], [13.4, -3.1], [13.0, -6.8], [10.9, -9.0], [10.5, -11.2], [22.6, -13.6], [26.5, -18.4], [27.8, -23.0], [30.2, -25.4], [31.9, -29.0], [35.9, -30.2], [38.5, -28.8], [40.1, -24.3], [37.5, -21.5], [37.3, -13.2], [45.3, -3.8], [43.0, 5.8], [38.1, 13.0], [34.3, 17.6], [28.2, 21.6], [26.3, 24.1]] },
 		{ "id": "sol", "name": "Solarian Alliance", "short_name": "Sol Alliance", "color": "#4a9cff", "label_at": [-12.0, 3.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_sol.svg", "x": -18.3, "y": 9.5, "width": 13.0, "height": 9.9 },
 			"points": [[-7.6, 16.6], [-15.7, 15.0], [-19.3, 9.2], [-21.9, 2.7], [-22.0, -4.3], [-21.2, -7.0], [-19.1, -5.7], [-15.5, -5.9], [-12.5, -8.2], [-7.5, -10.0], [-4.9, -10.3], [-2.4, -10.9], [-2.8, -6.2], [-7.5, -5.7], [-8.2, -3.7], [-5.6, 0.1], [-4.1, 3.4], [-1.7, 4.2], [3.4, 5.1], [8.3, 4.5], [9.0, 6.2], [8.4, 11.0], [-7.3, 14.9]] },
 		{ "id": "biesel", "name": "Republic of Biesel", "short_name": "Biesel", "color": "#2e55ff", "label_at": [3.1, -3.7],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_biesel.svg", "x": 1.0, "y": 2.1, "width": 6.9, "height": 8.9 },
 			"points": [[3.4, 4.8], [-3.9, 3.2], [-5.4, 0.0], [-2.5, -6.1], [-2.2, -11.0], [0.6, -11.7], [4.6, -10.0], [10.2, -11.1], [10.7, -8.8], [12.7, -6.7], [13.1, -3.1], [12.8, 0.3], [9.1, 1.4], [8.3, 4.2]] },
 		{ "id": "nralakk", "name": "Nralakk Federation", "short_name": "Nralakk", "color": "#a040ff", "label_at": [-25.5, 9.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_nralakk.svg", "x": -40.0, "y": 13.6, "width": 24.1, "height": 12.3 },
 			"points": [[-23.0, 27.3], [-26.4, 26.0], [-27.1, 21.2], [-31.6, 15.9], [-37.5, 11.7], [-38.5, 2.5], [-40.0, -3.4], [-38.8, -6.2], [-30.9, -4.8], [-26.4, -8.4], [-21.4, -7.1], [-22.2, -4.3], [-22.1, 2.8], [-19.5, 9.3], [-15.9, 15.1], [-17.9, 19.2], [-16.9, 24.2]] },
 		{ "id": "hieroaetheria", "name": "Hieroaetheria", "color": "#30c020", "label_at": [-11.9, 24.1],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_hieroaetheria.svg", "x": -12.2, "y": 25.6, "width": 3.7, "height": 5.5 },
 			"points": [[-10.2, 27.3], [-14.2, 25.7], [-14.4, 21.8], [-13.1, 20.1], [-8.7, 19.1], [-6.2, 20.3], [-5.5, 21.9], [-5.4, 23.8]] },
 		{ "id": "golden_deep", "name": "Golden Deep", "color": "#e0a030", "label_at": [5.6, 22.0],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_golden_deep.svg", "x": 4.5, "y": 25.0, "width": 5.0, "height": 4.9 },
 			"points": [[5.6, 29.0], [1.1, 22.5], [2.3, 18.0], [6.4, 18.1], [12.4, 20.6], [12.4, 23.5], [9.9, 26.9]] },
 		{ "id": "tagaloa", "name": "Tagaloa", "color": "#ff6a50", "label_at": [10.2, 16.8],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_tagaloa.svg", "x": 8.8, "y": 18.7, "width": 3.4, "height": 3.0 },
 			"points": [[12.5, 20.4], [6.7, 17.9], [9.0, 14.3], [13.5, 14.5]] },
 		{ "id": "dominia", "name": "Empire of Dominia", "short_name": "Dominia", "color": "#c02828", "label_at": [-18.9, -18.2],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_dominia.svg", "x": -28.4, "y": -11.7, "width": 21.2, "height": 15.8 },
 			"points": [[-18.2, -11.7], [-19.7, -14.0], [-22.5, -13.5], [-26.7, -15.1], [-27.2, -17.9], [-25.5, -19.9], [-28.4, -23.7], [-27.4, -28.3], [-21.6, -31.7], [-18.0, -28.6], [-16.7, -23.8], [-12.9, -24.1], [-12.9, -21.5], [-11.7, -19.0], [-8.5, -18.9], [-7.8, -17.5], [-8.3, -14.1], [-15.1, -13.7]] },
 		{ "id": "elyra", "name": "Republic of Elyra", "short_name": "Elyra", "color": "#f0b020", "label_at": [6.1, -16.1],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_elyra.svg", "x": 5.2, "y": -13.0, "width": 8.4, "height": 7.8 },
 			"points": [[4.6, -10.2], [0.7, -11.9], [-2.9, -14.9], [-2.7, -18.1], [2.9, -21.3], [12.2, -23.7], [15.8, -25.1], [17.4, -23.1], [17.1, -19.6], [19.4, -16.6], [17.2, -12.9]] },
 		{ "id": "hegemony", "name": "Izweski Hegemony", "short_name": "Hegemony", "color": "#d07018", "label_at": [-12.8, -30.2],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_hegemony.svg", "x": -18.2, "y": -20.2, "width": 19.8, "height": 17.5 },
 			"points": [[-8.4, -19.2], [-11.5, -19.3], [-12.7, -21.6], [-12.7, -24.3], [-16.6, -24.0], [-17.8, -28.7], [-17.4, -34.8], [-13.3, -37.7], [-6.9, -37.6], [-3.8, -34.6], [-3.1, -32.4], [-3.7, -29.8], [-6.7, -29.4], [-5.8, -25.7], [-1.1, -26.6], [-0.9, -25.0], [-3.3, -22.6]] },
 		{ "id": "adhomai", "name": "People's Republic of Adhomai", "short_name": "PRA", "color": "#e05a20", "label_at": [7.1, -30.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_adhomai.svg", "x": 3.6, "y": -29.8, "width": 5.0, "height": 3.5 },
 			"points": [[7.6, -26.8], [4.0, -28.6], [1.1, -29.3], [-0.9, -31.5], [-0.3, -33.7], [2.3, -35.8], [8.2, -36.1], [13.2, -30.9], [12.0, -27.0]] },
 
 		// Special areas, drawn over the nations around them.
-		{ "id": "pustkowie", "name": "Pustkowie", "color": "#c03030", "label_at": [-16.2, -9.3],
+		{ "id": "pustkowie", "name": "Pustkowie", "color": "#7a90c8", "label_at": [-16.2, -9.3], "hatch": true,
 			"points": [[-19.1, -5.9], [-21.2, -7.1], [-18.3, -11.5], [-15.1, -13.5], [-8.2, -14.0], [-3.0, -14.8], [0.7, -11.8], [-7.5, -10.1], [-12.5, -8.3], [-15.5, -6.0]] },
 		// Warp travel is dangerous or impossible here.
-		{ "id": "hang_tuahs_rest", "name": "Hang Tuah's Rest", "color": "#b06030", "label_at": [-5.5, -3.1],
+		{ "id": "hang_tuahs_rest", "name": "Hang Tuah's Rest", "color": "#4a6cff", "label_at": [-5.5, -3.1], "hatch": true,
 			"points": [[-5.5, 0.0], [-8.0, -3.7], [-7.4, -5.5], [-2.6, -6.1]] },
 		{ "id": "gakal_zaal", "name": "Gakal'zaal", "color": "#909090", "label_at": [-4.9, -27.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_gakal_zaal.svg", "x": -6.6, "y": -25.8, "width": 5.6, "height": 3.9 },
 			"points": [[-5.6, -26.0], [-6.4, -29.2], [-3.6, -29.6], [-1.5, -29.2], [-1.2, -26.9]] }
 	],
 

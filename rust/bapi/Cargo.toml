@@ -39,4 +39,6 @@ chrono = "0.4.39"
 uuid = { version = "1.18.1", features = ["v4"] }
 # 2D rasterizer, used to render the starmap to png
 tiny-skia = { version = "0.11.4", default-features = false, features = ["std", "png-format"] }
+# svg renderer on top of tiny-skia, used to draw the starmap region emblems
+resvg = { version = "0.45.1", default-features = false }
 libc = "0.2.189"

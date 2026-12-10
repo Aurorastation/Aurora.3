@@ -27,12 +27,29 @@ export type StarmapLane = {
   type?: string;
 };
 
+/** An image placed on the map, like the background or a region emblem. */
+export type StarmapImage = {
+  /** Path from the repo root; sent to the UI as an asset named after the file. */
+  image: string;
+  /** Top-left corner, in LY. */
+  x: number;
+  y: number;
+  /** Size, in LY. */
+  width: number;
+  height: number;
+  opacity?: number;
+};
+
 export type StarmapRegion = {
   id: string;
   name: string;
   color: string;
   label_at?: Vec2;
   points: Vec2[];
+  /** Filled with diagonal stripes instead of a flat fill, e.g. for contested space. */
+  hatch?: boolean;
+  /** White on transparent svg, drawn faded out over the region. */
+  emblem?: StarmapImage;
 };
 
 export type StarmapData = {
@@ -42,14 +59,7 @@ export type StarmapData = {
     rings: number[];
     extent: number;
   };
-  background?: {
-    asset: string;
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    opacity?: number;
-  };
+  background?: StarmapImage;
   regions: StarmapRegion[];
   pois: StarmapPoi[];
   lanes?: StarmapLane[];
@@ -113,6 +123,30 @@ const LANE_STYLES: Record<
   frontier: { color: '#c8d7ff', opacity: 0.22, dash: [4, 3] },
   bluespace: { color: '#466eff', opacity: 0.75, dash: [4, 3] },
   gate: { color: '#5a96ff', opacity: 0.85 },
+};
+
+/** Default opacity of region emblems. */
+const EMBLEM_OPACITY = 0.25;
+
+/** Images are sent to the UI as assets named after their file. See `starmap_asset_name()` in DM. */
+const imageAsset = (path: string) =>
+  resolveAsset(path.substring(path.lastIndexOf('/') + 1));
+
+/** Renders a map image; y is flipped so north is up. */
+const MapImage = (props: { image: StarmapImage; opacity: number }) => {
+  const { image, opacity } = props;
+  return (
+    <image
+      href={imageAsset(image.image)}
+      x={image.x}
+      y={-image.y}
+      width={image.width}
+      height={image.height}
+      opacity={opacity}
+      preserveAspectRatio="none"
+      style={{ pointerEvents: 'none' }}
+    />
+  );
 };
 
 const centroid = (points: Vec2[]): Vec2 => [
@@ -379,6 +413,28 @@ export const Starmap = (props: StarmapProps) => {
               <clipPath id="starmap-clip">
                 <circle cx={0} cy={0} r={extent} />
               </clipPath>
+              {regions
+                .filter((region) => region.hatch)
+                .map((region) => (
+                  <pattern
+                    key={region.id}
+                    id={`starmap-hatch-${region.id}`}
+                    patternUnits="userSpaceOnUse"
+                    width={6 * u}
+                    height={6 * u}
+                    patternTransform="rotate(45)"
+                  >
+                    <line
+                      x1={0}
+                      y1={0}
+                      x2={0}
+                      y2={6 * u}
+                      stroke={region.color}
+                      strokeWidth={4 * u}
+                      strokeOpacity={0.45}
+                    />
+                  </pattern>
+                ))}
             </defs>
 
             {/* Background */}
@@ -393,14 +449,9 @@ export const Starmap = (props: StarmapProps) => {
               />
             ))}
             {background && (
-              <image
-                href={resolveAsset(background.asset)}
-                x={background.x}
-                y={-background.y}
-                width={background.width}
-                height={background.height}
+              <MapImage
+                image={background}
                 opacity={background.opacity ?? 1}
-                preserveAspectRatio="none"
               />
             )}
 
@@ -447,13 +498,27 @@ export const Starmap = (props: StarmapProps) => {
               <path
                 key={region.id}
                 d={path}
-                fill={region.color}
-                fillOpacity={0.12}
+                fill={
+                  region.hatch
+                    ? `url(#starmap-hatch-${region.id})`
+                    : region.color
+                }
+                fillOpacity={region.hatch ? 1 : 0.12}
                 stroke={region.color}
                 strokeOpacity={0.8}
                 strokeWidth={1.5 * u}
               />
             ))}
+            {regions.map(
+              (region) =>
+                region.emblem && (
+                  <MapImage
+                    key={region.id}
+                    image={region.emblem}
+                    opacity={region.emblem.opacity ?? EMBLEM_OPACITY}
+                  />
+                ),
+            )}
             {regionPaths.map(({ region, label }) => (
               <text
                 key={region.id}
