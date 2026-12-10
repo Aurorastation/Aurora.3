@@ -41,7 +41,7 @@
 			tag.citizenship_info = CITIZENSHIP_AXIOM
 
 /obj/outfit/admin/guardian_regular/get_id_access()
-	return list(ACCESS_ECCLESIASTICAL, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/ecclesiastical::id, ACCESS_EXTERNAL_AIRLOCKS)
 
 /datum/ghostspawner/human/guardian_regular/officer
 	name = "Gefreiter of the Order"
@@ -129,4 +129,4 @@
 			tag.citizenship_info = CITIZENSHIP_AXIOM
 
 /obj/outfit/admin/ecclesiastical_missionary/get_id_access()
-	return list(ACCESS_ECCLESIASTICAL, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/ecclesiastical::id, /datum/access/horizon/external_airlocks::id))
