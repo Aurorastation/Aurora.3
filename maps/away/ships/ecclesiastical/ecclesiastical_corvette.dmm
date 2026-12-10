@@ -151,19 +151,6 @@
 /turf/space,
 /area/ecclesiastical_corvette/exterior)
 "aP" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	icon_state = "pipe-c"
-	},
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
 /obj/effect/floor_decal/spline/plain/cee/red,
 /obj/structure/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 9
@@ -236,6 +223,17 @@
 /obj/item/binoculars/high_power{
 	pixel_x = -1;
 	pixel_y = 19
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_x = -21;
+	dir = 8;
+	pixel_y = 9;
+	id = "ecclesiastical_lockdown";
+	name = "Window Lockdown"
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -27;
+	pixel_y = -4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/bridge)
@@ -333,8 +331,9 @@
 	start_pressure = 6000
 	},
 /obj/structure/machinery/light/small{
-	dir = 8
+	dir = 1
 	},
+/obj/structure/machinery/firealarm/west,
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/atmospherics)
 "bT" = (
@@ -475,20 +474,17 @@
 /turf/simulated/floor/carpet/lightblue,
 /area/ecclesiastical_corvette/captain_quarters)
 "cK" = (
-/obj/structure/lattice/catwalk/indoor,
-/obj/structure/disposalpipe/segment{
-	dir = 8;
-	icon_state = "pipe-c"
-	},
-/obj/structure/cable/green{
-	icon_state = "1-8"
-	},
+/obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
+	dir = 6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+	dir = 6
 	},
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/propulsion)
 "cL" = (
@@ -543,10 +539,12 @@
 	dir = 4;
 	start_pressure = 6000
 	},
-/obj/structure/machinery/firealarm/west,
 /obj/item/sticker/prayer_seal/integrationist{
 	pixel_x = -4;
 	pixel_y = 4
+	},
+/obj/structure/machinery/light/small{
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/atmospherics)
@@ -913,6 +911,7 @@
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "ff" = (
@@ -1395,11 +1394,11 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/crew_quarters)
 "hy" = (
-/obj/item/stack/material/tritium/full,
 /obj/structure/closet/crate/rad,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
 	},
+/obj/item/stack/material/tritium/ten,
 /turf/simulated/floor/reinforced,
 /area/ecclesiastical_corvette/power)
 "hB" = (
@@ -1412,6 +1411,11 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
+	},
+/obj/structure/sign/fire{
+	desc = "A danger sign which reads 'DANGER: EXPLOSIVE ORDINANCE' and 'THIS ROOM CONTAINS ORDINANCE THAT WILL KILL YOU INSTANTLY'.";
+	name = "\improper DANGER: EXPLOSIVE ORDINANCE sign";
+	pixel_y = 32
 	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/power)
@@ -1468,6 +1472,11 @@
 	},
 /obj/structure/machinery/vending/engivend{
 	req_access = list(268)
+	},
+/obj/structure/sign/fire{
+	desc = "A danger sign which reads 'DANGER: EXPLOSIVE ORDINANCE' and 'THIS ROOM CONTAINS ORDINANCE THAT WILL KILL YOU INSTANTLY'.";
+	name = "\improper DANGER: EXPLOSIVE ORDINANCE sign";
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
@@ -2012,6 +2021,14 @@
 "lK" = (
 /obj/structure/machinery/light/small{
 	dir = 1
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 13;
+	pixel_y = 31
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -11;
+	pixel_y = 37
 	},
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
@@ -3199,6 +3216,13 @@
 /obj/item/gun/projectile/gauss,
 /obj/item/gun/projectile/gauss,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/item/sticker/prayer_seal{
+	pixel_x = 13;
+	pixel_y = 27
+	},
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "ta" = (
@@ -3447,19 +3471,19 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/bridge)
 "vb" = (
-/obj/structure/disposalpipe/junction{
-	dir = 8
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/structure/cable/green{
-	icon_state = "1-8"
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
 	},
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/structure/machinery/firealarm/south,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/aft)
 "vc" = (
@@ -4135,6 +4159,14 @@
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -11;
+	pixel_y = 32
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 10;
+	pixel_y = 29
+	},
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
 "zC" = (
@@ -4635,6 +4667,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/suit_cycler/offship/axiom,
+/obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "CM" = (
@@ -5353,8 +5386,11 @@
 	pixel_y = 31
 	},
 /obj/item/sticker/prayer_seal{
-	pixel_x = -1;
-	pixel_y = 35
+	pixel_x = -11;
+	pixel_y = 30
+	},
+/obj/structure/machinery/light/small{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
@@ -5515,6 +5551,12 @@
 /obj/item/sticker/prayer_seal{
 	pixel_x = 11;
 	pixel_y = 28
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_x = -23;
+	dir = 8;
+	id = "ecclesiastical_propulsion_vent";
+	name = "Propulsion Chamber Vent"
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/propulsion)
@@ -6227,11 +6269,10 @@
 /turf/simulated/floor/airless,
 /area/ecclesiastical_corvette/gunnery)
 "Nv" = (
-/obj/structure/machinery/computer/shuttle_control/explore/terminal/scarab_shuttle{
-	dir = 4;
-	req_access = list(268)
-	},
 /obj/effect/floor_decal/industrial/outline/security,
+/obj/structure/machinery/computer/shuttle_control/explore/terminal/ecclesiastical{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
 "NA" = (
@@ -6266,8 +6307,8 @@
 	dir = 8
 	},
 /obj/item/flashlight/lantern/on{
-	pixel_x = 12;
-	pixel_y = 13
+	pixel_x = 16;
+	pixel_y = 7
 	},
 /obj/effect/floor_decal/corner/yellow,
 /obj/effect/floor_decal/spline/plain/corner/red,
@@ -6346,12 +6387,22 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/hydro)
 "OB" = (
-/obj/structure/sign/fire{
-	desc = "A danger sign which reads 'DANGER: EXPLOSIVE ORDINANCE' and 'THIS ROOM CONTAINS ORDINANCE THAT WILL KILL YOU INSTANTLY'.";
-	name = "\improper DANGER: EXPLOSIVE ORDINANCE sign"
+/obj/structure/disposalpipe/junction{
+	dir = 8
 	},
-/turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/power)
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/obj/structure/machinery/firealarm/south,
+/obj/structure/machinery/light/small,
+/turf/simulated/floor/plating,
+/area/ecclesiastical_corvette/aft)
 "OE" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped,
@@ -7075,8 +7126,8 @@
 	pixel_x = 10;
 	pixel_y = -9
 	},
-/obj/structure/sign/flag/trinaryperfection{
-	pixel_y = 32
+/obj/structure/machinery/light/small{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/kitchen)
@@ -7110,10 +7161,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/sign/flag/ecclesiastical_axiom{
+/obj/structure/machinery/light/small,
+/obj/structure/sign/flag/ecclesiastical_axiom/large/north{
 	pixel_y = 32
 	},
-/obj/structure/machinery/light/small,
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/aft)
 "Ub" = (
@@ -7302,7 +7353,7 @@
 	gpstag = "TCAF0"
 	},
 /obj/structure/table/rack,
-/obj/structure/machinery/firealarm/south,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "UM" = (
@@ -40549,7 +40600,7 @@ kJ
 ow
 Tm
 aP
-mU
+FS
 vb
 FS
 UA
@@ -40806,8 +40857,8 @@ uB
 Ch
 Ch
 cK
-FS
-TW
+mU
+OB
 FS
 UA
 VQ
@@ -42615,7 +42666,7 @@ FS
 eV
 mS
 YV
-OB
+eV
 hB
 eN
 LP
@@ -43129,7 +43180,7 @@ bK
 eV
 sh
 lF
-OB
+eV
 hX
 Yu
 GH

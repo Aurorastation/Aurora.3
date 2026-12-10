@@ -177,9 +177,7 @@
 	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
 	icon_state = "trinary_vulture_helm"
 	item_state = "trinary_vulture_helm"
-	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC)
-	icon_supported_species_tags = list("ipc")
-	refittable_species = list(BODYTYPE_HUMAN, BODYTYPE_IPC)
+	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC, BODYTYPE_IPC_INDUSTRIAL, BODYTYPE_IPC_ZENGHU, BODYTYPE_IPC_BISHOP)
 
 /obj/item/clothing/suit/space/void/coalition/guardian
 	name = "trinary vulture voidsuit"
@@ -189,20 +187,20 @@
 	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
 	icon_state = "trinary_vulture"
 	item_state = "trinary_vulture"
-	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC)
-	icon_supported_species_tags = list("ipc")
-	refittable_species = list(BODYTYPE_HUMAN, BODYTYPE_IPC)
+	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC, BODYTYPE_IPC_INDUSTRIAL, BODYTYPE_IPC_ZENGHU, BODYTYPE_IPC_BISHOP)
 
 /obj/item/clothing/head/helmet/space/void/coalition/guardian/red
 	name = "trinary guardian commander vulture helmet"
-	desc = "An armored voidsuit helmet resembling an avian, purchased, scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. This one is painted red for use by high ranking Guardians."
+	desc = "An armored voidsuit helmet resembling an avian, purchased, scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. \
+		This one is painted red for use by high ranking Guardians."
 	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
 	icon_state = "trinary_vulture_helm_red"
 	item_state = "trinary_vulture_helm_red"
 
 /obj/item/clothing/suit/space/void/coalition/guardian/red
 	name = "trinary guardian commander vulture voidsuit"
-	desc = "An armored voidsuit purchased scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. This one is painted red for use by high ranking Guardians."
+	desc = "An armored voidsuit purchased scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. \
+		This one is painted red for use by high ranking Guardians."
 	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
 	icon_state = "trinary_vulture_red"
 	item_state = "trinary_vulture_red"
