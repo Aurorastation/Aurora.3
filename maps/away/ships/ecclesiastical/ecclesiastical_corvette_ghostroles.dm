@@ -115,6 +115,7 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	id = /obj/item/card/id
 	l_ear = /obj/item/radio/headset/ship
+	back = /obj/item/storage/backpack/satchel/leather
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, /obj/item/clothing/accessory/poncho/trinary/pellegrina = 1, /obj/item/clothing/accessory/poncho/trinary/shouldercape = 1)
 
 /obj/outfit/admin/ecclesiastical_missionary/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)

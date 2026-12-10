@@ -6,11 +6,12 @@
 	suffix = "ecclesiastical_corvette.dmm"
 
 	sectors = list(ALL_POSSIBLE_SECTORS)
+	// template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
 	spawn_weight = 1
 
 	ship_cost = 1
 	id = "ecclesiastical_corvette"
-	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/tcaf_shuttle, /datum/shuttle/autodock/multi/lift/tcaf)
+	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/ecclesiastical)
 
 	unit_test_groups = list(3)
 

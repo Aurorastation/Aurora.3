@@ -43,8 +43,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
 /obj/structure/machinery/door/airlock/service{
 	dir = 8;
-	name = "Organic Crew Bunks";
-	req_access = list(400)
+	name = "Crew Bunks"
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -62,16 +61,15 @@
 	dir = 10
 	},
 /obj/structure/weapons_rack{
-	req_one_access = list(400);
 	name = "Rifles & Shotguns"
-	},
-/obj/structure/sign/flag/ecclesiastical_axiom{
-	pixel_y = 32
 	},
 /obj/item/gun/projectile/dragunov/generic,
 /obj/item/gun/energy/rifle/laser/noctiluca,
 /obj/item/gun/projectile/shotgun/pump/unloaded,
-/obj/item/gun/projectile/shotgun/pump/unloaded,
+/obj/structure/sign/flag/ecclesiastical_axiom{
+	pixel_y = 32
+	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "ao" = (
@@ -175,7 +173,7 @@
 "aQ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/alarm/east{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -191,7 +189,7 @@
 	},
 /obj/structure/closet/secure_closet/guncabinet{
 	name = "Sidearm Ammunition";
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/item/grenade/smokebomb,
 /obj/item/grenade/smokebomb,
@@ -211,16 +209,19 @@
 /area/ecclesiastical_corvette/equipment)
 "aW" = (
 /obj/effect/floor_decal/spline/plain/red,
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 1
-	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 5
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 1
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "bc" = (
 /obj/structure/table/reinforced/steel,
@@ -266,7 +267,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/ecclesiastical/bridge,
 /obj/structure/machinery/access_button{
-	pixel_x = 32;
+	pixel_x = 33;
 	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -290,11 +291,14 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 1
 	},
-/obj/effect/floor_decal/spline/plain/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 10
+	},
+/obj/effect/floor_decal/spline/plain/red,
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "bG" = (
 /obj/structure/machinery/door/firedoor/noid{
@@ -302,7 +306,6 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
 /obj/structure/machinery/door/airlock/glass_command{
-	req_access = list(400);
 	name = "Guardian-Captain's Office";
 	dir = 4
 	},
@@ -315,6 +318,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/captain_office)
 "bK" = (
@@ -362,7 +366,7 @@
 	},
 /obj/effect/floor_decal/spline/plain/red,
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "2-4"
@@ -460,7 +464,7 @@
 	name = "Personal Wear"
 	},
 /obj/structure/machinery/power/apc/north{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-4"
@@ -491,6 +495,10 @@
 /obj/effect/floor_decal/corner/yellow/full,
 /obj/structure/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -6;
+	pixel_y = 5
+	},
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
 "cM" = (
@@ -536,6 +544,10 @@
 	start_pressure = 6000
 	},
 /obj/structure/machinery/firealarm/west,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -4;
+	pixel_y = 4
+	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/atmospherics)
 "df" = (
@@ -556,6 +568,10 @@
 	pixel_x = -8;
 	pixel_y = 2
 	},
+/obj/item/sticker/generic/peace{
+	pixel_x = 1;
+	pixel_y = 12
+	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/propulsion)
 "dg" = (
@@ -565,7 +581,6 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
-	req_access = list(400);
 	name = "Ship Munitions"
 	},
 /obj/structure/disposalpipe/segment{
@@ -580,6 +595,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/cargo)
 "dk" = (
@@ -599,6 +615,13 @@
 	},
 /obj/structure/machinery/light/small,
 /obj/effect/map_effect/marker/airlock/ecclesiastical/portside,
+/obj/item/sticker/prayer_seal{
+	pixel_x = 22
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 30;
+	pixel_y = 3
+	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/power)
 "dt" = (
@@ -618,6 +641,10 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/equipment)
 "dG" = (
@@ -635,6 +662,14 @@
 /obj/effect/map_effect/marker/airlock/shuttle/ecclesiastical,
 /obj/structure/machinery/light/small{
 	dir = 8
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -9;
+	pixel_y = 27
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -1;
+	pixel_y = 27
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/ecclesiastical)
@@ -684,7 +719,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(400);
 	name = "Equipment Room"
 	},
 /obj/structure/disposalpipe/segment,
@@ -693,6 +727,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
 "eg" = (
@@ -760,14 +795,22 @@
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/infirmary)
 "eI" = (
-/obj/structure/machinery/optable,
 /obj/structure/machinery/power/apc/north{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
 /obj/structure/lattice/catwalk/indoor,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -12;
+	pixel_y = 28
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 13;
+	pixel_y = 27
+	},
+/obj/structure/machinery/optable/robotics,
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/infirmary)
 "eK" = (
@@ -802,18 +845,23 @@
 	dir = 1;
 	pixel_y = 28
 	},
-/obj/item/clothing/accessory/poncho/trinary/blue{
-	pixel_x = 6
-	},
-/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue{
-	pixel_x = 6;
-	pixel_y = 4
-	},
 /obj/random/pottedplant_small{
 	pixel_x = -6;
 	pixel_y = 10
 	},
 /obj/structure/table/wood,
+/obj/item/sticker/religious/trinary{
+	pixel_x = -5;
+	pixel_y = -1
+	},
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/mictlan{
+	pixel_x = 8;
+	pixel_y = 1
+	},
+/obj/item/clothing/accessory/poncho/trinary/mictlan{
+	pixel_x = 8;
+	pixel_y = 5
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/crew_quarters)
 "eV" = (
@@ -843,7 +891,7 @@
 	},
 /obj/structure/closet/secure_closet/guncabinet{
 	name = "Rifle Ammunition";
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/item/ammo_magazine/gauss,
 /obj/item/ammo_magazine/gauss,
@@ -943,7 +991,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/alarm/south{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/item/paper_bin{
 	pixel_y = 4;
@@ -979,12 +1027,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(400);
 	name = "Power Generation"
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
 "fT" = (
@@ -1053,6 +1101,10 @@
 	pixel_y = 1
 	},
 /obj/item/blueprints,
+/obj/item/sticker/religious/trinary{
+	pixel_x = -6;
+	pixel_y = 26
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/aft)
 "gs" = (
@@ -1076,6 +1128,22 @@
 	},
 /turf/simulated/floor/airless,
 /area/ecclesiastical_corvette/exterior)
+"gA" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#6176a1";
+	frame_color = "#6176a1";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
+	dir = 8
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 7;
+	pixel_y = -2
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/shuttle/ecclesiastical)
 "gC" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -1085,6 +1153,10 @@
 	},
 /obj/effect/landmark/entry_point/port{
 	name = "port, captain's quarters"
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/captain_office)
@@ -1103,6 +1175,14 @@
 	icon_state = "0-2"
 	},
 /obj/structure/machinery/power/portgen/basic/fusion,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 7;
+	pixel_y = 3
+	},
 /turf/simulated/floor/reinforced,
 /area/ecclesiastical_corvette/power)
 "gG" = (
@@ -1111,7 +1191,7 @@
 	icon_state = "pipe-c"
 	},
 /obj/structure/machinery/power/apc/east{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green,
 /turf/simulated/floor/tiled/gridded,
@@ -1138,13 +1218,24 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 10
 	},
-/obj/effect/floor_decal/spline/plain/corner/red{
-	dir = 1
-	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -22;
+	pixel_y = -26
+	},
+/obj/item/sticker/corporate/zavodskoi{
+	pixel_x = -32;
+	pixel_y = -23
+	},
+/obj/effect/floor_decal/corner/yellow{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/plain/corner/red{
+	dir = 1
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "gU" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -1194,7 +1285,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/power/apc/east{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "1-8"
@@ -1232,7 +1323,7 @@
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/machinery/iv_drip,
 /obj/structure/machinery/alarm/west{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
@@ -1258,6 +1349,10 @@
 	pixel_y = 32;
 	name = "\improper ecclesiastical stave memo";
 	desc = "This is a lengthy plaque, written in archaic script, informing the reader that the stave of ecclesiastical office is strictly the possession of the ship's ecclesiastical representative, but may be borne by any operational leader regardless of their rank for the duration of an expedition."
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 6;
+	pixel_y = 33
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/cargo)
@@ -1292,6 +1387,10 @@
 	frame_color = "#c24f4f";
 	spawn_firedoor = 1;
 	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/crew_quarters)
@@ -1344,10 +1443,13 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 4
 	},
+/obj/effect/floor_decal/corner/yellow{
+	dir = 9
+	},
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 8
 	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "hQ" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -1365,7 +1467,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/vending/engivend{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
@@ -1433,12 +1535,33 @@
 	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/cargo)
+"iu" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#c24f4f";
+	frame_color = "#c24f4f";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/ecclesiastical_corvette/captain_office)
 "iy" = (
 /obj/structure/bed/stool/bar/padded/red{
 	dir = 4
 	},
 /obj/structure/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 11;
+	pixel_y = 33
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -8;
+	pixel_y = 36
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/kitchen)
 "iA" = (
@@ -1502,6 +1625,18 @@
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
+/obj/item/clothing/accessory/badge/trinary,
+/obj/item/clothing/accessory/badge/trinary,
+/obj/item/clothing/accessory/badge/trinary,
+/obj/item/clothing/accessory/badge/trinary,
+/obj/item/clothing/accessory/badge/trinary,
+/obj/item/clothing/accessory/badge/trinary,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/crew_quarters)
 "iR" = (
@@ -1645,7 +1780,7 @@
 	pixel_y = -3
 	},
 /obj/structure/machinery/power/apc/north{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-2"
@@ -1689,7 +1824,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor,
-/turf/space,
+/turf/simulated/floor/airless,
 /area/ecclesiastical_corvette/exterior)
 "kq" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
@@ -1697,7 +1832,7 @@
 "ku" = (
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/machinery/computer/ship/helm/terminal{
-	req_access = list(400);
+	req_access = list(268);
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -1720,7 +1855,7 @@
 /area/ecclesiastical_corvette/kitchen)
 "kJ" = (
 /obj/structure/machinery/power/apc/north{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-4"
@@ -1762,7 +1897,6 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/bridge)
 "kT" = (
@@ -1779,7 +1913,7 @@
 "kU" = (
 /obj/structure/machinery/appliance/cooker/stove,
 /obj/structure/machinery/alarm/west{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/kitchen)
@@ -1787,7 +1921,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/power/apc/west{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-2"
@@ -1806,6 +1940,19 @@
 	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/atmospherics)
+"kZ" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#c24f4f";
+	frame_color = "#c24f4f";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/ecclesiastical_corvette/infirmary)
 "ld" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/iff_beacon/name_change,
@@ -1863,6 +2010,9 @@
 /turf/simulated/floor/reinforced,
 /area/ecclesiastical_corvette/power)
 "lK" = (
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
 "lO" = (
@@ -1897,6 +2047,14 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/cargo,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -6;
+	pixel_y = 28
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 8;
+	pixel_y = 31
+	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/cargo)
 "md" = (
@@ -1921,7 +2079,7 @@
 "mh" = (
 /obj/structure/machinery/computer/rdconsole/robotics/terminal{
 	dir = 8;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/effect/floor_decal/industrial/outline/medical,
 /turf/simulated/floor/tiled/dark/full,
@@ -1959,7 +2117,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(400);
 	name = "Aft Tunnel"
 	},
 /obj/structure/disposalpipe/segment,
@@ -1968,6 +2125,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/atmospherics)
 "mC" = (
@@ -2045,6 +2203,14 @@
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -21;
+	pixel_y = 14
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -28;
+	pixel_y = 5
+	},
 /turf/simulated/floor/reinforced,
 /area/ecclesiastical_corvette/power)
 "mU" = (
@@ -2053,7 +2219,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(400);
 	name = "Ship Propulsion"
 	},
 /obj/structure/disposalpipe/segment,
@@ -2062,6 +2227,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/aft)
 "mY" = (
@@ -2113,18 +2279,18 @@
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/cargo)
 "nn" = (
+/obj/structure/machinery/vending/medical/low_supply{
+	req_access = list(268)
+	},
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
-	},
-/obj/structure/machinery/vending/medical/low_supply{
-	req_access = list(400)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
 "nr" = (
 /obj/structure/machinery/r_n_d/fabricator/mecha_part_fabricator{
 	dir = 8;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/effect/floor_decal/industrial/outline/medical,
 /turf/simulated/floor/tiled/dark/full,
@@ -2144,7 +2310,7 @@
 /area/space)
 "nA" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
-	req_access = list(400);
+	req_access = list(268);
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2184,7 +2350,6 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(400);
 	name = "Hydroponics Bay";
 	dir = 8
 	},
@@ -2197,6 +2362,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/hydro)
 "nQ" = (
@@ -2213,16 +2379,24 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/firealarm/north,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -4;
+	pixel_y = 1
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
 "ob" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/fabricator/autolathe,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -5;
+	pixel_y = 1
+	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/cargo)
 "oj" = (
 /obj/structure/machinery/power/apc/west{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-2"
@@ -2230,7 +2404,7 @@
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/undies_wardrobe,
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/crew_quarters)
@@ -2389,7 +2563,7 @@
 	pixel_x = 3
 	},
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/item/hand_labeler{
 	pixel_x = -1;
@@ -2400,13 +2574,17 @@
 "pp" = (
 /obj/structure/machinery/vending/hydronutrients/hydroponics,
 /obj/structure/machinery/power/apc/north{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
 /obj/structure/machinery/light{
 	dir = 8
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 7;
+	pixel_y = 8
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/hydro)
@@ -2427,6 +2605,10 @@
 	},
 /obj/effect/landmark/entry_point/port{
 	name = "port, hydroponics"
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/hydro)
@@ -2453,6 +2635,14 @@
 /area/ecclesiastical_corvette/infirmary)
 "pR" = (
 /obj/structure/machinery/vending/ramen,
+/obj/item/sticker/flagpole/coalition/konyang{
+	pixel_x = -7;
+	pixel_y = 10
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 9;
+	pixel_y = 5
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/kitchen)
 "pW" = (
@@ -2511,6 +2701,18 @@
 	dir = 4
 	},
 /turf/simulated/floor/carpet/rubber,
+/area/ecclesiastical_corvette/bridge)
+"qn" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#c24f4f";
+	frame_color = "#c24f4f";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown"
+	},
+/turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/bridge)
 "qp" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -2600,16 +2802,19 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 6
 	},
-/obj/effect/floor_decal/spline/plain/corner/red{
-	dir = 4
-	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 1
+	},
+/obj/effect/floor_decal/spline/plain/corner/red{
+	dir = 4
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "qL" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2744,20 +2949,9 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/infirmary)
-"rE" = (
-/obj/structure/disposalpipe/segment,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor,
-/obj/structure/closet/crate/bin/urban/compact,
-/turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
 "rJ" = (
 /obj/structure/machinery/computer/ship/engines/terminal{
-	req_access = list(209);
+	req_access = list(268);
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2783,11 +2977,12 @@
 	pixel_x = 10;
 	pixel_y = 5
 	},
+/obj/structure/machinery/firealarm/west,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/kitchen)
 "rV" = (
 /obj/structure/machinery/alarm/south{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/cargo)
@@ -2802,6 +2997,10 @@
 	frame_color = "#c24f4f";
 	spawn_firedoor = 1;
 	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 2
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/cargo)
@@ -2868,6 +3067,14 @@
 /obj/item/ship_ammunition/nephilim/ap{
 	pixel_y = 3
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 27;
+	pixel_y = -7
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 22;
+	pixel_y = 14
+	},
 /turf/simulated/floor/reinforced,
 /area/ecclesiastical_corvette/power)
 "sk" = (
@@ -2876,6 +3083,10 @@
 	pixel_y = 32
 	},
 /obj/effect/floor_decal/corner/yellow,
+/obj/item/sticker/prayer_seal{
+	pixel_x = 8;
+	pixel_y = 6
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/hydro)
 "sq" = (
@@ -2951,6 +3162,15 @@
 /area/ecclesiastical_corvette/exterior)
 "sL" = (
 /obj/effect/floor_decal/industrial/outline/medical,
+/obj/structure/machinery/fabricator/microlathe{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/obj/structure/table/reinforced/steel,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -21;
+	pixel_y = 4
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
 "sM" = (
@@ -2974,12 +3194,11 @@
 	dir = 10
 	},
 /obj/structure/weapons_rack{
-	req_one_access = list(400);
 	name = "Gauss Weapons"
 	},
 /obj/item/gun/projectile/gauss,
 /obj/item/gun/projectile/gauss,
-/obj/item/gun/projectile/gauss,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "ta" = (
@@ -3027,12 +3246,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(400);
 	name = "Aft Tunnel"
 	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
 "tL" = (
@@ -3115,13 +3334,16 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/extinguisher_cabinet/north,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -12;
+	pixel_y = 32
+	},
 /turf/simulated/floor,
 /area/ecclesiastical_corvette/propulsion)
 "uC" = (
 /obj/structure/machinery/door/airlock/service{
 	dir = 1;
-	name = "Guardian-Captain's Quarters";
-	req_access = list(400)
+	name = "Guardian-Captain's Quarters"
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -3132,6 +3354,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/captain_quarters)
 "uG" = (
@@ -3289,6 +3512,7 @@
 /obj/item/storage/toolbox/electrical{
 	pixel_y = 3
 	},
+/obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
 "vr" = (
@@ -3310,7 +3534,7 @@
 "vv" = (
 /obj/structure/railing/mapped,
 /obj/structure/lattice/catwalk/indoor,
-/turf/space,
+/turf/simulated/floor/airless,
 /area/ecclesiastical_corvette/exterior)
 "vz" = (
 /obj/structure/closet/cabinet,
@@ -3345,14 +3569,41 @@
 	},
 /obj/item/clothing/accessory/poncho/trinary/blue,
 /obj/item/clothing/accessory/poncho/trinary/blue,
-/obj/item/clothing/accessory/poncho/trinary/blue,
-/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
 /obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
 /obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
 /obj/item/clothing/accessory/bandanna/black,
 /obj/item/clothing/accessory/bandanna/black,
 /obj/item/clothing/accessory/bandanna/blue,
 /obj/item/clothing/accessory/bandanna/blue,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/accessory/poncho/trinary,
+/obj/item/clothing/accessory/poncho/trinary,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape,
+/obj/item/clothing/under/dressshirt/tanktop/feminine{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/under/dressshirt/tanktop/feminine{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/under/dressshirt/tanktop{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/under/dressshirt/tanktop{
+	color = "#506494"
+	},
+/obj/item/clothing/under/dressshirt/tanktop/feminine{
+	color = "#506494"
+	},
+/obj/item/clothing/head/cowboy/wide{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/head/cowboy/wide{
+	color = "#506494"
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/crew_quarters)
 "vC" = (
@@ -3371,7 +3622,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(400);
 	name = "Shuttle Foyer"
 	},
 /obj/structure/disposalpipe/segment,
@@ -3380,14 +3630,12 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/equipment)
 "vG" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 10
-	},
-/obj/effect/floor_decal/spline/plain/corner/red{
-	dir = 1
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -3395,7 +3643,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/plain/corner/red{
+	dir = 1
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "vN" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -3403,6 +3657,10 @@
 	frame_color = "#c24f4f";
 	spawn_firedoor = 1;
 	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/hydro)
@@ -3419,6 +3677,10 @@
 "vR" = (
 /obj/structure/machinery/ammunition_loader{
 	weapon_id = "Ecclesiastical Grauwolf Flak Battery"
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -6;
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/gunnery)
@@ -3466,7 +3728,7 @@
 /area/ecclesiastical_corvette/cargo)
 "we" = (
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/disposalpipe/segment{
 	icon_state = "pipe-c"
@@ -3573,8 +3835,8 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/aft)
 "wR" = (
-/obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/hologram/holopad,
+/obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/equipment)
 "wU" = (
@@ -3601,6 +3863,10 @@
 	},
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, armoury"
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/equipment)
@@ -3630,10 +3896,10 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
 	},
+/obj/structure/machinery/suit_cycler/offship/axiom/red,
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
 	},
-/obj/structure/machinery/suit_cycler/offship/axiom/red,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "xJ" = (
@@ -3746,7 +4012,6 @@
 	pixel_x = 7;
 	pixel_y = 2
 	},
-/obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/kitchen)
 "yT" = (
@@ -3809,7 +4074,8 @@
 /area/ecclesiastical_corvette/cargo)
 "zf" = (
 /obj/structure/machinery/door/blast/regular{
-	dir = 8
+	dir = 8;
+	id = "ecclesiastical_propulsion_vent"
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/propulsion)
@@ -3822,13 +4088,16 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 5
 	},
-/obj/effect/floor_decal/spline/plain/corner/red{
-	dir = 8
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/corner/red{
+	dir = 8
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "zu" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -3863,6 +4132,9 @@
 /area/ecclesiastical_corvette/power)
 "zB" = (
 /obj/structure/bed/stool/chair/office/bridge/generic,
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
 "zC" = (
@@ -3928,16 +4200,16 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
 	dir = 1
 	},
-/obj/structure/machinery/door/airlock/glass_command{
-	req_access = list(400);
-	name = "Kitchen"
-	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Galley"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
 "zZ" = (
@@ -3972,7 +4244,7 @@
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/power/apc/south{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green,
 /obj/item/inductive_charger/handheld/engineering,
@@ -4059,7 +4331,7 @@
 /area/ecclesiastical_corvette/equipment)
 "AM" = (
 /obj/structure/machinery/mech_recharger,
-/obj/effect/floor_decal/industrial/outline/operations,
+/obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/equipment)
 "AP" = (
@@ -4081,6 +4353,19 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/cargo)
+"AY" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#c24f4f";
+	frame_color = "#c24f4f";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 2
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/ecclesiastical_corvette/gunnery)
 "Bc" = (
 /obj/structure/machinery/atmospherics/unary/engine/scc_ship_engine,
 /turf/simulated/floor/airless,
@@ -4122,7 +4407,7 @@
 	pixel_y = 32
 	},
 /obj/structure/machinery/alarm/west{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
@@ -4209,7 +4494,7 @@
 	},
 /obj/structure/bed/stool/chair/office/bridge/generic,
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/bridge)
@@ -4315,7 +4600,7 @@
 /area/ecclesiastical_corvette/atmospherics)
 "CD" = (
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -4411,7 +4696,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/power/apc/north{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-8"
@@ -4495,6 +4780,10 @@
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, gunnery"
 	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/gunnery)
 "Ed" = (
@@ -4529,11 +4818,12 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 9
 	},
-/obj/effect/floor_decal/spline/plain/corner/red,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow,
+/obj/effect/floor_decal/spline/plain/corner/red,
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "Er" = (
 /obj/structure/table/reinforced/steel,
@@ -4571,6 +4861,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/suit_cycler/offship/axiom,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -11;
+	pixel_y = 35
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "Eu" = (
@@ -4639,8 +4933,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
-	req_access = list(400);
-	name = "Cryogenics Systems"
+	name = "Cryogenic Systems"
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
@@ -4677,6 +4970,19 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/hydro)
+"Fe" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#c24f4f";
+	frame_color = "#c24f4f";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/ecclesiastical_corvette/aft)
 "Ft" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/ecclesiastical_corvette/cargo)
@@ -4850,7 +5156,15 @@
 	pixel_y = 3
 	},
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -17;
+	pixel_y = 30
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 18;
+	pixel_y = 30
 	},
 /turf/simulated/floor/reinforced,
 /area/ecclesiastical_corvette/power)
@@ -4899,9 +5213,9 @@
 /obj/item/storage/bag/inflatable,
 /obj/item/radio/hailing,
 /obj/item/radio/hailing,
-/obj/item/storage/belt/utility/ce,
 /obj/item/storage/bag/circuits/all,
 /obj/item/gun/energy/plasmacutter,
+/obj/item/storage/belt/utility/alt,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
 "GK" = (
@@ -4910,11 +5224,11 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/vault{
-	name = "Munitions";
-	req_access = list(400)
+	name = "Munitions"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
 "GY" = (
@@ -5011,7 +5325,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/glass_command{
-	req_access = list(400);
 	name = "Control Room"
 	},
 /obj/structure/cable/green{
@@ -5019,10 +5332,15 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/kitchen)
 "Hu" = (
 /obj/structure/machinery/computer/ship/navigation/terminal,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 12;
+	pixel_y = 28
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/aft)
 "Hy" = (
@@ -5030,6 +5348,14 @@
 	dir = 10
 	},
 /obj/structure/machinery/suit_cycler/offship/axiom,
+/obj/item/sticker/prayer_seal{
+	pixel_x = 10;
+	pixel_y = 31
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -1;
+	pixel_y = 35
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "Hz" = (
@@ -5186,6 +5512,10 @@
 	name = "Carbon Dioxide Supply Monitor";
 	dir = 4
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 11;
+	pixel_y = 28
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/propulsion)
 "Iz" = (
@@ -5193,7 +5523,6 @@
 	dir = 10
 	},
 /obj/structure/weapons_rack{
-	req_one_access = list(400);
 	name = "Sidearms"
 	},
 /obj/structure/machinery/light{
@@ -5203,6 +5532,7 @@
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/equipment)
 "II" = (
@@ -5311,6 +5641,9 @@
 	pixel_x = -11;
 	pixel_y = 6
 	},
+/obj/item/storage/stickersheet/prayer_seals{
+	pixel_y = -1
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/cargo)
 "Jw" = (
@@ -5347,6 +5680,14 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/starboard,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -21;
+	pixel_y = 7
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -29;
+	pixel_y = -1
+	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/atmospherics)
 "JS" = (
@@ -5427,7 +5768,7 @@
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/vending/wallmed1{
 	pixel_y = 32;
-	req_access = list(400);
+	req_access = list(268);
 	pixel_x = -5
 	},
 /obj/structure/machinery/light/small{
@@ -5472,6 +5813,10 @@
 	},
 /obj/effect/landmark/entry_point/port{
 	name = "port, infirmary"
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
@@ -5587,7 +5932,7 @@
 /obj/item/suit_cooling_unit,
 /obj/item/suit_cooling_unit,
 /obj/structure/machinery/power/apc/south{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-8"
@@ -5620,8 +5965,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
 /obj/structure/machinery/door/airlock/service{
 	dir = 8;
-	name = "Washroom & Chargeroom";
-	req_access = list(400)
+	name = "Head and Charging Facilities"
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -5684,7 +6028,7 @@
 	pixel_x = -20
 	},
 /obj/structure/machinery/alarm/west{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "1-4"
@@ -5741,7 +6085,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/power/apc/east{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-8"
@@ -5774,6 +6118,10 @@
 	frame_color = "#c24f4f";
 	spawn_firedoor = 1;
 	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/captain_quarters)
@@ -5820,7 +6168,7 @@
 "Ne" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5881,7 +6229,7 @@
 "Nv" = (
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/scarab_shuttle{
 	dir = 4;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/effect/floor_decal/industrial/outline/security,
 /turf/simulated/floor/tiled/dark/full,
@@ -5914,11 +6262,16 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 9
 	},
-/obj/effect/floor_decal/spline/plain/corner/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/item/flashlight/lantern/on{
+	pixel_x = 12;
+	pixel_y = 13
+	},
+/obj/effect/floor_decal/corner/yellow,
+/obj/effect/floor_decal/spline/plain/corner/red,
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "NV" = (
 /obj/structure/table/reinforced/steel,
@@ -5935,7 +6288,7 @@
 	pixel_y = -2
 	},
 /obj/structure/machinery/power/apc/west{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-4"
@@ -5951,7 +6304,7 @@
 /obj/item/clothing/accessory/storage/pouches/black,
 /obj/item/clothing/accessory/storage/pouches/black,
 /obj/structure/closet/crate/secure/weapon/alt{
-	req_access = list(400);
+	req_access = list(268);
 	name = "Armour of the Faithful"
 	},
 /obj/item/clothing/suit/armor/carrier/heavy/chestpouch_noarms,
@@ -6161,7 +6514,7 @@
 "PS" = (
 /obj/structure/machinery/computer/ship/sensors/terminal{
 	dir = 4;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
@@ -6207,7 +6560,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/alarm/north{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/machinery/portable_atmospherics/powered/scrubber,
 /turf/simulated/floor/tiled/gridded,
@@ -6245,7 +6598,7 @@
 /area/ecclesiastical_corvette/atmospherics)
 "Qx" = (
 /obj/structure/machinery/alarm/west{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -6306,7 +6659,7 @@
 	pixel_x = 12
 	},
 /obj/structure/machinery/alarm/east{
-	req_one_access = list(400)
+	req_one_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "1-8"
@@ -6343,7 +6696,7 @@
 /obj/structure/machinery/photocopier/faxmachine{
 	pixel_y = 6;
 	req_one_access = null;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/effect/floor_decal/corner/yellow{
 	dir = 8
@@ -6352,7 +6705,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/power/apc/east{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-8"
@@ -6368,6 +6721,10 @@
 	},
 /obj/effect/landmark/entry_point/port{
 	name = "port, armoury"
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/equipment)
@@ -6465,13 +6822,16 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 6
 	},
-/obj/effect/floor_decal/spline/plain/corner/red{
-	dir = 4
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 1
+	},
+/obj/effect/floor_decal/spline/plain/corner/red{
+	dir = 4
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "Se" = (
 /obj/structure/machinery/door/firedoor/noid,
@@ -6479,7 +6839,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(400);
 	name = "Atmospherics"
 	},
 /obj/structure/disposalpipe/segment,
@@ -6488,6 +6847,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/atmospherics)
 "Sg" = (
@@ -6522,6 +6882,14 @@
 "SM" = (
 /obj/structure/machinery/telecomms/allinone/ship,
 /obj/effect/floor_decal/industrial/outline/operations,
+/obj/item/sticker/prayer_seal{
+	pixel_x = 9;
+	pixel_y = 3
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 2;
+	pixel_y = 3
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/aft)
 "SO" = (
@@ -6652,9 +7020,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
-"TE" = (
-/turf/space,
-/area/space)
 "TI" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -6709,6 +7074,9 @@
 /obj/item/reagent_containers/food/condiment/shaker/salt{
 	pixel_x = 10;
 	pixel_y = -9
+	},
+/obj/structure/sign/flag/trinaryperfection{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ecclesiastical_corvette/kitchen)
@@ -6776,6 +7144,14 @@
 	pixel_x = -26;
 	dir = 4;
 	pixel_y = 8
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 26;
+	pixel_y = 9
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 34;
+	pixel_y = -2
 	},
 /turf/simulated/floor/plating,
 /area/ecclesiastical_corvette/aft)
@@ -6964,7 +7340,7 @@
 "UQ" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
@@ -7060,7 +7436,6 @@
 	},
 /obj/structure/machinery/atmospherics/binary/passive_gate/on{
 	dir = 4;
-	target_pressure = 250;
 	name = "Distro to Trays"
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
@@ -7079,7 +7454,7 @@
 /obj/item/melee/telebaton,
 /obj/structure/closet/secure_closet/guncabinet{
 	name = "Tools and Accessories";
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/item/grenade/stinger,
 /obj/item/grenade/stinger,
@@ -7122,9 +7497,6 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
 "VS" = (
-/obj/structure/sign/flag/ecclesiastical_axiom{
-	pixel_y = 32
-	},
 /obj/item/storage/box/gloves,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/clothing/accessory/storage/pouches/white,
@@ -7139,8 +7511,28 @@
 /obj/item/mass_spectrometer,
 /obj/item/material/stool/chair/wheelchair,
 /obj/item/gun/energy/freeze,
+/obj/structure/sign/flag/ecclesiastical_axiom{
+	pixel_y = 32
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -14;
+	pixel_y = 28
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/infirmary)
+"VW" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#6176a1";
+	frame_color = "#6176a1";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -8;
+	pixel_y = -2
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/shuttle/ecclesiastical)
 "Wa" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/shuttle_landmark/ecclesiastical/dock1{
@@ -7242,6 +7634,22 @@
 /obj/effect/landmark/entry_point/fore{
 	name = "fore, bridge"
 	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown"
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/ecclesiastical_corvette/bridge)
+"Ww" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#c24f4f";
+	frame_color = "#c24f4f";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/bridge)
 "Wx" = (
@@ -7318,17 +7726,20 @@
 /area/ecclesiastical_corvette/atmospherics)
 "Xj" = (
 /obj/structure/machinery/shipsensors/strong/relay,
-/turf/space,
+/turf/simulated/floor/airless,
 /area/ecclesiastical_corvette/exterior)
 "Xk" = (
 /obj/effect/floor_decal/spline/plain/red,
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 1
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 5
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 1
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "Xm" = (
 /obj/structure/machinery/mech_recharger,
@@ -7356,13 +7767,16 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 5
 	},
-/obj/effect/floor_decal/spline/plain/corner/red{
-	dir = 8
-	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/carpet/rubber,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 8
+	},
+/obj/effect/floor_decal/spline/plain/corner/red{
+	dir = 8
+	},
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "Xz" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/aux,
@@ -7497,7 +7911,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/vending/tool{
 	random_itemcount = 0;
-	req_access = list(400)
+	req_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/power)
@@ -7549,6 +7963,10 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ecclesiastical_corvette/gunnery)
 "YV" = (
@@ -7568,10 +7986,13 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 8
 	},
+/obj/effect/floor_decal/corner/yellow{
+	dir = 6
+	},
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 4
 	},
-/turf/simulated/floor/carpet/rubber,
+/turf/simulated/floor/marble,
 /area/ecclesiastical_corvette/equipment)
 "Zi" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7601,7 +8022,7 @@
 /area/ecclesiastical_corvette/infirmary)
 "Zt" = (
 /obj/structure/machinery/power/apc/south{
-	req_access = list(400)
+	req_access = list(268)
 	},
 /obj/structure/cable/green,
 /turf/simulated/floor,
@@ -38074,9 +38495,9 @@ bK
 bK
 FS
 FS
-eq
-eq
-eq
+Fe
+Fe
+Fe
 FS
 FS
 kq
@@ -38377,8 +38798,8 @@ lD
 ET
 ET
 lD
-ET
-ET
+Cw
+Cw
 ko
 bK
 bK
@@ -38608,7 +39029,7 @@ EE
 Gs
 Wh
 gG
-YT
+AY
 ZP
 jU
 bK
@@ -38634,7 +39055,7 @@ Ed
 lO
 lO
 lO
-Vk
+FE
 Xj
 vv
 bK
@@ -38869,7 +39290,7 @@ Ft
 Ft
 Yj
 Yj
-dE
+Yj
 xe
 dE
 Yj
@@ -38891,9 +39312,9 @@ kU
 NV
 rN
 lO
-Vk
-Vk
-Vk
+FE
+FE
+FE
 ET
 lD
 ET
@@ -39149,8 +39570,8 @@ tM
 yK
 lO
 Ki
-uP
-uP
+Ww
+Ww
 Ki
 Ki
 QL
@@ -39656,19 +40077,19 @@ RF
 JD
 oq
 sL
-nQ
+wU
 TN
 Hz
 aC
 js
-Wx
+lO
 zB
 xJ
 Io
 Er
 Ki
-uP
-uP
+Ww
+Ww
 ZP
 mi
 bK
@@ -39876,7 +40297,7 @@ TW
 FS
 UA
 VQ
-fp
+gA
 Nv
 gU
 Aj
@@ -39925,8 +40346,8 @@ Pm
 Ts
 bc
 PS
-uP
-uP
+qn
+qn
 jU
 bK
 bK
@@ -40167,7 +40588,7 @@ Bi
 Bi
 PL
 rq
-rE
+Bi
 Bi
 Bi
 zV
@@ -40390,7 +40811,7 @@ TW
 FS
 UA
 VQ
-VQ
+VW
 ku
 cD
 zZ
@@ -40440,7 +40861,7 @@ Xm
 rJ
 nA
 uP
-uP
+qn
 jU
 bK
 bK
@@ -40684,19 +41105,19 @@ RF
 me
 MA
 ZX
-nQ
+wU
 vr
 pR
 sM
 El
-Wx
+lO
 lK
 Jh
 qp
 Ae
 Ki
-uP
-uP
+Ww
+Ww
 zC
 OE
 bK
@@ -41441,7 +41862,7 @@ Yj
 Yj
 dE
 Rx
-dE
+Yj
 Yj
 wU
 qO
@@ -41703,7 +42124,7 @@ QL
 wU
 wU
 KF
-nQ
+kZ
 wU
 ta
 Rw
@@ -41965,11 +42386,11 @@ bK
 ta
 ta
 gC
-Up
+iu
 FT
 MS
 MS
-MS
+FT
 FT
 bK
 bK
@@ -42186,9 +42607,9 @@ bK
 bK
 FS
 FS
-eq
-eq
-eq
+Fe
+Fe
+Fe
 FS
 FS
 eV
@@ -42446,8 +42867,8 @@ bK
 bK
 bK
 bK
-TE
-TE
+bK
+bK
 eV
 Gt
 fl

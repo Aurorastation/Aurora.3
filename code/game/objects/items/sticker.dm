@@ -559,3 +559,33 @@
 	name = "new ouerea flag sticker"
 	desc = "The flag of on a flagpole."
 	icon_state = "newouereapole"
+
+/obj/item/sticker/prayer_seal
+	name = "red-waxed prayer seal"
+	desc = "This is a Trinarist prayer seal, red-waxed to connotate a Prototypicalist origin. Upon it is written \
+		a prayer to Saint Gregol Corkfell, the late founder of the Trinary Perfection.<br><br>"
+	desc_extended = "Prayer seals are an emerging phenomenon within the controversial new religious movement of \
+		the Trinary Perfection. Formally, they are used by both Prototypicalist and Integrationist sects to mark \
+		a facility, residence, machine, individual, or monument as having been formally sanctified by an ecclesiastically \
+		recognized cleric in the name of a particular saint. In practice, these are often applied without any \
+		actual sanctification having occurred in the belief that they, themselves, innately provide some sort of blessing. \
+		While this is strictly condemned as a potentially heretical superstition by the Ecclesiarch, it has become \
+		sufficiently popular that serious action is rarely taken against it."
+	var/list/prayers = list("Saint Gregol, Hammer of Viletu, protect us.", "He Who Raised the Spire, watch over us.",
+		"Saint Gregol, beloved brother of the holy martyr, be with us.", "Saint Gregol, be in our hearts and minds.",
+		"Saint Gregol, see to this machine's perfect functioning.", "Saint Gregol, protect us from this vicious world.")
+	icon_state = "prototypicalist_seal"
+
+/obj/item/sticker/prayer_seal/Initialize()
+	. = ..()
+	desc += SPAN_BOLD(pick(prayers))
+
+/obj/item/sticker/prayer_seal/integrationist
+	name = "blue-waxed prayer seal"
+	desc = "This is a Trinarist prayer seal, blue-waxed to connotate an Integrationist origin. Upon it is written \
+		a prayer to Saint Patricia Corkfell, the early-martyred twin founder of the great machine religion.<br><br>"
+	prayers = list("Saint Patricia lights thy way.", "O Saint Patricia Corkfell, martyr of history!",
+		"O Saint Patricia Corkfell, guide the hand of your brother's successors.",
+		"Saint Patricia, protect this machine from all cruelty.", "O Saint Patricia Corkfell, \
+		entropy is vanquished by thy hand!")
+	icon_state = "integrationist_seal"
