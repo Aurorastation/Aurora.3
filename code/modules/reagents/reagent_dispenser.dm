@@ -193,6 +193,10 @@
 	name = "water tank"
 	desc = "A tank filled with water."
 	icon_state = "watertank"
+	climbable = TRUE
+	climb_action_time = 4 SECONDS
+	climb_landing_stun = 2
+	surface_height = 14
 	amount_per_transfer_from_this = 300
 	reagents_to_add = list(/singleton/reagent/water = 1000)
 	has_fill_levels = TRUE
@@ -210,6 +214,10 @@
 	name = "fuel tank"
 	desc = "A tank filled with welding fuel."
 	icon_state = "weldtank"
+	climbable = TRUE
+	climb_action_time = 4 SECONDS
+	climb_landing_stun = 2
+	surface_height = 14
 	accept_any_reagent = FALSE
 	amount_per_transfer_from_this = 30
 	var/defuse = 0

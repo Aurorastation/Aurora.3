@@ -325,7 +325,7 @@
 	if(!.)
 		return
 
-	var/turf/destination_turf = get_destination_turf(user)
+	var/turf/destination_turf = get_climb_destination(user)
 
 	if(destination_turf.density)
 		to_chat(user, SPAN_DANGER("You can't climb into \the [destination_turf]."))
@@ -342,30 +342,14 @@
 
 	return TRUE
 
-/obj/structure/railing/do_climb(mob/living/user)
-	user.visible_message(SPAN_WARNING("\The [user] starts climbing over \the [src]!"))
-	LAZYADD(climbers, user)
-
-	if(!do_after(user, user.get_conditioning_action_delay(2 SECONDS)))
-		LAZYREMOVE(climbers, user)
-		return
-
-	if(!can_climb(user, post_climb_check = TRUE))
-		LAZYREMOVE(climbers, user)
-		return
-
-	var/turf/destination_turf = get_destination_turf(user)
-	user.forceMove(destination_turf)
-	user.visible_message(SPAN_WARNING("\The [user] climbs over \the [src]!"))
-	LAZYREMOVE(climbers, user)
-
+/obj/structure/railing/on_climbed(mob/living/user)
 	if(!anchored || material.is_brittle())
-		add_damage(maxhealth) // Fatboy
+		add_damage(maxhealth)
 
-/obj/structure/railing/proc/get_destination_turf(var/mob/user)
-	. = get_turf(src) // by default, we pop into the turf the railing's on
-	if(get_turf(user) == . || !(get_dir(src, user) & dir)) // if the user's inside our turf or behind us, go in front of us
-		. = get_step(src, dir)
+/obj/structure/railing/get_climb_destination(mob/living/user)
+	. = get_turf(src)
+	if(get_turf(user) == . || !(get_dir(src, user) & dir))
+		return get_step(src, dir)
 
 //fence
 

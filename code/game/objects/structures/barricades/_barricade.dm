@@ -188,6 +188,7 @@
 				can_wire = FALSE
 				is_wired = TRUE
 				climbable = FALSE
+				RemoveElement(/datum/element/climbable)
 				update_icon()
 		return
 
@@ -206,6 +207,7 @@
 				can_wire = TRUE
 				is_wired = FALSE
 				climbable = TRUE
+				AddElement(/datum/element/climbable)
 				update_icon()
 				new /obj/item/stack/barbed_wire(loc)
 		return

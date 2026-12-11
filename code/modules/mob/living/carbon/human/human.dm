@@ -1476,6 +1476,8 @@
 			remove_language(species.default_language)
 		// Clear out their species abilities.
 		species.remove_inherent_verbs(src)
+		if(species.name == SPECIES_REVENANT)
+			REMOVE_TRAIT(src, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 		holder_type = null
 
 	species = GLOB.all_species[new_species]

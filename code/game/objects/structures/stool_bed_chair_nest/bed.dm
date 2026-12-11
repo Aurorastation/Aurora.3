@@ -23,6 +23,7 @@
 	anchored = TRUE
 	buckle_dir = SOUTH
 	buckle_lying = 1
+	surface_height = 8
 	build_amt = 2
 	supports_painting = TRUE
 	pass_flags_self = PASSTABLE
@@ -389,6 +390,7 @@
 	icon_state = "standard_down"
 	item_state = "rollerbed"
 	anchored = FALSE
+	surface_height = 0
 	makes_rolling_sound = TRUE
 	base_icon = "standard"
 	held_item = /obj/item/roller

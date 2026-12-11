@@ -12,6 +12,8 @@ FLOOR SAFES
 	icon_state = "safe"
 	anchored = 1
 	density = 1
+	climbable = TRUE
+	surface_height = 22
 	var/broken = FALSE	//is the tumbler broken into
 	var/open = 0		//is the safe open?
 	var/tumbler_1_pos	//the tumbler position- from 0 to 71
@@ -265,6 +267,8 @@ FLOOR SAFES
 	density = 0
 	level = 1	//underfloor
 	layer = BELOW_OBJ_LAYER
+	climbable = FALSE
+	surface_height = 0
 	drill_x_offset = -1
 	drill_y_offset = 20
 

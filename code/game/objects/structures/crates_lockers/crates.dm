@@ -9,6 +9,8 @@
 	icon = 'icons/obj/containers/crate.dmi'
 	icon_state = "crate"
 	climbable = TRUE
+	climb_landing_stun = 0
+	surface_height = 14
 	build_amt = 10
 	slowdown = 0
 	open_sound = 'sound/machines/crate_open.ogg'
@@ -28,6 +30,13 @@
 	var/azimuth_angle_2 = 180 //in this context the azimuth angle for over 90 degree
 	var/radius_2 = 1.35
 	var/static/list/animation_math //assoc list with pre calculated values
+
+/obj/structure/closet/crate/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/climb_walkable)
+
+/obj/structure/closet/crate/get_climb_action_time()
+	return opened ? climb_action_time * 0.5 : climb_action_time
 
 /obj/structure/closet/crate/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -106,6 +115,8 @@
 ==========================
 */
 /obj/structure/closet/crate/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
+	if(can_walk_onto_surface(mover))
+		return TRUE
 	if(mover?.movement_type & PHASING)
 		return TRUE
 	if (istype(mover, /obj/structure/closet/crate))//Handle interaction with other crates
@@ -361,6 +372,9 @@
 	azimuth_angle_2 = 180
 	door_anim_time = 5
 	door_hinge_x = 5
+
+/obj/structure/closet/crate/coffin/get_surface_height()
+	return opened ? 0 : ..()
 
 /obj/structure/closet/crate/internals
 	name = "internals crate"

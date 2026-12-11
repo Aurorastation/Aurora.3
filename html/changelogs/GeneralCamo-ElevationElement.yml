@@ -1,0 +1,11 @@
+author: GeneralCamo
+delete-after: True
+
+changes:
+  - rscadd: "Characters now visually rise onto tables, beds, crates, and other raised surfaces. Stair steps smoothly raise and lower characters as they move across them."
+  - rscadd: "You can now walk into a platform edge to vault over it. You can also walk directly between adjacent tables and racks."
+  - rscadd: "You can now drag an adjacent character your size or smaller onto a climbable object to help them climb in half the usual time."
+  - qol: "You can bring someone you're grabbing along when you climb or vault without losing your grip."
+  - bugfix: "Climbing now checks for obstacles along the route and at the landing before moving you."
+  - bugfix: "Stair ascent now checks the opening and upper landing for obstructions."
+  - refactor: "Snowflake climb implementation has been replaced with a climbable element, centralizing code."
