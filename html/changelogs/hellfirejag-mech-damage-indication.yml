@@ -1,0 +1,5 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Added damage decals and particle effects for mechs to give feedback to attackers."
+  - rscadd: "Added 14 new Betty voicelines for mechs to provide damage feedback to their pilot"

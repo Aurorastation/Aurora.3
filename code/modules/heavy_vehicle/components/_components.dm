@@ -90,9 +90,64 @@
 	return 1
 
 /obj/item/mech_component/proc/update_component_damage()
+	var/old_damage_state = damage_state
+	var/old_burn_dominant = (burn_damage > brute_damage)
 	total_damage = brute_damage + burn_damage
 	if(total_damage > max_damage) total_damage = max_damage
 	damage_state = clamp(round((total_damage/max_damage) * 4), MECH_COMPONENT_DAMAGE_UNDAMAGED, MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+	if(damage_state != old_damage_state || (burn_damage > brute_damage) != old_burn_dominant)
+		on_damage_visual_change()
+	if(damage_state > old_damage_state && istype(loc, /mob/living/heavy_vehicle))
+		var/list/alarm_data = get_damage_alarm_sound(damage_state)
+		if(alarm_data)
+			var/mob/living/heavy_vehicle/mech = loc
+			mech.queue_voice_alarm(alarm_data[1], alarm_data[2], 12 SECONDS)
+
+/// Returns list(sound_file, duration) for a component-specific damage alarm tier, or null.
+/obj/item/mech_component/proc/get_damage_alarm_sound(var/damage_tier)
+	return null
+
+/obj/item/mech_component/chassis/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_hull_damaged.ogg', 2.2 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_hull_critical.ogg', 1.9 SECONDS)
+	return null
+
+/obj/item/mech_component/sensors/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_sensors_damaged.ogg', 2.1 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_sensors_critical.ogg', 2.1 SECONDS)
+	return null
+
+/obj/item/mech_component/manipulators/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_arms_damaged.ogg', 2.4 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_arms_critical.ogg', 2.0 SECONDS)
+	return null
+
+/obj/item/mech_component/propulsion/get_damage_alarm_sound(var/damage_tier)
+	switch(damage_tier)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
+			return list('sound/mecha/betty_legs_damaged.ogg', 2.2 SECONDS)
+		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
+			return list('sound/mecha/betty_legs_critical.ogg', 2.3 SECONDS)
+	return null
+
+/// Refreshes the parent mech or frame appearance when this component crosses a damage visual threshold.
+/obj/item/mech_component/proc/on_damage_visual_change()
+	if(istype(loc, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = loc
+		mech.update_icon()
+		mech.update_damage_visuals()
+	else if(istype(loc, /obj/structure/heavy_vehicle_frame))
+		var/obj/structure/heavy_vehicle_frame/frame = loc
+		frame.update_icon()
 
 /obj/item/mech_component/proc/ready_to_install()
 	return 1
@@ -122,11 +177,39 @@
 	if(!damageable_components.len) return
 	var/obj/item/robot_parts/robot_component/RC = pick(damageable_components)
 	if(RC.take_damage(brute, burn))
-		playsound(src, 'sound/mecha/internaldmgalarm.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
-		playsound(src, 'sound/mecha/critdestr.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+		if(istype(loc, /mob/living/heavy_vehicle))
+			var/mob/living/heavy_vehicle/mech = loc
+			mech.queue_voice_alarm('sound/mecha/betty_internal_damage.ogg', 2.2 SECONDS, 10 SECONDS)
+			mech.queue_voice_alarm('sound/mecha/betty_critical_damage.ogg', 1.9 SECONDS, 15 SECONDS)
+		else
+			playsound(src, 'sound/mecha/betty_internal_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+			playsound(src, 'sound/mecha/betty_critical_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
 		spark(src, 8)
+		if(istype(RC, /obj/item/robot_parts/robot_component/actuator))
+			spray_hydraulic_fluid()
 		qdel(RC)
 		update_components()
+
+/// Sprays pressurized hydraulic fluid (oil) in a directional jet when an actuator ruptures.
+/obj/item/mech_component/proc/spray_hydraulic_fluid()
+	var/turf/origin = get_turf(src)
+	if(!origin)
+		return
+
+	var/atom/source_atom = istype(loc, /mob/living/heavy_vehicle) ? loc : src
+	source_atom.visible_message(SPAN_DANGER("Pressurized hydraulic fluid sprays violently from \the [source_atom]'s ruptured [name] actuators!"))
+	playsound(origin, 'sound/mecha/hydraulic.ogg', 100, 1)
+
+	blood_splatter(origin, null, large = TRUE, sourceless_color = COLOR_OIL)
+	var/spray_dir = pick(GLOB.alldirs)
+	var/turf/spray_turf = origin
+	for(var/i = 1 to 3)
+		spray_turf = get_step(spray_turf, spray_dir)
+		if(!istype(spray_turf) || (spray_turf.density && !iswall(spray_turf)))
+			break
+		blood_splatter(spray_turf, null, large = TRUE, spray_dir = spray_dir, sourceless_color = COLOR_OIL)
+		if(iswall(spray_turf))
+			break
 
 /obj/item/mech_component/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
