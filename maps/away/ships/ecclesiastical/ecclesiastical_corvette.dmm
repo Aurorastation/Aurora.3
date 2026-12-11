@@ -3045,6 +3045,10 @@
 "rY" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/ship_weapon_dummy/barrel,
+/obj/structure/machinery/ship_weapon/nephilim{
+	weapon_id = "Ecclesiastical Blaster";
+	pixel_y = -32
+	},
 /turf/simulated/floor/airless,
 /area/ship/ecclesiastical_corvette/gunnery)
 "sb" = (
@@ -3851,12 +3855,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
-"wu" = (
-/obj/structure/machinery/ship_weapon/nephilim{
-	weapon_id = "Ecclesiastical Blaster"
-	},
-/turf/template_noop,
-/area/space)
 "wv" = (
 /obj/effect/floor_decal/spline/plain/blue,
 /obj/structure/disposalpipe/segment{
@@ -37626,7 +37624,7 @@ Vk
 ZP
 Nq
 rY
-wu
+bK
 bK
 bK
 bK
