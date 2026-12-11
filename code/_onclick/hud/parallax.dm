@@ -494,10 +494,14 @@
 /atom/movable/screen/parallax_layer/skybox/dust
 	icon = 'icons/skybox/space_dust.png'
 	icon_state = ""
-	speed = 0
+	speed = 0.125 // One pixel per eight tiles of eye movement.
 	layer = 0.25
 	alpha = 80
-	tile_layer = FALSE
+
+/atom/movable/screen/parallax_layer/skybox/dust/Initialize(mapload, datum/hud/hud_owner, client/owner)
+	. = ..()
+	if(!owner?.parallax_rock?.animate_parallax)
+		speed = 0
 
 /atom/movable/screen/parallax_layer/skybox/stars
 	icon = 'icons/skybox/skybox480x480.dmi'
