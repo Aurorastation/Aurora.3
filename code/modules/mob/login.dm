@@ -87,11 +87,8 @@
 	if(eyeobj)
 		eyeobj.possess(src)
 
-	//set macro to normal incase it was overriden (like cyborg currently does)
-	if(client.prefs.toggles_secondary & HOTKEY_DEFAULT)
-		winset(src, null, "mainwindow.macro=hotkeymode hotkey_toggle.is-checked=true mapwindow.map.focus=true")
-	else
-		winset(src, null, "mainwindow.macro=macro hotkey_toggle.is-checked=false input.focus=true")
+	client.set_hotkey_mode(!!(client.prefs.toggles_secondary & HOTKEY_DEFAULT))
+	set_focus(src)
 	MOB_STOP_THINKING(src)
 
 	clear_important_client_contents()

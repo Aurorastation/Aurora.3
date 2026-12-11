@@ -10,7 +10,7 @@
 /datum/tgui_say/proc/alter_entry(payload)
 	var/entry = payload["entry"]
 	/// No OOC leaks
-	if(!entry || payload["channel"] == OOC_CHANNEL || payload["channel"] == ME_CHANNEL)
+	if(!entry || (payload["channel"] in list(OOC_CHANNEL, LOOC_CHANNEL, ME_CHANNEL)))
 		return pick(hurt_phrases)
 	/// Random trimming for larger sentences
 	if(length(entry) > 50)
@@ -43,6 +43,15 @@
 			return TRUE
 		if(OOC_CHANNEL)
 			client.ooc(entry)
+			return TRUE
+		if(LOOC_CHANNEL)
+			client.looc(entry)
+			return TRUE
+		if(WHISPER_CHANNEL)
+			var/mob/living/speaker = client.mob
+			if(!istype(speaker))
+				return FALSE
+			speaker.whisper_verb(entry)
 			return TRUE
 	return FALSE
 
@@ -82,7 +91,7 @@
 		return TRUE
 	if(type == "force")
 		var/target_channel = payload["channel"]
-		if(target_channel == ME_CHANNEL || target_channel == OOC_CHANNEL)
+		if(target_channel in list(ME_CHANNEL, OOC_CHANNEL, LOOC_CHANNEL))
 			target_channel = SAY_CHANNEL // No ooc leaks
 		delegate_speech(alter_entry(payload), target_channel)
 		return TRUE

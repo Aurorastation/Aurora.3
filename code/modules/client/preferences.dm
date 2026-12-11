@@ -310,6 +310,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 /datum/preferences/ui_assets(mob/user)
 	return list(
+		get_asset_datum(/datum/asset/simple/keybindings),
 		get_asset_datum(/datum/asset/spritesheet/loadout)
 	)
 
@@ -325,11 +326,11 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 /datum/preferences/ui_close(mob/user)
 	. = ..()
+	show_keybindings = FALSE
 	show_character_slots = FALSE
 	character_setup_loading = FALSE
-	if(client && user?.client)
-		for(var/map_id in preview_map_ids)
-			winset(client, preview_map_ids[map_id], "is-visible=false")
+	if(user?.client)
+		hide_character_previews()
 	clear_character_previews()
 
 /datum/preferences/ui_static_data(mob/user)
@@ -348,6 +349,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	data["faction_suffix"] = character_faction.title_suffix
 	data["slot_dialog"] = show_character_slots ? get_character_slot_data(user) : null
 	data["loading"] = character_setup_loading
+	data["keybindings"] = show_keybindings ? keybinding_ui_data() : null
 
 	var/list/categories = list()
 	for(var/datum/category_group/player_setup_category/category in player_setup.categories)
@@ -368,6 +370,35 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 	var/mob/user = ui.user
 	switch(action)
+		if("open_keybindings")
+			open_keybindings()
+			return TRUE
+
+		if("close_keybindings")
+			show_keybindings = FALSE
+			return TRUE
+
+		if("set_keybindings", "reset_keybinds_to_defaults", "reset_all_keybinds")
+			if(!show_keybindings || user.client != client || !path)
+				return FALSE
+			var/binding_id = params["keybind_name"]
+			var/datum/keybinding/binding = istext(binding_id) ? GLOB.keybindings_by_name[binding_id] : null
+			if(action == "reset_all_keybinds")
+				reset_keybindings()
+			else if(!binding || !binding.can_edit)
+				return FALSE
+			else if(action == "reset_keybinds_to_defaults")
+				reset_keybindings(binding_id)
+			else
+				var/list/keys = sanitize_keybinding_keys(params["hotkeys"])
+				if(!islist(keys))
+					to_chat(user, SPAN_WARNING("That key combination is unavailable."))
+					return TRUE
+				set_keybinding_keys(binding_id, keys)
+			client.refresh_keybindings()
+			save_preferences()
+			return TRUE
+
 		if("character_setup_ready")
 			character_setup_loading = FALSE
 			// Always answer retries so a missed full payload can recover without F5.
@@ -414,6 +445,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 			return TRUE
 
 		if("preview_ready")
+			if(show_keybindings)
+				return FALSE
 			if(char_render_holders)
 				// Force BYOND to bind existing screen objects to the newly mounted
 				// named map controls; an idempotent |= alone does not reattach them.
@@ -517,10 +550,16 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	show_character_previews()
 
 /datum/preferences/proc/show_character_previews()
-	if(!client || !char_render_holders)
+	if(!client || !char_render_holders || show_keybindings)
 		return
 	for(var/render_holder in char_render_holders)
 		client.screen |= char_render_holders[render_holder]
+
+/datum/preferences/proc/hide_character_previews()
+	if(!client)
+		return
+	for(var/direction in preview_map_ids)
+		winset(client, preview_map_ids[direction], "is-visible=false")
 
 /datum/preferences/proc/clear_character_previews()
 	for(var/index in char_render_holders)

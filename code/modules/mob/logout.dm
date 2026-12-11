@@ -1,5 +1,6 @@
 /mob/Logout()
 	SHOULD_CALL_PARENT(TRUE)
+	set_focus(null)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGOUT)
 
 	//TGUI

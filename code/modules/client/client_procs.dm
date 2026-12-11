@@ -430,6 +430,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	prefs.client = src					// Safety reasons here.
 	prefs.last_ip = address				//these are gonna be used for banning
 	prefs.last_id = computer_id			//these are gonna be used for banning
+	refresh_keybindings()
 	if (byond_version >= 511 && prefs.clientfps)
 		fps = prefs.clientfps
 
@@ -530,6 +531,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	reset_held_keys()
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
 	GLOB.directory -= ckey
@@ -946,6 +948,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		CRASH("Age check regex failed for [src.ckey]")
 
 /client/Click(atom/object, atom/location, control, params)
+	winset(src, null, hotkey_mode ? "mapwindow.map.focus=true" : "input.focus=true")
 	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
 	..()
 

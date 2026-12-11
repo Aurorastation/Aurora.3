@@ -1,4 +1,4 @@
-export type Channel = 'Say' | 'Radio' | 'Me' | 'OOC' | 'Admin';
+export type Channel = 'Say' | 'Radio' | 'Me' | 'OOC' | 'Whisper' | 'LOOC' | 'Admin';
 
 /**
  * ### ChannelIterator
@@ -8,9 +8,17 @@ export type Channel = 'Say' | 'Radio' | 'Me' | 'OOC' | 'Admin';
  */
 export class ChannelIterator {
   private index: number = 0;
-  private readonly channels: Channel[] = ['Say', 'Radio', 'Me', 'OOC', 'Admin'];
+  private readonly channels: Channel[] = [
+    'Say',
+    'Radio',
+    'Me',
+    'OOC',
+    'Whisper',
+    'LOOC',
+    'Admin',
+  ];
   private readonly blacklist: Channel[] = ['Admin'];
-  private readonly quiet: Channel[] = ['OOC', 'Admin'];
+  private readonly quiet: Channel[] = ['OOC', 'LOOC', 'Admin'];
 
   public next(): Channel {
     if (this.blacklist.includes(this.channels[this.index])) {
@@ -29,7 +37,7 @@ export class ChannelIterator {
   }
 
   public set(channel: Channel): void {
-    this.index = this.channels.indexOf(channel) || 0;
+    this.index = Math.max(this.channels.indexOf(channel), 0);
   }
 
   public current(): Channel {
