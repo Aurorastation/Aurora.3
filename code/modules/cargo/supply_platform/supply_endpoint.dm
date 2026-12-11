@@ -301,18 +301,8 @@
 
 	return TRUE
 
-/obj/structure/machinery/supply_endpoint/proc/can_accept_pod_arrival()
-	var/turf/docking_turf = get_docking_turf()
-	if(!docking_turf || docking_turf.density)
-		return FALSE
-
-	for(var/atom/movable/thing in docking_turf)
-		if(isliving(thing))
-			continue
-		if(thing.density)
-			return FALSE
-
-	return TRUE
+/obj/structure/machinery/supply_endpoint/proc/can_accept_pod_arrival(obj/structure/supply_pod/arriving_pod)
+	return is_supply_pod_landing_clear(get_docking_turf(), arriving_pod)
 
 /obj/structure/machinery/supply_endpoint/proc/get_unloading_turfs()
 	return get_supply_unloading_turfs(get_loading_turfs())

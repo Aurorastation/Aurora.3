@@ -17,7 +17,18 @@
 	var/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/bay = locate() in get_layout_turf(0, 2)
 	if(bay)
 		link_second_bay(bay)
-	return ..()
+	. = ..()
+	auto_link_console()
+
+/// Retry after assembling the bays, regardless of which mapped object initialized first.
+/obj/structure/machinery/supply_endpoint/receiver/horizon/proc/auto_link_console()
+	if(linked_console)
+		return
+	for(var/obj/structure/machinery/supply_console/computer in SSmachinery.machinery)
+		if(!computer.linked_pad && computer.pad_in_range(src))
+			computer.auto_link_pad()
+			if(linked_console)
+				return
 
 /obj/structure/machinery/supply_endpoint/receiver/horizon/proc/link_second_bay(obj/structure/machinery/supply_endpoint/receiver/horizon_bay/bay)
 	if(!bay || QDELETED(bay) || get_turf(bay) != get_layout_turf(0, 2))
@@ -31,6 +42,7 @@
 	if(linked_console?.has_linked_pad())
 		bay.linked_console = linked_console
 	bay.power_change()
+	auto_link_console()
 	return TRUE
 
 /obj/structure/machinery/supply_endpoint/receiver/horizon/Destroy()

@@ -24,6 +24,7 @@
 	var/obj/effect/temp_visual/supply_pod_particles/exhaust/landing_exhaust
 	var/obj/effect/supply_pod_transit/transit_container
 	var/obj/effect/supply_pod_overmap_marker/overmap_marker
+	var/turf/landing_turf
 	/// Resting appearance to restore if another transfer interrupts the landing animation.
 	var/landing_pixel_y
 	var/landing_alpha
@@ -231,7 +232,7 @@
 		return FALSE
 	var/list/ground_turfs = list()
 	for(var/turf/candidate in RANGE_TURFS(SUPPLY_PAD_RADIUS, centre))
-		if(can_land_supply_pod(candidate, allow_shuttle_area = TRUE))
+		if(can_land_supply_pod(candidate, allow_shuttle_area = TRUE, arriving_pod = src))
 			ground_turfs += candidate
 	var/list/unloading_turfs = get_supply_unloading_turfs(ground_turfs)
 	if(!length(unloading_turfs))
@@ -325,6 +326,10 @@
 /obj/structure/supply_pod/proc/get_remaining_launch_delay()
 	return scheduled_launch_time ? get_countdown_seconds(scheduled_launch_time) : 0
 
+/// Obstacle avoidance can leave a pod off-center, but still docked within its platform.
+/obj/structure/supply_pod/proc/is_docked_at(obj/structure/machinery/supply_endpoint/endpoint)
+	return !QDELETED(endpoint) && pod_state == SUPPLY_POD_DOCKED && current_endpoint == endpoint && isturf(loc) && (loc in endpoint.get_loading_turfs())
+
 /// Normalize sub-tick floating-point noise before rounding the displayed seconds upward.
 /// Flight and launch deadlines themselves retain their original precision.
 /obj/structure/supply_pod/proc/get_countdown_seconds(deadline, current_time = world.time)
@@ -336,7 +341,7 @@
 	return max(1, CEILING(remaining_hundredths / 100, 1))
 
 /obj/structure/supply_pod/proc/schedule_launch(obj/structure/machinery/supply_console/computer, obj/structure/machinery/supply_endpoint/origin, obj/structure/machinery/supply_endpoint/destination, atom/zone, mob/user)
-	if(scheduled_launch_time || pod_state != SUPPLY_POD_DOCKED || current_endpoint != origin || !isturf(loc) || get_turf(src) != origin?.get_docking_turf())
+	if(scheduled_launch_time || !is_docked_at(origin))
 		return FALSE
 	if(!computer?.is_operational() || !computer.controls_pad(origin) || !origin.is_operational() || origin.busy)
 		return FALSE
@@ -403,7 +408,7 @@
 	if(QDELETED(computer) || QDELETED(origin) || QDELETED(receiver) || receiver.active_pod != src)
 		cancel_scheduled_launch()
 		return FALSE
-	if(!computer.is_operational() || !computer.controls_pad(origin) || !origin.is_operational() || current_endpoint != origin || pod_state != SUPPLY_POD_DOCKED || !isturf(loc) || get_turf(src) != origin.get_docking_turf())
+	if(!computer.is_operational() || !computer.controls_pad(origin) || !origin.is_operational() || !is_docked_at(origin))
 		cancel_scheduled_launch()
 		return FALSE
 	// Unlock only for the existing launch procedures, which revalidate fuel, payload, and destination.
@@ -569,6 +574,7 @@
 
 /obj/structure/supply_pod/proc/clear_transfer_timers(keep_overmap_marker = FALSE)
 	STOP_PROCESSING(SSprocessing, src)
+	landing_turf = null
 	QDEL_NULL(landing_exhaust)
 	if(!keep_overmap_marker)
 		update_transit_view(null)
@@ -602,13 +608,13 @@
 			return
 		var/reselect_landing = !drop_landing_turf || QDELETED(drop_landing_turf)
 		if(istype(drop_target, /obj/structure/machinery/bluespace_beacon) && drop_landing_turf)
-			reselect_landing = reselect_landing || drop_landing_turf.z != drop_target.z || get_dist(drop_target, drop_landing_turf) > SUPPLY_POD_BEACON_RADIUS || !can_land_supply_pod(drop_landing_turf, allow_shuttle_area = TRUE)
+			reselect_landing = reselect_landing || drop_landing_turf.z != drop_target.z || get_dist(drop_target, drop_landing_turf) > SUPPLY_POD_BEACON_RADIUS || !can_land_supply_pod(drop_landing_turf, allow_shuttle_area = TRUE, check_clearance = FALSE)
 		if(reselect_landing)
-			var/list/candidates = get_supply_drop_turfs(drop_target, drop_shuttle)
+			var/list/candidates = get_supply_drop_turfs(drop_target, drop_shuttle, check_clearance = FALSE)
 			if(!length(candidates))
 				begin_recovery()
 				return
-			drop_landing_turf = pick(candidates)
+			drop_landing_turf = get_nearest_landing_turf(get_turf(drop_target), candidates)
 		warning_source = drop_landing_turf
 		if(!arrival_warned)
 			arrival_warned = TRUE
@@ -640,12 +646,12 @@
 		if(!has_valid_drop_route())
 			begin_recovery()
 			return
-		var/list/candidates = get_supply_drop_turfs(drop_target, drop_shuttle)
+		var/list/candidates = get_supply_drop_turfs(drop_target, drop_shuttle, check_clearance = FALSE)
 		if(!length(candidates))
 			begin_recovery()
 			return
 		if(!(drop_landing_turf in candidates))
-			drop_landing_turf = pick(candidates)
+			drop_landing_turf = get_nearest_landing_turf(get_turf(drop_target), candidates)
 		finish_transit(null)
 		return
 
@@ -653,7 +659,7 @@
 	if(!destination || QDELETED(destination) || !transit_origin || QDELETED(transit_origin))
 		begin_recovery()
 		return
-	if(!transit_origin.has_valid_connection(destination, check_range = FALSE) || !destination.can_accept_pod_arrival())
+	if(!transit_origin.has_valid_connection(destination, check_range = FALSE))
 		begin_recovery()
 		return
 
@@ -692,7 +698,7 @@
 				reserved_turfs += target
 		log_game("[key_name(victim)] was struck by [src] arriving at [destination] in [get_area(docking_turf)] ([docking_turf.x], [docking_turf.y], [docking_turf.z]).")
 
-/obj/structure/supply_pod/proc/get_impact_knockback_turfs(mob/living/victim)
+/obj/structure/supply_pod/proc/get_impact_knockback_turfs(atom/movable/victim)
 	var/list/candidates = list()
 	var/turf/origin = get_turf(victim)
 	if(!origin)
@@ -708,6 +714,57 @@
 			candidates += target
 	return candidates
 
+/// Move loose solid obstacles by one tile using their normal movement and border checks.
+/obj/structure/supply_pod/proc/clear_landing_obstacles(turf/target)
+	if(!target || target.density)
+		return FALSE
+	var/list/obstacles = list()
+	for(var/atom/movable/obstacle in target)
+		if(obstacle == src || isliving(obstacle) || (!obstacle.density && !istype(obstacle, /obj/structure/supply_pod)))
+			continue
+		if(obstacle.anchored || istype(obstacle, /obj/structure/supply_pod))
+			return FALSE
+		obstacles += obstacle
+	for(var/atom/movable/obstacle as anything in obstacles)
+		var/list/clear_turfs = get_impact_knockback_turfs(obstacle)
+		var/moved = FALSE
+		while(length(clear_turfs))
+			var/turf/clear_turf = pick_n_take(clear_turfs)
+			if(!is_supply_pod_landing_clear(clear_turf))
+				continue
+			if(obstacle.Move(clear_turf, get_dir(target, clear_turf)) && obstacle.loc != target)
+				moved = TRUE
+				target.visible_message(SPAN_WARNING("[src] shoves [obstacle] aside as it lands!"))
+				break
+		if(!moved)
+			return FALSE
+	return is_supply_pod_landing_clear(target, src)
+
+/obj/structure/supply_pod/proc/get_clear_landing_turfs(obj/structure/machinery/supply_endpoint/destination)
+	if(drop_target)
+		return get_supply_drop_turfs(drop_target, drop_shuttle, src)
+	var/list/candidates = list()
+	for(var/turf/target in destination?.get_loading_turfs())
+		if(target.is_hole || (istype(target, /turf/space) && !(locate(/obj/structure/lattice/catwalk) in target)))
+			continue
+		if(is_supply_pod_landing_clear(target, src))
+			candidates += target
+	return candidates
+
+/obj/structure/supply_pod/proc/get_nearest_landing_turf(turf/origin, list/candidates)
+	var/nearest_distance
+	var/list/nearest_turfs = list()
+	for(var/turf/target as anything in candidates)
+		if(target.z != origin.z)
+			continue
+		var/distance = get_dist(origin, target)
+		if(!length(nearest_turfs) || distance < nearest_distance)
+			nearest_distance = distance
+			nearest_turfs = list(target)
+		else if(distance == nearest_distance)
+			nearest_turfs += target
+	return length(nearest_turfs) ? pick(nearest_turfs) : null
+
 /obj/structure/supply_pod/proc/finish_transit(obj/structure/machinery/supply_endpoint/destination)
 	pod_state = SUPPLY_POD_ARRIVING
 	var/turf/docking_turf = drop_target ? drop_landing_turf : destination?.get_docking_turf()
@@ -717,6 +774,7 @@
 		return FALSE
 
 	clear_transfer_timers()
+	landing_turf = docking_turf
 	forceMove(docking_turf)
 	release_transit_container()
 	// The pod is still airborne; allow people and roof fragments to pass beneath it.
@@ -750,11 +808,30 @@
 	if(pod_state != SUPPLY_POD_ARRIVING)
 		return FALSE
 	var/obj/structure/machinery/supply_endpoint/destination = transit_destination
-	var/turf/docking_turf = drop_target ? drop_landing_turf : destination?.get_docking_turf()
+	var/turf/docking_turf = landing_turf
 	var/valid_destination = drop_target ? has_valid_drop_route() : (destination && !QDELETED(destination))
-	if(istype(drop_target, /obj/structure/machinery/bluespace_beacon))
-		valid_destination = valid_destination && docking_turf && docking_turf.z == drop_target.z && get_dist(drop_target, docking_turf) <= SUPPLY_POD_BEACON_RADIUS && can_land_supply_pod(docking_turf, allow_shuttle_area = TRUE)
+	var/beacon_drop = istype(drop_target, /obj/structure/machinery/bluespace_beacon)
+	if(beacon_drop)
+		valid_destination = valid_destination && docking_turf && docking_turf.z == drop_target.z && get_dist(drop_target, docking_turf) <= SUPPLY_POD_BEACON_RADIUS
 	if(!valid_destination || !docking_turf || get_turf(src) != docking_turf)
+		begin_recovery()
+		return FALSE
+	if(!is_supply_pod_landing_clear(docking_turf, src))
+		clear_landing_obstacles(docking_turf)
+	var/list/candidates = get_clear_landing_turfs(destination)
+	if(!(docking_turf in candidates))
+		var/turf/alternate = get_nearest_landing_turf(docking_turf, candidates)
+		if(!alternate)
+			begin_recovery()
+			return FALSE
+		docking_turf.visible_message(SPAN_WARNING("[src] shifts its descent to a nearby clear landing tile!"))
+		forceMove(alternate)
+		landing_turf = alternate
+		if(drop_target)
+			drop_landing_turf = alternate
+		docking_turf = alternate
+	// Movement callbacks may introduce a new obstruction; never apply impact to a blocked tile.
+	if(!is_supply_pod_landing_clear(docking_turf, src))
 		begin_recovery()
 		return FALSE
 
@@ -848,7 +925,7 @@
 		return
 
 	var/obj/structure/machinery/supply_endpoint/recovery_endpoint = transit_origin
-	if(recovery_endpoint && !QDELETED(recovery_endpoint) && recovery_endpoint.is_operational() && recovery_endpoint.can_accept_pod_arrival())
+	if(recovery_endpoint && !QDELETED(recovery_endpoint) && recovery_endpoint.is_operational() && length(get_clear_landing_turfs(recovery_endpoint)))
 		finish_transit(recovery_endpoint)
 		recovery_endpoint.visible_message(SPAN_WARNING("[recovery_endpoint] begins an emergency pod landing."))
 		return

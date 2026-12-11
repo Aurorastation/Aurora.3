@@ -22,9 +22,24 @@
 
 /obj/structure/machinery/supply_console/LateInitialize()
 	. = ..()
+	auto_link_pad()
+
+/obj/structure/machinery/supply_console/proc/auto_link_pad()
+	if(linked_pad)
+		return FALSE
 	var/obj/structure/machinery/supply_endpoint/pad = locate() in get_step(src, turn(dir, -135))
-	if(pad && !pad.linked_console && !linked_pad)
-		link_to_pad(pad)
+	if(pad && !pad.linked_console && link_to_pad(pad))
+		return TRUE
+	var/obj/structure/machinery/supply_endpoint/receiver/horizon/nearest
+	var/nearest_distance
+	for(var/obj/structure/machinery/supply_endpoint/receiver/horizon/hub in GLOB.supply_receivers)
+		if(hub.linked_console || !pad_in_range(hub))
+			continue
+		var/distance = hub.get_console_distance(src)
+		if(!nearest || distance < nearest_distance)
+			nearest = hub
+			nearest_distance = distance
+	return nearest ? link_to_pad(nearest) : FALSE
 
 /obj/structure/machinery/supply_console/Destroy()
 	get_available_fuel()
@@ -85,7 +100,7 @@
 	if(!is_operational() || !controls_pad(pad) || !pad.is_operational() || pad.busy)
 		return FALSE
 	var/obj/structure/supply_pod/pod = pad.get_assigned_pod()
-	if(!pod || QDELETED(pod) || pod.pod_state != SUPPLY_POD_DOCKED || pod.current_endpoint != pad || !isturf(pod.loc) || get_turf(pod) != pad.get_docking_turf())
+	if(!pod || QDELETED(pod) || !pod.is_docked_at(pad))
 		to_chat(user, SPAN_WARNING("A pod must be docked at the selected bay before it can be refueled."))
 		return FALSE
 	var/space = max(SUPPLY_POD_FUEL_CAPACITY - pod.get_fuel_amount(), 0)

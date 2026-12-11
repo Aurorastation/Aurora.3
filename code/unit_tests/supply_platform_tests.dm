@@ -194,6 +194,9 @@
 
 	// This computer is six tiles from both landing centres, but five from the grating.
 	var/obj/structure/machinery/supply_console/computer = new(locate(2, 10, test_z))
+	TEST_ASSERT_EQUAL(computer.linked_pad, receiver, "A Horizon computer within linking range did not connect automatically.")
+	TEST_ASSERT(computer.controls_pad(second_bay), "Automatic console linking did not give control of Bay 2.")
+	computer.unlink_pad()
 	var/list/data = computer.ui_data(null)
 	var/found_receiver = FALSE
 	for(var/list/pad_data in data["pads"])
@@ -352,6 +355,57 @@
 	qdel(third_platform)
 	qdel(platform_computer)
 	TEST_PASS("The two bays transfer independently, share a five-tile computer link and arrival beacon, and clean up their connections.")
+	return TRUE
+
+/datum/unit_test/supply_horizon_console_autolink
+	name = "CARGO: Mapped Horizon pod controls link in any initialization order"
+	groups = list("map", "overmap")
+
+/datum/unit_test/supply_horizon_console_autolink/start_test()
+	var/list/orders = list(
+		list("console", "hub", "bay"),
+		list("console", "bay", "hub"),
+		list("hub", "console", "bay"),
+		list("hub", "bay", "console"),
+		list("bay", "console", "hub"),
+		list("bay", "hub", "console")
+	)
+	for(var/list/order in orders)
+		var/test_z = get_supply_test_z()
+		var/obj/structure/machinery/supply_endpoint/receiver/horizon/transfer_test/receiver
+		var/obj/structure/machinery/supply_endpoint/receiver/horizon_bay/bay
+		var/obj/structure/machinery/supply_console/computer
+		// Six tiles from Bay 2's grating: this console must never acquire either bay.
+		var/obj/structure/machinery/supply_console/out_of_range = new(locate(8, 17, test_z))
+		for(var/part in order)
+			switch(part)
+				if("hub")
+					receiver = new(locate(8, 8, test_z))
+				if("bay")
+					bay = new(locate(8, 10, test_z))
+				if("console")
+					// Only Bay 2's grating is within five turfs; neither diagonal check can find this.
+					computer = new(locate(8, 16, test_z))
+		TEST_ASSERT_EQUAL(computer.linked_pad, receiver, "The console did not find its Horizon hub in initialization order [jointext(order, ", ")].")
+		TEST_ASSERT(computer.controls_pad(receiver) && computer.controls_pad(bay), "Automatic setup did not give the console both bays.")
+		TEST_ASSERT_NULL(out_of_range.linked_pad, "Automatic setup connected a console outside manual linking range.")
+		var/obj/structure/machinery/supply_console/other_computer = new(locate(9, 15, test_z))
+		TEST_ASSERT_NULL(other_computer.linked_pad, "Another console stole an already controlled Horizon hub.")
+		TEST_ASSERT_EQUAL(bay.linked_console, computer, "Another console replaced Bay 2's controls.")
+		var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(24, 8, test_z))
+		var/list/data = platform.get_control_data(null)
+		var/available = FALSE
+		for(var/list/choice in data["receivers"])
+			if(choice["ref"] == REF(receiver))
+				available = TRUE
+		TEST_ASSERT(available, "Miners could not select the automatically linked Horizon hub.")
+		qdel(other_computer)
+		qdel(out_of_range)
+		qdel(computer)
+		qdel(platform)
+		qdel(bay)
+		qdel(receiver)
+	TEST_PASS("Horizon controls auto-link both bays within five turfs, respect existing ownership, and advertise the hub to miners.")
 	return TRUE
 
 // Keep transfer tests independent of map power, sector positions, and radio announcements.
@@ -919,6 +973,158 @@
 	TEST_PASS("Roof fragments injure exposed bystanders, respect the two-turf boundary, and stop at undamaged windows.")
 	return TRUE
 
+/datum/unit_test/supply_pod_touchdown_obstruction
+	name = "CARGO: A descending pod shoves a loose crate off its pad"
+	groups = list("map", "overmap")
+	var/zone_drop = FALSE
+	var/concurrent_drop = FALSE
+	var/anchored_obstacle = FALSE
+
+/datum/unit_test/supply_pod_touchdown_obstruction/anchored
+	name = "CARGO: A pod avoids an anchored obstacle and remains usable off-center on its pad"
+	anchored_obstacle = TRUE
+
+/datum/unit_test/supply_pod_touchdown_obstruction/zone
+	name = "CARGO: A descending pod shoves loose crates out of a shuttle drop zone"
+	zone_drop = TRUE
+
+/datum/unit_test/supply_pod_touchdown_obstruction/zone/anchored
+	name = "CARGO: A pod selects the nearest clear turf in its shuttle zone around an anchored obstacle"
+	anchored_obstacle = TRUE
+
+/datum/unit_test/supply_pod_touchdown_obstruction/zone/concurrent
+	name = "CARGO: Two descending pods cannot occupy the same shuttle drop tile"
+	concurrent_drop = TRUE
+
+/datum/unit_test/supply_pod_touchdown_obstruction/start_test()
+	var/test_z = get_supply_test_z()
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/receiver = new(locate(8, 8, test_z))
+	var/obj/structure/machinery/supply_endpoint/platform/transfer_test/platform = new(locate(14, 8, test_z))
+	TEST_ASSERT(receiver.connect_endpoint(platform, null), "The test endpoints could not connect.")
+	var/obj/effect/overmap/visitable/supply_drop_test/home
+	var/obj/effect/overmap/visitable/supply_drop_test/site
+	var/obj/effect/shuttle_landmark/supply_drop_test/source_nav
+	var/obj/effect/shuttle_landmark/supply_drop_test/zone
+	var/datum/shuttle/supply_drop_test/shuttle
+	var/area/supply_drop_test/footprint
+	var/list/source_areas = list()
+	var/turf/source_turf
+	var/turf/landing_turf = get_turf(platform)
+	if(zone_drop)
+		home = new(locate(5, 5, test_z))
+		site = new(locate(6, 5, test_z))
+		site.map_z = list(test_z)
+		receiver.test_home = home
+		receiver.test_site = site
+		source_nav = new(locate(25, 20, test_z))
+		zone = new(locate(25, 25, test_z))
+		source_nav.set_dir(SOUTH)
+		zone.set_dir(SOUTH)
+		site.generic_waypoints = list(zone)
+		shuttle = new
+		shuttle.current_location = source_nav
+		receiver.test_shuttle = shuttle
+		source_turf = get_turf(source_nav)
+		footprint = new
+		var/list/source_turfs = list(source_turf)
+		if(anchored_obstacle)
+			source_turfs += get_step(source_turf, EAST)
+			source_turfs += get_step(get_step(source_turf, EAST), EAST)
+		for(var/turf/T in source_turfs)
+			source_areas[T] = get_area(T)
+			T.change_area(get_area(T), footprint)
+		shuttle.shuttle_area = list(footprint)
+		landing_turf = get_turf(zone)
+		landing_turf.set_outside(OUTSIDE_YES, TRUE)
+	var/obj/structure/supply_pod/pod = new(get_turf(receiver))
+	receiver.active_pod = pod
+	pod.owning_receiver = receiver
+	pod.current_endpoint = receiver
+	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+	var/obj/item/payload = new(pod)
+	TEST_ASSERT(zone_drop ? receiver.launch_drop(zone, null) : receiver.launch_pod(receiver, platform, null), "The test pod could not depart.")
+	if(zone_drop)
+		pod.drop_landing_turf = landing_turf
+	pod.finish_launch()
+	var/obj/structure/machinery/supply_endpoint/receiver/transfer_test/drop_test/other_receiver
+	var/obj/structure/supply_pod/other_pod
+	if(concurrent_drop)
+		other_receiver = new(locate(8, 14, test_z))
+		other_receiver.test_home = home
+		other_receiver.test_site = site
+		other_receiver.test_shuttle = shuttle
+		other_pod = new(get_turf(other_receiver))
+		other_receiver.active_pod = other_pod
+		other_pod.owning_receiver = other_receiver
+		other_pod.current_endpoint = other_receiver
+		other_pod.fuel = SUPPLY_POD_FUEL_CAPACITY
+		TEST_ASSERT(other_receiver.launch_drop(zone, null), "The second pod could not acquire the clear landing tile.")
+		other_pod.finish_launch()
+	pod.attempt_arrival()
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod did not start its clear approach.")
+	var/obj/structure/closet/crate/obstruction
+	if(concurrent_drop)
+		// Both flights selected this tile before either arrived. Exercise the final guard with both descending.
+		TEST_ASSERT(other_pod.finish_transit(null), "The second accepted flight could not begin descent.")
+		TEST_ASSERT(!other_pod.density, "The second pod must still be airborne for this regression.")
+	else
+		obstruction = new(landing_turf)
+		obstruction.anchored = anchored_obstacle
+	var/mob/living/carbon/human/bystander = new(landing_turf)
+	if(concurrent_drop)
+		TEST_ASSERT(!pod.finish_landing(), "The pod overlapped another descending pod on its only valid tile.")
+		TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "An unavailable drop zone did not initiate recovery.")
+		TEST_ASSERT_EQUAL(pod.loc, pod.transit_container, "The aborted pod remained on the obstructed landing tile.")
+		TEST_ASSERT_EQUAL(bystander.getBruteLoss(), 0, "An aborted touchdown still damaged a bystander.")
+	else
+		TEST_ASSERT(pod.finish_landing(), "The pod could not clear or avoid its obstruction.")
+		TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The pod did not finish its adjusted landing.")
+		if(anchored_obstacle)
+			TEST_ASSERT_EQUAL(obstruction.loc, landing_turf, "Landing displaced an anchored obstacle.")
+			TEST_ASSERT_EQUAL(get_dist(pod, landing_turf), 1, "The pod did not choose the nearest valid landing turf.")
+			TEST_ASSERT_EQUAL(bystander.getBruteLoss(), 0, "The pod damaged someone at its abandoned landing tile.")
+			if(zone_drop)
+				TEST_ASSERT_EQUAL(pod.loc, get_step(landing_turf, EAST), "The pod landed outside the closest part of its shuttle zone.")
+			else
+				TEST_ASSERT(pod.is_docked_at(platform), "An off-center pod lost its platform docking state.")
+		else
+			TEST_ASSERT_EQUAL(pod.loc, landing_turf, "The pod moved away after clearing its loose obstacle.")
+			TEST_ASSERT_EQUAL(get_dist(obstruction, landing_turf), 1, "The loose crate was not shoved to an adjacent tile.")
+			TEST_ASSERT(bystander.getBruteLoss() > 0, "Clearing an obstacle prevented normal touchdown impact.")
+	TEST_ASSERT_EQUAL(payload.loc, pod, "Adjusting touchdown lost the pod's payload.")
+	qdel(bystander)
+	qdel(obstruction)
+	if(concurrent_drop)
+		TEST_ASSERT(other_pod.finish_landing(), "The remaining pod could not land after the conflicting pod withdrew.")
+		TEST_ASSERT(other_pod.density && get_turf(other_pod) == landing_turf, "The successful pod did not occupy its landing tile.")
+		pod.attempt_recovery()
+		TEST_ASSERT(pod.finish_landing(), "The aborted pod did not return to its clear origin.")
+		TEST_ASSERT_EQUAL(pod.current_endpoint, receiver, "Recovery did not dock the aborted pod at home.")
+	else if(anchored_obstacle && !zone_drop)
+		var/obj/structure/machinery/supply_console/computer = new(platform.get_console_turf())
+		TEST_ASSERT(computer.refuel_pod(platform, null), "An off-center pod could not be refueled.")
+		computer.delayed_launch = TRUE
+		TEST_ASSERT(computer.schedule_launch(platform, "send", list(), null), "An off-center pod could not schedule its return.")
+		pod.scheduled_launch_time = -1
+		TEST_ASSERT(pod.complete_scheduled_launch(), "An off-center pod could not complete its delayed launch.")
+		qdel(computer)
+	qdel(payload)
+	qdel(pod)
+	qdel(other_pod)
+	qdel(other_receiver)
+	qdel(platform)
+	qdel(receiver)
+	qdel(zone)
+	qdel(source_nav)
+	qdel(shuttle)
+	qdel(site)
+	qdel(home)
+	for(var/turf/T in source_areas)
+		T.change_area(footprint, source_areas[T])
+	qdel(footprint)
+	TEST_PASS("Pods shove loose cargo, avoid anchored obstacles within their landing area, retain their controls, and recover when no alternative exists.")
+	return TRUE
+
 /datum/unit_test/supply_pod_failed_delivery
 	name = "CARGO: Failed supply deliveries return or eject their cargo and release the receiver"
 	groups = list("map", "overmap")
@@ -936,13 +1142,18 @@
 	pod.current_endpoint = receiver
 	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	var/obj/item/cargo = new(pod)
-	var/obj/structure/closet/crate/destination_obstruction = new(get_turf(platform))
+	var/list/destination_obstructions = list()
+	for(var/turf/T in platform.get_loading_turfs())
+		var/obj/structure/closet/crate/obstruction = new(T)
+		obstruction.anchored = TRUE
+		destination_obstructions += obstruction
 
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The test pod could not depart.")
 	deltimer(pod.launch_timer)
 	pod.finish_launch()
 	pod.attempt_arrival()
-	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "An obstructed destination did not trigger recovery.")
+	TEST_ASSERT(!pod.finish_landing(), "A completely obstructed platform still allowed touchdown.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "A completely obstructed destination did not trigger recovery.")
 	TEST_ASSERT_EQUAL(pod.transit_destination, receiver, "Recovery did not target the origin.")
 	TEST_ASSERT_EQUAL(pod.get_remaining_travel_time(), SUPPLY_POD_RECOVERY_DELAY / (1 SECOND), "Recovery did not reset the countdown.")
 	TEST_ASSERT_EQUAL(receiver.arrival_warnings, 1, "Recovery did not warn the origin of the return.")
@@ -957,12 +1168,17 @@
 	TEST_ASSERT(!receiver.busy && !platform.busy, "Recovery left an endpoint busy.")
 
 	// A blocked origin must release cargo instead of leaving an unusable assigned pod.
-	var/obj/structure/closet/crate/origin_obstruction = new(origin_turf)
+	var/list/origin_obstructions = list()
+	for(var/turf/T in receiver.get_loading_turfs())
+		var/obj/structure/closet/crate/obstruction = new(T)
+		obstruction.anchored = TRUE
+		origin_obstructions += obstruction
 	pod.fuel = SUPPLY_POD_FUEL_CAPACITY
 	TEST_ASSERT(pod.begin_transit(receiver, platform), "The returned pod could not depart again.")
 	deltimer(pod.launch_timer)
 	pod.finish_launch()
 	pod.attempt_arrival()
+	TEST_ASSERT(!pod.finish_landing(), "The obstructed destination unexpectedly accepted the second flight.")
 	pod.attempt_recovery()
 	TEST_ASSERT(QDELETED(pod), "A failed emergency landing left a stranded pod.")
 	TEST_ASSERT(!QDELETED(cargo), "A failed emergency landing deleted the cargo.")
@@ -970,8 +1186,8 @@
 	TEST_ASSERT_NULL(receiver.active_pod, "The failed recovery prevented the receiver from making a replacement pod.")
 	TEST_ASSERT(!receiver.busy && !platform.busy, "The failed recovery left an endpoint busy.")
 	qdel(cargo)
-	qdel(origin_obstruction)
-	qdel(destination_obstruction)
+	QDEL_LIST(origin_obstructions)
+	QDEL_LIST(destination_obstructions)
 	qdel(platform)
 	qdel(receiver)
 	TEST_PASS("Obstructed deliveries recover to their origin; failed recovery preserves cargo and frees the receiver.")
@@ -1485,17 +1701,18 @@
 	pod.warn_arrival()
 	TEST_ASSERT(pod.has_valid_drop_route(), "An accepted landing zone became invalid after moving out of launch range.")
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_LAUNCHING, "The landing warning recalled an out-of-range pod.")
-	// Block the selected tile during transit: the pod must find another tile in the same zone.
+	// A loose crate introduced during transit is shoved aside at touchdown.
 	var/turf/blocked_target = pod.drop_landing_turf
 	var/obj/structure/closet/crate/late_obstruction = new(blocked_target)
 	pod.arrival_time = world.time
 	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The one-way pod did not begin its landing animation.")
 	TEST_ASSERT(pod.loc in expected_turfs, "The pod landed outside the targeted landing zone.")
-	TEST_ASSERT(pod.loc != blocked_target, "The pod did not avoid a newly obstructed landing tile.")
 	pod.arrival_time = world.time
 	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The one-way pod never touched down.")
+	TEST_ASSERT_EQUAL(pod.loc, blocked_target, "A movable crate forced the pod away from its accepted landing tile.")
+	TEST_ASSERT(late_obstruction.loc != blocked_target, "The one-way pod did not shove its loose obstacle aside.")
 	TEST_ASSERT(pod.one_way_delivery, "The delivered pod did not switch to independent unloading.")
 	TEST_ASSERT_NULL(pod.owning_receiver, "The one-way delivery still belonged to the receiver.")
 	TEST_ASSERT_NULL(receiver.active_pod, "The receiver could not manufacture a replacement after delivery.")
@@ -1632,7 +1849,11 @@
 	site.forceMove(locate(6, 5, test_z))
 	TEST_ASSERT(receiver.launch_drop(beacon, null), "The pod could not depart for an eligible beacon.")
 	for(var/turf/target in candidates)
-		obstructions += new /obj/structure/closet/crate(target)
+		var/obj/structure/closet/crate/blocker = new(target)
+		blocker.anchored = TRUE
+		obstructions += blocker
+	pod.arrival_time = world.time
+	pod.process(1)
 	pod.arrival_time = world.time
 	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_RECOVERY_PENDING, "A fully obstructed beacon region did not initiate recovery.")
@@ -1668,12 +1889,13 @@
 	obstruction = new(original_landing_turf)
 	pod.arrival_time = world.time
 	pod.process(1)
-	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod did not find an alternative clear tile near the beacon.")
-	TEST_ASSERT(pod.loc != original_landing_turf, "The pod did not avoid its newly obstructed landing tile.")
+	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_ARRIVING, "The pod did not descend toward its accepted beacon landing tile.")
 	TEST_ASSERT(pod.z == beacon.z && get_dist(pod, beacon) <= 2, "The pod descended more than two tiles from its beacon.")
 	pod.arrival_time = world.time
 	pod.process(1)
 	TEST_ASSERT_EQUAL(pod.pod_state, SUPPLY_POD_DOCKED, "The beacon delivery did not finish landing.")
+	TEST_ASSERT_EQUAL(pod.loc, original_landing_turf, "A loose crate diverted the pod from its beacon landing tile.")
+	TEST_ASSERT(obstruction.loc != original_landing_turf, "The beacon delivery did not shove its loose obstacle aside.")
 	TEST_ASSERT(pod.one_way_delivery && !pod.owning_receiver && !receiver.active_pod, "A completed beacon delivery did not release its shipboard dock.")
 	TEST_ASSERT_EQUAL(payload.loc, pod, "The successful beacon delivery lost its payload.")
 	TEST_ASSERT_EQUAL(pod.get_fuel_amount(), 0, "The beacon delivery did not consume exactly one flight's fuel.")
