@@ -69,6 +69,8 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	var/list/held_keybindings = list()
 	var/list/held_movement_keys = list()
 	var/pressed_movement_direction = 0
+	/// Last cardinal input used to resolve simultaneous movement keys.
+	VAR_PRIVATE/last_cardinal_direction = 0
 
 /client/proc/set_hotkey_mode(enabled)
 	reset_held_keys()
@@ -179,11 +181,13 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	if(!QDELETED(input_focus))
 		input_focus.key_up(key_name, src)
 	if(!length(keys_held) && !pressed_movement_direction)
+		last_cardinal_direction = 0
 		SSkeyboard_input.keyloop_clients -= src
 
 /client/verb/reset_held_keys()
 	set hidden = TRUE
 	pressed_movement_direction = 0
+	last_cardinal_direction = 0
 	for(var/key_name in keys_held.Copy())
 		release_keybinding(key_name)
 	SSkeyboard_input.keyloop_clients -= src
@@ -203,6 +207,19 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 		direction &= ~(NORTH | SOUTH)
 	if((direction & WEST) && (direction & EAST))
 		direction &= ~(WEST | EAST)
+	// Keep player input cardinal-only. Prefer the other axis when a second direction is pressed.
+	if(!(NSCOMPONENT(direction) && EWCOMPONENT(direction)))
+		last_cardinal_direction = direction
+	else
+		var/vertical = NSCOMPONENT(direction)
+		var/horizontal = EWCOMPONENT(direction)
+		if(last_cardinal_direction == vertical)
+			direction = horizontal
+		else if(last_cardinal_direction == horizontal)
+			direction = vertical
+		else
+			direction = pick(vertical, horizontal)
+			last_cardinal_direction = direction
 	input_focus.keyLoop(src, direction)
 	if(!length(keys_held) && !pressed_movement_direction)
 		SSkeyboard_input.keyloop_clients -= src

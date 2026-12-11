@@ -1299,7 +1299,7 @@ export const CharacterSetup = () => {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    className="Keybindings__action"
+                    className="CharacterSetup__action"
                     icon="keyboard"
                     onClick={() => act('open_keybindings')}
                     verticalAlignContent="middle"

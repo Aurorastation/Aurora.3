@@ -306,6 +306,10 @@
 		else
 			. = mob.SelfMove(new_loc, direct)
 
+		// Charge the longer distance only when both halves of the diagonal move succeeded.
+		if(NSCOMPONENT(direct) && EWCOMPONENT(direct) && mob.loc == new_loc)
+			move_delay = world.time + (move_delay - world.time) * sqrt(2)
+
 		for (var/obj/item/grab/G in list(mob.l_hand, mob.r_hand))
 			G.affecting.set_glide_size(new_glide_size)
 			for (var/obj/item/grab/T in list(G.affecting.l_hand, G.affecting.r_hand))
