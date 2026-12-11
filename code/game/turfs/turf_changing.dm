@@ -46,6 +46,16 @@
 	if(ispath(path, /turf/space) && GET_TURF_BELOW(src) && !ignore_override)
 		path = openspace_override_type || /turf/simulated/open/airless
 
+	var/old_reservation_flags = turf_flags & (RESERVATION_TURF | UNUSED_RESERVATION_TURF)
+	// Rebuilding a floor across an open shaft closes the face. The air
+	// already occupying the tile stays there. Mapped replacements seed their own air.
+	var/datum/gas_mixture/old_air
+	if(!mapload && istype(src, /turf/simulated) && !(blocks_air & AIR_BLOCKED) && ispath(path, /turf/simulated))
+		var/turf/simulated/S = src
+		if(S.air || S.milla_registered)
+			old_air = S.milla_read_air()
+	if((SSair.milla_epoch || SSair.milla_pending) && (!old_air || SSair.milla_publishing || (initial(path:blocks_air) & AIR_BLOCKED)))
+		SSair.milla_discard(src)
 	var/old_hotspot = hotspot
 	var/old_turf_fire = turf_fire
 	var/old_baseturf = baseturf
@@ -75,8 +85,6 @@
 	else
 		old_turf_fire = turf_fire
 
-	if(connections)
-		connections.erase_all()
 
 	// So we call destroy.
 	qdel(src)
@@ -86,6 +94,13 @@
 	var/list/old_signal_procs = _signal_procs?.Copy()
 
 	var/turf/new_turf = new path(src)
+	new_turf.turf_flags |= old_reservation_flags
+	if(old_air && !(new_turf.blocks_air & AIR_BLOCKED))
+		new_turf.air = old_air
+		old_air.milla_turf = new_turf
+		var/turf/simulated/S = new_turf
+		S.milla_epoch = SSair.milla_epoch
+		S.update_graphic(old_air.graphic)
 
 	if(!density)
 		turf_fire = old_turf_fire
@@ -195,16 +210,12 @@
 		src.update_icon()
 	return 1
 
-//I would name this copy_from() but we remove the other turf from their air zone for some reason
 /turf/simulated/transport_properties_from(turf/simulated/other)
 	if(!..())
 		return 0
 
-	if(other.zone)
-		if(!src.air)
-			src.make_air()
-		src.air.copy_from(other.zone.air)
-		other.zone.remove(other)
+	var/datum/gas_mixture/tile_air = return_air()
+	tile_air.copy_from(other.return_air())
 	return 1
 
 /turf/simulated/floor/transport_properties_from(turf/simulated/floor/other)
@@ -242,14 +253,15 @@
 /turf/simulated/copy_turf(turf/simulated/other, ignore_air = FALSE)
 	. = ..()
 
-	if (ignore_air || !zone || !istype(other))
+	if (ignore_air || (blocks_air & AIR_BLOCKED) || !istype(other))
 		other.update_icon()
 		return
 
 	if (!other.air)
 		other.make_air()
 
-	other.air.copy_from(zone.air)
+	var/datum/gas_mixture/target_air = other.return_air()
+	target_air.copy_from(return_air())
 
 	SSair.mark_for_update(other)
 

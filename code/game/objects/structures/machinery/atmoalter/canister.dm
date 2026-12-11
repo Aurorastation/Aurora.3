@@ -378,7 +378,7 @@ update_flag
 		if(holding)
 			environment = holding.air_contents
 		else if(loc)
-			environment = loc.return_air()
+			environment = loc.return_air_for_machinery()
 		else return
 
 		var/env_pressure = XGM_PRESSURE(environment)
@@ -607,9 +607,8 @@ update_flag
 
 /obj/structure/machinery/portable_atmospherics/canister/sleeping_agent/roomfiller/proc/fill_room()
 	var/turf/simulated/location = src.loc
-	if (istype(src.loc))
-		while (!location.air)
-			sleep(10)
+	if (istype(location))
+		UNTIL(SSair.initialized)
 		location.assume_air(air_contents)
 		air_contents = new
 

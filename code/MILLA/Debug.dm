@@ -7,7 +7,6 @@ GLOBAL_DATUM_INIT(zone_blocked, /image, image('icons/zone.dmi', icon_state = "zo
 GLOBAL_DATUM_INIT(blocked, /image, image('icons/zone.dmi', icon_state = "fullblock"))
 GLOBAL_DATUM_INIT(mark, /image, image('icons/zone.dmi', icon_state = "mark"))
 
-/connection_edge/var/dbg_out = 0
 
 /turf/var/tmp/dbg_img
 /turf/proc/dbg(image/img, d = 0)

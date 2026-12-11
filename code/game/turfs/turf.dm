@@ -476,7 +476,7 @@
 
 	//Items that are in phoron, but not on a mob, can still be contaminated.
 	var/obj/item/I = arrived
-	if(istype(I) && GLOB.vsc.plc.CLOTH_CONTAMINATION && I.can_contaminate())
+	if(istype(I) && I.can_contaminate())
 		var/datum/gas_mixture/env = return_air(1)
 		if(!env)
 			return

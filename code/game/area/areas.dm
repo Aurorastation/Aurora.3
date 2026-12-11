@@ -487,7 +487,12 @@
 	L << sound(null, channel = 4)
 
 /area/proc/gravitychange(var/gravitystate = 0)
+	var/previous = has_gravity()
 	has_gravity = gravitystate
+	if(previous != has_gravity() && SSair?.initialized)
+		for(var/turf/simulated/T in src)
+			if(T.open_directions & (UP | DOWN))
+				SSair.mark_for_update(T)
 
 	for(var/mob/M in src)
 		if(has_gravity())

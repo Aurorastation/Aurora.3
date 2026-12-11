@@ -142,11 +142,10 @@
 
 	var/hotspot = (locate(/obj/hotspot) in T)
 	if(hotspot && !istype(T, /turf/space))
-		var/datum/gas_mixture/lowertemp = T.remove_air(T.air.total_moles)
+		var/datum/gas_mixture/lowertemp = T.remove_air(environment.total_moles)
 		lowertemp.temperature = max(lowertemp.temperature-2000, lowertemp.temperature / 2, T0C)
-		lowertemp.react()
+		T.apply_fire_protection()
 		T.assume_air(lowertemp)
-		qdel(hotspot)
 
 	var/obj/effect/decal/cleanable/napalm/napalm = (locate(/obj/effect/decal/cleanable/napalm) in T)
 	if(napalm?.on_fire)

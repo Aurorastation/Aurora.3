@@ -436,6 +436,7 @@ GLOBAL_REAL(Master, /datum/controller/master)
 
 	iteration = 1
 	var/error_level = 0
+	var/backlog_since
 	var/sleep_delta = 1
 	var/list/subsystems_to_check
 
@@ -525,7 +526,15 @@ GLOBAL_REAL(Master, /datum/controller/master)
 			continue
 
 		if (queue_head)
-			if (RunQueue() <= 0) //error running queue
+			// Leave room for input and sleeping procs when there are idle ticks to spare.
+			// A continuously queued round recovers the normal throughput ceiling.
+			var/queue_limit = TICK_LIMIT_RUNNING
+			if(init_stage == INITSTAGE_MAX)
+				if(isnull(backlog_since))
+					backlog_since = world.time
+				var/backlog_age = world.time - backlog_since
+				queue_limit = min(queue_limit, MC_BURST_TICK_LIMIT + max(0, backlog_age - MC_BURST_GRACE) * MC_BACKLOG_RAMP)
+			if (RunQueue(queue_limit) <= 0) //error running queue
 				stack_trace("MC: RunQueue failed. Current error_level is [round(error_level, 0.25)]")
 				if (error_level > 1) //skip the first error,
 					if (!SoftReset(tickersubsystems, runlevel_sorted_subsystems))
@@ -544,6 +553,7 @@ GLOBAL_REAL(Master, /datum/controller/master)
 		if (error_level > 0)
 			error_level = max(MC_AVERAGE_SLOW(error_level-1, error_level), 0)
 		if (!queue_head) //reset the counts if the queue is empty, in the off chance they get out of sync
+			backlog_since = null
 			queue_priority_count = 0
 			queue_priority_count_bg = 0
 
@@ -612,7 +622,7 @@ GLOBAL_REAL(Master, /datum/controller/master)
 
 /// RunQueue - Run thru the queue of subsystems to run, running them while balancing out their allocated tick precentage
 /// Returns 0 if runtimed, a negitive number for logic errors, and a positive number if the operation completed without errors
-/datum/controller/master/proc/RunQueue()
+/datum/controller/master/proc/RunQueue(queue_limit)
 	. = 0
 	var/datum/controller/subsystem/queue_node
 	var/queue_node_flags
@@ -628,13 +638,13 @@ GLOBAL_REAL(Master, /datum/controller/master)
 
 	//keep running while we have stuff to run and we haven't gone over a tick
 	// this is so subsystems paused eariler can use tick time that later subsystems never used
-	while (ran && queue_head && TICK_USAGE < TICK_LIMIT_MC)
+	while (ran && queue_head && TICK_USAGE < min(TICK_LIMIT_MC, queue_limit))
 		ran = FALSE
 		bg_calc = FALSE
 		current_tick_budget = queue_priority_count
 		queue_node = queue_head
 		while (queue_node)
-			if (ran && TICK_USAGE > TICK_LIMIT_RUNNING)
+			if (ran && TICK_USAGE >= queue_limit)
 				break
 			queue_node_flags = queue_node.flags
 			queue_node_priority = queue_node.queued_priority
@@ -656,7 +666,7 @@ GLOBAL_REAL(Master, /datum/controller/master)
 				bg_calc = FALSE
 
 
-			tick_remaining = TICK_LIMIT_RUNNING - TICK_USAGE
+			tick_remaining = max(0, queue_limit - TICK_USAGE)
 
 			if (queue_node_priority >= 0 && current_tick_budget > 0 && current_tick_budget >= queue_node_priority)
 				//Give the subsystem a precentage of the remaining tick based on the remaining priority

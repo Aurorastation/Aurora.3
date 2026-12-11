@@ -88,7 +88,7 @@
 /turf/simulated/floor/proc/set_flooring(singleton/flooring/newflooring, mapload)
 	if (!mapload)
 		make_plating(defer_icon_update = 1)
-	change_flooring(newflooring)
+	change_flooring(newflooring, mapload)
 	if(!mapload || newflooring?.starts_rusted)
 		floor_rusted = newflooring?.starts_rusted || FALSE
 	if (mapload)
@@ -98,12 +98,15 @@
 	levelupdate()
 
 /// Apply flooring effects when building, stripping, or copying a floor.
-/turf/simulated/floor/proc/change_flooring(singleton/flooring/newflooring)
+/turf/simulated/floor/proc/change_flooring(singleton/flooring/newflooring, mapload = FALSE)
 	if(flooring == newflooring)
 		return
+	var/old_conductivity = milla_deck_conductivity()
 	flooring?.on_remove(src)
 	flooring = newflooring
 	flooring?.on_install(src)
+	if(!mapload && old_conductivity != milla_deck_conductivity())
+		SSair.mark_for_update(src)
 
 //This proc will set floor_type to null and the update_icon() proc will then change the icon_state of the turf
 //This proc auto corrects the grass tiles' siding.
