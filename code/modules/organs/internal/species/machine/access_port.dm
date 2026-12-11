@@ -32,6 +32,7 @@
 	add_verb(owner, /mob/living/carbon/human/proc/access_cable)
 
 /obj/item/organ/internal/machine/access_port/removed(mob/living/carbon/human/target, mob/living/user)
+	access_cable?.end_cable_chat()
 	remove_verb(owner, /mob/living/carbon/human/proc/access_cable)
 	. = ..()
 
@@ -106,6 +107,7 @@
 
 	if(istype(internal_port, /obj/item/access_cable))
 		var/obj/item/access_cable/ejected_cable = internal_port
+		ejected_cable.end_cable_chat()
 		ejected_cable.target = null
 
 	UnregisterSignal(internal_port, COMSIG_QDELETING)
@@ -158,6 +160,12 @@
 	var/datum/beam/cable
 	/// The range this cable has. Past this range, it will disconnect.
 	var/range = 3
+	/// Endpoints of a person-to-person connection.
+	var/mob/living/carbon/human/chat_sender
+	var/mob/living/carbon/human/chat_receiver
+	var/obj/item/organ/chat_socket
+	/// Changes on disconnect so an open message prompt cannot send through a later connection.
+	var/chat_connection = 0
 
 /obj/item/access_cable/Initialize(mapload, atom/movable/cable_source, atom/movable/cable_beam_anchor)
 	. = ..()
@@ -172,6 +180,7 @@
 	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(check_retract_range), TRUE)
 
 /obj/item/access_cable/Destroy()
+	end_cable_chat()
 	source = null
 	target = null
 	beam_anchor = null
@@ -216,6 +225,8 @@
  */
 /obj/item/access_cable/proc/check_retract_range()
 	SIGNAL_HANDLER
+	if(chat_receiver && loc != target)
+		end_cable_chat()
 	if(source == loc)
 		return
 
@@ -234,6 +245,7 @@
  * Retracts the cable back into the parent object.
  */
 /obj/item/access_cable/proc/clear_cable_full()
+	end_cable_chat()
 	UnregisterSignal(beam_anchor ? beam_anchor : source, COMSIG_MOVABLE_MOVED)
 	if(target)
 		target.remove_cable(src)
@@ -257,6 +269,74 @@
 		return
 
 	target.cable_interact(src, user)
+
+/obj/item/access_cable/proc/start_cable_chat(mob/living/carbon/human/user, mob/living/carbon/human/patient)
+	var/obj/item/organ/internal/machine/access_port/port = source
+	if(!istype(port) || port.access_cable != src || port.owner != user || user == patient || loc != target)
+		return
+
+	chat_sender = user
+	chat_receiver = patient
+	chat_socket = target
+	if(!get_cable_chat_peer(user))
+		chat_sender = null
+		chat_receiver = null
+		chat_socket = null
+		return
+
+	RegisterSignals(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(end_cable_chat))
+	for(var/mob/living/carbon/human/participant in list(chat_sender, chat_receiver))
+		if(!length(participant.cable_chat_links))
+			participant.cable_chat_links = list()
+			add_verb(participant, /mob/living/carbon/human/proc/send_cable_message)
+		participant.cable_chat_links |= src
+		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Send Cable Message under Object to talk over the link."))
+	return TRUE
+
+/obj/item/access_cable/proc/end_cable_chat()
+	SIGNAL_HANDLER
+	if(!chat_receiver)
+		return
+
+	for(var/mob/living/carbon/human/participant in list(chat_sender, chat_receiver))
+		participant.cable_chat_links -= src
+		if(!length(participant.cable_chat_links))
+			participant.cable_chat_links = null
+			remove_verb(participant, /mob/living/carbon/human/proc/send_cable_message)
+
+	UnregisterSignal(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	chat_sender = null
+	chat_receiver = null
+	chat_socket = null
+	chat_connection++
+
+/obj/item/access_cable/proc/get_cable_chat_peer(mob/living/carbon/human/user)
+	if(!chat_sender || !chat_receiver || QDELETED(chat_sender) || QDELETED(chat_receiver) || QDELETED(chat_socket) || target != chat_socket || loc != chat_socket)
+		return
+
+	var/obj/item/organ/internal/machine/access_port/port = source
+	if(QDELETED(port) || chat_sender.internal_organs_by_name[BP_ACCESS_PORT] != port || port.is_broken())
+		return
+
+	var/obj/item/organ/socket = chat_socket
+	if(socket.owner != chat_receiver || socket.loc != chat_receiver)
+		return
+	if(istype(socket, /obj/item/organ/external))
+		var/obj/item/organ/external/prosthetic = socket
+		if(chat_receiver.get_organ(prosthetic.limb_name) != prosthetic || !BP_IS_ROBOTIC(prosthetic) || prosthetic.is_stump())
+			return
+	else if(!(socket in chat_receiver.internal_organs) || socket.is_broken())
+		return
+
+	var/turf/sender_turf = get_turf(chat_sender)
+	var/turf/receiver_turf = get_turf(chat_receiver)
+	if(!sender_turf || !receiver_turf || sender_turf.z != receiver_turf.z || get_dist(sender_turf, receiver_turf) > range)
+		return
+
+	if(user == chat_sender)
+		return chat_receiver
+	if(user == chat_receiver)
+		return chat_sender
 
 /obj/item/access_cable/proc/find_service_jack(mob/living/carbon/human/human, target_zone)
 	for(var/obj/item/organ/internal/augment/service_jack/jack in human.internal_organs)
@@ -299,8 +379,10 @@
 					fresh_prosthetic = null
 				var/obj/item/organ/internal/augment/service_jack/fresh_service_jack = find_service_jack(human, target_zone)
 				var/obj/item/organ/fresh_socket = fresh_prosthetic ? fresh_prosthetic : fresh_service_jack
-				if(!fresh_socket || (fresh_socket == fresh_service_jack && fresh_service_jack.is_broken()))
-					to_chat(user, SPAN_WARNING("[human] no longer has a usable cybernetic connection in that area."))
+				if(!fresh_socket || fresh_socket != connection_socket || (fresh_socket == fresh_service_jack && fresh_service_jack.is_broken()))
+					to_chat(user, SPAN_WARNING("[human] no longer has the same usable cybernetic connection in that area."))
+					return
+				if(loc != user || target)
 					return
 				if(locate(/obj/item/access_cable) in fresh_socket)
 					to_chat(user, SPAN_WARNING("[fresh_socket] now has another access cable connected."))
@@ -312,6 +394,7 @@
 
 			connection_socket.insert_cable(src, user)
 			create_cable(human)
+			start_cable_chat(user, human)
 			return
 
 		var/obj/item/organ/internal/machine/access_port/access_port = human.internal_organs_by_name[BP_ACCESS_PORT]
@@ -343,8 +426,10 @@
 				return
 			// Re-check after the delay: port state may have changed during consent/wait window
 			var/obj/item/organ/internal/machine/access_port/fresh_port = human.internal_organs_by_name[BP_ACCESS_PORT]
-			if(!fresh_port)
-				to_chat(user, SPAN_WARNING("[human] no longer has an access port!"))
+			if(!fresh_port || fresh_port != access_port || fresh_port.is_broken())
+				to_chat(user, SPAN_WARNING("[human] no longer has the same usable access port."))
+				return
+			if(loc != user || target)
 				return
 			if(fresh_port.internal_port)
 				to_chat(user, SPAN_WARNING("The access port is now occupied by [fresh_port.internal_port]!"))
@@ -357,6 +442,8 @@
 
 		user.drop_from_inventory(src, get_turf(user))
 		access_port.insert_cable(src, user)
+		if(access_port.internal_port == src && start_cable_chat(user, human))
+			target_interact(user)
 	else
 		. = ..()
 
@@ -367,6 +454,7 @@
 /obj/item/access_cable/synthetic/mechanics_hints()
 	. = ..()
 	. += "To retract this cable into your port, <span class='notice'>activate it in-hand."
+	. += "Connecting to an IPC opens their diagnostics if their firewall allows it. Both people on a live connection can use <span class='notice'>Send Cable Message</span> under Object."
 
 /obj/item/access_cable/synthetic/attack_self(mob/user, modifiers)
 	if(isipc(user))
@@ -417,3 +505,49 @@
 		return
 
 	access_cable.target_interact(src)
+
+/mob/living/carbon/human
+	/// Built-in access cables available for private messaging, incoming or outgoing.
+	var/list/cable_chat_links
+
+/mob/living/carbon/human/proc/send_cable_message()
+	set name = "Send Cable Message"
+	set category = "Object"
+
+	if(incapacitated())
+		return
+
+	var/list/connections = list()
+	for(var/obj/item/access_cable/connection as anything in cable_chat_links)
+		var/mob/living/carbon/human/peer = connection.get_cable_chat_peer(src)
+		if(peer)
+			connections["[length(connections) + 1]. [peer] ([connection.target])"] = connection
+
+	if(!length(connections))
+		to_chat(src, SPAN_WARNING("You have no active cable link."))
+		return
+
+	var/choice = connections[1]
+	if(length(connections) > 1)
+		choice = tgui_input_list(src, "Choose a cable link.", "Cable Message", connections)
+		if(!choice)
+			return
+
+	var/obj/item/access_cable/connection = connections[choice]
+	var/mob/living/carbon/human/recipient = connection?.get_cable_chat_peer(src)
+	if(!recipient || recipient.stat == DEAD || !recipient.client)
+		to_chat(src, SPAN_WARNING("No one is responding on that cable link."))
+		return
+
+	var/connection_id = connection.chat_connection
+	var/message = tgui_input_text(src, "Send a private message to [recipient].", "Cable Message")
+	if(!message || QDELETED(src) || incapacitated())
+		return
+
+	if(QDELETED(connection) || connection.chat_connection != connection_id || connection.get_cable_chat_peer(src) != recipient || recipient.stat == DEAD || !recipient.client)
+		to_chat(src, SPAN_WARNING("Your cable link is no longer available."))
+		return
+
+	log_say("[key_name(src)] sent a cable message to [key_name(recipient)]: [message]")
+	to_chat(src, SPAN_MACHINE_VISION("Cable message to <b>[recipient]</b>: [message]"))
+	to_chat(recipient, SPAN_MACHINE_VISION("Cable message from <b>[src]</b>: [message]"))
