@@ -43,7 +43,7 @@
 	flags_1 |= INITIALIZED_1
 
 	if(use_space_appearance)
-		appearance = SSparallax.space_appearance_cache[(((x + y) ^ ~(x * y) + z) % 25) + 1]
+		appearance = SSparallax.space_appearance
 
 	update_plane_from_z()
 

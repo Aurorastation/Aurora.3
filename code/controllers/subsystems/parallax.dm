@@ -7,15 +7,15 @@ SUBSYSTEM_DEF(parallax)
 	var/planet_x_offset = 128
 	var/planet_y_offset = 128
 	var/starlight_color
-	/// Sector artwork tiled by the 736px backdrop layer.
-	var/skybox_icon = 'icons/skybox/skybox.dmi'
+	/// Path to our background. Lets us use anything we damn well please. Must be 480x480
+	var/skybox_icon = 'icons/skybox/skybox480x480.dmi'
 	var/background_icon
 	var/use_stars = FALSE
 	var/use_overmap_details = TRUE
 	var/star_path = 'icons/skybox/skybox480x480.dmi'
 	var/star_state = "stars"
 	var/list/skybox_layer_cache = list()
-	var/list/space_appearance_cache
+	var/space_appearance
 	/// A round-global random parallax layer copied into player HUDs.
 	var/atom/movable/screen/parallax_layer/random/random_layer
 	/// Weighted list with the parallax layers we can spawn.
@@ -33,13 +33,14 @@ SUBSYSTEM_DEF(parallax)
 
 /datum/controller/subsystem/parallax/Recover()
 	skybox_layer_cache = SSparallax.skybox_layer_cache
-	space_appearance_cache = SSparallax.space_appearance_cache
+	space_appearance = SSparallax.space_appearance
 	random_layer = SSparallax.random_layer
 
 /// Screen-space skybox layer order, back to front. Generated layers consume data built by build_skybox_layer_data().
 /datum/controller/subsystem/parallax/proc/get_skybox_layer_types()
 	var/static/list/skybox_layer_types = list(
 		/atom/movable/screen/parallax_layer/skybox/backdrop,
+		/atom/movable/screen/parallax_layer/skybox/dust,
 		/atom/movable/screen/parallax_layer/skybox/stars,
 		/atom/movable/screen/parallax_layer/skybox/field_debris,
 		/atom/movable/screen/parallax_layer/skybox/planet,
@@ -52,19 +53,10 @@ SUBSYSTEM_DEF(parallax)
 
 /datum/controller/subsystem/parallax/proc/build_space_appearances()
 	starlight_color = SSatlas.current_sector.starlight_color
-	space_appearance_cache = new(26)
-	for (var/i in 0 to 25)
-		var/mutable_appearance/dust = mutable_appearance('icons/turf/space_dust.dmi', "[i]")
-		dust.plane = PLANE_SPACE_PARALLAX
-		dust.alpha = 80
-		dust.blend_mode = BLEND_ADD
-
-		var/mutable_appearance/space = new /mutable_appearance(/turf/space)
-		space.name = "space"
-		space.plane = PLANE_SPACE
-		space.icon_state = "white"
-		space.overlays += dust
-		space_appearance_cache[i + 1] = space.appearance
+	var/mutable_appearance/space = new /mutable_appearance(/turf/space)
+	space.name = "space"
+	space.icon_state = "white"
+	space_appearance = space.appearance
 
 /datum/controller/subsystem/parallax/proc/get_skybox_layer_data(z)
 	if(!z)
