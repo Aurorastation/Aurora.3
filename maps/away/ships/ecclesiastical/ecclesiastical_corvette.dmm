@@ -1604,6 +1604,9 @@
 	pixel_x = -8;
 	pixel_y = 36
 	},
+/obj/effect/floor_decal/corner/blue{
+	dir = 5
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/kitchen)
 "iA" = (
@@ -3855,6 +3858,15 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
+"wu" = (
+/obj/structure/bed/stool/bar/padded/red{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner/blue/full{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gridded,
+/area/ship/ecclesiastical_corvette/kitchen)
 "wv" = (
 /obj/effect/floor_decal/spline/plain/blue,
 /obj/structure/disposalpipe/segment{
@@ -4693,13 +4705,10 @@
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 8
 	},
-/obj/structure/engineer_maintenance/electric{
-	dir = 8
-	},
-/obj/structure/engineer_maintenance/pipe{
-	dir = 1
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
+/obj/effect/floor_decal/corner/blue{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/kitchen)
 "CK" = (
@@ -7192,6 +7201,9 @@
 	dir = 1
 	},
 /obj/structure/table/wood/maple,
+/obj/effect/floor_decal/corner/blue{
+	dir = 5
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/kitchen)
 "TO" = (
@@ -40474,7 +40486,7 @@ fT
 Ad
 eH
 nQ
-uK
+wu
 uK
 Gi
 kF
