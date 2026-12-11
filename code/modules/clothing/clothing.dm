@@ -338,6 +338,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 /obj/item/clothing/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
 	shred_clothing()
 
+/obj/item/clothing/is_destroyed()
+	return damaged_clothes == CLOTHING_SHREDDED
+
 /obj/item/clothing/ex_act(severity)
 	if(!should_use_health)
 		if(severity == 1)
@@ -461,6 +464,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	refresh_damage_overlay()
 
 /obj/item/clothing/proc/refresh_damage_overlay()
+	update_destroyed_icon()
 	var/icon/new_overlay
 	if(damaged_clothes != CLOTHING_PRISTINE)
 		var/static/list/damage_icons = list()

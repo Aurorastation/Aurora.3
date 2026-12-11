@@ -224,6 +224,9 @@
 	var/charge_failure_message = " cannot be recharged."
 	var/held_maptext
 
+	/// Whether the destroyed marker is on this item's inventory icon.
+	var/showing_destroyed_icon = FALSE
+
 	var/cleaving = FALSE
 
 	/// Length of tiles it can reach, 1 is adjacent.
@@ -303,6 +306,30 @@
 		AddOverlays(overlay_image(icon,"[icon_state]_[worn_overlay]", flags=RESET_COLOR)) //add the overlay w/o coloration of the original sprite
 	if(has_accents)
 		AddOverlays(overlay_image(icon, "[icon_state]_acc", accent_color, accent_flags))
+	update_destroyed_icon()
+
+/obj/item/update_health()
+	. = ..()
+	update_destroyed_icon()
+
+/obj/item/proc/is_destroyed()
+	return isnum(health) && health <= 0
+
+/obj/item/proc/update_destroyed_icon()
+	var/show_destroyed_icon = in_inventory && ismob(loc) && is_destroyed()
+	if(show_destroyed_icon == showing_destroyed_icon)
+		return
+	var/static/image/destroyed_icon = overlay_image('icons/effects/item_damage.dmi', "destroyed_icon", flags = RESET_COLOR | RESET_ALPHA, layer = HUD_ITEM_LAYER + 0.1)
+	showing_destroyed_icon = show_destroyed_icon
+	if(show_destroyed_icon)
+		AddOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
+	else
+		CutOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
+
+/obj/item/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(showing_destroyed_icon && !ismob(loc))
+		update_destroyed_icon()
 
 /obj/item/device
 	pickup_sound = 'sound/items/pickup/device.ogg'
@@ -563,6 +590,7 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED, user)
 	in_inventory = FALSE
+	update_destroyed_icon()
 
 	if(user)
 		SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
@@ -687,6 +715,7 @@
 	equip_slot = slot
 	if(user.client)	user.client.screen |= src
 	in_inventory = TRUE
+	update_destroyed_icon()
 
 	if(!initial)
 		var/mob/living/L = astype(user)
