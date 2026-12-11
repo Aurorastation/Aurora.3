@@ -15,6 +15,10 @@
 	if(QDELETED(G) || !istype(G) || G.resolving_hit || !proximity_flag)
 		return FALSE
 
+	// Activating a crate/locker grip uses the same interaction as clicking its target.
+	if(istype(A, /obj/structure/closet))
+		return A.grab_attack(G, G.grabber)
+
 	G.resolving_hit = TRUE
 	A.attack_hand(G.grabber)
 	G.resolving_hit = FALSE

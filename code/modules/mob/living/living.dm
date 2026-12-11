@@ -720,7 +720,7 @@ default behaviour is:
 	for(var/obj/item/grab/G as anything in my_grabs)
 		if(QDELETED(G) || !G.validate_grab())
 			continue
-		if(HAS_GRAB_FLAGS(G, GRAB_REVERSE_FACING))
+		if(HAS_GRAB_FLAGS(G, GRAB_REVERSE_FACING) && G.should_face_grabbed())
 			set_dir(REVERSE_DIR(direction))
 		G.grabbed.set_glide_size(new_glide_size)
 		G.grabber_moved()

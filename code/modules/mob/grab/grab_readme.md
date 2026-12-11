@@ -15,6 +15,8 @@ the primary pair.
 
 People can return a passive hold on the person holding them. Both passive grips
 retain their normal sprite offsets and permit movement. A reciprocal passive
+hold also makes both participants face each other; one-way dragging does not
+force the puller to face the person being dragged. A reciprocal passive
 grip checks range after the moving holder's follow hook has run, so the temporary
 separation during a step does not break the embrace. A blocked follow still
 breaks an out-of-range grip; stronger incoming holds still prevent new grabs.

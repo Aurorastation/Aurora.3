@@ -397,10 +397,20 @@
 
 
 /obj/structure/closet/grab_attack(obj/item/grab/G, mob/user)
+	if(G.grabbed == src)
+		if(G.grabber != user || !user.Adjacent(src) || !user.can_use_held_item(G))
+			return TRUE
+		add_fingerprint(user)
+		if(locked)
+			togglelock(user)
+		else
+			toggle(user)
+		return TRUE
 	if(opened)
 		mouse_drop_receive(G.grabbed, user)
 		return TRUE
-	return FALSE
+	// An unrelated grip must not fall through to ordinary locker opening.
+	return TRUE
 
 /obj/structure/closet/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/closet_teleporter))
@@ -635,6 +645,8 @@
 
 /obj/structure/closet/attack_hand(mob/user as mob)
 	. = ..()
+	if(.)
+		return
 	add_fingerprint(user)
 	if(locked)
 		togglelock(user)

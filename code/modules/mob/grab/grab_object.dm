@@ -321,6 +321,15 @@
 /obj/item/grab/proc/is_passive_grab()
 	return istype(current_grab, /singleton/grab/normal/passive) || current_grab?.type == /singleton/grab/simple
 
+/// Object steering and mutual holds face the target; one-way mob dragging does not.
+/obj/item/grab/proc/should_face_grabbed()
+	if(!ismob(grabbed))
+		return TRUE
+	for(var/obj/item/grab/reciprocal as anything in grabber.grabbed_by)
+		if(!QDELETED(reciprocal) && reciprocal.current_grab && reciprocal.grabber == grabbed && reciprocal.grabbed == grabber && reciprocal.loc == grabbed)
+			return TRUE
+	return FALSE
+
 /obj/item/grab/proc/on_grabbed_move()
 	if(QDELETED(grabbed) || !isturf(grabbed.loc))
 		force_drop()
@@ -528,7 +537,7 @@
 		qdel(src)
 		return FALSE
 
-	if(grabber.loc != grabbed.loc && !(current_grab.grab_flags & GRAB_WALK_FORWARD))
+	if(grabber.loc != grabbed.loc && !(current_grab.grab_flags & GRAB_WALK_FORWARD) && should_face_grabbed())
 		grabber.set_dir(get_dir(grabber, grabbed))
 	if(current_grab.grab_flags & GRAB_SHARE_TILE)
 		if(grabbed.loc != grabber.loc)

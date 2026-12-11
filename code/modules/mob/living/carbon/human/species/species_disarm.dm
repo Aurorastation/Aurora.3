@@ -7,6 +7,7 @@
 		return TRUE
 
 	if(has_stamina)
+		disarm_cost = user.max_stamina / 6
 		if(user.is_drowsy())
 			disarm_cost *= 1.25
 		if(user.stamina <= disarm_cost)
@@ -17,6 +18,7 @@
 			disarm_cost = max(0, disarm_cost - (skill_difference * 5))
 		user.stamina = clamp(user.stamina - disarm_cost, 0, user.max_stamina)
 	else
+		disarm_cost = user.max_nutrition / 6
 		if(user.nutrition <= disarm_cost)
 			to_chat(user, SPAN_DANGER("You don't have enough power to disarm [target]"))
 			return FALSE
@@ -145,7 +147,7 @@
 		playsound(target.loc, SFX_PUNCH_MISS, 25, 1, -1)
 		user.visible_message(SPAN_DANGER("[user] attempted to [attacker_skill_level == SKILL_LEVEL_UNFAMILIAR ? "[pick("inexpertly", "clumsily")] disarm" : "disarm"] [target]!"))
 
-/datum/species/machine/before_disarm(mob/living/carbon/human/user, mob/living/carbon/human/target)
+/datum/species/machine/before_disarm(mob/living/carbon/human/user, mob/living/carbon/human/target, skill_difference, disarm_cost)
 	var/obj/item/organ/internal/machine/power_core/cell = user.internal_organs_by_name[BP_CELL]
 	if(!istype(cell))
 		return FALSE
@@ -153,6 +155,10 @@
 	if(!istype(battery))
 		return FALSE
 
-	if(!battery.checked_use(battery.maxcharge / 24))
+	disarm_cost = battery.maxcharge / 24
+	if(battery.charge < disarm_cost)
 		to_chat(user, SPAN_DANGER("You don't have enough charge to disarm someone!"))
 		return FALSE
+	if(skill_difference < 0)
+		disarm_cost -= skill_difference * 50
+	battery.use(disarm_cost)
