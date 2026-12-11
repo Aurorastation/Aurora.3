@@ -858,8 +858,18 @@
 	unaffected_species = IS_DIONA | IS_MACHINE
 	var/berserked = FALSE
 
-/singleton/reagent/toxin/spectrocybin/affect_blood(var/mob/living/carbon/M, var/removed, var/datum/reagents/holder)
+/singleton/reagent/toxin/spectrocybin/affect_blood(mob/living/carbon/M, alien, removed, datum/reagents/holder)
 	M.add_chemical_effect(CE_HAUNTED, M.chem_doses[type])
+	if(ishuman(M) && removed > 0)
+		var/datum/component/timed_life/spectrocybin/trip = M.LoadComponent(/datum/component/timed_life/spectrocybin, 0)
+		trip.extend_lifetime(removed * 5 MINUTES)
+
+// Duration is based on actual units metabolized, without the usual route multipliers.
+/singleton/reagent/toxin/spectrocybin/affect_ingest(mob/living/carbon/M, alien, removed, datum/reagents/holder)
+	affect_blood(M, alien, removed, holder)
+
+/singleton/reagent/toxin/spectrocybin/affect_breathe(mob/living/carbon/M, alien, removed, datum/reagents/holder)
+	affect_blood(M, alien, removed, holder)
 
 /singleton/reagent/toxin/spectrocybin/overdose(var/mob/living/carbon/M, var/datum/reagents/holder)
 	var/mob/living/carbon/human/H = M

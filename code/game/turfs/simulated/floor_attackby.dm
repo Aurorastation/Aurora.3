@@ -16,10 +16,12 @@
 			else
 				return
 			playsound(src, 'sound/items/crowbar_tile.ogg', 80, 1)
-			if(flooring.covers_open_space)
-				if(recover_material && flooring.build_type)
-					new flooring.build_type(src)
-				ChangeToOpenturf()
+			if(flooring_open_base)
+				var/singleton/flooring/removed_flooring = flooring
+				decals = null
+				var/turf/open_base = ChangeTurf(flooring_open_base)
+				if(recover_material && open_base)
+					removed_flooring.drop_build_stack(open_base)
 			else
 				make_plating(recover_material)
 			return
@@ -67,13 +69,7 @@
 				to_chat(user, SPAN_WARNING("This section is too damaged to support anything. Use a welder to fix the damage."))
 				return
 			var/obj/item/stack/S = attacking_item
-			var/singleton/flooring/use_flooring
-			var/list/decls = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
-			for(var/flooring_type in decls)
-				var/singleton/flooring/F = decls[flooring_type]
-				if(F.accepts_build_material(S))
-					use_flooring = F
-					break
+			var/singleton/flooring/use_flooring = S.get_build_flooring()
 			return use_flooring?.try_build(src, S, user)
 		// Repairs and deconstruction
 		else if(attacking_item.tool_behaviour == TOOL_CROWBAR)
@@ -137,7 +133,7 @@
 	return 1
 
 /turf/simulated/floor/can_lay_cable()
-	return !flooring || has_tent_floor()
+	return !flooring || has_tent_floor() || has_open_grate()
 
 /turf/simulated/can_have_cabling()
 	return TRUE

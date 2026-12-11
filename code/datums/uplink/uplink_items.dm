@@ -116,7 +116,14 @@ GLOBAL_DATUM(uplink, /datum/uplink)
 
 /datum/uplink_item/proc/can_view(obj/item/uplink/U)
 	// Making the assumption that if no uplink was supplied, then we don't care about antag roles
-	if(!U || (!length(antag_roles) && !antag_job))
+	if(!U)
+		return TRUE
+
+	var/datum/uplink_category/item_category = locate(category) in GLOB.uplink.categories
+	if(item_category && !item_category.can_access(U))
+		return FALSE
+
+	if(!length(antag_roles) && !antag_job)
 		return TRUE
 
 	// With no owner, there's no need to check antag status.

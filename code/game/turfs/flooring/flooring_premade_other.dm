@@ -91,7 +91,7 @@
 
 /turf/simulated/floor/foamedmetal
 	name = "foamed metal"
-	icon = 'icons/effects/effects.dmi'
+	icon = 'icons/turf/flooring/metalfoam.dmi'
 	icon_state = "metalfoam"
 
 /turf/simulated/floor/foamedmetal/attack_hand(var/mob/user)

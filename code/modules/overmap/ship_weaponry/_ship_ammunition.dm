@@ -316,7 +316,10 @@
 		..()
 	// Preserve only the concrete type needed at the destination. The ammunition
 	// has already moved into the overmap carrier, so this physical shell is spent.
-	ammo.fired_projectile_type = type
+	if(!ammo)
+		return //There should always be an ammo type, except in the case where the admin test gun is firing fake shells. In which case they should not cross to the overmap.
+	if(type)
+		ammo.fired_projectile_type = type
 	if(ammo.touch_map_edge(z))
 		qdel(src)
 

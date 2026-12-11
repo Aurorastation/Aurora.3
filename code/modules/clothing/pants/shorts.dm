@@ -24,6 +24,12 @@ ABSTRACT_TYPE(/obj/item/clothing/pants/shorts)
 	icon_state = "shorts_s_colourable"
 	item_state = "shorts_s_colourable"
 
+/obj/item/clothing/pants/shorts/colourable/cargo
+	name = "cargo shorts"
+	desc = "A pair of cargo shorts."
+	icon_state = "shorts_cargo"
+	item_state = "shorts_cargo"
+
 /obj/item/clothing/pants/shorts/black
 	name = "black shorts"
 	desc = "For that island getaway. It's five o'clock somewhere, right?"

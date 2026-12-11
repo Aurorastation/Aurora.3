@@ -285,6 +285,10 @@
 	if(istype(pod) && !pod.eject_person(src))
 		return
 	user.forceMove(get_turf(src))
+	remove_pilot(user)
+
+/** Detach cockpit controls and HUD when a pilot leaves, including through admin teleportation. */
+/mob/living/heavy_vehicle/proc/remove_pilot(mob/user)
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
 		user.client.screen -= hud_elements

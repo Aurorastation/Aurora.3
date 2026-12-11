@@ -34,7 +34,7 @@
 	icon_state = beam_icon_state
 	beam_type = btype
 	if(time != -1)
-		addtimer(CALLBACK(src, PROC_REF(End), time))
+		addtimer(CALLBACK(src, PROC_REF(End)), time)
 
 /datum/beam/proc/Start()
 	recalculate()

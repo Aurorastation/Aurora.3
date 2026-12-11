@@ -154,7 +154,7 @@
 	update_holder(!safety)
 	return TRUE
 
-/datum/reagents/proc/remove_reagent(var/rtype, var/amount, var/safety = 0)
+/datum/reagents/proc/remove_reagent(var/rtype, var/amount, var/safety = 0, metabolized = FALSE)
 	var/old_volume = REAGENT_VOLUME(src, rtype)
 	if(!isnum(amount) || old_volume <= 0)
 		return FALSE
@@ -162,11 +162,16 @@
 	var/singleton/reagent/current = GET_SINGLETON(rtype)
 	thermal_energy -= current.get_thermal_energy(src) * (amount/old_volume)
 	reagent_volumes[rtype] -= amount
+	if(amount > 0 && iscarbon(my_atom))
+		SEND_SIGNAL(my_atom, COMSIG_CARBON_REAGENT_REMOVED, rtype, amount, metabolized)
 	update_holder(!safety)
 	return TRUE
 
 /datum/reagents/proc/del_reagent(var/rtype, update = TRUE)
 	var/singleton/reagent/current = GET_SINGLETON(rtype)
+	// Trace cleanup after remove_reagent() must not look like a second, forced removal.
+	if(REAGENT_VOLUME(src, rtype) >= MINIMUM_CHEMICAL_VOLUME && iscarbon(my_atom))
+		SEND_SIGNAL(my_atom, COMSIG_CARBON_REAGENT_REMOVED, rtype, REAGENT_VOLUME(src, rtype), FALSE)
 	if(REAGENT_VOLUME(src, rtype) > 0)
 		thermal_energy -= current.get_thermal_energy(src)
 	if(ismob(my_atom))
@@ -195,6 +200,8 @@
 	return TRUE
 
 /datum/reagents/proc/clear_reagents()
+	if(iscarbon(my_atom))
+		SEND_SIGNAL(my_atom, COMSIG_CARBON_REAGENTS_PURGED)
 	if(ismob(my_atom))
 		for(var/_current in reagent_volumes)
 			var/singleton/reagent/current = GET_SINGLETON(_current)
