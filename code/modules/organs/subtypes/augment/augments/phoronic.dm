@@ -484,6 +484,9 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 /obj/effect/temp_visual/phoronboost_afterimage/Initialize(mapload, new_dir, mob/living/runner, tint, offset_x, offset_y, turf/destination)
 	. = ..()
+	if(QDELETED(runner))
+		return INITIALIZE_HINT_QDEL
+
 	appearance = runner.appearance
 	layer = ABOVE_HUMAN_LAYER
 	appearance_flags |= KEEP_TOGETHER
