@@ -342,6 +342,45 @@
 	if(user == chat_receiver)
 		return chat_sender
 
+/obj/item/access_cable/proc/peer_message_block_reason(mob/living/carbon/human/recipient)
+	if(!QDELETED(recipient) && recipient.stat != DEAD)
+		if(isipc(recipient))
+			var/obj/item/organ/internal/machine/posibrain/posibrain = recipient.internal_organs_by_name[BP_BRAIN]
+			if(!istype(posibrain) || !posibrain.p2p_communication_allowed)
+				return "[recipient.real_name]'s Virtual Communication ports are not open."
+		if(recipient.client)
+			return
+	return "No one is responding on that cable link."
+
+/obj/item/access_cable/proc/send_peer_message(mob/living/carbon/human/user)
+	if(QDELETED(user) || user.incapacitated())
+		return FALSE
+
+	var/mob/living/carbon/human/recipient = get_cable_peer(user)
+	var/block_reason = peer_message_block_reason(recipient)
+	if(block_reason)
+		to_chat(user, SPAN_MACHINE_WARNING(block_reason))
+		return FALSE
+
+	var/connection_id = chat_connection
+	var/message = tgui_input_text(user, "Send a private message to [recipient].", "Cable Message")
+	if(!message || QDELETED(user) || user.incapacitated())
+		return FALSE
+
+	if(QDELETED(src) || chat_connection != connection_id || get_cable_peer(user) != recipient)
+		to_chat(user, SPAN_WARNING("Your cable link is no longer available."))
+		return FALSE
+
+	block_reason = peer_message_block_reason(recipient)
+	if(block_reason)
+		to_chat(user, SPAN_MACHINE_WARNING(block_reason))
+		return FALSE
+
+	log_say("[key_name(user)] sent a cable message to [key_name(recipient)]: [message]")
+	to_chat(user, SPAN_MACHINE_VISION("Cable message to <b>[recipient]</b>: [message]"))
+	to_chat(recipient, SPAN_MACHINE_VISION("Cable message from <b>[user]</b>: [message]"))
+	return TRUE
+
 /obj/item/access_cable/proc/find_service_jack(mob/living/carbon/human/human, target_zone)
 	for(var/obj/item/organ/internal/augment/service_jack/jack in human.internal_organs)
 		if(jack.parent_organ == target_zone)
@@ -571,23 +610,4 @@
 	set category = "Abilities"
 
 	var/obj/item/access_cable/connection = select_person_cable("Cable Message")
-	if(!connection)
-		return
-
-	var/mob/living/carbon/human/recipient = connection.get_cable_peer(src)
-	if(!recipient || recipient.stat == DEAD || !recipient.client)
-		to_chat(src, SPAN_WARNING("No one is responding on that cable link."))
-		return
-
-	var/connection_id = connection.chat_connection
-	var/message = tgui_input_text(src, "Send a private message to [recipient].", "Cable Message")
-	if(!message || QDELETED(src) || incapacitated())
-		return
-
-	if(QDELETED(connection) || connection.chat_connection != connection_id || connection.get_cable_peer(src) != recipient || recipient.stat == DEAD || !recipient.client)
-		to_chat(src, SPAN_WARNING("Your cable link is no longer available."))
-		return
-
-	log_say("[key_name(src)] sent a cable message to [key_name(recipient)]: [message]")
-	to_chat(src, SPAN_MACHINE_VISION("Cable message to <b>[recipient]</b>: [message]"))
-	to_chat(recipient, SPAN_MACHINE_VISION("Cable message from <b>[src]</b>: [message]"))
+	connection?.send_peer_message(src)
