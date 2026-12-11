@@ -16,9 +16,16 @@
 	)
 
 	job_access = list(/datum/access/horizon/bar::id)
+	skeleton_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/galley::id, /datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Barista")
 	outfit = /obj/outfit/job/bartender
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/bartender
 	name = "Bartender"
@@ -62,9 +69,16 @@
 	)
 
 	job_access = list(/datum/access/horizon/galley::id)
+	skeleton_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/bar::id, /datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Cook")
 	outfit = /obj/outfit/job/chef
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/chef
 	name = "Chef"
@@ -112,8 +126,16 @@
 	)
 
 	job_access = list(/datum/access/horizon/hydroponics::id)
+	skeleton_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/hydro
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 	alt_titles = list("Hydroponicist")
 
 /obj/outfit/job/hydro
@@ -167,6 +189,12 @@
 	outfit = /obj/outfit/job/janitor
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 
 /obj/outfit/job/janitor
 	name = "Janitor"
@@ -202,12 +230,19 @@
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
 	job_access = list(/datum/access/horizon/library::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Curator", "Tech Support")
 	alt_outfits = list("Curator" = /obj/outfit/job/librarian/curator, "Tech Support" = /obj/outfit/job/librarian/tech_support)
 	title_accesses = list("Tech Support" = list(/datum/access/horizon/tech_support::id, /datum/access/horizon/tech_storage::id))
 	outfit = /obj/outfit/job/librarian
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/librarian
 	name = "Librarian"
@@ -270,10 +305,17 @@
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
 	job_access = list(/datum/access/horizon/chapel_office::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Presbyter", "Rabbi", "Imam", "Priest", "Priestess", "Shaman", "Counselor", "Keeper", "Shaper", "Sleepwalker")
 	outfit = /obj/outfit/job/chaplain
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_BLIND
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/chaplain
 	name = "Chaplain"
@@ -349,10 +391,17 @@
 
 	job_access = list(/datum/access/horizon/mailsorting::id, /datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/qm::id, /datum/access/horizon/mining::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/heads::id,
 						/datum/access/horizon/sec_doors::id, /datum/access/horizon/research::id, /datum/access/horizon/medical::id, /datum/access/horizon/robotics::id, /datum/access/horizon/engine::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/eva::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	outfit = /obj/outfit/job/operations_manager
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
@@ -403,9 +452,20 @@
 	job_access = list(
 		/datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/eva::id
 	)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/mining::id,
+		/datum/access/horizon/mining_station::id,
+	)
 	outfit = /obj/outfit/job/hangar_tech
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/hangar_tech
 	name = "Hangar Technician"
@@ -453,9 +513,20 @@
 	job_access = list(
 		/datum/access/horizon/mining::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/spark::id
 	)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/cargo::id,
+		/datum/access/horizon/cargo_bot::id,
+	)
 	outfit = /obj/outfit/job/mining
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_HEAVY_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
@@ -511,12 +582,19 @@
 	job_access = list(
 		/datum/access/horizon/robotics::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/mailsorting::id
 	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 7
 
 	outfit = /obj/outfit/job/machinist
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/robotics = SKILL_LEVEL_TRAINED
