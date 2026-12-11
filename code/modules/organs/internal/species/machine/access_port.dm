@@ -213,7 +213,9 @@
 	beam_target = new_target
 	RegisterSignal(beam_anchor ? beam_anchor : source, COMSIG_MOVABLE_MOVED, PROC_REF(check_retract_range), TRUE)
 	RegisterSignal(beam_target, COMSIG_MOVABLE_MOVED, PROC_REF(check_retract_range), TRUE)
-	cable = new(beam_anchor ? beam_anchor : source, beam_target, beam_icon_state = "cable", time = -1, maxdistance = range + 1)
+	var/atom/movable/origin = beam_anchor ? beam_anchor : source
+	var/beam_datum_type = origin != beam_target && ismob(origin) && ismob(beam_target) ? /datum/beam/access_cable : /datum/beam
+	cable = new beam_datum_type(origin, beam_target, beam_icon_state = "cable", time = -1, maxdistance = range + 1)
 	cable.Start()
 
 /obj/item/access_cable/dropped(mob/user)
