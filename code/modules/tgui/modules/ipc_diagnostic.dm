@@ -133,7 +133,8 @@
 		"limbs" = list(),
 		"organs" = list()
 	)
-	add_cybernetic_diagnostics(data, patient, connection.chat_socket)
+	var/obj/item/organ/socket = connection.chat_sender == patient ? connection.source : connection.chat_socket
+	add_cybernetic_diagnostics(data, patient, socket)
 	return data
 
 /proc/get_patient_prosthetics(mob/living/carbon/human/patient)

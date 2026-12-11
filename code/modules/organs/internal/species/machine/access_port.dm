@@ -241,8 +241,12 @@
 /**
  * Automatically drop the cable and then retract it to the parent.
  */
-/obj/item/access_cable/proc/retract()
-	visible_message(SPAN_NOTICE("\The [src] automatically retracts into \the [source]!"), visible_message_flags = LOCAL_MESSAGE)
+/obj/item/access_cable/proc/retract(automatic = TRUE)
+	if(automatic)
+		visible_message(SPAN_NOTICE("\The [src] automatically retracts into \the [source]!"), visible_message_flags = LOCAL_MESSAGE)
+	var/mob/holder = loc
+	if(ismob(holder))
+		holder.drop_from_inventory(src)
 	forceMove(source)
 	clear_cable_full()
 
@@ -275,9 +279,20 @@
 
 	target.cable_interact(src, user)
 
+/obj/item/access_cable/proc/has_worn_source(mob/living/carbon/human/user)
+	var/obj/item/organ/internal/port = source
+	if(QDELETED(user) || !istype(port) || QDELETED(port) || port.owner != user || port.loc != user || user.internal_organs_by_name[port.organ_tag] != port || port.is_broken())
+		return FALSE
+
+	var/obj/item/organ/internal/machine/access_port/ipc_port = port
+	if(istype(ipc_port))
+		return ipc_port.access_cable == src
+
+	var/obj/item/organ/internal/augment/service_jack/jack = port
+	return istype(jack) && jack.access_cable == src
+
 /obj/item/access_cable/proc/start_cable_chat(mob/living/carbon/human/user, mob/living/carbon/human/patient)
-	var/obj/item/organ/internal/machine/access_port/port = source
-	if(!istype(port) || port.access_cable != src || port.owner != user || user == patient || loc != target)
+	if(!has_worn_source(user) || user == patient || loc != target)
 		return
 
 	chat_sender = user
@@ -318,8 +333,7 @@
 	if(!chat_sender || !chat_receiver || QDELETED(chat_sender) || QDELETED(chat_receiver) || QDELETED(chat_socket) || target != chat_socket || loc != chat_socket)
 		return
 
-	var/obj/item/organ/internal/machine/access_port/port = source
-	if(QDELETED(port) || chat_sender.internal_organs_by_name[BP_ACCESS_PORT] != port || port.is_broken())
+	if(!has_worn_source(chat_sender))
 		return
 
 	var/obj/item/organ/socket = chat_socket
@@ -382,6 +396,12 @@
 	to_chat(user, p2p_message)
 	return TRUE
 
+/** The cable stored inside an EMSI jack does not occupy its incoming socket. */
+/proc/get_plugged_access_cable(obj/socket)
+	for(var/obj/item/access_cable/plug in socket)
+		if(plug.target == socket)
+			return plug
+
 /obj/item/access_cable/proc/find_service_jack(mob/living/carbon/human/human, target_zone)
 	for(var/obj/item/organ/internal/augment/service_jack/jack in human.internal_organs)
 		if(jack.parent_organ == target_zone)
@@ -402,7 +422,10 @@
 			if(connection_socket == service_jack && service_jack.is_broken())
 				to_chat(user, SPAN_WARNING("[service_jack] is too damaged to accept a connection."))
 				return
-			if(locate(/obj/item/access_cable) in connection_socket)
+			if(connection_socket == source)
+				to_chat(user, SPAN_WARNING("You can't plug a cable into its own jack."))
+				return
+			if(get_plugged_access_cable(connection_socket))
 				to_chat(user, SPAN_WARNING("[connection_socket] already has an access cable connected."))
 				return
 
@@ -428,7 +451,7 @@
 					return
 				if(loc != user || target)
 					return
-				if(locate(/obj/item/access_cable) in fresh_socket)
+				if(get_plugged_access_cable(fresh_socket))
 					to_chat(user, SPAN_WARNING("[fresh_socket] now has another access cable connected."))
 					return
 				connection_socket = fresh_socket
@@ -522,6 +545,20 @@
 		forceMove(access_port)
 		clear_cable_full()
 		playsound(user, 'sound/species/synthetic/access_cable_in.ogg', 50)
+
+/obj/item/access_cable/emsi
+	name = "EMSI access cable"
+	desc = "A retractable cable for connecting an EMSI service jack to a compatible access port or prosthetic socket."
+
+/obj/item/access_cable/emsi/mechanics_hints()
+	. = ..()
+	. += "Activate the cable in your hand or use your EMSI jack's action button to retract it."
+	. += "After connecting to another person, both people can use [SPAN_NOTICE("Check Cable Diagnostics")] or [SPAN_NOTICE("Send Cable Message")] under Abilities."
+
+/obj/item/access_cable/emsi/attack_self(mob/user, modifiers)
+	var/obj/item/organ/internal/augment/service_jack/jack = source
+	if(istype(jack) && jack.owner == user)
+		jack.attack_self(user)
 
 /mob/living/carbon/human/proc/access_cable()
 	set name = "Access Cable"
