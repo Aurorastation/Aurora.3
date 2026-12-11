@@ -81,7 +81,7 @@
 			f_name += "oil-stained [name][infix]."
 
 	// Object name. I.e. "This is an Object. It is a normal-sized item."
-	. += "[icon2html(src, user)] That's [f_name] [suffix]"
+	. += "[get_examine_icon_html(user)] That's [f_name] [suffix]"
 
 	// Object description.
 	if(src.desc)
@@ -143,6 +143,10 @@
 		var/mob/living/carbon/human/H = user
 		if(H.glasses)
 			H.glasses.glasses_examine_atom(src, H)
+
+/// Preview displayed next to the name in the examine box.
+/atom/proc/get_examine_icon_html(mob/user)
+	return icon2html(src, user)
 
 /// What this atom should be called in examine tags
 /atom/proc/examine_descriptor(mob/user)

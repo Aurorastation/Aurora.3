@@ -12,7 +12,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/armor)
 	item_state = "idris_coat"
 	var/initial_icon_state
 	allowed = list(/obj/item/gun,/obj/item/reagent_containers/spray/pepper,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/handcuffs,/obj/item/flashlight)
-	body_parts_covered = UPPER_TORSO
+	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS
 	cold_protection = 0
 	min_cold_protection_temperature = 0
 	heat_protection = 0
@@ -22,7 +22,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/armor)
 		MELEE = ARMOR_MELEE_KNIVES,
 		BULLET = ARMOR_BALLISTIC_PISTOL,
 		LASER = ARMOR_LASER_SMALL,
-		ENERGY = ARMOR_ENERGY_MINOR,
+		ENERGY = ARMOR_ENERGY_RESISTANT,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 
@@ -34,7 +34,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/armor)
 
 /obj/item/clothing/suit/storage/toggle/armor/vest/idris/teal
 	name = "teal Idris Unit coat"
-	desc = "A coat worn by the Idris units, notorious across space. This one is white."
+	desc = "A coat worn by the Idris units, notorious across space. This one is teal."
 	icon_state = "idris_coat_teal"
 	item_state = "idris_coat_teal"
 
@@ -44,7 +44,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/armor)
 	icon_state = "idris_longcoat"
 	item_state = "idris_longcoat"
 	initial_icon_state = "idris_longcoat"
-	body_parts_covered = UPPER_TORSO|LOWER_TORSO
+	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 
 
 /obj/item/clothing/suit/storage/toggle/armor/vest/idris/longcoat/get_mob_overlay(var/mob/living/carbon/human/H, var/mob_icon, var/mob_state, var/slot)

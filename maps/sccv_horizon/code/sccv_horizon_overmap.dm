@@ -21,7 +21,7 @@
 	volume = "97 meters length, 161 meters beam/width, 48 meters vertical height"
 	drive = "First-Gen Warp Capable, Hybrid Phoron Bluespace Drive"
 	propulsion = "Superheated Composite Gas Thrust"
-	weapons = "Two extruding naval ballistic weapon mounts, unidentifiable spinal artillery mount"
+	weapons = "Starboard gunnery wing, empty port artillery hardpoint"
 	sizeclass = "Venator Class Cruiser"
 	shiptype = "Prototype exploration and survey vessel"
 
