@@ -2,8 +2,8 @@
 	name = "supply endpoint"
 	desc = "The landing pad of a cargo transfer platform, operated by a separate linked computer."
 	// Editor marker; the actual floor is a separate, interactable slate grate.
-	icon = 'icons/obj/grate.dmi'
-	icon_state = "grate"
+	icon = 'icons/obj/machinery/resupply/supply_platform.dmi'
+	icon_state = "platform_tile"
 	color = COLOR_SLATE
 	anchored = TRUE
 	density = FALSE
