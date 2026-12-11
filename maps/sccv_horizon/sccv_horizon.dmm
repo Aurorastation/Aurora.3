@@ -95710,9 +95710,6 @@
 "miS" = (
 /turf/simulated/wall/shuttle/scc_space_ship/cardinal,
 /area/horizon/ai/chamber)
-"miV" = (
-/turf/simulated/floor/wood,
-/area/horizon/security/brig)
 "miY" = (
 /turf/simulated/wall/r_wall,
 /area/horizon/maintenance/deck_2/main/starboard)
@@ -112432,7 +112429,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/firealarm/east,
-/obj/structure/machinery/media/jukebox/audioconsole,
 /turf/simulated/floor/tiled/white,
 /area/horizon/service/kitchen)
 "oqL" = (
@@ -297401,7 +297397,7 @@ cYM
 fTe
 fTe
 fTe
-miV
+fTe
 gpF
 xnl
 cKu
