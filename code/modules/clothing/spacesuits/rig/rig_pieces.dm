@@ -12,6 +12,13 @@
 	light_range = 4
 	contained_sprite = FALSE
 
+/obj/item/clothing/head/helmet/space/rig/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/worn_overlay = ..()
+	var/obj/item/rig/suit = H.back
+	if(slot == slot_head_str && istype(suit) && suit.helmet == src)
+		suit.add_emissive(worn_overlay, mob_icon, mob_state)
+	return worn_overlay
+
 /obj/item/clothing/gloves/rig
 	name = "gauntlets"
 	item_flags = ITEM_FLAG_THICK_MATERIAL|ITEM_FLAG_INJECTION_PORT
@@ -60,6 +67,13 @@
 	contained_sprite = FALSE
 
 	supporting_limbs = list()
+
+/obj/item/clothing/suit/space/rig/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/worn_overlay = ..()
+	var/obj/item/rig/suit = H.back
+	if(slot == slot_wear_suit_str && istype(suit) && suit.chest == src)
+		suit.add_emissive(worn_overlay, mob_icon, mob_state)
+	return worn_overlay
 
 //TODO: move this to modules
 /obj/item/clothing/head/helmet/space/rig/proc/prevent_track()

@@ -330,6 +330,7 @@
 	desc = "An armored security exoskeleton, known as the Falcata. It serves as a lightweight platform for bearing security hardsuit modules."
 	icon = 'icons/obj/item/clothing/rig/falcata.dmi'
 	icon_state = "falcata_rig"
+	worn_emissives_require_power = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "vau",)
 	suit_type = "falcata combat exoskeleton"
 	body_parts_covered = UPPER_TORSO | LOWER_TORSO | LEGS | ARMS
@@ -354,13 +355,6 @@
 	helm_type =  /obj/item/clothing/head/helmet/space/rig/light/falcata
 	glove_type = null
 	boot_type = null
-
-/obj/item/rig/light/falcata/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
-	if(slot == slot_back_str && !offline)
-		var/image/emissive_overlay = emissive_appearance(mob_icon, "falcata_rig_ba-emissive")
-		I.AddOverlays(emissive_overlay)
-	return I
 
 /obj/item/rig/light/falcata/set_vision(var/active)
 	if(helmet)
@@ -387,19 +381,6 @@
 	body_parts_covered = null
 	breach_threshold = 45 // We aren't a real hardsuit, rather a very thick torso plate.
 	flags_inv = 0 // Don't hide jumpsuit or tail
-
-/obj/item/clothing/suit/space/rig/light/falcata/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
-	if(slot != slot_wear_suit_str)
-		return I
-
-	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back)
-	if(!istype(rigcontroller, /obj/item/rig) || rigcontroller.offline)
-		return I
-
-	var/image/emissive_overlay = emissive_appearance(mob_icon, "falcata_rig_sealed_su-emissive")
-	I.AddOverlays(emissive_overlay)
-	return I
 
 /obj/item/clothing/head/helmet/space/rig/light/falcata
 	name = "helmet"
