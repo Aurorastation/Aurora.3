@@ -119,7 +119,7 @@ emp_act
 					if(armor)
 						. += armor
 		if(gear.body_parts_covered & def_zone.body_part)
-			var/armor = gear.GetComponent(/datum/component/armor)
+			var/armor = gear.get_armor_component()
 			if(armor)
 				. += armor
 	if(chassis_plating)
