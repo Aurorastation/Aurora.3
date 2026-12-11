@@ -59,7 +59,18 @@
 	endWhen = worst_case_end()
 
 /datum/event/meteor_wave/proc/get_wave_size()
-	return severity * rand(2,4)
+	var/wave_size = severity * rand(2,4)
+	if(affected_ship && LAZYLEN(affected_ship.navigation_viewers))
+		var/best_pilot = 0
+		for(var/datum/weakref/W in affected_ship.navigation_viewers)
+			var/mob/M = W.resolve()
+			var/pilot_level = M?.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+			if(pilot_level > best_pilot)
+				best_pilot = pilot_level
+		if(best_pilot > SKILL_LEVEL_FAMILIAR)
+			var/evasion_factor = clamp(1 - (best_pilot - SKILL_LEVEL_FAMILIAR) * 0.2, 0.4, 1)
+			wave_size = max(1, round(wave_size * evasion_factor))
+	return wave_size
 
 /datum/event/meteor_wave/proc/get_meteors()
 	switch(severity)

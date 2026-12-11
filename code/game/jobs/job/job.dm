@@ -87,12 +87,16 @@
 	 * Then every job listing it should have the requirement removed.
 	 */
 	var/alist/skill_requirements = alist()
+	/// Whether this job grants TRAIT_CAN_PILOT_SHIPS on spawn (Command jobs grant it automatically).
+	var/can_pilot_ships = FALSE
 
 //Only override this proc
 /datum/job/proc/pre_spawn(mob/abstract/new_player/player)
 	return
 
 /datum/job/proc/after_spawn(mob/living/carbon/human/H)
+	if(H && ((DEPARTMENT_COMMAND in departments) || can_pilot_ships))
+		ADD_TRAIT(H, TRAIT_CAN_PILOT_SHIPS, ROUNDSTART_TRAIT)
 
 /datum/job/proc/on_despawn(mob/living/carbon/human/H)
 	return

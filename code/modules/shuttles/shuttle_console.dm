@@ -97,7 +97,7 @@
 	// Snowflake case for checking player characters for a Pilot Spacecraft Skill.
 	// Only player characters will have the component. Which will both always be present on them, and will only enable its own return logic if it exists.
 	// NPCs, Ghostroles, and Offship Antags that don't generate skills are unaffected by this check by intentional design so that we don't have to account for them.
-	if (required_skill)
+	if (required_skill && !(required_skill == PILOT_SPACECRAFT_SKILL_COMPONENT && HAS_TRAIT(user, TRAIT_CAN_PILOT_SHIPS)))
 		var/datum/component/skill/skill_check = user.GetComponent(astype(required_skill, SKILL_COMPONENT))
 		if (skill_check && skill_check.skill_level < required_skill_level)
 			to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin."))
@@ -200,12 +200,14 @@
 
 	if(action == "move")
 		if(can_move(shuttle, user))
+			shuttle.pilot_skill_level = user?.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 			shuttle.launch(src)
 			return TRUE
 		return FALSE
 
 	if(action == "force")
 		if(can_move(shuttle, user))
+			shuttle.pilot_skill_level = user?.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 			shuttle.force_launch(src)
 			return TRUE
 		return FALSE
