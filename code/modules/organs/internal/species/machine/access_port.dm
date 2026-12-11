@@ -363,7 +363,7 @@
 		return FALSE
 
 	var/connection_id = chat_connection
-	var/message = tgui_input_text(user, "Send a private message to [recipient].", "Cable Message")
+	var/message = tgui_input_text(user, "Enter a peer-to-peer message to send to [recipient.real_name].", "Virtual Communication", max_length = MAX_MESSAGE_LEN)
 	if(!message || QDELETED(user) || user.incapacitated())
 		return FALSE
 
@@ -377,8 +377,9 @@
 		return FALSE
 
 	log_say("[key_name(user)] sent a cable message to [key_name(recipient)]: [message]")
-	to_chat(user, SPAN_MACHINE_VISION("Cable message to <b>[recipient]</b>: [message]"))
-	to_chat(recipient, SPAN_MACHINE_VISION("Cable message from <b>[user]</b>: [message]"))
+	var/p2p_message = "[SPAN_ITALIC("Virtual Communication, ")][SPAN_BOLD("[user.real_name] transmits: ")][SPAN_MACHINE_WARNING(message)]"
+	to_chat(recipient, p2p_message)
+	to_chat(user, p2p_message)
 	return TRUE
 
 /obj/item/access_cable/proc/find_service_jack(mob/living/carbon/human/human, target_zone)
@@ -609,5 +610,5 @@
 	set name = "Send Cable Message"
 	set category = "Abilities"
 
-	var/obj/item/access_cable/connection = select_person_cable("Cable Message")
+	var/obj/item/access_cable/connection = select_person_cable("Virtual Communication")
 	connection?.send_peer_message(src)
