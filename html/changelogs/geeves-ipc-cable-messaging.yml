@@ -2,4 +2,4 @@ author: geeves
 delete-after: True
 changes:
   - rscadd: "EMSI service jack augments now have built-in retractable access cables."
-  - rscadd: "When an IPC or EMSI jack wearer plugs their built-in cable into an IPC, a prosthetic limb, or an EMSI service jack, both players can use the Abilities tab to message each other privately and check each other's diagnostics."
+  - rscadd: "When an IPC or EMSI jack wearer plugs their built-in cable into an IPC, a prosthetic limb, or an EMSI service jack, both players can use the Abilities tab to check each other's diagnostics or exchange private messages. For messages through a prosthetic limb, its wearer needs a working EMSI jack or a pseudoneuron-assisted brain."

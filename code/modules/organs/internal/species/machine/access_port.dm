@@ -199,6 +199,7 @@
 	. = ..()
 	. += "Use this on an IPC to connect through its universal access port."
 	. += "For a non-IPC patient, target one of their prosthetic limbs or the body area containing a cybernetic service jack before using the cable on them."
+	. += "Messaging through a prosthetic requires its wearer to have a working EMSI jack or an assisted brain."
 	. += "It can also connect directly to a detached prosthetic's service interface for component diagnostics."
 
 /**
@@ -305,12 +306,14 @@
 		return
 
 	RegisterSignals(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(end_cable_chat))
+	var/abilities_hint = allows_peer_messages() ? "Use Check Cable Diagnostics or Send Cable Message under Abilities." : "Use Check Cable Diagnostics under Abilities. Cable messaging requires the prosthetic's wearer to have a working EMSI jack or an assisted brain."
 	for(var/mob/living/carbon/human/participant in list(chat_sender, chat_receiver))
 		if(!length(participant.person_cable_links))
 			participant.person_cable_links = list()
-			add_verb(participant, list(/mob/living/carbon/human/proc/send_cable_message, /mob/living/carbon/human/proc/check_cable_diagnostics))
+			add_verb(participant, /mob/living/carbon/human/proc/check_cable_diagnostics)
 		participant.person_cable_links |= src
-		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Check Cable Diagnostics or Send Cable Message under Abilities."))
+		participant.refresh_cable_message_verb()
+		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. [abilities_hint]"))
 
 /obj/item/access_cable/proc/end_cable_chat()
 	SIGNAL_HANDLER
@@ -321,7 +324,8 @@
 		participant.person_cable_links -= src
 		if(!length(participant.person_cable_links))
 			participant.person_cable_links = null
-			remove_verb(participant, list(/mob/living/carbon/human/proc/send_cable_message, /mob/living/carbon/human/proc/check_cable_diagnostics))
+			remove_verb(participant, /mob/living/carbon/human/proc/check_cable_diagnostics)
+		participant.refresh_cable_message_verb()
 
 	UnregisterSignal(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
 	chat_sender = null
@@ -356,8 +360,26 @@
 	if(user == chat_receiver)
 		return chat_sender
 
+/** A prosthetic socket needs a neural interface on its wearer for messages in either direction. */
+/obj/item/access_cable/proc/allows_peer_messages()
+	if(!istype(chat_socket, /obj/item/organ/external))
+		return TRUE
+
+	var/mob/living/carbon/human/wearer = chat_receiver
+	if(QDELETED(wearer))
+		return FALSE
+
+	for(var/obj/item/organ/internal/augment/service_jack/jack in wearer.internal_organs)
+		if(!QDELETED(jack) && jack.owner == wearer && jack.loc == wearer && jack.is_usable() && !jack.is_broken())
+			return TRUE
+
+	var/obj/item/organ/internal/brain = wearer.internal_organs_by_name[BP_BRAIN]
+	return !QDELETED(brain) && brain.owner == wearer && brain.loc == wearer && brain.robotic == ROBOTIC_ASSISTED && brain.is_usable() && !brain.is_broken()
+
 /obj/item/access_cable/proc/peer_message_block_reason(mob/living/carbon/human/recipient)
 	if(!QDELETED(recipient) && recipient.stat != DEAD)
+		if(!allows_peer_messages())
+			return "Cable messaging requires the prosthetic's wearer to have a working EMSI jack or an assisted brain."
 		if(isipc(recipient))
 			var/obj/item/organ/internal/machine/posibrain/posibrain = recipient.internal_organs_by_name[BP_BRAIN]
 			if(!istype(posibrain) || !posibrain.p2p_communication_allowed)
@@ -595,7 +617,18 @@
 	/// Incoming and outgoing person-to-person cable connections.
 	var/list/person_cable_links
 
-/mob/living/carbon/human/proc/select_person_cable(title)
+/mob/living/carbon/human/proc/refresh_cable_message_verb()
+	var/message_verb = /mob/living/carbon/human/proc/send_cable_message
+	for(var/obj/item/access_cable/connection as anything in person_cable_links)
+		if(connection.get_cable_peer(src) && connection.allows_peer_messages())
+			if(!(message_verb in verbs))
+				add_verb(src, message_verb)
+			return
+
+	if(message_verb in verbs)
+		remove_verb(src, message_verb)
+
+/mob/living/carbon/human/proc/select_person_cable(title, messaging_only = FALSE)
 	if(incapacitated())
 		return
 
@@ -603,12 +636,12 @@
 	var/list/connection_ids = list()
 	for(var/obj/item/access_cable/connection as anything in person_cable_links)
 		var/mob/living/carbon/human/peer = connection.get_cable_peer(src)
-		if(peer)
+		if(peer && (!messaging_only || connection.allows_peer_messages()))
 			connections["[length(connections) + 1]. [peer] ([connection.target])"] = connection
 			connection_ids[connection] = connection.chat_connection
 
 	if(!length(connections))
-		to_chat(src, SPAN_WARNING("You have no active cable link."))
+		to_chat(src, SPAN_WARNING((messaging_only ? "You have no active cable link that supports messaging." : "You have no active cable link.")))
 		return
 
 	var/choice = connections[1]
@@ -647,5 +680,5 @@
 	set name = "Send Cable Message"
 	set category = "Abilities"
 
-	var/obj/item/access_cable/connection = select_person_cable("Virtual Communication")
+	var/obj/item/access_cable/connection = select_person_cable("Virtual Communication", messaging_only = TRUE)
 	connection?.send_peer_message(src)
