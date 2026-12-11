@@ -43,7 +43,7 @@
 	name = "Shuttle Port"
 	landmark_tag = "nav_hangar_eav"
 	docking_controller = "eav_shuttle_dock"
-	base_area = /area/ecclesiastical_corvette/exterior
+	base_area = /area/ship/ecclesiastical_corvette/exterior
 	base_turf = /turf/space
 	movable_flags = MOVABLE_FLAG_EFFECTMOVE
 // --------

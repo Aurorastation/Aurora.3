@@ -20,7 +20,6 @@
 	name = "Regular of the Order"
 	uniform = /obj/item/clothing/under/dressshirt/guardian
 	pants = /obj/item/clothing/pants/guardian
-	belt = /obj/item/storage/belt/security/full/alt/revolver
 	gloves = /obj/item/clothing/gloves/force/basic
 	shoes = /obj/item/clothing/shoes/jackboots
 	back = /obj/item/storage/backpack/industrial
@@ -67,7 +66,7 @@
 	spawnpoints = list("guardian_captain")
 	max_count = 1
 
-	outfit = /obj/outfit/admin/guardian_regular/officer
+	outfit = /obj/outfit/admin/guardian_regular
 
 	assigned_role = "Captain of the Order"
 	special_role = "Captain of the Order"

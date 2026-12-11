@@ -5,8 +5,9 @@
 	prefix = "ships/ecclesiastical/"
 	suffix = "ecclesiastical_corvette.dmm"
 
-	sectors = list(ALL_POSSIBLE_SECTORS)
-	// template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
+	sectors = list(SECTOR_BADLANDS, SECTOR_ARUSHA, SECTOR_WEEPING_STARS, SECTOR_HANEUNIM, SECTOR_LIBERTYS_CRADLE,
+		SECTOR_CRESCENT_EXPANSE_EAST, SECTOR_CRESCENT_EXPANSE_WEST)
+	//template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
 	spawn_weight = 1
 
 	ship_cost = 1

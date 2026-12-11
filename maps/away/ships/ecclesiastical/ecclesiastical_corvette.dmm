@@ -7,7 +7,7 @@
 	},
 /obj/structure/ship_weapon_dummy,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "ad" = (
 /obj/structure/bed/stool/chair/office/bridge/pilot,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red,
@@ -22,7 +22,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/reinforced/carbon_dioxide,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "af" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/lattice/catwalk/indoor,
@@ -35,7 +35,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "aj" = (
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
@@ -55,7 +55,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "ak" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -71,7 +71,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "ao" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/lattice/catwalk/indoor,
@@ -81,7 +81,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "as" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 5
@@ -94,7 +94,7 @@
 	pixel_y = 12
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "ax" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -102,7 +102,7 @@
 	},
 /obj/structure/machinery/light/small,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "az" = (
 /obj/effect/map_effect/marker/large_tank{
 	name = "ecclesiastical_waste";
@@ -115,7 +115,7 @@
 	pixel_y = 16
 	},
 /turf/simulated/floor/reinforced/airless,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "aC" = (
 /obj/effect/floor_decal/spline/plain/blue,
 /obj/structure/disposalpipe/segment{
@@ -132,7 +132,7 @@
 	},
 /obj/structure/machinery/light/small/floor,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "aH" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -142,21 +142,21 @@
 	icon_state = "2-4"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "aN" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
 	dir = 1
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "aP" = (
 /obj/effect/floor_decal/spline/plain/cee/red,
 /obj/structure/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 9
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "aQ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/alarm/east{
@@ -168,8 +168,8 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/infirmary)
+/turf/simulated/floor/tiled/gridded,
+/area/ship/ecclesiastical_corvette/infirmary)
 "aR" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -192,8 +192,9 @@
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "aW" = (
 /obj/effect/floor_decal/spline/plain/red,
 /obj/structure/cable/green{
@@ -209,7 +210,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "bc" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/paper_bin{
@@ -235,8 +236,12 @@
 	pixel_x = -27;
 	pixel_y = -4
 	},
+/obj/item/reagent_containers/food/drinks/drinkingglass/newglass/coffeecup/metal{
+	pixel_x = -7;
+	pixel_y = 2
+	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "bl" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -245,7 +250,7 @@
 	spawn_grille = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "bq" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1;
@@ -253,7 +258,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "bt" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -269,7 +274,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "bv" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -278,13 +283,13 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "bx" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "bD" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 1
@@ -297,7 +302,7 @@
 	},
 /obj/effect/floor_decal/spline/plain/red,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "bG" = (
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
@@ -318,7 +323,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "bK" = (
 /turf/template_noop,
 /area/space)
@@ -335,7 +340,7 @@
 	},
 /obj/structure/machinery/firealarm/west,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "bT" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -357,9 +362,8 @@
 	},
 /obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "bU" = (
-/obj/structure/table/wood,
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
 	},
@@ -382,8 +386,17 @@
 	pixel_x = 11;
 	pixel_y = 3
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_office)
+/obj/item/sticker/prayer_seal{
+	pixel_x = 17;
+	pixel_y = 38
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -17;
+	pixel_y = 29
+	},
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_office)
 "bY" = (
 /obj/effect/floor_decal/corner/blue{
 	dir = 9
@@ -402,7 +415,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "cl" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/cable/green{
@@ -415,7 +428,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/freezer,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "cm" = (
 /obj/structure/bed/handrail{
 	dir = 4
@@ -436,7 +449,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/portside,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "cq" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/operations,
@@ -444,8 +457,11 @@
 	pixel_x = 32
 	},
 /obj/structure/machinery/atmospherics/portables_connector/aux,
+/obj/structure/machinery/light/small{
+	dir = 4
+	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "cD" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -472,7 +488,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/carpet/lightblue,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "cK" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -486,7 +502,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "cL" = (
 /obj/effect/floor_decal/corner/yellow/full,
 /obj/structure/machinery/recharge_station,
@@ -496,7 +512,7 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "cM" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/service,
@@ -505,7 +521,7 @@
 	},
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "cP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
@@ -524,13 +540,13 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "cT" = (
 /obj/effect/landmark/entry_point/port{
 	name = "port, washroom"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "cU" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -540,16 +556,15 @@
 	start_pressure = 6000
 	},
 /obj/item/sticker/prayer_seal/integrationist{
-	pixel_x = -4;
-	pixel_y = 4
+	pixel_x = 5;
+	pixel_y = 6
 	},
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "df" = (
-/obj/structure/table/reinforced/steel,
 /obj/item/ipc_overloader/jitterbug{
 	pixel_x = 9;
 	pixel_y = 2
@@ -570,8 +585,9 @@
 	pixel_x = 1;
 	pixel_y = 12
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "dg" = (
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
@@ -595,7 +611,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "dk" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
@@ -605,7 +621,7 @@
 	dir = 8
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "dq" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -621,17 +637,17 @@
 	pixel_y = 3
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "dt" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
 	},
-/obj/structure/machinery/light{
+/obj/structure/machinery/suit_cycler/offship/axiom,
+/obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/structure/machinery/suit_cycler/offship/axiom,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "dE" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -644,7 +660,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "dG" = (
 /obj/effect/shuttle_landmark/ecclesiastical/transit,
 /turf/space/transit/north,
@@ -680,7 +696,7 @@
 	dir = 4
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "dT" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
@@ -689,7 +705,7 @@
 	dir = 10
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "dW" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -701,8 +717,8 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "dZ" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -710,7 +726,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/portside,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "ee" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -727,7 +743,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "eg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/meter,
@@ -735,7 +751,7 @@
 	dir = 9
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "en" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -759,7 +775,7 @@
 	spawn_grille = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "er" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -768,7 +784,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "ev" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 4
@@ -781,7 +797,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/portside,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "eH" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -791,7 +807,7 @@
 	},
 /obj/effect/floor_decal/spline/plain/cee/blue,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "eI" = (
 /obj/structure/machinery/power/apc/north{
 	req_access = list(268)
@@ -810,7 +826,7 @@
 	},
 /obj/structure/machinery/optable/robotics,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "eK" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -820,14 +836,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "eN" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
 	},
 /obj/structure/reagent_dispensers/coolanttank,
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "eP" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/bed/handrail{
@@ -847,7 +863,6 @@
 	pixel_x = -6;
 	pixel_y = 10
 	},
-/obj/structure/table/wood,
 /obj/item/sticker/religious/trinary{
 	pixel_x = -5;
 	pixel_y = -1
@@ -860,11 +875,12 @@
 	pixel_x = 8;
 	pixel_y = 5
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "eV" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "eW" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
@@ -872,7 +888,7 @@
 	},
 /obj/structure/railing/mapped,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "eZ" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/industrial/warning{
@@ -882,7 +898,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "fa" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -911,9 +927,8 @@
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
-/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "ff" = (
 /obj/effect/floor_decal/corner/blue{
 	dir = 9
@@ -925,7 +940,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "fl" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -935,7 +950,7 @@
 	dir = 10
 	},
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "fm" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/light/small{
@@ -950,7 +965,7 @@
 	pixel_y = 7
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "fo" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 6
@@ -968,7 +983,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "fp" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#6176a1";
@@ -982,7 +997,6 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
 "fv" = (
-/obj/structure/table/wood,
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 1
 	},
@@ -1000,17 +1014,21 @@
 	pixel_x = 8;
 	pixel_y = 5
 	},
-/obj/item/clothing/glasses/monocle{
-	pixel_x = -3;
-	pixel_y = 1
+/obj/item/mmi/digital/posibrain{
+	pixel_x = -7;
+	pixel_y = 10
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_quarters)
+/obj/item/clothing/glasses/monocle{
+	pixel_x = -1
+	},
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "fw" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/iff_beacon/name_change,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "fA" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -1019,7 +1037,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "fM" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -1033,7 +1051,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "fT" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 1
@@ -1048,7 +1066,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "fW" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -1081,8 +1099,12 @@
 /obj/effect/floor_decal/industrial/outline_straight/yellow{
 	dir = 8
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -36;
+	pixel_y = 5
+	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "gl" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -1090,7 +1112,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "go" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/table/rack,
@@ -1105,7 +1127,7 @@
 	pixel_y = 26
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "gs" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
@@ -1115,7 +1137,7 @@
 	},
 /obj/structure/machinery/meter,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "gz" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/trunk,
@@ -1126,7 +1148,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "gA" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#6176a1";
@@ -1158,14 +1180,22 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "gD" = (
 /obj/structure/toilet{
 	pixel_y = 16
 	},
 /obj/structure/curtain/open/shower,
+/obj/item/sticker/prayer_seal{
+	pixel_x = 10;
+	pixel_y = 31
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -10;
+	pixel_y = 31
+	},
 /turf/simulated/floor/tiled/freezer,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "gF" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -1183,7 +1213,7 @@
 	pixel_y = 3
 	},
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "gG" = (
 /obj/structure/disposalpipe/segment{
 	dir = 8;
@@ -1194,25 +1224,25 @@
 	},
 /obj/structure/cable/green,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "gJ" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "gM" = (
 /obj/structure/ship_weapon_dummy,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "gN" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
 /obj/effect/floor_decal/spline/plain/cee/blue,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "gP" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 10
@@ -1225,7 +1255,7 @@
 	pixel_y = -26
 	},
 /obj/item/sticker/corporate/zavodskoi{
-	pixel_x = -32;
+	pixel_x = -36;
 	pixel_y = -23
 	},
 /obj/effect/floor_decal/corner/yellow{
@@ -1235,7 +1265,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "gU" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -1252,17 +1282,17 @@
 "gX" = (
 /obj/structure/grille,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "gZ" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 5
-	},
 /obj/effect/ghostspawpoint{
 	name = "igs - ecclesiastical_missionary";
 	identifier = "ecclesiastical_missionary"
 	},
-/turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/crew_quarters)
+/obj/effect/floor_decal/corner/blue{
+	dir = 5
+	},
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "hb" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -1273,7 +1303,7 @@
 	},
 /obj/structure/railing/mapped,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "he" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -1299,7 +1329,7 @@
 	dir = 9
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "hi" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped,
@@ -1307,7 +1337,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "hn" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -1316,8 +1346,8 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "ho" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/machinery/iv_drip,
@@ -1325,7 +1355,7 @@
 	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "hp" = (
 /obj/item/clothing/ears/antenna/trinary_halo{
 	pixel_x = 10;
@@ -1339,7 +1369,6 @@
 	pixel_x = -5;
 	pixel_y = 1
 	},
-/obj/structure/table/wood,
 /obj/item/flame/candle{
 	pixel_x = -1;
 	pixel_y = 5
@@ -1353,8 +1382,9 @@
 	pixel_x = 6;
 	pixel_y = 33
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "hs" = (
 /obj/structure/closet/secure_closet/refrigerator,
 /obj/item/storage/box/large/produce,
@@ -1374,12 +1404,12 @@
 /obj/item/reagent_containers/food/snacks/meat/chicken,
 /obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "hu" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/sleeping_agent,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "hx" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -1392,7 +1422,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "hy" = (
 /obj/structure/closet/crate/rad,
 /obj/effect/floor_decal/industrial/warning{
@@ -1400,7 +1430,7 @@
 	},
 /obj/item/stack/material/tritium/ten,
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "hB" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -1418,14 +1448,14 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "hC" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/stack/material/graphite/full{
 	pixel_y = 6
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "hJ" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/door/airlock/external{
@@ -1442,7 +1472,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "hO" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 4
@@ -1454,7 +1484,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "hQ" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -1463,8 +1493,8 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "hX" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light/small{
@@ -1479,14 +1509,14 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "hZ" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "ia" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -1495,8 +1525,11 @@
 	dir = 4
 	},
 /obj/structure/machinery/washing_machine,
+/obj/structure/machinery/light/small{
+	dir = 4
+	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "ie" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -1508,12 +1541,12 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "ih" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/item/hullbeacon/green,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "il" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -1533,7 +1566,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "is" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/effect/floor_decal/industrial/arrow/operations{
@@ -1543,7 +1576,7 @@
 	dir = 5
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "iu" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -1556,7 +1589,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "iy" = (
 /obj/structure/bed/stool/bar/padded/red{
 	dir = 4
@@ -1572,7 +1605,7 @@
 	pixel_y = 36
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "iA" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -1584,7 +1617,7 @@
 /obj/item/storage/bag/inflatable/emergency,
 /obj/item/storage/bag/inflatable/emergency,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "iB" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -1598,14 +1631,14 @@
 	pixel_y = 27
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "iE" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "iI" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/item/sleeping_bag/mining,
@@ -1646,8 +1679,12 @@
 /obj/item/clothing/mask/trinary_mask,
 /obj/item/clothing/mask/trinary_mask,
 /obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/accessory/flagpatch/axiom,
+/obj/item/clothing/accessory/flagpatch/axiom,
+/obj/item/clothing/accessory/flagpatch/axiom,
+/obj/item/clothing/accessory/flagpatch/axiom,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "iR" = (
 /obj/structure/machinery/light/small,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -1656,7 +1693,7 @@
 	},
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "iU" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 8
@@ -1669,7 +1706,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/starboard,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "ja" = (
 /obj/structure/disposalpipe/junction{
 	dir = 8;
@@ -1689,7 +1726,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "jc" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -1705,11 +1742,8 @@
 	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "jp" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 9
-	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -1717,8 +1751,11 @@
 	name = "igs - guardian_gefreiter";
 	identifier = "guardian_gefreiter"
 	},
-/turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/crew_quarters)
+/obj/effect/floor_decal/corner/blue/full{
+	dir = 8
+	},
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "jr" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 8
@@ -1731,7 +1768,7 @@
 /obj/structure/machinery/vending/dinnerware,
 /obj/effect/floor_decal/industrial/outline/security,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "jx" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -1739,7 +1776,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "jC" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -1753,7 +1790,7 @@
 	pixel_y = 27
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "jE" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
@@ -1772,7 +1809,7 @@
 	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "jM" = (
 /obj/structure/table/steel,
 /obj/item/reagent_containers/toothpaste{
@@ -1799,22 +1836,22 @@
 	},
 /obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/tiled/freezer,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "jP" = (
 /obj/structure/viewport/zavod,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "jQ" = (
 /obj/effect/floor_decal/industrial/warning/cee,
 /obj/structure/bed/stool/chair/office/bridge/pilot,
 /obj/structure/machinery/light/floor,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "jU" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "kg" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -1825,8 +1862,8 @@
 /obj/structure/bed/handrail{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "ko" = (
 /obj/structure/railing/mapped,
 /obj/structure/railing/mapped{
@@ -1834,10 +1871,10 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "kq" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "ku" = (
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/machinery/computer/ship/helm/terminal{
@@ -1851,7 +1888,7 @@
 	name = "port, propulsion"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "kF" = (
 /obj/effect/floor_decal/corner/blue{
 	dir = 6
@@ -1861,7 +1898,7 @@
 	},
 /obj/structure/flora/pottedplant/whitetulip,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "kJ" = (
 /obj/structure/machinery/power/apc/north{
 	req_access = list(268)
@@ -1872,7 +1909,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "kO" = (
 /obj/structure/bed/handrail{
 	dir = 8
@@ -1907,7 +1944,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "kT" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -1918,14 +1955,14 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "kU" = (
 /obj/structure/machinery/appliance/cooker/stove,
 /obj/structure/machinery/alarm/west{
 	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "kX" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -1941,14 +1978,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "kY" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 8
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "kZ" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -1961,7 +1998,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "ld" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/iff_beacon/name_change,
@@ -1985,19 +2022,19 @@
 	dir = 9
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "lr" = (
 /obj/structure/machinery/power/smes/buildable/autosolars,
 /obj/structure/cable/green{
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "ly" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/ship_weapon_dummy,
 /turf/space,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "lD" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
@@ -2005,7 +2042,7 @@
 	},
 /obj/item/hullbeacon/red,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "lF" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
@@ -2017,7 +2054,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "lK" = (
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -2031,10 +2068,10 @@
 	pixel_y = 37
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "lO" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "lV" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -2047,14 +2084,14 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "mb" = (
 /obj/structure/bed/stool/chair/office/bridge/pilot,
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "mc" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -2073,13 +2110,13 @@
 	pixel_y = 31
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "md" = (
 /obj/structure/machinery/power/tracker,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/cable/green,
 /turf/simulated/floor/tiled/dark/full/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "me" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -2091,8 +2128,12 @@
 /obj/effect/floor_decal/spline/plain/cee/blue{
 	dir = 4
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 22;
+	pixel_y = 2
+	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "mh" = (
 /obj/structure/machinery/computer/rdconsole/robotics/terminal{
 	dir = 8;
@@ -2100,7 +2141,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/medical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "mi" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
@@ -2108,13 +2149,13 @@
 	},
 /obj/structure/railing/mapped,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "mn" = (
 /obj/structure/machinery/ammunition_loader/nephilim{
 	weapon_id = "Ecclesiastical Blaster"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "mq" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -2127,7 +2168,7 @@
 	pixel_x = -32
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "my" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -2144,7 +2185,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "mC" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
 	dir = 9
@@ -2174,7 +2215,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "mS" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
@@ -2229,7 +2270,7 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "mU" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -2246,7 +2287,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "mY" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 4
@@ -2259,7 +2300,7 @@
 	dir = 6
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "nd" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -2270,11 +2311,11 @@
 /obj/structure/machinery/computer/cryopod{
 	pixel_x = -32
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/infirmary)
+/turf/simulated/floor/tiled/gridded,
+/area/ship/ecclesiastical_corvette/infirmary)
 "nf" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "nl" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/aux,
 /obj/structure/cable/green{
@@ -2285,7 +2326,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/starboard,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "nm" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -2293,32 +2334,33 @@
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "nn" = (
 /obj/structure/machinery/vending/medical/low_supply{
 	req_access = list(268)
 	},
-/obj/structure/sign/flag/ecclesiastical_axiom{
+/obj/structure/sign/flag/trinaryperfection{
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "nr" = (
 /obj/structure/machinery/r_n_d/fabricator/mecha_part_fabricator{
 	dir = 8;
 	req_access = list(268)
 	},
 /obj/effect/floor_decal/industrial/outline/medical,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "nv" = (
 /obj/structure/machinery/computer/ship/navigation/terminal{
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "ny" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
 	dir = 4
@@ -2332,7 +2374,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "nM" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -2357,10 +2399,10 @@
 	dir = 9
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "nN" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "nP" = (
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
@@ -2381,7 +2423,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "nQ" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -2390,7 +2432,7 @@
 	spawn_grille = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "nU" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2401,7 +2443,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "ob" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/fabricator/autolathe,
@@ -2409,8 +2451,11 @@
 	pixel_x = -5;
 	pixel_y = 1
 	},
+/obj/structure/machinery/light/small{
+	dir = 8
+	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "oj" = (
 /obj/structure/machinery/power/apc/west{
 	req_access = list(268)
@@ -2424,7 +2469,7 @@
 	req_one_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "ol" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -2435,7 +2480,7 @@
 	},
 /obj/structure/railing/mapped,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "om" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -2447,7 +2492,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "oq" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/machinery/light{
@@ -2455,7 +2500,7 @@
 	},
 /obj/structure/closet/crate/trashcart,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "ow" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 5
@@ -2465,7 +2510,7 @@
 	},
 /obj/structure/machinery/meter,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "ox" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -2481,19 +2526,19 @@
 	pixel_y = 18
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "oB" = (
 /obj/structure/machinery/power/portgen/basic{
 	anchored = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "oD" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "oR" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped,
@@ -2501,7 +2546,7 @@
 	dir = 8
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "oY" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -2513,7 +2558,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "pd" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 8
@@ -2534,7 +2579,7 @@
 	dir = 6
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "pj" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1;
@@ -2551,7 +2596,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/gridded,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "pk" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -2560,8 +2605,8 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "pn" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -2579,15 +2624,13 @@
 	pixel_y = -3;
 	pixel_x = 3
 	},
-/obj/structure/machinery/alarm/north{
-	req_one_access = list(268)
-	},
 /obj/item/hand_labeler{
 	pixel_x = -1;
 	pixel_y = -13
 	},
+/obj/structure/machinery/alarm/north,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "pp" = (
 /obj/structure/machinery/vending/hydronutrients/hydroponics,
 /obj/structure/machinery/power/apc/north{
@@ -2604,7 +2647,7 @@
 	pixel_y = 8
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "pv" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/shuttle_landmark/ecclesiastical/dock4{
@@ -2612,7 +2655,7 @@
 	},
 /obj/item/hullbeacon/red,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "pw" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -2628,7 +2671,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "py" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -2637,7 +2680,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "pL" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -2649,7 +2692,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "pR" = (
 /obj/structure/machinery/vending/ramen,
 /obj/item/sticker/flagpole/coalition/konyang{
@@ -2661,7 +2704,7 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "pW" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -2669,7 +2712,6 @@
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 8
 	},
-/obj/structure/table/wood,
 /obj/item/clothing/accessory/badge/trinary{
 	pixel_x = -3;
 	pixel_y = -5
@@ -2686,13 +2728,13 @@
 	pixel_x = -7;
 	pixel_y = 9
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_quarters)
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "qc" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/obj/structure/table/reinforced/steel,
 /obj/item/storage/overloader/classic{
 	pixel_x = 5;
 	pixel_y = 5
@@ -2705,8 +2747,9 @@
 	pixel_x = -10;
 	pixel_y = 1
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "qf" = (
 /obj/structure/bed/stool/chair/office/bridge/pilot{
 	dir = 8
@@ -2718,7 +2761,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "qn" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -2730,7 +2773,7 @@
 	id = "ecclesiastical_lockdown"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "qp" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/industrial/warning{
@@ -2740,7 +2783,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "qt" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 1
@@ -2752,8 +2795,8 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_quarters)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "qw" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -2775,14 +2818,14 @@
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "qx" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
 /obj/structure/bed/handrail,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "qz" = (
 /obj/effect/shuttle_landmark/ecclesiastical/nav4,
 /turf/template_noop,
@@ -2802,7 +2845,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "qH" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -2813,8 +2856,8 @@
 /obj/structure/bed/handrail{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "qJ" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 6
@@ -2832,7 +2875,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "qL" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light/small{
@@ -2842,7 +2885,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "qN" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -2850,33 +2893,29 @@
 	},
 /obj/structure/railing/mapped,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "qO" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/storage/belt/medical/paramedic/combat{
-	pixel_x = 5;
-	pixel_y = 1
-	},
-/obj/item/reagent_containers/hypospray{
-	pixel_x = -7;
-	pixel_y = 6
-	},
-/obj/structure/sign/flag/trinaryperfection{
-	pixel_y = 32
-	},
 /obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/structure/roller_rack/two{
 	pixel_y = 16
 	},
+/obj/item/storage/firstaid/surgery{
+	pixel_y = 4;
+	pixel_x = 2
+	},
+/obj/structure/sign/flag/salamasian_republic{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "rb" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate/loot,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "rh" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/atmospherics/unary/heater{
@@ -2886,7 +2925,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "rq" = (
 /obj/structure/machinery/hologram/holopad,
 /obj/structure/disposalpipe/segment,
@@ -2903,21 +2942,21 @@
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "rs" = (
 /obj/structure/machinery/atmospherics/unary/freezer{
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "rt" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
 /obj/structure/bed/handrail,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "rv" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -2927,7 +2966,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "rw" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 4
@@ -2943,7 +2982,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "rB" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 10
@@ -2954,7 +2993,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/pipedispenser,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "rD" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -2965,7 +3004,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "rJ" = (
 /obj/structure/machinery/computer/ship/engines/terminal{
 	req_access = list(268);
@@ -2976,7 +3015,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "rN" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/reagentgrinder{
@@ -2996,18 +3035,18 @@
 	},
 /obj/structure/machinery/firealarm/west,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "rV" = (
 /obj/structure/machinery/alarm/south{
 	req_one_access = list(268)
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "rY" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/ship_weapon_dummy/barrel,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "sb" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -3020,13 +3059,13 @@
 	dir = 2
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "sd" = (
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/operations,
 /mob/living/heavy_vehicle/premade/ripley/loader/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "sh" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
@@ -3093,7 +3132,7 @@
 	pixel_y = 14
 	},
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "sk" = (
 /obj/structure/machinery/seed_storage/garden/hydroponics,
 /obj/structure/sign/flag/ecclesiastical_axiom{
@@ -3105,7 +3144,7 @@
 	pixel_y = 6
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "sq" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/shuttle_landmark/ecclesiastical/dock2{
@@ -3113,7 +3152,7 @@
 	},
 /obj/item/hullbeacon/green,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "ss" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -3137,7 +3176,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "st" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -3149,7 +3188,7 @@
 	must_start_working = 1
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "sF" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -3164,7 +3203,7 @@
 	pixel_y = 2
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "sK" = (
 /obj/structure/machinery/power/solar{
 	id = "starboardsadarsolar";
@@ -3176,7 +3215,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "sL" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/machinery/fabricator/microlathe{
@@ -3188,8 +3227,9 @@
 	pixel_x = -21;
 	pixel_y = 4
 	},
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "sM" = (
 /obj/effect/floor_decal/spline/plain/blue,
 /obj/effect/floor_decal/spline/plain/blue{
@@ -3205,7 +3245,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "sW" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -3215,19 +3255,18 @@
 	},
 /obj/item/gun/projectile/gauss,
 /obj/item/gun/projectile/gauss,
-/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /obj/item/sticker/prayer_seal{
-	pixel_x = 13;
-	pixel_y = 27
+	pixel_x = 17;
+	pixel_y = 30
 	},
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "ta" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "te" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -3247,8 +3286,8 @@
 	dir = 4
 	},
 /obj/structure/sign/emergency/meetingpoint,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "tj" = (
 /obj/effect/shuttle_landmark/ecclesiastical/nav2,
 /turf/template_noop,
@@ -3263,7 +3302,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "tw" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -3277,14 +3316,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "tL" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "tM" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 10
@@ -3296,7 +3335,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "tQ" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/landmark/entry_point/fore{
@@ -3306,7 +3345,7 @@
 	dir = 8
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "ua" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/operations,
@@ -3330,7 +3369,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "um" = (
 /obj/structure/machinery/papershredder{
 	pixel_x = 6
@@ -3346,8 +3385,8 @@
 	dir = 8
 	},
 /obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_office)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_office)
 "uB" = (
 /obj/structure/cable/green{
 	icon_state = "2-8"
@@ -3363,7 +3402,7 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "uC" = (
 /obj/structure/machinery/door/airlock/service{
 	dir = 1;
@@ -3380,7 +3419,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "uG" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -3396,7 +3435,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "uK" = (
 /obj/structure/bed/stool/bar/padded/red{
 	dir = 8
@@ -3405,12 +3444,12 @@
 	dir = 6
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "uM" = (
 /obj/structure/machinery/power/smes/buildable/autosolars,
 /obj/structure/cable/green,
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "uP" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -3419,7 +3458,7 @@
 	spawn_grille = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "uQ" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -3438,7 +3477,7 @@
 	},
 /obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "uR" = (
 /obj/structure/machinery/power/solar{
 	id = "starboardsadarsolar";
@@ -3453,7 +3492,7 @@
 	name = "starboard, solars"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "va" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/reagent_containers/food/drinks/waterbottle{
@@ -3469,7 +3508,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "vb" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -3485,7 +3524,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "vc" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -3493,7 +3532,7 @@
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "vi" = (
 /obj/structure/machinery/power/solar{
 	id = "starboardsadarsolar";
@@ -3508,7 +3547,7 @@
 	name = "port, solars"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "vj" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -3520,7 +3559,7 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "vm" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -3538,7 +3577,7 @@
 	},
 /obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "vr" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/security,
@@ -3551,15 +3590,15 @@
 	dir = 8
 	},
 /obj/structure/machinery/light/small{
-	dir = 4
+	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "vv" = (
 /obj/structure/railing/mapped,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "vz" = (
 /obj/structure/closet/cabinet,
 /obj/effect/floor_decal/industrial/outline/medical,
@@ -3610,9 +3649,6 @@
 /obj/item/clothing/under/dressshirt/tanktop/feminine{
 	color = "#7E5C44"
 	},
-/obj/item/clothing/under/dressshirt/tanktop/feminine{
-	color = "#7E5C44"
-	},
 /obj/item/clothing/under/dressshirt/tanktop{
 	color = "#7E5C44"
 	},
@@ -3628,8 +3664,14 @@
 /obj/item/clothing/head/cowboy/wide{
 	color = "#506494"
 	},
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/salamasian,
+/obj/item/clothing/accessory/badge/passport/salamasian,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "vC" = (
 /obj/structure/machinery/appliance/cooker/oven,
 /obj/structure/sign/vacuum{
@@ -3639,7 +3681,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "vD" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -3656,7 +3698,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "vG" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 10
@@ -3674,7 +3716,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "vN" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -3687,7 +3729,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "vQ" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -3697,17 +3739,13 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "vR" = (
 /obj/structure/machinery/ammunition_loader{
 	weapon_id = "Ecclesiastical Grauwolf Flak Battery"
 	},
-/obj/item/sticker/prayer_seal{
-	pixel_x = -6;
-	pixel_y = 3
-	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "vT" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
@@ -3720,7 +3758,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "vV" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -3731,7 +3769,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "vW" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light/small{
@@ -3739,7 +3777,7 @@
 	},
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "vX" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -3748,8 +3786,8 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "we" = (
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(268)
@@ -3771,7 +3809,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "wh" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -3780,20 +3818,19 @@
 /obj/structure/machinery/light/small,
 /obj/effect/map_effect/marker/airlock/ecclesiastical/starboard,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "wk" = (
-/obj/effect/floor_decal/corner/blue{
-	dir = 6
+/obj/structure/table/reinforced/steel,
+/obj/structure/machinery/reagentgrinder{
+	pixel_x = 6;
+	pixel_y = 10
 	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 6
+/obj/item/reagent_containers/glass/beaker/cryoxadone{
+	pixel_x = -6;
+	pixel_y = 11
 	},
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
-/obj/structure/machinery/disposal/small/west,
-/turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/ecclesiastical_corvette/infirmary)
 "wo" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -3802,7 +3839,7 @@
 	dir = 5
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "wq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 6
@@ -3836,7 +3873,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "wz" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 8
@@ -3852,20 +3889,20 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "wK" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/pipedispenser/disposal,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "wR" = (
 /obj/structure/machinery/hologram/holopad,
 /obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "wU" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "xc" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/binoculars{
@@ -3877,7 +3914,7 @@
 	pixel_x = -2
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "xe" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -3893,7 +3930,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "xq" = (
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
@@ -3903,7 +3940,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "xs" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -3915,17 +3952,17 @@
 	dir = 4
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "xE" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
 	},
 /obj/structure/machinery/suit_cycler/offship/axiom/red,
-/obj/structure/sign/flag/ecclesiastical_axiom{
+/obj/structure/sign/flag/trinaryperfection{
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "xJ" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -3940,7 +3977,7 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "xO" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 1
@@ -3949,18 +3986,15 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "xU" = (
-/obj/effect/floor_decal/corner/yellow{
-	dir = 6
-	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 8
-	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/crew_quarters)
+/obj/effect/floor_decal/corner/blue/full{
+	dir = 1
+	},
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "ya" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/door/airlock/external{
@@ -3980,7 +4014,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "yc" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/bed/roller,
@@ -3988,7 +4022,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "yh" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/recharger{
@@ -4008,13 +4042,13 @@
 	pixel_y = 18
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "yl" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, life support"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "yI" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -4025,7 +4059,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "yK" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/material/hatchet/butch{
@@ -4037,7 +4071,7 @@
 	pixel_y = 2
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "yT" = (
 /obj/structure/bed/padded,
 /obj/structure/bed/padded/bunk,
@@ -4053,7 +4087,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "za" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -4066,7 +4100,7 @@
 	identifier = "guardian_captain"
 	},
 /turf/simulated/floor/carpet/lightblue,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "zd" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/table/rack,
@@ -4095,19 +4129,19 @@
 	pixel_y = 7
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "zf" = (
 /obj/structure/machinery/door/blast/regular{
 	dir = 8;
 	id = "ecclesiastical_propulsion_vent"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "zg" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/item/hullbeacon/red,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "zt" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 5
@@ -4122,13 +4156,13 @@
 	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "zu" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/shuttle_landmark/ecclesiastical/dock6,
 /obj/item/hullbeacon/red,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "zv" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/shipsensors/weak,
@@ -4153,30 +4187,27 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "zB" = (
 /obj/structure/bed/stool/chair/office/bridge/generic,
-/obj/structure/machinery/light/small{
-	dir = 1
-	},
 /obj/item/sticker/prayer_seal{
-	pixel_x = -11;
-	pixel_y = 32
+	pixel_x = -16;
+	pixel_y = 35
 	},
-/obj/item/sticker/prayer_seal/integrationist{
-	pixel_x = 10;
-	pixel_y = 29
+/obj/structure/engineer_maintenance/electric/wall,
+/obj/structure/engineer_maintenance/pipe/wall{
+	pixel_y = 28
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "zC" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/item/hullbeacon/green,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "zE" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "zF" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -4191,7 +4222,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "zN" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -4210,7 +4241,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "zO" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -4220,13 +4251,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "zS" = (
 /obj/effect/landmark/entry_point/port{
 	name = "port, ammunition storage"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "zV" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -4243,7 +4274,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "zZ" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -4271,7 +4302,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Ae" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -4281,7 +4312,7 @@
 /obj/structure/cable/green,
 /obj/item/inductive_charger/handheld/engineering,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Aj" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -4319,14 +4350,14 @@
 	pixel_y = 7
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "At" = (
 /obj/structure/bed/stool/bar/padded/red{
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "Ay" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 9
@@ -4337,7 +4368,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "AG" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
@@ -4353,19 +4384,19 @@
 	dir = 8
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "AJ" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
 /obj/structure/dispenser/oxygen,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "AM" = (
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "AP" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -4384,7 +4415,7 @@
 	pixel_y = -8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "AY" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -4397,14 +4428,14 @@
 	dir = 2
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Bc" = (
 /obj/structure/machinery/atmospherics/unary/engine/scc_ship_engine,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Be" = (
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Bh" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -4416,7 +4447,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Bi" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -4426,7 +4457,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Bm" = (
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
@@ -4458,13 +4489,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "By" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/toy/plushie/domadice{
-	pixel_y = 18
-	},
 /obj/item/binoculars/high_power{
 	pixel_x = -1;
 	pixel_y = -3
@@ -4472,8 +4500,14 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
+/obj/item/sticker/generic/domadice{
+	pixel_y = 37
+	},
+/obj/item/toy/plushie/domadice{
+	pixel_y = 18
+	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "BY" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
@@ -4484,7 +4518,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/empty/air,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Cc" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -4493,7 +4527,7 @@
 	spawn_grille = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Cd" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -4510,8 +4544,12 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/light/small{
+	dir = 8;
+	must_start_working = 1
+	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Ch" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -4519,7 +4557,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Cj" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 4
@@ -4529,7 +4567,7 @@
 	req_one_access = list(268)
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Cm" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 8;
@@ -4540,7 +4578,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Cn" = (
 /obj/structure/bed/padded,
 /obj/effect/floor_decal/corner/yellow{
@@ -4556,8 +4594,12 @@
 	name = "red bedsheet";
 	desc = "Made of the finest (synthetic) silks!"
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_quarters)
+/obj/item/sticker/prayer_seal{
+	pixel_x = -7;
+	pixel_y = 29
+	},
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "Cr" = (
 /obj/effect/floor_decal/spline/plain/red,
 /obj/structure/disposalpipe/segment{
@@ -4567,7 +4609,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Ct" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -4579,8 +4621,8 @@
 /obj/structure/machinery/computer/guestpass{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "Cu" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -4596,14 +4638,14 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Cw" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "CB" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -4620,7 +4662,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "CC" = (
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /obj/structure/machinery/atmospherics/binary/pump/high_power/on{
@@ -4629,7 +4671,7 @@
 	name = "Scrubbers to Waste"
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "CD" = (
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(268)
@@ -4648,7 +4690,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "CI" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 8
@@ -4661,15 +4703,16 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "CK" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
 	},
 /obj/structure/machinery/suit_cycler/offship/axiom,
 /obj/structure/machinery/firealarm/south,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "CM" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/sign/emergency/evacuation{
@@ -4685,7 +4728,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "CU" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -4695,7 +4738,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "CV" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -4722,7 +4765,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "Dk" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -4741,7 +4784,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Dt" = (
 /obj/structure/bed/padded,
 /obj/structure/bed/padded/bunk,
@@ -4754,7 +4797,7 @@
 	name = "random plushie (5% chance)"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "Dw" = (
 /obj/effect/floor_decal/corner/blue{
 	dir = 9
@@ -4763,7 +4806,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "DL" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -4774,7 +4817,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/bridge,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "DR" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/door/airlock/external{
@@ -4787,14 +4830,14 @@
 	pixel_y = 26
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "DT" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 8
 	},
 /obj/effect/floor_decal/spline/plain/corner/red,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "DU" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -4802,7 +4845,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Eb" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -4818,13 +4861,13 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Ed" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, kitchen"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "Ei" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -4846,7 +4889,7 @@
 	},
 /obj/structure/reagent_dispensers/watertank,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "Eq" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 9
@@ -4857,7 +4900,7 @@
 /obj/effect/floor_decal/corner/yellow,
 /obj/effect/floor_decal/spline/plain/corner/red,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Er" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/flame/candle{
@@ -4877,7 +4920,7 @@
 	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Et" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -4890,16 +4933,20 @@
 	pixel_x = 36;
 	pixel_y = -8
 	},
-/obj/structure/machinery/light{
-	dir = 4
-	},
 /obj/structure/machinery/suit_cycler/offship/axiom,
 /obj/item/sticker/prayer_seal/integrationist{
 	pixel_x = -11;
-	pixel_y = 35
+	pixel_y = 31
+	},
+/obj/structure/machinery/light/small{
+	dir = 4
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -1;
+	pixel_y = 30
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Eu" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/machinery/iv_drip,
@@ -4907,7 +4954,7 @@
 	pixel_y = 29
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Ev" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -4926,14 +4973,14 @@
 	pixel_y = 12
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Ex" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "EA" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -4950,12 +4997,12 @@
 	dir = 1
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "EC" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/blue,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "ED" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
@@ -4969,7 +5016,7 @@
 	name = "Cryogenic Systems"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "EE" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -4980,14 +5027,14 @@
 /obj/structure/lattice/catwalk/indoor/grate/gridded,
 /obj/structure/extinguisher_cabinet/east,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "ET" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "EX" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -5002,7 +5049,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "Fe" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -5015,17 +5062,17 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Ft" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Fv" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
 /obj/structure/machinery/firealarm/west,
 /turf/simulated/floor/carpet/lightblue,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "Fy" = (
 /obj/structure/machinery/cryopod{
 	dir = 2
@@ -5034,8 +5081,12 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
+/obj/structure/engineer_maintenance/electric/wall,
+/obj/structure/engineer_maintenance/pipe/wall{
+	pixel_y = 28
+	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Fz" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/table/rack,
@@ -5052,33 +5103,33 @@
 	},
 /obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "FE" = (
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "FJ" = (
 /obj/effect/map_effect/marker/airlock/docking/ecclesiastical/shuttle_port,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "FS" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "FT" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "Ga" = (
 /obj/structure/machinery/door/blast/regular,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Gf" = (
 /obj/structure/machinery/r_n_d/material_silo,
 /obj/effect/floor_decal/industrial/outline/medical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Gh" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -5092,7 +5143,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Gi" = (
 /obj/effect/floor_decal/corner/blue{
 	dir = 6
@@ -5116,7 +5167,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "Gk" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -5126,7 +5177,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Gs" = (
 /obj/structure/sign/emergency/evacuation{
 	pixel_x = 32;
@@ -5145,7 +5196,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/gridded,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Gt" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -5200,7 +5251,7 @@
 	pixel_y = 30
 	},
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Gy" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -5220,7 +5271,7 @@
 	dir = 6
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "GB" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -5230,7 +5281,7 @@
 	icon_state = "2-4"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "GH" = (
 /obj/structure/sign/vacuum{
 	pixel_x = 32
@@ -5250,7 +5301,7 @@
 /obj/item/gun/energy/plasmacutter,
 /obj/item/storage/belt/utility/alt,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "GK" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5263,7 +5314,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "GY" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -5280,7 +5331,7 @@
 	pixel_y = -7
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Hd" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -5311,8 +5362,8 @@
 	dir = 1
 	},
 /obj/structure/bed/stool/bar/padded/red,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "He" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -5331,7 +5382,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Hh" = (
 /turf/simulated/wall/shuttle/dark/cardinal/blue,
 /area/shuttle/ecclesiastical)
@@ -5351,7 +5402,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Hs" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -5367,7 +5418,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "Hu" = (
 /obj/structure/machinery/computer/ship/navigation/terminal,
 /obj/item/sticker/prayer_seal/integrationist{
@@ -5375,7 +5426,7 @@
 	pixel_y = 28
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Hy" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -5383,24 +5434,24 @@
 /obj/structure/machinery/suit_cycler/offship/axiom,
 /obj/item/sticker/prayer_seal{
 	pixel_x = 10;
-	pixel_y = 31
+	pixel_y = 32
 	},
 /obj/item/sticker/prayer_seal{
-	pixel_x = -11;
-	pixel_y = 30
+	pixel_x = -10;
+	pixel_y = 31
 	},
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Hz" = (
-/obj/structure/table/reinforced/steel,
 /obj/item/trash/waffles{
 	pixel_y = 9
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "HA" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -5432,16 +5483,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "HJ" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
+/obj/structure/table/reinforced/steel,
+/obj/item/storage/belt/medical/paramedic/combat{
+	pixel_x = 5;
+	pixel_y = 1
 	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
+/obj/item/reagent_containers/hypospray{
+	pixel_x = -5;
+	pixel_y = 11
 	},
-/turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/ecclesiastical_corvette/infirmary)
 "HN" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -5457,7 +5511,7 @@
 	pixel_y = 26
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "HP" = (
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 4
@@ -5473,7 +5527,7 @@
 /obj/effect/shuttle_landmark/ecclesiastical/dock3,
 /obj/item/hullbeacon/green,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Ic" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
@@ -5494,13 +5548,13 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "Ie" = (
 /obj/structure/morgue{
 	dir = 2
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Im" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -5513,7 +5567,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Io" = (
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 8
@@ -5523,7 +5577,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Iq" = (
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
@@ -5533,8 +5587,8 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/spline/plain/red,
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_office)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_office)
 "Iv" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/light/small{
@@ -5559,7 +5613,7 @@
 	name = "Propulsion Chamber Vent"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Iz" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -5567,22 +5621,31 @@
 /obj/structure/weapons_rack{
 	name = "Sidearms"
 	},
-/obj/structure/machinery/light{
-	dir = 8
-	},
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 17;
+	pixel_y = 33
+	},
+/obj/structure/machinery/light/small{
+	dir = 8
+	},
+/obj/structure/engineer_maintenance/electric/wall,
+/obj/structure/engineer_maintenance/pipe/wall{
+	pixel_y = 28
+	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "II" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "IO" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -5595,7 +5658,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "IQ" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 1
@@ -5611,15 +5674,19 @@
 	},
 /obj/structure/extinguisher_cabinet/north,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Jc" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/extinguisher_cabinet/west,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -9;
+	pixel_y = -28
+	},
+/obj/structure/lattice/catwalk/indoor/grate/gridded,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Jg" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -5634,7 +5701,7 @@
 	pixel_x = -3
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Jh" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -5653,7 +5720,7 @@
 	pixel_y = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Js" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped,
@@ -5661,7 +5728,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Jv" = (
 /obj/item/flame/candle{
 	pixel_x = 10;
@@ -5674,7 +5741,6 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/structure/table/wood,
 /obj/item/flashlight/lantern{
 	pixel_x = -4;
 	pixel_y = 16
@@ -5686,15 +5752,16 @@
 /obj/item/storage/stickersheet/prayer_seals{
 	pixel_y = -1
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Jw" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
 	},
 /obj/effect/floor_decal/spline/plain/red,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "JD" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -5705,7 +5772,7 @@
 /obj/structure/flora/pottedplant/river_plum,
 /obj/structure/extinguisher_cabinet/west,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "JH" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
@@ -5714,7 +5781,7 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "JN" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -5731,7 +5798,7 @@
 	pixel_y = -1
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "JS" = (
 /obj/structure/machinery/power/solar_control/autostart,
 /obj/structure/cable/green,
@@ -5742,14 +5809,14 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "JV" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "JW" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/atmospherics/unary/freezer{
@@ -5757,7 +5824,7 @@
 	icon_state = "freezer"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "JY" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -5767,7 +5834,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Kh" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -5783,10 +5850,10 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Ki" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Km" = (
 /obj/structure/machinery/computer/ship/engines/terminal{
 	req_access = list(209)
@@ -5835,7 +5902,7 @@
 	icon_state = "2-4"
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "KE" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -5845,7 +5912,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "KF" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -5861,7 +5928,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "KT" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/closet/crate/drop/grey{
@@ -5896,7 +5963,7 @@
 /obj/item/clothing/mask/trinary_mask,
 /obj/structure/extinguisher_cabinet/west,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "KV" = (
 /obj/structure/machinery/atmospherics/binary/passive_gate/on{
 	dir = 4;
@@ -5905,7 +5972,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "KZ" = (
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 4
@@ -5918,14 +5985,14 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "La" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
 	dir = 4
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Ln" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
@@ -5933,8 +6000,8 @@
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "Lv" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -5947,7 +6014,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "LI" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -5955,7 +6022,7 @@
 	},
 /obj/structure/railing/mapped,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "LO" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -5980,7 +6047,7 @@
 	icon_state = "0-8"
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "LP" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -5999,7 +6066,7 @@
 	pixel_x = 12
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "LT" = (
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
@@ -6019,7 +6086,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "LW" = (
 /obj/effect/landmark{
 	name = "carpspawn"
@@ -6042,17 +6109,21 @@
 	pixel_x = 4;
 	pixel_y = 5
 	},
+/obj/item/reagent_containers/food/drinks/drinkingglass/newglass/coffeecup/metal{
+	pixel_x = -8;
+	pixel_y = 12
+	},
 /obj/item/flora/pottedplant_small/smallcactus{
 	pixel_x = -6
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Ma" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, propellant tank"
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Mc" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -6061,7 +6132,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Md" = (
 /obj/structure/machinery/meter,
 /obj/structure/sink/kitchen{
@@ -6079,7 +6150,7 @@
 	dir = 6
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "Mf" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -6094,7 +6165,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Mq" = (
 /obj/structure/morgue/crematorium{
 	_wifi_id = "ecclesiastical_crema"
@@ -6110,7 +6181,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "MA" = (
 /obj/effect/floor_decal/industrial/outline/custodial,
 /obj/structure/machinery/light{
@@ -6120,7 +6191,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "MB" = (
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
@@ -6146,14 +6217,14 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "ML" = (
 /obj/structure/curtain/open/shower,
 /obj/structure/machinery/shower{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/freezer,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "MS" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -6166,7 +6237,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "MV" = (
 /obj/structure/sign/flag/trinaryperfection{
 	pixel_y = 32
@@ -6175,7 +6246,7 @@
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Na" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -6185,7 +6256,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Nc" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -6196,7 +6267,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Nd" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -6206,7 +6277,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Ne" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/alarm/north{
@@ -6220,7 +6291,7 @@
 	pixel_y = -13
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Ni" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -6240,20 +6311,20 @@
 /turf/simulated/floor/tiled/gridded,
 /area/shuttle/ecclesiastical)
 "Nk" = (
-/obj/structure/table/wood,
 /obj/item/nullrod/clockworkstave{
 	pixel_y = 3;
 	pixel_x = -1
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Nl" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/random/tool,
 /obj/random/tool,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Nm" = (
 /obj/structure/machinery/atmospherics/unary/cryo_cell,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -6262,12 +6333,12 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Nq" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/ship_weapon_dummy,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Nv" = (
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/ecclesiastical{
@@ -6289,10 +6360,10 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "NQ" = (
 /turf/simulated/floor/reinforced/carbon_dioxide,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "NR" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 6
@@ -6306,14 +6377,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/item/flashlight/lantern/on{
-	pixel_x = 16;
-	pixel_y = 7
-	},
 /obj/effect/floor_decal/corner/yellow,
 /obj/effect/floor_decal/spline/plain/corner/red,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "NV" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/storage/box/kitchen{
@@ -6335,7 +6402,7 @@
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "NW" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -6357,7 +6424,7 @@
 /obj/item/clothing/head/helmet/guardian/blue,
 /obj/item/clothing/head/helmet/guardian/blue,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Ob" = (
 /obj/structure/cable/green{
 	icon_state = "1-8"
@@ -6365,7 +6432,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/carpet/lightblue,
-/area/ecclesiastical_corvette/captain_quarters)
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "Oc" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -6377,7 +6444,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Oh" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/service,
@@ -6385,7 +6452,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "OB" = (
 /obj/structure/disposalpipe/junction{
 	dir = 8
@@ -6402,7 +6469,7 @@
 /obj/structure/machinery/firealarm/south,
 /obj/structure/machinery/light/small,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "OE" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped,
@@ -6410,7 +6477,7 @@
 	dir = 4
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "OF" = (
 /obj/effect/floor_decal/spline/plain/red,
 /obj/structure/disposalpipe/segment{
@@ -6420,22 +6487,16 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "OU" = (
 /obj/effect/floor_decal/corner/yellow/full,
 /obj/effect/floor_decal/spline/plain/corner/blue{
 	dir = 1
 	},
 /obj/structure/sign/emergency/meetingpoint,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "OX" = (
-/obj/effect/floor_decal/corner/yellow{
-	dir = 6
-	},
-/obj/effect/floor_decal/spline/plain/red{
-	dir = 8
-	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -6445,8 +6506,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/crew_quarters)
+/obj/effect/floor_decal/corner/blue/full{
+	dir = 4
+	},
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "Pa" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 10
@@ -6461,10 +6525,10 @@
 	},
 /obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/captain_office)
+/area/ship/ecclesiastical_corvette/captain_office)
 "Pc" = (
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Pd" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -6475,7 +6539,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Pg" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -6485,7 +6549,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Pj" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 4
@@ -6498,14 +6562,14 @@
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/blue,
 /obj/structure/machinery/meter,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Pm" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Pn" = (
 /obj/structure/machinery/bodyscanner{
 	dir = 8
@@ -6533,7 +6597,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Pz" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
@@ -6542,7 +6606,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "PL" = (
 /obj/structure/disposalpipe/junction{
 	dir = 1;
@@ -6555,13 +6619,17 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "PM" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/meter,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -9;
+	pixel_y = -28
+	},
+/obj/structure/lattice/catwalk/indoor/grate/gridded,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "PS" = (
 /obj/structure/machinery/computer/ship/sensors/terminal{
 	dir = 4;
@@ -6569,7 +6637,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "PZ" = (
 /obj/effect/step_trigger/teleporter,
 /turf/space/transit/north,
@@ -6586,13 +6654,13 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Qg" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/light,
 /obj/structure/machinery/suit_storage_unit/standard_unit,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Qi" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced{
 	frame_color = "#c24f4f"
@@ -6601,7 +6669,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Qn" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -6615,12 +6683,12 @@
 	},
 /obj/structure/machinery/portable_atmospherics/powered/scrubber,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Qo" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/ship_weapon_dummy/barrel,
 /turf/space,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Qr" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -6634,7 +6702,7 @@
 	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Qw" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -6646,7 +6714,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Qx" = (
 /obj/structure/machinery/alarm/west{
 	req_one_access = list(268)
@@ -6664,7 +6732,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "QC" = (
 /obj/effect/floor_decal/corner/yellow/full,
 /obj/effect/floor_decal/spline/plain/corner/red{
@@ -6675,11 +6743,11 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "QL" = (
 /obj/structure/lattice,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "QS" = (
 /obj/structure/machinery/fabricator/autolathe,
 /obj/effect/floor_decal/industrial/outline/medical,
@@ -6687,7 +6755,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "QU" = (
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
@@ -6702,7 +6770,7 @@
 	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "QV" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/sink{
@@ -6719,7 +6787,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/freezer,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "Rp" = (
 /obj/structure/machinery/atmospherics/unary/engine{
 	dir = 1
@@ -6738,12 +6806,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Rw" = (
 /obj/structure/sign/flag/trinaryperfection{
 	pixel_y = 32
 	},
-/obj/structure/table/wood,
 /obj/structure/machinery/photocopier/faxmachine{
 	pixel_y = 6;
 	req_one_access = null;
@@ -6761,8 +6828,9 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_office)
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_office)
 "Rx" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -6778,9 +6846,8 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "RE" = (
-/obj/structure/table/wood,
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
@@ -6799,8 +6866,9 @@
 	pixel_x = -5;
 	pixel_y = -2
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_office)
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_office)
 "RF" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -6813,7 +6881,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "RJ" = (
 /obj/effect/map_effect/marker/large_tank{
 	name = "ecclesiastical_waste";
@@ -6823,7 +6891,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/reinforced/airless,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "RK" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/door/airlock/external{
@@ -6836,7 +6904,7 @@
 	pixel_y = 25
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "RL" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment{
@@ -6855,11 +6923,11 @@
 	dir = 5
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "RP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "RQ" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -6868,7 +6936,7 @@
 	dir = 9
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "RW" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 6
@@ -6883,7 +6951,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Se" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
@@ -6900,7 +6968,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Sg" = (
 /obj/effect/map_effect/marker/large_tank{
 	name = "ecclesiastical_fuel";
@@ -6908,7 +6976,7 @@
 	},
 /obj/structure/machinery/air_sensor,
 /turf/simulated/floor/reinforced/carbon_dioxide,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Sk" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/disposal,
@@ -6920,7 +6988,7 @@
 	},
 /obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "So" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced{
 	frame_color = "#c24f4f"
@@ -6929,7 +6997,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "SM" = (
 /obj/structure/machinery/telecomms/allinone/ship,
 /obj/effect/floor_decal/industrial/outline/operations,
@@ -6942,7 +7010,7 @@
 	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "SO" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -6982,25 +7050,22 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Tc" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/storage/firstaid/surgery{
-	pixel_y = 15
-	},
 /obj/item/storage/box/unique/sharps{
 	pixel_y = 4;
 	pixel_x = -3
 	},
-/obj/item/reagent_containers/glass/beaker/cryoxadone{
-	pixel_x = 11;
-	pixel_y = 3
-	},
 /obj/structure/reagent_dispensers/peppertank/spacecleaner{
 	pixel_y = 32
 	},
+/obj/item/stack/nanopaste{
+	pixel_x = 13;
+	pixel_y = 5
+	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Tf" = (
 /obj/effect/floor_decal/industrial/warning/corner,
 /obj/effect/floor_decal/industrial/warning/corner{
@@ -7019,7 +7084,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/overmap/visitable/ship/ecclesiastical_corvette,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Tk" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/lattice/catwalk/indoor,
@@ -7029,7 +7094,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Tm" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 4
@@ -7042,7 +7107,7 @@
 	name = "Canister Bypass"
 	},
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Ts" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/recharger{
@@ -7054,7 +7119,7 @@
 	pixel_x = 6
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "TC" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -7064,13 +7129,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "TD" = (
 /obj/structure/machinery/sleeper{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "TI" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -7091,7 +7156,7 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "TM" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/machinery/recharge_station,
@@ -7099,9 +7164,8 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/freezer,
-/area/ecclesiastical_corvette/washroom)
+/area/ship/ecclesiastical_corvette/washroom)
 "TN" = (
-/obj/structure/table/reinforced/steel,
 /obj/item/reagent_containers/food/drinks/bottle/gin{
 	pixel_x = -5;
 	pixel_y = 12
@@ -7129,8 +7193,9 @@
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "TO" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -7146,7 +7211,7 @@
 	pixel_y = 26
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "TW" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -7166,7 +7231,7 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Ub" = (
 /obj/structure/bed/handrail{
 	dir = 8
@@ -7205,7 +7270,7 @@
 	pixel_y = -2
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Ud" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
@@ -7217,7 +7282,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Uf" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
@@ -7232,8 +7297,8 @@
 	dir = 8
 	},
 /obj/structure/bed/handrail,
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "Uk" = (
 /obj/effect/map_effect/marker/large_tank{
 	name = "ecclesiastical_fuel";
@@ -7243,7 +7308,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/reinforced/carbon_dioxide,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Uo" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -7251,16 +7316,18 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/starboard,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Up" = (
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#c24f4f";
-	frame_color = "#c24f4f";
-	spawn_firedoor = 1;
-	spawn_grille = 1
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/captain_office)
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/hologram/holopad,
+/turf/simulated/floor/carpet/rubber,
+/area/ship/ecclesiastical_corvette/bridge)
 "Us" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/sign/directions/prop{
@@ -7286,20 +7353,26 @@
 	dir = 8
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Uu" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "UA" = (
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "UE" = (
-/obj/effect/floor_decal/spline/plain/red,
-/obj/structure/disposalpipe/segment{
-	dir = 4
+/obj/effect/floor_decal/corner/blue{
+	dir = 6
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 6
+	},
+/obj/structure/machinery/disposal/small/west,
+/obj/structure/disposalpipe/trunk{
+	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "UH" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -7353,9 +7426,8 @@
 	gpstag = "TCAF0"
 	},
 /obj/structure/table/rack,
-/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "UM" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
@@ -7367,8 +7439,12 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/sticker/corporate/zavodskoi{
+	pixel_x = 1;
+	pixel_y = 27
+	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "UO" = (
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
@@ -7387,7 +7463,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/gridded,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "UQ" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1;
@@ -7395,7 +7471,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "UR" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -7419,7 +7495,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Vc" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -7429,7 +7505,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Vf" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/disposalpipe/segment,
@@ -7442,7 +7518,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Vi" = (
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/airless,
@@ -7450,7 +7526,7 @@
 "Vk" = (
 /obj/structure/lattice/catwalk/indoor,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Vt" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -7460,14 +7536,14 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Vz" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/railing/mapped{
 	dir = 4
 	},
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "VC" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -7494,13 +7570,11 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/hydro)
+/area/ship/ecclesiastical_corvette/hydro)
 "VN" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
 	},
-/obj/item/melee/telebaton,
-/obj/item/melee/telebaton,
 /obj/item/melee/telebaton,
 /obj/item/melee/telebaton,
 /obj/structure/closet/secure_closet/guncabinet{
@@ -7512,9 +7586,6 @@
 /obj/item/plastique,
 /obj/item/plastique,
 /obj/item/storage/box/landmines,
-/obj/structure/machinery/light{
-	dir = 8
-	},
 /obj/item/storage/belt/military,
 /obj/item/storage/belt/military,
 /obj/item/storage/belt/military,
@@ -7525,8 +7596,21 @@
 /obj/item/grenade/frag,
 /obj/item/storage/box/tactical/flashbangs,
 /obj/item/grenade/flashbang/clusterbang,
+/obj/structure/machinery/light/small{
+	dir = 8
+	},
+/obj/item/storage/belt/security/full/alt/revolver,
+/obj/item/storage/belt/security/full/alt/revolver,
+/obj/item/storage/belt/security/full/alt/revolver,
+/obj/item/storage/belt/security/full/alt/revolver,
+/obj/item/clothing/accessory/holster/thigh/brown,
+/obj/item/clothing/accessory/holster/thigh/brown,
+/obj/item/clothing/accessory/holster/waist/brown,
+/obj/item/clothing/accessory/holster/waist/brown,
+/obj/item/clothing/accessory/storage/webbing,
+/obj/item/clothing/accessory/storage/webbing,
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "VO" = (
 /obj/structure/machinery/power/solar_control/autostart,
 /obj/structure/cable/green,
@@ -7537,7 +7621,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "VQ" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#6176a1";
@@ -7569,8 +7653,10 @@
 	pixel_x = -14;
 	pixel_y = 28
 	},
+/obj/item/clothing/head/beret/medical,
+/obj/item/clothing/accessory/storage/white_vest,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "VW" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#6176a1";
@@ -7591,11 +7677,8 @@
 	},
 /obj/item/hullbeacon/green,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Wc" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 10
-	},
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
@@ -7603,8 +7686,9 @@
 	name = "igs - guardian_regular";
 	identifier = "guardian_regular"
 	},
-/turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/crew_quarters)
+/obj/effect/floor_decal/corner/blue/full,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "Wd" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -7617,7 +7701,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Wh" = (
 /obj/structure/disposalpipe/junction{
 	dir = 1
@@ -7635,8 +7719,12 @@
 	dir = 5
 	},
 /obj/structure/lattice/catwalk/indoor/grate/gridded,
+/obj/item/sticker/prayer_seal{
+	pixel_x = -38;
+	pixel_y = 6
+	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "Wm" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/shuttle_landmark/ecclesiastical/dock5{
@@ -7644,7 +7732,7 @@
 	},
 /obj/item/hullbeacon/red,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Wp" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/door/airlock/external{
@@ -7661,7 +7749,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Wq" = (
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 8
@@ -7674,7 +7762,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Wt" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -7689,7 +7777,7 @@
 	id = "ecclesiastical_lockdown"
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Ww" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -7702,7 +7790,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Wx" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -7711,17 +7799,14 @@
 	spawn_grille = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/kitchen)
+/area/ship/ecclesiastical_corvette/kitchen)
 "WF" = (
 /obj/effect/landmark/entry_point/aft{
 	name = "aft, thrusters"
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "WN" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 6
-	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -7729,8 +7814,11 @@
 	name = "igs - guardian_regular";
 	identifier = "guardian_regular"
 	},
-/turf/simulated/floor/lino/diamond,
-/area/ecclesiastical_corvette/crew_quarters)
+/obj/effect/floor_decal/corner/blue{
+	dir = 10
+	},
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "WT" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
@@ -7741,10 +7829,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/powered/pump/filled,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Xb" = (
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Xd" = (
 /obj/effect/shuttle_landmark/ecclesiastical/nav1,
 /turf/template_noop,
@@ -7758,7 +7846,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Xi" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 4;
@@ -7774,11 +7862,11 @@
 	name = "Waste Tank Management"
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/atmospherics)
+/area/ship/ecclesiastical_corvette/atmospherics)
 "Xj" = (
 /obj/structure/machinery/shipsensors/strong/relay,
 /turf/simulated/floor/airless,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "Xk" = (
 /obj/effect/floor_decal/spline/plain/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -7791,12 +7879,12 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Xm" = (
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/bridge)
+/area/ship/ecclesiastical_corvette/bridge)
 "Xo" = (
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/structure/bed/roller,
@@ -7804,7 +7892,7 @@
 	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Xt" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 1
@@ -7813,7 +7901,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Xu" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 5
@@ -7828,7 +7916,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Xz" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/aux,
 /obj/structure/cable/green{
@@ -7839,9 +7927,8 @@
 	},
 /obj/effect/map_effect/marker/airlock/ecclesiastical/portside,
 /turf/simulated/floor/carpet/rubber,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "XP" = (
-/obj/structure/table/wood,
 /obj/effect/floor_decal/spline/plain/corner/blue{
 	dir = 4
 	},
@@ -7860,8 +7947,9 @@
 	pixel_x = 5;
 	pixel_y = 6
 	},
-/turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/captain_quarters)
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/captain_quarters)
 "Ye" = (
 /obj/structure/closet/crate/drop{
 	name = "Mission Supplies"
@@ -7904,7 +7992,7 @@
 	pixel_y = 12
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Yg" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -7917,10 +8005,10 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/tiled/dark,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Yj" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Yk" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -7938,7 +8026,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/aft)
+/area/ship/ecclesiastical_corvette/aft)
 "Yo" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/cable/green{
@@ -7957,7 +8045,7 @@
 	pixel_x = -32
 	},
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "Yu" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/vending/tool{
@@ -7965,7 +8053,7 @@
 	req_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "YC" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
 /turf/template_noop,
@@ -7983,7 +8071,7 @@
 	pixel_x = 20
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "YI" = (
 /obj/structure/machinery/power/smes/buildable/horizon_shuttle{
 	RCon_tag = null
@@ -8002,11 +8090,11 @@
 /obj/structure/bed/handrail{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/gridded,
-/area/ecclesiastical_corvette/cargo)
+/turf/simulated/floor/marble,
+/area/ship/ecclesiastical_corvette/cargo)
 "YP" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ecclesiastical_corvette/crew_quarters)
+/area/ship/ecclesiastical_corvette/crew_quarters)
 "YT" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#c24f4f";
@@ -8019,7 +8107,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/gunnery)
+/area/ship/ecclesiastical_corvette/gunnery)
 "YV" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -8032,7 +8120,7 @@
 	},
 /obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/reinforced,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "YW" = (
 /obj/effect/floor_decal/spline/plain/red{
 	dir = 8
@@ -8044,7 +8132,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/marble,
-/area/ecclesiastical_corvette/equipment)
+/area/ship/ecclesiastical_corvette/equipment)
 "Zi" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
@@ -8054,7 +8142,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "Zq" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -8070,14 +8158,14 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 "Zt" = (
 /obj/structure/machinery/power/apc/south{
 	req_access = list(268)
 	},
 /obj/structure/cable/green,
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/cargo)
+/area/ship/ecclesiastical_corvette/cargo)
 "Zy" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -8086,7 +8174,7 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/ecclesiastical_corvette/propulsion)
+/area/ship/ecclesiastical_corvette/propulsion)
 "ZJ" = (
 /obj/effect/floor_decal/industrial/hatch_door/red,
 /obj/structure/machinery/door/airlock/external{
@@ -8103,7 +8191,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/power)
+/area/ship/ecclesiastical_corvette/power)
 "ZN" = (
 /turf/space/transit/north,
 /area/space)
@@ -8111,15 +8199,16 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/item/hullbeacon/red,
 /turf/space,
-/area/ecclesiastical_corvette/exterior)
+/area/ship/ecclesiastical_corvette/exterior)
 "ZX" = (
 /obj/structure/table/rack,
 /obj/item/clothing/gloves/janitor,
 /obj/effect/floor_decal/industrial/outline/custodial,
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/reagent_containers/glass/rag/advanced,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/tiled/dark/full,
-/area/ecclesiastical_corvette/infirmary)
+/area/ship/ecclesiastical_corvette/infirmary)
 
 (1,1,1) = {"
 bK
@@ -40651,8 +40740,8 @@ Hs
 HC
 Cu
 Tf
+Up
 om
-HJ
 jQ
 UQ
 Wt
@@ -41407,8 +41496,8 @@ Xt
 Cr
 nr
 ta
-Up
-Up
+ta
+ta
 bG
 FT
 FT
@@ -41660,7 +41749,7 @@ LO
 Yj
 wU
 Tc
-bx
+YD
 UE
 Gf
 ta
@@ -41917,7 +42006,7 @@ Yj
 Yj
 wU
 qO
-YD
+HJ
 wk
 QS
 ta
