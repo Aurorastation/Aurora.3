@@ -948,6 +948,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		CRASH("Age check regex failed for [src.ckey]")
 
 /client/Click(atom/object, atom/location, control, params)
+	winset(src, null, hotkey_mode ? "mapwindow.map.focus=true" : "input.focus=true")
 	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
 	..()
 

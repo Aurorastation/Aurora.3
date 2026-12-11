@@ -88,6 +88,7 @@
 		eyeobj.possess(src)
 
 	client.set_hotkey_mode(!!(client.prefs.toggles_secondary & HOTKEY_DEFAULT))
+	set_focus(src)
 	MOB_STOP_THINKING(src)
 
 	clear_important_client_contents()

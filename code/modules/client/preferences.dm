@@ -379,22 +379,22 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 			return TRUE
 
 		if("set_keybindings", "reset_keybinds_to_defaults", "reset_all_keybinds")
-			if(!show_keybindings || user.client != client)
+			if(!show_keybindings || user.client != client || !path)
 				return FALSE
 			var/binding_id = params["keybind_name"]
 			var/datum/keybinding/binding = istext(binding_id) ? GLOB.keybindings_by_name[binding_id] : null
 			if(action == "reset_all_keybinds")
-				keybinding_overrides.Cut()
+				reset_keybindings()
 			else if(!binding || !binding.can_edit)
 				return FALSE
 			else if(action == "reset_keybinds_to_defaults")
-				keybinding_overrides -= binding_id
+				reset_keybindings(binding_id)
 			else
 				var/list/keys = sanitize_keybinding_keys(params["hotkeys"])
 				if(!islist(keys))
 					to_chat(user, SPAN_WARNING("That key combination is unavailable."))
 					return TRUE
-				keybinding_overrides[binding_id] = keys
+				set_keybinding_keys(binding_id, keys)
 			client.refresh_keybindings()
 			save_preferences()
 			return TRUE
