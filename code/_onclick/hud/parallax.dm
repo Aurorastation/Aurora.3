@@ -165,6 +165,10 @@
 	for(var/atom/movable/screen/parallax_layer/parallax_layer as anything in rock.parallax_layers)
 		if(QDELETED(parallax_layer))
 			continue
+		if(istype(parallax_layer, /atom/movable/screen/parallax_layer/skybox/backdrop))
+			var/atom/movable/screen/parallax_layer/skybox/backdrop/backdrop = parallax_layer
+			backdrop.position_for_eye(posobj, rock.animate_parallax)
+			continue
 		var/our_speed = parallax_layer.speed
 		var/change_x
 		var/change_y
@@ -369,6 +373,7 @@
 	var/base_pixel_z = 0
 	var/absolute = FALSE
 	var/tile_layer = TRUE
+	var/tile_size = 480
 	appearance_flags = APPEARANCE_UI | KEEP_TOGETHER
 	blend_mode = BLEND_ADD
 	plane = PLANE_SPACE_PARALLAX
@@ -409,7 +414,7 @@
 		return
 
 	var/overlay_view = working_view || world.view
-	var/pixel_grid_size = ICON_SIZE_ALL * 15
+	var/pixel_grid_size = tile_size
 	var/parallax_scaler = ICON_SIZE_ALL / pixel_grid_size
 	var/list/viewscales = getviewsize(overlay_view)
 	var/countx = (CEILING((viewscales[1] / 2) * parallax_scaler, 1) + 1)
@@ -476,11 +481,18 @@
 	set_invisibility(has_appearances ? 0 : INVISIBILITY_ABSTRACT)
 
 /atom/movable/screen/parallax_layer/skybox/backdrop
-	icon = 'icons/skybox/skybox480x480.dmi'
+	icon = 'icons/skybox/skybox.dmi'
 	speed = 0
 	layer = 0
-	tile_layer = FALSE
+	tile_size = 736
 	blend_mode = BLEND_DEFAULT
+
+/atom/movable/screen/parallax_layer/skybox/backdrop/proc/position_for_eye(turf/eye_turf, movement_enabled)
+	// The HUD origin is the bottom left of a 480px view. Center the larger sector art there for static mode.
+	var/center_offset = (480 - tile_size) / 2
+	// Master scrolls the sector art one pixel per world tile. Wrap whole copies for distant camera eyes.
+	pixel_w = movement_enabled ? -(eye_turf.x % tile_size) : center_offset
+	pixel_z = movement_enabled ? -(eye_turf.y % tile_size) : center_offset
 
 /atom/movable/screen/parallax_layer/skybox/backdrop/apply_skybox_layer_data(new_z, list/layer_data)
 	. = ..()

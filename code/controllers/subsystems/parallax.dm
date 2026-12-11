@@ -7,8 +7,8 @@ SUBSYSTEM_DEF(parallax)
 	var/planet_x_offset = 128
 	var/planet_y_offset = 128
 	var/starlight_color
-	/// Path to our background. Lets us use anything we damn well please. Must be 480x480
-	var/skybox_icon = 'icons/skybox/skybox480x480.dmi'
+	/// Sector artwork tiled by the 736px backdrop layer.
+	var/skybox_icon = 'icons/skybox/skybox.dmi'
 	var/background_icon
 	var/use_stars = FALSE
 	var/use_overmap_details = TRUE
