@@ -573,6 +573,16 @@ default behaviour is:
 	// fix all of our organs
 	restore_all_organs()
 
+	for(var/obj/item/equipment as anything in get_equipped_items(INCLUDE_POCKETS | INCLUDE_HELD))
+		var/obj/item/clothing/garment = equipment
+		if(istype(garment))
+			garment.rejuvenate()
+		var/obj/item/rig/hardsuit = equipment
+		if(istype(hardsuit))
+			for(var/obj/item/clothing/piece in list(hardsuit.chest, hardsuit.helmet, hardsuit.boots, hardsuit.gloves))
+				if(piece.loc == hardsuit)
+					piece.rejuvenate()
+
 	// remove the character from the list of the dead
 	if(stat == DEAD)
 		GLOB.dead_mob_list -= src

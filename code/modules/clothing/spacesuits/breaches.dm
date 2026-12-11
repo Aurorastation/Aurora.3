@@ -50,6 +50,12 @@
 	QDEL_LIST(breaches)
 	return ..()
 
+/obj/item/clothing/suit/space/rejuvenate()
+	. = ..()
+	if(LAZYLEN(breaches))
+		QDEL_LIST(breaches)
+		calc_breach_damage()
+
 //Repair a certain amount of brute or burn damage to the suit.
 /obj/item/clothing/suit/space/proc/repair_breaches(var/damtype, var/amount, var/mob/user)
 

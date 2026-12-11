@@ -382,6 +382,14 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		return maxhealth
 	return 0
 
+/obj/item/clothing/proc/rejuvenate()
+	var/repair_maxhealth = get_repair_maxhealth()
+	if(repair_maxhealth && (health < repair_maxhealth || damaged_clothes != CLOTHING_PRISTINE))
+		health = repair_maxhealth
+		update_health()
+	for(var/obj/item/clothing/accessory/accessory in accessories)
+		accessory.rejuvenate()
+
 /obj/item/clothing/proc/get_material_maxhealth(singleton/material/clothing_material)
 	return max(1, round(clothing_material.base_clothing_health * health_material_multiplier))
 
@@ -407,9 +415,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/burn_damage = clamp(excess_heat / 50, 1, 20) * seconds_per_tick
 	if(damaged_clothes == CLOTHING_SHREDDED)
 		if(!isnull(garment_material.ignition_point) && temperature >= garment_material.ignition_point)
-			// Once shredded, combustible material can take a further quarter of its integrity before burning away.
+			// Once shredded, combustible material can take a further sum of its integrity before burning away.
 			health -= burn_damage
-			if(health <= -get_repair_maxhealth() * 0.25)
+			if(health <= -get_repair_maxhealth())
 				visible_message(SPAN_WARNING("\The [src] burns to ash!"))
 				var/turf/location = get_turf(src)
 				if(location)
