@@ -199,7 +199,7 @@
 	. = ..()
 	. += "Use this on an IPC to connect through its universal access port."
 	. += "For a non-IPC patient, target one of their prosthetic limbs or the body area containing a cybernetic service jack before using the cable on them."
-	. += "Messaging through a prosthetic requires its wearer to have a working EMSI jack or an assisted brain."
+	. += "A human needs a working EMSI jack or an assisted brain to use cable messaging or run cable diagnostics."
 	. += "It can also connect directly to a detached prosthetic's service interface for component diagnostics."
 
 /**
@@ -306,13 +306,18 @@
 		return
 
 	RegisterSignals(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(end_cable_chat))
-	var/abilities_hint = allows_peer_messages() ? "Use Check Cable Diagnostics or Send Cable Message under Abilities." : "Use Check Cable Diagnostics under Abilities. Cable messaging requires the prosthetic's wearer to have a working EMSI jack or an assisted brain."
+	var/can_message = allows_peer_messages()
 	for(var/mob/living/carbon/human/participant in list(chat_sender, chat_receiver))
-		if(!length(participant.person_cable_links))
+		if(!participant.person_cable_links)
 			participant.person_cable_links = list()
-			add_verb(participant, /mob/living/carbon/human/proc/check_cable_diagnostics)
 		participant.person_cable_links |= src
-		participant.refresh_cable_message_verb()
+		participant.refresh_cable_verbs()
+
+		var/abilities_hint = "You need a working EMSI jack or an assisted brain to use cable messaging or diagnostics."
+		if(can_message)
+			abilities_hint = "Use Check Cable Diagnostics or Send Cable Message under Abilities."
+		else if(participant.has_neural_cable_interface())
+			abilities_hint = "Use Check Cable Diagnostics under Abilities. The other person needs a working EMSI jack or an assisted brain to exchange messages."
 		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. [abilities_hint]"))
 
 /obj/item/access_cable/proc/end_cable_chat()
@@ -324,8 +329,7 @@
 		participant.person_cable_links -= src
 		if(!length(participant.person_cable_links))
 			participant.person_cable_links = null
-			remove_verb(participant, /mob/living/carbon/human/proc/check_cable_diagnostics)
-		participant.refresh_cable_message_verb()
+		participant.refresh_cable_verbs()
 
 	UnregisterSignal(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
 	chat_sender = null
@@ -360,26 +364,14 @@
 	if(user == chat_receiver)
 		return chat_sender
 
-/** A prosthetic socket needs a neural interface on its wearer for messages in either direction. */
+/** Exchanging messages requires a neural interface at both ends of the link. */
 /obj/item/access_cable/proc/allows_peer_messages()
-	if(!istype(chat_socket, /obj/item/organ/external))
-		return TRUE
-
-	var/mob/living/carbon/human/wearer = chat_receiver
-	if(QDELETED(wearer))
-		return FALSE
-
-	for(var/obj/item/organ/internal/augment/service_jack/jack in wearer.internal_organs)
-		if(!QDELETED(jack) && jack.owner == wearer && jack.loc == wearer && jack.is_usable() && !jack.is_broken())
-			return TRUE
-
-	var/obj/item/organ/internal/brain = wearer.internal_organs_by_name[BP_BRAIN]
-	return !QDELETED(brain) && brain.owner == wearer && brain.loc == wearer && brain.robotic == ROBOTIC_ASSISTED && brain.is_usable() && !brain.is_broken()
+	return chat_sender?.has_neural_cable_interface() && chat_receiver?.has_neural_cable_interface()
 
 /obj/item/access_cable/proc/peer_message_block_reason(mob/living/carbon/human/recipient)
 	if(!QDELETED(recipient) && recipient.stat != DEAD)
 		if(!allows_peer_messages())
-			return "Cable messaging requires the prosthetic's wearer to have a working EMSI jack or an assisted brain."
+			return "Each human needs a working EMSI jack or an assisted brain to exchange cable messages."
 		if(isipc(recipient))
 			var/obj/item/organ/internal/machine/posibrain/posibrain = recipient.internal_organs_by_name[BP_BRAIN]
 			if(!istype(posibrain) || !posibrain.p2p_communication_allowed)
@@ -617,16 +609,38 @@
 	/// Incoming and outgoing person-to-person cable connections.
 	var/list/person_cable_links
 
-/mob/living/carbon/human/proc/refresh_cable_message_verb()
-	var/message_verb = /mob/living/carbon/human/proc/send_cable_message
-	for(var/obj/item/access_cable/connection as anything in person_cable_links)
-		if(connection.get_cable_peer(src) && connection.allows_peer_messages())
-			if(!(message_verb in verbs))
-				add_verb(src, message_verb)
-			return
+/mob/living/carbon/human/proc/has_neural_cable_interface()
+	if(isipc(src))
+		return TRUE
 
-	if(message_verb in verbs)
-		remove_verb(src, message_verb)
+	for(var/obj/item/organ/internal/augment/service_jack/jack in internal_organs)
+		if(!QDELETED(jack) && jack.owner == src && jack.loc == src && jack.is_usable() && !jack.is_broken())
+			return TRUE
+
+	var/obj/item/organ/internal/brain = internal_organs_by_name[BP_BRAIN]
+	return !QDELETED(brain) && brain.owner == src && brain.loc == src && brain.robotic == ROBOTIC_ASSISTED && brain.is_usable() && !brain.is_broken()
+
+/mob/living/carbon/human/proc/refresh_cable_verbs()
+	var/diagnostics_verb = /mob/living/carbon/human/proc/check_cable_diagnostics
+	var/message_verb = /mob/living/carbon/human/proc/send_cable_message
+	var/list/cable_verbs = list(diagnostics_verb, message_verb)
+	var/list/available_verbs = list()
+
+	if(has_neural_cable_interface())
+		for(var/obj/item/access_cable/connection as anything in person_cable_links)
+			if(!connection.get_cable_peer(src))
+				continue
+			available_verbs |= diagnostics_verb
+			if(connection.allows_peer_messages())
+				available_verbs |= message_verb
+				break
+
+	var/list/new_verbs = available_verbs - verbs
+	var/list/unavailable_verbs = (cable_verbs & verbs) - available_verbs
+	if(length(new_verbs))
+		add_verb(src, new_verbs)
+	if(length(unavailable_verbs))
+		remove_verb(src, unavailable_verbs)
 
 /mob/living/carbon/human/proc/select_person_cable(title, messaging_only = FALSE)
 	if(incapacitated())
@@ -661,6 +675,11 @@
 /mob/living/carbon/human/proc/check_cable_diagnostics()
 	set name = "Check Cable Diagnostics"
 	set category = "Abilities"
+
+	if(!has_neural_cable_interface())
+		to_chat(src, SPAN_WARNING("You need a working EMSI jack or an assisted brain to run cable diagnostics."))
+		refresh_cable_verbs()
+		return
 
 	var/obj/item/access_cable/connection = select_person_cable("Cable Diagnostics")
 	if(!connection)

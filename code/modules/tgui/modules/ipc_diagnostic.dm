@@ -111,6 +111,9 @@
 /datum/tgui_module/ipc_diagnostic/cable/ui_status(mob/user, datum/ui_state/state)
 	if(QDELETED(patient) || QDELETED(connection) || connection.chat_connection != connection_id || connection.get_cable_peer(user) != patient)
 		return UI_CLOSE
+	var/mob/living/carbon/human/viewer = user
+	if(!viewer.has_neural_cable_interface())
+		return UI_CLOSE
 	if(isipc(patient))
 		var/obj/item/organ/internal/machine/access_port/port = patient.internal_organs_by_name[BP_ACCESS_PORT]
 		if(!port || port.diagnostics_firewall_enabled())
