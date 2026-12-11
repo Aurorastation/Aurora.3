@@ -32,6 +32,10 @@
 	. = ..()
 	if(!isnull(material) && !istype(material))
 		material = SSmaterials.get_material_by_id(material)
+	if(material && should_use_health) //If a structure is made of a material, has health and does not have armor values set.
+		var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
+		if(armor_component)
+			armor_component.calculate_material_armor_values(material, 0.5, FALSE)
 	if (!mapload)
 		updateVisibility(src)	// No point checking this before visualnet initializes.
 	if(climbable)

@@ -158,6 +158,10 @@ ABSTRACT_TYPE(/obj/item/clothing/under/rank/pmc)
 	contained_sprite = TRUE
 	no_overheat = TRUE
 
+/obj/item/clothing/under/rank/security/pmc/kog/uniform/alt
+	icon_state = "kog_security_alt"
+	item_state = "kog_security_alt"
+
 /obj/item/clothing/under/rank/medical/pmc/kog/medical
 	name = "Kazarrhaldiye Operations Group medical uniform"
 	desc= "A uniform used by employees of Kazarrhaldiye Operations Group, a Tajaran mercenary company originating from Little Adhomai. The green accents identifies the wearer as a member of the KOG's medical corp, also known as Messa's Men."

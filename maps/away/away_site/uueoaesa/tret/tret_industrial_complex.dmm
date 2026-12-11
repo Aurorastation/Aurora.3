@@ -428,7 +428,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_1,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -590,7 +590,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -1113,6 +1113,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -1640,10 +1641,9 @@
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/smelting_east)
 "ahk" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /obj/structure/machinery/atmospherics/pipe/simple/visible/green,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/engineering)
 "ahl" = (
@@ -1813,9 +1813,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/crew)
 "ahy" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_medical)
 "ahD" = (
@@ -2234,7 +2233,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -2320,10 +2319,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/maint_center)
 "aky" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /obj/structure/machinery/atmospherics/pipe/simple/visible/red,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/atmos)
 "akA" = (
@@ -2490,9 +2488,8 @@
 /area/tret_industrial/inside/smelting_east)
 "alY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black,
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/engineering)
 "amt" = (
@@ -2740,7 +2737,6 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	req_one_access = list(216);
 	name = "Engineering"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2748,6 +2744,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/engineering)
 "apg" = (
@@ -2830,9 +2827,9 @@
 	},
 /obj/structure/machinery/door/airlock/medical{
 	dir = 4;
-	name = "Medical";
-	req_one_access = list(216)
+	name = "Medical"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/medical)
 "apX" = (
@@ -2937,7 +2934,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -3025,8 +3021,7 @@
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4;
-	name = "West Smeltery";
-	req_one_access = list(216)
+	name = "West Smeltery"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -3034,6 +3029,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/smelting_west)
 "ars" = (
@@ -3383,7 +3379,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -3411,9 +3407,9 @@
 	},
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 2;
-	req_one_access = list(216);
 	name = "Communications"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/comms)
 "avv" = (
@@ -3760,10 +3756,10 @@
 /obj/structure/machinery/button/remote/blast_door{
 	id = "tret_shutters_smelting_west";
 	pixel_x = -28;
-	pixel_y = -20;
-	req_one_access = list(216)
+	pixel_y = -20
 	},
 /obj/effect/floor_decal/industrial/warning,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/ridged,
 /area/tret_industrial/inside/smelting_west)
 "ayN" = (
@@ -3904,9 +3900,8 @@
 /turf/simulated/floor/plating,
 /area/shuttle/tret_industrial/propulsion)
 "azK" = (
-/obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/comms)
 "azN" = (
@@ -4215,7 +4210,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -4259,6 +4253,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -4431,6 +4426,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/random/dirt_75,
@@ -4545,7 +4541,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -4800,11 +4796,11 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	name = "East Smeltery";
-	req_one_access = list(216)
+	name = "East Smeltery"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/smelting_east)
 "aGM" = (
@@ -4827,6 +4823,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 5
 	},
@@ -4878,7 +4875,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -4924,13 +4921,13 @@
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -4974,7 +4971,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = -28;
-	dir = 8;
+	dir = 4;
 	req_one_access = list(216)
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -5165,10 +5162,12 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -5321,6 +5320,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 29
 	},
@@ -5392,9 +5392,9 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	name = "Seed/Food Storage";
-	req_one_access = list(216)
+	name = "Seed/Food Storage"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/canteen)
 "aLN" = (
@@ -5405,9 +5405,9 @@
 	id = "tret_shutters_smelting_west";
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 4;
-	req_one_access = list(216)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/ridged,
 /area/tret_industrial/inside/smelting_west)
 "aLS" = (
@@ -5630,7 +5630,6 @@
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4;
-	req_one_access = list(216);
 	name = "Hydroponics"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -5642,6 +5641,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/botany)
 "aOz" = (
@@ -5680,10 +5680,9 @@
 /area/tret_industrial/inside/hallway_comms)
 "aON" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/green,
-/obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/random/dirt_75,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/shuttle/tret_industrial/main)
 "aOS" = (
@@ -6002,7 +6001,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -6043,6 +6042,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_4,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6301,7 +6301,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -6376,6 +6376,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -6464,7 +6465,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -6972,7 +6973,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -7009,7 +7009,6 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_2,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -7035,9 +7034,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_comms)
 "brN" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/eva)
 "bsI" = (
@@ -7066,7 +7064,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -7152,7 +7149,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -7186,9 +7182,9 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/airlock/glass{
-	dir = 4;
-	req_one_access = list(216)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/tret_industrial/main)
 "bMI" = (
@@ -7296,12 +7292,11 @@
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/atmos)
 "ckw" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_smelting)
 "ckA" = (
@@ -7527,12 +7522,12 @@
 	id = "tret_shutters_smelting_west";
 	pixel_x = 28;
 	pixel_y = 32;
-	dir = 1;
-	req_one_access = list(216)
+	dir = 1
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_smelting)
 "dmD" = (
@@ -7642,10 +7637,12 @@
 "dMQ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -7728,16 +7725,14 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_botany)
 "efU" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_smelting)
 "egZ" = (
@@ -7881,6 +7876,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -8015,7 +8011,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -19;
 	pixel_x = -39
 	},
@@ -8044,9 +8039,8 @@
 /turf/simulated/wall/r_wall,
 /area/tret_industrial/inside/hallway_docks)
 "fzf" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/medical)
 "fzL" = (
@@ -8061,9 +8055,9 @@
 	id = "tret_shutters_smelting_east";
 	pixel_x = -20;
 	pixel_y = 28;
-	dir = 8;
-	req_one_access = list(216)
+	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/ridged,
 /area/tret_industrial/inside/smelting_east)
 "fDP" = (
@@ -8087,9 +8081,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_medical)
 "fMk" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/engineering)
 "fME" = (
@@ -8111,7 +8104,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 9
@@ -8134,6 +8127,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan,
@@ -8154,9 +8148,9 @@
 	id = "tret_shutters_smelting_west";
 	pixel_x = -20;
 	pixel_y = -28;
-	dir = 8;
-	req_one_access = list(216)
+	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_smelting)
 "fWt" = (
@@ -8327,6 +8321,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -8368,11 +8363,11 @@
 /obj/structure/machinery/button/remote/blast_door{
 	id = "tret_shutters_smelting_storage";
 	pixel_x = 28;
-	pixel_y = -20;
-	req_one_access = list(216)
+	pixel_y = -20
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_smelting)
 "gvv" = (
@@ -8455,9 +8450,8 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/tret_industrial/inside/comms)
 "gMI" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_docks)
 "gPQ" = (
@@ -8510,7 +8504,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 1
@@ -8542,14 +8535,14 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	name = "Smeltery Storage";
-	req_one_access = list(216)
+	name = "Smeltery Storage"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/storage_smelting)
 "gZC" = (
@@ -8640,7 +8633,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -8678,6 +8670,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_3,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -8782,7 +8775,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -8841,9 +8833,9 @@
 /obj/structure/machinery/button/remote/blast_door{
 	id = "tret_shutters_smelting_east";
 	pixel_x = -28;
-	pixel_y = -20;
-	req_one_access = list(216)
+	pixel_y = -20
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/ridged,
 /area/tret_industrial/inside/smelting_east)
 "iiL" = (
@@ -8903,7 +8895,7 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -8995,7 +8987,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 5
@@ -9065,14 +9056,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/door/airlock/maintenance_hatch{
-	req_one_access = list(216)
-	},
+/obj/structure/machinery/door/airlock/maintenance_hatch,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/comms)
 "jll" = (
@@ -9200,7 +9190,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -9284,6 +9274,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_4,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -9322,6 +9313,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 29
 	},
@@ -9417,7 +9409,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -9529,7 +9521,6 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_1,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -9555,6 +9546,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28
 	},
 /turf/simulated/floor/exoplanet/plating/tret,
@@ -9631,13 +9623,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -9657,6 +9649,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -9677,7 +9670,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -9736,7 +9729,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_1,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -9814,9 +9807,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_docks)
 "lIs" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/smelting_west)
 "lSw" = (
@@ -9848,14 +9840,14 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	name = "Engineering Storage";
-	req_one_access = list(216)
+	name = "Engineering Storage"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/engi_storage)
 "mbH" = (
@@ -9954,7 +9946,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 1
@@ -9966,9 +9957,8 @@
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/hallway_docks)
 "mxy" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/engi_storage)
 "mzJ" = (
@@ -10099,6 +10089,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_3,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -10124,8 +10115,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	dir = 4;
-	req_one_access = list(216)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -10136,6 +10126,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/engi_storage)
 "njH" = (
@@ -10338,14 +10329,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/door/airlock/maintenance_hatch{
-	req_one_access = list(216)
-	},
+/obj/structure/machinery/door/airlock/maintenance_hatch,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/medical)
 "nTv" = (
@@ -10369,9 +10359,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/tret_industrial/main)
 "nTO" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/canteen)
 "nWj" = (
@@ -10571,9 +10560,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_medical)
 "oNr" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/storage_smelting)
 "oQF" = (
@@ -10594,6 +10582,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_5,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
@@ -10651,7 +10640,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -10695,7 +10683,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -10744,7 +10732,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -10794,6 +10782,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 26
 	},
@@ -10820,13 +10809,13 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating,
@@ -10855,7 +10844,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 28
 	},
@@ -10904,9 +10892,9 @@
 	id = "tret_shutters_smelting_east";
 	pixel_x = 20;
 	pixel_y = -28;
-	dir = 4;
-	req_one_access = list(216)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_smelting)
 "qmq" = (
@@ -10964,6 +10952,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 26
 	},
@@ -11002,6 +10991,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -11015,6 +11005,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -11057,7 +11048,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -26
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -11086,7 +11077,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -11097,9 +11088,8 @@
 /turf/simulated/floor/plating,
 /area/shuttle/tret_industrial/main)
 "qRq" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/botany)
 "qRF" = (
@@ -11110,9 +11100,9 @@
 	id = "tret_shutters_smelting_east";
 	pixel_x = 28;
 	pixel_y = 32;
-	dir = 1;
-	req_one_access = list(216)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_smelting)
 "qSM" = (
@@ -11136,9 +11126,8 @@
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/smelting_east)
 "qVO" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/storage_engineering)
 "qWO" = (
@@ -11205,8 +11194,7 @@
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4;
-	name = "Atmospherics";
-	req_one_access = list(216)
+	name = "Atmospherics"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -11218,10 +11206,10 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/atmos)
 "raF" = (
@@ -11248,6 +11236,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -11291,7 +11280,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_2,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -11316,7 +11305,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
@@ -11347,9 +11335,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/hallway_medical)
 "rzF" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/crew)
 "rAt" = (
@@ -11394,7 +11381,6 @@
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4;
-	req_one_access = list(216);
 	name = "EVA Storage"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -11406,6 +11392,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/eva)
 "rFn" = (
@@ -11585,7 +11572,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -11641,6 +11628,7 @@
 "snM" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/green,
@@ -11685,7 +11673,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 8
@@ -11822,6 +11810,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -11868,7 +11857,7 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -11918,9 +11907,8 @@
 /turf/simulated/floor/exoplanet/plating/tret,
 /area/tret_industrial/inside/hallway_botany)
 "tfr" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
-	req_one_access = list(216)
-	},
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/plating,
 /area/tret_industrial/inside/smelting_east)
 "tfJ" = (
@@ -11928,6 +11916,7 @@
 /obj/effect/map_effect/marker/airlock/docking/tret_industrial/dock/outpost_4,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -11970,7 +11959,6 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	req_one_access = list(216);
 	name = "EVA Storage"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -11978,6 +11966,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/eva)
 "tnC" = (
@@ -11996,7 +11985,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -12066,14 +12055,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/door/airlock/maintenance_hatch{
-	req_one_access = list(216)
-	},
+/obj/structure/machinery/door/airlock/maintenance_hatch,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/tret_industrial/inside/eva)
 "tMC" = (
@@ -12226,8 +12214,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch{
-	dir = 4;
-	req_one_access = list(216)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
@@ -12238,6 +12225,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/tret_industrial/propulsion)
 "uIp" = (
@@ -12430,7 +12418,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -12474,10 +12462,12 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -12560,6 +12550,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -12580,9 +12571,9 @@
 	id = "tret_shutters_smelting_storage";
 	pixel_x = -28;
 	pixel_y = 32;
-	dir = 1;
-	req_one_access = list(216)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/ridged,
 /area/tret_industrial/inside/storage_smelting)
 "vXE" = (
@@ -12623,6 +12614,7 @@
 /obj/effect/map_effect/marker/airlock/shuttle/tret_industrial_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -12668,10 +12660,12 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -12714,6 +12708,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 32
 	},
@@ -12762,7 +12757,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = -28;
-	dir = 4;
+	dir = 8;
 	req_one_access = list(216)
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -12905,7 +12900,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee,
@@ -12965,7 +12960,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -26
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{

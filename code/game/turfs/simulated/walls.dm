@@ -113,7 +113,14 @@
 		reinf_material = SSmaterials.get_material_by_id(rmaterialtype)
 	update_material()
 	hitsound = material.hitsound
-	set_maxhealth(material.integrity + (reinf_material ? reinf_material.integrity : 0), TRUE)
+	set_maxhealth(material.integrity + (reinf_material ? (reinf_material.integrity) : 0), TRUE)
+	var/datum/component/armor/wall_armor = GetComponent(/datum/component/armor)
+	if(wall_armor)
+		if(reinf_material)
+			wall_armor.calculate_material_armor_values(reinf_material, 1, TRUE) //These walls are designed to be tough, give them the full armor value.
+		else
+			wall_armor.calculate_material_armor_values(material, 0.7, TRUE) //0.7 to reduce the values under what most real weapons can hit.
+
 
 	if (material.radioactivity || (reinf_material && reinf_material.radioactivity))
 		START_PROCESSING(SSprocessing, src)
@@ -158,8 +165,6 @@
 /turf/simulated/wall/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	..()
 	if(isliving(hitting_atom))
-		var/mob/living/M = hitting_atom
-		M.turf_collision(src, throwingdatum.speed)
 		return
 
 	if(isobj(hitting_atom))

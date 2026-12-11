@@ -87,6 +87,7 @@ Class Procs:
 	pass_flags_self = PASSMACHINE | LETPASSCLICKS
 	destroy_sound = 'sound/effects/meteorimpact.ogg'
 	hitsound = 'sound/effects/metalhit.ogg'
+	material = MATERIAL_STEEL
 
 	/**
 	 * 'stat' = 'state'. Controlled by a bitflag, differentiates between a few different possible states including the machine being broken or unpowered.
@@ -704,8 +705,6 @@ Class Procs:
 /obj/structure/machinery/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	. = ..()
 	if(isliving(hitting_atom))
-		var/mob/living/M = hitting_atom
-		M.turf_collision(src, throwingdatum.speed)
 		return
 	else
 		visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)

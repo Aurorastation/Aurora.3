@@ -15,7 +15,7 @@
 	desc = "All the tools you need to create your own robot army."
 	icon_state = "robotics"
 	icon_vend = "robotics-vend"
-	req_access = list(/datum/access/robotics::id)
+	req_access = list(/datum/access/horizon/robotics::id)
 	vend_id = "robo-tools"
 	products = list(
 		/obj/item/stack/cable_coil = 4,
@@ -46,7 +46,7 @@
 	)
 	restock_items = TRUE
 	random_itemcount = 0
-	light_color = COLOR_BABY_BLUE
+	light_color = COLOR_BLUE_GRAY
 	manufacturer = "hephaestus"
 
 /obj/structure/machinery/vending/robotics
@@ -62,7 +62,7 @@
 	desc = "Spare tool vending. What? Did you expect some witty description?"
 	icon_state = "engivend"
 	icon_vend = "engivend-vend"
-	req_access = list(/datum/access/engine::id)
+	req_access = list(/datum/access/horizon/engine::id)
 	vend_id = "tools"
 	products = list(
 		/obj/item/multitool = 4,
@@ -165,7 +165,7 @@
 	icon_deny = "engi-deny"
 	icon_vend = "engi-vend"
 	light_mask = "engi-lightmask"
-	req_access = list(/datum/access/engine_equip::id)
+	req_access = list(/datum/access/horizon/engine_equip::id)
 	vend_id = "tools"
 	products = list(
 		/obj/item/clothing/head/hardhat = 4,
@@ -219,7 +219,7 @@
 	product_ads = "Stop walkin, get talkin!;Get them keys!;Psst, got a minute?"
 	icon_state = "wallencrypt"
 	density = 0 //It is wall-mounted.
-	req_access = list(/datum/access/hop::id)
+	req_access = list(/datum/access/horizon/hop::id)
 	vend_id = "encryption"
 	products = list(
 		/obj/item/encryptionkey/heads/captain = 1,

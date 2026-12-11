@@ -18,7 +18,7 @@
 	icon_vend = "med-vend"
 	light_mask = "med-lightmask"
 	product_ads = "Go save some lives!;The best stuff for your medbay.;Only the finest tools.;Natural chemicals!;This stuff saves lives.;Don't you want some?;Ping!"
-	req_access = list(/datum/access/medical_equip::id)
+	req_access = list(/datum/access/horizon/medical_equip::id)
 	vend_id = "meds"
 	products = list(
 		/obj/item/reagent_containers/glass/bottle/antitoxin = 4,
@@ -82,7 +82,7 @@
 	desc = "A wall-mounted version of the NanoMed."
 	product_ads = "Go save some lives!;The best stuff for your medbay.;Only the finest tools.;Natural chemicals!;This stuff saves lives.;Don't you want some?"
 	icon_state = "wallmed"
-	req_access = list(/datum/access/medical::id)
+	req_access = list(/datum/access/horizon/medical::id)
 	density = FALSE //It is wall-mounted, and thus, not dense. --Superxpdude
 	vend_id = "meds"
 	products = list(
@@ -122,7 +122,7 @@
 	name = "NanoMed Mini"
 	desc = "A wall-mounted version of the NanoMed, containing only vital first aid equipment."
 	icon_state = "wallmed"
-	req_access = list(/datum/access/medical::id)
+	req_access = list(/datum/access/horizon/medical::id)
 	density = FALSE //It is wall-mounted, and thus, not dense. --Superxpdude
 	vend_id = "meds"
 	products = list(
@@ -168,6 +168,7 @@
 	desc = "A wall-mounted pharmaceuticals vending machine packed with over-the-counter bottles. For the sick salaried worker in you."
 	vend_id = "wallpharm"
 	icon_state = "wallpharm"
+	persistent_stock = TRUE
 	density = FALSE
 	products = list(
 		/obj/item/stack/medical/bruise_pack = 5,

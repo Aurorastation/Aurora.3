@@ -1,5 +1,6 @@
 // Human Refugee
 /datum/ghostspawner/human/refugee_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "refugee_crew"
 	name = "Human Refugee"
 	desc = "You are a human from the Wildlands crewing a heavily run down freighter carrying a number of IPC refugees."
@@ -38,10 +39,11 @@
 	)
 
 /obj/outfit/admin/refugee_crew/get_id_access()
-	return list(/datum/access/external_airlocks::id)
+	return list(/datum/access/horizon/external_airlocks::id)
 
 // IPC Refugee
 /datum/ghostspawner/human/refugee_crew/ipc
+	starting_education = /singleton/education/offship/generalist
 	short_name = "refugee_crew_ipc"
 	name = "IPC Refugee"
 	desc = "You are an IPC refugee, fleeing from the Wildlands onboard a heavily run down freighter in search of a better life."
@@ -79,4 +81,4 @@
 
 /obj/item/card/id/refugee_crew_ship
 	name = "refugee ship id"
-	access = list(/datum/access/external_airlocks::id)
+	access = list(/datum/access/horizon/external_airlocks::id)

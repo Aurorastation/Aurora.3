@@ -5,8 +5,8 @@
  */
 /turf/simulated/open
 	name = "open space"
-	icon = 'icons/turf/floors.dmi'
-	icon_state = "noop"
+	icon = 'icons/turf/space.dmi'
+	icon_state = "blank"
 	density = 0
 	pathweight = 100000 //Seriously, don't try and path over this one numbnuts
 	is_hole = TRUE
@@ -38,7 +38,7 @@
 
 	return ..()
 
-/turf/proc/CanZPass(atom/A, direction)
+/turf/proc/CanZPass(atom/A, direction, climbing = FALSE)
 	if(z == A.z) //moving FROM this turf
 		return direction == UP //can't go below
 	else
@@ -50,8 +50,9 @@
 /turf/proc/GetZPassBlocker()
 	return src
 
-/turf/simulated/open/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/simulated/open/CanZPass(atom/A, direction, climbing = FALSE)
+	// Climbers can pull themselves over a catwalk's edge; falling and flight still treat it as a floor.
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return FALSE
@@ -65,8 +66,8 @@
 		return catwalk
 	return src
 
-/turf/space/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/space/CanZPass(atom/A, direction, climbing = FALSE)
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return 0
@@ -234,18 +235,15 @@
 		for (var/thing in src)
 			var/obj/O = thing	// This might not be an obj.
 			if (isobj(O))
-				SEND_SIGNAL(O, COMSIG_OBJ_HIDE, UNDERFLOOR_INTERACTABLE)
+				SEND_SIGNAL(O, COMSIG_OBJ_HIDE, underfloor_accessibility)
 			if (is_hole && O.simulated)
 				ADD_FALLING_ATOM(O)
 
 /turf/simulated/open/update_dirt()
 	return 0
 
-// override to make sure nothing is hidden
-/turf/simulated/open/levelupdate()
-	underfloor_accessibility = UNDERFLOOR_INTERACTABLE
-	for(var/obj/O in src)
-		SEND_SIGNAL(O, COMSIG_OBJ_HIDE, underfloor_accessibility)
+/turf/simulated/open/get_base_underfloor_accessibility()
+	return UNDERFLOOR_INTERACTABLE
 
 /turf/simulated/open/examine(mob/user, distance, is_adjacent, infix, suffix, show_extended)
 	. = ..()
@@ -271,6 +269,12 @@
 	return
 
 /turf/simulated/open/attackby(obj/item/attacking_item, mob/user)
+	var/obj/item/stack/material/glass/sheets = attacking_item
+	if(istype(sheets))
+		var/singleton/flooring/pane = sheets.get_build_flooring()
+		if(pane?.covers_open_space)
+			return pane.try_build(src, sheets, user)
+
 	if (istype(attacking_item, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
 		if(L)

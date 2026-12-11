@@ -69,7 +69,8 @@
 /obj/item/mech_component/sensors/ripley/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_ENGINEERING)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/engineering(software))
 
 /obj/item/mech_component/chassis/ripley
 	name = "open exosuit chassis"
@@ -130,7 +131,8 @@
 /obj/item/mech_component/sensors/firefighter/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_ENGINEERING)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/engineering(software))
 
 /mob/living/heavy_vehicle/premade/firefighter/sol
 	name = "solarian firefighting exosuit"
@@ -167,7 +169,8 @@
 /obj/item/mech_component/sensors/combatripley/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_WEAPONS)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/weapons(software))
 
 /mob/living/heavy_vehicle/premade/ripley/remote
 	name = "remote power loader"

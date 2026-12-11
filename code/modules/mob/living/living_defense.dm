@@ -42,6 +42,7 @@
 	return BULLET_ACT_HIT
 
 /mob/living/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
+	hitting_projectile.last_hit_wound = null //Discard the last wound in case we previously penetrated through someone.
 	. = ..(hitting_projectile, def_zone, piercing_hit, FALSE)
 	if(. != BULLET_ACT_HIT)
 		return .
@@ -88,7 +89,9 @@
 	//If the projectile has damage and it's not completely blocked, apply it
 	if(damage > 0 && blocked < 100)
 		//Apply the damage to the living mob
-		apply_damage(damage, hitting_projectile.damage_type, def_zone, blocked, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), used_weapon = hitting_projectile, armor_pen = hitting_projectile.armor_penetration)
+		var/damage_result = apply_damage(damage, hitting_projectile.damage_type, def_zone, blocked, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), used_weapon = hitting_projectile, armor_pen = hitting_projectile.armor_penetration)
+		if(istype(damage_result, /datum/wound))
+			hitting_projectile.last_hit_wound = damage_result
 
 		/*### START Other effects of being hit and damaged ###*/
 
@@ -355,11 +358,11 @@
 	src.embedded += O
 	add_verb(src, /mob/proc/yank_out_object)
 
-///This is called when the mob is thrown into a dense turf
+/// Called when a thrown mob hits a dense turf or an anchored solid object.
 /mob/living/proc/turf_collision(var/atom/T, var/speed = THROWFORCE_SPEED_DIVISOR, var/sound_to_play = 'sound/effects/bangtaper.ogg')
 	visible_message(SPAN_DANGER("[src] slams into \the [T]!"))
 	playsound(T, sound_to_play, 50, 1, 1)//so it plays sounds on the turf instead, makes for awesome carps to hull collision and such
-	apply_damage(speed*5, DAMAGE_BRUTE)
+	apply_damage(speed * (iswall(T) ? 5 : 2.5), DAMAGE_BRUTE)
 
 /mob/living/proc/near_wall(var/direction,var/distance=1)
 	var/turf/T = get_step(get_turf(src),direction)

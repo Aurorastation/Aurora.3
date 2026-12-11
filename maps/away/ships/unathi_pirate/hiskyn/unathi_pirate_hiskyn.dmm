@@ -206,10 +206,12 @@
 /area/hiskyn_ship/cargobay)
 "aat" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -552,10 +554,12 @@
 /area/hiskyn_ship/cargobay)
 "abt" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -632,8 +636,7 @@
 /area/hiskyn_ship/bridge)
 "aca" = (
 /obj/structure/machinery/door/airlock/hatch{
-	name = "Trophy Room";
-	req_access = list(210)
+	name = "Trophy Room"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -641,6 +644,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/curtain/black,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark/full,
 /area/hiskyn_ship/cargobay)
 "acb" = (
@@ -891,8 +895,7 @@
 "aev" = (
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge";
-	dir = 1;
-	req_access = list(210)
+	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -902,6 +905,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/bridge)
 "aeI" = (
@@ -989,7 +993,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -1121,9 +1125,9 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/door/airlock/hatch{
-	name = "Engineering";
-	req_access = list(210)
+	name = "Engineering"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/engineering)
 "amx" = (
@@ -1268,10 +1272,10 @@
 	},
 /obj/structure/machinery/door/airlock/command{
 	dir = 4;
-	name = "Captain's Office";
-	req_access = list(210)
+	name = "Captain's Office"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/captain)
 "are" = (
@@ -1435,7 +1439,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -1563,8 +1567,7 @@
 "aBz" = (
 /obj/structure/machinery/door/airlock/medical{
 	name = "Medical Bay";
-	dir = 4;
-	req_access = list(210)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -1578,6 +1581,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/medbay)
 "aBG" = (
@@ -1694,7 +1698,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -24;
 	pixel_y = 28
 	},
@@ -1872,9 +1876,9 @@
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/door/airlock/external{
 	name = "Gunnery";
-	dir = 4;
-	req_access = list(210)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/blaster)
 "aHo" = (
@@ -2404,10 +2408,10 @@
 	},
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Bathroom";
-	req_one_access = list(210)
+	name = "Bathroom"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/bathroom)
 "aVy" = (
@@ -2783,7 +2787,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -3120,6 +3124,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -20;
 	pixel_x = -24
 	},
@@ -3156,7 +3161,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -3226,7 +3231,6 @@
 "fmN" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -22;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -3328,10 +3332,10 @@
 	},
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Port Propulsion";
-	req_access = list(210)
+	name = "Port Propulsion"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/engineering)
 "fBY" = (
@@ -3718,10 +3722,10 @@
 	},
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Starboard Propulsion";
-	req_access = list(210)
+	name = "Starboard Propulsion"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/engineering)
 "hhv" = (
@@ -3761,7 +3765,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = -28
 	},
@@ -3874,10 +3878,12 @@
 /area/hiskyn_ship/thrusts)
 "hIu" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -4182,8 +4188,7 @@
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/door/airlock/external{
 	name = "Battle Bridge";
-	dir = 4;
-	req_access = list(210)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -4196,6 +4201,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/gunmetal,
 /area/hiskyn_ship/cic)
 "jaX" = (
@@ -4735,7 +4741,6 @@
 /area/hiskyn_ship/crew)
 "lBJ" = (
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/lattice/catwalk,
@@ -5345,7 +5350,6 @@
 /area/hiskyn_ship/cic)
 "obd" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(210);
 	name = "Captain's Quarters";
 	dir = 4
 	},
@@ -5356,6 +5360,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/captain)
 "odb" = (
@@ -5444,7 +5449,6 @@
 "osR" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = -20;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -5490,10 +5494,10 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	name = "Central Hallway";
-	req_access = list(210)
+	name = "Central Hallway"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/hallf)
 "oIS" = (
@@ -5613,9 +5617,9 @@
 	},
 /obj/structure/machinery/door/airlock/external{
 	name = "Cargo Storage Module";
-	dir = 4;
-	req_access = list(210)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/cargobay)
 "pvA" = (
@@ -5639,7 +5643,7 @@
 	name = "airlock_hiskyn_dock2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -5862,7 +5866,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -5913,7 +5917,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21
 	},
 /obj/structure/bed/handrail{
@@ -6040,10 +6044,12 @@
 /area/hiskyn_ship/trophy)
 "ruT" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
@@ -6180,10 +6186,10 @@
 	},
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Crew Quarters";
-	req_one_access = list(210)
+	name = "Crew Quarters"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/crew)
 "sgc" = (
@@ -6334,7 +6340,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -6365,13 +6371,13 @@
 /area/hiskyn_ship/bridge)
 "sSP" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6499,6 +6505,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/door/blast/regular/open{
@@ -6685,8 +6692,7 @@
 "upB" = (
 /obj/structure/machinery/door/airlock/command{
 	name = "Francisca";
-	dir = 4;
-	req_access = list(210)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -6700,13 +6706,13 @@
 	icon_state = "4-8"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/hallf)
 "uqk" = (
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Armory";
-	req_one_access = list(210)
+	name = "Armory"
 	},
 /obj/structure/cable/green{
 	d1 = 4;
@@ -6720,6 +6726,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/tiled/dark,
 /area/hiskyn_ship/armory)
 "uqN" = (
@@ -6836,7 +6843,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -7385,7 +7392,6 @@
 /obj/structure/table/reinforced/steel,
 /obj/structure/closet/walllocker/secure{
 	pixel_y = 31;
-	req_access = list(210);
 	name = "Battle Bridge Equipment"
 	},
 /obj/item/clothing/head/helmet/pilot,
@@ -7398,6 +7404,7 @@
 /obj/effect/floor_decal/corner_wide/red{
 	dir = 5
 	},
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/gunmetal,
 /area/hiskyn_ship/cic)
 "yeK" = (

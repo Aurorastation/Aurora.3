@@ -332,6 +332,15 @@
 	if(SEND_SIGNAL(hit_atom, COMSIG_ATOM_PREHITBY, src, throwingdatum) & COMSIG_HIT_PREVENTED)
 		return
 	SEND_SIGNAL(src, COMSIG_MOVABLE_IMPACT, hit_atom, throwingdatum)
+	if(isliving(src) && isobj(hit_atom))
+		var/obj/obstacle = hit_atom
+		if(obstacle.density && obstacle.anchored)
+			var/mob/living/thrown_mob = src
+			var/impact_speed = throwingdatum ? throwingdatum.speed : THROWFORCE_SPEED_DIVISOR
+			if(istype(obstacle, /obj/structure/window))
+				thrown_mob.turf_collision(obstacle, impact_speed, SFX_GLASS_CRACK)
+			else
+				thrown_mob.turf_collision(obstacle, impact_speed)
 	return hit_atom.hitby(src, throwingdatum=throwingdatum, hitpush=hitpush)
 
 //decided whether a movable atom being thrown can pass through the turf it is in.
@@ -595,11 +604,12 @@
 		loc.Exited(src, destination)
 	var/oldloc = loc
 
-	SET_ACTIVE_MOVEMENT(oldloc, NONE, TRUE, null)
+	SET_ACTIVE_MOVEMENT(oldloc, get_dir(oldloc, destination), TRUE, null)
 
 	loc = destination
 	loc.Entered(src, oldloc)
-	Moved(oldloc, get_dir(oldloc, destination), TRUE)
+	// Resolve the packet here so the final cleanup cannot notify listeners twice.
+	RESOLVE_ACTIVE_MOVEMENT
 
 	if(opacity)
 		updateVisibility(src)
@@ -618,6 +628,11 @@
  **/
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
+
+	// Pulling only applies on turfs. Mob swapping must never follow a pulled atom into a container.
+	if(!isturf(loc) && ismob(pulledby))
+		var/mob/puller = pulledby
+		puller.stop_pulling()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
@@ -1238,6 +1253,9 @@
 
 	if(!loc || !newloc)
 		return FALSE
+
+	if(glide_size_override)
+		set_glide_size(glide_size_override)
 
 	if(loc != newloc)
 		if (!(direct & (direct - 1))) //Cardinal move

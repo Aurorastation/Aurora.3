@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/heph_security
+	starting_education = /singleton/education/offship/soldier
 	name = "Hephaestus Asset Protection Agent"
 	short_name = "hephsec"
 	desc = "Crew a Hephaestus asset protection vessel. Ensure the company's operations in the sector stay secure and profitable."
@@ -60,9 +61,10 @@
 			tag.modify_tag_data()
 
 /obj/outfit/admin/heph_security/get_id_access()
-	return list(/datum/access/hephaestus::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/hephaestus::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/heph_security/captain
+	starting_education = /singleton/education/offship/officer
 	name = "Hephaestus Asset Protection Squad Leader"
 	short_name = "hephsec_boss"
 	desc = "Command a Hephaestus asset protection vessel. Ensure that your crew keeps the company's investments in the sector safe, secure and profitable. Keep an eye out for any unions."

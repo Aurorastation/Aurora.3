@@ -104,11 +104,8 @@
 /turf/space/is_space()
 	return 1
 
-// override for space turfs, since they should never hide anything
-/turf/space/levelupdate()
-	underfloor_accessibility = UNDERFLOOR_INTERACTABLE
-	for(var/obj/O in src)
-		SEND_SIGNAL(O, COMSIG_OBJ_HIDE, underfloor_accessibility)
+/turf/space/get_base_underfloor_accessibility()
+	return UNDERFLOOR_INTERACTABLE
 
 /turf/space/can_have_cabling()
 	if (locate(/obj/structure/lattice/catwalk) in src)
@@ -117,6 +114,12 @@
 	return 0
 
 /turf/space/attackby(obj/item/attacking_item, mob/user)
+
+	var/obj/item/stack/material/glass/sheets = attacking_item
+	if(istype(sheets))
+		var/singleton/flooring/pane = sheets.get_build_flooring()
+		if(pane?.covers_open_space)
+			return pane.try_build(src, sheets, user)
 
 	if (istype(attacking_item, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)

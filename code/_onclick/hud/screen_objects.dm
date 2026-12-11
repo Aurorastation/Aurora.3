@@ -69,6 +69,12 @@
 	/// Required for inventory/screen overlays.
 	var/list/object_overlays = list()
 	var/color_changed = FALSE
+	/// Client whose mouse events clear the current equip preview.
+	var/client/preview_client
+
+/atom/movable/screen/inventory/Destroy(force = FALSE)
+	clear_equip_preview()
+	return ..()
 
 /atom/movable/screen/inventory/MouseEntered()
 	..()
@@ -76,11 +82,22 @@
 
 /atom/movable/screen/inventory/MouseExited()
 	..()
+	clear_equip_preview()
+
+/atom/movable/screen/inventory/proc/clear_equip_preview()
 	CutOverlays(object_overlays)
 	object_overlays.Cut()
+	if(preview_client)
+		UnregisterSignal(preview_client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
+		preview_client = null
+
+/atom/movable/screen/inventory/proc/on_preview_mouse_action(datum/source)
+	SIGNAL_HANDLER
+	clear_equip_preview()
 
 /atom/movable/screen/inventory/proc/add_overlays()
-	var/mob/user = hud.mymob
+	clear_equip_preview()
+	var/mob/user = hud?.mymob
 
 	if(hud && user && slot_id)
 		var/obj/item/holding = user.get_active_hand()
@@ -94,7 +111,10 @@
 		else
 			item_overlay.color = "#00ff00"
 		object_overlays += item_overlay
-		AddOverlays(object_overlays)
+		AddOverlays(item_overlay)
+		if(user.client)
+			preview_client = user.client
+			RegisterSignals(preview_client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP), PROC_REF(on_preview_mouse_action))
 
 /atom/movable/screen/inventory/proc/set_color_for(var/set_color, var/set_time)
 	if(color_changed)
@@ -358,6 +378,11 @@
 				usr.client.drop_item()
 
 		if("up hint")
+			if(modifiers["alt"])
+				if(isliving(usr))
+					var/mob/living/looker = usr
+					looker.look_down_open_space(get_turf(looker))
+				return
 			if(modifiers["shift"])
 				if(ishuman(usr))
 					var/mob/living/carbon/human/H = usr

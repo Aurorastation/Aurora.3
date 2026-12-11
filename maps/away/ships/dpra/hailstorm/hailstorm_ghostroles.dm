@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/hailstorm_crew
+	starting_education = /singleton/education/offship/soldier
 	short_name = "hailstorm_crew"
 	name = "Hailstorm Ship Crew"
 	desc = "Crew a People's Volunteer Spacer Militia ship."
@@ -34,9 +35,10 @@
 	r_pocket = /obj/item/storage/wallet/random
 
 /obj/outfit/admin/hailstorm_crew/get_id_access()
-	return list(/datum/access/dpra::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/dpra::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/hailstorm_crew/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "hailstorm_captain"
 	name = "Hailstorm Ship Captain"
 	desc = "Command a People's Volunteer Spacer Militia ship."
@@ -60,6 +62,7 @@
 	back = /obj/item/storage/backpack/satchel/leather
 
 /datum/ghostspawner/human/hailstorm_crew/advisor
+	starting_education = /singleton/education/offship/officer
 	short_name = "hailstorm_advisor"
 	name = "Hailstorm ALA Advisor"
 	desc = "Help train and guide the crew of the Hailstorm as an advisor from the Adhomai Liberation Army."

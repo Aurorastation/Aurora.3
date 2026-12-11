@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/militia_crew
+	starting_education = /singleton/education/offship/soldier
 	short_name = "militia_crew"
 	name = "Militiaman"
 	desc = "Crew the militia ship. Help those that need it, try to keep your slice of space clean and safe of anyone the TCFL and SCC miss - there are people counting on you. Double as a hired gun, to make a few bucks."
@@ -35,9 +36,10 @@
 		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack)
 
 /obj/outfit/admin/militia_crew/get_id_access()
-	return list(/datum/access/external_airlocks::id)
+	return list(/datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/militia_crew/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "militia_crew_captain"
 	name = "Militia Captain"
 	desc = "Captain the militia ship. Help those that need it, try to keep your slice of space clean and safe of anyone the TCFL and SCC miss - there are people counting on you. Double as a hired gun, to make a few bucks."
@@ -60,4 +62,4 @@
 
 /obj/item/card/id/militia_ship
 	name = "militia ship id"
-	access = list(/datum/access/external_airlocks::id)
+	access = list(/datum/access/horizon/external_airlocks::id)

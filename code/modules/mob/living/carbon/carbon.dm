@@ -384,7 +384,7 @@
 					if(src.help_up_offer)
 						M.visible_message(SPAN_NOTICE("[M] grabs onto [src]'s hand and is hoisted up."), \
 											SPAN_NOTICE("You grab onto [src]'s hand and are hoisted up."))
-						if(do_after(M, 0.5 SECONDS))
+						if(do_after(M, 0.5 SECONDS, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 							M.resting = 0
 							src.help_up_offer = 0
 					else
@@ -395,7 +395,7 @@
 							M.adjust_fire_stacks(-1)
 						if(M.on_fire)
 							src.IgniteMob()
-						if(do_after(M, 4 SECONDS))
+						if(do_after(M, 4 SECONDS, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 							M.resting = 0
 
 				else if(istype(tapper))

@@ -1,0 +1,4 @@
+author: "ThegreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Added some safeguards to shuttles to prevent them from appearing on the overmap."

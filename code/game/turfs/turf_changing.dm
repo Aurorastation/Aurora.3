@@ -270,6 +270,14 @@
 		other.zone.remove(other)
 	return 1
 
+/turf/simulated/floor/transport_properties_from(turf/simulated/floor/other)
+	. = ..()
+	if(.)
+		flooring_open_base = other.flooring_open_base
+		if(flooring != other.flooring)
+			change_flooring(other.flooring)
+			update_icon(TRUE)
+
 // Copies this turf to other, overwriting it.
 // Returns a ref to the other turf post-change.
 /turf/proc/copy_turf(turf/other)
@@ -316,15 +324,16 @@
 	other.refresh_turf_lighting_overlays(get_area(src))
 
 /turf/simulated/floor/copy_turf(turf/simulated/floor/other, ignore_air = FALSE)
-	var/singleton/flooring/old_flooring = other.flooring
 	.=..()
-	if(old_flooring && old_flooring != flooring)
-		old_flooring.on_remove(other)
-	other.flooring = flooring
-	if(other.flooring)
-		other.flooring.on_apply(other)
+	var/flooring_changed = other.flooring != flooring
+	other.change_flooring(flooring)
+	other.flooring_open_base = flooring_open_base
+	other.floor_rusted = floor_rusted
+	other.floor_rust_severity = floor_rust_severity
+	other.floor_rust_pattern = floor_rust_pattern
+	other.floor_rust_color = floor_rust_color
 	other.levelupdate()
-	other.update_icon()
+	other.update_icon(flooring_changed)
 	other.refresh_turf_lighting_overlays(get_area(src))
 
 /turf/simulated/wall/shuttle/dark/corner/underlay/copy_turf(turf/simulated/wall/shuttle/dark/corner/underlay/other, ignore_air = FALSE)

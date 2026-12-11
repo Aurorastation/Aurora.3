@@ -160,6 +160,7 @@
 
 /turf/simulated/floor/exoplanet/asteroid/ash
 	name = "ash"
+	icon = 'icons/turf/smooth/ash.dmi'
 	icon_state = "ash"
 	desc = "A fine grey ash. Looks pretty tightly packed."
 	smoothing_flags = SMOOTH_MORE | SMOOTH_BORDER | SMOOTH_NO_CLEAR_ICON
@@ -177,6 +178,7 @@
 
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky
 	name = "rocky ash"
+	icon = 'icons/turf/smooth/rocky_ash.dmi'
 	icon_state = "rockyash"
 	base_icon_state = "rockyash"
 	base_icon = 'icons/turf/smooth/rocky_ash.dmi'

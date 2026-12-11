@@ -220,9 +220,9 @@
 /area/ship/militia_ship)
 "bci" = (
 /obj/structure/machinery/computer/ship/helm{
-	dir = 1;
-	req_access = list(203)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/militia_ship)
 "bdy" = (
@@ -544,11 +544,10 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/structure/machinery/door/window{
-	req_one_access = list(28)
-	},
+/obj/structure/machinery/door/window,
 /obj/structure/curtain/open/shower,
 /obj/item/bikehorn/rubberducky,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled/white,
 /area/ship/militia_ship)
 "fRD" = (
@@ -745,6 +744,7 @@
 /area/ship/militia_ship)
 "iiZ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_shuttle";
 	name = "Port docking controller";
@@ -951,6 +951,7 @@
 	id_tag = "militia_ship_pump"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_ship_sensor";
 	pixel_y = 26
@@ -974,6 +975,7 @@
 /area/ship/militia_ship)
 "mEc" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_shuttle_dock";
 	pixel_y = 24
@@ -1491,10 +1493,10 @@
 "vCD" = (
 /obj/structure/machinery/door/window/northleft{
 	dir = 2;
-	name = "Kitchen";
-	req_access = list(201)
+	name = "Kitchen"
 	},
 /obj/effect/floor_decal/corner/black/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/militia_ship)
 "vDJ" = (
@@ -1509,6 +1511,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "militia_ship_port";
@@ -1642,6 +1645,7 @@
 /area/ship/militia_ship)
 "xcb" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "militia_ship_port";
@@ -1681,6 +1685,7 @@
 /area/ship/militia_ship)
 "xKJ" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_ship_port";
 	pixel_y = 28;

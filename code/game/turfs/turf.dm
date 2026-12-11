@@ -1,5 +1,6 @@
 /turf
-	icon = 'icons/turf/floors.dmi'
+	icon = 'icons/turf/flooring/plating.dmi'
+	icon_state = "plating"
 	level = 1
 	luminosity = 1
 
@@ -574,7 +575,12 @@
 	return is_plating() ? UNDERFLOOR_INTERACTABLE : UNDERFLOOR_HIDDEN
 
 /turf/proc/get_cover_underfloor_accessibility()
-	if(locate(/obj/structure/lattice/catwalk/indoor) in src)
+	for(var/obj/structure/lattice/catwalk/indoor/cover in src)
+		if(QDELETED(cover))
+			continue
+		var/obj/structure/lattice/catwalk/indoor/grate/grate = cover
+		if(istype(grate))
+			return grate.cover_open ? UNDERFLOOR_INTERACTABLE : UNDERFLOOR_HIDDEN
 		return UNDERFLOOR_VISIBLE
 
 /turf/proc/recalculate_underfloor_accessibility()

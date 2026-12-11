@@ -47,7 +47,7 @@
 	icon_state = "incline_center-line"
 
 /obj/effect/decal/exterior_stairs
-	icon = 'icons/obj/structure/urban/ledges.dmi'
+	icon = 'icons/turf/flooring/ledges.dmi'
 	icon_state = "stairs-single"
 
 /obj/effect/decal/exterior_stairs/center

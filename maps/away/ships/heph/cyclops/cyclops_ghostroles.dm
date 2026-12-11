@@ -1,5 +1,6 @@
 //Cyclops Crew
 /datum/ghostspawner/human/cyclops_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "cyclops_crew"
 	name = "Hephaestus Cyclops Mining Crew"
 	desc = "Crew the Hephaestus Mining Vessel."
@@ -59,9 +60,10 @@
 			tag.modify_tag_data()
 
 /obj/outfit/admin/cyclops_crew/get_id_access()
-	return list(/datum/access/hephaestus::id,/datum/access/external_airlocks::id)
+	return list(/datum/access/away/hephaestus::id,/datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/cyclops_crew/security
+	starting_education = /singleton/education/offship/soldier
 	short_name = "cyclops_security"
 	name = "Hephaestus Cyclops Security Officer"
 	desc = "Act as the Hephaestus Mining Vessels Security Officer."
@@ -83,6 +85,7 @@
 	uniform = /obj/item/clothing/under/rank/security/heph
 
 /datum/ghostspawner/human/cyclops_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "cyclops_captain"
 	name = "Hephaestus Cyclops Captain"
 	desc = "Act as the Hephaestus Mining Vessels Captain"
@@ -108,6 +111,7 @@
 	back = /obj/item/storage/backpack/satchel/leather
 
 /datum/ghostspawner/human/cyclops_crew/engineer
+	starting_education = /singleton/education/offship/engineer
 	short_name = "cyclops_engineer"
 	name = "Hephaestus Cyclops Engineer"
 	desc = "Act as the Hephaestus Mining Vessels sole Engineer."

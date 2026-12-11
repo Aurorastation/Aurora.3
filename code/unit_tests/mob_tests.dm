@@ -88,9 +88,38 @@
 
 /mob/living/test/langchat
 	var/list/overhead_listeners
+	var/list/overhead_styles
+	var/datum/say_message/last_message
 
 /mob/living/test/langchat/langchat_say_message(datum/say_message/msg, list/mob/listeners, override_color, animation_style, list/additional_styles)
 	overhead_listeners = listeners.Copy()
+	overhead_styles = additional_styles.Copy()
+	last_message = msg
+
+/datum/unit_test/megaspeakers
+	name = "MOB: Exosuit megaspeakers enlarge pilot speech"
+	groups = list("mob", "speech")
+
+/datum/unit_test/megaspeakers/start_test()
+	var/turf/location = get_turf(pick(GLOB.tdome1))
+	var/mob/living/heavy_vehicle/premade/ripley/mech = new(location)
+	var/mob/living/test/langchat/pilot = new(mech)
+	pilot.say("Testing speakers.")
+	if(pilot.last_message.font_size || ("langchat_announce" in pilot.overhead_styles))
+		TEST_FAIL("Disabled megaspeakers enlarged pilot speech.")
+	mech.loudening = TRUE
+	pilot.say("Testing speakers.")
+	if(pilot.last_message.font_size != FONT_SIZE_LARGE || !("langchat_announce" in pilot.overhead_styles))
+		TEST_FAIL("Enabled megaspeakers did not enlarge both chat and overhead speech.")
+	mech.loudening = FALSE
+	pilot.say("Testing speakers.")
+	if(pilot.last_message.font_size || ("langchat_announce" in pilot.overhead_styles))
+		TEST_FAIL("Disabling megaspeakers did not restore ordinary speech.")
+	qdel(pilot)
+	qdel(mech)
+	if(!reported)
+		TEST_PASS("Megaspeakers enlarge pilot speech only while enabled.")
+	return TRUE
 
 /datum/unit_test/langchat_hearing
 	name = "MOB: Overhead speech respects hearing eligibility"
@@ -694,6 +723,30 @@
 		TEST_PASS("All modules had valid icon states")
 
 	return 1
+
+/datum/unit_test/brain_traumatic_damage_limits
+	name = "ORGANS: Brain traumatic damage limits"
+	groups = list("mob")
+
+/datum/unit_test/brain_traumatic_damage_limits/start_test()
+	var/obj/item/organ/internal/brain/brain = new(null)
+	brain.set_max_damage(200)
+
+	TEST_ASSERT_EQUAL(brain.damage_reduction, 0.5, "The brain did not use the standard internal organ damage reduction.")
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(100), 20, "A traumatic hit exceeded ten percent of the brain's maximum health.")
+
+	brain.set_damage(90)
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 10, "Traumatic damage was not limited by the fifty percent total ceiling.")
+
+	brain.set_damage(100)
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 0, "Traumatic damage exceeded the fifty percent total ceiling.")
+
+	brain.take_internal_damage(20)
+	TEST_ASSERT_EQUAL(brain.get_damage(), 120, "Direct internal brain damage was incorrectly limited by the traumatic damage ceiling.")
+
+	qdel(brain)
+	TEST_PASS("Brain trauma is reduced, limited per hit, and capped without limiting direct internal damage.")
+	return TRUE
 
 #undef IMMUNE
 #undef SUCCESS

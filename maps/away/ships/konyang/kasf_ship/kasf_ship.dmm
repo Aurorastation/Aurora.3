@@ -63,23 +63,27 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/atmos)
+"ar" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 4;
+	pixel_x = 24;
+	id = "kasf_co2_blast_port";
+	name = "CO2 Tank Shutters"
+	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/plating,
+/area/ship/kasf_corvette/portthrust)
 "av" = (
 /obj/effect/shuttle_landmark/kasf_corvette/nav5,
 /turf/template_noop,
 /area/space)
-"aw" = (
-/obj/structure/machinery/door/airlock/highsecurity{
-	name = "Primary Armament";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/starboardwep)
 "ax" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
@@ -100,6 +104,21 @@
 	},
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/starboardthrust)
+"aF" = (
+/obj/structure/table/rack,
+/obj/item/ship_ammunition/grauwolf_bundle/ap,
+/obj/item/ship_ammunition/grauwolf_bundle/ap,
+/obj/item/ship_ammunition/grauwolf_bundle/ap,
+/obj/structure/machinery/door/window/eastleft{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/outline/red,
+/obj/structure/sign/securearea{
+	pixel_y = -32
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardwep)
 "aH" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -114,6 +133,22 @@
 	shuttle_tag = "KASF Shuttle"
 	},
 /obj/structure/lattice/catwalk/indoor,
+/turf/simulated/floor/plating,
+/area/shuttle/kasf_shuttle)
+"aI" = (
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
+	dir = 4
+	},
+/obj/structure/machinery/door/window/eastright{
+	dir = 1
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/plating,
 /area/shuttle/kasf_shuttle)
 "aM" = (
@@ -138,6 +173,26 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/mainhall)
+"bc" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 4;
+	pixel_x = 24;
+	pixel_y = 8;
+	id = "starboard_warehouse_shutters";
+	name = "Starboard Warehouse Shutters"
+	},
+/obj/effect/floor_decal/corner_wide/yellow{
+	dir = 6
+	},
+/obj/effect/floor_decal/industrial/warning/corner,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled,
+/area/ship/kasf_corvette/starboardhangarfoyer)
 "be" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/hangar)
@@ -193,6 +248,20 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/hangar)
+"bx" = (
+/obj/structure/machinery/door/airlock/command/gold{
+	name = "Command Center"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	id = "kasf_cic_lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/cic)
 "by" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
 /turf/simulated/wall/shuttle/space_ship/mercenary,
@@ -476,6 +545,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
+"db" = (
+/obj/structure/table/rack,
+/obj/item/ship_ammunition/grauwolf_bundle,
+/obj/item/ship_ammunition/grauwolf_bundle,
+/obj/item/ship_ammunition/grauwolf_bundle,
+/obj/structure/machinery/door/window/eastright{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/outline/red,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardwep)
 "de" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
@@ -609,6 +690,24 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/mainhall)
+"dN" = (
+/obj/structure/machinery/door/airlock/hatch{
+	dir = 4;
+	name = "Atmospherics"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/atmos)
 "dP" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
@@ -787,23 +886,6 @@
 /obj/structure/flora/pottedplant/woodyshrubbloom,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/mainhall)
-"eR" = (
-/obj/structure/machinery/door/airlock/command/gold{
-	name = "Command Center";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	id = "kasf_cic_lockdown"
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/cic)
 "eS" = (
 /obj/structure/machinery/light,
 /obj/effect/floor_decal/industrial/outline/blue,
@@ -842,6 +924,21 @@
 /obj/effect/decal/cleanable/blood/drip/oil,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/portwep)
+"fg" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/security/gold{
+	dir = 4;
+	name = "Armory"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/armory)
 "fh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -862,6 +959,30 @@
 /obj/effect/floor_decal/industrial/warning/corner,
 /turf/simulated/floor/tiled/dark,
 /area/ship/kasf_corvette/engie)
+"fj" = (
+/obj/effect/floor_decal/spline/plain/white{
+	dir = 6
+	},
+/obj/structure/machinery/light/small/emergency{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
+/obj/structure/machinery/computer/ship/targeting/terminal{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
+/turf/simulated/floor/carpet/rubber,
+/area/ship/kasf_corvette/portwep)
+"fo" = (
+/obj/structure/machinery/door/airlock/medical{
+	name = "Operating Theatre"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/medbay)
 "fu" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#5b5b5b";
@@ -928,22 +1049,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/starboardhangarfoyer)
-"fG" = (
-/obj/effect/floor_decal/spline/plain/white{
-	dir = 6
-	},
-/obj/structure/machinery/light/small/emergency{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 1;
-	req_access = list(218)
-	},
-/turf/simulated/floor/carpet/rubber,
-/area/ship/kasf_corvette/portwep)
 "fK" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -993,6 +1101,7 @@
 	frequency = 2502
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -1120,6 +1229,21 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/kasf_corvette/mess)
+"gy" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	name = "Port Thruster Pod Access";
+	open_duration = 20
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/portthrust)
 "gz" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
 	dir = 8
@@ -1189,6 +1313,23 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/starboardthrust)
+"gR" = (
+/obj/structure/machinery/door/airlock/command/gold{
+	name = "Command Center"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	id = "kasf_cic_lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/cic)
 "gU" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
@@ -1298,6 +1439,21 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/starboardwep)
+"hE" = (
+/obj/structure/machinery/door/airlock/glass_security{
+	name = "Holding Area";
+	id_tag = "kasf_brig_bolts"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	id = "kasf_brig_lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/brig)
 "hG" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
@@ -1309,24 +1465,19 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/mainhall)
-"hK" = (
-/obj/structure/machinery/door/airlock/hatch{
-	dir = 4;
-	name = "Atmospherics";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
+"hI" = (
+/obj/structure/machinery/door/airlock/highsecurity{
+	name = "Secondary Armament Munitions Bay"
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/cable{
-	icon_state = "4-8"
+	icon_state = "1-2"
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/atmos)
+/area/ship/kasf_corvette/portwep)
 "hL" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
@@ -1335,7 +1486,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -24
 	},
@@ -1360,6 +1511,24 @@
 /obj/effect/decal/cleanable/blood/drip/oil,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/hangar)
+"hW" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/command/gold{
+	dir = 4;
+	name = "Captain's Quarters"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/captain)
 "hX" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
@@ -1447,6 +1616,18 @@
 "iv" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/portwep)
+"iC" = (
+/obj/structure/machinery/door/airlock/command/gold{
+	dir = 4;
+	name = "Command Center"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/door/blast/regular/open{
+	id = "kasf_cic_lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/cic)
 "iO" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/firedoor/noid,
@@ -1500,6 +1681,16 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/kasf_corvette/mess)
+"iX" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	open_duration = 20;
+	name = "Starboard Thruster Pod Access"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardhangarfoyer)
 "iZ" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
 /turf/simulated/wall/shuttle/space_ship/mercenary,
@@ -1562,7 +1753,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -26;
 	req_access = list(218)
@@ -1599,23 +1790,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
-"jH" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	name = "Starboard Hangar Foyer";
-	door_color = "#475057";
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/door/firedoor/multi_tile{
-	req_one_access = null
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/starboardhangarfoyer)
 "jJ" = (
 /obj/structure/bed/stool/chair/sofa/left/beige,
 /obj/structure/machinery/button/remote/blast_door{
@@ -1735,18 +1909,6 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/mainhall)
-"kP" = (
-/obj/effect/floor_decal/corner_wide/dark_blue/full,
-/obj/structure/machinery/recharger/wallcharger{
-	pixel_x = 4;
-	pixel_y = -24
-	},
-/obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 1;
-	req_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/cic)
 "kT" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/external{
@@ -1849,12 +2011,22 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -26;
 	req_access = list(218)
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/porthangarfoyer)
+"lF" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	name = "Port Thruster Pod Access";
+	open_duration = 20
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/porthangarfoyer)
 "lG" = (
@@ -2019,7 +2191,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -23;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -2038,24 +2209,22 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/forehall)
-"mu" = (
+"mv" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/cable{
-	icon_state = "4-8"
+	icon_state = "1-2"
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	open_duration = 20;
+	name = "Starboard Thruster Pod Access"
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/command/gold{
-	dir = 4;
-	name = "Captain's Quarters";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/captain)
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardthrust)
 "mx" = (
 /obj/structure/machinery/light/small/emergency{
 	dir = 4
@@ -2069,33 +2238,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardwep)
-"mz" = (
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/closet/crate,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/steel/full,
-/obj/item/stack/material/plasteel/full,
-/obj/item/stack/rods/full,
-/obj/item/stack/material/glass/reinforced/full,
-/obj/item/stack/material/glass/full,
-/obj/structure/machinery/light,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 8;
-	pixel_x = -24;
-	pixel_y = 8;
-	id = "mechbay_shutters";
-	name = "Mechbay Garage Shutters";
-	req_one_access = list(218)
-	},
-/obj/item/circuitboard/exosystem/engineering,
-/obj/item/circuitboard/exosystem/medical,
-/obj/item/circuitboard/exosystem/utility,
-/obj/item/circuitboard/exosystem/weapons,
-/obj/item/stack/material/lead/full,
-/obj/item/stack/material/aluminium/full,
-/obj/item/stack/material/plastic/full,
-/turf/simulated/floor/carpet/rubber,
-/area/ship/kasf_corvette/engie)
 "mG" = (
 /obj/structure/machinery/ship_weapon/grauwolf{
 	pixel_x = -32;
@@ -2134,23 +2276,6 @@
 /obj/structure/ship_weapon_dummy,
 /turf/simulated/floor/reinforced/airless,
 /area/ship/kasf_corvette/portwep)
-"mW" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 4;
-	pixel_x = 24;
-	id = "kasf_co2_blast_port";
-	name = "CO2 Tank Shutters";
-	req_one_access = list(218)
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/ship/kasf_corvette/portthrust)
 "mZ" = (
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/portthrust)
@@ -2300,23 +2425,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/kasf_shuttle)
-"nJ" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 8;
-	pixel_x = -24;
-	id = "kasf_co2_blast_starboard";
-	name = "CO2 Tank Shutters";
-	req_one_access = list(218)
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/ship/kasf_corvette/starboardthrust)
 "nP" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -2325,6 +2433,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -4
 	},
@@ -2341,19 +2450,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/kasf_shuttle)
-"nQ" = (
-/obj/structure/machinery/door/airlock/highsecurity{
-	name = "Secondary Armament Munitions Bay";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/portwep)
 "nU" = (
 /obj/structure/machinery/body_scanconsole{
 	dir = 4
@@ -2375,16 +2471,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/mainhall)
-"ob" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	name = "Port Thruster Pod Access";
-	open_duration = 20;
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/porthangarfoyer)
 "od" = (
 /obj/effect/floor_decal/spline/plain/white{
 	dir = 5
@@ -2451,6 +2537,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/mainhall)
+"or" = (
+/obj/structure/machinery/door/airlock/highsecurity{
+	name = "Primary Armament"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/starboardwep)
 "ou" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 1
@@ -2462,16 +2561,6 @@
 /obj/structure/machinery/light,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/atmos)
-"oB" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	name = "Port Thruster Pod Access";
-	open_duration = 20;
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/portthrust)
 "oC" = (
 /obj/structure/machinery/power/apc/west{
 	req_access = list(218)
@@ -2502,6 +2591,24 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/cryo)
+"oL" = (
+/obj/structure/machinery/door/airlock/hatch{
+	dir = 4;
+	name = "Engineering"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/engie)
 "oO" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
@@ -2739,26 +2846,6 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/engie)
-"qy" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 4;
-	pixel_x = 24;
-	pixel_y = 8;
-	id = "starboard_warehouse_shutters";
-	name = "Starboard Warehouse Shutters";
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/corner_wide/yellow{
-	dir = 6
-	},
-/obj/effect/floor_decal/industrial/warning/corner,
-/turf/simulated/floor/tiled,
-/area/ship/kasf_corvette/starboardhangarfoyer)
 "qD" = (
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
@@ -2795,21 +2882,6 @@
 /obj/effect/decal/cleanable/blood/drip/oil,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/portwep)
-"qM" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	name = "Port Hangar Foyer";
-	door_color = "#475057";
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/corner_wide/dark_blue{
-	dir = 9
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/firedoor/multi_tile{
-	req_one_access = null
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/porthangarfoyer)
 "qN" = (
 /obj/structure/closet/crate/bin{
 	name = "trashbin";
@@ -2910,6 +2982,29 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/kasf_corvette/mess)
+"rc" = (
+/obj/effect/floor_decal/corner_wide/dark_blue/full{
+	dir = 1
+	},
+/obj/effect/floor_decal/industrial/warning/corner,
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 4;
+	pixel_x = 24;
+	pixel_y = 8;
+	id = "port_warehouse_shutters";
+	name = "Port Warehouse Shutters"
+	},
+/obj/structure/closet/crate/bin{
+	name = "trashbin";
+	pixel_y = 8
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled,
+/area/ship/kasf_corvette/porthangarfoyer)
 "rd" = (
 /obj/effect/floor_decal/spline/plain/white{
 	dir = 9
@@ -3072,22 +3167,6 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/portthrust)
-"rU" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	open_duration = 20;
-	name = "Starboard Thruster Pod Access";
-	req_one_access = list(218)
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardthrust)
 "rZ" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -3107,7 +3186,6 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	pixel_y = -18;
-	dir = 1;
 	frequency = 1380;
 	name = "\improper KASF Shuttle docking port controller";
 	id_tag = "kasf_shuttle_dock"
@@ -3126,16 +3204,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
-"sk" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	open_duration = 20;
-	name = "Starboard Thruster Pod Access";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardhangarfoyer)
 "sq" = (
 /obj/structure/weightlifter,
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -3249,7 +3317,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = -18;
 	pixel_x = -6
 	},
@@ -3367,21 +3434,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/forehall)
-"tS" = (
-/obj/structure/table/rack,
-/obj/item/ship_ammunition/grauwolf_bundle/ap,
-/obj/item/ship_ammunition/grauwolf_bundle/ap,
-/obj/item/ship_ammunition/grauwolf_bundle/ap,
-/obj/structure/machinery/door/window/eastleft{
-	dir = 8;
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/obj/structure/sign/securearea{
-	pixel_y = -32
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardwep)
 "tT" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
@@ -3393,41 +3445,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/mess)
-"tU" = (
-/obj/structure/machinery/door/airlock/glass{
-	name = "Port Thruster";
-	req_one_access = list(218);
-	door_color = "#475057"
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/portthrust)
-"ub" = (
-/obj/effect/floor_decal/corner_wide/yellow{
-	dir = 9
-	},
-/obj/effect/floor_decal/industrial/warning/corner{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_y = 8;
-	pixel_x = -24;
-	dir = 8;
-	id = "port_warehouse_shutters";
-	name = "Port Warehouse Shutters";
-	req_one_access = list(218)
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/ship/kasf_corvette/porthangarfoyer)
 "uc" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
@@ -3471,6 +3488,7 @@
 /area/ship/kasf_corvette/starboardhangarfoyer)
 "uo" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3486,6 +3504,45 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/mainhall)
+"up" = (
+/obj/effect/floor_decal/spline/plain/white{
+	dir = 10
+	},
+/obj/structure/machinery/light/small/emergency{
+	dir = 8
+	},
+/obj/structure/railing/mapped,
+/obj/structure/machinery/computer/ship/targeting/terminal{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
+/turf/simulated/floor/carpet/rubber,
+/area/ship/kasf_corvette/starboardwep)
+"us" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/airlock/security/gold{
+	name = "EVA"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/armory)
+"ux" = (
+/obj/structure/machinery/power/smes/buildable/third_party_shuttle,
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_y = -18;
+	pixel_x = -8;
+	id = "reactor_lockdown";
+	name = "Reactor Blast Doors"
+	},
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/carpet/rubber,
+/area/ship/kasf_corvette/engie)
 "uy" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/black,
@@ -3509,21 +3566,6 @@
 /obj/structure/lattice/catwalk,
 /turf/space,
 /area/ship/kasf_corvette/exterior)
-"uH" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/security/gold{
-	dir = 4;
-	name = "Armory";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/armory)
 "uI" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/porthangarfoyer)
@@ -3699,21 +3741,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/engie)
-"vI" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	name = "Port Thruster Pod Access";
-	open_duration = 20;
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/portthrust)
 "vL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -3782,6 +3809,18 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/mess)
+"wo" = (
+/obj/structure/machinery/door/airlock/glass{
+	name = "Port Thruster";
+	door_color = "#475057"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/portthrust)
 "wr" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/polarized/firedoor{
 	id = "operating_theatre_tint"
@@ -3810,7 +3849,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -23;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -3825,18 +3863,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/kasf_corvette/atmos)
-"wF" = (
-/obj/structure/table/rack,
-/obj/item/ship_ammunition/grauwolf_bundle,
-/obj/item/ship_ammunition/grauwolf_bundle,
-/obj/item/ship_ammunition/grauwolf_bundle,
-/obj/structure/machinery/door/window/eastright{
-	dir = 8;
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardwep)
 "wK" = (
 /obj/structure/machinery/media/jukebox{
 	anchored = 1
@@ -3969,19 +3995,6 @@
 	},
 /turf/simulated/floor/lino,
 /area/ship/kasf_corvette/mess)
-"xO" = (
-/obj/structure/machinery/door/airlock/highsecurity{
-	name = "Secondary Armament";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/portwep)
 "xQ" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/railing/mapped{
@@ -3994,21 +4007,6 @@
 /obj/effect/floor_decal/spline/fancy/wood,
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/captain)
-"xS" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	name = "Port Thruster Pod Access";
-	open_duration = 20;
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/porthangarfoyer)
 "xW" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/light{
@@ -4208,7 +4206,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28;
 	req_access = list(218)
@@ -4285,16 +4283,6 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled/white,
-/area/ship/kasf_corvette/medbay)
-"yQ" = (
-/obj/structure/machinery/door/airlock/medical{
-	name = "Operating Theatre";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/medbay)
 "yY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4374,6 +4362,23 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
+"zo" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 8;
+	pixel_x = -24;
+	id = "kasf_co2_blast_starboard";
+	name = "CO2 Tank Shutters"
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/plating,
+/area/ship/kasf_corvette/starboardthrust)
 "zu" = (
 /obj/structure/machinery/light/small/emergency{
 	dir = 4
@@ -4655,6 +4660,20 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/washroom)
+"AV" = (
+/obj/structure/machinery/door/airlock/hatch{
+	name = "Reactor Compartment"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	id = "reactor_lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/engie)
 "AW" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
@@ -4792,21 +4811,6 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/mess)
-"BB" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	open_duration = 20;
-	name = "Starboard Thruster Pod Access";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardhangarfoyer)
 "BG" = (
 /obj/effect/floor_decal/corner_wide/green/full{
 	dir = 1
@@ -4832,15 +4836,6 @@
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/atmos)
-"BN" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/airlock/security/gold{
-	name = "EVA";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/armory)
 "BQ" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 5
@@ -4865,7 +4860,6 @@
 /area/ship/kasf_corvette/atmos)
 "BT" = (
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = -18;
 	pixel_x = -6
 	},
@@ -4944,18 +4938,6 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/atmos)
-"Ch" = (
-/obj/structure/machinery/door/airlock/glass{
-	name = "Starboard Thruster";
-	req_one_access = list(218);
-	door_color = "#475057"
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/starboardthrust)
 "Cr" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/cable{
@@ -4982,6 +4964,29 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/kasf_shuttle)
+"CE" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	dir = 2;
+	name = "Hangar";
+	door_color = "#475057"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/firedoor/multi_tile{
+	req_one_access = null;
+	dir = 2
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/hangar)
 "CM" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/medbay)
@@ -5011,6 +5016,16 @@
 /obj/item/storage/toolbox/mechanical,
 /obj/item/multitool,
 /turf/simulated/floor/carpet/rubber,
+/area/ship/kasf_corvette/starboardwep)
+"CS" = (
+/obj/structure/table/rack,
+/obj/item/ship_ammunition/grauwolf_bundle,
+/obj/item/ship_ammunition/grauwolf_bundle,
+/obj/item/ship_ammunition/grauwolf_bundle,
+/obj/structure/machinery/door/window/eastleft,
+/obj/effect/floor_decal/industrial/outline/red,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardwep)
 "CU" = (
 /obj/structure/machinery/appliance/cooker/oven,
@@ -5085,6 +5100,31 @@
 	},
 /turf/simulated/floor/lino,
 /area/ship/kasf_corvette/mess)
+"Dm" = (
+/obj/effect/floor_decal/corner_wide/dark_blue/full{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 8
+	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 8;
+	pixel_x = -24;
+	pixel_y = 8;
+	id = "starboard_warehouse_shutters";
+	name = "Starboard Warehouse Shutters"
+	},
+/obj/structure/closet/crate/bin{
+	name = "trashbin";
+	pixel_y = 8
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled,
+/area/ship/kasf_corvette/starboardhangarfoyer)
 "Dr" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/cable{
@@ -5126,26 +5166,47 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/hangar)
+"DB" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	dir = 2;
+	name = "Hangar";
+	door_color = "#475057"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/firedoor/multi_tile{
+	req_one_access = null;
+	dir = 2
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/hangar)
+"DC" = (
+/obj/effect/floor_decal/corner_wide/dark_blue/full,
+/obj/structure/machinery/recharger/wallcharger{
+	pixel_x = 4;
+	pixel_y = -24
+	},
+/obj/structure/machinery/computer/ship/helm/terminal{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/cic)
 "DF" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 1
 	},
 /obj/effect/floor_decal/spline/plain/blue,
 /turf/simulated/floor/carpet/rubber,
-/area/ship/kasf_corvette/cic)
-"DG" = (
-/obj/effect/floor_decal/corner_wide/dark_blue/full{
-	dir = 4
-	},
-/obj/structure/machinery/recharger/wallcharger{
-	pixel_x = 4;
-	pixel_y = -24
-	},
-/obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 1;
-	req_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/cic)
 "DH" = (
 /obj/structure/lattice/catwalk,
@@ -5206,6 +5267,16 @@
 	},
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/portwep)
+"DR" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	open_duration = 20;
+	name = "Starboard Thruster Pod Access"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardthrust)
 "DS" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/siphon/on/atmos{
 	dir = 1;
@@ -5297,6 +5368,7 @@
 	frequency = 2502
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -5416,9 +5488,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/machinery/vending/robotics{
-	req_access = null
-	},
+/obj/structure/machinery/vending/robotics,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/engie)
 "Fa" = (
@@ -5440,6 +5510,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -5636,16 +5707,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/porthangarfoyer)
-"FV" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/external{
-	open_duration = 20;
-	name = "Starboard Thruster Pod Access";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardthrust)
 "FW" = (
 /obj/structure/sink{
 	dir = 8;
@@ -5738,18 +5799,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/hangar)
-"GA" = (
-/obj/effect/floor_decal/corner_wide/dark_blue{
-	dir = 5
-	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 1
-	},
-/obj/structure/machinery/computer/ship/helm/terminal{
-	req_access = list(218)
-	},
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/kasf_shuttle)
 "GD" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/cable{
@@ -5786,6 +5835,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -5794,6 +5844,23 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/starboardhangarfoyer)
+"GU" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/door/airlock/command{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/dorm)
 "GX" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -5959,6 +6026,19 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/space,
 /area/ship/kasf_corvette/exterior)
+"HQ" = (
+/obj/structure/machinery/door/airlock/highsecurity{
+	name = "Primary Armament Munitions Bay"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/starboardwep)
 "HV" = (
 /obj/structure/table/standard,
 /obj/structure/machinery/light,
@@ -6006,6 +6086,7 @@
 /area/ship/kasf_corvette/medbay)
 "Ia" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -6081,6 +6162,7 @@
 /area/ship/kasf_corvette/brig)
 "Io" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -6129,6 +6211,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -6157,29 +6240,6 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/shuttle/kasf_shuttle)
-"IK" = (
-/obj/effect/floor_decal/corner_wide/dark_blue/full{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/warning/corner,
-/obj/structure/machinery/light{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 4;
-	pixel_x = 24;
-	pixel_y = 8;
-	id = "port_warehouse_shutters";
-	name = "Port Warehouse Shutters";
-	req_one_access = list(218)
-	},
-/obj/structure/closet/crate/bin{
-	name = "trashbin";
-	pixel_y = 8
-	},
-/turf/simulated/floor/tiled,
-/area/ship/kasf_corvette/porthangarfoyer)
 "IM" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
@@ -6208,6 +6268,26 @@
 /obj/effect/floor_decal/corner/green/diagonal,
 /turf/simulated/floor/tiled/white,
 /area/ship/kasf_corvette/cryo)
+"IS" = (
+/obj/structure/table/steel,
+/obj/structure/machinery/alarm/north{
+	req_one_access = list(218)
+	},
+/obj/effect/floor_decal/corner_wide/dark_blue{
+	dir = 5
+	},
+/obj/item/radio{
+	pixel_y = 10
+	},
+/obj/item/radio{
+	pixel_y = 10
+	},
+/obj/item/binoculars,
+/obj/item/binoculars{
+	pixel_y = 5
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/cic)
 "IT" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -6269,6 +6349,19 @@
 /obj/structure/machinery/r_n_d/material_silo,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/engie)
+"Jp" = (
+/obj/structure/machinery/door/airlock/highsecurity{
+	name = "Secondary Armament"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/portwep)
 "Jq" = (
 /obj/structure/cable{
 	icon_state = "1-4"
@@ -6312,18 +6405,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/captain)
-"Ju" = (
-/obj/structure/machinery/door/airlock/command/gold{
-	dir = 4;
-	name = "Command Center";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/door/blast/regular/open{
-	id = "kasf_cic_lockdown"
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/cic)
 "Jz" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/floor_decal/industrial/loading/yellow{
@@ -6385,21 +6466,6 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/ship/kasf_corvette/forehall)
-"JY" = (
-/obj/structure/machinery/door/airlock/glass_security{
-	name = "Holding Area";
-	req_one_access = list(218);
-	id_tag = "kasf_brig_bolts"
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	id = "kasf_brig_lockdown"
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/brig)
 "Ke" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -6558,31 +6624,16 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/mainhall)
-"Li" = (
-/obj/effect/floor_decal/corner_wide/dark_blue/full{
-	dir = 8
+"La" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	name = "Port Thruster Pod Access";
+	open_duration = 20
 	},
-/obj/effect/floor_decal/industrial/warning/corner{
-	dir = 8
-	},
-/obj/structure/machinery/light{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 8;
-	pixel_x = -24;
-	pixel_y = 8;
-	id = "starboard_warehouse_shutters";
-	name = "Starboard Warehouse Shutters";
-	req_one_access = list(218)
-	},
-/obj/structure/closet/crate/bin{
-	name = "trashbin";
-	pixel_y = 8
-	},
-/turf/simulated/floor/tiled,
-/area/ship/kasf_corvette/starboardhangarfoyer)
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/portthrust)
 "Lj" = (
 /obj/structure/machinery/appliance/cooker/stove,
 /obj/structure/sink/kitchen{
@@ -6615,22 +6666,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/hangar)
-"Lv" = (
-/obj/structure/machinery/power/smes/buildable/third_party_shuttle,
-/obj/structure/machinery/light{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_y = -18;
-	pixel_x = -8;
-	id = "reactor_lockdown";
-	name = "Reactor Blast Doors";
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/carpet/rubber,
-/area/ship/kasf_corvette/engie)
 "Lw" = (
 /obj/effect/shuttle_landmark/kasf_corvette/nav1,
 /turf/template_noop,
@@ -6782,23 +6817,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/mainhall)
-"Mi" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/door/airlock/command{
-	dir = 4;
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/dorm)
 "Ml" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -6822,20 +6840,6 @@
 /obj/item/reagent_containers/food/drinks/dry_ramen,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/porthangarfoyer)
-"Ms" = (
-/obj/structure/machinery/door/airlock/hatch{
-	name = "Reactor Compartment";
-	req_one_access = list(218)
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	id = "reactor_lockdown"
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/engie)
 "Mx" = (
 /obj/effect/floor_decal/corner_wide/yellow{
 	dir = 6
@@ -6895,29 +6899,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/kasf_shuttle)
-"MY" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	name = "Hangar";
-	door_color = "#475057";
-	req_one_access = list(218)
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/firedoor/multi_tile{
-	req_one_access = null;
-	dir = 2
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/hangar)
 "MZ" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/firedoor/noid,
@@ -7064,6 +7045,24 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/mess)
+"NK" = (
+/obj/structure/machinery/door/airlock/security{
+	dir = 4;
+	name = "Security"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/brig)
 "NO" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
@@ -7076,6 +7075,36 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/forehall)
+"NQ" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	name = "Port Hangar Foyer";
+	door_color = "#475057"
+	},
+/obj/effect/floor_decal/corner_wide/dark_blue{
+	dir = 9
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/firedoor/multi_tile{
+	req_one_access = null
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/porthangarfoyer)
+"NR" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	open_duration = 20;
+	name = "Starboard Thruster Pod Access"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardhangarfoyer)
 "NT" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 4
@@ -7098,6 +7127,17 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/ship/kasf_corvette/armory)
+"Oa" = (
+/obj/effect/floor_decal/corner_wide/dark_blue{
+	dir = 5
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 1
+	},
+/obj/structure/machinery/computer/ship/helm/terminal,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/kasf_shuttle)
 "Of" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
@@ -7112,6 +7152,19 @@
 	dir = 8
 	},
 /area/ship/kasf_corvette/hangar)
+"Ol" = (
+/obj/structure/table/rack,
+/obj/item/ship_ammunition/grauwolf_bundle/ap,
+/obj/item/ship_ammunition/grauwolf_bundle/ap,
+/obj/item/ship_ammunition/grauwolf_bundle/ap,
+/obj/structure/machinery/door/window/eastright,
+/obj/effect/floor_decal/industrial/outline/red,
+/obj/structure/sign/securearea{
+	pixel_y = -32
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/starboardwep)
 "Os" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/floor_decal/industrial/loading/yellow{
@@ -7246,7 +7299,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28;
 	req_access = list(218)
@@ -7349,6 +7402,21 @@
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/starboardhangarfoyer)
+"Pw" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/external{
+	name = "Port Thruster Pod Access";
+	open_duration = 20
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/porthangarfoyer)
 "Py" = (
 /obj/structure/machinery/power/apc/south{
 	req_access = list(218)
@@ -7514,7 +7582,7 @@
 	name = "airlock_kasf_dock_starboard"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28;
 	req_access = list(218)
@@ -7528,29 +7596,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/starboardhangarfoyer)
-"QG" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	name = "Hangar";
-	door_color = "#475057";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/firedoor/multi_tile{
-	req_one_access = null;
-	dir = 2
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/hangar)
 "QL" = (
 /obj/structure/machinery/bodyscanner{
 	dir = 8
@@ -7594,31 +7639,12 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/dorm)
-"QV" = (
-/obj/structure/table/steel,
-/obj/structure/machinery/alarm/north{
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/corner_wide/dark_blue{
-	dir = 5
-	},
-/obj/item/radio/off{
-	pixel_y = 10
-	},
-/obj/item/radio/off{
-	pixel_y = 10
-	},
-/obj/item/binoculars,
-/obj/item/binoculars{
-	pixel_y = 5
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/cic)
 "Ra" = (
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 27;
 	pixel_x = -37
 	},
@@ -7644,6 +7670,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -7695,6 +7722,29 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/reinforced/airless,
 /area/shuttle/kasf_shuttle)
+"Ro" = (
+/obj/effect/floor_decal/corner_wide/yellow{
+	dir = 9
+	},
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_y = 8;
+	pixel_x = -24;
+	dir = 8;
+	id = "port_warehouse_shutters";
+	name = "Port Warehouse Shutters"
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled,
+/area/ship/kasf_corvette/porthangarfoyer)
 "Rs" = (
 /obj/structure/table/rack,
 /obj/item/hoist_kit,
@@ -7734,6 +7784,23 @@
 /obj/item/mop,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/porthangarfoyer)
+"RI" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	name = "Starboard Hangar Foyer";
+	door_color = "#475057"
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/door/firedoor/multi_tile{
+	req_one_access = null
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/starboardhangarfoyer)
 "RJ" = (
 /obj/structure/machinery/suit_cycler/offship/konyang,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -7782,6 +7849,18 @@
 /obj/structure/curtain/open/bed,
 /turf/simulated/floor/carpet/brown,
 /area/ship/kasf_corvette/captain)
+"RZ" = (
+/obj/structure/machinery/door/airlock/glass{
+	name = "Starboard Thruster";
+	door_color = "#475057"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/starboardthrust)
 "Sa" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/dorm)
@@ -7938,24 +8017,6 @@
 "SJ" = (
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/kasf_corvette/brig)
-"SP" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/security/gold{
-	dir = 4;
-	name = "Armory";
-	req_one_access = list(218)
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/armory)
 "SU" = (
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -7999,6 +8060,33 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/mess)
+"Tk" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/closet/crate,
+/obj/item/stack/material/steel/full,
+/obj/item/stack/material/steel/full,
+/obj/item/stack/material/plasteel/full,
+/obj/item/stack/rods/full,
+/obj/item/stack/material/glass/reinforced/full,
+/obj/item/stack/material/glass/full,
+/obj/structure/machinery/light,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 8;
+	pixel_x = -24;
+	pixel_y = 8;
+	id = "mechbay_shutters";
+	name = "Mechbay Garage Shutters"
+	},
+/obj/item/circuitboard/exosystem/engineering,
+/obj/item/circuitboard/exosystem/medical,
+/obj/item/circuitboard/exosystem/utility,
+/obj/item/circuitboard/exosystem/weapons,
+/obj/item/stack/material/lead/full,
+/obj/item/stack/material/aluminium/full,
+/obj/item/stack/material/plastic/full,
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/carpet/rubber,
+/area/ship/kasf_corvette/engie)
 "Tm" = (
 /obj/effect/floor_decal/corner/red/full{
 	dir = 8
@@ -8025,24 +8113,6 @@
 /obj/structure/machinery/computer/ship/engines/terminal,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/kasf_corvette/portthrust)
-"Tq" = (
-/obj/structure/machinery/door/airlock/hatch{
-	dir = 4;
-	name = "Secondary Armament Access";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/atmos)
 "Tt" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, cargo bay"
@@ -8191,6 +8261,24 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/starboardhangarfoyer)
+"UH" = (
+/obj/structure/machinery/door/airlock/hatch{
+	dir = 4;
+	name = "Secondary Armament Access"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/atmos)
 "UJ" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
 	dir = 8
@@ -8307,6 +8395,24 @@
 /obj/item/grenade/frag,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/armory)
+"VF" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/security/gold{
+	dir = 4;
+	name = "Armory"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police,
+/turf/simulated/floor/tiled/full,
+/area/ship/kasf_corvette/armory)
 "VH" = (
 /obj/effect/floor_decal/corner_wide/green/full,
 /obj/structure/table/standard,
@@ -8342,22 +8448,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/kasf_corvette/medbay)
-"VI" = (
-/obj/structure/cable{
-	icon_state = "2-4"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
-	dir = 4
-	},
-/obj/structure/machinery/door/window/eastright{
-	dir = 1;
-	req_one_access = list(218)
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/plating,
-/area/shuttle/kasf_shuttle)
 "VP" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -8394,20 +8484,6 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/kasf_shuttle)
-"VZ" = (
-/obj/effect/floor_decal/spline/plain/white{
-	dir = 10
-	},
-/obj/structure/machinery/light/small/emergency{
-	dir = 8
-	},
-/obj/structure/railing/mapped,
-/obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 1;
-	req_access = list(218)
-	},
-/turf/simulated/floor/carpet/rubber,
-/area/ship/kasf_corvette/starboardwep)
 "Wa" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -8417,24 +8493,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/mess)
-"Wl" = (
-/obj/structure/machinery/door/airlock/hatch{
-	dir = 4;
-	name = "Engineering";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/engie)
 "Wz" = (
 /obj/structure/sign/poster{
 	pixel_x = 32
@@ -8603,6 +8661,7 @@
 	frequency = 2501
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /turf/simulated/floor/tiled/full,
@@ -8807,20 +8866,6 @@
 	},
 /turf/simulated/floor/carpet/darkblue,
 /area/ship/kasf_corvette/mess)
-"Ys" = (
-/obj/structure/machinery/door/airlock/command/gold{
-	name = "Command Center";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	id = "kasf_cic_lockdown"
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/cic)
 "Yu" = (
 /obj/structure/cable{
 	icon_state = "1-4"
@@ -8893,7 +8938,6 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 26;
 	pixel_y = 6
 	},
@@ -8919,38 +8963,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/kasf_corvette/hangar)
-"YY" = (
-/obj/structure/machinery/door/airlock/security{
-	dir = 4;
-	name = "Security";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/brig)
-"Za" = (
-/obj/structure/table/rack,
-/obj/item/ship_ammunition/grauwolf_bundle/ap,
-/obj/item/ship_ammunition/grauwolf_bundle/ap,
-/obj/item/ship_ammunition/grauwolf_bundle/ap,
-/obj/structure/machinery/door/window/eastright{
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/obj/structure/sign/securearea{
-	pixel_y = -32
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardwep)
 "Zc" = (
 /obj/effect/floor_decal/corner/red{
 	dir = 5
@@ -8968,17 +8980,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/kasf_corvette/brig)
-"Zd" = (
-/obj/structure/table/rack,
-/obj/item/ship_ammunition/grauwolf_bundle,
-/obj/item/ship_ammunition/grauwolf_bundle,
-/obj/item/ship_ammunition/grauwolf_bundle,
-/obj/structure/machinery/door/window/eastleft{
-	req_one_access = list(218)
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/kasf_corvette/starboardwep)
 "Zf" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -9003,6 +9004,20 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/kasf_corvette/mess)
+"Zo" = (
+/obj/effect/floor_decal/corner_wide/dark_blue/full{
+	dir = 4
+	},
+/obj/structure/machinery/recharger/wallcharger{
+	pixel_x = 4;
+	pixel_y = -24
+	},
+/obj/structure/machinery/computer/ship/targeting/terminal{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/kasf_corvette/cic)
 "Zp" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/floor_decal/spline/plain/white{
@@ -9024,7 +9039,7 @@
 	name = "airlock_kasf_dock_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28;
 	req_access = list(218)
@@ -9081,19 +9096,6 @@
 /obj/effect/floor_decal/corner_wide/yellow/full,
 /turf/simulated/floor/tiled,
 /area/ship/kasf_corvette/starboardhangarfoyer)
-"ZE" = (
-/obj/structure/machinery/door/airlock/highsecurity{
-	name = "Primary Armament Munitions Bay";
-	req_one_access = list(218)
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled/full,
-/area/ship/kasf_corvette/starboardwep)
 "ZH" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/ship_weapon_dummy,
@@ -37818,11 +37820,11 @@ Is
 zJ
 zJ
 tj
-Zd
-Za
+CS
+Ol
 tj
 OM
-VZ
+up
 TW
 mG
 ZH
@@ -38331,10 +38333,10 @@ zJ
 ph
 fi
 le
-ZE
+HQ
 Vv
 Zz
-aw
+or
 hx
 Yu
 Aw
@@ -38846,8 +38848,8 @@ Bo
 qr
 dY
 tj
-wF
-tS
+db
+aF
 tj
 tj
 tj
@@ -39358,7 +39360,7 @@ Ie
 SF
 TN
 NB
-mz
+Tk
 zJ
 gH
 zJ
@@ -39616,7 +39618,7 @@ DO
 rD
 NB
 zV
-Ms
+AV
 AM
 Vs
 zJ
@@ -39850,9 +39852,9 @@ uW
 HE
 yv
 al
-FV
+DR
 Yn
-sk
+iX
 he
 bn
 UG
@@ -40100,20 +40102,20 @@ KO
 iZ
 rQ
 Ug
-nJ
+zo
 gO
 zm
-Ch
+RZ
 bF
 jl
 zB
-rU
+mv
 ij
-BB
+NR
 Os
 nn
 nf
-qy
+bc
 Jq
 Mx
 qD
@@ -40129,7 +40131,7 @@ Xt
 vH
 jd
 EY
-Lv
+ux
 zJ
 wR
 zJ
@@ -40383,7 +40385,7 @@ Sw
 Sw
 zJ
 zJ
-Wl
+oL
 zJ
 zJ
 zJ
@@ -40627,13 +40629,13 @@ Is
 DN
 DN
 DN
-Li
+Dm
 Pv
 zS
 xW
 un
 fE
-jH
+RI
 ax
 oh
 PP
@@ -41142,15 +41144,15 @@ be
 be
 be
 Qe
-MY
+DB
 Ui
 Ui
-SP
+VF
 Ui
 yx
 yx
 yx
-Ju
+iC
 yx
 yx
 LG
@@ -41667,7 +41669,7 @@ xg
 yp
 JL
 yr
-Ys
+bx
 Uo
 hG
 Sa
@@ -41914,12 +41916,12 @@ mH
 uA
 xn
 XL
-BN
+us
 CW
 Py
 Ui
 yx
-QV
+IS
 zF
 yp
 vq
@@ -41930,7 +41932,7 @@ Si
 pO
 Sa
 Sa
-Mi
+GU
 Sa
 Sa
 Sa
@@ -42180,7 +42182,7 @@ kr
 zF
 yp
 xg
-kP
+DC
 yx
 BQ
 Nr
@@ -42416,10 +42418,10 @@ uE
 Ok
 xn
 OS
-GA
+Oa
 ED
 Rh
-VI
+aI
 MT
 IO
 YN
@@ -42694,7 +42696,7 @@ hf
 zF
 DF
 xg
-DG
+Zo
 yx
 DK
 Dr
@@ -42718,7 +42720,7 @@ FE
 NO
 za
 SJ
-YY
+NK
 SJ
 SJ
 XK
@@ -42942,7 +42944,7 @@ mH
 uA
 xn
 LT
-BN
+us
 CW
 NV
 Ui
@@ -42971,13 +42973,13 @@ lZ
 Nd
 Nd
 Nd
-mu
+hW
 Nd
 Nd
 SJ
 fw
 cP
-JY
+hE
 yE
 wU
 Pi
@@ -43209,7 +43211,7 @@ YK
 Ke
 ya
 Zj
-eR
+gR
 Lz
 SI
 CM
@@ -43472,7 +43474,7 @@ ec
 CM
 OT
 Sm
-yQ
+fo
 qT
 eM
 IM
@@ -43712,15 +43714,15 @@ be
 be
 be
 zK
-QG
+CE
 Ui
 Ui
-uH
+fg
 Ui
 yx
 yx
 yx
-Ju
+iC
 yx
 yx
 sQ
@@ -43974,7 +43976,7 @@ sI
 cR
 Fa
 lU
-qM
+NQ
 ep
 ru
 Of
@@ -44225,7 +44227,7 @@ BT
 uI
 uI
 uI
-IK
+rc
 dp
 hn
 rz
@@ -44495,7 +44497,7 @@ Sw
 Sw
 ns
 ns
-hK
+dN
 ns
 ns
 ns
@@ -44726,20 +44728,20 @@ QQ
 by
 ze
 yy
-mW
+ar
 Sn
 Bg
-tU
+wo
 fc
 qS
 ZB
-vI
+gy
 ao
-xS
+Pw
 Jz
 zx
 qU
-ub
+Ro
 FU
 KT
 zn
@@ -44990,9 +44992,9 @@ Cb
 ae
 mZ
 Dx
-oB
+La
 rS
-ob
+lF
 Ns
 HA
 gI
@@ -45781,7 +45783,7 @@ Is
 ns
 ns
 ns
-Tq
+UH
 ns
 ns
 ns
@@ -46555,10 +46557,10 @@ ns
 LF
 qo
 pw
-nQ
+hI
 vN
 Bt
-xO
+Jp
 BV
 Es
 KW
@@ -47074,7 +47076,7 @@ zL
 Ec
 iv
 gY
-fG
+fj
 ff
 gz
 Rs

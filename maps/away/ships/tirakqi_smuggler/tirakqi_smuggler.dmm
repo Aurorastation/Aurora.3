@@ -281,7 +281,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 25;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -550,7 +550,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	pixel_y = -10
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -587,7 +587,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -918,7 +918,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -1077,7 +1076,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -1270,6 +1269,41 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/tirakqi_smuggler/atmos)
+"iO" = (
+/obj/structure/table/skrell,
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 1
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/item/gps{
+	pixel_x = -5
+	},
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = 5
+	},
+/turf/simulated/floor/shuttle/skrell/blue,
+/area/ship/tirakqi_smuggler/bridge)
 "iQ" = (
 /obj/structure/machinery/power/apc/super/west{
 	req_access = list(208)
@@ -1466,7 +1500,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_y = -25;
-	dir = 8;
+	dir = 4;
 	pixel_x = -10
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -1866,23 +1900,6 @@
 	},
 /turf/simulated/floor/shuttle/skrell/blue,
 /area/ship/tirakqi_smuggler/hall)
-"mK" = (
-/obj/structure/machinery/light/skrell{
-	dir = 8
-	},
-/obj/structure/table/skrell,
-/obj/item/radio/off{
-	pixel_y = 10;
-	pixel_x = -5
-	},
-/obj/item/gps{
-	pixel_x = 4
-	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 4
-	},
-/turf/simulated/floor/shuttle/skrell,
-/area/shuttle/tirakqi_smuggler_shuttle)
 "mL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -2333,7 +2350,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -2518,7 +2535,7 @@
 /area/ship/tirakqi_smuggler/capt)
 "qE" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 18
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -2954,6 +2971,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -3037,7 +3055,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 18;
 	pixel_y = -3
 	},
@@ -3093,6 +3111,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red,
 /turf/simulated/wall/shuttle/space_ship/tirakqi_shuttle/main,
 /area/shuttle/tirakqi_smuggler_shuttle)
+"ty" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 1;
+	accellimit = 0.005
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/shuttle/skrell/blue,
+/area/ship/tirakqi_smuggler/bridge)
 "tA" = (
 /obj/effect/map_effect/marker/fake_wall,
 /turf/simulated/wall/shuttle/space_ship{
@@ -3131,7 +3157,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -3179,14 +3205,6 @@
 /obj/effect/floor_decal/spline/plain/black,
 /turf/simulated/floor/shuttle/skrell/blue,
 /area/ship/tirakqi_smuggler/wash)
-"ud" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 1;
-	accellimit = 0.005;
-	req_access = list(208)
-	},
-/turf/simulated/floor/shuttle/skrell/blue,
-/area/shuttle/tirakqi_smuggler_shuttle)
 "uj" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -3315,7 +3333,7 @@
 "uV" = (
 /obj/effect/decal/fake_object{
 	desc = "A lightweight support lattice.";
-	icon = 'icons/obj/smooth/lattice.dmi';
+	icon = 'icons/turf/flooring/walkways/lattice.dmi';
 	icon_state = "lattice";
 	name = "lattice"
 	},
@@ -3372,12 +3390,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -19;
 	pixel_y = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -18
 	},
@@ -4203,12 +4221,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 19;
 	pixel_y = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 18
 	},
@@ -4324,7 +4342,7 @@
 	},
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 18;
 	pixel_y = 3
 	},
@@ -4355,6 +4373,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -4
 	},
@@ -4443,6 +4462,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -2
 	},
@@ -4668,12 +4688,12 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 10;
 	pixel_y = -24
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_y = -35;
 	pixel_x = 11
 	},
@@ -4757,7 +4777,7 @@
 "Cw" = (
 /obj/effect/decal/fake_object{
 	desc = "A lightweight support lattice.";
-	icon = 'icons/obj/smooth/lattice.dmi';
+	icon = 'icons/turf/flooring/walkways/lattice.dmi';
 	icon_state = "lattice";
 	name = "lattice"
 	},
@@ -4885,7 +4905,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -5117,6 +5137,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -4
 	},
@@ -5142,7 +5163,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -18
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -5194,59 +5214,10 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/shuttle/tirakqi_smuggler_shuttle)
-"Fo" = (
-/obj/structure/table/skrell,
-/obj/item/radio/off{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 1
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/item/gps{
-	pixel_x = -5
-	},
-/obj/item/radio/off{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/obj/item/radio/off{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/obj/item/radio/off{
-	pixel_y = 10;
-	pixel_x = 5
-	},
-/turf/simulated/floor/shuttle/skrell/blue,
-/area/ship/tirakqi_smuggler/bridge)
 "Ft" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/tirakqi_smuggler/cargo)
-"Fx" = (
-/obj/effect/floor_decal/spline/plain/black,
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 8
-	},
-/obj/structure/machinery/button/remote/airlock{
-	specialfunctions = 4;
-	pixel_y = -18;
-	id = "tirakqi_captains_bolts";
-	name = "Captain's Quarters Door Bolts";
-	req_access = list(208)
-	},
-/turf/simulated/floor/beach/water/pool,
-/area/ship/tirakqi_smuggler/capt)
 "FD" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -5647,6 +5618,23 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/bridge)
+"Io" = (
+/obj/structure/machinery/light/skrell{
+	dir = 8
+	},
+/obj/structure/table/skrell,
+/obj/item/radio{
+	pixel_y = 10;
+	pixel_x = -5
+	},
+/obj/item/gps{
+	pixel_x = 4
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 4
+	},
+/turf/simulated/floor/shuttle/skrell,
+/area/shuttle/tirakqi_smuggler_shuttle)
 "Iu" = (
 /obj/effect/floor_decal/spline/plain{
 	color = "#b6efe1";
@@ -5677,12 +5665,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 19;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 18
 	},
@@ -5858,7 +5846,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	pixel_y = 10
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -5884,6 +5872,14 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/capt)
+"JH" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 1;
+	accellimit = 0.005
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/shuttle/skrell/blue,
+/area/shuttle/tirakqi_smuggler_shuttle)
 "JK" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -6002,7 +5998,7 @@
 /area/ship/tirakqi_smuggler/cargo)
 "Kp" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -18
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -6052,7 +6048,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6099,6 +6095,20 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/mess)
+"KM" = (
+/obj/effect/floor_decal/spline/plain/black,
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 8
+	},
+/obj/structure/machinery/button/remote/airlock{
+	specialfunctions = 4;
+	pixel_y = -18;
+	id = "tirakqi_captains_bolts";
+	name = "Captain's Quarters Door Bolts"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
+/turf/simulated/floor/beach/water/pool,
+/area/ship/tirakqi_smuggler/capt)
 "KS" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/floor_decal/spline/plain/black,
@@ -6210,7 +6220,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -6723,12 +6733,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -19;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -18
 	},
@@ -6838,7 +6848,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -18
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6972,7 +6982,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -18;
-	dir = 1
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/starboard_hall)
@@ -6993,7 +7002,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -11
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -7158,17 +7167,7 @@
 	color = "#8a7387"
 	},
 /area/ship/tirakqi_smuggler/engi)
-"RI" = (
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/structure/machinery/door/airlock/hatch/tirakqi{
-	name = "Propulsion"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/tirakqi_smuggler_shuttle)
-"RL" = (
+"Rw" = (
 /obj/structure/window/borosilicate/reinforced/skrell{
 	dir = 1
 	},
@@ -7188,14 +7187,24 @@
 	dir = 4;
 	id = "tirakqi_reactor_blast";
 	pixel_y = 6;
-	name = "Reactor Blast Door";
-	req_access = list(208)
+	name = "Reactor Blast Door"
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
 	},
+/obj/effect/map_effect/marker/access/req_all/away/skrell,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/engi)
+"RI" = (
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/machinery/door/airlock/hatch/tirakqi{
+	name = "Propulsion"
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/tirakqi_smuggler_shuttle)
 "RO" = (
 /obj/structure/table/skrell,
 /obj/item/radio/intercom/hailing{
@@ -7635,7 +7644,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -7862,14 +7870,6 @@
 /obj/item/tank/jetpack/oxygen,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/cargo)
-"Wr" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 1;
-	accellimit = 0.005;
-	req_access = list(208)
-	},
-/turf/simulated/floor/shuttle/skrell/blue,
-/area/ship/tirakqi_smuggler/bridge)
 "Wu" = (
 /obj/item/hullbeacon/red,
 /obj/structure/lattice,
@@ -7886,6 +7886,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -2
 	},
@@ -7984,7 +7985,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -18;
-	dir = 1
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/tirakqi_smuggler/port_hall)
@@ -40363,7 +40363,7 @@ xs
 Kq
 rP
 fE
-Fo
+iO
 ju
 sY
 sY
@@ -40854,7 +40854,7 @@ kJ
 Dr
 UQ
 UQ
-mK
+Io
 ga
 Xt
 UV
@@ -41113,7 +41113,7 @@ UQ
 mc
 Ym
 SY
-ud
+JH
 UV
 MU
 MU
@@ -41392,7 +41392,7 @@ UD
 TW
 kP
 bT
-Wr
+ty
 hT
 sY
 sY
@@ -41644,7 +41644,7 @@ vX
 xs
 Go
 JG
-Fx
+KM
 xs
 RX
 BK
@@ -46264,7 +46264,7 @@ zK
 CY
 Wz
 aY
-RL
+Rw
 DP
 cr
 dH

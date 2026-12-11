@@ -204,7 +204,7 @@ GLOBAL_LIST_EMPTY(pillars_by_z)
 	return FALSE
 
 /datum/element/turf_z_transparency/proc/sync_baseturf_underlay(turf/our_turf, show_underlay)
-	var/mutable_appearance/baseturf_underlay = get_baseturf_underlay(our_turf)
+	var/mutable_appearance/baseturf_underlay = our_turf.get_baseturf_underlay()
 	our_turf.underlays -= baseturf_underlay
 	if(show_underlay)
 		our_turf.underlays += baseturf_underlay
@@ -240,12 +240,12 @@ GLOBAL_LIST_EMPTY(pillars_by_z)
 	update_multi_z(our_turf)
 
 /// Called when there is no real turf below this turf.
-/datum/element/turf_z_transparency/proc/get_baseturf_underlay(turf/our_turf)
-	var/turf/baseturf_path = our_turf.baseturf || SSatlas.current_map.base_turf_by_z["[our_turf.z]"] || /turf/space
+/turf/proc/get_baseturf_underlay(area/floor_area = loc)
+	var/turf/baseturf_path = baseturf || SSatlas.current_map.base_turf_by_z["[z]"] || /turf/space
 	if(!ispath(baseturf_path))
 		baseturf_path = /turf/space
 
-	var/mutable_appearance/underlay_appearance = mutable_appearance(initial(baseturf_path.icon), initial(baseturf_path.icon_state), layer = SPACE_LAYER + 0.1, offset_spokesman = our_turf, plane = PLANE_SPACE)
+	var/mutable_appearance/underlay_appearance = mutable_appearance(initial(baseturf_path.icon), initial(baseturf_path.icon_state), layer = SPACE_LAYER + 0.1, offset_spokesman = src, plane = PLANE_SPACE)
 	underlay_appearance.appearance_flags = RESET_ALPHA | RESET_COLOR
 	return underlay_appearance
 

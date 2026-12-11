@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/fishing_trawler_crewman
+	starting_education = /singleton/education/offship/generalist
 	name = "Fishing League Trawler Multipurpose Crewman"
 	short_name = "fishing_trawler_crewman"
 	desc = "Serve as a crewman aboard a Fishing League contracted Hegemony Freighter; seeking and collecting carp and other food for billions of sinta."
@@ -18,6 +19,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/fishing_trawler_crewman/captain
+	starting_education = /singleton/education/offship/captain
 	name = "Fishing League Trawler Captain"
 	short_name = "fishing_trawler_captain"
 	desc = "Serve as Captain of a Fishing League contracted Hegemony Freighter; seeking and collecting carp and other food for billions of sinta."
@@ -63,7 +65,7 @@
 		H.wear_suit.color = pick("#4f3911", "#292826")
 
 /obj/outfit/admin/fishing_trawler_crewman/get_id_access()
-	return list(/datum/access/unathi_trawler_access::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/unathi_trawler_access::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/fishing_trawler_crewman/captain
 	name = "Fishing Trawler Captain"

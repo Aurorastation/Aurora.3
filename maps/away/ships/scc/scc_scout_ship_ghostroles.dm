@@ -2,6 +2,7 @@
 // ---------------------- spawners
 
 /datum/ghostspawner/human/scc_scout_ship_crew_captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "scc_scout_ship_captain"
 	name = "SCC Scout Ship Captain"
 	desc = "\
@@ -34,6 +35,7 @@
 	idris_account_max = 2500
 
 /datum/ghostspawner/human/scc_scout_ship_crew_orion
+	starting_education = /singleton/education/offship/generalist
 	short_name = "scc_scout_ship_orion"
 	name = "SCC Scout Ship Orion Express Crew"
 	desc = "Be the ship's mechanist, cargo and fuel technician, miner, chef, or a general crew/assistant who knows a tiny bit of everything."
@@ -60,6 +62,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_heph
+	starting_education = /singleton/education/offship/engineer
 	short_name = "scc_scout_ship_heph"
 	name = "SCC Scout Ship Hephaestus Crew"
 	desc = "Be the ship's engineer, cargo and fuel technician, a miner, or a general crew/assistant who knows a tiny bit of everything."
@@ -86,6 +89,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_zeng
+	starting_education = /singleton/education/offship/medical_research
 	short_name = "scc_scout_ship_zeng"
 	name = "SCC Scout Ship Zeng-Hu Crew"
 	desc = "Be the ship's scientist, archeologist, physician, surgeon, or a general crew/assistant who knows a tiny bit of everything."
@@ -110,6 +114,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_nanotrasen
+	starting_education = /singleton/education/offship/medical_research
 	short_name = "scc_scout_ship_nanotrasen"
 	name = "SCC Scout Ship NanoTrasen Crew"
 	desc = "Be the ship's physician, surgeon, scientist, archeologist, or a general crew/assistant who knows a tiny bit of everything."
@@ -136,6 +141,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_zavod
+	starting_education = /singleton/education/offship/technical_support
 	short_name = "scc_scout_ship_zavod"
 	name = "SCC Scout Ship Zavod Crew"
 	desc = "Be the ship's engineer, scientist, archeologist, or a general crew/assistant who knows a tiny bit of everything."
@@ -204,8 +210,8 @@
 
 /obj/outfit/admin/scc_scout_ship_crew/get_id_access()
 	return list(
-		/datum/access/external_airlocks::id, /datum/access/maint_tunnels::id,
-		/datum/access/security::id, /datum/access/medical::id, /datum/access/engine::id, /datum/access/engine_equip::id, /datum/access/research::id, /datum/access/cargo::id,
+		/datum/access/horizon/external_airlocks::id, /datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/security::id, /datum/access/horizon/medical::id, /datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/research::id, /datum/access/horizon/cargo::id,
 	)
 
 /obj/outfit/admin/scc_scout_ship_crew/captain
@@ -226,9 +232,9 @@
 
 /obj/outfit/admin/scc_scout_ship_crew/captain/get_id_access()
 	return list(
-		/datum/access/external_airlocks::id, /datum/access/maint_tunnels::id,
-		/datum/access/security::id, /datum/access/medical::id, /datum/access/engine::id, /datum/access/engine_equip::id, /datum/access/research::id, /datum/access/cargo::id,
-		/datum/access/heads::id, /datum/access/captain::id,
+		/datum/access/horizon/external_airlocks::id, /datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/security::id, /datum/access/horizon/medical::id, /datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/research::id, /datum/access/horizon/cargo::id,
+		/datum/access/horizon/heads::id, /datum/access/horizon/captain::id,
 	)
 
 /obj/outfit/admin/scc_scout_ship_crew/orion
