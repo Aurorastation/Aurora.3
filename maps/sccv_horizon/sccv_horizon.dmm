@@ -71615,9 +71615,6 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 6
 	},
-/obj/item/paper_bin{
-	pixel_x = 9
-	},
 /obj/item/pen{
 	pixel_x = 9
 	},
