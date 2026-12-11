@@ -212,7 +212,7 @@
 
 		if(heartbeat >= rate)
 			heartbeat = 0
-			sound_to(owner, sound(heartbeat_sound, 0, 0, 0, 50))
+			sound_to(owner, sound(heartbeat_sound, channel = CHANNEL_HEARTBEAT, volume = 50))
 		else
 			heartbeat++
 
@@ -314,7 +314,7 @@
 	var/obj/item/organ/external/E = owner.organs_by_name[parent_organ]
 	if(prob(surge_damage))
 		owner.custom_pain(SPAN_DANGER("Your [E.name] stings horribly!"), 15, FALSE, E)
-		sound_to(owner, sound(heartbeat_sound, 0, 0, 0, 100))
+		sound_to(owner, sound(heartbeat_sound, channel = CHANNEL_HEARTBEAT, volume = 100))
 
 /obj/item/organ/internal/heart/listen()
 	if((BP_IS_ROBOTIC(src) && is_working()) && !fake_pulse)

@@ -38,6 +38,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	slot_flags = SLOT_MASK | SLOT_TIE
 
 
+ABSTRACT_TYPE(/obj/item/clothing/under/fluff)
+
 /obj/item/clothing/under/fluff/ana_uniform //Retired Uniform - Ana Roh'hi'tin - suethecake
 	name = "retired uniform"
 	desc = "A silken blouse paired with dark-colored slacks. It has the words \"Chief Investigator\" embroidered into the shoulder bar."
@@ -46,6 +48,10 @@ All custom items with worn sprites must follow the contained sprite system: http
 	icon_state = "ana_uniform"
 	item_state = "ana_uniform"
 	contained_sprite = TRUE
+
+ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/forensics)
+
+ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/forensics/fluff)
 
 /obj/item/clothing/suit/storage/toggle/forensics/fluff/ana_jacket //CSI Jacket - Ana Roh'hi'tin - suethecake
 	name = "CSI jacket"
@@ -81,6 +87,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	icon_override = 'icons/obj/custom_items/brianne_items.dmi'
 	icon_state = "brianne_teapot"
 
+
+ABSTRACT_TYPE(/obj/item/clothing/mask/fluff)
 
 /obj/item/clothing/mask/fluff/corvo_cigarette //Vaporizer Pen - Nathan Corvo - jkjudgex
 	name = "vaporizer pen"
@@ -191,6 +199,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	icon_state = "resolve_antennae"
 	item_state = "resolve_antennae"
 	contained_sprite = TRUE
+
+ABSTRACT_TYPE(/obj/item/clothing/shoes/fluff)
 
 /obj/item/clothing/shoes/fluff/resolve_shoes //Treads - Decisive Resolve - itanimulli
 	name = "treads"
@@ -340,6 +350,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	item_state = "likho_labcoat"
 
 
+ABSTRACT_TYPE(/obj/item/clothing/head/fluff)
+
 /obj/item/clothing/head/fluff/djikstra_hood //Stellar Hood - Msizi Djikstra - happyfox
 	name = "stellar hood"
 	desc = "A more encompassing version of the Starveil, made from a resilient xeno-silk, intended to protect not just the eyes but also the soul of the wearer."
@@ -350,6 +362,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	contained_sprite = TRUE
 	flags_inv = HIDEEARS|BLOCKHAIR|BLOCKHEADHAIR|HIDEEARS|HIDEMASK|HIDEEARS|HIDEEYES
 	body_parts_covered = HEAD
+
+ABSTRACT_TYPE(/obj/item/clothing/suit/fluff)
 
 /obj/item/clothing/suit/fluff/djikstra_robe //Stellar Robe - Msizi Djikstra - happyfox
 	name = "stellar robe"
@@ -392,6 +406,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	can_hold = list(/obj/item/clothing/accessory/armband/fluff/ioraks_armband)
 	starts_with = list(/obj/item/clothing/accessory/armband/fluff/ioraks_armband = 4, /obj/item/clothing/accessory/armband/fluff/ioraks_armband/alt = 4)
 	storage_slots = 8
+
+ABSTRACT_TYPE(/obj/item/clothing/accessory/armband/fluff)
 
 /obj/item/clothing/accessory/armband/fluff/ioraks_armband
 	name = "azszau armband"
@@ -599,6 +615,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	contained_sprite = TRUE
 
 
+ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/fluff)
+
 /obj/item/clothing/suit/storage/toggle/fluff/sezrak_coat //Red Domelkoan Coat - Sezrak Han'san - captaingecko
 	name = "red Domelkoan Coat"
 	desc = "A warm coat made in Domelkos. This red coat is stuffed with yupmi fur and made out of reinforced cloth-like synthetic materials, both to keep the wearer warm in the cold winters of \
@@ -673,7 +691,7 @@ All custom items with worn sprites must follow the contained sprite system: http
 		if(isnull(selected_paper))
 			return
 
-		user.visible_message(SPAN_WARNING("<b>[user]</b> rips \the [selected_paper] out of \the [src]."), SPAN_NOTICE("You rip \the [selected_paper] out of \the [src]."), range = 5)
+		user.visible_message(SPAN_WARNING("<b>[user]</b> rips \the [selected_paper] out of \the [src]."), SPAN_NOTICE("You rip \the [selected_paper] out of \the [src]."), vision_distance = 5)
 		if(selected_paper.can_change_icon_state)
 			selected_paper.icon = icon
 			selected_paper.base_state = "torn"
@@ -687,7 +705,7 @@ All custom items with worn sprites must follow the contained sprite system: http
 /obj/item/journal/fluff/mrakiizar_book/CtrlClick(mob/user)
 	if(open && Adjacent(user))
 		open_state = next_in_list(icon_state, open_states)
-		user.visible_message("<b>[user]</b> flips a page in \the [src].", SPAN_NOTICE("You flip a page in \the [src]."), range = 3)
+		user.visible_message("<b>[user]</b> flips a page in \the [src].", SPAN_NOTICE("You flip a page in \the [src]."), vision_distance = 3)
 		playsound(loc, 'sound/items/pickup/paper.ogg', 50, FALSE)
 		update_icon()
 		return
@@ -721,6 +739,8 @@ All custom items with worn sprites must follow the contained sprite system: http
 	icon_state = "quoro_hat"
 	item_state = "quoro_hat"
 	contained_sprite = TRUE
+
+ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 
 /obj/item/clothing/suit/storage/fluff/quoro_suit //Skrellian Fancy Robes - Quoro Wurri'Til - witchbells
 	name = "skrellian fancy robes"
@@ -983,6 +1003,16 @@ All custom items with worn sprites must follow the contained sprite system: http
 	icon_state = "nietz_coat"
 	item_state = "nietz_coat"
 	contained_sprite = TRUE
+
+/obj/item/clothing/suit/storage/fluff/nietz_coat/Initialize(mapload)
+	. = ..()
+	AddOverlays(emissive_appearance(icon, "[icon_state]-emissive", alpha = src.alpha))
+
+/obj/item/clothing/suit/storage/fluff/nietz_coat/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/I = ..()
+	if(slot == slot_wear_suit_str)
+		I.AddOverlays(emissive_appearance(mob_icon, "[mob_state]-emissive", alpha = src.alpha))
+	return I
 
 /obj/item/organ/external/leg/right/fluff/nines_autakh // Prosthetic Aut'akh Left Leg - Hazel #S-H9.09 - hazelmouse
 	robotize_type = PROSTHETIC_AUTAKH
@@ -1504,3 +1534,226 @@ All custom items with worn sprites must follow the contained sprite system: http
 	if(has_suit)
 		has_suit.verbs -= /obj/item/clothing/accessory/poncho/tajarancloak/fluff/sophonisa_cape/verb/change_hood
 	..()
+
+/obj/item/organ/external/arm/right/fluff/yasir_autakh // Prosthetic Aut'akh Right Arm - Yasir Kra'jun
+	robotize_type = PROSTHETIC_AUTAKH
+	skin_color = FALSE
+	override_robotize_force_icon = 'icons/mob/human_races/unathi/r_autakh.dmi'
+	override_robotize_painted = FALSE
+	robotize_children = FALSE
+
+/obj/item/organ/external/arm/right/fluff/yasir_autakh/Initialize(mapload)
+	. = ..()
+	LAZYADD(children, new /obj/item/organ/external/hand/right/fluff/yasir_autakh(src))
+
+/obj/item/organ/external/hand/right/fluff/yasir_autakh // Prosthetic Aut'akh Right Hand - Yasir Kra'jun
+	robotize_type = PROSTHETIC_AUTAKH
+	skin_color = FALSE
+	override_robotize_force_icon = 'icons/mob/human_races/unathi/r_autakh.dmi'
+	override_robotize_painted = FALSE
+	robotize_children = FALSE
+
+/obj/item/storage/briefcase/fluff/document_case // document case - Kathira El-Hashem
+	name = "document case"
+	desc = "A well-used document case for carrying papers and related writing equipment. \
+	Several smaller repairs on it indicates its age and use. \
+	It has been modified to have extra space for equipment, \
+	with the fittings having been reinforced alongside \
+	with the newer addition of a lock on the front to secure the case."
+	icon = 'icons/obj/custom_items/kathira_case.dmi'
+	icon_state = "case_closed"
+	item_state = "case_empty"
+	contained_sprite = TRUE
+	// Equal to a crime scene kit
+	max_storage_space = DEFAULT_DUFFELBAG_STORAGE
+	use_sound = 'sound/items/storage/briefcase.ogg'
+	drop_sound = 'sound/items/drop/backpack.ogg'
+	pickup_sound = 'sound/items/pickup/backpack.ogg'
+	var/is_open = FALSE
+	var/legs_extended = FALSE
+	var/lockpick_in_progress = FALSE
+	var/datum/lock/case_lock
+
+/obj/item/storage/briefcase/fluff/document_case/Initialize()
+	. = ..()
+	case_lock = new(src, 3)
+	case_lock.status = 0
+	new /obj/item/key/fluff/document_case(src, case_lock.lock_data)
+	update_icon()
+
+/obj/item/storage/briefcase/fluff/document_case/Destroy()
+	QDEL_NULL(case_lock)
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(legs_extended && !isturf(loc))
+		legs_extended = FALSE
+		update_icon()
+
+/obj/item/storage/briefcase/fluff/document_case/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
+	. += "Middle-click allows seeing the contents when the case is open."
+	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
+	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
+	. += "A suitable improvised tool can be used to pick the lock without damaging it."
+
+/obj/item/storage/briefcase/fluff/document_case/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(distance <= 1)
+		if(case_lock?.isLocked())
+			. += "It is closed and locked."
+		else
+			. += "It is [is_open ? "open" : "closed and unlocked"]."
+		. += "Its folding legs are [legs_extended ? "extended" : "folded"]."
+
+/obj/item/storage/briefcase/fluff/document_case/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+	return toggle_case(user)
+
+/obj/item/storage/briefcase/fluff/document_case/AltClick(mob/user)
+	if(!use_check_and_message(user))
+		add_fingerprint(user)
+		return toggle_case(user)
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/CtrlClick(mob/user)
+	if(!isturf(loc))
+		return ..()
+	if(use_check_and_message(user))
+		return TRUE
+	add_fingerprint(user)
+	return toggle_legs(user)
+
+/obj/item/storage/briefcase/fluff/document_case/proc/toggle_legs(mob/user)
+	if(!isturf(loc))
+		to_chat(user, SPAN_WARNING("You must set \the [src] down before adjusting its legs."))
+		return TRUE
+	legs_extended = !legs_extended
+	user.visible_message(SPAN_NOTICE("\The [user] [legs_extended ? "extends" : "folds"] the legs beneath \the [src]."), SPAN_NOTICE("You [legs_extended ? "extend" : "fold"] the legs beneath \the [src]."))
+	playsound(src, 'sound/items/Ratchet.ogg', 30, TRUE)
+	update_icon()
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/proc/toggle_case(mob/user)
+	if(is_open)
+		close_all()
+		is_open = FALSE
+	else
+		if(case_lock?.isLocked())
+			to_chat(user, SPAN_WARNING("\The [src] is locked."))
+			return TRUE
+		is_open = TRUE
+	user.visible_message(SPAN_NOTICE("\The [user] [is_open ? "opens" : "closes"] \the [src]."), SPAN_NOTICE("You [is_open ? "open" : "close"] \the [src]."))
+	if(!is_open)
+		playsound(src, use_sound, 50, FALSE)
+	update_icon()
+	if(is_open)
+		open(user)
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/open(mob/user)
+	if(!is_open)
+		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
+		return
+	if(case_lock?.isLocked())
+		to_chat(user, SPAN_WARNING("\The [src] is locked."))
+		return
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE)
+	if(!is_open)
+		if(!stop_messages && usr)
+			to_chat(usr, SPAN_WARNING("You must open \the [src] first."))
+		return FALSE
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/do_additional_pickup_checks(mob/user)
+	if(legs_extended)
+		to_chat(user, SPAN_WARNING("You must fold the legs beneath \the [src] before picking it up."))
+		return FALSE
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/key) && !is_open)
+		add_fingerprint(user)
+		if(!case_lock.isLocked() && has_matching_key_inside())
+			to_chat(user, SPAN_WARNING("You cannot lock \the [src] while its key is inside."))
+			return TRUE
+		if(!case_lock.toggle(attacking_item, user))
+			to_chat(user, SPAN_WARNING("\The [attacking_item] does not fit \the [src]."))
+		else
+			playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
+		return TRUE
+	if(!is_open && case_lock?.isLocked() && attacking_item.lock_picking_level)
+		return try_pick_case_lock(user, attacking_item)
+	if(!is_open)
+		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
+		return TRUE
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/proc/try_pick_case_lock(mob/user, obj/item/tool)
+	add_fingerprint(user)
+	if(lockpick_in_progress)
+		to_chat(user, SPAN_WARNING("\The [src]'s lock is already being picked."))
+		return TRUE
+	lockpick_in_progress = TRUE
+	var/picked_lock = case_lock.pick_lock(tool, user, can_break = FALSE, pick_time = 15 SECONDS)
+	if(QDELETED(src))
+		return TRUE
+	lockpick_in_progress = FALSE
+	if(picked_lock)
+		playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/update_icon()
+	ClearOverlays()
+	underlays.Cut()
+	if(legs_extended)
+		underlays += mutable_appearance(icon, "case_legs")
+	if(!is_open)
+		icon_state = "case_closed"
+		return ..()
+	icon_state = "case_empty"
+	var/list/added_overlays = list()
+	for(var/obj/item/I in contents)
+		var/overlay_state = get_case_overlay_state(I)
+		if(overlay_state && !(overlay_state in added_overlays))
+			AddOverlays(mutable_appearance(icon, overlay_state))
+			added_overlays += overlay_state
+	..()
+
+/obj/item/storage/briefcase/fluff/document_case/proc/get_case_overlay_state(var/obj/item/I)
+	if(istype(I, /obj/item/stamp))
+		return "case_stamp-investigator"
+	if(istype(I, /obj/item/pen) && !istype(I, /obj/item/pen/crayon))
+		return "case_pen"
+	if(istype(I, /obj/item/paper))
+		return "case_paper"
+	if(istype(I, /obj/item/journal/fluff/kathira))
+		return "case_kath_journal_closed"
+	if(istype(I, /obj/item/journal/notepad))
+		return "case_notepad"
+
+/obj/item/storage/briefcase/fluff/document_case/proc/has_matching_key_inside()
+	for(var/obj/item/key/stored_key in search_contents_for(/obj/item/key))
+		if(cmptext(case_lock.lock_data, stored_key.key_data))
+			return TRUE
+	return FALSE
+
+// Automatically spawned by the document case.
+/obj/item/key/fluff/document_case  // document case key - Kathira El-Hashem
+	name = "document case key"
+	desc = "A small key made to fit a document case."
+
+/obj/item/clothing/suit/storage/toggle/labcoat/fluff/edgar_labcoat // Lowell Arcology Labcoat - Edgar Dawnguard - OstianFox
+	name = "\improper Lowell Arcology labcoat"
+	desc = "A simple labcoat with orange hem, this article shows the old Martian Union flag on the back in a field of phoronic purple, \
+	with an orange and red shoulder patch of the Lowell Red Coalition on the red shoulder, a set of chains around the Red Planet. \
+	On the left shoulder along the hem it reads in Martian Freespeak 'Lowell Arcology'."
+	icon = 'icons/obj/custom_items/edgar_labcoat.dmi'
+	icon_override = 'icons/obj/custom_items/edgar_labcoat.dmi'
+	icon_state = "edgar_labcoat"
+	item_state = "edgar_labcoat"

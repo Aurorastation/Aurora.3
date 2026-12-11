@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/fishing_trawler_crewman
+	starting_education = /singleton/education/offship/generalist
 	name = "Fishing League Trawler Multipurpose Crewman"
 	short_name = "fishing_trawler_crewman"
 	desc = "Serve as a crewman aboard a Fishing League contracted Hegemony Freighter; seeking and collecting carp and other food for billions of sinta."
@@ -9,7 +10,7 @@
 	max_count = 4
 
 	outfit = /obj/outfit/admin/fishing_trawler_crewman
-	possible_species = list(SPECIES_UNATHI, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_ATTENDANT)
+	possible_species = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_ATTENDANT)
 	uses_species_whitelist = FALSE
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
 
@@ -18,6 +19,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/fishing_trawler_crewman/captain
+	starting_education = /singleton/education/offship/captain
 	name = "Fishing League Trawler Captain"
 	short_name = "fishing_trawler_captain"
 	desc = "Serve as Captain of a Fishing League contracted Hegemony Freighter; seeking and collecting carp and other food for billions of sinta."
@@ -37,6 +39,8 @@
 
 	species_shoes = list(
 		SPECIES_UNATHI = /obj/item/clothing/shoes/workboots/toeless,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/shoes/workboots/toeless,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/shoes/workboots/toeless,
 		SPECIES_VAURCA_WARRIOR = /obj/item/clothing/shoes/workboots/toeless,
 		SPECIES_VAURCA_WORKER = /obj/item/clothing/shoes/workboots/toeless,
 		SPECIES_VAURCA_ATTENDANT = /obj/item/clothing/shoes/workboots/toeless
@@ -61,7 +65,7 @@
 		H.wear_suit.color = pick("#4f3911", "#292826")
 
 /obj/outfit/admin/fishing_trawler_crewman/get_id_access()
-	return list(ACCESS_FISHING_LEAGUE, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/unathi_trawler_access::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/fishing_trawler_crewman/captain
 	name = "Fishing Trawler Captain"

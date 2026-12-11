@@ -5,6 +5,55 @@
 /mob/living/proc/attempt_grab(var/mob/living/grabber)
 	return 1
 
+/// Pays for initiating a grab. Upgrading or maintaining a grab does not use this.
+/mob/living/proc/pay_grab_cost()
+	if(isipc(src))
+		var/mob/living/carbon/human/H = src
+		var/obj/item/cell/cell = astype(H.internal_organs_by_name[BP_CELL], /obj/item/organ/internal/machine/power_core)?.cell
+		if(!cell || cell.charge < cell.maxcharge / 40)
+			to_chat(src, SPAN_WARNING("You don't have enough power to grab someone!"))
+			return FALSE
+		cell.use(cell.maxcharge / 40)
+		return TRUE
+	if(max_stamina <= 0)
+		var/nutrition_cost = max_nutrition / 10
+		if(nutrition < nutrition_cost)
+			to_chat(src, SPAN_WARNING("You don't have enough energy to grab someone!"))
+			return FALSE
+		nutrition -= nutrition_cost
+		return TRUE
+	var/stamina_cost = GRAB_STAMINA_COST
+	if(iscarbon(src))
+		var/mob/living/carbon/C = src
+		if(C.is_drowsy())
+			stamina_cost *= 1.25
+	if(stamina < stamina_cost)
+		to_chat(src, SPAN_WARNING("You're too tired to grab someone!"))
+		return FALSE
+	stamina -= stamina_cost
+	return TRUE
+
+/**
+ * Returns the maximum mass, in kilograms, that this mob can comfortably lift.
+ * Conditioning modifies effective mass, while species strength supplies the
+ * same final multiplier used by fireman carries and throwing grabbed mobs.
+ */
+/mob/proc/get_lift_capacity()
+	return get_effective_mass() * mob_strength
+
+/**
+ * Returns the movement delay caused by moving a load beyond this mob's
+ * comfortable lift capacity. Loads within capacity add no mass-based delay.
+ */
+/mob/proc/get_load_movement_delay(atom/movable/load)
+	if(!load)
+		return 0
+	var/lift_capacity = get_lift_capacity()
+	var/load_mass = load.get_effective_mass()
+	if(load_mass <= lift_capacity)
+		return 0
+	return load_mass / lift_capacity
+
 //As above, but called when someone tries to pull this mob
 /mob/living/proc/attempt_pull(var/mob/living/grabber)
 	return 1
@@ -25,7 +74,10 @@
 	var/last_hit_zone = 0
 	var/force_down //determines if the affecting mob will be pinned to the ground
 	var/dancing //determines if assailant and affecting keep looking at each other. Basically a wrestling position
-	var/has_choked = FALSE //Used as a counter for choking people.
+	/// Prevents routine fireman-carry positioning from overriding a bench press animation.
+	var/bench_pressing = FALSE
+	/// Prevents multiple concurrent choke-out timers without exposing a transient grab state.
+	var/has_choked = FALSE
 
 	var/obj/item/grab/linked_grab
 	var/wielded = FALSE
@@ -48,6 +100,9 @@
 	if(affecting.anchored || !assailant.Adjacent(victim))
 		return INITIALIZE_HINT_QDEL
 
+	if(HAS_TRAIT(affecting, TRAIT_LEANING))
+		affecting.stop_leaning()
+
 	affecting.grabbed_by += src
 
 	hud = new /atom/movable/screen/grab(src)
@@ -68,7 +123,7 @@
 //Used by throw code to hand over the mob, instead of throwing the grab. The grab is then deleted by the throw code.
 /obj/item/grab/proc/throw_held()
 	if(affecting)
-		if(affecting.buckled_to && affecting.buckled_to != assailant) // can't throw in fireman carries atm, but future proofing
+		if(affecting.buckled_to && affecting.buckled_to != assailant) // Do not throw someone secured to another object or mob.
 			return null
 		if(state >= GRAB_AGGRESSIVE)
 			animate(affecting, pixel_x = affecting.get_standard_pixel_x(), pixel_y = affecting.get_standard_pixel_y(), 4, 1)
@@ -156,13 +211,15 @@
 			if(!(A.species.flags & NO_BREATHE))
 				A.losebreath = max(A.losebreath + 3, 5)
 				A.adjustOxyLoss(3)
-				if(affecting.stat == CONSCIOUS)
-					state = GRAB_UPGRADING
-					if(do_mob(assailant, affecting, 150))
+				if(affecting.stat == CONSCIOUS && !has_choked)
+					has_choked = TRUE
+					var/choked_out = do_mob(assailant, affecting, 150)
+					if(QDELETED(src))
+						return PROCESS_KILL
+					if(choked_out && state == GRAB_KILL && affecting == A)
 						A.visible_message(SPAN_WARNING("[A] falls unconscious..."), FONT_LARGE(SPAN_DANGER("The world goes dark as you fall unconscious...")))
 						A.Paralyse(20)
-					if(state == GRAB_UPGRADING)
-						state = GRAB_KILL
+					has_choked = FALSE
 		else if(istype(affecting, /mob/living/simple_animal))
 			if(affecting.stat != DEAD)
 				affecting.health -= 1
@@ -199,6 +256,8 @@
 /obj/item/grab/proc/adjust_position()
 	if(!affecting)
 		return
+	if(bench_pressing)
+		return
 	var/buckled_to_bed = affecting.buckled_to ? istype(affecting.buckled_to, /obj/structure/bed/roller) : FALSE
 	if(buckled_to_bed)
 		return
@@ -228,6 +287,7 @@
 				assailant.set_dir(get_dir(assailant, affecting))
 		if(GRAB_AGGRESSIVE)
 			shift = 12
+			affecting.update_canmove()
 		if(GRAB_NECK, GRAB_UPGRADING)
 			shift = -10
 			adir = assailant.dir
@@ -425,6 +485,8 @@
 	if(affecting)
 		ADD_FALLING_ATOM(affecting) // Makes the grabbee check if they can fall.
 		affecting.grabbed_by -= src
+		if(!QDELETED(affecting))
+			affecting.update_canmove()
 		affecting = null
 	if(assailant)
 		if(assailant.client)
@@ -443,7 +505,7 @@
 		to_chat(H, SPAN_WARNING("You can only fireman carry humanoids!"))
 		return
 	var/mob/living/carbon/human/affected_human = affecting
-	var/grabber_strength = H.get_effective_mass() * H.mob_strength
+	var/grabber_strength = H.get_lift_capacity()
 	if(affected_human.mass > grabber_strength)
 		to_chat(H, SPAN_WARNING("\The [affected_human] is heavier than your Lift Limit of [grabber_strength]kg, you cannot fireman carry then!"))
 		return
@@ -485,9 +547,84 @@
 	icon_state = "!reinforce"
 	hud.icon_state = "!reinforce"
 
-/obj/item/grab/proc/move_affecting()
-	if(affecting && assailant.Adjacent(affecting)) // Only move if it's near us.
+/obj/item/grab/proc/move_affecting(datum/source, atom/old_loc)
+	SIGNAL_HANDLER
+	if(affecting && affecting.buckled_to == assailant && (assailant.Adjacent(affecting) || old_loc?.Adjacent(affecting)))
 		affecting.forceMove(assailant.loc)
+
+/obj/item/grab/proc/bench_press_carried_person(mob/living/carbon/human/user)
+	if(bench_pressing || !wielded || !affecting || assailant != user || affecting.buckled_to != user)
+		return FALSE
+	if(user.incapacitated())
+		return FALSE
+	if(!user.isSynthetic() && user.nutrition < 50)
+		to_chat(user, SPAN_WARNING("You need more energy before you can bench press someone."))
+		return FALSE
+
+	var/lift_capacity = user.get_lift_capacity()
+	var/carried_mass = affecting.mass
+	var/starting_pixel_y = affecting.pixel_y
+	var/lift_height = lift_capacity >= carried_mass ? 10 : 3
+	bench_pressing = TRUE
+
+	user.visible_message(
+		SPAN_NOTICE("\The [user] braces and starts bench pressing \the [affecting]!"),
+		SPAN_NOTICE("You brace and start bench pressing \the [affecting]!")
+	)
+	animate(affecting, pixel_y = starting_pixel_y + lift_height, time = 0.5 SECONDS, easing = QUAD_EASING | EASE_OUT)
+	if(!do_after(user, 0.5 SECONDS, affecting, DO_EXERCISE))
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+	if(QDELETED(src) || !affecting || affecting.buckled_to != user)
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+
+	animate(affecting, pixel_y = starting_pixel_y, time = 0.5 SECONDS, easing = QUAD_EASING | EASE_IN)
+	if(!do_after(user, 0.5 SECONDS, affecting, DO_EXERCISE))
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+
+	if(QDELETED(src) || !affecting || affecting.buckled_to != user)
+		if(!QDELETED(src))
+			bench_pressing = FALSE
+			adjust_position()
+		return FALSE
+	bench_pressing = FALSE
+	adjust_position()
+
+	if(lift_capacity < carried_mass)
+		user.visible_message(
+			SPAN_NOTICE("\The [user] only manages to lift \the [affecting] part of the way before lowering them again."),
+			SPAN_NOTICE("You only manage to lift \the [affecting] part of the way before lowering them again.")
+		)
+		return FALSE
+
+	var/effort_ratio = carried_mass / lift_capacity
+	var/effort_message
+	if(effort_ratio >= 0.9)
+		effort_message = "with great effort"
+	else if(effort_ratio >= 0.7)
+		effort_message = "while straining"
+	else if(effort_ratio >= 0.5)
+		effort_message = "without much trouble"
+	else
+		effort_message = "with ease"
+
+	if(!user.isSynthetic())
+		var/exertion_level = clamp(ceil(carried_mass / 40), 1, 5)
+		user.adjustNutritionLoss(exertion_level * 5 * HUNGER_FACTOR)
+		user.adjustHydrationLoss(exertion_level * 5 * THIRST_FACTOR)
+	user.visible_message(
+		SPAN_NOTICE("\The [user] bench presses \the [affecting] [effort_message]!"),
+		SPAN_NOTICE("You bench press \the [affecting] [effort_message]!")
+	)
+	return TRUE
 
 /obj/item/grab/can_swap_hands(mob/user)
 	if(ishuman(user))

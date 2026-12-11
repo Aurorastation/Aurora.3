@@ -237,6 +237,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	return ..()
 
 /mob/living/silicon/ai/Destroy()
+	exit_vr()
 	GLOB.cameranet.remove_source(src)
 
 	QDEL_NULL(ai_multi)
@@ -335,7 +336,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		id_card.registered_name = pickedName
 		id_card.assignment = "AI"
 		id_card.access = get_all_station_access()
-		id_card.access += ACCESS_EQUIPMENT
+		id_card.access += /datum/access/away/equipment::id
 		id_card.update_name()
 
 	if(client)
@@ -479,7 +480,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	var/confirm = alert("Are you sure you want to call the evacuation?", "Confirm Evacuation", "Yes", "No")
+	var/confirm = tgui_alert(usr, "Are you sure you want to call the evacuation?", "Confirm Evacuation", list("Yes", "No"))
 
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
@@ -497,7 +498,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	var/confirm = alert("Are you sure you want to cancel the evacuation?", "Confirm Cancel", "Yes", "No")
+	var/confirm = tgui_alert(usr, "Are you sure you want to cancel the evacuation?", "Confirm Cancel", list("Yes", "No"))
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
@@ -696,7 +697,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	var/input
-	if(alert(usr, "Would you like to select a hologram based on a humanoids within camera view or switch to a unique avatar?",,"Humanoids","Unique") == "Humanoids")
+	if(tgui_alert(usr, "Would you like to select a hologram based on a humanoids within camera view or switch to a unique avatar?", , list("Humanoids", "Unique")) == "Humanoids")
 		var/list/selectable_humans = list()
 		for(var/mob/living/carbon/human/H in view(usr.client))
 			if(H.near_camera())
@@ -706,7 +707,13 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 			if(!chosen_human)
 				return
 			var/mob/living/carbon/human/H = selectable_humans[chosen_human]
-			holo_icon.appearance = H.appearance
+			var/original_direction = H.dir
+			var/icon/copied_hologram = new /icon()
+			for(var/direction in GLOB.cardinals)
+				H.set_dir(direction)
+				copied_hologram.Insert(getFlatIcon(H, direction, no_anim = TRUE), "", direction, 1, 0)
+			H.set_dir(original_direction)
+			set_hologram_unique(copied_hologram)
 		else
 			to_chat(usr, SPAN_WARNING("There are no humanoids within camera view to base your hologram on."))
 	else
@@ -722,10 +729,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 						to_chat(src, SPAN_WARNING("You do not have a custom sprite!"))
 				if("loadout character")
 					var/client/client = usr.client
-					client.prefs.update_mannequin()
-
-					var/mob/living/carbon/human/loadout_mob = SSmobs.get_mannequin(usr.client.ckey)
-					holo_icon.appearance = loadout_mob.appearance
+					var/mob/living/carbon/human/loadout_mob = client.prefs.update_mannequin(FALSE)
+					loadout_mob.UpdateOverlays()
+					var/icon/loadout_hologram = new /icon()
+					for(var/direction in GLOB.cardinals)
+						loadout_mob.set_dir(direction)
+						loadout_hologram.Insert(getFlatIcon(loadout_mob, direction, no_anim = TRUE), "", direction, 1, 0)
+					set_hologram_unique(loadout_hologram)
+					loadout_mob.ClearOverlays()
 				else
 					set_hologram_unique(icon('icons/mob/AI.dmi', input))
 
@@ -842,13 +853,17 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Augment visual feed with internal sensor overlays"
 	toggle_sensor_mode()
 
+/// Check remote control availability without exposing this file's local flags.
+/mob/living/silicon/ai/proc/can_remote_control()
+	return !check_unable(AI_CHECK_WIRELESS)
+
 /// Retrieves all mobs assigned to REMOTE_AI_ROBOT or REMOTE_AI_MECH and allows the user to select one to control using SSvirtualreality
 /mob/living/silicon/ai/proc/remote_control()
 	set name = "Remote Control"
 	set category = "AI Commands"
 	set desc = "Remotely control any active shells or mechs on your AI network."
 
-	if(check_unable(AI_CHECK_WIRELESS))
+	if(!can_remote_control())
 		return
 
 	// Grab from relevant networks
@@ -863,11 +878,21 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!choice)
 		return
 
-	// Transfer
+	// Recheck availability after the prompt, including location and network membership.
+	if(QDELETED(src) || !client || vr_mob || !can_remote_control())
+		return
+	var/list/available_shells = SSvirtualreality.bound_choices(src, REMOTE_AI_ROBOT)
+	var/list/available_mechs = SSvirtualreality.mech_choices(src, REMOTE_AI_MECH)
 	if(choice in remote_mech)
 		var/mob/living/heavy_vehicle/chosen_mech = remote_mech[choice]
+		if(QDELETED(chosen_mech) || available_mechs[choice] != chosen_mech)
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, chosen_mech.pilots[1]) // the first pilot
 	else
+		if(!(choice in available_shells))
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, choice)
 
 /// AI verb to toggle `hologram_follow`

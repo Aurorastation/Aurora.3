@@ -2,6 +2,7 @@
 // ---------------------- spawners
 
 /datum/ghostspawner/human/scc_scout_ship_crew_captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "scc_scout_ship_captain"
 	name = "SCC Scout Ship Captain"
 	desc = "\
@@ -34,6 +35,7 @@
 	idris_account_max = 2500
 
 /datum/ghostspawner/human/scc_scout_ship_crew_orion
+	starting_education = /singleton/education/offship/generalist
 	short_name = "scc_scout_ship_orion"
 	name = "SCC Scout Ship Orion Express Crew"
 	desc = "Be the ship's mechanist, cargo and fuel technician, miner, chef, or a general crew/assistant who knows a tiny bit of everything."
@@ -50,7 +52,7 @@
 		SPECIES_DIONA, SPECIES_DIONA_COEUS, \
 		SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, \
 		SPECIES_TAJARA, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, \
-		SPECIES_UNATHI, \
+		SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, \
 		SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, \
 	)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
@@ -60,6 +62,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_heph
+	starting_education = /singleton/education/offship/engineer
 	short_name = "scc_scout_ship_heph"
 	name = "SCC Scout Ship Hephaestus Crew"
 	desc = "Be the ship's engineer, cargo and fuel technician, a miner, or a general crew/assistant who knows a tiny bit of everything."
@@ -76,7 +79,7 @@
 		SPECIES_DIONA, SPECIES_DIONA_COEUS, \
 		SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, \
 		SPECIES_TAJARA, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, \
-		SPECIES_UNATHI, \
+		SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, \
 		SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, \
 	)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
@@ -86,6 +89,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_zeng
+	starting_education = /singleton/education/offship/medical_research
 	short_name = "scc_scout_ship_zeng"
 	name = "SCC Scout Ship Zeng-Hu Crew"
 	desc = "Be the ship's scientist, archeologist, physician, surgeon, or a general crew/assistant who knows a tiny bit of everything."
@@ -110,6 +114,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_nanotrasen
+	starting_education = /singleton/education/offship/medical_research
 	short_name = "scc_scout_ship_nanotrasen"
 	name = "SCC Scout Ship NanoTrasen Crew"
 	desc = "Be the ship's physician, surgeon, scientist, archeologist, or a general crew/assistant who knows a tiny bit of everything."
@@ -126,7 +131,7 @@
 		SPECIES_DIONA, SPECIES_DIONA_COEUS, \
 		SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, \
 		SPECIES_TAJARA, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, \
-		SPECIES_UNATHI, \
+		SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, \
 		SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, \
 	)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
@@ -136,6 +141,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/scc_scout_ship_crew_zavod
+	starting_education = /singleton/education/offship/technical_support
 	short_name = "scc_scout_ship_zavod"
 	name = "SCC Scout Ship Zavod Crew"
 	desc = "Be the ship's engineer, scientist, archeologist, or a general crew/assistant who knows a tiny bit of everything."
@@ -151,7 +157,7 @@
 		SPECIES_IPC, SPECIES_IPC_BISHOP, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_SHELL, SPECIES_IPC_UNBRANDED, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, \
 		SPECIES_DIONA, SPECIES_DIONA_COEUS, \
 		SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, \
-		SPECIES_UNATHI, \
+		SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, \
 		SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, \
 	)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
@@ -174,6 +180,8 @@
 
 	species_shoes = list(
 		SPECIES_UNATHI = /obj/item/clothing/shoes/jackboots/toeless,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/shoes/jackboots/toeless,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/shoes/jackboots/toeless,
 		SPECIES_TAJARA = /obj/item/clothing/shoes/jackboots/toeless,
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/shoes/jackboots/toeless,
 		SPECIES_TAJARA_ZHAN = /obj/item/clothing/shoes/jackboots/toeless,
@@ -202,8 +210,8 @@
 
 /obj/outfit/admin/scc_scout_ship_crew/get_id_access()
 	return list(
-		ACCESS_EXTERNAL_AIRLOCKS, ACCESS_MAINT_TUNNELS,
-		ACCESS_SECURITY, ACCESS_MEDICAL, ACCESS_ENGINE, ACCESS_ENGINE_EQUIP, ACCESS_RESEARCH, ACCESS_CARGO,
+		/datum/access/horizon/external_airlocks::id, /datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/security::id, /datum/access/horizon/medical::id, /datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/research::id, /datum/access/horizon/cargo::id,
 	)
 
 /obj/outfit/admin/scc_scout_ship_crew/captain
@@ -224,9 +232,9 @@
 
 /obj/outfit/admin/scc_scout_ship_crew/captain/get_id_access()
 	return list(
-		ACCESS_EXTERNAL_AIRLOCKS, ACCESS_MAINT_TUNNELS,
-		ACCESS_SECURITY, ACCESS_MEDICAL, ACCESS_ENGINE, ACCESS_ENGINE_EQUIP, ACCESS_RESEARCH, ACCESS_CARGO,
-		ACCESS_HEADS, ACCESS_CAPTAIN,
+		/datum/access/horizon/external_airlocks::id, /datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/security::id, /datum/access/horizon/medical::id, /datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/research::id, /datum/access/horizon/cargo::id,
+		/datum/access/horizon/heads::id, /datum/access/horizon/captain::id,
 	)
 
 /obj/outfit/admin/scc_scout_ship_crew/orion

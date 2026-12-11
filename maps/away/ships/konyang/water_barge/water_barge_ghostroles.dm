@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/water_barge
+	starting_education = /singleton/education/offship/generalist
 	name = "Water Barge Crew"
 	short_name = "water_barge"
 	desc = "Crew a PACHROM water transport barge."

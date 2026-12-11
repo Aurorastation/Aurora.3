@@ -20,6 +20,7 @@
 	// Handles rupture grace period
 	var/rupture_imminent = FALSE // If this is true and the pressure is too high or low, our lungs will rupture
 	var/checking_rupture = TRUE // If this is false, the rupture check won't run, granting a grace period
+	var/low_pressure_exhaled = FALSE // True while the owner has reflexively exhaled to protect against a low-pressure rupture
 
 	var/rescued = FALSE // whether or not a collapsed lung has been rescued with a syringe
 	var/oxygen_deprivation = 0
@@ -120,10 +121,13 @@
 
 	var/high_pressure = breath.total_moles / (owner.species?.breath_vol_mul || 1) > BREATH_MOLES * 5
 	var/low_pressure = breath.total_moles / (owner.species?.breath_vol_mul || 1) < BREATH_MOLES / 5
+	if(!low_pressure)
+		low_pressure_exhaled = FALSE
 	//exposure to extreme pressures can rupture lungs
-	if(checking_rupture && damage < min_bruised_damage && (high_pressure || low_pressure))
+	if(checking_rupture && damage < min_bruised_damage && (high_pressure || (low_pressure && !low_pressure_exhaled)))
 		if(rupture_imminent)
-			rupture()
+			if(!low_pressure || !try_negate_vacuum_lung_rupture(owner, src))
+				rupture()
 		else
 			if(low_pressure)
 				to_chat(owner, FONT_LARGE(SPAN_WARNING("You feel air rapidly beginning to exit your lungs!")))
@@ -288,9 +292,12 @@
 /obj/item/organ/internal/lungs/proc/handle_temperature_effects(datum/gas_mixture/breath)
 	if((breath.temperature < species.cold_level_1 || breath.temperature > species.heat_level_1) && !(owner.mutations & COLD_RESISTANCE))
 
-		if(breath.temperature <= owner.species.cold_level_1)
+		if(breath.temperature <= owner.species.cold_level_2)
 			if(prob(20))
 				to_chat(owner, SPAN_DANGER("You feel your face freezing and icicles forming in your lungs!"))
+		else if(breath.temperature <= owner.species.cold_level_1)
+			if(prob(20))
+				to_chat(owner, SPAN_WARNING("The freezing air painfully chills your face and lungs!"))
 		else if(breath.temperature >= owner.species.heat_level_1)
 			if(prob(20))
 				to_chat(owner, SPAN_DANGER("You feel your face burning and a searing heat in your lungs!"))
@@ -306,11 +313,8 @@
 				owner.apply_damage(HEAT_GAS_DAMAGE_LEVEL_3, DAMAGE_BURN, BP_HEAD, used_weapon = "Excessive Heat")
 				owner.fire_alert = max(owner.fire_alert, 2)
 
-		else if(breath.temperature <= owner.species.cold_level_1)
-			if(breath.temperature > species.cold_level_2)
-				owner.apply_damage(COLD_GAS_DAMAGE_LEVEL_1, DAMAGE_BURN, BP_HEAD, used_weapon = "Excessive Cold")
-				owner.fire_alert = max(owner.fire_alert, 1)
-			else if(breath.temperature > species.cold_level_3)
+		else if(breath.temperature <= owner.species.cold_level_2)
+			if(breath.temperature > species.cold_level_3)
 				owner.apply_damage(COLD_GAS_DAMAGE_LEVEL_2, DAMAGE_BURN, BP_HEAD, used_weapon = "Excessive Cold")
 				owner.fire_alert = max(owner.fire_alert, 1)
 			else

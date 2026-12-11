@@ -128,9 +128,10 @@
 "ayi" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/computer/ship/targeting{
-	dir = 1;
-	req_one_access = list(221,222)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "ayD" = (
@@ -157,9 +158,8 @@
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/engine1)
 "aFp" = (
-/obj/structure/machinery/computer/ship/sensors{
-	req_access = list(222)
-	},
+/obj/structure/machinery/computer/ship/sensors,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)
 "aHv" = (
@@ -245,8 +245,8 @@
 "aXi" = (
 /obj/structure/lattice/catwalk,
 /obj/item/hullbeacon/red,
-/turf/template_noop,
-/area/ship/ranger_corvette/engine1)
+/turf/space,
+/area/ship/ranger_corvette/exterior)
 "aXC" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
 	dir = 4
@@ -354,8 +354,7 @@
 	},
 /obj/structure/machinery/door/airlock/service{
 	name = "Custodial Closet";
-	dir = 4;
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	dir = 4;
@@ -364,6 +363,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/janitor)
 "bom" = (
@@ -415,9 +415,7 @@
 "bsV" = (
 /obj/structure/machinery/door/airlock{
 	name = "EVA Storage";
-	dir = 1;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -427,6 +425,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/voidsuits)
 "btv" = (
@@ -516,9 +517,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/shuttle/ranger_shuttle)
 "bMK" = (
@@ -611,9 +613,7 @@
 "cij" = (
 /obj/structure/machinery/door/airlock/engineering{
 	dir = 4;
-	req_one_access = list(221,222);
-	name = "Rotary Cannon Chamber/Starboard Propulsion";
-	req_access = list(222)
+	name = "Rotary Cannon Chamber/Starboard Propulsion"
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
@@ -627,6 +627,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/engine1)
 "cjg" = (
@@ -703,9 +706,10 @@
 	id = "coc_fore";
 	name = "fore blast door-control";
 	pixel_x = -24;
-	dir = 8;
-	req_one_access = list(221,222)
+	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "crw" = (
@@ -894,12 +898,13 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
 /obj/effect/landmark/entry_point/south{
 	name = "fore, bridge"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/shuttle/ranger_shuttle)
 "dwE" = (
@@ -1008,13 +1013,14 @@
 "eiR" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Starboard Propulsion";
-	dir = 1;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/engine1)
 "enD" = (
@@ -1104,6 +1110,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/foyer)
+"eAe" = (
+/obj/structure/ship_weapon_dummy,
+/obj/structure/lattice/catwalk,
+/turf/space,
+/area/ship/ranger_corvette/gunnery)
 "eBG" = (
 /obj/structure/bed/stool/chair/shuttle{
 	dir = 8
@@ -1271,12 +1282,12 @@
 "fbf" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Port Propulsion";
-	dir = 1;
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/engine2)
 "feu" = (
@@ -1648,9 +1659,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/brig)
 "gjg" = (
@@ -1802,8 +1814,7 @@
 "gMK" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Cryogenics";
-	dir = 4;
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -1817,6 +1828,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/cryo)
 "gNW" = (
@@ -1846,9 +1858,9 @@
 	},
 /obj/structure/machinery/door/airlock/service{
 	name = "Dormitory";
-	dir = 1;
-	req_access = list(222)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/crew)
 "gUN" = (
@@ -1911,13 +1923,14 @@
 /area/ship/ranger_corvette/brig)
 "hdZ" = (
 /obj/structure/machinery/door/airlock/engineering{
-	req_one_access = list(221,222);
-	name = "Engineering";
-	req_access = list(222)
+	name = "Engineering"
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "hjK" = (
@@ -1975,9 +1988,7 @@
 	req_one_access = list(221,222)
 	},
 /obj/structure/machinery/door/airlock/atmos{
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -1985,6 +1996,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/atmospherics)
 "hvo" = (
@@ -2059,7 +2073,7 @@
 /area/ship/ranger_corvette/foyer)
 "hUh" = (
 /obj/structure/ship_weapon_dummy,
-/turf/template_noop,
+/turf/simulated/floor/airless,
 /area/ship/ranger_corvette/engine1)
 "hUx" = (
 /obj/effect/landmark/entry_point/port{
@@ -2080,8 +2094,7 @@
 "hZi" = (
 /obj/structure/machinery/door/airlock/service{
 	name = "Dormitory";
-	dir = 4;
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2096,6 +2109,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/crew)
 "ian" = (
@@ -2151,9 +2165,7 @@
 "imn" = (
 /obj/structure/machinery/door/airlock/security{
 	dir = 4;
-	req_one_access = list(221,222);
-	name = "Brig";
-	req_access = list(222)
+	name = "Brig"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2168,6 +2180,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/brig)
 "ioq" = (
@@ -2272,6 +2287,10 @@
 "iOe" = (
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/engine1)
+"iOV" = (
+/obj/structure/lattice/catwalk,
+/turf/space,
+/area/ship/ranger_corvette/engine1)
 "iPn" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
@@ -2281,9 +2300,10 @@
 	pixel_y = 21;
 	pixel_x = -4;
 	id_tag = "ranger_shuttle_dock";
-	name = "Ranger Shuttle docking port controller";
-	req_one_access = list(221,222)
+	name = "Ranger Shuttle docking port controller"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "iTN" = (
@@ -2367,9 +2387,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/airlock/glass_command{
 	name = "Bridge";
-	dir = 1;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
@@ -2377,6 +2395,9 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "jmN" = (
@@ -2464,10 +2485,10 @@
 	icon_state = "tube_empty"
 	},
 /obj/structure/machinery/computer/ship/sensors{
-	dir = 4;
-	req_access = list(222)
+	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "jwX" = (
@@ -2495,13 +2516,14 @@
 "jyA" = (
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Ship Munitions Storage";
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/munitions)
 "jyH" = (
@@ -2568,6 +2590,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/leader)
+"jQr" = (
+/obj/structure/lattice/catwalk,
+/obj/item/hullbeacon/red,
+/turf/space,
+/area/ship/ranger_corvette/engine1)
 "jRF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
@@ -2726,9 +2753,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "kJM" = (
@@ -2750,9 +2778,7 @@
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Ship Munitions Storage";
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
@@ -2760,6 +2786,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/munitions)
 "kYl" = (
@@ -2798,12 +2827,13 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/canteen)
 "lgK" = (
@@ -2828,9 +2858,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "lhJ" = (
-/obj/structure/ship_weapon_dummy,
-/turf/template_noop,
-/area/space)
+/obj/structure/lattice/catwalk,
+/obj/structure/ship_weapon_dummy/barrel,
+/turf/space,
+/area/ship/ranger_corvette/gunnery)
 "lkY" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
@@ -2886,10 +2917,10 @@
 /turf/simulated/floor/reinforced,
 /area/ship/ranger_corvette/munitions)
 "lvN" = (
-/obj/structure/machinery/computer/shuttle_control/explore/ranger_shuttle{
-	req_one_access = list(221,222);
-	req_access = list(222)
-	},
+/obj/structure/machinery/computer/shuttle_control/explore/ranger_shuttle,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)
 "lxT" = (
@@ -2989,10 +3020,11 @@
 	dir = 4
 	},
 /obj/structure/machinery/computer/ship/helm{
-	dir = 4;
-	req_access = list(221,222)
+	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "lTc" = (
@@ -3069,9 +3101,7 @@
 	},
 /obj/structure/machinery/door/airlock/silver{
 	name = "Kitchen";
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -3086,6 +3116,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/canteen)
 "mcD" = (
@@ -3165,15 +3198,16 @@
 "mnX" = (
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Flak Battery Chamber";
-	dir = 1;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "moB" = (
@@ -3188,6 +3222,11 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
+"mrW" = (
+/obj/structure/ship_weapon_dummy,
+/obj/structure/lattice/catwalk,
+/turf/space,
+/area/ship/ranger_corvette/engine1)
 "mun" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -3212,9 +3251,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "mvd" = (
@@ -3223,9 +3263,10 @@
 	id = "coc_midship";
 	name = "midship blast door-control";
 	pixel_x = -24;
-	req_one_access = list(221,222);
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "mzO" = (
@@ -3411,12 +3452,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/airlock/medical{
 	name = "Surgical Suite";
-	dir = 1;
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/medbay)
 "nou" = (
@@ -4016,9 +4057,7 @@
 	},
 /obj/structure/machinery/door/airlock/medical{
 	name = "Medbay";
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	dir = 4;
@@ -4027,6 +4066,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/medbay)
 "pHQ" = (
@@ -4092,8 +4134,8 @@
 /area/ship/ranger_corvette/telecomms)
 "pZW" = (
 /obj/structure/lattice/catwalk,
-/turf/template_noop,
-/area/space)
+/turf/space,
+/area/ship/ranger_corvette/exterior)
 "qbp" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/blast/regular/open{
@@ -4104,8 +4146,9 @@
 /area/ship/ranger_corvette/foyer)
 "qbD" = (
 /obj/structure/ship_weapon_dummy/barrel,
-/turf/template_noop,
-/area/space)
+/obj/structure/lattice/catwalk,
+/turf/space,
+/area/ship/ranger_corvette/engine1)
 "qcF" = (
 /obj/structure/machinery/power/smes/buildable/third_party_shuttle,
 /obj/structure/cable/green,
@@ -4122,10 +4165,11 @@
 /area/ship/ranger_corvette/bridge)
 "qhi" = (
 /obj/structure/machinery/computer/ship/targeting{
-	dir = 8;
-	req_access = list(221,222)
+	dir = 8
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/coalition,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "qjk" = (
@@ -4183,9 +4227,7 @@
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Auxiliary CIC";
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
@@ -4193,6 +4235,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "qsf" = (
@@ -4249,10 +4294,11 @@
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Armory";
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/gunnery)
 "qyq" = (
@@ -4340,7 +4386,7 @@
 /obj/structure/machinery/ship_weapon/autocannon{
 	weapon_id = "Ranger Francisca Rotary Gun"
 	},
-/turf/template_noop,
+/turf/space,
 /area/ship/ranger_corvette/engine1)
 "qMt" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
@@ -4368,8 +4414,7 @@
 "qRJ" = (
 /obj/structure/machinery/door/airlock/silver{
 	name = "Washroom";
-	dir = 4;
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -4383,6 +4428,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/white,
 /area/ship/ranger_corvette/bathroom)
 "qSw" = (
@@ -4589,10 +4635,10 @@
 	icon_state = "tube_empty"
 	},
 /obj/structure/machinery/computer/ship/engines{
-	dir = 4;
-	req_access = list(222)
+	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/blue/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/telecomms)
 "rBK" = (
@@ -4908,9 +4954,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "sLq" = (
@@ -4980,8 +5027,9 @@
 /obj/structure/ship_weapon_dummy{
 	is_barrel = 1
 	},
-/turf/template_noop,
-/area/space)
+/obj/structure/lattice/catwalk,
+/turf/space,
+/area/ship/ranger_corvette/gunnery)
 "sYH" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -4990,10 +5038,11 @@
 	id = "coc_aft";
 	name = "aft blast door-control";
 	pixel_x = -24;
-	req_one_access = list(221,222);
 	dir = 8;
 	pixel_y = 6
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "tas" = (
@@ -5261,10 +5310,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/crew)
 "twl" = (
-/obj/structure/machinery/computer/ship/helm{
-	req_one_access = list(221,222);
-	req_access = list(222)
-	},
+/obj/structure/machinery/computer/ship/helm,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)
 "tAd" = (
@@ -5273,9 +5322,9 @@
 	},
 /obj/structure/railing/mapped,
 /obj/structure/machinery/computer/ship/sensors{
-	dir = 1;
-	req_access = list(222)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "tBK" = (
@@ -5460,7 +5509,7 @@
 /obj/structure/railing/mapped,
 /obj/structure/machinery/iff_beacon,
 /turf/simulated/floor/airless,
-/area/ship/ranger_corvette)
+/area/ship/ranger_corvette/exterior)
 "udj" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -5504,10 +5553,11 @@
 	},
 /obj/structure/railing/mapped,
 /obj/structure/machinery/computer/ship/helm{
-	dir = 1;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/bridge)
 "umS" = (
@@ -5539,9 +5589,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "uoa" = (
@@ -5601,10 +5652,6 @@
 /obj/effect/decal/cleanable/cobweb,
 /obj/structure/machinery/vending/sovietsoda,
 /turf/simulated/floor/tiled/dark,
-/area/ship/ranger_corvette/engine1)
-"usZ" = (
-/obj/structure/lattice/catwalk,
-/turf/template_noop,
 /area/ship/ranger_corvette/engine1)
 "uty" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -5707,9 +5754,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/bridge)
 "uCz" = (
@@ -5916,9 +5964,7 @@
 "vyC" = (
 /obj/structure/machinery/door/airlock/command{
 	dir = 4;
-	name = "Ranger Leader Quarters";
-	req_one_access = list(221,222);
-	req_access = list(222)
+	name = "Ranger Leader Quarters"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -5933,6 +5979,9 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/leader)
 "vzk" = (
@@ -6012,10 +6061,11 @@
 /obj/structure/machinery/button/remote/blast_door{
 	id = "coc_aft";
 	name = "aft blast door-control";
-	req_one_access = list(221,222);
 	dir = 4;
 	pixel_x = 24
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "vUw" = (
@@ -6180,7 +6230,7 @@
 	},
 /obj/structure/machinery/shipsensors/weak,
 /turf/simulated/floor/airless,
-/area/ship/ranger_corvette)
+/area/ship/ranger_corvette/exterior)
 "wmN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
@@ -6233,9 +6283,10 @@
 	id = "coc_midship";
 	name = "midship blast door-control";
 	pixel_x = -24;
-	req_one_access = list(221,222);
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "wrD" = (
@@ -6379,9 +6430,7 @@
 /area/ship/ranger_corvette/foyer)
 "wPn" = (
 /obj/structure/machinery/door/airlock/engineering{
-	req_one_access = list(221,222);
-	name = "Engineering";
-	req_access = list(222)
+	name = "Engineering"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -6391,6 +6440,9 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/foyer)
 "wSM" = (
@@ -6462,9 +6514,10 @@
 	color = "#5b5b5b";
 	frame_color = "#5b5b5b";
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(221,222)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/ranger_corvette/canteen)
 "xrl" = (
@@ -6496,13 +6549,14 @@
 	req_one_access = list(221,222)
 	},
 /obj/structure/machinery/door/airlock/engineering{
-	dir = 4;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 4
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/engine2)
 "xuX" = (
@@ -6605,13 +6659,14 @@
 "xKE" = (
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Holding Cell";
-	dir = 1;
-	req_one_access = list(221,222);
-	req_access = list(222)
+	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(221,222)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ranger_corvette/brig)
 "xPl" = (
@@ -37125,7 +37180,7 @@ tWh
 tWh
 tWh
 tWh
-pZW
+iOV
 xRX
 xRX
 xRX
@@ -37382,7 +37437,7 @@ tWh
 hUh
 hUh
 hUh
-usZ
+iOV
 qHO
 xRX
 xRX
@@ -37639,7 +37694,7 @@ tWh
 hUh
 hUh
 hUh
-hUh
+mrW
 qbD
 xRX
 xRX
@@ -37896,8 +37951,8 @@ tWh
 hUh
 hUh
 hUh
-usZ
-aXi
+iOV
+jQr
 xRX
 rrQ
 rrQ
@@ -38153,7 +38208,7 @@ tWh
 boM
 tWh
 tWh
-usZ
+iOV
 xRX
 xRX
 rrQ
@@ -38168,7 +38223,7 @@ pFK
 tLA
 nIu
 nIu
-lhJ
+eAe
 lhJ
 xRX
 xRX
@@ -38682,7 +38737,7 @@ hbk
 deS
 deS
 hPo
-lhJ
+eAe
 lhJ
 xRX
 xRX
@@ -38939,8 +38994,8 @@ jrY
 enD
 lfi
 rKi
-xRX
-xRX
+pZW
+aXi
 xRX
 xRX
 xRX
@@ -39196,8 +39251,8 @@ qyq
 dcS
 cmI
 tLA
-xRX
-xRX
+pZW
+pZW
 xRX
 xRX
 xRX

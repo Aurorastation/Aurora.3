@@ -9,6 +9,9 @@
 	var/max_butts = 10
 	w_class = WEIGHT_CLASS_TINY
 
+/obj/item/material/ashtray/get_persistence_hint()
+	return persistence_hint("This ashtray, its material and the number of cigarette butts inside remain available between rounds when left aboard the SCCV Horizon.")
+
 /obj/item/material/ashtray/Initialize(newloc, material_key)
 	. = ..()
 	persistent_objects_expiration_time_days = rand(7, 180) // Imagine they get stolen, lost or break...
@@ -42,7 +45,7 @@
 /obj/item/material/ashtray/shatter()
 	..()
 	if(emptyout(get_turf(src)))
-		visible_message(SPAN_DANGER("The contents of [src] spill everywhere!"))
+		visible_message(SPAN_DANGER("The contents of [src] spill everywhere!"), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/material/ashtray/proc/emptyout(atom/dest)
 	if(!contents.len)
@@ -128,7 +131,7 @@
 	if (health > 0)
 		health = max(0,health - 3)
 		if(emptyout(get_turf(src)))
-			visible_message(SPAN_DANGER("[src] slams into [hit_atom], spilling its contents everywhere!"))
+			visible_message(SPAN_DANGER("[src] slams into [hit_atom], spilling its contents everywhere!"), visible_message_flags = LOCAL_MESSAGE)
 		if (health < 1)
 			shatter()
 			return

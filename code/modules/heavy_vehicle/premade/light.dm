@@ -48,11 +48,14 @@
 /obj/item/mech_component/sensors/light/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_MEDICAL)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/medical(software))
 
 /obj/item/mech_component/chassis/light
 	name = "light exosuit chassis"
 	pilot_coverage = 100
+	cockpit_hatch_size = 50
+	cockpit_pilot_damage_multiplier = 0.8
 	transparent_cabin = TRUE
 	hatch_descriptor = "canopy"
 	exosuit_desc_string = "an open and light chassis"

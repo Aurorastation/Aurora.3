@@ -41,7 +41,7 @@
 /turf/simulated/wall/r_wall,
 /area/sol_listening_post)
 "cC" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	frequency = 2117;
 	master_tag = "airlock_sol_uueoa";
 	name = "airlock_sol_uueoa"
@@ -132,13 +132,13 @@
 /area/sol_listening_post)
 "fW" = (
 /obj/structure/machinery/door/window{
-	dir = 8;
-	req_access = list(150)
+	dir = 8
 	},
 /obj/structure/table/steel,
 /obj/effect/floor_decal/spline/plain{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/syndicate,
 /turf/simulated/floor/tiled,
 /area/sol_listening_post)
 "gt" = (
@@ -181,7 +181,7 @@
 /turf/simulated/floor/bluegrid/server,
 /area/sol_listening_post)
 "kF" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	frequency = 2117;
 	master_tag = "airlock_sol_uueoa";
 	name = "airlock_sol_uueoa"
@@ -259,7 +259,7 @@
 /turf/template_noop,
 /area/template_noop)
 "mY" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	frequency = 2117;
 	master_tag = "airlock_sol_uueoa";
 	name = "airlock_sol_uueoa"
@@ -281,13 +281,12 @@
 "nB" = (
 /obj/structure/plasticflaps/airtight,
 /obj/structure/machinery/door/window{
-	dir = 8;
-	req_access = list(150)
+	dir = 8
 	},
 /obj/structure/machinery/door/window{
-	dir = 4;
-	req_access = list(150)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/syndicate,
 /turf/simulated/floor/tiled,
 /area/sol_listening_post)
 "oG" = (
@@ -326,14 +325,13 @@
 /area/sol_listening_post)
 "rw" = (
 /obj/structure/machinery/door/window{
-	dir = 4;
-	req_access = list(150)
+	dir = 4
 	},
 /obj/structure/plasticflaps/airtight,
 /obj/structure/machinery/door/window{
-	dir = 8;
-	req_access = list(150)
+	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/syndicate,
 /turf/simulated/floor/tiled,
 /area/sol_listening_post)
 "rO" = (
@@ -526,7 +524,7 @@
 /turf/simulated/floor/shuttle/dark_blue,
 /area/sol_listening_post)
 "Bx" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	frequency = 2117;
 	master_tag = "airlock_sol_uueoa";
 	name = "airlock_sol_uueoa"
@@ -671,7 +669,7 @@
 /area/sol_listening_post)
 "JX" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	frequency = 2117;
 	master_tag = "airlock_sol_uueoa";
 	name = "airlock_sol_uueoa"
@@ -772,13 +770,13 @@
 /area/sol_listening_post)
 "Rd" = (
 /obj/structure/machinery/door/window{
-	dir = 8;
-	req_access = list(150)
+	dir = 8
 	},
 /obj/effect/floor_decal/spline/plain{
 	dir = 8
 	},
 /obj/effect/floor_decal/spline/plain,
+/obj/effect/map_effect/marker/access/req_all/syndicate,
 /turf/simulated/floor/tiled,
 /area/sol_listening_post)
 "Ri" = (
@@ -788,7 +786,7 @@
 /turf/simulated/floor/tiled,
 /area/sol_listening_post)
 "RY" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	frequency = 2117;
 	master_tag = "airlock_sol_uueoa";
 	name = "airlock_sol_uueoa"

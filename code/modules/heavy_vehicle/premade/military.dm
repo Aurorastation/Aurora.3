@@ -33,13 +33,16 @@
 /obj/item/mech_component/sensors/superheavy/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_WEAPONS, MECH_SOFTWARE_UTILITY)
+	software.install_software(new /obj/item/circuitboard/exosystem/weapons(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
 
 /obj/item/mech_component/chassis/superheavy
 	name = "heavy-duty military chassis"
 	hatch_descriptor = "hatch"
 	desc = "A cramped compartment and a senseless amount of armor is all this steel coffin contains."
 	pilot_coverage = 100
+	cockpit_hatch_size = 60
+	cockpit_pilot_damage_multiplier = 0.2
 	exosuit_desc_string = "a heavily armored chassis"
 	icon_state = "strider_body"
 	max_damage = 750

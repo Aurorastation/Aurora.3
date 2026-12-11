@@ -2,8 +2,8 @@
 	name = "Medibot"
 	desc = "A little medical robot. He looks somewhat underwhelmed."
 	icon_state = "medibot0"
-	req_one_access = list(ACCESS_MEDICAL, ACCESS_ROBOTICS)
-	botcard_access = list(ACCESS_MEDICAL, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_GENETICS)
+	req_one_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/robotics::id)
+	botcard_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/genetics::id)
 
 	var/obj/item/storage/firstaid/firstaid_item
 
@@ -43,6 +43,9 @@
 	return ..()
 
 /mob/living/bot/medbot/think()
+	if(pAI) // no AI if we have a pAI installed
+		return
+
 	..()
 	if(!on)
 		return
@@ -63,9 +66,12 @@
 					path = list()
 			if(path.len)
 				icon_state = "medibots"
-				step_to(src, path[1])
-				path -= path[1]
-				++frustration
+				var/turf/next_step = path[1]
+				if(step_to(src, next_step) && get_turf(src) == next_step)
+					path.Cut(1, 2)
+					frustration = 0
+				else
+					++frustration
 			if(get_dist(src, patient) > 7 || frustration > 8)
 				patient = null
 				icon_state = "medibot[on]"
@@ -307,7 +313,7 @@
 		return treatment_emag
 
 	// If they're injured, we're using a beaker, and they don't have on of the chems in the beaker
-	if(reagent_glass && use_beaker && ((H.getBruteLoss() >= heal_threshold) || (H.getToxLoss() >= heal_threshold) || (H.getToxLoss() >= heal_threshold) || (H.getOxyLoss() >= (heal_threshold + 15))))
+	if(reagent_glass && use_beaker && ((H.getBruteLoss() >= heal_threshold) || (H.getFireLoss() >= heal_threshold) || (H.getToxLoss() >= heal_threshold) || (H.getOxyLoss() >= (heal_threshold + 15))))
 		for(var/_R in reagent_glass.reagents.reagent_volumes)
 			var/singleton/reagent/R = GET_SINGLETON(_R)
 			if(!H.reagents.has_reagent(R))

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/kazhkz_privateer
+	starting_education = /singleton/education/offship/soldier
 	short_name = "kazhkz_privateer"
 	name = "House Kazhkz Privateer"
 	desc = "You are a privateer of the Dominian Great House Kazhkz - sent into the Badlands to pillage and harass the enemies of the Empire and the Kazhkz-Han'san. Vessels of the Serene Republic of Elyra, the Coalition of Colonies, and the Izweski Hegemony are particularly prized targets by the Kazhkz. NOT AN ANTAGONIST! Do not act as such."
@@ -9,7 +10,7 @@
 	max_count = 4
 
 	outfit = /obj/outfit/admin/kazhkz_privateer
-	possible_species = list(SPECIES_UNATHI)
+	possible_species = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
 
 	assigned_role = "Kazhkz Privateer"
@@ -43,9 +44,10 @@
 		H.w_uniform.accent_color = uniform_colour
 
 /obj/outfit/admin/kazhkz_privateer/get_id_access()
-	return list(ACCESS_IMPERIAL_FLEET_VOIDSMAN_SHIP, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/imperial_fleet_voidsman_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/kazhkz_privateer/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "kazhkz_privateer_captain"
 	name = "House Kazhkz Privateer Captain"
 	desc = "You are a captain of the Dominian Great House Kazhkz - placed in command of a vessel and sent into the Badlands to pillage and harass the enemies of the Empire and the Kazhkz-Han'san. Vessels of the Serene Republic of Elyra, the Coalition of Colonies, and the Izweski Hegemony are particularly prized targets by the Kazhkz. NOT AN ANTAGONIST! Do not act as such."

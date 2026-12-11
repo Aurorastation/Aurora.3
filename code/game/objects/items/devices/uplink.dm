@@ -68,6 +68,9 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 
 	/// ID of the current exploit record we are viewing
 	var/exploit_id
+	/// Contract list selections must survive static data refreshes.
+	var/contracts_current_page = 1
+	var/contracts_view = 1
 
 	var/pda_code = ""
 
@@ -130,7 +133,7 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 
 	if(action == "buy_item")
 		var/datum/uplink_item/UI = (locate(params["buy_item"]) in GLOB.uplink.items)
-		UI.buy(src, usr)
+		UI?.buy(src, usr)
 		update_static_data(usr, ui)
 	else if(action == "lock")
 		toggle()
@@ -150,11 +153,11 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 		usr.client.process_webint_link("interface/login/sso_server", list2params(params_webint))
 		update_static_data(usr, ui)
 	if(action == "contract_page")
-		.["contracts_current_page"] = text2num(params["contract_page"])
+		contracts_current_page = max(1, round(text2num(params["contract_page"])))
 		update_static_data(usr, ui)
 	if(action == "contract_view")
-		.["contracts_view"] = text2num(params["contract_view"])
-		.["contracts_current_page"] = 1
+		contracts_view = text2num(params["contract_view"]) == 2 ? 2 : 1
+		contracts_current_page = 1
 		update_static_data(usr, ui)
 
 	return 1
@@ -176,6 +179,8 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 
 /obj/item/uplink/hidden/proc/update_tgui_data()
 	. = list()
+	.["contracts_view"] = contracts_view
+	.["contracts_current_page"] = contracts_current_page
 	if(tgui_menu == 0)
 		var/list/categories = list()
 		var/list/items = list()
@@ -207,16 +212,17 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 				.["exploit"] = list()  // Setting this to equal L.fields passes it's variables that are lists as reference instead of value.
 												// We trade off being able to automatically add shit for more control over what gets passed to json
 												// and if it's sanitized for html.
-				.["exploit"]["tgui_exploit_record"] = html_decode(L.exploit_record) // this user input is already sanitized and encoded when saved to the DB, we can just decode it and slap it into a span
-				.["exploit"]["name"] = html_encode(L.name)
-				.["exploit"]["sex"] = html_encode(L.sex)
-				.["exploit"]["age"] = html_encode(L.age)
-				.["exploit"]["species"] = html_encode(L.species)
-				.["exploit"]["rank"] = html_encode(L.rank)
-				.["exploit"]["citizenship"] = html_encode(L.citizenship)
-				.["exploit"]["employer"] = html_encode(L.employer)
-				.["exploit"]["religion"] = html_encode(L.religion)
-				.["exploit"]["fingerprint"] = html_encode(L.fingerprint)
+				// Stored exploit text is HTML-encoded; TGUI renders these values as plain text.
+				.["exploit"]["tgui_exploit_record"] = html_decode(L.exploit_record)
+				.["exploit"]["name"] = L.name
+				.["exploit"]["sex"] = L.sex
+				.["exploit"]["age"] = L.age
+				.["exploit"]["species"] = L.species
+				.["exploit"]["rank"] = L.rank
+				.["exploit"]["citizenship"] = L.citizenship
+				.["exploit"]["employer"] = L.employer
+				.["exploit"]["religion"] = L.religion
+				.["exploit"]["fingerprint"] = L.fingerprint
 
 				.["exploit_exists"] = 1
 				break
@@ -227,21 +233,14 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 		if(establish_db_connection(GLOB.dbcon))
 			.["contracts"] = list()
 
-			if (!.["contracts_current_page"])
-				.["contracts_current_page"] = 1
-
-			if (!.["contracts_view"])
-				.["contracts_view"] = 1
-
 			var/query_details[0]
 
-			switch (.["contracts_view"])
+			switch (contracts_view)
 				if (1)
 					query_details["status"] = "open"
 				if (2)
 					query_details["status"] = "closed"
 				else
-					.["contracts_view"] = 1
 					query_details["status"] = "open"
 
 			var/datum/db_query/index_query = SSdbcore.NewQuery("SELECT count(*) as Total_Contracts FROM ss13_syndie_contracts WHERE deleted_at IS NULL AND status = :status", query_details)
@@ -266,12 +265,12 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 
 				.["contracts_pages"] = contracts_pages
 
-				if (.["contracts_current_page"] > pages)
-					return
+				contracts_current_page = clamp(contracts_current_page, 1, max(1, pages))
+				.["contracts_current_page"] = contracts_current_page
 
-				query_details["offset"] = (.["contracts_current_page"] - 1) * 10
+				query_details["offset"] = (contracts_current_page - 1) * 10
 
-				var/datum/db_query/list_query =  SSdbcore.NewQuery("SELECT contract_id, contractee_name, title FROM ss13_syndie_contracts WHERE deleted_at IS NULL AND status = :status LIMIT 10 OFFSET :offset",query_details)
+				var/datum/db_query/list_query = SSdbcore.NewQuery("SELECT contract_id, contractee_name, title FROM ss13_syndie_contracts WHERE deleted_at IS NULL AND status = :status ORDER BY contract_id LIMIT 10 OFFSET :offset", query_details)
 				list_query.Execute()
 
 				var/list/contracts = list()
@@ -292,12 +291,6 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 		if (GLOB.config.sql_enabled && establish_db_connection(GLOB.dbcon))
 			.["contracts"] = list()
 
-			if (!.["contracts_current_page"])
-				.["contracts_current_page"] = 1
-
-			if (!.["contracts_view"])
-				.["contracts_view"] = 1
-
 			var/query_details[0]
 			query_details["contract_id"] = exploit_id
 
@@ -311,11 +304,7 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 				contract["id"] = select_query.item[1]
 				contract["contractee"] = select_query.item[2]
 
-				switch (select_query.item[3])
-					if ("open")
-						contract["status"] = "1"
-					else
-						contract["status"] = "0"
+				contract["status"] = select_query.item[3] == "open"
 
 				contract["title"] = html_encode(select_query.item[4])
 				contract["description"] = select_query.item[5]
@@ -444,15 +433,15 @@ Then check if it's true, if true return. This will stop the normal menu appearin
 /obj/item/special_uplink/New(var/loc, var/mind)
 	..()
 	hidden_uplink = new(src, mind)
-	if(!starting_telecrystals)
+	if(isnull(starting_telecrystals))
 		hidden_uplink.telecrystals = DEFAULT_TELECRYSTAL_AMOUNT
 	else
 		hidden_uplink.telecrystals = starting_telecrystals
-	if(!starting_bluecrystals)
+	if(isnull(starting_bluecrystals))
 		hidden_uplink.bluecrystals = DEFAULT_BLUECRYSTAL_AMOUNT
 	else
-		hidden_uplink.bluecrystals = DEFAULT_BLUECRYSTAL_AMOUNT
-	hidden_uplink.tgui_menu = 1
+		hidden_uplink.bluecrystals = starting_bluecrystals
+	hidden_uplink.tgui_menu = 0
 
 /obj/item/special_uplink/attack_self(mob/user as mob)
 	if(hidden_uplink)

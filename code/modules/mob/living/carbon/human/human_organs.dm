@@ -8,7 +8,7 @@
 	var/damage_this_tick = getToxLoss()
 	var/arterial_check = 0
 	for(var/obj/item/organ/external/O in organs)
-		damage_this_tick += O.burn_dam + O.brute_dam
+		damage_this_tick += LIMB_GET_BURN_DAMAGE(O) + LIMB_GET_BRUTE_DAMAGE(O)
 		if(O.status & ORGAN_ARTERY_CUT)
 			arterial_check = 1
 
@@ -67,6 +67,12 @@
 	// buckled_to to a bed/chair. Stance damage is forced to 0 since they're sitting on something solid
 	if (istype(buckled_to, /obj/structure/bed))
 		return
+
+	// A mech cockpit supports its pilot in the same way a seat does.
+	if(istype(loc, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = loc
+		if(src in mech.pilots)
+			return
 
 	stance_damage = species.handle_stance_damage(src)
 

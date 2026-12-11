@@ -25,6 +25,7 @@
 	)
 	pass_flags_self = PASSDOORS
 	rad_resistance_modifier = 6
+	supports_painting = TRUE
 
 	/// Most blast doors are infrequently toggled and sometimes used with regular doors anyways.
 	/// Turning this off prevents awkward zone geometry in places like medbay lobby, for example.
@@ -134,6 +135,11 @@
  * * mob/user - Mob which clicked this object
  */
 /obj/structure/machinery/door/blast/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return TRUE
+
 	if(!istype(attacking_item, /obj/item/forensics))
 		src.add_fingerprint(user)
 	if(istype(attacking_item, /obj/item/material/twohanded/fireaxe))
@@ -260,7 +266,6 @@
 	icon_state_closing = "shutterc1"
 	icon_state = "shutter1"
 	damage = SHUTTER_CRUSH_DAMAGE
-	closed_layer = CLOSED_DOOR_LAYER
 	destroy_hits = 20
 	armor = list(
 		MELEE = ARMOR_MELEE_RESISTANT,

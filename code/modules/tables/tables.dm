@@ -7,8 +7,11 @@
 	anchored = TRUE
 	pass_flags_self = PASSTABLE | LETPASSTHROW
 	climbable = TRUE
+	supports_painting = TRUE
 	layer = TABLE_LAYER
 	build_amt = 1
+	surgery_surface = TRUE
+	surgery_odds_modifier = -34
 
 	//Preset shit
 	var/table_mat
@@ -31,6 +34,14 @@
 	var/carpeted = 0
 
 	var/list/connections = list("nw0", "ne0", "sw0", "se0")
+
+/obj/structure/table/proc/can_crawl_under()
+	return !flipped && (pass_flags_self & PASSTABLE) && !reinforced
+
+/obj/structure/table/proc/clear_table_crawlers()
+	for(var/mob/living/carbon/human/human in get_turf(src))
+		if(human.crawling_under_table)
+			human.stop_crawling_under_table()
 
 /obj/structure/table/get_damage_condition_hints(mob/user, distance, is_adjacent)
 	if(health < maxhealth)
@@ -110,14 +121,14 @@
 	health -= amount
 	if(health <= 0)
 		if(msg)
-			visible_message(SPAN_WARNING("\The [src] breaks down!"), intent_message = THUNK_SOUND)
+			visible_message(SPAN_WARNING("\The [src] breaks down!"), intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 		return break_to_parts() // if we break and form shards, return them to the caller to do !FUN! things with
 
 /obj/structure/table/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(!damage || !environment_smash)
 		return
 	user.do_attack_animation(src)
-	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"))
+	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	take_damage(damage)
 	return TRUE
 
@@ -164,6 +175,7 @@
 	AddElement(/datum/element/connect_loc, loc_connections)
 
 /obj/structure/table/Destroy()
+	clear_table_crawlers()
 	material = null
 	reinforced = null
 	update_connections(1) // Update tables around us to ignore us (material=null forces no connections)
@@ -190,6 +202,8 @@
 
 	reinforced = common_material_add(S, user, "reinforc")
 	if(reinforced)
+		if(!can_crawl_under())
+			clear_table_crawlers()
 		update_desc()
 		queue_icon_update()
 		update_material()
@@ -258,13 +272,14 @@
 	if(manipulating)
 		return
 	manipulating = TRUE
-	user.visible_message("<b>[user]</b> begins dismantling \the [src].",
-						SPAN_NOTICE("You begin dismantling \the [src]."))
-	if(!W.use_tool(src, user, 20, volume = 50))
-		manipulating = FALSE
-		return
-	user.visible_message("\The [user] dismantles \the [src].",
-						SPAN_NOTICE("You dismantle \the [src]."))
+	if(W && user)
+		user.visible_message("<b>[user]</b> begins dismantling \the [src].",
+							SPAN_NOTICE("You begin dismantling \the [src]."))
+		if(!W.use_tool(src, user, 20, volume = 50))
+			manipulating = FALSE
+			return
+		user.visible_message("\The [user] dismantles \the [src].",
+							SPAN_NOTICE("You dismantle \the [src]."))
 	new dismantle_mat(src.loc)
 	qdel(src)
 
@@ -307,35 +322,35 @@
 			for(var/i = 1 to 4)
 				if(material.table_icon)
 					if(reinforced && ("reinf_[material.icon_base]_[connections[i]]" in icon_states(material.table_icon)))
-						I = image(material.table_icon, "reinf_[material.icon_base]_[connections[i]]", dir = 1<<(i-1))
+						I = fixed_direction_image(material.table_icon, "reinf_[material.icon_base]_[connections[i]]", 1<<(i-1))
 					else
-						I = image(material.table_icon, "[material.icon_base]_[connections[i]]", dir = 1<<(i-1))
+						I = fixed_direction_image(material.table_icon, "[material.icon_base]_[connections[i]]", 1<<(i-1))
 				else
 					if(reinforced && ("reinf_[material.icon_base]_[connections[i]]" in icon_states(icon)))
-						I = image(icon, "reinf_[material.icon_base]_[connections[i]]", dir = 1<<(i-1))
+						I = fixed_direction_image(icon, "reinf_[material.icon_base]_[connections[i]]", 1<<(i-1))
 					else
-						I = image(icon, "[material.icon_base]_[connections[i]]", dir = 1<<(i-1))
+						I = fixed_direction_image(icon, "[material.icon_base]_[connections[i]]", 1<<(i-1))
 					if(material.icon_colour)
 						I.color = material.icon_colour
 				AddOverlays(I)
 		else // Table frame
 			for(var/i = 1 to 4)
-				I = image(icon, "[connections[i]]", dir = 1<<(i-1))
+				I = fixed_direction_image(icon, "[connections[i]]", 1<<(i-1))
 				AddOverlays(I)
 
 		if(reinforced)	// Reinforcements.
 			for(var/i = 1 to 4)
 				if("reinf_[reinforced.name]_[connections[i]]" in icon_states('icons/obj/structure/tables/table_reinf.dmi')) // if it's got an existing purpose-made reinforced icon, and it isn't already a generic one, use it
-					I = image('icons/obj/structure/tables/table_reinf.dmi', "reinf_[reinforced.name]_[connections[i]]", dir = 1<<(i-1))
+					I = fixed_direction_image('icons/obj/structure/tables/table_reinf.dmi', "reinf_[reinforced.name]_[connections[i]]", 1<<(i-1))
 				else
-					I = image('icons/obj/structure/tables/table_reinf.dmi', "[reinforced.reinf_icon]_[connections[i]]", dir = 1<<(i-1)) // else use the generic recolorable one
+					I = fixed_direction_image('icons/obj/structure/tables/table_reinf.dmi', "[reinforced.reinf_icon]_[connections[i]]", 1<<(i-1)) // else use the generic recolorable one
 				if(reinforced.icon_colour && ("reinf_[reinforced.name]" == "[reinforced.reinf_icon]"))
 					I.color = reinforced.icon_colour
 				AddOverlays(I)
 
 		if(carpeted)
 			for(var/i = 1 to 4)
-				I = image(icon, "carpet_[connections[i]]", dir = 1<<(i-1))
+				I = fixed_direction_image(icon, "carpet_[connections[i]]", 1<<(i-1))
 				AddOverlays(I)
 
 	else	// Flipped table

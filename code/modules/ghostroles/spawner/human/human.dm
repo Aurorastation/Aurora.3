@@ -27,6 +27,10 @@
 	var/assigned_role = null
 	var/special_role = null
 	var/faction = null
+	/// Shared identifier for ghostroles that should recognize one another. If null, no group is assigned.
+	var/recognition_group = null
+	/// Examine text shown about this role to other members of the relevant recognition group.
+	var/recognition_message = null
 
 	/// Culture restrictions for this spawner. Use types. Make sure that there is at least one culture per allowed species!
 	var/list/culture_restriction = list()
@@ -46,6 +50,17 @@
 
 	/// The maximum amount of money the account can spawn with
 	var/idris_account_max = 500
+
+	/// Bonus skill points granted to customizable humanoid ghostroles when configuring their skills.
+	var/list/bonus_skill_points = list(
+		SKILL_CATEGORY_EVERYDAY = 8,
+		SKILL_CATEGORY_OCCUPATIONAL = 8,
+		SKILL_CATEGORY_COMBAT = 4
+	)
+	/// Education whose skills form this role's starting baseline, independent of player preferences.
+	var/starting_education
+	/// Additional minimum skill levels for this role, keyed by skill singleton type.
+	var/list/starting_skills = list()
 
 //Return a error message if the user CANT spawn. Otherwise FALSE
 /datum/ghostspawner/human/cant_spawn(mob/user)
@@ -114,6 +129,10 @@
 	//Get the name / age from them first
 	var/mname = get_mob_name(user, picked_species, assigned_gender)
 	var/age = tgui_input_number(user, "Enter your character's age.", "Age", 25, 1000, 0)
+	var/custom_model
+
+	if(istype(GLOB.all_species[picked_species], /datum/species/machine))
+		custom_model = tgui_input_text(user, "Enter the name of a custom model name for your examine if desired.", "IPC Custom Model", max_length = 20)
 
 	//Spawn in the mob
 	var/mob/living/carbon/human/M = new spawn_mob(GLOB.newplayer_start)
@@ -127,17 +146,22 @@
 	M.dna.ready_dna(M)
 
 	//Move the mob inside and initialize the mind
-	M.key = user.ckey //!! After that USER is invalid, so we have to use M
+	user.client.transfer_key_to_mob(M) //!! After that USER is invalid, so we have to use M
 
 	M.mind_initialize()
 
 	if(assigned_role)
 		M.mind.assigned_role = assigned_role
 		M.mind.role_alt_title = assigned_role
+
 	if(special_role)
 		M.mind.special_role = special_role
+
 	if(faction)
 		M.faction = faction
+
+	M.mind.recognition_group = recognition_group
+	M.mind.recognition_message = recognition_message
 
 	//Move the mob
 	M.forceMove(T)
@@ -148,6 +172,10 @@
 		mname = random_name(M.gender, M.species.name)
 
 	M.fully_replace_character_name(M.real_name, mname)
+
+	if(isipc(M))
+		var/obj/item/organ/internal/machine/posibrain/ipcbrain = M.internal_organs_by_name[BP_BRAIN]
+		ipcbrain.custom_model = custom_model
 
 	M.mind.signature = mname
 	M.mind.signfont = pick("Verdana", "Times New Roman", "Courier New")
@@ -199,4 +227,38 @@
 	M.regenerate_icons()
 	M.ghost_spawner = WEAKREF(src)
 
+	apply_starting_skills(M)
+	if(allow_appearance_change)
+		M.offer_skills_menu(bonus_skill_points)
+
 	return M
+
+/// Apply role training before the one-time menu snapshots its minimum skill levels.
+/datum/ghostspawner/human/proc/apply_starting_skills(mob/living/carbon/human/target)
+	if(!starting_education && !length(starting_skills))
+		return
+	var/list/granted_skills = starting_skills.Copy()
+	if(starting_education)
+		var/singleton/education/education = GET_SINGLETON(starting_education)
+		for(var/skill_type in education.skills)
+			granted_skills[skill_type] = max(granted_skills[skill_type], education.skills[skill_type])
+
+	for(var/skill_type in granted_skills)
+		var/singleton/skill/skill = GET_SINGLETON(skill_type)
+		var/datum/component/skill/existing_component
+		if(skill.component_type)
+			existing_component = target.GetComponent(skill.component_type)
+		var/old_level = max(target.skills?[skill_type], existing_component?.skill_level, SKILL_LEVEL_UNFAMILIAR)
+		var/new_level = clamp(granted_skills[skill_type], SKILL_LEVEL_UNFAMILIAR, skill.maximum_level)
+		if(new_level <= old_level)
+			continue
+		LAZYSET(target.skills, skill_type, new_level)
+		if(istype(skill, /singleton/skill/resolve))
+			var/singleton/skill/resolve/resolve_skill = skill
+			resolve_skill.on_spawn(target, new_level, old_level)
+		else
+			qdel(existing_component)
+			skill.on_spawn(target, new_level)
+
+	for(var/singleton/skill/required_skill as anything in SSskills.required_skills)
+		target.LoadComponent(required_skill.component_type, SKILL_LEVEL_UNFAMILIAR)

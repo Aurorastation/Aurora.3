@@ -223,7 +223,7 @@
 		if(over == user && Adjacent(user)) // this must come before the screen objects only block
 			src.open(user)
 			return
-		if(!(istype(over, /atom/movable/screen)))
+		if(!(istype(over, /atom/movable/screen/inventory)))
 			return ..()
 
 		//makes sure that the storage is equipped, so that we can't drag it into our hand from miles away.
@@ -232,17 +232,11 @@
 			return
 		if(use_check_and_message(user))
 			return
-		if((src.loc == user) && !user.unEquip(src))
+		var/atom/movable/screen/inventory/inventory_slot = over
+		if(!(inventory_slot.slot_id in list(slot_l_hand, slot_r_hand)))
 			return
-
-		switch(over.name)
-			if("right hand")
-				user.u_equip(src)
-				user.equip_to_slot_if_possible(src, slot_r_hand)
-			if("left hand")
-				user.u_equip(src)
-				user.equip_to_slot_if_possible(src, slot_l_hand)
-		src.add_fingerprint(user)
+		if(user.transfer_to_slot(src, inventory_slot.slot_id))
+			src.add_fingerprint(user)
 
 /obj/item/storage/AltClick(var/mob/user)
 	if(!canremove)
@@ -370,13 +364,13 @@
 	if(display_contents_with_number)
 		for(var/datum/numbered_display/ND in display_contents)
 			ND.sample_object.screen_loc = "[cx]:12,[cy]:16"
-			ND.sample_object.maptext = SMALL_FONTS(7, "[(ND.number > 1)? "[ND.number]" : ""]")
+			ND.sample_object.maptext = MAPTEXT_TINY_UNICODE("[(ND.number > 1)? "[ND.number]" : ""]")
 			ND.sample_object.hud_layerise()
 			if(display_contents_initials)
 				ND.sample_object.ClearOverlays() // a limitation of this code is that overlays get blasted off the item, since we need to add one to add the second maptext. woe is me
 				var/object_initials = handle_name_initials(ND.sample_object.name)
 				var/image/name_overlay = image(null)
-				name_overlay.maptext = SMALL_FONTS(7, object_initials)
+				name_overlay.maptext = MAPTEXT_SPESSFONT(object_initials)
 				name_overlay.maptext_x = 22 - ((length(object_initials) - 1) * 6)
 				ND.sample_object.AddOverlays(name_overlay)
 			cx++
@@ -818,7 +812,7 @@
 		CHECK_TICK
 
 	post_remove_from_storage_deferred(loc, usr)
-	usr.visible_message("<b>\The [usr]</b> empties the contents of \the [src].", , SPAN_NOTICE("You empty the contents of \the [src]."))
+	usr.visible_message("<b>\The [usr]</b> empties the contents of \the [src].", SPAN_NOTICE("You empty the contents of \the [src]."))
 
 // Override this to fill the storage object with stuff.
 /obj/item/storage/proc/fill()

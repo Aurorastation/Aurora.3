@@ -50,8 +50,6 @@
 
 	var/broadcast_status_next_process = FALSE
 
-	var/datum/looping_sound/ventilation_humming/ventilation_humming
-
 /obj/structure/machinery/atmospherics/unary/vent_pump/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "This pumps the contents of the attached pipe out into the atmosphere, if needed."
@@ -120,7 +118,6 @@
 		assign_uid()
 		id_tag = num2text(uid)
 	setup_radio()
-	ventilation_humming = new(src)
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/proc/setup_radio()
 	//some vents work his own special way
@@ -171,6 +168,8 @@
 		update_use_power(POWER_USE_OFF)
 
 	var/vent_icon = ""
+	var/list/light_overlays = list()
+	ClearOverlays()
 
 	if(welded)
 		vent_icon += "weld"
@@ -178,8 +177,12 @@
 		vent_icon += "off"
 	else
 		vent_icon += "[use_power ? "[pump_direction ? "out" : "in"]" : "off"]"
+		var/light_state = use_power ? (pump_direction ? "light_out" : "light_in") : "light_standby"
+		light_overlays += mutable_appearance(icon, light_state)
+		light_overlays += emissive_appearance(icon, "light-emissive")
 
 	icon_state = vent_icon
+	AddOverlays(light_overlays)
 
 	update_underlays()
 
@@ -222,12 +225,7 @@
 
 	if (!node)
 		update_use_power(POWER_USE_OFF)
-	if(can_pump())
-		if(ventilation_humming && !ventilation_humming.loop_started)
-			ventilation_humming.start()
-	else
-		if(ventilation_humming && ventilation_humming.loop_started)
-			ventilation_humming.stop()
+	if(!can_pump())
 		return 0
 
 	if(!loc) return FALSE
@@ -394,7 +392,7 @@
 			to_chat(user, SPAN_DANGER("\The [WT] must be turned on!"))
 		else if (WT.use(0,user))
 			to_chat(user, SPAN_NOTICE("Now welding the vent."))
-			if(attacking_item.use_tool(src, user, 30, volume = 50))
+			if(attacking_item.use_tool(src, user, get_vent_weld_delay(user), volume = 50))
 				if(!src || !WT.isOn())
 					return TRUE
 				welded = !welded
@@ -430,7 +428,7 @@
 				playsound(loc, 'sound/items/welder_pry.ogg', 50, TRUE)
 				update_icon()
 
-	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/pipewrench))
 
 		if(!(stat & NOPOWER) && use_power)
 			to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], turn it off first."))
@@ -442,23 +440,12 @@
 			if(node && node.level==1 && isturf(T) && !T.is_plating())
 				to_chat(user, SPAN_WARNING("You must remove the plating first."))
 
-			else if(loc)
-				var/datum/gas_mixture/int_air = return_air()
-				var/datum/gas_mixture/env_air = loc.return_air()
-
-				if((XGM_PRESSURE(int_air)-XGM_PRESSURE(env_air)) > PRESSURE_EXERTED)
-					to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], it is too exerted due to internal pressure."))
-					add_fingerprint(user)
-
-				else
-					to_chat(user, SPAN_NOTICE("You begin to unfasten \the [src]..."))
-
-					if(attacking_item.use_tool(src, user, istype(attacking_item, /obj/item/pipewrench) ? 80 : 40, volume = 50))
-						user.visible_message(SPAN_NOTICE("\The [user] unfastens \the [src]."), \
-												SPAN_NOTICE("You have unfastened \the [src]."), \
-												"You hear a ratchet.")
-						new /obj/item/pipe(loc, make_from=src)
-						qdel(src)
+			else if(loc && attempt_unfasten(attacking_item, user))
+				user.visible_message(SPAN_NOTICE("\The [user] unfastens \the [src]."), \
+										SPAN_NOTICE("You have unfastened \the [src]."), \
+										"You hear a ratchet.")
+				new /obj/item/pipe(loc, make_from=src)
+				qdel(src)
 
 		return ..()
 

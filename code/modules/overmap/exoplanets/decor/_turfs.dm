@@ -16,7 +16,7 @@
 
 /turf/simulated/floor/exoplanet/attackby(obj/item/attacking_item, mob/user)
 	if(diggable && istype(attacking_item, /obj/item/shovel))
-		visible_message(SPAN_NOTICE("\The [user] starts digging \the [src]"))
+		visible_message(SPAN_NOTICE("\The [user] starts digging \the [src]"), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			to_chat(user,SPAN_NOTICE("You dig a deep pit."))
 			new /obj/structure/pit(src)
@@ -29,7 +29,7 @@
 			playsound(src, 'sound/items/Deconstruct.ogg', 80, 1)
 			ChangeTurf(/turf/simulated/floor, FALSE, FALSE, FALSE, TRUE)
 	else if(diggable && istype(attacking_item,/obj/item/material/minihoe))
-		visible_message(SPAN_NOTICE("\The [user] starts clearing \the [src]"))
+		visible_message(SPAN_NOTICE("\The [user] starts clearing \the [src]"), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			to_chat(user, SPAN_NOTICE("You make a small clearing."))
 			new /obj/structure/clearing(src)
@@ -51,8 +51,8 @@
 
 	if(SSatlas.current_map.use_overmap)
 		// if exoplanet
-		var/datum/site = GLOB.map_sectors["[z]"]
-		var/datum/template = GLOB.map_templates["[z]"]
+		var/datum/site = get_map_sector(z)
+		var/datum/template = get_map_template(z)
 		if(istype(site, /obj/effect/overmap/visitable/sector/exoplanet))
 			var/obj/effect/overmap/visitable/sector/exoplanet/exoplanet = site
 			if(exoplanet.atmosphere)
@@ -78,8 +78,8 @@
 	. = ..()
 	if(SSatlas.current_map.use_overmap)
 		// if exoplanet
-		var/datum/site = GLOB.map_sectors["[z]"]
-		var/datum/template = GLOB.map_templates["[z]"]
+		var/datum/site = get_map_sector(z)
+		var/datum/template = get_map_template(z)
 		if(istype(site, /obj/effect/overmap/visitable/sector/exoplanet))
 			var/obj/effect/overmap/visitable/sector/exoplanet/exoplanet = site
 			// Must be done here, as light data is not fully carried over by ChangeTurf (but overlays are).
@@ -90,6 +90,9 @@
 			var/datum/map_template/ruin/away_site/away_site = template
 			if(away_site.exoplanet_lightlevel && is_outside())
 				set_light(MINIMUM_USEFUL_LIGHT_RANGE, away_site.exoplanet_lightlevel, away_site.exoplanet_lightcolor)
+
+/turf/simulated/floor/exoplanet/is_plating()
+	return FALSE
 
 /turf/simulated/floor/exoplanet/update_icon(var/update_neighbors)
 	if(initial_flooring)
@@ -106,7 +109,7 @@
 		for(var/direction in GLOB.cardinals)
 			var/turf/turf_to_check = get_step(src,direction)
 			if(!istype(turf_to_check, type))
-				var/image/rock_side = image(icon, "edge[pick(0,1,2)]", dir = turn(direction, 180))
+				var/image/rock_side = fixed_direction_image(icon, "edge[pick(0,1,2)]", turn(direction, 180))
 				rock_side.layer = ABOVE_PLATING_LAYER
 				switch(direction)
 					if(NORTH)
@@ -162,7 +165,7 @@
 
 /turf/unsimulated/planet_edge/Initialize()
 	. = ..()
-	var/obj/effect/overmap/visitable/sector/exoplanet/E = GLOB.map_sectors["[z]"]
+	var/obj/effect/overmap/visitable/sector/exoplanet/E = get_map_sector(z)
 	if(!istype(E))
 		return
 	var/nx = x
@@ -189,7 +192,7 @@
 
 /turf/unsimulated/planet_edge/CollidedWith(atom/bumped_atom)
 	. = ..()
-	var/obj/effect/overmap/visitable/sector/exoplanet/E = GLOB.map_sectors["[z]"]
+	var/obj/effect/overmap/visitable/sector/exoplanet/E = get_map_sector(z)
 	if(!istype(E))
 		return
 	if(E.planetary_area && istype(loc, world.area))

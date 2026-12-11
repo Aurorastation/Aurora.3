@@ -138,7 +138,10 @@
 	/// For empty hand harm-intent attack
 	var/list/unarmed_attacks = null
 	var/standing_jump_range = 2
-	var/list/maneuvers = list(/singleton/maneuver/leap)
+	var/list/maneuvers = list(
+		/singleton/maneuver/leap,
+		/singleton/maneuver/kick
+	)
 
 	/// Pain multiplier
 	var/pain_mod =      1
@@ -771,7 +774,7 @@
 	if(!H.client)//no client, no screen to update
 		return 1
 
-	H.set_fullscreen(H.eye_blind, "blind", /atom/movable/screen/fullscreen/blind)
+	H.set_fullscreen(H.eye_blind || H.eyes_are_closed(), "blind", /atom/movable/screen/fullscreen/blind)
 	H.set_fullscreen(H.stat == UNCONSCIOUS, "blackout", /atom/movable/screen/fullscreen/blackout)
 
 	if(GLOB.config.welder_vision)
@@ -972,8 +975,8 @@
 /datum/species/proc/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
 	return
 
-/datum/species/proc/get_strip_info(var/reference)
-	return ""
+/datum/species/proc/get_strip_actions(var/mob/living/carbon/human/H)
+	return list()
 
 /datum/species/proc/get_pain_emote(var/mob/living/carbon/human/H, var/pain_power)
 	if(flags & NO_PAIN)
@@ -1088,6 +1091,7 @@
 	return human.stamina > (human.max_stamina / 10)
 
 /datum/species/proc/drain_stamina(var/mob/living/carbon/human/human, var/stamina_cost)
+	SEND_SIGNAL(human, COMSIG_STAMINA_DRAIN_MODIFIERS, &stamina_cost)
 	human.stamina -= stamina_cost
 	human.hud_used.move_intent.update_move_icon(human)
 

@@ -69,12 +69,15 @@
 /obj/item/mech_component/sensors/ripley/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_ENGINEERING)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/engineering(software))
 
 /obj/item/mech_component/chassis/ripley
 	name = "open exosuit chassis"
 	hatch_descriptor = "roll cage"
 	pilot_coverage = 40
+	cockpit_hatch_size = 90
+	cockpit_pilot_damage_multiplier = 0.6 ///The hatch is thick, but the pilot coverage is poor.
 	exosuit_desc_string = "an industrial rollcage"
 	desc = "A Xion industrial brand roll cage. Technically OSHA compliant. Technically. This variant has an extra compartment for a copilot, but has no sealed atmosphere."
 	max_damage = 200
@@ -128,7 +131,8 @@
 /obj/item/mech_component/sensors/firefighter/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_ENGINEERING)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/engineering(software))
 
 /mob/living/heavy_vehicle/premade/firefighter/sol
 	name = "solarian firefighting exosuit"
@@ -165,7 +169,8 @@
 /obj/item/mech_component/sensors/combatripley/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_WEAPONS)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/weapons(software))
 
 /mob/living/heavy_vehicle/premade/ripley/remote
 	name = "remote power loader"
@@ -183,7 +188,7 @@
 	name = "stationbound power loader"
 	e_color = COLOR_GREEN_GRAY
 	dummy_colour = COLOR_GREEN_GRAY
-	dummy_type = /mob/living/simple_animal/spiderbot/ai
+	dummy_type = /mob/living/simple_animal/spiderbot/remote_mech/ai
 	remote_network = REMOTE_AI_MECH
 	remote_type = /obj/item/remote_mecha/ai
 	does_hardpoint_lock = FALSE

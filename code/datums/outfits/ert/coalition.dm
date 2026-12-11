@@ -24,7 +24,7 @@
 	accessory_contents = list(/obj/item/gun/projectile/colt = 1)
 
 /obj/outfit/admin/ert/coalition/get_id_access()
-	return list(ACCESS_DISTRESS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_COALITION, ACCESS_COALITION_NAVY)
+	return list(/datum/access/centcomm/distress::id, /datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id)
 
 /obj/outfit/admin/ert/coalition/medic
 	name = "Coalition Medic"
@@ -117,7 +117,7 @@
 	)
 
 /obj/outfit/admin/ert/konyang/get_id_access()
-	return list(ACCESS_DISTRESS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_COALITION, ACCESS_COALITION_NAVY, ACCESS_PORTOFCALL_POLICE)
+	return list(/datum/access/centcomm/distress::id, /datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id, /datum/access/away/portofcall_police::id)
 
 /obj/outfit/admin/ert/konyang/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
