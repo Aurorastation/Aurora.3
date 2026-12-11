@@ -290,7 +290,7 @@
 			participant.cable_chat_links = list()
 			add_verb(participant, /mob/living/carbon/human/proc/send_cable_message)
 		participant.cable_chat_links |= src
-		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Send Cable Message under Object to talk over the link."))
+		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Send Cable Message under Abilities to talk over the link."))
 	return TRUE
 
 /obj/item/access_cable/proc/end_cable_chat()
@@ -454,7 +454,7 @@
 /obj/item/access_cable/synthetic/mechanics_hints()
 	. = ..()
 	. += "To retract this cable into your port, <span class='notice'>activate it in-hand."
-	. += "Connecting to an IPC opens their diagnostics if their firewall allows it. Both people on a live connection can use <span class='notice'>Send Cable Message</span> under Object."
+	. += "Connecting to an IPC opens their diagnostics if their firewall allows it. Both people on a live connection can use <span class='notice'>Send Cable Message</span> under Abilities."
 
 /obj/item/access_cable/synthetic/attack_self(mob/user, modifiers)
 	if(isipc(user))
@@ -512,7 +512,7 @@
 
 /mob/living/carbon/human/proc/send_cable_message()
 	set name = "Send Cable Message"
-	set category = "Object"
+	set category = "Abilities"
 
 	if(incapacitated())
 		return
