@@ -1099,3 +1099,48 @@
 	if(!(REAGENT_VOLUME(M.reagents, /singleton/reagent/cytophenolate)) && !H.internal_organs_by_name[BP_TUMOUR_SPREADING]) //only affects people with immunosuppressants or a pre-existing malignant tumour
 		return
 	H.infest_with_parasite(H, BP_TUMOUR_SPREADING, pick(H.organs), 10)
+
+/singleton/reagent/toxin/organophoronic
+	name = "Organophoronic toxin"
+	description = "A toxic secretion from organophoronic fangs."
+	color = "#9D14DB"
+	metabolism = REM * 0.5
+	strength = 45 // Liquid phoron has a strength of 30.
+	metabolite = /singleton/reagent/organophoronic_pain_metabolite
+	metabolite_dose = 0.3
+	metabolite_threshold = 0.3
+	var/liver_recovery_delay = 30 SECONDS
+
+/singleton/reagent/toxin/organophoronic/affect_blood(mob/living/carbon/target, alien, removed, datum/reagents/holder)
+	. = ..()
+	if(!ishuman(target) || alien == IS_DIONA || (target.species?.flags & NO_POISON))
+		return
+	var/mob/living/carbon/human/patient = target
+	var/obj/item/organ/internal/liver/liver = patient.internal_organs_by_name[BP_LIVER]
+	if(liver)
+		liver.regeneration_blocked_until = max(liver.regeneration_blocked_until, world.time + liver_recovery_delay)
+
+/singleton/reagent/toxin/organophoronic/can_produce_metabolite(mob/living/carbon/target, datum/reagents/holder)
+	if(!ishuman(target) || (target.species?.flags & NO_POISON))
+		return FALSE
+	return ..()
+
+/singleton/reagent/organophoronic_pain_metabolite
+	name = "Organophoronic metabolite"
+	description = "A breakdown product of organophoronic toxin that induces acute pain."
+	reagent_state = LIQUID
+	color = "#9D14DB"
+	metabolism = REM * 0.05 // The 0.3-unit dose lasts about one minute.
+	fallback_specific_heat = 0.75
+	spectro_hidden = TRUE
+	value = 0
+
+/singleton/reagent/organophoronic_pain_metabolite/initial_effect(mob/living/carbon/target, alien, datum/reagents/holder)
+	. = ..()
+	if(holder == target.bloodstr && !(target.species?.flags & NO_POISON))
+		to_chat(target, SPAN_DANGER("A wave of burning pain leaves you weak and unsteady!"))
+
+/singleton/reagent/organophoronic_pain_metabolite/affect_chem_effect(mob/living/carbon/target, alien, location, datum/reagents/holder)
+	. = ..()
+	if(. && location == CHEM_BLOOD && !(target.species?.flags & NO_POISON))
+		target.add_chemical_effect(CE_PAINGIVER, 80)

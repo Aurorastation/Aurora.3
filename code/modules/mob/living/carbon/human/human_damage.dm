@@ -560,6 +560,7 @@ This function restores all organs.
 		return 0
 
 	var/traumatic_shock = getHalLoss()                 // Pain.
+	traumatic_shock += chem_effects[CE_PAINGIVER]
 	traumatic_shock -= chem_effects[CE_PAINKILLER]
 
 	return max(0,traumatic_shock)

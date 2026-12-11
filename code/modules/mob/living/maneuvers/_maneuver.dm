@@ -7,6 +7,10 @@
 	var/charge_cost = 0 //Charge cost for robot species.
 	var/required_intent = I_GRAB
 
+/// Maneuvers normally come from the mob's maneuver list, but an ability can grant one directly.
+/singleton/maneuver/proc/is_granted_to(mob/living/user)
+	return type in user.available_maneuvers
+
 /singleton/maneuver/proc/can_be_used_by(var/mob/living/user, var/atom/target, var/silent = FALSE)
 	if(!istype(user) || !user.can_do_maneuver(src, silent))
 		return FALSE

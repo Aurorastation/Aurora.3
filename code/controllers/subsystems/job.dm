@@ -358,8 +358,7 @@ SUBSYSTEM_DEF(jobs)
 				return H
 
 		//Deferred item spawning.
-		if(LAZYLEN(spawn_in_storage))
-			EquipItemsStorage(H, H.client.prefs, spawn_in_storage)
+		EquipItemsStorage(H, H.client.prefs, spawn_in_storage)
 
 	to_chat(H, "<B>You are [job.get_total_positions() == 1 ? "the" : "a"] [alt_title ? alt_title : rank].</B>")
 
@@ -785,6 +784,7 @@ SUBSYSTEM_DEF(jobs)
 			to_chat(H, SPAN_DANGER("Failed to locate a storage object on your mob, either you spawned with no arms and no backpack or this is a bug."))
 			log_loadout("EIS/([H]): unable to equip; no storage.")
 
+	prefs.pack_loadout_backpack_items(H)
 	log_loadout("EIS/([H]): Complete.")
 
 /datum/controller/subsystem/jobs/proc/get_roundstart_spawnpoint(var/rank)

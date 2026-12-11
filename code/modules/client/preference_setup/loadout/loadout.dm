@@ -759,6 +759,42 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 	///Boolean, if this gear is an augment
 	var/augment = FALSE
 
+	/// Item paths and quantities packed alongside this loadout selection.
+	var/list/backpack_contents
+
+/datum/preferences/proc/pack_loadout_backpack_items(mob/living/carbon/human/wearer)
+	var/datum/job/job = SSjobs.GetJob(wearer.job)
+	if(!job)
+		return
+
+	var/obj/item/storage/bag = wearer.back
+	if(!istype(bag))
+		// Outfits can issue a handheld bag to characters who opt out of a backpack.
+		bag = null
+		if(istype(wearer.l_hand, /obj/item/storage/bag/plasticbag))
+			bag = wearer.l_hand
+		else if(istype(wearer.r_hand, /obj/item/storage/bag/plasticbag))
+			bag = wearer.r_hand
+
+	for(var/selection in gear)
+		var/datum/gear/selected_gear = GLOB.gear_datums[selection]
+		if(!length(selected_gear?.backpack_contents))
+			continue
+
+		var/list/metadata = gear[selection]
+		if(!metadata)
+			metadata = list()
+		if(selected_gear.cant_spawn_item_reason(null, metadata, wearer, job, src))
+			continue
+
+		for(var/item_path in selected_gear.backpack_contents)
+			for(var/index in 1 to selected_gear.backpack_contents[item_path])
+				var/obj/item/starting_item = new item_path(wearer)
+				if(bag)
+					bag.handle_item_insertion(starting_item, TRUE, null)
+				else
+					wearer.put_in_hands(starting_item)
+
 /// The item path used for the loadout list preview: the first option of a path tweak, or the gear's own path.
 /datum/gear/proc/get_preview_path()
 	for(var/datum/gear_tweak/path/path_tweak in gear_tweaks)

@@ -30,6 +30,7 @@
 	var/button_icon = 'icons/hud/action_buttons/actions.dmi'
 	var/button_icon_state = "default"
 	var/button_icon_color
+	var/background_icon
 	var/background_icon_state = "bg_default"
 	var/mob/living/owner
 
@@ -111,6 +112,22 @@
 /datum/action/proc/IsAvailable()
 	return Checks()
 
+/// Remaining recharge time in deciseconds, for actions that display a countdown.
+/datum/action/proc/get_recharge_remaining()
+	return 0
+
+/// Remaining duration of an active effect displayed on the action button.
+/datum/action/proc/get_active_effect_remaining()
+	return 0
+
+/// Remaining time before an available action can be used without an early-use penalty.
+/datum/action/proc/get_safe_activation_remaining()
+	return 0
+
+/// Short HUD label for an action that requires a refill or another recovery step.
+/datum/action/proc/get_unavailable_label()
+	return null
+
 /datum/action/proc/Checks()// returns 1 if all checks pass
 	if(!owner)
 		return 0
@@ -136,6 +153,7 @@
 
 /atom/movable/screen/movable/action_button
 	var/datum/action/owner
+	var/recharge_refresh_timer
 	screen_loc = "WEST,NORTH"
 
 /atom/movable/screen/movable/action_button/Destroy(force)
@@ -155,9 +173,17 @@
 /atom/movable/screen/movable/action_button/update_icon()
 	if(!owner)
 		return
-	icon = owner.button_icon
+	icon = owner.background_icon || owner.button_icon
 	icon_state = owner.background_icon_state
 
+	var/unavailable_label = owner.get_unavailable_label()
+	var/active_remaining = unavailable_label ? 0 : owner.get_active_effect_remaining()
+	var/recharge_remaining = (unavailable_label || active_remaining) ? 0 : owner.get_recharge_remaining()
+	var/timer_remaining = active_remaining
+	if(!unavailable_label && !timer_remaining)
+		timer_remaining = recharge_remaining ? recharge_remaining : owner.get_safe_activation_remaining()
+	if(maptext)
+		maptext = null
 	ClearOverlays()
 	var/image/img
 	if(owner.action_type == AB_ITEM && owner.target)
@@ -169,12 +195,38 @@
 	img.pixel_y = 0
 	if(owner.button_icon_color)
 		img.color = owner.button_icon_color
+	if(unavailable_label || recharge_remaining)
+		img.alpha = 85
+	var/status_label = unavailable_label
+	var/status_color = "#FF8383"
+	if(timer_remaining)
+		var/seconds_left = CEILING(timer_remaining / (1 SECOND), 1)
+		status_label = "[round(seconds_left / 60)]:[add_zero(num2text(seconds_left % 60), 2)]"
+		if(active_remaining)
+			status_color = "#8DEEFF"
+		else
+			status_color = recharge_remaining ? "#FFDA87" : "#A6FF91"
+		if(!recharge_refresh_timer)
+			var/next_digit_change = timer_remaining - ((seconds_left - 1) SECONDS)
+			recharge_refresh_timer = addtimer(CALLBACK(src, PROC_REF(refresh_recharge_countdown)), next_digit_change, TIMER_STOPPABLE)
+	else if(recharge_refresh_timer)
+		deltimer(recharge_refresh_timer)
+		recharge_refresh_timer = null
 	AddOverlays(img)
+	if(status_label)
+		var/image/status_overlay = image(null)
+		status_overlay.layer = HUD_ABOVE_ITEM_LAYER
+		status_overlay.maptext = "<div class='maptext center' style='color: [status_color];'>[status_label]</div>"
+		AddOverlays(status_overlay)
 
-	if(!owner.IsAvailable())
+	if(!unavailable_label && !timer_remaining && !owner.IsAvailable())
 		color = rgb(128,0,0,128)
 	else
 		color = rgb(255,255,255,255)
+
+/atom/movable/screen/movable/action_button/proc/refresh_recharge_countdown()
+	recharge_refresh_timer = null
+	update_icon()
 
 //Hide/Show Action Buttons ... Button
 /atom/movable/screen/movable/action_button/hide_toggle
@@ -279,6 +331,27 @@
 	var/obj/item/organ/O = target
 	if(istype(O))
 		O.refresh_action_button()
+
+/datum/action/item_action/organ/phoronic
+	button_icon = 'icons/obj/organs/phoronic_augments.dmi'
+	background_icon = 'icons/hud/action_buttons/organs.dmi'
+	check_flags = AB_CHECK_STUNNED | AB_CHECK_ALIVE | AB_CHECK_INSIDE
+
+/datum/action/item_action/organ/phoronic/get_recharge_remaining()
+	var/obj/item/organ/internal/augment/phoronic/augment = target
+	return max(0, augment?.independent_recharge_until - world.time)
+
+/datum/action/item_action/organ/phoronic/get_active_effect_remaining()
+	var/obj/item/organ/internal/augment/phoronic/augment = target
+	return augment?.get_active_effect_remaining()
+
+/datum/action/item_action/organ/phoronic/get_safe_activation_remaining()
+	var/obj/item/organ/internal/augment/phoronic/augment = target
+	return augment?.get_safe_activation_remaining()
+
+/datum/action/item_action/organ/phoronic/get_unavailable_label()
+	var/obj/item/organ/internal/augment/phoronic/augment = target
+	return augment?.get_action_unavailable_label()
 
 /datum/action/item_action/organ/night_eyes
 	check_flags = AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE

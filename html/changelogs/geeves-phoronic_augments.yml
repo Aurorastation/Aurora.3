@@ -1,0 +1,5 @@
+author: "geeves, kermit"
+delete-after: True
+changes:
+  - rscadd: "Added phoronic augments, including SMES Induction Link, MagAttract, PhoronBoost Neural Wiring, Bluespace FTLCast, Organophoronic Fangs, and SuperECM. Sprites by kermit."
+  - bugfix: "Fixed a timer wraparound that could end timed effects early."
