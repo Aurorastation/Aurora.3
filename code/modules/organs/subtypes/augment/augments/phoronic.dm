@@ -196,7 +196,10 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	randomdir = FALSE
 
 /obj/effect/temp_visual/magattract_trace/Initialize(mapload, turf/destination)
-	. = ..()
+	. = ..(mapload)
+	if(!isturf(loc) || !destination)
+		return INITIALIZE_HINT_QDEL
+
 	var/turf/origin = loc
 	transform = matrix().Scale(40 / 1024)
 	animate(src, pixel_x = pixel_x + (destination.x - origin.x) * ICON_SIZE_X, pixel_y = pixel_y + (destination.y - origin.y) * ICON_SIZE_Y, transform = matrix().Scale(85 / 1024), alpha = 0, time = duration, easing = QUAD_EASING | EASE_OUT)
