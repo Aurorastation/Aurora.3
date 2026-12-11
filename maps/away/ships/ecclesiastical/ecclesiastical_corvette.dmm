@@ -7862,7 +7862,8 @@
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/atmospherics)
 "Xj" = (
-/obj/structure/machinery/shipsensors/strong/relay,
+/obj/structure/machinery/shipsensors/strong,
+/obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/airless,
 /area/ship/ecclesiastical_corvette/exterior)
 "Xk" = (
