@@ -16,8 +16,8 @@
 	..()
 	target_human = WEAKREF(target)
 	admin_mode = admin_edit
-	can_choose_education = choose_education && !admin_mode
-	if(can_choose_education)
+	can_choose_education = choose_education
+	if(can_choose_education && !admin_mode)
 		selected_education = GET_SINGLETON(/singleton/education/high_school)
 	if(islist(bonus_points))
 		bonus_skill_points = bonus_points.Copy()
@@ -33,7 +33,7 @@
 		if(!level)
 			level = SKILL_LEVEL_UNFAMILIAR
 		initial_skills[skill.type] = level
-		selected_skills[skill.type] = can_choose_education ? get_minimum_skill_level(skill) : level
+		selected_skills[skill.type] = (can_choose_education && !admin_mode) ? get_minimum_skill_level(skill) : level
 
 /datum/tgui_module/skills_menu/Destroy(force)
 	var/mob/living/carbon/human/owner = target_human?.resolve()
@@ -213,18 +213,21 @@
 			var/list/educations = GET_SINGLETON_SUBTYPE_MAP(/singleton/education)
 			for(var/education_type in educations)
 				var/singleton/education/education = educations[education_type]
-				if(!education.selectable || (owner.species.name in education.species_restriction))
+				if(!education.name)
 					continue
-				if((owner.species.name in education.minimum_character_age) && owner.age < education.minimum_character_age[owner.species.name])
-					continue
+				if(!admin_mode)
+					if(!education.selectable || (owner.species.name in education.species_restriction))
+						continue
+					if((owner.species.name in education.minimum_character_age) && owner.age < education.minimum_character_age[owner.species.name])
+						continue
 				options[education.name] = education
-			var/choice = tgui_input_list(usr, "Choose your education. This resets your pending skill choices to the skills granted by that education.", "Education", options, selected_education.name)
+			var/choice = tgui_input_list(usr, "Choose an education. This resets the pending skill choices to the skills granted by that education.", "Education", options, selected_education?.name)
 			if(QDELETED(src) || QDELETED(owner) || !options[choice])
 				return FALSE
 			selected_education = options[choice]
 			selected_skills = list()
 			for(var/singleton/skill/skill as anything in SSskills.all_skills)
-				selected_skills[skill.type] = get_minimum_skill_level(skill)
+				selected_skills[skill.type] = selected_education.skills[skill.type] || SKILL_LEVEL_UNFAMILIAR
 			return TRUE
 
 		if("setskill")
