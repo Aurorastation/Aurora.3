@@ -52,8 +52,7 @@
 /obj/structure/parked_rig
 	name = "parked hardsuit"
 	desc = "An empty hardsuit standing on its locked braces with the chassis open."
-	icon = 'icons/obj/item/clothing/rig/parked.dmi'
-	icon_state = "blank"
+	icon = null
 	// Keep the armor sprites together on the structure layer, behind mobs.
 	appearance_flags = DEFAULT_APPEARANCE_FLAGS | KEEP_TOGETHER
 	anchored = FALSE
@@ -72,7 +71,6 @@
 	add_suit_piece(rig.chest, WORN_SUIT)
 	add_suit_piece(rig.gloves, WORN_GLOVES)
 	add_suit_piece(rig.helmet, WORN_HEAD)
-	AddOverlays(mutable_appearance(icon, "open"))
 
 /obj/structure/parked_rig/proc/add_suit_piece(obj/item/clothing/piece, worn_suffix)
 	if(!piece)
