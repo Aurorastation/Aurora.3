@@ -268,7 +268,7 @@
 	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics = internal_organs_by_name[BP_DIAGNOSTICS_SUITE]
 	if(diagnostics)
 		if((diagnostics.get_integrity() < IPC_INTEGRITY_THRESHOLD_HIGH) || !diagnostics.is_broken())
-			. += "Temperature: [round(bodytemperature - T0C, 1)]°C"
+			. += "Temperature: [round(bodytemperature - T0C, 1)]Â°C"
 		else
 			. += "Temperature: E#RR"
 
@@ -1542,7 +1542,7 @@
 	nutrition_loss = HUNGER_FACTOR * species.nutrition_loss_factor
 	hydration_loss = THIRST_FACTOR * species.hydration_loss_factor
 
-	default_lighting_alpha = species.default_lighting_alpha
+	default_lighting_cutoff = species.default_lighting_cutoff
 
 	speech_bubble_type = species.possible_speech_bubble_types[1]
 	if(typing_indicator)
@@ -2276,7 +2276,7 @@
 		if(was_looking_up)
 			return
 		var/turf/above = GET_TURF_ABOVE(T)
-		if(TURF_IS_MIMICING(above))
+		if(above?.can_look_through())
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_up(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2302,7 +2302,7 @@
 		clear_z_eye()
 		if(was_looking_down)
 			return
-		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+		if(T?.can_look_through() && GET_TURF_BELOW(T))
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2313,7 +2313,7 @@
 			return
 		else
 			T = get_step(T, dir)
-			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+			if(T?.can_look_through() && GET_TURF_BELOW(T))
 				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 				if(QDELETED(observer))
 					return

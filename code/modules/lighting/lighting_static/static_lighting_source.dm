@@ -28,6 +28,7 @@
 	var/tmp/applied_lum_b
 
 	/// List used to store how much we're affecting corners.
+	var/list/atom/tracked_containers
 	var/list/datum/static_lighting_corner/effect_str
 
 	/// Whether we have applied our light yet or not.
@@ -44,12 +45,8 @@
 
 /datum/static_light_source/New(atom/owner, atom/top)
 	source_atom = owner // Set our new owner.
-	LAZYADD(source_atom.static_light_sources, src)
-	top_atom = top
-	if (top_atom != source_atom)
-		LAZYADD(top_atom.static_light_sources, src)
-
-	source_turf = top_atom
+	rebind_containers()
+	source_turf = get_turf(top_atom)
 	UPDATE_APPROXIMATE_PIXEL_TURF
 
 	light_power = source_atom.light_power
@@ -62,11 +59,15 @@
 
 /datum/static_light_source/Destroy(force)
 	remove_lum()
-	if (source_atom)
-		LAZYREMOVE(source_atom.static_light_sources, src)
-
-	if (top_atom)
-		LAZYREMOVE(top_atom.static_light_sources, src)
+	for(var/atom/container as anything in tracked_containers)
+		LAZYREMOVE(container.static_light_sources, src)
+	tracked_containers = null
+	if(source_atom?.static_light == src)
+		source_atom.static_light = null
+	source_atom = null
+	top_atom = null
+	source_turf = null
+	pixel_turf = null
 
 	if (needs_update)
 		SSlighting.static_sources_queue -= src
@@ -81,15 +82,7 @@
 
 /// This proc will cause the light source to update the top atom, and add itself to the update queue.
 /datum/static_light_source/proc/update(atom/new_top_atom)
-	// This top atom is different.
-	if (new_top_atom && new_top_atom != top_atom)
-		if(top_atom != source_atom && top_atom.static_light_sources) // Remove ourselves from the light sources of that top atom.
-			LAZYREMOVE(top_atom.static_light_sources, src)
-
-		top_atom = new_top_atom
-
-		if (top_atom != source_atom)
-			LAZYADD(top_atom.static_light_sources, src) // Add ourselves to the light sources of our new top atom.
+	rebind_containers()
 
 	EFFECT_UPDATE(LIGHTING_CHECK_UPDATE)
 
@@ -304,3 +297,17 @@
 #undef GET_LUM_DIST
 #undef REMOVE_CORNER
 #undef APPLY_CORNER
+
+/// Track every enclosing movable, including bags inside bags, for unconditional Moved refresh.
+/datum/static_light_source/proc/rebind_containers()
+	for(var/atom/container as anything in tracked_containers)
+		LAZYREMOVE(container.static_light_sources, src)
+	tracked_containers = null
+	var/atom/container = source_atom
+	while(container)
+		LAZYADD(tracked_containers, container)
+		LAZYOR(container.static_light_sources, src)
+		top_atom = container
+		if(!ismovable(container) || !ismovable(container.loc))
+			break
+		container = container.loc

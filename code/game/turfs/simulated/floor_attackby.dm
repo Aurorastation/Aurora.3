@@ -53,6 +53,9 @@
 				attacking_item.play_tool_sound(get_turf(src), 80)
 				return
 		else if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
+			if(can_lay_cable())
+				var/obj/item/stack/cable_coil/coil = attacking_item
+				return coil.turf_place(src, user)
 			to_chat(user, SPAN_WARNING("You must remove the [flooring.descriptor] first."))
 			return
 	else
@@ -133,7 +136,7 @@
 	return 1
 
 /turf/simulated/floor/can_lay_cable()
-	return !flooring || has_tent_floor() || has_open_grate()
+	return can_have_cabling() && (underfloor_accessibility >= UNDERFLOOR_INTERACTABLE || has_tent_floor())
 
 /turf/simulated/can_have_cabling()
 	return TRUE

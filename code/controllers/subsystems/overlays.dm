@@ -124,11 +124,11 @@ SUBSYSTEM_DEF(overlays)
 		// We only apply this if source hasn't explictly provided a layer (think the FLOAT_LAYER as a default layer for overlays).
 		// For more info see overlays doc. in byond ref.
 		var/turf/T = subject
-		if(istype(T))
+		if(istype(T) && IS_TOPDOWN_PLANE(T.plane))
 			var/mutable_appearance/turf_overlay = new()
 			turf_overlay.appearance = overlay_appearance
 			if(turf_overlay.layer == FLOAT_LAYER)
-				turf_overlay.layer = T.is_plating() ? ABOVE_PLATING_LAYER : TURF_DETAIL_LAYER
+				turf_overlay.layer = T.is_plating() ? TURF_PLATING_DECAL_LAYER : MID_TURF_LAYER
 				overlay_appearance = turf_overlay.appearance
 
 		result += overlay_appearance

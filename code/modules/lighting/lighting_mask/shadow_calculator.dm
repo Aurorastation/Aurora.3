@@ -36,10 +36,12 @@
 /atom/movable/lighting_mask/proc/link_turf_to_light(turf/T)
 	LAZYOR(affecting_turfs, T)
 	LAZYOR(T.hybrid_lights_affecting, src)
+	T.refresh_lighting_luminosity()
 
 /atom/movable/lighting_mask/proc/unlink_turf_from_light(turf/T)
 	LAZYREMOVE(affecting_turfs, T)
 	LAZYREMOVE(T.hybrid_lights_affecting, src)
+	T.refresh_lighting_luminosity()
 
 ///Enqueues the mask in the queue properly
 /atom/movable/lighting_mask/proc/queue_mask_update()
@@ -61,9 +63,13 @@
 		queue_mask_update()
 		return
 	awaiting_update = FALSE
-	//we moved to nullspace meanwhile dont bother
-	if(!attached_atom.loc)
+	clear_affected_turfs()
+	overlays.Cut()
+	LAZYCLEARLIST(shadows)
+	var/turf/our_turf = get_turf(attached_atom)
+	if(!our_turf || radius <= 0)
 		return
+	times_calculated++
 
 	//Incremement the global counter for shadow calculations
 	SSlighting.total_shadow_calculations ++
@@ -74,13 +80,13 @@
 
 	//Work out our position
 	//Calculate shadow origin offset
-	var/invert_offsets = attached_atom.dir & (NORTH | EAST)
-	var/left_or_right = attached_atom.dir & (EAST | WEST)
+	var/atom/direction_source = get_atom_on_turf(attached_atom)
+	var/invert_offsets = direction_source.dir & (NORTH | EAST)
+	var/left_or_right = direction_source.dir & (EAST | WEST)
 	var/offset_x = (left_or_right ? attached_atom.light_pixel_y : attached_atom.light_pixel_x) * (invert_offsets ? -1 : 1)
 	var/offset_y = (left_or_right ? attached_atom.light_pixel_x : attached_atom.light_pixel_y) * (invert_offsets ? -1 : 1)
 
 	//Get the origin points
-	var/turf/our_turf = get_turf(attached_atom)	//The mask is in nullspace, so we need the source turf of the container
 
 	//Account for pixel shifting and light offset
 	calculated_position_x = our_turf.x + ((offset_x) / world.icon_size)
@@ -89,19 +95,6 @@
 	//Remove the old shadows
 	overlays.Cut()
 
-
-	//Reset the list
-	if(islist(affecting_turfs))
-		for(var/turf/T as anything in affecting_turfs)
-			LAZYREMOVE(T?.hybrid_lights_affecting, src)
-			//The turf is no longer affected by any lights, make it non-luminous.
-			var/area/A = T.loc
-			if(T?.luminosity && !A.base_lighting_alpha)
-				T.luminosity -= 1
-
-	//Clear the list
-	LAZYCLEARLIST(affecting_turfs)
-	LAZYCLEARLIST(shadows)
 
 	//Optimise grouping by storing as
 	// Key : x (AS A STRING BECAUSE BYOND DOESNT ALLOW FOR INT KEY DICTIONARIES)
@@ -115,7 +108,7 @@
 	for(var/turf/thing in turfs) //most expensive part of shadow code is this DVIEW and group_atoms
 		link_turf_to_light(thing)
 		//The turf is now affected by our light, make it luminous
-		thing.luminosity += 1
+		thing.refresh_lighting_luminosity()
 		//Dont consider shadows about our turf.
 		if(!is_on_closed_turf)
 			if(thing == our_turf)
@@ -191,7 +184,8 @@
 			shadow.icon_state = "triangle"
 			shadow.color = "#000"
 			shadow.transform = triangle_matrix
-			shadow.render_target = SHADOW_RENDER_TARGET
+			shadow.render_target = shadow_target
+			shadow.plane = FLOAT_PLANE
 			shadow.blend_mode = BLEND_OVERLAY
 
 			DO_SOMETHING_IF_DEBUGGING_SHADOWS(MA_vars_time += TICK_USAGE_TO_MS(temp_timer))
@@ -660,3 +654,9 @@
 #undef COORD_LIST_ADD
 #undef DEBUG_HIGHLIGHT
 #undef DO_SOMETHING_IF_DEBUGGING_SHADOWS
+
+/// Remove reverse links before nullspace moves, shadow recalculation, or destruction.
+/atom/movable/lighting_mask/proc/clear_affected_turfs()
+	for(var/turf/T as anything in affecting_turfs?.Copy())
+		unlink_turf_from_light(T)
+	affecting_turfs = null

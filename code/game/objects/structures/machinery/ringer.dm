@@ -238,7 +238,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 	ClearOverlays()
 	var/mutable_appearance/screen = overlay_image(icon, "bell-standby")
 	var/mutable_appearance/screen_hologram = overlay_image(icon, "bell-standby")
-	var/mutable_appearance/screen_emis = emissive_appearance(icon, "bell-standby")
+	var/mutable_appearance/screen_emis = emissive_appearance(icon, "bell-standby", src)
 	screen_hologram.filters += filter(type="color", color=list(
 		0, 0, 0, 0,
 		0, 0, 0, 0,

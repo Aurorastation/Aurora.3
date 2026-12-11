@@ -1,16 +1,13 @@
 ///Pretty simple, just updates static lights on this atom
 /atom/proc/static_update_light()
-	set waitfor = FALSE
+	SHOULD_NOT_SLEEP(TRUE)
 	if (QDELETED(src))
 		return
 
 	if (!light_power || !light_range) // We won't emit light anyways, destroy the light source.
 		QDEL_NULL(static_light)
 	else
-		if(!ismovableatom(loc)) // We choose what atom should be the top atom of the light here.
-			. = src
-		else
-			. = loc
+		. = ismovable(src) ? get_atom_on_turf(src) : src
 
 		if(static_light) // Update the light or create it if it does not exist.
 			static_light.update(.)

@@ -15,8 +15,6 @@
 // Called after turf replaces old one
 /turf/proc/post_change(queue_neighbors = TRUE)
 	levelupdate()
-	if (above)
-		above.update_mimic()
 
 	if(queue_neighbors)
 		QUEUE_SMOOTH_NEIGHBORS(src)
@@ -49,23 +47,24 @@
 	var/old_hotspot = hotspot
 	var/old_turf_fire = turf_fire
 	var/old_baseturf = baseturf
-	var/old_above = above
+	var/turf/old_above = above
 	var/list/old_blueprints = blueprints
 	var/list/old_decals = decals
 	var/old_outside = is_outside
 	var/old_is_open = is_open()
 	var/list/old_resources = resources ? resources.Copy() : null
 
-	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path)
+	var/list/post_change_callbacks = list()
+	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, null, null, post_change_callbacks)
 
-	//static lighting
-	var/old_lighting_object = static_lighting_object
+	// Canonical lighting
+	var/datum/static_lighting_object/old_lighting_object = static_lighting_object
+	var/list/old_hybrid_lights = hybrid_lights_affecting?.Copy()
+	var/old_corners_initialised = lighting_corners_initialised
 	var/old_lighting_corner_NE = lighting_corner_NE
 	var/old_lighting_corner_SE = lighting_corner_SE
 	var/old_lighting_corner_SW = lighting_corner_SW
 	var/old_lighting_corner_NW = lighting_corner_NW
-	//hybrid lighting
-	var/list/old_hybrid_lights_affecting = hybrid_lights_affecting?.Copy()
 	var/old_directional_opacity = directional_opacity
 
 	changing_turf = TRUE
@@ -92,10 +91,6 @@
 	else if (old_turf_fire)
 		QDEL_NULL(old_turf_fire)
 
-	// If the area requires starlight, we need to fill it back in with starlight after the change.
-	// Particularly necessary so shuttles don't leave dark patches after undocking with starlit turfs.
-	update_starlight()
-
 	// WARNING WARNING
 	// Turfs DO NOT lose their signals when they get replaced, REMEMBER THIS
 	// It's possible because turfs are fucked, and if you have one in a list and it's replaced with another one, the list ref points to the new turf
@@ -104,40 +99,54 @@
 	if(old_signal_procs)
 		LAZYOR(new_turf._signal_procs, old_signal_procs)
 
-	new_turf.hybrid_lights_affecting = old_hybrid_lights_affecting
+	for(var/datum/callback/callback as anything in post_change_callbacks)
+		callback.InvokeAsync(new_turf)
+
 	new_turf.dynamic_lumcount = dynamic_lumcount
 
-	lighting_corner_NE = old_lighting_corner_NE
-	lighting_corner_SE = old_lighting_corner_SE
-	lighting_corner_SW = old_lighting_corner_SW
-	lighting_corner_NW = old_lighting_corner_NW
+	new_turf.lighting_corners_initialised = old_corners_initialised
+	new_turf.hybrid_lights_affecting = old_hybrid_lights
+	for(var/atom/movable/lighting_mask/mask as anything in old_hybrid_lights)
+		LAZYOR(mask.affecting_turfs, new_turf)
+		mask.queue_mask_update()
 
-	//static Update
+	new_turf.lighting_corner_NE = old_lighting_corner_NE
+	new_turf.lighting_corner_SE = old_lighting_corner_SE
+	new_turf.lighting_corner_SW = old_lighting_corner_SW
+	new_turf.lighting_corner_NW = old_lighting_corner_NW
+
+	// If the area requires starlight, we need to fill it back in with starlight after the change.
+	// Particularly necessary so shuttles don't leave dark patches after undocking with starlit turfs.
+	new_turf.update_starlight()
+
+	// Rebind canonical lighting without disturbing Plane Cube turf/decal linkage.
 	if(SSlighting.initialized)
-		recalculate_directional_opacity()
-
-		new_turf.static_lighting_object = old_lighting_object
-
-		if(static_lighting_object && !static_lighting_object.needs_update)
-			static_lighting_object.update()
-
-	//Since the old turf was removed from hybrid_lights_affecting, readd the new turf here
-	if(new_turf.hybrid_lights_affecting)
-		for(var/atom/movable/lighting_mask/mask as anything in new_turf.hybrid_lights_affecting)
-			LAZYADD(mask.affecting_turfs, new_turf)
-
-	if(new_turf.directional_opacity != old_directional_opacity)
+		var/area/lighting_area = get_area(new_turf)
+		if(lighting_area.static_lighting)
+			if(old_lighting_object)
+				if(new_turf.static_lighting_object && new_turf.static_lighting_object != old_lighting_object)
+					qdel(new_turf.static_lighting_object, force = TRUE)
+				old_lighting_object.rebind(new_turf)
+			else if(!new_turf.static_lighting_object)
+				new_turf.static_lighting_build_overlay()
+		else if(old_lighting_object)
+			qdel(old_lighting_object, force = TRUE)
+		new_turf.directional_opacity = old_directional_opacity
+		new_turf.recalculate_directional_opacity()
 		new_turf.reconsider_lights()
 
 	var/area/thisarea = get_area(new_turf)
-	if(thisarea.lighting_effect)
-		new_turf.AddOverlays(thisarea.lighting_effect)
+	var/offset = GET_TURF_PLANE_OFFSET(new_turf)
+	if(offset && thisarea.lighting_effects && length(thisarea.lighting_effects) >= offset + 1)
+		new_turf.AddOverlays(thisarea.lighting_effects[offset + 1])
 
 	if(GLOB.config.starlight)
 		for(var/turf/space/S in RANGE_TURFS(1, src))
 			S.update_starlight()
 
 	new_turf.above = old_above
+	if(old_above && old_above.below == src)
+		old_above.below = new_turf
 
 	if(ispath(path, /turf/simulated))
 		if(old_hotspot)
@@ -163,11 +172,14 @@
 	new_turf.blueprints = old_blueprints
 	for(var/image/I as anything in new_turf.blueprints)
 		I.loc = new_turf
-		I.plane = 0
+		if(I.plane)
+			SET_PLANE_EXPLICIT(I, PLANE_TO_TRUE(I.plane), new_turf)
 
 	new_turf.decals = old_decals
+	new_turf.replane_decals()
 
 	new_turf.post_change(!mapload)
+	new_turf.refresh_turf_lighting_overlays(thisarea)
 
 	new_turf.update_weather(force_update_below = new_turf.is_open() != old_is_open)
 
@@ -180,6 +192,54 @@
 
 	updateVisibility(src, FALSE)
 
+/turf/proc/replane_decals()
+	if(!length(decals))
+		return
+
+	var/plane_offset = GET_TURF_PLANE_OFFSET(src) || 0
+	var/list/replaned_decals = list()
+	for(var/decal as anything in decals)
+		var/image/I = image(decal)
+		SET_PLANE_W_SCALAR(I, FLOOR_PLANE, plane_offset)
+		replaned_decals += I
+	decals = replaned_decals
+
+/turf/proc/remove_turf_lighting_overlay(mutable_appearance/lighting_overlay)
+	if(!lighting_overlay)
+		return
+	if(length(overlays))
+		overlays -= lighting_overlay
+	CutOverlays(lighting_overlay, ATOM_ICON_CACHE_ALL)
+
+/turf/proc/refresh_turf_lighting_overlays(area/old_lighting_area)
+	static_lighting_object?.rebind(src)
+	for(var/atom/movable/lighting_mask/mask as anything in hybrid_lights_affecting)
+		mask.queue_mask_update()
+	var/area/current_area = get_area(src)
+	if(old_lighting_area?.lighting_effects)
+		for(var/mutable_appearance/lighting_overlay as anything in old_lighting_area.lighting_effects)
+			remove_turf_lighting_overlay(lighting_overlay)
+	if(current_area != old_lighting_area && current_area?.lighting_effects)
+		for(var/mutable_appearance/lighting_overlay as anything in current_area.lighting_effects)
+			remove_turf_lighting_overlay(lighting_overlay)
+
+	var/had_starlight_overlay = FALSE
+	if(length(GLOB.starlight_overlays))
+		for(var/mutable_appearance/starlight_overlay as anything in GLOB.starlight_overlays)
+			if(length(overlays) && (starlight_overlay in overlays))
+				had_starlight_overlay = TRUE
+			if(atom_overlay_cache && (starlight_overlay in atom_overlay_cache))
+				had_starlight_overlay = TRUE
+			if(atom_protected_overlay_cache && (starlight_overlay in atom_protected_overlay_cache))
+				had_starlight_overlay = TRUE
+			remove_turf_lighting_overlay(starlight_overlay)
+
+	var/offset = GET_TURF_PLANE_OFFSET(src) || 0
+	if(offset && current_area?.lighting_effects && length(current_area.lighting_effects) >= offset + 1)
+		AddOverlays(current_area.lighting_effects[offset + 1])
+	else if(had_starlight_overlay && length(GLOB.starlight_overlays) >= offset + 1)
+		AddOverlays(GLOB.starlight_overlays[offset + 1])
+
 /turf/proc/transport_properties_from(turf/other)
 	if(!istype(other, src.type))
 		return 0
@@ -191,8 +251,11 @@
 	if(other.decals)
 		src.decals = other.decals.Copy()
 		other.decals.Cut()
+		src.replane_decals()
 		other.update_icon()
-		src.update_icon()
+		other.refresh_turf_lighting_overlays(get_area(other))
+	src.update_icon()
+	src.refresh_turf_lighting_overlays(get_area(other))
 	return 1
 
 //I would name this copy_from() but we remove the other turf from their air zone for some reason
@@ -231,6 +294,7 @@
 	other.name = name
 	other.layer = layer
 	other.decals = decals?.Copy()
+	other.replane_decals()
 	other.roof_flags = roof_flags
 	other.roof_type = roof_type
 
@@ -242,22 +306,22 @@
 /turf/simulated/copy_turf(turf/simulated/other, ignore_air = FALSE)
 	. = ..()
 
-	if (ignore_air || !zone || !istype(other))
-		other.update_icon()
-		return
+	if (!ignore_air && zone && istype(other))
+		if (!other.air)
+			other.make_air()
 
-	if (!other.air)
-		other.make_air()
+		other.air.copy_from(zone.air)
 
-	other.air.copy_from(zone.air)
-
-	SSair.mark_for_update(other)
+		SSair.mark_for_update(other)
 
 	other.update_icon()
+	other.refresh_turf_lighting_overlays(get_area(src))
 
 /turf/simulated/wall/copy_turf(turf/simulated/wall/other, ignore_air = FALSE)
 	.=..()
 	other.health = health
+	other.update_icon()
+	other.refresh_turf_lighting_overlays(get_area(src))
 
 /turf/simulated/floor/copy_turf(turf/simulated/floor/other, ignore_air = FALSE)
 	.=..()
@@ -268,7 +332,9 @@
 	other.floor_rust_severity = floor_rust_severity
 	other.floor_rust_pattern = floor_rust_pattern
 	other.floor_rust_color = floor_rust_color
+	other.levelupdate()
 	other.update_icon(flooring_changed)
+	other.refresh_turf_lighting_overlays(get_area(src))
 
 /turf/simulated/wall/shuttle/dark/corner/underlay/copy_turf(turf/simulated/wall/shuttle/dark/corner/underlay/other, ignore_air = FALSE)
 	.=..()

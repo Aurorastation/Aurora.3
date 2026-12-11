@@ -41,7 +41,8 @@
 	desc = "A few small, broken pieces of stone."
 	icon = 'icons/effects/props/holodeck/moghes/32x32.dmi'
 	icon_state = "rubble1"
-	layer = ABOVE_TILE_LAYER
+	plane = FLOOR_PLANE
+	layer = ABOVE_CATWALK_LAYER
 	density = FALSE
 
 /obj/structure/moghes_ruin/rubble/variant

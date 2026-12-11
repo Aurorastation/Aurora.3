@@ -77,7 +77,9 @@
 
 	update_charge_level()
 	AddOverlays("cell-o2")
+	AddOverlays(emissive_appearance(icon, "cell-o2", src))
 	AddOverlays("[icon_state]-o[charge_level]")
+	AddOverlays(emissive_appearance(icon, "[icon_state]-o[charge_level]", src))
 
 /obj/structure/machinery/cell_charger/attackby(obj/item/attacking_item, mob/user)
 	if(stat & BROKEN)
@@ -229,7 +231,7 @@
 
 /obj/structure/machinery/cell_charger/rack/update_icon()
 	ClearOverlays()
-	update_emissive_blocker()
+	update_emissive_block()
 
 	var/powered_on = !INOPERABLE(src) && anchored
 
@@ -254,7 +256,7 @@
 		var/mutable_appearance/indicator = mutable_appearance(icon, "charger_indicator", appearance_flags = RESET_COLOR)
 		indicator.color = indicator_color
 		add_slot_overlay(indicator, offset)
-		add_slot_overlay(emissive_appearance(icon, "charger_indicator"), offset)
+		add_slot_overlay(emissive_appearance(icon, "charger_indicator", src), offset)
 
 	// An open maintenance panel switches the screen off.
 	if(panel_open)
@@ -273,7 +275,7 @@
 	else
 		screen_state = "cscreen_standby"
 	AddOverlays(mutable_appearance(icon, screen_state))
-	AddOverlays(emissive_appearance(icon, screen_state))
+	AddOverlays(emissive_appearance(icon, screen_state, src))
 
 /// Adds an overlay shifted into one of the rack's battery slots.
 /obj/structure/machinery/cell_charger/rack/proc/add_slot_overlay(mutable_appearance/overlay, list/offset)

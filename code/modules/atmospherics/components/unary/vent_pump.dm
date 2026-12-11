@@ -104,7 +104,7 @@
 	if(mapload)
 		var/turf/T = loc
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		I.color = color
 		I.alpha = 125
 		LAZYADD(T.blueprints, I)
@@ -164,25 +164,24 @@
 	air_contents.volume = ATMOS_DEFAULT_VOLUME_PUMP + 500 //meant to match air injector
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/update_icon(safety = 0)
-	if (!node)
+	ClearOverlays()
+	if(!node)
 		update_use_power(POWER_USE_OFF)
 
-	var/vent_icon = ""
-	var/list/light_overlays = list()
-	ClearOverlays()
-
-	if(welded)
-		vent_icon += "weld"
-	else if(!powered())
-		vent_icon += "off"
-	else
-		vent_icon += "[use_power ? "[pump_direction ? "out" : "in"]" : "off"]"
-		var/light_state = use_power ? (pump_direction ? "light_out" : "light_in") : "light_standby"
-		light_overlays += mutable_appearance(icon, light_state)
-		light_overlays += emissive_appearance(icon, "light-emissive")
-
-	icon_state = vent_icon
-	AddOverlays(light_overlays)
+	icon_state = welded ? "weld" : "off"
+	var/active_color
+	if(!welded && powered())
+		if(use_power)
+			icon_state = pump_direction ? "out" : "in"
+		var/light_state = use_power ? "light_[icon_state]" : "light_standby"
+		AddOverlays(list(mutable_appearance(icon, light_state), emissive_appearance(icon, "light-emissive", src)))
+		if(use_power)
+			active_color = pump_direction ? "#3378F6" : "#FF0001"
+	if(active_color)
+		if(!light_range || light_color != active_color)
+			set_light(2, 0.4, active_color)
+	else if(light_range)
+		set_light(0)
 
 	update_underlays()
 
@@ -192,7 +191,7 @@
 		var/turf/T = get_turf(src)
 		if(!istype(T))
 			return
-		if(!T.is_plating() && node && node.level == 1 && istype(node, /obj/structure/machinery/atmospherics/pipe))
+		if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE && node && node.uses_undertile() && istype(node, /obj/structure/machinery/atmospherics/pipe))
 			return
 		else
 			if(node)
@@ -201,7 +200,7 @@
 				add_underlay(T,, dir)
 			underlays += "frame"
 
-/obj/structure/machinery/atmospherics/unary/vent_pump/hide()
+/obj/structure/machinery/atmospherics/unary/vent_pump/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/proc/can_pump()
@@ -437,7 +436,7 @@
 
 			var/turf/T = src.loc
 
-			if(node && node.level==1 && isturf(T) && !T.is_plating())
+			if(node && node.uses_undertile() && isturf(T) && T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 				to_chat(user, SPAN_WARNING("You must remove the plating first."))
 
 			else if(loc && attempt_unfasten(attacking_item, user))

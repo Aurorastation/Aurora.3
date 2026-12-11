@@ -1,0 +1,194 @@
+// Included only by tools/lighting/run_smoke.py; no production world startup or services.
+/world
+	maxx = 16
+	maxy = 16
+	maxz = 2
+	turf = /turf/unsimulated/floor
+	area = /area/lighting_smoke
+
+/area/lighting_smoke
+	name = "Lighting smoke test"
+	requires_power = FALSE
+	static_lighting = TRUE
+
+/obj/effect/lighting_smoke
+	light_range = 3
+	light_power = 1
+
+/obj/effect/lighting_smoke/movable
+	light_system = MOVABLE_LIGHT
+	light_on = TRUE
+
+/obj/effect/lighting_smoke/directional
+	light_system = DIRECTIONAL_LIGHT
+	light_on = TRUE
+
+/obj/effect/lighting_smoke/hybrid
+	light_system = HYBRID_LIGHT
+
+/obj/effect/lighting_smoke/hybrid/conical
+	light_mask_type = /atom/movable/lighting_mask/conical
+
+/obj/effect/lighting_smoke/hybrid/rotating
+	light_mask_type = /atom/movable/lighting_mask/rotating_conical
+
+/world/New()
+	CAN_BE_REDEFINED(TRUE)
+	spawn(0)
+		var/datum/lighting_smoke_suite/suite = new
+		suite.run_checks()
+		world.log << "LIGHTING_SMOKE_RESULT checks=[suite.checks] failures=[suite.failures]"
+		text2file("checks=[suite.checks] failures=[suite.failures]", "lighting-smoke.test.result")
+		del(world)
+
+/world/Del()
+	CAN_BE_REDEFINED(TRUE)
+	return
+
+/datum/lighting_smoke_suite
+	var/checks = 0
+	var/failures = 0
+
+/datum/lighting_smoke_suite/proc/check(condition, message)
+	checks++
+	if(!condition)
+		failures++
+		world.log << "FAIL: [message]"
+
+/datum/lighting_smoke_suite/proc/drain()
+	SSlighting.fire(FALSE, TRUE)
+	check(!length(SSlighting.mask_queue), "hybrid queue drains")
+
+/datum/lighting_smoke_suite/proc/run_checks()
+	GLOB.config.starlight = FALSE
+	SSatlas.current_map = new /datum/map/runtime
+	SSmapping.add_new_zlevel("Lower deck", list(ZTRAIT_UP = TRUE), contain_turfs = FALSE)
+	SSmapping.add_new_zlevel("Upper deck", list(ZTRAIT_DOWN = TRUE), contain_turfs = FALSE)
+	SSatoms.initialized = INITIALIZATION_INNEW_REGULAR
+	SSlighting.started = TRUE
+	SSlighting.initialized = TRUE
+	for(var/turf/T in world)
+		T.update_plane_from_z()
+		T.static_lighting_build_overlay()
+	var/turf/lower = locate(8, 8, 1)
+	var/turf/upper = locate(8, 8, 2)
+	var/datum/plane_master_group/group = new("smoke")
+	var/atom/movable/screen/plane_master/lower_floor = group.get_plane(lower.plane)
+	var/atom/movable/screen/plane_master/upper_floor = group.get_plane(upper.plane)
+	check(lower_floor && upper_floor && lower_floor != upper_floor, "connected decks have separate floor plane masters")
+	check(lower_floor?.real_plane == upper_floor?.real_plane && lower_floor?.offset == 1 && upper_floor?.offset == 0, "floor masters use the mapped deck offsets")
+	qdel(group)
+	var/turf/glass = locate(4, 4, 2)
+	var/turf/visible_below = GET_TURF_BELOW(glass)
+	ADD_TURF_TRANSPARENCY(glass, TRAIT_SOURCE_FLOORING)
+	check(visible_below in glass.vis_contents, "new transparent flooring displays the connected lower turf immediately")
+	ADD_TURF_TRANSPARENCY(glass, TRAIT_SOURCE_INHERENT)
+	REMOVE_TURF_TRANSPARENCY(glass, TRAIT_SOURCE_FLOORING)
+	check(visible_below in glass.vis_contents, "a second transparency source keeps the lower turf visible")
+	REMOVE_TURF_TRANSPARENCY(glass, TRAIT_SOURCE_INHERENT)
+	check(!(visible_below in glass.vis_contents), "removing the final transparency source clears the lower turf")
+	var/obj/effect/lighting_smoke/static_source = new(lower)
+	drain()
+	check(static_source.static_light && !static_source.light, "default producer is static")
+	check(!static_source.light_on, "static emission works with default light_on false")
+	check(lower.get_lumcount() > 0, "static corners contribute to turf lumcount")
+	check(upper.static_lighting_object.current_underlay.alpha == 255, "static light underlay has full intensity")
+	check(lower.static_lighting_object.current_underlay.plane == GET_NEW_PLANE(LIGHTING_PLANE, 1), "static underlay uses affected turf offset")
+	static_source.set_light(4, 2, COLOR_RED)
+	drain()
+	check(static_source.static_light.light_range == 4 && static_source.static_light.light_color == COLOR_RED, "static setters refresh source")
+	static_source.set_light(0)
+	check(!static_source.static_light, "static zero range deletes producer")
+	static_source.set_light(3)
+	var/obj/effect/container = new(lower)
+	var/obj/effect/inner_container = new(container)
+	static_source.forceMove(inner_container)
+	container.forceMove(upper)
+	drain()
+	check(static_source.static_light.source_turf == upper, "nested static source moves without spatial-grid membership")
+	check(static_source.static_light.top_atom == container, "nested static source tracks outermost holder")
+	static_source.forceMove(lower)
+	var/obj/effect/lighting_smoke/hybrid/hybrid = new(lower)
+	var/obj/effect/lighting_smoke/hybrid/other = new(locate(10, 8, 1))
+	var/obj/effect/lighting_smoke/hybrid/conical/conical = new(upper)
+	var/obj/effect/lighting_smoke/hybrid/rotating/rotating = new(upper)
+	var/turf/shadow_wall = locate(9, 8, 1)
+	shadow_wall.set_opacity(TRUE)
+	drain()
+	check(hybrid.light && !hybrid.static_light, "hybrid owns only mask source")
+	check(hybrid.light.our_mask.times_calculated > 0, "mask queue calculates shadows")
+	check(length(hybrid.light.our_mask.shadows), "opaque geometry generates hybrid shadows")
+	check(hybrid.light.our_mask.shadow_target != other.light.our_mask.shadow_target, "same-offset masks have isolated shadow targets")
+	check(hybrid.light.our_mask.shadow_target != conical.light.our_mask.shadow_target, "cross-offset masks have isolated shadow targets")
+	check(conical.light.mask_holder.plane == LIGHTING_PLANE, "hybrid holder has offset plane")
+	check(conical.light.our_mask.plane == conical.light.mask_holder.plane, "mask and holder share plane")
+	conical.forceMove(inner_container)
+	container.set_dir(EAST)
+	check(conical.light.our_mask.current_angle == dir2angle(EAST) - 180, "hybrid direction callback follows enclosing holder")
+	container.forceMove(lower)
+	drain()
+	check(conical.light.our_mask.plane == GET_NEW_PLANE(LIGHTING_PLANE, 1), "nested hybrid source replans across offsets")
+	conical.forceMove(upper)
+	conical.set_dir(WEST)
+	check(conical.light.our_mask.current_angle == dir2angle(WEST) - 180, "direction callback rebinds after extraction")
+	var/atom/movable/lighting_mask/old_mask = hybrid.light.our_mask
+	hybrid.moveToNullspace()
+	drain()
+	check(!length(old_mask.affecting_turfs), "nullspace clears hybrid turf reverse links")
+	check(!hybrid.light.mask_holder.loc, "nullspace removes the hybrid visual holder")
+	hybrid.forceMove(lower)
+	var/obj/effect/lighting_smoke/movable/mobile = new(lower)
+	var/obj/effect/lighting_smoke/directional/directional = new(lower)
+	check(!mobile.light && !mobile.static_light, "movable component never creates hybrid/static source")
+	check(!directional.light && !directional.static_light, "directional component never creates hybrid/static source")
+	var/datum/component/overlay_lighting/mobile_component = mobile.GetComponent(/datum/component/overlay_lighting)
+	var/datum/component/overlay_lighting/directional_component = directional.GetComponent(/datum/component/overlay_lighting)
+	check(mobile_component && !mobile_component.directional, "movable remains radial")
+	check(directional_component?.directional && directional_component.cone, "directional retains cone")
+	mobile.forceMove(upper)
+	check(mobile_component.visible_mask.plane == O_LIGHTING_VISUAL_PLANE, "movable cross-z visual replane")
+	directional.forceMove(upper)
+	check(directional_component.cone.plane == O_LIGHTING_VISUAL_PLANE, "directional cross-z cone replane")
+	mobile.set_light_on(FALSE)
+	check(!mobile_component.currently_displaying, "movable toggle off removes visual")
+	mobile.set_light_on(TRUE)
+	check(mobile_component.currently_displaying, "movable toggle on restores visual")
+	directional.set_light(0)
+	check(!directional_component.currently_displaying && !directional.light, "aggregate setter safely disables directional light")
+	directional.set_light(3)
+	check(/obj/structure/machinery/floodlight::light_system == DIRECTIONAL_LIGHT, "industrial floodlight classification")
+	check(/obj/structure/machinery/power/radial_floodlight::light_system == MOVABLE_LIGHT, "radial floodlight classification")
+	check(/obj/vehicle::light_system == DIRECTIONAL_LIGHT, "vehicle classification")
+	var/datum/element/light_eater/eater = new
+	for(var/atom/source as anything in list(static_source, hybrid, mobile, directional))
+		check(eater.devour(source, src), "light eater accepts [source.light_system] producer")
+		source.set_light(4, 2)
+		source.set_light_power(2)
+		source.set_light_on(TRUE)
+		check(source.light_power == 0 && !source.light && !source.static_light, "eaten producer cannot relight ([source.light_system])")
+	check(length(plane_probe_atom_lines(other, "hybrid")), "debugger accepts canonical hybrid")
+	check(length(plane_probe_lighting_object_lines(lower.static_lighting_object, lower, "static")), "debugger accepts static underlay")
+	check(!(other.light.our_mask in lower.hybrid_lights_affecting), "wall blocks the far-side turf")
+	shadow_wall.set_opacity(FALSE)
+	check(other.light.our_mask in SSlighting.mask_queue, "opening a shadow caster queues its light")
+	drain()
+	check(other.light.our_mask in lower.hybrid_lights_affecting, "opening wall illuminates the far-side turf")
+	lower.set_opacity(TRUE)
+	check(other.light.our_mask in SSlighting.mask_queue, "opacity change queues hybrid recalculation")
+	lower.set_opacity(FALSE)
+	drain()
+	var/datum/static_lighting_object/transferred = lower.static_lighting_object
+	var/turf/replaced = lower.ChangeTurf(/turf/unsimulated/floor/plating)
+	check(replaced.static_lighting_object == transferred && transferred.affected_turf == replaced, "turf replacement rebinds static datum")
+	check(other.light.our_mask in replaced.hybrid_lights_affecting, "turf replacement preserves hybrid reverse links")
+	drain()
+	var/area/A = upper.loc
+	A.set_base_lighting(COLOR_BLUE, 127)
+	check(A.lighting_effects[2].plane == GET_NEW_PLANE(LIGHTING_PLANE, 1), "base lighting keeps per-offset appearance")
+	var/turf/unlit = locate(1, 1, 2)
+	check(unlit.luminosity, "base lighting illuminates distant turf")
+	A.set_base_lighting(new_alpha = 0)
+	check(!unlit.luminosity && !unlit.get_lumcount(), "removing base lighting restores darkness")
+	for(var/atom/source as anything in list(static_source, hybrid, other, conical, rotating, mobile, directional, container))
+		qdel(source)
+	drain()

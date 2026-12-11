@@ -908,7 +908,7 @@
 /atom/movable/z_observer/z_up/update_position()
 	var/turf/current_turf = get_turf(owner)
 	var/turf/above = GET_TURF_ABOVE(current_turf)
-	if(!TURF_IS_MIMICING(above))
+	if(!above?.can_look_through())
 		return FALSE
 	// Follow with the same animation and speed as the mob instead of snapping between tiles.
 	animate_movement = owner.animate_movement
@@ -918,7 +918,7 @@
 
 /atom/movable/z_observer/z_down/update_position()
 	var/turf/down_step = GET_TURF_BELOW(target_turf)
-	if(down_step && TURF_IS_MIMICING(target_turf))
+	if(down_step && target_turf?.can_look_through())
 		if(get_turf(owner) == target_turf || (owner.Adjacent(target_turf) && (get_dir(owner, target_turf) & owner.dir)))
 			forceMove(down_step)
 			return TRUE

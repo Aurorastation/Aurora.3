@@ -40,6 +40,11 @@
 	/// Shows up under a UV light.
 	var/fluorescent
 
+	/// Images or atoms to re-offset when this atom changes z-level plane offsets.
+	var/list/image/update_on_z
+	/// Overlays attached to this atom that need to be cut, re-offset, and re-added when this atom changes z-level plane offsets.
+	var/list/image/update_overlays_on_z
+
 	var/explosion_resistance
 
 	/// Chemistry.
@@ -49,7 +54,7 @@
 
 	//light stuff
 
-	///Light systems, only one of the three should be active at the same time.
+	///Light systems, only one should be active at a time.
 	var/light_system = STATIC_LIGHT
 	///Range of the light in tiles. Zero means no light.
 	var/light_range = 0
@@ -61,14 +66,18 @@
 	var/light_on = FALSE
 	///Bitflags to determine lighting-related atom properties.
 	var/light_flags = NONE
-	///Our light source. Don't fuck with this directly unless you have a good reason!
+	/// Owned hybrid mask source.
 	var/tmp/datum/dynamic_light_source/light
-	///Any light sources that are "inside" of us, for example, if src here was a mob that's carrying a flashlight, that flashlight's light source would be part of this list.
+	/// Hybrid sources owned by or contained in this atom.
 	var/tmp/list/hybrid_light_sources
-	///The light source, datum. Dont fuck with this directly
+	/// Owned static source.
 	var/tmp/datum/static_light_source/static_light
-	///Static light sources currently attached to this atom, this includes ones owned by atoms inside this atom
+	/// Static sources owned by or contained in this atom.
 	var/tmp/list/static_light_sources
+	/// Optional hybrid mask subtype; null selects the normal mask.
+	var/light_mask_type
+	/// Batch aggregate setters so producer work runs once after all fields change.
+	var/tmp/light_update_in_progress = FALSE
 
 	//Values should avoid being close to -16, 16, -48, 48 etc.
 	//Best keep them within 10 units of a multiple of 32, as when the light is closer to a wall, the probability
@@ -78,8 +87,6 @@
 	var/light_pixel_x
 	///y offset for dynamic lights on this atom
 	var/light_pixel_y
-	///typepath for the lighting maskfor dynamic light sources
-	var/light_mask_type = null
 
 	/*
 	 * EXTRA DESCRIPTIONS
@@ -148,6 +155,8 @@
 
 	QDEL_NULL(light)
 	QDEL_NULL(static_light)
+	LAZYNULL(static_light_sources)
+	LAZYNULL(hybrid_light_sources)
 
 	if(smoothing_flags & SMOOTH_QUEUED)
 		SSicon_smooth.remove_from_queues(src)
@@ -157,8 +166,12 @@
 		SSicon_update.remove_from_queue(src)
 
 	LAZYNULL(atom_overlay_cache)
-	LAZYNULL(atom_protected_overlay_cache)
-
+	if(length(atom_protected_overlay_cache))
+		LAZYCLEARLIST(atom_protected_overlay_cache)
+	LAZYNULL(atom_colours)
+	LAZYNULL(cached_color_filter)
+	LAZYNULL(update_on_z)
+	LAZYNULL(update_overlays_on_z)
 
 	// The component is attached to us normaly and will be deleted elsewhere
 	orbiters = null

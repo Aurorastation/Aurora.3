@@ -29,6 +29,26 @@
 		ref = null
 	return ..()
 
+/obj/structure/mirror/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	var/obj/effect/reflection/reflection = ref?.resolve()
+	if(istype(reflection) && old_turf)
+		GLOB.entered_event.unregister(old_turf, reflection)
+
+	. = ..()
+
+	if(!istype(reflection))
+		return
+
+	var/turf/current_turf = get_turf(src)
+	if(!current_turf)
+		return
+
+	if(reflection.loc != current_turf)
+		reflection.forceMove(current_turf)
+	reflection.update_mirror_filters()
+
+	GLOB.entered_event.register(current_turf, reflection, TYPE_PROC_REF(/obj/effect/reflection, update_reflections))
+
 /obj/structure/mirror/attack_hand(mob/user as mob)
 	if(shattered)
 		return
@@ -190,11 +210,18 @@
 	update_mirror_filters()
 	START_PROCESSING(SSfast_process, src)
 
+/obj/effect/reflection/proc/update_plane_from_mirror()
+	if(!mirror)
+		return
+	SET_PLANE_EXPLICIT(src, PLANE_TO_TRUE(plane), mirror)
+
 /obj/effect/reflection/proc/update_mirror_filters()
 	filters = null
 
 	if(!mirror)
 		return
+
+	update_plane_from_mirror()
 
 	var/matrix/M = matrix()
 	if(dir == EAST || dir == WEST)
@@ -223,7 +250,7 @@
 		if(source == T && (T.vis_flags & VIS_HIDE))
 			continue
 		// Lighting and other plane effects belong to the scene, not its reflection.
-		if(ismovable(source) && source.plane != GAME_PLANE && !ismob(source))
+		if(ismovable(source) && PLANE_TO_TRUE(source.plane) != GAME_PLANE && !ismob(source))
 			continue
 		var/distorted = FALSE
 		if(ishuman(source))
@@ -279,6 +306,7 @@
 /obj/effect/reflection/proc/copy_reflection_appearance(image/source_appearance, inherited_plane)
 	var/source_plane = source_appearance.plane == FLOAT_PLANE ? inherited_plane : source_appearance.plane
 	var/mutable_appearance/copy = new(source_appearance)
+	copy.plane = FLOAT_PLANE
 	copy.render_target = null
 	copy.appearance_flags &= ~(KEEP_APART | PLANE_MASTER)
 	var/list/copied_overlays = list()

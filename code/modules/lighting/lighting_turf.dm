@@ -1,7 +1,7 @@
 ///Estimates the light power based on the alpha of the light and the range.
 ///Assumes a linear fallout at (0, alpha/255) to (range, 0)
 ///Used for lightig mask lumcount calculations
-#define LIGHT_POWER_ESTIMATION(alpha, range, distance) max((alpha * (range - distance)) / (255 * range), 0)
+#define LIGHT_POWER_ESTIMATION(alpha, range, distance) (range > 0 ? max((alpha * (range - distance)) / (255 * range), 0) : 0)
 
 /// Causes any affecting light sources to be queued for a visibility update, for example a door got opened.
 /turf/proc/reconsider_lights()
@@ -40,6 +40,10 @@
 		totallums = CLAMP01(totallums)
 	else
 		totallums = 1
+
+	var/area/A = loc
+	if(A.area_has_base_lighting)
+		totallums = max(totallums, A.base_lighting_alpha / 255)
 
 	for(var/atom/movable/lighting_mask/mask as anything in hybrid_lights_affecting)
 		if(mask.blend_mode == BLEND_ADD)
@@ -82,3 +86,10 @@
 			break
 	if(. != directional_opacity && (. == ALL_CARDINALS || directional_opacity == ALL_CARDINALS))
 		reconsider_lights() //The lighting system only cares whether the tile is fully concealed from all directions or not.
+
+/// Recompute rather than incrementing luminosity, so repeated shadow rebuilds cannot drift.
+/turf/proc/refresh_lighting_luminosity()
+	var/area/A = loc
+	luminosity = !static_lighting_object || A.area_has_base_lighting || length(hybrid_lights_affecting) || dynamic_lumcount || \
+		(lighting_corner_NE?.largest_color_luminosity > 1e-6) || (lighting_corner_SE?.largest_color_luminosity > 1e-6) || \
+		(lighting_corner_SW?.largest_color_luminosity > 1e-6) || (lighting_corner_NW?.largest_color_luminosity > 1e-6)

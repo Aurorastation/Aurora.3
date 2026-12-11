@@ -33,10 +33,14 @@
 
 	if(!islist(ignored_mobs))
 		ignored_mobs = list(ignored_mobs)
-	var/list/hearers = T ? get_hearers_in_view(vision_distance, src) : list()
+	var/list/hearers = get_hearers_in_view(vision_distance, T)
 	if(!hearers)
 		hearers = list()
 	var/list/local_hearers = hearers.Copy()
+	// Movables visible through an opening can also be seen by viewers on that deck.
+	if(ismovable(src) && loc == T)
+		for(var/turf/above = GET_TURF_ABOVE(T); above && istransparentturf(above); above = GET_TURF_ABOVE(above))
+			hearers |= get_hearers_in_view(vision_distance, above)
 	hearers -= ignored_mobs
 
 	var/raw_msg = message
@@ -65,6 +69,7 @@
 			continue
 		var/msg = message
 		var/msg_type = VISIBLE_MESSAGE
+		var/turf/viewer_turf = get_turf(hearing_mob)
 		if((source_mob && source_mob.is_invisible_to(hearing_mob)) || (!source_mob && (hearing_mob.see_invisible < invisibility || !alpha)))
 			msg = blind_message
 			msg_type = AUDIBLE_MESSAGE
@@ -72,7 +77,7 @@
 			if(hearing_mob != loc)
 				msg = blind_message
 				msg_type = AUDIBLE_MESSAGE
-		else if(!T.luminosity && get_dist(hearing_mob, T) > max(1, hearing_mob.see_in_dark) && hearing_mob.lighting_alpha >= LIGHTING_PLANE_ALPHA_VISIBLE)
+		else if(!T.luminosity && !hearing_mob.has_nightvision() && (viewer_turf?.z != T.z || get_dist(viewer_turf, T) > 1))
 			msg = blind_message
 			msg_type = AUDIBLE_MESSAGE
 		if(!msg)
@@ -104,10 +109,6 @@
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, langchat_drop_images)), 4 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 	if(intent_message && T)
 		intent_message(intent_message, intent_range, local_hearers)
-	if(ismovable(src))
-		var/atom/movable/movable_source = src
-		if(movable_source.bound_overlay)
-			movable_source.bound_overlay.visible_message(raw_msg, blind_message = blind_message, vision_distance = vision_distance, ignored_mobs = ignored_mobs | delivered_mobs, visible_message_flags = (visible_message_flags & ~WITH_EMPHASIS_MESSAGE) | LOCAL_MESSAGE, emote_message = message)
 
 ///Adds the functionality to self_message.
 /mob/visible_message(message, self_message, blind_message, vision_distance = DEFAULT_MESSAGE_RANGE, list/ignored_mobs, visible_message_flags = NONE, intent_message = null, intent_range = DEFAULT_MESSAGE_RANGE, emote_message = null)

@@ -1,87 +1,53 @@
 
 // The proc you should always use to set the light of this atom.
-// Nonesensical value for l_color default, so we can detect if it gets set to null.
-#define NONSENSICAL_VALUE -99999
 /atom/proc/set_light(l_range, l_power, l_color = NONSENSICAL_VALUE, mask_type = null)
-	if(l_range > 0 && l_range < MINIMUM_USEFUL_LIGHT_RANGE)
-		l_range = MINIMUM_USEFUL_LIGHT_RANGE	//Brings the range up to 1.4, which is just barely brighter than the soft lighting that surrounds players.
-
-	if(light_system == MOVABLE_LIGHT || light_system == DIRECTIONAL_LIGHT)
-		if(l_power != null && l_power != light_power)
-			set_light_power(l_power)
-			. = TRUE
-
-		if(l_range != null)
-			if(l_range != light_range)
-				set_light_range(l_range)
-				. = TRUE
-			if(light_on != (l_range > 0))
-				set_light_on(l_range > 0)
-				. = TRUE
-
-		if(l_color != NONSENSICAL_VALUE && l_color != light_color)
-			set_light_color(l_color)
-			. = TRUE
-
-		if(mask_type != null && mask_type != light_mask_type)
-			light_mask_type = mask_type
-			. = TRUE
-
-		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT, l_range, l_power, l_color)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT, l_range, l_power, l_color, mask_type) & COMPONENT_BLOCK_LIGHT_UPDATE)
 		return
-
-	if(l_power != null && l_power != light_power)
-		light_power = l_power
-		. = TRUE
-
-	if(l_range != null && l_range != light_range)
-		light_range = l_range
-		light_on = (light_range>0) ? TRUE : FALSE
-		. = TRUE
-
-	if(l_color != NONSENSICAL_VALUE && l_color != light_color)
-		light_color = l_color
-		. = TRUE
-
-	if(mask_type != null && mask_type != light_mask_type)
+	if(l_range > 0 && l_range < MINIMUM_USEFUL_LIGHT_RANGE)
+		l_range = MINIMUM_USEFUL_LIGHT_RANGE
+	var/previous_update_in_progress = light_update_in_progress
+	light_update_in_progress = TRUE
+	if(!isnull(l_power))
+		set_light_power(l_power)
+	if(!isnull(l_range))
+		set_light_range(l_range)
+		set_light_on(light_range > 0)
+	if(l_color != NONSENSICAL_VALUE)
+		set_light_color(l_color)
+	if(!isnull(mask_type))
 		light_mask_type = mask_type
-		. = TRUE
-
-	if(.)
+	light_update_in_progress = previous_update_in_progress
+	if(!light_update_in_progress)
 		update_light()
 
-	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT, l_range, l_power, l_color)
-
-
-/atom/proc/fade_light(new_colour, time)
-	light_color = new_colour
-	if(light?.our_mask)
-		animate(light.our_mask, color = new_colour, time = time)
-
-/// Will update the light (duh).Creates or destroys it if needed, makes it update values, makes sure it's got the correct source turf...
+/// Routes canonical producers without creating hybrid datums for overlay lights.
 /atom/proc/update_light()
-	set waitfor = FALSE
-
+	SHOULD_NOT_SLEEP(TRUE)
 	if(QDELETED(src))
 		return
 	if(light_system == STATIC_LIGHT)
 		static_update_light()
 		return
-	if(light_system != HYBRID_LIGHT)
+	if(light_system != HYBRID_LIGHT || !light_power || !light_range)
 		QDEL_NULL(light)
 		return
+	var/mask_type = light_mask_type || /atom/movable/lighting_mask
+	if(light && light.mask_type != mask_type)
+		QDEL_NULL(light)
+	if(!light)
+		light = new /datum/dynamic_light_source(src, mask_type)
+	else
+		light.set_light(light_range, light_power, light_color)
+		light.update_position()
 
-	if((!light_power || !light_range) && light) // We won't emit light anyways, destroy the light source.
-		QDEL_NULL(light)
-		return
-	if(light && light_mask_type && (light_mask_type != light.mask_type))
-		QDEL_NULL(light)
-	if(!light) // Update the light or create it if it does not exist.
-		light = new /datum/dynamic_light_source(src, light_mask_type)
-		return
-	light.set_light(light_range, light_power, light_color)
-	light.update_position()
-
+/atom/proc/fade_light(new_colour, time)
+	var/old_mask_color = light?.our_mask?.color
+	set_light_color(new_colour)
+	if(light?.our_mask)
+		light.our_mask.color = old_mask_color
+		animate(light.our_mask, color = light_color, time = time)
+	else
+		update_light()
 
 /**
  * Updates the atom's opacity value.
@@ -90,12 +56,12 @@
  * It notifies (potentially) affected light sources so they can update (if needed).
  */
 /atom/proc/set_opacity(new_opacity)
-	if(new_opacity == opacity)
+	if (new_opacity == opacity)
 		return
 	SEND_SIGNAL(src, COMSIG_ATOM_SET_OPACITY, new_opacity)
 	. = opacity
-
 	opacity = new_opacity
+	return .
 
 /atom/movable/set_opacity(new_opacity)
 	. = ..()
@@ -107,106 +73,96 @@
 	else
 		RemoveElement(/datum/element/light_blocking)
 
-
 /turf/set_opacity(new_opacity)
 	. = ..()
 	if(isnull(.))
 		return
 	recalculate_directional_opacity()
 
-/atom/vv_edit_var(var_name, var_value)
-	switch(var_name)
-		if("light_range")
-			if(light_system != MOVABLE_LIGHT)
-				set_light(l_range = var_value)
-			else
-				set_light_range(var_value)
-			datum_flags |= DF_VAR_EDITED
-			return TRUE
+/atom/proc/flash_lighting_fx(range = FLASH_LIGHT_RANGE, power = FLASH_LIGHT_POWER, color = COLOR_WHITE, duration = FLASH_LIGHT_DURATION)
+	return new /obj/effect/light_flash(get_turf(src), range, power, color, duration)
 
-		if("light_power")
-			if(light_system != MOVABLE_LIGHT)
-				set_light(l_power = var_value)
-			else
-				set_light_power(var_value)
-			datum_flags |= DF_VAR_EDITED
-			return TRUE
-
-		if("light_color")
-			if(light_system != MOVABLE_LIGHT)
-				set_light(l_color = var_value)
-			else
-				set_light_color(var_value)
-			datum_flags |= DF_VAR_EDITED
-			return TRUE
-	return ..()
-
-
-/atom/proc/flash_lighting_fx(
-		_range = FLASH_LIGHT_RANGE,
-		_power = FLASH_LIGHT_POWER,
-		_color = COLOR_WHITE,
-		_duration = FLASH_LIGHT_DURATION,
-		_reset_lighting = TRUE,
-		_flash_times = 1)
-	new /obj/effect/light_flash(get_turf(src), _range, _power, _color, _duration, _flash_times)
-
-
-/obj/effect/light_flash/Initialize(mapload, _range = FLASH_LIGHT_RANGE, _power = FLASH_LIGHT_POWER, _color = COLOR_WHITE, _duration = FLASH_LIGHT_DURATION, _flash_times = 1)
-	light_range = _range
-	light_power = _power
-	light_color = _color
+/obj/effect/light_flash/Initialize(mapload, range = FLASH_LIGHT_RANGE, power = FLASH_LIGHT_POWER, color = COLOR_WHITE, duration = FLASH_LIGHT_DURATION)
+	light_range = range
+	light_power = power
+	light_color = color
 	. = ..()
-	do_flashes(_flash_times, _duration)
+	set_light_on(TRUE)
+	if(duration)
+		QDEL_IN(src, duration)
 
-/obj/effect/light_flash/proc/do_flashes(_flash_times, _duration)
-	set waitfor = FALSE
-	for(var/i in 1 to _flash_times)
-		//Something bad happened
-		if(!(light?.our_mask))
-			break
-		light.our_mask.alpha = 255
-		animate(light.our_mask, time = _duration, easing = SINE_EASING, alpha = 0, flags = ANIMATION_END_NOW)
-		sleep(_duration) //this is extremely short so it's ok to sleep
-	qdel(src)
-
-/atom/proc/set_light_range(new_range)
-	if(new_range == light_range)
-		return
-	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, new_range)
-	. = light_range
-	light_range = new_range
-
-
+/// Setter for the light power of this atom.
 /atom/proc/set_light_power(new_power)
 	if(new_power == light_power)
 		return
-	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_POWER, new_power)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_POWER, new_power) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
 	. = light_power
 	light_power = new_power
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_POWER, .)
+	if(!light_update_in_progress && !IS_OVERLAY_LIGHT_SYSTEM(light_system))
+		update_light()
+	return .
 
+/// Setter for the light range of this atom.
+/atom/proc/set_light_range(new_range)
+	// We put this check in here instead of set_light() because the consequences of bypassing it are dire (see define comment).
+	if(new_range > LIGHT_MAXIMUM_RANGE)
+		new_range = LIGHT_MAXIMUM_RANGE
+	if(new_range == light_range)
+		return
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, new_range) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
+	. = light_range
+	light_range = new_range
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_RANGE, .)
+	if(!light_update_in_progress && !IS_OVERLAY_LIGHT_SYSTEM(light_system))
+		update_light()
+	return .
 
+/// Setter for the light color of this atom.
 /atom/proc/set_light_color(new_color)
 	if(new_color == light_color)
 		return
-	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_COLOR, new_color)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_COLOR, new_color) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
 	. = light_color
 	light_color = new_color
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_COLOR, .)
+	if(!light_update_in_progress && !IS_OVERLAY_LIGHT_SYSTEM(light_system))
+		update_light()
+	return .
 
-
+/// Setter for whether or not this atom's light is on.
 /atom/proc/set_light_on(new_value)
 	if(new_value == light_on)
 		return
-	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_ON, new_value)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_ON, new_value) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
 	. = light_on
 	light_on = new_value
-
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_ON, .)
+	if(!light_update_in_progress && !IS_OVERLAY_LIGHT_SYSTEM(light_system))
+		update_light()
+	return .
 
 /// Setter for the light flags of this atom.
 /atom/proc/set_light_flags(new_value)
 	if(new_value == light_flags)
 		return
-	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_FLAGS, new_value)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_FLAGS, new_value) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
 	. = light_flags
 	light_flags = new_value
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_FLAGS, .)
+	return .
 
+/atom/proc/get_light_offset()
+	return list(light_pixel_x || 0, light_pixel_y || 0)
+
+/atom/proc/debug_lights()
+	return
+
+/// Whether this atom should suppress overlay lights emitted by directly contained movables.
+/atom/proc/blocks_contained_overlay_light(atom/movable/contained_light_source)
+	return FALSE

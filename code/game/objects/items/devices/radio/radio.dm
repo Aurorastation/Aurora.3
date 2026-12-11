@@ -199,7 +199,7 @@ var/global/list/default_interrogation_channels = list(
 			AddOverlays(powered_overlay)
 		var/mutable_appearance/emissive_overlay = mutable_appearance(icon, overlay_power_emissive);
 		if(emissive_overlay)
-			AddOverlays(emissive_appearance(emissive_overlay.icon, emissive_overlay.icon_state))
+			AddOverlays(emissive_appearance(emissive_overlay.icon, emissive_overlay.icon_state, src))
 
 /obj/item/radio/proc/is_on()
 	return on

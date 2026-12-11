@@ -441,7 +441,7 @@ pixel_x = 8;
 		return null
 	var/mutable_appearance/hologram = new(content)
 	var/mutable_appearance/additive = new(content)
-	var/mutable_appearance/emission = emissive_appearance(content.icon, content.icon_state)
+	var/mutable_appearance/emission = emissive_appearance(content.icon, content.icon_state, src)
 	emission.dir = content.dir
 	emission.pixel_x = content.pixel_x
 	emission.pixel_y = content.pixel_y

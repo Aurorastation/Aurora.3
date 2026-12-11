@@ -30,7 +30,7 @@
 		return ..()
 	var/obj/item/stack/tile/floor/bitile/bitile = src
 	var/preview_dir = istype(bitile) ? bitile.turf_dir : SOUTH
-	var/preview_state = preview_flooring.icon_base
+	var/preview_state = preview_flooring.get_base_icon_state()
 	if(preview_flooring.has_base_range)
 		preview_state = "[preview_state]0"
 	var/icon/preview = icon(preview_flooring.icon, preview_state, preview_dir, 1)
@@ -477,6 +477,19 @@
 	singular_name = "red marble floor tile"
 	icon_state = "tile_lightmarble"
 	matter = list(MATERIAL_MARBLE = TILE_MATERIAL_AMOUNT)
+
+/obj/item/stack/tile/glass
+	name = "glass floor tile"
+	singular_name = "glass floor tile"
+	desc = "A transparent floor tile."
+	icon_state = "tile_glass"
+	matter = list(MATERIAL_GLASS = TILE_MATERIAL_AMOUNT)
+
+/obj/item/stack/tile/glass/reinforced
+	name = "reinforced glass floor tile"
+	singular_name = "reinforced glass floor tile"
+	desc = "A transparent floor tile, with extra reinforcements."
+	icon_state = "tile_glassr"
 
 /*
  * Cyborg modules

@@ -326,8 +326,8 @@
 	set_invisibility(hide ? INVISIBILITY_MAXIMUM : initial(invisibility))
 	level = hide ? 1 : initial(level)
 
-/obj/proc/hides_under_flooring()
-	return level == 1
+/obj/proc/uses_undertile()
+	return FALSE
 
 /obj/proc/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
 	if(talking_atom)
