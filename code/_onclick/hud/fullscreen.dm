@@ -212,8 +212,8 @@
 	allstate = 1
 
 /atom/movable/screen/fullscreen/lighting_backdrop
-	icon = 'icons/hud/mob/white.dmi'
-	icon_state = "flash"
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "white"
 	screen_loc = "WEST,SOUTH"
 	view = null
 	plane = LIGHTING_PLANE

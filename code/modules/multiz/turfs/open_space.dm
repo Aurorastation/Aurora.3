@@ -6,7 +6,8 @@
 /turf/simulated/open
 	name = "open space"
 	icon = 'icons/turf/space.dmi'
-	icon_state = "blank"
+	// This plane feeds the light mask. Every pixel needs alpha to reveal the deck below.
+	icon_state = "opendebug"
 	density = 0
 	pathweight = 100000 //Seriously, don't try and path over this one numbnuts
 	is_hole = TRUE
