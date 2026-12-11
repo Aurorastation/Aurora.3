@@ -212,3 +212,97 @@
 	if(test_status == UNIT_TEST_PASSED)
 		TEST_PASS("All [tested_munitions] loadable ship munitions reconstructed; every explosive impact queued an explosion.")
 	return TRUE
+
+/datum/unit_test/starmap_data_shall_be_valid
+	name = "OVERMAP: Starmap data shall load and be valid"
+	groups = list("generic")
+
+/datum/unit_test/starmap_data_shall_be_valid/start_test()
+	var/datum/starmap/starmap = get_starmap()
+	if(starmap.load_error || !islist(starmap.data))
+		return TEST_FAIL("Starmap data failed to load: [starmap.load_error || "decoded to a non-list"]")
+
+	var/list/errors = list()
+	var/list/region_ids = list()
+	for(var/list/region in starmap.get_regions())
+		var/id = region["id"]
+		if(!id || !region["name"])
+			errors += "Region [id || "(no id)"] is missing an id or name."
+			continue
+		if(region_ids[id])
+			errors += "Region id '[id]' is duplicated."
+		region_ids[id] = TRUE
+		var/list/points = region["points"]
+		if(!islist(points) || length(points) < 3)
+			errors += "Region '[id]' needs at least 3 points."
+			continue
+		for(var/list/point in points)
+			if(!islist(point) || length(point) != 2 || !isnum(point[1]) || !isnum(point[2]))
+				errors += "Region '[id]' has an invalid point; points must be \[x, y\]."
+				break
+
+	var/list/poi_ids = list()
+	for(var/list/poi in starmap.get_pois())
+		var/id = poi["id"]
+		if(!id || !poi["name"])
+			errors += "POI [id || "(no id)"] is missing an id or name."
+			continue
+		if(poi_ids[id])
+			errors += "POI id '[id]' is duplicated."
+		poi_ids[id] = TRUE
+		var/list/pos = poi["pos"]
+		if(!islist(pos) || length(pos) != 2 || !isnum(pos[1]) || !isnum(pos[2]))
+			errors += "POI '[id]' has an invalid pos; it must be \[x, y\]."
+		if(poi["region"] && !region_ids[poi["region"]])
+			errors += "POI '[id]' references unknown region '[poi["region"]]'."
+
+	var/static/list/lane_types = list("warp", "frontier", "bluespace", "gate")
+	var/lane_count = 0
+	for(var/list/lane in starmap.data["lanes"])
+		lane_count++
+		var/from = lane["from"]
+		var/lane_to = lane["to"]
+		if(!istext(from) || !poi_ids[from])
+			errors += "Lane #[lane_count] has an unknown 'from' POI '[from]'."
+		if(istext(lane_to))
+			if(!poi_ids[lane_to])
+				errors += "Lane #[lane_count] has an unknown 'to' POI '[lane_to]'."
+		else if(!islist(lane_to) || length(lane_to) != 2 || !isnum(lane_to[1]) || !isnum(lane_to[2]))
+			errors += "Lane #[lane_count] has an invalid 'to'; it must be a POI id or \[x, y\]."
+		if(lane["type"] && !(lane["type"] in lane_types))
+			errors += "Lane #[lane_count] has an unknown type '[lane["type"]]'."
+
+	var/list/asset_names = list()
+	for(var/path in starmap.get_image_paths())
+		if(!fexists(path))
+			errors += "Starmap image '[path]' does not exist."
+		var/asset_name = starmap_asset_name(path)
+		if(asset_names[asset_name] && asset_names[asset_name] != path)
+			errors += "Starmap images '[path]' and '[asset_names[asset_name]]' have the same file name; they need unique file names to be sent to the UI."
+		asset_names[asset_name] = path
+
+	if(length(errors))
+		return TEST_FAIL("Starmap data is invalid:\n[jointext(errors, "\n")]")
+	TEST_PASS("Starmap data is valid: [length(poi_ids)] POIs, [length(region_ids)] regions, [lane_count] lanes.")
+	return TRUE
+
+/datum/unit_test/starmap_shall_render
+	name = "OVERMAP: Starmap shall render to an icon via bapi"
+	groups = list("generic")
+
+/datum/unit_test/starmap_shall_render/start_test()
+	var/datum/starmap/starmap = get_starmap()
+	var/icon/result = starmap.render_icon(list(
+		"center" = list(0, 0),
+		"radius_ly" = 14,
+		"radius_px" = 40,
+		"width" = 96,
+		"height" = 96,
+		"mask" = "icons/obj/machinery/stargazer_starmap_mask.png",
+	))
+	if(!result)
+		return TEST_FAIL("Starmap failed to render; see the bapi error above.")
+	if(result.Width() != 96 || result.Height() != 96)
+		return TEST_FAIL("Starmap rendered at the wrong size: [result.Width()]x[result.Height()], expected 96x96.")
+	TEST_PASS("Starmap rendered successfully.")
+	return TRUE

@@ -39,6 +39,9 @@
 /datum/space_sector
 	var/name
 	var/description
+	/// Where this sector is on the galactic starmap: the id of a POI or of a region in `starmap.jsonc`.
+	/// Regions resolve to their label position, roughly their middle. See get_starmap_position().
+	var/starmap_location
 	var/starlight_color = COLOR_WHITE
 	var/starlight_power = 1
 	var/starlight_range = 1

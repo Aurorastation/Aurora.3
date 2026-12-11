@@ -1,5 +1,6 @@
 /datum/space_sector/crescent_expanse
 	name = SECTOR_CRESCENT_EXPANSE_EAST
+	starmap_location = "crescent_expanse"
 	description = "A large, mostly uncontrolled area, the Crescent Expanse represents the furthest stretches of human colonization and stretches to the border of the Nralakk \
 	Federation. This area was in the process of development by the Solarian Alliance prior to the Interstellar War and half-complete relics of the Alliance's hegemonic era can \
 	be found scattered across its planets and floating in long-abandoned systems. The Coalition of Colonies, Nralakk Federation, and Solarian Alliance are currently attempting \
