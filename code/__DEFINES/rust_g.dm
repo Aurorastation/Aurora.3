@@ -96,6 +96,32 @@
 #define rustg_acreplace_with_replacements(key, text, replacements) RUSTG_CALL(RUST_G, "acreplace_with_replacements")(key, text, json_encode(replacements))
 
 /**
+ * Generates a procedural dungeon map using BSP tree partitioning, prefab placement,
+ * MST corridor generation, and Cellular Automata smoothing.
+ *
+ * Returns a plain binary grid string (matching cellularnoise format):
+ * A width*height string of '0' (wall) and '1' (floor) characters in row-major order.
+ *
+ * Arguments:
+ * * width - Grid width
+ * * height - Grid height
+ * * prefabs_json - JSON array of prefab configs: [{"x":55,"y":65,"w":10,"h":10,"isEnclosed":true},...] (if none use "[]") x = bottom-left turf x, y = bottom-left turf y, w = prefab width, h = prefab height, isEnclosed = whether prefab should be treated like its wall or floor by the generation
+ * * min_bsp_size - Minimum BSP leaf dimension
+ * * max_ratio - Maximum aspect ratio for BSP splits
+ * * padding - Room edge padding within BSP leaf
+ * * room_fill_percent - How much of each BSP leaf a room fills, 1-100
+ * * corridor_width - Width of corridors between rooms
+ * * loop_percent - Chance to add extra MST edges for loops
+ * * noise_percent - Initial random floor density
+ * * ca_steps - Cellular Automata smoothing iterations
+ * * birth_limit - Neighbors to create floor (>=)
+ * * survival_limit - Neighbors to survive as floor (>=)
+ * * edge_is_alive - Whether out-of-bounds cells count as ALIVE (floor) for CA neighbor counts
+ */
+#define rustg_cave_system_generator_generate(width, height, prefabs_json, min_bsp_size, max_ratio, padding, room_fill_percent, corridor_width, loop_percent, noise_percent, ca_steps, birth_limit, survival_limit, edge_is_alive) \
+	RUSTG_CALL(RUST_G, "cave_system_generator_generate")(width, height, prefabs_json, min_bsp_size, max_ratio, padding, room_fill_percent, corridor_width, loop_percent, noise_percent, ca_steps, birth_limit, survival_limit, edge_is_alive)
+
+/**
  * This proc generates a cellular automata noise grid which can be used in procedural generation methods.
  *
  * Returns a single string that goes row by row, with values of 1 representing an alive cell, and a value of 0 representing a dead cell.
@@ -181,6 +207,22 @@
 
 #define rustg_create_qr_code_png(path, data) RUSTG_CALL(RUST_G, "create_qr_code_png")(path, data)
 #define rustg_create_qr_code_svg(data) RUSTG_CALL(RUST_G, "create_qr_code_svg")(data)
+
+/// Generates 32-byte Ed25519 signing key, encoded as standard base64.
+/// Returns raw key bytes. Not PEM or PKCS8.
+#define rustg_ed25519_generate_secret_key(...) RUSTG_CALL(RUST_G, "ed25519_generate_secret_key")()
+
+/// Derives Ed25519 public key from base64-encoded 32-byte `secret_key`.
+/// Returns base64-encoded raw 32-byte public key, or `ERROR: ...`.
+#define rustg_ed25519_derive_public_key(secret_key) RUSTG_CALL(RUST_G, "ed25519_derive_public_key")(secret_key)
+
+/// Signs `message` bytes with `secret_key`.
+/// Returns base64-encoded raw 64-byte signature, or `ERROR: ...`.
+#define rustg_ed25519_sign(secret_key, message) RUSTG_CALL(RUST_G, "ed25519_sign")(secret_key, message)
+
+/// Verifies Ed25519 `signature` over `message` bytes against `public_key`.
+/// Returns `"true"`, `"false"`, or `ERROR: ...`.
+#define rustg_ed25519_verify(public_key, message, signature) RUSTG_CALL(RUST_G, "ed25519_verify")(public_key, message, signature)
 
 #define rustg_file_read(fname) RUSTG_CALL(RUST_G, "file_read")(fname)
 #define rustg_file_exists(fname) (RUSTG_CALL(RUST_G, "file_exists")(fname) == "true")
@@ -407,7 +449,16 @@
 
 #define rustg_json_is_valid(text) (RUSTG_CALL(RUST_G, "json_is_valid")(text) == "true")
 
-#define rustg_log_write(fname, text, format) RUSTG_CALL(RUST_G, "log_write")(fname, text, format)
+/**
+ * Writes a line to a log file.
+ *
+ * Arguments:
+ * * fname - path to the log file
+ * * text - the log message
+ * * format - optional, "false" writes the text as-is without a timestamp
+ * * timezone - optional, IANA timezone name, such as `Europe/London`, or `Local` for the server's time. Defaults to UTC.
+ */
+#define rustg_log_write(fname, text, args...) RUSTG_CALL(RUST_G, "log_write")(fname, text, args)
 /proc/rustg_log_close_all() return RUSTG_CALL(RUST_G, "log_close_all")()
 
 #define rustg_noise_get_at_coordinates(seed, x, y) RUSTG_CALL(RUST_G, "noise_get_at_coordinates")(seed, x, y)
@@ -566,6 +617,66 @@
 #define rustg_sql_disconnect_pool(handle) RUSTG_CALL(RUST_G, "sql_disconnect_pool")(handle)
 #define rustg_sql_check_query(job_id) RUSTG_CALL(RUST_G, "sql_check_query")("[job_id]")
 
+// Calls return JSON: {"status": "ok", ...} or {"status": "err", "data": "<message>"}.
+// Async calls return a job id; use rustg_sqlite_check_query(job_id) to get the result.
+
+/// Read/write access. Creates the file if it does not exist.
+#define RUSTG_SQLITE_READ_WRITE "read_write"
+/// Read-only access. Other processes can still write to the file.
+#define RUSTG_SQLITE_READ_ONLY "read_only"
+/// Read-only access without locking or change checks. Do not modify the file while it is open.
+#define RUSTG_SQLITE_IMMUTABLE "immutable"
+
+/// Rows are lists of values in column order.
+#define RUSTG_SQLITE_ROWS_LISTS "lists"
+/// Rows are associative lists keyed by column name. Careful: duplicate names overwrite earlier values.
+#define RUSTG_SQLITE_ROWS_ASSOC "assoc"
+
+/**
+ * Opens a database. Returns {"status": "ok", "handle": "<handle>"}.
+ *
+ * Arguments:
+ * * path - The database file, relative paths are allowed. `:memory:` creates an in-memory database.
+ * * mode - RUSTG_SQLITE_READ_WRITE, RUSTG_SQLITE_READ_ONLY or RUSTG_SQLITE_IMMUTABLE.
+ * * rows - Optional. RUSTG_SQLITE_ROWS_LISTS (default) or RUSTG_SQLITE_ROWS_ASSOC.
+ */
+#define rustg_sqlite_open(path, mode, rows...) RUSTG_CALL(RUST_G, "sqlite_open")(path, mode, ##rows)
+/// Closes a database. Async queries already running will finish.
+#define rustg_sqlite_close(handle) RUSTG_CALL(RUST_G, "sqlite_close")(handle)
+
+/**
+ * Runs one SQL query. Returns {"status": "ok", "columns": [names], "rows": [rows], "affected": <# rows changed>}.
+ *
+ * Arguments:
+ * * query - SQL with `?` or `:name` parameters.
+ * * params - null, a list of values for `?`, or an associative list for named parameters, such as `list(":name" = "bob")`.
+ *   Values can be numbers, text, null, or byte lists (0-255) for blobs.
+ */
+#define rustg_sqlite_query_blocking(handle, query, params) RUSTG_CALL(RUST_G, "sqlite_query_blocking")(handle, query, json_encode(params))
+/// Runs a query on another thread. Returns a job id, or an error JSON.
+#define rustg_sqlite_query_async(handle, query, params) RUSTG_CALL(RUST_G, "sqlite_query_async")(handle, query, json_encode(params))
+/**
+ * Runs multiple SQL queries in one transaction. If any fail, none take effect.
+ * Returns {"status": "ok", "results": [{"columns": [names], "rows": [rows], "affected": <rows changed>}, ...]}.
+ *
+ * Arguments:
+ * * queries - A list of list("query" = query, "params" = params).
+ */
+#define rustg_sqlite_transaction_blocking(handle, queries) RUSTG_CALL(RUST_G, "sqlite_transaction_blocking")(handle, json_encode(queries))
+/// Runs a transaction on another thread. Returns a job id, or an error JSON.
+#define rustg_sqlite_transaction_async(handle, queries) RUSTG_CALL(RUST_G, "sqlite_transaction_async")(handle, json_encode(queries))
+/**
+ * Runs `;`-separated SQL, like table creation or pragmas. Blocks until it finishes.
+ * Returns {"status": "ok"}, or {"status": "err", "data": "<SQLite message>"} if a query fails.
+ * Queries before the failing query still take effect.
+ *
+ * Arguments:
+ * * sql - The SQL, e.g. "CREATE TABLE a (x); CREATE TABLE b (y);".
+ */
+#define rustg_sqlite_execute_batch(handle, sql) RUSTG_CALL(RUST_G, "sqlite_execute_batch")(handle, sql)
+/// Returns an async result, or a RUSTG_JOB_* status (e.g. no results yet).
+#define rustg_sqlite_check_query(job_id) RUSTG_CALL(RUST_G, "sqlite_check_query")("[job_id]")
+
 #define rustg_time_microseconds(id) text2num(RUSTG_CALL(RUST_G, "time_microseconds")(id))
 #define rustg_time_milliseconds(id) text2num(RUSTG_CALL(RUST_G, "time_milliseconds")(id))
 #define rustg_time_reset(id) RUSTG_CALL(RUST_G, "time_reset")(id)
@@ -599,6 +710,8 @@
 		return output["content"]
 	else
 		CRASH(output["content"])
+
+#define rustg_udp_send(addr, text) RUSTG_CALL(RUST_G, "udp_send")(addr, text)
 
 #define rustg_unzip_download_async(url, unzip_directory) RUSTG_CALL(RUST_G, "unzip_download_async")(url, unzip_directory)
 #define rustg_unzip_check(job_id) RUSTG_CALL(RUST_G, "unzip_check")("[job_id]")
