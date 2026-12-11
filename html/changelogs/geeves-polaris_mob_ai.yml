@@ -1,0 +1,18 @@
+author: Geeves, GeneralCamo
+delete-after: True
+changes:
+  - rscadd: "Simple mobs can use stairs and ladders to pursue known targets, follow allies, and reach destinations on other decks."
+  - rscadd: "Hivebot beacons can warp in a Logistics unit after a minute and then a Commander at least 45 seconds later."
+  - rscadd: "Hivebot Overseers now rally nearby allies and boost their movement and attack speed more than standard commanders."
+  - rscadd: "Commandable NPCs acknowledge or refuse orders, and supported NPC profiles play warning and stand-down sounds."
+  - rscadd: "Added commander and logistics hivebots. Commanders rally allies, and logistics units briefly overcharge an allied hivebot to boost its movement and attack speed."
+  - rscadd: "Hostile NPCs can use carried firearms and reload from compatible magazines, and fall back to melee when out of ammunition."
+  - rscadd: "NPC loadouts can opt into unlimited ammunition reserves while keeping normal magazine sizes and reload delays."
+  - refactor: "Removed remaining byond walk procs in favor of our own."
+  - rscadd: "Ported Polaris-style AI holders to simple animals and slimes, improving their movement, targeting, combat, retaliation, social behavior, and specialized abilities."
+  - rscadd: "Added Summon Monitor Ward for Technomancers. The drone reports nearby creatures, alerts its summoner when attacked, and disrupts active hardsuit cloaks."
+  - rscadd: "Added Control for Technomancers. It lets them temporarily command AI-controlled creatures to move or attack."
+  - rscadd: "Technomancers can now move an existing Illusion by targeting a tile. The scepter makes the illusion solid enough to intercept attacks."
+  - bugfix: "Fix issues with simplemob corpses not showing their correct icon for a few moments."
+  - rscadd: "Ported predator/prey behavior from Nebula, made cats use it."
+  - rscadd: "Harrons and diyaabs now use the new predator behavior, and are now territorial animals rather than innately hostile; they will warn off intruders into their territory before attacking them."

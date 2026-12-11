@@ -1,5 +1,6 @@
 ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	faction = "hostile"
+	ai_holder_type = /datum/ai_holder/simple_animal/hostile
 	var/stance = HOSTILE_STANCE_IDLE	//Used to determine behavior
 
 	/**
@@ -20,6 +21,14 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/projectiletype
 	var/projectilesound
 	var/casingtype
+	/// Optional carried gun. When configured, the mob uses its actual ammunition.
+	var/obj/item/gun/projectile/npc_firearm_type
+	var/npc_starting_spare_magazines = 0
+	/// Replenish the gun's default magazine after carried spares run out.
+	var/npc_unlimited_ammo = FALSE
+	var/npc_reload_delay = 2 SECONDS
+	var/obj/item/gun/projectile/npc_firearm
+	var/npc_reloading = FALSE
 	var/attack_delay = DEFAULT_ATTACK_COOLDOWN
 	var/list/friends = list()
 	var/break_stuff_probability = 10
@@ -40,16 +49,39 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/smart_ranged = FALSE // This makes ranged mob check for friendly fire and obstacles
 	var/hostile_nameable = FALSE //If we can rename this hostile mob. Mostly to prevent repeat checks with guard dogs and hostile/retaliate farm animals
 
-
 	// actions measured in deciseconds
 	var/hostile_time_between_attacks = 10
 	var/hostile_last_attack = 0
 
+/mob/living/simple_animal/hostile/proc/get_hostile_attack_delay()
+	return hostile_time_between_attacks
+
 /mob/living/simple_animal/hostile/Initialize()
 	. = ..()
 	setup_target_type_validators()
+	if(npc_firearm_type)
+		npc_firearm = new npc_firearm_type(src)
+		var/magazine_type = npc_firearm.magazine_type
+		if(ispath(magazine_type, /obj/item/ammo_magazine))
+			for(var/index in 1 to npc_starting_spare_magazines)
+				new magazine_type(src)
+
+/mob/living/simple_animal/hostile/IsAdvancedToolUser()
+	return !!npc_firearm_type || ..()
+
+/mob/living/simple_animal/hostile/death(gibbed, deathmessage = "dies!")
+	var/turf/drop_turf = get_turf(src)
+	if(npc_firearm_type && drop_turf)
+		if(npc_firearm?.loc == src)
+			npc_firearm.forceMove(drop_turf)
+		for(var/obj/item/ammo_magazine/magazine in contents)
+			magazine.forceMove(drop_turf)
+		for(var/obj/item/ammo_casing/casing in contents)
+			casing.forceMove(drop_turf)
+	return ..()
 
 /mob/living/simple_animal/hostile/Destroy()
+	npc_firearm = null
 	GLOB.move_manager.stop_looping(src)
 	unset_last_found_target()
 	friends.Cut()
@@ -123,6 +155,9 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 
 // This proc is used when one hostile mob targets another hostile mob.
 /mob/living/simple_animal/hostile/proc/being_targeted(var/mob/living/simple_animal/hostile/H)
+	if(has_AI())
+		ai_holder.give_target(H, TRUE)
+		return
 	if(!H || last_found_target == H)
 		return
 	set_last_found_target(H)
@@ -135,18 +170,28 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	if(. != BULLET_ACT_HIT)
 		return .
 
+	if(ai_holder && ismob(hitting_projectile.firer))
+		ai_holder.react_to_attack(hitting_projectile.firer)
+		ai_holder?.seek_combat_cover(hitting_projectile)
+		return .
+
 	if (ismob(hitting_projectile.firer) && last_found_target != hitting_projectile.firer)
 		set_last_found_target(hitting_projectile.firer)
 		change_stance(HOSTILE_STANCE_ATTACK)
 
 /mob/living/simple_animal/hostile/handle_attack_by(var/mob/user)
 	..()
+	if(ai_holder)
+		return
 	if(last_found_target != user)
 		set_last_found_target(user)
 		change_stance(HOSTILE_STANCE_ATTACK)
 
 /mob/living/simple_animal/hostile/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	..()
+	if(ai_holder && ismob(throwingdatum?.thrower?.resolve()))
+		ai_holder.react_to_attack(throwingdatum.thrower.resolve())
+		return
 	if(isobj(hitting_atom))
 		if((last_found_target != throwingdatum?.thrower?.resolve()) && ismob(throwingdatum?.thrower?.resolve()))
 			var/atom/tmp_target_mob = throwingdatum.thrower.resolve()
@@ -156,12 +201,17 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 
 /mob/living/simple_animal/hostile/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	. = ..()
+	if(ai_holder)
+		ai_holder.react_to_attack(user)
+		return
 	if(last_found_target != user)
 		set_last_found_target(user)
 		change_stance(HOSTILE_STANCE_ATTACK)
 
 /mob/living/simple_animal/hostile/attack_hand(mob/living/carbon/human/M as mob)
 	..()
+	if(ai_holder)
+		return
 	if(last_found_target != M)
 		set_last_found_target(M)
 		change_stance(HOSTILE_STANCE_ATTACK)
@@ -237,7 +287,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		limb.add_autopsy_data("Mauling by [src.name]")
 
 /mob/living/simple_animal/hostile/proc/AttackingTarget()
-	if(QDELETED(last_found_target) || !see_target(last_found_target) || !Adjacent(last_found_target))
+	if(QDELETED(last_found_target) || !see_target(last_found_target) || get_dist(src, last_found_target) > melee_reach)
 		LoseTarget()
 		return
 
@@ -255,7 +305,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/atom/target
 	if(isliving(last_found_target))
 		var/mob/living/L = last_found_target
-		if(L.paralysis)
+		if(L.paralysis && !ai_holder?.mauling)
 			return
 		on_attack_mob(L, L.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, environment_smash, armor_penetration, attack_flags, damage_type))
 		target = L
@@ -298,6 +348,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	facing_dir = null
 
 /mob/living/simple_animal/hostile/proc/LoseTarget()
+	if(has_AI())
+		return ai_holder.remove_target(FALSE)
 	change_stance(HOSTILE_STANCE_IDLE)
 	unset_last_found_target()
 	GLOB.move_manager.stop_looping(src)
@@ -309,13 +361,11 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 /mob/living/simple_animal/hostile/proc/get_targets(dist = world.view)
 	return get_hearers_in_LOS(dist, src)
 
-/mob/living/simple_animal/hostile/death()
-	..()
-	GLOB.move_manager.stop_looping(src)
-	LoseTarget() //Ensure we always stop chasing upon death
-
 /mob/living/simple_animal/hostile/think()
 	..()
+
+	if(ai_holder)
+		return
 
 	if(stop_thinking)
 		return
@@ -341,6 +391,29 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				attacked_times = 0
 
 /mob/living/simple_animal/hostile/proc/change_stance(var/new_stance)
+	if(has_AI())
+		switch(new_stance)
+			if(HOSTILE_STANCE_IDLE)
+				if(ai_holder.target)
+					ai_holder.remove_target(FALSE)
+				else
+					ai_holder.set_stance(AI_STANCE_IDLE)
+			if(HOSTILE_STANCE_ALERT)
+				if(last_found_target && ai_holder.target != last_found_target)
+					ai_holder.give_target(last_found_target)
+				ai_holder.set_stance(AI_STANCE_ALERT)
+			if(HOSTILE_STANCE_ATTACK)
+				if(last_found_target && ai_holder.target != last_found_target)
+					ai_holder.give_target(last_found_target, TRUE)
+				ai_holder.set_stance(AI_STANCE_APPROACH)
+			if(HOSTILE_STANCE_ATTACKING)
+				if(last_found_target && ai_holder.target != last_found_target)
+					ai_holder.give_target(last_found_target, TRUE)
+				ai_holder.set_stance(AI_STANCE_FIGHT)
+			if(HOSTILE_STANCE_TIRED)
+				ai_holder.set_stance(AI_STANCE_SPECIAL)
+		return TRUE
+
 	if(new_stance == stance)
 		return FALSE
 
@@ -370,6 +443,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 
 	if(!isturf(loc) || captured)
 		return
+	if(npc_firearm_type)
+		return AIRangedAttack(target)
 
 	if(QDELETED(target))
 		LoseTarget()
@@ -398,31 +473,215 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	change_stance(HOSTILE_STANCE_IDLE)
 	unset_last_found_target()
 
-/mob/living/simple_animal/hostile/proc/check_fire(atom/target)
-	if(!target)
+/mob/living/simple_animal/hostile/proc/check_fire(atom/target, turf/firing_turf, extra_spread = 0)
+	var/turf/origin = firing_turf || get_turf(src)
+	var/turf/aim = get_turf(target)
+	if(QDELETED(target) || !origin || !aim || origin.z != aim.z || (origin == aim && isturf(target)))
 		return FALSE
+	if(AIIsAlly(target))
+		return FALSE
+	if(origin == aim)
+		return !firing_lane_has_ally(aim)
 
-	var/target_hit = FALSE
-	var/flags = ispath(projectiletype, /obj/projectile/beam) ? PASSTABLE|PASSGLASS|PASSGRILLE : PASSTABLE
-	for(var/V in check_trajectory(target, src, pass_flags=flags))
-		if(V == target)
-			target_hit = TRUE
-		if(ismob(V))
-			var/mob/M = V
-			if((M.faction == faction) || (M in friends))
-				return FALSE
-		if(validator_e_field(V, null))
-			target_hit = TRUE
+	var/obj/projectile/round = npc_firearm?.peek_next_projectile()
+	var/obj/projectile/round_type = projectiletype
+	var/pass_flags_for_shot = round ? round.pass_flags : (round_type ? initial(round_type.pass_flags) : NONE)
+	var/phasing_for_shot = round ? round.projectile_phasing : (round_type ? initial(round_type.projectile_phasing) : NONE)
+	var/shot_spread = abs(round ? round.spread : (round_type ? initial(round_type.spread) : 0)) + extra_spread
+	if(shot_spread && firing_cone_has_ally(origin, aim, shot_spread / 2))
+		return FALSE
+	var/turf/previous = origin
+	var/list/lane = get_line(origin, aim)
+	for(var/index in 2 to length(lane))
+		var/turf/tile = lane[index]
+		if(firing_lane_has_ally(tile) || firing_lane_blocked(previous, tile, target, origin, pass_flags_for_shot, phasing_for_shot))
+			return FALSE
+		// /tg/ checks both shoulders of a diagonal to account for shots clipping a corner.
+		var/direction = get_dir(previous, tile)
+		if(ISDIAGONALDIR(direction))
+			for(var/cardinal in GLOB.cardinals)
+				if((direction & cardinal) && firing_lane_has_ally(get_step(previous, cardinal)))
+					return FALSE
+		previous = tile
+	return TRUE
 
-	return target_hit
+/mob/living/simple_animal/hostile/proc/firing_lane_has_ally(turf/tile)
+	for(var/mob/other in tile)
+		if(other != src && (AIIsAlly(other) || (other in friends)))
+			return TRUE
+	return FALSE
 
-/mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user)
-	if(!isturf(loc))
+/mob/living/simple_animal/hostile/proc/firing_cone_has_ally(turf/origin, turf/aim, half_spread)
+	var/aim_angle = get_angle(origin, aim)
+	for(var/mob/other in range(get_dist(origin, aim) + 1, origin))
+		if(other == src || !AIIsAlly(other) || get_turf(other) == origin)
+			continue
+		var/delta = abs(get_angle(origin, other) - aim_angle) % 360
+		delta = min(delta, 360 - delta)
+		// Include the ally's tile edges, not just its centre.
+		if(delta <= half_spread + 45 / max(1, get_dist(origin, other)))
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/proc/firing_lane_blocked(turf/previous_turf, turf/next_turf, atom/target, turf/origin, shot_pass_flags, shot_phasing)
+	if(next_turf.density && next_turf != target && !(shot_phasing & next_turf.pass_flags_self))
+		return TRUE
+	for(var/turf/side as anything in list(previous_turf, next_turf))
+		var/crossing_dir = get_dir(side, side == previous_turf ? next_turf : previous_turf)
+		for(var/obj/obstacle in side)
+			if(obstacle == target || (shot_phasing & obstacle.pass_flags_self))
+				continue
+			if(istype(obstacle, /obj/structure/barricade))
+				var/obj/structure/barricade/barricade = obstacle
+				if(side == next_turf && barricade.barrier_block_chance() >= 100 && get_dist(origin, barricade) > 1)
+					return TRUE
+				continue
+			if(!obstacle.density)
+				continue
+			if(istype(obstacle, /obj/structure/table))
+				continue
+			if(istype(obstacle, /obj/structure/window))
+				var/obj/structure/window/window = obstacle
+				if(!(shot_pass_flags & PASSGLASS) && (window.is_full_window() || (window.dir & crossing_dir)))
+					return TRUE
+				continue
+			if(istype(obstacle, /obj/structure/grille) && (shot_pass_flags & PASSGRILLE))
+				continue
+			if(istype(obstacle, /obj/structure/machinery/door) && !obstacle.opacity && (shot_pass_flags & PASSGLASS) && !istype(obstacle, /obj/structure/machinery/door/window))
+				continue
+			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) ? (obstacle.dir & crossing_dir) : (side == next_turf))
+				return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/proc/can_fire_queued_shot(atom/target, datum/ai_cover_fire_order/order)
+	if(!isturf(loc) || QDELETED(target) || stat != CONSCIOUS || incapacitated(INCAPACITATION_ALL))
+		return FALSE
+	if(order && !order.can_fire(ai_holder, target))
+		return FALSE
+	if(rapid || npc_firearm_type || smart_ranged || ai_holder?.firing_lanes || order)
+		return get_dist(src, target) <= AIRangedRange(target) && see_target(target) && check_fire(target)
+	return TRUE
+
+/mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user, datum/ai_cover_fire_order/order, obj/item/gun/expected_gun)
+	if(npc_firearm_type && npc_firearm != expected_gun)
+		return
+	if(!can_fire_queued_shot(target, order))
+		return
+	if(npc_firearm_type)
+		if(!npc_reloading && npc_firearm?.loc == src && !npc_firearm.jam_num && npc_firearm.get_ammo())
+			npc_firearm.fire_gun(target, src)
 		return
 	Shoot(target, location, user)
 	if(casingtype)
 		new casingtype(loc)
 		playsound(src, SFX_CASING_DROP, 50, TRUE)
+
+/mob/living/simple_animal/hostile/proc/begin_npc_reload()
+	if(npc_reloading || npc_firearm?.loc != src)
+		return
+	npc_reloading = TRUE
+	visible_message(SPAN_NOTICE("\The [src] starts reloading \the [npc_firearm]."))
+	addtimer(CALLBACK(src, PROC_REF(finish_npc_reload)), npc_reload_delay)
+
+/mob/living/simple_animal/hostile/proc/finish_npc_reload()
+	npc_reloading = FALSE
+	if(stat != CONSCIOUS || incapacitated(INCAPACITATION_ALL) || !isturf(loc) || npc_firearm?.loc != src || npc_firearm.get_ammo())
+		return
+	var/obj/item/ammo = find_npc_reload_ammo()
+	if(!ammo)
+		var/magazine_type = npc_unlimited_ammo ? npc_firearm.get_default_reload_magazine_type() : null
+		if(!magazine_type)
+			return
+		ammo = new magazine_type(src)
+		// A virtual reserve replaces the empty magazine without issuing extra loot.
+		QDEL_NULL(npc_firearm.ammo_magazine)
+	if(istype(ammo, /obj/item/ammo_casing) && !npc_firearm.accepts_loose_rounds())
+		var/obj/item/ammo_magazine/refill = find_npc_casing_magazine(ammo)
+		if(!refill)
+			return
+		refill.attackby(ammo, src)
+		if(QDELETED(src) || ammo.loc != refill || npc_firearm?.loc != src)
+			return
+		ammo = refill == npc_firearm.ammo_magazine ? null : refill
+	var/obj/item/ammo_magazine/magazine = ammo
+	if(istype(magazine) && magazine.is_detachable_magazine() && npc_firearm.ammo_magazine)
+		npc_firearm.unload_ammo(src, drop_mag = TRUE)
+	if(ammo)
+		npc_firearm.load_ammo(ammo, src)
+	if(npc_firearm.persistent_chamber && QDELETED(npc_firearm.peek_next_projectile()))
+		npc_firearm.chamber_locked_open = FALSE
+		npc_firearm.feed_chamber()
+		npc_firearm.update_icon()
+		npc_firearm.update_maptext()
+
+/// Use the gun's own compatibility rules, while ignoring spent casings.
+/mob/living/simple_animal/hostile/proc/can_npc_load_ammo(obj/item/ammo)
+	if(npc_firearm?.loc != src || QDELETED(ammo))
+		return FALSE
+	if(istype(ammo, /obj/item/ammo_magazine))
+		var/obj/item/ammo_magazine/magazine = ammo
+		if(!npc_firearm.accepts_ammo_magazine(magazine))
+			return FALSE
+		for(var/obj/item/ammo_casing/casing in magazine.stored_ammo)
+			if(!QDELETED(casing.BB) && casing.caliber == npc_firearm.caliber)
+				return TRUE
+		return FALSE
+	if(istype(ammo, /obj/item/ammo_casing))
+		var/obj/item/ammo_casing/casing = ammo
+		if(casing.caliber != npc_firearm.caliber || QDELETED(casing.BB))
+			return FALSE
+		return npc_firearm.accepts_loose_rounds() || find_npc_casing_magazine(casing)
+	return FALSE
+
+/// A magazine-fed gun can reuse its empty magazine if the NPC finds a loose round.
+/mob/living/simple_animal/hostile/proc/find_npc_casing_magazine(obj/item/ammo_casing/casing)
+	var/obj/item/ammo_magazine/seated = npc_firearm.ammo_magazine
+	if(seated && seated.caliber == casing.caliber && length(seated.stored_ammo) < seated.max_ammo && npc_firearm.accepts_ammo_magazine(seated))
+		return seated
+	for(var/obj/item/ammo_magazine/magazine in contents)
+		if(magazine.caliber == casing.caliber && length(magazine.stored_ammo) < magazine.max_ammo && npc_firearm.accepts_ammo_magazine(magazine))
+			return magazine
+	return null
+
+/mob/living/simple_animal/hostile/proc/find_npc_reload_ammo()
+	for(var/obj/item/ammo_magazine/magazine in contents)
+		if(can_npc_load_ammo(magazine))
+			return magazine
+	for(var/obj/item/ammo_casing/casing in contents)
+		if(can_npc_load_ammo(casing))
+			return casing
+	return null
+
+/mob/living/simple_animal/hostile/AINeedsWeaponSupplies()
+	return npc_firearm_type && !npc_unlimited_ammo && !npc_reloading && (npc_firearm?.loc != src || (!npc_firearm.get_ammo() && !find_npc_reload_ammo()))
+
+/mob/living/simple_animal/hostile/AIWeaponSupplyPriority(obj/item/supply)
+	if(QDELETED(supply) || !isturf(supply.loc) || supply.anchored || supply.throwing)
+		return 0
+	if(can_npc_load_ammo(supply))
+		return 2
+	var/obj/item/gun/projectile/replacement = supply
+	if(!istype(replacement) || replacement == npc_firearm || replacement.jam_num || QDELETED(replacement.peek_next_projectile()))
+		return 0
+	if(replacement.needspin && (!replacement.pin || (!replacement.pin.emagged && !replacement.pin.pin_auth(src))))
+		return 0
+	return 1
+
+/mob/living/simple_animal/hostile/AIRecoverWeaponSupply(obj/item/supply)
+	if(!AINeedsWeaponSupplies() || !AICanMove() || !Adjacent(supply))
+		return FALSE
+	var/priority = AIWeaponSupplyPriority(supply)
+	if(!priority || !supply.forceMove(src) || supply.loc != src || QDELETED(src))
+		return FALSE
+	if(priority == 2)
+		begin_npc_reload()
+		return TRUE
+	var/obj/item/gun/projectile/old_gun = npc_firearm
+	npc_firearm = supply
+	if(old_gun?.loc == src)
+		old_gun.forceMove(get_turf(src))
+	visible_message(SPAN_NOTICE("\The [src] picks up \the [npc_firearm]."))
+	return TRUE
 
 /mob/living/simple_animal/hostile/proc/Shoot(var/target, var/start, var/mob/user, var/bullet = 0)
 	if(target == start)
@@ -535,7 +794,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		return FALSE
 	if(L in friends)
 		return FALSE
-	if(!L.stat)
+	if(L.stat == CONSCIOUS || (L.stat == UNCONSCIOUS && ai_holder?.mauling))
 		var/current_health = INFINITY
 		if (isliving(current))
 			var/mob/living/M = current
@@ -626,6 +885,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	SIGNAL_HANDLER
 	SHOULD_CALL_PARENT(TRUE)
 	last_found_target = null
+	if(ai_holder?.target)
+		ai_holder.clear_target()
 
 /*######################################
 	END LAST_FOUND_TARGET HANDLING

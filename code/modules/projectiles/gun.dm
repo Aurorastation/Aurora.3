@@ -478,11 +478,15 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	//actually attempt to shoot
 	var/turf/targloc = get_turf(target) //cache this in case target gets deleted during shooting, e.g. if it was a securitron that got destroyed.
+	var/datum/ai_cover_fire_order/cover_order = user && !user.client ? user.ai_holder?.cover_fire_order : null
 	var/fired = FALSE
 	for(var/i in 1 to burst)
 		if(QDELETED(src) || (user && QDELETED(user)))
 			break
 		if(!user && (QDELETED(controller) || !controller.can_operate_gun(src)))
+			break
+		var/disp = max(0, dispersion[min(i, dispersion.len)] + dispersion_increase)
+		if(user && !user.AIAllowGunShot(src, target, cover_order, disp))
 			break
 		var/obj/projectile = consume_next_projectile(user)
 		if(!projectile)
@@ -490,7 +494,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 			break
 
 		var/acc = burst_accuracy[min(i, burst_accuracy.len)] - accuracy_decrease
-		var/disp = max(0, dispersion[min(i, dispersion.len)] + dispersion_increase)
 		process_accuracy(projectile, user, target, acc, disp)
 
 		if(pointblank)
