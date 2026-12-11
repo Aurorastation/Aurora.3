@@ -224,7 +224,8 @@
 
 /// Calculates the effective bounds information for the given turf. Returns a list of the information, or null if not applicable.
 /datum/turf_reservation/proc/calculate_turf_bounds_information(turf/target)
-	for(var/z_idx in 1 to z_size)
+	// reserve_area() can yield before all deck bounds have been registered.
+	for(var/z_idx in 1 to length(bottom_left_turfs))
 		var/turf/bottom_left = bottom_left_turfs[z_idx]
 		var/turf/top_right = top_right_turfs[z_idx]
 		var/bl_x = bottom_left.x
@@ -258,8 +259,7 @@
 		return null
 
 	var/z_idx = bounds_info["z_idx"]
-	// check what z level, if its the max, then there is no turf below
-	if(z_idx == z_size)
+	if(z_idx >= length(bottom_left_turfs))
 		return null
 
 	var/offset_x = bounds_info["offset_x"]
