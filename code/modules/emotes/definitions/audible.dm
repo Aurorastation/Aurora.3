@@ -226,6 +226,26 @@
 	emote_message_3p = "USER snaps USER_THEIR fingers."
 	emote_sound = 'sound/effects/fingersnap.ogg'
 
+/singleton/emote/audible/snap/can_do_emote(var/mob/user)
+	if(!..())
+		return FALSE
+	if(ishuman(user))
+		var/mob/living/carbon/human/human = user
+		var/obj/item/organ/external/active_hand = human.get_organ(human.hand ? BP_L_HAND : BP_R_HAND)
+		if(!active_hand?.is_usable())
+			to_chat(human, SPAN_WARNING("You need a usable active hand to snap your fingers."))
+			return FALSE
+	return TRUE
+
+/singleton/emote/audible/snap/do_extra(var/atom/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/human = user
+		var/obj/item/organ/external/active_hand = human.get_organ(human.hand ? BP_L_HAND : BP_R_HAND)
+		if(active_hand && BP_IS_ROBOTIC(active_hand) && !(active_hand.status & ORGAN_LIFELIKE))
+			playsound(user.loc, 'sound/effects/prosthetic_fingersnap.ogg', 50, 0, vary = FALSE)
+			return
+	return ..()
+
 /singleton/emote/audible/roar
 	key = "roar"
 	emote_message_3p = "USER roars!"
