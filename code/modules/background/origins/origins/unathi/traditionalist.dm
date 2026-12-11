@@ -61,9 +61,3 @@
 	possible_citizenships = list(CITIZENSHIP_IZWESKI, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION)
 	possible_religions = list(RELIGION_THAKH, RELIGION_SIAKH, RELIGION_SKAKH, RELIGION_OTHER, RELIGION_NONE)
 	origin_traits_descriptions = list("have a small resistance to radiation")
-
-/singleton/origin_item/origin/wastelander/on_apply(var/mob/living/carbon/human/H)
-	. = ..()
-
-/singleton/origin_item/origin/wastelander/on_remove(mob/living/carbon/human/H)
-	. = ..()
