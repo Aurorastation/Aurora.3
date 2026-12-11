@@ -490,9 +490,10 @@
 /atom/movable/screen/parallax_layer/skybox/backdrop/proc/position_for_eye(turf/eye_turf, movement_enabled)
 	// The HUD origin is the bottom left of a 480px view. Center the larger sector art there for static mode.
 	var/center_offset = (480 - tile_size) / 2
-	// Master scrolls the sector art one pixel per world tile. Wrap whole copies for distant camera eyes.
-	pixel_w = movement_enabled ? -(eye_turf.x % tile_size) : center_offset
-	pixel_z = movement_enabled ? -(eye_turf.y % tile_size) : center_offset
+	// The star and nebula are painted into the same distant sky. Scroll one pixel per eight eye tiles.
+	var/tiles_per_pixel = 8
+	pixel_w = movement_enabled ? -(round(eye_turf.x / tiles_per_pixel) % tile_size) : center_offset
+	pixel_z = movement_enabled ? -(round(eye_turf.y / tiles_per_pixel) % tile_size) : center_offset
 
 /atom/movable/screen/parallax_layer/skybox/backdrop/apply_skybox_layer_data(new_z, list/layer_data)
 	. = ..()
