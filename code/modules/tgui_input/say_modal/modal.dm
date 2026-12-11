@@ -86,7 +86,7 @@
 		CRASH("No channel provided to an open TGUI-Say")
 	window.send_message("context", list("holopadMode" = isAI(client?.mob)))
 	window_open = TRUE
-	if(payload["channel"] != OOC_CHANNEL)
+	if(!(payload["channel"] in list(OOC_CHANNEL, LOOC_CHANNEL)))
 		start_thinking()
 	return TRUE
 

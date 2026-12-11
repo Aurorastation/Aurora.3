@@ -742,8 +742,7 @@
 /datum/keybinding/whisper/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.reset_held_keys()
-	winset(user, null, "command=Whisper")
+	user.open_keybound_chat(WHISPER_CHANNEL)
 	return TRUE
 
 /datum/keybinding/looc
@@ -756,8 +755,7 @@
 /datum/keybinding/looc/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.reset_held_keys()
-	winset(user, null, "command=looc")
+	user.open_keybound_chat(LOOC_CHANNEL)
 	return TRUE
 
 /datum/keybinding/toggle_input_focus
