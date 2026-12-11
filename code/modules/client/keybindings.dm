@@ -274,8 +274,18 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	return list(target, MODULUS(x, world.icon_size), MODULUS(y, world.icon_size))
 
 /client/proc/open_keybound_chat(channel)
+	set waitfor = FALSE
 	reset_held_keys()
-	winset(src, null, "command=[tgui_say_create_open_command(channel)]")
+	if(!mob || !prefs)
+		return
+	if(prefs.tgui_inputs)
+		winset(src, null, "command=[tgui_say_create_open_command(channel)]")
+		return
+	var/mob/speaker = mob
+	var/message = input(src, "Enter your message.", channel) as null|text
+	if(!length(message) || QDELETED(speaker) || mob != speaker)
+		return
+	tgui_say.delegate_speech(message, channel)
 
 SUBSYSTEM_DEF(keyboard_input)
 	name = "Keyboard Input"
