@@ -8,7 +8,7 @@
 	blood_overlay_type = "armor"
 	w_class = WEIGHT_CLASS_NORMAL
 	restricted_accessory_slots = list(ACCESSORY_SLOT_ARMOR_PLATE, ACCESSORY_SLOT_ARM_GUARDS, ACCESSORY_SLOT_LEG_GUARDS, ACCESSORY_SLOT_ARMOR_POCKETS)
-	valid_accessory_slots = list(ACCESSORY_SLOT_ARMOR_PLATE, ACCESSORY_SLOT_ARM_GUARDS, ACCESSORY_SLOT_LEG_GUARDS, ACCESSORY_SLOT_ARMOR_POCKETS, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_UTILITY_MINOR)
+	valid_accessory_slots = list(ACCESSORY_SLOT_ARMOR_PLATE, ACCESSORY_SLOT_ARM_GUARDS, ACCESSORY_SLOT_LEG_GUARDS, ACCESSORY_SLOT_ARMOR_POCKETS, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_UTILITY_MINOR, ACCESSORY_SLOT_RADIO)
 	pockets = null
 	movement_sounds = SFX_LIGHT_ARMOUR_FOOTSTEPS
 	movement_sound_volume = 10
@@ -210,7 +210,13 @@
 
 	movement_sounds = SFX_HEAVY_ARMOUR_FOOTSTEPS
 
+/obj/item/clothing/suit/armor/carrier/press
+	starting_accessories = list(
+		/obj/item/clothing/accessory/armor_plate/press
+	)
+
 /obj/item/clothing/accessory/armor_plate
+	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	name = "corporate armor plate"
 	desc = "A particularly light-weight armor plate in stylish corporate black. Unfortunately, not very good if you hold it with your hands."
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
@@ -252,12 +258,6 @@
 	desc = "A light-weight kevlar armor plate in SCC corporate colors. Often issued to untrained personnel, to help with identification."
 	icon_state = "plate_blue"
 	item_state = "plate_scc"
-
-/obj/item/clothing/accessory/armor_plate/hos
-	name = "commander armor plate"
-	desc = "A particularly light-weight armor plate with really cool gold bands. Even more stylish when the gold bands are covered in the blood of your goons!"
-	icon_state = "plate_sec_commander"
-	item_state = "plate_sec_commander"
 
 /obj/item/clothing/accessory/armor_plate/ballistic
 	name = "ballistic armor plate"
@@ -601,6 +601,7 @@
 //Cosmetic Accessories
 
 /obj/item/clothing/accessory/sec_commander_stripes
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	name = "head of security stripes"
 	desc = "A set of high visibility inserts for use in armour. This one declares the wearer as a Head of Security."
 	icon = 'icons/obj/item/clothing/accessory/armor/modular_armor_accessories.dmi'
@@ -611,6 +612,7 @@
 	flippable = FALSE
 
 /obj/item/clothing/accessory/flagpatch
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	name = "flagpatch"
 	desc = "A simple strip of fabric attached to a vest or helmet typically used to denote the wearer's \
 	organization or nationality."
@@ -912,6 +914,34 @@
 	there are still those who don this item in a more patriotic sense."
 	icon_state = "flagpatch_burzsia"
 	item_state = "flagpatch_burzsia"
+
+/obj/item/clothing/accessory/flagpatch/goldendeep
+	name = "golden deep flagpatch"
+	desc = "A flagpatch bearing the gold, diamond and black colors of the Mercantile \
+		Collective of the Golden Deep, the first true synthetic nation and, according to \
+		many, a hotbed of avarice and villainy. It depicts the GDMV Midas, flagship of \
+		the Golden Deep, throwing a plume of energy in its wake."
+	icon_state = "flagpatch_goldendeep"
+	item_state = "flagpatch_goldendeep"
+
+/obj/item/clothing/accessory/flagpatch/axiom
+	name = "axiom flagpatch"
+	desc = "A flagpatch of the Ecclesiastical Authority of Axiom, depicting the \
+		formally recognized coat of arms of the Authority; a great red eye, encircled \
+		by a gear, below which is the planet of Nu'u accompanied by Encoded Axiomite \
+		Liturgical script. A shield with which to defend the weak, and to ensure the \
+		success of the faithful's glorious Ascension."
+	icon_state = "flagpatch_axiom"
+	item_state = "flagpatch_axiom"
+
+/obj/item/clothing/accessory/flagpatch/salamasian
+	name = "salamasian flagpatch"
+	desc = "A flagpatch of the Salamasian Republic, depicting several of the \
+		cosmic bodies indigeneous to the system Nu'u calls home. It is designed \
+		to depict the perspective of a human on the ground of Nu'u, thereby reminding \
+		all Salamasians of their essential roots; it is the inheritance of their ancestors."
+	icon_state = "flagpatch_salamasian"
+	item_state = "flagpatch_salamasian"
 
 // Wildlands
 

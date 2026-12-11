@@ -9,6 +9,7 @@
 	layer = CAMERA_LAYER
 	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
 	maxhealth = OBJECT_HEALTH_EXTREMELY_LOW
+	supports_painting = TRUE
 	armor = list(
 		MELEE = ARMOR_MELEE_SMALL,
 		BULLET = ARMOR_BALLISTIC_MINOR,
@@ -157,8 +158,6 @@
 	if(. != BULLET_ACT_HIT)
 		return .
 
-	add_damage(hitting_projectile.get_structure_damage(), hitting_projectile.damage_flags(), hitting_projectile.damage_type, hitting_projectile.armor_penetration, hitting_projectile)
-
 /obj/structure/machinery/camera/ex_act(severity)
 	if(src.invuln)
 		return
@@ -174,7 +173,7 @@
 	if (istype(hitting_atom, /obj))
 		var/obj/O = hitting_atom
 		if (O.throwforce >= src.toughness)
-			visible_message(SPAN_WARNING("<B>[src] was hit by [O].</B>"))
+			visible_message(SPAN_WARNING("<B>[src] was hit by [O].</B>"), visible_message_flags = LOCAL_MESSAGE)
 		add_damage(O.throwforce, O.damage_flags(), O.damtype, O.armor_penetration, O)
 
 /obj/structure/machinery/camera/proc/setViewRange(var/num = 7)
@@ -189,12 +188,17 @@
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		set_status(0)
 		user.do_attack_animation(src)
-		visible_message(SPAN_WARNING("\The [user] slashes at [src]!"))
+		visible_message(SPAN_WARNING("\The [user] slashes at [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/weapons/slash.ogg', 100, 1)
 		add_hiddenprint(user)
 		destroy()
 
 /obj/structure/machinery/camera/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return TRUE
+
 	update_coverage()
 	// DECONSTRUCTION
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
@@ -295,17 +299,17 @@
 		set_status(!src.status)
 		if (!(src.status))
 			if(user)
-				visible_message(SPAN_NOTICE("[user] has deactivated [src]!"))
+				visible_message(SPAN_NOTICE("[user] has deactivated [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			else
-				visible_message(SPAN_NOTICE("[src] clicks and shuts down. "))
+				visible_message(SPAN_NOTICE("[src] clicks and shuts down. "), visible_message_flags = LOCAL_MESSAGE)
 			playsound(src.loc, 'sound/items/Wirecutter.ogg', 100, 1)
 			icon_state = "[initial(icon_state)]1"
 			add_hiddenprint(user)
 		else
 			if(user)
-				visible_message(SPAN_NOTICE("[user] has reactivated [src]!"))
+				visible_message(SPAN_NOTICE("[user] has reactivated [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			else
-				visible_message(SPAN_NOTICE("[src] clicks and reactivates itself. "))
+				visible_message(SPAN_NOTICE("[src] clicks and reactivates itself. "), visible_message_flags = LOCAL_MESSAGE)
 			playsound(src.loc, 'sound/items/Wirecutter.ogg', 100, 1)
 			icon_state = initial(icon_state)
 			add_hiddenprint(user)
@@ -381,13 +385,22 @@
 	alarm_on = 0
 	GLOB.camera_alarm.clearAlarm(loc, src)
 
-//if false, then the camera is listed as DEACTIVATED and cannot be used
+/// If FALSE, then the camera is listed as DEACTIVATED and cannot be used
 /obj/structure/machinery/camera/proc/can_use()
 	if(!status)
 		return 0
 	if(stat & (EMPED|BROKEN))
 		return 0
+	if(is_wireless_jammed())
+		return 0
 	return 1
+
+/// Only used below, but has separate proc for potential future use.
+/obj/structure/machinery/camera/proc/is_wireless_camera()
+	return !isturf(loc)
+
+/obj/structure/machinery/camera/proc/is_wireless_jammed()
+	return is_wireless_camera() && get_turf(src) && within_jamming_range(src)
 
 /obj/structure/machinery/camera/proc/can_see()
 	var/list/see = null

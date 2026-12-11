@@ -426,7 +426,7 @@
 
 /obj/item/material/twohanded/chainsaw/proc/PowerUp()
 	var/turf/T = get_turf(src)
-	T.audible_message(SPAN_NOTICE("\The [src] rumbles to life."))
+	T.audible_message(SPAN_NOTICE("\The [src] rumbles to life."), audible_message_flags = LOCAL_MESSAGE)
 	playsound(src, 'sound/weapons/saw/chainsawstart.ogg', 25, 0, 30)
 	force_unwielded = 30
 	force = force_unwielded
@@ -443,7 +443,7 @@
 
 /obj/item/material/twohanded/chainsaw/proc/PowerDown()
 	var/turf/T = get_turf(src)
-	T.audible_message(SPAN_NOTICE("\The [src] slowly powers down."))
+	T.audible_message(SPAN_NOTICE("\The [src] slowly powers down."), audible_message_flags = LOCAL_MESSAGE)
 	force_unwielded = initial(force_unwielded)
 	force = force_unwielded
 	force_wielded = initial(force_wielded)
@@ -486,9 +486,6 @@
 		playsound(loc, 'sound/weapons/saw/chainsawloop2.ogg', 25, 0, 30)
 		if(prob(75))
 			spark(src, 3, GLOB.alldirs)
-			if(prob(25) && isliving(loc))
-				if(loc.flash_act())
-					to_chat(loc, SPAN_DANGER("Some stray sparks fly into your eyes!"))
 	else
 		playsound(loc, 'sound/weapons/saw/chainsawloop1.ogg', 25, 0, 30)
 

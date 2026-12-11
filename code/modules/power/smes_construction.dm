@@ -11,7 +11,8 @@
 /// MAGNETIC COILS - These things actually store and transmit power within the SMES. Different types have different properties
 /obj/item/smes_coil
 	name = "superconductive magnetic coil"
-	desc = "Standard superconductive magnetic coil with balanced capacity and I/O rating."
+	desc = "A standard superconductive magnetic coil with balanced capacity and I/O rating."
+	desc_extended = "One of the primary uses of phoron, these coils rely on phoron as a room-temperature superconductor to store or transmit energy with near zero loss."
 	icon = 'icons/obj/stock_parts.dmi'
 	icon_state = "smes_coil"
 	/// It's LARGE (backpack sized)
@@ -30,6 +31,8 @@
 /obj/item/smes_coil/weak
 	name = "basic superconductive magnetic coil"
 	desc = "Cheaper model of the standard superconductive magnetic coil. Its capacity and I/O rating are considerably lower."
+	desc_extended = "One of the primary uses of phoron, these coils rely on phoron as a room-temperature superconductor to store or transmit energy with near zero loss. \
+	The phoron in this coil is low-grade and in small quantity."
 	icon_state = "smes_coil_weak"
 	ChargeCapacity = 500000
 	IOCapacity = 300000
@@ -49,6 +52,14 @@
 	icon_state = "smes_coil_transmission"
 	ChargeCapacity = 250000
 	IOCapacity = 2000000
+
+// 75% Charge Capacity, 50% I/O Capacity.
+/obj/item/smes_coil/cryo
+	name = "cryogenic superconductive transmission coil"
+	desc = "A non-phoronic superconductive coil instead reliant on a proprietary Einstein Engines superhydride compound. It can only be installed in cryogenic SMES units."
+	icon_state = "smes_coil_cryo"
+	ChargeCapacity = 1875000
+	IOCapacity = 250000
 
 // SMES SUBTYPES - THESE ARE MAPPED IN AND CONTAIN DIFFERENT TYPES OF COILS
 
@@ -170,13 +181,13 @@
 	if(. != BULLET_ACT_HIT)
 		return .
 
-	visible_message(SPAN_WARNING("\The [src] is hit by \the [hitting_projectile]!"))
-	health_check(hitting_projectile.damage)
+	visible_message(SPAN_WARNING("\The [src] is hit by \the [hitting_projectile]!"), visible_message_flags = LOCAL_MESSAGE)
+	health_check()
 
 /obj/structure/machinery/power/smes/buildable/proc/health_check(var/health_reduction = 0)
 	health -= health_reduction
 	if(health < 0)
-		visible_message(SPAN_DANGER("\The [src] blows apart!"))
+		visible_message(SPAN_DANGER("\The [src] blows apart!"), visible_message_flags = LOCAL_MESSAGE)
 		for(var/thing in component_parts)
 			var/obj/O = thing
 			if(prob(40))
@@ -184,12 +195,12 @@
 				O.throw_at_random(FALSE, 3, THROWNOBJ_KNOCKBACK_SPEED)
 			else
 				qdel(O)
-		explosion(loc, 1, 2, 4, 8) //copied from the catastrophic failure code
+		explosion(loc, 1, 2, 4, 8, spreading = TRUE) //copied from the catastrophic failure code
 		qdel(src)
 	else if(is_badly_damaged() && !busted)
 		busted = TRUE
 		open_hatch = TRUE
-		visible_message(SPAN_DANGER("\The [src]'s maintenance hatch [open_hatch ? "releases a torrent of sparks" : "blows open with a flurry of sparks"]!"))
+		visible_message(SPAN_DANGER("\The [src]'s maintenance hatch [open_hatch ? "releases a torrent of sparks" : "blows open with a flurry of sparks"]!"), visible_message_flags = LOCAL_MESSAGE)
 
 // Proc: process()
 // Parameters: None
@@ -374,7 +385,7 @@
 						src.ping("Magnetic containment stabilised.")
 						return
 					src.ping("DANGER! Magnetic containment field failure in 3 ... 2 ... 1 ...")
-					explosion(src.loc,1,2,4,8)
+					explosion(src.loc, 1, 2, 4, 8, spreading = TRUE)
 					// Not sure if this is necessary, but just in case the SMES *somehow* survived..
 					qdel(src)
 
@@ -486,6 +497,10 @@
 		// Superconducting Magnetic Coil - Upgrade the SMES
 		else if(istype(attacking_item, /obj/item/smes_coil))
 			if (cur_coils < max_coils)
+
+				if(!(attacking_item.type in compatible_coils)) // hi
+					to_chat(usr, "This coil isn't compatible with this SMES unit.")
+					return
 
 				if (failure_probability && prob(failure_probability))
 					total_system_failure(failure_probability, user)

@@ -331,6 +331,10 @@
 	default_type = MATERIAL_SHUTTLE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/shuttle/Initialize(mapload, amount)
+	. = ..()
+	stacktype = /obj/item/stack/material/shuttle
+
 /obj/item/stack/material/shuttle/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -424,7 +428,7 @@
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		chopping = TRUE
 		visible_message(SPAN_NOTICE("\The [user] begins chopping \the [src] into planks."),
-				SPAN_NOTICE("You begin chopping \the [src] into planks."))
+				SPAN_NOTICE("You begin chopping \the [src] into planks."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(get_turf(src), 'sound/effects/woodcutting.ogg', 50, 1)
 		if(do_after(user, 70))
 			if(amount && Adjacent(user))

@@ -85,8 +85,8 @@
 	transform = tf
 
 /obj/item/screwdriver/get_belt_overlay()
-	var/mutable_appearance/body = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "screwdriver")
-	var/mutable_appearance/head = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "screwdriver_head")
+	var/mutable_appearance/body = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "screwdriver")
+	var/mutable_appearance/head = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "screwdriver_head")
 	body.color = color
 	head.AddOverlays(body)
 	return head
@@ -108,7 +108,7 @@
 
 	if(!istype(M) || user.a_intent == "help")
 		return ..()
-	if((target_zone != BP_EYES && target_zone != BP_HEAD) || M.eyes_protected(src, FALSE))
+	if(target_zone != BP_EYES || M.eyes_protected(src, FALSE))
 		return ..()
 	if((user.is_clumsy()) && prob(50))
 		M = user
@@ -167,8 +167,8 @@
 	transform = tf
 
 /obj/item/wirecutters/get_belt_overlay()
-	var/mutable_appearance/body = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "wirecutters")
-	var/mutable_appearance/head = mutable_appearance('icons/obj/clothing/belt_overlays.dmi', "wirecutters_head")
+	var/mutable_appearance/body = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "wirecutters")
+	var/mutable_appearance/head = mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', "wirecutters_head")
 	body.color = color
 	head.AddOverlays(body)
 	return head
@@ -302,8 +302,7 @@
 	light_color = LIGHT_COLOR_BLUE
 
 	var/last_gen = 0
-	var/fuelgen_delay = 400 //The time, in deciseconds, required to regenerate one unit of fuel
-	//400 = 1 unit per 40 seconds
+	var/fuelgen_delay = 75 // One unit every 7.5 seconds; five minutes from empty to full.
 	change_icons = FALSE
 
 	var/obj/item/eyeshield/eyeshield
@@ -320,11 +319,34 @@
 	update_icon()
 
 /obj/item/weldingtool/use_tool(atom/target, mob/living/user, delay, amount, volume, datum/callback/extra_checks)
-	var/image/welding_sparks = image('icons/effects/effects.dmi', welding_state)
+	var/welding_blind = user.is_blind()
+	if(welding_blind)
+		delay *= 3
+
+	var/image/welding_sparks = overlay_image('icons/effects/effects.dmi', welding_state, flags = RESET_COLOR)
 	welding_sparks.plane = ABOVE_LIGHTING_PLANE
 	target.AddOverlays(welding_sparks)
 	. = ..()
 	target.CutOverlays(welding_sparks)
+
+	if(. && welding_blind && prob(80))
+		to_chat(user, SPAN_WARNING("Unable to see your work, you botch the weld!"))
+		if(prob(50))
+			var/burn_zone
+			if(ishuman(user))
+				switch(get_equip_slot())
+					if(slot_l_hand)
+						burn_zone = BP_L_HAND
+					if(slot_r_hand)
+						burn_zone = BP_R_HAND
+					else
+						burn_zone = pick(BP_L_HAND, BP_R_HAND)
+			user.apply_damage(rand(5, 10), DAMAGE_BURN, burn_zone, src)
+			user.visible_message(
+				SPAN_DANGER("[user] jerks back after burning themselves with \the [src]!"),
+				SPAN_DANGER("Your blind welding slips, burning your hand!")
+			)
+		return FALSE
 
 /obj/item/weldingtool/proc/update_torch()
 	if(welding)
@@ -422,8 +444,8 @@
 			to_chat(user, SPAN_WARNING("You need to light the welding tool first!"))
 			return
 
-		if(S.brute_dam)
-			if(S.brute_dam > ROBOLIMB_SELF_REPAIR_CAP)
+		if(LIMB_GET_BRUTE_DAMAGE(S))
+			if(LIMB_GET_BRUTE_DAMAGE(S) > ROBOLIMB_SELF_REPAIR_CAP)
 				to_chat(user, SPAN_WARNING("The damage is far too severe to patch over externally!"))
 				return
 			else
@@ -435,11 +457,11 @@
 		return ..()
 
 /obj/item/weldingtool/proc/repair_organ(var/mob/living/user, var/mob/living/carbon/human/target, var/obj/item/organ/external/affecting)
-	if(!affecting.brute_dam)
+	if(!LIMB_GET_BRUTE_DAMAGE(affecting))
 		user.visible_message(SPAN_NOTICE("\The [user] finishes repairing the physical damage on \the [target]'s [affecting.name]."))
 		return
 
-	if(do_mob(user, target, 30))
+	if(use_tool(target, user, 30, volume = 15))
 		if(use(0))
 			var/static/list/repair_messages = list(
 				"patches some dents",
@@ -468,7 +490,7 @@
 			to_chat(user, SPAN_WARNING("You are already heating \the [O]!"))
 			return
 		user.visible_message(SPAN_WARNING("[user] begins heating \the [O]..."), SPAN_WARNING("You start to heat \the [O]!"))
-		switch(alert("Are you sure you want to do this? It is quite dangerous and could get you in trouble.", "Heat up fuel tank", "No", "Yes"))
+		switch(tgui_alert(usr, "Are you sure you want to do this? It is quite dangerous and could get you in trouble.", "Heat up fuel tank", list("No", "Yes")))
 			if("Yes")
 				log_and_message_admins("is attempting to welderbomb", user)
 				to_chat(user, SPAN_ALERT("You start heating the fueltank..."))
@@ -509,7 +531,7 @@
 /obj/item/weldingtool/proc/get_fuel()
 	return REAGENT_VOLUME(reagents, /singleton/reagent/fuel)
 
-//Removes fuel from the welding tool. If a mob is passed, it will perform an eyecheck on the mob.
+//Removes fuel from the welding tool. If a mob is passed, it will expose nearby onlookers to the welding arc.
 /obj/item/weldingtool/use(var/amount = 1, var/mob/M = null, var/colourChange = TRUE)
 	if(!welding)
 		return 0
@@ -518,12 +540,32 @@
 	if(get_fuel() >= amount)
 		reagents.remove_reagent(/singleton/reagent/fuel, amount)
 		if(M && produces_flash)
-			M.flash_act(FLASH_PROTECTION_MAJOR)
+			flash_welding_arc(M)
 		return 1
 	else
 		if(M)
 			to_chat(M, SPAN_NOTICE("You need more welding fuel to complete this task."))
 		return 0
+
+/// Damages the eyes of the welder and any visible living mobs looking towards the welding arc.
+/obj/item/weldingtool/proc/flash_welding_arc(mob/living/user)
+	var/turf/welding_turf = get_turf(src)
+	if(!welding_turf)
+		return
+
+	var/list/potential_viewers = viewers(2, welding_turf)
+	// Preserve the existing behaviour for the user if their container keeps them out of viewers().
+	if(!(user in potential_viewers))
+		potential_viewers += user
+
+	for(var/mob/living/onlooker in potential_viewers)
+		if(ishuman(onlooker))
+			var/mob/living/carbon/human/human = onlooker
+			if(human.get_equipment_flash_protection() >= FLASH_PROTECTION_MAJOR)
+				continue
+		// Someone sharing the arc's turf cannot meaningfully look away from it.
+		if(get_turf(onlooker) == welding_turf || (onlooker.dir & get_dir(onlooker, welding_turf)))
+			onlooker.flash_act(FLASH_PROTECTION_MAJOR)
 
 /obj/item/weldingtool/use_resource(mob/user, var/use_amount)
 	if(get_fuel() >= use_amount)
@@ -549,7 +591,7 @@
 			if(M)
 				to_chat(M, SPAN_NOTICE("You switch the [src] on."))
 			else if(T)
-				T.visible_message(SPAN_DANGER("\The [src] turns on."))
+				T.visible_message(SPAN_DANGER("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 			playsound(loc, 'sound/items/welder_activate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 			force = 22
 			damtype = DAMAGE_BURN
@@ -568,7 +610,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch \the [src] off."))
 		else if(T)
-			T.visible_message(SPAN_WARNING("\The [src] turns off."))
+			T.visible_message(SPAN_WARNING("\The [src] turns off."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_deactivate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 3
 		damtype = DAMAGE_BRUTE
@@ -708,6 +750,9 @@
 	origin_tech = list(TECH_MATERIAL = 1, TECH_ENGINEERING = 2)
 	matter = list(MATERIAL_STEEL = 150)
 	attack_verb = list("bashed", "battered", "bludgeoned", "whacked")
+	usesound = 'sound/items/wrench.ogg'
+	drop_sound = 'sound/items/drop/wrench.ogg'
+	pickup_sound = 'sound/items/pickup/wrench.ogg'
 	tool_behaviour = TOOL_PIPEWRENCH
 
 /obj/item/pipewrench/Initialize()
@@ -822,7 +867,7 @@
 	update_tool()
 
 /obj/item/powerdrill/set_initial_maptext()
-	held_maptext = SMALL_FONTS(7, "S")
+	held_maptext = MAPTEXT_SPESSFONT("S")
 
 /obj/item/powerdrill/MouseEntered(location, control, params)
 	. = ..()
@@ -839,13 +884,13 @@
 	if(tool == TOOL_SCREWDRIVER)
 		usesound = 'sound/items/drill_use.ogg'
 		icon_state = "impact_wrench-screw"
-		check_maptext(SMALL_FONTS(7, "S"))
+		check_maptext(MAPTEXT_SPESSFONT("S"))
 		tool_behaviour = TOOL_SCREWDRIVER
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_SCREWDRIVER = powerdrill_level), toolComp)
 	else if(tool == TOOL_WRENCH)
 		usesound = 'sound/items/air_wrench.ogg'
 		icon_state = "impact_wrench-wrench"
-		check_maptext(SMALL_FONTS(7, "W"))
+		check_maptext(MAPTEXT_SPESSFONT("W"))
 		tool_behaviour = TOOL_WRENCH
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_WRENCH = powerdrill_level), toolComp)
 
@@ -906,7 +951,7 @@
 		addtimer(CALLBACK(src, PROC_REF(endburn)), 120 SECONDS, TIMER_UNIQUE)
 
 /obj/item/steelwool/proc/endburn()
-	visible_message(SPAN_NOTICE("The steel wool burns out."))
+	visible_message(SPAN_NOTICE("The steel wool burns out."), visible_message_flags = LOCAL_MESSAGE)
 	if(ishuman(loc))
 		var/mob/living/carbon/human/user = loc
 		if(!user.gloves)
@@ -951,4 +996,3 @@
 	var/mutable_appearance/handle = mutable_appearance('icons/obj/tools.dmi', "hammer_handle")
 	handle.color = pick(COLOR_BLUE, COLOR_RED, COLOR_PURPLE, COLOR_BROWN, COLOR_GREEN, COLOR_CYAN, COLOR_YELLOW)
 	AddOverlays(handle)
-

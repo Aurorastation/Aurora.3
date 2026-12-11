@@ -15,10 +15,7 @@
 	for(var/thing in pilots)
 		var/mob/pilot = thing
 		if(pilot.loc != src) // Admin jump or teleport/grab.
-			if(pilot.client)
-				pilot.client.screen -= hud_elements
-				LAZYREMOVE(pilots, pilot)
-				UNSETEMPTY(pilots)
+			remove_pilot(pilot)
 
 	if(radio)
 		var/radio_check = head?.radio && head.radio.is_functional() && get_cell()
@@ -26,7 +23,9 @@
 			radio.set_on(radio_check)
 
 	if(camera)
-		camera.status = (head?.camera && head.camera.is_functional())
+		var/camera_status = camera_enabled && head?.camera && head.camera.is_functional()
+		if(camera.status != camera_status)
+			camera.set_status(camera_status)
 
 	if(body)
 		body.update_air(hatch_closed && use_air)
@@ -37,6 +36,9 @@
 
 	if(!powered)
 		//Shut down all systems
+		if (!power && sound_looping) // This is stupid why is this a second var?
+			soundloop.stop()
+			sound_looping = FALSE
 		if(head)
 			head.active_sensors = FALSE
 		for(var/hardpoint in hardpoints)

@@ -161,20 +161,32 @@
 
 /mob/living/heavy_vehicle/proc/use_cell_power(var/power_to_use)
 	var/power_used = get_cell()?.use(power_to_use)
-	if(power_used <= 0)
+	if(power_used < power_to_use - 1) //Self recharging cells would otherwise allow a mech to run indefinately at full functionality with 0.1% charge.
 		for(var/hardpoint in hardpoints)
 			var/obj/item/mecha_equipment/ME = hardpoints[hardpoint]
 			if(ME)
 				ME.deactivate()
+			if(power == MECH_POWER_ON)
+				playsound(src, 'sound/mecha/mech-shutdown.ogg', 100, 0)
+				power = MECH_POWER_OFF
+				update_emp_protection()
+				if(hud_power_control)
+					SSicon_update.add_to_queue(hud_power_control)
 	return power_used
 
 /mob/living/heavy_vehicle/proc/drain_cell_power(var/power_to_drain)
 	var/power_used = get_cell()?.drain_power(0, 0, power_to_drain)
-	if(power_used <= 0)
+	if(power_used < power_to_drain - 1) //Self recharging cells would otherwise allow a mech to run indefinately at full functionality with 0.1% charge.
 		for(var/hardpoint in hardpoints)
 			var/obj/item/mecha_equipment/ME = hardpoints[hardpoint]
 			if(ME)
 				ME.deactivate()
+			if(power == MECH_POWER_ON)
+				playsound(src, 'sound/mecha/mech-shutdown.ogg', 100, 0)
+				power = MECH_POWER_OFF
+				update_emp_protection()
+				if(hud_power_control)
+					SSicon_update.add_to_queue(hud_power_control)
 	return power_used
 
 /mob/living/heavy_vehicle/proc/checked_use_cell(var/power_to_drain)
@@ -185,6 +197,23 @@
 			if(ME)
 				ME.deactivate()
 	return can_use
+
+/** Phazon ignores obstacles, but must still respect connections between decks. */
+/mob/living/heavy_vehicle/proc/phase_step(direction)
+	var/turf/start = get_turf(src)
+	if(!start)
+		return FALSE
+	var/turf/destination
+	if(direction & (UP|DOWN))
+		if(direction != UP && direction != DOWN)
+			return FALSE
+		destination = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	else
+		destination = get_step(src, direction)
+	if(!destination)
+		return FALSE
+	new /obj/effect/temp_visual/incorporeal_mech(start, dir, src)
+	return forceMove(destination)
 
 /mob/living/heavy_vehicle/proc/set_mech_incorporeal(var/incorporeal_state)
 	var/old_corporeal_state = incorporeal_move

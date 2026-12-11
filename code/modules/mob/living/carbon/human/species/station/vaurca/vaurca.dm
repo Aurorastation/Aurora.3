@@ -75,7 +75,7 @@
 	heat_level_3 = 600 //Default 1000
 	flags = NO_SLIP | NO_CHUBBY | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN
 	spawn_flags = CAN_JOIN | IS_WHITELISTED | NO_AGE_MINIMUM
-	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET | HAS_UNDERWEAR
 	blood_color = COLOR_VAURCA_BLOOD // dark yellow
 	flesh_color = "#E6E600"
 	base_color = "#575757"
@@ -192,7 +192,7 @@
 
 /datum/species/bug/handle_post_spawn(var/mob/living/carbon/human/H)
 	H.gender = NEUTER
-	H.AddComponent(/datum/component/HiveEchoes)
+	H.AddElement(/datum/element/HiveEchoes)
 	return ..()
 
 /datum/species/bug/is_naturally_insulated()

@@ -27,6 +27,11 @@
 		data["owner_real_name"] = posibrain.owner.real_name
 		data["firewall"] = posibrain.firewall
 		data["p2p_communication"] = posibrain.p2p_communication_allowed
+		var/obj/item/organ/internal/machine/internal_storage/internal_storage = owner.internal_organs_by_name[BP_INTERNAL_STORAGE]
+		if(istype(internal_storage))
+			data["internal_storage"] = TRUE
+			data["internal_storage_locked"] = internal_storage.locked
+			data["internal_storage_panel_open"] = internal_storage.is_panel_open()
 
 		var/obj/item/organ/internal/machine/access_port/port = owner.internal_organs_by_name[BP_ACCESS_PORT]
 		if(istype(port) && !port.is_broken())
@@ -56,6 +61,11 @@
 				posibrain.toggle_p2p()
 				. = TRUE
 
+		if("toggle_internal_storage")
+			var/obj/item/organ/internal/machine/internal_storage/internal_storage = owner.internal_organs_by_name[BP_INTERNAL_STORAGE]
+			if(istype(internal_storage))
+				. = internal_storage.toggle_lock(ui.user)
+
 		if("talk_p2p")
 			var/obj/item/organ/internal/machine/access_port/port = owner.internal_organs_by_name[BP_ACCESS_PORT]
 			if(istype(port) && !port.is_broken())
@@ -72,9 +82,14 @@
 
 								var/message = sanitize_tg(tgui_input_text(owner, "Enter a peer-to-peer message to send to [connected_ipc.real_name].", "Virtual Communication", max_length = MAX_MESSAGE_LEN))
 								// re-do all the checks just in case. bit ass but oh well
-								if(message && !port.is_broken() && (port.access_cable.target && port.access_cable.target == connected_ipc && !other_port.is_broken()))
+								var/mob/target_owner
+								if(istype(port.access_cable.target, /obj/item/organ/internal/machine/access_port))
+									var/obj/item/organ/internal/machine/access_port/target_port = port.access_cable.target
+									target_owner = target_port.owner
+								if(message && !port.is_broken() && (target_owner == connected_ipc && !other_port.is_broken()))
 									var/p2p_message = SPAN_ITALIC("Virtual Communication, ") + SPAN_BOLD("[owner.real_name] transmits: ") + SPAN_MACHINE_WARNING(message)
 									to_chat(connected_ipc, p2p_message)
+									to_chat(owner, p2p_message)
 									log_say("VIRTUAL COMMUNICATION: [owner]/[owner.client.ckey] to [connected_ipc]/[connected_ipc.client.ckey]: [message]")
 									. = TRUE
 							else

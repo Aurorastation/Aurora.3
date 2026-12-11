@@ -759,6 +759,14 @@
 	catalysts = list(/singleton/reagent/sodium = 5)
 	result_amount = 1
 
+/datum/chemical_reaction/psiblock
+	name = "Ranixidone"
+	id = "ranixidone"
+	result = /singleton/reagent/drugs/psiblock/yomi_genetics
+	required_reagents = list(/singleton/reagent/drugs/mindbreaker = 1, /singleton/reagent/drugs/impedrezene = 2, /singleton/reagent/wulumunusha = 2)
+	catalysts = list(/singleton/reagent/toxin/phoron = 5)
+	result_amount = 3
+
 //Mental Medication
 
 /datum/chemical_reaction/corophenidate
@@ -1141,7 +1149,7 @@
 	var/obj/item/slime_extract/T = holder.my_atom
 	T.uses--
 	if(T.uses <= 0)
-		T.visible_message("[icon2html(T, viewers(get_turf(src)))]<span class='notice'>\The [T]'s power is consumed in the reaction.</span>")
+		T.visible_message("[icon2html(T, viewers(get_turf(src)))]<span class='notice'>\The [T]'s power is consumed in the reaction.</span>", visible_message_flags = LOCAL_MESSAGE)
 		T.name = "used slime extract"
 		T.desc = "This extract has been used up."
 		if(istype(T.loc, /obj/item/storage))
@@ -1158,7 +1166,7 @@
 	required = /obj/item/slime_extract/grey
 
 /datum/chemical_reaction/slime/spawn/on_reaction(var/datum/reagents/holder)
-	holder.my_atom.visible_message(SPAN_WARNING("Infused with phoron, the core begins to quiver and grow, and soon a new baby slime emerges from it!"))
+	holder.my_atom.visible_message(SPAN_WARNING("Infused with phoron, the core begins to quiver and grow, and soon a new baby slime emerges from it!"), visible_message_flags = (ismob(holder.my_atom) ? NONE : LOCAL_MESSAGE))
 	new /mob/living/carbon/slime(get_turf(holder.my_atom))
 	..()
 
@@ -1194,7 +1202,7 @@
 		var/turf/target = A.random_space()
 		to_chat(AM, SPAN_WARNING("Bluespace energy teleports you somewhere else!"))
 		do_teleport(AM, target)
-		AM.visible_message("\The [AM] phases in!")
+		AM.visible_message("\The [AM] phases in!", visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
 
 /datum/chemical_reaction/slime/bluespace_crystal
 	name = "Slime Bluespace Crystal"
@@ -1271,7 +1279,10 @@
 		/mob/living/simple_animal/hostile/mimic,
 		/mob/living/simple_animal/hostile/cavern_geist,
 		/mob/living/simple_animal/hostile/cavern_geist/augmented,
-		/mob/living/simple_animal/hostile/retaliate/pra_exploration_drone
+		/mob/living/simple_animal/hostile/retaliate/pra_exploration_drone,
+		/mob/living/simple_animal/hostile/psiren/omen,
+		/mob/living/simple_animal/hostile/psiren/omen/beckoner,
+		/mob/living/simple_animal/hostile/psiren/matriarch
 	)
 
 	var/list/critters = typesof(/mob/living/simple_animal/hostile) - blocked // list of possible hostile mobs

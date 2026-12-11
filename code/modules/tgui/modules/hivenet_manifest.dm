@@ -27,7 +27,11 @@
 	var/list/klax_vaurca = list()
 
 	for(var/mob/living/carbon/human/vaurca as anything in all_vaurca)
+		if(QDELETED(vaurca))
+			continue
 		var/list/fullname = splittext(vaurca.real_name, " ")
+		if(length(fullname) < 2)
+			continue
 		var/surname = fullname[2]
 		switch(surname)
 			if("Zo'ra")
@@ -38,9 +42,9 @@
 				klax_vaurca += vaurca_to_data(vaurca)
 
 	data["all_vaurca"] = list(
-		"Zo'ra" = list("vaurca" = sort_vaurca_list(zora_vaurca), "color" = "Security"),
-		"C'thur" = list("vaurca" = sort_vaurca_list(cthur_vaurca), "color" = "Command"),
-		"K'lax" = list("vaurca" = sort_vaurca_list(klax_vaurca), "color" = "Medical")
+		"Zo'ra" = list("vaurca" = sort_vaurca_list(zora_vaurca), "color" = "red"),
+		"C'thur" = list("vaurca" = sort_vaurca_list(cthur_vaurca), "color" = "violet"),
+		"K'lax" = list("vaurca" = sort_vaurca_list(klax_vaurca), "color" = "gold")
 	)
 
 	return data
@@ -72,6 +76,8 @@
 	for(var/list/sort in sorting_operations)
 		for(var/list/vaurca in vaurca_list)
 			var/list/fullname = splittext(vaurca["name"], "'")
+			if(length(fullname) < 2)
+				continue
 			var/vaurca_identifier = fullname[1]
 			var/vaurca_status = fullname[2]
 			if(vaurca_identifier == sort[1] && vaurca_status == sort[2])

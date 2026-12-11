@@ -36,6 +36,8 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 		SPECIES_TAJARA_ZHAN,
 		SPECIES_TAJARA_MSAI,
 		SPECIES_UNATHI,
+		SPECIES_UNATHI_URAWANI,
+		SPECIES_UNATHI_ZIRALIXI,
 		SPECIES_VAURCA_WORKER,
 		SPECIES_VAURCA_WARRIOR,
 		SPECIES_VAURCA_ATTENDANT,
@@ -107,7 +109,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/hesphaistos
 	company = PROSTHETIC_HI
 	desc = "This limb is covered in thick plating coated with a militaristic olive drab."
-	icon = 'icons/mob/human_races/ipc/r_ind_hephaestus.dmi'
+	icon = 'icons/mob/human_races/ipc/r_g2_industrial.dmi'
 	linked_frame = SPECIES_IPC_G2
 	fabricator_available = TRUE
 	allows_internal = FALSE
@@ -144,7 +146,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/industrial
 	company = PROSTHETIC_IND
 	desc = "This limb is more robust than the standard Hephaestus Integrated Limb, and is better suited for industrial machinery."
-	icon = 'icons/mob/human_races/ipc/r_industrial.dmi'
+	icon = 'icons/mob/human_races/ipc/r_g1_industrial.dmi'
 	unavailable_at_chargen = 1
 	linked_frame = SPECIES_IPC_G1
 	fabricator_available = TRUE
@@ -173,7 +175,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 	company = PROSTHETIC_AUTAKH
 	desc = "This limb has been designed by the Aut'akh unathi sect."
 	icon = 'icons/mob/human_races/unathi/r_autakh.dmi'
-	species_can_use = list(SPECIES_UNATHI)
+	species_can_use = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	paintable = TRUE
 	allows_internal = FALSE
 

@@ -66,7 +66,7 @@
 	var/turf/T = get_turf(src)
 	if(!O || !T)
 		return
-	O.visible_message(SPAN_NOTICE("[icon2html(O, viewers(T))] [stuff_to_display]"))
+	O.visible_message(SPAN_NOTICE("[icon2html(O, viewers(T))] [stuff_to_display]"), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/integrated_circuit/output/state_display
 	name = "state display"
@@ -283,7 +283,7 @@
 	 */
 	var/obj/O = loc ? loc : src
 	var/turf/T = get_turf(O)
-	audible_message("[icon2html(O, viewers(T))] \The [O.name] states, \"[text]\"")
+	audible_message("[icon2html(O, viewers(T))] \The [O.name] states, \"[text]\"", audible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/integrated_circuit/output/sound/Initialize()
 	. = ..()
@@ -361,8 +361,8 @@
 
 /obj/item/integrated_circuit/output/video_camera
 	name = "video camera circuit"
-	desc = "Creates a camera feed from the assembly's position."
-	extended_desc = "Creates a camera feed. It uses the Research camera network by default, but the network can be changed."
+	desc = "This small camera allows a remote viewer to see what it sees."
+	extended_desc = "Creates a camera feed. It uses the Expedition camera network by default, but the network can be changed."
 	icon_state = "video_camera"
 	w_class = WEIGHT_CLASS_SMALL
 	complexity = 10
@@ -372,12 +372,12 @@
 		"camera active" = IC_PINTYPE_BOOLEAN
 	)
 	inputs_default = list("1" = "video camera circuit",
-						"2" = "Research")
+						"2" = "Expedition")
 	outputs = list()
 	activators = list()
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	power_draw_idle = 5 // Raises to 200 when on.
-	var/obj/structure/machinery/camera/network/research/camera
+	var/obj/structure/machinery/camera/network/expedition/camera
 
 /obj/item/integrated_circuit/output/video_camera/Initialize()
 	. = ..()
@@ -537,12 +537,12 @@
 				if(!using_tray)
 					return
 				paper_sheet = paper_source.get_item(TRUE)
-				audible_message(SPAN_NOTICE("\The [src] buzzes and spits out a sheet of paper."))
+				audible_message(SPAN_NOTICE("\The [src] buzzes and spits out a sheet of paper."), audible_message_flags = LOCAL_MESSAGE)
 				paper_sheet.forceMove(get_turf(src))
 				if(using_tray)
 					paper_sheet = paper_source.get_item(FALSE)
 					if(!paper_sheet)
-						audible_message(SPAN_NOTICE("\The [src] beeps, out of paper."))
+						audible_message(SPAN_NOTICE("\The [src] beeps, out of paper."), audible_message_flags = LOCAL_MESSAGE)
 						return
 	else
-		audible_message(SPAN_NOTICE("\The [src] beeps, out of paper."))
+		audible_message(SPAN_NOTICE("\The [src] beeps, out of paper."), audible_message_flags = LOCAL_MESSAGE)

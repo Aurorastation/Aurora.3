@@ -25,13 +25,16 @@
 		SPECIES_TAJARA_MSAI = 30,
 		SPECIES_TAJARA_ZHAN = 30,
 		SPECIES_UNATHI = 30,
+		SPECIES_UNATHI_URAWANI = 30,
+		SPECIES_UNATHI_ZIRALIXI = 30,
 		SPECIES_SKRELL = 60,
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
 		/singleton/skill/surgery = SKILL_LEVEL_TRAINED,
 		/singleton/skill/medicine = SKILL_LEVEL_PROFESSIONAL,
-		/singleton/skill/anatomy = SKILL_LEVEL_TRAINED
+		/singleton/skill/anatomy = SKILL_LEVEL_TRAINED,
+		/singleton/skill/pharmacology = SKILL_LEVEL_FAMILIAR
 	)
 
 /singleton/education/pharmacist_degree
@@ -45,11 +48,13 @@
 		SPECIES_TAJARA_MSAI = 25,
 		SPECIES_TAJARA_ZHAN = 25,
 		SPECIES_UNATHI = 25,
+		SPECIES_UNATHI_URAWANI = 25,
+		SPECIES_UNATHI_ZIRALIXI = 25,
 		SPECIES_SKRELL = 60,
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
-		/singleton/skill/pharmacology = SKILL_LEVEL_PROFESSIONAL,
+		/singleton/skill/pharmacology = SKILL_LEVEL_TRAINED,
 		/singleton/skill/medicine = SKILL_LEVEL_TRAINED,
 		/singleton/skill/anatomy = SKILL_LEVEL_TRAINED
 	)
@@ -67,12 +72,13 @@
 		SPECIES_TAJARA_MSAI = 30,
 		SPECIES_TAJARA_ZHAN = 30,
 		SPECIES_UNATHI = 30,
+		SPECIES_UNATHI_URAWANI = 30,
+		SPECIES_UNATHI_ZIRALIXI = 30,
 		SPECIES_SKRELL = 60,
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
 		/singleton/skill/leadership = SKILL_LEVEL_TRAINED,
-		/singleton/skill/pharmacology = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/medicine = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/anatomy = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/research = SKILL_LEVEL_TRAINED
@@ -89,6 +95,8 @@
 		SPECIES_TAJARA_MSAI = 30,
 		SPECIES_TAJARA_ZHAN = 30,
 		SPECIES_UNATHI = 30,
+		SPECIES_UNATHI_URAWANI = 30,
+		SPECIES_UNATHI_ZIRALIXI = 30,
 		SPECIES_SKRELL = 60,
 		SPECIES_SKRELL_AXIORI = 60
 	)
@@ -96,7 +104,7 @@
 		/singleton/skill/surgery = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/medicine = SKILL_LEVEL_TRAINED,
 		/singleton/skill/anatomy = SKILL_LEVEL_TRAINED,
-		/singleton/skill/pharmacology = SKILL_LEVEL_TRAINED
+		/singleton/skill/pharmacology = SKILL_LEVEL_FAMILIAR
 	)
 
 /singleton/education/paramedic
@@ -109,6 +117,8 @@
 		SPECIES_TAJARA_MSAI = 18,
 		SPECIES_TAJARA_ZHAN = 18,
 		SPECIES_UNATHI = 18,
+		SPECIES_UNATHI_URAWANI = 18,
+		SPECIES_UNATHI_ZIRALIXI = 18,
 		SPECIES_SKRELL = 55,
 		SPECIES_SKRELL_AXIORI = 55
 	)
@@ -116,5 +126,6 @@
 		/* Can perform only the most basic surgeries up to arterial bleeds. */
 		/singleton/skill/surgery = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/medicine = SKILL_LEVEL_TRAINED,
-		/singleton/skill/anatomy = SKILL_LEVEL_TRAINED
+		/singleton/skill/anatomy = SKILL_LEVEL_TRAINED,
+		/singleton/skill/conditioning = SKILL_LEVEL_FAMILIAR
 	)

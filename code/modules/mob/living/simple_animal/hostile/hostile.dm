@@ -40,7 +40,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/smart_ranged = FALSE // This makes ranged mob check for friendly fire and obstacles
 	var/hostile_nameable = FALSE //If we can rename this hostile mob. Mostly to prevent repeat checks with guard dogs and hostile/retaliate farm animals
 
-	var/is_fast_processing = FALSE
 
 	// actions measured in deciseconds
 	var/hostile_time_between_attacks = 10
@@ -156,7 +155,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 			change_stance(HOSTILE_STANCE_ATTACK)
 
 /mob/living/simple_animal/hostile/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
-	..()
+	. = ..()
 	if(last_found_target != user)
 		set_last_found_target(user)
 		change_stance(HOSTILE_STANCE_ATTACK)
@@ -369,6 +368,9 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 /mob/living/simple_animal/hostile/proc/OpenFire(atom/target, ignore_visibility = FALSE)
 	set waitfor = FALSE
 
+	if(!isturf(loc) || captured)
+		return
+
 	if(QDELETED(target))
 		LoseTarget()
 		return
@@ -415,6 +417,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	return target_hit
 
 /mob/living/simple_animal/hostile/proc/shoot_wrapper(atom/target, location, user)
+	if(!isturf(loc))
+		return
 	Shoot(target, location, user)
 	if(casingtype)
 		new casingtype(loc)

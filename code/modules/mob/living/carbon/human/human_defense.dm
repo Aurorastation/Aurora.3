@@ -38,16 +38,31 @@ emp_act
 	//Shrapnel
 	if(!(species.flags & NO_EMBED) && hitting_projectile.can_embed())
 		var/armor = get_blocked_ratio(def_zone, DAMAGE_BRUTE, hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, damage = hitting_projectile.damage)*100
-		var/effective_penetration = (hitting_projectile.damage + hitting_projectile.embed_chance + (hitting_projectile.penetrating * 10)) - armor
-		if(effective_penetration > 0)
-			if(prob(20 + effective_penetration))
-				hitting_projectile.do_embed(organ)
+		var/embed_chance = 20 + max(hitting_projectile.damage / hitting_projectile.embed_attempts - armor, -10) + hitting_projectile.embed_chance
+		if(!(hitting_projectile.damage_flags() & DAMAGE_FLAG_BULLET)) //If our armour blocked the bullet it should be less likely to embed.
+			embed_chance = (20 + hitting_projectile.damage / hitting_projectile.embed_attempts - armor + hitting_projectile.embed_chance) //Stripped bullet flags remove the minimum chance.
+		embed_chance = max(embed_chance, 0) //No negative embed chances.
+		for(var/i in 1 to hitting_projectile.embed_attempts)
+			if(prob(embed_chance))
+				hitting_projectile.do_embed(organ, hitting_projectile.last_hit_wound)
 
-/mob/living/carbon/human/stun_effect_act(var/stun_amount, var/agony_amount, var/def_zone, var/used_weapon, var/damage_flags)
+/mob/living/carbon/human/stun_effect_act(var/stun_amount, var/agony_amount, var/damage_type, var/def_zone, var/used_weapon, var/damage_flags, var/check_armor)
 	var/obj/item/organ/external/affected = get_organ(check_zone(def_zone))
 	var/siemens_coeff = get_siemens_coefficient_organ(affected)
-	stun_amount *= siemens_coeff
-	agony_amount *= siemens_coeff
+	var/obj/attack_source = used_weapon
+	var/stun_after_armor = stun_amount
+	var/agony_after_armor = agony_amount
+
+	if(damage_type)
+		if (check_armor != ENERGY && check_armor != LASER)
+			if(agony_amount)
+				agony_after_armor *= (1 - get_blocked_ratio(def_zone, damage_type, damage_flags, attack_source.armor_penetration, agony_amount, check_armor))
+			if(stun_amount)
+				stun_after_armor *= (1 - get_blocked_ratio(def_zone, damage_type, damage_flags, attack_source.armor_penetration, stun_amount, check_armor))
+
+	if (!check_armor || check_armor == ENERGY || check_armor == LASER)
+		stun_after_armor *= siemens_coeff
+		agony_after_armor *= siemens_coeff
 
 	switch (def_zone)
 		if(BP_HEAD)
@@ -70,9 +85,9 @@ emp_act
 					var/emote_scream = pick("screams in pain and ", "lets out a sharp cry and ", "cries out and ")
 					visible_message("<b>[src]</b> [(!can_feel_pain()) ? "" : emote_scream ]drops what they were holding in their [affected.name]!")
 
-	..(stun_amount, agony_amount, def_zone, used_weapon, damage_flags)
+	..(stun_after_armor, agony_after_armor, damage_type, def_zone, used_weapon, damage_flags)
 
-/mob/living/carbon/human/get_blocked_ratio(def_zone, damage_type, damage_flags, armor_pen, damage)
+/mob/living/carbon/human/get_blocked_ratio(def_zone, damage_type, damage_flags, armor_pen, damage, check_armor)
 	if(!def_zone && (damage_flags & DAMAGE_FLAG_DISPERSED))
 		var/tally
 		for(var/zone in GLOB.organ_rel_size)
@@ -85,6 +100,10 @@ emp_act
 
 /mob/living/carbon/human/get_armors_by_zone(obj/item/organ/external/def_zone, damage_type, damage_flags)
 	. = ..()
+	// Synthetic chassis plating is the innermost armor layer and is reached after worn protection.
+	var/datum/component/armor/synthetic/chassis_plating = GetComponent(/datum/component/armor/synthetic)
+	if(chassis_plating)
+		. -= chassis_plating
 	if(!def_zone)
 		def_zone = ran_zone()
 	if(!istype(def_zone))
@@ -103,6 +122,8 @@ emp_act
 			var/armor = gear.get_armor_component()
 			if(armor)
 				. += armor
+	if(chassis_plating)
+		. += chassis_plating
 
 //this proc returns the Siemens coefficient of electrical resistivity for a particular external organ.
 /mob/living/carbon/human/proc/get_siemens_coefficient_organ(var/obj/item/organ/external/def_zone)
@@ -194,7 +215,7 @@ emp_act
 	return src
 
 /mob/living/carbon/human/resolve_item_attack(obj/item/I, mob/living/user, var/target_zone)
-	if(check_attack_throat(I, user))
+	if(check_attack_throat(I, user, target_zone))
 		return null
 
 	if(user == src) // Attacking yourself can't miss
@@ -307,7 +328,7 @@ emp_act
 	return TRUE
 
 /mob/living/carbon/human/proc/attack_joint(var/obj/item/organ/external/organ, var/obj/item/W, var/blocked)
-	if(!organ || (organ.dislocated == 2) || (organ.dislocated == -1))
+	if(!organ || (LIMB_GET_DISLOCATED(organ) == 2) || (LIMB_GET_DISLOCATED(organ) == -1))
 		return 0
 
 	var/blocked_ratio = get_blocked_ratio(organ.limb_name, W.damtype, W.damage_flags(), W.armor_penetration, W.force)
@@ -439,7 +460,7 @@ emp_act
 		var/mob/living/carbon/human/H = hitting_atom
 		H.Weaken(3)
 		Weaken(3)
-		visible_message(SPAN_WARNING("[src] get knocked over by [H]!"), SPAN_WARNING("You get knocked over by [H]!"))
+		visible_message(SPAN_WARNING("[src] gets knocked over by [H]!"), SPAN_WARNING("You get knocked over by [H]!"))
 
 /mob/living/carbon/human/embed(obj/O, def_zone=null, datum/wound/supplied_wound)
 	if(!def_zone) ..()
@@ -535,6 +556,8 @@ emp_act
 			return
 
 	if (!attempt_grab(user))
+		return
+	if(!user.pay_grab_cost())
 		return
 
 	if(src.w_uniform)

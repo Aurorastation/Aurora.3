@@ -37,6 +37,11 @@
 		return
 	var/message_title = length(new_title) ? new_title : title
 	var/message_sound = new_sound ? new_sound : sound
+	if(message_sound)
+		var/sound/queued_sound = sound(message_sound)
+		queued_sound.channel = CHANNEL_ANNOUNCEMENTS
+		queued_sound.wait = TRUE
+		message_sound = queued_sound
 
 	if(!msg_sanitized)
 		message = sanitize(message, extra = 0)

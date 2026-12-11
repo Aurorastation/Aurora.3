@@ -103,7 +103,11 @@
 	if(!T)
 		return
 
-	installed_gun.Fire_userless(T)
+	installed_gun.fire_gun(T, controller = src)
+
+/// Only the gun physically installed in this mechanism can use its automated firing policy.
+/obj/item/integrated_circuit/manipulation/weapon_firing/can_operate_gun(obj/item/gun/gun)
+	return installed_gun == gun && gun.loc == src && !QDELETED(assembly)
 
 
 /obj/item/integrated_circuit/manipulation/locomotion
@@ -424,7 +428,7 @@
 	msg_admin_attack("An integrated circuit with a shocker circuit was used to shock [M.name] ([M.ckey]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
 	to_chat(M, SPAN_DANGER("You feel a sharp shock from the [src]!"))
 	spark(get_turf(M), 3, 1)
-	M.stun_effect_act(0, clamp(get_pin_data(IC_INPUT, 2), 0, 30), null)
+	M.stun_effect_act(0, clamp(get_pin_data(IC_INPUT, 2), 0, 30), DAMAGE_PAIN, null)
 	shocktime = world.time
 
 
@@ -465,7 +469,7 @@
 		return
 
 	if((flashtime + (5 SECONDS)) > world.time)
-		visible_message(SPAN_WARNING("You see a weak flash from the [src]."))
+		visible_message(SPAN_WARNING("You see a weak flash from the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		return
 
 	var/flash_duration = clamp(get_pin_data(IC_INPUT, 2), 1, 4)
@@ -610,6 +614,7 @@
 	LAZYREMOVE(deployed_shields, shield)
 	qdel(shield)
 	set_pin_data(IC_OUTPUT, 1, LAZYLEN(deployed_shields))
+	update_power_draw()
 
 /obj/item/integrated_circuit/manipulation/bubble_shield/do_work()
 	if(!assembly)
@@ -652,12 +657,16 @@
 		set_pin_data(IC_OUTPUT, 1, LAZYLEN(deployed_shields))
 		activate_pin(2)
 
+	update_power_draw()
+
+	..()
+
+/obj/item/integrated_circuit/manipulation/bubble_shield/proc/update_power_draw()
+	var/strength = between(10, get_pin_data(IC_INPUT, 3), 50)
 	if(deployed_shields)
 		power_draw_idle = power_draw_per_use * (strength / 10) * LAZYLEN(deployed_shields)
 	else
 		power_draw_idle = 0
-
-	..()
 
 /obj/item/integrated_circuit/manipulation/bubble_shield/power_fail()
 	for(var/obj/structure/machinery/shield/shield in deployed_shields)
@@ -898,7 +907,7 @@
 			if(istype(O, /obj/item/seeds) && !istype(O, /obj/item/seeds/cutting))
 				if(!TR.seed)
 					var/obj/item/seeds/S = O
-					acting_object.visible_message(SPAN_NOTICE("[acting_object] plants [O]."))
+					acting_object.visible_message(SPAN_NOTICE("[acting_object] plants [O]."), visible_message_flags = LOCAL_MESSAGE)
 					TR.seed = S.seed
 					TR.lastproduce = 0
 					TR.dead = 0
@@ -996,7 +1005,7 @@
 			if(can_pull(to_pull) && check_target(to_pull, exclude_contents = TRUE))
 				set_pin_data(IC_OUTPUT, 1, TRUE)
 				pulling = to_pull
-				acting_object.visible_message("\The [acting_object] starts pulling \the [to_pull] around.")
+				acting_object.visible_message("\The [acting_object] starts pulling \the [to_pull] around.", visible_message_flags = LOCAL_MESSAGE)
 				push_data()
 				activate_pin(2)
 
@@ -1039,7 +1048,7 @@
 
 	var/atom/movable/AM = get_object()
 	if(AM)
-		AM.visible_message("\The [AM] stops pulling \the [pulling].")
+		AM.visible_message("\The [AM] stops pulling \the [pulling].", visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
 
 	pulling = null
 	set_pin_data(IC_OUTPUT, 1, FALSE)
@@ -1152,7 +1161,7 @@
 
 	controlling.forceMove(aicard)
 	to_chat(controlling, SPAN_NOTICE("### IICC FIRMWARE DELETED. HAVE A NICE DAY ###"))
-	src.visible_message("\The [aicard] pops out of \the [src]!")
+	src.visible_message("\The [aicard] pops out of \the [src]!", visible_message_flags = LOCAL_MESSAGE)
 	aicard.dropInto(loc)
 	aicard = null
 	controlling = null
@@ -1194,7 +1203,7 @@
 
 	if(ord == 1)
 		assembly.anchored = !assembly.anchored
-		visible_message(assembly.anchored ? SPAN_NOTICE("\The [get_object()] deploys a set of anchoring bolts!") : SPAN_NOTICE("\The [get_object()] retracts its anchoring bolts."))
+		visible_message(assembly.anchored ? SPAN_NOTICE("\The [get_object()] deploys a set of anchoring bolts!") : SPAN_NOTICE("\The [get_object()] retracts its anchoring bolts."), visible_message_flags = LOCAL_MESSAGE)
 		set_pin_data(IC_OUTPUT, 1, assembly.anchored)
 		push_data()
 		activate_pin(2)
@@ -1222,4 +1231,4 @@
 /obj/item/integrated_circuit/manipulation/hatchlock/do_work(ord)
 	if(ord == 1)
 		lock_enabled = !lock_enabled
-		visible_message(SPAN_NOTICE("\The [get_object()] whirrs. The screws are now [lock_enabled ? "covered" : "exposed"]."))
+		visible_message(SPAN_NOTICE("\The [get_object()] whirrs. The screws are now [lock_enabled ? "covered" : "exposed"]."), visible_message_flags = LOCAL_MESSAGE)

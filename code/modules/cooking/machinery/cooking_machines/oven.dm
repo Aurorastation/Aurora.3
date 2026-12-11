@@ -26,6 +26,13 @@
 	var/door_open_overlay = "ovenopen_on"
 	var/door_closed_overlay = "ovenclosed_on"
 
+	component_types = list(
+		/obj/item/circuitboard/oven,
+		/obj/item/stock_parts/capacitor = 3,
+		/obj/item/stock_parts/scanning_module = 1,
+		/obj/item/stock_parts/matter_bin = 2)
+
+
 	starts_with = list(
 		/obj/item/reagent_containers/cooking_container/oven,
 		/obj/item/reagent_containers/cooking_container/oven,
@@ -132,8 +139,9 @@
 //If a combine target is set the oven will do it instead of checking recipes
 /obj/structure/machinery/appliance/cooker/oven/finish_cooking(var/datum/cooking_item/CI)
 	if(CI.combine_target)
-		visible_message("<b>[src]</b> pings!", intent_message = PING_SOUND)
+		visible_message("<b>[src]</b> pings!", intent_message = PING_SOUND, visible_message_flags = LOCAL_MESSAGE)
 		combination_cook(CI)
+		apply_cooking_skill(CI)
 		return
 	..()
 

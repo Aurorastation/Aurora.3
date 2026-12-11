@@ -101,9 +101,9 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 		emergency_power_window = null
 		if(!powered())
 			stat |= NOPOWER
-			visible_message(SPAN_DANGER("\The [src] flickers, its power bypass depleted."))
+			visible_message(SPAN_DANGER("\The [src] flickers, its power bypass depleted."), visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message(SPAN_NOTICE("\The [src] hums as it transitions from emergency power to main."))
+			visible_message(SPAN_NOTICE("\The [src] hums as it transitions from emergency power to main."), visible_message_flags = LOCAL_MESSAGE)
 		update_icon()
 	// Snowflake case for checking player characters for a Pilot Spacecraft Skill.
 	// Only player characters will have the component. Which will both always be present on them, and will only enable its own return logic if it exists.
@@ -254,6 +254,20 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 /obj/structure/machinery/computer/ship/proc/viewing_overmap(mob/user)
 	return (WEAKREF(user) in viewers) || (linked && (WEAKREF(user) in linked.navigation_viewers))
 
+/obj/structure/machinery/computer/ship/proc/unlook_all_viewers()
+	if(!LAZYLEN(viewers))
+		return
+
+	var/list/current_viewers = viewers.Copy()
+	for(var/datum/weakref/W in current_viewers)
+		var/mob/M = W.resolve()
+		if(M)
+			unlook(M)
+			if(M.machine == src)
+				M.unset_machine()
+		else
+			LAZYREMOVE(viewers, W)
+
 /obj/structure/machinery/computer/ship/CouldNotUseTopic(mob/user)
 	. = ..()
 	unlook(user)
@@ -274,6 +288,7 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 		return SEE_THRU
 
 /obj/structure/machinery/computer/ship/Destroy()
+	unlook_all_viewers()
 	if(linked)
 		linked = null
 	if(connected)
@@ -284,13 +299,6 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	sensor_ref = null
 	identification = null
 	QDEL_NULL(sound_token)
-	if(LAZYLEN(viewers))
-		for(var/datum/weakref/W in viewers)
-			var/M = W.resolve()
-			if(M)
-				unlook(M)
-				if(linked)
-					LAZYREMOVE(linked.navigation_viewers, W)
 	. = ..()
 
 /obj/structure/machinery/computer/ship/on_user_login(mob/M)
@@ -308,6 +316,6 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 /obj/structure/machinery/computer/ship/Initialize()
 	. = ..()
 	if(SSatlas.current_map.use_overmap && !linked)
-		var/my_sector = GLOB.map_sectors["[z]"]
+		var/my_sector = get_map_sector(src)
 		if(istype(my_sector, linked_type))
 			attempt_hook_up(my_sector)

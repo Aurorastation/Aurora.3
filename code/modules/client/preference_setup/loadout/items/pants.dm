@@ -1,5 +1,4 @@
 ABSTRACT_TYPE(/datum/gear/pants)
-	sort_category = "Skirts and Trousers" //wikipedia definition puts shorts under trousers category, so.
 	slot = slot_pants
 
 /datum/gear/pants/trousers
@@ -74,6 +73,7 @@ ABSTRACT_TYPE(/datum/gear/pants)
 	colorpants["shorts"] = /obj/item/clothing/pants/shorts/colourable
 	colorpants["short shorts"] = /obj/item/clothing/pants/shorts/colourable/short
 	colorpants["athletic shorts"] = /obj/item/clothing/pants/shorts/athletic/colourable
+	colorpants["cargo shorts"] = /obj/item/clothing/pants/shorts/colourable/cargo
 
 	gear_tweaks += new /datum/gear_tweak/path(colorpants)
 

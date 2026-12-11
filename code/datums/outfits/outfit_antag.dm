@@ -40,7 +40,7 @@
 		U.hidden_uplink.uplink_owner = H.mind
 		U.hidden_uplink.telecrystals = uplink_uses
 		U.hidden_uplink.bluecrystals = round(uplink_uses / 2)
-		U.hidden_uplink.tgui_menu = 1
+		U.hidden_uplink.tgui_menu = 0
 	if(isipc(H))
 		var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 		if(istype(tag))
@@ -198,7 +198,7 @@
 		/obj/item/clothing/under/color/brown,
 		/obj/item/clothing/under/syndicate/tracksuit,
 		/obj/item/clothing/under/captainformal,
-		/obj/item/clothing/under/dominia,
+		/obj/item/clothing/under/dominia/imperial_suit,
 		/obj/item/clothing/under/dominia/lyodsuit/hoodie,
 		/obj/item/clothing/under/elyra_holo/masc,
 		/obj/item/clothing/under/kilt,
@@ -239,7 +239,6 @@
 		/obj/item/clothing/suit/storage/hooded/wintercoat/red,
 		/obj/item/clothing/suit/storage/hooded/wintercoat/miner,
 		/obj/item/clothing/suit/storage/leathercoat,
-		/obj/item/clothing/suit/storage/vest/ft,
 		/obj/item/clothing/suit/storage/toggle/dominia/bomber,
 		/obj/item/clothing/suit/storage/dominia/gold,
 		/obj/item/clothing/suit/storage/toggle/flannel,
@@ -282,7 +281,6 @@
 		/obj/item/clothing/head/pirate,
 		/obj/item/clothing/head/bandana/pirate,
 		/obj/item/clothing/head/bandana/red,
-		/obj/item/clothing/head/hgpiratecap,
 		/obj/item/clothing/head/beanie/random,
 		/obj/item/clothing/head/beaverhat,
 		/obj/item/clothing/head/cowboy,

@@ -4,11 +4,11 @@
  * System control can be pulsed to toggle some malfunctions.
  * Interface lock can be pulsed to toggle whether or not the interface can be accessed.
  */
-#define RIG_SECURITY BITFLAG(1)
-#define RIG_AI_OVERRIDE BITFLAG(2)
-#define RIG_SYSTEM_CONTROL BITFLAG(3)
-#define RIG_INTERFACE_LOCK BITFLAG(4)
-#define RIG_INTERFACE_SHOCK BITFLAG(5)
+#define RIG_SECURITY "Security"
+#define RIG_AI_OVERRIDE "AI Override"
+#define RIG_SYSTEM_CONTROL "System Control"
+#define RIG_INTERFACE_LOCK "Inteface Lock"
+#define RIG_INTERFACE_SHOCK "High Voltage"
 
 /datum/wires/rig
 	holder_type = /obj/item/rig
@@ -50,10 +50,10 @@
 	switch(wire)
 		if(RIG_SECURITY)
 			rig.security_check_enabled = !rig.security_check_enabled
-			rig.visible_message("\The [rig] twitches as several suit locks [rig.security_check_enabled?"close":"open"].")
+			rig.visible_message("\The [rig] twitches as several suit locks [rig.security_check_enabled?"close":"open"].", visible_message_flags = LOCAL_MESSAGE)
 		if(RIG_AI_OVERRIDE)
 			rig.ai_override_enabled = !rig.ai_override_enabled
-			rig.visible_message("A small red light on [rig] [rig.ai_override_enabled?"goes dead":"flickers on"].")
+			rig.visible_message("A small red light on [rig] [rig.ai_override_enabled?"goes dead":"flickers on"].", visible_message_flags = LOCAL_MESSAGE)
 		if(RIG_SYSTEM_CONTROL)
 			rig.malfunctioning += 10
 			if(rig.malfunction_delay <= 0)
@@ -61,7 +61,7 @@
 			rig.shock(usr,100)
 		if(RIG_INTERFACE_LOCK)
 			rig.interface_locked = !rig.interface_locked
-			rig.visible_message("\The [rig] clicks audibly as the software interface [rig.interface_locked?"darkens":"brightens"].")
+			rig.visible_message("\The [rig] clicks audibly as the software interface [rig.interface_locked?"darkens":"brightens"].", visible_message_flags = LOCAL_MESSAGE)
 		if(RIG_INTERFACE_SHOCK)
 			if(rig.electrified != -1)
 				rig.electrified = 30

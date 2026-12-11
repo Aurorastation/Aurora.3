@@ -6,7 +6,7 @@
 	density = TRUE
 	opacity = FALSE
 	anchored = FALSE
-	req_access = list(ACCESS_ENGINE)
+	req_access = list(/datum/access/horizon/engine::id)
 	maxhealth = 100
 	var/active = FALSE
 	/// Malfunction causes parts of the shield to slowly dissipate
@@ -95,9 +95,14 @@
 /obj/structure/machinery/shieldgen/process()
 	if((stat & (BROKEN|NOPOWER)) || !anchored)
 		if(active)
-			visible_message(SPAN_WARNING("\The [src] shuts down."), SPAN_NOTICE("You hear a heavy droning fade out."))
+			visible_message(SPAN_WARNING("\The [src] shuts down."), blind_message = SPAN_NOTICE("You hear a heavy droning fade out."), visible_message_flags = LOCAL_MESSAGE)
 			shields_down()
 		check_delay = initial(check_delay)
+		return
+
+	if(!active)
+		check_delay = initial(check_delay)
+		return
 
 	if(malfunction)
 		if(deployed_shields.len && prob(5))
@@ -108,16 +113,17 @@
 
 	else
 		if(check_delay <= 0)
-			if(shields_up())
-				var/new_power_usage = 0
-				for(var/obj/structure/machinery/shield/shield_tile in deployed_shields)
-					new_power_usage += shield_tile.shield_sustain_power
+			create_shields()
 
-				if(new_power_usage != active_power_usage)
-					change_power_consumption(new_power_usage, POWER_USE_ACTIVE)
-					use_power_oneoff(0)
+			var/new_power_usage = 0
+			for(var/obj/structure/machinery/shield/shield_tile in deployed_shields)
+				new_power_usage += shield_tile.shield_sustain_power
 
-				check_delay = initial(check_delay)
+			if(new_power_usage != active_power_usage)
+				change_power_consumption(new_power_usage, POWER_USE_ACTIVE)
+				use_power_oneoff(0)
+
+			check_delay = initial(check_delay)
 		else
 			check_delay--
 
@@ -312,7 +318,7 @@
 				if(alpha != initial(alpha))
 					animate(src, 1 SECOND, alpha = initial(alpha))
 	if(health <= 0)
-		visible_message(SPAN_NOTICE("\The [src] dissipates!"))
+		visible_message(SPAN_NOTICE("\The [src] dissipates!"), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 		return
 
@@ -356,7 +362,6 @@
 	if(. != BULLET_ACT_HIT)
 		return .
 
-	health -= hitting_projectile.get_structure_damage()
 	check_failure()
 	opacity = TRUE
 	addtimer(CALLBACK(src, PROC_REF(update_opacity), FALSE), 2 SECONDS)
@@ -391,7 +396,7 @@
 
 /obj/structure/machinery/shield/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	//Let everyone know we've been hit!
-	visible_message(SPAN_NOTICE("<B>\[src] was hit by [hitting_atom].</B>"))
+	visible_message(SPAN_NOTICE("<B>\[src] was hit by [hitting_atom].</B>"), visible_message_flags = LOCAL_MESSAGE)
 
 	//Super realistic, resource-intensive, real-time damage calculations.
 	var/tforce = 0

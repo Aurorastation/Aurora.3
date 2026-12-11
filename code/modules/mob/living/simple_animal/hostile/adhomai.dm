@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/wind_devil
 	name = "sham'tyr"
-	desc = "A flying adhomian creature, known for their loud wails that can be heard far below the clouds they soar above."
+	desc = "A flying adhomian creature, known for their loud wails that can be heard far below the clouds they soar above. Known as a \"Wind Devil\" in Basic."
 	icon_state = "devil"
 	icon_living = "devil"
 	icon_dead = "devil_dead"
@@ -11,7 +11,7 @@
 	response_help = "pets the"
 	response_disarm = "gently pushes aside the"
 	response_harm = "hits the"
-	speed = -2
+	speed = 2
 	maxhealth = 80
 	health = 80
 	mob_size = 10
@@ -34,7 +34,7 @@
 
 /mob/living/simple_animal/hostile/harron
 	name = "ha'rron"
-	desc = "A carnivorous adhomian animal. Some domesticated breeds make excellent hunting companions."
+	desc = "A carnivorous adhomian animal, known as a \"Tundra Hound\" in Basic. Some domesticated breeds make excellent hunting companions."
 
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "harron"
@@ -49,7 +49,7 @@
 	response_disarm = "gently pushes aside the"
 	response_harm = "hits the"
 
-	speed = -1
+	speed = 1
 	maxhealth = 75
 	health = 75
 
@@ -68,8 +68,8 @@
 	meat_amount = 5
 
 /mob/living/simple_animal/hostile/wriggler
-	name = "wriggler"
-	desc = "A large arctic predator.Its body is a white flesh sphere from which several tentacles emerge."
+	name = "yaf'in"
+	desc = "Also known as a \"Wriggler\", it is a large arctic predator.Its body is a white flesh sphere from which several tentacles emerge."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "wriggler"
 	icon_living = "wriggler"

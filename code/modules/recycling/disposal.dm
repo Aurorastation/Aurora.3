@@ -203,7 +203,7 @@
 				to_chat(user, SPAN_WARNING("You can't empty \the [secured_storage] into \the [src]. It is locked."))
 				return TRUE
 
-		user.visible_message("<b>[user]</b> empties \the [S] into \the [src].", SPAN_NOTICE("You empty \the [S] into \the [src]."), range = 3)
+		user.visible_message("<b>[user]</b> empties \the [S] into \the [src].", SPAN_NOTICE("You empty \the [S] into \the [src]."), vision_distance = 3)
 		for(var/obj/item/O in S.contents)
 			S.remove_from_storage(O, src)
 		S.update_icon()
@@ -263,7 +263,7 @@
 
 	user.drop_from_inventory(attacking_item, src)
 
-	user.visible_message("<b>[user]</b> places \the [attacking_item] into \the [src].", SPAN_NOTICE("You place \the [attacking_item] into \the [src]."), range = 3)
+	user.visible_message("<b>[user]</b> places \the [attacking_item] into \the [src].", SPAN_NOTICE("You place \the [attacking_item] into \the [src]."), vision_distance = 3)
 	update()
 
 /**
@@ -554,7 +554,7 @@
 
 	if(!can_flush)
 		shake_animation()
-		visible_message(SPAN_WARNING("\The [src] groans violently!"), range = 3)
+		visible_message(SPAN_WARNING("\The [src] groans violently!"), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
 		flush = FALSE
 		return
 
@@ -647,9 +647,9 @@
 	if(isitem(hitting_atom))
 		if(prob(75))
 			hitting_atom.forceMove(src)
-			visible_message(SPAN_NOTICE("[hitting_atom] lands in [src]."))
+			visible_message(SPAN_NOTICE("[hitting_atom] lands in [src]."), visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message(SPAN_NOTICE("[hitting_atom] bounces off of [src]'s rim!"))
+			visible_message(SPAN_NOTICE("[hitting_atom] bounces off of [src]'s rim!"), visible_message_flags = LOCAL_MESSAGE)
 			return ..()
 	else
 		return ..()
@@ -940,7 +940,7 @@
  */
 /obj/structure/disposalpipe/proc/update()
 	var/turf/T = src.loc
-	hide(!T.is_plating() && !istype(T,/turf/space))	// space never hides pipes
+	hide(!T.underfloor_accessible() && !istype(T,/turf/space))	// space never hides pipes
 
 /**
  * Hide called by levelupdate if turf intact status changes
@@ -1060,7 +1060,7 @@
  */
 /obj/structure/disposalpipe/attackby(obj/item/attacking_item, mob/user)
 	var/turf/T = src.loc
-	if(!T.is_plating())
+	if(!T.underfloor_accessible())
 		return		// prevent interaction with T-scanner revealed pipes
 	src.add_fingerprint(user)
 	if(attacking_item.tool_behaviour == TOOL_WELDER)
@@ -1084,9 +1084,9 @@
 /obj/structure/disposalpipe/proc/welded()
 	var/obj/structure/disposalconstruct/C = new (src.loc)
 	switch(icon_state)
-		if("pipe-s")
+		if("pipe-s", "pipe-s-yellow", "pipe-s-blue")
 			C.ptype = 0
-		if("pipe-c")
+		if("pipe-c", "pipe-c-yellow", "pipe-c-blue")
 			C.ptype = 1
 		if("pipe-j1")
 			C.ptype = 2
@@ -1135,12 +1135,22 @@
 
 /obj/structure/disposalpipe/segment/Initialize()
 	. = ..()
-	if(icon_state == "pipe-s")
+	if(icon_state == "pipe-s" || icon_state == "pipe-s-yellow" || icon_state == "pipe-s-blue")
 		dpdir = dir | turn(dir, 180)
 	else
 		dpdir = dir | turn(dir, -90)
 
 	update()
+
+/obj/structure/disposalpipe/segment/mainline
+	name = "mainline disposal pipe"
+	desc = "A disposal pipe indicated by a yellow stripe to be part of the main trunk loop."
+	icon_state = "pipe-s-yellow"
+
+/obj/structure/disposalpipe/segment/blue
+	name = "disposal pipe"
+	desc = "A disposal pipe marked by a blue stripe."
+	icon_state = "pipe-s-blue"
 
 /// Z-Level stuff
 /obj/structure/disposalpipe/up
@@ -1519,7 +1529,7 @@
 		return
 
 	var/turf/T = src.loc
-	if(!T.is_plating())
+	if(!T.underfloor_accessible())
 		return		// prevent interaction with T-scanner revealed pipes
 	src.add_fingerprint(user)
 	if(attacking_item.tool_behaviour == TOOL_WELDER)

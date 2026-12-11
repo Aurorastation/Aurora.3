@@ -32,9 +32,9 @@
 	if(randomize_range)
 		switch(lighttype)
 			if("tube")
-				brightness_range = rand(5,8) // LEMURIAN SEA - INCREASE BY 1,1 AFTER ARC
+				brightness_range = rand(6,9)
 			if("bulb")
-				brightness_range = rand(3,5) // LEMURIAN SEA - INCREASE BY 1,1 AFTER ARC
+				brightness_range = rand(4,6)
 	if(randomize_color)
 		brightness_color = pick(randomized_colors)
 	update()
@@ -97,7 +97,7 @@
 
 /obj/item/light/proc/shatter()
 	if(status == LIGHT_OK || status == LIGHT_BURNED)
-		visible_message(SPAN_WARNING("\The [src] shatters!"), SPAN_WARNING("You hear a small glass object shatter!"))
+		visible_message(SPAN_WARNING("\The [src] shatters!"), blind_message = SPAN_WARNING("You hear a small glass object shatter!"), visible_message_flags = LOCAL_MESSAGE)
 		status = LIGHT_BROKEN
 		force = 11
 		sharp = TRUE

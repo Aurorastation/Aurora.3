@@ -1,7 +1,7 @@
 /datum/gear/toy
 	display_name = "pack of dice"
 	path = /obj/item/storage/pill_bottle/dice
-	sort_category = "Toys"
+	misc_tags = list("Toys")
 
 /datum/gear/toy/dicegaming
 	display_name = "pack of gaming dice"
@@ -18,6 +18,11 @@
 /datum/gear/toy/tarot
 	display_name = "deck of tarot cards"
 	path = /obj/item/deck/tarot
+
+/datum/gear/toy/chessboard
+	display_name = "chess set"
+	path = /obj/item/chessboard
+	cost = 1
 
 /datum/gear/toy/holder
 	display_name = "card holder"

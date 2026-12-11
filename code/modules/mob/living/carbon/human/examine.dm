@@ -32,6 +32,26 @@
 			else
 				to_chat(user, "<span class='deadsay'>[get_pronoun("He")] [get_pronoun("has")] a pulse!</span>")
 
+/mob/living/carbon/human/proc/get_examine_attachment_lines(mob/user, obj/item/clothing/clothing)
+	var/list/grouped_items = list()
+	for(var/obj/item/clothing/accessory/accessory in clothing.accessories)
+		var/group = accessory.get_examine_group()
+		if(!grouped_items[group])
+			grouped_items[group] = list()
+		var/list/group_items = grouped_items[group]
+		group_items += accessory
+
+	if(clothing.attached_radio)
+		grouped_items["Radios"] = list(clothing.attached_radio)
+
+	var/list/lines = list()
+	for(var/group in grouped_items)
+		var/list/item_texts = list()
+		for(var/obj/item/item as anything in grouped_items[group])
+			item_texts += "[icon2html(item, user)] <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(item)]'>\a [item]</a>"
+		lines += "&nbsp;&nbsp;- <b>[group]:</b> [english_list(item_texts)].\n"
+	return lines
+
 /mob/living/carbon/human/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	SHOULD_CALL_PARENT(FALSE) //Special snowflake case
 
@@ -58,34 +78,23 @@
 
 	msg += "<EM>[src.name]</EM>"
 
-	if(!species.hide_name)
-		msg += ", a <b><font color='[species.examine_color || species.flesh_color]'>[species.name]</font></b>"
+	var/ipcmodel
+	if(isipc(src))
+		var/obj/item/organ/internal/machine/posibrain/ipcbrain = internal_organs_by_name[BP_BRAIN]
+		var/modelmsg = ipcbrain.custom_model
+		ipcmodel = "[modelmsg]"
+	if(!species.hide_name || ipcmodel)
+		msg += ", a <b><font color='[species.examine_color || species.flesh_color]'>[ipcmodel ? "[ipcmodel] ":""][species.name]</font></b>"
 	msg += "!\n"
 
 	//uniform
 	if(w_uniform && !skipjumpsuit)
-		//Ties
-		var/tie_msg
-		var/tie_msg_warn
-		if(istype(w_uniform,/obj/item/clothing/under))
-			var/obj/item/clothing/under/U = w_uniform
-			if(LAZYLEN(U.accessories))
-				tie_msg += ". Attached to it is"
-				tie_msg_warn += "! Attached to it is"
-				var/list/accessory_descs = list()
-				for(var/accessory in U.accessories)
-					if(istype(accessory, /obj/item/clothing/accessory/holster)) //so you can't see what kind of gun a holster is holding from afar
-						accessory_descs += "\a [accessory]"
-					else
-						accessory_descs += "<a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(accessory)]'>\a [accessory]</a>"
-
-				tie_msg += " [lowertext(english_list(accessory_descs))]"
-				tie_msg_warn += " [lowertext(english_list(accessory_descs))]"
-
+		var/obj/item/clothing/under/examined_uniform = w_uniform
 		if(w_uniform.blood_color)
-			msg += SPAN_WARNING("[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(w_uniform, user)] [w_uniform.gender==PLURAL?"some":"a"] [fluid_color_type_map(w_uniform.blood_color)]-stained <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(w_uniform)]'>[w_uniform.name]</a>[tie_msg_warn].\n")
+			msg += SPAN_WARNING("[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(w_uniform, user)] [w_uniform.gender==PLURAL?"some":"a"] [fluid_color_type_map(w_uniform.blood_color)]-stained <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(w_uniform)]'>[w_uniform.name]</a>!\n")
 		else
-			msg += "[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(w_uniform, user)] <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(w_uniform)]'>\a [w_uniform]</a>[tie_msg].\n"
+			msg += "[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(w_uniform, user)] <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(w_uniform)]'>\a [w_uniform]</a>.\n"
+		msg += get_examine_attachment_lines(user, examined_uniform)
 
 	//head
 	if(head)
@@ -96,24 +105,12 @@
 
 	//suit/armor
 	if(wear_suit)
-		var/tie_msg
-		var/tie_msg_warn
-		if(istype(wear_suit,/obj/item/clothing/suit))
-			var/obj/item/clothing/suit/U = wear_suit
-			if(LAZYLEN(U.accessories))
-				tie_msg += ". Attached to it is"
-				tie_msg_warn += "! Attached to it is"
-				var/list/accessory_descs = list()
-				for(var/accessory in U.accessories)
-					accessory_descs += "<a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(accessory)]'>\a [accessory]</a>"
-
-				tie_msg += " [lowertext(english_list(accessory_descs))]"
-				tie_msg_warn += " [lowertext(english_list(accessory_descs))]"
-
+		var/obj/item/clothing/suit/examined_outerwear = wear_suit
 		if(wear_suit.blood_color)
-			msg += SPAN_WARNING("[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(wear_suit, user)] [wear_suit.gender==PLURAL?"some":"a"] [fluid_color_type_map(wear_suit.blood_color)]-stained <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(wear_suit)]'>[wear_suit.name]</a>[tie_msg_warn].\n")
+			msg += SPAN_WARNING("[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(wear_suit, user)] [wear_suit.gender==PLURAL?"some":"a"] [fluid_color_type_map(wear_suit.blood_color)]-stained <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(wear_suit)]'>[wear_suit.name]</a>!\n")
 		else
-			msg += "[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(wear_suit, user)] <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(wear_suit)]'>\a [wear_suit]</a>[tie_msg].\n"
+			msg += "[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(wear_suit, user)] <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(wear_suit)]'>\a [wear_suit]</a>.\n"
+		msg += get_examine_attachment_lines(user, examined_outerwear)
 
 		//suit/armor storage
 		if(s_store && !skipsuitstorage)
@@ -209,6 +206,10 @@
 	if(wrists && !skipwrists)
 		msg += "[get_pronoun("He")] [get_pronoun("is")] wearing [icon2html(wrists, user)] <a href='byond://?src=[REF(src)];lookitem_desc_only=[REF(wrists)]'>\a [wrists]</a> [wrists.get_wrist_examine_text(src)].\n"
 
+	//closed eyes
+	if(!skipeyes && eyes_are_closed())
+		msg += "[get_pronoun("His")] eyes are closed.\n"
+
 	//Jitters
 	if(is_jittery)
 		if(jitteriness >= 300)
@@ -298,7 +299,16 @@
 
 		var/obj/item/organ/external/E = organs_by_name[organ_tag]
 		if(!E)
-			wound_flavor_text["[organ_descriptor]"] = SPAN_WARNING("<b>[get_pronoun("He")] [get_pronoun("is")] missing [get_pronoun("his")] [organ_descriptor].</b>\n")
+			var/has_prosthetic_socket = FALSE
+			for(var/obj/item/organ/external/possible_receiver in organs)
+				if(organ_tag in possible_receiver.prosthetic_sockets)
+					has_prosthetic_socket = TRUE
+					break
+
+			if(has_prosthetic_socket)
+				wound_flavor_text["[organ_descriptor]"] = SPAN_WARNING("<b>[get_pronoun("He")] [get_pronoun("has")] an exposed prosthetic socket where [get_pronoun("his")] [organ_descriptor] should be.</b>\n")
+			else
+				wound_flavor_text["[organ_descriptor]"] = SPAN_WARNING("<b>[get_pronoun("He")] [get_pronoun("is")] missing [get_pronoun("his")] [organ_descriptor].</b>\n")
 		else if(E.is_stump())
 			wound_flavor_text["[organ_descriptor]"] = SPAN_WARNING("<b>[get_pronoun("He")] [get_pronoun("has")] a stump where [get_pronoun("his")] [organ_descriptor] should be.</b>\n")
 		else
@@ -320,7 +330,7 @@
 				continue
 			var/thin_covering = (skipbody & body_part) ? TRUE : FALSE
 			if((temp.status & ORGAN_ASSISTED) && !thin_covering)
-				if(!(temp.brute_dam + temp.burn_dam) && !(temp.open))
+				if(!(LIMB_GET_BRUTE_DAMAGE(temp) + LIMB_GET_BURN_DAMAGE(temp)) && !(temp.open))
 					continue
 				else
 					wound_flavor_text["[temp.name]"] = SPAN_WARNING("[get_pronoun("He")] [get_pronoun("has")] [temp.get_wounds_desc()] on [get_pronoun("his")] [temp.name].<br>")
@@ -335,9 +345,9 @@
 					is_bleeding["[temp.name]"] = SPAN_DANGER("[get_pronoun("His")] [temp.name] is bleeding")+ "<br>"
 			else
 				wound_flavor_text["[temp.name]"] = ""
-			if(temp.dislocated == 2)
+			if(LIMB_GET_DISLOCATED(temp) == 2)
 				wound_flavor_text["[temp.name]"] += SPAN_WARNING("[get_pronoun("His")] [temp.joint] is dislocated!<br>")
-			if(((temp.status & ORGAN_BROKEN) && temp.brute_dam > temp.min_broken_damage) || (temp.status & ORGAN_MUTATED))
+			if(((temp.status & ORGAN_BROKEN) && LIMB_GET_BRUTE_DAMAGE(temp) > temp.min_broken_damage) || (temp.status & ORGAN_MUTATED))
 				wound_flavor_text["[temp.name]"] += SPAN_WARNING("[get_pronoun("His")] [temp.name] is dented and swollen!<br>")
 
 	//Handles the text strings being added to the actual description.
@@ -413,6 +423,10 @@
 	if(V && (V.status & VAMP_DRAINING))
 		var/obj/item/grab/G = get_active_hand()
 		msg += SPAN_ALERT(FONT_LARGE("\n[get_pronoun("He")] is biting [G.affecting]'[G.affecting.get_pronoun("end")] neck!"))
+
+	// recognition message for ghostroles, so they can recongize one another
+	if(isliving(user) && user != src && mind?.recognition_group && mind.recognition_group == user.mind?.recognition_group && mind.recognition_message)
+		msg += SPAN_GOOD("[mind.recognition_message]\n")
 
 	if(pose)
 		if(findtext(pose, ".", length(pose)) == 0 && findtext(pose, "!", length(pose)) == 0 && findtext(pose, "?", length(pose)) == 0)
