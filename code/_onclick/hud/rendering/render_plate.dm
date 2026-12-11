@@ -557,6 +557,16 @@
 	offset_change(new_offset)
 
 /atom/movable/screen/plane_master/rendering_plate/master/proc/offset_change(new_offset)
+	var/depth = offset - new_offset
+	if(depth > 0)
+		// Half the old open-space blur at this depth. Deeper decks pass through every plate above them,
+		// so add only the missing Gaussian variance at each step.
+		var/target_size = (0.5 + 0.25 * (depth + 1)) / 2
+		var/previous_size = depth == 1 ? 0 : target_size - 0.125
+		add_filter("multizblur", 1, gauss_blur_filter(sqrt(target_size ** 2 - previous_size ** 2)))
+	else
+		remove_filter("multizblur")
+
 	if(new_offset == offset) // If we're on our own z layer, relay to nothing, just draw
 		remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_TRANSPARENT, offset - 1))
 	else // Otherwise, regenerate the relay
