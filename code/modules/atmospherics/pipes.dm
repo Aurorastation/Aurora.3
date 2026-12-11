@@ -108,7 +108,7 @@
 	if (attacking_item.tool_behaviour != TOOL_WRENCH && !istype(attacking_item, /obj/item/pipewrench))
 		return ..()
 	var/turf/T = src.loc
-	if (level==1 && isturf(T) && !T.is_plating())
+	if (level==1 && isturf(T) && !T.underfloor_accessible())
 		to_chat(user, SPAN_WARNING("You must remove the plating first!"))
 		return TRUE
 	if(!loc)
@@ -331,7 +331,7 @@
 
 	atmos_initialised = TRUE
 	var/turf/T = loc
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1 && !T.underfloor_accessible()) hide(1)
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/simple/disconnect(obj/structure/machinery/atmospherics/reference)
@@ -649,7 +649,7 @@
 
 	atmos_initialised = TRUE
 	var/turf/T = get_turf(src)
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1 && !T.underfloor_accessible()) hide(1)
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/manifold/visible
@@ -955,7 +955,7 @@
 
 	atmos_initialised = TRUE
 	var/turf/T = get_turf(src)
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1 && !T.underfloor_accessible()) hide(1)
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/manifold4w/visible
@@ -1153,7 +1153,7 @@
 
 	atmos_initialised = TRUE
 	var/turf/T = src.loc			// hide if turf is not intact
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1 && !T.underfloor_accessible()) hide(1)
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/cap/visible

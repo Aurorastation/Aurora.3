@@ -116,7 +116,7 @@
 
 	update_values()
 
-/// Used to equalize the mixture between two zones before sleeping an edge.
+/// Equalizes mixtures using the full volumes and gas amounts of their groups.
 /datum/gas_mixture/proc/equalize(datum/gas_mixture/sharer)
 	milla_turf?.milla_watch_air(src)
 	sharer.milla_turf?.milla_watch_air(sharer)
@@ -124,13 +124,13 @@
 	var/share_heatcap = sharer.heat_capacity()
 
 	// Special exception: there isn't enough air around to be worth processing this edge next tick, zap both to zero.
-	if(total_moles + sharer.total_moles <= MINIMUM_AIR_TO_SUSPEND)
+	if(get_total_moles() + sharer.get_total_moles() <= MINIMUM_AIR_TO_SUSPEND)
 		gas.Cut()
 		sharer.gas.Cut()
 
 	for(var/g in gas|sharer.gas)
-		var/comb = gas[g] + sharer.gas[g]
-		comb /= volume + sharer.volume
+		var/comb = gas[g] * group_multiplier + sharer.gas[g] * sharer.group_multiplier
+		comb /= volume * group_multiplier + sharer.volume * sharer.group_multiplier
 		gas[g] = comb * volume
 		sharer.gas[g] = comb * sharer.volume
 

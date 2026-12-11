@@ -80,6 +80,15 @@
 /obj/item/stack/attack_self(mob/user)
 	list_recipes(user, recipes)
 
+/// Find the flooring this stack would install over exposed plating.
+/obj/item/stack/proc/get_build_flooring()
+	var/list/flooring_types = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
+	for(var/flooring_type in flooring_types)
+		var/singleton/flooring/candidate = flooring_types[flooring_type]
+		if(candidate.accepts_build_material(src))
+			return candidate
+	return null
+
 /obj/item/stack/proc/list_recipes(mob/user, recipes_sublist, var/datum/stack_recipe/sublist)
 	if(!recipes)
 		return

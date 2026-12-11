@@ -23,6 +23,7 @@
 	var/placement_explosion_heavy = 2
 	var/placement_explosion_light = 6
 	var/placement_explosion_flash = 4
+	var/placement_explosion_finished = FALSE
 
 /datum/random_map/droppod/New(var/seed, var/tx, var/ty, var/tz, var/tlx, var/tly, var/do_not_apply, var/do_not_announce, var/supplied_drop, var/list/supplied_drops, var/automated)
 
@@ -83,9 +84,15 @@
 	if(placement_explosion_dev || placement_explosion_heavy || placement_explosion_light || placement_explosion_flash)
 		var/turf/T = locate((origin_x + n_ceil(limit_x / 2)-1), (origin_y + n_ceil(limit_y / 2)-1), origin_z)
 		if(istype(T))
-			explosion(T, placement_explosion_dev, placement_explosion_heavy, placement_explosion_light, placement_explosion_flash, spreading = TRUE)
-			sleep(15) // Let the explosion finish proccing before we ChangeTurf(), otherwise it might destroy our spawned objects.
+			placement_explosion_finished = FALSE
+			explosion(T, placement_explosion_dev, placement_explosion_heavy, placement_explosion_light, placement_explosion_flash, spreading = TRUE, completion_callback = CALLBACK(src, PROC_REF(finish_placement_explosion)))
+			// Construction must wait for damage, even when the explosion queue is busy.
+			while(!placement_explosion_finished)
+				sleep(1)
 	return ..()
+
+/datum/random_map/droppod/proc/finish_placement_explosion()
+	placement_explosion_finished = TRUE
 
 /datum/random_map/droppod/get_appropriate_path(var/value)
 	if(value == SD_FLOOR_TILE || value == SD_SUPPLY_TILE)

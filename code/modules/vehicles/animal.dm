@@ -183,8 +183,8 @@
 				return TRUE
 
 /obj/vehicle/animal/climber
-	name = "climber"
-	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai. This one has a saddle mounted on it."
+	name = "zhsram"
+	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai. Its name translates to \"Climber\". This one has a saddle mounted on it."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "climber_s"
 	pixel_x = -8

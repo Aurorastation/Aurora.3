@@ -248,6 +248,8 @@
 	var/turf/simulated/right = locate(corner.x+3, corner.y+1, corner.z)
 	left = left.ChangeTurf(/turf/simulated/floor/airless)
 	right = right.ChangeTurf(/turf/simulated/floor/airless)
+	// Finish the previous frame before recording which tiles the scrubbers read.
+	SSair.milla_finish()
 	var/list/machines = list()
 	for(var/turf/simulated/T as anything in list(left, right))
 		T.assume_gas(GAS_HELIUM, 10, T20C)
