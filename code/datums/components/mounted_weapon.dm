@@ -280,20 +280,30 @@
 	if(can_operate(operator) && weapon.get_gun_user() == operator)
 		result["gun"] = weapon
 
-/datum/component/mounted_weapon/proc/is_fire_target(atom/target)
+/datum/component/mounted_weapon/proc/is_fire_target(atom/target, clickparams)
 	PRIVATE_PROC(TRUE)
 	var/turf/origin = get_turf(parent)
 	var/turf/destination = get_turf(target)
 	if(QDELETED(target) || !origin || !destination || origin.z != destination.z || origin == destination || target == operator || istype(target, /atom/movable/screen))
 		return FALSE
 	var/obj/support = parent
-	var/difference = abs(SIMPLIFY_DEGREES(get_angle(support, target)) - dir2angle(support.dir))
+	var/list/modifiers = islist(clickparams) ? clickparams : params2list(clickparams)
+	// Match projectile preparation's source position and clicked-pixel calculation.
+	var/atom/source_position = get_highest_loc(weapon, /atom/movable) || weapon
+	var/aim_angle
+	if(length(modifiers))
+		var/list/calculated = calculate_projectile_angle_and_pixel_offsets(source_position, target, modifiers)
+		aim_angle = calculated[1]
+	else
+		// Without click parameters, projectiles aim at the target turf from the source's pixel offset.
+		aim_angle = get_angle_raw(origin.x, origin.y, source_position.pixel_x, source_position.pixel_y, destination.x, destination.y, 0, 0)
+	var/difference = abs(SIMPLIFY_DEGREES(aim_angle) - dir2angle(support.dir))
 	return min(difference, 360 - difference) <= half_firing_arc
 
-/datum/component/mounted_weapon/proc/check_fire(datum/source, mob/living/user, atom/target, atom/controller)
+/datum/component/mounted_weapon/proc/check_fire(datum/source, mob/living/user, atom/target, atom/controller, clickparams)
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
-	if(!trigger_held || user != operator || controller != parent || !can_operate(operator) || weapon.get_gun_user() != operator || !is_fire_target(target))
+	if(!trigger_held || user != operator || controller != parent || !can_operate(operator) || weapon.get_gun_user() != operator || !is_fire_target(target, clickparams))
 		return COMPONENT_BLOCK_GUN_FIRE
 	if(require_free_hands && (length(operator.get_empty_hand_slots()) == 0))
 		return COMPONENT_BLOCK_GUN_FIRE
@@ -321,7 +331,7 @@
 	target = resolve_target(target, modifiers)
 	if(is_reload_pickup(target))
 		return
-	if(!is_fire_target(target))
+	if(!is_fire_target(target, modifiers))
 		return
 	if(require_free_hands && (operator.get_active_hand() || operator.get_empty_hand_slot()))
 		var/obj/support = parent
@@ -341,7 +351,7 @@
 	var/list/modifiers = params2list(params)
 	fire_target = resolve_target(over_object, modifiers)
 	fire_modifiers = modifiers
-	if(!is_fire_target(fire_target))
+	if(!is_fire_target(fire_target, fire_modifiers))
 		stop_firing()
 
 /datum/component/mounted_weapon/proc/on_mouse_up(client/source, atom/target, location, control, params)
@@ -381,7 +391,7 @@
 	PRIVATE_PROC(TRUE)
 	firing_request = TRUE
 	while(trigger_held && operation_revision == session && trigger_revision == trigger)
-		if(!can_operate(operator) || !is_fire_target(fire_target))
+		if(!can_operate(operator) || !is_fire_target(fire_target, fire_modifiers))
 			break
 		if(world.time < weapon.next_fire_time)
 			sleep(max(1, weapon.next_fire_time - world.time))

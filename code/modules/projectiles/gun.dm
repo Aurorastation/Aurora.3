@@ -418,7 +418,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/proc/pre_fire(atom/target, mob/living/user, clickparams, pointblank=FALSE, reflex=FALSE, atom/controller)
 	if(QDELETED(target))
 		return FALSE
-	if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller) & COMPONENT_BLOCK_GUN_FIRE)
+	if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
 		return FALSE
 
 	if(!user)
@@ -495,7 +495,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			break
 		if(user && gun_user_revision != user_revision)
 			break
-		if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller) & COMPONENT_BLOCK_GUN_FIRE)
+		if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
 			break
 		var/obj/projectile = consume_next_projectile(user)
 		if(!projectile)

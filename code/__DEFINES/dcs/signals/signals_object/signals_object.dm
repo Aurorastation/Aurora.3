@@ -99,7 +99,7 @@
 #define COMSIG_MOUNTED_WEAPON_INTERACT "mounted_weapon_interact"
 	#define COMPONENT_MOUNTED_WEAPON_HANDLED (1<<0)
 
-/// Before a gun admits a trigger request and before each shot: (user, target, controller).
+/// Before a gun admits a trigger request and before each shot: (user, target, controller, clickparams).
 #define COMSIG_GUN_FIRE_CHECK "gun_fire_check"
 	#define COMPONENT_BLOCK_GUN_FIRE (1<<0)
 /// A supported gun's ammunition/receiver appearance changed: ().

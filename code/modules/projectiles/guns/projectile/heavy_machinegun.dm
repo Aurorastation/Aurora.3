@@ -96,6 +96,13 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/heavy_machinegun)
 /obj/item/gun/projectile/heavy_machinegun/proc/check_receiver(datum/source, mob/user, atom/target, atom/controller)
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
+	var/list/controlled = list()
+	if(!QDELETED(user))
+		SEND_SIGNAL(user, COMSIG_MOB_GET_MOUNTED_GUN, controlled)
+	if(QDELETED(user) || QDELETED(controller) || controller != loc || controlled["gun"] != src)
+		if(!QDELETED(user))
+			balloon_alert(user, "must be mounted!")
+		return COMPONENT_BLOCK_GUN_FIRE
 	if(cover_open || reload_busy)
 		balloon_alert(user, cover_open ? "feed cover open!" : "reloading!")
 		return COMPONENT_BLOCK_GUN_FIRE
