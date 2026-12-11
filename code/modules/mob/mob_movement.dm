@@ -42,64 +42,6 @@
 /client/proc/client_dir(input, direction=-1)
 	return turn(input, direction*dir2angle(dir))
 
-/client/Northeast()
-	diagonal_action(NORTHEAST)
-/client/Northwest()
-	diagonal_action(NORTHWEST)
-/client/Southeast()
-	diagonal_action(SOUTHEAST)
-/client/Southwest()
-	diagonal_action(SOUTHWEST)
-
-/client/proc/diagonal_action(direction)
-	if (!mob)
-		return
-
-	switch(client_dir(direction, 1))
-		if(NORTHEAST)
-			swap_hand()
-			return
-		if(SOUTHEAST)
-			attack_self()
-			return
-		if(SOUTHWEST)
-			if(iscarbon(usr))
-				var/mob/living/carbon/C = usr
-				C.toggle_throw_mode()
-			else
-				to_chat(usr, SPAN_WARNING("This mob type cannot throw items."))
-			return
-		if(NORTHWEST)
-			var/cancelled = FALSE
-			SEND_SIGNAL(mob, COMSIG_INPUT_KEY_DROP, &cancelled)
-			if (cancelled)
-				return
-
-			if(iscarbon(usr))
-				var/mob/living/carbon/C = usr
-				if(!C.get_active_hand())
-					to_chat(usr, SPAN_WARNING("You have nothing to drop in your hand."))
-					return
-				drop_item()
-			else if(isrobot(usr))
-				var/mob/living/silicon/robot/R = usr
-				var/I = R.get_active_hand()
-				if(istype(I, /obj/item/gripper))
-					var/obj/item/gripper/G = I
-					G.drop_item()
-			else
-				to_chat(usr, SPAN_WARNING("This mob type cannot drop items."))
-			return
-
-//This gets called when you press the delete button.
-/client/verb/delete_key_pressed()
-	set hidden = 1
-
-	if(!usr.pulling)
-		to_chat(usr, SPAN_NOTICE("You are not pulling anything."))
-		return
-	usr.stop_pulling()
-
 /client/verb/swap_hand()
 	set hidden = 1
 	if(istype(mob, /mob/living/carbon))
@@ -567,30 +509,6 @@
 		step(src, src.inertia_dir)
 		return 1
 	return 0
-
-// /tg/ movement procs
-
-//The byond version of these verbs wait for the next tick before acting.
-//	instant verbs however can run mid tick or even during the time between ticks.
-/client/verb/moveup()
-	set name = ".moveup"
-	set instant = 1
-	Move(get_step(mob, NORTH), NORTH)
-
-/client/verb/movedown()
-	set name = ".movedown"
-	set instant = 1
-	Move(get_step(mob, SOUTH), SOUTH)
-
-/client/verb/moveright()
-	set name = ".moveright"
-	set instant = 1
-	Move(get_step(mob, EAST), EAST)
-
-/client/verb/moveleft()
-	set name = ".moveleft"
-	set instant = 1
-	Move(get_step(mob, WEST), WEST)
 
 /mob/proc/update_gravity()
 	return

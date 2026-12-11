@@ -21,6 +21,8 @@
 		S["version"] >> savefile_version
 
 	player_setup.load_preferences(S)
+	if(client?.prefs == src)
+		client.refresh_keybindings()
 
 	if (!GLOB.config.sql_saves)
 		loaded_preferences = S

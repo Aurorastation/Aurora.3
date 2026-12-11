@@ -2023,6 +2023,8 @@
 #include "code\modules\client\client_color.dm"
 #include "code\modules\client\client_defines.dm"
 #include "code\modules\client\client_procs.dm"
+#include "code\modules\client\keybindings.dm"
+#include "code\modules\client\keybinding_actions.dm"
 #include "code\modules\client\movement.dm"
 #include "code\modules\client\preferences.dm"
 #include "code\modules\client\preferences_ambience.dm"
