@@ -69,7 +69,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -138,7 +138,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -805,7 +805,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -887,7 +887,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = -19;
-	dir = 1
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -1243,10 +1242,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -1265,7 +1266,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -1973,7 +1974,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
@@ -2917,7 +2918,7 @@
 	frequency = 1380;
 	id_tag = "surveyor_shuttle_dock";
 	pixel_x = 25;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/coc_survey_ship/hangar)
@@ -3301,10 +3302,12 @@
 	landmark_tag = "nav_coc_surveyor_dock_starboard"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -3325,7 +3328,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -6;
 	pixel_y = -26;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -3491,7 +3494,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/structure/machinery/door/airlock/external{
@@ -4121,10 +4124,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -4279,6 +4284,7 @@
 /area/coc_survey_ship/captain)
 "Jg" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1385;
 	id_tag = "surveyor_shuttle_dock";
 	tag_door = "hegemony_dock_doors";
@@ -4522,6 +4528,7 @@
 /area/coc_survey_ship/anomaly)
 "KQ" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -5060,7 +5067,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -5174,7 +5181,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 9;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/coc_survey_shuttle)
@@ -5837,7 +5844,7 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = -25;
 	pixel_x = 41;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/coc_survey_shuttle)

@@ -173,6 +173,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/starboard_dock,
@@ -320,6 +321,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -369,7 +371,6 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -24;
 	pixel_x = -27;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -714,7 +715,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -28;
 	pixel_x = -2;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/shuttle_port,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -995,6 +996,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/splf_shuttle,
@@ -1461,7 +1463,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -32;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/mid_portside,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -1639,7 +1640,6 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/port_dock,
 /obj/random/dirt_75,
@@ -2086,10 +2086,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = 5
 	},
@@ -2199,7 +2199,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 5;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2214,12 +2214,12 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = -7;
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -25;
 	pixel_y = 5;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/splf_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2332,7 +2332,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/aft_portside,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2553,7 +2553,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/mid_portside,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -2749,11 +2749,11 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/gunnery,
@@ -3205,6 +3205,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/shuttle_port,
@@ -3492,7 +3493,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/shuttle_port,
 /obj/random/dirt_75,
@@ -3755,7 +3755,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -25;
 	pixel_y = 33;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/fore_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -3781,11 +3781,11 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/aft_portside,
@@ -4440,7 +4440,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/aft_dock,
@@ -4620,7 +4620,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/mid_starboard,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4737,6 +4737,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -8
 	},
@@ -4751,7 +4752,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/fore_dock,
@@ -5148,7 +5149,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -7;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/splf_shuttle,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5566,7 +5567,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 5;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/shuttle_port,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5694,7 +5695,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/aft_dock,
 /obj/effect/shuttle_landmark/splf_raider/dock_aft,
@@ -5865,11 +5865,11 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/aft_starboard,
@@ -5883,7 +5883,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 5;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5951,7 +5951,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -25;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/aft_starboard,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -5967,7 +5967,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/gunnery,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -6390,7 +6389,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/fore_dock,
 /obj/random/dirt_75,
@@ -6538,6 +6537,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/port_dock,
@@ -6812,7 +6812,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/aft_portside,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -7085,7 +7085,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/splf_shuttle,
 /turf/simulated/floor,
@@ -7681,10 +7680,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -7737,7 +7736,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -5;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/starboard_dock,
 /obj/effect/shuttle_landmark/splf_raider/dock_starboard{
@@ -8076,7 +8075,6 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/starboard_dock,
 /obj/random/dirt_75,
@@ -8095,6 +8093,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -7
 	},
@@ -8146,7 +8145,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/splf_shuttle,
@@ -8205,7 +8204,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/splf_raider/aft_dock,
 /obj/random/dirt_75,
@@ -8793,7 +8792,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -25;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/aft_starboard,
 /turf/simulated/floor/tiled/dark/full,
@@ -8840,7 +8839,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 32;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/splf_raider/mid_starboard,
 /obj/effect/map_effect/marker_helper/airlock/interior,

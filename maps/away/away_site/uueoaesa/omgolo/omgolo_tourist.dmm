@@ -82,7 +82,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -24;
 	pixel_y = 32
 	},
@@ -538,6 +538,7 @@
 /area/omgolo_tourist/kitchen)
 "aeZ" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/door/airlock/external,
@@ -820,10 +821,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -1639,7 +1642,6 @@
 /obj/effect/map_effect/marker/airlock/docking/omgolo_tourist/aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -1978,7 +1980,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 24;
 	pixel_y = -32;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/omgolo_tourist/roomhallway)
@@ -2481,12 +2483,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -2835,13 +2837,13 @@
 /area/omgolo_tourist/dining)
 "aXO" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -2964,6 +2966,7 @@
 /obj/effect/map_effect/marker/airlock/docking/omgolo_tourist/port,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -22;
 	pixel_y = 32
 	},
@@ -2994,7 +2997,7 @@
 /obj/effect/map_effect/marker/airlock/docking/omgolo_tourist/port,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -3071,10 +3074,12 @@
 /area/omgolo_tourist/roomhallway)
 "fSO" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
@@ -3463,6 +3468,7 @@
 /obj/effect/map_effect/marker/airlock/docking/omgolo_tourist/starboard,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 24;
 	pixel_y = 32
 	},
@@ -3569,7 +3575,7 @@
 /obj/effect/map_effect/marker/airlock/docking/omgolo_tourist/starboard,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},

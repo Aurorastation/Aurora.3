@@ -696,7 +696,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -31;
 	pixel_y = 8;
-	dir = 1;
 	req_access = list(212)
 	},
 /obj/effect/map_effect/marker/airlock/external/dominian_corvette/aft_starboard,
@@ -811,7 +810,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -25;
-	dir = 1;
 	req_access = list(212);
 	pixel_x = 32
 	},
@@ -1405,7 +1403,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -23;
 	pixel_y = -26;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/door/blast/regular/open{
 	id = "dominia_airlock";
@@ -1570,11 +1568,11 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = 25;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	req_access = list(212)
 	},
@@ -2039,10 +2037,12 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/port_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25;
 	pixel_x = 5
 	},
@@ -2461,10 +2461,12 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/starboard_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25;
 	pixel_x = -6
 	},
@@ -2780,7 +2782,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -5;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/fore_hallway)
@@ -3203,7 +3205,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 11;
-	dir = 1
 	},
 /obj/structure/machinery/door/blast/regular/open{
 	id = "dominia_airlock";
@@ -3461,7 +3462,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = -30;
-	dir = 8;
+	dir = 4;
 	req_access = list(212)
 	},
 /turf/simulated/floor/tiled/gunmetal/full,
@@ -4635,11 +4636,11 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	req_access = list(212)
 	},
@@ -5224,7 +5225,7 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/shuttle/dominian_shuttle)
@@ -5389,7 +5390,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/dominian_corvette/docking_arm)
@@ -5690,14 +5691,14 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	req_access = list(212)
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/dominian_shuttle,
 /turf/simulated/floor,
@@ -6194,7 +6195,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	pixel_y = 8;
-	dir = 1;
 	req_access = list(212)
 	},
 /obj/structure/machinery/button/remote/blast_door{
@@ -6376,7 +6376,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	pixel_y = 8;
-	dir = 1;
 	req_access = list(212)
 	},
 /turf/simulated/floor/tiled/gunmetal/full,
@@ -6575,7 +6574,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
 	pixel_y = -28;
-	dir = 4;
+	dir = 8;
 	req_access = list(212)
 	},
 /obj/structure/machinery/door/blast/regular/open{
@@ -7428,7 +7427,7 @@
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/port_dock,
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
-	dir = 4;
+	dir = 8;
 	req_access = list(212);
 	pixel_x = 5
 	},
@@ -9081,7 +9080,6 @@
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/port_dock,
 /obj/structure/machinery/access_button{
 	pixel_y = -25;
-	dir = 1;
 	req_access = list(212);
 	pixel_x = -32
 	},
@@ -9726,13 +9724,13 @@
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/aft_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = 25;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/dominian_corvette/central_lift)
@@ -10003,6 +10001,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5
 	},
@@ -10351,12 +10350,14 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -7;
 	req_access = list(212)
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/dominian_shuttle,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_x = 30
 	},
 /turf/simulated/floor/tiled/gunmetal/full,
@@ -10717,7 +10718,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 31;
 	pixel_y = 8;
-	dir = 1;
 	req_access = list(212)
 	},
 /obj/effect/map_effect/marker/airlock/external/dominian_corvette/aft_port,
@@ -10758,14 +10758,14 @@
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/shuttle_port,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	req_access = list(212)
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/dominian_corvette/hangar)
@@ -11102,7 +11102,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
 	pixel_y = -28;
-	dir = 8;
+	dir = 4;
 	req_access = list(212)
 	},
 /obj/structure/machinery/door/blast/regular/open{
@@ -11135,13 +11135,13 @@
 /obj/effect/map_effect/marker/airlock/docking/dominian_corvette/fore_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor,
@@ -11685,7 +11685,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 30;
-	dir = 8;
+	dir = 4;
 	req_access = list(212)
 	},
 /turf/simulated/floor/tiled/gunmetal/full,
@@ -11720,6 +11720,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -8;
 	req_access = list(212)
@@ -12468,11 +12469,11 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	req_access = list(212)
 	},

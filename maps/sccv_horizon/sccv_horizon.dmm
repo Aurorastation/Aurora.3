@@ -1144,6 +1144,7 @@
 	req_one_access = list(11,24)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1379;
 	master_tag = "engine_airlock_control";
@@ -1173,6 +1174,7 @@
 /area/antag/actor)
 "afW" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 29;
 	master_tag = "crescent_shuttle"
@@ -1235,7 +1237,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -1562,7 +1563,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_shuttle_quark_aux";
@@ -1736,6 +1737,7 @@
 /area/horizon/service/custodial)
 "ajl" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle_dock_airlock";
 	pixel_x = 30;
@@ -1745,6 +1747,7 @@
 	tag_interior_door = "centcom_shuttle_dock_inner"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -25
@@ -1850,7 +1853,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3087,7 +3090,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -4710,7 +4713,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -29;
 	pixel_x = -7;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/blast/shutters/open{
 	dir = 8;
@@ -5079,6 +5082,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1379;
 	master_tag = "xenobot_haz_control";
@@ -5092,8 +5096,7 @@
 	tag_exterior_door = "xenobot_haz_exterior";
 	tag_interior_door = "xenobot_haz_interior";
 	pixel_y = 2;
-	pixel_x = -38;
-	dir = 1
+	pixel_x = -38
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark/full,
@@ -5654,6 +5657,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1386;
 	id_tag = "canary_dock";
 	name = "\improper Canary docking port controller";
@@ -6119,6 +6123,7 @@
 /area/horizon/command/bridge/aibunker)
 "aOr" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_4";
 	pixel_y = 25;
@@ -8326,7 +8331,7 @@
 /area/horizon/holodeck/source_sauna)
 "bdU" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	id_tag = "escape_pod_4_berth";
 	pixel_x = -25;
@@ -9455,6 +9460,7 @@
 	},
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "legion_shuttle_aft_airlock";
 	pixel_x = 24;
@@ -9849,6 +9855,7 @@
 /area/horizon/holodeck/source_tribunal)
 "bod" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -10296,11 +10303,11 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -10675,6 +10682,7 @@
 	req_one_access = list(19)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -11742,7 +11750,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 8;
+	dir = 4;
 	frequency = 1386;
 	id_tag = "canary";
 	name = "port docking controller";
@@ -14629,6 +14637,7 @@
 /area/horizon/shuttle/intrepid/main_compartment)
 "bSN" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "elite_shuttle_origin";
 	name = "dock controller";
@@ -15953,6 +15962,7 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -16016,6 +16026,7 @@
 /area/horizon/hallway/primary/deck_3/starboard)
 "cdg" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "centcom_shuttle_dock_airlock";
@@ -16449,8 +16460,7 @@
 	id_tag = "pirate_hideout";
 	pixel_x = 30;
 	pixel_y = -23;
-	tag_door = "pirate_hideout_door";
-	dir = 1
+	tag_door = "pirate_hideout_door"
 	},
 /turf/unsimulated/floor/plating,
 /area/antag/raider)
@@ -17991,7 +18001,7 @@
 /area/centcom/legion/hangar5)
 "cqg" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	id_tag = "raider_east_sensor";
 	pixel_x = -25
@@ -21220,7 +21230,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -20
 	},
@@ -21696,7 +21705,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 1;
 	frequency = 1380;
 	id_tag = "mining_shuttle_dock";
 	name = "\improper Spark docking port controller";
@@ -21987,7 +21995,7 @@
 	id_tag = "merc_base";
 	pixel_x = -25;
 	pixel_y = -5;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/unsimulated/floor/monotile,
@@ -22440,6 +22448,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "quark_dock";
 	name = "\improper Quark docking port controller";
@@ -23770,12 +23779,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = -5
 	},
@@ -23817,6 +23826,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -25215,7 +25225,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_y = 22;
 	pixel_x = -21
 	},
@@ -25299,7 +25309,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -25337,7 +25347,7 @@
 	name = "airlock_horizon_deck_2_starboard_fore"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_y = -25;
 	pixel_x = 11
 	},
@@ -25395,7 +25405,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -27490,6 +27499,7 @@
 /area/horizon/engineering/hallway/fore)
 "dwG" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "crescent_shuttle_bay";
 	name = "shuttle bay controller";
@@ -28001,6 +28011,7 @@
 /area/horizon/medical/hallway)
 "dzo" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1337;
 	master_tag = "legion_shuttle_aft_airlock";
@@ -28742,8 +28753,7 @@
 	name = "sccv_intrepid_port"
 	},
 /obj/structure/machinery/airlock_sensor{
-	pixel_y = -24;
-	dir = 1
+	pixel_y = -24
 	},
 /obj/structure/machinery/light/small/red,
 /turf/simulated/floor/plating,
@@ -30023,6 +30033,7 @@
 /area/horizon/engineering/break_room)
 "dMV" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle";
 	pixel_x = 6;
@@ -30753,7 +30764,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = 29;
 	pixel_x = -7;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/main_compartment)
@@ -31099,7 +31110,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -31975,7 +31986,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	frequency = null;
 	id_tag = "crescent_shuttle";
-	dir = 4;
+	dir = 8;
 	pixel_x = -26
 	},
 /turf/simulated/floor/reinforced,
@@ -32891,6 +32902,7 @@
 /area/horizon/operations/warehouse)
 "efp" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "intrepid_dock";
 	name = "\improper Intrepid docking port controller";
@@ -33833,7 +33845,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 6;
 	pixel_y = 35;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/ai/upload_foyer)
@@ -35155,7 +35167,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -22;
 	pixel_y = 6;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -35590,8 +35602,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	pixel_y = 12;
-	dir = 1
+	pixel_y = 12
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external{
@@ -37202,6 +37213,7 @@
 /area/horizon/engineering/hallway/interior)
 "eJO" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_setup";
 	name = "docking port controller";
@@ -37946,6 +37958,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1379;
 	master_tag = "processing_airlock_control";
@@ -40081,7 +40094,6 @@
 	name = "Hazardous Specimens Airlock Button";
 	pixel_x = 27;
 	req_one_access = list(35);
-	dir = 1;
 	pixel_y = 9
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller{
@@ -40090,7 +40102,6 @@
 	pixel_x = 38;
 	tag_exterior_door = "hydro_hazard_out";
 	tag_interior_door = "hydro_hazard_in";
-	dir = 1;
 	pixel_y = 9
 	},
 /obj/structure/plasticflaps/airtight,
@@ -42456,12 +42467,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25;
 	pixel_y = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 25;
 	pixel_y = -7
 	},
@@ -42929,6 +42940,7 @@
 	req_access = list(13)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "centcom_shuttle_dock_airlock";
@@ -43417,6 +43429,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /turf/simulated/floor/tiled/full,
@@ -44228,7 +44241,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -45098,6 +45111,7 @@
 	req_access = list(111)
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "legion_shuttle";
 	name = "Legion dropship hatch controller";
@@ -45503,6 +45517,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /turf/simulated/floor/tiled/full,
@@ -46516,7 +46531,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -47192,6 +47206,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "merc_shuttle";
@@ -48183,7 +48198,6 @@
 "giH" = (
 /obj/structure/closet/secure_closet/merchant,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_shuttle";
 	pixel_y = -19;
@@ -49832,12 +49846,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = 6
 	},
@@ -50208,6 +50222,7 @@
 "gvJ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -51521,7 +51536,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	id_tag = "raider_east_control";
 	pixel_x = -24;
@@ -51639,6 +51654,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 24;
 	pixel_y = 32
 	},
@@ -51979,7 +51995,6 @@
 /obj/effect/shuttle_landmark/horizon/dock/deck_3/starboard_2,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -52405,7 +52420,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -54327,6 +54342,7 @@
 	pixel_x = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_2";
 	pixel_x = -9;
@@ -54703,7 +54719,6 @@
 	pixel_x = 38;
 	tag_exterior_door = "hydro_hazard_out";
 	tag_interior_door = "hydro_hazard_in";
-	dir = 1;
 	pixel_y = 9
 	},
 /obj/structure/machinery/access_button{
@@ -54713,7 +54728,6 @@
 	name = "Hazardous Specimens Airlock Button";
 	pixel_x = 27;
 	req_one_access = list(35);
-	dir = 1;
 	pixel_y = 9
 	},
 /obj/structure/plasticflaps/airtight,
@@ -55574,6 +55588,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "loner_basement";
 	name = "hangar controller";
@@ -56497,6 +56512,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 24
 	},
@@ -57538,8 +57554,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	pixel_y = 12;
-	dir = 1
+	pixel_y = 12
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_shuttle_quark";
@@ -58097,6 +58112,7 @@
 /area/horizon/ai/upload)
 "hww" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_station";
 	pixel_y = -28;
@@ -59225,7 +59241,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -28
 	},
@@ -60388,7 +60404,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -60823,7 +60838,7 @@
 /area/shuttle/syndicate_elite)
 "hOu" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -61363,6 +61378,7 @@
 	id_tag = "merchant_shuttle_dock_pump"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_shuttle_dock";
 	pixel_x = 29;
@@ -61372,6 +61388,7 @@
 	tag_interior_door = "merchant_shuttle_dock_inner"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_shuttle_dock_sensor";
 	pixel_x = -27
@@ -63453,6 +63470,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle_bay";
 	name = "shuttle bay controller";
@@ -63973,6 +63991,7 @@
 /area/horizon/hangar/operations)
 "iki" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_shuttle_port";
 	name = "port docking hatch controller";
@@ -64312,6 +64331,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -22;
 	pixel_y = 32
 	},
@@ -66109,7 +66129,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -9;
 	pixel_y = 27;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/ai/upload_foyer)
@@ -66142,7 +66162,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -68220,6 +68240,7 @@
 "iMX" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -70452,6 +70473,7 @@
 	name = "Dropship Air Vent"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "legion_shuttle_aft_sensor";
 	pixel_y = -28
@@ -72181,6 +72203,7 @@
 /area/horizon/storage/eva)
 "jmZ" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -72190,6 +72213,7 @@
 	name = "airlock_horizon_dock_deck_3_port_5"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
@@ -72828,11 +72852,11 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -73365,7 +73389,6 @@
 	name = "airlock_horizon_deck_3_fore_starboard_1"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -75745,7 +75768,7 @@
 "jKL" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -75755,7 +75778,7 @@
 	name = "airlock_horizon_dock_deck_3_port_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -77245,6 +77268,7 @@
 	req_one_access = list(65,47,74)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 18;
 	pixel_y = 29
 	},
@@ -78755,6 +78779,7 @@
 "kfy" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -83184,6 +83209,7 @@
 	name = "Dropship External Airlock"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1337;
 	master_tag = "legion_shuttle_aft_airlock";
@@ -84023,6 +84049,7 @@
 	name = "airlock_horizon_deck_2_starboard_fore"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -11
 	},
@@ -84368,7 +84395,7 @@
 	name = "airlock_horizon_deck_3_fore_starboard_1"
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -85874,6 +85901,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /turf/simulated/floor/plating,
@@ -86381,6 +86409,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "merc_shuttle_sensor";
 	pixel_x = 8;
@@ -86627,7 +86656,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -86637,7 +86666,7 @@
 	name = "airlock_horizon_dock_deck_3_port_4"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -88913,7 +88942,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -29;
 	pixel_x = 7;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/main_compartment)
@@ -95190,7 +95219,6 @@
 /area/horizon/service/bar)
 "mho" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -26;
 	pixel_y = 3
 	},
@@ -96697,6 +96725,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "cargo_shuttle";
 	name = "cargo elevator docking controller";
@@ -97445,6 +97474,7 @@
 	req_access = list(150)
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "burglar_shuttle";
 	name = "airlock controller";
@@ -99868,6 +99898,7 @@
 /area/antag/actor)
 "mMs" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_shuttle_fore";
 	name = "forward docking hatch controller";
@@ -103605,7 +103636,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -106099,10 +106130,12 @@
 	icon_state = "1-4"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -25;
 	pixel_y = 20
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = -25;
 	pixel_y = 27
 	},
@@ -106618,7 +106651,7 @@
 	},
 /obj/structure/machinery/access_button{
 	command = "cycle_exterior";
-	dir = 8;
+	dir = 4;
 	frequency = 1379;
 	master_tag = "indra_airlock_control";
 	name = "INDRA Reactor Airlock Access";
@@ -106626,7 +106659,7 @@
 	req_one_access = list(11,24)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller{
-	dir = 8;
+	dir = 4;
 	id_tag = "indra_airlock_control";
 	name = "INDRA Reactor Airlock Access Console";
 	pixel_y = 38;
@@ -107609,7 +107642,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -108418,6 +108451,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1379;
 	master_tag = "processing_airlock_control";
@@ -109855,7 +109889,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -109865,7 +109899,7 @@
 	name = "airlock_horizon_dock_deck_3_starboard_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -110265,7 +110299,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -25
 	},
 /turf/simulated/floor/reinforced,
@@ -110585,7 +110619,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -111546,7 +111580,6 @@
 	},
 /obj/structure/machinery/access_button{
 	command = "cycle_exterior";
-	dir = 1;
 	frequency = 1380;
 	master_tag = "raider_east_control";
 	pixel_x = -26;
@@ -114898,7 +114931,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -116642,6 +116675,7 @@
 	},
 /obj/structure/extinguisher_cabinet/east,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "distress_shuttle_aft";
 	name = "Aft docking controller";
@@ -116650,6 +116684,7 @@
 	tag_door = "distress_shuttle_hatch_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "distress_shuttle_fore";
 	name = "Port docking controller";
@@ -117335,6 +117370,7 @@
 	req_one_access = list(11,24)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1379;
 	master_tag = "indra_airlock_control";
@@ -118413,6 +118449,7 @@
 /area/horizon/stairwell/port/deck_3)
 "pjd" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "elite_shuttle_starboard";
 	name = "starboard docking controller";
@@ -118421,6 +118458,7 @@
 	tag_door = "elite_shuttle_hatch_starboard"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "elite_shuttle_port";
 	name = "port docking controller";
@@ -118660,7 +118698,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = 29;
 	pixel_x = 7;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/main_compartment)
@@ -118691,6 +118729,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -118800,6 +118839,7 @@
 	locked = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1337;
 	master_tag = "merchant_shuttle_dock";
@@ -119170,8 +119210,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	pixel_y = -24;
-	dir = 1
+	pixel_y = -24
 	},
 /obj/effect/map_effect/marker/airlock/external{
 	master_tag = "sccv_intrepid_starboard";
@@ -119625,6 +119664,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "merc_shuttle";
@@ -120878,7 +120918,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -121162,7 +121201,7 @@
 "pCe" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 28
 	},
@@ -122650,10 +122689,12 @@
 	pixel_y = 25
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = -8;
 	pixel_y = 28
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -7;
 	pixel_y = 22
 	},
@@ -123039,7 +123080,7 @@
 /area/horizon/tcommsat/entrance)
 "pOq" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	id_tag = "escape_pod_3_berth";
 	pixel_x = -25;
@@ -124640,6 +124681,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -124972,7 +125014,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = 31;
 	pixel_y = -2;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/button/remote/blast_door{
 	id = "crescent_exterior_blast";
@@ -125356,7 +125398,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = -20
 	},
@@ -126316,7 +126357,6 @@
 "qlh" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -128327,7 +128367,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -131162,6 +131201,7 @@
 "qMP" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -133259,7 +133299,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 1;
 	frequency = 1380;
 	id_tag = "cargo_shuttle_dock";
 	name = "cargo elevator docking controller";
@@ -137263,6 +137302,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /turf/simulated/floor/tiled/full,
@@ -137542,6 +137582,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1379;
 	master_tag = "processing_airlock_control";
@@ -137837,12 +137878,12 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -5
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 6
 	},
@@ -139005,7 +139046,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	pixel_y = 28
 	},
@@ -142525,7 +142566,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -142535,7 +142576,7 @@
 	name = "airlock_horizon_dock_deck_3_starboard_3"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -142743,7 +142784,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -143787,7 +143828,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -144735,7 +144775,7 @@
 /area/horizon/security/firing_range)
 "swm" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
-	dir = 8;
+	dir = 4;
 	frequency = 1380;
 	id_tag = "escape_pod_1_berth";
 	pixel_x = 25;
@@ -144842,7 +144882,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -149039,12 +149079,12 @@
 /area/centcom/bar)
 "sYp" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 21;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = -6
 	},
@@ -149226,7 +149266,6 @@
 "sZh" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -149240,6 +149279,7 @@
 /area/horizon/hallway/primary/deck_3/starboard/docks)
 "sZm" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "distress_shuttle_origin";
 	name = "dock controller";
@@ -151227,6 +151267,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -151509,7 +151550,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -154309,12 +154350,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_x = -6;
 	pixel_y = -20
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_x = 6;
 	pixel_y = -20
 	},
@@ -154893,7 +154932,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -154931,7 +154970,7 @@
 	name = "airlock_horizon_deck_2_aft_indra"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -155548,6 +155587,7 @@
 "tRg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "raider_east_control";
@@ -158514,6 +158554,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -24
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -160195,7 +160236,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -162065,7 +162106,7 @@
 /area/horizon/operations/break_room)
 "uGF" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -163058,7 +163099,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -163180,6 +163220,7 @@
 /area/horizon/crew/washroom/deck_3)
 "uNk" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_centcom_dock";
 	name = "docking port controller";
@@ -163965,14 +164006,14 @@
 	name = "Interior access button";
 	req_access = list(52);
 	pixel_y = -26;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller{
 	id_tag = "xenobot_haz_control";
 	name = "Hazardous Specimens Access Controller";
 	tag_exterior_door = "xenobot_haz_exterior";
 	tag_interior_door = "xenobot_haz_interior";
-	dir = 4;
+	dir = 8;
 	pixel_y = -39
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -165070,6 +165111,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "legion_hangar";
 	pixel_x = -28;
@@ -165487,6 +165529,7 @@
 	id_tag = "merc_shuttle_pump"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "merc_shuttle";
 	pixel_x = -8;
@@ -165663,6 +165706,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_3";
 	pixel_y = 25;
@@ -165934,7 +165978,7 @@
 "veK" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 28
 	},
@@ -166077,7 +166121,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -168832,6 +168876,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1379;
 	master_tag = "engine_airlock_control";
@@ -170695,7 +170740,6 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -172864,6 +172908,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1337;
 	master_tag = "merchant_shuttle_dock";
@@ -175486,6 +175531,7 @@
 /area/antag/ninja)
 "wqJ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "burglar_hideout";
 	name = "hangar controller";
@@ -176853,6 +176899,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1379;
 	master_tag = "processing_airlock_control";
@@ -177005,6 +177052,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 32
 	},
@@ -178127,7 +178175,7 @@
 /area/horizon/security/brig)
 "wGU" = (
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = -23;
 	pixel_y = -4;
 	master_tag = "crescent_shuttle"
@@ -178627,7 +178675,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -179621,6 +179669,7 @@
 "wQk" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -179630,6 +179679,7 @@
 	name = "airlock_horizon_dock_deck_3_starboard_1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
@@ -182224,6 +182274,7 @@
 /area/shuttle/merchant)
 "xgA" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_1";
 	pixel_x = -9;
@@ -182461,6 +182512,7 @@
 "xie" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_pod_2_berth";
 	pixel_x = 25;
@@ -186590,6 +186642,7 @@
 "xJI" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -187546,6 +187599,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline_straight/red,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -187556,6 +187610,7 @@
 	},
 /obj/structure/machinery/light/small/red,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},

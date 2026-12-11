@@ -887,6 +887,7 @@
 /area/centcom/holding)
 "aCu" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_shuttle_port";
 	name = "port docking hatch controller";
@@ -1246,6 +1247,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "escape_shuttle";
 	pixel_x = -25;
@@ -1698,6 +1700,7 @@
 /area/centcom/spawning)
 "aOr" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_shuttle_fore";
 	name = "forward docking hatch controller";
@@ -2465,6 +2468,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1399;
 	id_tag = "admin_shuttle";
 	pixel_x = -1;
@@ -2985,6 +2989,7 @@
 /area/centcom/evac)
 "ccF" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_setup";
 	name = "docking port controller";
@@ -3513,6 +3518,7 @@
 /area/centcom/holding)
 "cRP" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle";
 	pixel_x = 6;
@@ -3523,6 +3529,7 @@
 /area/shuttle/transport1)
 "cRV" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "supply_shuttle";
 	pixel_x = 25;
@@ -3610,6 +3617,7 @@
 /area/shuttle/escape)
 "cZH" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	checks_for_access = 1;
 	frequency = 1380;
 	id_tag = "arrival_shuttle";
@@ -6218,6 +6226,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_dock";
 	name = "docking port controller";
@@ -9838,6 +9847,7 @@
 /area/centcom/holding)
 "kVA" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1399;
 	id_tag = "admin_shuttle_bay";
 	name = "shuttle bay controller";
@@ -12085,6 +12095,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "centcom_shuttle_bay";
 	name = "shuttle bay controller";
@@ -13059,6 +13070,7 @@
 /area/centcom/spawning)
 "pzn" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "specops_centcom_dock";
 	name = "docking port controller";

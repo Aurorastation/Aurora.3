@@ -513,7 +513,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_y = -21;
-	dir = 1
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/ship/fishing_trawler/EVA_port)
@@ -642,7 +641,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_port)
@@ -693,6 +692,7 @@
 	name = "trawler_starboard_dock"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor,
@@ -834,7 +834,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_y = 2;
 	pixel_x = -24
 	},
@@ -857,7 +857,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 34;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "fishing_trawler_shuttle";
@@ -934,6 +933,7 @@
 	name = "trawler_port_dock"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 21
 	},
 /turf/simulated/floor,
@@ -1040,6 +1040,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 21
 	},
 /turf/template_noop,
@@ -1140,7 +1141,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -21;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor/tiled/steel,
@@ -1727,6 +1727,7 @@
 	name = "trawler_starboard_dock"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor,
@@ -1927,7 +1928,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_y = 2;
 	pixel_x = -24
 	},
@@ -2172,7 +2173,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 1;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
@@ -2245,7 +2246,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 1;
 	pixel_y = -23;
-	dir = 1
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/starboard)
@@ -2633,6 +2633,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = 30
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -2922,7 +2923,6 @@
 "wc" = (
 /obj/structure/machinery/firealarm/south,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = -21
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -3107,7 +3107,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_port)
@@ -3222,7 +3222,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
-	dir = 4;
+	dir = 8;
 	pixel_x = 9
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -3585,7 +3585,7 @@
 	pixel_x = -11
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_y = 2;
 	pixel_x = -24
 	},
@@ -3665,6 +3665,7 @@
 	name = "trawler_port_dock"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 24
 	},
 /turf/simulated/floor,
@@ -4262,7 +4263,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -23;
 	pixel_y = 1;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/tiled/steel,
 /area/ship/fishing_trawler/corridor/central)
@@ -4427,7 +4428,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 1;
 	pixel_y = -32;
-	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/fishing_trawler)
@@ -4664,6 +4664,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = 27
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -4753,7 +4754,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_starboard)
@@ -4813,7 +4814,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -6;
 	pixel_y = 27;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/fishing_trawler/corridor/starboard)
@@ -4831,6 +4832,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = -8
 	},
@@ -5048,7 +5050,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/ship/fishing_trawler/EVA_starboard)
@@ -5076,6 +5078,7 @@
 "ML" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -3;
 	pixel_x = 24
 	},
@@ -5519,6 +5522,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 24
 	},
 /turf/template_noop,
@@ -6200,7 +6204,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 34;
 	pixel_y = 10;
-	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/fishing_trawler/corridor/central)
