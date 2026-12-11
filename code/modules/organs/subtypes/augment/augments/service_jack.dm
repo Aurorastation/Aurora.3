@@ -4,7 +4,7 @@
 	to connect to the wearer's installed augments and prosthetics. This one is located by the neck."
 	icon_state = "augment"
 	action_button_name = "Extend or Retract Neck EMSI Cable"
-	action_button_icon = "augment-tool"
+	action_button_icon = "ipc_port"
 	activable = TRUE
 	cooldown = 0
 	parent_organ = BP_HEAD
