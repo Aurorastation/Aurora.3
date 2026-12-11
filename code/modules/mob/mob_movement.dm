@@ -327,6 +327,10 @@
 			if(!isturf(old_loc) || !isturf(mob.loc) || old_loc.z == mob.z)
 				mob.handle_grabs_after_move(old_loc, direct, grab_glide_size)
 
+		// Charge the longer distance only when both halves of the diagonal move succeeded.
+		if(NSCOMPONENT(direct) && EWCOMPONENT(direct) && mob.loc == new_loc)
+			move_delay = world.time + (move_delay - world.time) * sqrt(2)
+
 		moving = FALSE
 
 		if(sprint_tally && mob.loc != old_loc)
