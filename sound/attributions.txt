@@ -230,5 +230,5 @@ sound/effects/creatures/spider_walk.ogg -- https://freesound.org/people/dasreali
 ATTRIBUTIONS SECTOR END
 
 ATTRIBUTIONS SECTION START
-sound/effects/prosthetic_fingersnap.ogg - "Metal Ping1.aif" by timgormly, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ogg preview from https://freesound.org/people/timgormly/sounds/170964/
+sound/effects/prosthetic_fingersnap/prosthetic_fingersnap.ogg - "Metal Ping1.aif" by timgormly, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ogg preview from https://freesound.org/people/timgormly/sounds/170964/
 ATTRIBUTIONS SECTION END
