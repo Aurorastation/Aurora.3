@@ -97,7 +97,7 @@
 		list("label" = "Progress Bars", "value" = (pref.toggles_secondary & PROGRESS_BARS) ? "Yes" : "No", "action" = "paratoggle", "action_value" = PROGRESS_BARS),
 		list("label" = "Space Parallax", "value" = parallax_display_name(), "action" = "cycle_parallax"),
 		list("label" = "Floating Messages", "value" = (pref.toggles_secondary & FLOATING_MESSAGES) ? "Yes" : "No", "action" = "paratoggle", "action_value" = FLOATING_MESSAGES),
-		list("label" = "Hotkey Mode Default", "value" = (pref.toggles_secondary & HOTKEY_DEFAULT) ? "On" : "Off", "action" = "paratoggle", "action_value" = HOTKEY_DEFAULT)
+		list("label" = "Classic hotkeys", "value" = (pref.toggles_secondary & HOTKEY_DEFAULT) ? "Off" : "On", "note" = "Use legacy keyboard controls and the input bar.", "action" = "paratoggle", "action_value" = HOTKEY_DEFAULT)
 	)
 	return list(
 		"kind" = "form",
@@ -122,6 +122,8 @@
 	if(href_list["paratoggle"])
 		var/flag = text2num(href_list["paratoggle"])
 		pref.toggles_secondary ^= flag
+		if(flag & HOTKEY_DEFAULT)
+			pref.client?.set_hotkey_mode(!!(pref.toggles_secondary & HOTKEY_DEFAULT))
 		return TOPIC_REFRESH
 
 	if(href_list["cycle_parallax"])

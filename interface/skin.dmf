@@ -1,10 +1,10 @@
 macro "default"
 	elem
 		name = "Any"
-		command = "KeyDown [[*]] 0 0 0 0"
+		command = "KeyDown [[*]] [[mapwindow.map.mouse-pos]] [[mapwindow.map.size]]"
 	elem
 		name = "Any+UP"
-		command = "KeyUp [[*]] 0 0 0 0"
+		command = "KeyUp [[*]] [[mapwindow.map.mouse-pos]] [[mapwindow.map.size]]"
 
 menu "menu"
 	elem
@@ -367,9 +367,9 @@ window "inputbuttons"
 	elem "saybutton"
 		type = BUTTON
 		pos = 0,0
-		size = 30x20
+		size = 40x20
 		anchor1 = 0,0
-		anchor2 = 25,100
+		anchor2 = 33.33,100
 		font-size = 4
 		border = line
 		saved-params = "is-checked"
@@ -379,10 +379,10 @@ window "inputbuttons"
 		button-type = pushbox
 	elem "mebutton"
 		type = BUTTON
-		pos = 30,0
-		size = 30x20
-		anchor1 = 25,0
-		anchor2 = 50,100
+		pos = 40,0
+		size = 40x20
+		anchor1 = 33.33,0
+		anchor2 = 66.67,100
 		font-size = 4
 		border = line
 		saved-params = "is-checked"
@@ -392,28 +392,15 @@ window "inputbuttons"
 		button-type = pushbox
 	elem "oocbutton"
 		type = BUTTON
-		pos = 60,0
-		size = 30x20
-		anchor1 = 50,0
-		anchor2 = 75,100
+		pos = 80,0
+		size = 40x20
+		anchor1 = 66.67,0
+		anchor2 = 100,100
 		font-size = 4
 		border = line
 		saved-params = "is-checked"
 		text = "OOC"
 		command = ".winset \"oocbutton.is-checked=true ? input.command=\"!ooc \\\"\" : input.command=\"\"oocbutton.is-checked=true ? mebutton.is-checked=false\"\"oocbutton.is-checked=true ? saybutton.is-checked=false\""
-		is-flat = true
-		button-type = pushbox
-	elem "hotkey_toggle"
-		type = BUTTON
-		pos = 90,0
-		size = 30x20
-		anchor1 = 75,0
-		anchor2 = 100,100
-		font-size = 4
-		border = line
-		saved-params = "is-checked"
-		text = "Hotkey Toggle"
-		command = "toggle-hotkey-mode"
 		is-flat = true
 		button-type = pushbox
 

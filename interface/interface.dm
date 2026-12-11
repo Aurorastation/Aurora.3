@@ -78,8 +78,8 @@
 	return
 
 /client/verb/hotkeys_help()
-	set name = "hotkeys-help"
-	set category = "OOC"
+	set name = "Hotkeys-Help"
+	set hidden = TRUE
 	if(prefs && mob)
 		GLOB.hotkeys_help.ui_interact(mob)
 

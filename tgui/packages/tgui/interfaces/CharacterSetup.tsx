@@ -10,7 +10,6 @@ import {
 } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { KeybindingsPage } from './PreferencesMenu/GamePreferences/KeybindingsPage';
 import { CharacterPreview } from './common/CharacterPreview';
 import {
   CharacterSetupLoadout,
@@ -18,6 +17,7 @@ import {
   type LoadoutPreferenceItem,
 } from './common/CharacterSetupLoadout';
 import { LoadingScreen } from './common/LoadingScreen';
+import { KeybindingsPage } from './PreferencesMenu/GamePreferences/KeybindingsPage';
 
 type Category = {
   name: string;
@@ -1389,7 +1389,10 @@ export const CharacterSetup = () => {
         <Window.Content fitted>
           <Stack fill vertical>
             <Stack.Item>
-              <Button icon="arrow-left" onClick={() => act('close_keybindings')}>
+              <Button
+                icon="arrow-left"
+                onClick={() => act('close_keybindings')}
+              >
                 Back to Character Setup
               </Button>
             </Stack.Item>
@@ -1428,7 +1431,12 @@ export const CharacterSetup = () => {
                   </Box>
                 </Stack.Item>
                 <Stack.Item>
-                  <Button icon="keyboard" onClick={() => act('open_keybindings')}>
+                  <Button
+                    className="Keybindings__action"
+                    icon="keyboard"
+                    onClick={() => act('open_keybindings')}
+                    verticalAlignContent="middle"
+                  >
                     Keybindings
                   </Button>
                 </Stack.Item>

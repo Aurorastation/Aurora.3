@@ -130,6 +130,7 @@
 
 /mob/Initialize(mapload)
 	. = ..()
+	set_focus(src)
 	if(should_add_to_mob_list)
 		GLOB.mob_list += src
 		if(stat == DEAD)
