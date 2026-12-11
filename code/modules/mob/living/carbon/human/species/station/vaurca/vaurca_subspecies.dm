@@ -157,6 +157,7 @@
 	stamina_recovery = 3
 
 	flags =  NO_SLIP | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
 
 	possible_cultures = list(
 		/singleton/origin_item/culture/zora_breeder,
@@ -278,6 +279,7 @@
 
 	spawn_flags = IS_RESTRICTED
 	flags = NO_SCAN | NO_SLIP | NO_PAIN | NO_BREATHE | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
 
 	inherent_verbs = list(
 		/mob/living/carbon/human/proc/rebel_yell,
@@ -384,6 +386,7 @@ Bulwarks are much larger and have significantly thicker carapaces than most Vaur
 	valid_prosthetics = list(PROSTHETIC_VAURCA_BULWARK)
 
 	flags = NO_SLIP | NO_CHUBBY | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN | NO_EQUIP_SPEEDMODS
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
 
 	character_color_presets = list(
 		"Zo'ra: Unbound Vaur" = "#3D000F", "Zo'ra: Bound Vaur" = "#37000F",

@@ -83,7 +83,10 @@
 		persistent_stock_loaded = FALSE
 	var/obj/structure/machinery/chemical_dispenser/dispenser = loc
 	if(istype(dispenser) && dispenser.persistent_cartridges)
-		dispenser.add_cartridge(src)
+		// Mapped dispensers install restored contents in LateInitialize, after every cartridge has its saved stock.
+		if((dispenser.flags_1 & INITIALIZED_1) && !dispenser.restoring_persistent_cartridges)
+			if(!dispenser.add_cartridge(src))
+				forceMove(get_turf(dispenser))
 	else if(istype(dispenser))
 		persistence_excluded = TRUE
 	// Eligible loose cartridges and cartridges supplied by bar/coffee dispensers
@@ -97,7 +100,7 @@
 	content["amount"] = get_persistent_stock()
 	content["label"] = label
 	var/obj/structure/machinery/chemical_dispenser/dispenser = loc
-	if(istype(dispenser) && dispenser.persistent_cartridges)
+	if(istype(dispenser) && dispenser.persistent_cartridges && dispenser.cartridges[label] == src)
 		content["dispenser"] = dispenser.get_persistent_cartridge_map_id()
 	else
 		content["dispenser"] = null

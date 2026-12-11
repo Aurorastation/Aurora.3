@@ -808,6 +808,7 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 
 	if(smoothing_flags)
 		canSmoothWith = GLOB.asteroid_floor_smooth
+		QUEUE_SMOOTH(src)
 		var/matrix/M = new
 		M.Translate(-4, -4)
 		transform = M

@@ -198,6 +198,23 @@
 				ME.deactivate()
 	return can_use
 
+/** Phazon ignores obstacles, but must still respect connections between decks. */
+/mob/living/heavy_vehicle/proc/phase_step(direction)
+	var/turf/start = get_turf(src)
+	if(!start)
+		return FALSE
+	var/turf/destination
+	if(direction & (UP|DOWN))
+		if(direction != UP && direction != DOWN)
+			return FALSE
+		destination = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	else
+		destination = get_step(src, direction)
+	if(!destination)
+		return FALSE
+	new /obj/effect/temp_visual/incorporeal_mech(start, dir, src)
+	return forceMove(destination)
+
 /mob/living/heavy_vehicle/proc/set_mech_incorporeal(var/incorporeal_state)
 	var/old_corporeal_state = incorporeal_move
 	incorporeal_move = incorporeal_state

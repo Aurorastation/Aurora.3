@@ -101,7 +101,7 @@
 	desc = "A board for command to pin actually important information on. As if. Can be locked and unlocked with an appropiate ID."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "comboard0"
-	req_one_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/cmo::id, /datum/access/horizon/hos::id, /datum/access/horizon/qm::id, /datum/access/horizon/hos::id, /datum/access/horizon/ce::id)
+	req_one_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/cmo::id, /datum/access/horizon/hos::id, /datum/access/horizon/qm::id, /datum/access/horizon/hop::id, /datum/access/horizon/ce::id)
 	base_icon = "comboard"
 	notice_limit = 6
 	var/open

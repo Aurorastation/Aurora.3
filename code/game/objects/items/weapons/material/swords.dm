@@ -145,7 +145,7 @@
 	slot_flags = SLOT_BELT
 
 /obj/item/material/sword/amohdan_sword
-	name = "amohdan blade"
+	name = "\improper Amohdan blade"
 	desc = "A tajaran sword, commonly used by the swordsmen of the island of Amohda."
 	icon_state = "amohdan_sword"
 	item_state = "amohdan_sword"

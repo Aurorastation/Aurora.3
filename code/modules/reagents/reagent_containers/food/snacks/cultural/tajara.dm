@@ -61,7 +61,7 @@
 	filling_color = "#BD8939"
 
 /obj/item/reagent_containers/food/snacks/adhomian_sausage
-	name = "fatshouters bloodpudding"
+	name = "n'hanzafu bloodpudding"
 	desc = "A mixture of fatshouters meat, offal, blood and blizzard ears flour."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "adhomian_sausage"
@@ -162,7 +162,7 @@
 	reagent_data = list(/singleton/reagent/nutriment = list("crusty bread" = 2, "sour cream" = 2))
 
 /obj/item/reagent_containers/food/snacks/tunneler_meategg
-	name = "tunneler meategg"
+	name = "sfahn'nfran meategg"
 	desc = "An Adhomian ice tunneler egg cooked with a layer of meat. All the protein that you'll need!"
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "tunneler_scotchegg"
@@ -171,7 +171,7 @@
 	reagent_data = list(/singleton/reagent/nutriment/protein = list("savoury meat" = 3), /singleton/reagent/nutriment = list("meaty bread" = 1))
 
 /obj/item/reagent_containers/food/snacks/tunneler_souffle
-	name = "tunneler souffle"
+	name = "sfahn'nfran souffle"
 	desc = "A souffle made from an Adhomian ice tunneler egg and traditional sour cream."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "tunneler_souffle"
@@ -241,7 +241,7 @@
 	filling_color = "#FFE7C2"
 
 /obj/item/reagent_containers/food/snacks/adhomian_can
-	name = "canned fatshouters meat"
+	name = "canned n'hanzafu meat"
 	desc = "A piece of salted fatshouter's meat stored inside a metal can."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "canned"
@@ -453,7 +453,7 @@
 	filling_color = "#BD8939"
 
 /obj/item/reagent_containers/food/snacks/sliceable/fatshouter_fillet
-	name = "fatshouter fillet"
+	name = "n'hanzafu fillet"
 	desc = "A medium rare fillet of Fatshouter meat covered in an earthenroot pate and wrapped in a flaky crust."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "fatshouterfillet_full"
@@ -466,7 +466,7 @@
 	filling_color = "#BD8939"
 
 /obj/item/reagent_containers/food/snacks/fatshouterslice
-	name = "fatshouter fillet slice"
+	name = "n'hanzafu fillet slice"
 	desc = "A medium rare fillet of Fatshouter meat covered in an earthenroot pate and wrapped in a flaky crust."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "fatshouterfillet_slice"
@@ -708,7 +708,7 @@
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/sliceable/aspicfatshouter
-	name = "fatshouter in aspic"
+	name = "n'hanzafu in aspic"
 	desc = "A large solid chunk of Adhomian meat, with hard-boiled tunneler eggs interspersed, contained within a savory aspic package and topped with sarmikhir. Great at parties!"
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "meatjello_cube"
@@ -720,7 +720,7 @@
 	bitesize = 3
 
 /obj/item/reagent_containers/food/snacks/aspicfatshouter_slice
-	name = "slice of fatshouter in aspic"
+	name = "slice of n'hanzafu in aspic"
 	desc = "The amount of meat contained in this chunk of wobbly aspic is intimidating."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "meatjello_cube_slice"
@@ -729,7 +729,7 @@
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/sliceable/fatshouterbake
-	name = "fatshouter bake"
+	name = "n'hanzafu bake"
 	desc = "Made popular during the war, due to the rationing restrictions, the fatshouter bake is merely a canned cube of fatshouter meat roasted with sugar tree candy stuffed inside."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "fatshouter_bake"
@@ -742,7 +742,7 @@
 	bitesize = 3
 
 /obj/item/reagent_containers/food/snacks/fatshouterbake_slice
-	name = "slice of fatshouter bake"
+	name = "slice of n'hanzafu bake"
 	desc = "A slice of slow-cooked canned meat smothered in roasted sugar tree fruit."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "fatshouter_bake_slice"
@@ -882,7 +882,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadbake_cheese
 	name = "cheese thamo"
-	desc = "An Adhomian pastry made of thick bread enveloping a filling of Adhomian cheese mixed with Messa's Tear. Originally named Tha'la Lekhshoma which roughly translates to breadbake in Common. However, this name has gradually been overtaken by the newer Siik name of Thamo."
+	desc = "An Adhomian pastry made of thick bread enveloping a filling of Adhomian cheese mixed with Messa's Tear. Originally named Tha'la Lekhshoma which roughly translates to breadbake in Basic. However, this name has gradually been overtaken by the newer Siik name of Thamo."
 	icon = 'icons/obj/item/reagent_containers/food/cultural/tajara.dmi'
 	icon_state = "breadbake_cheese"
 	bitesize = 2

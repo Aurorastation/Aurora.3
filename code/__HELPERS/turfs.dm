@@ -20,6 +20,16 @@
 /turf/proc/has_lattice()
 	return locate(/obj/structure/lattice) in src
 
+/// An open grate lets you reach underfloor services without removing the frame.
+/turf/proc/has_open_grate()
+	for(var/obj/structure/lattice/catwalk/indoor/grate/grate in src)
+		if(grate.cover_open && !QDELETED(grate))
+			return TRUE
+	return FALSE
+
+/// Whether underfloor fixtures can be installed or worked on from above.
+/turf/proc/underfloor_accessible()
+	return is_plating() || has_open_grate()
 
 //Edit by Nanako
 //This proc is used in only two places, ive changed it to make more sense

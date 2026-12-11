@@ -80,7 +80,7 @@
 	src.add_blood()
 
 /obj/item/material/knife/raskariim
-	name = "adhomian ritual dagger"
+	name = "\improper Adhomian ritual dagger"
 	desc = "An adhomian knife used in occult rituals."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "raskariim_dagger"

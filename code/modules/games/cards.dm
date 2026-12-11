@@ -3,6 +3,7 @@
 	var/desc = null
 	var/card_icon = "card_back"
 	var/back_icon = "card_back"
+	var/copy = 0
 
 /obj/item/deck
 	w_class = WEIGHT_CLASS_SMALL
@@ -237,12 +238,7 @@
 	. = ..()
 	if(use_check_and_message(user))
 		return
-	var/list/newcards = list()
-	while(length(cards))
-		var/datum/playingcard/P = pick(cards)
-		newcards += P
-		cards -= P
-	cards = newcards
+	cards = shuffle(cards)
 	playsound(src.loc, shuffle_sound, 100, 1, -4)
 	balloon_alert_to_viewers("shuffling")
 

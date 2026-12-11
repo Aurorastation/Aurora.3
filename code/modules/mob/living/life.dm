@@ -164,7 +164,7 @@
 
 	var/list/vision = get_accumulated_vision_handlers()
 	set_sight(sight | vision[1])
-	set_see_invisible(max(vision[2], see_invisible))
+	set_see_invisible(max(vision[2], get_base_see_invisible()))
 	sync_lighting_plane_alpha()
 
 /mob/living/proc/update_living_sight()
@@ -175,7 +175,7 @@
 		set_sight_flags &= ~BLIND
 
 	set_sight(set_sight_flags)
-	set_see_invisible(see_invisible)
+	set_see_invisible(get_base_see_invisible())
 
 /mob/living/proc/update_dead_sight()
 	set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)

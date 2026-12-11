@@ -100,8 +100,21 @@
 /mob/living/carbon/human/zMove(direction)
 	if(istype(loc, /mob/living/heavy_vehicle))
 		var/mob/living/heavy_vehicle/mech = loc
-		mech.zMove(direction)
-		return
+		if(!(src in mech.pilots) || incapacitated())
+			return FALSE
+		return mech.zMove(direction)
+	return ..()
+
+/mob/living/heavy_vehicle/zMove(direction)
+	if(direction != UP && direction != DOWN)
+		return FALSE
+	if(!isturf(loc))
+		return FALSE
+	var/turf/start = get_turf(src)
+	var/turf/destination = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	// Phasing and thrusters cannot connect otherwise separate Z-levels.
+	if(!destination || !can_ztravel(direction) || !can_move(null, 0))
+		return FALSE
 	return ..()
 
 /mob/living/zMove(direction)
@@ -410,12 +423,8 @@
 	return ..()
 
 /mob/living/heavy_vehicle/can_ztravel(var/direction)
-	if(legs)
-		if(legs.hover && legs.motivator.is_functional())
-			if(get_cell().charge < ((legs.power_use * CELLRATE) / 2))
-				return FALSE
-			return TRUE
-	return FALSE
+	var/obj/item/cell/cell = get_cell()
+	return legs?.hover && legs.motivator?.is_functional() && cell?.check_charge((legs.power_use * CELLRATE) / 2)
 
 /mob/living/heavy_vehicle/CanAvoidGravity()
 	if(can_ztravel())

@@ -61,10 +61,8 @@
 			return 0
 
 		if (!( user.restrained() ) && !( user.stat ))
-			if(!user.canUnEquip(real_master_item))
-				return 0
-			user.equip_to_slot_if_possible(real_master_item, target_slot)
-			real_master_item.add_fingerprint(user)
+			if(user.transfer_to_slot(real_master_item, target_slot))
+				real_master_item.add_fingerprint(user)
 			return 0
 	return 0
 

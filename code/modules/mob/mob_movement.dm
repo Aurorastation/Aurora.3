@@ -391,8 +391,9 @@
 			use_mob.forceMove(get_step(use_mob, direct))
 			use_mob.dir = direct
 		if(INCORPOREAL_MECH)
-			new /obj/effect/temp_visual/incorporeal_mech(mobloc, use_mob.dir, use_mob)
-			use_mob.forceMove(get_step(use_mob, direct))
+			var/mob/living/heavy_vehicle/mech = use_mob
+			if(!istype(mech) || !mech.phase_step(direct))
+				return FALSE
 		if(INCORPOREAL_SHADE)
 			if(!use_mob.canmove || use_mob.anchored)
 				return

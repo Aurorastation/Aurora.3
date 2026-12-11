@@ -66,7 +66,7 @@
 				P.flicker(1)
 
 		for(var/mob/living/carbon/human/L in view(7, src))
-			L.see_invisible = SEE_INVISIBLE_CULT
+			L.set_see_invisible(SEE_INVISIBLE_CULT)
 			if(prob(15))
 				var/message = pick(whispers)
 				to_chat(L, SPAN_CULT("<b>[message]</b>"))

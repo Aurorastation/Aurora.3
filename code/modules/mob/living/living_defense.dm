@@ -42,6 +42,7 @@
 	return BULLET_ACT_HIT
 
 /mob/living/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
+	hitting_projectile.last_hit_wound = null //Discard the last wound in case we previously penetrated through someone.
 	. = ..(hitting_projectile, def_zone, piercing_hit, FALSE)
 	if(. != BULLET_ACT_HIT)
 		return .
@@ -88,7 +89,9 @@
 	//If the projectile has damage and it's not completely blocked, apply it
 	if(damage > 0 && blocked < 100)
 		//Apply the damage to the living mob
-		apply_damage(damage, hitting_projectile.damage_type, def_zone, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, check_armor = hitting_projectile.check_armor)
+		var/damage_result = apply_damage(damage, hitting_projectile.damage_type, def_zone, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, check_armor = hitting_projectile.check_armor)
+		if(istype(damage_result, /datum/wound))
+			hitting_projectile.last_hit_wound = damage_result
 
 		/*### START Other effects of being hit and damaged ###*/
 

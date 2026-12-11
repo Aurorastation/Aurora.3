@@ -498,6 +498,8 @@
 
 	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero, src))
 	shock_damage *= get_siemens_coefficient_organ(contact)
+	// Stun severity depends on the insulated shock, before it decays along the arc.
+	var/effective_shock_damage = shock_damage
 
 	var/obj/item/organ/external/affecting
 	for (var/area in damage_areas)
@@ -523,7 +525,7 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (shock_damage > 15)
+	if (effective_shock_damage > 15)
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),

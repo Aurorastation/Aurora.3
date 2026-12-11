@@ -449,12 +449,20 @@ GLOBAL_DATUM_INIT(gear_tweak_modsuit_configuration, /datum/gear_tweak/modsuit_co
 	gear_tweaks += list(GLOB.gear_tweak_uniform_rolled_state)
 
 /datum/gear/faction/kog_sec_uniform
-	display_name = "Kazarrhaldiye Operations Group security uniform"
+	display_name = "Kazarrhaldiye Operations Group security uniform selection"
 	path = /obj/item/clothing/under/rank/security/pmc/kog/uniform
 	slot = slot_w_uniform_str
 	faction = "Private Military Contracting Group"
 	whitelisted = list(SPECIES_TAJARA, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA_MSAI)
 	allowed_roles = list("Security Officer", "Warden", "Head of Security", "Security Personnel")
+
+/datum/gear/faction/kog_sec_uniform/New()
+	..()
+	var/list/kog_sec_uniform = list()
+	kog_sec_uniform["KOG uniform"] = /obj/item/clothing/under/rank/security/pmc/kog/uniform
+	kog_sec_uniform["KOG uniform, alt"] = /obj/item/clothing/under/rank/security/pmc/kog/uniform/alt
+	gear_tweaks += new /datum/gear_tweak/path(kog_sec_uniform)
+	gear_tweaks += list(GLOB.gear_tweak_uniform_rolled_state)
 
 /datum/gear/faction/kog_jacket_officer
 	display_name = "Kazarrhaldiye Operations Group officer jacket"

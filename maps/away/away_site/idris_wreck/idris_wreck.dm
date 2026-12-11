@@ -64,7 +64,7 @@
 	corpseid = TRUE
 	corpseidjob = "Security Officer (Idris)"
 	corpseidicon = "idrissec_card"
-	corpseidaccess = "Idris Ship Crew Member"
+	corpseidaccess = list(/datum/access/away/idris::id)
 	corpsepocket1 = /obj/item/storage/wallet/random
 	species = SPECIES_HUMAN
 

@@ -755,6 +755,8 @@
 
 	loc = destination
 	loc.Entered(src, oldloc)
+	// Resolve the packet here so the final cleanup cannot notify listeners twice.
+	RESOLVE_ACTIVE_MOVEMENT
 
 	if(bound_overlay)
 		move_bound_overlay()

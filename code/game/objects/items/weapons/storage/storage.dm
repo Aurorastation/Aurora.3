@@ -220,8 +220,8 @@
 		if(over == user && Adjacent(user)) // this must come before the screen objects only block
 			src.open(user)
 			return
-		var/atom/movable/screen/inventory/S = over
-		if(!istype(S) || S.slot_id == src.equip_slot)
+		var/atom/movable/screen/inventory/inventory_slot = over
+		if(!istype(inventory_slot) || inventory_slot.slot_id == src.equip_slot)
 			return
 
 		//makes sure that the storage is equipped, so that we can't drag it into our hand from miles away.
@@ -230,12 +230,10 @@
 			return
 		if(use_check_and_message(user))
 			return
-		if((src.loc == user) && !user.unEquip(src))
+		if(!(inventory_slot.slot_id in user.get_empty_hand_slots()))
 			return
-
-		user.u_equip(src)
-		user.equip_to_slot_if_possible(src, S.slot_id)
-		src.add_fingerprint(user)
+		if(user.transfer_to_slot(src, inventory_slot.slot_id))
+			src.add_fingerprint(user)
 
 /obj/item/storage/AltClick(var/mob/user)
 	if(!canremove)
