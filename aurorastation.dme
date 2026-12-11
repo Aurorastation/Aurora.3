@@ -2182,6 +2182,7 @@
 #include "code\modules\clothing\spacesuits\rig\hardsuit_token.dm"
 #include "code\modules\clothing\spacesuits\rig\rig.dm"
 #include "code\modules\clothing\spacesuits\rig\rig_attackby.dm"
+#include "code\modules\clothing\spacesuits\rig\rig_parking.dm"
 #include "code\modules\clothing\spacesuits\rig\rig_construction.dm"
 #include "code\modules\clothing\spacesuits\rig\rig_pieces.dm"
 #include "code\modules\clothing\spacesuits\rig\rig_verbs.dm"
