@@ -215,10 +215,10 @@
 /obj/effect/map_effect/marker/airlock/external/lone_spacer,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = -27;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 2;
 	pixel_x = 25
 	},
@@ -1079,6 +1079,7 @@
 /obj/effect/map_effect/marker/airlock/external/lone_spacer,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -29;
 	pixel_y = -7
 	},
@@ -1328,7 +1329,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 31;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
@@ -1742,7 +1742,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	pixel_y = 29;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/lone_spacer/starboard_nacelle)
@@ -1975,10 +1975,12 @@
 /obj/effect/map_effect/marker/airlock/shuttle/lone_spacer,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -29;
 	pixel_y = -6
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_x = -30
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -2016,7 +2018,7 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 4;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/airless,
 /area/shuttle/lone_spacer/port_storage)
@@ -2972,11 +2974,11 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/bed/handrail{

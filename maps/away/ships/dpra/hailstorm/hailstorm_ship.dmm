@@ -409,7 +409,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -27;
 	pixel_x = 7;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -446,7 +446,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_shuttle/shuttle_port,
@@ -1471,6 +1471,7 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -7
 	},
@@ -1565,7 +1566,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = 7;
-	dir = 1
 	},
 /obj/effect/shuttle_landmark/hailstorm_shuttle/hangar,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -1768,7 +1768,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -25;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2321,6 +2320,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -7
 	},
@@ -2439,7 +2439,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_shuttle/shuttle_port,
 /turf/simulated/floor/plating{
@@ -2676,6 +2676,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/starboard_dock,
@@ -2796,7 +2797,6 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/port_dock,
 /turf/simulated/floor/plating{
@@ -4542,6 +4542,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/port_dock,
@@ -4999,7 +5000,6 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/starboard_dock,
 /turf/simulated/floor/plating{
@@ -5341,7 +5341,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -27;
 	pixel_x = -7;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5439,7 +5439,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = 7;
-	dir = 1
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker/airlock/shuttle/hailstorm_shuttle{
@@ -6342,7 +6341,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/hailstorm_ship/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -6764,7 +6762,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/structure/cable/green{
@@ -6774,7 +6772,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/hailstorm_shuttle{
 	req_one_access = list(214)
@@ -7087,7 +7085,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/warning/cee,
 /obj/effect/map_effect/marker/airlock/shuttle/hailstorm_shuttle{

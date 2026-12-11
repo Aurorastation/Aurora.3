@@ -525,7 +525,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/shuttle/database_freighter_shuttle,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -24;
 	pixel_y = -1
 	},
@@ -904,7 +904,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
 	pixel_y = -6;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/effect/decal/cleanable/dirt,
@@ -1285,7 +1285,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -1938,7 +1938,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
-	dir = 1;
 	pixel_y = 10
 	},
 /obj/structure/machinery/door/airlock/external,
@@ -1985,6 +1984,7 @@
 /area/shuttle/database_freighter_shuttle)
 "iK" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	pixel_x = -25;
 	id_tag = "database_freighter_shuttle_dock"
@@ -2059,6 +2059,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -3
 	},
@@ -2170,7 +2171,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -2880,7 +2880,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -2953,6 +2952,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -3214,7 +3214,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -4941,7 +4941,7 @@
 "TL" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/floor_decal/industrial/outline_door/red{

@@ -448,6 +448,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/north,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25;
 	req_access = list(256)
 	},
@@ -603,7 +604,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -27;
-	dir = 4;
+	dir = 8;
 	pixel_y = 25
 	},
 /turf/simulated/floor/tiled/dark,
@@ -1050,6 +1051,7 @@
 "hV" = (
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/west_hangar,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -1211,6 +1213,7 @@
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/east,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	req_access = list(256);
 	pixel_y = 28
 	},
@@ -1235,6 +1238,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(256)
@@ -1289,6 +1293,7 @@
 /area/shuttle/voidtamer_trade_ship_shuttle)
 "jS" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25;
 	req_access = list(256)
 	},
@@ -2003,6 +2008,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(256)
@@ -2563,6 +2569,7 @@
 "tY" = (
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/east,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2648,6 +2655,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(256)
@@ -2663,6 +2671,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/north,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(256)
@@ -3290,6 +3299,7 @@
 /area/voidtamer/trader/dock)
 "Bc" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -3691,6 +3701,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/north,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	req_access = list(256);
 	pixel_x = 28
 	},
@@ -3924,6 +3935,7 @@
 "FH" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25;
 	req_access = list(256)
 	},
@@ -4083,6 +4095,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(256)
@@ -4187,6 +4200,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = -25;
 	frequency = 1380;
 	id_tag = "nav_voidtamer_shuttle_dock";
@@ -4406,6 +4420,7 @@
 "JH" = (
 /obj/effect/map_effect/marker/airlock/docking/voidtamer_trader/dock/east_hangar,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -4479,6 +4494,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 25;
 	pixel_y = -10;
 	req_access = list(256)
@@ -4816,11 +4832,12 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = -5
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 7;
 	pixel_x = 22;
 	frequency = 1380;
@@ -4943,6 +4960,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(256)
@@ -5434,6 +5452,7 @@
 "SC" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25;
 	req_access = list(256)
 	},
@@ -6062,6 +6081,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = 12;
 	req_access = list(256)

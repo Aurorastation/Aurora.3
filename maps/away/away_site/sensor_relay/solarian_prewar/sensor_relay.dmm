@@ -2688,6 +2688,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/cable/yellow{
@@ -2731,7 +2732,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/cable/yellow{
@@ -2808,7 +2808,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2868,6 +2867,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/door/airlock/external,
@@ -2933,11 +2933,12 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/bitile{
@@ -2953,6 +2954,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -3404,13 +3406,13 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -3594,6 +3596,7 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/random/dirt_75,
@@ -3755,7 +3758,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/simulated/floor/tiled/full,
@@ -4062,7 +4064,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/bitile{

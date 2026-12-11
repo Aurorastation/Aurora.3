@@ -4084,6 +4084,7 @@
 /area/derelict/hallway/southeast)
 "oP" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1379;
 	master_tag = "robotics_solar_airlock";
@@ -6870,6 +6871,7 @@
 /area/space)
 "Gb" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1379;
 	master_tag = "robotics_solar_airlock";
@@ -7089,6 +7091,7 @@
 /area/derelict/hallway/northwest)
 "Ps" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	id_tag = "robotics_solar_airlock";
 	pixel_y = -25;
 	tag_airpump = "robotics_solar_pump";
@@ -7097,6 +7100,7 @@
 	tag_interior_door = "robotics_solar_inner"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	id_tag = "robotics_solar_sensor";
 	pixel_x = 12;
 	pixel_y = -25

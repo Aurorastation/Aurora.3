@@ -643,12 +643,12 @@
 /area/tarwa_ship/gun)
 "fF" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -885,6 +885,7 @@
 /area/tarwa_ship/armory)
 "hR" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -990,6 +991,7 @@
 "iI" = (
 /obj/structure/machinery/door/airlock/diona/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -2014,7 +2016,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -2083,6 +2085,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -2252,7 +2255,6 @@
 "wI" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -2852,7 +2854,6 @@
 "BH" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -23;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -3121,7 +3122,7 @@
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	frequency = 1380;
 	id_tag = "tarwa_shuttle_dock";
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /turf/simulated/floor/plating,
@@ -3408,12 +3409,12 @@
 "FT" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -4185,7 +4186,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -4746,7 +4747,6 @@
 "QW" = (
 /obj/structure/bed/handrail,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -31;
 	pixel_x = -24
 	},
@@ -5242,6 +5242,7 @@
 "Wx" = (
 /obj/structure/machinery/door/airlock/diona/external,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	frequency = 1411;
 	id_tag = "tarwa_shuttle_sensor_interior";
 	master_tag = "tarwa_shuttle";
@@ -5249,7 +5250,6 @@
 	pixel_y = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 40;
 	pixel_y = 9
 	},

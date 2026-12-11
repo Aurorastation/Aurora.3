@@ -17,7 +17,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = -9;
 	pixel_y = 28
 	},
@@ -1064,7 +1064,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -1208,7 +1208,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/gadpathur_patrol/dock/fore{
@@ -1570,7 +1570,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = 26
 	},
@@ -1937,7 +1937,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button/airlock_interior{
 	pixel_y = 28;
-	dir = 4;
+	dir = 8;
 	pixel_x = 9
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -2410,7 +2410,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
 	pixel_y = 11;
-	dir = 1
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -2598,7 +2597,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 8
 	},
@@ -2771,7 +2770,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button/airlock_interior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = 26
 	},
@@ -2810,6 +2809,7 @@
 	name = "Fuel Tank to Thrusters"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 23
 	},
@@ -3901,7 +3901,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = -9;
 	pixel_y = 28
 	},
@@ -4203,6 +4203,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button/airlock_exterior{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -7
 	},
@@ -4235,7 +4236,7 @@
 	},
 /obj/structure/machinery/access_button/airlock_exterior{
 	pixel_y = -28;
-	dir = 4;
+	dir = 8;
 	pixel_x = 9
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -4853,13 +4854,13 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/bed/handrail{
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = -19
 	},
 /obj/structure/machinery/light/small,
@@ -4943,7 +4944,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -5132,10 +5133,10 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_y = -19
 	},
 /obj/structure/bed/handrail{
@@ -5167,7 +5168,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 8;
+	dir = 4;
 	id_tag = "gadpathur_hangar_dock";
 	pixel_x = 18;
 	frequency = 1385
@@ -5840,6 +5841,7 @@
 "SK" = (
 /obj/structure/machinery/door/airlock/external/gadpathur,
 /obj/structure/machinery/access_button/airlock_exterior{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -7
 	},
@@ -6048,7 +6050,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -6244,6 +6246,7 @@
 /area/ship/gadpathur_patrol/armory)
 "VU" = (
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 22;
 	pixel_x = 40
 	},
@@ -6329,11 +6332,11 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -18
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22
 	},
 /obj/structure/lattice/catwalk/indoor,
