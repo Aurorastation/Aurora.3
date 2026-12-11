@@ -1,12 +1,26 @@
 /singleton/skill/medicine
 	name = "Medicine"
-	description = "Governs the user's ability to perform basic first-aid, as well as operate medical equipment."
+	description = "Governs the user's ability to perform basic first-aid, as well as operate medical equipment. " \
+		+ "Higher ranks widen tension and spray sweet spots, steady hand control during treatment, improve bleed reduction, and unlock smart limb targeting."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_TRAINED
 	category =  /singleton/skill_category/occupational
 	subcategory = SKILL_SUBCATEGORY_MEDICAL
 	required = TRUE
 	component_type = MEDICINE_SKILL_COMPONENT
+	skill_level_descriptions = alist(
+		SKILL_LEVEL_UNFAMILIAR = "You have minimal familiarity with first aid.<br>" \
+			+ " - Standard tension and spray sweet spots when bandaging or applying ointment.",
+		SKILL_LEVEL_FAMILIAR = "You know the basics of first aid.<br>" \
+			+ " - Slightly wider tension/spray sweet spots and steadier hand control.<br>" \
+			+ " - Automatically finds a wounded limb if you apply a bandage to an uninjured body part.",
+		SKILL_LEVEL_TRAINED = "You are formally trained in emergency first aid.<br>" \
+			+ " - Noticeably wider tension/spray sweet spots and faster, steadier hand control.<br>" \
+			+ " - Automatically finds a wounded limb if you apply a bandage to an uninjured body part.",
+		SKILL_LEVEL_PROFESSIONAL = "You are a seasoned medical responder.<br>" \
+			+ " - Widest tension/spray sweet spots, fastest hand control, and bonus bleed reduction per wrap.<br>" \
+			+ " - Smart-targets the most severely wounded limb first, and prioritizes the next most severe limb when advancing."
+	)
 
 /singleton/skill/surgery
 	name = "Surgery"

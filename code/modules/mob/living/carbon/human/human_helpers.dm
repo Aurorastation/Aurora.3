@@ -559,6 +559,7 @@
 	var/covered_body_parts = get_covered_body_parts(TRUE)
 
 	var/list/possible_limbs = list()
+	var/list/all_bandaged_limbs = list()
 	for(var/obj/item/organ/external/limb in organs)
 		if(covered_body_parts & limb.body_part)
 			continue
@@ -568,8 +569,10 @@
 
 		// check if it even has bandages
 		var/bandage_level = limb.bandage_level
-		if(!bandage_level)
+		if(!bandage_level && !limb.has_bandages())
 			continue
+
+		all_bandaged_limbs[capitalize_first_letters(limb.name)] = limb
 
 		// if it has bandages, check whether it's possible to remove some
 		var/possible_bandage_level = limb.possible_bandage_level()
@@ -578,9 +581,16 @@
 
 		possible_limbs[capitalize_first_letters(limb.name)] = limb
 
+	var/force_unbandage = FALSE
 	if(!length(possible_limbs))
-		to_chat(remover, SPAN_WARNING("\The [src] has no bandages you can remove!"))
-		return
+		if(!length(all_bandaged_limbs))
+			to_chat(remover, SPAN_WARNING("\The [src] has no bandages you can remove!"))
+			return
+		var/choice = tgui_alert(remover, "\The [src] has no bandages that look ready to remove. Pull them off anyways?", "Bandage Removal", list("Yes", "No"))
+		if(choice != "Yes")
+			return
+		possible_limbs = all_bandaged_limbs
+		force_unbandage = TRUE
 
 	possible_limbs["All"] = TRUE
 
@@ -599,7 +609,10 @@
 		possible_limbs -= "All"
 		for(var/limb_name in possible_limbs)
 			var/obj/item/organ/external/limb = possible_limbs[limb_name]
-			limb.bandage_level = limb.possible_bandage_level()
+			if(force_unbandage)
+				limb.unbandage()
+			else
+				limb.bandage_level = limb.possible_bandage_level()
 		update_bandages()
 		remover.visible_message(SPAN_NOTICE("\The [remover] removed the bandages from all of \the [src]'s damaged limbs!"), SPAN_NOTICE("You removed the bandages from all of \the [src]'s damaged limbs!"))
 	else
@@ -607,6 +620,9 @@
 		remover.visible_message(SPAN_NOTICE("\The [remover] begins removing bandages from \the [src]'s [limb.name]..."), SPAN_NOTICE("You begin removing bandages \the [src]'s [limb.name]..."))
 		if(!do_after(remover, 1 SECOND, src))
 			return
-		limb.bandage_level = limb.possible_bandage_level()
+		if(force_unbandage)
+			limb.unbandage()
+		else
+			limb.bandage_level = limb.possible_bandage_level()
 		update_bandages()
 		remover.visible_message(SPAN_NOTICE("\The [remover] removed the bandages from \the [src]'s [limb.name]!"), SPAN_NOTICE("You removed the bandages \the [src]'s [limb.name]!"))

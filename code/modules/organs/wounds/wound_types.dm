@@ -55,7 +55,7 @@
 	bleed_threshold = 5
 	damage_type = INJURY_TYPE_CUT
 
-/datum/wound/cut/bandage()
+/datum/wound/cut/bandage(coverage_gain = 1, bleed_reduction = null)
 	..()
 	if(!autoheal_cutoff)
 		autoheal_cutoff = initial(autoheal_cutoff)

@@ -1123,7 +1123,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		// if damage >= 50 AFTER treatment then it's probably too severe to heal within the timeframe of a round.
 		// Only autoheal if wound was created or enlarged more than 10 seconds ago, this is so damage over time effects don't need to be larger than the autoheal speed
 		if (updatehud && brute_ratio < 50 && burn_ratio < 50 && W.can_autoheal())
-			if (W.created + HEALING_DELAY <= world.time || W.bandaged || W.salved)
+			if (W.created + HEALING_DELAY <= world.time || W.is_bandaged() || W.salved)
 				heal_amt += 0.5
 
 		//we only update wounds once in [wound_update_accuracy] ticks so have to emulate realtime
@@ -1366,12 +1366,31 @@ Note that amputating the affected organ does in fact remove the infection from t
 			"\The [holder.legcuffed.name] falls off you.")
 		holder.drop_from_inventory(holder.legcuffed)
 
-// checks if all wounds on the organ are bandaged
+// checks if all wounds on the organ are fully bandaged
 /obj/item/organ/external/proc/is_bandaged()
 	for(var/datum/wound/W as anything in wounds)
-		if(!W.bandaged)
+		if(!W.is_bandaged())
 			return 0
 	return 1
+
+// checks if any wound on the organ has at least partial bandage coverage
+/obj/item/organ/external/proc/has_bandages()
+	for(var/datum/wound/W as anything in wounds)
+		if(W.bandage_coverage > 0)
+			return TRUE
+	return FALSE
+
+// returns total blood loss per second across all bleeding wounds on this organ
+/obj/item/organ/external/proc/get_bleed_rate()
+	var/total = 0
+	for(var/datum/wound/W as anything in wounds)
+		if(W.bleeding())
+			total += W.bleed_rate
+	return total
+
+// returns total blood loss per second in milliliters across all bleeding wounds on this organ
+/obj/item/organ/external/proc/get_bleed_rate_ml()
+	return BLOOD_UNIT_TO_ML(get_bleed_rate())
 
 // checks if all wounds on the organ are salved
 /obj/item/organ/external/proc/is_salved()
@@ -1391,9 +1410,18 @@ Note that amputating the affected organ does in fact remove the infection from t
 	var/rval = 0
 	status &= ~ORGAN_BLEEDING
 	for(var/datum/wound/W as anything in wounds)
-		rval |= !W.bandaged
+		rval |= !W.is_bandaged()
 		W.bandage()
 	return rval
+
+/obj/item/organ/external/proc/unbandage()
+	for(var/datum/wound/W as anything in wounds)
+		if(W.bandage_coverage > 0)
+			W.bandage_coverage = 0
+			if(W.damage_type != INJURY_TYPE_BURN && W.current_stage <= W.max_bleeding_stage && W.wound_damage() > W.bleed_threshold)
+				W.bleed_rate = max(W.bleed_rate, W.base_bleed_rate)
+	update_damages()
+	bandage_level = possible_bandage_level()
 
 /obj/item/organ/external/proc/salve()
 	var/rval = 0
@@ -1729,11 +1757,12 @@ Note that amputating the affected organ does in fact remove the infection from t
 		if(W.damage_type == DAMAGE_BURN && W.salved)
 			this_wound_desc = "salved [this_wound_desc]"
 		if(W.bleeding())
+			var/bleed_prefix = W.bandage_coverage > 0 ? "partially bandaged, bleeding" : "bleeding"
 			if(W.wound_damage() > W.bleed_threshold)
-				this_wound_desc = "<b>bleeding</b> [this_wound_desc]"
+				this_wound_desc = "<b>[bleed_prefix]</b> [this_wound_desc]"
 			else
-				this_wound_desc = "bleeding [this_wound_desc]"
-		else if(W.bandaged == TRUE)
+				this_wound_desc = "[bleed_prefix] [this_wound_desc]"
+		else if(W.is_bandaged())
 			this_wound_desc = "bandaged [this_wound_desc]"
 		if(W.germ_level > 600)
 			this_wound_desc = "badly infected [this_wound_desc]"
