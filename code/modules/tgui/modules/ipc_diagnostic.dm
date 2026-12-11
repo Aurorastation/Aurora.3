@@ -1,7 +1,7 @@
 /datum/tgui_module/ipc_diagnostic
-	var/mob/patient
+	var/mob/living/carbon/human/patient
 
-/datum/tgui_module/ipc_diagnostic/New(mob/user, mob/target)
+/datum/tgui_module/ipc_diagnostic/New(mob/user, mob/living/carbon/human/target)
 	. = ..()
 	patient = target
 
@@ -98,6 +98,93 @@
 				data["armor_data"] += list(list("key" = key, "status" = armor_damage[key]))
 
 	return data
+
+/datum/tgui_module/ipc_diagnostic/cable
+	var/obj/item/access_cable/connection
+	var/connection_id
+
+/datum/tgui_module/ipc_diagnostic/cable/New(mob/user, mob/living/carbon/human/target, obj/item/access_cable/link)
+	. = ..(user, target)
+	connection = link
+	connection_id = link.chat_connection
+
+/datum/tgui_module/ipc_diagnostic/cable/ui_status(mob/user, datum/ui_state/state)
+	if(QDELETED(patient) || QDELETED(connection) || connection.chat_connection != connection_id || connection.get_cable_peer(user) != patient)
+		return UI_CLOSE
+	if(isipc(patient))
+		var/obj/item/organ/internal/machine/access_port/port = patient.internal_organs_by_name[BP_ACCESS_PORT]
+		if(!port || port.diagnostics_firewall_enabled())
+			return UI_CLOSE
+	return ..()
+
+/datum/tgui_module/ipc_diagnostic/cable/ui_close(mob/user)
+	qdel(src)
+
+/datum/tgui_module/ipc_diagnostic/cable/ui_data(mob/user)
+	if(ui_status(user, GLOB.always_state) == UI_CLOSE)
+		return list()
+	if(isipc(patient))
+		return ..()
+
+	var/list/data = list(
+		"patient_name" = patient.real_name,
+		"machine_ui_theme" = "hephaestus",
+		"diagnostic_mode" = "prosthetic",
+		"limbs" = list(),
+		"organs" = list()
+	)
+	add_cybernetic_diagnostics(data, patient, connection.chat_socket)
+	return data
+
+/proc/get_patient_prosthetics(mob/living/carbon/human/patient)
+	var/list/prosthetics = list()
+	for(var/zone in patient.organs_by_name)
+		var/obj/item/organ/external/prosthetic = patient.organs_by_name[zone]
+		if(prosthetic && BP_IS_ROBOTIC(prosthetic))
+			prosthetics |= prosthetic
+	return prosthetics
+
+/**
+ * Returns whether an internal organ has components the Robotics Interface can
+ * service. This includes assisted organs, which are also visible to the patient monitor.
+ */
+/proc/is_mechatronic_internal_organ(obj/item/organ/internal/organ)
+	return organ && ((organ.status & (ORGAN_ROBOT | ORGAN_ASSISTED)) || organ.robotic >= ROBOTIC_ASSISTED)
+
+/** A prosthetic socket or service jack exposes the wearer's cybernetic network. */
+/proc/add_cybernetic_diagnostics(list/data, mob/living/carbon/human/patient, obj/item/organ/socket)
+	data["connected_zone_name"] = socket.name
+
+	var/list/patient_prosthetics = get_patient_prosthetics(patient)
+	for(var/obj/item/organ/external/prosthetic as anything in patient_prosthetics)
+		data["limbs"] += list(list(
+			"name" = prosthetic.name,
+			"brute_damage" = LIMB_GET_BRUTE_DAMAGE(prosthetic),
+			"burn_damage" = LIMB_GET_BURN_DAMAGE(prosthetic),
+			"max_damage" = prosthetic.max_damage,
+			"foreign_bodies" = get_synthetic_foreign_body_findings(prosthetic)
+		))
+
+	for(var/obj/item/organ/internal/organ in patient.internal_organs)
+		var/obj/item/organ/external/parent = patient.get_organ(organ.parent_organ)
+		var/organ_is_mechatronic = is_mechatronic_internal_organ(organ)
+		if(!parent || (!BP_IS_ROBOTIC(parent) && !organ_is_mechatronic))
+			continue
+		var/list/organ_data = list(
+			"name" = organ.name,
+			"parent_organ" = organ.parent_organ,
+			"location" = parent.name,
+			"desc" = organ.desc,
+			"damage" = organ.get_damage(),
+			"max_damage" = organ.max_damage
+		)
+		if(istype(organ, /obj/item/organ/internal/machine))
+			var/obj/item/organ/internal/machine/machine_organ = organ
+			organ_data["wiring_status"] = machine_organ.wiring.get_status()
+			organ_data["plating_status"] = machine_organ.plating.get_status()
+			organ_data["electronics_status"] = machine_organ.electronics.get_status()
+			organ_data["diagnostics_info"] = machine_organ.get_diagnostics_info()
+		data["organs"] += list(organ_data)
 
 /** Mirrors the body scanner's visibility rules for implants and foreign bodies. */
 /proc/get_synthetic_foreign_body_findings(obj/item/organ/external/limb)

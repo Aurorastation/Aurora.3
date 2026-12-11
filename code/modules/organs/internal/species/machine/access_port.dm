@@ -125,20 +125,25 @@
 	if(internal_port == cable)
 		clear_port()
 
+/obj/item/organ/internal/machine/access_port/proc/diagnostics_firewall_enabled()
+	var/obj/item/organ/internal/machine/posibrain/posibrain = owner?.internal_organs_by_name?[BP_BRAIN]
+	return istype(posibrain) && posibrain.firewall
+
 /obj/item/organ/internal/machine/access_port/cable_interact(obj/item/access_cable/cable, mob/user)
-	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics_unit = owner.internal_organs_by_name[BP_DIAGNOSTICS_SUITE]
+	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics_unit = owner?.internal_organs_by_name?[BP_DIAGNOSTICS_SUITE]
 	if(!diagnostics_unit)
 		to_chat(user, SPAN_WARNING("There is no diagnostics unit!"))
 		return
 
-	var/obj/item/organ/internal/machine/posibrain/posibrain = owner.internal_organs_by_name[BP_BRAIN]
-	if(istype(posibrain))
-		if(posibrain.firewall && !user.stat)
-			to_chat(user, SPAN_MACHINE_WARNING("Firewall block detected. Aborting."))
-			to_chat(diagnostics_unit.owner, SPAN_MACHINE_WARNING("Your firewall has blocked an unrecognized access attempt."))
-			return
+	if(diagnostics_firewall_enabled() && !user.stat)
+		to_chat(user, SPAN_MACHINE_WARNING("Firewall block detected. Aborting."))
+		to_chat(owner, SPAN_MACHINE_WARNING("Your firewall has blocked an unrecognized access attempt."))
+		return
 
-	diagnostics_unit.open_diagnostics(user)
+	if(cable?.get_cable_peer(user) == owner)
+		diagnostics_unit.open_diagnostics(user, cable)
+	else
+		diagnostics_unit.open_diagnostics(user)
 
 /obj/item/access_cable
 	name = "external access cable"
@@ -164,7 +169,7 @@
 	var/mob/living/carbon/human/chat_sender
 	var/mob/living/carbon/human/chat_receiver
 	var/obj/item/organ/chat_socket
-	/// Changes on disconnect so an open message prompt cannot send through a later connection.
+	/// Changes on disconnect to invalidate open message prompts and diagnostics.
 	var/chat_connection = 0
 
 /obj/item/access_cable/Initialize(mapload, atom/movable/cable_source, atom/movable/cable_beam_anchor)
@@ -278,7 +283,7 @@
 	chat_sender = user
 	chat_receiver = patient
 	chat_socket = target
-	if(!get_cable_chat_peer(user))
+	if(!get_cable_peer(user))
 		chat_sender = null
 		chat_receiver = null
 		chat_socket = null
@@ -286,11 +291,11 @@
 
 	RegisterSignals(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(end_cable_chat))
 	for(var/mob/living/carbon/human/participant in list(chat_sender, chat_receiver))
-		if(!length(participant.cable_chat_links))
-			participant.cable_chat_links = list()
-			add_verb(participant, /mob/living/carbon/human/proc/send_cable_message)
-		participant.cable_chat_links |= src
-		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Send Cable Message under Abilities to talk over the link."))
+		if(!length(participant.person_cable_links))
+			participant.person_cable_links = list()
+			add_verb(participant, list(/mob/living/carbon/human/proc/send_cable_message, /mob/living/carbon/human/proc/check_cable_diagnostics))
+		participant.person_cable_links |= src
+		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Check Cable Diagnostics or Send Cable Message under Abilities."))
 	return TRUE
 
 /obj/item/access_cable/proc/end_cable_chat()
@@ -299,10 +304,10 @@
 		return
 
 	for(var/mob/living/carbon/human/participant in list(chat_sender, chat_receiver))
-		participant.cable_chat_links -= src
-		if(!length(participant.cable_chat_links))
-			participant.cable_chat_links = null
-			remove_verb(participant, /mob/living/carbon/human/proc/send_cable_message)
+		participant.person_cable_links -= src
+		if(!length(participant.person_cable_links))
+			participant.person_cable_links = null
+			remove_verb(participant, list(/mob/living/carbon/human/proc/send_cable_message, /mob/living/carbon/human/proc/check_cable_diagnostics))
 
 	UnregisterSignal(chat_socket, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
 	chat_sender = null
@@ -310,7 +315,7 @@
 	chat_socket = null
 	chat_connection++
 
-/obj/item/access_cable/proc/get_cable_chat_peer(mob/living/carbon/human/user)
+/obj/item/access_cable/proc/get_cable_peer(mob/living/carbon/human/user)
 	if(!chat_sender || !chat_receiver || QDELETED(chat_sender) || QDELETED(chat_receiver) || QDELETED(chat_socket) || target != chat_socket || loc != chat_socket)
 		return
 
@@ -454,7 +459,7 @@
 /obj/item/access_cable/synthetic/mechanics_hints()
 	. = ..()
 	. += "To retract this cable into your port, <span class='notice'>activate it in-hand."
-	. += "Connecting to an IPC opens their diagnostics if their firewall allows it. Both people on a live connection can use <span class='notice'>Send Cable Message</span> under Abilities."
+	. += "Connecting to an IPC opens their diagnostics if their firewall allows it. On a live connection, both people can use <span class='notice'>Check Cable Diagnostics</span> or <span class='notice'>Send Cable Message</span> under Abilities."
 
 /obj/item/access_cable/synthetic/attack_self(mob/user, modifiers)
 	if(isipc(user))
@@ -507,21 +512,20 @@
 	access_cable.target_interact(src)
 
 /mob/living/carbon/human
-	/// Built-in access cables available for private messaging, incoming or outgoing.
-	var/list/cable_chat_links
+	/// Incoming and outgoing person-to-person cable connections.
+	var/list/person_cable_links
 
-/mob/living/carbon/human/proc/send_cable_message()
-	set name = "Send Cable Message"
-	set category = "Abilities"
-
+/mob/living/carbon/human/proc/select_person_cable(title)
 	if(incapacitated())
 		return
 
 	var/list/connections = list()
-	for(var/obj/item/access_cable/connection as anything in cable_chat_links)
-		var/mob/living/carbon/human/peer = connection.get_cable_chat_peer(src)
+	var/list/connection_ids = list()
+	for(var/obj/item/access_cable/connection as anything in person_cable_links)
+		var/mob/living/carbon/human/peer = connection.get_cable_peer(src)
 		if(peer)
 			connections["[length(connections) + 1]. [peer] ([connection.target])"] = connection
+			connection_ids[connection] = connection.chat_connection
 
 	if(!length(connections))
 		to_chat(src, SPAN_WARNING("You have no active cable link."))
@@ -529,12 +533,45 @@
 
 	var/choice = connections[1]
 	if(length(connections) > 1)
-		choice = tgui_input_list(src, "Choose a cable link.", "Cable Message", connections)
+		choice = tgui_input_list(src, "Choose a cable link.", title, connections)
 		if(!choice)
 			return
 
 	var/obj/item/access_cable/connection = connections[choice]
-	var/mob/living/carbon/human/recipient = connection?.get_cable_chat_peer(src)
+	if(QDELETED(src) || incapacitated())
+		return
+	if(QDELETED(connection) || connection.chat_connection != connection_ids[connection] || !connection.get_cable_peer(src))
+		to_chat(src, SPAN_WARNING("Your cable link is no longer available."))
+		return
+	return connection
+
+/mob/living/carbon/human/proc/check_cable_diagnostics()
+	set name = "Check Cable Diagnostics"
+	set category = "Abilities"
+
+	var/obj/item/access_cable/connection = select_person_cable("Cable Diagnostics")
+	if(!connection)
+		return
+
+	var/mob/living/carbon/human/patient = connection.get_cable_peer(src)
+	if(isipc(patient))
+		var/obj/item/organ/internal/machine/access_port/port = patient.internal_organs_by_name[BP_ACCESS_PORT]
+		if(port)
+			port.cable_interact(connection, src)
+		return
+
+	var/datum/tgui_module/ipc_diagnostic/cable/diagnostic = new(src, patient, connection)
+	diagnostic.ui_interact(src)
+
+/mob/living/carbon/human/proc/send_cable_message()
+	set name = "Send Cable Message"
+	set category = "Abilities"
+
+	var/obj/item/access_cable/connection = select_person_cable("Cable Message")
+	if(!connection)
+		return
+
+	var/mob/living/carbon/human/recipient = connection.get_cable_peer(src)
 	if(!recipient || recipient.stat == DEAD || !recipient.client)
 		to_chat(src, SPAN_WARNING("No one is responding on that cable link."))
 		return
@@ -544,7 +581,7 @@
 	if(!message || QDELETED(src) || incapacitated())
 		return
 
-	if(QDELETED(connection) || connection.chat_connection != connection_id || connection.get_cable_chat_peer(src) != recipient || recipient.stat == DEAD || !recipient.client)
+	if(QDELETED(connection) || connection.chat_connection != connection_id || connection.get_cable_peer(src) != recipient || recipient.stat == DEAD || !recipient.client)
 		to_chat(src, SPAN_WARNING("Your cable link is no longer available."))
 		return
 
