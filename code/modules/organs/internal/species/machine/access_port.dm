@@ -457,8 +457,8 @@
 
 /obj/item/access_cable/synthetic/mechanics_hints()
 	. = ..()
-	. += "To retract this cable into your port, <span class='notice'>activate it in-hand."
-	. += "After connecting to another person, both people can use <span class='notice'>Check Cable Diagnostics</span> or <span class='notice'>Send Cable Message</span> under Abilities."
+	. += "To retract this cable into your port, " + SPAN_NOTICE("activate it in-hand.")
+	. += "After connecting to another person, both people can use " + SPAN_NOTICE("Check Cable Diagnostics") + " or " + SPAN_NOTICE("Send Cable Message") + " under Abilities."
 
 /obj/item/access_cable/synthetic/attack_self(mob/user, modifiers)
 	if(isipc(user))
