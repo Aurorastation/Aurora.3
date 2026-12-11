@@ -46,11 +46,13 @@
 
 /datum/signal/subspace/proc/send_to_receivers()
 	if(!source.loc)
-		// It's an announcer message, just send it to the horizon's receiver
+		// Announcements originate in nullspace. Find a station receiver that can relay them.
 		for(var/obj/structure/machinery/telecomms/receiver/R in SSmachinery.all_receivers)
-			if(is_station_level(R.z))
-				R.receive_signal(src)
+			if(!is_station_level(R.z) || !R.use_power || !R.is_freq_listening(src))
+				continue
+			if(R.receive_signal(src))
 				return TRUE
+		return FALSE
 
 	var/closest_range = 999999
 	var/list/candidates = list()

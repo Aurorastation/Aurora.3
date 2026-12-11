@@ -239,7 +239,7 @@
 	filled = TRUE
 
 /obj/item/storage/toolbox/lunchbox/schlorrgo
-	name = "patriotic lunchbox"
+	name = "\improper Cool Schlorrgo lunchbox"
 	icon_state = "lunchbox_schlorrgo"
 	item_state = "lunchbox_schlorrgo"
 	desc = "A little lunchbox. This one has a Cool Schlorrgo stamp on \

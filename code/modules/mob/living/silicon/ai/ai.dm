@@ -237,6 +237,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	return ..()
 
 /mob/living/silicon/ai/Destroy()
+	exit_vr()
 	GLOB.cameranet.remove_source(src)
 
 	QDEL_NULL(ai_multi)
@@ -852,13 +853,17 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Augment visual feed with internal sensor overlays"
 	toggle_sensor_mode()
 
+/// Check remote control availability without exposing this file's local flags.
+/mob/living/silicon/ai/proc/can_remote_control()
+	return !check_unable(AI_CHECK_WIRELESS)
+
 /// Retrieves all mobs assigned to REMOTE_AI_ROBOT or REMOTE_AI_MECH and allows the user to select one to control using SSvirtualreality
 /mob/living/silicon/ai/proc/remote_control()
 	set name = "Remote Control"
 	set category = "AI Commands"
 	set desc = "Remotely control any active shells or mechs on your AI network."
 
-	if(check_unable(AI_CHECK_WIRELESS))
+	if(!can_remote_control())
 		return
 
 	// Grab from relevant networks
@@ -873,11 +878,21 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!choice)
 		return
 
-	// Transfer
+	// Recheck availability after the prompt, including location and network membership.
+	if(QDELETED(src) || !client || vr_mob || !can_remote_control())
+		return
+	var/list/available_shells = SSvirtualreality.bound_choices(src, REMOTE_AI_ROBOT)
+	var/list/available_mechs = SSvirtualreality.mech_choices(src, REMOTE_AI_MECH)
 	if(choice in remote_mech)
 		var/mob/living/heavy_vehicle/chosen_mech = remote_mech[choice]
+		if(QDELETED(chosen_mech) || available_mechs[choice] != chosen_mech)
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, chosen_mech.pilots[1]) // the first pilot
 	else
+		if(!(choice in available_shells))
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, choice)
 
 /// AI verb to toggle `hologram_follow`

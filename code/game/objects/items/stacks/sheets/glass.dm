@@ -31,6 +31,9 @@
 	. += ..()
 	if(material?.rod_product)
 		. += "Combining this item with metal rods will create reinforced glass."
+	var/singleton/flooring/flooring = get_build_flooring()
+	if(flooring?.covers_open_space)
+		. += "Apply a sheet to open space to install a glass floor."
 
 /obj/item/stack/material/glass/attack_self(mob/user as mob)
 	construct_window(user)
@@ -117,10 +120,6 @@
 	created_window = /obj/structure/window/reinforced
 	is_reinforced = 1
 	construction_options = list("One Direction", "Full Window", "Windoor")
-
-/obj/item/stack/material/glass/reinforced/assembly_hints(mob/user, distance, is_adjacent)
-	. += ..()
-	. += "Apply a reinforced glass sheet directly to open space to install a glass floor."
 
 /*
  * Wired glass sheets
