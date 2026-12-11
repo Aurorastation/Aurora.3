@@ -296,7 +296,6 @@
 			add_verb(participant, list(/mob/living/carbon/human/proc/send_cable_message, /mob/living/carbon/human/proc/check_cable_diagnostics))
 		participant.person_cable_links |= src
 		to_chat(participant, SPAN_MACHINE_VISION("Cable link established with [participant == user ? patient : user]. Use Check Cable Diagnostics or Send Cable Message under Abilities."))
-	return TRUE
 
 /obj/item/access_cable/proc/end_cable_chat()
 	SIGNAL_HANDLER
@@ -447,8 +446,8 @@
 
 		user.drop_from_inventory(src, get_turf(user))
 		access_port.insert_cable(src, user)
-		if(access_port.internal_port == src && start_cable_chat(user, human))
-			target_interact(user)
+		if(access_port.internal_port == src)
+			start_cable_chat(user, human)
 	else
 		. = ..()
 
@@ -459,7 +458,7 @@
 /obj/item/access_cable/synthetic/mechanics_hints()
 	. = ..()
 	. += "To retract this cable into your port, <span class='notice'>activate it in-hand."
-	. += "Connecting to an IPC opens their diagnostics if their firewall allows it. On a live connection, both people can use <span class='notice'>Check Cable Diagnostics</span> or <span class='notice'>Send Cable Message</span> under Abilities."
+	. += "After connecting to another person, both people can use <span class='notice'>Check Cable Diagnostics</span> or <span class='notice'>Send Cable Message</span> under Abilities."
 
 /obj/item/access_cable/synthetic/attack_self(mob/user, modifiers)
 	if(isipc(user))
@@ -507,6 +506,10 @@
 
 	if(!access_cable.target)
 		to_chat(src, SPAN_WARNING("You need to connect your cable to something first!"))
+		return
+
+	if(istype(access_cable.target, /obj/item/organ/internal/machine/access_port) || access_cable.get_cable_peer(src))
+		to_chat(src, SPAN_NOTICE("Use Check Cable Diagnostics under Abilities to scan the person connected to your cable."))
 		return
 
 	access_cable.target_interact(src)
