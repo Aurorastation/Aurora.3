@@ -356,7 +356,7 @@ SUBSYSTEM_DEF(keyboard_input)
 	if(istext(keybinding_overrides))
 		try
 			saved = json_decode(keybinding_overrides)
-		catch(var/exception/error)
+		catch
 			saved = null
 	else
 		saved = keybinding_overrides
