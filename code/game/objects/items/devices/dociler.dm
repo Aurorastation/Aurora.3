@@ -58,7 +58,9 @@
 
 	loaded = 0
 	icon_state = "decloner0"
-	addtimer(CALLBACK(src, PROC_REF(do_recharge)), 5 MINUTES)
+	var/recharge_mult = 1
+	SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_CONTAINMENT, src, null, &recharge_mult)
+	addtimer(CALLBACK(src, PROC_REF(do_recharge)), max(1 MINUTE, (5 MINUTES) * recharge_mult))
 
 
 /obj/item/dociler/proc/do_recharge()

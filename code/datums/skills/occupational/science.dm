@@ -91,30 +91,34 @@
 	description = "Xenobiology is the study of the research and cataloguing of alien lifeforms. It is necessary not only for the proper detailing of \
 		alien creatures, but also for their processing, such as with slimes. " \
 		+ "Having this skill at least at the \"Trained\" rank is required to extract cores from slimes. " \
-		+ "Ranks in this skill also provide small situational bonuses when interacting with aliens in general."
+		+ "Ranks in this skill improve slime husbandry, core extraction, xenofauna containment and sampling, and cross-species surgery."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_PROFESSIONAL
 	category =  /singleton/skill_category/occupational
 	subcategory = SKILL_SUBCATEGORY_SCIENCE
 	component_type = XENOBIOLOGY_SKILL_COMPONENT
 	skill_level_descriptions = alist(
-		SKILL_LEVEL_UNFAMILIAR = "You have little to no knowledge of Xenobiology",
+		SKILL_LEVEL_UNFAMILIAR = "You have little to no knowledge of Xenobiology.",
 		SKILL_LEVEL_FAMILIAR = "You have a passing experience with Xenobiology.<br>" \
 			+ " - You can recognize what a few wires do in xenobiological sciences hardware by sight.<br>" \
-			+ " - Your melee attacks made against Xenofauna such as Space Carp deal 10% more damage.<br>" \
-			+ " - You harvest one additional part when butchering Xenofauna.<br>" \
-			+ " - You are +2.5% more likely to succeed when performing surgery on a patient that is a different species than your own.<br>" \
-			+ " - You can perform surgeries 5% faster on a patient that is a different species than your own.",
+			+ " - Feeding slimes builds friendship faster, slimes obey your voice commands at lower friendship, and you are +15% more likely to wrestle feeding slimes off.<br>" \
+			+ " - Examining slimes reveals their hunger, growth readiness, and agitation state.<br>" \
+			+ " - You operate Slime Core Extractors and Stasis Cages 15% faster, and Docilers recharge 15% faster.<br>" \
+			+ " - You collect +1 bonus reagent unit when milking xenofauna, +5 bonus tissue volume when sampling fauna, +10% melee damage against Xenofauna, and +1 additional part when butchering Xenofauna.<br>" \
+			+ " - You are +2.5% more likely to succeed and 5% faster when performing surgery on a patient of a different species.",
 		SKILL_LEVEL_TRAINED = "You have a moderate experience with Xenobiology.<br>" \
-			+ " - You can recognize what several wires do in xenobiological sciences hardware by sight.<br>" \
-			+ " - Your melee attacks made against Xenofauna such as Space Carp deal 15% more damage.<br>" \
-			+ " - You harvest two additional parts when butchering Xenofauna.<br>" \
-			+ " - You are +5% more likely to succeed when performing surgery on a patient that is a different species than your own. <br>" \
-			+ " - You can perform surgeries 10% faster on a patient that is a different species than your own.",
+			+ " - You can recognize what several wires do in xenobiological sciences hardware by sight, and can manually extract cores from dead slimes.<br>" \
+			+ " - You can soothe agitated non-rabid slimes on help intent, command slimes to stop without losing friendship, and wrestle feeding slimes off +30% more reliably.<br>" \
+			+ " - Slime Scanners display exact core counts, discipline, agitation, and bonded friend counts.<br>" \
+			+ " - You operate Slime Core Extractors and Stasis Cages 30% faster, have a 10% chance to recover an extra slime core, gain +1 bonus use from Extract Enhancers, and Docilers recharge 30% faster.<br>" \
+			+ " - You collect +2 bonus reagent units when milking xenofauna, +10 bonus tissue volume when sampling fauna, +15% melee damage against Xenofauna, and +2 additional parts when butchering Xenofauna.<br>" \
+			+ " - You are +5% more likely to succeed and 10% faster when performing surgery on a patient of a different species.",
 		SKILL_LEVEL_PROFESSIONAL = "You have extensive experience with Xenobiology.<br>" \
+			+ " - Grants the <b>Bond / Command Xenofauna</b> active ability, allowing you to bond with one subdued or dociled tameable xenofauna creature as a defensive companion that follows your orders.<br>" \
 			+ " - You can recognize what many wires do in xenobiological sciences hardware by sight.<br>" \
-			+ " - Your melee attacks made against Xenofauna such as Space Carp deal 20% more damage.<br>" \
-			+ " - You harvest three additional parts when butchering Xenofauna.<br>" \
-			+ " - You are +7.5% more likely to succeed when performing surgery on a patient that is a different species than your own.<br>" \
-			+ " - You can perform surgeries 15% faster on a patient that is a different species than your own.",
+			+ " - Slimes you feed gain +2 bonus friendship, never lose friendship with you while starving, and you wrestle feeding slimes off +45% more reliably.<br>" \
+			+ " - Slime Scanners display raw mutation chance and body temperature safety margins.<br>" \
+			+ " - You operate Slime Core Extractors and Stasis Cages 45% faster, have a 25% chance to recover an extra slime core, gain +2 bonus uses from Extract Enhancers, and Docilers recharge 50% faster.<br>" \
+			+ " - You collect +3 bonus reagent units when milking xenofauna, +15 bonus tissue volume when sampling fauna, +20% melee damage against Xenofauna, and +3 additional parts (plus bonus products) when butchering Xenofauna.<br>" \
+			+ " - You are +7.5% more likely to succeed and 15% faster when performing surgery on a patient of a different species.",
 	)

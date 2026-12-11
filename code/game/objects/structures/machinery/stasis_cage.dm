@@ -98,7 +98,9 @@
 		return
 
 	user.visible_message(SPAN_NOTICE("[user] begins undoing the locks and latches on \the [src]."))
-	if(do_after(user, 2 SECONDS, src))
+	var/delay_mult = 1
+	SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_CONTAINMENT, src, &delay_mult, null)
+	if(do_after(user, max(0.5 SECONDS, (2 SECONDS) * delay_mult), src))
 		user.visible_message(SPAN_NOTICE("[user] releases \the [contained] from \the [src]!"))
 		release()
 
@@ -254,7 +256,9 @@
 	user.visible_message(SPAN_NOTICE("\The [user] begins stuffing \the [target] into \the [src]."), SPAN_NOTICE("You begin stuffing \the [target] into \the [src]."))
 	playsound(src, 'sound/machines/AirlockClose.ogg', 100)
 	add_fingerprint(user)
-	if (do_after(user, 2 SECONDS, src))
+	var/delay_mult = 1
+	SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_CONTAINMENT, src, &delay_mult, null)
+	if (do_after(user, max(0.5 SECONDS, (2 SECONDS) * delay_mult), src))
 		if(QDELETED(target) || contained || broken || !use_power)
 			return
 		if(target.buckled_to)

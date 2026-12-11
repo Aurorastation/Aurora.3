@@ -218,6 +218,16 @@
 #define COMSIG_FORENSICS_COLLECT_SAMPLE "forensics_collect_sample"
 /// Signal raised on a mob attempting to examine a sample in a microscope: (obj/structure/machinery/microscope/microscope, &cancelled, &delay)
 #define COMSIG_FORENSICS_USE_MICROSCOPE "forensics_use_microscope"
+
+// Xenobiology Skill Signals
+/// Signal raised on a mob interacting with or feeding a slime: (mob/living/carbon/slime/slime, &friendship_bonus, &wrestle_bonus, &calm_bonus)
+#define COMSIG_XENOBIO_SLIME_HANDLING "xenobio_slime_handling"
+/// Signal raised on a mob extracting or enhancing slime cores: (atom/source, &speed_mult, &bonus_core_chance, &extra_enhancer_uses)
+#define COMSIG_XENOBIO_SLIME_EXTRACT "xenobio_slime_extract"
+/// Signal raised on a mob operating xenofauna containment or dociler gear: (atom/target, &delay_mult, &recharge_mult)
+#define COMSIG_XENOBIO_FAUNA_CONTAINMENT "xenobio_fauna_containment"
+/// Signal raised on a mob milking or sampling xenofauna: (atom/target, &yield_bonus, &sample_bonus)
+#define COMSIG_XENOBIO_FAUNA_HARVEST "xenobio_fauna_harvest"
 /// Signal raised on a mob initiating a DNA analyzer scan: (obj/structure/machinery/dnaforensics/scanner, &rate_multiplier)
 #define COMSIG_FORENSICS_USE_DNASCANNER "forensics_use_dnascanner"
 /// Signal raised on a mob attempting to scan a body part with an autopsy scanner: (mob/living/carbon/human/target, obj/item/organ/external/limb, &cancelled, &require_open_limb)

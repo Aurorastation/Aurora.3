@@ -297,9 +297,13 @@
 /mob/living/carbon/slime/attack_hand(mob/living/carbon/human/M as mob)
 	..()
 
+	var/wrestle_bonus = 0
+	var/calm_bonus = 0
+	SEND_SIGNAL(M, COMSIG_XENOBIO_SLIME_HANDLING, src, null, &wrestle_bonus, &calm_bonus)
+
 	if(victim)
 		if(victim == M)
-			if(prob(60))
+			if(prob(max(5, 60 - wrestle_bonus)))
 				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off!"))
 				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
@@ -320,7 +324,7 @@
 			return
 
 		else
-			if(prob(30))
+			if(prob(max(5, 30 - wrestle_bonus)))
 				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off of [victim]!"))
 				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
@@ -347,6 +351,12 @@
 	switch(M.a_intent)
 		if(I_HELP)
 			help_shake_act(M)
+			if(calm_bonus && !rabid && (attacked > 0 || target) && !client && stat != DEAD)
+				if(prob(calm_bonus))
+					attacked = max(0, attacked - 15)
+					target = null
+					discipline = min(discipline + 1, 5)
+					to_chat(M, SPAN_NOTICE("You gently soothe \the [src], calming its agitation."))
 
 		if(I_GRAB)
 			if(M == src || anchored)
