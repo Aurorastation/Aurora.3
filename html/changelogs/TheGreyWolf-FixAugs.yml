@@ -1,0 +1,6 @@
+author: TheGreyWolf
+
+delete-after: True
+
+changes:
+  - bugfix: "Several augs and IPC abilities that doesn't require using hands, can now be mentally activated when prone or restrained."
