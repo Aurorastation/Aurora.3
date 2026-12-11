@@ -10,6 +10,7 @@
 	S["toggles_secondary"] >> pref.toggles_secondary
 	S["lobby_music_vol"] >> pref.lobby_music_vol
 	S["looping_sound_volume"] >> pref.looping_sound_volume
+	S["keybinding_overrides"] >> pref.keybinding_overrides
 
 /datum/category_item/player_setup_item/player_global/settings/save_preferences(var/savefile/S)
 	S["lastchangelog"]    << pref.lastchangelog
@@ -19,6 +20,7 @@
 	S["toggles_secondary"] << pref.toggles_secondary
 	S["lobby_music_vol"] << pref.lobby_music_vol
 	S["looping_sound_volume"] << pref.looping_sound_volume
+	S["keybinding_overrides"] << pref.keybinding_overrides
 
 /datum/category_item/player_setup_item/player_global/settings/gather_load_query()
 	return list(
@@ -30,7 +32,8 @@
 				"sfx_toggles",
 				"toggles_secondary",
 				"lobby_music_vol",
-				"looping_sound_volume"
+				"looping_sound_volume",
+				"keybinding_overrides"
 			),
 			"args" = list("ckey")
 		)
@@ -50,6 +53,7 @@
 			"toggles_secondary",
 			"lobby_music_vol",
 			"looping_sound_volume",
+			"keybinding_overrides",
 		)
 	)
 
@@ -62,10 +66,12 @@
 		"sfx_toggles" = pref.sfx_toggles,
 		"toggles_secondary" = pref.toggles_secondary,
 		"lobby_music_vol" = pref.lobby_music_vol,
-		"looping_sound_volume" = pref.looping_sound_volume
+		"looping_sound_volume" = pref.looping_sound_volume,
+		"keybinding_overrides" = json_encode(pref.keybinding_overrides)
 	)
 
 /datum/category_item/player_setup_item/player_global/settings/sanitize_preferences(var/sql_load = 0)
+	pref.sanitize_keybinding_overrides()
 	if (sql_load)
 		pref.current_character = text2num(pref.current_character)
 		pref.current_character = validate_current_character()
