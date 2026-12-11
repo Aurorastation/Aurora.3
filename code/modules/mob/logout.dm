@@ -1,5 +1,6 @@
 /mob/Logout()
 	SHOULD_CALL_PARENT(TRUE)
+	client?.reset_held_keys()
 	SEND_SIGNAL(src, COMSIG_MOB_LOGOUT)
 
 	//TGUI

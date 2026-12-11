@@ -431,6 +431,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	prefs.client = src					// Safety reasons here.
 	prefs.last_ip = address				//these are gonna be used for banning
 	prefs.last_id = computer_id			//these are gonna be used for banning
+	refresh_keybindings()
 	if (byond_version >= 511 && prefs.clientfps)
 		fps = prefs.clientfps
 
@@ -551,6 +552,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	reset_held_keys()
 	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
