@@ -1,5 +1,0 @@
-author: "TheGreyWolf"
-delete-after: True
-changes:
-  - bugfix: "Chainsaw cutting sparks no longer flash and blind the operator."
-  - bugfix: "Airlocks cut open with a chainsaw now break and stop closing automatically."
