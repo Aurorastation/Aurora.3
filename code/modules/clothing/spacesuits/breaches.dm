@@ -212,7 +212,7 @@
 
 		var/mob/living/carbon/human/wearer = loc
 		if(istype(wearer) && wearer.wear_suit == src)
-			to_chat(user, SPAN_WARNING("How do you intend to patch a voidsuit while someone is wearing it?"))
+			to_chat(user, SPAN_WARNING("[wearer == user ? "Take off your voidsuit" : "Have them remove their voidsuit"] before making permanent repairs. You can use tape to seal breaches while it is worn."))
 			return
 
 		if(!burn_damage)
@@ -229,7 +229,7 @@
 
 		var/mob/living/carbon/human/wearer = loc
 		if(istype(wearer) && wearer.wear_suit == src)
-			to_chat(user, SPAN_WARNING("How do you intend to patch a voidsuit while someone is wearing it?"))
+			to_chat(user, SPAN_WARNING("[wearer == user ? "Take off your voidsuit" : "Have them remove their voidsuit"] before making permanent repairs. You can use tape to seal breaches while it is worn."))
 			return
 
 		if(!brute_damage)
@@ -282,7 +282,7 @@
 	calc_breach_damage()
 	playsound(src, SFX_RIP, 25)
 
-/obj/item/clothing/suit/space/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+/obj/item/clothing/suit/space/condition_hints(mob/user, distance, is_adjacent)
 	. = ..()
 	if(can_breach && breaches && breaches.len)
 		for(var/datum/breach/B in breaches)

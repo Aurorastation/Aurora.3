@@ -121,14 +121,16 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 /obj/item/clothing/condition_hints(mob/user, distance, is_adjacent)
 	. = ..()
+	if(damaged_clothes == CLOTHING_SHREDDED)
+		. += SPAN_DANGER("\The [src] is shredded and provides no protection until it is repaired.")
+
+/obj/item/clothing/feedback_hints(mob/user, distance, is_adjacent)
+	. = ..()
 	var/singleton/material/garment_material = get_material()
 	if(!garment_material)
 		garment_material = SSmaterials.get_material_by_id(default_material, FALSE)
 	if(garment_material)
-		. += SPAN_NOTICE("You see that this garment is made of [garment_material.display_name]")
-
-	if(damaged_clothes == CLOTHING_SHREDDED)
-		. += SPAN_DANGER("\The [src] is shredded and provides no protection until it is repaired.")
+		. += "You see that this garment is made of [garment_material.display_name]."
 
 //Updates the icons of the mob wearing the clothing item, if any.
 /obj/item/clothing/proc/update_clothing_icon()
@@ -375,6 +377,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	damaged_clothes = CLOTHING_SHREDDED
 	name_before_shredding = name
 	name = "shredded [name]"
+	if(in_inventory && ismob(loc))
+		update_destroyed_icon(TRUE)
 	refresh_damage_overlay()
 
 /obj/item/clothing/proc/get_repair_maxhealth()
@@ -448,6 +452,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 				return
 			name = name_before_shredding
 			name_before_shredding = null
+			update_destroyed_icon(FALSE)
 		var/damage_threshold = should_use_health ? repair_maxhealth * 0.4 : repair_maxhealth
 		damaged_clothes = health < repair_maxhealth && health <= damage_threshold ? CLOTHING_DAMAGED : CLOTHING_PRISTINE
 	refresh_damage_overlay()
@@ -472,7 +477,6 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	refresh_damage_overlay()
 
 /obj/item/clothing/proc/refresh_damage_overlay()
-	update_destroyed_icon()
 	var/icon/new_overlay
 	if(damaged_clothes != CLOTHING_PRISTINE)
 		var/static/list/damage_icons = list()

@@ -224,9 +224,6 @@
 	var/charge_failure_message = " cannot be recharged."
 	var/held_maptext
 
-	/// Whether the destroyed marker is on this item's inventory icon.
-	var/showing_destroyed_icon = FALSE
-
 	var/cleaving = FALSE
 
 	/// Length of tiles it can reach, 1 is adjacent.
@@ -306,30 +303,20 @@
 		AddOverlays(overlay_image(icon,"[icon_state]_[worn_overlay]", flags=RESET_COLOR)) //add the overlay w/o coloration of the original sprite
 	if(has_accents)
 		AddOverlays(overlay_image(icon, "[icon_state]_acc", accent_color, accent_flags))
-	update_destroyed_icon()
 
 /obj/item/update_health()
 	. = ..()
-	update_destroyed_icon()
+	if(in_inventory && ismob(loc) && isnum(health))
+		update_destroyed_icon(is_destroyed())
 
 /obj/item/proc/is_destroyed()
 	return isnum(health) && health <= 0
 
-/obj/item/proc/update_destroyed_icon()
-	var/show_destroyed_icon = in_inventory && ismob(loc) && is_destroyed()
-	if(show_destroyed_icon == showing_destroyed_icon)
-		return
+/obj/item/proc/update_destroyed_icon(show_icon)
 	var/static/image/destroyed_icon = overlay_image('icons/effects/item_damage.dmi', "destroyed_icon", flags = RESET_COLOR | RESET_ALPHA, layer = HUD_ITEM_LAYER + 0.1)
-	showing_destroyed_icon = show_destroyed_icon
-	if(show_destroyed_icon)
+	CutOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
+	if(show_icon)
 		AddOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
-	else
-		CutOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
-
-/obj/item/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
-	. = ..()
-	if(showing_destroyed_icon && !ismob(loc))
-		update_destroyed_icon()
 
 /obj/item/device
 	pickup_sound = 'sound/items/pickup/device.ogg'
@@ -590,7 +577,8 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED, user)
 	in_inventory = FALSE
-	update_destroyed_icon()
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 
 	if(user)
 		SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
@@ -652,6 +640,8 @@
 	if(zoom)
 		zoom(user)
 	SEND_SIGNAL(src, COMSIG_ITEM_REMOVE, src)
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 
 ///Called just as an item is picked up (loc is not yet changed)
 /obj/item/proc/pickup(mob/user)
@@ -673,6 +663,8 @@
 // called when this item is added into a storage item, which is passed on as S. The loc variable is already set to the storage item.
 /obj/item/proc/on_enter_storage(obj/item/storage/S as obj)
 	in_storage = TRUE
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 	return
 
 // called when "found" in pockets and storage items. Returns 1 if the search should end.
@@ -715,7 +707,8 @@
 	equip_slot = slot
 	if(user.client)	user.client.screen |= src
 	in_inventory = TRUE
-	update_destroyed_icon()
+	if(is_destroyed())
+		update_destroyed_icon(TRUE)
 
 	if(!initial)
 		var/mob/living/L = astype(user)
@@ -1371,6 +1364,8 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 /obj/item/throw_at()
 	..()
 	in_inventory = FALSE
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 	if(item_flags & ITEM_FLAG_HELD_MAP_TEXT)
 		check_maptext()
 
