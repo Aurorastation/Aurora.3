@@ -1,10 +1,8 @@
-author: Batrachophrenoboocosmomachia
+author: Batrachophrenoboocosmomachia, geeves
 delete-after: True
 changes:
-  - refactor: "Ports plane cube from the tg human suffering multiz rework (tg#69115)."
-  - refactor: "Ports update_appearance() atom rendering pipeline from tgstation (PR unknown; antiquity?)."
-  - refactor: "Consolidates sight updates (changes to glasses, nvgs, organs, etc.) to single update_sight()."
-  - rscdel: "Retires the z-mimic/zcopy subsystem."
-  - rscdel: "Retires the icon_update subsystem."
-  - rscadd: "Updates and adds many object emissive overlays."
-  - rscadd: "Updates holopad holograms to use snazzy new (old) filter overlays."
+  - refactor: "Ported the multilevel renderer from tgstation/tgstation#69115. Open shafts show the deck below with its lighting and shadows."
+  - qol: "Reduced the blur when looking through open shafts to half its previous strength at each depth, making lower decks easier to see."
+  - code_imp: "Reduced rendering work in multilevel views by sharing gas particle textures and skipping unused rendering layers."
+  - refactor: "Ported tgstation's appearance update system and consolidated how vision updates when changing glasses, night vision equipment, or organs."
+  - rscadd: "Updated glow effects on machinery and other objects, and refreshed the appearance of holopad holograms."
