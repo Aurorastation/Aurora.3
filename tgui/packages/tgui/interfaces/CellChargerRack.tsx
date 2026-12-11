@@ -14,20 +14,40 @@ import { Window } from '../layouts';
 type Cell = {
   name: string;
   charge: number;
+  capacity: number;
+  eta: number;
   charging: BooleanLike;
+  full: BooleanLike;
+  faulty: BooleanLike;
+  can_prioritize: BooleanLike;
   ref: string;
 };
+
+type ChargeMode = 'sequential' | 'simultaneous';
 
 type CellChargerRackData = {
   cells: Cell[];
   max_cells: number;
+  mode: ChargeMode;
   operational: BooleanLike;
-  current_cell_eta: number;
+  faulty_count: number;
+  next_full_eta: number;
   all_cells_eta: number;
 };
 
 export const CellChargerRack = (props) => {
   const { act, data } = useBackend<CellChargerRackData>();
+  const simultaneous = data.mode === 'simultaneous';
+
+  const summaryEta = (seconds: number) => {
+    if (data.cells.length === 0) {
+      return 'No cells loaded';
+    }
+    if (seconds === 0) {
+      return data.faulty_count > 0 ? 'Nothing left to charge' : 'Charged';
+    }
+    return formatEta(seconds, data.operational);
+  };
 
   return (
     <Window>
@@ -35,26 +55,56 @@ export const CellChargerRack = (props) => {
         {!data.operational && (
           <NoticeBox danger>The charger is not operational.</NoticeBox>
         )}
-        <Section title="Estimated Time Remaining">
+        <Section title="Charging">
           <LabeledList>
-            <LabeledList.Item label="Current Cell">
-              {formatEta(
-                data.current_cell_eta,
-                data.operational,
-                data.cells.length,
-              )}
+            <LabeledList.Item label="Mode">
+              <Button
+                icon="list-ol"
+                selected={!simultaneous}
+                tooltip="Charge one cell at a time, at full power."
+                onClick={() => act('set_mode', { mode: 'sequential' })}
+              >
+                Sequential
+              </Button>
+              <Button
+                icon="layer-group"
+                selected={simultaneous}
+                tooltip="Split power between all unfinished cells."
+                onClick={() => act('set_mode', { mode: 'simultaneous' })}
+              >
+                Simultaneous
+              </Button>
+            </LabeledList.Item>
+            <LabeledList.Item
+              label={simultaneous ? 'Next Full' : 'Current Cell'}
+            >
+              {summaryEta(data.next_full_eta)}
             </LabeledList.Item>
             <LabeledList.Item label="All Cells">
-              {formatEta(
-                data.all_cells_eta,
-                data.operational,
-                data.cells.length,
-              )}
+              {summaryEta(data.all_cells_eta)}
             </LabeledList.Item>
           </LabeledList>
         </Section>
         <Section
           title={`Stored Batteries (${data.cells.length}/${data.max_cells})`}
+          buttons={
+            <>
+              <Button
+                icon="eject"
+                disabled={!data.cells.some((cell) => cell.full)}
+                onClick={() => act('eject_charged')}
+              >
+                Eject Charged
+              </Button>
+              <Button
+                icon="eject"
+                disabled={data.cells.length === 0}
+                onClick={() => act('eject_all')}
+              >
+                Eject All
+              </Button>
+            </>
+          }
         >
           {data.cells.length === 0 ? (
             <Box color="label">The rack is empty.</Box>
@@ -77,13 +127,28 @@ export const CellChargerRack = (props) => {
                         {cell.name}: {cell.charge.toFixed(1)}%
                         {cell.charging ? ' (Charging)' : ''}
                       </ProgressBar>
+                      <Box color={cell.faulty ? 'bad' : 'label'}>
+                        {cell.capacity} J &middot;{' '}
+                        {cellStatus(cell, data.operational)}
+                      </Box>
                     </Stack.Item>
+                    {!simultaneous && (
+                      <Stack.Item>
+                        <Button
+                          icon="arrow-up"
+                          tooltip="Charge this one next"
+                          disabled={!cell.can_prioritize}
+                          onClick={() => act('prioritize', { ref: cell.ref })}
+                        />
+                      </Stack.Item>
+                    )}
                     <Stack.Item>
                       <Button
                         icon="eject"
-                        content="Eject"
                         onClick={() => act('eject', { ref: cell.ref })}
-                      />
+                      >
+                        Eject
+                      </Button>
                     </Stack.Item>
                   </Stack>
                 </Stack.Item>
@@ -96,18 +161,19 @@ export const CellChargerRack = (props) => {
   );
 };
 
-const formatEta = (
-  seconds: number,
-  operational: BooleanLike,
-  cellCount: number,
-) => {
-  if (cellCount === 0) {
-    return 'No cells loaded';
-  }
-  if (seconds === 0) {
+const cellStatus = (cell: Cell, operational: BooleanLike) => {
+  if (cell.full) {
     return 'Charged';
   }
+  if (cell.faulty) {
+    return 'Not accepting charge';
+  }
+  return operational
+    ? `Full in ${formatDuration(cell.eta)}`
+    : formatEta(cell.eta, operational);
+};
 
+const formatEta = (seconds: number, operational: BooleanLike) => {
   const duration = formatDuration(seconds);
   return operational ? duration : `Paused (${duration} remaining)`;
 };
