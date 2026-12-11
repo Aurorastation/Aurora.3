@@ -40868,16 +40868,6 @@
 /obj/structure/machinery/power/apc/south,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/wing/port/near)
-"fjJ" = (
-/obj/structure/table/steel,
-/obj/structure/machinery/power/outlet{
-	pixel_y = 3
-	},
-/obj/effect/floor_decal/corner_wide/seafoam{
-	dir = 6
-	},
-/turf/simulated/floor/tiled/white,
-/area/horizon/medical/reception)
 "fjK" = (
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
@@ -66020,6 +66010,7 @@
 /area/merchant_station/warehouse)
 "ixx" = (
 /obj/structure/table/reinforced/steel,
+/obj/item/communicator_landline/engineering,
 /turf/simulated/floor/tiled/full,
 /area/horizon/engineering/lobby)
 "ixy" = (
@@ -71616,6 +71607,20 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/checkpoint2)
+"jjy" = (
+/obj/structure/table/steel,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
+/obj/effect/floor_decal/corner_wide/seafoam{
+	dir = 6
+	},
+/obj/item/pen{
+	pixel_x = 9
+	},
+/obj/item/communicator_landline/medical,
+/turf/simulated/floor/tiled/white,
+/area/horizon/medical/reception)
 "jjz" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -75418,8 +75423,12 @@
 	dir = 10
 	},
 /obj/structure/table/standard,
-/obj/item/flora/pottedplant_small,
+/obj/item/flora/pottedplant_small{
+	pixel_x = -8;
+	pixel_y = -1
+	},
 /obj/structure/machinery/alarm/west,
+/obj/item/communicator_landline/science,
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/lab)
 "jIC" = (
@@ -103460,6 +103469,31 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/storage/eva)
+"nlh" = (
+/obj/structure/machinery/newscaster/north,
+/obj/structure/filingcabinet/filingcabinet{
+	pixel_x = 10;
+	pixel_y = 1
+	},
+/obj/structure/machinery/papershredder{
+	pixel_x = -6
+	},
+/obj/effect/floor_decal/corner/dark_blue/full{
+	dir = 1
+	},
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/machinery/ringer/east/security_lobby{
+	pixel_x = 10
+	},
+/obj/effect/map_effect/marker/access/req_one/security,
+/obj/item/communicator_landline/security{
+	pixel_x = -7;
+	pixel_y = 8
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/security/office)
 "nlk" = (
 /obj/structure/railing/mapped,
 /obj/effect/floor_decal/spline/plain/grey{
@@ -128362,27 +128396,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_1/central)
-"qxv" = (
-/obj/structure/machinery/newscaster/north,
-/obj/structure/filingcabinet/filingcabinet{
-	pixel_x = 10;
-	pixel_y = 1
-	},
-/obj/structure/machinery/papershredder{
-	pixel_x = -6
-	},
-/obj/effect/floor_decal/corner/dark_blue/full{
-	dir = 1
-	},
-/obj/structure/machinery/light{
-	dir = 4
-	},
-/obj/structure/machinery/ringer/east/security_lobby{
-	pixel_x = 10
-	},
-/obj/effect/map_effect/marker/access/req_one/security,
-/turf/simulated/floor/tiled,
-/area/horizon/security/office)
 "qxA" = (
 /obj/structure/grille,
 /obj/structure/machinery/door/blast/shutters/open{
@@ -147149,6 +147162,7 @@
 	pixel_y = 2;
 	pixel_x = 5
 	},
+/obj/item/communicator_landline/operations,
 /turf/simulated/floor/tiled,
 /area/horizon/operations/office)
 "sMb" = (
@@ -150780,6 +150794,7 @@
 	pixel_y = 5
 	},
 /obj/structure/table/reinforced/steel,
+/obj/item/communicator_landline/command,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/command/bridge/controlroom)
 "tjY" = (
@@ -153942,6 +153957,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/autopsy_laboratory)
+"tEF" = (
+/obj/structure/table/stone/marble,
+/obj/structure/machinery/door/blast/shutters{
+	id = "kitchen_counter_shutter";
+	dir = 8
+	},
+/obj/item/communicator_landline/service,
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/service/kitchen)
 "tEG" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -286513,7 +286537,7 @@ eVB
 tcF
 axc
 qWy
-fjJ
+jjy
 twG
 fTt
 oLK
@@ -290397,7 +290421,7 @@ cFl
 lQT
 alT
 knZ
-jPz
+tEF
 wxI
 tXB
 utM
@@ -294225,7 +294249,7 @@ eIg
 eZH
 usa
 mXT
-qxv
+nlh
 uac
 mvS
 pNh

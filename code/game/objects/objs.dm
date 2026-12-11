@@ -330,6 +330,8 @@
 	return level == 1
 
 /obj/proc/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
+	if(ismob(M))
+		SEND_SIGNAL(src, COMSIG_OBJ_HEAR_TALK, M, text, verb, speaking)
 	if(talking_atom)
 		talking_atom.catchMessage(text, M)
 
