@@ -142,7 +142,7 @@ Class Procs:
 	var/parts_power_usage = 0
 
 	var/uid
-	var/panel_open = 0
+	var/panel_open = FALSE
 	var/global/gl_uid = 1
 	/// Can the machine be interacted with while de-powered?
 	var/interact_offline = FALSE

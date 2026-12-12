@@ -132,6 +132,8 @@
 		frequency = new_frequency
 		radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
 
+// ------ Airlock sensor
+
 /obj/structure/machinery/airlock_sensor
 	name = "airlock sensor"
 	icon = 'icons/obj/airlock_machines.dmi'
@@ -148,12 +150,45 @@
 
 	var/datum/radio_frequency/radio_connection
 
-	var/on = 1
+	var/on = TRUE
 	var/alert = 0
 	var/previousPressure
 
+	/// Prevents deconstruction steps, TRUE by default. Gets overriden in initialize if it was built by players.
+	/// Acts as an OOC protection for mapped-in instances.
+	var/deconstruction_protected = TRUE
+	var/buildstage = 1
+
+/obj/structure/machinery/airlock_sensor/Initialize(mapload, dir, building = 0)
+	. = ..()
+	set_frequency(frequency)
+	if(SSradio)
+		set_frequency(frequency)
+
+	if(!building)
+		return
+
+	if(dir)
+		src.set_dir(dir)
+	deconstruction_protected = FALSE
+	on = FALSE
+	buildstage = 0
+	panel_open = TRUE
+	pixel_x = ((dir & (NORTH|SOUTH)) ? 0 : (dir == EAST ? 22 : -22))
+	pixel_y = ((dir & (NORTH|SOUTH)) ? (dir == NORTH ? 32 : -19) : 0)
+
+/obj/structure/machinery/airlock_sensor/Destroy()
+	if(SSradio)
+		SSradio.remove_object(src,frequency)
+	return ..()
+
+/obj/structure/machinery/airlock_sensor/proc/set_frequency(new_frequency)
+	SSradio.remove_object(src, frequency)
+	frequency = new_frequency
+	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
+
 /obj/structure/machinery/airlock_sensor/update_icon()
-	if(on)
+	if(on && !panel_open)
 		if(alert)
 			icon_state = "airlock_sensor_alert"
 		else
@@ -163,10 +198,56 @@
 
 /obj/structure/machinery/airlock_sensor/attackby(obj/item/attacking_item, mob/user)
 	//Swiping ID on the access button
-	if (attacking_item.GetID())
+	if(attacking_item.GetID())
 		attack_hand(user)
 		return TRUE
-	return ..()
+
+	if(deconstruction_protected)
+		to_chat(user, SPAN_WARNING("You cannot seem to get past the anti-tampering protections of this device!"))
+		return ..()
+
+	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
+		on = !on
+		update_icon()
+		balloon_alert(user, "panel [panel_open ? "opened" : "closed"]")
+		return
+
+	if(!panel_open)
+		balloon_alert(user, "you need the panel open first")
+		return ..()
+
+	switch(buildstage)
+		if(1)
+			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
+				var/obj/item/multitool/MT = attacking_item
+				MT.set_buffer(src)
+				to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
+				return
+
+			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
+				balloon_alert(user, "cables removed")
+				new/obj/item/stack/cable_coil(get_turf(src), 5)
+				playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
+				buildstage = 0
+				return
+
+		if(0)
+			if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
+				var/obj/item/stack/cable_coil/C = attacking_item
+				if (C.use(5))
+					balloon_alert(user, "cables inserted")
+					buildstage = 1
+				else
+					balloon_alert(user, "insufficient cables, at least 5 needed")
+				return TRUE
+
+			else if(attacking_item.tool_behaviour == TOOL_WRENCH)
+				to_chat(user, "You remove the \the [src] assembly from the wall!")
+				var/turf/T = get_turf(src)
+				new /obj/item/frame/airlock_sensor(T)
+				attacking_item.play_tool_sound(T, 50)
+				qdel(src)
+				return TRUE
 
 /obj/structure/machinery/airlock_sensor/attack_hand(mob/user)
 	add_fingerprint(usr)
@@ -202,27 +283,15 @@
 
 			update_icon()
 
-/obj/structure/machinery/airlock_sensor/proc/set_frequency(new_frequency)
-	SSradio.remove_object(src, frequency)
-	frequency = new_frequency
-	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
-
-/obj/structure/machinery/airlock_sensor/Initialize()
-	. = ..()
-	set_frequency(frequency)
-	if(SSradio)
-		set_frequency(frequency)
-
-/obj/structure/machinery/airlock_sensor/Destroy()
-	if(SSradio)
-		SSradio.remove_object(src,frequency)
-	return ..()
+// ------ Airlock sensor subtypes
 
 /obj/structure/machinery/airlock_sensor/airlock_interior
 	command = "cycle_interior"
 
 /obj/structure/machinery/airlock_sensor/airlock_exterior
 	command = "cycle_exterior"
+
+// ------ Access button
 
 /obj/structure/machinery/access_button
 	name = "access button"
@@ -239,11 +308,47 @@
 
 	var/datum/radio_frequency/radio_connection
 
-	var/on = 1
+	var/on = TRUE
 
+	/// Prevents deconstruction steps, TRUE by default. Gets overriden in initialize if it was built by players.
+	/// Acts as an OOC protection for mapped-in instances.
+	var/deconstruction_protected = TRUE
+	var/buildstage = 1
+
+
+/obj/structure/machinery/access_button/Initialize(mapload, dir, building = 0)
+	. = ..()
+
+	if(SSradio)
+		set_frequency(frequency)
+
+	if(!building)
+		return
+
+	if(dir)
+		src.set_dir(dir)
+	deconstruction_protected = FALSE
+	buildstage = 0
+	panel_open = TRUE
+	on = FALSE
+	pixel_x = ((dir & (NORTH|SOUTH)) ? 0 : (dir == EAST ? 22 : -22))
+	pixel_y = ((dir & (NORTH|SOUTH)) ? (dir == NORTH ? 32 : -19) : 0)
+
+	update_icon() 	// this just changes on/off state, since all mapped-in buttons start as on,
+					// no need to be concerned about the early return
+
+/obj/structure/machinery/access_button/Destroy()
+	if(SSradio)
+		SSradio.remove_object(src, frequency)
+	return ..()
+
+/obj/structure/machinery/access_button/proc/set_frequency(new_frequency)
+	SSradio.remove_object(src, frequency)
+	frequency = new_frequency
+	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
 
 /obj/structure/machinery/access_button/update_icon()
-	if(on)
+	if(on && !panel_open)
 		icon_state = "access_button_standby"
 	else
 		icon_state = "access_button_off"
@@ -253,7 +358,53 @@
 	if (attacking_item.GetID())
 		attack_hand(user)
 		return TRUE
-	return ..()
+
+	if(deconstruction_protected)
+		to_chat(user, SPAN_WARNING("You cannot seem to get past the anti-tampering protections of this device!"))
+		return ..()
+
+	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
+		on = !on
+		update_icon()
+		balloon_alert(user, "panel [panel_open ? "opened" : "closed"]")
+		return
+
+	if(!panel_open)
+		balloon_alert(user, "you need the panel open first")
+		return ..()
+
+	switch(buildstage)
+		if(1)
+			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
+				var/obj/item/multitool/MT = attacking_item
+				MT.set_buffer(src)
+				to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
+				return
+
+			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
+				balloon_alert(user, "cables removed")
+				new/obj/item/stack/cable_coil(get_turf(src), 5)
+				playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
+				buildstage = 0
+				return
+
+		if(0)
+			if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
+				var/obj/item/stack/cable_coil/C = attacking_item
+				if (C.use(5))
+					balloon_alert(user, "cables inserted")
+					buildstage = 1
+				else
+					balloon_alert(user, "insufficient cables, at least 5 needed")
+				return TRUE
+
+			else if(attacking_item.tool_behaviour == TOOL_WRENCH)
+				to_chat(user, "You remove the \the [src] assembly from the wall!")
+				var/turf/T = get_turf(src)
+				new /obj/item/frame/access_button(T)
+				attacking_item.play_tool_sound(T, 50)
+				qdel(src)
+				return TRUE
 
 /obj/structure/machinery/access_button/attack_hand(mob/user)
 	add_fingerprint(usr)
@@ -269,22 +420,7 @@
 		radio_connection.post_signal(src, signal, range = AIRLOCK_CONTROL_RANGE, filter = RADIO_AIRLOCK)
 	flick("access_button_cycle", src)
 
-
-/obj/structure/machinery/access_button/proc/set_frequency(new_frequency)
-	SSradio.remove_object(src, frequency)
-	frequency = new_frequency
-	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
-
-/obj/structure/machinery/access_button/Initialize()
-	. = ..()
-
-	if(SSradio)
-		set_frequency(frequency)
-
-/obj/structure/machinery/access_button/Destroy()
-	if(SSradio)
-		SSradio.remove_object(src, frequency)
-	return ..()
+// ------ Access button subtypes
 
 /obj/structure/machinery/access_button/airlock_interior
 	frequency = 1379
@@ -293,6 +429,8 @@
 /obj/structure/machinery/access_button/airlock_exterior
 	frequency = 1379
 	command = "cycle_exterior"
+
+// ------
 
 /obj/structure/machinery/door/airlock/proc/command(var/new_command)
 	cur_command = new_command
