@@ -1,13 +1,23 @@
 /obj/structure/barricade/liquid
 	name = "liquid-bag barricade"
+	icon = 'icons/obj/structure/barricade/liquidbag.dmi'
 	desc = "An advanced version of sandbags, used in conflict since their inception in the late 2300s. These barricades are made of bags that contain non-newtonian liquid that hardens in response to projectile impacts. Easy to set up as well!"
-	icon_state = "sandbag1"
+	icon_state = "liquidbag1"
 	force_level_absorption = 15
 	health = BARRICADE_LIQUIDBAG_TRESHOLD_1
 	maxhealth = BARRICADE_LIQUIDBAG_TRESHOLD_1
+	armor = list(
+		MELEE = ARMOR_MELEE_MEDIUM,
+		BULLET = ARMOR_BALLISTIC_MEDIUM,
+		LASER = ARMOR_LASER_MEDIUM,
+		ENERGY = ARMOR_ENERGY_RESISTANT,
+		BOMB = ARMOR_BOMB_PADDED,
+		BIO = ARMOR_BIO_SHIELDED,
+		FIRE = 80
+	)
 	stack_type = /obj/item/stack/liquidbags
-	barricade_hitsound = 'sound/weapons/Genhit.ogg'
-	barricade_type = "sandbag"
+	hitsound = 'sound/weapons/Genhit.ogg'
+	barricade_type = "liquidbag"
 	can_wire = TRUE
 	stack_amount = 1
 	var/build_stage = BARRICADE_LIQUIDBAG_1
@@ -27,7 +37,7 @@
 
 /obj/structure/barricade/liquid/update_icon()
 	..()
-	icon_state = "sandbag[build_stage]"
+	icon_state = "liquidbag[build_stage]"
 
 /obj/structure/barricade/liquid/update_damage_state()
 	var/changed = FALSE

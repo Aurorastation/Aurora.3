@@ -1,15 +1,17 @@
 /obj/structure/barricade/plasteel
 	name = "plasteel barricade"
 	desc = "A very sturdy barricade made out of plasteel panels, the pinnacle of strongpoints."
+	icon = 'icons/obj/structure/barricade/plasteel.dmi'
 	icon_state = "plasteel_closed_0"
 	health = 800
 	maxhealth = 800
 	force_level_absorption = 20
 	stack_type = /obj/item/stack/material/plasteel
+	material = MATERIAL_PLASTEEL
 	build_amt = 8
 	stack_amount = 8
 	destroyed_stack_amount = 4
-	barricade_hitsound = 'sound/effects/metalhit.ogg'
+	hitsound = 'sound/effects/metalhit.ogg'
 	barricade_type = "plasteel"
 	density = 0
 	closed = TRUE

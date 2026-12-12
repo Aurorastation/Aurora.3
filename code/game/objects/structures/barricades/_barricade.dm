@@ -1,5 +1,4 @@
-/obj/structure/barricade
-	icon = 'icons/obj/barricades.dmi'
+ABSTRACT_TYPE(/obj/structure/barricade)
 	climbable = TRUE
 	anchored = TRUE
 	density = TRUE
@@ -7,14 +6,13 @@
 	maxhealth = OBJECT_HEALTH_LOW
 	pass_flags_self = LETPASSTHROW
 	/// The type of stack the barricade dropped when disassembled if any.
-	var/stack_type
+	var/obj/item/stack/stack_type
 	/// The amount of stack dropped when disassembled at full health
 	var/stack_amount = 5
 	/// to specify a non-zero amount of stack to drop when destroyed
 	var/destroyed_stack_amount
 	/// How much force an item needs to even damage it at all.
 	var/force_level_absorption = 5
-	var/barricade_hitsound
 	/// "metal", "plasteel", etc.
 	var/barricade_type = "barricade"
 	var/can_change_dmg_state = TRUE
@@ -42,14 +40,20 @@
 /obj/structure/barricade/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "RIGHT-click on this to rotate it (if not anchored to the floor)."
-	if(!is_wired)
+	. += SPAN_INFO("It is recommended to stand flush to a barricade or one tile away for maximum effectiveness.")
+
+/obj/structure/barricade/upgrade_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(!is_wired && can_wire)
 		. += "Use a length of barbed wire on this barricade to prevent enemies from climbing it and damage them on attacking it at close range."
-	else
+
+/obj/structure/barricade/disassembly_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(is_wired)
 		. += "Wirecutters could remove the barbed wire on this, but it will take several moments."
 
 /obj/structure/barricade/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += SPAN_INFO("It is recommended to stand flush to a barricade or one tile away for maximum effectiveness.")
 	if(is_wired)
 		. += SPAN_INFO("There is a length of barbed wire strewn across the top of this barricade, preventing it from being climbed and making it hazardous to attack at close range.")
 
@@ -79,11 +83,12 @@
 
 	if(is_wired)
 		if(!closed)
-			AddOverlays(image('icons/obj/barricades.dmi', icon_state = "[src.barricade_type]_wire"))
+			AddOverlays(image(icon, icon_state = "[src.barricade_type]_wire"))
 		else
-			AddOverlays(image('icons/obj/barricades.dmi', icon_state = "[src.barricade_type]_closed_wire"))
+			AddOverlays(image(icon, icon_state = "[src.barricade_type]_closed_wire"))
 
 	..()
+
 ///Rolls a chance based on the percentage of the barricade's health remaining. Returns TRUE if the chance succeeds, FALSE if it fails. The chance is divided by the optional chance_divisor parameter, which defaults to 1.
 /obj/structure/barricade/proc/handle_barrier_chance(chance_divisor = 1)
 	if(!anchored)
@@ -102,8 +107,8 @@
 			var/chance = (handle_barrier_chance(3))
 			if(chance)
 				visible_message(SPAN_WARNING("\The [mover] clips the top of \the [src] and bounces off!"), visible_message_flags = LOCAL_MESSAGE)
-				if(barricade_hitsound)
-					playsound(src, barricade_hitsound, 20, 1)
+				if(hitsound)
+					playsound(src, hitsound, 20, 1)
 				return !density
 			else
 				visible_message(SPAN_WARNING("\The [mover] sails over \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
@@ -161,8 +166,8 @@
 	var/mob/living/L = user
 	L.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	visible_message(SPAN_DANGER("[L] [attack_verb] the [src]!"), visible_message_flags = LOCAL_MESSAGE)
-	if(barricade_hitsound)
-		playsound(src, barricade_hitsound, 50, 1)
+	if(hitsound)
+		playsound(src, hitsound, 50, 1)
 	if(is_wired)
 		visible_message(SPAN_DANGER("\The [src]'s barbed wire slices into [L]!"), visible_message_flags = LOCAL_MESSAGE)
 		L.apply_damage((5), DAMAGE_BRUTE, pick(BP_R_HAND, BP_L_HAND), "barbed wire", DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE, 25)
@@ -170,6 +175,7 @@
 	add_damage(damage)
 
 /obj/structure/barricade/attackby(obj/item/attacking_item, mob/user)
+	. = ..()
 	if(istype(attacking_item, /obj/item/stack/barbed_wire))
 		var/obj/item/stack/barbed_wire/B = attacking_item
 		if(can_wire)
@@ -193,31 +199,24 @@
 				update_icon()
 		return
 
-	if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
-		if(is_wired)
-			user.visible_message(SPAN_NOTICE("[user] begin removing the barbed wire on [src]."),
-			SPAN_NOTICE("You begin removing the barbed wire on [src]."))
-			if(do_after(user, 20, src, DO_REPAIR_CONSTRUCT))
-				if(!is_wired)
-					return
-				playsound(src.loc, 'sound/items/Wirecutter.ogg', 25, 1)
-				user.visible_message(SPAN_NOTICE("[user] removes the barbed wire on [src]."),
-				SPAN_NOTICE("You remove the barbed wire on [src]."))
-				set_maxhealth(maxhealth - 50)
-				add_damage(50)
-				can_wire = TRUE
-				is_wired = FALSE
-				climbable = TRUE
-				AddElement(/datum/element/climbable)
-				update_icon()
-				new /obj/item/stack/barbed_wire(loc)
-		return
+/obj/structure/barricade/wirecutter_act(mob/living/user, obj/item/tool)
+	. = ..()
+	if(!is_wired)
+		return FALSE
+	balloon_alert_to_viewers("removing wire...")
 
-	if((attacking_item.force + attacking_item.armor_penetration) > force_level_absorption)
-		..()
-		if(barricade_hitsound)
-			playsound(src, barricade_hitsound, 25, 1)
-		hit_barricade(attacking_item, user)
+	if(!do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || !is_wired)
+		return TRUE
+
+	balloon_alert_to_viewers("removed")
+	set_maxhealth(maxhealth - 50)
+	add_damage(50)
+	can_wire = TRUE
+	is_wired = FALSE
+	climbable = TRUE
+	AddElement(/datum/element/climbable)
+	update_icon()
+	new /obj/item/stack/barbed_wire(loc)
 
 /obj/structure/barricade/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
 	. = ..()

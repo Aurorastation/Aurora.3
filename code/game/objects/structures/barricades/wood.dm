@@ -1,15 +1,18 @@
 /obj/structure/barricade/wooden
 	name = "wooden barricade"
 	desc = "A wall made out of wooden planks nailed together. Not very sturdy, but can provide some concealment."
+	icon = 'icons/obj/structure/barricade/wooden.dmi'
 	icon_state = "wooden"
 	health = 100
 	maxhealth = 100
 	layer = OBJ_LAYER
 	stack_type = /obj/item/stack/material/wood
+	material = MATERIAL_WOOD
 	stack_amount = 5
 	build_amt = 5
 	destroyed_stack_amount = 3
-	barricade_hitsound = 'sound/effects/woodhit.ogg'
+	hitsound = 'sound/effects/woodhit.ogg'
+	destroy_sound = SFX_BREAK_WOOD
 	can_change_dmg_state = 0
 	barricade_type = "wooden"
 	can_wire = FALSE
@@ -39,6 +42,7 @@
 /obj/structure/barricade/wooden/road
 	name = "road barrier"
 	desc = "A barrier made of wood. Someone didn't want you crossing this without thought."
+	icon = 'icons/obj/structure/barricade/misc.dmi'
 	icon_state = "roadbarrierwood"
 	barricade_type = "roadbarrierwood"
 	health = 50

@@ -1,15 +1,17 @@
 /obj/structure/barricade/metal
 	name = "metal barricade"
 	desc = "A sturdy and easily assembled barricade made of metal plates, often used for quick fortifications."
+	icon = 'icons/obj/structure/barricade/steel.dmi'
 	icon_state = "metal_0"
 	build_amt = 4
 	health = 450
 	maxhealth = 450
 	force_level_absorption = 10
 	stack_type = /obj/item/stack/material/steel
+	material = MATERIAL_STEEL
 	stack_amount = 4
 	destroyed_stack_amount = 2
-	barricade_hitsound = 'sound/effects/metalhit.ogg'
+	hitsound = 'sound/effects/metalhit.ogg'
 	barricade_type = "metal"
 	can_wire = TRUE
 	/// Look at __game.dm for barricade defines
