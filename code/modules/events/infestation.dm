@@ -8,7 +8,7 @@
 
 /datum/event/infestation
 	startWhen = 1
-	announceWhen = 10
+	announceWhen = 40
 	endWhen = 11
 	no_fake = 1
 	var/area/chosen_area
