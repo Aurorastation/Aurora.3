@@ -19,7 +19,7 @@
 	var/bleed_timer = 0
 
 	/// Above this amount wounds you will need to treat the wound to stop bleeding, regardless of bleed_timer
-	var/bleed_threshold = 30
+	var/bleed_threshold = 10
 
 	/// amount of damage the current wound type requires(less means we need to apply the next healing stage)
 	var/min_damage = 0
