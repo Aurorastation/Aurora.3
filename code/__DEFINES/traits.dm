@@ -180,6 +180,9 @@
 /// This trait makes Check_Shoegrip return TRUE. Used for magboot-like behaviour.
 #define TRAIT_SHOE_GRIP "shoe_grip"
 
+/// Lets a mob walk on solid decks in zero gravity when it can stand.
+#define TRAIT_ZERO_GRAVITY_FOOTING "zero_gravity_footing"
+
 /// Trait is added from a species verb.
 #define TRAIT_SOURCE_SPECIES_VERB "species_verb"
 

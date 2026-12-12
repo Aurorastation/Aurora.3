@@ -184,8 +184,6 @@ This saves us from having to call add_fingerprint() any time something is put in
 		shoes = null
 		update_inv_shoes()
 		update_noise_level()
-		if(istype(W, /obj/item/clothing/shoes/workboots/gravshoes) && isturf(loc))
-			update_floating()
 	else if (W == belt)
 		belt = null
 		update_inv_belt()
@@ -342,8 +340,6 @@ This saves us from having to call add_fingerprint() any time something is put in
 			W.on_equipped(src, slot, assisted_equip)
 			update_inv_shoes(redraw_mob)
 			update_noise_level()
-			if(istype(W, /obj/item/clothing/shoes/workboots/gravshoes) && isturf(loc))
-				update_floating()
 		if(slot_wear_suit)
 			src.wear_suit = W
 			if(wear_suit.flags_inv & HIDESHOES)

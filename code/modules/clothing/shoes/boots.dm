@@ -83,6 +83,20 @@
 	name = "gravshoes"
 	desc = "Steel-toed workboots with gravity soles that let you walk on solid decks in zero gravity."
 
+/obj/item/clothing/shoes/workboots/gravshoes/equipped(mob/user, slot, assisted_equip)
+	. = ..()
+	if(slot == slot_shoes)
+		ADD_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+
+/obj/item/clothing/shoes/workboots/gravshoes/dropped(mob/user)
+	if(user)
+		REMOVE_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+	return ..()
+
+/obj/item/clothing/shoes/workboots/gravshoes/on_slotmove(mob/user, slot)
+	REMOVE_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+	return ..()
+
 /obj/item/clothing/shoes/workboots/toeless
 	name = "toe-less workboots"
 	desc = "A pair of toeless work boots designed for use in industrial settings. Modified for species whose toes have claws."
