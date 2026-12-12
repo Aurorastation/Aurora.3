@@ -123,9 +123,17 @@ There are several things that need to be remembered:
 			icon = stand_icon
 
 		// We manually add each element instead of just using Copy() so that lists are appended instead of inserted.
-		for (var/item in overlays_raw)
+		for(var/overlay_index in 1 to length(overlays_raw))
+			var/item = overlays_raw[overlay_index]
 			if (item)
-				ovr += item
+				// Emissives use a separate plane, so give their blockers and glow
+				// the same clothing order as the visible sprites.
+				var/emissive_layer = MOB_SHADOW_UPPER_LAYER + overlay_index * 0.001
+				if(islist(item))
+					for(var/part in item)
+						ovr += layer_worn_emissives(part, emissive_layer)
+				else
+					ovr += layer_worn_emissives(item, emissive_layer)
 
 		if(species.has_floating_eyes)
 			ovr += species.get_eyes(src)
