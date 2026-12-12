@@ -395,7 +395,7 @@
 	name = "Commissar's Office";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/wood,
 /area/pra_base)
 "pS" = (
@@ -414,7 +414,7 @@
 	name = "Barracks";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/concrete{
 	temperature = 268.15
 	},
@@ -495,7 +495,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/concrete/large/full,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/concrete{
 	temperature = 268.15
 	},
@@ -566,7 +566,7 @@
 	name = "Restroom";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	temperature = 268.15
 	},
@@ -606,7 +606,7 @@
 	name = "Armory";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/concrete{
 	temperature = 268.15
 	},
@@ -753,7 +753,7 @@
 	name = "Barracks";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 268.15
 	},
@@ -989,7 +989,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/concrete/large/full,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/concrete{
 	temperature = 268.15
 	},
@@ -1139,7 +1139,7 @@
 /obj/effect/floor_decal/concrete{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/concrete{
 	temperature = 268.15
 	},
@@ -1197,7 +1197,7 @@
 	pixel_y = 8
 	},
 /obj/item/storage/toolbox/electrical,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/concrete{
 	temperature = 268.15
 	},

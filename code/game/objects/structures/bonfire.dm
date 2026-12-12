@@ -274,7 +274,8 @@ GLOBAL_LIST_EMPTY(total_active_bonfires)
 			if(max_fuel - fuel >= burnable_materials[I.default_type])
 				I.use(1)
 				fuel += burnable_materials[I.default_type] * 0.75
-	O.fire_act()
+	if(!QDELETED(O))
+		O.fire_act(700)
 
 /obj/structure/bonfire/proc/warm_person()
 	if(!on_fire)

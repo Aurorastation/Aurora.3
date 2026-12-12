@@ -65,7 +65,7 @@
 	work in government run factories and spaceports, with stable but strict work hours and schedule the Hadii regime boasts of its fairness to the worker."
 
 /obj/item/clothing/gloves/tajaran_gauntlets
-	name = "adhomian gauntlets"
+	name = "\improper Adhomian gauntlets"
 	desc = "A pair of armored gauntlets made for Tajaran use."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "armored_arms"

@@ -13,6 +13,8 @@ To use:
 
 // Globals.
 GLOBAL_LIST_EMPTY(all_antag_types)
+GLOBAL_VAR_INIT(antag_types_initialized, FALSE)
+GLOBAL_LIST_EMPTY(deferred_antag_preferences)
 GLOBAL_LIST_EMPTY(all_antag_spawnpoints)
 GLOBAL_LIST_EMPTY(antag_names_to_ids)
 // This is a bit dumb but without it the job and antag age whitelisting would be even dumber.
@@ -45,6 +47,7 @@ GLOBAL_LIST_EMPTY(bantype_to_antag_age)
 			antag.update_all_icons()
 
 /proc/populate_antag_type_list()
+	GLOB.antag_types_initialized = FALSE
 	for(var/antag_type in typesof(/datum/antagonist)-/datum/antagonist)
 		var/datum/antagonist/A = new antag_type
 		GLOB.all_antag_types[A.id] = A
@@ -57,6 +60,15 @@ GLOBAL_LIST_EMPTY(bantype_to_antag_age)
 				GLOB.bantype_to_antag_age[lowertext(A.bantype)] = GLOB.config.age_restrictions[lowertext(A.bantype)]
 			else
 				GLOB.bantype_to_antag_age[A.bantype] = 0
+
+	validate_deferred_antag_preferences()
+
+/// Called once the antagonist registry is complete, before round-start selection.
+/proc/validate_deferred_antag_preferences()
+	GLOB.antag_types_initialized = TRUE
+	for(var/datum/category_item/player_setup_item/antagonism/candidacy/item in GLOB.deferred_antag_preferences)
+		item.sanitize_character()
+	GLOB.deferred_antag_preferences.Cut()
 
 /proc/get_antags(var/atype)
 	var/datum/antagonist/antag = GLOB.all_antag_types[atype]

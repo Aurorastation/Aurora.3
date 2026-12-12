@@ -25,6 +25,7 @@
 	var/mob/source_mob
 	var/source_name = "an explosion"
 	var/obj/effect/cellular_explosion_wave/wave_visual
+	var/list/completion_trackers
 
 /datum/automata_cell/explosion/birth()
 	RegisterSignal(in_turf, COMSIG_ATOM_ENTERED, PROC_REF(on_turf_entered))
@@ -36,6 +37,17 @@
 	if(wave_visual)
 		SScellular_automata.release_wave_visual(wave_visual)
 		wave_visual = null
+	for(var/datum/explosion_completion/completion as anything in completion_trackers)
+		completion.finish_work()
+	completion_trackers = null
+
+/// A merged wave must retain the completion groups of both contributing blasts.
+/datum/automata_cell/explosion/proc/inherit_completions(list/trackers)
+	for(var/datum/explosion_completion/completion as anything in trackers)
+		if(completion in completion_trackers)
+			continue
+		LAZYADD(completion_trackers, completion)
+		completion.pending_work++
 
 /datum/automata_cell/explosion/proc/update_wave_visual()
 	if(wave_visual)
@@ -83,6 +95,7 @@
 	var/keep_existing = power < other.power
 	var/datum/automata_cell/explosion/survivor = keep_existing ? other : src
 	var/datum/automata_cell/explosion/dying = keep_existing ? src : other
+	survivor.inherit_completions(dying.completion_trackers)
 
 	if(isnull(dying.direction))
 		survivor.power += dying.power
@@ -140,7 +153,7 @@
 				thing.explosion_throw(power, direction)
 			if(ismob(thing))
 				var/mob/affected_mob = thing
-				for(var/obj/item/held_item in list(affected_mob.l_hand, affected_mob.r_hand))
+				for(var/obj/item/held_item in affected_mob.get_held_items())
 					if(held_item && affected_mob.drop_from_inventory(held_item, in_turf))
 						held_item.explosion_throw(power, direction)
 
@@ -171,6 +184,7 @@
 		var/datum/automata_cell/explosion/new_cell = propagate(spread_direction)
 		if(!new_cell || QDELETED(new_cell))
 			continue
+		new_cell.inherit_completions(completion_trackers)
 		new_cell.power = new_power
 		new_cell.initial_power = initial_power
 		new_cell.power_falloff = power_falloff
@@ -223,10 +237,11 @@
 		data.spreading = TRUE
 		data.source_mob = source_mob
 		data.source_name = source_name
+		data.completion_trackers = completion_trackers?.Copy()
 		SSexplosives.queue(data)
 
 /// Begin a subsystem-paced cellular explosion.
-/proc/cell_explosion(turf/epicenter, power, falloff = 1, direction, devastation_range, heavy_impact_range, light_impact_range, max_damage_range, mob/source_mob, source_name = "an explosion", z_transfer = 0)
+/proc/cell_explosion(turf/epicenter, power, falloff = 1, direction, devastation_range, heavy_impact_range, light_impact_range, max_damage_range, mob/source_mob, source_name = "an explosion", z_transfer = 0, list/completion_trackers)
 	epicenter = get_turf(epicenter)
 	if(!epicenter || power <= 0)
 		return
@@ -256,6 +271,7 @@
 	var/datum/automata_cell/explosion/cell = new(epicenter)
 	if(QDELETED(cell))
 		return
+	cell.inherit_completions(completion_trackers)
 	cell.power = power
 	cell.initial_power = power
 	cell.power_falloff = max(0.1, falloff)

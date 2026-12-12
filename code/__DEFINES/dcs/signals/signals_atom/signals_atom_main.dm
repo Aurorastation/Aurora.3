@@ -3,6 +3,8 @@
 // All signals send the source datum of the signal as the first argument
 
 // /atom signals
+/// Sent after an access marker finishes applying its access requirements.
+#define COMSIG_ATOM_ACCESS_MARKER_APPLIED "atom_access_marker_applied"
 //from SSatoms InitAtom - Only if the  atom was not deleted or failed initialization
 #define COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE "atom_init_success"
 //from SSatoms InitAtom - Only if the  atom was not deleted or failed initialization and has a loc

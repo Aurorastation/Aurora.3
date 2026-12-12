@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/ssrm_navy_crewman/solfrig_crewman
+	starting_education = /singleton/education/offship/soldier
 	short_name = "solfrig_crewman"
 	name = "Solarian Frigate Crewman"
 	desc = "\
@@ -17,6 +18,7 @@
 	special_role = "Solarian Frigate Crewman"
 
 /datum/ghostspawner/human/ssrm_navy_crewman/solfrig_commander
+	starting_education = /singleton/education/offship/officer
 	short_name = "solfrig_commander"
 	name = "Solarian Frigate Commander"
 	desc = "\
@@ -36,6 +38,7 @@
 	special_role = "Solarian Frigate Commander"
 
 /datum/ghostspawner/human/ssrm_navy_crewman/solfrig_xo
+	starting_education = /singleton/education/offship/officer
 	short_name = "solfrig_xo"
 	name = "Solarian Frigate Lieutenant"
 	desc = "\
@@ -67,6 +70,7 @@
 	return list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/ssrm_ipc/solfrig_ipc
+	starting_education = /singleton/education/offship/robotics
 	short_name = "solfrig_ipc"
 	name = "Solarian Frigate Synthetic"
 	desc = "\

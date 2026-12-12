@@ -329,6 +329,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	req_access = list(222)
 	},
@@ -489,7 +490,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft_starboard)
 "bL" = (
@@ -536,7 +537,6 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -597,7 +597,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28;
 	req_access = list(222)
@@ -639,7 +639,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/bridge)
 "cn" = (
@@ -689,7 +689,7 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_boarder/cockpit)
 "cC" = (
@@ -904,7 +904,7 @@
 	id = "xanuboarder_airlock";
 	name = "Airlock Lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/shuttle/xanu_boarder/main)
 "du" = (
@@ -1142,7 +1142,7 @@
 	},
 /obj/item/clothing/under/xanu/maa,
 /obj/item/clothing/under/xanu/maa,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/brig)
 "ej" = (
@@ -1252,10 +1252,12 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 29;
 	pixel_x = -6
 	},
@@ -1366,7 +1368,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/bridge)
 "eO" = (
@@ -1394,7 +1396,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/custodial)
 "eT" = (
@@ -1499,7 +1501,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/brig)
 "fi" = (
@@ -1556,7 +1558,7 @@
 	name = "Captain's Office"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/captain)
 "fu" = (
@@ -1954,7 +1956,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/fore_atrium)
 "gI" = (
@@ -2006,7 +2008,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/eva)
 "gS" = (
@@ -2055,7 +2057,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2063,7 +2065,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "xanu_fighter";
@@ -2126,7 +2128,7 @@
 	door_color = "#949ea3";
 	name = "bulkhead door"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/ship/xanu_frigate/corridor/aft_starboard)
 "hn" = (
@@ -2181,7 +2183,7 @@
 	},
 /obj/structure/machinery/door/firedoor,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/fore_atrium)
 "hx" = (
@@ -2196,7 +2198,7 @@
 	door_color = "#949ea3";
 	name = "bulkhead door"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/ship/xanu_frigate/corridor/aft_port)
 "hy" = (
@@ -2298,7 +2300,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/captain)
 "hQ" = (
@@ -2332,7 +2334,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2340,7 +2342,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "xanufrigate_mid_port";
@@ -2423,7 +2425,7 @@
 /obj/structure/machinery/button/distress{
 	pixel_y = 24
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/cic)
 "ik" = (
@@ -2640,7 +2642,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2648,7 +2650,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "xanufrigate_fore_bow";
@@ -2684,7 +2686,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/hangar)
 "jf" = (
@@ -2719,7 +2721,7 @@
 	pixel_x = -5;
 	pixel_y = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_boarder/main)
 "jl" = (
@@ -3015,7 +3017,7 @@
 	dir = 4;
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/central)
 "kl" = (
@@ -3068,7 +3070,7 @@
 	dir = 4;
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/central)
 "kp" = (
@@ -3169,7 +3171,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = 28;
 	req_access = list(222)
@@ -3453,7 +3455,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/hangar)
 "lQ" = (
@@ -3579,7 +3581,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/galley)
 "mu" = (
@@ -3591,7 +3593,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -3788,7 +3789,7 @@
 	dir = 4;
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/starboard)
 "ne" = (
@@ -3897,7 +3898,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/xanu_frigate/engineering/starboard)
 "nr" = (
@@ -4124,7 +4125,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/rec_room)
 "nW" = (
@@ -4140,7 +4141,7 @@
 	door_color = "#949ea3";
 	name = "bulkhead door"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/ship/xanu_frigate/corridor/fore_atrium)
 "nY" = (
@@ -4288,7 +4289,7 @@
 /obj/effect/floor_decal/corner/orange{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_fighter)
 "oC" = (
@@ -4305,7 +4306,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft_starboard)
 "oD" = (
@@ -4566,12 +4567,13 @@
 "ps" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	id_tag = "xanufrigate_hangar";
 	name = "\improper Xanu Fighter docking port controller";
 	pixel_y = 28;
 	frequency = 1380
 	},
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/hangar)
 "pt" = (
@@ -4669,7 +4671,7 @@
 	dir = 4;
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/starboard)
 "pK" = (
@@ -4724,7 +4726,7 @@
 	name = "CIC Blast Door"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/cic)
 "pS" = (
@@ -5034,7 +5036,7 @@
 /obj/effect/floor_decal/corner/orange{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_fighter)
 "rb" = (
@@ -5107,7 +5109,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft_port)
 "rn" = (
@@ -5205,7 +5207,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/meeting)
 "rM" = (
@@ -5391,7 +5393,7 @@
 	name = "CIC Blast Door"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/cic)
 "sG" = (
@@ -5583,7 +5585,7 @@
 	name = "Strike Craft Hangar Bay"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/hangar)
 "tn" = (
@@ -5686,10 +5688,12 @@
 /area/ship/xanu_frigate/crew_quarters)
 "tC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 29;
 	pixel_x = -6
 	},
@@ -5754,7 +5758,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/medbay)
 "tQ" = (
@@ -5868,6 +5872,7 @@
 /area/shuttle/xanu_boarder/cockpit)
 "uk" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -6225,7 +6230,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28;
 	req_access = list(222)
@@ -6252,7 +6257,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/fore_atrium)
 "vp" = (
@@ -6316,7 +6321,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/xanu_boarder/cockpit)
 "vF" = (
@@ -6332,7 +6337,7 @@
 	door_color = "#949ea3";
 	name = "bulkhead door"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft_port)
 "vJ" = (
@@ -6369,7 +6374,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -6463,7 +6468,7 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_boarder/cockpit)
 "wo" = (
@@ -6541,7 +6546,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/weapon/grauwolf)
 "wE" = (
@@ -6552,6 +6557,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5;
 	req_access = list(222)
@@ -6623,7 +6629,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/disposals)
 "wO" = (
@@ -6703,7 +6709,7 @@
 	id = "xanuboarder_airlock";
 	name = "Airlock Lockdown"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/xanu_boarder/cockpit)
 "xb" = (
@@ -6765,7 +6771,7 @@
 	door_color = "#949ea3";
 	name = "bulkhead door"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft_starboard)
 "xp" = (
@@ -7897,7 +7903,7 @@
 	name = "Docking Port Access"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft)
 "BA" = (
@@ -7918,7 +7924,7 @@
 	},
 /obj/structure/machinery/door/firedoor,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/galley)
 "BC" = (
@@ -8348,7 +8354,7 @@
 	dir = 4
 	},
 /obj/item/radio/intercom/hailing/east,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/cic)
 "Dc" = (
@@ -8358,7 +8364,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/weapon/grauwolf)
 "De" = (
@@ -8986,7 +8992,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/engineering/starboard)
 "Fd" = (
@@ -9054,7 +9060,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/hangar)
 "Fo" = (
@@ -9165,7 +9171,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/brig)
 "FQ" = (
@@ -9183,7 +9189,7 @@
 	dir = 4;
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/ship/xanu_frigate/corridor/fore_atrium)
 "FT" = (
@@ -9212,7 +9218,7 @@
 /obj/item/reagent_containers/food/drinks/cans/beer/whistlingforest,
 /obj/item/reagent_containers/food/drinks/cans/beer/whistlingforest,
 /obj/item/reagent_containers/food/drinks/bottle/vintage_wine,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/wood,
 /area/ship/xanu_frigate/captain)
 "FV" = (
@@ -9523,7 +9529,7 @@
 /obj/item/oxycandle,
 /obj/item/oxycandle,
 /obj/item/storage/bag/inflatable,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/shuttle/xanu_fighter)
 "Ha" = (
@@ -9606,7 +9612,7 @@
 	name = "Reactor Access";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor,
 /area/ship/xanu_frigate/engineering/reactor)
 "Hn" = (
@@ -9732,6 +9738,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 28;
 	req_access = list(222)
@@ -9894,7 +9901,7 @@
 	door_color = "#949ea3";
 	name = "bulkhead door"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/ship/xanu_frigate/corridor/fore)
 "Ia" = (
@@ -10035,7 +10042,6 @@
 "IC" = (
 /obj/effect/floor_decal/industrial/warning/corner,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_x = 3;
 	pixel_y = -26
 	},
@@ -10069,7 +10075,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -21;
 	req_access = list(222)
@@ -10315,7 +10320,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/brig)
 "JB" = (
@@ -10331,7 +10336,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -10406,7 +10410,7 @@
 	name = "Armory Blast Door"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/cic)
 "JM" = (
@@ -10463,6 +10467,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 33;
 	pixel_x = -29
 	},
@@ -10509,7 +10514,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft_starboard)
 "JY" = (
@@ -10532,7 +10537,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/cic)
 "JZ" = (
@@ -10615,7 +10620,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/crew_quarters)
 "Km" = (
@@ -10661,7 +10666,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/meeting)
 "Kq" = (
@@ -10716,7 +10721,7 @@
 /obj/item/flashlight/flare,
 /obj/item/flashlight/flare,
 /obj/item/storage/bag/inflatable,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/shuttle/xanu_boarder/main)
 "Kv" = (
@@ -10844,7 +10849,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -10852,7 +10857,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "xanufrigate_mid_stbd";
@@ -11257,7 +11262,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/brig)
 "Mt" = (
@@ -11401,7 +11406,7 @@
 "MY" = (
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/ship/xanu_frigate/engineering/port)
 "MZ" = (
@@ -11525,7 +11530,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/galley)
 "Nn" = (
@@ -11607,7 +11612,7 @@
 	dir = 4
 	},
 /obj/structure/railing/mapped,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/weapon/longbow)
 "NF" = (
@@ -11648,7 +11653,7 @@
 	name = "Engine Compartment"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/xanu_boarder/engineering)
 "NQ" = (
@@ -11723,7 +11728,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/weapon/longbow)
 "NZ" = (
@@ -12146,7 +12151,6 @@
 /area/ship/xanu_frigate/hangar)
 "Pu" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -12254,7 +12258,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/weapon/grauwolf)
 "PV" = (
@@ -12267,7 +12271,7 @@
 /obj/item/rig/zero/xanu,
 /obj/item/clothing/under/xanu/pilot,
 /obj/item/clothing/under/xanu/pilot,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_fighter)
 "Qa" = (
@@ -12329,7 +12333,7 @@
 	dir = 4;
 	name = "Docking Port Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/ship/xanu_frigate/corridor/fore_atrium)
 "Qn" = (
@@ -12348,7 +12352,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -12401,7 +12405,7 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = 28;
 	req_access = list(222)
@@ -12437,7 +12441,7 @@
 	id = "xanuboarder_ext";
 	name = "Window Shutters"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/shuttle/xanu_boarder/engineering)
 "QB" = (
@@ -12538,7 +12542,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/engineering/port)
 "QO" = (
@@ -12927,7 +12931,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -12935,7 +12939,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -13087,6 +13091,7 @@
 	id = "xanufrigate_dockinglock"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -13161,6 +13166,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -13188,7 +13194,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = -28;
 	req_access = list(222)
@@ -13397,7 +13403,7 @@
 	dir = 1
 	},
 /obj/structure/railing/mapped,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/bridge)
 "TD" = (
@@ -13453,7 +13459,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/reinforced,
 /area/ship/xanu_frigate/weapon/longbow/ammo)
 "TN" = (
@@ -13471,7 +13477,7 @@
 /obj/effect/floor_decal/corner/orange{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/xanu_fighter)
 "TT" = (
@@ -13491,7 +13497,7 @@
 	name = "Docking Port Access"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/corridor/aft)
 "TU" = (
@@ -13747,7 +13753,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -13755,7 +13761,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "xanufrigate_aft";
@@ -13839,7 +13845,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/gunmetal,
 /area/ship/xanu_frigate/hangar)
 "Vk" = (
@@ -14161,7 +14167,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12;
 	req_access = list(222)
@@ -14347,7 +14352,7 @@
 /obj/item/stack/rods/full,
 /obj/random/smokable,
 /obj/item/storage/bag/inflatable,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/xanu_frigate/cic)
 "WJ" = (
@@ -14577,7 +14582,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/reinforced,
 /area/ship/xanu_frigate/weapon/grauwolf/ammo)
 "XI" = (
@@ -14692,6 +14697,7 @@
 /area/ship/xanu_frigate/weapon/grauwolf)
 "XZ" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -15150,7 +15156,7 @@
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20;
 	req_access = list(222)
 	},
@@ -15159,7 +15165,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external{
 	name = "xanufrigate_eng_airlock";
@@ -15302,7 +15308,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/ship/xanu_frigate/weapon/longbow)
 "ZT" = (

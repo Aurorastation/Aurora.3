@@ -117,6 +117,8 @@
 				key = LASER
 			else if(damage_flags & DAMAGE_FLAG_EXPLODE)
 				key = BOMB
+			else if(damage_flags & DAMAGE_FLAG_FIRE)
+				key = FIRE
 			else
 				key = ENERGY
 		if (DAMAGE_TOXIN)
@@ -125,6 +127,50 @@
 		if (DAMAGE_RADIATION)
 			key = RAD
 	return key
+
+///Helper proc for calculating material armor values.
+/datum/component/armor/proc/calculate_material_armor(amount)
+	var/result = 1 - MATERIAL_ARMOR_COEFFICENT * amount / (1 + MATERIAL_ARMOR_COEFFICENT * abs(amount))
+	result = result * 100
+	result = abs(result - 100)
+	return round(result)
+
+/// Calculates fire resistance from the material's ignition/melting point, conductivity, and opacity. These numbers need tweaks when fire damage is in, they were chosen pretty arbitarily.
+/datum/component/armor/proc/calculate_material_fire_armor(singleton/material/material, armor_modifier = 1)
+	var/fire_threshold = isnull(material.ignition_point) ? material.melting_point : min(material.ignition_point, material.melting_point) //Use the worse of ignition or melting point, so wood isn't magically excellent fire armor.
+	var/temperature_resistance = clamp(fire_threshold / 6000, 0, 1) //Map the melting/ignition point values from Kelvin to more or less 0-100.
+	var/conductivity = isnull(material.conductivity) ? 10 : material.conductivity //If the material is set to conductive, but has no conductivity value, default to 10.
+	var/insulation = 1 - clamp(conductivity / 100, 0, 1)
+	var/fire_resistance = (temperature_resistance * 0.7) + (insulation * 0.3)
+	fire_resistance *= clamp(material.opacity, 0, 1) //Reduce the effect if the material isn't opaque, glass lets in lots of heat through radiation.
+	return calculate_material_armor(fire_resistance * 20 * armor_modifier)
+
+///Calculates and sets the armor values based on the material an object is made from. Parameters are a material, a multiplier and if it should overwrite existing values.
+/datum/component/armor/proc/calculate_material_armor_values(singleton/material/material, armor_modifier = 1, overwrite = FALSE)
+	var/melee_armor = calculate_material_armor(material.protectiveness * armor_modifier)
+	var/bullet_armor = calculate_material_armor((material.protectiveness * (material.hardness / 100) * armor_modifier) * 0.7)
+	var/laser_armor = calculate_material_armor((material.protectiveness * (material.reflectivity + 1) * armor_modifier) * 0.7)
+	if(material.opacity != 1)
+		laser_armor *= max(material.opacity - 0.3, 0) // Glass and such has an opacity of 0.3, but lasers should go through glass armor entirely.
+
+	var/list/material_armor_values = list(
+		MELEE = melee_armor,
+		BULLET = bullet_armor,
+		LASER = laser_armor,
+		FIRE = calculate_material_fire_armor(material, armor_modifier), //Too much to squeeze in one line, it gets its own proc.
+		ENERGY = calculate_material_armor((material.protectiveness * armor_modifier) * 0.4),
+		BOMB = calculate_material_armor((material.protectiveness * armor_modifier) * 0.5),
+		RAD = calculate_material_armor(max((material.weight * armor_modifier * 5) - 70, 0)) // Weight 15 (glass): 5%, Weight 23(steel): 45%, Weight 32 (lead): 90%. Material armour doesn't cover limbs, so 90% isn't as good as it seems. Low-weight materials provide no radiation armor.
+	)
+
+	if(overwrite) //Prepare a fresh list
+		armor_values = list()
+	else if(!islist(armor_values)) //If list of values exist, make one.
+		armor_values = list()
+
+	for(var/armor_type in material_armor_values)
+		if(overwrite || isnull(armor_values[armor_type])) //If we're overwriting, or the value doesn't exist
+			set_value(armor_type, material_armor_values[armor_type])
 
 // Used for natural armor for species.
 /datum/component/armor/natural

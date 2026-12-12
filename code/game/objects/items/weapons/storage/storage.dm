@@ -99,6 +99,7 @@
 	for(var/mob/M in is_seeing)
 		if(M.s_active == src)
 			M.s_active = null
+			M.update_held_item_screen_locs()
 	QDEL_NULL(boxes)
 	QDEL_NULL(storage_start)
 	QDEL_NULL(storage_continue)
@@ -215,16 +216,13 @@
 		return
 	if(!over || over == src)
 		return
-	if(istype(over, /atom/movable/screen/inventory))
-		var/atom/movable/screen/inventory/S = over
-		if(S.slot_id == src.equip_slot)
-			return
 	if(ishuman(user) || issmall(user)) //so monkeys can take off their backpacks -- Urist
 		if(over == user && Adjacent(user)) // this must come before the screen objects only block
 			src.open(user)
 			return
-		if(!(istype(over, /atom/movable/screen)))
-			return ..()
+		var/atom/movable/screen/inventory/inventory_slot = over
+		if(!istype(inventory_slot) || inventory_slot.slot_id == src.equip_slot)
+			return
 
 		//makes sure that the storage is equipped, so that we can't drag it into our hand from miles away.
 		//there's got to be a better way of doing this.
@@ -232,17 +230,10 @@
 			return
 		if(use_check_and_message(user))
 			return
-		if((src.loc == user) && !user.unEquip(src))
+		if(!(inventory_slot.slot_id in user.get_empty_hand_slots()))
 			return
-
-		switch(over.name)
-			if("right hand")
-				user.u_equip(src)
-				user.equip_to_slot_if_possible(src, slot_r_hand)
-			if("left hand")
-				user.u_equip(src)
-				user.equip_to_slot_if_possible(src, slot_l_hand)
-		src.add_fingerprint(user)
+		if(user.transfer_to_slot(src, inventory_slot.slot_id))
+			src.add_fingerprint(user)
 
 /obj/item/storage/AltClick(var/mob/user)
 	if(!canremove)
@@ -286,21 +277,22 @@
 		user.client.screen += storage_continue
 		user.client.screen += storage_end
 	user.s_active = src
+	user.update_held_item_screen_locs()
 	LAZYADD(is_seeing, user)
 	return
 
 /obj/item/storage/proc/hide_from(mob/user as mob)
 
-	if(!user.client)
-		return
-	user.client.screen -= boxes
-	user.client.screen -= storage_start
-	user.client.screen -= storage_continue
-	user.client.screen -= storage_end
-	user.client.screen -= closer
-	user.client.screen -= contents
+	if(user.client)
+		user.client.screen -= boxes
+		user.client.screen -= storage_start
+		user.client.screen -= storage_continue
+		user.client.screen -= storage_end
+		user.client.screen -= closer
+		user.client.screen -= contents
 	if(user.s_active == src)
 		user.s_active = null
+		user.update_held_item_screen_locs()
 
 	LAZYREMOVE(is_seeing, user)
 
@@ -317,7 +309,6 @@
 
 /obj/item/storage/proc/close(mob/user as mob)
 	hide_from(user)
-	user.s_active = null
 	if(!length(can_see_contents()))
 		if(storage_start)
 			storage_start.vis_contents = list()
@@ -370,13 +361,13 @@
 	if(display_contents_with_number)
 		for(var/datum/numbered_display/ND in display_contents)
 			ND.sample_object.screen_loc = "[cx]:12,[cy]:16"
-			ND.sample_object.maptext = SMALL_FONTS(7, "[(ND.number > 1)? "[ND.number]" : ""]")
+			ND.sample_object.maptext = MAPTEXT_TINY_UNICODE("[(ND.number > 1)? "[ND.number]" : ""]")
 			ND.sample_object.hud_layerise()
 			if(display_contents_initials)
 				ND.sample_object.ClearOverlays() // a limitation of this code is that overlays get blasted off the item, since we need to add one to add the second maptext. woe is me
 				var/object_initials = handle_name_initials(ND.sample_object.name)
 				var/image/name_overlay = image(null)
-				name_overlay.maptext = SMALL_FONTS(7, object_initials)
+				name_overlay.maptext = MAPTEXT_SPESSFONT(object_initials)
 				name_overlay.maptext_x = 22 - ((length(object_initials) - 1) * 6)
 				ND.sample_object.AddOverlays(name_overlay)
 			cx++
@@ -987,3 +978,14 @@
 	return BASE_STORAGE_COST(w_class)
 
 #undef STORAGE_SPACE_CAP
+
+/// Top edge of the visible storage panel, using the HUD coordinate helpers' pixel offsets.
+/obj/item/storage/proc/get_hud_top(view)
+	. = 0
+	var/list/panel_objects = storage_slots ? list(boxes, closer) : list(storage_start, storage_continue, storage_end, closer)
+	for(var/atom/movable/element in panel_objects)
+		if(!element?.screen_loc)
+			continue
+		for(var/location in splittext(element.screen_loc, " to "))
+			var/list/offsets = screen_loc_to_offset(location, view)
+			. = max(., offsets[2] + ICON_SIZE_Y)

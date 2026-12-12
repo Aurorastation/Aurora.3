@@ -1,7 +1,7 @@
 /datum/gear/utility
 	display_name = "clipboard"
 	path = /obj/item/clipboard
-	sort_category = "Utility"
+	misc_tags = list("Utility")
 
 /datum/gear/utility/briefcase
 	display_name = "briefcase selection"
@@ -25,7 +25,7 @@
 /datum/gear/utility/purse
 	display_name = "purse"
 	description = "A small, fashionable bag typically worn over the shoulder."
-	slot = slot_back
+	slot = slot_back_str
 	path = /obj/item/storage/backpack/satchel/pocketbook/purse
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
@@ -121,6 +121,10 @@
 /datum/gear/utility/camera
 	display_name = "camera"
 	path = /obj/item/camera
+
+/datum/gear/utility/digital_camera
+	display_name = "digital camera"
+	path = /obj/item/camera/digital
 
 /datum/gear/utility/himeo_kit
 	display_name = "himean voidsuit kit"

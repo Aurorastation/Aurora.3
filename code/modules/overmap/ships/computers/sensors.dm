@@ -101,6 +101,9 @@
 		RegisterSignal(ui, COMSIG_TGUI_CLOSE, PROC_REF(handle_unlook_signal))
 		ui.open()
 
+/obj/structure/machinery/computer/ship/sensors/ui_assets(mob/user)
+	return list(get_asset_datum(/datum/asset/simple/paper))
+
 /obj/structure/machinery/computer/ship/sensors/ui_data(mob/user)
 
 	simple_asset_ensure_is_sent(user, /datum/asset/simple/paper)

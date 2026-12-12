@@ -1200,6 +1200,11 @@ About the new airlock wires panel:
 		ui = new(user, src, "Doors", "Door Control", 480, 500)
 		ui.open()
 
+/obj/structure/machinery/door/airlock/ui_status(mob/user, datum/ui_state/state)
+	if(isrobot(user) && !allowed(user))
+		return UI_CLOSE
+	return ..()
+
 /obj/structure/machinery/door/airlock/ui_data(mob/user)
 	var/list/data = list()
 	data["doorArea"] = loc.loc?.name
@@ -1230,6 +1235,9 @@ About the new airlock wires panel:
 /obj/structure/machinery/door/airlock/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
+		return TRUE
+	if(isrobot(usr) && !allowed(usr))
+		balloon_alert(usr, "access denied!")
 		return TRUE
 
 	var/isAdmin = isobserver(usr) && check_rights(R_ADMIN, show_msg = FALSE)
@@ -1329,15 +1337,19 @@ About the new airlock wires panel:
 				to_chat(user, SPAN_NOTICE("The door bolts have been raised."))
 
 /obj/structure/machinery/door/airlock/proc/open_interact(var/mob/user, var/activate)
+	// Borg hotkeys reach this directly, bypassing the UI and bump-open access checks.
+	if(isrobot(user) && !allowed(user))
+		balloon_alert(user, "access denied!")
+		return
 	if(welded)
-		to_chat(usr, SPAN_WARNING("The airlock has been welded shut!"))
+		balloon_alert(user, "welded shut!")
 	else if(locked)
-		to_chat(usr, SPAN_WARNING("The door bolts are down!"))
-	else if(!arePowerSystemsOn() && issilicon(usr)) // AIs get a nice notice that the door is unpowered
-		to_chat(usr, SPAN_WARNING("The door is unpowered, its motors do not respond to your commands."))
+		balloon_alert(user, "bolts down!")
+	else if(!arePowerSystemsOn() && issilicon(user)) // AIs get a nice notice that the door is unpowered
+		balloon_alert(user, "no power!")
 	else if(activate && density)
 		open()
-		if (isAI(usr))
+		if (isAI(user))
 			SSstatistics.IncrementSimpleStat("AI_DOOR")
 	else if(!activate && !density)
 		close()
@@ -1930,6 +1942,7 @@ About the new airlock wires panel:
 					SPAN_NOTICE("You hear a metal clank and some sparks.")\
 				)
 				open(1)
+				set_broken()
 				add_damage(50)
 			ChainSawVar.cutting = 0
 		return TRUE
