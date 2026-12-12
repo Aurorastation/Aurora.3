@@ -124,6 +124,11 @@
 		to_chat(user, SPAN_WARNING("\The [src] is not responding."))
 		return
 
+	if(!allowed(user))
+		to_chat(user, SPAN_WARNING("\The [src] beeps lowly and refuses to respond."))
+		playsound(src.loc, 'sound/machines/buzz-two.ogg', 35, 1)
+		return FALSE
+
 	var/choice = show_control_menu(user)
 	if(!choice)
 		return
@@ -251,3 +256,6 @@
 // converts display value (0-100) to internal brightness value (0.8-1.0)
 /obj/structure/machinery/light_switch/idris/proc/convert_display_to_brightness(display_value)
 	return 0.8 + (clamp(display_value, 0, 100) / 100) * 0.2
+
+/obj/structure/machinery/light_switch/idris/service
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/hydroponics::id)

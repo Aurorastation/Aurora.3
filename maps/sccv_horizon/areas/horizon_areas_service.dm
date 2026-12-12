@@ -7,6 +7,7 @@
 /// Hydroponics areas
 /area/horizon/service/hydroponics
 	name = "Hydroponics"
+	area_lighting = LIGHT_HIGHSEC_COLORS // Blue hydroponics!
 	icon_state = "hydro"
 	horizon_deck = 2
 	area_blurb = "The humid air carries more than a strong whiff of assorted plant odors and fertilizing compounds, a complex admixture that is nonetheless quite pleasant."
