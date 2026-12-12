@@ -407,3 +407,54 @@
       to ensure they can be restocked by custodial in a reasonable timeframe. Non-persistent
       vendors, such as tool or medical vendors, are untouched.
   - rscadd: Made the NanoPharm Mini vendor persistent.
+2026-12-12:
+  GeneralCamo:
+  - rscadd: Clothing now has durability based on its material and construction, including
+      crafted clothing.
+  - imageadd: Heavily damaged clothing now shows tears and scuffs on the ground, in
+      inventory, and while worn.
+  - rscadd: Clothing and armor shred at zero durability. Repair them to restore their
+      benefits. Major explosions and extended fires can destroy clothing outright.
+  - rscadd: You can mend damaged clothing with cloth or use a sharp tool on harm intent
+      to cut eligible uniforms and pants into strips.
+  - rscadd: Fire can damage exposed clothing and other objects when they get hot enough.
+      Continued fire exposure can burn shredded clothing to ash. Heat-rated outer
+      layers can shield clothing underneath.
+  - code_imp: Added DAMAGE_FLAG_FIRE so damage from flames and lava uses fire armor
+      separately from lasers and other energy damage.
+  - rscadd: Duct tape temporarily seals the largest open breach in a spacesuit. Later
+      damage can reopen the patch, and welding or sheets are still needed for a permanent
+      repair.
+  - bugfix: Spacesuits now apply their breach threshold once per hit and use the actual
+      ambient pressure when calculating protection.
+  - bugfix: Worn pants now provide armor to the body parts they cover.
+  JohnWildkins, MattAtlas, TheGreyWolf:
+  - refactor: Generalized handling of active and inactive hands, allowing for mobs
+      / species to have more than two hands.
+  - refactor: Moved all slot flags to be strings.
+  - refactor: Pulling removed. CTRL-Click will now grab objects, which should act
+      similarly to pulling them.
+  - refactor: Grabbing slows you down depending on the size of the object grabbed.
+      Wheeled objects, like carts, have a reduced penalty to movespeed.
+  - rscadd: The following moves are now available by using the grab object on your
+      grabbed target (including yourself)
+  - rscadd: 'Help intent, passive grab: inspect your targeted limb'
+  - rscadd: 'Help intent, aggressive grab: apply pressure to a wound on the targeted
+      limb.'
+  - rscadd: 'Disarm intent, aggressive grab (or higher): pin the grabbed target to
+      the ground.'
+  - rscadd: Grab intent on aggressive (or higher) grabs will jointlock the targeted
+      limb, causing pain if successful.
+  - rscadd: Harm intent on aggressive (or higher) grabs will dislocate the targeted
+      limb.
+  - refactor: Standardized attack_hand procs, requiring calling parent and splitting
+      out common functions into default_INTENT_interaction handlers.
+  TheGreyWolf:
+  - rscadd: Added a new layer for masks to appear under suits.
+  - bugfix: Fixed the inability for shuttles to depart the Horizon.
+  - bugfix: Antags can now pick an education when they change their skills.
+  rattydew:
+  - rscadd: Implemented a mostly aesthetic remap of the service department, inclusive
+      of moving several vendors there.
+  - rscadd: Moved the custodial refills vendor to the auxiliary closet, for ease of
+      use.
