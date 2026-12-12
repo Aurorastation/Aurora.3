@@ -135,7 +135,7 @@
 		to_chat(src, SPAN_NOTICE("You're too tired to leap!"))
 		return FALSE
 
-	if (status_flags & LEAPING)
+	if(throwing || (status_flags & LEAPING))
 		to_chat(src, SPAN_WARNING("You're already leaping!"))
 		return FALSE
 
@@ -143,7 +143,7 @@
 		to_chat(src, SPAN_WARNING("You cannot leap in your current state."))
 		return FALSE
 
-	if (!T || issilicon(T)) // Silicon targets require us to rebuild the list.
+	if(!T)
 		var/list/choices = list()
 		for(var/mob/living/M in view(max_range, src))
 			if(!istype(M,/mob/living/silicon))
@@ -152,57 +152,61 @@
 
 		T = input(src,"Who do you wish to leap at?") as null|anything in choices
 
-	if(!T || QDELETED(src) || stat)
+	if(QDELETED(src) || QDELETED(T) || T == src || issilicon(T) || !isturf(loc) || !isturf(T.loc))
 		return FALSE
 
-	if(get_dist(get_turf(T), get_turf(src)) > max_range)
+	// Choosing a target can yield; validate the wearer again before launching.
+	if((restrict_special && last_special > world.time) || !canClick() || stat || paralysis || stunned || weakened || lying || restrained() || buckled_to || throwing || (status_flags & LEAPING))
+		return FALSE
+
+	if(T.z != z || get_dist(src, T) > max_range)
 		to_chat(src, SPAN_WARNING("[T] is too far away!"))
 		return FALSE
 
-	if (restrict_special)
+	if(!can_fine_manipulate() || !get_empty_hand_slot(active_pair_only = TRUE))
+		to_chat(src, SPAN_WARNING("You need a free, unrestricted hand in your selected pair to grab someone."))
+		return FALSE
+	if(!can_grab(T, get_target_zone(), defer_hand = TRUE) || !T.can_be_grabbed(src, get_target_zone()))
+		return FALSE
+
+	if(restrict_special)
 		last_special = world.time + 75
 
+	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	status_flags |= LEAPING
 
 	visible_message(SPAN_DANGER("[src] leaps at [T]!"),
 					SPAN_DANGER("You leap at [T]!"))
 
-	throw_at(get_step(get_turf(T), get_turf(src)), 4, 1, src, spin = FALSE)
-
-	sleep(5)
-
-	if(status_flags & LEAPING)
+	var/turf/destination = get_step_towards(get_turf(T), get_turf(src))
+	if(!throw_at(destination, max_range, 1, src, spin = FALSE, callback = CALLBACK(src, PROC_REF(finish_leap_grab), WEAKREF(T))))
 		status_flags &= ~LEAPING
+		return FALSE
+	return TRUE
 
-	if(!src.Adjacent(T))
+/// Complete the grapple when the throw actually lands, rather than after a fixed delay.
+/mob/living/carbon/human/proc/finish_leap_grab(datum/weakref/target_ref)
+	if(QDELETED(src))
+		return FALSE
+	status_flags &= ~LEAPING
+	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+
+	var/mob/living/T = target_ref.resolve()
+	if(QDELETED(T) || stat || paralysis || stunned || weakened || lying || restrained() || buckled_to || !isturf(loc))
+		return FALSE
+	if(!Adjacent(T))
 		to_chat(src, SPAN_WARNING("You miss!"))
 		return FALSE
+	if(!can_fine_manipulate() || !get_empty_hand_slot(active_pair_only = TRUE))
+		to_chat(src, SPAN_WARNING("You need a free, unrestricted hand in your selected pair to grab someone."))
+		return FALSE
 
+	var/obj/item/grab/G = make_grab(T, /singleton/grab/normal/aggressive, defer_hand = TRUE)
+	if(QDELETED(G))
+		return FALSE
 	T.Weaken(3)
-
-	if(l_hand)
-		if(r_hand)
-			to_chat(src, SPAN_DANGER("You need to have one hand free to grab someone."))
-			return TRUE
-
 	visible_message(SPAN_WARNING("<b>[src]</b> seizes [T] aggressively!"),
 					SPAN_WARNING("You aggressively seize [T]!"))
-
-	var/obj/item/grab/G = new /obj/item/grab(src, src, T)
-
-	if(buckled_to)
-		to_chat(src, SPAN_WARNING("You cannot grab [T], [T.get_pronoun("he")] [get_pronoun("is")] buckled in!"))
-	if(!G)	//the grab will delete itself in New if affecting is anchored
-		return
-	src.put_in_active_hand(G)
-	LAssailant = WEAKREF(src)
-	playsound(loc, SFX_GRAB, 50, FALSE, -1)
-	G.state = GRAB_AGGRESSIVE
-	G.icon_state = "grabbed1"
-	G.hud.icon_state = "reinforce1"
-	G.last_action = world.time
-	G.synch()
-
 	return TRUE
 
 /mob/living/carbon/human/proc/gut()
@@ -217,30 +221,23 @@
 		to_chat(src, SPAN_WARNING("You cannot do that in your current state."))
 		return
 
-	var/obj/item/grab/G = locate() in src
-	if(!G || !istype(G))
-		to_chat(src, SPAN_WARNING("You are not grabbing anyone."))
+	var/obj/item/grab/G = get_active_hand()
+	var/mob/living/grabbed = G.grabbed
+	if(!G || !istype(G) || !istype(grabbed))
+		to_chat(src, SPAN_WARNING("You are not grabbing anyone in that hand!"))
 		return
 
-	if(G.state < GRAB_AGGRESSIVE)
-		to_chat(src, SPAN_WARNING("You must have an aggressive grab to gut your prey!"))
+	if(!G.has_grab_flags(GRAB_FORCE_HARM))
+		to_chat(src, SPAN_WARNING("You must have a stronger grab to gut your prey!"))
 		return
 
-	last_special = world.time + 50
+	last_special = world.time + (5 SECONDS)
 
-	visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.affecting]'s body with its claws!"))
+	visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [grabbed]'s body with its claws!"))
 
-	if(istype(G.affecting,/mob/living/carbon/human))
-		var/mob/living/carbon/human/H = G.affecting
-		H.apply_damage(50,DAMAGE_BRUTE)
-		if(H.stat == 2)
-			H.gib()
-	else
-		var/mob/living/M = G.affecting
-		if(!istype(M)) return //wut
-		M.apply_damage(50,DAMAGE_BRUTE)
-		if(M.stat == 2)
-			M.gib()
+	grabbed.apply_damage(50, DAMAGE_BRUTE)
+	if(grabbed.stat == 2)
+		grabbed.gib()
 
 /**
  * A binary yes or no check as to whether or not a target has a Psi Complexus.
@@ -271,7 +268,7 @@
 	if((lhand.is_stump()) && (rhand.is_stump()))
 		to_chat(src,SPAN_WARNING("You can't communicate without functioning hands!"))
 		return
-	if(src.r_hand != null && src.l_hand != null)
+	if(!get_empty_hand_slot())
 		to_chat(src,SPAN_WARNING("You can't communicate while your hands are full!"))
 		return
 	if(stat || paralysis || stunned || weakened ||  restrained())
@@ -362,7 +359,7 @@
 /mob/living/carbon/human/proc/bugbite()
 	set category = "Abilities"
 	set name = "Bite"
-	set desc = "While grabbing someone aggressively, tear into them with your mandibles."
+	set desc = "While holding someone in a neck grip, tear into them with your mandibles."
 
 	do_bugbite()
 
@@ -382,17 +379,18 @@
 		to_chat(src, SPAN_WARNING("You have something on your head covering your mandibles!"))
 		return
 
-	var/obj/item/grab/G = locate() in src
-	if(!G || !istype(G))
+	var/obj/item/grab/G = get_active_hand()
+	if(!istype(G) || G.grabber != src || !G.validate_grab())
 		to_chat(src, SPAN_WARNING("You are not grabbing anyone."))
 		return
 
-	if(!ignore_grab && G.state < GRAB_NECK)
-		to_chat(src, SPAN_WARNING("You must have a neck grip to bite someone!"))
+	// Neck holds and strangles both restrain; biting does not require active strangling.
+	if(!ignore_grab && !G.has_grab_flags(GRAB_RESTRAINS))
+		to_chat(src, SPAN_WARNING("You must have a neck grip or equivalent restraining hold to bite someone!"))
 		return
 
-	if(ishuman(G.affecting))
-		var/mob/living/carbon/human/H = G.affecting
+	if(ishuman(G.grabbed))
+		var/mob/living/carbon/human/H = G.grabbed
 		var/hit_zone = zone_sel.selecting
 		var/obj/item/organ/external/affected = H.get_organ(hit_zone)
 
@@ -401,14 +399,14 @@
 			return
 
 		H.apply_damage(25, DAMAGE_BRUTE, hit_zone, damage_flags = DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)
-		visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.affecting]'s [affected] with its mandibles!"))
+		visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.grabbed]'s [affected] with its mandibles!"))
 		msg_admin_attack("[key_name_admin(src)] mandible'd [key_name_admin(H)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)",ckey=key_name(src),ckey_target=key_name(H))
 	else
-		var/mob/living/M = G.affecting
+		var/mob/living/M = G.grabbed
 		if(!istype(M))
 			return
 		M.apply_damage(25, DAMAGE_BRUTE, damage_flags = DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)
-		visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.affecting]'s flesh with its mandibles!"))
+		visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.grabbed]'s flesh with its mandibles!"))
 		msg_admin_attack("[key_name_admin(src)] mandible'd [key_name_admin(M)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)",ckey=key_name(src),ckey_target=key_name(M))
 	playsound(get_turf(src), 'sound/weapons/slash.ogg', 50, TRUE)
 	last_special = world.time + 100
@@ -460,19 +458,6 @@
 	sleep(10)
 	say("Law 3: [src.real_name] will allow no tampering of its systems or modifications of its laws.")
 
-/mob/living/carbon/human/proc/get_aggressive_grab()
-
-	var/obj/item/grab/G = locate() in src
-	if(!G || !istype(G))
-		to_chat(src, SPAN_WARNING("You are not grabbing anyone."))
-		return
-
-	if(G.state < GRAB_AGGRESSIVE)
-		to_chat(src, SPAN_WARNING("You must have an aggressive grab to do this!"))
-		return
-
-	return G
-
 /mob/living/carbon/human/proc/devour_head()
 	set category = "Abilities"
 	set name = "Devour Head"
@@ -492,12 +477,12 @@
 		to_chat(src, SPAN_WARNING("We must be grabbing a creature in our active hand to devour their head."))
 		return
 
-	if(G.state != GRAB_KILL)
+	if(!G.has_grab_flags(GRAB_CAN_KILL))
 		to_chat(src, SPAN_WARNING("We must have a tighter grip to devour their head."))
 		return
 
-	if(istype(G.affecting,/mob/living/carbon/human))
-		var/mob/living/carbon/human/H = G.affecting
+	if(istype(G.grabbed,/mob/living/carbon/human))
+		var/mob/living/carbon/human/H = G.get_grabbed_mob()
 
 		if(!H.species.has_limbs[BP_HEAD])
 			to_chat(src, SPAN_WARNING("\The [H] does not have a head!"))
@@ -510,14 +495,14 @@
 
 		visible_message(SPAN_DANGER("\The [src] pulls \the [H] close, sticking \the [H]'s head into its maw!"))
 		sleep(10)
-		if(!src.Adjacent(G.affecting))
+		if(!src.Adjacent(H))
 			return
 		visible_message(SPAN_DANGER("\The [src] closes their jaws around \the [H]'s head!"))
 		playsound(H.loc, 'sound/effects/blobattack.ogg', 50, 1)
 		affecting.droplimb(0, DROPLIMB_BLUNT)
 
 	else
-		var/mob/living/M = G.affecting
+		var/mob/living/M = G.grabbed
 		if(istype(M))
 			visible_message(SPAN_DANGER("\The [src] rips viciously at \the [M]'s body with its claws!"))
 			playsound(M.loc, 'sound/effects/blobattack.ogg', 50, 1)
@@ -714,11 +699,8 @@
 
 	forceMove(T)
 
-	for (var/obj/item/grab/G in contents)
-		if (G.affecting)
-			G.affecting.forceMove(locate(T.x + rand(-1,1), T.y + rand(-1,1), T.z))
-		else
-			qdel(G)
+	for (var/obj/item/grab/G as anything in get_active_grabs())
+		G.grabbed.forceMove(locate(T.x + rand(-1,1), T.y + rand(-1,1), T.z))
 
 /mob/living/carbon/human/proc/trample()
 	set category = "Abilities"
@@ -1064,8 +1046,6 @@
 	if(receiving_limb)
 		receiving_limb.prosthetic_sockets |= limb.limb_name
 
-	var/use_inactive_hand = user == src && ((hand && (limb.limb_name in list(BP_L_ARM, BP_L_HAND))) || (!hand && (limb.limb_name in list(BP_R_ARM, BP_R_HAND))))
-
 	limb.removed(src)
 	limb.forceMove(get_turf(src))
 
@@ -1073,10 +1053,8 @@
 	updatehealth()
 	UpdateDamageIcon()
 
-	if(use_inactive_hand)
-		user.put_in_inactive_hand(limb)
-	else
-		user.put_in_active_hand(limb)
+	// Detachment may remove the selected hand; choose among the hands that remain.
+	user.put_in_hands(limb)
 
 	user.visible_message(
 		SPAN_NOTICE("\The [user] detaches [src == user ? user.get_pronoun("his") : "[src]'s"] [limb]!"),
@@ -2236,17 +2214,17 @@
 		to_chat(src, SPAN_WARNING("You have something on your head covering your mouth!"))
 		return
 
-	var/obj/item/grab/G = locate() in src
+	var/obj/item/grab/G = get_active_hand()
 	if(!G || !istype(G))
 		to_chat(src, SPAN_WARNING("You are not grabbing anyone."))
 		return
 
-	if(G.state < GRAB_KILL)
+	if(!G.has_grab_flags(GRAB_CAN_KILL))
 		to_chat(src, SPAN_WARNING("You must have a strangling grip to infect!"))
 		return
 
-	if(ishuman(G.affecting))
-		var/mob/living/carbon/human/H = G.affecting
+	if(ishuman(G.grabbed))
+		var/mob/living/carbon/human/H = G.grabbed
 		if(H.isSynthetic())
 			to_chat(src, SPAN_WARNING("\The [H] is not an organic being, and cannot be infected!"))
 			return

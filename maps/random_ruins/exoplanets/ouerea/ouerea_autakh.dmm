@@ -20,7 +20,7 @@
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/autakh,
+/obj/effect/map_effect/marker/access/req_all/away/autakh,
 /turf/simulated/floor/exoplanet/wood{
 	temperature = 298.15
 	},
@@ -305,7 +305,7 @@
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/autakh,
+/obj/effect/map_effect/marker/access/req_all/away/autakh,
 /turf/simulated/floor/exoplanet/wood{
 	temperature = 298.15
 	},

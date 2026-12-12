@@ -16,6 +16,7 @@ pixel_x = 8;
 
 
 /obj/item/radio/intercom
+	uses_device_cell = FALSE
 	shortwave_overlays = FALSE
 	name = "intercom (general)"
 	desc = "An intercom with buttons for transmitting, receiving, and for volume control."
@@ -384,6 +385,7 @@ pixel_x = 8;
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/item, attack_self), user)
 
 /obj/item/radio/intercom/attack_hand(mob/user as mob)
+	. = ..()
 	src.add_fingerprint(user)
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/item, attack_self), user)
 

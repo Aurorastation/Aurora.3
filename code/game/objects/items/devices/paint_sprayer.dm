@@ -15,6 +15,8 @@
 	var/paint_colour = COLOR_WHITE
 
 	var/list/decals = list(
+		"paint tile surface" =     list("surface_paint" = TRUE),
+		"remove tile paint" =      list("surface_paint" = TRUE, "remove_paint" = TRUE),
 		// quarter
 		"quarter-turf" =          list("path" = /obj/effect/floor_decal/corner, "precise" = 1, "coloured" = 1),
 		"wide quarter-turf" =     list("path" = /obj/effect/floor_decal/corner_wide, "precise" = 1, "coloured" = 1),
@@ -233,6 +235,12 @@
 		return
 
 	var/list/decal_data = decals[decal]
+	if(islist(decal_data) && decal_data["surface_paint"])
+		F.floor_paint_color = decal_data["remove_paint"] ? null : paint_colour
+		F.reset_color()
+		playsound(get_turf(src), 'sound/effects/spray3.ogg', 30, 1, -6)
+		return
+
 	var/config_error
 	if(!islist(decal_data))
 		config_error = 1

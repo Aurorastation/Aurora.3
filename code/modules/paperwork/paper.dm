@@ -70,6 +70,11 @@
 
 	persistent_objects_expiration_time_days = 180
 
+/obj/item/paper/get_material()
+	if(paper_like)
+		return GET_SINGLETON(MATERIAL_PAPER)
+	return ..()
+
 /obj/item/paper/Destroy()
 	info = null
 	info_links = null
@@ -172,6 +177,9 @@
 		var/obj/item/paper/stickynotes/sticky_note = paper
 		sticky_note.persistent_placement = FALSE
 	return paper
+
+/obj/item/paper/get_persistence_hint()
+	return persistence_hint("Written paper carries over between rounds aboard the SCCV Horizon when pinned to a notice board or placed in a filing cabinet's Long-Term storage. Blank paper is not saved. Removing the paper from persistent storage cancels persistence.")
 
 /// Updates tracking after this paper's contents change while it is in a persistence-supporting location.
 /obj/item/paper/proc/update_persistence_tracking(mob/user)
@@ -523,7 +531,7 @@
 		user.visible_message("<span class='[class]'>[user] burns right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>", \
 		"<span class='[class]'>You burn right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>")
 
-		if(user.get_inactive_hand() == src)
+		if(user.is_holding_offhand(src))
 			user.drop_from_inventory(src)
 
 		new /obj/effect/decal/cleanable/ash(src.loc)
@@ -609,8 +617,9 @@
 			if(T.pen)
 				i = T.pen
 
-		if(!i || !i.tool_behaviour == TOOL_PEN)
-			i = usr.get_inactive_hand()
+		if(!i || i.tool_behaviour != TOOL_PEN)
+			i = usr.get_held_tool(TOOL_PEN)
+
 		var/obj/item/clipboard/c
 		var/iscrayon = FALSE
 		var/isfountain = FALSE
@@ -722,12 +731,13 @@
 		//TODO: Look into this stuff
 		if (istype(user, /mob/living/carbon/human))
 			var/mob/living/carbon/human/h_user = user
-			if (h_user.r_hand == src)
-				h_user.drop_from_inventory(src)
-				h_user.equip_to_slot_if_possible(B, slot_r_hand)
-			else if (h_user.l_hand == src)
-				h_user.drop_from_inventory(src)
-				h_user.equip_to_slot_if_possible(B, slot_l_hand)
+			if (src in h_user.get_held_items())
+				for(var/slot in h_user.held_item_slots)
+					var/datum/inventory_slot/inv_slot = h_user.held_item_slots[slot]
+					if((src == inv_slot?.holding))
+						h_user.drop_from_inventory(src)
+						h_user.equip_to_slot_if_possible(B, slot)
+						break
 			else if (h_user.l_store == src)
 				h_user.drop_from_inventory(src)
 				B.forceMove(h_user)
@@ -982,6 +992,9 @@
 	src.y = y
 	src.z = z
 
+/obj/item/paper/stickynotes/get_persistence_hint()
+	return persistence_hint("Written sticky notes placed in the world aboard the SCCV Horizon remain between rounds. Blank notes are not saved. Picking a note up cancels persistence. Written notes can also be archived in a filing cabinet's Long-Term storage.")
+
 /obj/item/paper/stickynotes/pickup()
 	persistent_placement = FALSE
 	SSpersistence.objectsDeregisterTrack(src)
@@ -1069,9 +1082,9 @@
 	. += ..()
 	. += "You can click it on grab intent to pick it up."
 	. += "You can return an unused sticky note to the pad by clicking the pad with it."
-	var/persistence_duration = "[persistent_objects_expiration_time_days] day[(persistent_objects_expiration_time_days != 1) ? "s" : ""]"
-	var/persistence_label = "<i class='fa-solid [FA_ICON_CALENDAR_DAYS]'></i> [persistence_duration]"
-	. += SPAN_TOOLTIP("This is a persistence mechanic. When left on the SCCV Horizon, this pad and its remaining sticky notes remain available between rounds and expire after [persistence_duration]. Picking it up or storing it removes it from persistence.", persistence_label)
+
+/obj/item/stickynote_pad/get_persistence_hint()
+	return persistence_hint("When left on the SCCV Horizon, this pad and its remaining sticky notes remain available between rounds. Picking it up or storing it removes it from persistence.")
 
 /obj/item/stickynote_pad/pickup(mob/user)
 	SSpersistence.objectsDeregisterTrack(src)

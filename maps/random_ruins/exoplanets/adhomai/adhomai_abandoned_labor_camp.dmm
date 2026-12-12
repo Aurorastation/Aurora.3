@@ -4,7 +4,7 @@
 	name = "Checkpoint";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/exoplanet/concrete/square,
 /area/exoplanet/adhomai)
 "am" = (
@@ -194,7 +194,7 @@
 	name = "Checkpoint";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/exoplanet/concrete/square,
 /area/exoplanet/adhomai)
 "qI" = (
@@ -330,7 +330,7 @@
 	pixel_y = 32
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/exoplanet/concrete/square,
 /area/exoplanet/adhomai)
 "Aq" = (

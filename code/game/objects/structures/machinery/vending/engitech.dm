@@ -46,7 +46,7 @@
 	)
 	restock_items = TRUE
 	random_itemcount = 0
-	light_color = COLOR_BABY_BLUE
+	light_color = COLOR_BLUE_GRAY
 	manufacturer = "hephaestus"
 
 /obj/structure/machinery/vending/robotics

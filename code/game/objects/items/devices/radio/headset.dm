@@ -1,4 +1,5 @@
 /obj/item/radio/headset
+	uses_device_cell = FALSE
 	name = "radio headset"
 	desc = "An updated, modular intercom that fits over the head. Takes encryption keys."
 	icon = 'icons/obj/item/radio/headset.dmi'
@@ -19,6 +20,8 @@
 	var/ks1type = /obj/item/encryptionkey
 	var/ks2type = null
 	var/radio_sound = null
+	/// A shortwave using this wearable radio for audio input/output.
+	var/datum/weakref/linked_shortwave
 
 	var/EarSound = TRUE
 
@@ -37,11 +40,6 @@
 	recalculateChannels(TRUE)
 	possibly_deactivate_in_loc()
 
-/obj/item/radio/headset/proc/get_radio_wearer()
-	if(ismob(loc))
-		return loc
-	return null
-
 /obj/item/radio/headset/proc/possibly_deactivate_in_loc()
 	if(get_radio_wearer())
 		set_listening(should_be_listening)
@@ -49,8 +47,21 @@
 		set_listening(FALSE, actual_setting = FALSE)
 
 /obj/item/radio/headset/Destroy()
+	disconnect_shortwave()
 	QDEL_NULL(keyslot1)
 	QDEL_NULL(keyslot2)
+	return ..()
+
+/obj/item/radio/headset/proc/disconnect_shortwave()
+	var/obj/item/radio/shortwave = linked_shortwave?.resolve()
+	linked_shortwave = null
+	if(shortwave?.connected_audio_accessory?.resolve() == src)
+		shortwave.disconnect_audio_accessory(TRUE)
+
+/obj/item/radio/headset/talk_into(mob/living/M, message, channel, var/say_verb = "says", var/datum/language/speaking = null, var/ignore_restrained, var/datum/say_message/say_message = null)
+	var/obj/item/radio/shortwave = linked_shortwave?.resolve()
+	if(shortwave && shortwave.route_audio_to_accessory && (!channel || channel == "headset" || channel == "department") && shortwave.get_connected_audio_wearer() == M)
+		return shortwave.talk_into(M, message, null, say_verb, speaking, ignore_restrained, say_message)
 	return ..()
 
 /obj/item/radio/headset/Moved(atom/old_loc, forced)
@@ -220,7 +231,7 @@
 	item_state = "wristset"
 	slot_flags = SLOT_WRISTS
 	canhear_range = 1
-	var/mob_wear_layer = ABOVE_SUIT_LAYER_WR
+	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_WR
 	EarSound = FALSE
 
 /obj/item/radio/headset/wrist/mechanics_hints(mob/user, distance, is_adjacent)
@@ -249,6 +260,7 @@
 
 /obj/item/radio/headset/wrist/clip
 	name = "clip-on radio"
+	mob_wear_layer = ABOVE_SUIT_LAYER_WR
 	desc = "A radio designed to clip onto your clothes. Often known for broadcasting loudly enough that those closeby might overhear it."
 	icon = 'icons/obj/item/radio/headset_clip.dmi'
 	icon_state = "clip"

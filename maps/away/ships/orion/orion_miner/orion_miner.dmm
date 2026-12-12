@@ -7,13 +7,13 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/bed/handrail{
@@ -117,10 +117,12 @@
 /obj/effect/map_effect/marker/airlock/shuttle/orion_miner,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 25;
 	pixel_y = 31
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 25;
 	pixel_y = 25
 	},
@@ -160,7 +162,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_port,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -277,7 +279,7 @@
 	dir = 4;
 	name = "Port Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 "ce" = (
@@ -288,10 +290,12 @@
 /obj/structure/bed/handrail,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -334,7 +338,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/plating,
 /area/shuttle/orion_miner/reactor)
 "cu" = (
@@ -391,7 +395,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 21;
-	dir = 8;
+	dir = 4;
 	pixel_y = 9
 	},
 /turf/simulated/floor/reinforced/airless,
@@ -510,7 +514,6 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /turf/simulated/floor/tiled/dark,
@@ -645,6 +648,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 22
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_port,
@@ -915,6 +919,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 24;
 	pixel_y = 23
 	},
@@ -1429,7 +1434,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/main_engineering_stbd)
 "ms" = (
@@ -1465,7 +1470,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/hydro)
 "mJ" = (
@@ -1505,7 +1510,7 @@
 	dir = 4;
 	name = "Starboard Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 "nb" = (
@@ -1831,10 +1836,12 @@
 /obj/structure/bed/handrail,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2148,7 +2155,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external{
@@ -2217,10 +2224,12 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -2383,6 +2392,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_starboard,
@@ -2738,7 +2748,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/orion_miner/ammo_storage)
 "yU" = (
@@ -2959,6 +2969,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 22
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_starboard,
@@ -3247,6 +3258,7 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 29
 	},
@@ -3286,7 +3298,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_starboard,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -3399,7 +3411,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external,
@@ -3559,7 +3570,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/corridor)
 "Fx" = (
@@ -3595,7 +3606,7 @@
 	dir = 4;
 	name = "Starboard Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 "FI" = (
@@ -3663,7 +3674,7 @@
 /obj/structure/machinery/light/colored/decayed{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/plating,
 /area/shuttle/orion_miner/reactor)
 "Gg" = (
@@ -4094,6 +4105,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/external/orion_miner_port,
@@ -4197,7 +4209,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/eva)
 "LN" = (
@@ -4431,7 +4443,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/tech_storage)
 "OC" = (
@@ -4788,7 +4800,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/orion_miner/bridge)
 "QF" = (
@@ -4910,7 +4922,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/orion_miner/grauwolf)
 "RC" = (
@@ -4970,7 +4982,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/orion_miner/dorm)
 "RZ" = (
@@ -5188,6 +5200,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -24;
 	pixel_y = 23
 	},
@@ -5426,6 +5439,7 @@
 /obj/effect/map_effect/marker/airlock/external/orion_miner_aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -5561,7 +5575,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/orion_miner/bridge)
 "WD" = (
@@ -6000,7 +6014,7 @@
 	dir = 4;
 	name = "Port Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/exress_ship,
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/orion_miner/corridor/aft)
 
