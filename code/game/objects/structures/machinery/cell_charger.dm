@@ -1,3 +1,8 @@
+/// The rack puts all of its power into one cell at a time.
+#define CELL_RACK_SEQUENTIAL "sequential"
+/// The rack splits its power between every unfinished cell.
+#define CELL_RACK_SIMULTANEOUS "simultaneous"
+
 /obj/structure/machinery/cell_charger
 	name = "heavy-duty cell charger"
 	desc = "A much more powerful version of the standard recharger that is specifically designed to charge power cells."
@@ -22,6 +27,12 @@
 /obj/structure/machinery/cell_charger/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "It [anchored ? "is" : "could be"] anchored in place with a couple of <b>bolts</b>."
+
+/obj/structure/machinery/cell_charger/upgrade_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Upgraded <b>capacitors</b> will increase charging speed and efficiency, but also power draw."
+	var/charge_per_second = active_power_usage * CELLRATE * charging_efficiency / (SSmachinery.wait / 10)
+	. += SPAN_NOTICE("- It currently provides <b>[round(charge_per_second, 0.1)]J</b> of charge per second, drawing <b>[active_power_usage / 1000]kW</b>.")
 
 /obj/structure/machinery/cell_charger/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -74,15 +85,15 @@
 
 	if(istype(attacking_item, /obj/item/cell))
 		if(!anchored)
-			to_chat(user, SPAN_WARNING("You need to secure \the [src] first."))
+			balloon_alert(user, "secure the charger first!")
 			return TRUE
 
 		if(charging)
-			to_chat(user, SPAN_WARNING("There is already a cell in \the [src]."))
+			balloon_alert(user, "there's already a cell!")
 			return TRUE
 
 		if(panel_open)
-			to_chat(user, SPAN_WARNING("You need to close the maintenance panel on \the [src] first."))
+			balloon_alert(user, "close the maintenance panel!")
 			return TRUE
 
 		user.drop_from_inventory(attacking_item, src)
@@ -94,12 +105,12 @@
 		return TRUE
 
 	if(charging)
-		to_chat(user, SPAN_WARNING("Remove the cell first!"))
+		balloon_alert(user, "remove the cell first!")
 		return TRUE
 
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		anchored = !anchored
-		to_chat(user, "You [anchored ? "" : "un"]secure \the [src].")
+		balloon_alert(user, anchored ? "secured!" : "unsecured!")
 		attacking_item.play_tool_sound(src, 50)
 		return TRUE
 
@@ -112,6 +123,11 @@
 		return TRUE
 
 /obj/structure/machinery/cell_charger/attack_hand(mob/user)
+	if(..())
+		return TRUE
+	return handle_charger_interaction(user)
+
+/obj/structure/machinery/cell_charger/proc/handle_charger_interaction(mob/user)
 	if(charging)
 		user.put_in_hands(charging, TRUE)
 		charging.add_fingerprint(user)
@@ -168,9 +184,9 @@
 
 /obj/structure/machinery/cell_charger/rack
 	name = "cell charger rack"
-	desc = "A large rack capable of storing and sequentially charging power cells, mech power cores, and computer batteries."
+	desc = "A large rack capable of storing and charging power cells, mech power cores, and computer batteries, either one at a time or all at once."
 	icon = 'icons/obj/power.dmi'
-	icon_state = "gsmes"
+	icon_state = "cellcharger"
 	density = TRUE
 	component_types = list(
 		/obj/item/circuitboard/cell_charger/rack,
@@ -179,19 +195,124 @@
 
 	/// Maximum number of cells which can be stored in the rack.
 	var/max_cells = 10
+	/// How charging power is distributed, either CELL_RACK_SEQUENTIAL or CELL_RACK_SIMULTANEOUS.
+	var/charge_mode = CELL_RACK_SEQUENTIAL
+	/// The battery shown in each slot of the sprite, so that batteries stay put when others are removed.
+	var/list/battery_slots = new /list(10)
+	/// Pixel offset of each slot, in the same order as battery_slots.
+	var/static/list/slot_offsets = list(
+		list(-11, 9), list(-4, 9),
+		list(-11, 4), list(-4, 4),
+		list(-11, -1), list(-4, -1),
+		list(-11, -6), list(-4, -6),
+		list(-11, -11), list(-4, -11)
+	)
+
+/obj/structure/machinery/cell_charger/rack/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	if(!get_stored_cell(arrived))
+		return
+	var/free_slot = battery_slots.Find(null)
+	if(free_slot)
+		battery_slots[free_slot] = arrived
+		queue_icon_update()
+
+/obj/structure/machinery/cell_charger/rack/Exited(atom/movable/gone, direction)
+	. = ..()
+	var/slot = battery_slots.Find(gone)
+	if(slot)
+		battery_slots[slot] = null
+		queue_icon_update()
+
+/// Whether any stored cell needs charge but cannot take it.
+/obj/structure/machinery/cell_charger/rack/proc/has_faulty_cell()
+	for(var/obj/item/battery_item in contents)
+		var/obj/item/cell/cell = get_stored_cell(battery_item)
+		if(cell && !can_charge_cell(cell) && (QDELETED(cell) || !cell.fully_charged()))
+			return TRUE
+	return FALSE
+
+/obj/structure/machinery/cell_charger/rack/update_icon()
+	ClearOverlays()
+	update_emissive_blocker()
+
+	var/powered_on = !INOPERABLE(src) && anchored
+
+	for(var/slot in 1 to length(battery_slots))
+		if(!battery_slots[slot])
+			continue
+		var/list/offset = slot_offsets[slot]
+		add_slot_overlay(mutable_appearance(icon, "charger_cell"), offset)
+		if(!powered_on)
+			continue
+
+		// Green once full, red while charging, and unlit while waiting or unable to charge.
+		var/obj/item/cell/cell = get_stored_cell(battery_slots[slot])
+		var/indicator_color
+		if(cell.fully_charged())
+			indicator_color = COLOR_BRIGHT_GREEN
+		else if(can_charge_cell(cell) && (charge_mode == CELL_RACK_SIMULTANEOUS || cell == charging))
+			indicator_color = COLOR_RED_LIGHT
+		else
+			continue
+
+		var/mutable_appearance/indicator = mutable_appearance(icon, "charger_indicator", appearance_flags = RESET_COLOR)
+		indicator.color = indicator_color
+		add_slot_overlay(indicator, offset)
+		add_slot_overlay(emissive_appearance(icon, "charger_indicator"), offset)
+
+	// An open maintenance panel switches the screen off.
+	if(panel_open)
+		AddOverlays(mutable_appearance(icon, "charger_panel"))
+		return
+
+	var/screen_state
+	if(stat & NOPOWER || !anchored)
+		return
+	else if((stat & BROKEN) || has_faulty_cell())
+		screen_state = "cscreen_error"
+	else if(length(get_charge_queue()))
+		screen_state = "cscreen_charge"
+	else if(cell_count())
+		screen_state = "cscreen_ready"
+	else
+		screen_state = "cscreen_standby"
+	AddOverlays(mutable_appearance(icon, screen_state))
+	AddOverlays(emissive_appearance(icon, screen_state))
+
+/// Adds an overlay shifted into one of the rack's battery slots.
+/obj/structure/machinery/cell_charger/rack/proc/add_slot_overlay(mutable_appearance/overlay, list/offset)
+	overlay.pixel_x = offset[1]
+	overlay.pixel_y = offset[2]
+	AddOverlays(overlay)
+
+/obj/structure/machinery/cell_charger/rack/Destroy()
+	// Stored batteries survive the destruction of the rack.
+	var/turf/drop_turf = get_turf(src)
+	if(drop_turf)
+		for(var/obj/item/battery_item in contents)
+			if(get_stored_cell(battery_item))
+				battery_item.forceMove(drop_turf)
+	charging = null
+	return ..()
+
+/obj/structure/machinery/cell_charger/rack/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "It can charge batteries one at a time, or split its power between all of them at once."
+	. += "Using a container holding batteries, such as a power cell backpack, on it will load as many as will fit."
 
 /obj/structure/machinery/cell_charger/rack/feedback_hints(mob/user, distance, is_adjacent)
 	. = list()
 	if(distance > 3)
 		return
 
-	var/cell_count = 0
-	for(var/obj/item/battery_item in contents)
-		if(get_stored_cell(battery_item))
-			cell_count++
-	. += "It contains [cell_count] of a maximum of [max_cells] batteries."
+	. += "It contains [cell_count()] of a maximum of [max_cells] batteries."
+	. += "It is set to [charge_mode] charging."
 	if(charging && !INOPERABLE(src) && anchored)
-		. += "It is currently charging \the [charging]. Current charge: [charging.percent()]%."
+		if(charge_mode == CELL_RACK_SIMULTANEOUS)
+			. += "It is currently charging [length(get_charge_queue())] batteries."
+		else
+			. += "It is currently charging \the [charging]. Current charge: [charging.percent()]%."
 
 /obj/structure/machinery/cell_charger/rack/proc/get_stored_cell(obj/item/battery_item)
 	if(istype(battery_item, /obj/item/cell) || istype(battery_item, /obj/item/computer_hardware/battery_module))
@@ -203,19 +324,51 @@
 			return TRUE
 	return FALSE
 
+/// Whether charging this cell would do anything. An empty rigged cell never takes charge, and would otherwise stall the rack.
+/obj/structure/machinery/cell_charger/rack/proc/can_charge_cell(obj/item/cell/cell)
+	if(QDELETED(cell) || cell.fully_charged())
+		return FALSE
+	return !(cell.rigged && cell.charge <= 0)
+
 /obj/structure/machinery/cell_charger/rack/proc/select_charging_cell()
-	if(charging && is_cell_stored(charging) && !charging.fully_charged())
+	if(charging && is_cell_stored(charging) && can_charge_cell(charging))
 		return charging
 
 	charging = null
 	for(var/obj/item/battery_item in contents)
 		var/obj/item/cell/cell = get_stored_cell(battery_item)
-		if(!cell)
-			continue
-		if(!cell.fully_charged())
+		if(cell && can_charge_cell(cell))
 			charging = cell
 			break
 	return charging
+
+/// Returns every cell still needing charge, in the order in which they will finish.
+/obj/structure/machinery/cell_charger/rack/proc/get_charge_queue()
+	var/list/queue = list()
+	for(var/obj/item/battery_item in contents)
+		var/obj/item/cell/cell = get_stored_cell(battery_item)
+		if(cell && can_charge_cell(cell))
+			queue += cell
+
+	if(charge_mode == CELL_RACK_SIMULTANEOUS)
+		sortTim(queue, GLOBAL_PROC_REF(cmp_cell_missing_charge_asc))
+	else if(charging in queue)
+		queue -= charging
+		queue.Insert(1, charging)
+	return queue
+
+/obj/structure/machinery/cell_charger/rack/proc/get_charge_per_tick()
+	return active_power_usage * CELLRATE * charging_efficiency
+
+/// Splits one tick of charge evenly between all unfinished cells.
+/obj/structure/machinery/cell_charger/rack/proc/charge_simultaneously()
+	var/list/queue = get_charge_queue()
+	var/budget = get_charge_per_tick()
+	var/cells_left = length(queue)
+	// The queue is sorted by missing charge, so whatever a nearly full cell can't take rolls over to the rest.
+	for(var/obj/item/cell/cell as anything in queue)
+		budget -= cell.give(budget / cells_left)
+		cells_left--
 
 /obj/structure/machinery/cell_charger/rack/proc/cell_count()
 	var/count = 0
@@ -224,37 +377,87 @@
 			count++
 	return count
 
+/// Re-evaluates what needs charging after the rack's contents or settings change.
+/obj/structure/machinery/cell_charger/rack/proc/restart_charging()
+	select_charging_cell()
+	update_icon()
+	if(charging && anchored && !INOPERABLE(src))
+		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
+
+/// Checks whether the rack can currently accept a battery, telling the user why if not.
+/obj/structure/machinery/cell_charger/rack/proc/can_load(mob/user)
+	if(!anchored)
+		balloon_alert(user, "secure the rack first!")
+		return FALSE
+	if(panel_open)
+		balloon_alert(user, "close the maintenance panel!")
+		return FALSE
+	if(cell_count() >= max_cells)
+		balloon_alert(user, "no more room!")
+		return FALSE
+	return TRUE
+
+/// Moves as many batteries as will fit from a storage item into the rack. Returns FALSE if it held none.
+/obj/structure/machinery/cell_charger/rack/proc/load_from_storage(obj/item/storage/container, mob/user)
+	var/list/batteries = list()
+	for(var/obj/item/battery_item in container.contents)
+		if(get_stored_cell(battery_item))
+			batteries += battery_item
+
+	if(!length(batteries))
+		return FALSE
+	if(!can_load(user))
+		return TRUE
+
+	var/loaded = 0
+	var/free_slots = max_cells - cell_count()
+	for(var/obj/item/battery_item as anything in batteries)
+		if(loaded >= free_slots)
+			break
+		if(container.remove_from_storage(battery_item, src))
+			loaded++
+
+	user.visible_message("[user] loads batteries from \the [container] into \the [src].", "You load [loaded] batter[loaded == 1 ? "y" : "ies"] from \the [container] into \the [src].")
+	restart_charging()
+	return TRUE
+
+/// Removes a stored battery and hands it to the user. Callers are expected to call restart_charging() afterwards.
+/obj/structure/machinery/cell_charger/rack/proc/eject_battery(obj/item/battery_item, mob/user)
+	var/obj/item/cell/cell = get_stored_cell(battery_item)
+	if(cell == charging)
+		charging = null
+	cell.update_icon()
+	user.put_in_hands(battery_item, TRUE)
+	battery_item.add_fingerprint(user)
+
 /obj/structure/machinery/cell_charger/rack/attackby(obj/item/attacking_item, mob/user)
 	if(stat & BROKEN)
 		return TRUE
 
-	var/obj/item/cell/battery_cell = get_stored_cell(attacking_item)
-	if(battery_cell)
-		if(!anchored)
-			to_chat(user, SPAN_WARNING("You need to secure \the [src] first."))
-			return TRUE
-		if(panel_open)
-			to_chat(user, SPAN_WARNING("You need to close the maintenance panel on \the [src] first."))
-			return TRUE
-		if(cell_count() >= max_cells)
-			to_chat(user, SPAN_WARNING("There is no room for another battery in \the [src]."))
+	if(get_stored_cell(attacking_item))
+		if(!can_load(user))
 			return TRUE
 
 		user.drop_from_inventory(attacking_item, src)
 		user.visible_message("[user] inserts \the [attacking_item] into \the [src].", "You insert \the [attacking_item] into \the [src].")
-		select_charging_cell()
-		update_icon()
-		if(charging)
-			START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
+		restart_charging()
 		return TRUE
+
+	// Part replacers are left alone so they can still upgrade the rack.
+	if(istype(attacking_item, /obj/item/storage) && !istype(attacking_item, /obj/item/storage/part_replacer))
+		if(load_from_storage(attacking_item, user))
+			return TRUE
 
 	if(cell_count())
-		to_chat(user, SPAN_WARNING("Remove the stored batteries first!"))
+		balloon_alert(user, "remove the stored batteries first!")
 		return TRUE
 
-	return ..()
+	. = ..()
+	// Securing or unsecuring the rack turns its screen on or off.
+	if(!QDELETED(src))
+		update_icon()
 
-/obj/structure/machinery/cell_charger/rack/attack_hand(mob/user)
+/obj/structure/machinery/cell_charger/rack/handle_charger_interaction(mob/user)
 	ui_interact(user)
 	return TRUE
 
@@ -265,40 +468,64 @@
 /obj/structure/machinery/cell_charger/rack/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "CellChargerRack", name, 460, 500)
+		ui = new(user, src, "CellChargerRack", name, 480, 600)
 		ui.open()
 
 /obj/structure/machinery/cell_charger/rack/ui_data(mob/user)
 	var/list/data = list()
 	var/list/cells = list()
 	var/operational = !INOPERABLE(src) && anchored
-	var/charge_per_tick = active_power_usage * CELLRATE * charging_efficiency
-	var/current_cell_eta = 0
-	var/all_cells_eta = 0
+	var/simultaneous = charge_mode == CELL_RACK_SIMULTANEOUS
+	var/charge_per_tick = get_charge_per_tick()
+	var/tick_seconds = SSmachinery.wait / 10
+	var/list/queue = get_charge_queue()
+
+	// Seconds until each queued cell is full.
+	var/list/etas = list()
+	if(charge_per_tick > 0)
+		var/ticks = 0
+		var/missing_before = 0
+		var/cells_left = length(queue)
+		for(var/obj/item/cell/cell as anything in queue)
+			var/missing = cell.maxcharge - cell.charge
+			if(simultaneous)
+				// Every cell still queued gains as much as this one before it finishes.
+				ticks = CEILING((missing_before + missing * cells_left) / charge_per_tick, 1)
+				missing_before += missing
+				cells_left--
+			else
+				ticks += CEILING(missing / charge_per_tick, 1)
+			etas[cell] = ticks * tick_seconds
+
+	var/faulty_count = 0
 	for(var/obj/item/battery_item in contents)
 		var/obj/item/cell/cell = get_stored_cell(battery_item)
 		if(!cell)
 			continue
-		var/cell_eta = 0
-		if(!cell.fully_charged() && charge_per_tick > 0)
-			var/charging_ticks = CEILING((cell.maxcharge - cell.charge) / charge_per_tick, 1)
-			cell_eta = charging_ticks * (SSmachinery.wait / 10)
-			all_cells_eta += cell_eta
-			if(cell == charging)
-				current_cell_eta = cell_eta
+		var/queued = (cell in queue)
+		var/faulty = !queued && !cell.fully_charged()
+		if(faulty)
+			faulty_count++
 
 		cells.Add(list(list(
 			"name" = battery_item.name,
 			"charge" = round(cell.percent(), 0.1),
-			"charging" = cell == charging && operational,
+			"capacity" = cell.maxcharge,
+			"eta" = queued ? etas[cell] : 0,
+			"charging" = operational && queued && (simultaneous || cell == charging),
+			"full" = cell.fully_charged(),
+			"faulty" = faulty,
+			"can_prioritize" = !simultaneous && queued && cell != queue[1],
 			"ref" = REF(battery_item)
 		)))
 
 	data["cells"] = cells
 	data["max_cells"] = max_cells
+	data["mode"] = charge_mode
 	data["operational"] = operational
-	data["current_cell_eta"] = current_cell_eta
-	data["all_cells_eta"] = all_cells_eta
+	data["faulty_count"] = faulty_count
+	data["next_full_eta"] = length(queue) ? etas[queue[1]] : 0
+	data["all_cells_eta"] = length(queue) ? etas[queue[length(queue)]] : 0
 	return data
 
 /obj/structure/machinery/cell_charger/rack/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -306,31 +533,53 @@
 	if(.)
 		return
 
-	if(action == "eject")
-		var/obj/item/battery_item = locate(params["ref"]) in contents
-		var/obj/item/cell/cell = get_stored_cell(battery_item)
-		if(!cell)
-			return
+	switch(action)
+		if("set_mode")
+			var/new_mode = params["mode"]
+			if(new_mode != CELL_RACK_SEQUENTIAL && new_mode != CELL_RACK_SIMULTANEOUS)
+				return
+			charge_mode = new_mode
+			restart_charging()
+			return TRUE
 
-		if(cell == charging)
-			charging = null
-		cell.update_icon()
-		ui.user.put_in_hands(battery_item, TRUE)
-		battery_item.add_fingerprint(ui.user)
-		select_charging_cell()
-		update_icon()
-		if(charging && !INOPERABLE(src) && anchored)
-			START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
-		return TRUE
+		if("prioritize")
+			var/obj/item/battery_item = locate(params["ref"]) in contents
+			var/obj/item/cell/cell = get_stored_cell(battery_item)
+			if(!cell || !can_charge_cell(cell))
+				return
+			charging = cell
+			restart_charging()
+			return TRUE
+
+		if("eject")
+			var/obj/item/battery_item = locate(params["ref"]) in contents
+			if(!get_stored_cell(battery_item))
+				return
+			eject_battery(battery_item, ui.user)
+			restart_charging()
+			return TRUE
+
+		if("eject_charged", "eject_all")
+			for(var/obj/item/battery_item in contents)
+				var/obj/item/cell/cell = get_stored_cell(battery_item)
+				if(!cell)
+					continue
+				if(action == "eject_charged" && !cell.fully_charged())
+					continue
+				eject_battery(battery_item, ui.user)
+			restart_charging()
+			return TRUE
 
 /obj/structure/machinery/cell_charger/rack/emp_act(severity)
+	// The parent only hits the charging cell while operable, so only skip it here in that case.
+	var/obj/item/cell/hit_by_parent = INOPERABLE(src) ? null : charging
 	. = ..()
 	for(var/obj/item/battery_item in contents)
 		var/obj/item/cell/cell = get_stored_cell(battery_item)
-		if(!cell)
-			continue
-		if(cell != charging)
+		if(cell && cell != hit_by_parent)
 			cell.emp_act(severity)
+	// Drained cells need charging again, and their indicators updating.
+	restart_charging()
 
 /obj/structure/machinery/cell_charger/rack/power_change()
 	. = ..()
@@ -344,20 +593,27 @@
 		update_icon()
 		return PROCESS_KILL
 
-	select_charging_cell()
-	if(!charging)
+	if(!select_charging_cell())
 		update_use_power(POWER_USE_IDLE)
 		update_icon()
 		return PROCESS_KILL
 
 	update_use_power(POWER_USE_ACTIVE)
-	charging.give(active_power_usage * CELLRATE * charging_efficiency)
-	if(charging.fully_charged())
-		charging = null
-		select_charging_cell()
-		if(!charging)
-			update_use_power(POWER_USE_IDLE)
-			ping()
-			update_icon()
-			return PROCESS_KILL
+	if(charge_mode == CELL_RACK_SIMULTANEOUS)
+		charge_simultaneously()
+	else
+		charging.give(get_charge_per_tick())
+
+	if(!select_charging_cell())
+		update_use_power(POWER_USE_IDLE)
+		ping()
+		update_icon()
+		return PROCESS_KILL
 	update_icon()
+
+/// Sorts power cells by how much charge they are missing, least first.
+/proc/cmp_cell_missing_charge_asc(obj/item/cell/first, obj/item/cell/second)
+	return (first.maxcharge - first.charge) - (second.maxcharge - second.charge)
+
+#undef CELL_RACK_SEQUENTIAL
+#undef CELL_RACK_SIMULTANEOUS

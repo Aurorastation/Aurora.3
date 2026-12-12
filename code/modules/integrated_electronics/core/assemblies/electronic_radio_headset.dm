@@ -217,7 +217,7 @@
 /obj/item/radio/headset/circuitry/equipped(mob/user, slot)
 	. = ..()
 
-	if(slot == slot_l_ear || slot == slot_r_ear || slot == slot_l_ear_str || slot == slot_r_ear_str)
+	if(slot == slot_l_ear_str || slot == slot_r_ear_str)
 		refresh_radio_state()
 		refresh_headset_sprite()
 

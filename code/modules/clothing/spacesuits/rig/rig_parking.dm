@@ -80,9 +80,6 @@
 	AddOverlays(plate)
 
 /obj/structure/parked_rig/Destroy()
-	var/mob/puller = pulledby
-	if(istype(puller) && puller.pulling == src)
-		puller.stop_pulling()
 	if(rig?.loc == src)
 		rig.forceMove(get_turf(src))
 	rig = null
@@ -90,7 +87,7 @@
 
 /obj/structure/parked_rig/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "Drag yourself onto the hardsuit to climb in. <b>Ctrl-click</b> to pull it. <b>Alt-click</b> to fold it back into its pack."
+	. += "Drag yourself onto the hardsuit to climb in. <b>Ctrl-click</b> to grab and drag it. <b>Alt-click</b> to fold it back into its pack."
 
 /obj/structure/parked_rig/proc/can_reach_rig(mob/living/carbon/human/user)
 	return !QDELETED(src) && isturf(loc) && rig?.loc == src && istype(user) && isturf(user.loc) && !user.buckled_to && !user.lying && !user.incorporeal_move && !use_check_and_message(user)
@@ -107,20 +104,20 @@
 	if(!rig.cell?.charge)
 		to_chat(user, SPAN_WARNING("The hardsuit needs a charged cell to deploy. You can fold it down to service it."))
 		return FALSE
-	if(!user.has_organ_for_slot(slot_back) || !rig.mob_can_equip(user, slot_back))
+	if(!user.has_organ_for_slot(slot_back_str) || !rig.mob_can_equip(user, slot_back_str))
 		to_chat(user, SPAN_WARNING("You are unable to wear this hardsuit."))
 		return FALSE
 
-	for(var/slot in list(slot_head, slot_gloves, slot_shoes, slot_wear_suit))
+	for(var/slot in list(slot_head_str, slot_gloves_str, slot_shoes_str, slot_wear_suit_str))
 		var/obj/item/clothing/piece
 		switch(slot)
-			if(slot_head)
+			if(slot_head_str)
 				piece = rig.helmet
-			if(slot_gloves)
+			if(slot_gloves_str)
 				piece = rig.gloves
-			if(slot_shoes)
+			if(slot_shoes_str)
 				piece = rig.boots
-			if(slot_wear_suit)
+			if(slot_wear_suit_str)
 				piece = rig.chest
 		if(piece && (!user.has_organ_for_slot(slot) || !piece.mob_can_equip(user, slot)))
 			to_chat(user, SPAN_WARNING("The hardsuit's [piece.clothing_class()] cannot deploy over your current equipment or body."))
@@ -159,7 +156,7 @@
 		if(!finished_glide || user.loc != loc || !can_enter(user))
 			return
 
-	if(!user.equip_to_slot_if_possible(parked_suit, slot_back, assisted_equip = TRUE) || user.back != parked_suit)
+	if(!user.equip_to_slot_if_possible(parked_suit, slot_back_str, assisted_equip = TRUE) || user.back != parked_suit)
 		return
 
 	user.set_dir(dir)

@@ -1,5 +1,5 @@
 ABSTRACT_TYPE(/datum/gear/pants)
-	slot = slot_pants
+	slot = slot_pants_str
 
 /datum/gear/pants/trousers
 	display_name = "pants and shorts selection"
