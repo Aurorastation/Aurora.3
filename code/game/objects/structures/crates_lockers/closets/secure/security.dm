@@ -1,6 +1,6 @@
 /obj/structure/closet/secure_closet/captains
 	name = "captain's locker"
-	req_access = list(/datum/access/captain::id)
+	req_access = list(/datum/access/horizon/captain::id)
 	icon_state = "cap"
 
 /obj/structure/closet/secure_closet/captains/fill()
@@ -20,7 +20,7 @@
 	new /obj/item/gun/energy/repeater/pistol(src)
 	new /obj/item/flash(src)
 	new /obj/item/melee/telebaton(src)
-	new /obj/item/radio/off(src)
+	new /obj/item/radio(src)
 	new /obj/item/taperecorder(src)
 	// uniform briefcases
 	new /obj/item/storage/briefcase/nt/captain(src)
@@ -30,7 +30,7 @@
 
 /obj/structure/closet/secure_closet/captains2
 	name = "captain's attire"
-	req_access = list(/datum/access/captain::id)
+	req_access = list(/datum/access/horizon/captain::id)
 	icon_state = "cap"
 
 /obj/structure/closet/secure_closet/captains2/fill()
@@ -50,7 +50,7 @@
 
 /obj/structure/closet/secure_closet/xo
 	name = "executive officer's locker"
-	req_access = list(/datum/access/hop::id)
+	req_access = list(/datum/access/horizon/hop::id)
 	icon_state = "sec"
 	icon_door = "hop"
 
@@ -78,14 +78,16 @@
 	new /obj/item/megaphone/command(src)
 	new /obj/item/storage/stickersheet/goldstar(src)
 	new /obj/item/journal/notepad/scc/filled(src)
-	new /obj/item/gun/energy/repeater/pistol(src)
+	new /obj/item/gun/projectile/sec/unloaded(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/flash(src)
 	new /obj/item/radio(src)
 	new /obj/item/taperecorder(src)
 
 /obj/structure/closet/secure_closet/hos
 	name = "head of security's locker"
-	req_access = list(/datum/access/hos::id)
+	req_access = list(/datum/access/horizon/hos::id)
 	icon_state = "hos"
 
 /obj/structure/closet/secure_closet/hos/fill()
@@ -134,7 +136,7 @@
 
 /obj/structure/closet/secure_closet/hos2
 	name = "head of security's attire"
-	req_access = list(/datum/access/hos::id)
+	req_access = list(/datum/access/horizon/hos::id)
 	icon_state = "hos"
 
 /obj/structure/closet/secure_closet/hos2/fill()
@@ -159,7 +161,7 @@
 
 /obj/structure/closet/secure_closet/warden
 	name = "warden's locker"
-	req_access = list(/datum/access/armory::id)
+	req_access = list(/datum/access/horizon/armory::id)
 	icon_state = "warden"
 
 /obj/structure/closet/secure_closet/warden/fill()
@@ -187,7 +189,8 @@
 	new /obj/item/clothing/glasses/sunglasses/sechud/aviator(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud(src)
 	new /obj/item/taperoll/police(src)
-	new /obj/item/gun/projectile/sec(src)
+	new /obj/item/gun/projectile/sec/unloaded(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/breath_analyzer(src)
 	new /obj/item/pin_extractor(src)
@@ -206,7 +209,7 @@
 
 /obj/structure/closet/secure_closet/security_cadet
 	name = "security cadet's locker"
-	req_access = list(/datum/access/security::id)
+	req_access = list(/datum/access/horizon/security::id)
 	icon_state = "sec"
 	icon_door = "seccadet"
 
@@ -235,7 +238,7 @@
 
 /obj/structure/closet/secure_closet/security
 	name = "security officer's locker"
-	req_access = list(/datum/access/holding::id)
+	req_access = list(/datum/access/horizon/holding::id)
 	icon_state = "sec"
 
 /obj/structure/closet/secure_closet/security/fill()
@@ -257,7 +260,8 @@
 	new /obj/item/radio/headset/headset_sec/alt(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud/aviator(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud(src)
-	new /obj/item/gun/projectile/sec(src)
+	new /obj/item/gun/projectile/sec/unloaded(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/taperoll/police(src)
 	new /obj/item/hailer(src)
@@ -278,7 +282,7 @@
 
 /obj/structure/closet/secure_closet/investigator
 	name = "investigator's locker"
-	req_access = list(/datum/access/forensics_lockers::id)
+	req_access = list(/datum/access/horizon/forensics_lockers::id)
 	icon_state = "sec"
 
 /obj/structure/closet/secure_closet/investigator/fill()
@@ -290,7 +294,8 @@
 	new /obj/item/radio/headset/headset_sec(src)
 	new /obj/item/radio/headset/headset_sec/alt(src)
 	new /obj/item/clothing/suit/armor/carrier/officer(src)
-	new /obj/item/gun/projectile/revolver/security(src)
+	new /obj/item/gun/projectile/revolver/security/unloaded(src)
+	new /obj/item/ammo_magazine/c45/revolver/rubber(src)
 	new /obj/item/ammo_magazine/c45/revolver/rubber(src)
 	new /obj/item/laser_pointer/blue(src)
 	new /obj/item/camera_film(src)
@@ -310,7 +315,7 @@
 
 /obj/structure/closet/secure_closet/injection
 	name = "lethal injections locker"
-	req_access = list(/datum/access/captain::id)
+	req_access = list(/datum/access/horizon/captain::id)
 
 /obj/structure/closet/secure_closet/injection/fill()
 	new /obj/item/reagent_containers/syringe/large/ld50_syringe/chloral(src)
@@ -320,7 +325,7 @@
 // These are special snowflakes that need to be in a global list.
 /obj/structure/closet/secure_closet/brig
 	name = "brig locker"
-	req_access = list(/datum/access/holding::id)
+	req_access = list(/datum/access/horizon/holding::id)
 	anchored = TRUE
 	canbemoved = TRUE
 	var/id = null
@@ -339,7 +344,7 @@
 
 /obj/structure/closet/secure_closet/courtroom
 	name = "courtroom locker"
-	req_access = list(/datum/access/lawyer::id)
+	req_access = list(/datum/access/horizon/lawyer::id)
 
 /obj/structure/closet/secure_closet/courtroom/fill()
 	..()
@@ -355,7 +360,7 @@
 
 /obj/structure/closet/secure_closet/bridge_crew
 	name = "bridge crew's locker"
-	req_access = list(/datum/access/bridge_crew::id)
+	req_access = list(/datum/access/horizon/bridge_crew::id)
 	icon_state = "sec"
 	icon_door = "hop"
 
@@ -366,10 +371,11 @@
 	new /obj/item/clothing/head/caphat/bridge_crew/alt(src)
 	new /obj/item/clothing/glasses/sunglasses(src)
 	new /obj/item/clothing/accessory/holster/waist(src)
-	new /obj/item/gun/projectile/sec(src)
+	new /obj/item/gun/projectile/sec/unloaded(src)
+	new /obj/item/ammo_magazine/c45m/rubber(src)
 	new /obj/item/radio/headset/headset_com(src)
 	new /obj/item/radio/headset/headset_com/alt(src)
-	new /obj/item/radio/off(src)
+	new /obj/item/radio(src)
 	new /obj/item/gps(src)
 
 // Evidence Storage Locker
@@ -377,11 +383,11 @@
 	name = "evidence storage locker"
 	anchored = TRUE
 	canbemoved = TRUE
-	req_one_access = list(/datum/access/holding::id, /datum/access/armory::id, /datum/access/forensics_lockers::id)
+	req_one_access = list(/datum/access/horizon/holding::id, /datum/access/horizon/armory::id, /datum/access/horizon/forensics_lockers::id)
 
 // Contraband Storage Locker
 /obj/structure/closet/secure_closet/contraband
 	name = "contraband weapons and ammunition storage locker"
 	anchored = TRUE
 	canbemoved = TRUE
-	req_access = list(/datum/access/armory::id)
+	req_access = list(/datum/access/horizon/armory::id)

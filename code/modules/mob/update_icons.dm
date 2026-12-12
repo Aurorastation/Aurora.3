@@ -16,11 +16,8 @@
 /mob/proc/update_inv_back()
 	return
 
-/mob/proc/update_inv_l_hand(update_icons = TRUE)
-	if(client)
-		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
-
-/mob/proc/update_inv_r_hand(update_icons = TRUE)
+/mob/proc/update_inv_hands(update_icons = TRUE)
+	SHOULD_CALL_PARENT(TRUE)
 	if(client)
 		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 

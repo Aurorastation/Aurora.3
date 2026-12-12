@@ -13,6 +13,7 @@
 #define CHANNEL_MACHINERY 1013
 #define CHANNEL_INSTRUMENTS 1012
 #define CHANNEL_MOB_SOUNDS 1011
+#define CHANNEL_ANNOUNCEMENTS 1010
 
 // Client preference volume channels. These are separate from BYOND's playback channels above.
 #define SOUND_VOLUME_CHANNEL_LOOPING 1

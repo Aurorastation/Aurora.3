@@ -1,5 +1,5 @@
 /obj/item/clothing/accessory/tajaran
-	name = "fur scarf"
+	name = "brown fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is brown."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "furscarf_brown"
@@ -12,46 +12,55 @@
 	and colorful dress wearing \"Flapper\" variety of clothing."
 
 /obj/item/clothing/accessory/tajaran/lbrown
+	name = "light brown fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is light brown."
 	icon_state = "furscarf_lbrown"
 	item_state = "furscarf_lbrown"
 
 /obj/item/clothing/accessory/tajaran/cinnamon
+	name = "cinnamon fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is cinnamon."
 	icon_state = "furscarf_cinnamon"
 	item_state = "furscarf_cinnamon"
 
 /obj/item/clothing/accessory/tajaran/blue
+	name = "blue fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is blue."
 	icon_state = "furscarf_blue"
 	item_state = "furscarf_blue"
 
 /obj/item/clothing/accessory/tajaran/silver
+	name = "silver fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is silver."
 	icon_state = "furscarf_silver"
 	item_state = "furscarf_silver"
 
 /obj/item/clothing/accessory/tajaran/black
+	name = "black fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is black."
 	icon_state = "furscarf_black"
 	item_state = "furscarf_black"
 
 /obj/item/clothing/accessory/tajaran/ruddy
+	name = "ruddy fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is ruddy."
 	icon_state = "furscarf_ruddy"
 	item_state = "furscarf_ruddy"
 
 /obj/item/clothing/accessory/tajaran/orange
+	name = "orange fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is orange."
 	icon_state = "furscarf_lasaga"
 	item_state = "furscarf_lasaga"
 
 /obj/item/clothing/accessory/tajaran/cream
+	name = "cream fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item, this one is cream."
 	icon_state = "furscarf_cream"
 	item_state = "furscarf_cream"
 
 /obj/item/clothing/accessory/tajaran/colorable
+	name = "fur scarf"
 	desc = "A furred scarf, a common tajaran vanity item."
 	icon_state = "furscarf_colorable"
 	item_state = "furscarf_colorable"
@@ -78,7 +87,7 @@
 	item_state = "taj_fancycloak"
 
 /obj/item/clothing/accessory/poncho/tajarancloak/amohda
-	name = "amohdan cloak"
+	name = "\improper Amohdan cloak"
 	desc = "Originally used by the Amohdan swordsmen before the First Revolution, this cloak is now commonly worn by the island population."
 	icon_state = "amohda_cloak"
 	item_state = "amohda_cloak"
@@ -89,13 +98,13 @@
 	and the People's Republic of Adhomai looms over the southern end of the island..."
 
 /obj/item/clothing/accessory/poncho/tajarancloak/winter
-	name = "adhomian winter cloak"
+	name = "\improper Adhomian winter cloak"
 	desc = "A simple wool cloak used during the early days of the lesser winter."
 	icon_state = "winter_cloak"
 	item_state = "winter_cloak"
 
 /obj/item/clothing/accessory/poncho/tajarancloak/royalist
-	name = "adhomian royalist cloak"
+	name = "\improper Adhomian royalist cloak"
 	desc = "An Adhomian cloak with an asymmetric design. The symbol of the New Kingdom of Adhomai is at its back."
 	icon_state = "royalist_cloak"
 	item_state = "royalist_cloak"
@@ -104,19 +113,19 @@
 	their customary roles related to their ethnicity."
 
 /obj/item/clothing/accessory/poncho/tajarancloak/maroon
-	name = "adhomian maroon cloak"
+	name = "\improper Adhomian maroon cloak"
 	desc = "A simple maroon colored Adhomian cloak."
 	icon_state = "maroon_cloak"
 	item_state = "maroon_cloak"
 
 /obj/item/clothing/accessory/poncho/tajarancloak/fancyblack
-	name = "fancy adhomian cloak"
+	name = "fancy Adhomian cloak"
 	desc = "A fancy black Adhomian cloak."
 	icon_state = "hb_cloak"
 	item_state = "hb_cloak"
 
 /obj/item/clothing/accessory/poncho/tajarancloak/colorable
-	name = "fancy adhomian cloak"
+	name = "fancy Adhomian cloak"
 	desc = "A fancy Adhomian cloak."
 	icon_state = "hb_cloak_colorable"
 	item_state = "hb_cloak_colorable"
@@ -125,7 +134,7 @@
 	has_accents = TRUE
 
 /obj/item/clothing/accessory/poncho/tajarancloak/colorable/royal
-	name = "adhomian royal cloak"
+	name = "\improper Adhomian royal cloak"
 	desc = "An Adhomian cloak with an asymmetric design."
 	icon_state = "royal_cloak_colorable"
 	item_state = "royal_cloak_colorable"
@@ -157,6 +166,7 @@
 	icon_state = "pelt"
 	item_state = "pelt"
 	contained_sprite = TRUE
+	default_material = MATERIAL_HIDE
 	desc_extended = "Tajara under the worship of Ma'ta'ke have a less celebratory and less ritualistic wedding ceremony, instead having a simple meeting between families with a \
 	clergyman to proclaim the lovers \"Zrrazhil Ekrratul\" (Continuation of the families), named for the simple notion of propagating the blood of the families involved."
 
@@ -194,7 +204,8 @@
 	badge_string = "Member of Party of the Free Tajara under the Leadership of Hadii"
 
 /obj/item/clothing/accessory/dpra_badge
-	name = "almariist pin"
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
+	name = "\improper Al'mariist pin"
 	desc = "A pin worn by supporters of the Democratic People's Republic of Adhomai and the ideals of almariism."
 	icon_state = "dpra-badge"
 	item_state = "dpra-badge"
@@ -211,7 +222,8 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/nka_badge
-	name = "royalist badge"
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
+	name = "\improper Royalist badge"
 	desc = "A badge worn by the supporters of the New Kingdom of Adhomai and its royalist ideals."
 	icon_state = "nka-badge"
 	item_state = "nka-badge"
@@ -227,7 +239,8 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/hadii_pin
-	name = "hadiist party pin"
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
+	name = "\improper Hadiist party pin"
 	desc = "A small, red flag pin worn by members of the Hadiist party."
 	icon = 'icons/obj/item/clothing/accessory/pins.dmi'
 	icon_state = "hadii-pin"
@@ -245,7 +258,8 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/dpra_pin
-	name = "almariist representative pin"
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
+	name = "\improper Al'mariist representative pin"
 	desc = "A small, black flag pin worn by government officials of the Democratic People's Republic of Adhomai."
 	icon = 'icons/obj/item/clothing/accessory/pins.dmi'
 	icon_state = "pin-ala"
@@ -262,6 +276,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/nka_pin
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	name = "diplomatic service order"
 	desc = "A medal issued to the diplomats and consular officers under the service of the New Kingdom of Adhomai."
 	icon = 'icons/obj/item/clothing/accessory/pins.dmi'
@@ -278,7 +293,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/badge/pra_passport
-	name = "people's republic of adhomai passport"
+	name = "\improper People's Republic of Adhomai passport"
 	desc = "A passport issued to the citizens of the People's Republic of Adhomai."
 	icon = 'icons/obj/item/clothing/accessory/passcards.dmi'
 	icon_state = "pra-passport"
@@ -294,7 +309,7 @@
 	pickup_sound = 'sound/items/pickup/paper.ogg'
 
 /obj/item/clothing/accessory/badge/dpra_passport
-	name = "democratic people's republic of adhomai passport"
+	name = "\improper Democratic People's Republic of Adhomai passport"
 	desc = "A passport issued to the citizens of the Democratic People's Republic of Adhomai."
 	icon = 'icons/obj/item/clothing/accessory/passcards.dmi'
 	icon_state = "dpra-passport"
@@ -310,7 +325,7 @@
 	pickup_sound = 'sound/items/pickup/paper.ogg'
 
 /obj/item/clothing/accessory/badge/nka_passport
-	name = "new kingdom of adhomai passport"
+	name = "\improper New Kingdom of Adhomai passport"
 	desc = "A passport issued to the citizens of the New Kingdom of Adhomai."
 	icon = 'icons/obj/item/clothing/accessory/passcards.dmi'
 	icon_state = "nka-passport"
@@ -326,7 +341,7 @@
 	pickup_sound = 'sound/items/pickup/paper.ogg'
 
 /obj/item/clothing/accessory/badge/ftc_passport
-	name = "free tajaran council passport"
+	name = "\improper Free Tajaran Council passport"
 	desc = "A temporary passport issued to the citizens of the Free Tajaran Council."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "ftc-passport"
@@ -354,7 +369,7 @@
 	return "around [user.get_pronoun("his")] neck"
 
 /obj/item/clothing/accessory/tajaran/council_badge
-	name = "free tajaran council badge"
+	name = "\improper Free Tajaran Council badge"
 	desc = "A medal badge used by the members of the Free Tajaran Council."
 	icon_state = "council_badge"
 	item_state = "council_badge"
@@ -439,7 +454,7 @@
 	Hand carved charms of them is considered a symbol of luck and as such many superstitious tajara keeps one around."
 
 /obj/item/clothing/accessory/tajaran/charm/twin_suns
-	name = "twin suns charm"
+	name = "\improper Twin Suns charm"
 	desc = "A talisman with the symbol of the Adhomian suns, the deities of the S'rand'marr faith."
 	desc_extended = "The Twin Suns Icon is an ancient icon representing Adhomai's suns. While the Church of S'rand'marr claims it was originally a religious symbol, \
 	archeological evidence traces its origins to the Tajaran pre-history. The Twin Suns Icon represents auspiciousness, protection, and perseverance. \
@@ -502,7 +517,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/zbrojny_badge
-	name = "zbrojny badge"
+	name = "\improper Zbrojny badge"
 	desc = "A small badge given to people who enter the Intelligence Service's Zbrojny program. The siik'mas \"Z\" character has 3 studs underneath it to designate this person as having fully completed the program."
 	icon_state = "zbrojny_badge"
 	item_state = "zbrojny_badge"
@@ -518,7 +533,7 @@
 //dpra party badges
 
 /obj/item/clothing/accessory/tajaran/abparty_pin
-	name = "adhomian blue party pin"
+	name = "\improper Adhomian Blue Party pin"
 	desc = "A pin of the Adhomian Blue Party. This symbol is a white hoe on a blue background representing the party's dedication to environmentalism and ruralism."
 	icon_state = "abparty_pin"
 	item_state = "abparty_pin"
@@ -532,7 +547,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/fonparty_pin
-	name = "followers of Nated party pin"
+	name = "\improper Followers of Nated Party pin"
 	desc = "A pin of the Followers of Nated. The pin is split down the middle with the golden yellow reflecting S'rendarr and the pale blue reflecting Messa. A black Spear of Mata'ke is laid overtop."
 	icon_state = "fonparty_pin"
 	item_state = "fonparty_pin"
@@ -546,7 +561,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/ftpparty_pin
-	name = "free tajaran people party pin"
+	name = "\improper Free Tajaran People Party pin"
 	desc = "A pin of the Free Tajaran's People Party. The two white rifles represent the party's fervor in crushing the two ideological enemies of the Tajara: Royalism and Hadiism."
 	icon_state = "ftpparty_pin"
 	item_state = "ftpparty_pin"
@@ -560,7 +575,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/nawparty_pin
-	name = "national adhomai workers party pin"
+	name = "\improper National Adhomai Workers Party pin"
 	desc = "A pin of the National Adhomai Workers Party. The hammer and wrench are tools of the common Tajaran worker and the red represents the blood spilled by Tajaran during the Revolutions."
 	icon_state = "nawparty_pin"
 	item_state = "nawparty_pin"
@@ -574,7 +589,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/aflparty_pin
-	name = "amohdan free lodge party pin"
+	name = "\improper Amohdan Free Lodge party pin"
 	desc = "A pin of the banned Amohdan Free Lodge. The golden sword represents divine right to independence and willingness to fight for it. Carrying this pin in Amohda is a death sentence."
 	icon_state = "aflparty_pin"
 	item_state = "aflparty_pin"
@@ -588,21 +603,21 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/nka_waistcoat
-	name = "noble adhomian waistcoat"
+	name = "noble Adhomian waistcoat"
 	desc = "A fancy waistcoat worn by the New Kingdom's nobility. Likely a hand-me-down."
 	icon_state = "nka_waistcoat"
 	item_state = "nka_waistcoat"
 	has_accents = TRUE
 
 /obj/item/clothing/accessory/tajaran/nka_vest
-	name = "noble adhomian vest"
+	name = "noble Adhomian vest"
 	desc = "A fancy vest worn by the New Kingdom's nobility. Likely a hand-me-down."
 	icon_state = "nka_vest"
 	item_state = "nka_vest"
 	has_accents = TRUE
 
 /obj/item/clothing/accessory/dogtags/adhomai
-	name = "adhomian dogtags"
+	name = "\improper Adhomian dogtags"
 	desc = "Dogtags issued to the Tajaran soldiers of all Adhomian factions. Veterans usually bring them back home."
 	icon_state = "adhomai_dogtags"
 	item_state = "adhomai_dogtags"
@@ -610,14 +625,14 @@
 	tag_type = /obj/item/dogtag/adhomai_tag
 
 /obj/item/dogtag/adhomai_tag
-	name = "adhomian dogtag"
+	name = "\improper Adhomian dogtag"
 	desc = "Dogtags issued to the Tajaran soldiers of all Adhomian factions. Veterans usually bring them back home."
 	icon = 'icons/obj/item/clothing/accessory/dogtags.dmi'
 	icon_state = "adhomai_tag"
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/clothing/accessory/tajaran/hadii_badge
-	name = "president Hadii badge"
+	name = "\improper President Hadii badge"
 	desc = "A badge with the image of President Hadii. This is a very common one, likely sold to tourists and in newsstands."
 	icon_state = "hadii-pin-bronze"
 	item_state = "hadii-pin-bronze"
@@ -643,7 +658,7 @@
 	overlay_state = "hadii-pin-gold"
 
 /obj/item/clothing/accessory/tajaran/pra_brooch
-	name = "people's republic of adhomai brooch"
+	name = "\improper People's Republic of Adhomai brooch"
 	desc = "A fancy brooch in the colors of the PRA flag."
 	icon_state = "pra-brooch"
 	item_state = "pra-brooch"
@@ -653,7 +668,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/dpra_brooch
-	name = "democratic people's republic of adhomai brooch"
+	name = "\improper Democratic People's Republic of Adhomai brooch"
 	desc = "A fancy brooch in the colors of the DPRA flag."
 	icon_state = "dpra-brooch"
 	item_state = "dpra-brooch"
@@ -663,7 +678,7 @@
 	pickup_sound = 'sound/items/pickup/ring.ogg'
 
 /obj/item/clothing/accessory/tajaran/nka_brooch
-	name = "new kingdom of adhomai brooch"
+	name = "\improper New Kingdom of Adhomai brooch"
 	desc = "A fancy brooch in the colors of the NKA flag."
 	icon_state = "nka-brooch"
 	item_state = "nka-brooch"
@@ -675,28 +690,28 @@
 //medals
 
 /obj/item/clothing/accessory/medal/pra_courage
-	name = "president hadii medal for courage"
+	name = "\improper President Hadii medal for courage"
 	desc = "A medal awarded to the soldiers and PSIS agents who performed acts of bravery during the war, security operations, or during military duties."
 	icon_state = "hadii_courage"
 	item_state = "iron"
 	overlay_state = "iron"
 
 /obj/item/clothing/accessory/medal/pra_hero
-	name = "hero of the people's republic medal"
+	name = "hero of the People's Republic medal"
 	desc = "The highest distinction in the People's Republic of Adhomai, awarded for great service or heroic act while in duty to the nation. It can be bestowed to civilian and military recipients."
 	icon_state = "pra_hero"
 	item_state = "iron"
 	overlay_state = "iron"
 
 /obj/item/clothing/accessory/medal/messa_virtue
-	name = "messa's virtue medal"
+	name = "\improper Messa's virtue medal"
 	desc = "A posthumous award bestowed to Tajara who lost their lives while serving the People's Republic."
 	icon_state = "messa_virtue"
 	item_state = "bronze"
 	overlay_state = "bronze"
 
 /obj/item/clothing/accessory/medal/dasnrra_evac
-	name = "medal for the evacuation of das'nrra"
+	name = "medal for the evacuation of Das'nrra"
 	desc = "A medal given to anyone who participated in the evacuation of the Republican Army from Das'nrra in 2460."
 	icon_state = "dasnrra_evac"
 	item_state = "iron"
@@ -710,28 +725,28 @@
 	overlay_state = "gold"
 
 /obj/item/clothing/accessory/medal/dpra_liberation
-	name = "adhomai hero of the liberation medal"
+	name = "\improper Adhomai hero of the liberation medal"
 	desc = "The highest decoration given to any Al'mariist citizen for their service to the Democratic People's Republic."
 	icon_state = "dpra_liberation"
 	item_state = "gold"
 	overlay_state = "gold"
 
 /obj/item/clothing/accessory/medal/ala_martyr
-	name = "al'mariist martyr medal"
+	name = "\improper Al'mariist martyr medal"
 	desc = "An award granted to those who perished or were gravely wounded while fighting for the Liberation Army."
 	icon_state = "ala_martyr"
 	item_state = "gold"
 	overlay_state = "gold"
 
 /obj/item/clothing/accessory/medal/dasnrra_liberation
-	name = "medal for the liberation of das'nrra"
+	name = "medal for the liberation of Das'nrra"
 	desc = "Awarded to the Liberation Army soldiers who fought to expel the People's Republic army from the continent of Das'nrra."
 	icon_state = "dasnrra_liberation"
 	item_state = "silver"
 	overlay_state = "silver"
 
 /obj/item/clothing/accessory/medal/gakalzaal_liberation
-	name = "medal for the liberation of gakal'zaal"
+	name = "medal for the liberation of Gakal'zaal"
 	desc = "The first medal to be created after the Second Revolution. Tt was awarded to the Tajara who took part in the liberation of Gakal'zaal."
 	icon_state = "gakalzaal_liberation"
 	item_state = "gold"
@@ -758,7 +773,7 @@
 	item_state = "iron"
 
 /obj/item/clothing/accessory/medal/harrmasir_offensive
-	name = "medal for the harr'masir offensive"
+	name = "medal for the Harr'masir offensive"
 	desc = "An award bestowed to the military personnel who took part in the final offensive to liberate Harr'masir from Hadiist occupation in 2461."
 	icon_state = "harrmasir_offensive"
 	item_state = "iron"
@@ -775,7 +790,7 @@
 	contained_sprite = TRUE
 
 /obj/item/clothing/accessory/necklace/adhomian
-	name = "adhomian pearl necklace"
+	name = "\improper Adhomian pearl necklace"
 	desc = "A necklace made of Ras'val clam pearls."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "pearl_necklace"

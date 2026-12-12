@@ -65,6 +65,7 @@
 			undeploy()
 
 /obj/structure/survey_probe/attack_hand(mob/user as mob)
+	. = ..()
 	if(timer_id)
 		to_chat(user, SPAN_NOTICE("\The [src] is active."))
 		return
@@ -132,6 +133,7 @@
 		// message
 		src.visible_message(
 			SPAN_NOTICE("\The [src] finishes the surveying process, and prints out a report."),
+			visible_message_flags = LOCAL_MESSAGE,
 			)
 
 		// turf

@@ -24,7 +24,7 @@
 	accessory_contents = list(/obj/item/gun/projectile/colt = 1)
 
 /obj/outfit/admin/ert/coalition/get_id_access()
-	return list(/datum/access/distress::id, /datum/access/external_airlocks::id, /datum/access/coalition::id, /datum/access/coalition_navy::id)
+	return list(/datum/access/centcomm/distress::id, /datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id)
 
 /obj/outfit/admin/ert/coalition/medic
 	name = "Coalition Medic"
@@ -81,7 +81,7 @@
 	mask = /obj/item/clothing/mask/gas/tactical
 	back = /obj/item/rig/gunslinger/equipped/ert
 	suit_store = /obj/item/tank/oxygen
-	l_hand = /obj/item/gun/projectile/automatic/rifle/shorty
+	hands = list(/obj/item/gun/projectile/automatic/rifle/shorty)
 	belt_contents = list(
 			/obj/item/ammo_magazine/plasma = 3,
 			/obj/item/ammo_magazine/c45m = 2,
@@ -117,12 +117,12 @@
 	)
 
 /obj/outfit/admin/ert/konyang/get_id_access()
-	return list(/datum/access/distress::id, /datum/access/external_airlocks::id, /datum/access/coalition::id, /datum/access/coalition_navy::id, /datum/access/portofcall_police::id)
+	return list(/datum/access/centcomm/distress::id, /datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id, /datum/access/away/coalition_navy::id, /datum/access/away/portofcall_police::id)
 
 /obj/outfit/admin/ert/konyang/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(H.isSynthetic())
-		H.equip_to_slot_or_del(new /obj/item/suit_cooling_unit(H), slot_back)
+		H.equip_to_slot_or_del(new /obj/item/suit_cooling_unit(H), slot_back_str)
 
 /obj/outfit/admin/ert/konyang/medic
 	name = "KASF Medic"

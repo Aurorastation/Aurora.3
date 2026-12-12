@@ -20,6 +20,16 @@
 /turf/proc/has_lattice()
 	return locate(/obj/structure/lattice) in src
 
+/// An open grate lets you reach underfloor services without removing the frame.
+/turf/proc/has_open_grate()
+	for(var/obj/structure/lattice/catwalk/indoor/grate/grate in src)
+		if(grate.cover_open && !QDELETED(grate))
+			return TRUE
+	return FALSE
+
+/// Whether underfloor fixtures can be installed or worked on from above.
+/turf/proc/underfloor_accessible()
+	return is_plating() || has_open_grate()
 
 //Edit by Nanako
 //This proc is used in only two places, ive changed it to make more sense
@@ -279,6 +289,9 @@
 			break
 
 	for(var/obj/O in source)
+		// A wide object can overlap this turf while its origin is elsewhere.
+		if(O.loc != source)
+			continue
 		if(O.simulated && (!is_background || supported || O.obj_flags & OBJ_FLAG_MOVES_UNSUPPORTED))
 			O.forceMove(new_turf)
 		else if(istype(O,/obj/effect)) // This is used for non-game objects like spawnpoints, so ignore the background check.
@@ -287,6 +300,8 @@
 				E.forceMove(new_turf)
 
 	for(var/mob/M in source)
+		if(M.loc != source)
+			continue
 		if(is_background && !supported)
 			continue
 		if(isEye(M))

@@ -80,7 +80,7 @@
 			var/friendly_message = sanitizeSafe( tgui_input_text(user, "What do you want to write on \the [src]?", "Personal Message", "", 32), 32 )
 			if(friendly_message)
 				written_message = friendly_message
-			visible_message(SPAN_NOTICE("[user] writes something on \the [src] with \the [P]."), SPAN_NOTICE("You leave a nice message on \the [src]!"))
+			visible_message(SPAN_NOTICE("[user] writes something on \the [src] with \the [P]."), SPAN_NOTICE("You leave a nice message on \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			return
 	return ..()
 
@@ -89,11 +89,10 @@
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
 			if(H.get_lift_capacity() >= mass || user.status_flags & GODMODE)
-				visible_message(SPAN_NOTICE("[user] tightens their grip on [src] and starts heaving..."))
+				visible_message(SPAN_NOTICE("[user] tightens their grip on [src] and starts heaving..."), visible_message_flags = LOCAL_MESSAGE)
 				if(do_after(user, 1 SECONDS, src, DO_UNIQUE))
-					visible_message(SPAN_NOTICE("[user] heaves \the [src] up!"))
-					wield(user)
-					return TRUE
+					visible_message(SPAN_NOTICE("[user] heaves \the [src] up!"), visible_message_flags = LOCAL_MESSAGE)
+					return wield(user)
 				else return FALSE
 		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to pick up without assistance!"))
 		return FALSE
@@ -123,7 +122,7 @@
 
 /obj/item/ship_ammunition/proc/cookoff(var/caused_by_heat = TRUE)
 	if(ammunition_flags & SHIP_AMMO_FLAG_INFLAMMABLE)
-		visible_message(SPAN_DANGER("\The [src] [caused_by_heat ? "cooks" : "goes"] off and explodes!"))
+		visible_message(SPAN_DANGER("\The [src] [caused_by_heat ? "cooks" : "goes"] off and explodes!"), visible_message_flags = LOCAL_MESSAGE)
 		explosion(get_turf(src), cookoff_devastation, cookoff_heavy, cookoff_light, spreading = TRUE)
 		qdel(src)
 
@@ -137,26 +136,25 @@
 	return
 
 /obj/item/ship_ammunition/proc/wield(var/mob/living/carbon/human/user)
-	var/obj/A = user.get_inactive_hand()
-	if(A)
-		to_chat(user, SPAN_WARNING("Your other hand is occupied!"))
-		return
+	if(!reserve_support_hand(user, allow_unheld = TRUE))
+		to_chat(user, SPAN_WARNING("You need a free hand to wield this!"))
+		return FALSE
 	wielded = TRUE
-	var/obj/item/offhand/O = new(user)
-	O.name = "[initial(name)] - offhand"
-	O.desc = "Your second grip on \the [initial(name)]."
-	user.put_in_inactive_hand(O)
+	return TRUE
 
 /obj/item/ship_ammunition/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
+
+/obj/item/ship_ammunition/on_support_lost()
+	unwield()
+	var/mob/living/user = astype(loc)
+	if(user?.is_holding(src))
+		user.drop_from_inventory(src)
 
 /obj/item/ship_ammunition/dropped(mob/user)
 	..()
-	if(user)
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-		return unwield()
+	unwield()
 
 /obj/item/ship_ammunition/can_swap_hands(var/mob/user)
 	if(wielded)
@@ -247,7 +245,7 @@
 /obj/projectile/ship_ammo/proc/handle_spalling(atom/source, shrapnel_dir, thing_pierced)
 	set waitfor = FALSE
 
-	src.visible_message(SPAN_DANGER("Huge chunks of shrapnel spray out from \the [thing_pierced] as \the [src] punches through!"))
+	src.visible_message(SPAN_DANGER("Huge chunks of shrapnel spray out from \the [thing_pierced] as \the [src] punches through!"), visible_message_flags = LOCAL_MESSAGE)
 
 	var/turf/O = get_turf(src)
 	var/list/target_turfs = list()
@@ -316,7 +314,10 @@
 		..()
 	// Preserve only the concrete type needed at the destination. The ammunition
 	// has already moved into the overmap carrier, so this physical shell is spent.
-	ammo.fired_projectile_type = type
+	if(!ammo)
+		return //There should always be an ammo type, except in the case where the admin test gun is firing fake shells. In which case they should not cross to the overmap.
+	if(type)
+		ammo.fired_projectile_type = type
 	if(ammo.touch_map_edge(z))
 		qdel(src)
 

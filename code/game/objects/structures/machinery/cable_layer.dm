@@ -23,6 +23,7 @@
 		layCable(new_turf,M_Dir)
 
 /obj/structure/machinery/cablelayer/attack_hand(mob/user)
+	. = ..()
 	if(!cable && !on)
 		to_chat(user, SPAN_WARNING("\The [src] doesn't have any cable loaded."))
 		return
@@ -78,7 +79,7 @@
 		on = FALSE
 		reset()
 		playsound(loc, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
-		visible_message(SPAN_WARNING("A red light flashes on \the [src]."))
+		visible_message(SPAN_WARNING("A red light flashes on \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	var/cable_color = cable.color
 	cable.use(amount)

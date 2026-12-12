@@ -375,7 +375,7 @@
 				component_parts += attacking_item
 				attacking_item.add_fingerprint(user)
 				visible_message("<b>\The [user]</b> inserts a power cell into \the [src].",
-					SPAN_NOTICE("You insert the power cell into \the [src]."))
+					SPAN_NOTICE("You insert the power cell into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 				power_change()
 		else
 			to_chat(user, SPAN_WARNING("The hatch must be open to insert a power cell."))
@@ -385,6 +385,7 @@
 	return
 
 /obj/structure/machinery/mining/drill/attack_hand(mob/user)
+	. = ..()
 	check_supports()
 
 	if(need_player_check)
@@ -399,10 +400,10 @@
 		if(use_cell_power())
 			active = !active
 			if(active)
-				visible_message(SPAN_NOTICE("\The [src] lurches downwards, grinding noisily."))
+				visible_message(SPAN_NOTICE("\The [src] lurches downwards, grinding noisily."), visible_message_flags = LOCAL_MESSAGE)
 				need_update_field = TRUE
 			else
-				visible_message(SPAN_NOTICE("\The [src] shudders to a grinding halt."))
+				visible_message(SPAN_NOTICE("\The [src] shudders to a grinding halt."), visible_message_flags = LOCAL_MESSAGE)
 		else
 			to_chat(user, SPAN_NOTICE("\The [src] is unpowered."))
 	else
@@ -411,9 +412,9 @@
 				system_error("Unbraced drill error.")
 				sleep(30)
 				if(!supported) //if you can resolve it manually in three seconds then power to you good-sir.
-					visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unbraced drill error automatically corrected. Please brace your drill.\""))
+					visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unbraced drill error automatically corrected. Please brace your drill.\""), visible_message_flags = LOCAL_MESSAGE)
 				else
-					visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unbraced drill error manually resolved. Operations may resume normally.\""))
+					visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unbraced drill error manually resolved. Operations may resume normally.\""), visible_message_flags = LOCAL_MESSAGE)
 			if(supported && panel_open)
 				if(cell)
 					system_error("Unsealed cell fitting error. Volatile cell discharge may occur if not immediately corrected.")
@@ -425,16 +426,16 @@
 					sleep(10)
 					if(panel_open)
 						if(prob(70))
-							visible_message(SPAN_DANGER("\The [src]'s cell shorts out!"))
+							visible_message(SPAN_DANGER("\The [src]'s cell shorts out!"), visible_message_flags = LOCAL_MESSAGE)
 							cell.use(cell.charge)
 						else
-							visible_message(SPAN_DANGER("\The [src]'s cell detonates!"))
+							visible_message(SPAN_DANGER("\The [src]'s cell detonates!"), visible_message_flags = LOCAL_MESSAGE)
 							explosion(get_turf(src), -1, -1, 2, 1)
 							qdel(cell)
 							component_parts -= cell
 							cell = null
 					else
-						visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unsealed cell fitting error manually resolved. Operations may resume normally.\""))
+						visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unsealed cell fitting error manually resolved. Operations may resume normally.\""), visible_message_flags = LOCAL_MESSAGE)
 		else
 			to_chat(user, SPAN_NOTICE("\The [src] is unpowered."))
 	update_icon()
@@ -484,7 +485,7 @@
 
 /obj/structure/machinery/mining/drill/proc/system_error(var/error)
 	if(error)
-		visible_message(SPAN_WARNING("[icon2html(src, viewers(get_turf(src)))] <b>[capitalize_first_letters(src.name)]</b> flashes a system warning: \"[error]\"."))
+		visible_message(SPAN_WARNING("[icon2html(src, viewers(get_turf(src)))] <b>[capitalize_first_letters(src.name)]</b> flashes a system warning: \"[error]\"."), visible_message_flags = LOCAL_MESSAGE)
 		current_error = error
 		playsound(get_turf(src), 'sound/machines/warning-buzzer.ogg', 100, 1)
 	need_player_check = TRUE
@@ -551,14 +552,9 @@
 		if(istype(user, /mob/living/carbon/human))
 			//Save the users active hand
 			var/mob/living/carbon/human/H = user
-			var/obj/item/organ/external/LA = H.get_organ(BP_L_HAND)
-			var/obj/item/organ/external/RA = H.get_organ(BP_R_HAND)
-			var/active_hand = H.hand
-			if(prob(20))
-				if(active_hand)
-					LA.droplimb(0, DROPLIMB_BLUNT)
-				else
-					RA.droplimb(0, DROPLIMB_BLUNT)
+			var/obj/item/organ/external/destroy_hand = pick(H.get_inactive_hand_organs())
+			if(prob(20) && destroy_hand)
+				destroy_hand.droplimb(0, DROPLIMB_BLUNT)
 				connected.system_error("Unexpected user interface error.")
 				return
 			else
@@ -591,7 +587,7 @@
 				connected.system_error("Unbraced drill error.")
 				sleep(30)
 				if(connected?.active) //if you can resolve it manually in three seconds then power to you good-sir.
-					visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unbraced drill error automatically corrected. Please brace your drill.\""))
+					visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src.name] beeps, \"Unbraced drill error automatically corrected. Please brace your drill.\""), visible_message_flags = LOCAL_MESSAGE)
 			else
 				connected.system_error("Unexpected user interface error.")
 				return

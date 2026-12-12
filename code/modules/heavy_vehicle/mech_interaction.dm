@@ -165,15 +165,18 @@
 		D.TryToSwitchState(user)
 		return
 	else if(adj)
-		setClickCooldown(arms.action_delay)
-		playsound(src.loc, arms.punch_sound, 45 + 25 * (arms.melee_damage / 50), -1 )
+		var/melee_damage = arms.melee_damage
+		var/attack_delay = arms.action_delay
+		SEND_SIGNAL(user, COMSIG_MECH_MELEE_ATTACK, src, &melee_damage, &attack_delay)
+		setClickCooldown(max(1, attack_delay))
+		playsound(src.loc, arms.punch_sound, 45 + 25 * (melee_damage / 50), -1 )
 		if(ismob(A))
 			var/mob/target = A
 			user.attack_log += "\[[time_stamp()]\]<span class='warning'> Attacked [target.name] ([target.ckey]) with [arms] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(arms.damagetype)])</span>"
 			src.attack_log += "\[[time_stamp()]\]<span class='warning'> [user] ([user.ckey]) attacked [target.name] ([target.ckey]) with [arms] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(arms.damagetype)])</span>"
 			target.attack_log += "\[[time_stamp()]\]<font color='orange'> Attacked by [user.name] ([user.ckey]) with [arms] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(arms.damagetype)])</font>"
 			msg_admin_attack("[key_name(user, highlight_special = 1)] attacked [key_name(target, highlight_special = 1)] with [arms] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(arms.damagetype)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)",ckey=key_name(user),ckey_target=key_name(target) )
-		return A.attack_generic(src, arms.melee_damage, "attacked")
+		return A.attack_generic(src, max(0, melee_damage), "attacked")
 	return
 
 /mob/living/heavy_vehicle/setClickCooldown(var/timeout)
@@ -276,6 +279,10 @@
 			to_chat(user, SPAN_NOTICE("You climb out of \the [src]."))
 
 	user.forceMove(get_turf(src))
+	remove_pilot(user)
+
+/** Detach cockpit controls and HUD when a pilot leaves, including through admin teleportation. */
+/mob/living/heavy_vehicle/proc/remove_pilot(mob/user)
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
 		user.client.screen -= hud_elements
@@ -487,6 +494,8 @@
 	// They shouldn't get to this proc without legs in the first place, but its okay to guard here.
 	if (!legs || !legs.motivator)
 		return
+	if(trample_on_move && isturf(loc) && isturf(newloc) && loc != newloc)
+		ram_obstacles(newloc)
 	trample_retry = FALSE
 	. = ..()
 	if(!. && trample_retry && loc != newloc)
@@ -515,6 +524,34 @@
 		for (var/mob/pilot in pilots)
 			to_chat(pilot, SPAN_WARNING("Your exosuit's legs spark as you attempt to control them!"))
 		spark(src, 3, GLOB.alldirs)
+
+/mob/living/heavy_vehicle/proc/update_propulsion_pass_flags()
+	pass_flags &= ~(PASSTABLE | PASSRAILING)
+	if(legs)
+		pass_flags |= legs.obstacle_pass_flags
+
+/// Running on harm intent damages low obstacles before attempting to cross them.
+/mob/living/heavy_vehicle/proc/ram_obstacles(turf/destination)
+	if(destination.density)
+		return
+	var/list/obstacles = loc.contents | destination.contents
+	for(var/obj/structure/obstacle in obstacles)
+		if(!obstacle.density)
+			continue
+		if(!istype(obstacle, /obj/structure/table) && !istype(obstacle, /obj/structure/railing) && !istype(obstacle, /obj/structure/platform) && !istype(obstacle, /obj/structure/stairs_railing) && !istype(obstacle, /obj/structure/rod_railing) && !istype(obstacle, /obj/structure/road_barrier))
+			continue
+		// Test the physical barrier without our step-over flags, respecting directional borders.
+		var/saved_pass_flags = pass_flags
+		pass_flags &= ~(PASSTABLE | PASSRAILING)
+		var/blocked = obstacle.loc == loc ? !obstacle.CheckExit(src, destination) : !obstacle.CanPass(src, loc, 1)
+		pass_flags = saved_pass_flags
+		if(blocked)
+			var/ram_damage = max(50, legs.trample_damage * 4)
+			var/obstacle_name = "\the [obstacle]"
+			if(istype(obstacle, /obj/structure/table))
+				obstacle.attack_generic(src, ram_damage, "rams", environment_smash = TRUE)
+			else if(obstacle.add_damage(ram_damage, damage_type = DAMAGE_BRUTE))
+				visible_message(SPAN_DANGER("\The [src] rams [obstacle_name]!"))
 
 /mob/living/heavy_vehicle/Collide(atom/movable/target_movable_atom)
 	if(!trample_on_move || !isliving(target_movable_atom))
@@ -708,6 +745,7 @@
 	return ..()
 
 /mob/living/heavy_vehicle/attack_hand(var/mob/user)
+	. = ..()
 	// Try to attack on harm intent.
 	if(user.a_intent == I_HURT)
 		attack_generic(user)

@@ -28,7 +28,7 @@
 	harm_intent_damage = 5
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	resist_mod = 2
+	mob_strength = MOB_STRENGTH_STRONG
 
 	mob_size = 5
 
@@ -168,7 +168,7 @@
 	name = "domesticated ha'rron"
 	short_name = "ha'rron"
 
-	desc = "A carnivorous adhomian animal. Some domesticated breeds make excellent hunting companions."
+	desc = "A carnivorous adhomian tundra hound. Some domesticated breeds make excellent hunting companions."
 
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "harron"
@@ -180,7 +180,7 @@
 
 /mob/living/simple_animal/hostile/commanded/dog/harron/cybernetic
 	name = "cybernetic ha'rron"
-	desc = "A heavily augmented ha'rron. It is commonly used by the People's Strategic Intelligence Service."
+	desc = "A heavily augmented tundra hound. It is commonly used by the People's Strategic Intelligence Service."
 
 	icon_state = "cyber_harron"
 	icon_living = "cyber_harron"
@@ -188,7 +188,8 @@
 
 	melee_damage_lower = 20
 	melee_damage_upper = 20
-	resist_mod = 4
+	mob_strength = MOB_STRENGTH_STRONG
+	mob_weight = MOB_WEIGHT_HEAVY
 
 	health = 100
 	maxhealth = 100

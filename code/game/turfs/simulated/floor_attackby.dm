@@ -5,18 +5,25 @@
 
 	if(flooring && (!ismob(user) || user.a_intent != I_HURT))
 		if(attacking_item.tool_behaviour == TOOL_CROWBAR)
+			var/recover_material = FALSE
 			if(broken || burnt)
 				to_chat(user, SPAN_NOTICE("You remove the broken [flooring.descriptor]."))
-				make_plating()
 			else if(flooring.flags & TURF_IS_FRAGILE)
 				to_chat(user, SPAN_DANGER("You forcefully pry off the [flooring.descriptor], destroying them in the process."))
-				make_plating()
 			else if(flooring.flags & TURF_REMOVE_CROWBAR)
 				to_chat(user, SPAN_NOTICE("You lever off the [flooring.descriptor]."))
-				make_plating(1)
+				recover_material = TRUE
 			else
 				return
 			playsound(src, 'sound/items/crowbar_tile.ogg', 80, 1)
+			if(flooring_open_base)
+				var/singleton/flooring/removed_flooring = flooring
+				decals = null
+				var/turf/open_base = ChangeTurf(flooring_open_base)
+				if(recover_material && open_base)
+					removed_flooring.drop_build_stack(open_base)
+			else
+				make_plating(recover_material)
 			return
 		else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER && (flooring.flags & TURF_REMOVE_SCREWDRIVER))
 			if(broken || burnt)
@@ -62,31 +69,8 @@
 				to_chat(user, SPAN_WARNING("This section is too damaged to support anything. Use a welder to fix the damage."))
 				return
 			var/obj/item/stack/S = attacking_item
-			var/singleton/flooring/use_flooring
-			var/list/decls = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
-			for(var/flooring_type in decls)
-				var/singleton/flooring/F = decls[flooring_type]
-				if(!F.build_type)
-					continue
-				if((ispath(S.type, F.build_type) && (S.type == F.build_type)) || (ispath(S.build_type, F.build_type) && (S.build_type == F.build_type)))
-					use_flooring = F
-					break
-			if(!use_flooring)
-				return
-			// Do we have enough?
-			if(use_flooring.build_cost && S.get_amount() < use_flooring.build_cost)
-				to_chat(user, SPAN_WARNING("You require at least [use_flooring.build_cost] [S.name] to complete the [use_flooring.descriptor]."))
-				return
-			// Stay still and focus...
-			if(use_flooring.build_time && !do_after(user, use_flooring.build_time, flooring, DO_REPAIR_CONSTRUCT))
-				return
-			if(flooring || !S || !user || !use_flooring)
-				return
-			if(S.use(use_flooring.build_cost))
-				set_flooring(use_flooring)
-				update_icon(TRUE)
-				playsound(src, 'sound/items/Deconstruct.ogg', 80, 1)
-				return
+			var/singleton/flooring/use_flooring = S.get_build_flooring()
+			return use_flooring?.try_build(src, S, user)
 		// Repairs and deconstruction
 		else if(attacking_item.tool_behaviour == TOOL_CROWBAR)
 			var/area/A = get_area(src)
@@ -94,21 +78,21 @@
 				return
 			if(broken || burnt)
 				playsound(src, 'sound/items/crowbar_tile.ogg', 80, 1)
-				visible_message(SPAN_NOTICE("[user] has begun prying off the damaged plating."))
+				visible_message(SPAN_NOTICE("[user] has begun prying off the damaged plating."), visible_message_flags = LOCAL_MESSAGE)
 				var/turf/T = GET_TURF_BELOW(src)
 				if(T)
-					T.visible_message(SPAN_WARNING("The ceiling above looks as if it's being pried off."))
+					T.visible_message(SPAN_WARNING("The ceiling above looks as if it's being pried off."), visible_message_flags = LOCAL_MESSAGE)
 				if(do_after(user, 10 SECONDS))
 					if(!istype(src, /turf/simulated/floor))
 						return
 					if(broken || burnt && !(is_plating()))
 						return
-					visible_message(SPAN_WARNING("[user] has pried off the damaged plating."))
+					visible_message(SPAN_WARNING("[user] has pried off the damaged plating."), visible_message_flags = LOCAL_MESSAGE)
 					new /obj/item/stack/tile/floor(src)
 					src.ReplaceWithLattice()
 					playsound(src, 'sound/items/Deconstruct.ogg', 80, 1)
 					if(T)
-						T.visible_message(SPAN_DANGER("The ceiling above has been pried off!"))
+						T.visible_message(SPAN_DANGER("The ceiling above has been pried off!"), visible_message_flags = LOCAL_MESSAGE)
 				return
 			return
 		else if(attacking_item.tool_behaviour == TOOL_WELDER)
@@ -128,9 +112,9 @@
 				else
 					if(welder.use(0, user))
 						playsound(src, 'sound/items/Welder.ogg', 80, 1)
-						visible_message(SPAN_NOTICE("[user] has started melting the plating's reinforcements!"))
+						visible_message(SPAN_NOTICE("[user] has started melting the plating's reinforcements!"), visible_message_flags = LOCAL_MESSAGE)
 						if(welder.use_tool(src, user, 100, volume = 80) && welder.isOn() && welder_melt())
-							visible_message(SPAN_WARNING("[user] has melted the plating's reinforcements! It should be possible to pry it off."))
+							visible_message(SPAN_WARNING("[user] has melted the plating's reinforcements! It should be possible to pry it off."), visible_message_flags = LOCAL_MESSAGE)
 							playsound(src, 'sound/items/Welder.ogg', 80, 1)
 					return
 
@@ -149,7 +133,7 @@
 	return 1
 
 /turf/simulated/floor/can_lay_cable()
-	return !flooring || has_tent_floor()
+	return !flooring || has_tent_floor() || has_open_grate()
 
 /turf/simulated/can_have_cabling()
 	return TRUE

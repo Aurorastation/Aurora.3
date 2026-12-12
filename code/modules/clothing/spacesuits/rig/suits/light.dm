@@ -59,7 +59,7 @@
 	icon = 'icons/obj/item/clothing/rig/light_hacker.dmi'
 	icon_state = "hacker_rig"
 
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 
 	airtight = FALSE
 	seal_delay = 5 //not being vaccum-proof has an upside I guess
@@ -137,7 +137,7 @@
 	glove_type = /obj/item/clothing/gloves/rig/light/ninja
 	boot_type = /obj/item/clothing/shoes/magboots/rig/light/ninja
 
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 	initial_modules = list(
 		/obj/item/rig_module/vision,
 		/obj/item/rig_module/voice,
@@ -149,7 +149,8 @@
 		/obj/item/rig_module/datajack,
 		/obj/item/rig_module/chem_dispenser/ninja,
 		/obj/item/rig_module/anti_theft,
-		/obj/item/rig_module/actuators/combat
+		/obj/item/rig_module/actuators/combat,
+		/obj/item/rig_module/stealth_field
 	)
 
 	allowed_module_types = MODULE_GENERAL | MODULE_LIGHT_COMBAT | MODULE_HEAVY_COMBAT | MODULE_SPECIAL | MODULE_MEDICAL | MODULE_UTILITY | MODULE_VAURCA
@@ -203,7 +204,7 @@
 		RAD = ARMOR_RAD_SMALL
 	)
 
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 
 	initial_modules = list(
 		/obj/item/rig_module/stealth_field,
@@ -392,7 +393,7 @@
 	if(slot != slot_wear_suit_str)
 		return I
 
-	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back)
+	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back_str)
 	if(!istype(rigcontroller, /obj/item/rig) || rigcontroller.offline)
 		return I
 

@@ -87,6 +87,7 @@ Class Procs:
 	pass_flags_self = PASSMACHINE | LETPASSCLICKS
 	destroy_sound = 'sound/effects/meteorimpact.ogg'
 	hitsound = 'sound/effects/metalhit.ogg'
+	material = MATERIAL_STEEL
 
 	/**
 	 * 'stat' = 'state'. Controlled by a bitflag, differentiates between a few different possible states including the machine being broken or unpowered.
@@ -371,7 +372,7 @@ Class Procs:
 	user.visible_message(
 		SPAN_NOTICE("\The [user] swipes \the [pda] over \the [src]."),
 		SPAN_NOTICE("You swipe \the [pda] over \the [src]."),
-		range = 3
+		vision_distance = 3
 	)
 	add_fingerprint(user)
 	return toggle_pda_link(pda, user)
@@ -427,11 +428,11 @@ Class Procs:
 			user.drop_from_inventory(attacking_item, src)
 			signaler = S
 			S.machine = src
-			user.visible_message("<b>[user]</b> attaches \the [S] to \the [src].", SPAN_NOTICE("You attach \the [S] to \the [src]."), range = 3)
+			user.visible_message("<b>[user]</b> attaches \the [S] to \the [src].", SPAN_NOTICE("You attach \the [S] to \the [src]."), vision_distance = 3)
 			log_and_message_admins("has attached a signaler to \the [src].", user, get_turf(src))
 			return TRUE
 		else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER && signaler)
-			user.visible_message("<b>[user]</b> removes \the [signaler] from \the [src].", SPAN_NOTICE("You remove \the [signaler] from \the [src]."), range = 3)
+			user.visible_message("<b>[user]</b> removes \the [signaler] from \the [src].", SPAN_NOTICE("You remove \the [signaler] from \the [src]."), vision_distance = 3)
 			user.put_in_hands(detach_signaler())
 			return TRUE
 	return ..()
@@ -633,7 +634,7 @@ Class Procs:
 
 	if(!message)
 		message = "\The [src] rattles to life and spits out a paper titled [paper]."
-	visible_message(SPAN_NOTICE(message))
+	visible_message(SPAN_NOTICE(message), visible_message_flags = LOCAL_MESSAGE)
 
 	addtimer(CALLBACK(src, PROC_REF(print_move_paper), paper, user), print_delay)
 
@@ -704,11 +705,9 @@ Class Procs:
 /obj/structure/machinery/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	. = ..()
 	if(isliving(hitting_atom))
-		var/mob/living/M = hitting_atom
-		M.turf_collision(src, throwingdatum.speed)
 		return
 	else
-		visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."))
+		visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/ui_status(mob/user, datum/ui_state/state)
 	. = ..()

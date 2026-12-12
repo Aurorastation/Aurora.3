@@ -9,6 +9,7 @@
 	active_power_usage = 300
 	clicksound = SFX_KEYBOARD
 	maxhealth = OBJECT_HEALTH_MEDIUM
+	material = MATERIAL_GLASS_REINFORCED
 	supports_painting = TRUE
 	/// The path to the circuit board type. If circuit==null, the computer can't be disassembled.
 	var/circuit = null
@@ -231,7 +232,7 @@
 				return
 
 			if(do_after(user, 1 SECONDS))
-				visible_message(SPAN_NOTICE("[user] slots \the [access_cable] into \the [src]."))
+				visible_message(SPAN_NOTICE("[user] slots \the [access_cable] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 				insert_cable(access_cable, user)
 		return ..()
 

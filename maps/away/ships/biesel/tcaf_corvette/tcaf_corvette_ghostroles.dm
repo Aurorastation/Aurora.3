@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/tcaf_crewman
+	starting_education = /singleton/education/offship/soldier
 	name = "TCAF Republic Astroforce Enlisted Crew"
 	short_name = "tcaf_crewman"
 	desc = "You are an enlisted crewmember aboard a Republic Astroforce patrol vessel. \
@@ -47,23 +48,24 @@
 /obj/outfit/admin/tcaf_crewman/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(isvaurca(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask)
+		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask_str)
 		var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 		H.internal = preserve
 		H.internals.icon_state = "internal1"
-		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack_str)
 		H.update_body()
 	if(isoffworlder(H))
-		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack_str)
 	if(isipc(H))
 		var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 		if(istype(tag))
 			tag.modify_tag_data()
 
 /obj/outfit/admin/tcaf_crewman/get_id_access()
-	return list(/datum/access/tcaf::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/centcomm/tcaf::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/tcaf_crewman/espatier
+	starting_education = /singleton/education/offship/soldier
 	name = "TCAF Republic Astroforce Espatier"
 	short_name = "tcaf_espatier"
 	max_count = 2
@@ -87,6 +89,7 @@
 	gloves = /obj/item/clothing/gloves/tcaf
 
 /datum/ghostspawner/human/tcaf_crewman/nco
+	starting_education = /singleton/education/offship/officer
 	name = "TCAF Republic Astroforce Prefect"
 	short_name = "tcaf_nco"
 	max_count = 1
@@ -109,6 +112,7 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife = 1, /obj/item/clothing/accessory/badge/tcaf_papers/service = 1, /obj/item/clothing/accessory/tcaf/pauldron/prefect = 1)
 
 /datum/ghostspawner/human/tcaf_crewman/officer
+	starting_education = /singleton/education/offship/officer
 	name = "TCAF Republic Astroforce Astrarch"
 	short_name = "tcaf_officer"
 	max_count = 1

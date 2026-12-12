@@ -112,7 +112,7 @@
 /obj/structure/ledge
 	name = "tall ledge"
 	desc = "A tall ledge that seems difficult to surpass. You'd need some effort to get over this!"
-	icon = 'icons/obj/structure/urban/ledges.dmi'
+	icon = 'icons/turf/flooring/ledges.dmi'
 	icon_state = "half-height"
 	layer = 2
 	anchored = TRUE

@@ -99,7 +99,7 @@
 
 /obj/item/gun/energy/acp/proc/play_message()
 	while (message_enabled && !message_disable) //Shut down command issued. Inform user that boardcasting has been stopped
-		usr.audible_message(SPAN_WARNING("[usr]'s [src.name] broadcasts: [message]"),"")
+		usr.audible_message(SPAN_WARNING("[usr]'s [src.name] broadcasts: [message]"),deaf_message = "")
 		playsound(get_turf(src), 'sound/voice/halt.ogg', 100, 1, vary = 0)
 		sleep(message_delay)
 	to_chat(usr, SPAN_WARNING("Broadcasting Message disabled"))
@@ -123,19 +123,14 @@
 		if(istype(user, /mob/living/carbon/human))
 			//Save the users active hand
 			var/mob/living/carbon/human/H = user
-			var/obj/item/organ/external/LA = H.get_organ(BP_L_ARM)
-			var/obj/item/organ/external/RA = H.get_organ(BP_R_ARM)
-			var/active_hand = H.hand
+			var/obj/item/organ/external/arm = H.get_active_hand_organ()
 			playsound(user, 'sound/weapons/lawgiver_idfail.ogg', 40, 1)
 			to_chat(user, SPAN_DANGER("You hear a soft beep from the gun and 'ID FAIL' flashes across the screen."))
 			to_chat(user, SPAN_DANGER("You feel a tiny prick in your hand!"))
 			user.drop_item()
 			//Blow up Unauthorized Users Hand//todo, delet this, as it's duplicate behaviour from Firing pins.
-			sleep(60)
-			if(active_hand)
-				LA.droplimb(0,DROPLIMB_BLUNT)
-			else
-				RA.droplimb(0,DROPLIMB_BLUNT)
+			spawn(6 SECONDS)
+				arm?.droplimb(0,DROPLIMB_BLUNT)
 		return 0
 	return ..()
 

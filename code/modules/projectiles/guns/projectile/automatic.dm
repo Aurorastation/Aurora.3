@@ -411,7 +411,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 		..()
 
 /obj/item/gun/projectile/automatic/rifle/z8/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src && use_launcher)
+	if(user.is_holding_offhand(src) && use_launcher)
 		launcher.unload(user)
 	else
 		..()
@@ -526,7 +526,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	..()
 
 /obj/item/gun/projectile/automatic/rifle/l6_saw/attack_hand(mob/user as mob)
-	if(!cover_open && user.get_inactive_hand() == src)
+	if(!cover_open && user.is_holding_offhand(src))
 		toggle_cover(user) //open the cover
 	else
 		return ..() //once open, behave like normal
@@ -831,6 +831,10 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))

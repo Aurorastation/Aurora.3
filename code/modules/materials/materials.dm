@@ -89,6 +89,8 @@
 	var/melting_point = 1800
 	/// General-use HP value for products.
 	var/integrity = 150
+	/// Base durability for clothing made from this material.
+	var/base_clothing_health = 200
 	/// How well this material works as armor.  Higher numbers are better, diminishing returns applies.
 	var/protectiveness = 10
 	/// Is the material transparent? 0.5< makes transparent walls/doors.
@@ -176,8 +178,7 @@
 	target_stack.use(1)
 	to_chat(user, SPAN_NOTICE("You attach wires to the [display_name]."))
 	var/obj/item/product = new wire_product(get_turf(user))
-	if(!(user.l_hand && user.r_hand))
-		user.put_in_hands(product)
+	user.put_in_hands(product)
 
 // Make sure we have a display name and shard icon even if they aren't explicitly set.
 /singleton/material/New()
@@ -441,6 +442,7 @@
 	name = "steel"
 	stack_type = /obj/item/stack/material/steel
 	integrity = 150
+	base_clothing_health = 225
 	value = 4
 	conductivity = 11
 	protectiveness = 10 // 33%
@@ -487,7 +489,8 @@
 /singleton/material/plasteel
 	name = "plasteel"
 	stack_type = /obj/item/stack/material/plasteel
-	integrity = 400
+	integrity = 300
+	base_clothing_health = 300
 	melting_point = 6000
 	wall_icon = 'icons/turf/smooth/composite_reinf.dmi'
 	icon_colour = "#545c68"
@@ -700,6 +703,23 @@
 	stack_type = null
 	shard_type = SHARD_NONE
 
+/singleton/material/rubber
+	name = "rubber"
+	stack_type = /obj/item/stack/material/rubber
+	flags = MATERIAL_PADDING
+	icon_colour = "#55545A"
+	hardness = 2
+	weight = 2
+	integrity = 6
+	base_clothing_health = 240
+	protectiveness = 2
+	conductive = FALSE
+	conductivity = 0
+	ignition_point = T0C + 300
+	melting_point = T0C + 250
+	drop_sound = 'sound/items/drop/rubber.ogg'
+	pickup_sound = 'sound/items/pickup/rubber.ogg'
+
 /singleton/material/mhydrogen
 	name = "metallic hydrogen"
 	display_name = "metallic hydrogen"
@@ -891,9 +911,9 @@
 	name = "cardboard"
 	stack_type = /obj/item/stack/material/cardboard
 	flags = MATERIAL_BRITTLE
-	integrity = 10
 	icon_colour = COLOR_CARDBOARD
 	integrity = 5
+	base_clothing_health = 75
 	hardness = 1
 	weight = 1
 	protectiveness = 0 // 0%
@@ -908,6 +928,21 @@
 	drop_sound = 'sound/items/drop/cardboard_sheet.ogg'
 	pickup_sound = 'sound/items/pickup/cardboard_sheet.ogg'
 	weapon_hitsound = 'sound/weapons/cardboardhit.ogg'
+
+/singleton/material/paper
+	name = "paper"
+	flags = MATERIAL_BRITTLE
+	icon_colour = COLOR_WHITE
+	integrity = 2
+	base_clothing_health = 75
+	hardness = 1
+	weight = 1
+	protectiveness = 0
+	ignition_point = T0C + 232
+	melting_point = T0C + 232
+	destruction_desc = "crumples"
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
 
 /singleton/material/cult
 	name = "cult"
@@ -1177,7 +1212,7 @@
 	reinf_icon = "no_sprite"//placeholder
 	icon_base = "shuttle"
 	//wall_icon = 'icons/turf/smooth/composite_solid_color.dmi'
-	integrity = 1200
+	integrity = 600
 	melting_point = 6000       // Hull plating.
 	explosion_resistance = 200 // Hull plating.
 	hardness = 500
