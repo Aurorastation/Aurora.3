@@ -90,14 +90,14 @@
 // called when you click on a turf to pick up ores
 /obj/item/storage/bag/ore/handle_storage_deferred(mob/user)
 	if(check_linked_box(user))
-		move_ore_to_ore_box()
+		move_ore_to_ore_box(user)
 	..()
 
 // called when you attack the bag with the ore to put one in
 /obj/item/storage/bag/ore/handle_item_insertion(obj/item/W, prevent_warning = FALSE, mob/user = usr)
 	..()
 	if(check_linked_box(user))
-		move_ore_to_ore_box()
+		move_ore_to_ore_box(user)
 
 /obj/item/storage/bag/ore/proc/check_linked_box(var/mob/user)
 	if(linked_box)
@@ -107,7 +107,7 @@
 			return FALSE
 		return TRUE
 
-/obj/item/storage/bag/ore/proc/move_ore_to_ore_box()
+/obj/item/storage/bag/ore/proc/move_ore_to_ore_box(mob/user)
 	for(var/obj/ore in contents)
-		remove_from_storage_deferred(ore, get_turf(src))
+		remove_from_storage_deferred(ore, get_turf(src), user)
 		ore.forceMove(linked_box)

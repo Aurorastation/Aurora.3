@@ -1,4 +1,5 @@
 /obj/item/radio/headset
+	uses_device_cell = FALSE
 	name = "radio headset"
 	desc = "An updated, modular intercom that fits over the head. Takes encryption keys."
 	icon = 'icons/obj/item/radio/headset.dmi'
@@ -19,6 +20,8 @@
 	var/ks1type = /obj/item/encryptionkey
 	var/ks2type = null
 	var/radio_sound = null
+	/// A shortwave using this wearable radio for audio input/output.
+	var/datum/weakref/linked_shortwave
 
 	var/EarSound = TRUE
 
@@ -38,14 +41,27 @@
 	possibly_deactivate_in_loc()
 
 /obj/item/radio/headset/proc/possibly_deactivate_in_loc()
-	if(ismob(loc))
+	if(get_radio_wearer())
 		set_listening(should_be_listening)
 	else
 		set_listening(FALSE, actual_setting = FALSE)
 
 /obj/item/radio/headset/Destroy()
+	disconnect_shortwave()
 	QDEL_NULL(keyslot1)
 	QDEL_NULL(keyslot2)
+	return ..()
+
+/obj/item/radio/headset/proc/disconnect_shortwave()
+	var/obj/item/radio/shortwave = linked_shortwave?.resolve()
+	linked_shortwave = null
+	if(shortwave?.connected_audio_accessory?.resolve() == src)
+		shortwave.disconnect_audio_accessory(TRUE)
+
+/obj/item/radio/headset/talk_into(mob/living/M, message, channel, var/say_verb = "says", var/datum/language/speaking = null, var/ignore_restrained, var/datum/say_message/say_message = null)
+	var/obj/item/radio/shortwave = linked_shortwave?.resolve()
+	if(shortwave && shortwave.route_audio_to_accessory && (!channel || channel == "headset" || channel == "department") && shortwave.get_connected_audio_wearer() == M)
+		return shortwave.talk_into(M, message, null, say_verb, speaking, ignore_restrained, say_message)
 	return ..()
 
 /obj/item/radio/headset/Moved(atom/old_loc, forced)
@@ -83,8 +99,8 @@
 /obj/item/radio/headset/can_receive(input_frequency, level, aiOverride = FALSE)
 	if (aiOverride)
 		return ..(input_frequency, level)
-	if(ishuman(src.loc))
-		var/mob/living/carbon/human/H = src.loc
+	var/mob/living/carbon/human/H = get_radio_wearer()
+	if(istype(H))
 		if(H.l_ear == src || H.r_ear == src)
 			return ..(input_frequency, level)
 	if(!EarSound)
@@ -215,7 +231,7 @@
 	item_state = "wristset"
 	slot_flags = SLOT_WRISTS
 	canhear_range = 1
-	var/mob_wear_layer = ABOVE_SUIT_LAYER_WR
+	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_WR
 	EarSound = FALSE
 
 /obj/item/radio/headset/wrist/mechanics_hints(mob/user, distance, is_adjacent)
@@ -244,30 +260,73 @@
 
 /obj/item/radio/headset/wrist/clip
 	name = "clip-on radio"
+	mob_wear_layer = ABOVE_SUIT_LAYER_WR
 	desc = "A radio designed to clip onto your clothes. Often known for broadcasting loudly enough that those closeby might overhear it."
 	icon = 'icons/obj/item/radio/headset_clip.dmi'
 	icon_state = "clip"
 	item_state = "clip"
-	slot_flags = SLOT_WRISTS | SLOT_EARS
+	slot_flags = SLOT_WRISTS | SLOT_EARS | SLOT_TIE
+	/// The uniform or outerwear this radio is currently clipped to.
+	var/obj/item/clothing/attached_clothing
 
-/obj/item/radio/headset/wrist/clip/verb/flip_radio()
-	set category = "Object.Equipped"
-	set name = "Flip Radio"
-	set src in usr
+/obj/item/radio/headset/wrist/clip/get_radio_wearer()
+	if(attached_clothing && ishuman(attached_clothing.loc))
+		var/mob/living/carbon/human/H = attached_clothing.loc
+		if(H.w_uniform == attached_clothing || H.wear_suit == attached_clothing)
+			return H
+	return ..()
 
+/obj/item/radio/headset/wrist/clip/ui_host(mob/user)
+	if(attached_clothing)
+		return attached_clothing
+	return ..()
+
+/obj/item/radio/headset/wrist/clip/Moved(atom/old_loc, forced)
+	if(attached_clothing && loc != attached_clothing)
+		var/obj/item/clothing/old_clothing = attached_clothing
+		attached_clothing = null
+		if(old_clothing.attached_radio == src)
+			old_clothing.attached_radio = null
+			old_clothing.verbs -= /obj/item/clothing/proc/remove_attached_radio_verb
+			old_clothing.verbs -= /obj/item/clothing/proc/configure_attached_radio_verb
+			old_clothing.verbs -= /obj/item/clothing/proc/flip_attached_radio_verb
+			old_clothing.update_clothing_icon()
+	return ..()
+
+/obj/item/radio/headset/wrist/clip/Destroy()
+	if(attached_clothing?.attached_radio == src)
+		attached_clothing.attached_radio = null
+		attached_clothing.verbs -= /obj/item/clothing/proc/remove_attached_radio_verb
+		attached_clothing.verbs -= /obj/item/clothing/proc/configure_attached_radio_verb
+		attached_clothing.verbs -= /obj/item/clothing/proc/flip_attached_radio_verb
+		if(!QDELETED(attached_clothing))
+			attached_clothing.update_clothing_icon()
+	attached_clothing = null
+	return ..()
+
+/obj/item/radio/headset/wrist/clip/proc/flip_attached_side(mob/user)
 	if(item_state == initial(item_state))
 		item_state = "[initial(item_state)]_r"
 	else
 		item_state = initial(item_state)
-	to_chat(usr, SPAN_NOTICE("\The [src] will now be worn on your [(item_state == initial(item_state)) ? "left" : "right"] side."))
-	if (ishuman(src.loc))
-		var/mob/living/carbon/human/H = src.loc
+	to_chat(user, SPAN_NOTICE("\The [src] will now be worn on your [(item_state == initial(item_state)) ? "left" : "right"] side."))
+	if(attached_clothing)
+		attached_clothing.update_clothing_icon()
+	else if(ishuman(loc))
+		var/mob/living/carbon/human/H = loc
 		if(H.wrists == src)
 			H.update_inv_wrists()
 		else if(H.l_ear == src)
 			H.update_inv_l_ear()
 		else if(H.r_ear == src)
 			H.update_inv_r_ear()
+
+/obj/item/radio/headset/wrist/clip/verb/flip_radio()
+	set category = "Object.Equipped"
+	set name = "Flip Radio"
+	set src in usr
+
+	flip_attached_side(usr)
 
 /obj/item/radio/headset/wrist/clip/get_wrist_examine_text(mob/living/carbon/human/user)
 	if(!istype(user))

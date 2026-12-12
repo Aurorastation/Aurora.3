@@ -130,7 +130,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/tajara)
 	species_restricted = list(BODYTYPE_TAJARA)
 
 /obj/item/clothing/shoes/workboots/tajara/adhomian_boots
-	name = "adhomian boots"
+	name = "\improper Adhomian boots"
 	icon = 'icons/obj/tajara_items.dmi'
 	desc = "A pair of Tajaran boots designed for the rough terrain of Adhomai."
 	icon_state = "adhomian_boots"
@@ -139,7 +139,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/tajara)
 	contained_sprite = TRUE
 
 /obj/item/clothing/shoes/tajara/fancy
-	name = "fancy adhomian shoes"
+	name = "fancy Adhomian shoes"
 	desc = "A pair of fancy Tajaran shoes used for formal occasions."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "fancy_shoes"
@@ -149,7 +149,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/tajara)
 	contained_sprite = TRUE
 
 /obj/item/clothing/shoes/tajara/armored
-	name = "adhomian armored boots"
+	name = "\improper Adhomian armored boots"
 	icon = 'icons/obj/tajara_items.dmi'
 	desc = "A pair of armored adhomian boots."
 	icon_state = "armored_legs"
@@ -168,14 +168,14 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/tajara)
 
 // High-heeled Adhomian Shoes
 /obj/item/clothing/shoes/heels/tajara
-	name = "black high-heeled adhomian shoes"
+	name = "black high-heeled Adhomian shoes"
 	desc = "A pair of black heels adapted specifically for tajara anatomy, in the latest style."
 	icon_state = "heels_black"
 	item_state = "heels_black"
 	species_restricted = list(BODYTYPE_TAJARA)
 
 /obj/item/clothing/shoes/heels/tajara/red
-	name = "red high-heeled adhomian shoes"
+	name = "red high-heeled Adhomian shoes"
 	desc = "A pair of red heels adapted specifically for tajara anatomy, in the latest style."
 	icon_state = "heels_red"
 	item_state = "heels_red"
@@ -189,13 +189,13 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/tajara)
 // Adhomian Loafers
 // again, completely identical to regular laceups except by onmob, name and equipability. is this bloat? yes. do i have the discretion to change this? no.
 /obj/item/clothing/shoes/laceup/tajara
-	name = "black adhomian oxfords"
+	name = "black Adhomian oxfords"
 	desc = "A pair of black men's oxfords, made specifically for tajara anatomy. Pipe and robe not included."
 	species_restricted = list(BODYTYPE_TAJARA)
 	icon_supported_species_tags = list("taj")
 
 /obj/item/clothing/shoes/laceup/brown/tajara
-	name = "brown adhomian oxfords"
+	name = "brown Adhomian oxfords"
 	desc = "A pair of brown men's loafers, made specifically for tajara anatomy. Pipe and robe not included."
 	species_restricted = list(BODYTYPE_TAJARA)
 	icon_supported_species_tags = list("taj")

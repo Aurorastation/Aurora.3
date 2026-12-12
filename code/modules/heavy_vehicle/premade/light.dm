@@ -48,7 +48,8 @@
 /obj/item/mech_component/sensors/light/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_MEDICAL)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/medical(software))
 
 /obj/item/mech_component/chassis/light
 	name = "light exosuit chassis"

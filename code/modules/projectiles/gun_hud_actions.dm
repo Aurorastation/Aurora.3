@@ -6,18 +6,21 @@
 	if(!ishuman(mymob))
 		for(var/atom/movable/screen/gun_action/button in gun_actions)
 			button.master = null
+		mymob.update_held_item_screen_locs()
 		return
 
 	var/obj/item/gun/gun = mymob.get_active_hand()
 	if(!istype(gun) || QDELETED(gun))
 		for(var/atom/movable/screen/gun_action/button in gun_actions)
 			button.master = null
+		mymob.update_held_item_screen_locs()
 		return
 
 	// Scoping hides the inventory HUD; keep these controls available to unzoom.
 	if(hud_shown != 1 && !gun.zoom)
 		for(var/atom/movable/screen/gun_action/button in gun_actions)
 			button.master = null
+		mymob.update_held_item_screen_locs()
 		return
 
 	if(!length(gun_actions))
@@ -54,6 +57,7 @@
 		button.pixel_x = 0
 		next_button_x += bounds[3]
 		mymob.client.screen |= button
+	mymob.update_held_item_screen_locs()
 
 /atom/movable/screen/gun_action
 	icon = 'icons/hud/action_buttons/gun_actions.dmi'

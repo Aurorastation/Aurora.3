@@ -75,6 +75,7 @@
 	return
 
 /obj/structure/morgue/attack_hand(mob/user)
+	. = ..()
 	if(connected && !locked)
 		for(var/atom/movable/A in connected.loc)
 			if(!A.anchored)
@@ -155,6 +156,7 @@
 	return ..()
 
 /obj/structure/m_tray/attack_hand(mob/user)
+	. = ..()
 	if(connected)
 		for(var/atom/movable/A in src.loc)
 			if(!A.anchored)
@@ -345,7 +347,7 @@
 /obj/structure/machinery/button/switch/crematorium
 	name = "crematorium igniter"
 	desc = "Burn baby burn!"
-	req_access = list(/datum/access/crematorium::id)
+	req_access = list(/datum/access/horizon/crematorium::id)
 	id = 1
 	var/cremate_dir // something for mappers, setting will make a crematorium in one step in this direction toggle
 

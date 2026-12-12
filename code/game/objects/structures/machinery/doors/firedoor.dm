@@ -11,7 +11,7 @@
 	desc = "An airtight emergency shutter designed to seal off areas from hostile environments. It flashes a warning light if it detects an environmental hazard on any side."
 	icon = 'icons/obj/doors/basic/single/emergency/firedoor.dmi'
 	icon_state = "door_open"
-	req_one_access = list(/datum/access/atmospherics::id, /datum/access/engine_equip::id, /datum/access/paramedic::id)
+	req_one_access = list(/datum/access/horizon/atmospherics::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/paramedic::id)
 	opacity = 0
 	density = 0
 	layer = OPEN_DOOR_LAYER
@@ -214,6 +214,7 @@
 	return 0
 
 /obj/structure/machinery/door/firedoor/attack_hand(mob/user as mob)
+	. = ..()
 	add_fingerprint(user)
 	// Already doing something.
 	if(operating)

@@ -314,7 +314,12 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		adjust_gas(GAS_CO2, used_oxidizers)
 
 		//calculate the energy produced by the reaction and then set the new temperature of the mix
-		temperature = (starting_energy + GLOB.vsc.fire_fuel_energy_release * (used_gas_fuel)) / heat_capacity()
+		var/remaining_heat_capacity = heat_capacity()
+		if(remaining_heat_capacity > 0)
+			temperature = (starting_energy + GLOB.vsc.fire_fuel_energy_release * (used_gas_fuel)) / remaining_heat_capacity
+		else
+			//The reaction can consume the last of the gas, leaving nothing to heat.
+			firelevel = 0
 		total_moles = 0
 		for(var/g in gas)
 			if(gas[g] <= 0)
@@ -391,7 +396,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 /mob/living/proc/FireBurn(firelevel, last_temperature, pressure)
 	var/mx = 5 * firelevel/GLOB.vsc.fire_firelevel_multiplier * min(pressure / ONE_ATMOSPHERE, 1)
-	apply_damage(2.5*mx, DAMAGE_BURN)
+	apply_damage(2.5*mx, DAMAGE_BURN, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
 
 /**
  * Applies direct damage to human mobs to fire.
@@ -410,10 +415,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 	//Get heat transfer coefficients for clothing.
 
-	for(var/obj/item/clothing/C in src)
-		if(l_hand == C || r_hand == C)
-			continue
-
+	for(var/obj/item/clothing/C in src - get_held_items())
 		if( C.max_heat_protection_temperature >= last_temperature )
 			if(C.body_parts_covered & HEAD)
 				head_exposure = 0
@@ -430,13 +432,13 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 
 	//Always check these damage procs first if fire damage isn't working. They're probably what's wrong.
 
-	apply_damage(2.5*mx*head_exposure, DAMAGE_BURN, BP_HEAD, used_weapon = "Fire")
-	apply_damage(2.5*mx*chest_exposure, DAMAGE_BURN, BP_CHEST, used_weapon = "Fire")
-	apply_damage(2.0*mx*groin_exposure, DAMAGE_BURN, BP_GROIN, used_weapon =  "Fire")
-	apply_damage(0.6*mx*legs_exposure, DAMAGE_BURN, BP_L_LEG, used_weapon = "Fire")
-	apply_damage(0.6*mx*legs_exposure, DAMAGE_BURN, BP_R_LEG, used_weapon = "Fire")
-	apply_damage(0.4*mx*arms_exposure, DAMAGE_BURN, BP_L_ARM, used_weapon = "Fire")
-	apply_damage(0.4*mx*arms_exposure, DAMAGE_BURN, BP_R_ARM, used_weapon = "Fire")
+	apply_damage(2.5*mx*head_exposure, DAMAGE_BURN, BP_HEAD, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
+	apply_damage(2.5*mx*chest_exposure, DAMAGE_BURN, BP_CHEST, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
+	apply_damage(2.0*mx*groin_exposure, DAMAGE_BURN, BP_GROIN, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
+	apply_damage(0.6*mx*legs_exposure, DAMAGE_BURN, BP_L_LEG, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
+	apply_damage(0.6*mx*legs_exposure, DAMAGE_BURN, BP_R_LEG, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
+	apply_damage(0.4*mx*arms_exposure, DAMAGE_BURN, BP_L_ARM, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
+	apply_damage(0.4*mx*arms_exposure, DAMAGE_BURN, BP_R_ARM, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE)
 
 #undef FIRE_LIGHT_1
 #undef FIRE_LIGHT_2

@@ -12,7 +12,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	origin_tech = list(TECH_BIO = 3)
 
-	req_access = list(/datum/access/robotics::id)
+	req_access = list(/datum/access/horizon/robotics::id)
 
 	//Revised. Brainmob is now contained directly within object of transfer. MMI in this case.
 
@@ -155,7 +155,7 @@
 		set_cradle_state(STATE_BRAIN)
 
 /obj/item/mmi/attack_hand(mob/user)
-	if(brainobj && cradle_state == STATE_BRAIN && user.get_inactive_hand() == src)
+	if(brainobj && cradle_state == STATE_BRAIN && user.is_holding_offhand(src))
 		to_chat(user, SPAN_NOTICE("You remove \the [brainobj] from \the [src]."))
 		user.put_in_hands(brainobj)
 		transfer_mob_to_brain()

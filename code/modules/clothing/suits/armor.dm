@@ -1,6 +1,7 @@
 ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 	allowed = list(/obj/item/gun/energy,/obj/item/reagent_containers/spray/pepper,/obj/item/gun/projectile,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/handcuffs,/obj/item/flashlight,/obj/item/clothing/head/helmet)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
+	maxhealth = 250
 	item_flags = ITEM_FLAG_THICK_MATERIAL
 
 	cold_protection = UPPER_TORSO|LOWER_TORSO
@@ -46,6 +47,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 		..()
 
 /obj/item/clothing/suit/armor/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/radio/headset/wrist/clip))
+		return ..()
 	..()
 	if(istype(attacking_item, /obj/item/clothing/accessory/armor_plate))
 		if(attacking_item in accessories) //We already attached this. Don't try to put it in our pockets
@@ -84,6 +87,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 /obj/item/clothing/suit/armor/swat
 	name = "swat suit"
 	desc = "A heavily armored suit that protects against moderate damage. Used in special operations."
+	maxhealth = 325
 	icon_state = "deathsquad"
 	item_state = "swat_suit"
 	gas_transfer_coefficient = 0.01
@@ -165,6 +169,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 /obj/item/clothing/suit/armor/tactical
 	name = "tactical armor"
 	desc = "A suit of armor most often used by Special Weapons and Tactics squads. Includes padded vest with pockets along with shoulder and kneeguards."
+	maxhealth = 325
 	icon_state = "swatarmor"
 	item_state = "armor"
 	var/obj/item/gun/holstered = null
@@ -193,6 +198,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor)
 	return ..()
 
 /obj/item/clothing/suit/armor/tactical/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/radio/headset/wrist/clip))
+		return ..()
 	..()
 	holster.attackby(attacking_item, user)
 

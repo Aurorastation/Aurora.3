@@ -15,7 +15,7 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	job_access = list(/datum/access/bar::id)
+	job_access = list(/datum/access/horizon/bar::id)
 	alt_titles = list("Barista")
 	outfit = /obj/outfit/job/bartender
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -61,7 +61,7 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	job_access = list(/datum/access/galley::id)
+	job_access = list(/datum/access/horizon/galley::id)
 	alt_titles = list("Cook")
 	outfit = /obj/outfit/job/chef
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -111,7 +111,7 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	job_access = list(/datum/access/hydroponics::id)
+	job_access = list(/datum/access/horizon/hydroponics::id)
 	outfit = /obj/outfit/job/hydro
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 	alt_titles = list("Hydroponicist")
@@ -147,11 +147,11 @@
 /obj/outfit/job/hydro/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(istajara(H))
-		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/tajara(H), slot_gloves)
+		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/tajara(H), slot_gloves_str)
 	else if(isunathi(H))
-		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/unathi(H), slot_gloves)
+		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/unathi(H), slot_gloves_str)
 	else
-		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather(H), slot_gloves)
+		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather(H), slot_gloves_str)
 
 /datum/job/janitor
 	title = "Janitor"
@@ -163,7 +163,7 @@
 	spawn_positions = 2
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
-	job_access = list(/datum/access/janitor::id, /datum/access/maint_tunnels::id, /datum/access/engine::id, /datum/access/research::id, /datum/access/sec_doors::id, /datum/access/medical::id)
+	job_access = list(/datum/access/horizon/janitor::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/engine::id, /datum/access/horizon/research::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/medical::id)
 	outfit = /obj/outfit/job/janitor
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
@@ -201,10 +201,10 @@
 	spawn_positions = 1
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
-	job_access = list(/datum/access/library::id)
+	job_access = list(/datum/access/horizon/library::id)
 	alt_titles = list("Curator", "Tech Support")
 	alt_outfits = list("Curator" = /obj/outfit/job/librarian/curator, "Tech Support" = /obj/outfit/job/librarian/tech_support)
-	title_accesses = list("Tech Support" = list(/datum/access/tech_support::id, /datum/access/tech_storage::id))
+	title_accesses = list("Tech Support" = list(/datum/access/horizon/tech_support::id, /datum/access/horizon/tech_storage::id))
 	outfit = /obj/outfit/job/librarian
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
@@ -216,7 +216,7 @@
 	uniform = /obj/item/clothing/under/librarian
 	shoes = /obj/item/clothing/shoes/sneakers/black
 	r_pocket = /obj/item/barcodescanner
-	l_hand = /obj/item/storage/bag/books
+	hands = list(/obj/item/storage/bag/books)
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/civilian/librarian
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/librarian
@@ -239,7 +239,7 @@
 
 	uniform = /obj/item/clothing/under/suit_jacket
 	r_pocket = /obj/item/price_scanner
-	l_hand = null
+	hands = null
 
 /obj/outfit/job/librarian/tech_support
 	name = "Tech Support"
@@ -248,16 +248,8 @@
 	uniform = /obj/item/clothing/under/suit_jacket/charcoal
 	l_pocket = /obj/item/modular_computer/handheld/preset/generic
 	r_pocket = /obj/item/card/tech_support
-	r_hand = /obj/item/storage/bag/circuits/basic
-	l_hand = /obj/item/debugger
+	hands = list(/obj/item/storage/bag/circuits/basic, /obj/item/debugger)
 	wrist = /obj/item/modular_computer/handheld/wristbound/preset/advanced/civilian
-
-/obj/outfit/job/librarian/tech_support/equip(mob/living/carbon/human/H, visualsOnly = FALSE)
-	if(visualsOnly)
-		r_hand = null
-	else
-		r_hand = initial(r_hand)
-	return ..()
 
 /datum/job/chaplain
 	title = "Chaplain"
@@ -269,7 +261,7 @@
 	spawn_positions = 1
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
-	job_access = list(/datum/access/chapel_office::id)
+	job_access = list(/datum/access/horizon/chapel_office::id)
 	alt_titles = list("Presbyter", "Rabbi", "Imam", "Priest", "Priestess", "Shaman", "Counselor", "Keeper", "Shaper", "Sleepwalker")
 	outfit = /obj/outfit/job/chaplain
 
@@ -347,8 +339,8 @@
 		SPECIES_SKRELL_AXIORI = 70
 	)
 
-	job_access = list(/datum/access/mailsorting::id, /datum/access/cargo::id, /datum/access/cargo_bot::id, /datum/access/qm::id, /datum/access/mining::id, /datum/access/ship_weapons::id, /datum/access/mining_station::id, /datum/access/keycard_auth::id, /datum/access/RC_announce::id, /datum/access/heads::id,
-						/datum/access/sec_doors::id, /datum/access/research::id, /datum/access/medical::id, /datum/access/robotics::id, /datum/access/engine::id, /datum/access/teleporter::id, /datum/access/eva::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/canary::id)
+	job_access = list(/datum/access/horizon/mailsorting::id, /datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/qm::id, /datum/access/horizon/mining::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/heads::id,
+						/datum/access/horizon/sec_doors::id, /datum/access/horizon/research::id, /datum/access/horizon/medical::id, /datum/access/horizon/robotics::id, /datum/access/horizon/engine::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/eva::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/canary::id)
 
 	outfit = /obj/outfit/job/operations_manager
 
@@ -401,7 +393,7 @@
 	)
 
 	job_access = list(
-		/datum/access/cargo::id, /datum/access/cargo_bot::id, /datum/access/ship_weapons::id, /datum/access/mailsorting::id, /datum/access/eva::id
+		/datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/eva::id
 	)
 	outfit = /obj/outfit/job/hangar_tech
 
@@ -428,9 +420,9 @@
 /obj/outfit/job/hangar_tech/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(istajara(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/tajara(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/tajara(H), slot_shoes_str)
 	else if(isunathi(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
 
 /datum/job/mining
 	title = "Shaft Miner"
@@ -451,7 +443,7 @@
 	)
 
 	job_access = list(
-		/datum/access/mining::id, /datum/access/mining_station::id, /datum/access/mailsorting::id, /datum/access/spark::id
+		/datum/access/horizon/mining::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/spark::id
 	)
 	outfit = /obj/outfit/job/mining
 
@@ -468,11 +460,11 @@
 	uniform = /obj/item/clothing/under/rank/miner
 	id = /obj/item/card/id/silver
 	shoes = /obj/item/clothing/shoes/sneakers/black
-	l_hand = /obj/item/coin/mining
+	hands = list(/obj/item/coin/mining)
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/supply/miner
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/miner
-	tablet = /obj/item/modular_computer/handheld/preset/civilian
+	tablet = /obj/item/modular_computer/handheld/preset/supply/miner
 
 	headset = /obj/item/radio/headset/headset_mining
 	bowman = /obj/item/radio/headset/headset_mining/alt
@@ -509,7 +501,7 @@
 	)
 
 	job_access = list(
-		/datum/access/robotics::id, /datum/access/tech_storage::id, /datum/access/mailsorting::id
+		/datum/access/horizon/robotics::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/mailsorting::id
 	)
 
 	minimal_player_age = 7

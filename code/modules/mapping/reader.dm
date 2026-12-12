@@ -602,6 +602,7 @@ GLOBAL_LIST_INIT(_preloader_path, null)
 
 /turf/template_noop
 	name = "Turf Passthrough"
+	icon = 'icons/turf/areas.dmi'
 	icon_state = "noop"
 
 #undef TRIM_TEXT

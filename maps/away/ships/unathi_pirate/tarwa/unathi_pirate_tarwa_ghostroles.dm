@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/tarwa
+	starting_education = /singleton/education/offship/soldier
 	short_name = "tarwa_crew"
 	name = "Tarwa Conglomerate Crewman"
 	desc = "You are a pirate, serving with the enigmetic Tarwa Conglomerate - also called the living-dead fleet. Obey your captain, defend your ship and crew, and survive another day. NOT AN ANTAGONIST! Do not act as such."
@@ -22,6 +23,7 @@
 	has_idris_account = FALSE
 
 /datum/ghostspawner/human/tarwa/diona
+	starting_education = /singleton/education/offship/soldier
 	short_name = "tarwa_diona"
 	name = "Tarwa Conglomerate Diona Crewman"
 	desc = "You are a diona gestalt serving with the pirate crew of the Tarwa Conglomerate, and likely grown among their number. Obey your captain, defend your ship and crew, and survive another day. NOT AN ANTAGONIST! Do not act as such."
@@ -34,6 +36,7 @@
 	a diona gestalt, and should roleplay diona conditional pacifism accordingly."
 
 /datum/ghostspawner/human/tarwa/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "tarwa_captain"
 	name = "Tarwa Conglomerate Captain"
 	desc = "You are the captain of a pirate crew of the Tarwa Conglomerate - also called the living-dead fleet. Lead your crew to profit and glory, for the sake of your fleet. NOT AN ANTAGONIST! Do not act as such."
@@ -59,7 +62,7 @@
 	)
 
 /obj/outfit/admin/tarwa/get_id_access()
-	return list(/datum/access/unathi_pirate::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/unathi_pirate::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/tarwa/diona
 	name = "Tarwa Conglomerate Diona"

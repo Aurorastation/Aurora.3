@@ -19,14 +19,9 @@
 	if(!gag_announcement)
 		announce_antagonist_spawn()
 	LAZYDISTINCTADD(SSticker.mode.antag_templates, src)
-
-	// Antags are always guaranteed certain minimum skill levels.
-	// Such that if a player character is promoted to an antagonist, they are always boosted up to a minimum competence required for antagging.
-	for(var/singleton/skill/skill as anything in SSskills.required_skills)
-		var/antag_skill_rank = skill.antag_level
-		var/datum/component/skill/skill_comp = target.current.LoadComponent(skill.component_type, antag_skill_rank)
-		if (skill_comp.skill_level < antag_skill_rank)
-			skill_comp.skill_level = antag_skill_rank
+	if(ishuman(target.current))
+		var/mob/living/carbon/human/H = target.current
+		H.offer_skills_menu(bonus_skill_points, choose_education = TRUE)
 
 /datum/antagonist/proc/create_default(var/mob/source)
 	var/mob/living/M
@@ -47,7 +42,7 @@
 	W.access |= default_access
 	W.assignment = "[assignment]"
 	player.set_id_info(W)
-	if(equip) player.equip_to_slot_or_del(W, slot_wear_id)
+	if(equip) player.equip_to_slot_or_del(W, slot_wear_id_str)
 	return W
 
 /datum/antagonist/proc/create_radio(var/freq, var/mob/living/carbon/human/player)
@@ -71,7 +66,7 @@
 			R.set_frequency(freq)
 
 	R.set_frequency(freq)
-	player.equip_to_slot_or_del(R, slot_l_ear)
+	player.equip_to_slot_or_del(R, slot_l_ear_str)
 	return R
 
 /datum/antagonist/proc/create_nuke(var/atom/paper_spawn_loc, var/datum/mind/code_owner)
@@ -97,7 +92,7 @@
 			var/obj/item/paper/P = new(paper_spawn_loc)
 			P.set_content_unsafe("nuclear bomb code", "The nuclear authorization code is: <b>[code]</b>")
 			if(leader && leader.current)
-				if(get_turf(P) == get_turf(leader.current) && !(leader.current.l_hand && leader.current.r_hand))
+				if(get_turf(P) == get_turf(leader.current))
 					leader.current.put_in_hands(P)
 
 		if(!code_owner && leader)

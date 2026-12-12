@@ -1,16 +1,13 @@
 import { type ReactNode, useEffect } from 'react';
-import {
-  Box,
-  Button,
-  Icon,
-  Input,
-  Section,
-  Stack,
-  Tabs,
-} from 'tgui-core/components';
+import { Box, Button, Icon, Section, Stack, Tabs } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
+import {
+  CharacterSetupLoadout,
+  type LoadoutCatalog,
+  type LoadoutPreferenceItem,
+} from './common/CharacterSetupLoadout';
 import { LoadingScreen } from './common/LoadingScreen';
 
 type Category = {
@@ -167,27 +164,6 @@ type SkillsPreferenceItem = BasePreferenceItem & {
   education_description: string;
 };
 
-type LoadoutItem = {
-  available: boolean;
-  cost: number;
-  description: string;
-  name: string;
-  restrictions: string[];
-  selected: boolean;
-  tweaks: PreferenceAction[];
-};
-
-type LoadoutPreferenceItem = BasePreferenceItem & {
-  kind: 'loadout';
-  categories: { has_selected: boolean; name: string; selected: boolean }[];
-  cost: number;
-  cost_limit: number;
-  gear_reset: boolean | number;
-  items: LoadoutItem[];
-  search: string;
-  slot: number;
-};
-
 type OccupationJob = {
   alt_title_ref?: string;
   bold: boolean;
@@ -241,6 +217,8 @@ type CharacterSetupData = {
   };
   categories: Category[];
   items: PreferenceItem[];
+  /** Static data, sent once */
+  loadout_catalog?: LoadoutCatalog | null;
 };
 
 const categoryIcons: Record<string, string> = {
@@ -1227,132 +1205,6 @@ export const CharacterSetup = () => {
     </Box>
   );
 
-  const renderLoadout = (item: LoadoutPreferenceItem) => (
-    <Box className="loadout-preferences">
-      {item.gear_reset ? (
-        <Box color="bad" mb={1} textAlign="center">
-          Your loadout failed to load and will be reset if you save this slot.
-        </Box>
-      ) : null}
-      <Stack align="center" justify="center">
-        <Stack.Item>
-          <Button
-            icon="chevron-left"
-            onClick={() => sendPreferenceAction(item, 'prev_slot')}
-          />
-        </Stack.Item>
-        <Stack.Item>
-          <Box bold>
-            Slot {item.slot} &middot; {item.cost}/{item.cost_limit} points
-          </Box>
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="chevron-right"
-            onClick={() => sendPreferenceAction(item, 'next_slot')}
-          />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="clone"
-            onClick={() => sendPreferenceAction(item, 'duplicate_loadout')}
-          >
-            Duplicate Loadout
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            color="bad"
-            icon="trash"
-            onClick={() => sendPreferenceAction(item, 'clear_loadout')}
-          >
-            Clear Loadout
-          </Button>
-        </Stack.Item>
-      </Stack>
-      <Box className="loadout-categories">
-        {item.categories.map((category) => (
-          <Button
-            color={category.has_selected ? 'average' : undefined}
-            key={category.name}
-            onClick={() =>
-              sendPreferenceAction(item, 'select_category', category.name)
-            }
-            selected={category.selected}
-          >
-            {category.name}
-          </Button>
-        ))}
-      </Box>
-      <Input
-        fluid
-        onDragStart={(event) => event.stopPropagation()}
-        onBlur={(value) =>
-          sendPreferenceAction(item, 'search_input_refresh', value)
-        }
-        onMouseDown={(event) => event.stopPropagation()}
-        placeholder="Search this category"
-        value={item.search}
-      />
-      <Box className="loadout-items">
-        {item.items.map((gear) => (
-          <Box
-            className={`loadout-item${gear.selected ? ' loadout-item--selected' : ''}${!gear.available ? ' loadout-item--unavailable' : ''}`}
-            key={gear.name}
-          >
-            <Stack align="center">
-              <Stack.Item grow>
-                <Button
-                  color={gear.selected ? 'average' : 'transparent'}
-                  fluid
-                  onClick={() =>
-                    sendPreferenceAction(item, 'toggle_gear', gear.name)
-                  }
-                  selected={gear.selected}
-                >
-                  {gear.name}
-                </Button>
-              </Stack.Item>
-              <Stack.Item>
-                <Box bold>{gear.cost} pt</Box>
-              </Stack.Item>
-            </Stack>
-            <Box color="label" mt={0.5}>
-              {gear.description}
-            </Box>
-            {!!gear.restrictions.length && (
-              <Box fontSize={0.85} mt={0.5}>
-                {gear.restrictions.join(' · ')}
-              </Box>
-            )}
-            {!!gear.tweaks.length && (
-              <Box className="loadout-item__tweaks" mt={0.5}>
-                {gear.tweaks.map((tweak) => (
-                  <Button
-                    compact
-                    fluid
-                    key={tweak.label}
-                    onClick={() =>
-                      tweak.topic && sendPreferenceTopic(item, tweak.topic)
-                    }
-                  >
-                    {tweak.preview_color && (
-                      <Box
-                        className="preference-action__color"
-                        style={{ backgroundColor: tweak.preview_color }}
-                      />
-                    )}
-                    {tweak.label}
-                  </Button>
-                ))}
-              </Box>
-            )}
-          </Box>
-        ))}
-      </Box>
-    </Box>
-  );
-
   const renderItem = (item: PreferenceItem) => (
     <Box className="preference-card" key={item.ref}>
       <Box className="preference-card__title">{item.name}</Box>
@@ -1366,7 +1218,11 @@ export const CharacterSetup = () => {
         ) : item.kind === 'skills' ? (
           renderSkills(item)
         ) : item.kind === 'loadout' ? (
-          renderLoadout(item)
+          <CharacterSetupLoadout
+            catalog={data.loadout_catalog || undefined}
+            item={item}
+            sendTopic={(topic) => sendPreferenceTopic(item, topic)}
+          />
         ) : item.kind === 'occupation' ? (
           renderOccupation(item)
         ) : (
