@@ -219,6 +219,8 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	var/last_phoronboost_overclock
 	var/risk_side_effects = FALSE
 	var/dash_range = 2
+	var/dashes_per_overclock = 2
+	var/dashes_remaining = 0
 	var/overclock_timer
 	var/datum/action/item_action/organ/phoronic/targeted/dash/dash_action
 	/// Components raised for this activation, with a true value for temporary components.
@@ -231,6 +233,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	side_effect_chance = 5
 	side_effect_interval = 10 MINUTES
 	dash_range = 3
+	dashes_per_overclock = 6
 
 /obj/item/organ/internal/augment/phoronic/neural_wiring/attack_self(mob/user)
 	if(!..())
@@ -270,6 +273,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 				boosted_components[component] = TRUE
 
 	overclock_timer = addtimer(CALLBACK(src, PROC_REF(end_overclock)), 60 SECONDS, TIMER_STOPPABLE)
+	dashes_remaining = dashes_per_overclock
 	dash_action = new(src)
 	dash_action.Grant(owner)
 	to_chat(owner, SPAN_NOTICE("Your neural wiring overclocks for 60 seconds."))
@@ -287,6 +291,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 /obj/item/organ/internal/augment/phoronic/neural_wiring/proc/stop_overclock()
 	risk_side_effects = FALSE
+	dashes_remaining = 0
 	if(overclock_timer)
 		deltimer(overclock_timer)
 		overclock_timer = null
@@ -375,14 +380,20 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 /datum/action/item_action/organ/phoronic/targeted/dash/get_safe_activation_remaining()
 	return 0
 
+/datum/action/item_action/organ/phoronic/targeted/dash/get_unavailable_label()
+	var/obj/item/organ/internal/augment/phoronic/neural_wiring/wiring = target
+	return wiring?.dashes_remaining > 0 ? null : "SPENT"
+
 /datum/action/item_action/organ/phoronic/targeted/dash/Process()
 	if(button && !button.recharge_refresh_timer && get_recharge_remaining())
 		button.update_icon()
 
 /datum/action/item_action/organ/phoronic/targeted/dash/Activate()
-	. = ..()
 	var/obj/item/organ/internal/augment/phoronic/neural_wiring/wiring = target
-	to_chat(owner, SPAN_NOTICE("PhoronBoost Dash selected. Middle-click a clear tile within [wiring.dash_range] tiles."))
+	if(wiring.dashes_remaining <= 0)
+		return FALSE
+	. = ..()
+	to_chat(owner, SPAN_NOTICE("PhoronBoost Dash selected. Middle-click a clear tile within [wiring.dash_range] tiles. Dashes remaining: [wiring.dashes_remaining]."))
 
 /datum/action/item_action/organ/phoronic/targeted/dash/use_target(atom/clicked)
 	if(active && Checks() && owner.perform_maneuver(/singleton/maneuver/phoronboost_dash, get_turf(clicked)))
@@ -403,7 +414,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 /singleton/maneuver/phoronboost_dash/is_granted_to(mob/living/user)
 	var/obj/item/organ/internal/augment/phoronic/neural_wiring/wiring = get_wiring(user)
-	return wiring?.dash_action?.owner == user
+	return wiring?.dashes_remaining > 0 && wiring.dash_action?.owner == user
 
 /singleton/maneuver/phoronboost_dash/can_be_used_by(mob/living/user, atom/target, silent = FALSE)
 	if(!..() || movement_disabled || user.throwing || user.anchored)
@@ -458,10 +469,16 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 /singleton/maneuver/phoronboost_dash/perform(mob/living/user, atom/target, strength, reflexively = FALSE)
 	if(!..())
 		return FALSE
+	var/obj/item/organ/internal/augment/phoronic/neural_wiring/wiring = get_wiring(user)
 	var/turf/origin = user.loc
 	var/turf/destination = target
 	if(!user.forceMove(destination))
 		return FALSE
+	if(wiring.dashes_remaining > 0)
+		wiring.dashes_remaining--
+		if(!wiring.dashes_remaining)
+			wiring.dash_action?.Deactivate()
+			to_chat(user, SPAN_NOTICE("Your neural wiring has used its last dash for this overclock."))
 
 	var/static/list/trail_colors = list("#FF3B9D", "#FF7448", "#F965FF", "#AD6AFF", "#6CBFFF", "#51FFE3")
 	var/list/turf/path = get_line(origin, destination)

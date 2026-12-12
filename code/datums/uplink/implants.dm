@@ -125,7 +125,7 @@
 
 /datum/uplink_item/item/implants/phoronic_neural_wiring
 	name = "Militarized PhoronBoost Neural Wiring Implanter"
-	desc = "Temporarily boosts combat skills and unlocks a dash with ten seconds between uses. Overclocking again within ten minutes risks a seizure and brain damage."
+	desc = "Temporarily boosts combat skills and allows up to six dashes per overclock, with ten seconds between dashes. Overclocking again within ten minutes risks a seizure and brain damage."
 	telecrystal_cost = 3
 	path = /obj/item/augment_implanter/phoronic_neural_wiring
 

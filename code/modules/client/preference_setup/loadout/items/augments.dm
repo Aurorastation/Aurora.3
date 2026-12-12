@@ -417,8 +417,8 @@
 	description = "A series of ultra-thin, insulated phoronic superconductive wires interspersed through key neural pathways of the brain and the peripheral nervous system, allowing faster neurotransmission and generally heightening the implantee's reflexes and cognition. When overclocked, the implantee experiences a surge in capabilities for a short duration, however incurs a risk of seizures. Designed by NanoTrasen Corporation and Jeonshi Biotech Incorporated."
 	path = /obj/item/organ/internal/augment/phoronic/neural_wiring
 	cost = 3
-	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD)
-	origin_restriction = list(/singleton/origin_item/origin/biesel)
+	whitelisted = ALL_SPECIES
+	origin_restriction = ORIGINS_BIESEL
 
 /datum/gear/augment/phoronic_ftlcast
 	display_name = "Bluespace FTLCast Implant"
