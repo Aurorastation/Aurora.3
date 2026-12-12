@@ -111,10 +111,12 @@
 	data["departments"] = list()
 	for(var/department in jobs_by_department)
 		for(var/datum/job/job in jobs_by_department[department])
-			data["departments"] |= department
+			var/label = SSatlas.current_map.department_name(department)
+			data["departments"] |= label
 			data["jobs_list"] += list(list(
-				"title" = job.title,
-				"department" = department,
+				"title" = job.get_display_title(),
+				"rank" = job.title,
+				"department" = label,
 				"head" = job.departments[department] & JOBROLE_SUPERVISOR,
 				"total_positions" = job.get_total_positions(),
 				"current_positions" = job.current_positions

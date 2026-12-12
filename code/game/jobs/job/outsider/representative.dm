@@ -1,8 +1,8 @@
 /datum/job/journalist
 	title = "Corporate Reporter"
-	flag = JOURNALIST
+	flag = JOB_FLAG_JOURNALIST
 	departments = SIMPLEDEPT(DEPARTMENT_CIVILIAN)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -78,9 +78,9 @@
 
 /datum/job/representative
 	title = "Corporate Liaison"
-	flag = LAWYER
+	flag = JOB_FLAG_LAWYER
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -215,9 +215,9 @@
 
 /datum/job/consular
 	title = "Consular Officer"
-	flag = CONSULAR
+	flag = JOB_FLAG_CONSULAR
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -332,9 +332,9 @@
 
 /datum/job/diplomatic_aide
 	title = "Diplomatic Aide"
-	flag = CONSULAR_ASST
+	flag = JOB_FLAG_CONSULAR_ASST
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 0 //manually opened by consular
 	spawn_positions = 0
@@ -385,9 +385,9 @@
 
 /datum/job/diplomatic_bodyguard
 	title = "Diplomatic Bodyguard"
-	flag = DIPLOMAT_GUARD
+	flag = JOB_FLAG_DIPLOMAT_GUARD
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 0 //manually opened by consular
 	spawn_positions = 0
@@ -438,9 +438,9 @@
 
 /datum/job/corporate_aide
 	title = "Corporate Aide"
-	flag = GLOB.DIPLOMAT_AIDE
+	flag = JOB_FLAG_DIPLOMAT_AIDE
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 0 //manually opened by representative
 	spawn_positions = 0

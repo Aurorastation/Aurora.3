@@ -2,9 +2,9 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/captain
 	title = "Captain"
-	flag = CAPTAIN
+	flag = JOB_FLAG_CAPTAIN
 	departments = list(DEPARTMENT_COMMAND = JOBROLE_SUPERVISOR)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -82,14 +82,14 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/captain/announce(mob/living/carbon/human/H)
 	. = ..()
-	GLOB.captain_announcement.Announce("All hands, Captain [H.real_name] on deck!")
+	GLOB.captain_announcement.Announce("All hands, [get_display_title()] [H.real_name] on deck!")
 	callHook("captain_spawned", list(H))
 
 /datum/job/xo
 	title = "Executive Officer"
-	flag = XO
+	flag = JOB_FLAG_XO
 	departments = list(DEPARTMENT_SERVICE = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -147,9 +147,9 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 
 /datum/job/bridge_crew
 	title = "Bridge Crew"
-	flag = BRIDGE_CREW
+	flag = JOB_FLAG_BRIDGE_CREW
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 3
 	spawn_positions = 3
@@ -177,6 +177,20 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
 	)
+
+/datum/job/bridge_crew/expedition_leader
+	title = "Expedition Leader"
+	flag = JOB_FLAG_EXPEDITION_LEADER
+	map_specific = TRUE
+	departments = list(DEPARTMENT_COMMAND_SUPPORT = JOBROLE_SUPERVISOR)
+	total_positions = 1
+	spawn_positions = 1
+	supervisors = "the executive officer"
+	outfit = /obj/outfit/job/bridge_crew/expedition_leader
+
+/obj/outfit/job/bridge_crew/expedition_leader
+	name = "Expedition Leader"
+	jobtype = /datum/job/bridge_crew/expedition_leader
 
 /obj/outfit/job/bridge_crew
 	name = "Bridge Crew"

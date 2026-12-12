@@ -1,8 +1,8 @@
 /datum/job/rd
 	title = "Research Director"
-	flag = RD
+	flag = JOB_FLAG_RD
 	departments = list(DEPARTMENT_SCIENCE = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -59,9 +59,9 @@
 
 /datum/job/scientist
 	title = "Scientist"
-	flag = SCIENTIST
+	flag = JOB_FLAG_SCIENTIST
 	departments = SIMPLEDEPT(DEPARTMENT_SCIENCE)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 3
 	spawn_positions = 3
@@ -111,9 +111,9 @@
 
 /datum/job/xenoarchaeologist
 	title = "Xenoarchaeologist"
-	flag = XENOARCHEOLOGIST
+	flag = JOB_FLAG_XENOARCHEOLOGIST
 	departments = SIMPLEDEPT(DEPARTMENT_SCIENCE)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	alt_titles = list("Anomalist")
 	alt_outfits = list("Anomalist" = /obj/outfit/job/scientist/anomalist)
@@ -165,9 +165,9 @@
 
 /datum/job/xenobiologist
 	title = "Xenobiologist"
-	flag = XENOBIOLOGIST
+	flag = JOB_FLAG_XENOBIOLOGIST
 	departments = SIMPLEDEPT(DEPARTMENT_SCIENCE)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -202,9 +202,9 @@
 
 /datum/job/xenobotanist
 	title = "Xenobotanist"
-	flag = XENOBOTANIST
+	flag = JOB_FLAG_XENOBOTANIST
 	departments = SIMPLEDEPT(DEPARTMENT_SCIENCE)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -240,9 +240,9 @@
 
 /datum/job/intern_sci
 	title = "Research Intern"
-	flag = INTERN_SCI
+	flag = JOB_FLAG_INTERN_SCI
 	departments = SIMPLEDEPT(DEPARTMENT_SCIENCE)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	alt_titles = list("Xenoarchaeology Intern", "Anomalistics Intern", "Xenobiology Intern", "Xenobotany Intern")
 	total_positions = 3

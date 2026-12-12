@@ -11,6 +11,7 @@ import {
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
+import { departmentColor } from './common/departmentClass';
 
 export type IDData = {
   station_name: string;
@@ -29,15 +30,9 @@ export type IDData = {
   all_centcom_access: Access[];
   regions: Region[];
 
-  command_support_jobs: Job[];
-  engineering_jobs: Job[];
-  medical_jobs: Job[];
-  science_jobs: Job[];
-  security_jobs: Job[];
-  cargo_jobs: Job[];
-  service_jobs: Job[];
-  civilian_jobs: Job[];
-  centcom_jobs: Job[];
+  captain_title?: string;
+  job_sections: { department: string; label: string; jobs: Job[] }[];
+  centcom_jobs: string[];
 };
 
 type Access = {
@@ -52,8 +47,8 @@ type Region = {
 };
 
 type Job = {
-  target_rank: string;
-  job: string;
+  rank: string;
+  title: string;
 };
 
 export const IDCardModification = (props) => {
@@ -121,115 +116,46 @@ export const AccessModification = (props) => {
         <Collapsible className="Collapse" open>
           <LabeledList>
             <LabeledList.Item label="Custom" labelColor="white">
-              <Button
-                content="Captain"
-                color="blue"
-                disabled={data.id_rank === 'Captain'}
-                onClick={() => act('assign', { assign_target: 'Captain' })}
-              />
+              {data.captain_title && (
+                <Button
+                  content={data.captain_title}
+                  color="blue"
+                  disabled={data.id_rank === data.captain_title}
+                  onClick={() => act('assign', { assign_target: 'Captain' })}
+                />
+              )}
               <Button
                 content="Custom"
                 color="white"
                 onClick={() => act('assign', { assign_target: 'Custom' })}
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Command Support" labelColor="#114DC1">
-              {data.command_support_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="blue"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Engineering" labelColor="#FFA500">
-              {data.engineering_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="orange"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Medical" labelColor="#008000">
-              {data.medical_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="green"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Science" labelColor="#800080">
-              {data.science_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="purple"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Security" labelColor="#DD0000">
-              {data.security_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="red"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Cargo" labelColor="#cc6600">
-              {data.cargo_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="brown"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Service" labelColor="olive">
-              {data.service_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="olive"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
-            <LabeledList.Item label="Civilian" labelColor="#999999">
-              {data.civilian_jobs.map((job) => (
-                <Button
-                  key={job.job}
-                  content={job.job}
-                  color="grey"
-                  onClick={() => act('assign', { assign_target: job.job })}
-                  disabled={data.id_rank === job.job}
-                />
-              ))}
-            </LabeledList.Item>
+            {data.job_sections.map((section) => (
+              <LabeledList.Item
+                key={section.department}
+                label={section.label}
+                labelColor={departmentColor(section.department)}
+              >
+                {section.jobs.map((job) => (
+                  <Button
+                    key={job.rank}
+                    content={job.title}
+                    color={departmentColor(section.department)}
+                    onClick={() => act('assign', { assign_target: job.rank })}
+                    disabled={data.id_rank === job.title}
+                  />
+                ))}
+              </LabeledList.Item>
+            ))}
             {data.centcom_access ? (
               <LabeledList.Item label="Central Command" labelColor="yellow">
                 {data.centcom_jobs.map((job) => (
                   <Button
-                    key={job.job}
-                    content={job.job}
+                    key={job}
+                    content={job}
                     color="yellow"
-                    onClick={() => act('assign', { assign_target: job.job })}
-                    disabled={data.id_rank === job.job}
+                    onClick={() => act('assign', { assign_target: job })}
+                    disabled={data.id_rank === job}
                   />
                 ))}
               </LabeledList.Item>

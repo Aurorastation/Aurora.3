@@ -60,26 +60,45 @@
 
 /datum/computer_file/program/card_mod/ui_static_data(mob/user)
 	var/list/data = list()
-	data["command_support_jobs"] = format_jobs(command_support_positions)
-	data["engineering_jobs"] = format_jobs(engineering_positions)
-	data["medical_jobs"] = format_jobs(medical_positions)
-	data["science_jobs"] = format_jobs(science_positions)
-	data["security_jobs"] = format_jobs(security_positions)
-	data["cargo_jobs"] = format_jobs(cargo_positions)
-	data["service_jobs"] = format_jobs(service_positions)
-	data["civilian_jobs"] = format_jobs(civilian_positions)
-	data["centcom_jobs"] = format_jobs(get_all_centcom_jobs())
+	var/list/groups = list(
+		DEPARTMENT_COMMAND_SUPPORT = command_support_positions,
+		DEPARTMENT_ENGINEERING = engineering_positions,
+		DEPARTMENT_MEDICAL = medical_positions,
+		DEPARTMENT_SCIENCE = science_positions,
+		DEPARTMENT_SECURITY = security_positions,
+		DEPARTMENT_CARGO = cargo_positions,
+		DEPARTMENT_SERVICE = service_positions,
+		DEPARTMENT_CIVILIAN = civilian_positions
+	)
+	var/use_map_roster = length(SSatlas.current_map.job_overrides)
+	if(use_map_roster)
+		groups = list()
+		for(var/datum/job/job in SSjobs.occupations)
+			// The captain has a dedicated button. List each other job under its primary department.
+			if(job.type == /datum/job/captain || !length(job.departments))
+				continue
+			var/department = job.departments[1]
+			LAZYADD(groups[department], job.title)
+
+	var/list/sections = list()
+	for(var/department in groups)
+		var/list/jobs = list()
+		for(var/rank in groups[department])
+			var/datum/job/job = SSjobs.GetJob(rank)
+			var/datum/job/default_job = GLOB.joblist[rank]
+			if(!job && default_job?.map_specific)
+				continue
+			jobs += list(list("rank" = rank, "title" = job?.get_display_title() || rank))
+		sections += list(list(
+			"department" = department,
+			"label" = SSatlas.current_map.department_name(department),
+			"jobs" = jobs
+		))
+	var/datum/job/captain = SSjobs.GetJobType(/datum/job/captain)
+	data["captain_title"] = captain?.get_display_title()
+	data["job_sections"] = sections
+	data["centcom_jobs"] = get_all_centcom_jobs()
 	return data
-
-/datum/computer_file/program/card_mod/proc/format_jobs(list/jobs)
-	var/obj/item/card/id/id_card = computer.card_slot.stored_card
-	var/list/formatted = list()
-	for(var/job in jobs)
-		formatted.Add(list(list(
-			"target_rank" = id_card && id_card.assignment ? id_card.assignment : "Unassigned",
-			"job" = job)))
-
-	return formatted
 
 /datum/computer_file/program/card_mod/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
@@ -126,6 +145,9 @@
 					var/datum/record/general/R = SSrecords.find_record("name", id_card.registered_name)
 					if(istype(R))
 						var/real_title = id_card.assignment
+						var/datum/job/card_job = SSjobs.GetJob(id_card.rank)
+						if(card_job && make_list_rank(id_card.assignment) == card_job.get_display_title())
+							real_title = card_job.title
 						for(var/datum/job/J in get_job_datums())
 							if(!J)
 								continue
@@ -135,6 +157,7 @@
 								break
 						R.rank = id_card.assignment
 						R.real_rank = real_title
+						SSrecords.reset_manifest()
 				computer.eject_id()
 				. = TRUE
 
@@ -168,24 +191,26 @@
 						id_card.assignment = temp_t
 				else
 					var/list/access = list()
+					var/assignment = t1
 					if(is_centcom)
 						access = get_centcom_access(t1)
 					else
-						var/datum/job/jobdatum
-						for(var/jobtype in typesof(/datum/job))
-							var/datum/job/J = new jobtype
-							if(ckey(J.title) == ckey(t1))
-								jobdatum = J
-								break
+						var/datum/job/jobdatum = SSjobs.GetJob(t1)
+						if(!jobdatum && !length(SSatlas.current_map.job_overrides))
+							for(var/datum/job/candidate in get_job_datums())
+								if(!candidate.map_specific && ckey(candidate.title) == ckey(t1))
+									jobdatum = candidate
+									break
 						if(!jobdatum)
 							to_chat(usr, SPAN_WARNING("No log exists for this job: [t1]"))
 							return
 
 						access = jobdatum.get_access(t1)
+						assignment = jobdatum.get_display_title(t1)
 
 					remove_nt_access(id_card)
 					apply_access(id_card, access)
-					id_card.assignment = t1
+					id_card.assignment = assignment
 					id_card.rank = t1
 
 				SSrecords.reset_manifest()

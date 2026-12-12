@@ -23,6 +23,7 @@ export type LateJoinData = {
 };
 
 type Job = {
+  rank: string;
   title: string;
   department: string;
   head: BooleanLike;
@@ -110,7 +111,7 @@ export const JobsList = (props) => {
                     : job.title
                 }
                 width="100%"
-                onClick={() => act('SelectedJob', { SelectedJob: job.title })}
+                onClick={() => act('SelectedJob', { SelectedJob: job.rank })}
               />
             ))}
         </Section>

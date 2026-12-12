@@ -42,6 +42,11 @@
 		//Also including them lets us override already created jobs, letting us keep the datums to a minimum mostly.
 		//This is probably a lot longer explanation than it needs to be.
 
+	/// Optional per-job presentation, staffing and assignment changes keyed by job type.
+	var/list/job_overrides
+	/// Display labels keyed by the canonical department used for access and accounts.
+	var/list/department_names
+
 	var/station_name  = "BAD Station"
 	var/station_short = "Baddy"
 	var/dock_name     = "THE PirateBay"
@@ -180,12 +185,18 @@
 
 	if(!allowed_jobs)
 		allowed_jobs = subtypesof(/datum/job)
+		for(var/datum/job/job_type as anything in allowed_jobs.Copy())
+			if(initial(job_type.map_specific))
+				allowed_jobs -= job_type
 		for(var/thing in EVENT_ROLES) //ideally this should prevent event roles from being open on the horizon
 			allowed_jobs.Remove(thing)
 	if (!spawn_types)
 		spawn_types = subtypesof(/datum/spawnpoint)
 	if(!LAZYLEN(planet_size))
 		planet_size = list(world.maxx, world.maxy)
+
+/datum/map/proc/department_name(department)
+	return LAZYACCESS(department_names, department) || department
 
 // Override to set custom access requirements for camera networks.
 /datum/map/proc/get_network_access(var/network)
