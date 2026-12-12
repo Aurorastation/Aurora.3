@@ -99,7 +99,7 @@
 /mob/living/carbon/human/slip_chance(var/prob_slip = 5)
 	if(!..())
 		return 0
-	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS) & COMPONENT_PREVENT_SLIP)
+	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS, &prob_slip) & COMPONENT_PREVENT_SLIP)
 		return 0
 
 	prob_slip -= length(get_empty_hand_slots()) * 2
