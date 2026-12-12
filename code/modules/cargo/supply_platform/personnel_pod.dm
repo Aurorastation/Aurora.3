@@ -201,12 +201,9 @@
 	attempt_board_person(user, user)
 	return TRUE
 
-/obj/structure/supply_pod/personnel/attackby(obj/item/attacking_item, mob/user, params)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/grab = attacking_item
-		attempt_board_person(grab.affecting, user, grab)
-		return TRUE
-	return ..()
+/obj/structure/supply_pod/personnel/grab_attack(obj/item/grab/grab, mob/user)
+	attempt_board_person(grab.grabbed, user, grab)
+	return TRUE
 
 /obj/structure/supply_pod/personnel/mouse_drop_receive(atom/dropped, mob/user, params)
 	return attempt_board_person(dropped, user)
@@ -214,7 +211,7 @@
 /obj/structure/supply_pod/personnel/proc/can_continue_boarding(mob/living/carbon/human/person, mob/user, obj/item/grab/grab)
 	if(QDELETED(src) || QDELETED(person) || QDELETED(user))
 		return FALSE
-	if(grab && (QDELETED(grab) || grab.affecting != person || grab.assailant != user || user.get_active_hand() != grab))
+	if(grab && (QDELETED(grab) || grab.grabbed != person || grab.grabber != user || !user.is_holding(grab) || !grab.validate_grab()))
 		return FALSE
 	return can_board_person(person, user)
 
@@ -276,10 +273,12 @@
 	return board_passenger(person)
 
 /obj/structure/supply_pod/personnel/proc/board_passenger(mob/living/person)
-	person.stop_pulling()
-	if(ismob(person.pulledby))
-		var/mob/puller = person.pulledby
-		puller.stop_pulling()
+	// Release both outgoing and incoming grips before moving into the cabin.
+	var/list/grabs_to_release = person.get_active_grabs()
+	if(length(person.grabbed_by))
+		grabs_to_release |= person.grabbed_by
+	for(var/obj/item/grab/grab as anything in grabs_to_release)
+		qdel(grab)
 	if(!person.forceMove(src))
 		return FALSE
 	update_passenger_view(person, boarding = TRUE)
