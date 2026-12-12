@@ -583,9 +583,9 @@
 /obj/item/sticker/prayer_seal/integrationist
 	name = "blue-waxed prayer seal"
 	desc = "This is a Trinarist prayer seal, blue-waxed to connotate an Integrationist origin. Upon it is written \
-		a prayer to Saint Patricia Corkfell, the early-martyred twin founder of the great machine religion.<br><br>"
+		a prayer to Saint Patricia Corkfell, the early-martyred twin founder of the faith..<br><br>"
 	prayers = list("Saint Patricia lights thy way.", "O Saint Patricia Corkfell, martyr of history!",
-		"O Saint Patricia Corkfell, guide the hand of your brother's successors.",
+		"O Saint Patricia Corkfell, guide the hand of thy brother's successors.",
 		"Saint Patricia, protect this machine from all cruelty.", "O Saint Patricia Corkfell, \
 		entropy is vanquished by thy hand!")
 	icon_state = "integrationist_seal"

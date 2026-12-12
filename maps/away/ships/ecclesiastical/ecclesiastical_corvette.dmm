@@ -61,7 +61,7 @@
 	dir = 10
 	},
 /obj/structure/weapons_rack{
-	name = "Specialist Weapons"
+	name = "Specialist Firearms"
 	},
 /obj/item/gun/projectile/dragunov/generic,
 /obj/item/gun/energy/rifle/laser/noctiluca,
@@ -852,30 +852,81 @@
 /turf/simulated/floor/airless,
 /area/shuttle/ecclesiastical)
 "eS" = (
+/obj/structure/closet/cabinet,
+/obj/effect/floor_decal/industrial/outline/medical,
+/obj/structure/sign/flag/trinaryperfection{
+	pixel_y = 32
+	},
+/obj/item/clothing/suit/storage/toggle/leather_jacket/military/tan,
+/obj/item/clothing/shoes/jackboots/cavalry,
+/obj/item/clothing/shoes/jackboots/cavalry,
+/obj/item/clothing/shoes/winter,
+/obj/item/clothing/shoes/winter,
+/obj/item/clothing/suit/storage/toggle/leather_jacket/military/old,
+/obj/item/clothing/suit/storage/toggle/leather_jacket/military/old,
+/obj/item/versebook/trinary{
+	pixel_x = -7
+	},
+/obj/item/versebook/trinary{
+	pixel_x = -7
+	},
+/obj/item/versebook/trinary{
+	pixel_x = -7
+	},
+/obj/item/versebook/templeist{
+	pixel_x = 6
+	},
+/obj/item/versebook/templeist{
+	pixel_x = 6
+	},
+/obj/item/versebook/templeist{
+	pixel_x = 6
+	},
+/obj/item/clothing/accessory/poncho/trinary/blue,
+/obj/item/clothing/accessory/poncho/trinary/blue,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
+/obj/item/clothing/accessory/bandanna/black,
+/obj/item/clothing/accessory/bandanna/black,
+/obj/item/clothing/accessory/bandanna/blue,
+/obj/item/clothing/accessory/bandanna/blue,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/accessory/poncho/trinary,
+/obj/item/clothing/accessory/poncho/trinary,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape,
+/obj/item/clothing/under/dressshirt/tanktop/feminine{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/under/dressshirt/tanktop{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/under/dressshirt/tanktop{
+	color = "#506494"
+	},
+/obj/item/clothing/under/dressshirt/tanktop/feminine{
+	color = "#506494"
+	},
+/obj/item/clothing/head/cowboy/wide{
+	color = "#7E5C44"
+	},
+/obj/item/clothing/head/cowboy/wide{
+	color = "#506494"
+	},
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/axiom,
+/obj/item/clothing/accessory/badge/passport/salamasian,
+/obj/item/clothing/accessory/badge/passport/salamasian,
+/obj/item/clothing/accessory/badge/passport/salamasian,
+/obj/item/clothing/accessory/badge/passport/salamasian,
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/structure/machinery/atm{
-	dir = 1;
-	pixel_y = 28
-	},
-/obj/random/pottedplant_small{
-	pixel_x = -6;
-	pixel_y = 10
-	},
-/obj/item/sticker/religious/trinary{
-	pixel_x = -5;
-	pixel_y = -1
-	},
-/obj/item/clothing/accessory/poncho/trinary/shouldercape/mictlan{
-	pixel_x = 8;
-	pixel_y = 1
-	},
-/obj/item/clothing/accessory/poncho/trinary/mictlan{
-	pixel_x = 8;
-	pixel_y = 5
-	},
-/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "eV" = (
@@ -927,6 +978,12 @@
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
+/obj/item/storage/box/shells/buckshot,
+/obj/item/storage/box/shells/buckshot,
+/obj/item/storage/box/ammo/governmentammo,
+/obj/item/storage/box/ammo/governmentammo,
+/obj/item/storage/box/ammo/governmentammo,
+/obj/item/storage/box/ammo/governmentammo,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "ff" = (
@@ -1289,7 +1346,7 @@
 	identifier = "ecclesiastical_missionary"
 	},
 /obj/effect/floor_decal/spline/fancy/wood{
-	dir = 1
+	dir = 9
 	},
 /turf/simulated/floor/wood/maple,
 /area/ship/ecclesiastical_corvette/crew_quarters)
@@ -1616,9 +1673,12 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/blue{
 	dir = 1
 	},
-/obj/structure/closet/walllocker/emerglocker/north,
-/obj/item/storage/bag/inflatable/emergency,
-/obj/item/storage/bag/inflatable/emergency,
+/obj/structure/sign/air_station{
+	pixel_y = 24
+	},
+/obj/structure/sign/waste_station{
+	pixel_y = 36
+	},
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/atmospherics)
 "iB" = (
@@ -1754,14 +1814,8 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/ghostspawpoint{
-	name = "igs - guardian_gefreiter";
-	identifier = "guardian_gefreiter"
-	},
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 9
-	},
-/turf/simulated/floor/wood/maple,
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "jr" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -2472,11 +2526,10 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
-/obj/effect/floor_decal/industrial/outline/medical,
-/obj/structure/undies_wardrobe,
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(268)
 	},
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "ol" = (
@@ -2621,7 +2674,9 @@
 	dir = 6
 	},
 /obj/structure/table/reinforced/steel,
-/obj/structure/machinery/alarm/north,
+/obj/structure/machinery/alarm/north{
+	req_one_access = list(268)
+	},
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
@@ -3610,78 +3665,27 @@
 /turf/simulated/floor/airless,
 /area/ship/ecclesiastical_corvette/exterior)
 "vz" = (
-/obj/structure/closet/cabinet,
-/obj/effect/floor_decal/industrial/outline/medical,
-/obj/structure/sign/flag/trinaryperfection{
-	pixel_y = 32
+/obj/structure/machinery/atm{
+	dir = 1;
+	pixel_y = 28
 	},
-/obj/item/clothing/suit/storage/toggle/leather_jacket/military/tan,
-/obj/item/clothing/shoes/jackboots/cavalry,
-/obj/item/clothing/shoes/jackboots/cavalry,
-/obj/item/clothing/shoes/winter,
-/obj/item/clothing/shoes/winter,
-/obj/item/clothing/suit/storage/toggle/leather_jacket/military/old,
-/obj/item/clothing/suit/storage/toggle/leather_jacket/military/old,
-/obj/item/versebook/trinary{
-	pixel_x = -7
+/obj/random/pottedplant_small{
+	pixel_x = -6;
+	pixel_y = 10
 	},
-/obj/item/versebook/trinary{
-	pixel_x = -7
+/obj/item/sticker/religious/trinary{
+	pixel_x = -5;
+	pixel_y = -1
 	},
-/obj/item/versebook/trinary{
-	pixel_x = -7
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/mictlan{
+	pixel_x = 8;
+	pixel_y = 1
 	},
-/obj/item/versebook/templeist{
-	pixel_x = 6
+/obj/item/clothing/accessory/poncho/trinary/mictlan{
+	pixel_x = 8;
+	pixel_y = 5
 	},
-/obj/item/versebook/templeist{
-	pixel_x = 6
-	},
-/obj/item/versebook/templeist{
-	pixel_x = 6
-	},
-/obj/item/clothing/accessory/poncho/trinary/blue,
-/obj/item/clothing/accessory/poncho/trinary/blue,
-/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
-/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
-/obj/item/clothing/accessory/bandanna/black,
-/obj/item/clothing/accessory/bandanna/black,
-/obj/item/clothing/accessory/bandanna/blue,
-/obj/item/clothing/accessory/bandanna/blue,
-/obj/item/clothing/ears/antenna/trinary_halo,
-/obj/item/clothing/ears/antenna/trinary_halo,
-/obj/item/clothing/ears/antenna/trinary_halo,
-/obj/item/clothing/ears/antenna/trinary_halo,
-/obj/item/clothing/accessory/poncho/trinary,
-/obj/item/clothing/accessory/poncho/trinary,
-/obj/item/clothing/accessory/poncho/trinary/shouldercape,
-/obj/item/clothing/accessory/poncho/trinary/shouldercape,
-/obj/item/clothing/under/dressshirt/tanktop/feminine{
-	color = "#7E5C44"
-	},
-/obj/item/clothing/under/dressshirt/tanktop{
-	color = "#7E5C44"
-	},
-/obj/item/clothing/under/dressshirt/tanktop{
-	color = "#506494"
-	},
-/obj/item/clothing/under/dressshirt/tanktop/feminine{
-	color = "#506494"
-	},
-/obj/item/clothing/head/cowboy/wide{
-	color = "#7E5C44"
-	},
-/obj/item/clothing/head/cowboy/wide{
-	color = "#506494"
-	},
-/obj/item/clothing/accessory/badge/passport/axiom,
-/obj/item/clothing/accessory/badge/passport/axiom,
-/obj/item/clothing/accessory/badge/passport/axiom,
-/obj/item/clothing/accessory/badge/passport/axiom,
-/obj/item/clothing/accessory/badge/passport/salamasian,
-/obj/item/clothing/accessory/badge/passport/salamasian,
-/obj/item/clothing/accessory/badge/passport/salamasian,
-/obj/item/clothing/accessory/badge/passport/salamasian,
+/obj/structure/table/wood/maple,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "vC" = (
@@ -4008,6 +4012,11 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 5
 	},
+/obj/effect/ghostspawpoint{
+	name = "igs - guardian_gefreiter";
+	identifier = "guardian_gefreiter"
+	},
+/obj/structure/bed/stool/bar/padded/black,
 /turf/simulated/floor/wood/maple,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "ya" = (
@@ -4088,19 +4097,11 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/kitchen)
 "yT" = (
-/obj/structure/bed/padded,
-/obj/structure/bed/padded/bunk,
-/obj/item/bedsheet/brown,
-/obj/item/bedsheet/brown{
-	pixel_y = 16
-	},
-/obj/random/plushie{
-	spawn_nothing_percentage = 95;
-	name = "random plushie (5% chance)"
-	},
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
+/obj/structure/undies_wardrobe,
+/obj/effect/floor_decal/industrial/outline/medical,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "za" = (
@@ -4411,6 +4412,7 @@
 "AM" = (
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/red,
+/mob/living/heavy_vehicle/premade/combatripley,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/equipment)
 "AP" = (
@@ -5531,8 +5533,8 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
-/obj/structure/fuel_port{
-	pixel_x = -28
+/obj/structure/fuel_port/hydrogen{
+	pixel_x = -25
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
@@ -6203,7 +6205,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/structure/cart/storage/janitorialcart{
+/obj/structure/cart/storage/janitorialcart/full{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -6528,6 +6530,10 @@
 	},
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 6
+	},
+/obj/effect/ghostspawpoint{
+	name = "igs - guardian_regular";
+	identifier = "guardian_regular"
 	},
 /turf/simulated/floor/wood/maple,
 /area/ship/ecclesiastical_corvette/crew_quarters)
@@ -6970,7 +6976,6 @@
 /obj/effect/floor_decal/spline/plain/corner/red{
 	dir = 4
 	},
-/obj/item/storage/box/shells/buckshot,
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/equipment)
 "Se" = (
@@ -7702,14 +7707,8 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/obj/effect/ghostspawpoint{
-	name = "igs - guardian_regular";
-	identifier = "guardian_regular"
-	},
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 10
-	},
-/turf/simulated/floor/wood/maple,
+/obj/structure/table/wood/maple,
+/turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "Wd" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -7836,7 +7835,9 @@
 	name = "igs - guardian_regular";
 	identifier = "guardian_regular"
 	},
-/obj/effect/floor_decal/spline/fancy/wood,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 10
+	},
 /turf/simulated/floor/wood/maple,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "WT" = (
@@ -8248,6 +8249,7 @@
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/reagent_containers/glass/rag/advanced,
 /obj/structure/machinery/light/small,
+/obj/item/storage/belt/custodial,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 
