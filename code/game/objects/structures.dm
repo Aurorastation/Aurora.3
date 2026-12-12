@@ -122,7 +122,8 @@
 		dismantle_material = GET_SINGLETON(MATERIAL_STEEL)
 	else
 		dismantle_material = get_material()
-	if(should_use_health && health <= 0)
+	// Structures without configured health (such as chairs) are not destroyed merely because health is null.
+	if(should_use_health && maxhealth && !isnull(health) && health <= 0)
 		build_amt /= rand(2, 4) //if the structure is destroyed by damage, it will yield less materials.
 		build_amt = max(1, min(build_amt, 5)) //Bound between 5 and 1, as shards don't stack into sheets.
 		for(var/i = 1 to build_amt)
