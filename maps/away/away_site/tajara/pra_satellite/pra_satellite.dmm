@@ -705,7 +705,7 @@
 "lu" = (
 /obj/structure/lattice/catwalk,
 /turf/template_noop,
-/area/space)
+/area/pra_satellite)
 "lL" = (
 /obj/structure/machinery/power/rtg/advanced,
 /obj/structure/cable/green{
@@ -1181,7 +1181,7 @@
 "wg" = (
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/pra_satellite)
 "wj" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -1425,6 +1425,9 @@
 /turf/simulated/floor{
 	temperature = 278.15
 	},
+/area/pra_satellite)
+"CV" = (
+/turf/template_noop,
 /area/pra_satellite)
 "CW" = (
 /obj/effect/floor_decal/corner/red{
@@ -28237,15 +28240,15 @@ wc
 dT
 AA
 wc
-Kn
+CV
 wg
-Kn
+CV
 wg
-Kn
-Kn
+CV
+CV
 wg
-Kn
-Kn
+CV
+CV
 wc
 hM
 AA
@@ -28501,8 +28504,8 @@ wc
 gb
 gb
 wc
-Kn
-Kn
+CV
+CV
 gb
 Jy
 wD
@@ -28751,7 +28754,7 @@ mk
 aN
 AA
 wc
-Kn
+CV
 wg
 wc
 wc
@@ -29016,7 +29019,7 @@ LU
 Yt
 cw
 gb
-Kn
+CV
 gb
 Jy
 fU
@@ -29273,7 +29276,7 @@ Hd
 qy
 oP
 gb
-Kn
+CV
 wc
 fa
 Zr
@@ -29530,7 +29533,7 @@ di
 uw
 CM
 gb
-Kn
+CV
 gb
 Jy
 Wy
@@ -29779,7 +29782,7 @@ wc
 GK
 AA
 wc
-Kn
+CV
 wg
 wc
 wc
@@ -30043,8 +30046,8 @@ wc
 gb
 gb
 wc
-Kn
-Kn
+CV
+CV
 gb
 Jy
 AA
@@ -30293,15 +30296,15 @@ wc
 GK
 AA
 wc
-Kn
+CV
 wg
-Kn
+CV
 wg
-Kn
-Kn
+CV
+CV
 wg
-Kn
-Kn
+CV
+CV
 wc
 du
 AA

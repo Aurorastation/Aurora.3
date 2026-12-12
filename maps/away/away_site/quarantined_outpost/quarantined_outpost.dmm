@@ -2011,7 +2011,7 @@
 /area/quarantined_outpost/north_east_hallway)
 "buG" = (
 /turf/unsimulated/mineral/konyang,
-/area/space)
+/area/quarantined_outpost/exterior)
 "bvp" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
@@ -23699,6 +23699,9 @@
 /obj/random/dirt_75,
 /turf/simulated/floor/carpet/brown,
 /area/quarantined_outpost/cargo_bay)
+"pPT" = (
+/turf/unsimulated/mineral/konyang,
+/area/quarantined_outpost/cavern/east_cavern)
 "pPU" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
@@ -36390,6 +36393,9 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/quarantined_outpost/medbay)
+"yhn" = (
+/turf/template_noop,
+/area/quarantined_outpost/exterior)
 "yhV" = (
 /obj/effect/decal/remains,
 /obj/effect/gibspawner/human,
@@ -53576,7 +53582,7 @@ voR
 voR
 voR
 buG
-vfs
+voR
 buG
 iEN
 iEN
@@ -57174,7 +57180,7 @@ voR
 voR
 voR
 voR
-buG
+grt
 vfs
 vfs
 vfs
@@ -57431,11 +57437,11 @@ buG
 buG
 buG
 buG
-buG
-buG
-buG
-buG
-buG
+grt
+grt
+grt
+grt
+grt
 iEN
 oAM
 dBg
@@ -57687,7 +57693,7 @@ vfs
 vfs
 vfs
 vfs
-buG
+grt
 vfs
 vfs
 vfs
@@ -57967,10 +57973,10 @@ iOH
 iOH
 iOH
 fGG
-buG
-buG
-buG
-buG
+grt
+grt
+grt
+grt
 fGG
 fGG
 yjA
@@ -58227,7 +58233,7 @@ iOH
 vfs
 vfs
 vfs
-buG
+grt
 fGG
 fGG
 fGG
@@ -58484,7 +58490,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 fGG
 cET
@@ -58741,7 +58747,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -58998,7 +59004,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 cET
 fGG
@@ -59254,8 +59260,8 @@ iOH
 iOH
 iOH
 iOH
-buG
-buG
+grt
+grt
 fGG
 cET
 fGG
@@ -59476,7 +59482,7 @@ voR
 voR
 voR
 buG
-buG
+grt
 iOH
 iOH
 iOH
@@ -59512,7 +59518,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -59769,7 +59775,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 fGG
@@ -60026,7 +60032,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -60283,7 +60289,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -60540,7 +60546,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 iWw
 cET
@@ -60797,7 +60803,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 fGG
 cET
@@ -61054,7 +61060,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 fGG
 cET
@@ -61311,7 +61317,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 iWw
 cET
@@ -61568,7 +61574,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 fGG
 fGG
@@ -61825,7 +61831,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -62082,7 +62088,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 kUZ
@@ -62339,7 +62345,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 eJG
@@ -62596,7 +62602,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 lEA
@@ -62853,7 +62859,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 vbN
@@ -63110,7 +63116,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 lxx
@@ -63367,7 +63373,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 maC
@@ -63624,7 +63630,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -63881,7 +63887,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 api
 kEp
@@ -64138,7 +64144,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 api
 kEp
@@ -64395,7 +64401,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 api
 kEp
@@ -64652,7 +64658,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -64909,7 +64915,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 xHA
@@ -65166,7 +65172,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 mpP
@@ -65423,7 +65429,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 kEp
 neL
@@ -65680,7 +65686,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 cBf
 jlR
@@ -65937,7 +65943,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 pcT
 jlR
@@ -66194,7 +66200,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 jFW
 kQQ
@@ -66415,7 +66421,7 @@ voR
 voR
 voR
 buG
-buG
+grt
 iOH
 iOH
 iOH
@@ -66450,8 +66456,8 @@ iOH
 iOH
 iOH
 iOH
-buG
-buG
+grt
+grt
 kEp
 kEp
 iSg
@@ -66708,7 +66714,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 pzw
@@ -66965,7 +66971,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 fWI
@@ -67222,7 +67228,7 @@ iOH
 vfs
 vfs
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -67479,7 +67485,7 @@ vfs
 vfs
 vfs
 vfs
-buG
+grt
 api
 kEp
 bfr
@@ -67734,9 +67740,9 @@ ymg
 ymg
 ymg
 ymg
-buG
-buG
-buG
+grt
+grt
+grt
 api
 kEp
 dTO
@@ -79015,7 +79021,7 @@ ydi
 oXH
 oXH
 oXH
-buG
+pPT
 pAQ
 ybF
 vYY
@@ -79272,7 +79278,7 @@ ydi
 oXH
 oXH
 oXH
-buG
+pPT
 pAQ
 vYY
 vYY
@@ -79529,7 +79535,7 @@ ydi
 dFo
 dFo
 oXH
-buG
+pPT
 pAQ
 pAQ
 vYY
@@ -79786,7 +79792,7 @@ oeS
 bZD
 fNG
 oXH
-buG
+pPT
 pAQ
 pAQ
 vYY
@@ -80043,7 +80049,7 @@ uvC
 xyK
 xyK
 oXH
-buG
+pPT
 pAQ
 pAQ
 pAQ
@@ -80300,11 +80306,11 @@ uvC
 xyK
 xyK
 oXH
-buG
-buG
-buG
-buG
-buG
+pPT
+pPT
+pPT
+pPT
+pPT
 pAQ
 pAQ
 pAQ
@@ -80315,7 +80321,7 @@ pAQ
 pAQ
 pAQ
 pAQ
-buG
+pPT
 oXH
 oXH
 dRt
@@ -80361,7 +80367,7 @@ voR
 voR
 voR
 voR
-sGO
+yhn
 sGO
 sGO
 sGO
@@ -80561,18 +80567,18 @@ oXH
 oXH
 oXH
 oXH
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
 oXH
 oXH
 pNJ
