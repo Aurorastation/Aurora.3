@@ -27,6 +27,8 @@
 
 	unit_test_groups = list(3)
 
+	template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
+
 /singleton/submap_archetype/tcaf_corvette
 	map = "Republic Astroforce Patrol Vessel"
 	descriptor = "A patrol vessel of the Republic of Biesel's Republic Astroforce."

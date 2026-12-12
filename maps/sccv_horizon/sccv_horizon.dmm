@@ -39278,6 +39278,17 @@
 	icon_state = "dark_preview"
 	},
 /area/centcom/specops)
+"eWV" = (
+/obj/effect/floor_decal/industrial/outline/grey,
+/obj/structure/closet/crate,
+/mob/living/simple_animal/hostile/psiren/omen,
+/obj/item/reagent_containers/food/snacks/psiren_tentacle_meat,
+/obj/item/reagent_containers/food/snacks/psiren_tentacle_meat,
+/obj/item/reagent_containers/food/snacks/psiren_leather,
+/obj/item/reagent_containers/food/snacks/psiren_leather,
+/obj/item/reagent_containers/food/snacks/psiren_leather,
+/turf/simulated/floor/tiled/gunmetal,
+/area/horizon/operations/warehouse)
 "eWY" = (
 /obj/effect/floor_decal/industrial/hatch_small/service,
 /obj/effect/floor_decal/industrial/outline_corner/service,
@@ -47069,6 +47080,10 @@
 "fYO" = (
 /obj/structure/closet/secure_closet/freezer/kois/spores,
 /obj/effect/floor_decal/industrial/hatch/red,
+/obj/item/reagent_containers/food/snacks/raw_psiren_cutlet,
+/obj/item/reagent_containers/food/snacks/raw_psiren_cutlet,
+/obj/item/reagent_containers/food/snacks/psiren_tentacle_meat,
+/obj/item/reagent_containers/food/snacks/psiren_chip,
 /turf/simulated/floor/tiled/dark/full{
 	temperature = 278
 	},
@@ -70667,6 +70682,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/operations/lobby)
+"jam" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/item/reagent_containers/food/snacks/psiren_tentacle_meat,
+/turf/simulated/floor/airless,
+/area/horizon/hangar/operations)
 "jar" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
@@ -104802,6 +104824,7 @@
 /obj/structure/machinery/microscope/science{
 	pixel_y = 8
 	},
+/obj/item/reagent_containers/food/snacks/psiren_body_meat,
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/xenobiology)
 "nsy" = (
@@ -108375,6 +108398,9 @@
 /obj/random/loot,
 /obj/random/contraband,
 /obj/random/contraband,
+/obj/item/reagent_containers/food/snacks/psiren_tentacle_meat,
+/obj/item/reagent_containers/food/snacks/psiren_leather,
+/obj/item/reagent_containers/food/snacks/psiren_leather,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/service/custodial/disposals/deck_1)
 "nPQ" = (
@@ -131869,6 +131895,13 @@
 	},
 /turf/simulated/floor/exoplanet/water/shallow,
 /area/horizon/holodeck/source_beach)
+"qOJ" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 5
+	},
+/mob/living/carbon/slime,
+/turf/simulated/floor/reinforced,
+/area/horizon/rnd/xenobiology)
 "qOK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -141323,6 +141356,7 @@
 	c_tag = "Xenobio - Cell A";
 	network = list("Xeno_Bio")
 	},
+/mob/living/simple_animal/hostile/psiren,
 /turf/simulated/floor/reinforced,
 /area/horizon/rnd/xenobiology)
 "rXV" = (
@@ -166543,6 +166577,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
+"vfB" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/turf/simulated/floor/reinforced,
+/area/horizon/rnd/xenobiology)
 "vfC" = (
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior/no_shields)
@@ -169670,6 +169710,11 @@
 /obj/structure/trash_pile,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/auxatmos)
+"vCQ" = (
+/obj/random/maintenance_junk_or_loot,
+/obj/item/reagent_containers/food/snacks/psiren_leather,
+/turf/simulated/floor/tiled/dark,
+/area/horizon/maintenance/deck_2/wing/starboard/nacelle)
 "vCS" = (
 /obj/effect/floor_decal/spline/plain/red,
 /obj/effect/floor_decal/industrial/warning{
@@ -212332,7 +212377,7 @@ bhF
 wlr
 hFm
 efn
-gRZ
+eWV
 gRZ
 hyD
 fTg
@@ -219553,7 +219598,7 @@ dyb
 eya
 dyb
 dyb
-dyb
+jam
 dyb
 sAc
 hCu
@@ -270662,7 +270707,7 @@ sdR
 qTI
 jpj
 qTI
-vck
+vCQ
 qTI
 vck
 qVi
@@ -303816,7 +303861,7 @@ vYP
 dAJ
 eXV
 uwY
-iAi
+vfB
 rXT
 uwY
 iAi
@@ -304076,7 +304121,7 @@ uwY
 cAH
 hCC
 uwY
-cAH
+qOJ
 hCC
 uwY
 oAq
