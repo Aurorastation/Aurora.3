@@ -79,6 +79,10 @@
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/shoes.dmi' //depreceated, only used for bulwarks due to their size
 	)
 
+/obj/item/clothing/shoes/workboots/gravshoes
+	name = "gravshoes"
+	desc = "Steel-toed workboots with gravity soles that let you walk on solid decks in zero gravity."
+
 /obj/item/clothing/shoes/workboots/toeless
 	name = "toe-less workboots"
 	desc = "A pair of toeless work boots designed for use in industrial settings. Modified for species whose toes have claws."

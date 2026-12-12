@@ -9,6 +9,15 @@
 	..()
 	gear_tweaks += list(GLOB.gear_tweak_shoe_layer)
 
+/datum/gear/shoes/gravshoes
+	display_name = "gravshoes"
+	path = /obj/item/clothing/shoes/workboots/gravshoes
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer, /singleton/origin_item/origin/reade)
+
+/datum/gear/shoes/gravshoes/check_origin(origin)
+	return origin && ..()
+
 /datum/gear/shoes/color
 	display_name = "sneakers selection"
 	description = "Sneakers, in a selection of colors."
