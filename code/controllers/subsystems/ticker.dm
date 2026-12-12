@@ -707,6 +707,7 @@ SUBSYSTEM_DEF(ticker)
 	Master.SetRunLevel(RUNLEVEL_GAME)
 	real_round_start_time = REALTIMEOFDAY
 	round_start_time = world.time
+	SSjobs.check_skeleton_crew()
 
 	callHook("roundstart")
 	INVOKE_ASYNC(src, PROC_REF(roundstart))

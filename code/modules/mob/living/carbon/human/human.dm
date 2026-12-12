@@ -238,7 +238,7 @@
 		area_name = get_area_display_name(A)
 		. += "[area_name]"
 		. += ""
-	if(A.area_blurb)
+	if(A?.area_blurb)
 		. += "[A.area_blurb]"
 		. += ""
 

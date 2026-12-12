@@ -260,6 +260,9 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		|| !(client.prefs.GetPlayerAltTitle(job) in client.prefs.GetValidTitles(job)))
 		return FALSE
 
+	if(job.get_disability_restriction(client.prefs))
+		return FALSE
+
 	// Checks for skill requirements.
 	for (var/key,value in job.skill_requirements)
 		if (key && client.prefs.skills[key] < value)
@@ -286,10 +289,9 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		to_chat(usr, SPAN_NOTICE("Spawn location [spawning_at] invalid for [SSatlas.current_map]. Defaulting to [SSatlas.current_map.default_spawn]."))
 		spawning_at = SSatlas.current_map.default_spawn
 
-	spawning = 1
-	close_spawn_windows()
-
-	SSjobs.AssignRole(src, rank, 1)
+	if(!SSjobs.AssignRole(src, rank, TRUE))
+		to_chat(src, SPAN_NOTICE("[rank] is not available. Please try another."))
+		return FALSE
 
 	var/mob/living/character = create_character()	//creates the human and transfers vars and mind
 

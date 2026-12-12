@@ -6,6 +6,7 @@
 	organ_tag = BP_DIAGNOSTICS_SUITE
 	parent_organ = BP_GROIN
 	action_button_name = "Internal Diagnostics"
+	default_action_type = /datum/action/item_action/organ/internal_diagnostics
 
 	max_damage = 40
 	relative_size = 25

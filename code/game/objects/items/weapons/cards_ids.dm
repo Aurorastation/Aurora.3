@@ -128,6 +128,8 @@
 	pickup_sound = 'sound/items/pickup/id_card.ogg'
 
 	var/list/access = list()
+	/// Job-issued access active only during skeleton crew staffing.
+	var/list/skeleton_access
 	/// The name registered_name on the card.
 	var/registered_name = ID_CARD_UNSET
 	var/datum/weakref/mob_id
@@ -361,6 +363,8 @@
 	. = ..()
 
 /obj/item/card/id/GetAccess()
+	if(SSjobs.skeleton_crew && LAZYLEN(skeleton_access))
+		return access | skeleton_access
 	return access
 
 /obj/item/card/id/GetID()
