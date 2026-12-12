@@ -133,10 +133,13 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	if (!..())
 		return 0
 
-	if(species_restricted && ishuman(M) && !(slot in list(slot_l_hand, slot_r_hand)))
+	if(species_restricted && ishuman(M))
 		var/exclusive = null
 		var/wearable = null
 		var/mob/living/carbon/human/H = M
+
+		if(slot in H.held_item_slots)
+			return TRUE
 
 		if("exclude" in species_restricted)
 			exclusive = 1
@@ -149,7 +152,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 				if(H.species.get_bodytype() in species_restricted)
 					wearable = 1
 
-			if(!wearable && !(slot in list(slot_l_store, slot_r_store, slot_s_store)))
+			if(!wearable && !(slot in list(slot_l_store_str, slot_r_store_str, slot_s_store_str)))
 				if(!disable_warning)
 					to_chat(H, SPAN_DANGER("Your species cannot wear [src]."))
 				return 0
@@ -259,8 +262,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/list/all_icon_states = icon_states(icon)
 	if(!("[UNDERSCORE_OR_NULL(species_short)][icon_state][WORN_LHAND]" in all_icon_states)) //if no left hand, probably no right hand
 		item_state_slots = list( //done in order to prevent inhands from being overridden here
-			slot_r_hand_str = item_state,
-			slot_l_hand_str = item_state
+			BP_R_HAND = item_state,
+			BP_L_HAND = item_state
 		)
 
 	if("[UNDERSCORE_OR_NULL(species_short)][icon_state]" in all_icon_states)
@@ -284,8 +287,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	var/list/all_icon_states = icon_states(icon)
 	if(!("[UNDERSCORE_OR_NULL(species_short)][icon_state][WORN_LHAND]" in all_icon_states)) //if no left hand, probably no right hand
 		item_state_slots = list( //done in order to prevent inhands from being overridden here
-			slot_r_hand_str = item_state,
-			slot_l_hand_str = item_state
+			BP_R_HAND = item_state,
+			BP_L_HAND = item_state
 		)
 
 	if("[UNDERSCORE_OR_NULL(species_short)][icon_state]" in all_icon_states)
@@ -465,9 +468,11 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 	set_dir(O.dir)
 
 /obj/item/clothing/ears/offear/attack_hand(mob/living/carbon/human/H)
-	var/obj/item/clothing/ears/OE = (H.l_ear == src ? H.r_ear : H.l_ear)
-	OE.attack_hand(H)
-	qdel(src)
+	SHOULD_CALL_PARENT(FALSE) // The real ear item handles removing both occupied ear slots.
+	if(!istype(H) || loc != H || (H.l_ear != src && H.r_ear != src))
+		return
+	var/obj/item/OE = (H.l_ear == src ? H.r_ear : H.l_ear)
+	return OE?.attack_hand(H)
 
 /obj/item/clothing/ears/offear/attackby(obj/item/attacking_item, mob/user)
 	var/mob/living/carbon/human/H = loc // we will never not be on a humanoid
@@ -484,8 +489,8 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 	icon_state = "black"
 	item_state = "black"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_gloves.dmi',
-		slot_r_hand_str = 'icons/mob/items/clothing/righthand_gloves.dmi'
+		BP_L_HAND = 'icons/mob/items/clothing/lefthand_gloves.dmi',
+		BP_R_HAND = 'icons/mob/items/clothing/righthand_gloves.dmi'
 		)
 	species_sprite_adaption_type = WORN_GLOVES
 	siemens_coefficient = 0.75
@@ -508,7 +513,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 /obj/item/clothing/gloves/Destroy()
 	QDEL_NULL(cell)
 	if (ring && wearer)
-		wearer.equip_to_slot_if_possible(ring, slot_gloves)
+		wearer.equip_to_slot_if_possible(ring, slot_gloves_str)
 	ring = null
 	wearer = null
 	return ..()
@@ -520,7 +525,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 
 /obj/item/clothing/gloves/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
+	if(blood_DNA && !(slot in H.held_item_slots))
 		var/image/bloodsies = image(H.species.blood_mask, "bloodyhands")
 		bloodsies.color = blood_color
 		I.AddOverlays(bloodsies)
@@ -539,11 +544,34 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 
 // Called just before an attack_hand(), in mob/UnarmedAttack()
 /obj/item/clothing/gloves/proc/Touch(var/atom/A, mob/user, var/proximity)
-	return 0 // return 1 to cancel attack_hand()
+	var/mob/living/target = A
+	if(!istype(target))
+		return FALSE
+	if(cell && user.a_intent == I_HURT)
+		. = TRUE
+		visible_message(SPAN_DANGER("[user] touches [src] with \the [src]!"))
+		if(!cell.checked_use(2500))
+			to_chat(user, SPAN_WARNING("Not enough charge!"))
+		else
+			user.attack_log += "\[[time_stamp()]\] <span class='warning'>Stungloved [target.name] ([target.ckey])</span>"
+			target.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been stungloved by [user.name] ([user.ckey])</font>"
+
+			msg_admin_attack("[key_name_admin(user)] stungloved [target.name] ([target.ckey]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)",ckey=key_name(user),ckey_target=key_name(target))
+
+			target.apply_effects(5,5,0,0,5,0,0,0,0)
+			target.apply_damage(rand(5,25), DAMAGE_BURN, user.zone_sel.selecting)
+
+			if(prob(15))
+				playsound(user.loc, 'sound/weapons/flash.ogg', 100, 1)
+				user.visible_message(SPAN_WARNING("The power source on [user]'s [src] overloads in a terrific fashion!"), SPAN_WARNING("Your jury rigged [src] malfunction!"), SPAN_WARNING("You hear a loud sparking."))
+				if(prob(50))
+					user.apply_damage(rand(1, 5), DAMAGE_BURN)
+				for(var/mob/M in viewers(3, user))
+					M.flash_act(ignore_inherent = TRUE)
 
 /obj/item/clothing/gloves/mob_can_equip(mob/user, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
 	var/mob/living/carbon/human/H = user
-	if(slot && slot == slot_gloves)
+	if(slot && slot == slot_gloves_str)
 		if(istype(H.gloves, /obj/item/clothing/ring))
 			ring = H.gloves
 			if(!ring.undergloves)
@@ -554,7 +582,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 
 	if(!..())
 		if(ring) //Put the ring back on if the check fails.
-			if(H.equip_to_slot_if_possible(ring, slot_gloves))
+			if(H.equip_to_slot_if_possible(ring, slot_gloves_str))
 				src.ring = null
 		return 0
 
@@ -569,7 +597,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 
 	var/mob/living/carbon/human/H = wearer
 	if(ring && istype(H))
-		H.equip_to_slot(ring, slot_gloves)
+		H.equip_to_slot(ring, slot_gloves_str)
 		ring = null
 	wearer = null
 
@@ -577,7 +605,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 	..()
 	INVOKE_ASYNC(src, PROC_REF(update_wearer))
 
-/obj/item/clothing/gloves/mob_can_unequip()
+/obj/item/clothing/gloves/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
 	. = ..()
 	if (.)
 		INVOKE_ASYNC(src, PROC_REF(update_wearer))
@@ -591,8 +619,8 @@ ABSTRACT_TYPE(/obj/item/clothing/head)
 	name = "head"
 	icon = 'icons/obj/item/clothing/hats.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_hats.dmi',
-		slot_r_hand_str = 'icons/mob/items/clothing/righthand_hats.dmi'
+		BP_L_HAND = 'icons/mob/items/clothing/lefthand_hats.dmi',
+		BP_R_HAND = 'icons/mob/items/clothing/righthand_hats.dmi'
 		)
 	species_sprite_adaption_type = WORN_HEAD
 	body_parts_covered = HEAD
@@ -754,7 +782,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head)
 
 /obj/item/clothing/head/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(slot == slot_l_hand_str || slot == slot_r_hand_str)
+	if(slot in H.held_item_slots)
 		for(var/obj/item/clothing/accessory/A in accessories)
 			A.accessory_mob_overlay.ClearOverlays()
 	else
@@ -762,7 +790,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head)
 			var/image/accessory_image = A.get_accessory_mob_overlay(H, FALSE)
 			I.AddOverlays(accessory_image)
 
-	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
+	if(blood_DNA && !(slot in H.held_item_slots))
 		var/image/bloodsies = image(H.species.blood_mask, icon_state = "helmetblood")
 		bloodsies.color = blood_color
 		bloodsies.appearance_flags = RESET_ALPHA
@@ -799,8 +827,8 @@ ABSTRACT_TYPE(/obj/item/clothing/mask)
 	name = "mask"
 	icon = 'icons/obj/item/clothing/masks.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_masks.dmi',
-		slot_r_hand_str = 'icons/mob/items/clothing/righthand_masks.dmi'
+		BP_L_HAND = 'icons/mob/items/clothing/lefthand_masks.dmi',
+		BP_R_HAND = 'icons/mob/items/clothing/righthand_masks.dmi'
 		)
 	species_sprite_adaption_type = WORN_MASK
 	slot_flags = SLOT_MASK
@@ -825,6 +853,8 @@ ABSTRACT_TYPE(/obj/item/clothing/mask)
 	var/hanging = 0
 
 	var/has_blood_overlay = TRUE
+	/// Overlay index used when worn in the face slot.
+	var/mob_wear_layer = FACEMASK_LAYER
 
 /obj/item/clothing/mask/Initialize()
 	. = ..()
@@ -837,9 +867,34 @@ ABSTRACT_TYPE(/obj/item/clothing/mask)
 		var/mob/M = src.loc
 		M.update_inv_wear_mask()
 
+/obj/item/clothing/mask/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "You can <b>Alt-Click</b> to toggle whether it layers under or over your suit."
+
+/obj/item/clothing/mask/verb/change_layer()
+	set category = "Object.Equipped"
+	set name = "Change Face Layer"
+	set src in usr
+
+	handle_change_layer(usr)
+
+/obj/item/clothing/mask/AltClick(mob/user)
+	handle_change_layer(user)
+
+/obj/item/clothing/mask/proc/handle_change_layer(mob/user)
+	if(use_check_and_message(user))
+		return
+
+	if(mob_wear_layer == FACEMASK_LAYER)
+		mob_wear_layer = FACEMASK_LAYER_ALT
+	else
+		mob_wear_layer = FACEMASK_LAYER
+	to_chat(user, SPAN_NOTICE("\The [src] will now layer [mob_wear_layer == FACEMASK_LAYER_ALT ? "under" : "over"] your suit."))
+	update_clothing_icon()
+
 /obj/item/clothing/mask/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(blood_DNA && has_blood_overlay && slot != slot_l_hand_str && slot != slot_r_hand_str)
+	if(blood_DNA && has_blood_overlay && !(slot in H.held_item_slots))
 		var/image/bloodsies = image(H.species.blood_mask, "maskblood")
 		bloodsies.color = blood_color
 		bloodsies.appearance_flags = RESET_ALPHA
@@ -1008,7 +1063,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes)
 
 /obj/item/clothing/shoes/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
+	if(blood_DNA && !(slot in H.held_item_slots))
 		for(var/limb_tag in list(BP_L_FOOT, BP_R_FOOT))
 			var/obj/item/organ/external/E = H.get_organ(limb_tag)
 			if(E && !E.is_stump())
@@ -1054,8 +1109,8 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes)
 ABSTRACT_TYPE(/obj/item/clothing/suit)
 	icon = 'icons/obj/item/clothing/suits.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_suit.dmi',
-		slot_r_hand_str = 'icons/mob/items/clothing/righthand_suit.dmi'
+		BP_L_HAND = 'icons/mob/items/clothing/lefthand_suit.dmi',
+		BP_R_HAND = 'icons/mob/items/clothing/righthand_suit.dmi'
 		)
 	sprite_sheets = list(
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/suit.dmi'
@@ -1092,7 +1147,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit)
 
 /obj/item/clothing/suit/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(slot == slot_l_hand_str || slot == slot_r_hand_str)
+	if(slot in H.held_item_slots)
 		for(var/obj/item/clothing/accessory/A in accessories)
 			A.accessory_mob_overlay.ClearOverlays()
 	else
@@ -1103,10 +1158,10 @@ ABSTRACT_TYPE(/obj/item/clothing/suit)
 			var/radio_state = attached_radio.item_state ? attached_radio.item_state : attached_radio.icon_state
 			I.AddOverlays(attached_radio.get_mob_overlay(H, attached_radio.icon, "[radio_state][WORN_WRISTS]", slot_wrists_str))
 
-	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
-		var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "[blood_overlay_type]blood")
-		bloodsies.color = blood_color
-		I.AddOverlays(bloodsies)
+		if(blood_DNA)
+			var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "[blood_overlay_type]blood")
+			bloodsies.color = blood_color
+			I.AddOverlays(bloodsies)
 	return I
 
 /obj/item/clothing/suit/update_clothing_icon()
@@ -1122,8 +1177,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit)
 ABSTRACT_TYPE(/obj/item/clothing/under)
 	icon = 'icons/obj/item/clothing/uniforms.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_uniforms.dmi',
-		slot_r_hand_str = 'icons/mob/items/clothing/righthand_uniforms.dmi'
+		BP_L_HAND = 'icons/mob/items/clothing/lefthand_uniforms.dmi',
+		BP_R_HAND = 'icons/mob/items/clothing/righthand_uniforms.dmi'
 		)
 	sprite_sheets = list(
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/uniform.dmi'
@@ -1212,7 +1267,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under)
 
 /obj/item/clothing/under/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(slot == slot_l_hand_str || slot == slot_r_hand_str)
+	if(slot in H.held_item_slots)
 		for(var/obj/item/clothing/accessory/A in accessories)
 			A.accessory_mob_overlay.ClearOverlays()
 	else
@@ -1223,10 +1278,10 @@ ABSTRACT_TYPE(/obj/item/clothing/under)
 			var/radio_state = attached_radio.item_state ? attached_radio.item_state : attached_radio.icon_state
 			I.AddOverlays(attached_radio.get_mob_overlay(H, attached_radio.icon, "[radio_state][WORN_WRISTS]", slot_wrists_str))
 
-	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
-		var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "uniformblood")
-		bloodsies.color = blood_color
-		I.AddOverlays(bloodsies)
+		if(blood_DNA)
+			var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "uniformblood")
+			bloodsies.color = blood_color
+			I.AddOverlays(bloodsies)
 	return I
 
 /obj/item/clothing/under/proc/update_rolldown_status()
@@ -1314,7 +1369,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under)
 	var/switchMode = tgui_input_list(user, "Select a sensor mode.", "Suit Sensor Mode", SUIT_SENSOR_MODES)
 	if(!(switchMode in SUIT_SENSOR_MODES) || QDELETED(src) || user.incapacitated() || has_sensor != SUIT_HAS_SENSORS)
 		return
-	if(strip_target && (!strip_target.can_strip(user) || strip_target.w_uniform != src || strip_target.is_strip_slot_obscured(slot_w_uniform)))
+	if(strip_target && (!strip_target.can_strip(user) || strip_target.w_uniform != src || strip_target.is_strip_slot_obscured(slot_w_uniform_str)))
 		return
 	if(get_dist(user, src) > 1)
 		to_chat(user, "You have moved too far away.")

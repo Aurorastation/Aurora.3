@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Announcement sounds now play in sequence instead of overlapping."

@@ -195,14 +195,14 @@
 		return TRUE
 	if(istype(target, /obj/item/mmi/digital/posibrain) && ismob(target.loc))
 		var/mob/holder = target.loc
-		return isturf(holder.loc) && (holder.get_active_hand() == target || holder.get_inactive_hand() == target)
+		return isturf(holder.loc) && holder.is_holding(target)
 	return FALSE
 
 /// Also used during the delayed connection, so closing/reopening the case cannot revive an old attempt.
 /obj/item/memorywiper/proc/can_connect(mob/user, atom/movable/target, obj/item/memorywiper_cable/connector)
 	if(!anchored || !isturf(loc) || attached || QDELETED(connector) || cable != connector || QDELETED(user))
 		return FALSE
-	if(connector.loc != user || (user.get_active_hand() != connector && user.get_inactive_hand() != connector) || use_check(user))
+	if(connector.loc != user || !user.is_holding(connector) || use_check(user))
 		return FALSE
 	return target_accessible(target) && Adjacent(target) && user.Adjacent(target)
 

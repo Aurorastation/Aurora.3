@@ -324,4 +324,5 @@
 	ui_interact(user)
 
 /obj/structure/machinery/chemical_dispenser/attack_hand(mob/user as mob)
+	. = ..()
 	ui_interact(user)

@@ -1,7 +1,0 @@
-author: FabianK3
-
-delete-after: True
-
-changes:
-  - server: "Reduced GitHub repo triage CI job frequency from every hour to every 6 hours."
-  - server: "Updated changelog CI job schedule to run every 6 hours."

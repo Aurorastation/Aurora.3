@@ -12,6 +12,8 @@
 	preview_icon = 'icons/mob/human_races/tajara/tajaran_preview.dmi'
 	bandages_icon = 'icons/mob/bandage.dmi'
 	tail = "Tail"
+	has_tail_grip = TRUE
+	restricted_grasp_slots = list(BP_GROIN)
 	tail_animation = 'icons/mob/species/tajaran/tail.dmi'
 	selectable_tails = list("Tail", "Hakh'jar Tail")
 	unarmed_types = list(
@@ -138,4 +140,4 @@
 	if(H.shoes)
 		return
 	var/obj/item/clothing/shoes/tajara/footwraps/S = new /obj/item/clothing/shoes/tajara/footwraps(H)
-	H.equip_to_slot_or_del(S,slot_shoes)
+	H.equip_to_slot_or_del(S,slot_shoes_str)

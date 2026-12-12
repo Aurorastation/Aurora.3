@@ -110,7 +110,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	set_modes(enable_both, enable_both, user)
 
 /obj/item/gps/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()
@@ -234,12 +234,14 @@ GLOBAL_LIST_EMPTY(gps_list)
 
 /obj/item/gps/on_slotmove(mob/user, slot)
 	. = ..()
-	if(user.client && !(slot == slot_r_hand || slot == slot_l_hand))
+	var/mob/living/L = user
+	if(istype(L) && user.client && !(slot in L.held_item_slots))
 		user.client.screen -= compass
 
 /obj/item/gps/equipped(mob/user, slot)
 	. = ..()
-	if(user.client && (slot == slot_r_hand || slot == slot_l_hand))
+	var/mob/living/L = user
+	if(istype(L) && user.client && (slot in L.held_item_slots))
 		user.client.screen |= compass
 
 /obj/item/gps/on_module_activate(mob/living/silicon/robot/R)
@@ -447,7 +449,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	tracking |= gpstag
 	last_broadcast_position = TRUE
 	offline_since = null
-	if(check_held_by && held_by && (held_by.get_active_hand() == src || held_by.get_inactive_hand() == src))
+	if(check_held_by && held_by && held_by.is_holding(src))
 		update_compass(TRUE)
 
 /obj/item/gps/proc/update_compass(var/update_compass_icon)
@@ -580,7 +582,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	return INITIALIZE_HINT_NORMAL
 
 /obj/item/gps/stationary/attack_hand() // Don't let users pick it up.
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 // Spark
 /obj/item/gps/stationary/mining_shuttle
