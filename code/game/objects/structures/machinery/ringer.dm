@@ -376,7 +376,7 @@ GLOBAL_LIST_EMPTY(ringers_by_job)
 		icon_state = "ringer"
 
 /obj/structure/machinery/ringer_button/attack_hand(mob/living/user)
-
+	. = ..()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 
 	flick("ringer_on", src)

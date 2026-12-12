@@ -1,5 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Failed drag transfers to occupied or unusable hands no longer clear worn storage items from their inventory slots."
-  - bugfix: "Inventory slot equip previews no longer remain stuck after clicking and dragging away."

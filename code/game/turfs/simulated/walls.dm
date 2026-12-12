@@ -219,7 +219,7 @@
 /turf/simulated/wall/adjacent_fire_act(turf/simulated/floor/adj_turf, datum/gas_mixture/adj_air, adj_temp, adj_volume)
 	burn(adj_temp)
 	if(adj_temp > material.melting_point)
-		add_damage(log(RAND_F(0.9, 1.1) * (adj_temp - material.melting_point)))
+		add_damage(log(RAND_F(0.9, 1.1) * (adj_temp - material.melting_point)), DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 	return ..()
 
