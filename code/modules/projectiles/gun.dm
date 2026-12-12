@@ -110,6 +110,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/burst_delay = 1
 	var/move_delay = 0
 
+	/// Current holder or explicitly assigned mounted operator. Changed through set_gun_user().
+	VAR_PRIVATE/mob/living/gun_user
+	/// Detects a binding being changed again by a synchronous signal listener.
+	VAR_PRIVATE/gun_user_revision = 0
+
 	/// Screen shake.
 	var/recoil = 0
 	var/muzzle_flash = 3
@@ -399,6 +404,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/fire_time = burst > 1 ? ((burst - 1) * burst_delay) : fire_delay
 	var/appropriate_delay = burst > 1 ? burst_delay : fire_delay
 	var/shoot_time = max(fire_time, appropriate_delay)
+	SEND_SIGNAL(src, COMSIG_GUN_FIRE_DELAY, &shoot_time)
 	return shoot_time
 
 /**
@@ -411,6 +417,8 @@ ABSTRACT_TYPE(/obj/item/gun)
  */
 /obj/item/gun/proc/pre_fire(atom/target, mob/living/user, clickparams, pointblank=FALSE, reflex=FALSE, atom/controller)
 	if(QDELETED(target))
+		return FALSE
+	if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
 		return FALSE
 
 	if(!user)
@@ -455,13 +463,16 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 /// Actually fires the weapon, if we're able to.
 /obj/item/gun/proc/fire_gun(atom/target, mob/living/user, clickparams, pointblank = 0, reflex = 0, accuracy_decrease = 0, is_offhand = FALSE, atom/controller)
+	var/user_revision = gun_user_revision
 	if(!pre_fire(target, user, clickparams, pointblank, reflex, controller))
+		return FALSE
+	if(QDELETED(src) || (user && gun_user_revision != user_revision))
 		return FALSE
 	return process_fire(target, user, clickparams, pointblank, reflex, accuracy_decrease, is_offhand, controller)
 
 /// Shared execution path for handheld and automated weapons. Call fire_gun() to initiate fire.
 /obj/item/gun/proc/process_fire(atom/target, mob/living/user, clickparams, pointblank = 0, reflex = 0, accuracy_decrease = 0, is_offhand = FALSE, atom/controller)
-	if(user && !is_offhand && user.a_intent == I_HURT) // no recursion
+	if(user && !controller && !is_offhand && user.a_intent == I_HURT) // no recursion
 		for(var/obj/item/gun/SG in user.get_inactive_held_items())
 			if(SG.w_class <= w_class)
 				var/decreased_accuracy = SG.w_class - SG.offhand_accuracy
@@ -476,10 +487,15 @@ ABSTRACT_TYPE(/obj/item/gun)
 	//actually attempt to shoot
 	var/turf/targloc = get_turf(target) //cache this in case target gets deleted during shooting, e.g. if it was a securitron that got destroyed.
 	var/fired = FALSE
+	var/user_revision = gun_user_revision
 	for(var/i in 1 to burst)
 		if(QDELETED(src) || (user && QDELETED(user)))
 			break
 		if(!user && (QDELETED(controller) || !controller.can_operate_gun(src)))
+			break
+		if(user && gun_user_revision != user_revision)
+			break
+		if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
 			break
 		var/obj/projectile = consume_next_projectile(user)
 		if(!projectile)
@@ -566,8 +582,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 				SPAN_DANGER("\The [user] fires \the [src][pointblank ? " point blank at [target]" : ""] by reflex!"),
 				SPAN_DANGER("You fire \the [src][pointblank ? " point blank at [target]" : ""] by reflex!")
 			)
-		else
-			visible_message(SPAN_DANGER("\The [src] fires[target ? " at [target]" : ""]!"))
 
 		if(muzzle_flash)
 			var/prev_light = light_range
@@ -587,6 +601,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	update_icon()
 
 /obj/item/gun/proc/play_fire_sound()
+	SEND_SIGNAL(src, COMSIG_GUN_FIRE_SOUND)
 	if(suppressed)
 		playsound(loc, suppressed_sound, suppressed_volume, vary_fire_sound)
 	else
@@ -786,6 +801,53 @@ ABSTRACT_TYPE(/obj/item/gun)
 	else
 		to_chat(usr, SPAN_WARNING("You can't wield \the [src]!"))
 
+/obj/item/gun/proc/get_gun_user()
+	return gun_user
+
+// Assigns the holder or operator. Mounted ownership and operating-position checks
+// belong to the mounting component; assigning a user does not authorize firing.
+/obj/item/gun/proc/set_gun_user(mob/living/user)
+	if(user && (QDELETED(src) || !istype(user) || QDELETED(user)))
+		return FALSE
+	if(user == gun_user)
+		return TRUE
+
+	var/revision = ++gun_user_revision
+	var/mob/living/old_user = gun_user
+	if(old_user)
+		UnregisterSignal(old_user, list(COMSIG_QDELETING, COMSIG_MOB_RESTED))
+	gun_user = null
+	if(old_user)
+		old_user.stop_aiming(src)
+		SEND_SIGNAL(old_user, COMSIG_GUN_USER_UNSET, src)
+	if(QDELETED(src) || revision != gun_user_revision)
+		return FALSE
+
+	// Unset listeners may delete the requested operator.
+	if(user && QDELETED(user))
+		SEND_SIGNAL(src, COMSIG_GUN_USER_CHANGED, old_user, null)
+		return FALSE
+	gun_user = user
+	if(user)
+		RegisterSignal(user, COMSIG_QDELETING, PROC_REF(clean_gun_user))
+		RegisterSignal(user, COMSIG_MOB_RESTED, PROC_REF(update_firing_delays))
+	SEND_SIGNAL(src, COMSIG_GUN_USER_CHANGED, old_user, user)
+	if(QDELETED(src) || revision != gun_user_revision)
+		return FALSE
+	if(user)
+		SEND_SIGNAL(user, COMSIG_GUN_USER_SET, src)
+	return !QDELETED(src) && revision == gun_user_revision
+
+/obj/item/gun/proc/clean_gun_user(datum/source)
+	SIGNAL_HANDLER
+	if(source == gun_user)
+		set_gun_user(null)
+
+/obj/item/gun/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	if(loc != old_loc)
+		set_gun_user(null)
+	return ..()
+
 // Safety Procs
 
 /obj/item/gun/proc/toggle_safety(var/mob/user)
@@ -906,16 +968,23 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/on_give()
 	update_maptext()
 
+/obj/item/gun/equipped(mob/living/user, slot, initial = FALSE)
+	. = ..()
+	if(istype(user) && (src in user.get_held_items()))
+		set_gun_user(user)
+	else
+		set_gun_user(null)
+		if(istype(user))
+			user.stop_aiming(src)
+
 /obj/item/gun/dropped(mob/user)
+	set_gun_user(null)
 	..()
 
 	//Removing the lock and the buttons.
 	if(istype(user, /mob/living))
 		var/mob/living/living_user = user
 		living_user.stop_aiming(src)
-
-	// so that mobs don't rest with the gun already wielded to bypass the firing delay updates
-	UnregisterSignal(user, COMSIG_MOB_RESTED)
 
 	queue_icon_update()
 	//Unwields the item when dropped, deletes the offhand
@@ -927,8 +996,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 	..()
 	queue_icon_update()
 	addtimer(CALLBACK(src, PROC_REF(update_maptext)), 1)
-	// so that mobs don't rest with the gun already wielded to bypass the firing delay updates
-	RegisterSignal(user, COMSIG_MOB_RESTED, PROC_REF(update_firing_delays))
 	if(is_wieldable)
 		unwield()
 
@@ -973,6 +1040,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	return ..()
 
 /obj/item/gun/Destroy()
+	set_gun_user(null)
 	if (istype(pin))
 		QDEL_NULL(pin)
 	if(bayonet)
