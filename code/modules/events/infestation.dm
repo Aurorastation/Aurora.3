@@ -38,12 +38,12 @@
 			player_count++
 			if(H.mind.assigned_role in armory_positions)
 				armory_access = TRUE
-	if((player_count >= 15) && armory_access)
+	if((player_count >= 10) && armory_access)
 		possible_mobs = list(
-			INFESTATION_HIVEBOTS = 1,
-			INFESTATION_SLIMES = 1
+			INFESTATION_HIVEBOTS = 2,
+			INFESTATION_SPIDERLINGS = 1
 		)
-	else if(player_count >= 8)
+	else if(player_count >= 6)
 		possible_mobs = list(
 			INFESTATION_SPIDERLINGS = 1,
 			INFESTATION_SLIMES = 1
@@ -78,22 +78,25 @@
 			event_name = "Hivebot Invasion"
 			chosen_verb = "have invaded"
 			chosen_scan_type = "Bluespace readings"
+			if()
 			var/list/beacon_types = list(
 				/mob/living/simple_animal/hostile/hivebotbeacon = 1,
 				/mob/living/simple_animal/hostile/hivebotbeacon/incendiary = 1
 			)
-			chosen_mob_types += pickweight(beacon_types)
+			// As many as two hivebot beacons can spawn!
+			for(var/i = 1, i < rand(1,2), i++)
+				chosen_mob_types += pickweight(beacon_types)
 
 		if(INFESTATION_SPACE_BATS)
 			event_name = "Space Bat Nest"
 			chosen_verb = "have been breeding in"
-			for(var/i = 1, i < rand(3,5),i++)
+			for(var/i = 1, i < rand(3,5), i++)
 				chosen_mob_types += /mob/living/simple_animal/hostile/scarybat
 
 		if(INFESTATION_LIZARDS)
 			event_name = "Lizard Nest"
 			chosen_verb = "have been breeding in"
-			for(var/i = 1, i < rand(6,8),i++)
+			for(var/i = 1, i < rand(6,8), i++)
 				chosen_mob_types += /mob/living/simple_animal/lizard
 
 		if(INFESTATION_SNAKES)
@@ -112,7 +115,7 @@
 				/mob/living/simple_animal/rat/hooded = 1,
 				/mob/living/simple_animal/rat/irish = 2,
 			)
-			for(var/i = 1, i < rand(8,24),i++)
+			for(var/i = 1, i < rand(8,24), i++)
 				chosen_mob_types += pickweight(rat_breeds)
 
 		if(INFESTATION_SLIMES)
