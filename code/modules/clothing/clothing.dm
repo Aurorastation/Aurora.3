@@ -853,6 +853,8 @@ ABSTRACT_TYPE(/obj/item/clothing/mask)
 	var/hanging = 0
 
 	var/has_blood_overlay = TRUE
+	/// Overlay index used when worn in the face slot.
+	var/mob_wear_layer = FACEMASK_LAYER
 
 /obj/item/clothing/mask/Initialize()
 	. = ..()
@@ -864,6 +866,31 @@ ABSTRACT_TYPE(/obj/item/clothing/mask)
 	if (ismob(src.loc))
 		var/mob/M = src.loc
 		M.update_inv_wear_mask()
+
+/obj/item/clothing/mask/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "You can <b>Alt-Click</b> to toggle whether it layers under or over your suit."
+
+/obj/item/clothing/mask/verb/change_layer()
+	set category = "Object.Equipped"
+	set name = "Change Face Layer"
+	set src in usr
+
+	handle_change_layer(usr)
+
+/obj/item/clothing/mask/AltClick(mob/user)
+	handle_change_layer(user)
+
+/obj/item/clothing/mask/proc/handle_change_layer(mob/user)
+	if(use_check_and_message(user))
+		return
+
+	if(mob_wear_layer == FACEMASK_LAYER)
+		mob_wear_layer = FACEMASK_LAYER_ALT
+	else
+		mob_wear_layer = FACEMASK_LAYER
+	to_chat(user, SPAN_NOTICE("\The [src] will now layer [mob_wear_layer == FACEMASK_LAYER_ALT ? "under" : "over"] your suit."))
+	update_clothing_icon()
 
 /obj/item/clothing/mask/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
