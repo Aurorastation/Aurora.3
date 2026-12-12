@@ -11,7 +11,7 @@
 		return (get_blocked_ratio(def_zone, impacting_projectile.damage_type, impacting_projectile.damage_flags(), impacting_projectile.armor_penetration, impacting_projectile.damage, impacting_projectile.check_armor) * 100)
 	return 0
 
-/mob/living/proc/get_blocked_ratio(def_zone, damage_type, damage_flags, armor_pen, damage, check_armor)
+/mob/living/get_blocked_ratio(def_zone, damage_type, damage_flags, armor_pen, damage, check_armor)
 	var/list/armors = get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = 0
 	for(var/armor in armors)
@@ -42,6 +42,7 @@
 	return BULLET_ACT_HIT
 
 /mob/living/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
+	hitting_projectile.last_hit_wound = null //Discard the last wound in case we previously penetrated through someone.
 	. = ..(hitting_projectile, def_zone, piercing_hit, FALSE)
 	if(. != BULLET_ACT_HIT)
 		return .
@@ -88,7 +89,9 @@
 	//If the projectile has damage and it's not completely blocked, apply it
 	if(damage > 0 && blocked < 100)
 		//Apply the damage to the living mob
-		apply_damage(damage, hitting_projectile.damage_type, def_zone, blocked, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), used_weapon = hitting_projectile, armor_pen = hitting_projectile.armor_penetration)
+		var/damage_result = apply_damage(damage, hitting_projectile.damage_type, def_zone, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, check_armor = hitting_projectile.check_armor)
+		if(istype(damage_result, /datum/wound))
+			hitting_projectile.last_hit_wound = damage_result
 
 		/*### START Other effects of being hit and damaged ###*/
 
@@ -114,7 +117,11 @@
 
 	//Messages related to being hit (not necessarily damaged)
 	if(!hitting_projectile.do_not_log)
-		var/impacted_organ = get_organ_name_from_zone(def_zone)
+		var/obj/item/organ/external/E
+		var/mob/living/carbon/human/H = src
+		if(istype(H))
+			E = GET_EXTERNAL_ORGAN(H, def_zone)
+		var/impacted_organ = E ? E::name : "body"
 
 		//If the projectile was blocked and it's not at point blank range, then it missed
 		if(blocked >= 100 && !hitting_projectile.point_blank)
@@ -272,7 +279,7 @@
 		if(istype(location)) location.add_blood_floor(src)
 
 //returns 0 if the effects failed to apply for some reason, 1 otherwise.
-/mob/living/proc/standard_weapon_hit_effects(obj/item/I, mob/living/user, var/effective_force, var/hit_zone)
+/mob/living/standard_weapon_hit_effects(obj/item/I, mob/living/user, var/effective_force, var/hit_zone)
 	if(!effective_force)
 		return FALSE
 

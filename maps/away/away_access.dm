@@ -2,6 +2,8 @@
 * Misc *
 *******/
 ABSTRACT_TYPE(/datum/access/away)
+ABSTRACT_TYPE(/obj/effect/map_effect/marker/access/req_one/away)
+ABSTRACT_TYPE(/obj/effect/map_effect/marker/access/req_all/away)
 
 /datum/access/away/equipment
 	id = 199
@@ -16,11 +18,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 201
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/exress_ship
+/obj/effect/map_effect/marker/access/req_one/away/exress_ship
 	name = "access marker (req_one: exress_ship)"
 	req_one_access = list(/datum/access/away/exress_ship::id)
 
-/obj/effect/map_effect/marker/access/req_all/exress_ship
+/obj/effect/map_effect/marker/access/req_all/away/exress_ship
 	name = "access marker (req_all: exress_ship)"
 	req_access = list(/datum/access/away/exress_ship::id)
 
@@ -28,11 +30,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 202
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/generic_away_site
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site
 	name = "access marker (req_one: generic_away_site)"
 	req_one_access = list(/datum/access/away/generic_away_site::id)
 
-/obj/effect/map_effect/marker/access/req_all/generic_away_site
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site
 	name = "access marker (req_all: generic_away_site)"
 	req_access = list(/datum/access/away/generic_away_site::id)
 
@@ -44,11 +46,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 203
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/sol_ships
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships
 	name = "access marker (req_one: sol_ships)"
 	req_one_access = list(/datum/access/away/sol_ships::id)
 
-/obj/effect/map_effect/marker/access/req_all/sol_ships
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships
 	name = "access marker (req_all: sol_ships)"
 	req_access = list(/datum/access/away/sol_ships::id)
 
@@ -58,7 +60,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 205
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship
 	name = "access marker (req_all: ee_spy_ship)"
 	req_access = list(/datum/access/away/ee_spy_ship::id)
 
@@ -70,7 +72,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 207
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship
 	name = "access marker (req_all: elyran_naval_infantry_ship)"
 	req_access = list(/datum/access/away/elyran_naval_infantry_ship::id)
 
@@ -78,7 +80,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 208
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/skrell
+/obj/effect/map_effect/marker/access/req_all/away/skrell
 	name = "access marker (req_all: skrell)"
 	req_access = list(/datum/access/away/skrell::id)
 
@@ -86,11 +88,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 209
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/pra
+/obj/effect/map_effect/marker/access/req_one/away/pra
 	name = "access marker (req_one: pra)"
 	req_one_access = list(/datum/access/away/pra::id)
 
-/obj/effect/map_effect/marker/access/req_all/pra
+/obj/effect/map_effect/marker/access/req_all/away/pra
 	name = "access marker (req_all: pra)"
 	req_access = list(/datum/access/away/pra::id)
 
@@ -98,11 +100,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 210
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate
 	name = "access marker (req_one: unathi_pirate)"
 	req_one_access = list(/datum/access/away/unathi_pirate::id)
 
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate
 	name = "access marker (req_all: unathi_pirate)"
 	req_access = list(/datum/access/away/unathi_pirate::id)
 
@@ -110,7 +112,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 211
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit
 	name = "access marker (req_all: iac_rescue_shit)"
 	req_access = list(/datum/access/away/iac_rescue_shit::id)
 
@@ -118,11 +120,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 212
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/imperial_fleet_voidsman_ship
+/obj/effect/map_effect/marker/access/req_one/away/imperial_fleet_voidsman_ship
 	name = "access marker (req_one: imperial_fleet_voidsman_ship)"
 	req_one_access = list(/datum/access/away/imperial_fleet_voidsman_ship::id)
 
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship
 	name = "access marker (req_all: imperial_fleet_voidsman_ship)"
 	req_access = list(/datum/access/away/imperial_fleet_voidsman_ship::id)
 
@@ -130,7 +132,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 213
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/nka
+/obj/effect/map_effect/marker/access/req_all/away/nka
 	name = "access marker (req_all: nka)"
 	req_access = list(/datum/access/away/nka::id)
 
@@ -138,11 +140,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 214
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/dpra
+/obj/effect/map_effect/marker/access/req_one/away/dpra
 	name = "access marker (req_one: dpra)"
 	req_one_access = list(/datum/access/away/dpra::id)
 
-/obj/effect/map_effect/marker/access/req_all/dpra
+/obj/effect/map_effect/marker/access/req_all/away/dpra
 	name = "access marker (req_all: dpra)"
 	req_access = list(/datum/access/away/dpra::id)
 
@@ -150,7 +152,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 215
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/merchants_guild
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild
 	name = "access marker (req_all: merchants_guild)"
 	req_access = list(/datum/access/away/merchants_guild::id)
 
@@ -158,11 +160,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 216
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/hephaestus
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus
 	name = "access marker (req_one: hephaestus)"
 	req_one_access = list(/datum/access/away/hephaestus::id)
 
-/obj/effect/map_effect/marker/access/req_all/hephaestus
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus
 	name = "access marker (req_all: hephaestus)"
 	req_access = list(/datum/access/away/hephaestus::id)
 
@@ -172,11 +174,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	access_type = ACCESS_TYPE_CENTCOM
 	desc = "Golden Deep"
 
-/obj/effect/map_effect/marker/access/req_one/golden_deep
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep
 	name = "access marker (req_one: golden_deep)"
 	req_one_access = list(/datum/access/away/golden_deep::id)
 
-/obj/effect/map_effect/marker/access/req_all/golden_deep
+/obj/effect/map_effect/marker/access/req_all/away/golden_deep
 	name = "access marker (req_all: golden_deep)"
 	req_access = list(/datum/access/away/golden_deep::id)
 
@@ -184,11 +186,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 218
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/portofcall_police
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_police
 	name = "access marker (req_one: portofcall_police)"
 	req_one_access = list(/datum/access/away/portofcall_police::id)
 
-/obj/effect/map_effect/marker/access/req_all/portofcall_police
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police
 	name = "access marker (req_all: portofcall_police)"
 	req_access = list(/datum/access/away/portofcall_police::id)
 
@@ -196,11 +198,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 219
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/portofcall_vendors
+/obj/effect/map_effect/marker/access/req_one/away/portofcall_vendors
 	name = "access marker (req_one: portofcall_vendors)"
 	req_one_access = list(/datum/access/away/portofcall_vendors::id)
 
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors
 	name = "access marker (req_all: portofcall_vendors)"
 	req_access = list(/datum/access/away/portofcall_vendors::id)
 
@@ -209,11 +211,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Idris Ship Crew Member"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/idris
+/obj/effect/map_effect/marker/access/req_one/away/idris
 	name = "access marker (req_one: idris)"
 	req_one_access = list(/datum/access/away/idris::id)
 
-/obj/effect/map_effect/marker/access/req_all/idris
+/obj/effect/map_effect/marker/access/req_all/away/idris
 	name = "access marker (req_all: idris)"
 	req_access = list(/datum/access/away/idris::id)
 
@@ -222,11 +224,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Coalition of Colonies"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/coalition
+/obj/effect/map_effect/marker/access/req_one/away/coalition
 	name = "access marker (req_one: coalition)"
 	req_one_access = list(/datum/access/away/coalition::id)
 
-/obj/effect/map_effect/marker/access/req_all/coalition
+/obj/effect/map_effect/marker/access/req_all/away/coalition
 	name = "access marker (req_all: coalition)"
 	req_access = list(/datum/access/away/coalition::id)
 
@@ -235,11 +237,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Coalition Navy"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/coalition_navy
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy
 	name = "access marker (req_one: coalition_navy)"
 	req_one_access = list(/datum/access/away/coalition_navy::id)
 
-/obj/effect/map_effect/marker/access/req_all/coalition_navy
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy
 	name = "access marker (req_all: coalition_navy)"
 	req_access = list(/datum/access/away/coalition_navy::id)
 
@@ -247,11 +249,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 223
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy
 	name = "access marker (req_one: gadpathur_navy)"
 	req_one_access = list(/datum/access/away/gadpathur_navy::id)
 
-/obj/effect/map_effect/marker/access/req_all/gadpathur_navy
+/obj/effect/map_effect/marker/access/req_all/away/gadpathur_navy
 	name = "access marker (req_all: gadpathur_navy)"
 	req_access = list(/datum/access/away/gadpathur_navy::id)
 
@@ -259,11 +261,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 224
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/gadpathur_navy_officer
+/obj/effect/map_effect/marker/access/req_one/away/gadpathur_navy_officer
 	name = "access marker (req_one: gadpathur_navy_officer)"
 	req_one_access = list(/datum/access/away/gadpathur_navy_officer::id)
 
-/obj/effect/map_effect/marker/access/req_all/gadpathur_navy_officer
+/obj/effect/map_effect/marker/access/req_all/away/gadpathur_navy_officer
 	name = "access marker (req_all: gadpathur_navy_officer)"
 	req_access = list(/datum/access/away/gadpathur_navy_officer::id)
 
@@ -275,7 +277,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 226
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/house_volvalaad_ship
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship
 	name = "access marker (req_all: house_volvalaad_ship)"
 	req_access = list(/datum/access/away/house_volvalaad_ship::id)
 
@@ -283,7 +285,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 227
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/moghes_wasteland_ozeuoi
+/obj/effect/map_effect/marker/access/req_all/away/moghes_wasteland_ozeuoi
 	name = "access marker (req_all: moghes_wasteland_ozeuoi)"
 	req_access = list(/datum/access/away/moghes_wasteland_ozeuoi::id)
 
@@ -291,7 +293,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 228
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/autakh
+/obj/effect/map_effect/marker/access/req_all/away/autakh
 	name = "access marker (req_all: autakh)"
 	req_access = list(/datum/access/away/autakh::id)
 
@@ -301,7 +303,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	access_type = ACCESS_TYPE_CENTCOM
 	desc = "Golden Deep, Limited Access"
 
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned
 	name = "access marker (req_one: golden_deep_owned)"
 	req_one_access = list(/datum/access/away/golden_deep_owned::id)
 
@@ -312,7 +314,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Guest Rooms - All"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/guest_rooms
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms
 	name = "access marker (req_one: guest_rooms)"
 	req_one_access = list(/datum/access/away/guest_rooms::id)
 
@@ -321,7 +323,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Guest Room 1"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/guest_room_1
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_1
 	name = "access marker (req_one: guest_room_1)"
 	req_one_access = list(/datum/access/away/guest_room_1::id)
 
@@ -330,7 +332,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Guest Room 2"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/guest_room_2
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_2
 	name = "access marker (req_one: guest_room_2)"
 	req_one_access = list(/datum/access/away/guest_room_2::id)
 
@@ -339,7 +341,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Guest Room 3"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/guest_room_3
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_3
 	name = "access marker (req_one: guest_room_3)"
 	req_one_access = list(/datum/access/away/guest_room_3::id)
 
@@ -348,7 +350,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	desc = "Guest Room 4"
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_one/guest_room_4
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_4
 	name = "access marker (req_one: guest_room_4)"
 	req_one_access = list(/datum/access/away/guest_room_4::id)
 
@@ -385,7 +387,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 241
 	desc = "General Fishing Trawler Access"
 
-/obj/effect/map_effect/marker/access/req_all/unathi_trawler_access
+/obj/effect/map_effect/marker/access/req_all/away/unathi_trawler_access
 	name = "access marker (req_all: unathi_trawler_access)"
 	req_access = list(/datum/access/away/unathi_trawler_access::id)
 
@@ -393,11 +395,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 242
 	desc = "Independent Freighter Access"
 
-/obj/effect/map_effect/marker/access/req_one/tramp_freighter_access
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access
 	name = "access marker (req_one: tramp_freighter_access)"
 	req_one_access = list(/datum/access/away/tramp_freighter_access::id)
 
-/obj/effect/map_effect/marker/access/req_all/tramp_freighter_access
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access
 	name = "access marker (req_all: tramp_freighter_access)"
 	req_access = list(/datum/access/away/tramp_freighter_access::id)
 
@@ -405,7 +407,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 243
 	desc = "Independent Skiff Access"
 
-/obj/effect/map_effect/marker/access/req_all/lone_spacer_access
+/obj/effect/map_effect/marker/access/req_all/away/lone_spacer_access
 	name = "access marker (req_all: lone_spacer_access)"
 	req_access = list(/datum/access/away/lone_spacer_access::id)
 
@@ -417,7 +419,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 245
 	desc = "Propellant Depot AG5 Access"
 
-/obj/effect/map_effect/marker/access/req_one/ruined_propellant_depot_access
+/obj/effect/map_effect/marker/access/req_one/away/ruined_propellant_depot_access
 	name = "access marker (req_one: ruined_propellant_depot_access)"
 	req_one_access = list(/datum/access/away/ruined_propellant_depot_access::id)
 
@@ -425,11 +427,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 246
 	desc = "SPLF Access"
 
-/obj/effect/map_effect/marker/access/req_one/splf_access
+/obj/effect/map_effect/marker/access/req_one/away/splf_access
 	name = "access marker (req_one: splf_access)"
 	req_one_access = list(/datum/access/away/splf_access::id)
 
-/obj/effect/map_effect/marker/access/req_all/splf_access
+/obj/effect/map_effect/marker/access/req_all/away/splf_access
 	name = "access marker (req_all: splf_access)"
 	req_access = list(/datum/access/away/splf_access::id)
 
@@ -437,11 +439,11 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 247
 	desc = "Nuclear Missile Silo Access"
 
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access
 	name = "access marker (req_one: nuclear_missile_silo_access)"
 	req_one_access = list(/datum/access/away/nuclear_missile_silo_access::id)
 
-/obj/effect/map_effect/marker/access/req_all/nuclear_missile_silo_access
+/obj/effect/map_effect/marker/access/req_all/away/nuclear_missile_silo_access
 	name = "access marker (req_all: nuclear_missile_silo_access)"
 	req_access = list(/datum/access/away/nuclear_missile_silo_access::id)
 
@@ -449,7 +451,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 248
 	desc = "Nuclear Missile Silo Access High Security"
 
-/obj/effect/map_effect/marker/access/req_one/nuclear_missile_silo_access_high
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access_high
 	name = "access marker (req_one: nuclear_missile_silo_access_high)"
 	req_one_access = list(/datum/access/away/nuclear_missile_silo_access_high::id)
 
@@ -468,14 +470,12 @@ ABSTRACT_TYPE(/datum/access/away)
 /datum/access/away/enviro_testing_facility_access_sec
 	id = 252
 	desc = "Env-Test Facility Zoya, Security Access"
-	id = 253
-	desc = "Himean Military Patrol Vessel"
 
-/obj/effect/map_effect/marker/access/req_one/enviro_testing_facility_access_sec
+/obj/effect/map_effect/marker/access/req_one/away/enviro_testing_facility_access_sec
 	name = "access marker (req_one: enviro_testing_facility_access_sec)"
 	req_one_access = list(/datum/access/away/enviro_testing_facility_access_sec::id)
 
-/obj/effect/map_effect/marker/access/req_all/enviro_testing_facility_access_sec
+/obj/effect/map_effect/marker/access/req_all/away/enviro_testing_facility_access_sec
 	name = "access marker (req_all: enviro_testing_facility_access_sec)"
 	req_access = list(/datum/access/away/enviro_testing_facility_access_sec::id)
 
@@ -487,7 +487,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 255
 	desc = "Decrepit Shipyard, Staff Access"
 
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff
 	name = "access marker (req_one: decrepit_shipyard_staff)"
 	req_one_access = list(/datum/access/away/decrepit_shipyard_staff::id)
 
@@ -495,14 +495,14 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 256
 	access_type = ACCESS_TYPE_CENTCOM
 
-/obj/effect/map_effect/marker/access/req_all/voidtamer_ship
+/obj/effect/map_effect/marker/access/req_all/away/voidtamer_ship
 	name = "access marker (req_all: voidtamer_ship)"
 	req_access = list(/datum/access/away/voidtamer_ship::id)
 
 /datum/access/away/abandoned_casino
 	id = 257
 
-/obj/effect/map_effect/marker/access/req_one/abandoned_casino
+/obj/effect/map_effect/marker/access/req_one/away/abandoned_casino
 	name = "access marker (req_one: abandoned_casino)"
 	req_one_access = list(/datum/access/away/abandoned_casino::id)
 
@@ -510,7 +510,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 258
 	desc = "Rhan-Cresh Charities', Highway Patrol Office Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_rhan_cresh
+/obj/effect/map_effect/marker/access/req_one/away/crevus_rhan_cresh
 	name = "access marker (req_one: crevus_rhan_cresh)"
 	req_one_access = list(/datum/access/away/crevus_rhan_cresh::id)
 
@@ -518,7 +518,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 259
 	desc = "Azaula Entertainment, Enforcer Office Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_azaula_enforcer
+/obj/effect/map_effect/marker/access/req_one/away/crevus_azaula_enforcer
 	name = "access marker (req_one: crevus_azaula_enforcer)"
 	req_one_access = list(/datum/access/away/crevus_azaula_enforcer::id)
 
@@ -526,7 +526,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 260
 	desc = "The Lock Hideout Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_the_lock
+/obj/effect/map_effect/marker/access/req_one/away/crevus_the_lock
 	name = "access marker (req_one: crevus_the_lock)"
 	req_one_access = list(/datum/access/away/crevus_the_lock::id)
 
@@ -534,7 +534,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 261
 	desc = "Keltra Zav Nikal, Casino Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_casino
+/obj/effect/map_effect/marker/access/req_one/away/crevus_casino
 	name = "access marker (req_one: crevus_casino)"
 	req_one_access = list(/datum/access/away/crevus_casino::id)
 
@@ -542,7 +542,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 262
 	desc = "Ane-Mart Staff Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_general_store
+/obj/effect/map_effect/marker/access/req_one/away/crevus_general_store
 	name = "access marker (req_one: crevus_general_store)"
 	req_one_access = list(/datum/access/away/crevus_general_store::id)
 
@@ -550,7 +550,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 263
 	desc = "Firearm Store Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_firearm_store
+/obj/effect/map_effect/marker/access/req_one/away/crevus_firearm_store
 	name = "access marker (req_one: crevus_firearm_store)"
 	req_one_access = list(/datum/access/away/crevus_firearm_store::id)
 
@@ -558,7 +558,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 264
 	desc = "NanoTrasen Pharmacy Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_nt_pharmacy
+/obj/effect/map_effect/marker/access/req_one/away/crevus_nt_pharmacy
 	name = "access marker (req_one: crevus_nt_pharmacy)"
 	req_one_access = list(/datum/access/away/crevus_nt_pharmacy::id)
 
@@ -566,7 +566,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 265
 	desc = "Artisan Shop Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_artisan_shop
+/obj/effect/map_effect/marker/access/req_one/away/crevus_artisan_shop
 	name = "access marker (req_one: crevus_artisan_shop)"
 	req_one_access = list(/datum/access/away/crevus_artisan_shop::id)
 
@@ -574,7 +574,7 @@ ABSTRACT_TYPE(/datum/access/away)
 	id = 266
 	desc = "Clothing Store Access"
 
-/obj/effect/map_effect/marker/access/req_one/crevus_clothing_store
+/obj/effect/map_effect/marker/access/req_one/away/crevus_clothing_store
 	name = "access marker (req_one: crevus_clothing_store)"
 	req_one_access = list(/datum/access/away/crevus_clothing_store::id)
 

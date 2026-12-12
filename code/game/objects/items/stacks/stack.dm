@@ -80,6 +80,15 @@
 /obj/item/stack/attack_self(mob/user)
 	list_recipes(user, recipes)
 
+/// Find the flooring this stack would install over exposed plating.
+/obj/item/stack/proc/get_build_flooring()
+	var/list/flooring_types = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
+	for(var/flooring_type in flooring_types)
+		var/singleton/flooring/candidate = flooring_types[flooring_type]
+		if(candidate.accepts_build_material(src))
+			return candidate
+	return null
+
 /obj/item/stack/proc/list_recipes(mob/user, recipes_sublist, var/datum/stack_recipe/sublist)
 	if(!recipes)
 		return
@@ -362,7 +371,7 @@
 			break
 
 /obj/item/stack/attack_hand(mob/user as mob)
-	if (user.get_inactive_hand() == src)
+	if (user.is_holding_offhand(src))
 		var/obj/item/stack/F = src.split(1)
 		if (F)
 			if (!user.can_use_hand())
@@ -380,7 +389,7 @@
 /obj/item/stack/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item/stack))
 		var/obj/item/stack/S = attacking_item
-		if (user.get_inactive_hand()==src)
+		if (src in user.get_inactive_held_items())
 			src.transfer_to(S, 1)
 		else
 			src.transfer_to(S)

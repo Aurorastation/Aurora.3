@@ -29,7 +29,6 @@
 	},
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/external/heph_cyclops/starboard{
@@ -124,6 +123,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 24;
 	pixel_y = 6
 	},
@@ -193,6 +193,7 @@
 /area/shuttle/cyclops_shuttle)
 "bC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -288,7 +289,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops/bathroom)
 "cv" = (
@@ -506,6 +507,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -541,7 +543,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops)
 "ec" = (
@@ -561,7 +563,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_captain)
 "ee" = (
@@ -706,6 +708,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28
 	},
@@ -780,6 +783,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28
 	},
@@ -1015,7 +1019,7 @@
 /obj/structure/closet/crate/secure/phoron,
 /obj/item/tank/phoron/shuttle,
 /obj/item/tank/phoron/shuttle,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/hephmining_ship/cyclops/cyclops_engineering)
 "iC" = (
@@ -1052,7 +1056,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_hangar)
 "iR" = (
@@ -1159,6 +1163,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -1286,7 +1291,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_captain)
 "lu" = (
@@ -1371,6 +1376,7 @@
 /area/hephmining_ship/cyclops/cyclops_hangar)
 "mb" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -1493,6 +1499,7 @@
 /area/hephmining_ship/cyclops/cyclops_kitchen)
 "nc" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -1598,7 +1605,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_bridge)
 "on" = (
@@ -1658,7 +1665,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops)
 "pc" = (
@@ -1748,7 +1755,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/cyclops_shuttle/shuttle{
@@ -1926,7 +1932,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops)
 "qU" = (
@@ -2078,7 +2084,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_engineering)
 "sJ" = (
@@ -2240,7 +2246,7 @@
 	name = "Bridge Blastdoor";
 	dir = 0
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/hephmining_ship/cyclops/cyclops_bridge)
 "ur" = (
@@ -2730,6 +2736,7 @@
 /area/hephmining_ship/cyclops/cyclops/bathroom)
 "yC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -2814,7 +2821,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_engineering)
 "yZ" = (
@@ -2840,7 +2847,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/cyclops_shuttle)
 "zi" = (
@@ -3423,7 +3430,6 @@
 "Dt" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -3522,6 +3528,7 @@
 /area/hephmining_ship/cyclops/cyclops_hangar)
 "Ev" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "freight_ship_sensor";
 	pixel_y = 26
@@ -3558,7 +3565,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops/bathroom)
 "EI" = (
@@ -3728,7 +3735,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_barracks)
 "Gs" = (
@@ -3878,7 +3885,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_starboard_thrust)
 "HM" = (
@@ -4120,7 +4127,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_port_thrust)
 "JE" = (
@@ -4194,7 +4201,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_barracks)
 "JQ" = (
@@ -4380,6 +4387,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/cyclops_shuttle/shuttle{
@@ -4556,7 +4564,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops/cyclops_vault)
 "ND" = (
@@ -4806,7 +4814,6 @@
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	id_tag = "airlock_cyclops_hangar";
 	pixel_y = -28;
-	dir = 1;
 	name = "Cyclops Shuttle docking port controller";
 	frequency = 1380
 	},
@@ -5275,7 +5282,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/operations{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/hephaestus,
+/obj/effect/map_effect/marker/access/req_one/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/hephmining_ship/cyclops)
 "VE" = (
@@ -5296,7 +5303,7 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/hatch/engineering,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/hephmining_ship/cyclops/cyclops_engineering)
 "VI" = (
@@ -5529,7 +5536,7 @@
 /obj/structure/machinery/computer/ship/helm/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark,
 /area/hephmining_ship/cyclops/cyclops_bridge)
 "YZ" = (
@@ -5647,7 +5654,7 @@
 "ZH" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/computer/ship/helm/terminal,
-/obj/effect/map_effect/marker/access/req_all/hephaestus,
+/obj/effect/map_effect/marker/access/req_all/away/hephaestus,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/cyclops_shuttle)
 "ZI" = (

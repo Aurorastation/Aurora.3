@@ -9,6 +9,17 @@
 	items = list()
 
 /datum/uplink_category/proc/can_view(obj/item/uplink/U)
+	if(!can_access(U))
+		return FALSE
+	for(var/datum/uplink_item/item in items)
+		if(item.can_view(U))
+			return TRUE
+	return FALSE
+
+// Kept separate from can_view so item checks do not recurse through the category's items.
+/datum/uplink_category/proc/can_access(obj/item/uplink/U)
+	if(!U)
+		return TRUE
 	if(LAZYLEN(restricted_antags))
 		for(var/antag_role in restricted_antags)
 			var/datum/antagonist/antag = GLOB.all_antag_types[antag_role]
@@ -16,10 +27,7 @@
 				return FALSE
 
 	if(!LAZYLEN(antag_roles))
-		for(var/datum/uplink_item/item in items)
-			if(item.can_view(U))
-				return TRUE
-		return FALSE
+		return TRUE
 
 	for(var/antag_role in antag_roles)
 		var/datum/antagonist/antag = GLOB.all_antag_types[antag_role]
@@ -76,8 +84,7 @@
 	name = "Specialised Items"
 
 /datum/uplink_category/ninja_modules
-	name = "Infiltration Items"
-	antag_roles = list(MODE_NINJA)
+	name = "Ninja Modules"
 
 /datum/uplink_category/gear_loadout
 	name = "Gear Loadout"

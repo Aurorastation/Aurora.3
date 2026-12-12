@@ -188,6 +188,34 @@ var/list/channel_to_radio_key = new
 		return "exclamation"
 	return "statement"
 
+/mob/living/proc/build_announcement_message(text)
+	RETURN_TYPE(/datum/say_message)
+	if(stat || silent || !istext(text))
+		return
+	text = formalize_text(trim(html_encode(STRIP_HTML_FULL(text, MAX_MESSAGE_LEN))))
+	if(!length(text))
+		return
+	var/datum/say_message/message = build_say_message(text)
+	if(!length(message.segments))
+		return
+	for(var/datum/say_segment/segment as anything in message.segments)
+		if(!can_speak(segment.language) || (segment.language.flags & (SIGNLANG | HIVEMIND)))
+			return
+		if(ishuman(src))
+			var/mob/living/carbon/human/human = src
+			if(!human.species.can_speak(human, segment.language, segment.text))
+				return
+	message.message_range = world.view
+	message.whisper = paralysis || InStasis()
+	var/datum/language/primary = message.segments[1].language
+	if(copytext(message.segments[1].text, 1, 2) == "%")
+		message.segments[1].text = copytext(message.segments[1].text, 2)
+		if(primary?.sing_verb)
+			message.singing = TRUE
+			message.sing_note = pick("\u2669", "\u266A", "\u266B")
+	if(prepare_say_message(message, FALSE, list()) != SAY_PREPARE_CONTINUE || QDELETED(src))
+		return
+	return message
 
 /mob/living/finalize_say_message(datum/say_message/msg, skip_edit = FALSE)
 	if(!skip_edit)

@@ -35,6 +35,8 @@
 	var/noslice = FALSE
 	/// The armor of this object, turned into an armor component.
 	var/list/armor
+	/// Whether ambient fire damages this object's health through its material's melting point.
+	var/uses_material_fire_damage = TRUE
 	/// Set to TRUE when shocked by the tesla ball, to not repeatedly shock the object.
 	var/being_shocked = FALSE
 
@@ -61,31 +63,6 @@
 
 	/// The sound this tool makes in surgery.
 	var/surgerysound
-
-	/* START BUCKLING VARS */
-	/// A list of things that can buckle to this atom.
-	var/list/can_buckle
-	/// If the buckled atom can move, and thus face directions.
-	var/buckle_movable = 0
-	/// The direction forced on a buckled atom.
-	var/buckle_dir = 0
-	/// Causes bed-like behavior, forces mob.lying = buckle_lying if != -1.
-	var/buckle_lying = -1
-	/// Require people to be handcuffed before being able to buckle. eg: pipes.
-	var/buckle_require_restraints = 0
-	/// The atom buckled to us.
-	var/atom/movable/buckled = null
-	/**
-	* Stores the original layer of a buckled atom.
-	*
-	* Set in `/obj/proc/buckle` when the atom's layer is adjusted.
-	*
-	* Used in `/unbuckle()` to restore the original layer.
-	*/
-	var/buckled_original_layer = null
-	/// How much extra time to buckle someone to this object.
-	var/buckle_delay = 0
-	/* END BUCKLING VARS */
 
 	/* START ACCESS VARS */
 	/// Required access.
@@ -126,6 +103,32 @@
 
 	/// Allow overriding rad resistance.
 	var/rad_resistance_modifier = 1
+
+/obj/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	if(SSpersistence.map_supports_persistence)
+		var/persistence_hint = get_persistence_hint()
+		if(persistence_hint)
+			. += persistence_hint
+
+/// Override to describe a persistence mechanic, including how to enable or disable it.
+/// Tracked objects without a specific description still receive a marker.
+/obj/proc/get_persistence_hint()
+	if(persistent_objects_track_active)
+		return persistence_hint("This object remains available between rounds when left aboard the SCCV Horizon.")
+
+/// Shared calendar marker and tooltip for both persistent objects and persistent machine stock.
+/obj/proc/persistence_hint(description, expiration_days = null, refreshes_each_round = FALSE)
+	if(isnull(expiration_days))
+		expiration_days = persistent_objects_expiration_time_days
+	var/duration = "[expiration_days] day[(expiration_days != 1) ? "s" : ""]"
+	var/label = "<i class='fa-solid [FA_ICON_CALENDAR_DAYS]'></i> [duration]"
+	var/expiration_description
+	if(refreshes_each_round)
+		expiration_description = "The expiry timer resets whenever this stock is saved at round end. It only expires after [duration] without a round-end save, so it can carry over indefinitely during regular rounds."
+	else
+		expiration_description = "The expiry timer starts when first saved and resets when the saved contents or location change. It expires after [duration] without such an update, rather than after a fixed total lifetime."
+	return SPAN_TOOLTIP("This is a persistence mechanic. [description] [expiration_description]", label)
 
 /obj/Initialize(mapload, ...)
 	. = ..()
@@ -465,3 +468,6 @@
  */
 /obj/proc/persistent_objects_apply_content(content, x, y, z)
 	return
+
+/obj/get_object_size()
+	return w_class

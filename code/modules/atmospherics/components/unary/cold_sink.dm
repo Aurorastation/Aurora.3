@@ -80,6 +80,7 @@
 	ui_interact(user)
 
 /obj/structure/machinery/atmospherics/unary/freezer/attack_hand(mob/user)
+	. = ..()
 	ui_interact(user)
 
 /obj/structure/machinery/atmospherics/unary/freezer/ui_interact(mob/user, var/datum/tgui/ui)
@@ -117,10 +118,14 @@
 			update_icon()
 			. = TRUE
 		if("temp")
+			if(!check_atmos_machine_config(usr, src))
+				return TRUE
 			var/amount = text2num(params["temp"])
 			set_temperature = between(0, amount, 1000)
 			. = TRUE
 		if("setPower") //setting power to 0 is redundant anyways
+			if(!check_atmos_machine_config(usr, src))
+				return TRUE
 			var/new_setting = between(0, text2num(params["setPower"]), 100)
 			set_power_level(new_setting)
 			. = TRUE

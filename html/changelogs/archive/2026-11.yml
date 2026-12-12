@@ -428,3 +428,33 @@
       categories.
   - bugfix: Dirty bombs no longer place radioactive goo on turfs blocked by walls
       or solid obstacles.
+2026-11-30:
+  Casper3667:
+  - bugfix: Characters can now be thrown over tables, and characters standing on a
+      reinforced table can walk to other parts of the table.
+  - rscadd: Sufficiently strong characters can now throw other characters through
+      regular and reinforced glass panes, windoors, and full windows, with stronger
+      glass requiring more lift capacity.
+  - rscadd: If a window breaks from a character being thrown into them, it won't stop
+      their movement.
+  DreamySkrell:
+  - rscadd: Adds tag-based loadout.
+  - rscdel: Kills category-based loadout.
+  Fenodyree:
+  - qol: Added a stack of plastic to the machinist and a stack of plastic and alluminium
+      to research.
+  Hellfirejag:
+  - rscadd: Antagonists and Offships are now offered a one-time use of a special Skills
+      menu with bonus points.
+  TheGreyWolf:
+  - bugfix: Fixed the inability to use notepads and journals.
+  - rscadd: Expanded the autolathe with additional tools, empty tanks and toolboxes,
+      evidence supplies, payment and scanning devices, departmental radios, dinnerware,
+      and plastic and steel cutlery.
+  - rscadd: Expanded the protolathe with field and communications equipment, common-channel
+      encryption keys, keyless headset variants, medical devices, standard firing
+      pins, and empty departmental PDA chassis.
+  - rscadd: Added the medical and security HUD eyewear styles available through the
+      standard loadout selections to the protolathe, including HUD patches and goggles.
+  - qol: Separated autolathe devices from components and grouped printable kitchen
+      equipment under the existing Dinnerware category.

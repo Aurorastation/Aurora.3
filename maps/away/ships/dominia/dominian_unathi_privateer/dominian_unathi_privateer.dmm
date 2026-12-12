@@ -188,7 +188,7 @@
 	name = "Captain's Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/starboardhall)
 "bm" = (
@@ -223,7 +223,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/janitor)
 "bJ" = (
@@ -291,7 +291,7 @@
 /obj/structure/machinery/door/airlock/medical{
 	name = "Operating Theatre"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/dominian_unathi/med)
 "cs" = (
@@ -655,7 +655,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -717,7 +717,7 @@
 	name = "Temple of The Holy Tribunal";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/chapel)
 "fx" = (
@@ -876,10 +876,12 @@
 /area/ship/dominian_unathi/dock)
 "gB" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -1242,7 +1244,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/bridge)
 "jK" = (
@@ -1421,7 +1423,7 @@
 	name = "Primary Ship Armament";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/starboardhall)
 "le" = (
@@ -1646,7 +1648,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/dominian_unathi/med)
 "mF" = (
@@ -1672,7 +1674,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -1835,7 +1837,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -2038,7 +2040,7 @@
 	name = "Fighter Bay";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_unathi/hangar)
 "pe" = (
@@ -2171,7 +2173,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_unathi/engineering)
 "qg" = (
@@ -2426,6 +2428,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 25
 	},
@@ -2438,6 +2441,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 20
 	},
@@ -2464,7 +2468,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -2517,7 +2521,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/pods)
 "rV" = (
@@ -2820,10 +2824,12 @@
 	frequency = 2126
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -3004,7 +3010,7 @@
 	name = "Battle Bridge";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/cic)
 "vi" = (
@@ -3450,7 +3456,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/bridge)
 "yG" = (
@@ -3512,7 +3518,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_unathi/engineering)
 "zb" = (
@@ -3616,7 +3622,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/bridgefoyer)
 "zW" = (
@@ -3784,7 +3790,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -3852,7 +3858,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -4192,7 +4198,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/dock)
 "Dd" = (
@@ -4281,7 +4287,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/bridgefoyer)
 "Dx" = (
@@ -4324,6 +4330,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "kazhkz_shuttle_dock";
 	pixel_y = 28
@@ -4463,7 +4470,7 @@
 	name = "Engineering"
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_unathi/engineering)
 "EO" = (
@@ -4644,7 +4651,7 @@
 	dir = 4;
 	name = "Ammunition Storage"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/dominian_unathi)
 "FK" = (
@@ -4864,7 +4871,7 @@
 	name = "Mess Hall";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/canteen)
 "GW" = (
@@ -4958,7 +4965,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/dominian_unathi)
 "HA" = (
@@ -5195,7 +5202,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -5426,7 +5433,7 @@
 	name = "Fighter Bay";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/eva)
 "KT" = (
@@ -5643,7 +5650,7 @@
 	name = "Crew Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/starboardhall)
 "Mn" = (
@@ -5796,7 +5803,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -5834,6 +5841,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -5843,6 +5851,7 @@
 	frequency = 2222
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -5938,7 +5947,7 @@
 /obj/structure/machinery/computer/ship/targeting{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/gun)
 "Pj" = (
@@ -6028,7 +6037,7 @@
 	name = "Treasure Room";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/starboardhall)
 "Qd" = (
@@ -6417,12 +6426,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = 6
 	},
@@ -6449,7 +6456,7 @@
 	name = "Equipment Storage";
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/dominian_unathi/med)
 "SM" = (
@@ -6510,7 +6517,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -6553,7 +6560,7 @@
 	dir = 4;
 	pixel_x = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/bridge)
 "Tk" = (
@@ -6619,7 +6626,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Armory & Munitions"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/armory)
 "TE" = (
@@ -6690,12 +6697,10 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -22;
 	pixel_x = 6
 	},
@@ -6818,7 +6823,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Reactor"
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_unathi/engineering)
 "Vc" = (
@@ -7307,7 +7312,7 @@
 	name = "Armory & Munitions";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/starboardhall)
 "XV" = (
@@ -7321,7 +7326,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -7402,7 +7407,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
@@ -7464,7 +7468,7 @@
 /obj/structure/machinery/computer/ship/targeting{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/imperial_fleet_voidsman_ship,
+/obj/effect/map_effect/marker/access/req_all/away/imperial_fleet_voidsman_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/dominian_unathi)
 "YH" = (
@@ -7490,7 +7494,7 @@
 	req_one_access = list(212)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -7498,7 +7502,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -24;
 	pixel_y = -6
 	},
@@ -7540,7 +7544,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
 	pixel_y = -21;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "nav_dominian_unathi_dock";

@@ -187,7 +187,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/atmos)
 "bA" = (
@@ -485,7 +485,7 @@
 	dir = 4;
 	name = "EVA Storage"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/eva)
 "eq" = (
@@ -622,7 +622,7 @@
 /obj/random/finances,
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "fL" = (
@@ -1039,7 +1039,7 @@
 /obj/structure/machinery/door/airlock/security{
 	name = "Security Unit Storage"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "jy" = (
@@ -1355,7 +1355,7 @@
 /obj/random/finances,
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "nR" = (
@@ -1379,7 +1379,7 @@
 	specialfunctions = 4
 	},
 /obj/structure/machinery/light,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "og" = (
@@ -1493,7 +1493,7 @@
 /obj/structure/machinery/door/airlock/service{
 	name = "Cryogenics"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/cryo)
 "pj" = (
@@ -1565,7 +1565,7 @@
 	dir = 4;
 	name = "Port Nacelle"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/portthrust)
 "pM" = (
@@ -1912,7 +1912,7 @@
 	dir = 4;
 	name = "Cafeteria"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/kitchen)
 "tJ" = (
@@ -1954,7 +1954,7 @@
 /obj/random/finances,
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "ug" = (
@@ -2413,7 +2413,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/forehall)
 "yO" = (
@@ -2498,7 +2498,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Reactor Array"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/engi)
 "zG" = (
@@ -2586,7 +2586,7 @@
 	name = "Captain's Office";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/captain)
 "Ap" = (
@@ -2616,7 +2616,7 @@
 /obj/structure/machinery/door/airlock/security{
 	name = "Armory"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "AL" = (
@@ -2625,7 +2625,7 @@
 /obj/structure/machinery/door/airlock/security{
 	name = "Security Unit Storage"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "AM" = (
@@ -3220,7 +3220,7 @@
 	dir = 4;
 	name = "Engineering"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/engi)
 "Ga" = (
@@ -3285,7 +3285,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Thrusters"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/afthall)
 "GV" = (
@@ -3369,7 +3369,7 @@
 	color = "#4B7A73";
 	dir = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/airless,
 /area/idris_wreck/central)
 "HI" = (
@@ -3981,7 +3981,7 @@
 /obj/random/vault_weapon,
 /obj/random/finances,
 /obj/random/finances,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "ML" = (
@@ -4116,7 +4116,7 @@
 	dir = 4;
 	name = "Cryogenics"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/cryoentrance)
 "Pb" = (
@@ -4201,7 +4201,7 @@
 	dir = 4;
 	name = "Starboard Nacelle"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/mainthall)
 "PU" = (
@@ -4491,7 +4491,7 @@
 /obj/random/rig_module,
 /obj/random/rig_module,
 /obj/random/rig_module,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "Si" = (
@@ -4568,7 +4568,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Captain's Quarters"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/captain)
 "SQ" = (
@@ -4720,7 +4720,7 @@
 /obj/structure/machinery/door/airlock/glass_command{
 	name = "Central Ring"
 	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/central)
 "UH" = (
