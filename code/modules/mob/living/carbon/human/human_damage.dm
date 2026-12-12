@@ -341,9 +341,9 @@
 	if(!limb_count)
 		return
 
-	var/brute_remaining = 10
+	var/brute_remaining = 50
 	var/limbs_remaining = limb_count
-	var/pain_per_limb = 20 / limb_count
+	var/pain_per_limb = 50 / limb_count
 	for(var/obj/item/organ/external/limb in limbs)
 		// Limb damage rounds to tenths. Distribute the rounding difference across the remaining limbs.
 		var/brute_share = round(brute_remaining / limbs_remaining, 0.1)
