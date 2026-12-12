@@ -144,6 +144,12 @@
 		if(H.glasses)
 			H.glasses.glasses_examine_atom(src, H)
 
+	var/datum/component/armor/armor_comp = GetComponent(/datum/component/armor)
+	if(istype(armor_comp))
+		for(var/damage_type in armor_comp.armor_values)
+			if(armor_comp.armor_values[damage_type] > 0)
+				. += SPAN_NOTICE("* It has [SPAN_BOLD("[armor_comp.armor_values[damage_type]]")] pips against [SPAN_BOLD(damage_type)] damage.")
+
 /// Preview displayed next to the name in the examine box.
 /atom/proc/get_examine_icon_html(mob/user)
 	return icon2html(src, user)

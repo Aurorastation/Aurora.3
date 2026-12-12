@@ -18,9 +18,28 @@
 /obj/item/clothing/suit/armor/carrier/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	. = ..()
 	if(plate)
-		. += SPAN_NOTICE("It has an armor plate slotted in.")
+		examine_armor_plate(user)
 	else
 		. += SPAN_NOTICE("It does not have an armour plate slotted in.")
+
+/obj/item/clothing/suit/armor/carrier/proc/examine_armor_plate(mob/user)
+	if(!plate)
+		return
+	if(plate.plate_flags & ARMOUR_PLATE_BROKEN)
+		. += SPAN_DANGER("The [SPAN_DANGER("[plate]")] is [SPAN_BOLD("SHATTERED")] and will not provide any protection!")
+	else
+		. += SPAN_NOTICE("The [SPAN_NOTICE("[plate]")] looks to be [get_armor_plate_status(plate.get_integrity())].")
+
+/obj/item/clothing/suit/armor/carrier/proc/get_armor_plate_status(integrity_percentage)
+	switch(integrity_percentage)
+		if(0 to 25)
+			return "significantly damaged"
+		if(26 to 50)
+			return "damaged"
+		if(51 to 75)
+			return "moderately damaged"
+		if(76 to 100)
+			return "in good condition"
 
 /obj/item/clothing/suit/armor/carrier/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()

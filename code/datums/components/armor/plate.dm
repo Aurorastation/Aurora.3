@@ -1,6 +1,4 @@
 /datum/component/armor/plate
-	under_armor_mult = 0.1
-	over_armor_mult = 1.5
 	full_block_message = "Your armor plate blocks the blow!"
 	partial_block_message = "Your armor plate softens the blow!"
 
@@ -9,8 +7,8 @@
 	/// A list of recorded shots taken, for LARP.
 	var/list/recorded_hits
 	/// How fast armor degrades with blocked damage.
-	var/armor_degradation_coef = 0.5
-	/// The effectiveness of our blocking. All armour is multiplied by this value. Degrades as it's hit by [coef * damage_taken].
+	var/armor_degradation_coef = 1
+	/// The effectiveness of our blocking.
 	var/effectiveness = 1
 
 /datum/component/armor/plate/Initialize(list/armor, armor_type, hidden)
@@ -25,19 +23,14 @@
 	plate = null
 	return ..()
 
-/datum/component/armor/plate/on_blocking(damage, damage_type, damage_flags, armor_pen, blocked)
-	var/damage_taken
-	if(blocked)
-		damage_taken = damage * (1 - blocked)
-	else
-		damage_taken = damage
-	plate.add_true_damage(damage_taken * armor_degradation_coef)
+/datum/component/armor/plate/on_blocking(damage, damage_type, damage_flags, penetration_pips, blocked)
+	plate.add_true_damage(damage * armor_degradation_coef)
 	effectiveness = plate.health / plate.maxhealth
+	to_chat(parent, SPAN_HIGHDANGER("Your armor plate is damaged! It is now at [floor(effectiveness * 100)]% effectiveness."))
 	if(plate.health <= 0 && !(plate.plate_flags & ARMOUR_PLATE_BROKEN))
 		var/mob/M = parent
+		M.balloon_alert(M, "PLATE SHATTERED!")
 		to_chat(M, SPAN_HIGHDANGER("Your [plate] shatters!"))
 		plate.plate_flags |= ARMOUR_PLATE_BROKEN
 		playsound(M, 'sound/effects/synth_armor_break.ogg', 50) //todomatt new sound (or maybe just rename this one?)
 
-/datum/component/armor/plate/get_value(key)
-	return round(..() * effectiveness, 1)
