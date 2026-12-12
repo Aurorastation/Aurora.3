@@ -970,7 +970,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 /obj/item/gun/equipped(mob/living/user, slot, initial = FALSE)
 	. = ..()
-	if(istype(user) && (slot == slot_l_hand || slot == slot_r_hand))
+	if(istype(user) && (src in user.get_held_items()))
 		set_gun_user(user)
 	else
 		set_gun_user(null)

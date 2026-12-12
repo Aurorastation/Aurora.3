@@ -69,11 +69,11 @@
 	else
 		hints += "Drag it onto yourself to undeploy it."
 
-// Equipped signals are sent for both hands and other inventory slots.
+// Equipped signals are sent for all hands and other inventory slots.
 /datum/component/deployable_item/proc/register_for_deploy_signal(obj/item/item_equipped, mob/user, slot)
 	SIGNAL_HANDLER
 	unregister_signals()
-	if(slot != slot_l_hand && slot != slot_r_hand)
+	if(!(item_equipped in user.get_held_items()))
 		return
 	deploy_user = WEAKREF(user)
 	RegisterSignal(user, COMSIG_MOB_CLICKON, PROC_REF(deploy))
