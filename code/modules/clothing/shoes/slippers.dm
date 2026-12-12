@@ -1,6 +1,7 @@
 /obj/item/clothing/shoes/slippers
 	name = "bunny slippers"
 	desc = "Fluffy!"
+	maxhealth = 150
 	icon = 'icons/obj/item/clothing/shoes/slippers.dmi'
 	icon_state = "slippers"
 	item_state = "slippers"

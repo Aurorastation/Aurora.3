@@ -386,7 +386,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 			balloon_alert(user, "already has a suppressor!")
 			return
 
-		if(user.l_hand != S && user.r_hand != S)
+		if(!user.is_holding(attacking_item))
 			balloon_alert(user, "not in hand!")
 			return
 
@@ -414,8 +414,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 /obj/item/gun/projectile/unique_action(mob/user)
 	if(!persistent_chamber)
 		return
-
-	if(user.get_active_hand() != src || user.next_move > world.time || use_check_and_message(user, USE_FORCE_SRC_IN_USER))
+	if(user.get_active_hand() != src || use_check_and_message(user, USE_FORCE_SRC_IN_USER))
 		return
 	if(chamber_firing)
 		return
@@ -428,12 +427,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	var/turf/drop_turf = get_turf(src)
 	if(!drop_turf)
 		return
-	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
+	balloon_alert_to_viewers("*rack*")
 	eject_chambered_casing(user, drop_turf)
 	chamber_locked_open = FALSE
 	feed_chamber()
-	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
-	balloon_alert_to_viewers("*rack*")
 	update_maptext()
 	update_icon()
 
@@ -474,7 +472,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 		playsound(extracted, extracted.drop_sound, 30, TRUE)
 
 /obj/item/gun/projectile/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		unload_ammo(user, allow_dump=0)
 	else
 		return ..()
@@ -490,8 +488,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	ejected_magazine.forceMove(get_turf(src))
 	if(user)
 		user.visible_message(
-			"[ammo_magazine] falls out and clatters on the floor!",
-			SPAN_NOTICE("[ammo_magazine] falls out and clatters on the floor!")
+			"[ejected_magazine] falls out and clatters on the floor!",
+			SPAN_NOTICE("[ejected_magazine] falls out and clatters on the floor!")
 			)
 	playsound(user || src, ejected_magazine.eject_sound, 40, FALSE)
 	ejected_magazine.update_icon()

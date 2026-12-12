@@ -1,5 +1,5 @@
 /obj/item/clothing/suit/storage/toggle/labcoat/tajaran
-	name = "people's republic medical coat"
+	name = "\improper People's Republic medical coat"
 	desc = "A sterile insulated coat made of leather stitched over fur."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "medcoat"
@@ -13,7 +13,7 @@
 	and colorful dress wearing \"Flapper\" variety of clothing."
 
 /obj/item/clothing/suit/storage/toggle/tajaran/wool
-	name = "adhomian wool coat"
+	name = "\improper Adhomian wool coat"
 	desc = "An adhomian coat, this one is a design commonly found among the Rhazar'Hrujmagh people."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "zhan_coat"
@@ -53,7 +53,7 @@
 	and colorful dress wearing \"Flapper\" variety of clothing."
 
 /obj/item/clothing/suit/storage/toggle/tajaran/consular
-	name = "people's republic consular coat"
+	name = "\improper People's Republic consular coat"
 	desc = "An olive drab canvas coat used by the Diplomatic Service of the People's Republic of Adhomai. Based upon the same pattern of \
 	coats utilized by the Officer Corps, the Diplomatic Service coat simplifies the button pattern as the Service requires less security \
 	against the winds and cold of Adhomai."
@@ -67,7 +67,7 @@
 	partners, Consulars are typically expected to assist in intelligence gathering."
 
 /obj/item/clothing/suit/storage/toggle/tajaran/consular/dpra
-	name = "democratic people's republic consular coat"
+	name = "\improper Democratic People's Republic consular coat"
 	desc = "A black and white canvas coat used by the Diplomatic Service of the Democratic People's Republic of Adhomai. These coats are \
 	commonly repurposed Hadiist coats left over by the Second Revolution. Due to the DPRA's stance on foreign affairs, little thought is \
 	placed into producing domestic models."
@@ -78,7 +78,7 @@
 	or otherwise, the Democratic Republic maintains a small diplomatic service focused entirely on Tajaran communities and little else."
 
 /obj/item/clothing/suit/storage/toggle/tajaran/consular/nka
-	name = "new kingdom consular coat"
+	name = "\improper New Kingdom consular coat"
 	desc = "A blue and gold coat used by the Diplomatic Service of the New Kingdom of Adhomai. These coats have only been issued in the \
 	past decade as the New Kingdom's economy begins to recover. With the focus on the image of the Kingdom's diplomatic staff, commoners \
 	and nobles alike share the same coat when representing the Kingdom abroad."
@@ -92,7 +92,7 @@
 ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 
 /obj/item/clothing/suit/storage/tajaran/messa
-	name = "sun sister robe"
+	name = "\improper Sun Sister robe"
 	desc = "A robe worn by the female priests of the S'rand'Marr religion."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "messarobes"
@@ -106,7 +106,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	allowed = list(/obj/item/tank/emergency_oxygen,/obj/item/storage/bible,/obj/item/nullrod,/obj/item/reagent_containers/food/drinks/bottle/holywater)
 
 /obj/item/clothing/suit/storage/tajaran/matake
-	name = "Mata'ke priest mantle"
+	name = "\improper Mata'ke priest mantle"
 	desc = "A mantle worn by the priests of Mata'ke."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "matakecoat"
@@ -120,7 +120,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	allowed = list(/obj/item/tank/emergency_oxygen,/obj/item/storage/bible,/obj/item/nullrod,/obj/item/reagent_containers/food/drinks/bottle/holywater)
 
 /obj/item/clothing/suit/storage/tajaran/azubarre
-	name = "Azubarre priest robes"
+	name = "\improper Azubarre priest robes"
 	desc = "Large and fancy robes worn by the priests of Azubarre."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "azubarre"
@@ -133,7 +133,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	allowed = list(/obj/item/tank/emergency_oxygen,/obj/item/storage/bible,/obj/item/nullrod,/obj/item/reagent_containers/food/drinks/bottle/holywater)
 
 /obj/item/clothing/suit/storage/tajaran/raskara
-	name = "raskariim robes"
+	name = "\improper Raskariim robes"
 	desc = "Sinister robes worn by the members of the cult of Raskara."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "raskarasuit"
@@ -168,7 +168,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	min_cold_protection_temperature = null
 
 /obj/item/clothing/suit/storage/hooded/tajaran/priest
-	name = "sun priest robe"
+	name = "\improper Sun Priest robe"
 	desc = "A robe worn by male priests of the S'rand'marr religion."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "priestrobe"
@@ -182,7 +182,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	in temporary cease-fires from all sides."
 
 /obj/item/clothing/suit/storage/hooded/tajaran/surgery
-	name = "adhomian surgeon garb"
+	name = "\improper Adhomian surgeon garb"
 	desc = "An utilitarian Adhomian surgeon's garb, with its design hardly changed from the First Revolution."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "tajscrubs"
@@ -199,7 +199,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 		)
 
 /obj/item/clothing/head/winterhood/hoodie/taj_scrubs
-	name = "adhomian surgeon mask"
+	name = "\improper Adhomian surgeon mask"
 	desc = "A surgical mask attached to a surgeon garb."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "tajscrubs_hood"
@@ -215,7 +215,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	)
 
 /obj/item/clothing/suit/storage/hooded/tajaran/amohda
-	name = "amohdan cloak"
+	name = "\improper Amohdan cloak"
 	desc = "Originally used by the Amohdan swordsmen before the First Revolution, this cloak is now commonly worn by the island population."
 	icon_state = "amohda_cloak"
 	item_state = "amohda_cloak"
@@ -227,7 +227,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = 0
 
 /obj/item/clothing/suit/storage/hooded/tajaran/winter
-	name = "adhomian winter cloak"
+	name = "\improper Adhomian winter cloak"
 	desc = "A simple wool cloak used during the early days of the lesser winter."
 	icon_state = "winter_cloak"
 	item_state = "winter_cloak"
@@ -242,7 +242,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	min_cold_protection_temperature = WINTER_MIN_COLD_PROTECTION_TEMPERATURE
 
 /obj/item/clothing/suit/storage/hooded/tajaran/royalist
-	name = "adhomian royalist cloak"
+	name = "\improper Adhomian royalist cloak"
 	desc = "An Adhomian cloak with an asymmetric design. The symbol of the New Kingdom of Adhomai is at its back."
 	icon_state = "royalist_cloak"
 	item_state = "royalist_cloak"
@@ -252,14 +252,14 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = 0
 
 /obj/item/clothing/suit/storage/hooded/tajaran/maroon
-	name = "adhomian maroon cloak"
+	name = "\improper Adhomian maroon cloak"
 	desc = "A simple maroon colored Adhomian cloak."
 	icon_state = "maroon_cloak"
 	item_state = "maroon_cloak"
 	flags_inv = 0
 
 /obj/item/clothing/suit/storage/hooded/tajaran/fancy
-	name = "fancy adhomian cloak"
+	name = "fancy Adhomian cloak"
 	desc = "A fancy black Adhomian cloak."
 	icon_state = "hb_cloak"
 	item_state = "hb_cloak"
@@ -275,7 +275,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	has_accents = TRUE
 
 /obj/item/clothing/suit/storage/hooded/tajaran/colorable/fancy
-	name = "fancy adhomian cloak"
+	name = "fancy Adhomian cloak"
 	desc = "A fancy Adhomian cloak."
 	icon_state = "hb_cloak_colorable"
 	item_state = "hb_cloak_colorable"
@@ -283,7 +283,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = 0
 
 /obj/item/clothing/suit/storage/hooded/tajaran/colorable/royal
-	name = "adhomian royal cloak"
+	name = "\improper Adhomian royal cloak"
 	desc = "An Adhomian cloak with an asymmetric design."
 	icon_state = "royal_cloak_colorable"
 	item_state = "royal_cloak_colorable"
@@ -291,7 +291,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = 0
 
 /obj/item/clothing/suit/storage/hooded/tajaran/colorable/amohda
-	name = "amohdan cloak"
+	name = "\improper Amohdan cloak"
 	desc = "Originally used by the Amohdan swordsmen before the First Revolution, this cloak is now commonly worn by the island population."
 	icon_state = "amohda_cloak_colorable"
 	item_state = "amohda_cloak_colorable"
@@ -303,7 +303,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = 0
 
 /obj/item/clothing/suit/armor/amohda
-	name = "amohdan swordsman armor"
+	name = "\improper Amohdan swordsman armor"
 	desc = "A suit of armor used by the traditional warriors of Amohda."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "amohdan_armor"
@@ -402,7 +402,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	)
 
 /obj/item/clothing/suit/storage/tajaran/pra_jacket
-	name = "hadiist surplus jacket"
+	name = "\improper Hadiist surplus jacket"
 	desc = "An olive surplus jacket worn by the forces of the Grand People's Army."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "greenservice"
@@ -424,7 +424,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	allowed = list(/obj/item/gun/projectile/shotgun/pump/rifle, /obj/item/ammo_magazine/boltaction/adhomai, /obj/item/ammo_magazine/a68, /obj/item/gun/projectile/automatic/rifle/adhomian, /obj/item/flashlight)
 
 /obj/item/clothing/suit/storage/tajaran/dpra_jacket
-	name = "al'mariist jacket"
+	name = "\improper Al'mariist jacket"
 	desc = "A jacket based on the Liberation Army's old equipment."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "dpra_jacket"
@@ -472,7 +472,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	item_state = "finecoat_blue"
 
 /obj/item/clothing/suit/storage/tajaran/nka_merchant_navy
-	name = "her majesty's mercantile flotilla captain coat"
+	name = "\improper Her Majesty's Mercantile Flotilla captain coat"
 	desc = "A fancy coat worn by captains of the New Kingdom's mercantile navy. It offers extra protection against space wind."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "capjacket"
@@ -480,12 +480,13 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	contained_sprite = TRUE
 
 /obj/item/clothing/suit/storage/tajaran/hunting
-	name = "adhomian hunting coat"
+	name = "\improper Adhomian hunting coat"
 	desc = "A coat made of adhomian pelts. Commonly used by hunters."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "hunter_coat"
 	item_state = "hunter_coat"
 	contained_sprite = TRUE
+	default_material = MATERIAL_HIDE
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 	cold_protection = UPPER_TORSO|LOWER_TORSO|ARMS
 	min_cold_protection_temperature = MODERATE_MIN_COLD_PROTECTION_TEMPERATURE
@@ -501,7 +502,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	allowed = list(/obj/item/grenade/dynamite, /obj/item/melee/whip, /obj/item/gun/projectile/revolver, /obj/item/pickaxe)
 
 /obj/item/clothing/suit/storage/tajaran/pra_cop
-	name = "PRA NPD jacket"
+	name = "\improper PRA NPD jacket"
 	desc = "A warm and thick jacket with the markings of the PRA national police department."
 	desc_extended = "The National Police Department is the largest and best equipped police force on Adhomai. \
 	Responsible for law enforcement in the People's Republic, the olive drab uniforms and polished badges have maintained peace and order, \

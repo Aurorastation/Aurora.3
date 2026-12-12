@@ -115,6 +115,8 @@
 			: FALSE)\
 		: FALSE)
 #define HAS_TRAIT_NOT_FROM(target, trait, source) (target.status_traits ? (target.status_traits[trait] ? (length(target.status_traits[trait] - source) > 0) : FALSE) : FALSE)
+/// Returns a list of trait sources for this trait.
+#define GET_TRAIT_SOURCES(target, trait) (target.status_traits?[trait] || list())
 
 // common trait sources
 #define TRAIT_GENERIC "generic"
@@ -122,6 +124,7 @@
 #define DISABILITY_TRAIT "disability"
 
 #define TRAIT_SOURCE_INHERENT "t_s_inherent"
+#define TRAIT_SOURCE_FLOORING "t_s_flooring"
 /// cannot be removed without admin intervention
 #define ROUNDSTART_TRAIT "roundstart"
 #define CULTURE_TRAIT "culture"
@@ -232,3 +235,8 @@
 #define TRAIT_SOURCE_MOB_CATEGORY "mob_category"
 /// All "Space Fauna" EG: Space Carp
 #define TRAIT_MC_SPACE_FAUNA "space_fauna"
+
+/// Gloves give you an instant aggressive grab
+#define TRAIT_AGGRESSIVE_GRAB "aggressive_grab"
+/// All living plant/fungal fauna EG: Pine Trees, Walking Mushrooms, Killer Tomatoes
+#define TRAIT_MC_PLANT "plant_fauna"

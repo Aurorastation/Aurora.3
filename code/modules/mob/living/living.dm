@@ -1,13 +1,3 @@
-//mob verbs are faster than object verbs. See mob/verb/examine.
-/mob/living/verb/pulled(atom/movable/atom_movable as mob|obj in oview(1))
-	set name = "Pull"
-	set category = "Object"
-
-	if(atom_movable.Adjacent(src))
-		src.start_pulling(atom_movable)
-
-	return
-
 /mob/living/_pointed(atom/pointing_at)
 	if(src.stat || src.restrained())
 		return FALSE
@@ -21,7 +11,7 @@
 
 /mob/living/drop_from_inventory(var/obj/item/item, var/atom/target, update_icons = TRUE, force = FALSE)
 	. = ..()
-	if(item?.GetID())
+	if(isobj(item) && item.GetID())
 		BITSET(hud_updateflag, ID_HUD) //If we drop our ID, update ID HUD
 
 /mob/living/carbon/drop_from_inventory(obj/item/W, atom/target, update_icons = TRUE, force = FALSE)
@@ -54,6 +44,10 @@ default behaviour is:
 		return FALSE
 
 /mob/living/Collide(atom/movable/target_movable_atom)
+	// Resolve thrown impacts before normal swapping and pushing can consume the collision.
+	if(throwing)
+		return ..()
+
 	if(now_pushing || !loc)
 		return
 
@@ -61,17 +55,10 @@ default behaviour is:
 	if(istype(target_movable_atom, /mob/living))
 		var/mob/living/target_mob = target_movable_atom
 
-		for(var/mob/living/nearby_mob in range(target_mob, 1))
-			if(target_mob.pinned.len || ((nearby_mob.pulling == target_mob && (target_mob.restrained() && !(nearby_mob.restrained()) && nearby_mob.stat == 0)) || locate(/obj/item/grab, target_mob.grabbed_by.len)))
-				if(last_push_notif + 0.5 SECONDS <= world.time)
-					to_chat(src, SPAN_WARNING("[target_mob] is restrained, you cannot push past"))
-					last_push_notif = world.time
-
-				now_pushing = FALSE
-				return
-			if(target_mob.pulling == nearby_mob && (nearby_mob.restrained() && !( target_mob.restrained()) && target_mob.stat == 0))
-				if(last_push_notif + 0.5 SECONDS <= world.time)
-					to_chat(src, SPAN_WARNING("[target_mob] is restraining [nearby_mob], you cannot push past"))
+		for(var/mob/living/M in range(target_mob, 1))
+			if(target_mob.pinned.len || locate(/obj/item/grab, LAZYLEN(target_mob.grabbed_by)))
+				if (last_push_notif + 0.5 SECONDS <= world.time)
+					to_chat(src, SPAN_WARNING("[target_mob] is restrained, you cannot push past."))
 					last_push_notif = world.time
 
 				now_pushing = FALSE
@@ -84,28 +71,7 @@ default behaviour is:
 			now_pushing = FALSE
 			return
 
-		if(can_swap_with(target_mob)) // mutual brohugs all around!
-			var/turf/target_mob_oldloc = get_turf(target_mob)
-			var/turf/src_oldloc = get_turf(src)
-			if(pulling?.density)
-				target_mob.forceMove(pulling.loc)
-				forceMove(target_mob_oldloc)
-				pulling.forceMove(src_oldloc)
-			else if(target_mob.pulling?.density)
-				forceMove(target_mob.pulling.loc)
-				target_mob.forceMove(src_oldloc)
-				target_mob.pulling.forceMove(target_mob_oldloc)
-			else
-				forceMove(target_mob_oldloc)
-				if(pulling)
-					pulling.forceMove(src_oldloc)
-				target_mob.forceMove(src_oldloc)
-				if(target_mob.pulling)
-					target_mob.pulling.forceMove(target_mob_oldloc)
-			for(var/obj/item/grab/grab_item in list(l_hand, r_hand))
-				grab_item.affecting.forceMove(loc)
-			for(var/obj/item/grab/grab_item in list(target_mob.l_hand, target_mob.r_hand))
-				grab_item.affecting.forceMove(target_mob.loc)
+		if(can_swap_with(target_mob) && swap_with_grabs(target_mob)) // mutual brohugs all around!
 			now_pushing = FALSE
 			for(var/mob/living/carbon/slime/slime in view(2, target_mob))
 				if(slime.victim == target_mob)
@@ -120,12 +86,7 @@ default behaviour is:
 			now_pushing = FALSE
 			return
 
-		if(istype(target_mob.r_hand, /obj/item/shield/riot))
-			if(prob(99))
-				now_pushing = FALSE
-				return
-
-		if(istype(target_mob.l_hand, /obj/item/shield/riot))
+		if(target_mob.get_held_type(/obj/item/shield/riot))
 			if(prob(99))
 				now_pushing = FALSE
 				return
@@ -159,19 +120,16 @@ default behaviour is:
 					now_pushing = FALSE
 					return
 
-			if(target_movable_atom == src.pulling)
-				stop_pulling()
-
 			var/atom/old_location = target_movable_atom.loc
 			step(target_movable_atom, target_direction)
 			if(pushed_object && pushed_object.loc != old_location)
 				setMoveCooldown(get_load_movement_delay(pushed_object))
 			if(ishuman(target_movable_atom))
 				var/mob/living/carbon/human/target_human = target_movable_atom
-				if(target_human.grabbed_by)
-					for (var/obj/item/grab/G in list(target_human.l_hand, target_human.r_hand))
-						step(G.assailant, get_dir(G.assailant, target_human))
-						G.adjust_position()
+				for(var/obj/item/grab/G as anything in target_human.grabbed_by)
+					step(G.grabber, get_dir(G.grabber, target_human))
+					G.adjust_position()
+
 		now_pushing = FALSE
 
 /**
@@ -219,10 +177,106 @@ default behaviour is:
 	if(swap_density_check(target_mob, src))
 		return FALSE
 
-	if(pulling?.density && target_mob.pulling?.density) // if both are pulling, don't shuffle
-		return FALSE
+	return can_move_mob(target_mob, TRUE, FALSE)
 
-	return can_move_mob(target_mob, 1, 0)
+/// Check a local swap path without treating the participants or their moving loads as obstacles.
+/mob/living/proc/can_follow_swap_path(atom/movable/mover, turf/start, turf/destination, list/moving_atoms)
+	if(!start || !destination || start.z != destination.z || get_dist(start, destination) > 1)
+		return FALSE
+	if(start == destination)
+		return TRUE
+	if(start.x != destination.x && start.y != destination.y)
+		// Match ordinary diagonal movement: at least one pair of cardinal steps must be clear.
+		var/turf/horizontal = locate(destination.x, start.y, start.z)
+		var/turf/vertical = locate(start.x, destination.y, start.z)
+		return (can_follow_swap_path(mover, start, horizontal, moving_atoms) && can_follow_swap_path(mover, horizontal, destination, moving_atoms)) || (can_follow_swap_path(mover, start, vertical, moving_atoms) && can_follow_swap_path(mover, vertical, destination, moving_atoms))
+	if(!destination.CanPass(mover, start))
+		return FALSE
+	for(var/atom/blocker in destination)
+		if(!(blocker in moving_atoms) && !blocker.CanPass(mover, start))
+			return FALSE
+	for(var/obj/blocker in start)
+		if(blocker.atom_flags & ATOM_FLAG_CHECKS_BORDER && !blocker.CheckExit(mover, destination))
+			return FALSE
+	return TRUE
+
+/// Advance loads before swapping holders so forced movement never sees a transient broken grip.
+/mob/living/proc/swap_with_grabs(mob/living/other)
+	var/list/holders = list(src, other)
+	var/list/moves = list()
+	moves[src] = get_turf(other)
+	moves[other] = get_turf(src)
+	var/list/loads = list()
+	var/list/grips = list()
+	var/list/waypoints = list()
+	var/list/moving_atoms = holders.Copy()
+	var/atom/movable/dense_load
+	var/mob/living/dense_holder
+	for(var/mob/living/holder as anything in holders)
+		for(var/obj/item/grab/G as anything in holder.get_active_grabs())
+			if(!G.validate_grab())
+				continue
+			grips |= G
+			var/atom/movable/load = G.grabbed
+			// Carries follow their holder through Moved(); the other participant moves separately.
+			if(load in holders)
+				continue
+			if(load.buckled_to == holder)
+				moving_atoms |= load
+				continue
+			if(load.anchored || load.buckled_to || load.z != holder.z)
+				return FALSE
+			if(load in loads)
+				continue
+			loads += load
+			moves[load] = get_turf(holder)
+			moving_atoms |= load
+			if(load.buckled)
+				moving_atoms |= load.buckled
+			if(load.density)
+				// A dense load needs the vacated tile; the passer steps into its old tile.
+				if(dense_load)
+					return FALSE
+				dense_load = load
+				dense_holder = holder
+
+	if(dense_load)
+		var/mob/living/passer = dense_holder == src ? other : src
+		moves[passer] = get_turf(dense_load)
+		waypoints[passer] = get_turf(dense_holder)
+		for(var/atom/movable/load as anything in loads)
+			moves[load] = get_turf(dense_holder)
+
+	// Check the complete arrangement before moving anything. Unrelated obstacles still block it.
+	for(var/atom/movable/mover as anything in moves)
+		var/turf/destination = moves[mover]
+		var/turf/start = get_turf(mover)
+		var/turf/waypoint = waypoints[mover]
+		if(waypoint)
+			if(!can_follow_swap_path(mover, start, waypoint, moving_atoms))
+				return FALSE
+			start = waypoint
+		if(!can_follow_swap_path(mover, start, destination, moving_atoms))
+			return FALSE
+	for(var/obj/item/grab/G as anything in grips)
+		if(G.grabbed.buckled_to == G.grabber)
+			continue
+		var/turf/load_destination = moves[G.grabbed]
+		if(!load_destination)
+			load_destination = get_turf(G.grabbed)
+		if(get_dist(moves[G.grabber], load_destination) > 1)
+			return FALSE
+
+	for(var/atom/movable/load as anything in loads)
+		if(load.loc != moves[load])
+			load.forceMove(moves[load])
+	forceMove(moves[src])
+	other.forceMove(moves[other])
+	// The initiating client's normal movement hook handles its grab effects once.
+	for(var/obj/item/grab/G as anything in grips)
+		if(!QDELETED(G) && !(G.grabber == src && client?.moving) && G.validate_grab())
+			G.grabber_moved()
+	return TRUE
 
 /mob/living/verb/succumb()
 	set hidden = 1
@@ -415,7 +469,7 @@ default behaviour is:
 	var/t = shooter.zone_sel?.selecting
 	if((t in list( BP_EYES, BP_MOUTH )))
 		t = BP_HEAD
-	var/obj/item/organ/external/def_zone = ran_zone(t)
+	var/obj/item/organ/external/def_zone = ran_zone(src, t)
 	return def_zone
 
 
@@ -519,6 +573,16 @@ default behaviour is:
 	// fix all of our organs
 	restore_all_organs()
 
+	for(var/obj/item/equipment as anything in get_equipped_items(INCLUDE_POCKETS | INCLUDE_HELD))
+		var/obj/item/clothing/garment = equipment
+		if(istype(garment))
+			garment.rejuvenate()
+		var/obj/item/rig/hardsuit = equipment
+		if(istype(hardsuit))
+			for(var/obj/item/clothing/piece in list(hardsuit.chest, hardsuit.helmet, hardsuit.boots, hardsuit.gloves))
+				if(piece.loc == hardsuit)
+					piece.rejuvenate()
+
 	// remove the character from the list of the dead
 	if(stat == DEAD)
 		GLOB.dead_mob_list -= src
@@ -574,105 +638,124 @@ default behaviour is:
 /mob/living/proc/UpdateDamageIcon()
 	return
 
+/// Carries follow every movement path, including zMove(), falls, and scripted relocations.
+/mob/living/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(QDELETED(src) || old_loc == loc)
+		return
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(istype(G.current_grab, /singleton/grab/fireman) && G.validate_grab(check_range = FALSE))
+			G.adjust_position(TRUE)
+
+	if(isturf(old_loc) && isturf(loc) && old_loc.z != z && abs(old_loc.z - z) == 1 && abs(old_loc.x - x) <= 1 && abs(old_loc.y - y) <= 1)
+		handle_grabs_after_move(old_loc, z > old_loc.z ? UP : DOWN, glide_size)
+	else if(forced)
+		// Ordinary grips do not teleport their targets with the holder.
+		for(var/obj/item/grab/G as anything in get_active_grabs())
+			G.validate_grab()
+
+/// Check both sides of a vertical crossing before bypassing ordinary Move().
+/mob/living/proc/move_grab_target_z(atom/movable/target, direction, turf/destination = null, turf/crossing = null)
+	if(QDELETED(target) || target.anchored || target.buckled_to || !isturf(target.loc))
+		return FALSE
+	var/turf/start = target.loc
+	if(!destination)
+		destination = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	if(!destination)
+		return FALSE
+	if(!start.CanZPass(target, direction))
+		to_chat(src, SPAN_WARNING("\The [start.GetZPassBlocker()] blocks you from pulling [target]!"))
+		return FALSE
+	if(!crossing)
+		crossing = destination
+	if(!crossing.CanZPass(target, direction) || !crossing.CanMoveOnto(target, start, 1.5, direction) || !destination.CanMoveOnto(target, start, 1.5, direction))
+		to_chat(src, SPAN_WARNING("\The [crossing.GetZPassBlocker()] blocks you from pulling [target]!"))
+		return FALSE
+	var/list/path = list(crossing)
+	path |= destination
+	for(var/turf/path_turf as anything in path)
+		for(var/atom/A in path_turf)
+			// A stair exit shares the holder's tile, just as a same-tile grip does.
+			if(A != target && A != src && !A.CanMoveOnto(target, start, 1.5, direction))
+				to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [target]!"))
+				return FALSE
+	target.forceMove(destination)
+	return !QDELETED(target) && target.loc == destination
+
+/mob/living/handle_grabs_after_move(turf/old_loc, direction, new_glide_size)
+	var/list/my_grabs = get_active_grabs()
+	if(!isturf(loc))
+		QDEL_LIST(my_grabs)
+		return
+
+	var/moving_z = isturf(old_loc) && old_loc.z != z
+	var/turf/stair_crossing
+	var/turf/stair_destination
+	if(moving_z && direction == UP)
+		var/obj/structure/stairs/staircase = locate() in old_loc
+		if(staircase && get_step(GET_TURF_ABOVE(old_loc), staircase.dir) == loc)
+			// Stairs cross above their lower step, then exit sideways onto a floor.
+			stair_crossing = GET_TURF_ABOVE(old_loc)
+			stair_destination = loc
+	var/list/my_grabs_tgts = list()
+	if(moving_z)
+		// A moved living target follows its own grips from Moved(). Each level moves once.
+		for(var/obj/item/grab/G as anything in my_grabs)
+			if(!QDELETED(G.grabbed))
+				my_grabs_tgts |= G.grabbed
+	else
+		my_grabs_tgts = get_grab_targets(null, my_grabs)
+
+	if(isturf(old_loc))
+		for(var/atom/movable/AM as anything in my_grabs_tgts)
+			if(QDELETED(AM) || AM == src || AM.loc == loc)
+				continue
+			AM.set_glide_size(new_glide_size)
+			if(moving_z)
+				// Carries and targets shared by several grips may already have arrived.
+				if(AM.z == z)
+					continue
+				if(AM.z != old_loc.z || !old_loc.Adjacent(AM) || !move_grab_target_z(AM, direction, stair_destination, stair_crossing))
+					for(var/obj/item/grab/G as anything in my_grabs)
+						if(!QDELETED(G) && G.grabbed == AM)
+							qdel(G)
+			else if(!AM.anchored && !AM.buckled_to && old_loc.Adjacent(AM))
+				if(AM.z > z)
+					move_grab_target_z(AM, DOWN)
+				// Match old pulling: directly adjacent targets stay put until offset or out of reach.
+				else if(AM.z == z && (get_dist(src, AM) > 1 || ISDIAGONALDIR(get_dir(src, AM))))
+					step(AM, get_dir(get_turf(AM), old_loc))
+
+	// Range and state effects are checked only after targets have finished following.
+	for(var/obj/item/grab/G as anything in my_grabs)
+		if(QDELETED(G) || !G.validate_grab())
+			continue
+		if(HAS_GRAB_FLAGS(G, GRAB_REVERSE_FACING) && G.should_face_grabbed())
+			set_dir(REVERSE_DIR(direction))
+		G.grabbed.set_glide_size(new_glide_size)
+		G.grabber_moved()
+
+	if(LAZYLEN(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by.Copy())
+			if(QDELETED(G) || QDELETED(G.grabbed))
+				continue
+			G.grabbed.set_glide_size(new_glide_size)
+			G.adjust_position()
+		reset_offsets()
+		reset_plane_and_layer()
+
 /mob/living/Move(atom/newloc, direct)
 	if(buckled_to)
 		return
 
-	if(restrained())
-		stop_pulling()
+	. = ..()
+	if(.)
+		if (s_active && !s_active.Adjacent(src))	//check !( s_active in contents ) first so we hopefully don't have to call get_turf() so much.
+			s_active.close(src)
 
-
-	var/t7 = 1
-	if(restrained())
-		for(var/mob/living/M in range(src, 1))
-			if((M.pulling == src && M.stat == 0 && !( M.restrained() )))
-				t7 = null
-	if((t7 && (pulling && ((get_dist(src, pulling) <= 1 || pulling.loc == loc) && (client && client.moving)))))
-		var/turf/T = loc
-		. = ..()
-
-		if(pulling && pulling.loc)
-			if(!( isturf(pulling.loc) ))
-				stop_pulling()
-				return
-
-		/////
-		if(pulling && pulling.anchored)
-			stop_pulling()
-			return
-
-		if(!restrained())
-			var/diag = get_dir(src, pulling)
-			if(!((diag - 1) & diag))
-				diag = null
-			if((get_dist(src, pulling) > 1 || diag))
-				if(isliving(pulling))
-					var/mob/living/M = pulling
-					var/ok = 1
-					if(locate(/obj/item/grab, M.grabbed_by))
-						if(prob(75))
-							var/obj/item/grab/G = pick(M.grabbed_by)
-							if(istype(G, /obj/item/grab))
-								for(var/mob/O in viewers(M, null))
-									O.show_message(SPAN_WARNING("[G.affecting] has been pulled from [G.assailant]'s grip by [src]"), 1)
-								//G = null
-								qdel(G)
-						else
-							ok = 0
-						if(locate(/obj/item/grab, M.grabbed_by.len))
-							ok = 0
-					if(ok)
-						var/atom/movable/t = M.pulling
-						M.stop_pulling()
-
-						if(!istype(M.loc, /turf/space))
-							var/area/A = get_area(M)
-							if(A.has_gravity())
-								//this is the gay blood on floor shit -- Added back -- Skie
-								if(M.lying && (prob(M.getBruteLoss() / 6)))
-									var/turf/location = M.loc
-									if(istype(location, /turf/simulated))
-										location.add_blood(M)
-								//pull damage with injured people
-									if(prob(25))
-										M.adjustBruteLoss(1)
-										visible_message(SPAN_DANGER("\The [M]'s [M.isSynthetic() ? "state worsens": "wounds open more"] from being dragged!"))
-								if(M.pull_damage())
-									if(prob(25))
-										M.adjustBruteLoss(2)
-										visible_message(SPAN_DANGER("\The [M]'s [M.isSynthetic() ? "state" : "wounds"] worsen terribly from being dragged!"))
-										var/turf/location = M.loc
-										if(istype(location, /turf/simulated))
-											location.add_blood(M)
-											if(ishuman(M))
-												var/mob/living/carbon/human/H = M
-												var/total_blood = round(REAGENT_VOLUME(H.vessel, /singleton/reagent/blood))
-												if(total_blood > 0)
-													H.vessel.remove_reagent(/singleton/reagent/blood, 1)
-
-
-						step(pulling, get_dir(pulling.loc, T))
-						if(t)
-							M.start_pulling(t)
-				else
-					if(pulling)
-						if(istype(pulling, /obj/structure/window))
-							var/obj/structure/window/W = pulling
-							if(W.is_full_window())
-								for(var/obj/structure/window/win in get_step(pulling,get_dir(pulling.loc, T)))
-									stop_pulling()
-					if(pulling)
-						step(pulling, get_dir(pulling.loc, T))
-	else
-		stop_pulling()
-		. = ..()
-
-	if(s_active && !s_active.Adjacent(src))	//check !( s_active in contents ) first so we hopefully don't have to call get_turf() so much.
-		s_active.close(src)
-
-	if(update_slimes)
-		for(var/mob/living/carbon/slime/M in view(1,src))
-			M.UpdateFeed(src)
+		if(update_slimes)
+			for(var/mob/living/carbon/slime/M in view(1,src))
+				M.UpdateFeed(src)
 
 /mob/living/verb/resist()
 	set name = "Resist"
@@ -744,47 +827,11 @@ default behaviour is:
 	if(buckled_to)
 		buckled_to.user_unbuckle(src)
 
-/mob/living/var/last_resist
-
 /mob/living/proc/resist_grab()
-	if(last_resist + 10 > world.time)
-		return
-	last_resist = world.time
-	if(stunned > 10)
-		to_chat(src, SPAN_NOTICE("You can't move..."))
-		return
-	var/resisting = 0
-	var/resist_power = get_resist_power() // How easily the mob can break out of a grab
-	for(var/obj/item/grab/G in grabbed_by)
-		resisting++
-		var/resist_chance
-		var/resist_msg
-		switch(G.state)
-			if(GRAB_PASSIVE)
-				if(incapacitated(INCAPACITATION_DISABLED) || src.lying)
-					resist_chance = 30 * resist_power
-				else
-					resist_chance = 70 * resist_power //only a bit difficult to break out of a passive grab
-				resist_msg = SPAN_WARNING("[src] pulls away from [G.assailant]'s grip!")
-			if(GRAB_AGGRESSIVE)
-				if(incapacitated(INCAPACITATION_DISABLED) || src.lying)
-					resist_chance = 15 * resist_power
-				else
-					resist_chance = 50 * resist_power
-				resist_msg = SPAN_WARNING("[src] has broken free of [G.assailant]'s grip!")
-			if(GRAB_NECK)
-				//If the you move when grabbing someone then it's easier for them to break free. Same if the affected mob is immune to stun.
-				if(world.time - G.assailant.l_move_time < 30 || !stunned || !src.lying || incapacitated(INCAPACITATION_DISABLED))
-					resist_chance = 15 * resist_power
-				else
-					resist_chance = 3 * resist_power
-				resist_msg = SPAN_DANGER("[src] has broken free of [G.assailant]'s headlock!")
-
-		if(prob(resist_chance))
-			visible_message(resist_msg)
-			qdel(G)
-			break
-
+	var/resisting = FALSE
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		resisting = TRUE
+		G.handle_resist()
 	if(resisting)
 		visible_message(SPAN_WARNING("[src] resists!"))
 		setClickCooldown(2.5 SECONDS)
@@ -796,7 +843,7 @@ default behaviour is:
 	if(last_special + 1 SECOND > world.time)
 		to_chat(src, SPAN_WARNING("You're too tired to do this now!"))
 		return
-	if(in_neck_grab())
+	if(incapacitated(INCAPACITATION_RESTRAINED))
 		to_chat(src, SPAN_WARNING("You are being restrained!"))
 		return
 	last_special = world.time
@@ -934,6 +981,10 @@ default behaviour is:
 		SEND_SIGNAL(src, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, footstep_sound)
 
 /mob/living/Destroy()
+	for(var/slot in held_item_slots)
+		var/datum/inventory_slot/inv_slot = held_item_slots[slot]
+		inv_slot.holding = null // Contents are cleaned up by the mob deletion path.
+	QDEL_LIST_ASSOC_VAL(held_item_slots)
 	cameraFollow = null
 	if(camera_view_cancel_action)
 		camera_view_cancel_action.Remove(src)

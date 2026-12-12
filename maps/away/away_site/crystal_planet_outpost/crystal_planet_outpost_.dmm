@@ -1232,7 +1232,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark,
 /area/crystal_planet_outpost/engineering)
 "qL" = (
@@ -1925,7 +1925,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/crystal_planet_outpost/power)
 "BP" = (
@@ -2454,7 +2454,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 2
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark,
 /area/crystal_planet_outpost/medbay)
 "IN" = (
@@ -3288,7 +3288,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/crystal_planet_outpost/living)
 "TE" = (

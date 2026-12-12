@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/database_freighter_crew
+	starting_education = /singleton/education/offship/surveyor
 	short_name = "database_freighter_crew"
 	name = "Database Freighter Surveyor"
 	desc = "Crew the Orbital Fleet Database Freighter and survey nearby planets."
@@ -34,6 +35,7 @@
 	return list(/datum/access/away/pra::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/database_freighter_crew/captain
+	starting_education = /singleton/education/offship/science_command
 	short_name = "database_freighter_captain"
 	name = "Database Head Surveyor"
 	desc = "Command the Orbital Fleet Database Freighter in its mission of surveying nearby planets."
@@ -55,4 +57,4 @@
 	uniform = /obj/item/clothing/under/tajaran/database_freighter/captain
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat
 	accessory = /obj/item/clothing/accessory/hadii_pin
-	l_hand = /obj/item/clothing/accessory/badge/hadii_card/member
+	hands = list(/obj/item/clothing/accessory/badge/hadii_card/member)

@@ -169,39 +169,9 @@
 			to_chat(user, SPAN_NOTICE("There is no bucket mounted here to dip [attacking_item] into!"))
 		return 1
 
-	if(is_type_in_typecache(attacking_item, allowed_types))
-		var/should_store = FALSE
-		var/storage_is_full = FALSE
-
-		if(istype(attacking_item, /obj/item/lightreplacer)) //---- light replacer
-			if(!my_lightreplacer)
-				my_lightreplacer = attacking_item
-				should_store = TRUE
-			else
-				storage_is_full = TRUE
-
-		else if(istype(attacking_item, /obj/item/storage/bag/trash)) //---- trash bag
-			if(!my_bag)
-				my_bag = attacking_item
-				should_store = TRUE
-			else
-				storage_is_full = TRUE
-
-		else if(istype(attacking_item, /obj/item/reagent_containers/spray)) //---- spray
-			if(!my_spray)
-				my_spray = attacking_item
-				should_store = TRUE
-			else
-				storage_is_full = TRUE
-
-		else if(istype(attacking_item, /obj/item/clothing/suit/caution)) //---- sign(s)
-			if(signs < max_signs)
-				should_store = TRUE
-				signs++
-			else
-				storage_is_full = TRUE
-		handle_storing(attacking_item, user, should_store, storage_is_full)
-		return
+	if(can_store_item(attacking_item))
+		store_item(attacking_item, user)
+		return TRUE
 
 	else if(my_bag)
 		// This return will prevent afterattack from executing if the object goes into the trashbag,
@@ -214,57 +184,6 @@
 
 	..()
 
-/obj/structure/cart/storage/janitorialcart/attack_hand(mob/user)
-	if(!isliving(user))
-		return
-
-	if(LAZYLEN(storage_contents))
-		for(var/obj/object in storage_contents)
-			storage_contents[object] = image(object.icon, object.icon_state)
-
-		var/obj/item/chosen_item = show_radial_menu(user, src, storage_contents, require_near = TRUE, tooltips = TRUE)
-
-		if(isnull(chosen_item))
-			return
-
-		if(chosen_item in storage_contents)
-			if(istype(chosen_item, /obj/item/storage/bag/trash) && my_bag)
-				user.put_in_hands(my_bag)
-				to_chat(user, SPAN_NOTICE("You take [my_bag] from [src]."))
-				my_bag = null
-			if(istype(chosen_item, /obj/item/mop) && my_mop)
-				user.put_in_hands(my_mop)
-				to_chat(user, SPAN_NOTICE("You take [my_mop] from [src]."))
-				my_mop = null
-			if(istype(chosen_item, /obj/item/reagent_containers/spray) && my_spray)
-				user.put_in_hands(my_spray)
-				to_chat(user, SPAN_NOTICE("You take [my_spray] from [src]."))
-				my_spray = null
-			if(istype(chosen_item, /obj/item/lightreplacer) && my_lightreplacer)
-				user.put_in_hands(my_lightreplacer)
-				to_chat(user, SPAN_NOTICE("You take [my_lightreplacer] from [src]."))
-				my_lightreplacer = null
-			if(istype(chosen_item, /obj/structure/mopbucket) && my_bucket)
-				my_bucket.forceMove(get_turf(user))
-				to_chat(user, SPAN_NOTICE("You unmount [my_bucket] from [src]."))
-				my_bucket.update_icon()
-				my_bucket = null
-			if(istype(chosen_item, /obj/item/clothing/suit/caution))
-				if(signs)
-					var/obj/item/clothing/suit/caution/wetfloorsign = locate() in src
-					if(wetfloorsign)
-						user.put_in_hands(wetfloorsign)
-						to_chat(user, SPAN_NOTICE("You take \a [wetfloorsign] from [src]."))
-						signs--
-					else
-						warning("[src] signs ([signs]) didn't match contents")
-						signs = 0
-
-			get_storage_contents_list()
-		else
-			to_chat(user, SPAN_WARNING("\The [chosen_item] is not in the cart anymore!"))
-
-//This is called if the cart is caught in an explosion, or destroyed by weapon fire
 /obj/structure/cart/storage/janitorialcart/spill(var/chance = 100)
 	var/turf/dropspot = get_turf(src)
 	if(my_mop && prob(chance))
@@ -332,3 +251,65 @@
 	if(signs)
 		AddOverlays("cart_sign[signs]")
 		has_items = TRUE
+
+/obj/structure/cart/storage/janitorialcart/can_store_item(obj/item/item)
+	return is_type_in_typecache(item, allowed_types)
+
+/obj/structure/cart/storage/janitorialcart/remove_stored_reference(atom/movable/item)
+	if(my_bag == item)
+		my_bag = null
+	if(my_mop == item)
+		my_mop = null
+	if(my_spray == item)
+		my_spray = null
+	if(my_lightreplacer == item)
+		my_lightreplacer = null
+	if(my_bucket == item)
+		my_bucket = null
+	if(istype(item, /obj/item/clothing/suit/caution))
+		signs = max(0, signs - 1)
+
+/obj/structure/cart/storage/janitorialcart/store_item(obj/item/attacking_item, mob/user)
+	if(!can_store_item(attacking_item))
+		return FALSE
+	if(!user.can_fine_manipulate() || !user.can_use_held_item(attacking_item) || !user.canUnEquip(attacking_item))
+		return FALSE
+	var/should_store = FALSE
+	var/storage_is_full = FALSE
+
+	if(istype(attacking_item, /obj/item/mop))
+		if(!my_mop)
+			my_mop = attacking_item
+			should_store = TRUE
+		else
+			storage_is_full = TRUE
+
+	else if(istype(attacking_item, /obj/item/lightreplacer)) //---- light replacer
+		if(!my_lightreplacer)
+			my_lightreplacer = attacking_item
+			should_store = TRUE
+		else
+			storage_is_full = TRUE
+
+	else if(istype(attacking_item, /obj/item/storage/bag/trash)) //---- trash bag
+		if(!my_bag)
+			my_bag = attacking_item
+			should_store = TRUE
+		else
+			storage_is_full = TRUE
+
+	else if(istype(attacking_item, /obj/item/reagent_containers/spray)) //---- spray
+		if(!my_spray)
+			my_spray = attacking_item
+			should_store = TRUE
+		else
+			storage_is_full = TRUE
+
+	else if(istype(attacking_item, /obj/item/clothing/suit/caution)) //---- sign(s)
+		if(signs < max_signs)
+			should_store = TRUE
+			signs++
+		else
+			storage_is_full = TRUE
+	handle_storing(attacking_item, user, should_store, storage_is_full)
+	return attacking_item.loc == src

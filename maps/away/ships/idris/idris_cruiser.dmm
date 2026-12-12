@@ -15,21 +15,6 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/lobby)
-"ab" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/bridge)
 "ac" = (
 /obj/structure/machinery/power/apc/super/critical/north{
 	req_access = list(220)
@@ -123,6 +108,62 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/idris_cruiser_shuttle/engineering)
+"ao" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Engineering Bay"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/maintenance_foyer)
+"ap" = (
+/obj/effect/floor_decal/corner_wide/paleblue/full{
+	dir = 1
+	},
+/obj/structure/closet/secure_closet{
+	name = "security uniform locker"
+	},
+/obj/item/clothing/accessory/armband/idris,
+/obj/item/clothing/accessory/armband/idris,
+/obj/item/clothing/accessory/sleevepatch/idrissec,
+/obj/item/clothing/accessory/sleevepatch/idrissec,
+/obj/item/clothing/glasses/sunglasses/sechud/idris,
+/obj/item/clothing/glasses/sunglasses/sechud/idris,
+/obj/item/clothing/head/beret/corporate/idris,
+/obj/item/clothing/head/beret/corporate/idris,
+/obj/item/clothing/head/softcap/idris,
+/obj/item/clothing/head/softcap/idris,
+/obj/item/clothing/suit/storage/security/officer/idris,
+/obj/item/clothing/under/rank/security/idris,
+/obj/item/clothing/under/rank/security/idris,
+/obj/item/clothing/glasses/sunglasses/sechud/aviator/idris,
+/obj/item/clothing/glasses/sunglasses/sechud/aviator/idris,
+/obj/item/clothing/gloves/black_leather,
+/obj/item/clothing/gloves/black_leather,
+/obj/item/clothing/gloves/fingerless,
+/obj/item/clothing/gloves/fingerless,
+/obj/item/clothing/shoes/jackboots,
+/obj/item/clothing/shoes/jackboots,
+/obj/item/clothing/suit/storage/security/officer/idris,
+/obj/item/clothing/suit/storage/security/officer/idris,
+/obj/item/clothing/suit/storage/toggle/armor/vest/idris,
+/obj/item/clothing/suit/storage/toggle/armor/vest/idris,
+/obj/item/clothing/suit/storage/toggle/idris,
+/obj/item/clothing/suit/storage/toggle/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/security)
 "aq" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/spline/plain/grey{
@@ -136,25 +177,6 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/engineering)
-"as" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/service{
-	name = "Staff Entrance"
-	},
-/obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/crew_aft)
 "at" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/cable/green{
@@ -190,21 +212,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"aB" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/hydroponics)
 "aC" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable/green{
@@ -278,6 +285,30 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
+"ba" = (
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/structure/machinery/door/airlock/service{
+	dir = 4;
+	name = "Crew Quarters"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/crew_quarters)
 "bb" = (
 /obj/structure/bed/stool/chair/padded/teal,
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -326,20 +357,6 @@
 /obj/structure/disposalpipe/trunk,
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_4)
-"bt" = (
-/obj/structure/closet/secure_closet{
-	name = "custodial uniform locker"
-	},
-/obj/item/clothing/head/softcap/idris/custodian,
-/obj/item/clothing/head/softcap/idris/custodian,
-/obj/item/clothing/under/rank/janitor/idris,
-/obj/item/clothing/under/rank/janitor/idris,
-/obj/effect/floor_decal/corner/purple{
-	dir = 5
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/custodial)
 "bw" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate{
@@ -456,6 +473,33 @@
 "cb" = (
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/pool)
+"cc" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_suite2_window"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/suite/suite_2)
+"cd" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/bridge)
 "cf" = (
 /obj/structure/machinery/computer/ship/sensors,
 /turf/simulated/floor/tiled/dark/full,
@@ -474,6 +518,21 @@
 /obj/structure/machinery/alarm/south{
 	req_one_access = list(220)
 	},
+/turf/simulated/floor/wood,
+/area/ship/idris_cruiser/corridor/starboard_lobby)
+"cq" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/obj/random/pottedplant,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = 4;
+	id = "idriscruiser_docking_lockdown";
+	name = "Docking Arm Lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
 "cs" = (
@@ -639,6 +698,21 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/port_lobby)
+"cN" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/great_room)
 "cO" = (
 /obj/structure/machinery/meter,
 /obj/structure/machinery/atmospherics/pipe/manifold/visible,
@@ -670,6 +744,22 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
+"cX" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/universal,
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_shuttle_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/shuttle/idris_cruiser_shuttle/main)
 "cY" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -683,18 +773,6 @@
 /obj/effect/floor_decal/corner/brown/diagonal,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/cargo_bay)
-"cZ" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_suite3_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/suite/suite_3)
 "db" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -749,7 +827,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_port_fore";
@@ -757,7 +835,7 @@
 	landmark_tag = "nav_idris_cruiser_port_fore"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /turf/simulated/floor/tiled/dark,
@@ -884,6 +962,34 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
+"dH" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/recharger/wallcharger{
+	pixel_x = 2;
+	pixel_y = 23
+	},
+/obj/structure/machinery/recharger/wallcharger{
+	pixel_x = 2;
+	pixel_y = 34
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 4;
+	id = "idris_cruiser_armory";
+	name = "Armory Shutter Control";
+	pixel_x = 20;
+	pixel_y = -26
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/ship/idris_cruiser/armory)
 "dM" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 8
@@ -914,24 +1020,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering/disposals)
-"dT" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/fore{
-	name = "fore, starboard docking arm"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "dV" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -1089,7 +1177,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -1247,21 +1335,6 @@
 "fm" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/brig)
-"fn" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/bridge)
 "fp" = (
 /obj/structure/machinery/computer/ship/engines,
 /turf/simulated/floor/tiled/dark/full,
@@ -1303,30 +1376,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/lobby)
-"fx" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Hydroponics"
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/hydroponics)
 "fA" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -1810,6 +1859,21 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/restroom/suite_4)
+"hw" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/lounge)
 "hy" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -1898,21 +1962,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"hQ" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 1
-	},
-/obj/random/pottedplant,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 4;
-	pixel_x = 20;
-	pixel_y = 4;
-	id = "idriscruiser_docking_lockdown";
-	name = "Docking Arm Lockdown"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/wood,
-/area/ship/idris_cruiser/corridor/port_lobby)
 "hR" = (
 /obj/structure/machinery/atmospherics/binary/pump/aux/on{
 	name = "Air to Distribution";
@@ -1944,21 +1993,6 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/bridge)
-"hV" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/bridge)
 "hX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
@@ -1970,7 +2004,14 @@
 /obj/effect/floor_decal/spline/plain/corner/grey,
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/bridge)
-"ia" = (
+"id" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/obj/structure/machinery/papershredder,
+/turf/simulated/floor/wood,
+/area/ship/idris_cruiser/corridor/port_lobby)
+"ie" = (
 /obj/structure/machinery/door/blast/regular/open{
 	dir = 2;
 	name = "Safety Blast Doors";
@@ -1982,36 +2023,9 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/kitchen)
-"ic" = (
-/obj/effect/floor_decal/corner_wide/paleblue{
-	dir = 9
-	},
-/obj/structure/table/reinforced/steel,
-/obj/item/radio/off{
-	pixel_y = 4;
-	pixel_x = 6
-	},
-/obj/item/radio/off{
-	pixel_y = 4;
-	pixel_x = 6
-	},
-/obj/structure/machinery/button/distress{
-	dir = 4;
-	pixel_x = -8;
-	pixel_y = 7
-	},
-/turf/simulated/floor/tiled/dark,
-/area/ship/idris_cruiser/bridge)
-"id" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 1
-	},
-/obj/structure/machinery/papershredder,
-/turf/simulated/floor/wood,
-/area/ship/idris_cruiser/corridor/port_lobby)
+/area/ship/idris_cruiser/engineering)
 "ig" = (
 /obj/structure/machinery/power/apc/north{
 	req_access = list(220)
@@ -2140,6 +2154,21 @@
 	},
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_3)
+"iO" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_suite1_window"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/map_helper/ruler_tiles_3{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/suite/suite_1)
 "iR" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
@@ -2156,24 +2185,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
-"iU" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/fore{
-	name = "fore, port docking arm"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/port)
 "iV" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -2181,21 +2192,6 @@
 /obj/structure/machinery/computer/ship/navigation,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"iW" = (
-/obj/effect/floor_decal/corner/green/diagonal,
-/obj/structure/machinery/light{
-	dir = 8
-	},
-/obj/structure/closet/secure_closet{
-	name = "clothing locker"
-	},
-/obj/item/clothing/under/librarian/idris,
-/obj/item/clothing/under/librarian/idris,
-/obj/item/clothing/shoes/laceup,
-/obj/item/clothing/shoes/laceup,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/white,
-/area/ship/idris_cruiser/laundromat)
 "iZ" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/cyan{
 	dir = 1
@@ -2258,43 +2254,6 @@
 /obj/item/soap/golden_soap,
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/restroom/suite_1)
-"jg" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/airlock/command{
-	name = "Guest Suite 4"
-	},
-/obj/effect/map_effect/door_helper/unres{
-	dir = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/guest_room_4,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/suite/suite_4)
-"jh" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/port_lobby)
 "ji" = (
 /obj/structure/machinery/cryopod{
 	dir = 4
@@ -2347,30 +2306,21 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"jn" = (
-/obj/structure/machinery/door/firedoor{
+"jp" = (
+/obj/structure/machinery/door/blast/regular/open{
 	dir = 4;
-	req_one_access = list(220)
+	name = "Safety Blast Doors";
+	id = "idriscruiser_shuttle_blast"
 	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
 	},
-/obj/structure/machinery/door/airlock/service{
-	dir = 4;
-	name = "Crew Lounge"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/breakroom)
+/area/shuttle/idris_cruiser_shuttle/main)
 "jq" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -2391,6 +2341,24 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/security)
+"ju" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/aft{
+	name = "aft, port docking arm"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/dockingarm/port)
 "jv" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2421,26 +2389,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/spa)
-"jA" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/airlock/command{
-	name = "Guest Suite 3"
-	},
-/obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_one/guest_room_3,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/suite/suite_3)
 "jB" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1;
@@ -2451,26 +2399,6 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/spa)
-"jJ" = (
-/obj/item/clothing/under/librarian/idris,
-/obj/item/clothing/under/librarian/idris,
-/obj/item/clothing/shoes/laceup,
-/obj/item/clothing/shoes/laceup,
-/obj/structure/closet/secure_closet{
-	name = "clothing locker"
-	},
-/obj/structure/machinery/light_switch{
-	dir = 8;
-	pixel_x = -22
-	},
-/obj/item/clothing/suit/storage/hooded/wintercoat/idris,
-/obj/item/clothing/suit/storage/toggle/labcoat/idris/alt,
-/obj/structure/machinery/firealarm/south,
-/obj/item/clothing/under/dress/idris,
-/obj/item/clothing/under/dress/idris,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/full,
-/area/ship/idris_cruiser/crew_quarters)
 "jK" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -2522,14 +2450,11 @@
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/idris_cruiser_shuttle/bridge)
-"jR" = (
+"jS" = (
 /obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
+	dir = 2;
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/fore{
-	name = "fore, bridge"
 	},
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#4B7A73";
@@ -2537,15 +2462,39 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/bridge)
+/area/ship/idris_cruiser/cargo_bay)
 "jT" = (
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/portable_atmospherics/powered/scrubber,
 /obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
+"jX" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/door/airlock/glass_service{
+	dir = 4;
+	name = "Hydroponics"
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/hydroponics)
 "jZ" = (
 /obj/structure/cable/green{
 	icon_state = "2-4"
@@ -2564,6 +2513,27 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/breakroom)
+"kd" = (
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_service{
+	dir = 4;
+	name = "Kitchen"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/kitchen)
 "kh" = (
 /obj/structure/bed/stool/bar/padded/teal{
 	dir = 8
@@ -2587,21 +2557,6 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
-"ku" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/great_room)
 "kv" = (
 /obj/structure/machinery/vending/cola,
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -2609,41 +2564,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/lobby)
-"kx" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_x = -8;
-	pixel_y = -20;
-	id = "idriscruiser_docking_lockdown";
-	name = "Docking Arm Lockdown"
-	},
-/obj/structure/machinery/firealarm/south,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/port)
-"ky" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "kz" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -2677,18 +2597,6 @@
 /obj/structure/machinery/power/smes/buildable/third_party_shuttle,
 /turf/simulated/floor/plating,
 /area/shuttle/idris_cruiser_shuttle/engineering)
-"kK" = (
-/obj/structure/machinery/door/airlock/glass_command{
-	name = "EVA Storage"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/port_lobby)
 "kN" = (
 /obj/structure/machinery/recharge_station,
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -2814,7 +2722,7 @@
 /obj/structure/closet/walllocker/emerglocker/north,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_stbd_berth";
@@ -2937,17 +2845,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"lI" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/airlock/glass_service{
-	name = "Hydroponics"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/kitchen)
 "lL" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -2981,6 +2878,25 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/great_room)
+"lU" = (
+/obj/effect/landmark/entry_point/port{
+	dir = 2;
+	name = "port, main compartment"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_shuttle_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/shuttle/idris_cruiser_shuttle/main)
 "lV" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -3116,21 +3032,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/lobby)
-"ml" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/cargo_bay)
 "mm" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 7
@@ -3157,35 +3058,12 @@
 	landmark_tag = "nav_idris_cruiser_stbd_berth"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
-"ms" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/door/airlock/maintenance_hatch{
-	dir = 8;
-	name = "Engine Compartment"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/plating,
-/area/shuttle/idris_cruiser_shuttle/engineering)
 "mu" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/cyan{
 	dir = 4
@@ -3393,7 +3271,7 @@
 	master_tag = "airlock_idriscruiser_eng_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -3450,23 +3328,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/suites_b)
-"nd" = (
-/obj/effect/floor_decal/corner/dark_green/diagonal,
-/obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/sink/kitchen{
-	dir = 4;
-	pixel_x = -21
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 8;
-	id = "idris_cruiser_kitchen";
-	name = "Kitchen Shutters";
-	pixel_x = -22;
-	pixel_y = 8
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/white,
-/area/ship/idris_cruiser/kitchen)
 "ne" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -3638,6 +3499,36 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/breakroom)
+"nF" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-4"
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/disposalpipe/junction{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 8;
+	id = "idris_cruiser_armory";
+	name = "Armory Shutter Control";
+	pixel_x = -20;
+	pixel_y = -26
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/plating,
+/area/ship/idris_cruiser/corridor/crew_fore)
 "nG" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
@@ -3661,42 +3552,6 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/civ_fore)
-"nI" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/map_helper/ruler_tiles_3{
-	dir = 4
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/pool)
-"nO" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/port{
-	name = "port, great room"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/great_room)
 "nQ" = (
 /obj/effect/floor_decal/spline/plain/grey,
 /turf/simulated/floor/reinforced/airless,
@@ -3709,20 +3564,30 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/locker_rooms/room_2)
-"nT" = (
-/obj/structure/machinery/door/airlock/glass_security{
-	dir = 1;
-	name = "Holding Cell A"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+"nS" = (
 /obj/structure/machinery/door/firedoor{
+	dir = 4;
 	req_one_access = list(220)
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark,
-/area/ship/idris_cruiser/brig)
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/door/airlock/service{
+	dir = 4;
+	name = "Crew Lounge"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/breakroom)
 "nU" = (
 /obj/structure/machinery/seed_extractor,
 /obj/effect/floor_decal/corner/green{
@@ -3757,6 +3622,21 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/lobby)
+"nX" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/spa)
 "nY" = (
 /obj/structure/table/standard,
 /obj/structure/bedsheetbin{
@@ -3797,7 +3677,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_stbd_aft";
@@ -3805,7 +3685,7 @@
 	master_tag = "airlock_idriscruiser_dock_stbd_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /turf/simulated/floor/tiled/dark,
@@ -3853,33 +3733,6 @@
 	},
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_4)
-"ou" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/glass_security{
-	dir = 4;
-	name = "Holding Cells"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/brig)
 "ow" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -3893,6 +3746,26 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
+"oC" = (
+/obj/structure/table/reinforced/wood,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 7
+	},
+/obj/structure/machinery/door/window/southleft,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/item/paper_bin{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/obj/item/pen/fountain/silver{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/lobby)
 "oF" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/reagent_dispensers/peppertank/spacecleaner{
@@ -4041,21 +3914,6 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"pa" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/suites_a)
 "pb" = (
 /obj/structure/table/stone/marble,
 /obj/item/reagent_containers/glass/rag/advanced/idris{
@@ -4142,7 +4000,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -4150,7 +4008,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	shuttle_tag = "Idris Runabout";
@@ -4160,12 +4018,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/idris_cruiser_shuttle/main)
-"pp" = (
-/obj/structure/machinery/vending/tool,
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/plating,
-/area/ship/idris_cruiser/engineering)
 "pr" = (
 /obj/structure/bed/stool/chair/office/bridge/generic{
 	desc = "Looks suspiciously comfortable.";
@@ -4268,25 +4120,6 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/hydroponics)
-"pO" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
-	},
-/obj/effect/landmark/entry_point/starboard{
-	dir = 1;
-	name = "starboard, main compartment"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/main)
 "pP" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -4300,6 +4133,33 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/great_room)
+"pT" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/service{
+	dir = 4;
+	name = "Custodial Closet"
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/crew_aft)
 "pX" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -4354,18 +4214,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/engineering/disposals)
-"qf" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_suite4_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/suite/suite_4)
 "qi" = (
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
@@ -4382,47 +4230,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/bridge)
-"qq" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/starboard_lobby)
-"qs" = (
-/obj/structure/table/reinforced/steel,
-/obj/structure/machinery/recharger{
-	pixel_x = 4
-	},
-/obj/structure/machinery/recharger{
-	pixel_x = -6
-	},
-/obj/item/storage/box/lights/mixed{
-	pixel_y = 15;
-	pixel_x = 1
-	},
-/obj/item/radio/off{
-	pixel_y = 4;
-	pixel_x = 6
-	},
-/obj/item/radio/off{
-	pixel_y = 4;
-	pixel_x = 6
-	},
-/obj/item/radio/off{
-	pixel_y = 4;
-	pixel_x = 6
-	},
-/turf/simulated/floor/plating,
-/area/ship/idris_cruiser/engineering)
 "qt" = (
 /obj/structure/machinery/computer/slot_machine,
 /turf/simulated/floor/lino,
@@ -4468,16 +4275,6 @@
 /obj/random/toolbox,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/cargo_bay)
-"qB" = (
-/obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 8
-	},
-/obj/effect/floor_decal/corner_wide/paleblue{
-	dir = 6
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/idris_cruiser_shuttle/bridge)
 "qC" = (
 /obj/structure/table/reinforced/wood,
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -4541,7 +4338,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -4703,21 +4499,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/crew_quarters)
-"rc" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/main)
 "rd" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -4764,24 +4545,6 @@
 /obj/structure/platform/cutout,
 /turf/simulated/floor/exoplanet/water/shallow/konyang/no_smooth,
 /area/ship/idris_cruiser/pool)
-"rm" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/starboard{
-	name = "starboard, great room"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/great_room)
 "ro" = (
 /obj/structure/bed/handrail{
 	dir = 4
@@ -4795,21 +4558,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/idris_cruiser_shuttle/engineering)
-"rp" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/engineering)
 "rq" = (
 /obj/structure/machinery/hologram/holopad/long_range,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4872,25 +4620,51 @@
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
 /turf/simulated/floor/reinforced/airless,
 /area/space)
-"rI" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
+"rH" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
 	},
-/obj/effect/landmark/entry_point/fore{
-	name = "fore, cockpit";
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/command{
+	name = "Guest Suite 3"
+	},
+/obj/effect/map_effect/door_helper/unres,
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_3,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/suite/suite_3)
+"rK" = (
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/highsecurity{
+	dir = 4;
+	name = "Armory"
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/bridge)
+/obj/structure/machinery/door/blast/regular{
+	name = "Armory Security Shutter";
+	id = "idris_cruiser_armory"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/ship/idris_cruiser/armory)
 "rM" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/door/firedoor/multi_tile{
@@ -5007,30 +4781,6 @@
 /obj/effect/floor_decal/spline/fancy/wood,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/lobby)
-"rV" = (
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/glass_security{
-	dir = 4;
-	name = "Security"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/security)
 "rY" = (
 /obj/item/hullbeacon/red,
 /obj/effect/floor_decal/industrial/warning{
@@ -5289,7 +5039,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_stbd_fore";
@@ -5297,7 +5047,7 @@
 	landmark_tag = "nav_idris_cruiser_stbd_fore"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /turf/simulated/floor/tiled/dark,
@@ -5325,6 +5075,24 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
+"sX" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/starboard{
+	name = "starboard, great room"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/great_room)
 "tc" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable/green{
@@ -5463,7 +5231,6 @@
 "tx" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -5515,6 +5282,24 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
+"tE" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Engineering Bay"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/maintenance_foyer)
 "tG" = (
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -5532,30 +5317,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
-"tK" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Reception"
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/wood,
-/area/ship/idris_cruiser/corridor/lobby)
 "tL" = (
 /obj/effect/floor_decal/spline/plain/corner/grey{
 	dir = 8
@@ -5687,22 +5448,6 @@
 "ul" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"un" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/universal,
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/main)
 "ur" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -5717,7 +5462,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -5793,6 +5538,21 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/lobby)
+"uE" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/dockingarm/port)
 "uG" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 5
@@ -6091,10 +5851,12 @@
 	master_tag = "airlock_idriscruiser_eng_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 29;
 	pixel_x = 7
 	},
@@ -6149,9 +5911,40 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
+"vY" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/kitchen)
+"we" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_shuttle_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/shuttle/idris_cruiser_shuttle/bridge)
 "wf" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/idris_cruiser/starboard_fore{
@@ -6234,6 +6027,30 @@
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/breakroom)
+"wu" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_service{
+	dir = 4;
+	name = "Reception"
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/wood,
+/area/ship/idris_cruiser/corridor/lobby)
 "wv" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -6399,46 +6216,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/crew_fore)
-"xb" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_suite1_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/suite/suite_1)
 "xd" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
 	dir = 4
 	},
 /turf/template_noop,
 /area/space)
-"xg" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/airlock/command{
-	name = "Guest Suite 2"
-	},
-/obj/effect/map_effect/door_helper/unres{
-	dir = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/guest_room_2,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/suite/suite_2)
 "xi" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -6510,6 +6293,7 @@
 	landmark_tag = "nav_idris_cruiser_port_berth"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6554,21 +6338,6 @@
 "xE" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/restroom/suite_4)
-"xF" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_crew_quarters_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/port{
-	name = "port, crew quarters"
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/crew_quarters)
 "xG" = (
 /obj/structure/bed/stool/chair{
 	dir = 8
@@ -6579,24 +6348,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/locker_rooms/room_1)
-"xI" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/maintenance_hatch{
-	dir = 8;
-	name = "Engine Compartment"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/plating,
-/area/shuttle/idris_cruiser_shuttle/engineering)
 "xJ" = (
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 5
@@ -6653,6 +6404,18 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/medbay)
+"xQ" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_suite1_window"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/suite/suite_1)
 "xR" = (
 /obj/structure/machinery/button/switch/windowtint{
 	dir = 4;
@@ -6673,24 +6436,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/hydroponics)
-"xT" = (
-/obj/item/clothing/under/librarian/idris,
-/obj/item/clothing/under/librarian/idris,
-/obj/item/clothing/shoes/laceup,
-/obj/item/clothing/shoes/laceup,
-/obj/structure/closet/secure_closet{
-	name = "clothing locker"
-	},
-/obj/item/clothing/suit/storage/hooded/wintercoat/idris,
-/obj/item/clothing/suit/storage/toggle/labcoat/idris/alt,
-/obj/structure/cable/green{
-	icon_state = "1-4"
-	},
-/obj/item/clothing/under/dress/idris,
-/obj/item/clothing/under/dress/idris,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/full,
-/area/ship/idris_cruiser/crew_quarters)
 "xU" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
@@ -6714,16 +6459,6 @@
 /obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/lobby)
-"ye" = (
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_y = -18;
-	id = "idris_cruiser_bar";
-	name = "Bar Shutters";
-	pixel_x = -8
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/lino,
-/area/ship/idris_cruiser/great_room)
 "yg" = (
 /obj/effect/floor_decal/corner/green{
 	dir = 9
@@ -6761,6 +6496,24 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
+/area/ship/idris_cruiser/corridor/dockingarm/starboard)
+"yl" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/fore{
+	name = "fore, starboard docking arm"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "ym" = (
 /obj/effect/floor_decal/spline/plain/grey{
@@ -6929,9 +6682,47 @@
 "yR" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/spa/spa2)
+"yS" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/fore{
+	name = "fore, port docking arm"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/dockingarm/port)
 "yT" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/suite/suite_1)
+"yV" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/airlock/command{
+	name = "Guest Suite 1"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/effect/map_effect/door_helper/unres,
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_1,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/suite/suite_2)
 "yX" = (
 /obj/structure/undies_wardrobe,
 /turf/simulated/floor/tiled,
@@ -6961,23 +6752,6 @@
 	},
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_4)
-"zc" = (
-/obj/structure/machinery/door/window/southright{
-	name = "Bar Access";
-	dir = 4
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/blast/shutters{
-	id = "idris_cruiser_bar";
-	name = "Bar Shutters";
-	dir = 8
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/lino,
-/area/ship/idris_cruiser/bar)
 "ze" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
 /obj/structure/machinery/appliance/cooker/stove,
@@ -7100,6 +6874,16 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
+"zz" = (
+/obj/structure/machinery/computer/shuttle_control/explore/terminal/idris_cruiser_shuttle{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner_wide/paleblue{
+	dir = 6
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/idris_cruiser_shuttle/bridge)
 "zA" = (
 /obj/structure/bed/handrail{
 	dir = 8
@@ -7164,6 +6948,12 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/crew_aft)
+"zO" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
+/obj/structure/cable/green,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/ship/idris_cruiser/brig)
 "zQ" = (
 /obj/structure/bed/stool/chair/padded/teal{
 	dir = 1
@@ -7195,21 +6985,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
-"zT" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/bridge)
 "zU" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/spline/plain/grey{
@@ -7279,6 +7054,36 @@
 	},
 /turf/simulated/wall/shuttle/idris,
 /area/shuttle/idris_cruiser_shuttle/main)
+"Ae" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/outline/operations,
+/obj/structure/closet/secure_closet{
+	name = "engineer uniform locker"
+	},
+/obj/item/clothing/under/service_overalls,
+/obj/item/clothing/under/service_overalls,
+/obj/item/storage/belt/utility/full,
+/obj/item/storage/belt/utility/full,
+/obj/item/clothing/gloves/black_leather,
+/obj/item/clothing/gloves/black_leather,
+/obj/item/clothing/head/hardhat/white,
+/obj/item/clothing/head/hardhat/white,
+/obj/item/clothing/shoes/workboots,
+/obj/item/clothing/shoes/workboots,
+/obj/item/clothing/suit/storage/hazardvest,
+/obj/item/clothing/suit/storage/hazardvest,
+/obj/item/flashlight/heavy,
+/obj/item/flashlight/heavy,
+/obj/item/clothing/accessory/armband/idris,
+/obj/item/clothing/accessory/armband/idris,
+/obj/item/clothing/accessory/storage/overalls/engineer,
+/obj/item/clothing/accessory/storage/overalls/engineer,
+/obj/structure/machinery/firealarm/south,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/plating,
+/area/ship/idris_cruiser/engineering)
 "Ai" = (
 /obj/structure/bed/stool/chair/padded/teal{
 	dir = 1
@@ -7318,21 +7123,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
-"Ar" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/spa)
 "At" = (
 /obj/effect/floor_decal/spline/plain/corner/grey{
 	dir = 8
@@ -7350,6 +7140,17 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/brig)
+"Az" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/service{
+	name = "Staff Entrance"
+	},
+/obj/effect/map_effect/door_helper/unres,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/crew_aft)
 "AA" = (
 /obj/effect/landmark/entry_point/port{
 	dir = 2;
@@ -7368,17 +7169,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
-"AC" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/airlock/engineering{
-	name = "Engineering Bay"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/maintenance_foyer)
 "AD" = (
 /obj/structure/platform_deco{
 	dir = 8
@@ -7391,6 +7181,20 @@
 /obj/item/storage/bag/inflatable,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
+"AF" = (
+/obj/structure/machinery/door/airlock/glass_security{
+	dir = 1;
+	name = "Holding Cell B"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/ship/idris_cruiser/brig)
 "AG" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
@@ -7419,6 +7223,30 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/great_room)
+"AI" = (
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_security{
+	dir = 4;
+	name = "Security"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/security)
 "AK" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -7482,6 +7310,21 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/spa/spa2)
+"AY" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/starboard_lobby)
 "Ba" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -7502,6 +7345,18 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/civ_aft)
+"Bc" = (
+/obj/item/synthesized_instrument/violin,
+/obj/item/synthesized_instrument/trumpet,
+/obj/item/synthesized_instrument/synthesizer,
+/obj/item/synthesized_instrument/guitar/multi,
+/obj/item/synthesized_instrument/guitar,
+/obj/structure/closet/secure_closet{
+	name = "instruments locker"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/marble,
+/area/ship/idris_cruiser/great_room)
 "Bd" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -7520,18 +7375,6 @@
 	},
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_1)
-"Be" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_crew_quarters_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/crew_quarters)
 "Bf" = (
 /obj/structure/cable{
 	icon_state = "0-2"
@@ -7597,6 +7440,11 @@
 "Bv" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/locker_rooms/room_2)
+"Bw" = (
+/obj/structure/machinery/computer/ship/helm,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/bridge)
 "Bx" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/engineering)
@@ -7621,40 +7469,27 @@
 "Bz" = (
 /turf/simulated/wall/shuttle/idris,
 /area/shuttle/idris_cruiser_shuttle/engineering)
-"BA" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/recharger/wallcharger{
-	pixel_x = 2;
-	pixel_y = 23
-	},
-/obj/structure/machinery/recharger/wallcharger{
-	pixel_x = 2;
-	pixel_y = 34
-	},
-/obj/structure/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 4;
-	id = "idris_cruiser_armory";
-	name = "Armory Shutter Control";
-	pixel_x = 20;
-	pixel_y = -26
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark,
-/area/ship/idris_cruiser/armory)
 "BE" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/security)
 "BF" = (
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/breakroom)
+"BG" = (
+/obj/effect/floor_decal/corner/green/diagonal,
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/obj/structure/closet/secure_closet{
+	name = "clothing locker"
+	},
+/obj/item/clothing/under/librarian/idris,
+/obj/item/clothing/under/librarian/idris,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/white,
+/area/ship/idris_cruiser/laundromat)
 "BJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 8
@@ -7679,6 +7514,24 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/custodial)
+"BL" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/port{
+	name = "port, kitchen"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/kitchen)
 "BM" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
@@ -7711,17 +7564,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"BS" = (
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/engineering{
-	name = "Engineering Bay"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/maintenance_foyer)
 "BU" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -7861,6 +7703,12 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/crew_fore)
+"Cu" = (
+/obj/structure/machinery/vending/tool,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/plating,
+/area/ship/idris_cruiser/engineering)
 "Cv" = (
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -7880,6 +7728,7 @@
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "CA" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -7944,32 +7793,20 @@
 /obj/structure/machinery/meter,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"CN" = (
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
+"CL" = (
+/obj/structure/closet/secure_closet{
+	name = "custodial uniform locker"
 	},
-/obj/structure/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Laundromat"
+/obj/item/clothing/head/softcap/idris/custodian,
+/obj/item/clothing/head/softcap/idris/custodian,
+/obj/item/clothing/under/rank/janitor/idris,
+/obj/item/clothing/under/rank/janitor/idris,
+/obj/effect/floor_decal/corner/purple{
+	dir = 5
 	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/laundromat)
+/area/ship/idris_cruiser/custodial)
 "CO" = (
 /obj/structure/disposalpipe/junction,
 /obj/structure/table/standard,
@@ -8014,26 +7851,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"CY" = (
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/door/airlock/maintenance_hatch{
-	name = "Reactor Access"
-	},
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/plating,
-/area/ship/idris_cruiser/engineering/reactor)
 "Db" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -8048,26 +7865,32 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/bridge)
-"Dg" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
+"Dc" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
 	},
+/obj/effect/landmark/entry_point/fore{
+	name = "fore, bridge"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/bridge)
+"De" = (
 /obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
+	icon_state = "0-2"
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/airlock/command{
-	name = "Guest Suite 1"
-	},
-/obj/structure/disposalpipe/segment,
-/obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_one/guest_room_1,
-/obj/effect/map_effect/marker/access/req_one/guest_rooms,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/suite/suite_2)
+/obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/brig)
 "Dj" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -8096,21 +7919,6 @@
 	req_one_access = list(220)
 	},
 /turf/simulated/floor/carpet/purple,
-/area/ship/idris_cruiser/lounge)
-"Do" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/lounge)
 "Dq" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
@@ -8146,21 +7954,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/breakroom)
-"Dt" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/breakroom)
 "Dv" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/floor_decal/spline/plain/grey{
@@ -8171,6 +7964,16 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/engineering)
+"Dw" = (
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_y = -18;
+	id = "idris_cruiser_bar";
+	name = "Bar Shutters";
+	pixel_x = -8
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/lino,
+/area/ship/idris_cruiser/great_room)
 "Dx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -8274,6 +8077,24 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
+"DL" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/maintenance_hatch{
+	dir = 8;
+	name = "Engine Compartment"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/plating,
+/area/shuttle/idris_cruiser_shuttle/engineering)
 "DM" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/bridge)
@@ -8453,18 +8274,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/civ_aft)
-"Ev" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_suite2_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/suite/suite_2)
 "EA" = (
 /obj/structure/machinery/suit_storage_unit/standard_unit,
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -8473,24 +8282,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/port_lobby)
-"EE" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/airlock/command/gold{
-	name = "Bridge"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/full,
-/area/ship/idris_cruiser/corridor/crew_fore)
 "EJ" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -8523,25 +8314,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/bridge)
-"EL" = (
-/obj/effect/landmark/entry_point/port{
-	dir = 2;
-	name = "port, main compartment"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_shuttle_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/main)
 "EQ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/cable/green{
@@ -8558,24 +8330,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/idris_cruiser_shuttle/main)
-"ES" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/port{
-	name = "port, kitchen"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/kitchen)
 "EV" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -8702,6 +8456,24 @@
 "Fq" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/corridor/maintenance_foyer)
+"Fr" = (
+/obj/structure/machinery/door/airlock/glass_engineering{
+	dir = 1;
+	name = "Disposals"
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/engineering/disposals)
 "Ft" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
@@ -8803,24 +8575,6 @@
 "FK" = (
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/great_room)
-"FM" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/aft{
-	name = "aft, starboard docking arm"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/starboard_lobby)
 "FP" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/structure/machinery/light{
@@ -8860,6 +8614,24 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/spa)
+"FV" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/map_helper/ruler_tiles_3{
+	dir = 4
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/pool)
 "FY" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -8876,6 +8648,33 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/civ_fore)
+"FZ" = (
+/obj/structure/machinery/disposal/small/north,
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_y = -18;
+	id = "idris_cruiser_bar";
+	name = "Bar Shutters";
+	pixel_x = 8
+	},
+/obj/structure/closet/walllocker/secure{
+	pixel_y = -30;
+	pixel_x = -8;
+	name = "bartender uniform locker"
+	},
+/obj/item/clothing/under/rank/bartender/idris,
+/obj/item/clothing/under/rank/bartender/idris,
+/obj/item/clothing/suit/storage/bartender/idris,
+/obj/item/clothing/suit/storage/bartender/idris,
+/obj/item/clothing/head/flatcap/bartender/idris,
+/obj/item/clothing/head/flatcap/bartender/idris,
+/obj/item/reagent_containers/toothpaste,
+/obj/item/reagent_containers/toothpaste,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/lino,
+/area/ship/idris_cruiser/bar)
 "Gb" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -8888,6 +8687,24 @@
 	},
 /turf/simulated/floor/lino,
 /area/ship/idris_cruiser/great_room)
+"Gd" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/starboard{
+	name = "starboard, lounge"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/lounge)
 "Ge" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -8924,21 +8741,6 @@
 /obj/structure/disposalpipe/trunk,
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_2)
-"Gs" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
-	id = "idris_suite1_window"
-	},
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/map_helper/ruler_tiles_3{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/suite/suite_1)
 "Gt" = (
 /obj/structure/machinery/vending/security{
 	req_access = list(220)
@@ -8973,6 +8775,21 @@
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/ship/idris_cruiser/great_room)
+"GA" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/medbay)
 "GD" = (
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 5
@@ -9037,6 +8854,23 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/breakroom)
+"GN" = (
+/obj/structure/machinery/door/window/southright{
+	name = "Bar Access";
+	dir = 4
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/blast/shutters{
+	id = "idris_cruiser_bar";
+	name = "Bar Shutters";
+	dir = 8
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/lino,
+/area/ship/idris_cruiser/bar)
 "GO" = (
 /obj/effect/floor_decal/corner/lime{
 	dir = 6
@@ -9098,6 +8932,21 @@
 /obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/medbay)
+"GS" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/security)
 "GY" = (
 /obj/structure/cable/green{
 	d1 = 4;
@@ -9273,6 +9122,18 @@
 	},
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/engineering/reactor)
+"HH" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_suite3_window"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/suite/suite_3)
 "HJ" = (
 /obj/structure/machinery/conveyor{
 	dir = 8;
@@ -9457,6 +9318,26 @@
 	},
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/lounge)
+"Ix" = (
+/obj/item/clothing/under/librarian/idris,
+/obj/item/clothing/under/librarian/idris,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
+/obj/structure/closet/secure_closet{
+	name = "clothing locker"
+	},
+/obj/structure/machinery/light_switch{
+	dir = 8;
+	pixel_x = -22
+	},
+/obj/item/clothing/suit/storage/hooded/wintercoat/idris,
+/obj/item/clothing/suit/storage/toggle/labcoat/idris/alt,
+/obj/structure/machinery/firealarm/south,
+/obj/item/clothing/under/dress/idris,
+/obj/item/clothing/under/dress/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/full,
+/area/ship/idris_cruiser/crew_quarters)
 "Iy" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 4
@@ -9475,21 +9356,6 @@
 /obj/item/radio/intercom/ship/east,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"IE" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 1
-	},
-/obj/random/pottedplant,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 8;
-	pixel_x = -20;
-	pixel_y = 4;
-	id = "idriscruiser_docking_lockdown";
-	name = "Docking Arm Lockdown"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/wood,
-/area/ship/idris_cruiser/corridor/starboard_lobby)
 "IG" = (
 /obj/structure/machinery/seed_storage/garden,
 /obj/effect/floor_decal/corner/green/full,
@@ -9609,6 +9475,33 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/lobby)
+"Ja" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/green{
+	icon_state = "2-4"
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/glass_security{
+	dir = 4;
+	name = "Holding Cells"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/brig)
 "Jb" = (
 /obj/structure/railing/mapped{
 	dir = 8
@@ -9647,23 +9540,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/shuttle/idris_cruiser_shuttle/main)
-"Jl" = (
-/obj/structure/table/reinforced/wood,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 7
-	},
-/obj/structure/machinery/door/window/southright,
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/lobby)
 "Jo" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -9774,6 +9650,26 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
+"JF" = (
+/obj/effect/floor_decal/corner_wide/paleblue{
+	dir = 9
+	},
+/obj/structure/table/reinforced/steel,
+/obj/item/radio{
+	pixel_y = 4;
+	pixel_x = 6
+	},
+/obj/item/radio{
+	pixel_y = 4;
+	pixel_x = 6
+	},
+/obj/structure/machinery/button/distress{
+	dir = 4;
+	pixel_x = -8;
+	pixel_y = 7
+	},
+/turf/simulated/floor/tiled/dark,
+/area/ship/idris_cruiser/bridge)
 "JG" = (
 /obj/structure/table/steel,
 /obj/item/paper_bin{
@@ -9798,14 +9694,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/custodial)
-"JH" = (
-/obj/structure/cable/green{
-	icon_state = "0-2"
-	},
-/obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/brig)
 "JK" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/cyan{
 	dir = 4
@@ -9923,43 +9811,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/lobby)
-"Ka" = (
-/obj/effect/floor_decal/corner_wide/paleblue/full{
-	dir = 1
-	},
-/obj/structure/closet/secure_closet{
-	name = "security uniform locker"
-	},
-/obj/item/clothing/accessory/armband/idris,
-/obj/item/clothing/accessory/armband/idris,
-/obj/item/clothing/accessory/sleevepatch/idrissec,
-/obj/item/clothing/accessory/sleevepatch/idrissec,
-/obj/item/clothing/glasses/sunglasses/sechud/idris,
-/obj/item/clothing/glasses/sunglasses/sechud/idris,
-/obj/item/clothing/head/beret/corporate/idris,
-/obj/item/clothing/head/beret/corporate/idris,
-/obj/item/clothing/head/softcap/idris,
-/obj/item/clothing/head/softcap/idris,
-/obj/item/clothing/suit/storage/security/officer/idris,
-/obj/item/clothing/under/rank/security/idris,
-/obj/item/clothing/under/rank/security/idris,
-/obj/item/clothing/glasses/sunglasses/sechud/aviator/idris,
-/obj/item/clothing/glasses/sunglasses/sechud/aviator/idris,
-/obj/item/clothing/gloves/black_leather,
-/obj/item/clothing/gloves/black_leather,
-/obj/item/clothing/gloves/fingerless,
-/obj/item/clothing/gloves/fingerless,
-/obj/item/clothing/shoes/jackboots,
-/obj/item/clothing/shoes/jackboots,
-/obj/item/clothing/suit/storage/security/officer/idris,
-/obj/item/clothing/suit/storage/security/officer/idris,
-/obj/item/clothing/suit/storage/toggle/armor/vest/idris,
-/obj/item/clothing/suit/storage/toggle/armor/vest/idris,
-/obj/item/clothing/suit/storage/toggle/idris,
-/obj/item/clothing/suit/storage/toggle/idris,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/security)
 "Kb" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -9999,27 +9850,21 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"Kf" = (
-/obj/structure/machinery/door/firedoor{
+"Kj" = (
+/obj/structure/machinery/door/blast/regular/open{
 	dir = 4;
-	req_one_access = list(220)
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
 	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Kitchen"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/kitchen)
+/area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "Km" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -10035,7 +9880,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -10068,6 +9913,38 @@
 	},
 /turf/simulated/floor/wood,
 /area/shuttle/idris_cruiser_shuttle/main)
+"Kv" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/starboard{
+	name = "starboard, custodial closet"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/custodial)
+"Kw" = (
+/obj/structure/machinery/door/airlock/glass_security{
+	dir = 1;
+	name = "Holding Cell A"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/ship/idris_cruiser/brig)
 "Kx" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
 /obj/structure/table/stone/marble,
@@ -10227,6 +10104,24 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
+"KV" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/map_helper/ruler_tiles_3{
+	dir = 4
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/great_room)
 "KX" = (
 /obj/effect/map_effect/map_helper/ruler_tiles_3{
 	dir = 4
@@ -10275,33 +10170,6 @@
 /obj/structure/machinery/firealarm/south,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"Lm" = (
-/obj/structure/machinery/disposal/small/north,
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_y = -18;
-	id = "idris_cruiser_bar";
-	name = "Bar Shutters";
-	pixel_x = 8
-	},
-/obj/structure/closet/walllocker/secure{
-	pixel_y = -30;
-	pixel_x = -8;
-	name = "bartender uniform locker"
-	},
-/obj/item/clothing/under/rank/bartender/idris,
-/obj/item/clothing/under/rank/bartender/idris,
-/obj/item/clothing/suit/storage/bartender/idris,
-/obj/item/clothing/suit/storage/bartender/idris,
-/obj/item/clothing/head/flatcap/bartender/idris,
-/obj/item/clothing/head/flatcap/bartender/idris,
-/obj/item/reagent_containers/toothpaste,
-/obj/item/reagent_containers/toothpaste,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/lino,
-/area/ship/idris_cruiser/bar)
 "Lo" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/black{
 	dir = 4
@@ -10363,6 +10231,18 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
+"Ly" = (
+/obj/structure/machinery/door/airlock/glass_command{
+	name = "EVA Storage"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/port_lobby)
 "LA" = (
 /obj/structure/machinery/light{
 	dir = 1
@@ -10372,6 +10252,17 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/armory)
+"LD" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Hydroponics"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/kitchen)
 "LE" = (
 /obj/effect/floor_decal/industrial/loading/yellow{
 	dir = 1
@@ -10445,6 +10336,25 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/crew_aft)
+"LO" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_x = 8;
+	pixel_y = -20;
+	id = "idriscruiser_docking_lockdown";
+	name = "Docking Arm Lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/dockingarm/starboard)
 "LP" = (
 /obj/structure/platform_stairs/full{
 	dir = 10
@@ -10497,12 +10407,30 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/lobby)
+"LX" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/aft{
+	name = "aft, starboard docking arm"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/starboard_lobby)
 "LY" = (
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -10574,7 +10502,7 @@
 	master_tag = "airlock_idriscruiser_eng_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 27
 	},
@@ -10962,6 +10890,26 @@
 /obj/structure/table/wood,
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_1)
+"Nv" = (
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/airlock/maintenance_hatch{
+	name = "Reactor Access"
+	},
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/plating,
+/area/ship/idris_cruiser/engineering/reactor)
 "Nw" = (
 /obj/structure/table/standard,
 /obj/structure/machinery/light,
@@ -10991,36 +10939,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/corridor/lobby)
-"Ny" = (
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable/green{
-	icon_state = "1-4"
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/obj/structure/disposalpipe/junction{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 8;
-	id = "idris_cruiser_armory";
-	name = "Armory Shutter Control";
-	pixel_x = -20;
-	pixel_y = -26
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/plating,
-/area/ship/idris_cruiser/corridor/crew_fore)
 "ND" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/spline/plain/grey{
@@ -11031,6 +10949,54 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/engineering)
+"NE" = (
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/glass_service{
+	dir = 4;
+	name = "Laundromat"
+	},
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/laundromat)
+"NH" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/command{
+	name = "Guest Suite 4"
+	},
+/obj/effect/map_effect/door_helper/unres{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_4,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/suite/suite_4)
 "NI" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -11041,6 +11007,54 @@
 /obj/structure/table/reinforced/steel,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/brig)
+"NK" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/obj/random/pottedplant,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 4;
+	pixel_x = 20;
+	pixel_y = 4;
+	id = "idriscruiser_docking_lockdown";
+	name = "Docking Arm Lockdown"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/wood,
+/area/ship/idris_cruiser/corridor/port_lobby)
+"NL" = (
+/obj/item/clothing/under/librarian/idris,
+/obj/item/clothing/under/librarian/idris,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
+/obj/structure/closet/secure_closet{
+	name = "clothing locker"
+	},
+/obj/item/clothing/suit/storage/hooded/wintercoat/idris,
+/obj/item/clothing/suit/storage/toggle/labcoat/idris/alt,
+/obj/structure/cable/green{
+	icon_state = "1-4"
+	},
+/obj/item/clothing/under/dress/idris,
+/obj/item/clothing/under/dress/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/full,
+/area/ship/idris_cruiser/crew_quarters)
+"NM" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/bridge)
 "NN" = (
 /obj/structure/disposalpipe/junction/yjunction{
 	dir = 4
@@ -11210,6 +11224,21 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
+"Om" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/pool)
 "Oo" = (
 /obj/structure/cable/green{
 	icon_state = "1-4"
@@ -11348,16 +11377,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"OI" = (
-/obj/structure/machinery/computer/shuttle_control/explore/terminal/idris_cruiser_shuttle{
-	dir = 8
-	},
-/obj/effect/floor_decal/corner_wide/paleblue{
-	dir = 6
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/idris_cruiser_shuttle/bridge)
 "OJ" = (
 /obj/structure/machinery/body_scanconsole{
 	dir = 8
@@ -11431,6 +11450,7 @@
 /area/ship/idris_cruiser/engineering)
 "OT" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -11447,45 +11467,6 @@
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "OU" = (
 /obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/security)
-"OV" = (
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/structure/machinery/door/airlock/service{
-	dir = 4;
-	name = "Crew Quarters"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/crew_quarters)
-"OW" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/security)
 "OY" = (
@@ -11508,6 +11489,17 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/cargo_bay)
+"Pb" = (
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Engineering Bay"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/maintenance_foyer)
 "Pc" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -11527,7 +11519,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -11601,6 +11592,18 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/armory)
+"Ps" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_suite4_window"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/suite/suite_4)
 "Pu" = (
 /obj/effect/floor_decal/corner/green{
 	dir = 10
@@ -11713,6 +11716,21 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
+"PM" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_shuttle_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/shuttle/idris_cruiser_shuttle/bridge)
 "PO" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/cyan{
 	dir = 8
@@ -11759,7 +11777,7 @@
 	frequency = 1380;
 	id_tag = "raider_east_sensor";
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_port_berth";
@@ -11786,36 +11804,27 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/restroom/suite_3)
-"PT" = (
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/glass_mining{
-	dir = 4;
-	name = "Cargo Bay"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/full,
-/area/ship/idris_cruiser/cargo_bay)
 "PV" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/red{
 	dir = 1
 	},
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/engineering)
+"PX" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/hydroponics)
 "PY" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/plating,
@@ -11944,6 +11953,17 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/idris_cruiser_shuttle/engineering)
+"QC" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Engineering Bay"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/maintenance_foyer)
 "QD" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
@@ -11965,26 +11985,6 @@
 /obj/effect/map_effect/map_helper/ruler_tiles_3,
 /turf/simulated/floor/reinforced/airless,
 /area/space)
-"QF" = (
-/obj/structure/table/reinforced/wood,
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 7
-	},
-/obj/structure/machinery/door/window/southleft,
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/item/paper_bin{
-	pixel_x = -4;
-	pixel_y = 2
-	},
-/obj/item/pen/fountain/silver{
-	pixel_x = -5;
-	pixel_y = 3
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/lobby)
 "QG" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
 /obj/structure/machinery/appliance/cooker/oven,
@@ -12052,24 +12052,21 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/spa)
-"QP" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
+"QO" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
 	},
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/airlock/engineering{
-	name = "Engineering Bay"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/maintenance_foyer)
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/suites_a)
 "QU" = (
 /obj/structure/cable/green{
 	d2 = 4;
@@ -12104,20 +12101,6 @@
 "QY" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/spa)
-"Rc" = (
-/obj/structure/machinery/door/airlock/glass_security{
-	dir = 1;
-	name = "Holding Cell B"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark,
-/area/ship/idris_cruiser/brig)
 "Rf" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/cyan,
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -12128,11 +12111,37 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"Rg" = (
+"Ri" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/command{
+	name = "Guest Suite 2"
+	},
+/obj/effect/map_effect/door_helper/unres{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/guest_room_2,
+/obj/effect/map_effect/marker/access/req_one/away/guest_rooms,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/suite/suite_2)
+"Rk" = (
 /obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
+	dir = 2;
 	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
+	id = "idriscruiser_shuttle_blast"
+	},
+/obj/effect/landmark/entry_point/fore{
+	name = "fore, cockpit";
+	dir = 8
 	},
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#4B7A73";
@@ -12140,9 +12149,9 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/port)
+/area/shuttle/idris_cruiser_shuttle/bridge)
 "Rm" = (
 /obj/structure/machinery/atmospherics/portables_connector,
 /obj/structure/machinery/portable_atmospherics/powered/scrubber,
@@ -12165,6 +12174,24 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/corridor/lobby)
+"Rq" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/port{
+	name = "port, great room"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/great_room)
 "Rr" = (
 /obj/structure/toilet{
 	pixel_y = 15
@@ -12209,6 +12236,21 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/port_lobby)
+"Ru" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/suites_b)
 "Rz" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -12227,6 +12269,7 @@
 /area/ship/idris_cruiser/pool)
 "RC" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -12241,33 +12284,6 @@
 /obj/structure/machinery/door/airlock/external,
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/corridor/dockingarm/starboard)
-"RD" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/service{
-	dir = 4;
-	name = "Custodial Closet"
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/crew_aft)
 "RE" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/alarm/north{
@@ -12390,6 +12406,16 @@
 /obj/structure/machinery/atmospherics/unary/engine/scc_ship_engine,
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/engineering/reactor)
+"Sw" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled/full,
+/area/ship/idris_cruiser/cargo_bay)
 "Sx" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
@@ -12441,36 +12467,30 @@
 /obj/structure/machinery/firealarm/west,
 /turf/simulated/floor/carpet/purple,
 /area/ship/idris_cruiser/suite/suite_1)
-"SH" = (
+"SI" = (
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/glass_mining{
+	dir = 4;
+	name = "Cargo Bay"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/effect/floor_decal/industrial/outline/operations,
-/obj/structure/closet/secure_closet{
-	name = "engineer uniform locker"
-	},
-/obj/item/clothing/under/service_overalls,
-/obj/item/clothing/under/service_overalls,
-/obj/item/storage/belt/utility/full,
-/obj/item/storage/belt/utility/full,
-/obj/item/clothing/gloves/black_leather,
-/obj/item/clothing/gloves/black_leather,
-/obj/item/clothing/head/hardhat/white,
-/obj/item/clothing/head/hardhat/white,
-/obj/item/clothing/shoes/workboots,
-/obj/item/clothing/shoes/workboots,
-/obj/item/clothing/suit/storage/hazardvest,
-/obj/item/clothing/suit/storage/hazardvest,
-/obj/item/flashlight/heavy,
-/obj/item/flashlight/heavy,
-/obj/item/clothing/accessory/armband/idris,
-/obj/item/clothing/accessory/armband/idris,
-/obj/item/clothing/accessory/storage/overalls/engineer,
-/obj/item/clothing/accessory/storage/overalls/engineer,
-/obj/structure/machinery/firealarm/south,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/plating,
-/area/ship/idris_cruiser/engineering)
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/full,
+/area/ship/idris_cruiser/cargo_bay)
 "SJ" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -12502,21 +12522,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/idris_cruiser/crew_quarters)
-"SN" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/medbay)
 "SO" = (
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
@@ -12563,6 +12568,25 @@
 	},
 /turf/simulated/floor/lino,
 /area/ship/idris_cruiser/great_room)
+"Tc" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/door/airlock/service{
+	name = "Staff Entrance"
+	},
+/obj/effect/map_effect/door_helper/unres,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/idris_cruiser/corridor/crew_aft)
 "Td" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -12677,12 +12701,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
-"TJ" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
-/obj/structure/cable/green,
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled/dark,
-/area/ship/idris_cruiser/brig)
 "TK" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/atmospherics/binary/pump/on{
@@ -12697,6 +12715,21 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/shuttle/idris_cruiser_shuttle/engineering)
+"TQ" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_crew_quarters_window"
+	},
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/landmark/entry_point/port{
+	name = "port, crew quarters"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/crew_quarters)
 "TR" = (
 /obj/structure/filingcabinet/filingcabinet{
 	pixel_x = 10;
@@ -12714,28 +12747,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/idris_cruiser/bridge)
-"TT" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/door/airlock/command{
-	dir = 4;
-	name = "Cockpit"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/shuttle/idris_cruiser_shuttle/bridge)
 "TU" = (
 /obj/structure/cable/green{
 	icon_state = "1-4"
@@ -12771,21 +12782,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/corridor/crew_aft)
-"Uc" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/laundromat)
 "Ue" = (
 /obj/structure/machinery/computer/general_air_control/large_tank_control/wall{
 	input_tag = "idris_air_in";
@@ -12808,6 +12804,28 @@
 /obj/item/clothing/mask/gas/alt,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
+"Uh" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/door/airlock/command{
+	dir = 4;
+	name = "Cockpit"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/shuttle/idris_cruiser_shuttle/bridge)
 "Uk" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/plating,
@@ -12888,6 +12906,24 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/great_room)
+"UF" = (
+/obj/structure/machinery/door/firedoor{
+	req_one_access = list(220)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/command/gold{
+	name = "Bridge"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/full,
+/area/ship/idris_cruiser/corridor/crew_fore)
 "UH" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
@@ -12900,6 +12936,7 @@
 "UJ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/idris_cruiser/port_fore{
@@ -12935,21 +12972,6 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/engineering)
-"UP" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/pool)
 "UR" = (
 /obj/structure/table/wood,
 /turf/simulated/floor/carpet/purple,
@@ -13032,6 +13054,16 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/great_room)
+"Vg" = (
+/obj/structure/machinery/computer/ship/helm/terminal{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner_wide/paleblue{
+	dir = 6
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/idris_cruiser_shuttle/bridge)
 "Vh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -13048,6 +13080,32 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
+"Vi" = (
+/obj/structure/table/reinforced/steel,
+/obj/structure/machinery/recharger{
+	pixel_x = 4
+	},
+/obj/structure/machinery/recharger{
+	pixel_x = -6
+	},
+/obj/item/storage/box/lights/mixed{
+	pixel_y = 15;
+	pixel_x = 1
+	},
+/obj/item/radio{
+	pixel_y = 4;
+	pixel_x = 6
+	},
+/obj/item/radio{
+	pixel_y = 4;
+	pixel_x = 6
+	},
+/obj/item/radio{
+	pixel_y = 4;
+	pixel_x = 6
+	},
+/turf/simulated/floor/plating,
+/area/ship/idris_cruiser/engineering)
 "Vk" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -13067,6 +13125,30 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/suites_b)
+"Vl" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/door/firedoor{
+	dir = 4;
+	req_one_access = list(220)
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/machinery/door/airlock/maintenance_hatch{
+	dir = 8;
+	name = "Engine Compartment"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/plating,
+/area/shuttle/idris_cruiser_shuttle/engineering)
 "Vp" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/cable/green{
@@ -13217,25 +13299,23 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
-"VT" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+"VU" = (
+/obj/structure/table/reinforced/wood,
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 7
+	},
+/obj/structure/machinery/door/window/southright,
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(220)
 	},
-/obj/structure/disposalpipe/segment,
-/obj/structure/machinery/door/airlock/engineering{
-	name = "Engineering Bay"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/maintenance_foyer)
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/lobby)
 "VW" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/recharger{
@@ -13269,16 +13349,6 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/corridor/dockingarm/port)
-"Wb" = (
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled/full,
-/area/ship/idris_cruiser/cargo_bay)
 "We" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -13342,7 +13412,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -13389,24 +13458,6 @@
 /obj/structure/closet/secure_closet/freezer/kois/spores,
 /turf/simulated/floor/tiled/full,
 /area/ship/idris_cruiser/cargo_bay)
-"Wv" = (
-/obj/structure/machinery/door/airlock/glass_engineering{
-	dir = 1;
-	name = "Disposals"
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/engineering/disposals)
 "Ww" = (
 /obj/effect/floor_decal/spline/plain/grey{
 	dir = 6
@@ -13536,6 +13587,25 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
+"WQ" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 4;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_shuttle_blast"
+	},
+/obj/effect/landmark/entry_point/starboard{
+	dir = 1;
+	name = "starboard, main compartment"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/shuttle/idris_cruiser_shuttle/main)
 "WS" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
 /obj/structure/table/stone/marble,
@@ -13613,18 +13683,6 @@
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
 /turf/simulated/floor/tiled,
 /area/ship/idris_cruiser/engineering)
-"Xd" = (
-/obj/item/synthesized_instrument/violin,
-/obj/item/synthesized_instrument/trumpet,
-/obj/item/synthesized_instrument/synthesizer,
-/obj/item/synthesized_instrument/guitar/multi,
-/obj/item/synthesized_instrument/guitar,
-/obj/structure/closet/secure_closet{
-	name = "instruments locker"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/marble,
-/area/ship/idris_cruiser/great_room)
 "Xg" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1;
@@ -13668,7 +13726,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -13703,31 +13760,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/great_room)
-"Xr" = (
-/obj/structure/machinery/door/firedoor{
-	dir = 4;
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/highsecurity{
-	dir = 4;
-	name = "Armory"
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/machinery/door/blast/regular{
-	name = "Armory Security Shutter";
-	id = "idris_cruiser_armory"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark,
-/area/ship/idris_cruiser/armory)
 "Xt" = (
 /obj/structure/disposalpipe/junction/yjunction{
 	dir = 1
@@ -13744,24 +13776,6 @@
 /obj/structure/machinery/vending/dinnerware/bar,
 /turf/simulated/floor/lino,
 /area/ship/idris_cruiser/bar)
-"Xy" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 4;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/aft{
-	name = "aft, port docking arm"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/port)
 "XA" = (
 /obj/structure/machinery/washing_machine,
 /obj/structure/machinery/light,
@@ -13773,6 +13787,23 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
+"XC" = (
+/obj/effect/floor_decal/corner/dark_green/diagonal,
+/obj/structure/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/sink/kitchen{
+	dir = 4;
+	pixel_x = -21
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 8;
+	id = "idris_cruiser_kitchen";
+	name = "Kitchen Shutters";
+	pixel_x = -22;
+	pixel_y = 8
+	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled/white,
+/area/ship/idris_cruiser/kitchen)
 "XE" = (
 /obj/structure/machinery/vending/cigarette,
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -13794,7 +13825,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_port_aft";
@@ -13802,7 +13833,7 @@
 	landmark_tag = "nav_idris_cruiser_port_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/cable/green{
@@ -13823,43 +13854,18 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/ship/idris_cruiser/engineering)
-"XM" = (
+"XK" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/grille/firedoor{
+	id = "idris_crew_quarters_window"
+	},
 /obj/structure/machinery/door/blast/regular/open{
 	dir = 2;
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
 	},
-/obj/effect/map_effect/map_helper/ruler_tiles_3{
-	dir = 4
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/great_room)
-"XN" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/button/remote/blast_door{
-	pixel_x = 8;
-	pixel_y = -20;
-	id = "idriscruiser_docking_lockdown";
-	name = "Docking Arm Lockdown"
-	},
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/dockingarm/starboard)
+/area/ship/idris_cruiser/crew_quarters)
 "XO" = (
 /turf/simulated/wall/shuttle/idris,
 /area/ship/idris_cruiser/restroom/suite_3)
@@ -13940,17 +13946,6 @@
 /obj/structure/machinery/vending/cola,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/corridor/starboard_lobby)
-"Yj" = (
-/obj/structure/machinery/door/firedoor{
-	req_one_access = list(220)
-	},
-/obj/structure/machinery/door/airlock/service{
-	name = "Staff Entrance"
-	},
-/obj/effect/map_effect/door_helper/unres,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/corridor/crew_aft)
 "Yk" = (
 /turf/simulated/floor/plating,
 /area/ship/idris_cruiser/engineering)
@@ -14033,14 +14028,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/port_lobby)
-"YB" = (
+"Yu" = (
 /obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
+	dir = 4;
 	name = "Safety Blast Doors";
 	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/starboard{
-	name = "starboard, custodial closet"
 	},
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#4B7A73";
@@ -14048,9 +14040,9 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/custodial)
+/area/ship/idris_cruiser/corridor/port_lobby)
 "YG" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -14083,11 +14075,21 @@
 /obj/item/toy/desk/officetoy,
 /turf/simulated/floor/wood,
 /area/ship/idris_cruiser/spa)
-"YP" = (
-/obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/idris,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/idris_cruiser/bridge)
+"YO" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/laundromat)
 "YQ" = (
 /obj/structure/machinery/vending/snack,
 /turf/simulated/floor/tiled/full,
@@ -14107,6 +14109,21 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/ship/idris_cruiser/corridor/civ_aft)
+"YT" = (
+/obj/structure/machinery/door/blast/regular/open{
+	dir = 2;
+	name = "Safety Blast Doors";
+	id = "idriscruiser_bridge_blast"
+	},
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#4B7A73";
+	frame_color = "#4B7A73";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/effect/map_effect/marker/access/req_one/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/breakroom)
 "YU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -14162,24 +14179,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/restroom/suite_3)
-"Zb" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/landmark/entry_point/starboard{
-	name = "starboard, lounge"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/lounge)
 "Zk" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -14330,6 +14329,26 @@
 /obj/structure/machinery/appliance/cooker/fryer,
 /turf/simulated/floor/tiled/white,
 /area/ship/idris_cruiser/kitchen)
+"ZE" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/button/remote/blast_door{
+	pixel_x = -8;
+	pixel_y = -20;
+	id = "idriscruiser_docking_lockdown";
+	name = "Docking Arm Lockdown"
+	},
+/obj/structure/machinery/firealarm/south,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
+/turf/simulated/floor/tiled,
+/area/ship/idris_cruiser/corridor/dockingarm/port)
 "ZI" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable/green{
@@ -14370,21 +14389,6 @@
 	},
 /turf/simulated/floor/carpet/darkblue,
 /area/ship/idris_cruiser/spa/spa1)
-"ZU" = (
-/obj/structure/machinery/door/blast/regular/open{
-	dir = 2;
-	name = "Safety Blast Doors";
-	id = "idriscruiser_bridge_blast"
-	},
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#4B7A73";
-	frame_color = "#4B7A73";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/effect/map_effect/marker/access/req_one/idris,
-/turf/simulated/floor/tiled,
-/area/ship/idris_cruiser/corridor/suites_b)
 "ZX" = (
 /obj/structure/bed/stool/bar/padded/black{
 	dir = 8
@@ -29641,12 +29645,12 @@ ps
 NX
 Bz
 kr
-ky
+Kj
 Ya
 bx
 Eo
 Gv
-ky
+Kj
 nQ
 MX
 MX
@@ -29837,18 +29841,18 @@ MX
 MX
 Bz
 Bz
-xI
+DL
 Bz
-ms
+Vl
 Bz
 Bz
 ym
-ky
+Kj
 Ya
 bx
 Eo
 Ya
-dT
+yl
 nQ
 MX
 MX
@@ -30037,20 +30041,20 @@ MX
 MX
 MX
 MX
-rc
+jp
 ct
 Ku
 KC
 nm
 YQ
-rc
+jp
 ym
-ky
+Kj
 Ya
 gK
 qW
 Pm
-ky
+Kj
 XT
 MX
 MX
@@ -30239,15 +30243,15 @@ MX
 MX
 MX
 MX
-rc
+jp
 AT
 XZ
 jZ
 Fz
 cS
-rc
+jp
 zv
-ky
+Kj
 Cl
 Qp
 nZ
@@ -30441,7 +30445,7 @@ MX
 MX
 MX
 MX
-rc
+jp
 yi
 ny
 PB
@@ -30454,7 +30458,7 @@ Ft
 Ob
 gT
 Fe
-ky
+Kj
 nQ
 MX
 MX
@@ -30656,7 +30660,7 @@ WN
 zS
 oH
 Fe
-ky
+Kj
 XT
 MX
 MX
@@ -31047,7 +31051,7 @@ MX
 MX
 MX
 MX
-rc
+jp
 yi
 sK
 uL
@@ -31249,12 +31253,12 @@ MX
 MX
 MX
 MX
-EL
+lU
 AT
 No
 px
 Xg
-pO
+WQ
 Km
 rF
 Ft
@@ -31451,18 +31455,18 @@ MX
 MX
 MX
 MX
-rc
+jp
 sm
 Eh
 Jk
 gB
-un
+cX
 zA
 ym
 Ft
 Gj
 dF
-XN
+LO
 Ft
 Ft
 Ft
@@ -31657,7 +31661,7 @@ mz
 mz
 mz
 mz
-TT
+Uh
 mz
 mz
 ym
@@ -31863,12 +31867,12 @@ Zk
 jQ
 mz
 zv
-qq
+AY
 KS
 zx
 dY
-IE
-qq
+cq
+AY
 nQ
 MX
 MX
@@ -32057,20 +32061,20 @@ MX
 MX
 MX
 MX
-zT
+we
 dy
 dq
 dq
 zw
 Os
-zT
+we
 ym
-FM
+LX
 TF
 Ik
 VR
 pP
-qq
+AY
 nQ
 MX
 MX
@@ -32259,20 +32263,20 @@ MX
 MX
 MX
 MX
-zT
-zT
-OI
-qB
+we
+we
+zz
+Vg
 vA
-zT
-zT
+we
+we
 ym
 NZ
 mI
 Ik
 VR
 pP
-qq
+AY
 XT
 MX
 MX
@@ -32462,14 +32466,14 @@ MX
 MX
 MX
 CS
-ab
-ab
-ab
-rI
-ab
+PM
+PM
+PM
+Rk
+PM
 Op
 kr
-qq
+AY
 mb
 Ik
 VR
@@ -32634,20 +32638,20 @@ UO
 Bx
 PV
 xq
-rp
-rp
+ie
+ie
 Bx
 Bx
 Bx
 Bx
 oy
 oy
-ml
+jS
 oy
 tz
-Do
-Zb
-Do
+hw
+Gd
+hw
 tz
 nQ
 MX
@@ -32671,12 +32675,12 @@ MX
 MX
 MX
 ym
-qq
+AY
 IR
 iG
 pe
 jK
-qq
+AY
 nQ
 MX
 MX
@@ -32857,20 +32861,20 @@ iI
 iI
 iI
 iI
-Ar
-Ar
-Ar
+nX
+nX
+nX
 JW
 JW
 JW
 JW
 bX
-UP
-UP
-nI
+Om
+Om
+FV
 ZJ
 Up
-nI
+FV
 NZ
 NZ
 NZ
@@ -32878,7 +32882,7 @@ Qi
 dZ
 Pc
 Ou
-qq
+AY
 XT
 MX
 MX
@@ -33285,16 +33289,16 @@ Yi
 NZ
 FQ
 FQ
-XM
-rm
-ku
+KV
+sX
+cN
 Sk
 Mg
 Mg
 Sk
 EZ
 EZ
-YB
+Kv
 EZ
 EZ
 fm
@@ -33485,7 +33489,7 @@ uD
 Nx
 dP
 dP
-Xd
+Bc
 ld
 AM
 vm
@@ -33495,20 +33499,20 @@ qT
 Qu
 Xa
 EZ
-bt
+CL
 vo
 JG
 EZ
 fV
 ew
-JH
+De
 TU
 Ay
 hJ
 hJ
 hJ
-Dt
-Dt
+YT
+YT
 hJ
 pk
 Im
@@ -33703,7 +33707,7 @@ BK
 EZ
 wy
 pE
-nT
+Kw
 Gu
 pr
 hJ
@@ -33713,7 +33717,7 @@ AG
 wt
 hJ
 wq
-SN
+GA
 wq
 wq
 WT
@@ -33884,7 +33888,7 @@ fe
 dP
 QJ
 hf
-QF
+oC
 lV
 Cj
 Fg
@@ -33922,8 +33926,8 @@ zV
 pz
 Od
 DM
-fn
-hV
+cd
+NM
 LS
 eu
 MX
@@ -34099,15 +34103,15 @@ SZ
 tq
 gX
 Nd
-Lm
+FZ
 Er
 Er
 Er
-RD
+pT
 Er
 Wr
 iD
-Rc
+AF
 sO
 Zn
 hJ
@@ -34125,8 +34129,8 @@ Po
 Od
 qn
 Yl
-hV
-hV
+NM
+NM
 At
 eu
 MX
@@ -34288,7 +34292,7 @@ fe
 dP
 GP
 rT
-Jl
+VU
 IZ
 ME
 ud
@@ -34301,7 +34305,7 @@ mg
 WU
 eP
 Lp
-zc
+GN
 Er
 Rr
 Er
@@ -34309,7 +34313,7 @@ Nq
 Er
 NI
 jj
-JH
+De
 rS
 fF
 hJ
@@ -34327,9 +34331,9 @@ sh
 Od
 zF
 MJ
-ic
-hV
-hV
+JF
+NM
+NM
 tL
 eu
 MX
@@ -34459,9 +34463,9 @@ sz
 Zq
 Bx
 oy
-Wb
-PT
-Wb
+Sw
+SI
+Sw
 tz
 tz
 tz
@@ -34503,7 +34507,7 @@ qF
 Tw
 kh
 Gb
-ye
+Dw
 Er
 tP
 Cc
@@ -34512,8 +34516,8 @@ Er
 fm
 fm
 fm
-ou
-TJ
+Ja
+zO
 hJ
 iA
 kb
@@ -34524,15 +34528,15 @@ GR
 YZ
 GJ
 wq
-BA
+dH
 ZZ
 Od
 jN
 xJ
 mT
 eX
-hV
-hV
+NM
+NM
 Ov
 MX
 MX
@@ -34691,7 +34695,7 @@ Hu
 vH
 dP
 dP
-tK
+wu
 dP
 lV
 Cj
@@ -34719,14 +34723,14 @@ Je
 hJ
 hJ
 hJ
-jn
+nS
 hJ
 hJ
 wq
 nr
 nt
 wq
-Xr
+rK
 Od
 Od
 TR
@@ -34734,7 +34738,7 @@ Ye
 vF
 wO
 fp
-jR
+Dc
 Ov
 MX
 MX
@@ -34856,19 +34860,19 @@ rO
 QL
 wz
 Ek
-CY
+Nv
 WX
 mU
 mU
 uU
 RZ
-QP
+tE
 AB
 uX
 ej
 Al
 tD
-VT
+ao
 oW
 yP
 Aa
@@ -34908,7 +34912,7 @@ DG
 Vf
 QH
 nk
-as
+Tc
 qO
 zN
 dD
@@ -34928,15 +34932,15 @@ qM
 ly
 bz
 RF
-Ny
+nF
 xN
-EE
+UF
 Db
 rq
 Ky
 nV
-YP
-hV
+Bw
+NM
 Ov
 MX
 MX
@@ -35064,13 +35068,13 @@ Uk
 HB
 Lw
 MY
-AC
+QC
 oA
 yy
 gE
 GY
 oA
-BS
+Pb
 Kp
 Kp
 ow
@@ -35110,7 +35114,7 @@ Mn
 Mn
 Mn
 kP
-Yj
+Az
 CD
 WM
 Hv
@@ -35130,7 +35134,7 @@ uc
 FC
 FC
 FC
-OV
+ba
 FC
 FC
 yD
@@ -35138,7 +35142,7 @@ bH
 Ty
 If
 cf
-hV
+NM
 Ov
 MX
 MX
@@ -35265,7 +35269,7 @@ Fc
 Yk
 Yk
 fY
-SH
+Ae
 Fq
 sW
 uI
@@ -35315,11 +35319,11 @@ xU
 Cq
 Cq
 Cq
-Kf
+kd
 Cq
 Cq
 ft
-fx
+jX
 ft
 ft
 ft
@@ -35327,20 +35331,20 @@ ft
 BE
 BE
 BE
-rV
+AI
 BE
 FC
 yY
 SM
 ex
-jJ
+Ix
 FC
 WA
 xJ
 VW
 HA
-hV
-hV
+NM
+NM
 Ov
 MX
 MX
@@ -35463,7 +35467,7 @@ rO
 rO
 rO
 rO
-pp
+Cu
 Uk
 HB
 Mz
@@ -35472,7 +35476,7 @@ WF
 WF
 lL
 WF
-CN
+NE
 yG
 yG
 xE
@@ -35516,7 +35520,7 @@ zQ
 lS
 Cq
 dt
-nd
+XC
 vB
 mc
 Cq
@@ -35535,13 +35539,13 @@ FC
 Cg
 ra
 qL
-xT
+NL
 FC
 qS
 EK
 UV
-hV
-hV
+NM
+NM
 sM
 RN
 MX
@@ -35665,7 +35669,7 @@ dn
 Bx
 fq
 Sz
-qs
+Vi
 Yk
 Yk
 Iy
@@ -35741,8 +35745,8 @@ lO
 FC
 SY
 dB
-hV
-hV
+NM
+NM
 hZ
 RN
 MX
@@ -35872,7 +35876,7 @@ Jw
 jm
 WK
 gC
-Wv
+Fr
 DO
 HJ
 WF
@@ -35923,7 +35927,7 @@ mQ
 ue
 rD
 Wl
-lI
+LD
 Mx
 TV
 pN
@@ -35942,8 +35946,8 @@ Jc
 xR
 FC
 DM
-fn
-hV
+cd
+NM
 VG
 RN
 MX
@@ -36132,15 +36136,15 @@ xS
 xS
 Pu
 ft
-Ka
+ap
 ec
 Ox
 BE
 BE
 FC
-Be
-xF
-Be
+XK
+TQ
+XK
 FC
 FC
 HX
@@ -36282,7 +36286,7 @@ Th
 WF
 at
 NS
-iW
+BG
 Kq
 gW
 YU
@@ -36335,8 +36339,8 @@ Us
 aT
 ft
 BE
-OW
-OW
+GS
+GS
 BE
 Vw
 wA
@@ -36489,10 +36493,10 @@ Kq
 bs
 on
 yZ
-jg
+NH
 MG
 lm
-jA
+rH
 Fm
 Hw
 uk
@@ -36500,10 +36504,10 @@ Si
 Gm
 Yo
 MI
-xg
+Ri
 SR
 JT
-Dg
+yV
 Bd
 WC
 uw
@@ -36516,24 +36520,24 @@ Uo
 jq
 nw
 FQ
-ku
-XM
-ku
+cN
+KV
+cN
 FQ
-XM
-nO
-ku
+KV
+Rq
+cN
 KX
 Cq
 Cq
-ia
-ES
-ia
+vY
+BL
+vY
 Cq
 ft
-aB
-aB
-aB
+PX
+PX
+PX
 ft
 ft
 vK
@@ -36712,7 +36716,7 @@ tB
 yT
 uz
 Id
-kK
+Ly
 Yt
 wS
 gO
@@ -36890,27 +36894,27 @@ nY
 sV
 XA
 yG
-qf
-qf
+Ps
+Ps
 Kq
 Kq
-ZU
-ZU
+Ru
+Ru
 gs
 gs
-cZ
-cZ
+HH
+HH
 Si
-Ev
-Ev
+cc
+cc
 Si
 la
-pa
-pa
+QO
+QO
 la
 yT
-xb
-Gs
+xQ
+iO
 yT
 nw
 Hf
@@ -36918,7 +36922,7 @@ nw
 FJ
 Rt
 vt
-jh
+Yu
 XT
 MX
 MX
@@ -37088,9 +37092,9 @@ WF
 WF
 WF
 lL
-Uc
-Uc
-Uc
+YO
+YO
+YO
 yG
 nQ
 MX
@@ -37120,7 +37124,7 @@ Aw
 Fo
 lw
 bY
-jh
+Yu
 nQ
 MX
 MX
@@ -37317,7 +37321,7 @@ MX
 MX
 MX
 zv
-jh
+Yu
 HY
 sT
 lw
@@ -37524,7 +37528,7 @@ JV
 sT
 lw
 CT
-jh
+Yu
 XT
 MX
 MX
@@ -37721,12 +37725,12 @@ MX
 MX
 MX
 ym
-jh
+Yu
 pg
 sT
 cM
 id
-jh
+Yu
 nQ
 MX
 MX
@@ -37923,12 +37927,12 @@ MX
 MX
 MX
 zv
-jh
+Yu
 MU
 Lt
 lw
-hQ
-jh
+NK
+Yu
 nQ
 MX
 MX
@@ -38330,7 +38334,7 @@ ym
 ul
 Cb
 wv
-kx
+ZE
 ul
 ul
 ul
@@ -39140,7 +39144,7 @@ OT
 Aj
 Vh
 AE
-Rg
+uE
 XT
 MX
 MX
@@ -39342,7 +39346,7 @@ ul
 wK
 BJ
 AE
-Rg
+uE
 nQ
 MX
 MX
@@ -39539,7 +39543,7 @@ MX
 MX
 MX
 zv
-Rg
+uE
 Lb
 wK
 BP
@@ -39741,12 +39745,12 @@ MX
 MX
 MX
 ym
-Xy
+ju
 SO
 Ti
 oI
 iV
-Rg
+uE
 XT
 MX
 MX
@@ -39943,12 +39947,12 @@ MX
 MX
 MX
 ym
-Rg
+uE
 SO
 qi
 hy
 SO
-Rg
+uE
 nQ
 MX
 MX
@@ -40145,12 +40149,12 @@ MX
 MX
 MX
 zv
-Rg
+uE
 Qo
 qi
 hy
 SO
-iU
+yS
 nQ
 MX
 MX

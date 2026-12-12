@@ -211,7 +211,9 @@
 				reagents.trans_to_obj(U, min(reagents.total_volume,U.transfer_amt))
 				if(is_liquid)
 					U.is_liquid = TRUE
-				on_eaten(user, user)
+				qdel(U.GetComponent(/datum/component/food_moodlet_provider))
+				var/datum/component/food_moodlet_provider/moodlet_provider = GetComponent(/datum/component/food_moodlet_provider)
+				moodlet_provider?.copy_to(U)
 				on_consume(user, user)
 				return
 
@@ -256,7 +258,7 @@
 
 /**
  * Called whenever a mob takes a bite of this food, before on_consume() potentially deletes it.
- * This is the sole place COMSIG_FOOD_EATEN is raised; route any new bite sources through here.
+ * Utensils copy the food's moodlet provider and raise COMSIG_FOOD_EATEN when their bite is eaten instead.
  *
  * * eater - The mob actually eating the food.
  * * feeder - The mob feeding the food to the eater. This is the same as the eater when self-feeding.

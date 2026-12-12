@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/kataphract
+	starting_education = /singleton/education/offship/soldier
 	short_name = "kataphract_hop"
 	name = "Kataphract-Hopeful"
 	desc = "A Zo'saa (squire) of the traveling Kataphract Guild. Display honour in everything you do. Be an excellent person. Listen to the Saa's (Knights). Remember, you serve the Izweski Hegemony."
@@ -23,6 +24,7 @@
 	away_site = TRUE
 
 /datum/ghostspawner/human/kataphract/klax
+	starting_education = /singleton/education/offship/soldier
 	short_name = "kataphract_hop_klax"
 	name = "Kataphract-Hopeful Klaxan"
 	desc = "A Zo'saa (squire) from the K'lax Hive, here to learn what it means to be honourable. Remember, you serve the Izweski Hegemony on behalf of your K'laxan compatriots."
@@ -36,6 +38,7 @@
 	extra_languages = list(LANGUAGE_VAURCA)
 
 /datum/ghostspawner/human/kataphract/knight
+	starting_education = /singleton/education/offship/officer
 	short_name = "kataphract_knight"
 	name = "Kataphract Knight Captain"
 	desc = "A Saa (Knight) of the traveling Kataphract Guild. Display honour in everything you do. Be an excellent person. You are the foremost authority on your vessel. Lead by example."
@@ -53,6 +56,7 @@
 	special_role = "Kataphract Knight Captain"
 
 /datum/ghostspawner/human/kataphract/specialist
+	starting_education = /singleton/education/offship/officer
 	short_name = "kataphract_specialist"
 	name = "Kataphract Specialist"
 	desc = "A Saa (Knight) of the traveling Kataphract Guild. Display honour in everything you do. Support your Knight Captain and lead by example. Remember, you serve the Izweski Hegemony."
@@ -102,7 +106,7 @@
 	id = /obj/item/card/id/distress/kataphract
 	back = /obj/item/storage/backpack/satchel/hegemony
 
-	l_hand = /obj/item/martial_manual/vaurca
+	hands = list(/obj/item/martial_manual/vaurca)
 
 
 	backpack_contents = list(
