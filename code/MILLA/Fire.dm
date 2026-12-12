@@ -232,7 +232,7 @@
 
 	//Get heat transfer coefficients for clothing.
 
-	for(var/obj/item/clothing/C in src - get_held_items())
+	for(var/obj/item/clothing/C in get_equipped_items())
 		if( C.max_heat_protection_temperature >= last_temperature )
 			if(C.body_parts_covered & HEAD)
 				head_exposure = 0
