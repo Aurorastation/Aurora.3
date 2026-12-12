@@ -78,7 +78,6 @@
 			event_name = "Hivebot Invasion"
 			chosen_verb = "have invaded"
 			chosen_scan_type = "Bluespace readings"
-			if()
 			var/list/beacon_types = list(
 				/mob/living/simple_animal/hostile/hivebotbeacon = 1,
 				/mob/living/simple_animal/hostile/hivebotbeacon/incendiary = 1
