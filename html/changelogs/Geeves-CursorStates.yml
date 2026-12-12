@@ -1,4 +1,4 @@
 author: dessysalta, Geeves
 delete-after: True
 changes:
-  - rscadd: "Added custom cursors for clicking, dragging, holding Shift, and throw mode. A gun in your active hand shows a crosshair. Sprites by dessysalta / remratsuken."
+  - rscadd: "Pick and preview a cursor theme in Character Setup under Global > UI. The Default theme uses your system cursor. The Crystal theme includes custom cursors for clicking, dragging, holding Shift, and throw mode, plus a crosshair when a gun is in your active hand. Sprites by dessysalta / remratsuken."

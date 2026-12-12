@@ -1,3 +1,20 @@
+/// Cursor themes keyed by the IDs stored in player preferences. Omitted icons use the theme's default cursor.
+GLOBAL_LIST_INIT(cursor_themes, list(
+	"byond" = list(
+		"name" = "Default",
+		"throw" = 'icons/hud/cursor/throw_mode.dmi',
+	),
+	"aurora" = list(
+		"name" = "Crystal",
+		"default" = 'icons/hud/cursor/default.dmi',
+		"click" = 'icons/hud/cursor/click.dmi',
+		"drag" = 'icons/hud/cursor/drag.dmi',
+		"examine" = 'icons/hud/cursor/examine.dmi',
+		"crosshair" = 'icons/hud/cursor/crosshair.dmi',
+		"throw" = 'icons/hud/cursor/throw.dmi',
+	),
+))
+
 /// Owns client cursor selection. State changes are delivered as signals, never polled.
 SUBSYSTEM_DEF(cursor)
 	name = "Cursor States"
@@ -47,20 +64,30 @@ SUBSYSTEM_DEF(cursor)
 	source.cursor_shift_held = held
 	update_cursor(source)
 
-/// Shift takes precedence over the cursor for the current mob and mouse state.
+/datum/controller/subsystem/cursor/proc/get_theme(client/player)
+	return GLOB.cursor_themes[player.prefs?.cursor_theme] || GLOB.cursor_themes["byond"]
+
+/// Apply the selected theme and only forward lobby right-clicks for themes with a pressed cursor.
+/datum/controller/subsystem/cursor/proc/apply_theme(client/player)
+	var/list/theme = get_theme(player)
+	winset(player, "mapwindow.map", "right-click=[isnewplayer(player.mob) && theme["click"] ? "true" : "false"]")
+	update_cursor(player)
+
+/// Use the highest-priority state supported by the selected theme.
 /datum/controller/subsystem/cursor/proc/get_cursor_icon(client/player)
-	if(player.cursor_shift_held)
-		return 'icons/hud/cursor/examine.dmi'
-	if(player.cursor_dragging)
-		return 'icons/hud/cursor/drag.dmi'
+	var/list/theme = get_theme(player)
+	if(player.cursor_shift_held && theme["examine"])
+		return theme["examine"]
+	if(player.cursor_dragging && theme["drag"])
+		return theme["drag"]
 	var/mob/user = player.mob
-	if(user && !user.in_throw_mode && istype(user.get_active_hand(), /obj/item/gun))
-		return 'icons/hud/cursor/crosshair.dmi'
-	if(player.cursor_mouse_held)
-		return 'icons/hud/cursor/click.dmi'
-	if(user?.in_throw_mode)
-		return 'icons/hud/cursor/throw.dmi'
-	return 'icons/hud/cursor/default.dmi'
+	if(theme["crosshair"] && user && !user.in_throw_mode && istype(user.get_active_hand(), /obj/item/gun))
+		return theme["crosshair"]
+	if(player.cursor_mouse_held && theme["click"])
+		return theme["click"]
+	if(user?.in_throw_mode && theme["throw"])
+		return theme["throw"]
+	return theme["default"]
 
 /datum/controller/subsystem/cursor/proc/update_cursor(client/player)
 	var/cursor_icon = get_cursor_icon(player)
