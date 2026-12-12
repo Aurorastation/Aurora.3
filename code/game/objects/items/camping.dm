@@ -849,7 +849,7 @@
 
 /obj/structure/component/tent_canvas_visual/attack_hand(mob/living/user)
 	var/turf/underlying_turf = get_turf(src)
-	if(user.pulling && underlying_turf)
+	if(length(user.get_active_grabs()) && underlying_turf)
 		return underlying_turf.attack_hand(user)
 	return ..()
 

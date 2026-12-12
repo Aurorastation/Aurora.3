@@ -153,22 +153,22 @@
 	product_ads = "Tired? Try some Zo'ra Soda!;Thirsty? Why not Zo'ra Soda?;Bored? Have some Zo'ra Soda!;Zo'ra Soda. Drink up!;ZZZOOO'RRRAAA SSSOOODDDAAA!"
 	vend_id = "zora"
 	products = list(
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cherry = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/phoron = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/klax = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cthur = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/venomgrass = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/kois = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/drone = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/mixedberry = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/lemonlime = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/xuizi = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/dyn = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/buzz = 5,
-		/obj/item/reagent_containers/food/drinks/waterbottle/sedantis_water = 5
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cherry = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/phoron = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/klax = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cthur = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/venomgrass = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/kois = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/drone = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/mixedberry = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/lemonlime = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/xuizi = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/dyn = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/buzz = 3,
+		/obj/item/reagent_containers/food/drinks/waterbottle/sedantis_water = 3
 	)
 	contraband = list(
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/hozm = 5
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/hozm = 3
 	)
 	premium = list(
 		/obj/item/reagent_containers/food/drinks/cans/zorasoda/jelly = 3

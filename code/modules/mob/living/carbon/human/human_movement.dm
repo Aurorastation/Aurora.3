@@ -10,7 +10,8 @@
 		tally += (8 + ((weakened * 3) + (confused * 2)))
 
 	if (!(species.flags & NO_EQUIP_SPEEDMODS))
-		tally += get_pulling_movement_delay()
+		for(var/obj/item/grab/G as anything in get_active_grabs())
+			tally += G.grab_slowdown()
 
 	if (istype(loc, /turf/space) || isopenturf(loc))
 		if(!(locate(/obj/structure/lattice, loc) || locate(/obj/structure/stairs, loc) || locate(/obj/structure/ladder, loc)))
@@ -51,12 +52,7 @@
 	if((mutations & mRun))
 		tally = 0
 
-	if(pulling)
-		tally += get_load_movement_delay(pulling)
-
-	var/obj/item/grab/grab = get_type_in_hands(/obj/item/grab)
-	if(istype(grab) && ismovable(grab.affecting))
-		tally += get_load_movement_delay(grab.affecting)
+	tally += get_grab_load_movement_delay()
 
 	var/turf/T = get_turf(src)
 	if(T) // changelings don't get movement costs
@@ -106,13 +102,12 @@
 	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS) & COMPONENT_PREVENT_SLIP)
 		return 0
 
-	//Check hands and mod slip
-	if(!l_hand)	prob_slip -= 2
-	else if(l_hand.w_class <= 2)	prob_slip -= 1
-	if (!r_hand)	prob_slip -= 2
-	else if(r_hand.w_class <= 2)	prob_slip -= 1
+	prob_slip -= length(get_empty_hand_slots()) * 2
+	for(var/obj/held in get_held_items())
+		if(held.w_class <= WEIGHT_CLASS_SMALL)
+			prob_slip -= 1
 
-	return prob_slip
+	return max(prob_slip, 0)
 
 /mob/living/carbon/human/Check_Shoegrip(checkSpecies = TRUE)
 	//magboots + dense_object = no floating. Doesn't work if lying. Grabbedby and buckled_to are for mob carrying, wheelchairs, roller beds, etc.
@@ -290,7 +285,7 @@
 	if(!can_feel_pain())
 		return
 	var/crutches = 0
-	for (var/obj/item/cane/C as anything in get_type_in_hands(/obj/item/cane))
+	for (var/obj/item/cane/C as anything in get_held_type(/obj/item/cane))
 		if(istype(C) && (C?.can_support))
 			crutches++
 	for(var/organ_name in list(BP_L_LEG, BP_R_LEG, BP_L_FOOT, BP_R_FOOT))
@@ -308,11 +303,3 @@
 
 /mob/living/carbon/human/mob_negates_gravity()
 	return (shoes && shoes.negates_gravity())
-
-/mob/living/carbon/human/get_pulling_movement_delay()
-	. = ..()
-
-	if(ishuman(pulling))
-		var/mob/living/carbon/human/H = pulling
-		if(H.species.slowdown > species.slowdown)
-			. += H.species.slowdown - species.slowdown

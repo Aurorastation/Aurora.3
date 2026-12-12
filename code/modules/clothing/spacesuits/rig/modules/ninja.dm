@@ -141,11 +141,11 @@
 	if(T != get_turf(H))
 		to_chat(user, SPAN_WARNING("Something interferes with your [src]!"))
 
-	for(var/obj/item/grab/G in H.contents)
-		if(G.affecting)
-			phase_out(G.affecting,get_turf(G.affecting))
-			do_teleport(G.affecting,locate(T.x+rand(-1,1),T.y+rand(-1,1),T.z))
-			phase_in(G.affecting,get_turf(G.affecting))
+	for(var/obj/item/grab/G as anything in H.get_active_grabs())
+		if(G.grabbed)
+			phase_out(G.grabbed, get_turf(G.grabbed))
+			do_teleport(G.grabbed, locate(T.x+rand(-1,1),T.y+rand(-1,1),T.z))
+			phase_in(G.grabbed, get_turf(G.grabbed))
 
 	lastteleport = world.time
 	return TRUE
@@ -383,11 +383,12 @@
 	return ..()
 
 /obj/item/rig_module/device/door_hack/activate(mob/user)
-	..()
+	if(!..())
+		return
 
 	var/mob/living/M = holder.wearer
 
-	if(M.l_hand && M.r_hand)
+	if(!M || !M.can_fine_manipulate() || !M.get_empty_hand_slot(active_pair_only = TRUE))
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
@@ -397,7 +398,9 @@
 
 	var/obj/item/multitool/hacktool/rig/hacktool = new(M)
 	hacktool.creator = M
-	M.put_in_hands(hacktool)
+	if(!M.put_in_hands(hacktool))
+		qdel(hacktool)
+		deactivate()
 
 /obj/item/rig_module/device/door_hack/deactivate()
 	..()

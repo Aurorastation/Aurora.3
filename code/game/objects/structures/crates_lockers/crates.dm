@@ -190,7 +190,7 @@
 	if(anchored)
 		to_chat(user, SPAN_WARNING("\The [src] is secured in place."))
 		return FALSE
-	if(user.get_active_hand() || user.get_inactive_hand())
+	if(length(user.get_empty_hand_slots()) < 2)
 		to_chat(user, SPAN_WARNING("You need both hands free to lift \the [src]."))
 		return FALSE
 
@@ -199,10 +199,11 @@
 		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to lift."))
 		return FALSE
 
+	user.face_atom(src, TRUE)
 	user.visible_message(SPAN_NOTICE("\The [user] braces and starts lifting \the [src]..."), SPAN_NOTICE("You brace and start lifting \the [src]..."))
 	if(!do_after(user, 1 SECOND, src, DO_UNIQUE))
 		return FALSE
-	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || user.get_active_hand() || user.get_inactive_hand())
+	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || length(user.get_empty_hand_slots()) < 2)
 		return FALSE
 	if(user.get_lift_capacity() < get_effective_mass())
 		to_chat(user, SPAN_WARNING("\The [src] is now too heavy for you to lift."))
@@ -304,13 +305,13 @@
 	// possible to hoist, but take proportionally longer.
 	var/timeneeded = clamp(2 SECONDS * max(1, get_effective_mass() / user.get_lift_capacity()), 2 SECONDS, 15 SECONDS)
 
+	user.face_atom(table, TRUE)
 	if (tablestatus == ABOVE_TABLE && Adjacent(table))
 		//Sliding along a tabletop we're already on. Instant and silent
 		timeneeded = 0
 		return TRUE
 	if (timeneeded > 0)
 		user.visible_message("[user] starts hoisting \the [src] onto \the [table].", "You start hoisting \the [src] onto \the [table]. This will take about [timeneeded * 0.1] seconds.")
-		user.face_atom(src)
 		if (!do_after(user, timeneeded, src))
 			return FALSE
 		else
@@ -382,12 +383,14 @@
 	desc = "A heavy, metal trashcart with wheels."
 	icon_state = "trashcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart
 	desc = "A mining cart. This one doesn't work on rails, but has to be dragged."
 	name = "mining cart"
 	icon_state = "miningcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart/ore/fill()
 	var/i_max = rand(3, 6)
@@ -543,6 +546,26 @@
 	desc = "A large, sturdy crate meant for airdrops."
 	icon_state = "drop_crate-grey"
 	door_hinge_x = 0.5
+
+/obj/structure/closet/crate/drop/grey/fabrication_materials
+	name = "fabrication materials crate"
+	desc = "A sturdy crate containing materials for fabrication."
+
+/obj/structure/closet/crate/drop/grey/fabrication_materials/fill()
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/plastic/full(src)
+	new /obj/item/stack/material/plasteel(src)
+	new /obj/item/stack/material/phoron(src)
+	new /obj/item/stack/material/plasteel(src)
+	new /obj/item/stack/material/uranium(src)
+	new /obj/item/stack/material/lead(src)
 
 /obj/structure/closet/crate/tool
 	name = "tool crate"

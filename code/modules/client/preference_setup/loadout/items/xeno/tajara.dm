@@ -651,7 +651,7 @@ ABSTRACT_TYPE(/datum/gear/shoes/tajara)
 	display_name = "adhomian watch selection"
 	description = "A selection of Adhomian watches."
 	path = /obj/item/clothing/wrists/watch/pocketwatch/adhomai
-	slot = slot_wrists
+	slot = slot_wrists_str
 	whitelisted = list(SPECIES_TAJARA, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA_MSAI)
 	flags = GEAR_HAS_DESC_SELECTION
 
