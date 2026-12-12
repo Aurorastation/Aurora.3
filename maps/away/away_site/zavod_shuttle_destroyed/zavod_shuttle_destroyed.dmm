@@ -39,8 +39,8 @@
 /turf/template_noop,
 /area/space)
 "bv" = (
-/turf/unsimulated/mineral/asteroid,
-/area/space)
+/turf/simulated/mineral,
+/area/zavod_shuttle_destroyed)
 "by" = (
 /obj/structure/shipping_container_old,
 /obj/effect/decal/cleanable/dirt,
@@ -341,11 +341,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/zavod_shuttle_destroyed)
-"jo" = (
-/obj/structure/lattice,
-/obj/structure/foamedmetal,
-/turf/space,
-/area/space)
 "jr" = (
 /obj/item/clothing/head/hardhat,
 /turf/simulated/floor/tiled/steel/airless,
@@ -402,10 +397,6 @@
 /obj/structure/closet/crate/loot,
 /turf/simulated/floor/tiled/white,
 /area/zavod_shuttle_destroyed)
-"lg" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
-/turf/simulated/floor/airless,
-/area/space)
 "lw" = (
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/effect/decal/cleanable/dirt,
@@ -881,9 +872,8 @@
 /turf/simulated/floor/tiled/steel,
 /area/zavod_shuttle_destroyed)
 "Co" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
-/turf/simulated/floor/tiled/dark/airless,
-/area/space)
+/turf/template_noop,
+/area/zavod_shuttle_destroyed)
 "CD" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /turf/simulated/floor/plating,
@@ -1573,7 +1563,7 @@
 /area/zavod_shuttle_destroyed)
 "Xy" = (
 /turf/simulated/floor/exoplanet/asteroid/ash,
-/area/space)
+/area/zavod_shuttle_destroyed)
 "XF" = (
 /turf/simulated/floor/tiled/techmaint,
 /area/zavod_shuttle_destroyed)
@@ -25202,7 +25192,7 @@ bz
 bz
 bz
 Xy
-bz
+Xy
 Xy
 bv
 Xy
@@ -32373,11 +32363,11 @@ YW
 YW
 YW
 YW
-Vn
-lg
-lg
-Vn
-jo
+YW
+HM
+HM
+YW
+Bl
 bz
 bz
 bz
@@ -33144,8 +33134,8 @@ YW
 YW
 YW
 YW
-Vn
-lg
+YW
+HM
 Bl
 bz
 bz
@@ -37275,7 +37265,7 @@ bv
 bv
 Xy
 Xy
-bz
+Co
 bz
 bz
 bz
@@ -37756,10 +37746,10 @@ Xy
 Xy
 Xy
 Xy
-bz
-bz
-Xy
 Co
+Co
+Xy
+TN
 Zr
 kf
 qC
@@ -43187,7 +43177,7 @@ Xy
 Xy
 Xy
 bz
-Xy
+bz
 bz
 bz
 bz
@@ -44431,9 +44421,9 @@ Xy
 Xy
 Xy
 Xy
-bz
-bz
-bz
+Co
+Co
+Co
 Xy
 Xy
 Xy
