@@ -62,8 +62,8 @@
 	department = LOC_ENGINEERING
 	location_ew = LOC_STARBOARD
 
-/area/horizon/maintenance/deck_1/teleporter
-	name = "Teleporter Maintenance"
+/area/horizon/maintenance/deck_1/central_ring_lounge
+	name = "Central Ring Lounge Maintenance"
 	location_ew = LOC_AMIDSHIPS
 
 /area/horizon/maintenance/deck_1/wing/starboard
