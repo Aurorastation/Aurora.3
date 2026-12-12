@@ -201,6 +201,15 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	if(istype(linked, linked_type))
 		connected = linked
 
+/obj/structure/machinery/computer/ship/proc/are_sensors_online()
+	if(!linked)
+		return FALSE
+	for(var/obj/structure/machinery/computer/ship/sensors/sensor in linked.consoles)
+		var/obj/structure/machinery/shipsensors/S = sensor.get_sensors()
+		if(S && S.use_power && S.health > 0 && S.powered() && S.in_vacuum())
+			return TRUE
+	return FALSE
+
 // Management of mob view displacement. look to shift view to the ship on the overmap; unlook to shift back.
 
 /obj/structure/machinery/computer/ship/proc/look(var/mob/user)
