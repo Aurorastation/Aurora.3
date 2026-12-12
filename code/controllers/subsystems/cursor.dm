@@ -5,7 +5,7 @@ GLOBAL_LIST_INIT(cursor_themes, list(
 		"throw" = 'icons/hud/cursor/throw_mode.dmi',
 	),
 	"aurora" = list(
-		"name" = "Crystal",
+		"name" = "Chainlink",
 		"default" = 'icons/hud/cursor/default.dmi',
 		"click" = 'icons/hud/cursor/click.dmi',
 		"drag" = 'icons/hud/cursor/drag.dmi',
