@@ -46,7 +46,9 @@
 
 /datum/component/health_analyzer/vitals/ui_status(mob/user, datum/ui_state/state)
 	var/obj/item/vitals_monitor/monitor = owner
-	return (monitor?.bed && monitor.bed.Adjacent(user)) ? UI_INTERACTIVE : UI_CLOSE
+	if(!monitor?.bed || !monitor.bed.Adjacent(user))
+		return UI_CLOSE
+	return user.can_fine_manipulate() ? UI_INTERACTIVE : UI_UPDATE
 
 /datum/component/health_analyzer/vitals/ui_data(mob/user)
 	var/obj/item/vitals_monitor/monitor = owner

@@ -93,6 +93,7 @@
 			to_chat(user, SPAN_WARNING("You try to turn on \the [src] but it does not work."))
 
 /obj/structure/machinery/floodlight/attack_hand(mob/user)
+	. = ..()
 	if(open && cell)
 		component_parts -= cell
 		user.put_in_hands(cell)

@@ -9,32 +9,22 @@ ABSTRACT_TYPE(/obj/item/package)
 	force = 15
 	slowdown = 0
 
-/obj/item/package/proc/wield(var/mob/living/carbon/human/user)
-	var/obj/A = user.get_inactive_hand()
-	if(A)
-		to_chat(user, SPAN_WARNING("Your other hand is occupied!"))
-		return
-	item_state += "_wielded"
-	var/obj/item/offhand/O = new(user)
-	O.name = "[initial(name)] - offhand"
-	O.desc = "Your second grip on \the [initial(name)]."
-	user.put_in_inactive_hand(O)
-
 /obj/item/package/dropped(mob/user)
 	..()
 	item_state = initial(item_state)
 	slowdown = initial(slowdown)
-	if(user)
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-		user.update_equipment_speed_mods()
+	release_support_hand()
+	user?.update_equipment_speed_mods()
 
 /obj/item/package/can_swap_hands(var/mob/user)
-	var/obj/item/offhand/O = user.get_inactive_hand()
-	if(istype(O))
-		return FALSE
-	return TRUE
+	return !hand_reservation
+
+/obj/item/package/on_support_lost()
+	item_state = initial(item_state)
+	slowdown = initial(slowdown)
+	var/mob/living/user = astype(loc)
+	if(user?.is_holding(src))
+		user.drop_from_inventory(src)
 
 /obj/item/package/too_heavy_to_throw()
 	return TRUE
@@ -47,27 +37,33 @@ ABSTRACT_TYPE(/obj/item/package)
 /obj/item/package/proc/configure_carry(mob/living/carbon/human/user)
 	slowdown = clamp(get_effective_mass() / user.get_lift_capacity(), 0, 2)
 	if(requires_two_hands(user))
-		wield(user)
+		if(!wield(user))
+			return FALSE
 	user.update_equipment_speed_mods()
+	return TRUE
 
 /obj/item/package/do_additional_pickup_checks(var/mob/living/carbon/human/user)
 	if(!ishuman(user))
 		return FALSE
 
-	if(requires_two_hands(user))
-		var/obj/A = user.get_inactive_hand()
-		if(A)
-			to_chat(user, SPAN_WARNING("Your other hand is occupied!"))
-			return
+	if(requires_two_hands(user) && length(user.get_empty_hand_slots()) <= 1)
+		to_chat(user, SPAN_WARNING("You need a free hand!"))
+		return
 
 	user.visible_message("<b>[user]</b> tightens their grip on \the [src] and starts heaving...", SPAN_NOTICE("You tighten your grip on \the [src] and start heaving..."))
 	var/pickup_time = clamp((get_effective_mass() / user.get_lift_capacity()) * 1 SECOND, 0.5 SECONDS, 5 SECONDS)
 	if(do_after(user, pickup_time, src, DO_UNIQUE))
 		user.visible_message("<b>[user]</b> heaves \the [src] up!", SPAN_NOTICE("You heave \the [src] up!"))
-		configure_carry(user)
-
-		return TRUE
+		return configure_carry(user)
 	return FALSE
+
+/obj/item/package/proc/wield(var/mob/living/carbon/human/user)
+	if(!reserve_support_hand(user, allow_unheld = TRUE))
+		to_chat(user, SPAN_WARNING("You need a free hand!"))
+		return FALSE
+	item_state = "[initial(item_state)]_wielded"
+	update_held_icon()
+	return TRUE
 
 /obj/item/package/delivery
 	name = "cargo package"

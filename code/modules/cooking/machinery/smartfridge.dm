@@ -442,6 +442,7 @@
 	attack_hand(user)
 
 /obj/structure/machinery/smartfridge/attack_hand(mob/user)
+	. = ..()
 	if(stat & (NOPOWER|BROKEN))
 		return
 	if(panel_open)

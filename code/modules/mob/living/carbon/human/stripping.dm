@@ -2,17 +2,17 @@
 	if(!slot_to_strip || !can_strip(user))
 		return FALSE
 
-	var/obj/item/target_slot = get_strip_item(text2num(slot_to_strip))
+	var/obj/item/target_slot = get_strip_item(slot_to_strip)
 
 	switch(slot_to_strip)
 		// Handle things that are part of this interface but not removing/replacing a given item.
 		if("mask")
 			var/obj/item/clothing/mask/M = wear_mask
-			if(!istype(M) || !M.adjustable || is_strip_slot_obscured(slot_wear_mask))
+			if(!istype(M) || !M.adjustable || is_strip_slot_obscured(slot_wear_mask_str))
 				return FALSE
 			visible_message(SPAN_WARNING("\The [user] is trying to adjust \the [src]'s mask!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
-				if(can_strip(user) && wear_mask == M && M.adjustable && !is_strip_slot_obscured(slot_wear_mask))
+				if(can_strip(user) && wear_mask == M && M.adjustable && !is_strip_slot_obscured(slot_wear_mask_str))
 					M.adjust_mask(user, FALSE)
 			return TRUE
 		if("tank")
@@ -37,11 +37,11 @@
 			return 1
 		if("sensors")
 			var/obj/item/clothing/under/suit = w_uniform
-			if(!istype(suit) || suit.has_sensor != 1 || is_strip_slot_obscured(slot_w_uniform))
+			if(!istype(suit) || suit.has_sensor != 1 || is_strip_slot_obscured(slot_w_uniform_str))
 				return FALSE
 			visible_message(SPAN_DANGER("\The [user] is trying to set \the [src]'s sensors!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
-				if(can_strip(user) && w_uniform == suit && suit.has_sensor == 1 && !is_strip_slot_obscured(slot_w_uniform))
+				if(can_strip(user) && w_uniform == suit && suit.has_sensor == 1 && !is_strip_slot_obscured(slot_w_uniform_str))
 					toggle_sensors(user)
 			return 1
 		if("internals")
@@ -63,14 +63,14 @@
 			else
 				A = suit.accessories[1]
 
-			if(!istype(A) || !can_strip(user) || w_uniform != suit || !(A in suit.accessories) || is_strip_slot_obscured(slot_w_uniform))
+			if(!istype(A) || !can_strip(user) || w_uniform != suit || !(A in suit.accessories) || is_strip_slot_obscured(slot_w_uniform_str))
 				return FALSE
 			visible_message(SPAN_DANGER("\The [usr] is trying to remove \the [src]'s [A.name]!"))
 
 			if(!do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
 				return 0
 
-			if(!can_strip(user) || !A || w_uniform != suit || !(A in suit.accessories) || is_strip_slot_obscured(slot_w_uniform))
+			if(!can_strip(user) || !A || w_uniform != suit || !(A in suit.accessories) || is_strip_slot_obscured(slot_w_uniform_str))
 				return 0
 
 			if(istype(A, /obj/item/clothing/accessory/badge) || istype(A, /obj/item/clothing/accessory/medal))
@@ -80,7 +80,7 @@
 			suit.remove_accessory(src, A)
 			return 1
 
-	if(!get_strip_slots(strip_menu?.pockets_revealed(user))[slot_to_strip] || is_strip_slot_obscured(text2num(slot_to_strip)))
+	if(!get_strip_slots(strip_menu?.pockets_revealed(user))[slot_to_strip] || is_strip_slot_obscured(slot_to_strip))
 		return FALSE
 
 	// Are we placing or stripping?
@@ -99,7 +99,7 @@
 		visible_message(SPAN_DANGER("\The [user] is trying to put \a [held] on \the [src]!"))
 	if(!do_mob(user,src,HUMAN_STRIP_DELAY))
 		return 0
-	if(!can_strip(user) || is_strip_slot_obscured(text2num(slot_to_strip)) || get_strip_item(text2num(slot_to_strip)) != target_slot || (stripping && (QDELETED(target_slot) || !target_slot.canremove)))
+	if(!can_strip(user) || is_strip_slot_obscured(slot_to_strip) || get_strip_item(slot_to_strip) != target_slot || (stripping && (QDELETED(target_slot) || !target_slot.canremove)))
 		return FALSE
 	if(!get_strip_slots(strip_menu?.pockets_revealed(user))[slot_to_strip])
 		return FALSE
@@ -114,8 +114,10 @@
 		if(unEquip(target_slot))
 			user.put_in_hands(target_slot)
 	else if(user.unEquip(held))
-		if(!equip_to_slot_if_possible(held, text2num(slot_to_strip), FALSE, TRUE, TRUE, FALSE, TRUE))
+		if(!equip_to_slot_if_possible(held, slot_to_strip, FALSE, TRUE, TRUE, FALSE, TRUE))
 			user.put_in_hands(held)
+
+	show_inv(user)
 	return 1
 
 // Empty out everything in the target's pockets.

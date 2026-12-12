@@ -123,6 +123,11 @@
 		return TRUE
 
 /obj/structure/machinery/cell_charger/attack_hand(mob/user)
+	if(..())
+		return TRUE
+	return handle_charger_interaction(user)
+
+/obj/structure/machinery/cell_charger/proc/handle_charger_interaction(mob/user)
 	if(charging)
 		user.put_in_hands(charging, TRUE)
 		charging.add_fingerprint(user)
@@ -452,7 +457,7 @@
 	if(!QDELETED(src))
 		update_icon()
 
-/obj/structure/machinery/cell_charger/rack/attack_hand(mob/user)
+/obj/structure/machinery/cell_charger/rack/handle_charger_interaction(mob/user)
 	ui_interact(user)
 	return TRUE
 

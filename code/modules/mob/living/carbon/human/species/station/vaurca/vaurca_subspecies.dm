@@ -17,8 +17,6 @@
 	bleed_mod = 1.5
 	burn_mod = 1.0
 	grab_mod = 1.25
-	resist_mod = 2.5 //Most are weaker then a Unathi, but have an evolutionary disposition towards close-combat.
-
 	mob_size = 10 //fairly lighter than the worker type.
 	taste_sensitivity = TASTE_DULL
 	blurb = "Type BA, a sub-type of the generic Type B Warriors, are the second most prominent type of Vaurca society, taking the form of hive security and military grunts. \
@@ -84,7 +82,6 @@
 	sprint_speed_factor = 0.6
 	sprint_cost_factor = 0.40
 	grab_mod = 1.1
-	resist_mod = 4
 	standing_jump_range = 3
 	pain_mod = 1.5
 
@@ -110,12 +107,8 @@
 	..()
 	default_emotes += /singleton/emote/audible/rattle // Appends an emote unique to Attendants.
 
-/datum/species/bug/type_b/type_bb/can_hold_s_store(obj/item/I)
-	if(I.w_class <= WEIGHT_CLASS_NORMAL)
-		return TRUE
-	return FALSE
-
 /datum/species/bug/type_c
+	restricted_grasp_slots = null // Gynes retain full manipulation with all four hands.
 	name = SPECIES_VAURCA_BREEDER
 	short_name = "vab"
 	name_plural = "Type CB"
@@ -230,8 +223,8 @@
 	equip_adjust = list(
 		slot_l_ear_str   = list("[EAST]" = list("x" = 8, "y" = 10),  "[SOUTH]" = list("x" = 9, "y" = 10),  "[WEST]" = list("x" = -8, "y" = 10)),
 		slot_r_ear_str   = list("[EAST]" = list("x" = 24, "y" = 10), "[SOUTH]" = list("x" = 7, "y" = 10),  "[WEST]" = list("x" = -8, "y" = 10)),
-		slot_l_hand_str = list("[EAST]" = list("x" = 15, "y" = 5), "[SOUTH]" = list("x" = 10, "y" = 8), "[WEST]" = list("x" = -9, "y" = 4)),
-		slot_r_hand_str = list("[EAST]" = list("x" = 25, "y" = 4), "[SOUTH]" = list("x" = 4, "y" = 8),  "[WEST]" = list("x" = 1, "y" = 5))
+		BP_L_HAND = list("[EAST]" = list("x" = 15, "y" = 5), "[SOUTH]" = list("x" = 10, "y" = 8), "[WEST]" = list("x" = -9, "y" = 4)),
+		BP_R_HAND = list("[EAST]" = list("x" = 25, "y" = 4), "[SOUTH]" = list("x" = 4, "y" = 8),  "[WEST]" = list("x" = 1, "y" = 5))
 	)
 
 /datum/species/bug/type_c/handle_post_spawn(var/mob/living/carbon/human/H)
@@ -374,7 +367,6 @@
 	toxins_mod = 3
 
 	grab_mod = 0.5 //very big, very easy to grab
-	resist_mod = 14 //also very strong
 
 	mob_size = 28
 	mob_weight = MOB_WEIGHT_SUPERHEAVY
@@ -422,8 +414,8 @@ Bulwarks are much larger and have significantly thicker carapaces than most Vaur
 	equip_adjust = list(
 		slot_head_str    = list(                                     "[EAST]" = list("x" = 15, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_glasses_str = list(                                     "[EAST]" = list("x" = 14, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
-		slot_l_hand_str  = list("[NORTH]" = list("x" = 5, "y" = 0),  "[EAST]" = list("x" = 8, "y" = 2),  "[SOUTH]" = list("x" = 11, "y" = 0), "[WEST]" = list("x" = 3, "y" = 0)),
-		slot_r_hand_str  = list("[NORTH]" = list("x" = 11, "y" = 0), "[EAST]" = list("x" = 11, "y" = 0), "[SOUTH]" = list("x" = 5, "y" = 0),  "[WEST]" = list("x" = 6, "y" = 2)),
+		BP_L_HAND  = list("[NORTH]" = list("x" = 5, "y" = 0),  "[EAST]" = list("x" = 8, "y" = 2),  "[SOUTH]" = list("x" = 11, "y" = 0), "[WEST]" = list("x" = 3, "y" = 0)),
+		BP_R_HAND  = list("[NORTH]" = list("x" = 11, "y" = 0), "[EAST]" = list("x" = 11, "y" = 0), "[SOUTH]" = list("x" = 5, "y" = 0),  "[WEST]" = list("x" = 6, "y" = 2)),
 		slot_l_ear_str   = list(                                     "[EAST]" = list("x" = 0, "y" = 0),  "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_r_ear_str   = list(                                     "[EAST]" = list("x" = 15, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_belt_str    = list("[NORTH]" = list("x" = 8, "y" = 2),  "[EAST]" = list("x" = 9, "y" = 1),  "[SOUTH]" = list("x" = 8, "y" = 2),  "[WEST]" = list("x" = 5, "y" = 1)),

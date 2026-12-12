@@ -154,23 +154,10 @@
 	if(!(owner in usr))
 		return 1
 
+	if(!usr.can_use_held_item(owner))
+		return TRUE
 	owner.ui_action_click()
 	return 1
-
-/atom/movable/screen/grab
-	name = "grab"
-
-/atom/movable/screen/grab/Click()
-	var/obj/item/grab/G = master
-	G.s_click(src)
-	return 1
-
-/atom/movable/screen/grab/attack_hand()
-	return
-
-/atom/movable/screen/grab/attackby()
-	return
-
 
 /atom/movable/screen/storage
 	name = "storage"
@@ -314,9 +301,9 @@
 	if(isobserver(user))
 		return
 	if(choice != selecting)
+		SEND_SIGNAL(user, COMSIG_MOB_ZONE_SEL_CHANGE, selecting, choice)
 		selecting = choice
 		update_icon()
-		SEND_SIGNAL(user, COMSIG_MOB_ZONE_SEL_CHANGE, user)
 
 /atom/movable/screen/zone_sel/update_icon()
 	ClearOverlays()
@@ -364,8 +351,6 @@
 			usr.set_intent(I_DISARM)
 			usr.hud_used.action_intent.icon_state = "intent_disarm"
 
-		if("pull")
-			usr.stop_pulling()
 		if("throw")
 			if(!usr.stat && isturf(usr.loc) && !usr.restrained())
 				usr.toggle_throw_mode()
@@ -498,23 +483,19 @@
 
 	if(use_check_and_message(usr, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR)) //You're always adjacent to your inventory in practice.
 		return TRUE
+
+	var/mob/living/L = astype(usr)
+	if(L && (slot_id in L.held_item_slots))
+		L.select_held_item_slot(slot_id)
+		return TRUE
 	switch(name)
-		if("right hand")
-			if(iscarbon(usr))
-				var/mob/living/carbon/C = usr
-				C.activate_hand("r")
-		if("left hand")
-			if(iscarbon(usr))
-				var/mob/living/carbon/C = usr
-				C.activate_hand("l")
 		if("swap")
 			usr.swap_hand()
 		if("hand")
 			usr.swap_hand()
 		else
 			if(usr.attack_ui(slot_id))
-				usr.update_inv_l_hand(0)
-				usr.update_inv_r_hand(0)
+				usr.update_inv_hands(FALSE)
 
 	return TRUE
 
@@ -590,31 +571,44 @@
 	var/image/handcuff_overlay
 	var/image/disabled_hand_overlay
 	var/image/removed_hand_overlay
+	var/status_hand_side
 
 /atom/movable/screen/inventory/hand/update_icon()
 	..()
-	if(!hud)
+	var/mob/living/L = hud?.mymob
+	if(!istype(L))
 		return
-	if(!handcuff_overlay)
-		var/state = (hud.l_hand_hud_object == src) ? "l_hand_hud_handcuffs" : "r_hand_hud_handcuffs"
-		handcuff_overlay = image("icon"='icons/hud/mob/screen_gen.dmi', "icon_state" = state)
-	if(!disabled_hand_overlay)
-		var/state = (hud.l_hand_hud_object == src) ? "l_hand_disabled" : "r_hand_disabled"
-		disabled_hand_overlay = image("icon" = 'icons/hud/mob/screen_gen.dmi', "icon_state" = state)
-	if(!removed_hand_overlay)
-		var/state = (hud.l_hand_hud_object == src) ? "l_hand_removed" : "r_hand_removed"
-		removed_hand_overlay = image("icon" = 'icons/hud/mob/screen_gen.dmi', "icon_state" = state)
+	var/datum/inventory_slot/inv_slot = LAZYACCESS(L.held_item_slots, slot_id)
+	if(!inv_slot)
+		return
+	var/is_left = L.get_held_item_slot_side(slot_id) == BP_L_HAND
+	var/mob/living/carbon/human/H = astype(L)
+	var/side_state = "hand_[inv_slot.overlay_slot]"
+	if(!icon_exists(icon, side_state))
+		side_state = "hand_[is_left ? BP_L_HAND : BP_R_HAND]"
 	ClearOverlays()
-	if(hud.mymob && ishuman(hud.mymob))
-		var/mob/living/carbon/human/H = hud.mymob
-		var/obj/item/organ/external/O
-		if(hud.l_hand_hud_object == src)
-			O = H.organs_by_name[BP_L_HAND]
+	AddOverlays(side_state)
+	maptext = ""
+	if(inv_slot.ui_label)
+		if(icon_exists(icon, "hand_[inv_slot.ui_label]"))
+			AddOverlays("hand_[inv_slot.ui_label]")
 		else
-			O = H.organs_by_name[BP_R_HAND]
+			maptext = MAPTEXT("[inv_slot.ui_label]")
+	if(slot_id == L.get_active_held_item_slot())
+		AddOverlays("hand_selected")
+
+	// Rebuild status images only when this button's handedness changes.
+	var/side = is_left ? BP_L_HAND : BP_R_HAND
+	if(status_hand_side != side)
+		status_hand_side = side
+		handcuff_overlay = image('icons/hud/mob/screen_gen.dmi', icon_state = is_left ? "l_hand_hud_handcuffs" : "r_hand_hud_handcuffs")
+		disabled_hand_overlay = image('icons/hud/mob/screen_gen.dmi', icon_state = is_left ? "l_hand_disabled" : "r_hand_disabled")
+		removed_hand_overlay = image('icons/hud/mob/screen_gen.dmi', icon_state = is_left ? "l_hand_removed" : "r_hand_removed")
+	if(H)
+		var/obj/item/organ/external/O = H.organs_by_name[slot_id]
 		if(!O || O.is_stump())
 			AddOverlays(removed_hand_overlay)
-		else if(O && (!O.is_usable() || O.is_malfunctioning()))
+		else if(!O.is_usable() || O.is_malfunctioning())
 			AddOverlays(disabled_hand_overlay)
 		if(H.handcuffed)
 			AddOverlays(handcuff_overlay)

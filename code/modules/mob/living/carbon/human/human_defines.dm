@@ -167,6 +167,8 @@
 
 	/// Our set of "raw" overlays that can be modified, but cannot be directly applied to the mob without preprocessing.
 	var/list/overlays_raw[TOTAL_LAYERS]
+	/// Held-item images by inventory slot, for animations that affect one hand only.
+	var/list/held_item_overlays
 	/// store what the body last looked like, so we only have to update it if something changed
 	var/previous_damage_appearance
 
