@@ -5,7 +5,8 @@
 /datum/tgui_module/flavor_text/New(mob/user, var/set_mob_name, var/set_flavor_text)
 	..()
 	mob_name = set_mob_name
-	flavor_text = set_flavor_text
+	// Flavor text is plain player-authored text, including when loaded from old preferences.
+	flavor_text = html_encode(html_decode(set_flavor_text))
 
 /datum/tgui_module/flavor_text/ui_interact(var/mob/user, var/datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -16,5 +17,5 @@
 
 /datum/tgui_module/flavor_text/ui_data(mob/user)
 	var/list/data = list()
-	data["flavor_text"] = flavor_text
+	data["flavor_text"] = html_encode(html_decode(flavor_text))
 	return data

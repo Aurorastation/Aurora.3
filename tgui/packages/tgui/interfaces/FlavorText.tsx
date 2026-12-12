@@ -1,6 +1,7 @@
 import { Box, Divider, Section } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeText } from '../sanitize';
 
 export type FlavorTextData = {
   flavor_text: string;
@@ -21,8 +22,14 @@ const Linkify = ({ text }) => {
 
   const words = text.split(' ');
   const formatedWords = words.map((w, i) => addMarkup(w));
-  const html = formatedWords.join(' ');
-  /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
+  const html = sanitizeText(formatedWords.join(' '), false, [
+    'a',
+    'b',
+    'i',
+    'u',
+    'br',
+    'p',
+  ]);
   return <Box key={text} dangerouslySetInnerHTML={{ __html: html }} />;
 };
 

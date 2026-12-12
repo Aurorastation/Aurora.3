@@ -49,7 +49,7 @@
 	data["message"] = message
 	if(loaded_article && !downloading) 	// Viewing an article.
 		data["title"] = loaded_article.filename
-		data["article"] = loaded_article.stored_data
+		data["article"] = sanitize_ui_html(loaded_article.stored_data)
 	else if(downloading)					// Downloading an article.
 		data["download_running"] = TRUE
 		data["download_progress"] = download_progress

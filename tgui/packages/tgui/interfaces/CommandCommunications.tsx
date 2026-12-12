@@ -298,8 +298,7 @@ export const MessageList = (props) => {
                   disabled={!data.have_printer}
                   onClick={() =>
                     act('printmessage', {
-                      contents: message.contents,
-                      title: message.title,
+                      messageid: message.id,
                     })
                   }
                 />
@@ -314,7 +313,6 @@ export const MessageList = (props) => {
             }
           >
             <Box
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify.
               dangerouslySetInnerHTML={processMessage(message.contents)}
             />
           </Section>

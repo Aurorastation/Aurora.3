@@ -13,6 +13,7 @@
 	var/device_level = 4
 	var/sound_scan = FALSE
 	var/scan_title = null
+	// Result lists contain generated HTML. Escape dynamic text before adding it, not just in the UI.
 	// General status such as brain damage, blood, so on
 	var/list/status_results = list()
 	// General types of trauma
@@ -95,11 +96,11 @@
 	var/list/data = list()
 	data["can_clear"] = TRUE
 	data["scan_title"] = scan_title
-	data["status_results"] = status_results
-	data["trauma_results"] = trauma_results
-	data["limb_results"] = limb_results
-	data["internal_results"] = internal_results
-	data["reagent_results"] = reagent_results
+	data["status_results"] = sanitize_ui_html_results(status_results)
+	data["trauma_results"] = sanitize_ui_html_results(trauma_results)
+	data["limb_results"] = sanitize_ui_html_results(limb_results, allow_images = TRUE)
+	data["internal_results"] = sanitize_ui_html_results(internal_results)
+	data["reagent_results"] = sanitize_ui_html_results(reagent_results)
 	return data
 
 /datum/component/health_analyzer/ui_act(action, list/params)
@@ -287,7 +288,7 @@
 		dat += "Blood pressure: [blood_pressure_string]"
 		dat += "Blood oxygenation: [oxygenation_string]"
 		dat += "Blood volume: [blood_volume_string]"
-		dat += "Blood type: [SPAN_SCAN_GREEN("[H.dna.b_type]")]"
+		dat += "Blood type: [SPAN_SCAN_GREEN("[html_encode(html_decode(H.dna.b_type))]")]"
 	else
 		dat += "Blood pressure: N/A"
 
@@ -319,7 +320,7 @@
 				damaged |= org
 		if(damaged.len)
 			for(var/obj/item/organ/external/org in damaged)
-				var/limb_name = "[capitalize(org.name)][BP_IS_ROBOTIC(org) ? " (Cybernetic)" : ""]"
+				var/limb_name = "[html_encode(html_decode(capitalize(org.name)))][BP_IS_ROBOTIC(org) ? " (Cybernetic)" : ""]"
 				var/limb_result = ""
 				if(LIMB_GET_BRUTE_DAMAGE(org) > 0)
 					limb_result = " [SPAN_SCAN_DANGER("[get_wound_severity(LIMB_GET_BRUTE_DAMAGE(org), (org.limb_flags & ORGAN_HEALS_OVERKILL), TRUE)] physical trauma")]"
@@ -354,7 +355,7 @@
 			var/obj/item/organ/external/e = H.organs_by_name[name]
 			if(!e)
 				continue
-			var/limb = e.name
+			var/limb = html_encode(html_decode(e.name))
 			if(e.status & ORGAN_BROKEN)
 				if(((e.name == BP_L_ARM) || (e.name == BP_R_ARM) || (e.name == BP_L_LEG) || (e.name == BP_R_LEG)) && !(e.status & ORGAN_SPLINTED))
 					dat += SPAN_SCAN_WARNING("Unsecured fracture in subject [limb]. Splinting recommended for transport.")
@@ -407,7 +408,7 @@
 							od_warning = " [SPAN_SCAN_DANGER("\[OVERDOSING\]")]"
 						else
 							has_overdose = TRUE
-					reagentdata["[_R]"] = SPAN_NOTICE("    [round(REAGENT_VOLUME(H.reagents, _R), 1)]u [R.name][od_warning]")
+					reagentdata["[_R]"] = SPAN_NOTICE("    [round(REAGENT_VOLUME(H.reagents, _R), 1)]u [html_encode(html_decode(R.name))][od_warning]")
 				else
 					unknown++
 			if(reagentdata.len)
@@ -439,7 +440,7 @@
 							od_warning = " [SPAN_SCAN_DANGER("\[OVERDOSING\]")]"
 						else
 							has_overdose = TRUE
-					ingesteddata["[_R]"] = SPAN_NOTICE("    [round(REAGENT_VOLUME(ingested, _R), 1)]u [R.name][od_warning]")
+					ingesteddata["[_R]"] = SPAN_NOTICE("    [round(REAGENT_VOLUME(ingested, _R), 1)]u [html_encode(html_decode(R.name))][od_warning]")
 				else
 					++unknown
 

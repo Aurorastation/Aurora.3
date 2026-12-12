@@ -576,6 +576,89 @@
 #define strip_improper(input_text) replacetext(replacetext(input_text, "\proper", ""), "\improper", "")
 
 
+/**
+ * Limits an HTML fragment to display-only markup before sending it to TGUI.
+ * Text is encoded and tags/attributes are rebuilt from allowlists; original tags
+ * are never copied. This is a second boundary after encoding player input at
+ * its source, not a replacement for doing so. Images are opt-in for sensor data
+ * and medical treatment indicators.
+ */
+/proc/sanitize_ui_html(text, allow_images = FALSE)
+	if(!istext(text) || !length(text))
+		return ""
+	var/static/list/allowed_tags = list("b", "blockquote", "br", "center", "code", "dd", "del", "div", "dl", "dt", "em", "font", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "ins", "li", "menu", "ol", "p", "pre", "s", "small", "span", "strong", "table", "tbody", "td", "th", "thead", "tfoot", "tr", "u", "ul")
+	var/static/regex/tags = regex(@"<[^<>]*>", "g")
+	var/static/regex/tag_name = regex(@"^<(/?)([a-z][a-z0-9]*)(\s[^<>]*)?/?>$", "i")
+	var/static/regex/attributes = regex(@"([a-z][a-z0-9_-]*)\s*=\s*(\x22([^\x22]*)\x22|'([^']*)'|([^\s\x22'=<>`]+))", "gi")
+	var/static/regex/plain_attribute = regex(@"^[a-z0-9_ ,.-]+$", "i")
+	var/static/regex/number_attribute = regex(@"^[0-9]{1,6}%?$")
+	var/static/regex/color_attribute = regex(@"^(#[a-f0-9]{3,8}|[a-z]+)$", "i")
+	var/static/regex/local_image = regex(@"^[a-z0-9_][a-z0-9_./-]*$", "i")
+	var/static/regex/data_image = regex(@"^data:image/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$", "i")
+	var/list/output = list()
+	var/cursor = 1
+	while(tags.Find(text, cursor))
+		output += html_encode(html_decode(copytext(text, cursor, tags.index)))
+		var/token = tags.match
+		cursor = tags.index + length(token)
+		if(!tag_name.Find(token))
+			continue
+		var/closing = tag_name.group[1]
+		var/tag = lowertext(tag_name.group[2])
+		if(!(tag in allowed_tags) && !(allow_images && tag == "img"))
+			continue
+		if(closing)
+			if(!(tag in list("br", "hr", "img")))
+				output += "</[tag]>"
+			continue
+		var/list/clean_attributes = list()
+		var/attribute_cursor = 1
+		while(attributes.Find(token, attribute_cursor))
+			attribute_cursor = attributes.index + length(attributes.match)
+			var/key = lowertext(attributes.group[1])
+			var/value = html_decode(attributes.group[3] || attributes.group[4] || attributes.group[5] || "")
+			var/allowed = FALSE
+			if(key == "class")
+				allowed = plain_attribute.Find(value)
+			else if(tag == "font")
+				if(key == "face")
+					allowed = plain_attribute.Find(value)
+				else if(key == "color")
+					allowed = color_attribute.Find(value)
+				else if(key == "size")
+					allowed = number_attribute.Find(value)
+			else if(tag == "span" && (key in list("data-report-field", "data-report-filled", "data-report-selected", "data-report-type", "data-report-checkbox-value", "data-report-signature")))
+				allowed = plain_attribute.Find(value)
+			else if((tag in list("table", "td", "th")) && (key in list("border", "cellspacing", "cellpadding", "colspan", "rowspan", "width", "height")))
+				allowed = number_attribute.Find(value)
+			else if(tag == "img" && key == "src")
+				// Also retain the configured asset transport (e.g. a local HTTP webroot).
+				var/asset_url = GLOB.config.asset_cdn_url
+				var/is_asset_url = length(asset_url) && findtext(value, asset_url) == 1 && (findtext(lowertext(value), "https://") == 1 || findtext(lowertext(value), "http://") == 1)
+				allowed = is_asset_url || findtext(lowertext(value), "https://") == 1 || local_image.Find(value) || data_image.Find(value)
+			if(allowed)
+				clean_attributes[key] = value
+		if(tag == "img" && !clean_attributes["src"])
+			continue
+		output += "<[tag]"
+		for(var/key in clean_attributes)
+			output += " [key]=\"[html_encode(clean_attributes[key])]\""
+		output += ">"
+	output += html_encode(html_decode(copytext(text, cursor)))
+	return output.Join("")
+
+/// Sanitized copies of cached analyzer lines or label/value rows, ready for TGUI.
+/proc/sanitize_ui_html_results(list/results, allow_images = FALSE)
+	var/list/output = list()
+	for(var/entry in results)
+		if(islist(entry))
+			var/list/row = entry
+			output += list(list("label" = sanitize_ui_html(row["label"]), "value" = sanitize_ui_html(row["value"], allow_images)))
+		else
+			output += sanitize_ui_html(entry)
+	return output
+
+/// Converts pencode to HTML, preserving existing HTML. Callers must HTML-encode untrusted text first.
 /proc/pencode2html(t, limited = 0)
 	t = replacetext(t, "\[b\]", "<B>")
 	t = replacetext(t, "\[/b\]", "</B>")

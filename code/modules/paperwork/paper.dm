@@ -107,6 +107,7 @@
 		else
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon)), 1, TIMER_STOPPABLE | TIMER_DELETE_ME)
 
+/// Accepts pencode and existing HTML. HTML-encode player input before calling this proc.
 /obj/item/paper/proc/set_content(title, text, adddefaultfont = TRUE)
 	if(title)
 		name = title
@@ -228,7 +229,7 @@
 	return can_read
 
 /obj/item/paper/proc/get_content(var/mob/user, var/can_read = TRUE, var/ignore_languages = FALSE)
-	return "<head><title>[capitalize_first_letters(name)]</title><style>body {background-color: [color];}</style></head><body>[can_read ? parse_languages(user, info, FALSE, ignore_languages) : stars(info)][stamps]</body>"
+	return "<head><title>[html_encode(capitalize_first_letters(html_decode(name)))]</title><style>body {background-color: [color];}</style></head><body>[can_read ? parse_languages(user, info, FALSE, ignore_languages) : stars(info)][stamps]</body>"
 
 /obj/item/paper/verb/rename()
 	set name = "Rename paper"
@@ -424,7 +425,7 @@
 	if(user)
 		t = parse_languages(user, t, TRUE)
 	if(P)
-		t = replacetext(t, "\[sign\]", "<font face=\"[get_signfont(P, user)]\">[get_signature(P, user)]</font>")
+		t = replacetext(t, "\[sign\]", "<font face=\"[html_encode(get_signfont(P, user))]\">[get_signature(P, user)]</font>")
 
 	if(iscrayon) // If it is a crayon, and he still tries to use these, make them empty!
 		t = replacetext(t, "\[*\]", "")
@@ -668,7 +669,7 @@
 		update_space(t)
 
 		var/datum/browser/paper_win = new(usr, name, null, 450, 500, null, TRUE)
-		paper_win.set_content("<head><title>[capitalize_first_letters(name)]</title><style>body {background-color: [color];}</style></head><body>[parse_languages(usr, info_links)][stamps]</body>")
+		paper_win.set_content("<head><title>[html_encode(capitalize_first_letters(html_decode(name)))]</title><style>body {background-color: [color];}</style></head><body>[parse_languages(usr, info_links)][stamps]</body>")
 		paper_win.add_stylesheet("paper_languages", 'html/browser/paper_languages.css')
 		paper_win.open()
 
@@ -774,7 +775,7 @@
 			update_persistence_tracking(user)
 		else
 			var/datum/browser/paper_win = new(user, name, null, 450, 500, null, TRUE)
-			paper_win.set_content("<head><title>[capitalize_first_letters(name)]</title><style>body {background-color: [color];}</style></head><body>[info_links][stamps]</body>")
+			paper_win.set_content("<head><title>[html_encode(capitalize_first_letters(html_decode(name)))]</title><style>body {background-color: [color];}</style></head><body>[info_links][stamps]</body>")
 			paper_win.add_stylesheet("paper_languages", 'html/browser/paper_languages.css')
 			paper_win.open()
 		return
@@ -783,7 +784,7 @@
 		if((!in_range(src, usr) && loc != user && !( istype(loc, /obj/item/clipboard) ) && loc.loc != user && user.get_active_hand() != attacking_item))
 			return
 
-		stamps += (stamps=="" ? "<HR>" : "<BR>") + "<i>This paper has been stamped with the [attacking_item.name].</i>"
+		stamps += (stamps=="" ? "<HR>" : "<BR>") + "<i>This paper has been stamped with the [html_encode(html_decode(attacking_item.name))].</i>"
 
 		var/image/stampoverlay = image('icons/obj/bureaucracy.dmi')
 		var/x
