@@ -733,14 +733,15 @@
 	brain.set_max_damage(200)
 
 	TEST_ASSERT_EQUAL(brain.damage_reduction, 0.5, "The brain did not use the standard internal organ damage reduction.")
-	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(100), 20, "A traumatic hit exceeded ten percent of the brain's maximum health.")
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(100), 40, "A traumatic hit exceeded twenty percent of the brain's maximum health.")
 
-	brain.set_damage(90)
-	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 10, "Traumatic damage was not limited by the fifty percent total ceiling.")
+	brain.set_damage(141)
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 10, "Traumatic damage was not limited by the seventy five point five percent total ceiling.")
+
+	brain.set_damage(151)
+	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 0, "Traumatic damage exceeded the seventy five point five percent total ceiling.")
 
 	brain.set_damage(100)
-	TEST_ASSERT_EQUAL(brain.get_traumatic_damage(20), 0, "Traumatic damage exceeded the fifty percent total ceiling.")
-
 	brain.take_internal_damage(20)
 	TEST_ASSERT_EQUAL(brain.get_damage(), 120, "Direct internal brain damage was incorrectly limited by the traumatic damage ceiling.")
 
