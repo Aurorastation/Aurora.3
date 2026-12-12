@@ -10,6 +10,8 @@ type EquipmentSlot = {
   id: string;
   key: string;
   label: string;
+  hand_side?: 'l_hand' | 'r_hand' | null;
+  hand_label?: string | null;
   name: string | null;
   ref: string | null;
   icon?: string;
@@ -99,7 +101,17 @@ export const StripMenu = () => {
             const layout = SLOT_LAYOUT[slot.key] || {
               row: 6 + Math.floor(extraSlots.indexOf(slot) / 5),
               column: (extraSlots.indexOf(slot) % 5) + 1,
-              icon: 'box',
+              image: slot.hand_side
+                ? slot.hand_side === 'l_hand'
+                  ? 'hand_l'
+                  : 'hand_r'
+                : undefined,
+              icon: slot.hand_side ? undefined : 'box',
+              hand: slot.hand_side
+                ? slot.hand_side === 'l_hand'
+                  ? 'L'
+                  : 'R'
+                : undefined,
             };
             const label = slot.obscured
               ? `${slot.label}: covered`
@@ -159,7 +171,7 @@ export const StripMenu = () => {
                     <Box
                       className={`StripMenu__hand StripMenu__hand--${layout.hand}`}
                     >
-                      {layout.hand}
+                      {slot.hand_label || layout.hand}
                     </Box>
                   )}
                 </Button>

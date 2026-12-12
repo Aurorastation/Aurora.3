@@ -99,6 +99,7 @@
 	for(var/mob/M in is_seeing)
 		if(M.s_active == src)
 			M.s_active = null
+			M.update_held_item_screen_locs()
 	QDEL_NULL(boxes)
 	QDEL_NULL(storage_start)
 	QDEL_NULL(storage_continue)
@@ -215,16 +216,13 @@
 		return
 	if(!over || over == src)
 		return
-	if(istype(over, /atom/movable/screen/inventory))
-		var/atom/movable/screen/inventory/S = over
-		if(S.slot_id == src.equip_slot)
-			return
 	if(ishuman(user) || issmall(user)) //so monkeys can take off their backpacks -- Urist
 		if(over == user && Adjacent(user)) // this must come before the screen objects only block
 			src.open(user)
 			return
-		if(!(istype(over, /atom/movable/screen/inventory)))
-			return ..()
+		var/atom/movable/screen/inventory/inventory_slot = over
+		if(!istype(inventory_slot) || inventory_slot.slot_id == src.equip_slot)
+			return
 
 		//makes sure that the storage is equipped, so that we can't drag it into our hand from miles away.
 		//there's got to be a better way of doing this.
@@ -232,8 +230,7 @@
 			return
 		if(use_check_and_message(user))
 			return
-		var/atom/movable/screen/inventory/inventory_slot = over
-		if(!(inventory_slot.slot_id in list(slot_l_hand, slot_r_hand)))
+		if(!(inventory_slot.slot_id in user.get_empty_hand_slots()))
 			return
 		if(user.transfer_to_slot(src, inventory_slot.slot_id))
 			src.add_fingerprint(user)
@@ -280,21 +277,22 @@
 		user.client.screen += storage_continue
 		user.client.screen += storage_end
 	user.s_active = src
+	user.update_held_item_screen_locs()
 	LAZYADD(is_seeing, user)
 	return
 
 /obj/item/storage/proc/hide_from(mob/user as mob)
 
-	if(!user.client)
-		return
-	user.client.screen -= boxes
-	user.client.screen -= storage_start
-	user.client.screen -= storage_continue
-	user.client.screen -= storage_end
-	user.client.screen -= closer
-	user.client.screen -= contents
+	if(user.client)
+		user.client.screen -= boxes
+		user.client.screen -= storage_start
+		user.client.screen -= storage_continue
+		user.client.screen -= storage_end
+		user.client.screen -= closer
+		user.client.screen -= contents
 	if(user.s_active == src)
 		user.s_active = null
+		user.update_held_item_screen_locs()
 
 	LAZYREMOVE(is_seeing, user)
 
@@ -311,7 +309,6 @@
 
 /obj/item/storage/proc/close(mob/user as mob)
 	hide_from(user)
-	user.s_active = null
 	if(!length(can_see_contents()))
 		if(storage_start)
 			storage_start.vis_contents = list()
@@ -981,3 +978,14 @@
 	return BASE_STORAGE_COST(w_class)
 
 #undef STORAGE_SPACE_CAP
+
+/// Top edge of the visible storage panel, using the HUD coordinate helpers' pixel offsets.
+/obj/item/storage/proc/get_hud_top(view)
+	. = 0
+	var/list/panel_objects = storage_slots ? list(boxes, closer) : list(storage_start, storage_continue, storage_end, closer)
+	for(var/atom/movable/element in panel_objects)
+		if(!element?.screen_loc)
+			continue
+		for(var/location in splittext(element.screen_loc, " to "))
+			var/list/offsets = screen_loc_to_offset(location, view)
+			. = max(., offsets[2] + ICON_SIZE_Y)

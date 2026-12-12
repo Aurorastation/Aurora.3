@@ -117,6 +117,8 @@
 				key = LASER
 			else if(damage_flags & DAMAGE_FLAG_EXPLODE)
 				key = BOMB
+			else if(damage_flags & DAMAGE_FLAG_FIRE)
+				key = FIRE
 			else
 				key = ENERGY
 		if (DAMAGE_TOXIN)
@@ -158,7 +160,7 @@
 		FIRE = calculate_material_fire_armor(material, armor_modifier), //Too much to squeeze in one line, it gets its own proc.
 		ENERGY = calculate_material_armor((material.protectiveness * armor_modifier) * 0.4),
 		BOMB = calculate_material_armor((material.protectiveness * armor_modifier) * 0.5),
-		RAD = calculate_material_armor(((material.weight * armor_modifier) * 5) - 70) //Weight 15 (glass): 5%, Weight 23(steel): 45%, Weight 32 (lead): 90%. Material armour doesn't cover limbs, so 90% isn't as good as it seems.
+		RAD = calculate_material_armor(max((material.weight * armor_modifier * 5) - 70, 0)) // Weight 15 (glass): 5%, Weight 23(steel): 45%, Weight 32 (lead): 90%. Material armour doesn't cover limbs, so 90% isn't as good as it seems. Low-weight materials provide no radiation armor.
 	)
 
 	if(overwrite) //Prepare a fresh list

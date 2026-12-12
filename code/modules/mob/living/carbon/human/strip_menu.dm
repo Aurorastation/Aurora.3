@@ -7,13 +7,17 @@
 		return FALSE
 	if(isanimal(user) && !istype(user, /mob/living/simple_animal/hostile))
 		return FALSE
-	if(user.incapacitated() || !user.Adjacent(src))
+	if(user.incapacitated() || !user.Adjacent(src) || !user.can_fine_manipulate())
 		return FALSE
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/obj/item/organ/external/left = H.get_organ(BP_L_HAND)
-		var/obj/item/organ/external/right = H.get_organ(BP_R_HAND)
-		if(!(left && left.is_usable()) && !(right && right.is_usable()))
+		var/has_working_hand = FALSE
+		for(var/slot in H.held_item_slots)
+			var/obj/item/organ/external/hand = H.organs_by_name[slot]
+			if(hand && hand.is_usable() && H.can_fine_manipulate(slot))
+				has_working_hand = TRUE
+				break
+		if(!has_working_hand)
 			return FALSE
 	return TRUE
 
@@ -23,16 +27,18 @@
 	for(var/entry in species.hud.gear)
 		var/list/slot_ref = species.hud.gear[entry]
 		var/slot = slot_ref["slot"]
-		if(!include_pockets && (slot in list(slot_l_store, slot_r_store)))
+		if(!include_pockets && (slot in list(slot_l_store_str, slot_r_store_str)))
 			continue
 		slots["[slot]"] = slot_ref["name"]
-	if(species.hud.has_hands)
-		slots["[slot_l_hand]"] = "Left hand"
-		slots["[slot_r_hand]"] = "Right hand"
+	for(var/slot in held_item_slots)
+		var/obj/item/organ/external/hand = organs_by_name[slot]
+		if(hand && !hand.is_stump())
+			var/datum/inventory_slot/hand_slot = held_item_slots[slot]
+			slots[slot] = capitalize_first_letters(hand_slot.display_name || hand.name)
 	if(handcuffed)
-		slots["[slot_handcuffed]"] = "Handcuffs"
+		slots["[slot_handcuffed_str]"] = "Handcuffs"
 	if(legcuffed)
-		slots["[slot_legcuffed]"] = "Leg cuffs"
+		slots["[slot_legcuffed_str]"] = "Leg cuffs"
 	return slots
 
 /mob/living/carbon/human/proc/get_strip_item(slot)
@@ -108,12 +114,12 @@
 
 /datum/strip_menu/proc/search_pockets(mob/living/user)
 	var/list/session = pocket_sessions[user]
-	if(!session || session["revealed"] || !target.can_strip(user) || target.is_strip_slot_obscured(slot_l_store))
+	if(!session || session["revealed"] || !target.can_strip(user) || target.is_strip_slot_obscured(slot_l_store_str))
 		return FALSE
 	target.visible_message(SPAN_DANGER("\The [user] is trying to search \the [target]'s pockets!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP))
 		return FALSE
-	if(QDELETED(src) || QDELETED(target) || pocket_sessions[user] != session || !target.can_strip(user) || target.is_strip_slot_obscured(slot_l_store))
+	if(QDELETED(src) || QDELETED(target) || pocket_sessions[user] != session || !target.can_strip(user) || target.is_strip_slot_obscured(slot_l_store_str))
 		return FALSE
 	session["revealed"] = TRUE
 	return TRUE
@@ -143,10 +149,9 @@
 	if(open_storages[user] != storage || !target.can_strip(user))
 		return FALSE
 	for(var/slot in target.get_strip_slots(pockets_revealed(user)))
-		var/slot_number = text2num(slot)
-		if(target.is_strip_slot_obscured(slot_number))
+		if(target.is_strip_slot_obscured(slot))
 			continue
-		var/obj/item/item = target.get_strip_item(slot_number)
+		var/obj/item/item = target.get_strip_item(slot)
 		if(item && (storage in item.get_strip_storages()))
 			return TRUE
 	var/obj/item/organ/external/head = target.organs_by_name[BP_HEAD]
@@ -169,27 +174,28 @@
 	data["can_remove_splints"] = target.can_remove_strip_splints()
 	data["active_slot"] = busy_users[user]
 	var/static/list/slot_keys = list(
-		"[slot_back]" = "back", "[slot_wear_mask]" = "mask", "[slot_handcuffed]" = "handcuffs",
-		"[slot_l_hand]" = "left_hand", "[slot_r_hand]" = "right_hand", "[slot_belt]" = "belt",
-		"[slot_wear_id]" = "id", "[slot_l_ear]" = "left_ear", "[slot_r_ear]" = "right_ear",
-		"[slot_glasses]" = "eyes", "[slot_gloves]" = "gloves", "[slot_head]" = "head",
-		"[slot_shoes]" = "shoes", "[slot_wear_suit]" = "suit", "[slot_w_uniform]" = "uniform",
-		"[slot_s_store]" = "suit_storage", "[slot_legcuffed]" = "legcuffs",
-		"[slot_pants]" = "pants", "[slot_wrists]" = "wrists",
-		"[slot_l_store]" = "left_pocket", "[slot_r_store]" = "right_pocket"
+		"[slot_back_str]" = "back", "[slot_wear_mask_str]" = "mask", "[slot_handcuffed_str]" = "handcuffs",
+		"[BP_L_HAND]" = "left_hand", "[BP_R_HAND]" = "right_hand", "[slot_belt_str]" = "belt",
+		"[slot_wear_id_str]" = "id", "[slot_l_ear_str]" = "left_ear", "[slot_r_ear_str]" = "right_ear",
+		"[slot_glasses_str]" = "eyes", "[slot_gloves_str]" = "gloves", "[slot_head_str]" = "head",
+		"[slot_shoes_str]" = "shoes", "[slot_wear_suit_str]" = "suit", "[slot_w_uniform_str]" = "uniform",
+		"[slot_s_store_str]" = "suit_storage", "[slot_legcuffed_str]" = "legcuffs",
+		"[slot_pants_str]" = "pants", "[slot_wrists_str]" = "wrists",
+		"[slot_l_store_str]" = "left_pocket", "[slot_r_store_str]" = "right_pocket"
 	)
 	var/list/slots = list()
 	var/list/available_slots = target.get_strip_slots(TRUE)
 	for(var/slot in available_slots)
-		if((text2num(slot) in list(slot_l_store, slot_r_store)) && !pockets_revealed(user))
+		if((slot in list(slot_l_store_str, slot_r_store_str)) && !pockets_revealed(user))
 			// Do not send even the occupancy of an unsearched pocket.
 			slots += list(list(
-				"id" = slot, "key" = slot_keys[slot], "label" = available_slots[slot],
-				"hidden" = TRUE, "obscured" = target.is_strip_slot_obscured(text2num(slot)), "actions" = list()
+				"id" = slot, "key" = slot_keys[slot] || slot, "label" = available_slots[slot],
+				"hidden" = TRUE, "obscured" = target.is_strip_slot_obscured(slot), "actions" = list()
 			))
 			continue
-		var/obscured = target.is_strip_slot_obscured(text2num(slot))
-		var/obj/item/item = obscured ? null : target.get_strip_item(text2num(slot))
+		var/datum/inventory_slot/hand_slot = LAZYACCESS(target.held_item_slots, slot)
+		var/obscured = target.is_strip_slot_obscured(slot)
+		var/obj/item/item = obscured ? null : target.get_strip_item(slot)
 		var/list/actions = list()
 		if(item)
 			var/list/item_actions = item.get_strip_actions(target, user)
@@ -201,8 +207,10 @@
 				icon_images[slot] = icon2base64(getFlatIcon(item, SOUTH, no_anim = TRUE))
 		slots += list(list(
 			"id" = slot,
-			"key" = slot_keys[slot],
+			"key" = slot_keys[slot] || slot,
 			"label" = available_slots[slot],
+			"hand_side" = (slot in target.held_item_slots) ? target.get_held_item_slot_side(slot) : null,
+			"hand_label" = hand_slot?.ui_label,
 			"name" = item?.name,
 			"ref" = item ? REF(item) : null,
 			"icon" = item ? icon_images[slot] : null,
@@ -212,7 +220,7 @@
 		))
 	data["slots"] = slots
 	var/obj/item/clothing/under/uniform = target.w_uniform
-	if(istype(uniform) && uniform.has_sensor && !target.is_strip_slot_obscured(slot_w_uniform))
+	if(istype(uniform) && uniform.has_sensor && !target.is_strip_slot_obscured(slot_w_uniform_str))
 		var/list/modes = list("Off", "Binary sensors", "Vitals tracker", "Tracking beacon")
 		data["sensors"] = modes[uniform.sensor_mode + 1]
 	var/list/species_actions = list()
@@ -245,9 +253,9 @@
 		if("slot", "item_action")
 			var/slot = params["slot"]
 			var/list/slots = target.get_strip_slots(pockets_revealed(user))
-			if(!istext(slot) || !slots[slot] || target.is_strip_slot_obscured(text2num(slot)))
+			if(!istext(slot) || !slots[slot] || target.is_strip_slot_obscured(slot))
 				return
-			var/obj/item/item = target.get_strip_item(text2num(slot))
+			var/obj/item/item = target.get_strip_item(slot)
 			// A stale window must never operate on a replacement item.
 			if((item ? REF(item) : null) != params["ref"])
 				return
@@ -279,8 +287,8 @@
 		return FALSE
 	var/slot
 	for(var/candidate in target.get_strip_slots(TRUE))
-		if(target.get_strip_item(text2num(candidate)) == src && !target.is_strip_slot_obscured(text2num(candidate)))
-			slot = text2num(candidate)
+		if(target.get_strip_item(candidate) == src && !target.is_strip_slot_obscured(candidate))
+			slot = candidate
 			break
 	if(!slot)
 		return FALSE
@@ -383,12 +391,12 @@
 	if(!actions[action] || !target.can_strip(user))
 		return FALSE
 	for(var/slot in target.get_strip_slots(TRUE))
-		if(target.get_strip_item(text2num(slot)) != src || target.is_strip_slot_obscured(text2num(slot)))
+		if(target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot))
 			continue
 		target.visible_message(SPAN_WARNING("\The [user] is trying to access \the [target]'s [name] controls!"))
 		if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP))
 			return FALSE
-		if(QDELETED(src) || !target.can_strip(user) || target.get_strip_item(text2num(slot)) != src || target.is_strip_slot_obscured(text2num(slot)))
+		if(QDELETED(src) || !target.can_strip(user) || target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot))
 			return FALSE
 		actions = get_strip_actions(target, user)
 		if(!actions[action] || !target.get_strip_slots(target.strip_menu?.pockets_revealed(user))[slot])
@@ -406,7 +414,7 @@
 /obj/item/clothing/perform_strip_action(action, mob/living/carbon/human/target, mob/living/user)
 	if(action != "radio")
 		return ..()
-	var/slot = target.w_uniform == src ? slot_w_uniform : slot_wear_suit
+	var/slot = target.w_uniform == src ? slot_w_uniform_str : slot_wear_suit_str
 	var/obj/item/radio/headset/wrist/clip/radio = attached_radio
 	if(!radio || !target.can_strip(user) || target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot))
 		return FALSE
@@ -481,15 +489,15 @@
 
 /// Covered slots cannot leak item data; only space helmets prevent access to ears.
 /mob/living/carbon/human/proc/is_strip_slot_obscured(slot)
-	if(slot == slot_l_ear || slot == slot_r_ear)
+	if(slot == slot_l_ear_str || slot == slot_r_ear_str)
 		// Ordinary headwear can hide ear sprites without preventing headset access.
 		return istype(head, /obj/item/clothing/head/helmet/space) && (head.flags_inv & HIDEEARS)
 	var/static/list/coverage = list(
-		"[slot_w_uniform]" = HIDEJUMPSUIT, "[slot_gloves]" = HIDEGLOVES,
-		"[slot_shoes]" = HIDESHOES, "[slot_wear_mask]" = HIDEMASK,
-		"[slot_glasses]" = HIDEEYES,
-		"[slot_s_store]" = HIDESUITSTORAGE, "[slot_wrists]" = HIDEWRISTS,
-		"[slot_pants]" = HIDEPANTS, "[slot_l_store]" = HIDEJUMPSUIT, "[slot_r_store]" = HIDEJUMPSUIT
+		"[slot_w_uniform_str]" = HIDEJUMPSUIT, "[slot_gloves_str]" = HIDEGLOVES,
+		"[slot_shoes_str]" = HIDESHOES, "[slot_wear_mask_str]" = HIDEMASK,
+		"[slot_glasses_str]" = HIDEEYES,
+		"[slot_s_store_str]" = HIDESUITSTORAGE, "[slot_wrists_str]" = HIDEWRISTS,
+		"[slot_pants_str]" = HIDEPANTS, "[slot_l_store_str]" = HIDEJUMPSUIT, "[slot_r_store_str]" = HIDEJUMPSUIT
 	)
 	return !!(get_covered_clothes() & coverage["[slot]"])
 
