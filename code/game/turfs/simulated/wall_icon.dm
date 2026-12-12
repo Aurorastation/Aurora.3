@@ -77,11 +77,7 @@
 			overlays_to_add += reinforcement_images
 
 	if(health < maxhealth)
-		var/integrity = material.integrity
-		if(reinf_material)
-			integrity += reinf_material.integrity
-
-		var/overlay = round(abs(health - maxhealth) / integrity * damage_overlays.len) + 1
+		var/overlay = round(abs(health - maxhealth) / maxhealth * damage_overlays.len) + 1
 		if(overlay > damage_overlays.len)
 			overlay = damage_overlays.len
 

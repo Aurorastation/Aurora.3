@@ -1,8 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "AI shell photos now sync to the controlling AI's photo gallery, and shells can view that AI's stored photos."
-  - bugfix: "Remote control selections now recheck availability before connecting, preventing two AIs from taking over the same shell."
-  - bugfix: "Deleting an occupied AI shell returns its controller to the core and removes the shell from remote selection."
-  - bugfix: "AI shells now show their controlling AI's laws through Show Laws and the Law Manager."
-  - bugfix: "AI shell cameras now use the station and robot networks instead of the mercenary network."

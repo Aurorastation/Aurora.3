@@ -246,7 +246,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/fsf_shuttle)
@@ -533,12 +532,12 @@
 /area/ship/fsf_patrol_ship/mess)
 "aPe" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -599,7 +598,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor,
@@ -700,6 +699,7 @@
 /area/ship/fsf_patrol_ship/starboardhallway)
 "bbK" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -8
 	},
@@ -807,7 +807,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "nav_fsf_dock_aft";
@@ -1841,10 +1841,12 @@
 	name = "airlock_fsf_dock"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -2415,12 +2417,12 @@
 "ipI" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -2891,6 +2893,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "fsf_hangar";
 	name = "\improper shuttle docking port controller";
@@ -3619,6 +3622,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -4
 	},
@@ -3708,7 +3712,6 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = 24;
 	pixel_y = 13;
-	dir = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/shuttle/fsf_shuttle)
@@ -4177,7 +4180,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/shuttle_landmark/fsf_dock{
@@ -4794,7 +4797,6 @@
 "rzD" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -4903,7 +4905,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -4955,6 +4957,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 32;
 	pixel_x = -6
 	},
@@ -5209,6 +5212,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -5304,7 +5308,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
 	pixel_y = -6;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/effect/decal/cleanable/dirt,

@@ -1,9 +1,0 @@
-author: TheGreyWolf
-
-delete-after: True
-
-changes:
-  - bugfix: "The XO can now access the command noticeboard again."
-  - bugfix: "Mining was remapped to allow bridge crew access."
-  - bugfix: "Fixed the access on the gun cabinet in the CIC."
-  - bugfix: "The XO can now access external airlocks."
