@@ -78,12 +78,7 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	update_plane_from_z()
 
 	if(SSmapping.max_plane_offset)
-		var/turf/above_turf = GET_TURF_ABOVE(src)
-		if(above_turf)
-			above_turf.multiz_turf_new(src, DOWN)
-		var/turf/below_turf = GET_TURF_BELOW(src)
-		if(below_turf)
-			below_turf.multiz_turf_new(src, UP)
+		notify_multiz_turf_new()
 
 	// By default, vis_contents is inherited from the turf that was here before.
 	if(length(vis_contents))
@@ -225,12 +220,7 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	update_plane_from_z()
 
 	if(SSmapping.max_plane_offset)
-		var/turf/above_turf = GET_TURF_ABOVE(src)
-		if(above_turf)
-			above_turf.multiz_turf_new(src, DOWN)
-		var/turf/below_turf = GET_TURF_BELOW(src)
-		if(below_turf)
-			below_turf.multiz_turf_new(src, UP)
+		notify_multiz_turf_new()
 
 	// By default, vis_contents is inherited from the turf that was here before.
 	if(length(vis_contents))
@@ -832,12 +822,7 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 	update_plane_from_z()
 
 	if(SSmapping.max_plane_offset)
-		var/turf/above_turf = GET_TURF_ABOVE(src)
-		if(above_turf)
-			above_turf.multiz_turf_new(src, DOWN)
-		var/turf/below_turf = GET_TURF_BELOW(src)
-		if(below_turf)
-			below_turf.multiz_turf_new(src, UP)
+		notify_multiz_turf_new()
 
 	// By default, vis_contents is inherited from the turf that was here before.
 	if(length(vis_contents))

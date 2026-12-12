@@ -48,6 +48,7 @@
 /datum/lighting_smoke_suite
 	var/checks = 0
 	var/failures = 0
+	var/neighbor_notified = FALSE
 
 /datum/lighting_smoke_suite/proc/check(condition, message)
 	checks++
@@ -59,12 +60,21 @@
 	SSlighting.fire(FALSE, TRUE)
 	check(!length(SSlighting.mask_queue), "hybrid queue drains")
 
+/datum/lighting_smoke_suite/proc/on_neighbor_created(turf/source, turf/neighbor, direction)
+	SIGNAL_HANDLER
+	neighbor_notified = direction == DOWN && neighbor == GET_TURF_BELOW(source)
+
 /datum/lighting_smoke_suite/proc/run_checks()
 	GLOB.config.starlight = FALSE
 	SSatlas.current_map = new /datum/map/runtime
 	SSmapping.add_new_zlevel("Lower deck", list(ZTRAIT_UP = TRUE), contain_turfs = FALSE)
 	SSmapping.add_new_zlevel("Upper deck", list(ZTRAIT_DOWN = TRUE), contain_turfs = FALSE)
 	SSatoms.initialized = INITIALIZATION_INNEW_REGULAR
+	// The DMM loader grows the world after linking decks. The lower row initializes first.
+	world.maxy += 1
+	var/turf/new_lower = locate(1, world.maxy, 1)
+	var/turf/new_upper = GET_TURF_ABOVE(new_lower)
+	check(istype(new_upper) && GET_TURF_BELOW(new_upper) == new_lower, "expanded rows connect both decks")
 	SSlighting.started = TRUE
 	SSlighting.initialized = TRUE
 	for(var/turf/T in world)
@@ -178,7 +188,10 @@
 	lower.set_opacity(FALSE)
 	drain()
 	var/datum/static_lighting_object/transferred = lower.static_lighting_object
+	RegisterSignal(upper, COMSIG_TURF_MULTIZ_NEW, PROC_REF(on_neighbor_created))
 	var/turf/replaced = lower.ChangeTurf(/turf/unsimulated/floor/plating)
+	UnregisterSignal(upper, COMSIG_TURF_MULTIZ_NEW)
+	check(neighbor_notified, "replacing a turf notifies the existing deck above")
 	check(replaced.static_lighting_object == transferred && transferred.affected_turf == replaced, "turf replacement rebinds static datum")
 	check(other.light.our_mask in replaced.hybrid_lights_affecting, "turf replacement preserves hybrid reverse links")
 	drain()

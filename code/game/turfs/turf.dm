@@ -154,12 +154,7 @@
 	update_plane_from_z()
 
 	if(SSmapping.max_plane_offset)
-		var/turf/above_turf = GET_TURF_ABOVE(src)
-		if(above_turf)
-			above_turf.multiz_turf_new(src, DOWN)
-		var/turf/below_turf = GET_TURF_BELOW(src)
-		if(below_turf)
-			below_turf.multiz_turf_new(src, UP)
+		notify_multiz_turf_new()
 
 	// By default, vis_contents is inherited from the turf that was here before.
 	if(length(vis_contents))
@@ -343,6 +338,16 @@
 
 /turf/proc/multiz_turf_del(turf/changed_turf, direction)
 	SEND_SIGNAL(src, COMSIG_TURF_MULTIZ_DEL, changed_turf, direction)
+
+/// During world expansion get_step() can return a turf reference before BYOND
+/// constructs its target. It passes a truth check and isturf(), but fails istype().
+/turf/proc/notify_multiz_turf_new()
+	var/turf/above_turf = GET_TURF_ABOVE(src)
+	if(istype(above_turf))
+		above_turf.multiz_turf_new(src, DOWN)
+	var/turf/below_turf = GET_TURF_BELOW(src)
+	if(istype(below_turf))
+		below_turf.multiz_turf_new(src, UP)
 
 /turf/proc/multiz_turf_new(turf/changed_turf, direction)
 	SEND_SIGNAL(src, COMSIG_TURF_MULTIZ_NEW, changed_turf, direction)
