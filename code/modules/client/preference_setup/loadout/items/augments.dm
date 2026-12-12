@@ -422,7 +422,7 @@
 
 /datum/gear/augment/phoronic_ftlcast
 	display_name = "Bluespace FTLCast Implant"
-	description = "A miniaturised bluespace FTL communicator implanted in the wrist for emergency use. It has NanoTrasen Corporation branding."
+	description = "A miniaturised bluespace FTL communicator implanted in the wrist, rated for a single emergency transmission. It has NanoTrasen Corporation branding."
 	path = /obj/item/organ/internal/augment/phoronic/ftlcast
 	cost = 1
 	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_IPC_BISHOP, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_SHELL, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC, SPECIES_SKRELL_AXIORI, SPECIES_SKRELL, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
@@ -433,7 +433,6 @@
 	display_name = "Organophoronic Fangs Bioaugment"
 	description = "A pair of biomodified, elongated teeth with Zeng-Hu Pharmaceuticals branding etched into them. A small sac above secretes organophoronic compounds through a channel in the teeth, but must be refilled with a special (expensive) single-use applicator when emptied."
 	path = /obj/item/organ/internal/augment/phoronic/fangs
-	backpack_contents = list(/obj/item/phoronic_fang_applicator = 2)
 	cost = 4
 	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, SPECIES_TAJARA, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	allowed_roles = list("Corporate Liaison", "Consular Officer", "Diplomatic Bodyguard")

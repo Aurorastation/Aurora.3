@@ -544,13 +544,16 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 /obj/item/organ/internal/augment/phoronic/ftlcast
 	name = "Bluespace FTLCast Implant"
-	desc = "A miniaturised bluespace FTL communicator implanted in the wrist for emergency use. It has NanoTrasen Corporation branding."
+	desc = "A miniaturised bluespace FTL communicator implanted in the wrist, rated for a single emergency transmission. It has NanoTrasen Corporation branding."
 	icon_state = "phoronic_augment_3"
 	action_button_name = "Send FTLCast Emergency Message"
 	action_button_icon = "ftlcast_ability"
 	organ_tag = "phoronic_ftlcast"
 	parent_organ = BP_R_HAND
-	cooldown = 30 SECONDS
+	var/transmitted = FALSE
+
+/obj/item/organ/internal/augment/phoronic/ftlcast/get_action_unavailable_label()
+	return transmitted ? "SPENT" : null
 
 /obj/item/organ/internal/augment/phoronic/ftlcast/attack_self(mob/user)
 	if(!can_send_emergency_message(user))
@@ -558,13 +561,17 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	var/message = sanitize(tgui_input_text(user, "Enter an emergency bluespace message to send to Central Command.", "Central Command Emergency Message", multiline = TRUE, encode = FALSE))
 	if(!message || QDELETED(src) || !can_send_emergency_message(user))
 		return FALSE
-	start_recharge()
+	transmitted = TRUE
+	refresh_action_button()
 	Centcomm_announce(message, user)
 	log_say("[key_name(user)] sent an FTLCast emergency message to Central Command: [message]")
 	to_chat(user, SPAN_NOTICE("Your FTLCast transmits the emergency message to Central Command."))
 	return TRUE
 
 /obj/item/organ/internal/augment/phoronic/ftlcast/proc/can_send_emergency_message(mob/user)
+	if(transmitted)
+		to_chat(user, SPAN_WARNING("Your FTLCast has already sent its emergency transmission."))
+		return FALSE
 	// A conscious wearer can use the implant while physically restrained.
 	return user && !user.incapacitated(INCAPACITATION_DISABLED) && can_activate(user, USE_ALLOW_INCAPACITATED)
 
@@ -615,8 +622,8 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	loaded = FALSE
 	refresh_action_button()
 	victim.apply_damage(10, DAMAGE_BRUTE, hit_zone, used_weapon = src, damage_flags = DAMAGE_FLAG_SHARP, armor_pen = armor_limit)
-	// In a standard human the bite deals 54 toxin damage and the leak deals 25.2.
-	victim.bloodstr.add_reagent(/singleton/reagent/toxin/organophoronic, 0.6)
+	// In a standard human the bite deals 63 toxin damage and the leak deals 25.2.
+	victim.bloodstr.add_reagent(/singleton/reagent/toxin/organophoronic, 0.7)
 	owner.bloodstr?.add_reagent(/singleton/reagent/toxin/organophoronic, 0.28)
 	if(body_part)
 		user.visible_message(SPAN_DANGER("\The [user] sinks their fangs into \the [victim]'s [body_part.name]!"))
