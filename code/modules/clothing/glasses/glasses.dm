@@ -9,13 +9,10 @@ SEE_PIXELS// if an object is located on an unlit area, but some of its pixels ar
 			// in a lit area (via pixel_x,y or smooth movement), can see those pixels
 BLIND     // can't see anything
 */
-/obj/item/clothing/glasses
+ABSTRACT_TYPE(/obj/item/clothing/glasses)
 	name = "glasses"
-	icon = 'icons/obj/clothing/glasses.dmi'
-	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/clothing/lefthand_glasses.dmi',
-		slot_r_hand_str = 'icons/mob/items/clothing/righthand_glasses.dmi'
-		)
+	icon = 'icons/obj/item/clothing/eyes/glasses.dmi'
+	contained_sprite = TRUE
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = SLOT_EYES
 	body_parts_covered = EYES
@@ -45,6 +42,9 @@ BLIND     // can't see anything
 	. = ..()
 	if(brand_name)
 		desc += " This pair has been made in [brand_name] colors."
+
+/obj/item/clothing/glasses/get_equipped_flash_protection(mob/living/carbon/human/wearer)
+	return active ? ..() : FLASH_PROTECTION_NONE
 
 // Called in mob/RangedAttack() and mob/UnarmedAttack.
 /obj/item/clothing/glasses/proc/Look(var/atom/A, mob/user, var/proximity)
@@ -114,8 +114,7 @@ BLIND     // can't see anything
 				set_light_range_power_color(2, 0.4, activated_color)
 				set_light_on(active)
 	user.update_action_buttons()
-	user.update_inv_l_hand(0)
-	user.update_inv_r_hand(1)
+	user.update_inv_hands()
 
 /obj/item/clothing/glasses/proc/is_sec_hud()
 	return FALSE
@@ -320,7 +319,7 @@ BLIND     // can't see anything
 		if(change_item_state_on_flip) item_state = icon_state
 		to_chat(usr, SPAN_NOTICE("You push \the [src] [flip_up]"))
 	handle_additional_changes()
-	update_worn_icon()
+	usr.update_inv_glasses()
 	update_icon()
 	usr.update_action_buttons()
 
@@ -388,8 +387,8 @@ BLIND     // can't see anything
 	var/sprite_state = "military_goggles"
 	// Implementing this temporarily to use the generic goggle inhands until unique sprites are made.
 	item_state_slots = list(
-		slot_l_hand_str = "plaingoggles",
-		slot_r_hand_str = "plaingoggles"
+		BP_L_HAND = "plaingoggles",
+		BP_R_HAND = "plaingoggles"
 	)
 	flash_protection = FLASH_PROTECTION_MODERATE //This needs to be set even if the state changes later, otherwise it spawns with no flash protection while appearing to be down
 	change_item_state_on_flip = TRUE
@@ -415,8 +414,8 @@ BLIND     // can't see anything
 	var/sprite_state = "security_goggles"
 	// Implementing this temporarily to use the generic goggle inhands until unique sprites are made.
 	item_state_slots = list(
-		slot_l_hand_str = "plaingoggles",
-		slot_r_hand_str = "plaingoggles"
+		BP_L_HAND = "plaingoggles",
+		BP_R_HAND = "plaingoggles"
 	)
 	flash_protection = FLASH_PROTECTION_MODERATE
 	change_item_state_on_flip = TRUE
@@ -460,8 +459,8 @@ BLIND     // can't see anything
 	var/sprite_state = "security_goggles"
 	// Implementing this temporarily to use the generic goggle inhands until unique sprites are made.
 	item_state_slots = list(
-		slot_l_hand_str = "plaingoggles",
-		slot_r_hand_str = "plaingoggles"
+		BP_L_HAND = "plaingoggles",
+		BP_R_HAND = "plaingoggles"
 	)
 	change_item_state_on_flip = TRUE
 
@@ -514,8 +513,10 @@ BLIND     // can't see anything
 	src.flipped = !src.flipped
 	if(src.flipped)
 		src.icon_state = "[icon_state]_r"
+		src.item_state = "[item_state]_r"
 	else
 		src.icon_state = initial(icon_state)
+		src.item_state = initial(item_state)
 	to_chat(usr, "You change \the [src] to cover the [src.flipped ? "left" : "right"] eye.")
 	update_clothing_icon()
 	update_icon()
@@ -559,6 +560,7 @@ BLIND     // can't see anything
 /obj/item/clothing/glasses/regular
 	name = "prescription glasses"
 	desc = "Made by Nerd. Co."
+	maxhealth = 125
 	icon_state = "glasses"
 	item_state = "glasses"
 	prescription = 7
@@ -589,7 +591,9 @@ BLIND     // can't see anything
 /obj/item/clothing/glasses/regular/scanners
 	name = "scanning goggles"
 	desc = "A very oddly shaped pair of goggles with bits of wire poking out the sides. A soft humming sound emanates from it."
+	maxhealth = 200
 	icon_state = "scanning"
+	item_state = "scanning"
 
 /obj/item/clothing/glasses/regular/scanners/glasses_examine_atom(var/atom/A, var/user)
 	if(isobj(A))
@@ -609,6 +613,7 @@ BLIND     // can't see anything
 
 /obj/item/clothing/glasses/threedglasses
 	desc = "A long time ago, people used these glasses to makes images from screens three-dimensional."
+	maxhealth = 75
 	name = "3D glasses"
 	icon_state = "3d"
 	item_state = "3d"
@@ -653,9 +658,12 @@ BLIND     // can't see anything
 /obj/item/clothing/glasses/monocle
 	name = "monocle"
 	desc = "Such a dapper eyepiece!"
+	maxhealth = 100
 	icon_state = "monocle"
 	item_state = "monocle"
 	body_parts_covered = 0
+
+ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 
 /obj/item/clothing/glasses/aug/glasses
 	name = "corrective lenses"
@@ -700,7 +708,7 @@ BLIND     // can't see anything
 
 /obj/item/clothing/glasses/sunglasses/big
 	icon_state = "bigsunglasses"
-	item_state = "sun"
+	item_state = "bigsunglasses"
 
 /obj/item/clothing/glasses/sunglasses/visor
 	name = "visor sunglasses"
@@ -738,7 +746,7 @@ BLIND     // can't see anything
 
 /obj/item/clothing/glasses/fakesunglasses/big
 	icon_state = "bigsunglasses"
-	item_state = "sun"
+	item_state = "bigsunglasses"
 
 /obj/item/clothing/glasses/fakesunglasses/visor
 	name = "stylish visor sunglasses"
@@ -749,6 +757,7 @@ BLIND     // can't see anything
 /obj/item/clothing/glasses/welding
 	name = "welding goggles"
 	desc = "Protects the eyes from welders, approved by the mad scientist association."
+	icon = 'icons/obj/item/clothing/eyes/welding_goggles.dmi'
 	icon_state = "welding-g"
 	item_state = "welding-g"
 	sprite_sheets = list(
@@ -826,7 +835,6 @@ BLIND     // can't see anything
 /obj/item/clothing/glasses/welding/emergency
 	name = "emergency welding goggles"
 	desc = "A cheaper version of standard welding goggles, approved for emergency use by the NanoTrasen Safety Board."
-	icon = 'icons/obj/item/clothing/eyes/welding_goggles.dmi'
 	icon_state = "ewelding-g"
 	item_state = "ewelding-g"
 	contained_sprite = TRUE
@@ -1127,7 +1135,7 @@ BLIND     // can't see anything
 	desc = "A pair of designer sunglasses. They should put HUDs in these."
 	icon_state = "aviator_thr"
 	off_state = "aviator_off"
-	item_state_slots = list(slot_r_hand_str = "sunglasses", slot_l_hand_str = "sunglasses")
+	item_state_slots = list(BP_R_HAND = "sunglasses", BP_L_HAND = "sunglasses")
 	action_button_name = "Toggle HUD"
 	activation_sound = 'sound/effects/pop.ogg'
 	prescription = 7
@@ -1166,10 +1174,10 @@ BLIND     // can't see anything
 		var/mob/living/carbon/human/H = loc
 		if(H.glasses == src)
 			H.CutOverlays(mob_overlay, ATOM_ICON_CACHE_PROTECTED)
-	mob_overlay = mutable_appearance('icons/obj/clothing/glasses.dmi', "[icon_state]_eye")
+	mob_overlay = mutable_appearance('icons/obj/item/clothing/eyes/glasses.dmi', "[icon_state]_eye")
 	mob_overlay.appearance_flags = RESET_COLOR
 	mob_overlay.color = eye_color
-	mob_overlay_emis = emissive_appearance('icons/obj/clothing/glasses.dmi', "[icon_state]_eye")
+	mob_overlay_emis = emissive_appearance('icons/obj/item/clothing/eyes/glasses.dmi', "[icon_state]_eye")
 	if(active && ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		if(H.glasses == src)
@@ -1181,7 +1189,7 @@ BLIND     // can't see anything
 	handle_mob_overlay()
 
 /obj/item/clothing/glasses/eyepatch/hud/equipped(mob/user, slot)
-	if(active && slot == slot_glasses)
+	if(active && slot == slot_glasses_str)
 		user.AddOverlays(mob_overlay, ATOM_ICON_CACHE_PROTECTED)
 		user.AddOverlays(mob_overlay_emis, TRUE)
 	else
@@ -1204,7 +1212,7 @@ BLIND     // can't see anything
 /obj/item/clothing/glasses/eyepatch/hud/update_icon()
 	ClearOverlays()
 	if(active)
-		var/image/eye = image('icons/obj/clothing/glasses.dmi', "[icon_state]_ovr")
+		var/image/eye = image('icons/obj/item/clothing/eyes/glasses.dmi', "[icon_state]_ovr")
 		eye.appearance_flags = RESET_COLOR
 		eye.color = eye_color
 		AddOverlays(eye)

@@ -142,7 +142,7 @@
 		/obj/item/paicard,
 		/obj/item/synthesized_instrument/violin,
 		/obj/item/storage/belt/utility/full,
-		/obj/item/clothing/accessory/horrible)
+		/obj/item/clothing/accessory/tie/horrible)
 
 	if(!ispath(gift_type,/obj/item))	return
 
@@ -225,7 +225,7 @@
 		/obj/item/toy/mech/ripley,
 		/obj/item/toy/mech/seraph,
 		/obj/item/paicard,
-		/obj/item/clothing/accessory/horrible,
+		/obj/item/clothing/accessory/tie/horrible,
 		/obj/item/camera,
 		/obj/item/bluespace_crystal,
 		/obj/item/flame/lighter/zippo,
@@ -292,7 +292,7 @@
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiadeus,
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiavulgaris,
 		/obj/item/paicard,
-		/obj/item/clothing/accessory/horrible,
+		/obj/item/clothing/accessory/tie/horrible,
 		/obj/item/clothing/shoes/heels,
 		/obj/item/storage/box/unique/donkpockets,
 		/obj/item/reagent_containers/glass/beaker/teapot,
@@ -383,6 +383,7 @@
 	name = "festive paper hat"
 	icon_state = "xmashat"
 	desc = "A crappy paper hat that you are REQUIRED to wear."
+	default_material = MATERIAL_PAPER
 	flags_inv = 0
 	body_parts_covered = 0
 	armor = null
@@ -391,6 +392,7 @@
 	name = "santa hat"
 	icon_state = "santahat"
 	desc = "A cheap fabric santa hat."
+	default_material = MATERIAL_CLOTH
 
 /obj/item/clothing/head/festive/santa/beard
 	desc = "A cheap fabric santa hat, this one with a beard."

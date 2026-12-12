@@ -39,7 +39,7 @@
 	name = "ERT Protection Detail"
 
 	uniform = /obj/item/clothing/under/ccpolice
-	suit = /obj/item/clothing/suit/storage/vest/heavy/ert/peacekeeper
+	suit = /obj/item/clothing/suit/storage/vest/
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/swat/tactical
 	l_ear = /obj/item/radio/headset/ert
@@ -88,7 +88,7 @@
 	name = "ERT Commander"
 
 	uniform = /obj/item/clothing/under/rank/centcom_commander
-	suit = /obj/item/clothing/suit/storage/vest/heavy/ert/commander
+	suit = /obj/item/clothing/suit/storage/vest
 	shoes = /obj/item/clothing/shoes/jackboots
 	gloves = /obj/item/clothing/gloves/white
 	l_ear = /obj/item/radio/headset/ert
@@ -118,7 +118,7 @@
 	head = /obj/item/clothing/head/beret/centcom/officer
 	l_pocket = /obj/item/reagent_containers/spray/pepper
 	r_pocket = /obj/item/taperecorder/cciaa
-	l_hand = /obj/item/storage/lockbox/cciaa
+	hands = list(/obj/item/storage/lockbox/cciaa)
 	pda = /obj/item/modular_computer/handheld/pda/command/cciaa
 	id = /obj/item/card/id/ccia
 
@@ -143,7 +143,7 @@
 	name = "NTCC Odin Security Specialist"
 
 	uniform = /obj/item/clothing/under/ccpolice
-	suit = /obj/item/clothing/suit/storage/vest/heavy/ert/peacekeeper
+	suit = /obj/item/clothing/suit/storage/vest
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/swat/tactical
 	l_ear = /obj/item/radio/headset/ert
@@ -152,7 +152,7 @@
 	head = /obj/item/clothing/head/helmet/swat/peacekeeper
 	back = null
 	r_pocket = /obj/item/handcuffs/ziptie
-	l_hand = /obj/item/shield/riot/tact
+	hands = list(/obj/item/shield/riot/tact)
 	suit_store = /obj/item/gun/energy/gun
 	belt = /obj/item/storage/belt/security
 
@@ -187,7 +187,7 @@
 	name = "Special Operations Officer"
 
 	uniform = /obj/item/clothing/under/syndicate/combat
-	suit = /obj/item/clothing/suit/armor/swat/officer
+	suit = /obj/item/clothing/suit/armor/swat
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/combat
 	l_ear = /obj/item/radio/headset/ert
@@ -212,7 +212,7 @@
 
 	l_pocket = /obj/item/reagent_containers/spray/pepper
 	r_pocket = /obj/item/taperecorder/cciaa
-	l_hand = /obj/item/storage/lockbox/cciaa/bssb
+	hands = list(/obj/item/storage/lockbox/cciaa/bssb)
 	id = /obj/item/card/id/ccia/bssb
 
 	accessory = /obj/item/clothing/accessory/holster/hip
@@ -249,7 +249,7 @@
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/shoes/jackboots/tajara
 	)
 	r_pocket = null
-	l_hand = null
+	hands = null
 	belt_contents = list(
 		/obj/item/flash = 1,
 		/obj/item/melee/baton/loaded = 1,
@@ -278,7 +278,7 @@
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat
 	shoes = /obj/item/clothing/shoes/sneakers/black
 	mask = /obj/item/clothing/mask/surgical
-	l_hand = /obj/item/storage/firstaid/adv
+	hands = list(/obj/item/storage/firstaid/adv)
 	headset = /obj/item/radio/headset/headset_med
 	bowman = /obj/item/radio/headset/headset_med/alt
 	glasses = /obj/item/clothing/glasses/hud/health

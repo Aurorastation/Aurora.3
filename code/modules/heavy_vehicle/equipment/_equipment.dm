@@ -104,7 +104,7 @@
 	owner = null
 	return ..()
 
-/obj/item/mecha_equipment/mob_can_unequip(mob/M, slot, disable_warning)
+/obj/item/mecha_equipment/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
 	. = ..()
 	if(. && owner)
 		//Installed equipment shall not be unequiped.
@@ -133,6 +133,9 @@
 			var/obj/item/gun/G = holding
 			G.has_safety = FALSE
 			G.safety_state = FALSE
+			// A hard-mounted weapon is mechanically supported by the exosuit.
+			G.wielded = TRUE
+			G.update_firing_delays()
 		desc = "[holding.desc] This one is suitable for installation on an exosuit."
 
 /obj/item/mecha_equipment/mounted_system/Destroy()

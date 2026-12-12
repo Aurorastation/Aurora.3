@@ -1,0 +1,6 @@
+author: DreamySkrell
+
+delete-after: True
+
+changes:
+  - code_imp: "Pinned the build_bapi workflow runner to ubuntu-24.04, so the BAPI library it builds can be loaded by the unit test runners."

@@ -75,6 +75,7 @@ field_generator power level display
 
 
 /obj/structure/machinery/field_generator/attack_hand(mob/user as mob)
+	. = ..()
 	if(state == 2)
 		if(get_dist(src, user) <= 1)//Need to actually touch the thing to turn it on
 			if(src.active >= 1)
@@ -210,7 +211,7 @@ field_generator power level display
 	if(draw_power(round(power_draw)) >= power_draw)
 		return 1
 	else
-		visible_message(SPAN_ALERT("\The [src] shuts down!"))
+		visible_message(SPAN_ALERT("\The [src] shuts down!"), visible_message_flags = LOCAL_MESSAGE)
 		turn_off()
 		investigate_log("ran out of power and <span class='warning'>deactivated</span>","singulo")
 		src.power = 0

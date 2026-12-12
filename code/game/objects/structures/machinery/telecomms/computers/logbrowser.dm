@@ -20,11 +20,12 @@
 
 	var/universal_translate = 0 // set to 1 if it can translate nonhuman speech
 
-	req_access = list(/datum/access/tcomsat::id)
+	req_access = list(/datum/access/horizon/tcomsat::id)
 
 	var/last_print_time
 
 /obj/structure/machinery/computer/telecomms/server/attack_hand(mob/user)
+	. = ..()
 	if(stat & (BROKEN|NOPOWER))
 		return
 	user.set_machine(src)

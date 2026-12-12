@@ -56,7 +56,7 @@
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/item/stack/LateInitialize()
-	check_maptext(SMALL_FONTS(7, get_amount()))
+	check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
 
 /obj/item/stack/Destroy()
 	if (src && usr && usr.machine == src)
@@ -65,7 +65,7 @@
 	return ..()
 
 /obj/item/stack/update_icon()
-	check_maptext(SMALL_FONTS(7, get_amount()))
+	check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
 
 	if (!icon_has_variants)
 		return ..()
@@ -79,6 +79,15 @@
 
 /obj/item/stack/attack_self(mob/user)
 	list_recipes(user, recipes)
+
+/// Find the flooring this stack would install over exposed plating.
+/obj/item/stack/proc/get_build_flooring()
+	var/list/flooring_types = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
+	for(var/flooring_type in flooring_types)
+		var/singleton/flooring/candidate = flooring_types[flooring_type]
+		if(candidate.accepts_build_material(src))
+			return candidate
+	return null
 
 /obj/item/stack/proc/list_recipes(mob/user, recipes_sublist, var/datum/stack_recipe/sublist)
 	if(!recipes)
@@ -260,7 +269,7 @@
 			var/datum/matter_synth/S = synths[i]
 			if(!S.use_charge(charge_costs[i] * used)) // Doesn't need to be deleted
 				return 0
-		check_maptext(SMALL_FONTS(7, get_amount()))
+		check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
 		return 1
 
 /obj/item/stack/proc/add(var/extra)
@@ -277,7 +286,7 @@
 		for(var/i = 1 to uses_charge)
 			var/datum/matter_synth/S = synths[i]
 			S.add_charge(charge_costs[i] * extra)
-		check_maptext(SMALL_FONTS(7, get_amount()))
+		check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
 
 /*
 	The transfer and split procs work differently than use() and add().
@@ -362,7 +371,7 @@
 			break
 
 /obj/item/stack/attack_hand(mob/user as mob)
-	if (user.get_inactive_hand() == src)
+	if (user.is_holding_offhand(src))
 		var/obj/item/stack/F = src.split(1)
 		if (F)
 			if (!user.can_use_hand())
@@ -380,7 +389,7 @@
 /obj/item/stack/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item/stack))
 		var/obj/item/stack/S = attacking_item
-		if (user.get_inactive_hand()==src)
+		if (src in user.get_inactive_held_items())
 			src.transfer_to(S, 1)
 		else
 			src.transfer_to(S)

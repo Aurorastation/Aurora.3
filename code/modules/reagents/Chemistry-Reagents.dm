@@ -22,6 +22,8 @@
 	var/scannable = 0
 	/// Doesn't show up on basic mass spectrometers, only shows on the advanced variant
 	var/spectro_hidden = FALSE
+	/// Minimum Pharmacology skill level required to recognize this reagent (defaults to TRAINED if scannable, PROFESSIONAL otherwise).
+	var/pharmacology_skill_required = null
 	var/affects_dead = 0
 	var/glass_icon_state = null
 	var/glass_name = null
@@ -69,8 +71,8 @@
 	if(!isnull(newdata))
 		return newdata
 
-/singleton/reagent/proc/remove_self(var/amount, var/datum/reagents/holder) // Shortcut
-	holder.remove_reagent(type, amount) // Don't typecheck this, fix anywhere this is called with a null holder.
+/singleton/reagent/proc/remove_self(var/amount, var/datum/reagents/holder, metabolized = FALSE) // Shortcut
+	holder.remove_reagent(type, amount, metabolized = metabolized) // Don't typecheck this, fix anywhere this is called with a null holder.
 	if(ishuman(holder.my_atom))
 		var/mob/living/carbon/human/H = holder.my_atom
 		if(H.vessel && (/singleton/reagent/blood in H.vessel.reagent_data))
@@ -118,8 +120,9 @@
 		removed = breathe_met
 
 	removed = M.get_metabolism(removed)
+	removed = min(removed, REAGENT_VOLUME(holder, type)) //Don't remove more reagent than actually exists.
 
-	// ctual overdose threshold now = overdose + od_minimum_dose. ie. Synaptizine; 5u OD threshold + 1 unit min. metab'd dose = 6u actual OD threshold.
+	// Actual overdose threshold now = overdose + od_minimum_dose. ie. Synaptizine; 5u OD threshold + 1 unit min. metab'd dose = 6u actual OD threshold.
 	if(is_overdosing(M, location, holder))
 		overdose(M, alien, removed, LAZYACCESS(M.chem_doses, type)/get_overdose(M, location, holder), holder)
 
@@ -149,7 +152,7 @@
 			if(CHEM_BREATHE)
 				affect_breathe(M, alien, removed, holder)
 
-	remove_self(removed, holder)
+	remove_self(removed, holder, metabolized = TRUE)
 
 /// Called when a beaker is thrown or something is hit with it, AND the beaker doesn't break.
 /singleton/reagent/proc/apply_force(var/force, var/datum/reagents/holder)

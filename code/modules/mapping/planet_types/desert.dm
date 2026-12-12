@@ -169,7 +169,7 @@
 /obj/structure/quicksand/proc/expose()
 	if(exposed)
 		return
-	visible_message(SPAN_WARNING("The upper crust breaks, exposing treacherous quicksands underneath!"))
+	visible_message(SPAN_WARNING("The upper crust breaks, exposing treacherous quicksands underneath!"), visible_message_flags = LOCAL_MESSAGE)
 	name = "quicksand"
 	desc = "There is no candy at the bottom."
 	exposed = 1
@@ -188,7 +188,7 @@
 		var/mob/living/L = arrived
 		if(L.throwing)
 			return
-		INVOKE_ASYNC(src, PROC_REF(buckle), L)
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, buckle), L)
 		if(!exposed)
 			expose()
 		to_chat(L, SPAN_DANGER("You fall into \the [src]!"))

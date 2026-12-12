@@ -1,4 +1,4 @@
-/obj/item/clothing/suit/diona
+ABSTRACT_TYPE(/obj/item/clothing/suit/diona)
 	name = "abstract suit"
 	icon = 'icons/obj/diona_items.dmi'
 	contained_sprite = TRUE
@@ -26,6 +26,7 @@
 	desc = "A poncho made up of carp hide."
 	icon_state = "carp_poncho"
 	item_state = "carp_poncho"
+	default_material = MATERIAL_HIDE
 
 /obj/item/clothing/suit/diona/eternal/refined
 	name = "eternal ceremonial robes"

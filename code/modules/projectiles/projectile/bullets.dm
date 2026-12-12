@@ -42,7 +42,7 @@
 	var/spread_step = 10
 
 /obj/projectile/bullet/pellet/proc/get_pellets(var/distance)
-	var/pellet_loss = round((distance - 1)/range_step) //pellets lost due to distance
+	var/pellet_loss = round(max(distance - 1, 0)/range_step) //pellets lost due to distance
 	return max(pellets - pellet_loss, 1)
 
 /obj/projectile/bullet/pellet/on_hit(atom/target, blocked, def_zone)
@@ -72,7 +72,7 @@
 		// pellet hits spread out across different zones, but 'aim at' the targeted zone with higher probability
 		// whether the pellet actually hits the def_zone or a different zone should still be determined by the parent using get_zone_with_miss_chance().
 		var/old_zone = def_zone
-		def_zone = ran_zone(def_zone, spread)
+		def_zone = ran_zone(target, def_zone, spread)
 		// relatively hacky way of basing a shotgun pellet's likelihood of hitting on the first pellet of the burst while not affecting shrapnel explosions.
 		if (base_spread > 0)
 			if (i == 1)
@@ -87,6 +87,7 @@
 		def_zone = old_zone //restore the original zone the projectile was aimed at
 
 	pellets -= hits //each hit reduces the number of pellets left
+	embed_attempts = hits
 	// if (hits >= total_pellets || pellets <= 0)
 	// 	return TRUE
 	if(hits)
@@ -148,7 +149,7 @@
 			continue
 
 		var/old_zone = def_zone
-		def_zone = ran_zone(def_zone, spread)
+		def_zone = ran_zone(target, def_zone, spread)
 		if (..())
 			hits++
 		def_zone = old_zone
@@ -209,7 +210,6 @@
 /obj/projectile/bullet/shotgun
 	name = "slug"
 	damage = 55
-	armor_penetration = 5
 
 /obj/projectile/bullet/shotgun/beanbag		//because beanbags are not bullets
 	name = "beanbag"
@@ -235,8 +235,8 @@
 	agony = 20
 	shrapnel_type = /obj/item/implant/tracking
 
-/obj/projectile/bullet/tracking/do_embed(obj/item/organ/external/organ)
-	. = ..()
+/obj/projectile/bullet/tracking/do_embed(obj/item/organ/external/organ, datum/wound/supplied_wound)
+	. = ..(organ, supplied_wound)
 	if(.)
 		var/obj/item/implant/tracking/T = .
 		T.implanted = TRUE
@@ -247,16 +247,17 @@
 /obj/projectile/bullet/shotgun/moghes
 	name = "wall shot"
 
-//Should do about 80 damage at 1 tile distance (adjacent), and 50 damage at 3 tiles distance.
+//Should do about 81 damage at 1 tile distance (adjacent), and 54 damage at 3 tiles distance.
 //Overall less damage than slugs in exchange for more damage at very close range and more embedding
 /obj/projectile/bullet/pellet/shotgun
 	name = "pellet"
-	damage = 25
-	pellets = 3
+	damage = 9
+	pellets = 9
 	range_step = 1
 	spread_step = 10
 
 /obj/projectile/bullet/pellet/shotgun/canister
+	damage = 25
 	pellets = 15
 	range_step = 3
 	spread_step = 15
@@ -305,6 +306,19 @@
 	damage = 30
 	armor_penetration = 30
 	penetrating = 1
+
+/obj/projectile/bullet/rifle/a125
+	name = "12.5mm bullet"
+	icon_state = "gauss"
+	ping_effect = "ping_s"
+	dir = NORTH
+	set_dir_on_move = FALSE
+	damage = 40
+	armor_penetration = 45
+	penetrating = 2
+	maim_rate = 3
+	anti_materiel_potential = 2
+	pierce_decay_damage = 0.8
 
 /obj/projectile/bullet/rifle/a145
 	damage = 80
@@ -363,7 +377,7 @@
 	var/mob/living/L = target
 
 	if(isanimal(target))
-		target.visible_message("[SPAN_BOLD("[target]")] twitches, foaming at the mouth.")
+		target.visible_message("[SPAN_BOLD("[target]")] twitches, foaming at the mouth.", visible_message_flags = (ismob(target) ? NONE : LOCAL_MESSAGE))
 		L.apply_damage(35, DAMAGE_TOXIN) //temporary until simple_animal paralysis actually works.
 
 		//Determine in how long the mob will be put to rest, depending on its size
@@ -422,13 +436,31 @@
 
 /obj/projectile/bullet/pistol/practice
 	damage = 5
+	armor_penetration = 0
+	embed = FALSE
 
 /obj/projectile/bullet/rifle/a556/practice
 	damage = 5
+	armor_penetration = 0
+	embed = FALSE
+
+/obj/projectile/bullet/rifle/a125/practice
+	name = "12.5mm practice bullet"
+	icon_state = "gauss_silenced"
+	damage = 5
+	armor_penetration = 0
+	embed = FALSE
+	sharp = FALSE
+	penetrating = 0
+	projectile_piercing = NONE
+	maim_rate = 0
+	anti_materiel_potential = 0
 
 /obj/projectile/bullet/shotgun/practice
 	name = "practice"
 	damage = 5
+	armor_penetration = 0
+	embed = FALSE
 
 /obj/projectile/bullet/pistol/cap
 	name = "cap"
@@ -483,17 +515,28 @@
 
 /obj/projectile/bullet/gauss/highex/on_hit(atom/target, blocked, def_zone)
 	. = ..()
+	if(QDELETED(src) || QDELETED(target))
+		return
+
+	// The shell still detonates on impact, but a blocked hit must not apply direct-hit effects.
 	explosion(get_turf(target), -1, 0, 2, spreading = TRUE)
-	if(ismob(target))
+	if(. != BULLET_ACT_HIT)
+		return
+
+	if(isliving(target))
 		var/mob/living/exploding_mob = target  //This damage is dealt directly, instead of using ex_act, so that floors aren't destroyed and the target isnt stunned.
 		exploding_mob.apply_damage(40, DAMAGE_BRUTE, def_zone, "Explosive blast", DAMAGE_FLAG_EXPLODE)
 		exploding_mob.apply_damage(40, DAMAGE_BURN, def_zone, "Explosive blast", DAMAGE_FLAG_EXPLODE)
 		exploding_mob.apply_damage(15, DAMAGE_BRUTE, null, "Explosive blast", DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED)
 		exploding_mob.apply_damage(15, DAMAGE_BURN, null, "Explosive blast", DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED)
-	if(ismovable(target))
+	if(ismovable(target) && !QDELETED(target))
 		var/atom/movable/T = target
-		var/throwdir = get_dir(firer,target)
-		INVOKE_ASYNC(T, TYPE_PROC_REF(/atom/movable, throw_at), get_edge_target_turf(target, throwdir), 3, 3)
+		if(T.anchored)
+			return
+		// Use the shell's impact direction even if its firer moved or was deleted in flight.
+		var/throwdir = isnull(Angle) ? get_dir(starting, target) : angle2dir(SIMPLIFY_DEGREES(Angle))
+		if(throwdir)
+			INVOKE_ASYNC(T, TYPE_PROC_REF(/atom/movable, throw_at), get_ranged_target_turf(T, throwdir, 3), 3, 3)
 
 /obj/projectile/bullet/cannonball
 	name = "cannonball"
@@ -580,6 +623,17 @@
 	devastation_range = 1
 	heavy_impact_range = 2
 	light_impact_range = 4
+
+/obj/projectile/bullet/peac_practice
+	name = "polymer practice projectile"
+	icon_state = "peac_practice"
+	damage = 15
+	armor_penetration = 0
+	anti_materiel_potential = 0
+	embed = FALSE
+	sharp = FALSE
+	penetrating = 0
+	projectile_piercing = NONE
 
 /obj/projectile/bullet/peac/shrapnel
 	name = "fragmentation missile"

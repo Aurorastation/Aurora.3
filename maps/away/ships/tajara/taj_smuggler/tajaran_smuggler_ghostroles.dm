@@ -1,6 +1,7 @@
 //tajaran smuggler ship
 
 /datum/ghostspawner/human/tajaran_smuggler
+	starting_education = /singleton/education/offship/generalist
 	short_name = "tajaran_smuggler"
 	name = "Tajaran Smuggler"
 	desc = "Crew a Tajaran smuggling ship. Try to sell some of your illegally-acquired goods and make a profit."
@@ -69,10 +70,11 @@
 	)
 
 /obj/outfit/admin/tajaran_smuggler/get_id_access()
-	return list(/datum/access/external_airlocks::id)
+	return list(/datum/access/horizon/external_airlocks::id)
 
 
 /datum/ghostspawner/human/tajaran_smuggler/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "tajaran_smuggler_captain"
 	name = "Tajaran Smuggler Captain"
 	desc = "Captain the Adhomian smuggling ship. Try to make a profit from selling your goods."

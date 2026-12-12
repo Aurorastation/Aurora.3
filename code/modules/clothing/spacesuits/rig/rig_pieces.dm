@@ -10,8 +10,14 @@
 	heat_protection =    HEAD|FACE|EYES
 	cold_protection =    HEAD|FACE|EYES
 	light_range = 4
-	icon = 'icons/obj/clothing/hats.dmi'
 	contained_sprite = FALSE
+
+/obj/item/clothing/head/helmet/space/rig/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/worn_overlay = ..()
+	var/obj/item/rig/suit = H.back
+	if(slot == slot_head_str && istype(suit) && suit.helmet == src)
+		suit.add_emissive(worn_overlay, mob_icon, mob_state)
+	return worn_overlay
 
 /obj/item/clothing/gloves/rig
 	name = "gauntlets"
@@ -59,25 +65,37 @@
 	resilience = 0.2
 	can_breach = 1
 	contained_sprite = FALSE
-	icon = 'icons/obj/clothing/suits.dmi'
 
 	supporting_limbs = list()
+
+/obj/item/clothing/suit/space/rig/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/worn_overlay = ..()
+	var/obj/item/rig/suit = H.back
+	if(slot == slot_wear_suit_str && istype(suit) && suit.chest == src)
+		suit.add_emissive(worn_overlay, mob_icon, mob_state)
+	return worn_overlay
 
 //TODO: move this to modules
 /obj/item/clothing/head/helmet/space/rig/proc/prevent_track()
 	return 0
 
-/obj/item/clothing/gloves/rig/Touch(var/atom/A, var/proximity)
+/obj/item/clothing/gloves/rig/Touch(atom/A, mob/user, proximity)
+	return rig_touch(A, user, proximity)
+
+/obj/item/clothing/gloves/lightrig/Touch(atom/A, mob/user, proximity)
+	return rig_touch(A, user, proximity)
+
+/obj/item/clothing/gloves/proc/rig_touch(atom/A, mob/user, proximity)
 
 	if(!A || !proximity)
 		return 0
 
 	var/mob/living/carbon/human/H = loc
-	if(!istype(H) || !H.back)
+	if(!istype(H) || user != H || !H.back)
 		return 0
 
 	var/obj/item/rig/suit = H.back
-	if(!suit || !istype(suit) || !suit.installed_modules.len)
+	if(!istype(suit) || suit.gloves != src || !suit.installed_modules.len)
 		return 0
 
 	for(var/obj/item/rig_module/module in suit.installed_modules)

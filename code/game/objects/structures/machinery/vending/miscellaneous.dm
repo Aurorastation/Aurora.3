@@ -38,19 +38,20 @@
 /obj/structure/machinery/vending/battlemonsters
 	name = "\improper Battlemonsters vendor"
 	desc = "A good place to dump all your rent money."
+	persistent_stock = TRUE
 	icon_state = "battlemonsters"
 	icon_vend = "battlemonsters-vend"
 	vend_id = "battlemonsters"
 	products = list(
-		/obj/item/book/manual/wiki/battlemonsters = 10,
-		/obj/item/battle_monsters/wrapped/basic = 20,
-		/obj/item/battle_monsters/wrapped = 20,
-		/obj/item/battle_monsters/wrapped/pro = 20,
-		/obj/item/battle_monsters/wrapped/species = 10, //Human monsters
-		/obj/item/battle_monsters/wrapped/species/lizard = 10, //Reptile Monsters
-		/obj/item/battle_monsters/wrapped/species/cat = 10, //Feline Monsters
-		/obj/item/battle_monsters/wrapped/species/ant = 10, //Ant Monsters
-		/obj/item/battle_monsters/wrapped/rare = 10
+		/obj/item/book/manual/wiki/battlemonsters = 5,
+		/obj/item/battle_monsters/wrapped/basic = 5,
+		/obj/item/battle_monsters/wrapped = 5,
+		/obj/item/battle_monsters/wrapped/pro = 5,
+		/obj/item/battle_monsters/wrapped/species = 5, //Human monsters
+		/obj/item/battle_monsters/wrapped/species/lizard = 5, //Reptile Monsters
+		/obj/item/battle_monsters/wrapped/species/cat = 5, //Feline Monsters
+		/obj/item/battle_monsters/wrapped/species/ant = 5, //Ant Monsters
+		/obj/item/battle_monsters/wrapped/rare = 5
 	)
 	prices = list(
 		/obj/item/book/manual/wiki/battlemonsters = 15.00,
@@ -72,6 +73,9 @@
 	random_itemcount = FALSE
 	light_color = COLOR_BABY_BLUE
 
+/obj/structure/machinery/vending/battlemonsters/free
+	prices = list()
+
 /obj/item/vending_refill/battlemonsters
 	name = "Battlemonsters resupply canister"
 	vend_id = "battlemonsters"
@@ -82,6 +86,7 @@
 	name = "GwokBuzz Vendor"
 	desc = "An entertainment software machine supplied by Gwok Software, a member of the Gwok Group."
 	desc_extended = "Previously the realm of amateur programmers and niche companies, the Gwok Group acquired and amalgamated a number of popular Port Verdant overloader brands in order to capitalize on the growing industry. Seeing untapped markets abroad, the corporation has begun exporting to nations with free IPC populations."
+	persistent_stock = TRUE
 	icon_state = "synth"
 	icon_vend = "synth-vend"
 	product_slogans = "GwokBuzz, to take the edge off!;Try our new Rainbow Essence flavour!;Safe and sanctioned by the authorities!"
@@ -117,6 +122,7 @@
 /obj/structure/machinery/vending/lavatory
 	name = "Lavatory Essentials"
 	desc = "Vends things that make you less reviled in the work-place!"
+	vend_id = "lavatory"
 	icon_state = "lavatory"
 	icon_vend = "lavatory-vend"
 	icon_deny = "lavatory-deny"
@@ -132,13 +138,13 @@
 		/obj/item/reagent_containers/food/drinks/flask/vacuumflask/mouthwash = 5.00
 	)
 	products = list(
-		/obj/item/soap = 12,
-		/obj/item/mirror = 8,
+		/obj/item/soap = 6,
+		/obj/item/mirror = 4,
 		/obj/item/haircomb/random = 8,
 		/obj/item/towel/random = 6,
 		/obj/item/reagent_containers/spray/cleaner/deodorant = 5,
-		/obj/item/reagent_containers/toothpaste = 5,
-		/obj/item/reagent_containers/toothbrush = 12,
+		/obj/item/reagent_containers/toothpaste = 6,
+		/obj/item/reagent_containers/toothbrush = 6,
 		/obj/item/reagent_containers/food/drinks/flask/vacuumflask/mouthwash = 5
 	)
 	premium = list(

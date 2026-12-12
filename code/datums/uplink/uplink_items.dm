@@ -116,7 +116,14 @@ GLOBAL_DATUM(uplink, /datum/uplink)
 
 /datum/uplink_item/proc/can_view(obj/item/uplink/U)
 	// Making the assumption that if no uplink was supplied, then we don't care about antag roles
-	if(!U || (!length(antag_roles) && !antag_job))
+	if(!U)
+		return TRUE
+
+	var/datum/uplink_category/item_category = locate(category) in GLOB.uplink.categories
+	if(item_category && !item_category.can_access(U))
+		return FALSE
+
+	if(!length(antag_roles) && !antag_job)
 		return TRUE
 
 	// With no owner, there's no need to check antag status.
@@ -150,7 +157,7 @@ GLOBAL_DATUM(uplink, /datum/uplink)
 
 /datum/uplink_item/proc/purchase_log(obj/item/uplink/U)
 	feedback_add_details("traitor_uplink_items_bought", "[src]")
-	log_and_message_admins("used \the [U.loc] to buy \a [src]")
+	log_and_message_admins("used \the [U.loc] to buy [name]")
 	U.purchase_log[src] = U.purchase_log[src] + 1
 
 /********************************
@@ -169,7 +176,7 @@ GLOBAL_DATUM(uplink, /datum/uplink)
 
 	if(istype(I) && ishuman(user))
 		var/mob/living/carbon/human/A = user
-		A.put_in_any_hand_if_possible(I)
+		A.put_in_hands_or_del(I)
 	return I
 
 /datum/uplink_item/item/get_goods(var/obj/item/uplink/U, var/loc)

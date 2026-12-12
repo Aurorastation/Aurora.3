@@ -61,6 +61,8 @@
 // Integrated traction pads
 
 /obj/item/organ/internal/augment/tesla_device/traction
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "transdermal magnetic pads"
 	desc = "A Tesla augment developed for Kosmostrelki and other void-based workers who require safety while performing \
 	extravehicular activities. A set of pads are grafted onto the foot or attached to the base of a prosthetic. \
@@ -232,7 +234,7 @@
 /obj/item/modular_computer/handheld/pda/tesla_internal/ui_status(mob/user, datum/ui_state/state)
 	var/obj/item/organ/internal/augment/tesla_device/pda/access_point = loc
 	if(istype(access_point) && access_point.owner == user && !access_point.is_broken() && access_point.has_tesla_power())
-		return UI_INTERACTIVE
+		return user.shared_ui_interaction(src)
 	to_chat(user, SPAN_WARNING("Your transdermal computer is not receiving power from your Tesla spine."))
 	return UI_CLOSE
 
@@ -292,7 +294,7 @@
 	if(!message || owner.stat != CONSCIOUS)
 		return FALSE
 	message = capitalize(message)
-	owner.say(message, owner.get_default_language(), "broadcasts")
+	owner.say(message, owner.get_default_language(), message_mods = list(SAY_MOD_VERB = "broadcasts", MODE_AMPLIFIED = TRUE))
 	playsound(owner, 'sound/items/megaphone.ogg', 75, FALSE, 1)
 	for(var/mob/living/carbon/human/H in range(owner, 2) - owner)
 		H.earpain((H in range(owner, 1)) ? 3 : 2, TRUE, 2)
@@ -370,7 +372,7 @@
 
 /obj/item/organ/internal/augment/tool/tesla/arc_welder/left
 	parent_organ = BP_L_HAND
-	aug_slot = slot_l_hand
+	aug_slot = BP_L_HAND
 
 /obj/item/organ/internal/augment/tool/tesla/arc_welder/process_initialize()
 	last_charge_generation = world.time
@@ -481,7 +483,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch the [src] on."))
 		else if(T)
-			T.visible_message(SPAN_DANGER("\The [src] turns on."))
+			T.visible_message(SPAN_DANGER("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_activate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 22
 		damtype = DAMAGE_BURN
@@ -495,7 +497,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch \the [src] off."))
 		else if(T)
-			T.visible_message(SPAN_WARNING("\The [src] turns off."))
+			T.visible_message(SPAN_WARNING("\The [src] turns off."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_deactivate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 3
 		damtype = DAMAGE_BRUTE
@@ -543,7 +545,7 @@
 
 /obj/item/organ/internal/augment/tool/tesla/lighter/left
 	parent_organ = BP_L_HAND
-	aug_slot = slot_l_hand
+	aug_slot = BP_L_HAND
 
 /obj/item/tesla_arc_lighter
 	name = "tesla arc lighter"
@@ -659,6 +661,8 @@
 		. += "Its emergency oxygen reserve is at [round((reserve_seconds / max_reserve_seconds) * 100)]%."
 
 /obj/item/organ/internal/augment/tesla_device/oxygenation/driver
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "tesla circulatory enhancement pump"
 	desc = "Created in lieu with the subdermal rebreather, the circulatory enhancement pump is an augment implanted within the chest. \
 	During long periods of physical exertion, it boosts blood circulation. \
@@ -713,6 +717,8 @@
 // Ocular worklight
 
 /obj/item/organ/internal/augment/tesla_device/worklight
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "ocular arc-light worklight"
 	desc = "Developed to assist electrical workers, paramedics, \
 	and other trades where visibility in low-light environments is required \
@@ -945,6 +951,7 @@
 	var/obj/item/robotanalyzer/augment/tesla/probe = new(owner)
 	probe.source_augment = src
 	probe.canremove = FALSE
+	probe.can_drop_to_retract = TRUE
 	if(!owner.put_in_hands(probe))
 		to_chat(owner, SPAN_WARNING("You need an empty hand to deploy your diagnostic probe."))
 		return FALSE
@@ -1016,14 +1023,14 @@
 	parent_organ = BP_R_HAND
 	activable = TRUE
 	cooldown = 10
-	var/hand_slot = slot_r_hand
+	var/hand_slot = BP_R_HAND
 	var/charging_load = 2700
 	var/obj/item/charging_target
 	var/obj/item/cell/device/charging_cell
 
 /obj/item/organ/internal/augment/tesla_device/charging_lead/left
 	parent_organ = BP_L_HAND
-	hand_slot = slot_l_hand
+	hand_slot = BP_L_HAND
 
 /obj/item/organ/internal/augment/tesla_device/charging_lead/Destroy()
 	stop_charging()
@@ -1095,6 +1102,8 @@
 // Switchable thermal coils
 
 /obj/item/organ/internal/augment/tesla_device/thermal
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "tesla thermal coils"
 	desc = "A Tesla augment consisting of a series of coils implanted across the body and linked to the Tesla spine. \
 	This attachment is capable of enhancing body temperature regulation, \

@@ -91,8 +91,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/fire_sound_volume = 50
 	///Sound of the gun firing when empty (dryfiring).
 	var/empty_sound = SFX_OUT_OF_AMMO
-	///Determines what a player should hear in audible_message when the gun is fired. e.g gunshot, blast.
-	var/fire_sound_text = "gunshot"
 	/// The firing sound to play when suppressed = TRUE.
 	var/suppressed_sound = 'sound/weapons/gunshot/gunshot_suppressed.ogg'
 	/// The volume of the suppressed sound.
@@ -111,6 +109,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 	/// Delay between shots, if firing in bursts
 	var/burst_delay = 1
 	var/move_delay = 0
+
+	/// Current holder or explicitly assigned mounted operator. Changed through set_gun_user().
+	VAR_PRIVATE/mob/living/gun_user
+	/// Detects a binding being changed again by a synchronous signal listener.
+	VAR_PRIVATE/gun_user_revision = 0
 
 	/// Screen shake.
 	var/recoil = 0
@@ -163,6 +166,8 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/recoil_wielded
 	var/accuracy_wielded
 	var/wielded = 0
+	/// Optional controller whose accuracy signals should be used when this gun is fired by a vehicle or other proxy mob.
+	var/tmp/mob/living/accuracy_user_override
 	var/needspin = TRUE
 	/// Can this weapon be dual-wielded?
 	var/is_wieldable = FALSE
@@ -287,12 +292,16 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/can_swap_hands(mob/user)
 	if(wielded)
 		unwield()
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
 	return ..()
 
 /obj/item/gun/proc/unique_action(var/mob/user)
+	return
+
+/// Whether this gun supports manual ammunition ejection.
+/obj/item/gun/proc/has_eject_action()
+	return FALSE
+
+/obj/item/gun/proc/eject(mob/user)
 	return
 
 /obj/item/gun/proc/toggle_firing_mode(var/mob/user, var/list/message_mobs)
@@ -315,7 +324,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/proc/special_check(var/mob/user)
 	if(!isliving(user))
 		return FALSE
-	if(!user.IsAdvancedToolUser())
+	if(!user.IsAdvancedToolUser() || !user.can_fine_manipulate() || !user.can_use_held_item(src))
 		return FALSE
 
 	if(user.is_pacified())
@@ -340,7 +349,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		var/obj/P = consume_next_projectile()
 		if(P)
 			if(process_projectile(P, user, user, pick(BP_L_FOOT, BP_R_FOOT)))
-				handle_post_fire(user, user)
+				post_fire(user, user)
 				user.visible_message(
 					SPAN_DANGER("\The [user] shoots [user.get_pronoun("himself")] in the foot with \the [src]!"),
 					SPAN_DANGER("You shoot yourself in the foot with \the [src]!")
@@ -359,8 +368,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			return FALSE
 	else
 		if(needspin)
-			to_chat(user, SPAN_WARNING("\The [src]'s trigger is locked. This weapon doesn't have a firing pin installed!"))
-			balloon_alert(user, "trigger locked, firing pin needed!")
+			balloon_alert(user, "firing pin missing!")
 			return FALSE
 		else
 			return TRUE
@@ -375,7 +383,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		PreFire(A,user,params) //They're using the new gun system, locate what they're aiming at.
 		return
 	else
-		Fire(A,user,params) //Otherwise, fire normally.
+		fire_gun(A,user,params) //Otherwise, fire normally.
 
 /obj/item/gun/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if (target_mob == user && user.zone_sel.selecting == BP_MOUTH && !mouthshoot)
@@ -384,9 +392,9 @@ ABSTRACT_TYPE(/obj/item/gun)
 		if (user.aiming.aiming_at != target_mob)
 			PreFire(target_mob, user)
 		else
-			Fire(target_mob, user, pointblank=1)
+			fire_gun(target_mob, user, pointblank=1)
 	else if(user.a_intent == I_HURT) //point blank shooting
-		Fire(target_mob, user, pointblank=1)
+		fire_gun(target_mob, user, pointblank=1)
 	else if(bayonet)
 		bayonet.attack(target_mob, user, target_zone)
 	else
@@ -396,6 +404,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/fire_time = burst > 1 ? ((burst - 1) * burst_delay) : fire_delay
 	var/appropriate_delay = burst > 1 ? burst_delay : fire_delay
 	var/shoot_time = max(fire_time, appropriate_delay)
+	SEND_SIGNAL(src, COMSIG_GUN_FIRE_DELAY, &shoot_time)
 	return shoot_time
 
 /**
@@ -406,9 +415,19 @@ ABSTRACT_TYPE(/obj/item/gun)
  * * Fire time checks to avoid spam, as well as handling shoot delay.
  * * Makes the user face their target (duh).
  */
-/obj/item/gun/proc/fire_checks(atom/target, mob/living/user, clickparams, pointblank=0, reflex=0)
-	if(!user || !target)
+/obj/item/gun/proc/pre_fire(atom/target, mob/living/user, clickparams, pointblank=FALSE, reflex=FALSE, atom/controller)
+	if(QDELETED(target))
 		return FALSE
+	if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
+		return FALSE
+
+	if(!user)
+		// Automated controllers must explicitly own and authorize this gun. Preserve their
+		// existing policy: no mob safety, firing-pin, clumsiness or reliability checks.
+		if(QDELETED(controller) || !controller.can_operate_gun(src) || world.time < next_fire_time)
+			return FALSE
+		next_fire_time = world.time + get_appropriate_delay()
+		return TRUE
 
 	add_fingerprint(user)
 
@@ -417,7 +436,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			toggle_safety(user)
 		else
 			var/safety_cooldown = 5 // Half a second
-			handle_click_empty(user)
+			handle_click_empty(user, "safety on!")
 			user.setClickCooldown(safety_cooldown)
 			return FALSE
 
@@ -426,7 +445,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	if(world.time < next_fire_time)
 		if(world.time % 3 && !can_autofire) //to prevent spam
-			to_chat(user, SPAN_WARNING("\The [src] is not ready to fire again!"))
+			balloon_alert(user, "not ready!")
 		return FALSE
 
 	var/shoot_time = get_appropriate_delay()
@@ -442,26 +461,45 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	return TRUE
 
-/obj/item/gun/proc/Fire(atom/target, mob/living/user, clickparams, pointblank = 0, reflex = 0, var/accuracy_decrease = 0, is_offhand = 0)
-	if(!fire_checks(target,user,clickparams,pointblank,reflex))
+/// Actually fires the weapon, if we're able to.
+/obj/item/gun/proc/fire_gun(atom/target, mob/living/user, clickparams, pointblank = 0, reflex = 0, accuracy_decrease = 0, is_offhand = FALSE, atom/controller)
+	var/user_revision = gun_user_revision
+	if(!pre_fire(target, user, clickparams, pointblank, reflex, controller))
 		return FALSE
+	if(QDELETED(src) || (user && gun_user_revision != user_revision))
+		return FALSE
+	return process_fire(target, user, clickparams, pointblank, reflex, accuracy_decrease, is_offhand, controller)
 
-	if(!is_offhand && user.a_intent == I_HURT) // no recursion
-		var/obj/item/gun/SG = user.get_inactive_hand()
-		if(istype(SG) && SG.w_class <= w_class)
-			var/decreased_accuracy = SG.w_class - SG.offhand_accuracy
-			addtimer(CALLBACK(SG, PROC_REF(Fire), target, user, clickparams, pointblank, reflex, decreased_accuracy, TRUE), 1)
+/// Shared execution path for handheld and automated weapons. Call fire_gun() to initiate fire.
+/obj/item/gun/proc/process_fire(atom/target, mob/living/user, clickparams, pointblank = 0, reflex = 0, accuracy_decrease = 0, is_offhand = FALSE, atom/controller)
+	if(user && !controller && !is_offhand && user.a_intent == I_HURT) // no recursion
+		for(var/obj/item/gun/SG in user.get_inactive_held_items())
+			if(SG.w_class <= w_class)
+				var/decreased_accuracy = SG.w_class - SG.offhand_accuracy
+				addtimer(CALLBACK(SG, PROC_REF(fire_gun), target, user, clickparams, pointblank, FALSE, decreased_accuracy, TRUE), 1)
 
 	/// The amount of extra degrees of firing arc the gun will have from the effects of a signal raised on the user.
 	var/dispersion_increase = 0
-	SEND_SIGNAL(user, COMSIG_BEFORE_GUN_FIRE, &accuracy_decrease, &dispersion_increase)
+	var/mob/living/accuracy_user = accuracy_user_override ? accuracy_user_override : user
+	if(!QDELETED(accuracy_user))
+		SEND_SIGNAL(accuracy_user, COMSIG_BEFORE_GUN_FIRE, &accuracy_decrease, &dispersion_increase, src)
 
 	//actually attempt to shoot
 	var/turf/targloc = get_turf(target) //cache this in case target gets deleted during shooting, e.g. if it was a securitron that got destroyed.
+	var/fired = FALSE
+	var/user_revision = gun_user_revision
 	for(var/i in 1 to burst)
+		if(QDELETED(src) || (user && QDELETED(user)))
+			break
+		if(!user && (QDELETED(controller) || !controller.can_operate_gun(src)))
+			break
+		if(user && gun_user_revision != user_revision)
+			break
+		if(SEND_SIGNAL(src, COMSIG_GUN_FIRE_CHECK, user, target, controller, clickparams) & COMPONENT_BLOCK_GUN_FIRE)
+			break
 		var/obj/projectile = consume_next_projectile(user)
 		if(!projectile)
-			handle_click_empty(user)
+			handle_click_empty(user, null, TRUE)
 			break
 
 		var/acc = burst_accuracy[min(i, burst_accuracy.len)] - accuracy_decrease
@@ -471,12 +509,10 @@ ABSTRACT_TYPE(/obj/item/gun)
 		if(pointblank)
 			process_point_blank(projectile, user, target)
 
-		var/selected_zone = user.zone_sel ? user.zone_sel.selecting : BP_CHEST
-		if(process_projectile(projectile, user, target, selected_zone, clickparams))
-			var/show_emote = TRUE
-			if(i > 1 && burst_delay < 3 && burst < 5)
-				show_emote = FALSE
-			handle_post_fire(user, target, pointblank, reflex, show_emote)
+		var/selected_zone = user?.zone_sel ? user.zone_sel.selecting : BP_CHEST
+		if(process_projectile(projectile, user, target, selected_zone, clickparams, pointblank, reflex))
+			post_fire(user, target, pointblank, reflex && !fired)
+			fired = TRUE
 			update_icon()
 
 		if(i < burst)
@@ -486,67 +522,26 @@ ABSTRACT_TYPE(/obj/item/gun)
 			target = targloc
 			pointblank = 0
 
+	if(QDELETED(src))
+		return FALSE
 	update_held_icon()
+	finish_fire(user)
+	return fired
 
+/// Complete a trigger request, keeping controller-specific cooldown behavior out of the shot loop.
+/obj/item/gun/proc/finish_fire(mob/living/user)
+	if(!user)
+		next_fire_time = world.time + get_appropriate_delay()
+		return
 	// Custom formula here because otherwise you can fire bursts within the burst.
 	var/shoot_time = burst > 1 ? burst_delay + 1 : fire_delay
 	if (burst > 1 && burst_delay == 0) //Prevents guns with no burst delay (laser shotguns) from firing as fast as you can click.
 		shoot_time = fire_delay
 	user.setClickCooldown(shoot_time)
 
-/// Similar to the Fire() proc, but does not require a user, which is ideal for things like turrets.
-/obj/item/gun/proc/Fire_userless(atom/target)
-	if(!target)
+/// Equipment controllers opt in and verify that the weapon is still installed.
+/atom/proc/can_operate_gun(obj/item/gun/gun)
 		return FALSE
-
-	if(world.time < next_fire_time)
-		return FALSE
-
-	var/shoot_time = get_appropriate_delay()
-	next_fire_time = world.time + shoot_time
-
-	var/turf/targloc = get_turf(target) //cache this in case target gets deleted during shooting, e.g. if it was a securitron that got destroyed.
-	for(var/i in 1 to burst)
-		var/obj/projectile = consume_next_projectile()
-		if(!projectile)
-			handle_click_empty()
-			break
-
-		if(isprojectile(projectile))
-			var/obj/projectile/P = projectile
-
-			var/acc = burst_accuracy[min(i, burst_accuracy.len)]
-			var/disp = dispersion[min(i, dispersion.len)]
-
-			P.accuracy = accuracy + acc
-			P.spread += disp
-
-			P.suppressed =  suppressed
-
-			if(!P.preparePixelProjectile(target, get_turf(src)))
-				return FALSE
-			P.fired_from = src
-			P.fire()
-
-			handle_post_fire() // should be safe to not include arguments here, as there are failsafes in effect (?)
-
-			var/prev_light = light_range
-			if (muzzle_flash)
-				set_light_range(muzzle_flash)
-				set_light_on(TRUE)
-				addtimer(CALLBACK(src, PROC_REF(reset_light_range), prev_light), 0.5 SECONDS)
-			update_icon()
-
-		if(i < burst)
-			sleep(burst_delay)
-
-		if(!target?.loc)
-			target = targloc
-
-	//update timing
-	next_fire_time = world.time + shoot_time
-
-	accuracy = initial(accuracy)	//Reset the gun's accuracy
 
 /// called by a timer to remove the light range from muzzle flash
 /obj/item/gun/proc/reset_light_range(lightrange)
@@ -566,30 +561,27 @@ ABSTRACT_TYPE(/obj/item/gun)
 	//on the other side of a window if it makes a difference. Or if they run behind a window, too bad.
 	return (target in check_trajectory(target, user))
 
-//called if there was no projectile to shoot
-/obj/item/gun/proc/handle_click_empty(mob/user)
-	balloon_alert_to_viewers("*click*")
+/// Give a dry-fire cue and, when available, tell the operator why the shot was blocked.
+/obj/item/gun/proc/handle_click_empty(mob/user, reason, trigger_empty = FALSE, notify_empty = TRUE)
+	if(user && reason)
+		balloon_alert_to_viewers("*click*", ignored_mobs = list(user))
+		balloon_alert(user, reason)
+	else
+		balloon_alert_to_hearers("*click*")
 	playsound(loc, empty_sound, 30, TRUE)
-	if(user)
+	if(user && notify_empty)
 		SEND_SIGNAL(user, COMSIG_EMPTIED_MAGAZINE, src)
 
 //called after successfully firing
-/obj/item/gun/proc/handle_post_fire(mob/user, atom/target, var/pointblank = FALSE, var/reflex = FALSE, var/playemote = TRUE)
+/obj/item/gun/proc/post_fire(mob/user, atom/target, var/pointblank = FALSE, var/announce_reflex = FALSE)
+	SEND_SIGNAL(user, COMSIG_GUN_FIRED)
 	play_fire_sound()
 	if(!suppressed)
-		if(playemote)
-			if(reflex)
-				user.visible_message(
-					SPAN_DANGER("<b>\The [user] fires \the [src][pointblank ? " point blank at [target]" : ""] by reflex!</b>"),
-					SPAN_DANGER("You fire \the [src][pointblank ? " point blank at [target]" : ""] by reflex!"),
-					"You hear a [fire_sound_text]!"
-				)
-			else
-				user.visible_message(
-					SPAN_DANGER("\The [user] fires \the [src][pointblank ? " point blank at [target]" : ""]!"),
-					SPAN_DANGER("You fire \the [src][pointblank ? " point blank at [target]" : ""]!"),
-					"You hear a [fire_sound_text]!"
-				)
+		if(user && announce_reflex)
+			user.visible_message(
+				SPAN_DANGER("\The [user] fires \the [src][pointblank ? " point blank at [target]" : ""] by reflex!"),
+				SPAN_DANGER("You fire \the [src][pointblank ? " point blank at [target]" : ""] by reflex!")
+			)
 
 		if(muzzle_flash)
 			var/prev_light = light_range
@@ -598,7 +590,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 				set_light_on(TRUE)
 				addtimer(CALLBACK(src, PROC_REF(reset_light_range), prev_light), 0.5 SECONDS)
 
-	if(recoil)
+	if(user && recoil)
 		shake_camera(user, recoil + 1, recoil)
 
 	if(ishuman(user))
@@ -609,6 +601,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	update_icon()
 
 /obj/item/gun/proc/play_fire_sound()
+	SEND_SIGNAL(src, COMSIG_GUN_FIRE_SOUND)
 	if(suppressed)
 		playsound(loc, suppressed_sound, suppressed_volume, vary_fire_sound)
 	else
@@ -628,12 +621,9 @@ ABSTRACT_TYPE(/obj/item/gun)
 		damage_mult = 1.3
 
 	//determine multiplier due to the target being grabbed
-	if(M.grabbed_by.len)
-		var/grabstate = 0
-		for(var/obj/item/grab/G in M.grabbed_by)
-			grabstate = max(grabstate, G.state)
-		if(grabstate >= GRAB_NECK)
-			damage_mult = 2.5
+	for(var/obj/item/grab/G as anything in M.grabbed_by)
+		damage_mult = max(damage_mult, G.point_blank_mult())
+
 	P.damage *= damage_mult
 	P.point_blank = TRUE
 
@@ -645,6 +635,8 @@ ABSTRACT_TYPE(/obj/item/gun)
 	//Accuracy modifiers
 	P.accuracy = accuracy + acc_mod
 	P.spread += dispersion
+	if(!user)
+		return // Automated fire keeps its existing accuracy, without mob aiming/handling bonuses.
 
 	//Increasing accuracy across the board, ever so slightly
 	P.accuracy += 1
@@ -670,7 +662,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		P.spread -= one_hand_fa_penalty * 0.5
 
 //does the actual launching of the projectile
-/obj/item/gun/proc/process_projectile(obj/projectile, mob/user, atom/target, target_zone, params)
+/obj/item/gun/proc/process_projectile(obj/projectile, mob/user, atom/target, target_zone, params, pointblank = FALSE, reflex = FALSE)
 	var/obj/projectile/P = projectile
 	if(!istype(P))
 		return FALSE //default behaviour only applies to true projectiles
@@ -689,6 +681,8 @@ ABSTRACT_TYPE(/obj/item/gun)
 	P.firer = user
 	P.fired_from = src
 	P.def_zone = target_zone
+	if(!user)
+		P.suppressed = suppressed
 
 	return !P.fire()
 
@@ -737,7 +731,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			user.apply_damage(in_chamber.damage * 20, in_chamber.damage_type, BP_HEAD, used_weapon = "Point blank shot in the mouth with \a [in_chamber]", damage_flags = DAMAGE_FLAG_SHARP)
 			user.death()
 
-		handle_post_fire(user, user, FALSE, FALSE, FALSE)
+		post_fire(user, user)
 		mouthshoot = FALSE
 		return
 	else
@@ -807,9 +801,60 @@ ABSTRACT_TYPE(/obj/item/gun)
 	else
 		to_chat(usr, SPAN_WARNING("You can't wield \the [src]!"))
 
+/obj/item/gun/proc/get_gun_user()
+	return gun_user
+
+// Assigns the holder or operator. Mounted ownership and operating-position checks
+// belong to the mounting component; assigning a user does not authorize firing.
+/obj/item/gun/proc/set_gun_user(mob/living/user)
+	if(user && (QDELETED(src) || !istype(user) || QDELETED(user)))
+		return FALSE
+	if(user == gun_user)
+		return TRUE
+
+	var/revision = ++gun_user_revision
+	var/mob/living/old_user = gun_user
+	if(old_user)
+		UnregisterSignal(old_user, list(COMSIG_QDELETING, COMSIG_MOB_RESTED))
+	gun_user = null
+	if(old_user)
+		old_user.stop_aiming(src)
+		SEND_SIGNAL(old_user, COMSIG_GUN_USER_UNSET, src)
+	if(QDELETED(src) || revision != gun_user_revision)
+		return FALSE
+
+	// Unset listeners may delete the requested operator.
+	if(user && QDELETED(user))
+		SEND_SIGNAL(src, COMSIG_GUN_USER_CHANGED, old_user, null)
+		return FALSE
+	gun_user = user
+	if(user)
+		RegisterSignal(user, COMSIG_QDELETING, PROC_REF(clean_gun_user))
+		RegisterSignal(user, COMSIG_MOB_RESTED, PROC_REF(update_firing_delays))
+	SEND_SIGNAL(src, COMSIG_GUN_USER_CHANGED, old_user, user)
+	if(QDELETED(src) || revision != gun_user_revision)
+		return FALSE
+	if(user)
+		SEND_SIGNAL(user, COMSIG_GUN_USER_SET, src)
+	return !QDELETED(src) && revision == gun_user_revision
+
+/obj/item/gun/proc/clean_gun_user(datum/source)
+	SIGNAL_HANDLER
+	if(source == gun_user)
+		set_gun_user(null)
+
+/obj/item/gun/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	if(loc != old_loc)
+		set_gun_user(null)
+	return ..()
+
 // Safety Procs
 
 /obj/item/gun/proc/toggle_safety(var/mob/user)
+	var/cancelled = FALSE
+	SEND_SIGNAL(user, COMSIG_GUN_TOGGLE_SAFETY, src, &cancelled)
+	if(cancelled)
+		return
 	safety_state = !safety_state
 	update_icon()
 	if(user)
@@ -844,7 +889,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/proc/toggle_wield(mob/user as mob)
 	if(!is_wieldable)
 		return
-	if(!istype(user.get_active_hand(), /obj/item/gun))
+	if(user.get_active_hand() != src)
 		to_chat(user, SPAN_WARNING("You need to be holding \the [name] in your active hand."))
 		return
 	if(!ishuman(user))
@@ -858,29 +903,22 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	if(wielded)
 		unwield()
-		to_chat(user, SPAN_NOTICE("You are no longer stabilizing \the [name] with both hands."))
+		to_chat(user, SPAN_NOTICE("You are no longer stabilizing \the [name] with two hands."))
 
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
 	else
-		var/obj/item/offhand_item = user.get_inactive_hand()
-		if(offhand_item)
-			user.unEquip(offhand_item, FALSE, user.loc)
-		if(user.get_inactive_hand())
-			to_chat(user, SPAN_WARNING("You need your other hand to be empty."))
+		if(!reserve_support_hand(M))
+			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
 			return
 		wield()
-		to_chat(user, SPAN_NOTICE("You stabilize \the [initial(name)] with both hands."))
-
-		var/obj/item/offhand/O = new(user)
-		O.name = "[initial(name)] - offhand"
-		O.desc = "Your second grip on \the [initial(name)]."
-		user.put_in_inactive_hand(O)
+		to_chat(user, SPAN_NOTICE("You stabilize \the [initial(name)] with two hands."))
 
 	return
 
+/obj/item/gun/on_support_lost()
+	unwield()
+
 /obj/item/gun/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
 	update_firing_delays()
 
@@ -923,16 +961,6 @@ ABSTRACT_TYPE(/obj/item/gun)
 		if(!isnull(accuracy_wielded))
 			accuracy = initial(accuracy)
 
-/obj/item/gun/mob_can_equip(mob/user, slot, disable_warning, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
-	//Cannot equip wielded items.
-	if(!is_overlay_check)
-		if(wielded)
-			unwield()
-			var/obj/item/offhand/O = user.get_inactive_hand()
-			if(istype(O))
-				O.unwield()
-	return ..()
-
 /obj/item/gun/throw_at()
 	..()
 	update_maptext()
@@ -940,7 +968,17 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/gun/on_give()
 	update_maptext()
 
+/obj/item/gun/equipped(mob/living/user, slot, initial = FALSE)
+	. = ..()
+	if(istype(user) && (src in user.get_held_items()))
+		set_gun_user(user)
+	else
+		set_gun_user(null)
+		if(istype(user))
+			user.stop_aiming(src)
+
 /obj/item/gun/dropped(mob/user)
+	set_gun_user(null)
 	..()
 
 	//Removing the lock and the buttons.
@@ -948,25 +986,16 @@ ABSTRACT_TYPE(/obj/item/gun)
 		var/mob/living/living_user = user
 		living_user.stop_aiming(src)
 
-	// so that mobs don't rest with the gun already wielded to bypass the firing delay updates
-	UnregisterSignal(user, COMSIG_MOB_RESTED)
-
 	queue_icon_update()
 	//Unwields the item when dropped, deletes the offhand
 	update_maptext()
 	if(is_wieldable)
-		if(user)
-			var/obj/item/offhand/O = user.get_inactive_hand()
-			if(istype(O))
-				O.unwield()
 		return unwield()
 
 /obj/item/gun/pickup(mob/user)
 	..()
 	queue_icon_update()
 	addtimer(CALLBACK(src, PROC_REF(update_maptext)), 1)
-	// so that mobs don't rest with the gun already wielded to bypass the firing delay updates
-	RegisterSignal(user, COMSIG_MOB_RESTED, PROC_REF(update_firing_delays))
 	if(is_wieldable)
 		unwield()
 
@@ -981,39 +1010,37 @@ ABSTRACT_TYPE(/obj/item/gun)
 	pickup_sound = null
 	equip_sound = null
 
+/obj/item/offhand
+	var/datum/hand_reservation/reservation
+
 /obj/item/offhand/proc/unwield()
-	if(ismob(loc))
-		var/mob/the_mob = loc
-		the_mob.drop_from_inventory(src)
+	// Item destruction invokes dropped(); that callback must not qdel us again.
+	if(QDELETED(src))
+		return
+	if(reservation)
+		reservation.release()
 	else
 		qdel(src)
 
 /obj/item/offhand/proc/wield()
-	if(ismob(loc))
-		var/mob/the_mob = loc
-		the_mob.drop_from_inventory(src)
-	else
-		qdel(src)
+	unwield()
 
 /obj/item/offhand/dropped(mob/user)
 	. = ..()
-	if(user)
-		var/obj/item/gun/O = user.get_inactive_hand()
-		if(istype(O))
-			to_chat(user, SPAN_NOTICE("You are no longer stabilizing \the [O] with both hands."))
-			O.unwield()
-			unwield()
+	unwield()
 
-	if (!QDELETED(src))
-		qdel(src)
+/obj/item/offhand/Destroy()
+	if(reservation)
+		reservation.release()
+	return ..()
 
-/obj/item/offhand/mob_can_equip(var/mob/M, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
-	var/static/list/equippable_slots = list(slot_l_hand, slot_r_hand)
-	if(slot in equippable_slots)
-		return TRUE
-	return FALSE
+/obj/item/offhand/mob_can_equip(mob/M, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
+	if(!reservation || M != reservation.holder || slot != reservation.support_slot)
+		return FALSE
+	return ..()
 
 /obj/item/gun/Destroy()
+	set_gun_user(null)
 	if (istype(pin))
 		QDEL_NULL(pin)
 	if(bayonet)
@@ -1023,7 +1050,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	return ..()
 
 /**
- * This proc is only called when a weapon has already hit a failure chance, based on prob(100-reliability) during the fire_checks proc.
+ * This proc is only called when a weapon has already hit a failure chance, based on prob(100-reliability) during the pre_fire proc.
  * Based on the weapon's relability value, this proc checks if the severity of the failure exceeds the default (1). It then executes
  * either small_*, medium_*, or critical_fail procs. These are empty returns by default, and must be coded for each weapon/component.
  *
@@ -1062,7 +1089,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			balloon_alert(user, "already has a bayonet!")
 			return TRUE
 
-		if(user.l_hand != attacking_item && user.r_hand != attacking_item)
+		if(!user.is_holding(attacking_item))
 			balloon_alert(user, "not in hand!")
 			return
 
@@ -1085,7 +1112,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			balloon_alert(user, "already has an ammo display!")
 			return TRUE
 
-		if(user.l_hand != attacking_item && user.r_hand != attacking_item)
+		if(!user.is_holding(attacking_item))
 			balloon_alert(user, "not in hand!")
 			return
 
@@ -1120,10 +1147,10 @@ ABSTRACT_TYPE(/obj/item/gun)
 		return TRUE
 
 	if(pin && attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-		visible_message(SPAN_WARNING("\The [user] begins to try and pry out \the [src]'s firing pin!"))
+		visible_message(SPAN_WARNING("\The [user] begins to try and pry out \the [src]'s firing pin!"), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 45, volume = 50))
 			if(pin.durable || prob(50))
-				visible_message(SPAN_NOTICE("\The [user] pops \the [pin] out of \the [src]!"))
+				visible_message(SPAN_NOTICE("\The [user] pops \the [pin] out of \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 				pin.forceMove(get_turf(src))
 				user.put_in_hands(pin)
 				pin = null//clear it out.
@@ -1170,7 +1197,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			maptext_x = 18
 	else
 		maptext_x = 22
-	maptext = "<span style=\"font-family: 'Small Fonts'; -dm-text-outline: 1 black; font-size: 7px;\">[ammo]</span>"
+	maptext = MAPTEXT_TINY_UNICODE("[ammo]")
 
 /obj/item/gun/get_print_info(var/no_clear = TRUE)
 	if(no_clear)

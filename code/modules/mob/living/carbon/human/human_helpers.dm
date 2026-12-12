@@ -48,6 +48,7 @@
 	..()
 
 /mob/living/carbon/human/proc/update_equipment_vision(var/machine_grants_equipment_vision = FALSE)
+	lighting_alpha = default_lighting_alpha
 	flash_protection = 0
 	equipment_tint_total = 0
 	equipment_see_invis	= 0
@@ -95,6 +96,13 @@
 /mob/living/carbon/human/proc/process_rig(var/obj/item/rig/O)
 	if(O.visor && O.visor.active && O.visor.vision_mode && O.visor.vision_mode.glasses && (!O.helmet || (head && O.helmet == head)))
 		process_glasses(O.visor.vision_mode.glasses)
+
+/// Returns the flash protection physically covering the human's eyes.
+/// Unlike the equipment vision cache, this must continue to apply while looking through cameras or zoom optics.
+/mob/living/carbon/human/proc/get_equipment_flash_protection()
+	. = FLASH_PROTECTION_NONE
+	for(var/obj/item/equipment as anything in get_equipped_items())
+		. += equipment.get_equipped_flash_protection(src)
 
 /// Applies organ/markings prefs to this mob.
 /mob/living/carbon/human/proc/sync_organ_prefs_to_mob(datum/preferences/prefs, apply_prosthetics = TRUE, apply_markings = TRUE)
@@ -230,7 +238,7 @@
 	addtimer(CALLBACK(psi, TYPE_PROC_REF(/datum/psi_complexus, check_psionic_trigger), 100, source, TRUE), 4.5 SECONDS, TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /mob/living/carbon/human/get_resist_power()
-	return species.resist_mod
+	return species.mob_strength + species.mob_weight
 
 /// Handle cases where the mob's awareness may reside in another mob, but still cares about how its brain is doing
 /mob/living/carbon/human/proc/find_mob_consciousness()
@@ -410,12 +418,6 @@
 		return TRUE
 	return FALSE
 
-/mob/living/carbon/human/get_organ_name_from_zone(var/def_zone)
-	var/obj/item/organ/external/E = organs_by_name[parse_zone(def_zone)]
-	if(E)
-		return E.name
-	return ..()
-
 /mob/living/carbon/human/is_anti_materiel_vulnerable()
 	if(isSynthetic())
 		return TRUE
@@ -462,10 +464,9 @@
 	indicator.pixel_y = species.typing_indicator_y_offset
 
 /mob/living/carbon/human/proc/wash()
-	if(r_hand)
-		r_hand.clean_blood()
-	if(l_hand)
-		l_hand.clean_blood()
+	for(var/obj/item/held in get_held_items())
+		held.clean_blood()
+	update_inv_hands(FALSE)
 	if(back)
 		if(back.clean_blood())
 			update_inv_back(0)

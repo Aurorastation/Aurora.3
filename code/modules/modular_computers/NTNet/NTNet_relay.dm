@@ -62,7 +62,7 @@
 	var/obj/effect/overmap/visitable/sector = ensure_linked()
 	if(istype(sector))
 		return sector.base
-	var/obj/effect/overmap/visitable/known_sector = GLOB.map_sectors["[z]"]
+	var/obj/effect/overmap/visitable/known_sector = get_map_sector(src)
 	if(istype(known_sector))
 		return FALSE
 	return is_station_level(z)
@@ -203,6 +203,7 @@
 		. = TRUE
 
 /obj/structure/machinery/ntnet_relay/attack_hand(var/mob/living/user)
+	. = ..()
 	ui_interact(user)
 
 /obj/structure/machinery/ntnet_relay/Initialize()

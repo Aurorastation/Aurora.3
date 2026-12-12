@@ -159,47 +159,49 @@
 	to_chat(usr, SPAN_NOTICE("You decide to make [choice == "Default" ? "nothing specific" : choice] with [src]."))
 
 //Handles all validity checking and error messages for inserting things
-/obj/structure/machinery/appliance/proc/can_insert(var/obj/item/I, var/mob/user)
-	if(!I.dropsafety())
-		return CANNOT_INSERT
+/obj/structure/machinery/appliance/proc/can_insert(var/atom/movable/AM, var/mob/user)
+	if(!AM.dropsafety())
+		return FALSE
 
 	// We are trying to cook a grabbed mob.
-	var/obj/item/grab/G = I
+	var/obj/item/grab/G = AM
 	if(istype(G))
-
 		if(!can_cook_mobs)
 			to_chat(user, SPAN_WARNING("That's not going to fit."))
-			return CANNOT_INSERT
-
-		if(!isliving(G.affecting))
+			return FALSE
+		if(!isliving(G.grabbed))
 			to_chat(user, SPAN_WARNING("You can't cook that."))
-			return CANNOT_INSERT
+			return FALSE
+		return TRUE
 
-		return INSERT_GRABBED
+	var/obj/item/I = AM
+
+	if(!istype(I))
+		return FALSE
 
 	if (!has_space(I))
 		to_chat(user, SPAN_WARNING("There's no room in [src] for that!"))
-		return CANNOT_INSERT
+		return FALSE
 
 	if (istype(I, /obj/item/reagent_containers/cooking_container))
 		var/obj/item/reagent_containers/cooking_container/CC = I
 		if(CC.appliancetype & appliancetype)
-			return CAN_INSERT
+			return TRUE
 
 	// We're trying to cook something else. Check if it's valid.
 	var/obj/item/reagent_containers/food/snacks/check = I
 	if(istype(check) && LAZYISIN(cook_type,check.cooked))
 		to_chat(user, SPAN_WARNING("[check] has already been [cook_type]."))
-		return CANNOT_INSERT
+		return FALSE
 	else if(istype(I, /obj/item/reagent_containers/glass))
 		to_chat(user, SPAN_WARNING("That would probably break [I]."))
-		return CANNOT_INSERT
+		return FALSE
 	else if(I.tool_behaviour == TOOL_CROWBAR || I.tool_behaviour == TOOL_SCREWDRIVER || istype(I, /obj/item/storage/part_replacer))
-		return CANNOT_INSERT
+		return FALSE
 	else if(!istype(check) && !istype(I, /obj/item/holder))
 		to_chat(user, SPAN_WARNING("That's not edible."))
-		return CANNOT_INSERT
-	return CAN_INSERT
+		return FALSE
+	return TRUE
 
 
 //This function is overridden by cookers that do stuff with containers
@@ -208,13 +210,18 @@
 		return FALSE
 	return TRUE
 
+/obj/structure/machinery/appliance/grab_attack(obj/item/grab/G, mob/user)
+	if(can_insert(G, user))
+		cook_mob(G.grabbed, user)
+		return TRUE
+	return FALSE
+
 /obj/structure/machinery/appliance/attackby(obj/item/attacking_item, mob/user)
 	if(!cook_type || (stat & (BROKEN)))
 		to_chat(user, SPAN_WARNING("[src] is not working."))
 		return
 
-	var/result = can_insert(attacking_item, user)
-	if(result == CANNOT_INSERT)
+	if(!can_insert(attacking_item, user))
 		if(default_deconstruction_screwdriver(user, attacking_item))
 			return
 		else if(default_part_replacement(user, attacking_item))
@@ -222,12 +229,6 @@
 		else if(default_deconstruction_crowbar(user, attacking_item))
 			return
 		return
-
-	if(result == INSERT_GRABBED)
-		var/obj/item/grab/G = attacking_item
-		if (G && istype(G) && G.affecting)
-			cook_mob(G.affecting, user)
-			return
 
 	//From here we can start cooking food
 	add_content(attacking_item, user)
@@ -258,6 +259,10 @@
 
 	if (selected_option)
 		CI.combine_target = selected_option
+
+	// Whoever last added something to be cooked is considered the preparer of the resulting food.
+	var/datum/component/skill/cooking/cook_skill = user?.GetComponent(COOKING_SKILL_COMPONENT)
+	CI.cook_skill_level = cook_skill?.skill_level
 
 	// We can actually start cooking now.
 	user.visible_message("<b>[user]</b> puts [I] [place_verb] [src].")
@@ -370,7 +375,7 @@
 
 /obj/structure/machinery/appliance/proc/finish_cooking(var/datum/cooking_item/CI)
 	if(finish_verb)
-		audible_message(SPAN_NOTICE("<b>[src]</b> [finish_verb]"), intent_message = PING_SOUND)
+		audible_message(SPAN_NOTICE("<b>[src]</b> [finish_verb]"), intent_message = PING_SOUND, audible_message_flags = LOCAL_MESSAGE)
 	if(cooked_sound)
 		playsound(get_turf(src), cooked_sound, 50, 1)
 	//Check recipes first, a valid recipe overrides other options
@@ -423,6 +428,16 @@
 	//Final step. Cook function just cooks batter for now.
 	for (var/obj/item/reagent_containers/food/snacks/S in CI.container)
 		S.cook()
+
+	apply_cooking_skill(CI)
+
+/// Applies the Cooking skill of whoever prepared the contents of a cooking item to all the finished food inside it.
+/obj/structure/machinery/appliance/proc/apply_cooking_skill(var/datum/cooking_item/CI)
+	if (!CI?.container || !CI.cook_skill_level)
+		return
+	var/produce_bonus = get_grown_quality_bonus(CI.container)
+	for (var/obj/item/reagent_containers/food/snacks/S in CI.container)
+		apply_cooking_skill_to_food(S, CI.cook_skill_level + produce_bonus)
 
 
 //Combination cooking involves combining the names and reagents of ingredients into a predefined output object
@@ -527,7 +542,7 @@
 	new /obj/item/reagent_containers/food/snacks/badrecipe(CI.container)
 
 	// Produce nasty smoke.
-	visible_message(SPAN_DANGER("[src] vomits a gout of rancid smoke!"))
+	visible_message(SPAN_DANGER("[src] vomits a gout of rancid smoke!"), visible_message_flags = LOCAL_MESSAGE)
 	var/datum/effect/effect/system/smoke_spread/bad/smoke = new /datum/effect/effect/system/smoke_spread/bad
 	smoke.attach(src)
 	smoke.set_up(10, 0, get_turf(src), 300)
@@ -658,6 +673,9 @@
 	var/oil = 0
 	var/max_oil = 0//Used for fryers.
 
+	/// The Cooking skill level of whoever last added ingredients to this item. Null if they had no Cooking skill.
+	var/cook_skill_level = null
+
 /datum/cooking_item/New(var/obj/item/I)
 	container = I
 
@@ -669,6 +687,7 @@
 	max_oil = 0
 	oil = 0
 	combine_target = null
+	cook_skill_level = null
 	//Container is not reset
 
 /obj/structure/machinery/appliance/proc/update_cooking_power()

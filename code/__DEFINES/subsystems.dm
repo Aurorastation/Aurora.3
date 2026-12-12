@@ -119,11 +119,24 @@
 // Effect helpers.
 #define QUEUE_EFFECT(effect) if (!(effect.datum_flags & DF_ISPROCESSING)) {effect.datum_flags |= DF_ISPROCESSING; SSeffects.effect_systems += effect;}
 #define QUEUE_VISUAL(visual) if (!(visual.datum_flags & DF_ISPROCESSING)) {visual.datum_flags |= DF_ISPROCESSING; SSeffects.visuals += visual;}
-#define STOP_EFFECT(effect) SSeffects.effect_systems -= effect;
-#define STOP_VISUAL(visual)	SSeffects.visuals -= visual;
+#define STOP_EFFECT(effect) effect.datum_flags &= ~DF_ISPROCESSING; SSeffects.effect_systems -= effect; SSeffects.processing_effects -= effect;
+#define STOP_VISUAL(visual) visual.datum_flags &= ~DF_ISPROCESSING; SSeffects.visuals -= visual; SSeffects.processing_visuals -= visual;
 
 // -- SSfalling --
-#define ADD_FALLING_ATOM(atom) if (!atom.multiz_falling) { atom.multiz_falling = 1; SSfalling.falling[atom] = 0; }
+#define ADD_FALLING_ATOM(atom) \
+	if (!atom.multiz_falling) { \
+		atom.multiz_falling = 1; \
+		SSfalling.falling[atom] = 0; \
+		var/mob/_mob = astype(atom, /mob); \
+		if(_mob) { \
+			var/turf/_turf = get_turf(_mob); \
+			for(var/obj/item/grab/_G in _mob.get_active_grabs()) { \
+				_G.grabbed.multiz_falling = 1; \
+				SSfalling.falling[_G.grabbed] = 0; \
+				_G.grabbed.forceMove(_turf); \
+			} \
+		} \
+	};
 
 // -- SSlistener --
 #define GET_LISTENERS(id) (id ? SSlistener.listeners["[id]"] : null)
@@ -136,8 +149,8 @@
 
 
 // -- SSmob_ai --
-#define MOB_START_THINKING(mob) if (!mob.thinking_enabled) { SSmob_ai.processing += mob; mob.on_think_enabled(); mob.thinking_enabled = TRUE; }
-#define MOB_STOP_THINKING(mob) SSmob_ai.processing -= mob; mob.on_think_disabled(); mob.thinking_enabled = FALSE;
+#define MOB_START_THINKING(mob) if (!mob.thinking_enabled) { SSmob_fast_ai.processing -= mob; mob.is_fast_processing = FALSE; SSmob_ai.processing += mob; mob.on_think_enabled(); mob.thinking_enabled = TRUE; }
+#define MOB_STOP_THINKING(mob) SSmob_ai.processing -= mob; SSmob_fast_ai.processing -= mob; mob.is_fast_processing = FALSE; mob.on_think_disabled(); mob.thinking_enabled = FALSE;
 
 #define MOB_SHIFT_TO_FAST_THINKING(mob) if(!mob.is_fast_processing) { SSmob_ai.processing -= mob; SSmob_fast_ai.processing += mob; mob.is_fast_processing = TRUE; }
 #define MOB_SHIFT_TO_NORMAL_THINKING(mob) if(mob.is_fast_processing) { SSmob_fast_ai.processing -= mob; SSmob_ai.processing += mob; mob.is_fast_processing = FALSE; }

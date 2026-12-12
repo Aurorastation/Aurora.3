@@ -7,10 +7,8 @@ Exercise Verbs
 	set desc = "Bench press someone you are carrying over your shoulders."
 	set category = "IC.Maneuver"
 
-	for(var/obj/item/grab/grab in list(l_hand, r_hand))
-		if(istype(grab, /obj/item/grab/offhand))
-			continue
-		if(grab.wielded && grab.affecting?.buckled_to == src)
+	for(var/obj/item/grab/grab in get_active_grabs())
+		if(grab.has_grab_flags(GRAB_WIELDED) && grab.grabbed?.buckled_to == src)
 			grab.bench_press_carried_person(src)
 			return
 	to_chat(src, SPAN_WARNING("You need to be fireman carrying someone before you can bench press them."))
@@ -29,7 +27,7 @@ Exercise Verbs
 	set_face_dir(WEST)
 	visible_message(SPAN_NOTICE("[src] gets down and prepares to do some pushups."), SPAN_NOTICE("You get down for some pushups."), SPAN_NOTICE("You hear rustling."))
 
-	switch(alert(src, "Regular pushups or on your knees?", "Pushups", "Regular", "On Knees"))
+	switch(tgui_alert(src, "Regular pushups or on your knees?", "Pushups", list("Regular", "On Knees")))
 		if("Regular")
 			visible_message(SPAN_NOTICE("[src] shifts [get_pronoun("his")] weight onto [get_pronoun("his")] hands and feet."), SPAN_NOTICE("You move your weight onto your hands and feet."), SPAN_NOTICE("You hear rustling."))
 			execute_pushups(on_knees = FALSE)

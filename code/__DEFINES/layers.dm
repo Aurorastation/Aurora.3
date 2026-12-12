@@ -155,6 +155,9 @@
 
 #define ROOF_PLANE -4
 
+/// Above temporary roofs, for tall natural features such as tree canopies.
+#define TREE_CANOPY_PLANE -3
+
 #define BLACKNESS_PLANE 0 //Blackness plane as per DM documentation.
 
 #define DISPLACEMENT_PLATE_RENDER_LAYER 1
@@ -265,3 +268,15 @@
 /atom/proc/reset_plane_and_layer()
 	plane = initial(plane)
 	layer = initial(layer)
+
+/atom/proc/reset_offsets(anim_time = 2)
+	pixel_w = default_pixel_w
+	pixel_x = default_pixel_x
+	pixel_y = default_pixel_y
+	pixel_z = default_pixel_z
+
+/image/proc/reset_offsets()
+	pixel_w = 0
+	pixel_x = 0
+	pixel_y = 0
+	pixel_z = 0

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/coc_surveyor
+	starting_education = /singleton/education/offship/surveyor
 	short_name = "coc_surveyor"
 	name = "Coalition Surveyor"
 	desc = "Crew a Coalition of Colonies survey vessel and survey nearby planets and objects of interest."
@@ -39,7 +40,7 @@
 	if(!istype(H))
 		return
 	if(istajara(H))
-		H.equip_to_slot_or_del(new /obj/item/voidsuit_modkit/himeo/tajara, slot_r_hand)
+		H.equip_to_slot_or_del(new /obj/item/voidsuit_modkit/himeo/tajara, BP_R_HAND)
 	if(isipc(H))
 		var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 		if(istype(tag))
@@ -47,9 +48,10 @@
 
 
 /obj/outfit/admin/coc_surveyor_crew/get_id_access()
-	return list(/datum/access/external_airlocks::id, /datum/access/coalition::id)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id)
 
 /datum/ghostspawner/human/coc_surveyor/captain
+	starting_education = /singleton/education/offship/science_command
 	name = "Coalition Head Surveyor"
 	short_name = "coc_surveyor_captain"
 	desc = "Command a Coalition of Colonies survey vessel and survey nearby planets and objects of interest."

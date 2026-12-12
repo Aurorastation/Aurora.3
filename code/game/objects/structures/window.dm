@@ -12,7 +12,9 @@
 	atom_flags = ATOM_FLAG_CHECKS_BORDER
 	obj_flags = OBJ_FLAG_ROTATABLE|OBJ_FLAG_MOVES_UNSUPPORTED
 	maxhealth = OBJECT_HEALTH_FRAGILE
+	uses_material_fire_damage = FALSE
 	hitsound = 'sound/effects/glass_hit.ogg'
+	supports_painting = TRUE
 
 	var/maximal_heat = T0C + 100 // Maximal heat before this window begins taking damage from fire
 	var/damage_per_fire_tick = 2 // Amount of damage per fire tick. Regular windows are not fireproof so they might as well break quickly.
@@ -25,6 +27,10 @@
 	var/silicate = 0 // number of units of silicate
 	var/base_frame = null
 	var/full = FALSE
+	/// Whether a sufficiently forceful mob throw can shatter this window and continue through it.
+	var/allows_mob_breakthrough = TRUE
+	/// The thrown mob currently crossing the window, preventing another breakthrough from being scheduled while allowing that mob to finish moving through it.
+	var/datum/weakref/mob_breakthrough_mob
 
 	atmos_canpass = CANPASS_PROC
 
@@ -54,8 +60,8 @@
 
 /obj/structure/window/update_icon()
 	if(!full)
-		if(dir == SOUTH)
-			layer = ABOVE_HUMAN_LAYER
+		// Both horizontal panes must occlude people on their northern side.
+		layer = (dir == SOUTH || dir == NORTH) ? ABOVE_HUMAN_LAYER : initial(layer)
 	QUEUE_SMOOTH(src)
 
 /obj/structure/window/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon, message)
@@ -65,7 +71,7 @@
 	if(health < maxhealth) // Mend the damage.
 		add_health(amount * 3)
 		if(health == maxhealth)
-			visible_message(SPAN_NOTICE("The silicate fully mends the damage on \the [src]."))
+			visible_message(SPAN_NOTICE("The silicate fully mends the damage on \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 	else // Reinforce.
 		silicate = min(silicate + amount, 100)
 		updateSilicate()
@@ -81,7 +87,7 @@
 /obj/structure/window/proc/shatter(var/display_message = 1)
 	playsound(src, SFX_BREAK_GLASS, 70, 1)
 	if(display_message)
-		visible_message(SPAN_WARNING("\The [src] shatters!"))
+		visible_message(SPAN_WARNING("\The [src] shatters!"), visible_message_flags = LOCAL_MESSAGE)
 	if(dir == SOUTHWEST)
 		var/index = null
 		index = 0
@@ -136,35 +142,72 @@
 	if(istype(mover) && mover.pass_flags & PASSGLASS)
 		return TRUE
 	if(is_full_window())
-		return !density	//full tile window, you can't move into it if it's solid!
+		if(!density)
+			return TRUE
+		return try_mob_breakthrough(mover)	//full tile window, you can't move into it if it's solid!
 	var/movingdir = get_dir(loc,target)
 	if(movingdir == 0)
 		movingdir = get_dir(loc,mover)
 	if(movingdir & dir)
-		return !density
+		if(!density)
+			return TRUE
+		return try_mob_breakthrough(mover)
 	else
 		return TRUE
+
+/// Allows a sufficiently strong thrower to send another mob through a window.
+/obj/structure/window/proc/try_mob_breakthrough(atom/movable/mover)
+	if(!allows_mob_breakthrough || !isliving(mover) || !mover.throwing)
+		return FALSE
+
+	var/mob/living/thrown_mob = mover
+	var/mob/living/thrower = mover.throwing.get_thrower()
+	if(!istype(thrower) || thrower == thrown_mob)
+		return FALSE
+	var/target_mass = thrown_mob.get_effective_mass()
+	var/required_lift_capacity
+	var/required_strength
+	if(is_full_window())
+		// Full-tile windows require greater strength than panes and a minimum absolute lift capacity.
+		required_strength = reinf ? 2.25 : MOB_STRENGTH_VERY_STRONG
+		required_lift_capacity = max(target_mass * required_strength, 200)
+	else
+		required_strength = reinf ? MOB_STRENGTH_VERY_STRONG : MOB_STRENGTH_STRONG
+		required_lift_capacity = target_mass * required_strength
+	if(thrower.get_lift_capacity() < required_lift_capacity)
+		return FALSE
+
+	if(mob_breakthrough_mob)
+		return mob_breakthrough_mob.resolve() == thrown_mob
+	mob_breakthrough_mob = WEAKREF(thrown_mob)
+	addtimer(CALLBACK(src, PROC_REF(complete_mob_breakthrough), WEAKREF(thrown_mob), mover.throwing.speed), 0)
+	return TRUE
+
+/// Hurts the thrown mob and breaks the pane after movement through it has been permitted.
+/obj/structure/window/proc/complete_mob_breakthrough(datum/weakref/thrown_mob_ref, throw_speed)
+	mob_breakthrough_mob = null
+	var/mob/living/thrown_mob = thrown_mob_ref.resolve()
+	if(!istype(thrown_mob) || QDELETED(src))
+		return
+	thrown_mob.turf_collision(src, throw_speed, SFX_GLASS_CRACK)
+	shatter()
 
 /obj/structure/window/CheckExit(atom/movable/O, turf/target)
 	if(istype(O) && O.pass_flags & PASSGLASS)
 		return 1
 	if(get_dir(O.loc, target) == dir)
-		return 0
+		return !density || try_mob_breakthrough(O)
 	return 1
 
 /obj/structure/window/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	..()
 	var/tforce = 0
 	if(ismob(hitting_atom))
-		if(isliving(hitting_atom))
-			var/mob/living/M = hitting_atom
-			M.turf_collision(src, throwingdatum.speed, SFX_GLASS_CRACK)
-			return
-		else
-			visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."))
-		tforce = 40
+		if(!isliving(hitting_atom))
+			visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
+		tforce = 40 * (throwingdatum ? throwingdatum.speed / THROWFORCE_SPEED_DIVISOR : 1)
 	else if(isobj(hitting_atom))
-		visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."))
+		visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
 		var/obj/item/I = hitting_atom
 		tforce = I.throwforce
 	if(reinf)
@@ -172,6 +215,7 @@
 	add_damage(tforce)
 
 /obj/structure/window/attack_hand(var/mob/living/user)
+	. = ..()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if((user.mutations & HULK) && !(user.isSynthetic()) && !(isvaurca(user)))
 		user.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
@@ -201,29 +245,33 @@
 /obj/structure/window/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(damage >= 10)
-		visible_message(SPAN_DANGER("[user] smashes into [src]!"))
+		visible_message(SPAN_DANGER("[user] smashes into [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		add_damage(damage)
 	else
-		visible_message(SPAN_NOTICE("\The [user] bonks \the [src] harmlessly."))
+		visible_message(SPAN_NOTICE("\The [user] bonks \the [src] harmlessly."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/effects/glass_hit.ogg', 10, 1, -2)
 	user.do_attack_animation(src)
 	return 1
 
 /obj/structure/window/do_simple_ranged_interaction(var/mob/user)
-	visible_message(SPAN_NOTICE("Something knocks on \the [src]."))
+	visible_message(SPAN_NOTICE("Something knocks on \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/glass_hit.ogg', 50, 1)
 	return TRUE
+
+/obj/structure/window/grab_attack(obj/item/grab/G, mob/user)
+	if(isliving(G.grabbed))
+		grab_smash_attack(G, DAMAGE_BRUTE)
+		return TRUE
+	return FALSE
 
 /obj/structure/window/attackby(obj/item/attacking_item, mob/user)
 	if(!istype(attacking_item) || istype(attacking_item, /obj/item/flag))
 		return
 
-	// Slamming someone against the window interaction
-	if(istype(attacking_item, /obj/item/grab) && get_dist(src,user)<2)
-		var/obj/item/grab/G = attacking_item
-		if(istype(G.affecting, /mob/living))
-			grab_smash_attack(G, DAMAGE_BRUTE)
-			return
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return
 
 	if(attacking_item.item_flags & ITEM_FLAG_NO_BLUDGEON)
 		return
@@ -271,7 +319,7 @@
 		if(!glasstype)
 			to_chat(user, SPAN_NOTICE("You're not sure how to dismantle \the [src] properly."))
 		else
-			visible_message(SPAN_NOTICE("[user] dismantles \the [src]."))
+			visible_message(SPAN_NOTICE("[user] dismantles \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			dismantle_window()
 
 		return TRUE
@@ -279,34 +327,32 @@
 	return FALSE
 
 /obj/structure/window/proc/grab_smash_attack(obj/item/grab/G, var/damtype = DAMAGE_BRUTE)
-	var/mob/living/M = G.affecting
-	var/mob/living/user = G.assailant
+	var/mob/living/M = G.grabbed
+	var/mob/living/user = G.grabber
 
-	var/state = G.state
 	qdel(G)	//gotta delete it here because if window breaks, it won't get deleted
 
-	var/def_zone = ran_zone(BP_HEAD, 20)
-	switch (state)
-		if(1)
-			M.visible_message(SPAN_WARNING("[user] slams [M] against \the [src]!"))
-			M.apply_damage(7, damtype, def_zone, used_weapon = src)
-			hit(10)
-		if(2)
-			M.visible_message(SPAN_DANGER("[user] bashes [M] against \the [src]!"))
-			if (prob(50))
-				M.Weaken(1)
-			M.apply_damage(10, damtype, def_zone, used_weapon = src)
-			hit(25)
-		if(3)
-			M.visible_message(SPAN_DANGER("<big>[user] crushes [M] against \the [src]!</big>"))
-			M.Weaken(5)
-			M.apply_damage(20, damtype, def_zone, used_weapon = src)
-			hit(50)
+	var/def_zone = ran_zone(M, BP_HEAD, 20)
+	if(G.has_grab_flags(GRAB_RESTRAINS))
+		M.visible_message(SPAN_DANGER("<big>[user] crushes [M] against \the [src]!</big>"))
+		M.Weaken(5)
+		M.apply_damage(20, damtype, def_zone, used_weapon = src)
+		hit(50)
+	else if(G.has_grab_flags(GRAB_FORCE_HARM))
+		M.visible_message(SPAN_DANGER("[user] bashes [M] against \the [src]!"))
+		if(prob(50))
+			M.Weaken(1)
+		M.apply_damage(10, damtype, def_zone, used_weapon = src)
+		hit(25)
+	else
+		M.visible_message(SPAN_WARNING("[user] slams [M] against \the [src]!"))
+		M.apply_damage(7, damtype, def_zone, used_weapon = src)
+		hit(10)
 
-/obj/structure/window/proc/hit(var/damage, var/sound_effect = 1)
+/obj/structure/window/proc/hit(var/damage, var/sound_effect = 1, damage_flags, damage_type)
 	if(reinf)
 		damage *= 0.5
-	add_damage(damage)
+	add_damage(damage, damage_flags, damage_type)
 
 /obj/structure/window/proc/dismantle_window()
 	if(dir == SOUTHWEST)
@@ -315,6 +361,10 @@
 	else
 		new glasstype(loc)
 	qdel(src)
+
+/obj/structure/window/mouse_drop_receive(atom/dropping, mob/user, params)
+	// Load on demand so panes and full windows share the same leaning interaction.
+	LoadComponent(/datum/component/leanable, dropping)
 
 /obj/structure/window/Initialize(mapload, start_dir = null, constructed = 0)
 	. = ..()
@@ -373,7 +423,7 @@
 
 /obj/structure/window/fire_act(exposed_temperature, exposed_volume)
 	if(exposed_temperature > maximal_heat)
-		hit(damage_per_fire_tick, 0)
+		hit(damage_per_fire_tick, 0, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 	..()
 
 /********** Glass and Glass Panes **********/
@@ -433,8 +483,11 @@
 		animate(src, color="#222222", time=5)
 		set_opacity(1)
 
+/obj/structure/window/reinforced/crescent
+	allows_mob_breakthrough = FALSE
+
 /obj/structure/window/reinforced/crescent/attack_hand()
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 /obj/structure/window/reinforced/crescent/attackby()
 	return
@@ -484,6 +537,7 @@
 /obj/structure/window/borosilicate
 	name = "borosilicate glass pane"
 	desc = "A borosilicate alloy window. It seems to be quite strong."
+	allows_mob_breakthrough = FALSE
 	color = GLASS_COLOR_PHORON
 	shardtype = /obj/item/material/shard/phoron
 	glasstype = /obj/item/stack/material/glass/phoronglass
@@ -524,10 +578,6 @@
 	can_be_unanchored = TRUE
 	layer = FULL_WINDOW_LAYER
 	rad_resistance_modifier = 4
-
-/obj/structure/window/shuttle/mouse_drop_receive(atom/dropping, mob/user, params)
-	//Adds the component only once. We do it here & not in Initialize() because there are tons of walls & we don't want to add to their init times
-	LoadComponent(/datum/component/leanable, dropping)
 
 /obj/structure/window/shuttle/legion
 	name = "reinforced cockpit window"
@@ -677,7 +727,7 @@
 /obj/structure/window/full/shatter(var/display_message = 1)
 	playsound(src, SFX_BREAK_GLASS, 70, 1)
 	if(display_message)
-		visible_message(SPAN_WARNING("\The [src] shatters!"))
+		visible_message(SPAN_WARNING("\The [src] shatters!"), visible_message_flags = LOCAL_MESSAGE)
 	if(reinf)
 		new /obj/item/stack/rods(loc, 4)
 	for(var/i = 1 to 4)
@@ -695,10 +745,6 @@
 		WF.desc = "An empty steel window frame."
 	qdel(src)
 	update_nearby_icons()
-
-/obj/structure/window/full/mouse_drop_receive(atom/dropping, mob/user, params)
-	//Adds the component only once. We do it here & not in Initialize() because there are tons of walls & we don't want to add to their init times
-	LoadComponent(/datum/component/leanable, dropping)
 
 /********** Full Windows **********/
 // Reinforced Window
@@ -727,8 +773,11 @@
 	QUEUE_SMOOTH(src)
 
 // Indestructible Reinforced Window
+/obj/structure/window/full/reinforced/indestructible
+	allows_mob_breakthrough = FALSE
+
 /obj/structure/window/full/reinforced/indestructible/attack_hand()
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 /obj/structure/window/full/reinforced/indestructible/attackby()
 	return
@@ -757,8 +806,11 @@
 		set_opacity(TRUE)
 
 // Indestructible Reinforced Polarized Window
+/obj/structure/window/full/reinforced/polarized/indestructible
+	allows_mob_breakthrough = FALSE
+
 /obj/structure/window/full/reinforced/polarized/indestructible/attack_hand()
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 /obj/structure/window/full/reinforced/polarized/indestructible/attackby()
 	return
@@ -792,6 +844,7 @@
 /obj/structure/window/full/phoron
 	name = "borosilicate window"
 	desc = "You aren't supposed to see this."
+	allows_mob_breakthrough = FALSE
 	icon = 'icons/obj/smooth/window/full_window_phoron.dmi'
 	icon_state = "window_glass"
 	basestate = "window_glass"

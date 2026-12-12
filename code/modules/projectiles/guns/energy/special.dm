@@ -37,8 +37,7 @@
 /obj/item/gun/energy/floragun/afterattack(obj/target, mob/user, adjacent_flag)
 	//allow shooting into adjacent hydrotrays regardless of intent
 	if(adjacent_flag && istype(target,/obj/structure/machinery/portable_atmospherics/hydroponics))
-		user.visible_message(SPAN_DANGER("\The [user] fires \the [src] into \the [target]!"))
-		Fire(target,user)
+		fire_gun(target,user)
 		return
 	..()
 
@@ -47,12 +46,23 @@
 	set category = "Object"
 	set src in view(1)
 
-	var/genemask = input("Choose a gene to modify.") as null|anything in SSplants.plant_gene_datums
-	if(!genemask)
+	if(GET_SKILL_LEVEL(usr, XENOBOTANY_SKILL_COMPONENT) < SKILL_LEVEL_FAMILIAR)
+		to_chat(usr, SPAN_WARNING("You lack the xenobotanical knowledge to calibrate \the [src]'s targeted gene matrix."))
 		return
+
+	var/list/gene_choices = list()
+	for(var/mask in SSplants.plant_gene_datums)
+		var/singleton/plantgene/P = SSplants.plant_gene_datums[mask]
+		var/label = P ? format_plant_gene_mask(usr, P.gene_tag, mask) : mask
+		gene_choices[label] = mask
+
+	var/selected_label = tgui_input_list(usr, "Choose a gene locus to modify.", "Select Gene", gene_choices)
+	if(!selected_label)
+		return
+	var/genemask = gene_choices[selected_label]
 	gene = SSplants.plant_gene_datums[genemask]
 
-	to_chat(usr, SPAN_INFO("You set \the [src]\s targeted genetic area to [genemask]."))
+	to_chat(usr, SPAN_INFO("You set \the [src]'s targeted genetic locus to [selected_label]."))
 
 /obj/item/gun/energy/floragun/consume_next_projectile()
 	. = ..()
@@ -223,7 +233,7 @@
 	. += ..()
 	. += "This gun can be emagged to make it fire damaging beams and get more max shots. It doesn't do a lot of damage, but it is concealable."
 
-/obj/item/gun/energy/mousegun/handle_post_fire(mob/user, atom/target, var/pointblank=0, var/reflex=0, var/playemote = 1)
+/obj/item/gun/energy/mousegun/post_fire(mob/user, atom/target, pointblank, announce_reflex)
 	var/T = get_turf(user)
 	spark(T, 3, GLOB.alldirs)
 	..()
@@ -426,17 +436,19 @@
 	return ..()
 
 /obj/item/gun/energy/vaurca/typec/attack_hand(mob/user as mob)
-	if(loc != user)
-		var/mob/living/carbon/human/H = user
-		if(H.mob_size >= 30)
-			playsound(user, 'sound/weapons/saberon.ogg', 50, 1)
-			anchored = 1
-			to_chat(user, SPAN_NOTICE("\The [src] is now energised."))
-			icon_state = "megaglaive1"
-			..()
-			return
+	if(loc == user)
+		return ..()
+	var/mob/living/carbon/human/H = astype(user)
+	if(!H || H.mob_size < 30)
 		to_chat(user, SPAN_WARNING("\The [src] is far too large for you to pick up."))
 		return
+	. = ..()
+	// Energising anchors the lance, so only do it after a successful pickup.
+	if(user.is_holding(src))
+		playsound(user, 'sound/weapons/saberon.ogg', 50, 1)
+		anchored = TRUE
+		to_chat(user, SPAN_NOTICE("\The [src] is now energised."))
+		icon_state = "megaglaive1"
 
 /obj/item/gun/energy/vaurca/typec/dropped(mob/user)
 	..()
@@ -648,7 +660,7 @@
 
 /obj/item/laserpack/equipped(mob/user, slot)
 	..()
-	if(slot != slot_back) // if we're not wearing it, remove it
+	if(slot != slot_back_str) // if we're not wearing it, remove it
 		remove_gun()
 		user.update_inv_back()
 
