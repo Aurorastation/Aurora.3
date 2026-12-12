@@ -207,6 +207,14 @@
 	amount = max_amount
 	update_icon()
 
+/obj/item/stack/material/rubber
+	name = "rubber"
+	icon_state = "sheet-plastic"
+	item_state = "sheet-plastic"
+	default_type = MATERIAL_RUBBER
+	icon_has_variants = TRUE
+	apply_colour = TRUE
+
 /obj/item/stack/material/gold
 	name = "gold"
 	icon_state = "sheet-gold"

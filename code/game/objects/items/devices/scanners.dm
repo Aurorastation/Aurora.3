@@ -28,7 +28,7 @@ BREATH ANALYZER
 
 /obj/item/healthanalyzer/Initialize(mapload, ...)
 	. = ..()
-	if(istype(loc, /obj/item/robot_module) || issilicon(loc))
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
 		uses_device_cell = FALSE
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, FALSE)
@@ -71,7 +71,7 @@ BREATH ANALYZER
 	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/healthanalyzer/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()
@@ -175,7 +175,7 @@ BREATH ANALYZER
 
 /obj/item/analyzer/Initialize()
 	. = ..()
-	if(istype(loc, /obj/item/robot_module) || issilicon(loc))
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
 		uses_device_cell = FALSE
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, FALSE)
@@ -214,7 +214,7 @@ BREATH ANALYZER
 	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/analyzer/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()

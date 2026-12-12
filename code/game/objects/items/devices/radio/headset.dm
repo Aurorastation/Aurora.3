@@ -231,7 +231,7 @@
 	item_state = "wristset"
 	slot_flags = SLOT_WRISTS
 	canhear_range = 1
-	var/mob_wear_layer = ABOVE_SUIT_LAYER_WR
+	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_WR
 	EarSound = FALSE
 
 /obj/item/radio/headset/wrist/mechanics_hints(mob/user, distance, is_adjacent)
@@ -260,6 +260,7 @@
 
 /obj/item/radio/headset/wrist/clip
 	name = "clip-on radio"
+	mob_wear_layer = ABOVE_SUIT_LAYER_WR
 	desc = "A radio designed to clip onto your clothes. Often known for broadcasting loudly enough that those closeby might overhear it."
 	icon = 'icons/obj/item/radio/headset_clip.dmi'
 	icon_state = "clip"
