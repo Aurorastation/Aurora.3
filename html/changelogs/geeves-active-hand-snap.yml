@@ -1,0 +1,5 @@
+author: geeves
+delete-after: True
+changes:
+  - soundadd: "The *snap emote now uses your selected hand. Exposed prosthetics play a metal ping by timgormly, while flesh and synthskin use the regular snap."
+  - qol: "Trying to snap with a missing or unusable hand now shows a warning."
