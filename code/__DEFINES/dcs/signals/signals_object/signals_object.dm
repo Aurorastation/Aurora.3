@@ -24,6 +24,15 @@
 #define COMSIG_ITEM_ATTACK_SELF "item_attack_self"
 //from base of obj/item/attack_self_secondary(): (/mob)
 #define COMSIG_ITEM_ATTACK_SELF_SECONDARY "item_attack_self_secondary"
+/// Sent to a deployable item to request deployment: (mob/user, turf/location).
+#define COMSIG_ITEM_DEPLOY "item_deploy"
+/// Sent to a deployed object to request recovery of its original item: (mob/user).
+#define COMSIG_ITEM_UNDEPLOY "item_undeploy"
+/// Checked before and after undeployment's delay: (mob/user).
+#define COMSIG_ITEM_UNDEPLOY_CHECK "item_undeploy_check"
+	#define COMPONENT_BLOCK_UNDEPLOY (1<<0)
+/// Successful undeployment, before recovering the item: (obj/item/original_item, mob/user).
+#define COMSIG_ITEM_UNDEPLOYED "item_undeployed"
 /// Sent from /obj/item/proc/animate_attack() : (atom/movable/attacker, atom/attacked_atom, animation_type, list/image_override, list/animation_override, list/angle_override)
 #define COMSIG_ITEM_ATTACK_ANIMATION "item_attack_animation"
 
@@ -74,3 +83,44 @@
 
 /// From code\modules\shieldgen\energy_field.dm, the energy field datum uses this to tell shields when to turn dense or not
 #define COMSIG_SHIELDS_UPDATE_STRENGTH_STATUS "update_strength_status"
+
+/// Sent to a mob when it becomes a gun's user: (obj/item/gun/gun).
+#define COMSIG_GUN_USER_SET "gun_user_set"
+/// Sent to a mob after it stops being a gun's user: (obj/item/gun/gun).
+#define COMSIG_GUN_USER_UNSET "gun_user_unset"
+/// Sent to a gun after a user binding changes: (mob/living/old_user, mob/living/new_user).
+#define COMSIG_GUN_USER_CHANGED "gun_user_changed"
+
+/// Sent to a gun to query mounting compatibility and appearance: (mount_class, list/mount_data).
+#define COMSIG_GUN_MOUNT_DATA "gun_mount_data"
+	#define COMPONENT_GUN_MOUNTABLE (1<<0)
+
+/// Sent to a weapon support to enter or leave operator control: (mob/living/user).
+#define COMSIG_MOUNTED_WEAPON_INTERACT "mounted_weapon_interact"
+	#define COMPONENT_MOUNTED_WEAPON_HANDLED (1<<0)
+
+/// Before a gun admits a trigger request and before each shot: (user, target, controller, clickparams).
+#define COMSIG_GUN_FIRE_CHECK "gun_fire_check"
+	#define COMPONENT_BLOCK_GUN_FIRE (1<<0)
+/// A supported gun's ammunition/receiver appearance changed: ().
+#define COMSIG_GUN_FEED_CHANGED "gun_feed_changed"
+/// A gun started a delayed receiver/ammunition operation: (user).
+#define COMSIG_GUN_RELOAD_STARTED "gun_reload_started"
+/// Allow a mounted operator or candidate to handle reload items: (user, proposed_item).
+#define COMSIG_GUN_ALLOW_RELOAD_HANDS "gun_allow_reload_hands"
+	#define COMPONENT_ALLOW_RELOAD_HANDS (1<<0)
+/// Query a mob's operated gun for controls: (list/result).
+#define COMSIG_MOB_GET_MOUNTED_GUN "mob_get_mounted_gun"
+/// Request an adjacent user's receiver reload action on a support: (user).
+#define COMSIG_MOUNTED_WEAPON_RELOAD "mounted_weapon_reload"
+/// Request an adjacent user to eject a supported weapon's ammunition: (user).
+#define COMSIG_MOUNTED_WEAPON_EJECT "mounted_weapon_eject"
+/// Query an optional continuous-feed assistant interaction on a gun: (user).
+#define COMSIG_GUN_ASSIST_INTERACT "gun_assist_interact"
+	#define COMPONENT_GUN_ASSIST_HANDLED (1<<0)
+/// Adjust the delay of a trigger request: (&delay).
+#define COMSIG_GUN_FIRE_DELAY "gun_fire_delay"
+/// Sent by a gun before playing the report for a successful shot: ().
+#define COMSIG_GUN_FIRE_SOUND "gun_fire_sound"
+/// A mob started assisting a weapon; other assistance sessions must end: (gun).
+#define COMSIG_MOB_WEAPON_ASSIST_START "mob_weapon_assist_start"
