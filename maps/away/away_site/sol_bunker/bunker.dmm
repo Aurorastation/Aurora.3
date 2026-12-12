@@ -890,7 +890,7 @@
 /area/sol_bunker)
 "zM" = (
 /turf/simulated/mineral,
-/area/space)
+/area/sol_bunker)
 "zP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/spline/fancy/wood,
