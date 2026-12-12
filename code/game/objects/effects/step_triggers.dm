@@ -19,9 +19,13 @@
 /obj/effect/step_trigger/proc/Trigger(atom/movable/A)
 	return 0
 
-/obj/effect/step_trigger/proc/on_entered(datum/source, H as mob|obj)
+/obj/effect/step_trigger/proc/on_entered(datum/source, H as mob|obj, atom/old_loc)
 	SIGNAL_HANDLER
 	if(!H || H == src)
+		return
+	// Turf initialization replays Entered() for existing contents. They haven't
+	// moved: teleporting them would displace transit landmarks during shuttle moves.
+	if(old_loc == source)
 		return
 	if(isghost(H) && !affect_ghosts)
 		return
