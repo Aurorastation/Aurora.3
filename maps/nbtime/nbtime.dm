@@ -82,7 +82,7 @@
 
 /obj/outfit/job/mining/salvage
 	name = "Salvage Technician"
-	l_hand = null
+	hands = null
 	backpack_contents = list(
 		/obj/item/crowbar = 1,
 		/obj/item/wrench = 1,
