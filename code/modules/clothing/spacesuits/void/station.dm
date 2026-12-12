@@ -3,12 +3,12 @@
 /obj/item/clothing/head/helmet/space/void/engineering
 	name = "engineering voidsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low-pressure environment. Has radiation shielding and minor thermal protection."
-	icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 	icon_state = "engineering_helm"
 	item_state = "engineering_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "engineering_helm",
-		slot_l_hand_str = "engineering_helm"
+		BP_R_HAND = "engineering_helm",
+		BP_L_HAND = "engineering_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -29,12 +29,12 @@
 /obj/item/clothing/suit/space/void/engineering
 	name = "engineering voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has radiation shielding and minor thermal protection."
-	icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 	icon_state = "engineering"
 	item_state = "engineering"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "engineering",
-		slot_l_hand_str = "engineering"
+		BP_R_HAND = "engineering",
+		BP_L_HAND = "engineering"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -56,12 +56,12 @@
 /obj/item/clothing/head/helmet/space/void/mining
 	name = "mining voidsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has reinforced plating."
-	icon = 'icons/obj/clothing/voidsuit/station/mining.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/mining.dmi'
 	icon_state = "mining_helm"
 	item_state = "mining_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "mining_helm",
-		slot_l_hand_str = "mining_helm"
+		BP_R_HAND = "mining_helm",
+		BP_L_HAND = "mining_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -79,12 +79,12 @@
 /obj/item/clothing/suit/space/void/mining
 	name = "mining voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has reinforced plating."
-	icon = 'icons/obj/clothing/voidsuit/station/mining.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/mining.dmi'
 	icon_state = "mining"
 	item_state = "mining"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "mining",
-		slot_l_hand_str = "mining"
+		BP_R_HAND = "mining",
+		BP_L_HAND = "mining"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -103,12 +103,12 @@
 /obj/item/clothing/head/helmet/space/void/medical
 	name = "medical voidsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has minor radiation shielding."
-	icon = 'icons/obj/clothing/voidsuit/station/medical.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/medical.dmi'
 	icon_state = "medical_helm"
 	item_state = "medical_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "medical_helm",
-		slot_l_hand_str = "medical_helm"
+		BP_R_HAND = "medical_helm",
+		BP_L_HAND = "medical_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -126,12 +126,12 @@
 /obj/item/clothing/suit/space/void/medical
 	name = "medical voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has minor radiation shielding."
-	icon = 'icons/obj/clothing/voidsuit/station/medical.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/medical.dmi'
 	icon_state = "medical"
 	item_state = "medical"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "medical",
-		slot_l_hand_str = "medical"
+		BP_R_HAND = "medical",
+		BP_L_HAND = "medical"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -149,12 +149,12 @@
 /obj/item/clothing/head/helmet/space/void/security
 	name = "security voidsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
-	icon = 'icons/obj/clothing/voidsuit/station/security.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/security.dmi'
 	icon_state = "security_helm"
 	item_state = "security_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "security_helm",
-		slot_l_hand_str = "security_helm"
+		BP_R_HAND = "security_helm",
+		BP_L_HAND = "security_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -173,12 +173,12 @@
 /obj/item/clothing/suit/space/void/security
 	name = "security voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
-	icon = 'icons/obj/clothing/voidsuit/station/security.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/security.dmi'
 	icon_state = "security"
 	item_state = "security"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "security",
-		slot_l_hand_str = "security"
+		BP_R_HAND = "security",
+		BP_L_HAND = "security"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -199,12 +199,12 @@
 /obj/item/clothing/head/helmet/space/void/atmos
 	desc = "A special helmet designed for work in a hazardous, low pressure environments. Has improved thermal protection and minor radiation shielding."
 	name = "atmospherics voidsuit helmet"
-	icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 	icon_state = "atmos_helm"
 	item_state = "atmos_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "atmos_helm",
-		slot_l_hand_str = "atmos_helm"
+		BP_R_HAND = "atmos_helm",
+		BP_L_HAND = "atmos_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -225,12 +225,12 @@
 /obj/item/clothing/suit/space/void/atmos
 	name = "atmos voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has improved thermal protection and minor radiation shielding."
-	icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 	icon_state = "atmos"
 	item_state = "atmos"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "atmos",
-		slot_l_hand_str = "atmos"
+		BP_R_HAND = "atmos",
+		BP_L_HAND = "atmos"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -251,12 +251,12 @@
 /obj/item/clothing/head/helmet/space/void/hos
 	name = "heavy security voidsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor, and gold trim."
-	icon = 'icons/obj/clothing/voidsuit/station/security.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/security.dmi'
 	icon_state = "hos_helm"
 	item_state = "hos_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "security_helm",
-		slot_l_hand_str = "security_helm"
+		BP_R_HAND = "security_helm",
+		BP_L_HAND = "security_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -274,12 +274,12 @@
 /obj/item/clothing/suit/space/void/hos
 	name = "heavy security voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor, and gold trim."
-	icon = 'icons/obj/clothing/voidsuit/station/security.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/security.dmi'
 	icon_state = "hos"
 	item_state = "hos"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "security",
-		slot_l_hand_str = "security"
+		BP_R_HAND = "security",
+		BP_L_HAND = "security"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -298,12 +298,12 @@
 /obj/item/clothing/head/helmet/space/void/sci
 	name = "research voidsuit helmet"
 	desc = "A special helmet designed for usage by SCC research personnel in hazardous, low pressure environments."
-	icon = 'icons/obj/clothing/voidsuit/station/research.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/research.dmi'
 	icon_state = "research_helm"
 	item_state = "research_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "research_helm",
-		slot_l_hand_str = "research_helm"
+		BP_R_HAND = "research_helm",
+		BP_L_HAND = "research_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -319,12 +319,12 @@
 /obj/item/clothing/suit/space/void/sci
 	name = "research voidsuit"
 	desc = "A special suit that designed for usage by SCC research personnel in hazardous, low pressure environments."
-	icon = 'icons/obj/clothing/voidsuit/station/research.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/research.dmi'
 	icon_state = "research"
 	item_state = "research"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "research",
-		slot_l_hand_str = "research"
+		BP_R_HAND = "research",
+		BP_L_HAND = "research"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc", "vau")
@@ -341,12 +341,12 @@
 /obj/item/clothing/head/helmet/space/void/ops
 	name = "operations voidsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low pressure environments. This one is standard issue for Orion personnel doing EVA deliveries."
-	icon = 'icons/obj/clothing/voidsuit/station/operations.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/operations.dmi'
 	icon_state = "hangartech_helm"
 	item_state = "hangartech_helm"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "hangartech_helm",
-		slot_l_hand_str = "hangartech_helm"
+		BP_R_HAND = "hangartech_helm",
+		BP_L_HAND = "hangartech_helm"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
@@ -363,12 +363,12 @@
 /obj/item/clothing/suit/space/void/ops
 	name = "operations voidsuit"
 	desc = "A special suit that protects against hazardous, low pressure environments. This one is standard issue for Orion personnel doing EVA deliveries."
-	icon = 'icons/obj/clothing/voidsuit/station/operations.dmi'
+	icon = 'icons/obj/item/clothing/voidsuit/station/operations.dmi'
 	icon_state = "hangartech"
 	item_state = "hangartech"
 	item_state_slots = list( //so that it isn't overridden on refit
-		slot_r_hand_str = "hangartech",
-		slot_l_hand_str = "hangartech"
+		BP_R_HAND = "hangartech",
+		BP_L_HAND = "hangartech"
 	)
 	contained_sprite = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")

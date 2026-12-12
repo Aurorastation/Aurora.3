@@ -349,7 +349,7 @@
 
 	var/turf/T = get_turf(src)
 	if(loud && istype(T))
-		T.visible_message(SPAN_NOTICE("<b>[src]</b> folds outwards, expanding into a mobile form."))
+		T.visible_message(SPAN_NOTICE("<b>[src]</b> folds outwards, expanding into a mobile form."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/items/rped.ogg', 40, TRUE)
 	canmove = TRUE
 	resting = FALSE
@@ -469,10 +469,9 @@
 
 	var/turf/T = get_turf(src)
 	if(istype(T))
-		T.visible_message("<b>[src]</b> neatly folds inwards, compacting down to a rectangular card.")
+		T.visible_message("<b>[src]</b> neatly folds inwards, compacting down to a rectangular card.", visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/items/rped.ogg', 40, TRUE)
 
-	src.stop_pulling()
 	if (client)
 		client.set_eye(src, EYE_PERSPECTIVE)
 //Changed the client eye to follow the mob itself instead of the card that contains it. This makes examining work, and the camera still follows wherever the card goes
@@ -508,8 +507,7 @@
 	if(!istype(H))
 		return
 	H.icon_state = "pai-[icon_state]"
-	grabber.update_inv_l_hand()
-	grabber.update_inv_r_hand()
+	grabber.update_inv_hands()
 	post_scoop()
 	return H
 
@@ -519,18 +517,6 @@
 		return ..()
 
 	get_scooped(H, user)
-
-/mob/living/silicon/pai/start_pulling(var/atom/movable/AM)
-	if(istype(AM,/obj/item))
-		var/obj/item/O = AM
-		if(O.w_class > can_pull_size)
-			to_chat(src, SPAN_WARNING("You are too small to pull that."))
-			return
-		else
-			..()
-	else
-		to_chat(src, SPAN_WARNING("You are too small to pull that."))
-		return
 
 /mob/living/silicon/pai/UnarmedAttack(atom/A, proximity)
 	A.attack_pai(src)
@@ -549,4 +535,6 @@
 	set_death_time(MINISYNTH, world.time)
 
 /obj/item/radio/pai
+	uses_device_cell = FALSE
+	shortwave_overlays = FALSE
 	canhear_range = 0 // only people on their tile

@@ -73,7 +73,7 @@ GLOBAL_DATUM(mark_spell_ref, /obj/effect/mark_spell)
 			if(!allowed_to_teleport())
 				to_chat(user, SPAN_WARNING("Teleportation doesn't seem to work here."))
 				return
-			visible_message(SPAN_WARNING("\The [user] starts glowing!"))
+			visible_message(SPAN_WARNING("\The [user] starts glowing!"), visible_message_flags = LOCAL_MESSAGE)
 			var/light_intensity = 2
 			var/time_left = 3
 			if(check_for_scepter())
@@ -81,7 +81,7 @@ GLOBAL_DATUM(mark_spell_ref, /obj/effect/mark_spell)
 			set_light_on(TRUE)
 			while(time_left)
 				if(user.incapacitated())
-					visible_message(SPAN_NOTICE("\The [user]'s glow fades."))
+					visible_message(SPAN_NOTICE("\The [user]'s glow fades."), visible_message_flags = LOCAL_MESSAGE)
 					to_chat(user, SPAN_DANGER("You cannot Recall while incapacitated!"))
 					return 0
 				light_intensity++
@@ -92,10 +92,10 @@ GLOBAL_DATUM(mark_spell_ref, /obj/effect/mark_spell)
 			var/turf/target_turf = get_turf(GLOB.mark_spell_ref)
 			var/turf/old_turf = get_turf(user)
 
-			for(var/obj/item/grab/G in user.contents) // People the Technomancer is grabbing come along for the ride.
-				if(G.affecting)
-					G.affecting.forceMove(locate( target_turf.x+rand(-1,1), target_turf.y+rand(-1,1), target_turf.z))
-					to_chat(G.affecting, SPAN_WARNING("You are teleported along with [user]!"))
+			for(var/obj/item/grab/G as anything in user.get_active_grabs()) // People the Technomancer is grabbing come along for the ride.
+				if(G.grabbed)
+					G.grabbed.forceMove(locate( target_turf.x+rand(-1,1), target_turf.y+rand(-1,1), target_turf.z))
+					to_chat(G.grabbed, SPAN_WARNING("You are teleported along with [user]!"))
 
 			user.forceMove(target_turf)
 			to_chat(user, SPAN_NOTICE("You are teleported to your Mark."))

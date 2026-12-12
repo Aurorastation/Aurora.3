@@ -35,7 +35,7 @@
 	icon = 'icons/obj/suit_cycler.dmi'
 	icon_state = "base"
 
-	req_access = list(/datum/access/captain::id, /datum/access/heads::id)
+	req_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/heads::id)
 	/// PLEASE HOLD.
 	var/active = FALSE
 	/// The cycler won't start with a living thing inside it unless safeties are off.
@@ -180,11 +180,11 @@
 		to_chat(user, SPAN_WARNING("There's no space in \the [src] for you!"))
 		return
 
-	user.visible_message("<b>\The [M]</b> starts climbing into \the [src]...", SPAN_NOTICE("You start climbing into \the [src]..."), range = 3)
+	user.visible_message("<b>\The [M]</b> starts climbing into \the [src]...", SPAN_NOTICE("You start climbing into \the [src]..."), vision_distance = 3)
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(M.client)
 			M.client.set_eye(src, EYE_PERSPECTIVE)
-		user.visible_message("<b>\The [user]</b> climbs into \the [src].", SPAN_NOTICE("You climb into \the [src]."), range = 3)
+		user.visible_message("<b>\The [user]</b> climbs into \the [src].", SPAN_NOTICE("You climb into \the [src]."), vision_distance = 3)
 		M.forceMove(src)
 		occupant = M
 		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
@@ -198,54 +198,47 @@
 		return
 	return src.attack_hand(user)
 
+/obj/structure/machinery/suit_cycler/proc/try_move_inside(mob/living/target, mob/living/user)
+	if(!istype(target) || !istype(user) || !target.Adjacent(user) || !user.Adjacent(src) || user.incapacitated())
+		return FALSE
+
+	if(active || locked)
+		to_chat(user, SPAN_WARNING("\The [src] is locked."))
+		return FALSE
+
+	if(contents.len > 0)
+		to_chat(user, SPAN_WARNING("There is no room inside \the [src] for \the [target]."))
+		return FALSE
+
+	visible_message(SPAN_WARNING("\The [user] starts putting \the [target] into \the [src]."))
+	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
+		if(!istype(target) || locked || (contents.len > 0) || !target.Adjacent(user) || !user.Adjacent(src) || user.incapacitated())
+			return FALSE
+		if(target.client)
+			target.client.set_eye(src, EYE_PERSPECTIVE)
+		target.forceMove(src)
+		occupant = target
+		add_fingerprint(user)
+		update_icon()
+		return TRUE
+	return FALSE
+
+/obj/structure/machinery/suit_cycler/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/victim = G.get_grabbed_mob()
+	if(istype(victim) && try_move_inside(victim, user))
+		qdel(G)
+		updateUsrDialog()
+		return TRUE
+	return ..()
+
 /obj/structure/machinery/suit_cycler/attackby(obj/item/attacking_item, mob/user)
+	. = ..()
 	if(electrified != 0)
 		if(src.shock(user, 100))
 			return
 
 	//Other interface stuff.
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/G = attacking_item
-		if(G.state < GRAB_NECK)
-			to_chat(user, SPAN_WARNING("You need a stronger grip to do this!"))
-			return
-
-		if(!ismob(G.affecting))
-			to_chat(user, SPAN_WARNING("\The [G.affecting] doesn't fit into \the [src]!"))
-			return
-
-		if(active || locked)
-			to_chat(user, SPAN_DANGER("The suit cycler is locked."))
-			return
-
-		if(contents.len > 0)
-			to_chat(user, SPAN_WARNING("There is no room inside \the [src] for \the [G.affecting]."))
-			return
-
-		if(occupant)
-			to_chat(user, SPAN_WARNING("\The [src] is already occupied."))
-			return
-
-		user.visible_message("<b>\The [user]</b> starts putting \the [G.affecting] into \the [src]...", SPAN_NOTICE("You start putting \the [G.affecting] into \the [src]..."), range = 3)
-		if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
-			if(!G || !G.affecting)
-				return
-			var/mob/M = G.affecting
-			if(M.client)
-				M.client.set_eye(src, EYE_PERSPECTIVE)
-			user.visible_message("<b>\The [user]</b> puts \the [G.affecting] into \the [src].", SPAN_NOTICE("You put \the [G.affecting] into \the [src]."), range = 3)
-			M.forceMove(src)
-			occupant = M
-			START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
-
-			add_fingerprint(user)
-			qdel(G)
-
-			SStgui.update_uis(src)
-			update_icon()
-		return
-
-	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
+	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		panel_open = !panel_open
 		to_chat(user, SPAN_NOTICE("You [panel_open ? "open" : "close"] the maintenance panel."))
 		SStgui.update_uis(src)
@@ -508,7 +501,7 @@
 		occupant.apply_damage(radiation_level * 10, DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED)
 
 /obj/structure/machinery/suit_cycler/proc/finished_job()
-	visible_message("[icon2html(src, viewers(get_turf(src)))] <span class='notice'>\The [src] pings loudly.</span>")
+	visible_message("[icon2html(src, viewers(get_turf(src)))] <span class='notice'>\The [src] pings loudly.</span>", visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/machines/ping.ogg', 50, FALSE)
 	playsound(loc, 'sound/machines/suitstorage_lockdoor.ogg', 50, FALSE)
 	active = FALSE
@@ -567,112 +560,112 @@
 	switch(target_department)
 		if("Engineering")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 				helmet.name = "engineering voidsuit helmet"
 				helmet.icon_state = "engineering_helm"
 				helmet.item_state = "engineering_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 				suit.name = "engineering voidsuit"
 				suit.icon_state = "engineering"
 				suit.item_state = "engineering"
 		if("Mining")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/mining.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/mining.dmi'
 				helmet.name = "mining voidsuit helmet"
 				helmet.icon_state = "mining_helm"
 				helmet.item_state = "mining_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/mining.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/mining.dmi'
 				suit.name = "mining voidsuit"
 				suit.icon_state = "mining"
 				suit.item_state = "mining"
 		if("Medical")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/medical.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/medical.dmi'
 				helmet.name = "medical voidsuit helmet"
 				helmet.icon_state = "medical_helm"
 				helmet.item_state = "medical_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/medical.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/medical.dmi'
 				suit.name = "medical voidsuit"
 				suit.icon_state = "medical"
 				suit.item_state = "medical"
 		if("Security")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/security.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/security.dmi'
 				helmet.name = "security voidsuit helmet"
 				helmet.icon_state = "security_helm"
 				helmet.item_state = "security_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/security.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/security.dmi'
 				suit.name = "security voidsuit"
 				suit.icon_state = "security"
 				suit.item_state = "security"
 		if("Atmos")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 				helmet.name = "atmospherics voidsuit helmet"
 				helmet.icon_state = "atmos_helm"
 				helmet.item_state = "atmos_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/engineering.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/engineering.dmi'
 				suit.name = "atmospherics voidsuit"
 				suit.icon_state = "atmos"
 				suit.item_state = "atmos"
 		if("Operations")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/operations.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/operations.dmi'
 				helmet.name = "operations voidsuit helmet"
 				helmet.icon_state = "hangartech_helm"
 				helmet.item_state = "hangartech_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/operations.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/operations.dmi'
 				suit.name = "operations voidsuit"
 				suit.icon_state = "hangartech"
 				suit.item_state = "hangartech"
 		if("Captain")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/captain.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/captain.dmi'
 				helmet.name = "captain voidsuit helmet"
 				helmet.icon_state = "captain_helm"
 				helmet.item_state = "captain_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/captain.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/captain.dmi'
 				suit.name = "captain voidsuit"
 				suit.icon_state = "captain"
 				suit.item_state = "captain"
 		if("^%###^%$", "Mercenary")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/mercenary.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/mercenary.dmi'
 				helmet.name = "blood-red voidsuit helmet"
 				helmet.icon_state = "syndie_helm"
 				helmet.item_state = "syndie_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/mercenary.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/mercenary.dmi'
 				suit.name = "blood-red voidsuit"
 				suit.item_state = "syndie"
 				suit.icon_state = "syndie"
 		if("Research")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/station/research.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/station/research.dmi'
 				helmet.name = "research voidsuit helmet"
 				helmet.icon_state = "research_helm"
 				helmet.item_state = "research_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/station/research.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/station/research.dmi'
 				suit.name = "research voidsuit"
 				suit.item_state = "research"
 				suit.icon_state = "research"
 
 		if("Freelancers")
 			if(helmet)
-				helmet.icon = 'icons/obj/clothing/voidsuit/mercenary.dmi'
+				helmet.icon = 'icons/obj/item/clothing/voidsuit/mercenary.dmi'
 				helmet.name = "freelancer voidsuit helmet"
 				helmet.icon_state = "freelancer_helm"
 				helmet.item_state = "freelancer_helm"
 			if(suit)
-				suit.icon = 'icons/obj/clothing/voidsuit/mercenary.dmi'
+				suit.icon = 'icons/obj/item/clothing/voidsuit/mercenary.dmi'
 				suit.name = "freelancer voidsuit"
 				suit.item_state = "freelancer"
 				suit.icon_state = "freelancer"

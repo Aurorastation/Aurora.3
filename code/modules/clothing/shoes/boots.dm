@@ -1,10 +1,12 @@
 /obj/item/clothing/shoes/jackboots
 	name = "jackboots"
 	desc = "Tall synthleather boots with an artificial shine."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
 	contained_sprite = TRUE
 	icon_state = "jackboots"
 	item_state = "jackboots"
+	default_material = MATERIAL_LEATHER
 	force = 3
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -57,10 +59,12 @@
 /obj/item/clothing/shoes/workboots
 	name = "workboots"
 	desc = "A pair of steel-toed work boots designed for use in industrial settings. Safety first."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
 	contained_sprite = TRUE
 	icon_state = "workboots"
 	item_state = "workboots"
+	default_material = MATERIAL_LEATHER
 	force = 3
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -130,6 +134,7 @@
 /obj/item/clothing/shoes/combat //basic syndicate combat boots for nuke ops and mob corpses
 	name = "combat boots"
 	desc = "High speed, low drag combat boots."
+	maxhealth = 275
 	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
 	icon_state = "combat"
 	item_state = "combat"
@@ -163,6 +168,7 @@
 	contained_sprite = TRUE
 	icon_state = "winterboots"
 	item_state = "winterboots"
+	default_material = MATERIAL_LEATHER
 	cold_protection = FEET|LEGS
 	min_cold_protection_temperature = WINTER_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = FEET|LEGS
@@ -206,23 +212,6 @@
 	item_state = "kala_boots"
 	contained_sprite = TRUE
 
-/obj/item/clothing/shoes/heeledboots/toeless
-	name = "toeless heeled boots"
-	desc = "A pair of toeless boots with heels."
-	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
-	contained_sprite = TRUE
-	icon_state = "heeledboots_toeless"
-	item_state = "heeledboots_toeless"
-	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
-
-/obj/item/clothing/shoes/heeledboots
-	name = "heeled boots"
-	desc = "A pair of boots with heels."
-	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
-	contained_sprite = TRUE
-	icon_state = "heeledboots"
-	item_state = "heeledboots"
-
 /obj/item/clothing/shoes/thighboots
 	name = "thigh-high boots"
 	desc = "A pair of casual boots that reach up to the thighs."
@@ -245,23 +234,6 @@
 	icon_supported_species_tags = list("taj")
 	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
 
-/obj/item/clothing/shoes/thighboots/heels
-	name = "thigh-high heeled boots"
-	desc = "A pair of casual heeled boots that reach up to the thigh."
-	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
-	contained_sprite = TRUE
-	icon_state = "thighboots_heels"
-	item_state = "thighboots_heels"
-
-/obj/item/clothing/shoes/thighboots/heels/toeless
-	name = "thigh-high toeless heeled boots"
-	desc = "A pair of casual heeled boots that reach up to the thigh, the toes have been cut off."
-	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
-	contained_sprite = TRUE
-	icon_state = "thighboots_heels_toeless"
-	item_state = "thighboots_heels_toeless"
-	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
-
 /obj/item/clothing/shoes/fullboots
 	name = "full-length boots"
 	desc = "A pair of boots that cover the entire leg, probably uncomfortable to wear."
@@ -282,23 +254,6 @@
 	item_state = "fullboots_toeless"
 	icon_auto_adapt = TRUE
 	icon_supported_species_tags = list("taj")
-	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
-
-/obj/item/clothing/shoes/fullboots/heels
-	name = "full-length heeled boots"
-	desc = "A pair of heeled boots that cover the entire leg, probably uncomfortable to wear."
-	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
-	contained_sprite = TRUE
-	icon_state = "fullboots_heels"
-	item_state = "fullboots_heels"
-
-/obj/item/clothing/shoes/fullboots/heels/toeless
-	name = "full-length toeless heeled boots"
-	desc = "A pair of heeled boots that cover the entire leg, except for the toes."
-	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
-	contained_sprite = TRUE
-	icon_state = "fullboots_heels_toeless"
-	item_state = "fullboots_heels_toeless"
 	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
 
 /obj/item/clothing/shoes/mudboots

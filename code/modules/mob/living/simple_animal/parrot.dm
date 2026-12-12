@@ -276,7 +276,7 @@
 /mob/living/simple_animal/parrot/think()
 	..()
 	//Sprite and AI update for when a parrot gets pulled
-	if(pulledby && stat == CONSCIOUS)
+	if(!LAZYLEN(grabbed_by) && stat == CONSCIOUS)
 		icon_state = "parrot_fly"
 		if(!client)
 			parrot_state = PARROT_WANDER
@@ -483,7 +483,7 @@
 
 			if(ishuman(parrot_interest))
 				var/mob/living/carbon/human/H = parrot_interest
-				var/obj/item/organ/external/affecting = H.get_organ(ran_zone(pick(parrot_dam_zone)))
+				var/obj/item/organ/external/affecting = H.get_organ(ran_zone(H, pick(parrot_dam_zone)))
 
 				H.apply_damage(damage, DAMAGE_BRUTE, affecting, damage_flags = DAMAGE_FLAG_SHARP)
 				visible_emote(pick("pecks [H]'s [affecting].", "cuts [H]'s [affecting] with its talons."))
@@ -521,15 +521,15 @@
 		if(parrot_perch && AM.loc == parrot_perch.loc || AM.loc == src)
 			continue
 
-		if(istype(AM, /obj/item))
-			var/obj/item/I = AM
-			if(I.w_class < 2)
-				return I
+		var/obj/item/I = astype(AM)
+		if(I && I.w_class <= WEIGHT_CLASS_SMALL)
+			return I
 
-		if(iscarbon(AM))
-			var/mob/living/carbon/C = AM
-			if((C.l_hand && C.l_hand.w_class <= 2) || (C.r_hand && C.r_hand.w_class <= 2))
-				return C
+		var/mob/M = astype(AM)
+		for(var/obj/item/held in M.get_held_items())
+			if(held.w_class <= WEIGHT_CLASS_SMALL)
+				return held
+
 	return null
 
 /mob/living/simple_animal/parrot/proc/search_for_perch()
@@ -550,15 +550,14 @@
 		if(parrot_perch && AM.loc == parrot_perch.loc || AM.loc == src)
 			continue
 
-		if(istype(AM, /obj/item))
-			var/obj/item/I = AM
-			if(I.w_class <= 2)
-				return I
+		var/obj/item/I = astype(AM)
+		if(I && I.w_class <= WEIGHT_CLASS_SMALL)
+			return I
 
-		if(iscarbon(AM))
-			var/mob/living/carbon/C = AM
-			if(C.l_hand && C.l_hand.w_class <= 2 || C.r_hand && C.r_hand.w_class <= 2)
-				return C
+		var/mob/M = astype(AM)
+		for(var/obj/item/held in M.get_held_items())
+			if(held.w_class <= WEIGHT_CLASS_SMALL)
+				return held
 	return null
 
 
@@ -607,18 +606,17 @@
 
 	var/obj/item/stolen_item = null
 
-	for(var/mob/living/carbon/C in view(1,src))
-		if(C.l_hand && C.l_hand.w_class <= 2)
-			stolen_item = C.l_hand
-
-		if(C.r_hand && C.r_hand.w_class <= 2)
-			stolen_item = C.r_hand
+	for(var/mob/M in view(1,src))
+		for(var/obj/item/held in M.get_held_items())
+			if(held.w_class <= WEIGHT_CLASS_SMALL)
+				stolen_item = held
+				break
 
 		if(stolen_item)
-			C.remove_from_mob(stolen_item)
+			M.remove_from_mob(stolen_item)
 			held_item = stolen_item
 			stolen_item.forceMove(src)
-			visible_message("[src] grabs the [held_item] out of [C]'s hand!", SPAN_NOTICE("You snag the [held_item] out of [C]'s hand!"), "You hear the sounds of wings flapping furiously.")
+			visible_message("[src] grabs the [held_item] out of [M]'s hand!", SPAN_NOTICE("You snag the [held_item] out of [M]'s hand!"), "You hear the sounds of wings flapping furiously.")
 			return held_item
 
 	to_chat(src, SPAN_WARNING("There is nothing of interest to take."))
@@ -681,13 +679,14 @@
 	to_chat(src, SPAN_WARNING("There is no perch nearby to sit on."))
 	return
 
-/mob/living/simple_animal/parrot/say(var/text, var/datum/language/speaking = null, var/verb="says", var/alt_name="", var/ghost_hearing = GHOSTS_ALL_HEAR, var/whisper = FALSE, var/skip_edit = FALSE)
+/mob/living/simple_animal/parrot/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
+	message_mods = message_mods ? message_mods.Copy() : list()
 
 	if(stat)
 		return
 
 	if(speak_emote.len)
-		verb = pick(speak_emote)
+		message_mods[SAY_MOD_VERB] = pick(speak_emote)
 
 
 	var/message_mode=""
@@ -708,10 +707,10 @@
 	if(message_mode)
 		if(message_mode in radiochannels)
 			if(ears && istype(ears,/obj/item/radio))
-				ears.talk_into(src,sanitize(text), message_mode, verb, null)
+				ears.talk_into(src,sanitize(text), message_mode, message_mods[SAY_MOD_VERB], null)
 
 
-	..(text)
+	return ..(text, speaking, message_mods, ghost_hearing, whisper, skip_edit, message_range, spans, sanitize)
 
 
 /mob/living/simple_animal/parrot/react_to_message(datum/say_message/msg)

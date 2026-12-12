@@ -11,6 +11,7 @@
 /obj/structure/machinery/vending/snack
 	name = "Getmore Chocolate Corp"
 	desc = "A snack machine courtesy of the Getmore Chocolate Corporation, based out of Mars."
+	persistent_stock = TRUE
 	product_slogans = "Try our new nougat bar!;Twice the calories for half the price!"
 	product_ads = "The healthiest!;Award-winning chocolate bars!;Mmm! So good!;Oh my god it's so juicy!;Have a snack.;Snacks are good for you!;Have some more Getmore!;Best quality snacks straight from mars.;We love chocolate!;Try our new jerky!"
 	icon_state = "snack"
@@ -97,6 +98,9 @@
 	light_color = COLOR_BABY_BLUE
 	manufacturer = "nanotrasen"
 
+/obj/structure/machinery/vending/snack/free
+	prices = list()
+
 /obj/structure/machinery/vending/snack/low_supply
 	products = list(
 		/obj/item/reagent_containers/food/drinks/dry_ramen = 4,
@@ -138,38 +142,38 @@
 
 /obj/structure/machinery/vending/snack/horizon
 	products = list(
-		/obj/item/reagent_containers/food/snacks/candy = 6,
-		/obj/item/reagent_containers/food/snacks/chocolatebar = 6,
+		/obj/item/reagent_containers/food/snacks/candy = 4,
+		/obj/item/reagent_containers/food/snacks/chocolatebar = 4,
 		/obj/item/reagent_containers/food/snacks/whitechocolate/wrapped = 2,
 		/obj/item/clothing/mask/chewable/candy/lolli = 2,
-		/obj/item/reagent_containers/food/drinks/dry_ramen = 6,
-		/obj/item/reagent_containers/food/snacks/sosjerky = 6,
-		/obj/item/reagent_containers/food/snacks/spacetwinkie = 6,
-		/obj/item/reagent_containers/food/snacks/cheesiehonkers = 6,
-		/obj/item/reagent_containers/food/snacks/tastybread = 6,
+		/obj/item/reagent_containers/food/drinks/dry_ramen = 4,
+		/obj/item/reagent_containers/food/snacks/sosjerky = 4,
+		/obj/item/reagent_containers/food/snacks/spacetwinkie = 4,
+		/obj/item/reagent_containers/food/snacks/cheesiehonkers = 4,
+		/obj/item/reagent_containers/food/snacks/tastybread = 4,
 		/obj/item/reagent_containers/food/snacks/maps = 2,
 		/obj/item/reagent_containers/food/snacks/koisbar_clean = 4,
 		/obj/item/reagent_containers/food/snacks/tuna = 2,
-		/obj/item/reagent_containers/food/drinks/jyalra = 5,
-		/obj/item/reagent_containers/food/drinks/jyalra/cheese = 5,
-		/obj/item/reagent_containers/food/drinks/jyalra/apple = 5,
-		/obj/item/reagent_containers/food/drinks/jyalra/cherry = 5,
-		/obj/item/reagent_containers/food/drinks/cans/cola = 10,
-		/obj/item/reagent_containers/food/drinks/cans/diet_cola = 10,
-		/obj/item/reagent_containers/food/drinks/waterbottle = 10,
-		/obj/item/reagent_containers/food/drinks/carton/small/milk = 10,
-		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 10,
-		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 10,
-		/obj/item/reagent_containers/food/drinks/zobo = 10
+		/obj/item/reagent_containers/food/drinks/jyalra = 3,
+		/obj/item/reagent_containers/food/drinks/jyalra/cheese = 3,
+		/obj/item/reagent_containers/food/drinks/jyalra/apple = 3,
+		/obj/item/reagent_containers/food/drinks/jyalra/cherry = 3,
+		/obj/item/reagent_containers/food/drinks/cans/cola = 4,
+		/obj/item/reagent_containers/food/drinks/cans/diet_cola = 4,
+		/obj/item/reagent_containers/food/drinks/waterbottle = 4,
+		/obj/item/reagent_containers/food/drinks/carton/small/milk = 4,
+		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 4,
+		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 4,
+		/obj/item/reagent_containers/food/drinks/zobo = 4
 	)
 	contraband = list(
-		/obj/item/reagent_containers/food/snacks/syndicake = 6,
+		/obj/item/reagent_containers/food/snacks/syndicake = 4,
 		/obj/item/reagent_containers/food/snacks/koisbar = 4,
-		/obj/item/reagent_containers/food/drinks/cans/thirteenloko = 5,
-		/obj/item/reagent_containers/food/drinks/cans/koispunch = 3
+		/obj/item/reagent_containers/food/drinks/cans/thirteenloko = 4,
+		/obj/item/reagent_containers/food/drinks/cans/koispunch = 4
 	)
 	premium = list(
-		/obj/item/reagent_containers/food/snacks/cookie = 6,
+		/obj/item/reagent_containers/food/snacks/cookie = 4,
 		/obj/item/storage/box/fancy/food/pralinebox = 2,
 		/obj/item/reagent_containers/food/drinks/bottle/cola = 2,
 		/obj/item/reagent_containers/food/drinks/bottle/space_mountain_wind = 2,
@@ -194,7 +198,6 @@
 		/obj/item/reagent_containers/food/snacks/chocolatebar = 2.00,
 		/obj/item/reagent_containers/food/snacks/whitechocolate/wrapped = 3.00,
 		/obj/item/clothing/mask/chewable/candy/lolli = 1.00,
-
 		/obj/item/reagent_containers/food/drinks/cans/cola = 1.50,
 		/obj/item/reagent_containers/food/drinks/cans/diet_cola = 1.50,
 		/obj/item/reagent_containers/food/drinks/cans/space_mountain_wind = 1.50,
@@ -218,6 +221,7 @@
 /obj/structure/machinery/vending/frontiervend
 	name = "FrontierVend"
 	desc = "A vending machine specialized in snacks from the Coalition of Colonies."
+	persistent_stock = TRUE
 	desc_extended = "Almost rebranded to the 'Coalition of Snackolonies', the FrontierVend brand is owned by a now-subsidiary of Orion Express specialized in food exports. These machines \
 	are omnipresent throughout the settled regions of human space, forming a sort of Coalition superculture; it's easier to sympathize with someone if you eat the same snacks."
 	icon_state = "frontiervend"
@@ -227,32 +231,32 @@
 	vend_id = "frontiervend"
 
 	products = list(
-		/obj/item/reagent_containers/food/drinks/cans/himeokvass = 8,
-		/obj/item/reagent_containers/food/drinks/cans/boch = 8,
-		/obj/item/reagent_containers/food/drinks/cans/boch/buckthorn = 8,
-		/obj/item/reagent_containers/food/drinks/cans/xanuchai = 6,
-		/obj/item/reagent_containers/food/drinks/cans/xanuchai/creme = 8,
-		/obj/item/reagent_containers/food/drinks/cans/xanuchai/chocolate = 8,
-		/obj/item/reagent_containers/food/drinks/cans/xanuchai/neapolitan = 8,
-		/obj/item/reagent_containers/food/drinks/cans/galatea = 8,
-		/obj/item/reagent_containers/food/drinks/bottle/bestblend = 6,
-		/obj/item/reagent_containers/food/snacks/fishjerky = 8,
-		/obj/item/reagent_containers/food/snacks/pepperoniroll = 8,
-		/obj/item/reagent_containers/food/snacks/salmiak = 6,
-		/obj/item/reagent_containers/food/snacks/hakhspam = 6,
-		/obj/item/reagent_containers/food/snacks/pemmicanbar = 8,
-		/obj/item/reagent_containers/food/snacks/choctruffles = 6,
-		/obj/item/reagent_containers/food/snacks/peanutsnack = 8,
-		/obj/item/reagent_containers/food/snacks/peanutsnack/pepper = 6,
-		/obj/item/reagent_containers/food/snacks/peanutsnack/choc = 6,
-		/obj/item/reagent_containers/food/snacks/peanutsnack/masala = 6,
-		/obj/item/reagent_containers/food/snacks/chana = 8,
-		/obj/item/reagent_containers/food/snacks/chana/wild = 8,
-		/obj/item/reagent_containers/food/snacks/papad = 8,
-		/obj/item/reagent_containers/food/snacks/papad/garlic = 8,
-		/obj/item/reagent_containers/food/snacks/papad/ginger = 8,
-		/obj/item/reagent_containers/food/snacks/papad/apple = 8,
-		/obj/item/storage/box/fancy/foysnack = 4
+		/obj/item/reagent_containers/food/drinks/cans/himeokvass = 2,
+		/obj/item/reagent_containers/food/drinks/cans/boch = 2,
+		/obj/item/reagent_containers/food/drinks/cans/boch/buckthorn = 2,
+		/obj/item/reagent_containers/food/drinks/cans/xanuchai = 2,
+		/obj/item/reagent_containers/food/drinks/cans/xanuchai/creme = 2,
+		/obj/item/reagent_containers/food/drinks/cans/xanuchai/chocolate = 2,
+		/obj/item/reagent_containers/food/drinks/cans/xanuchai/neapolitan = 2,
+		/obj/item/reagent_containers/food/drinks/cans/galatea = 2,
+		/obj/item/reagent_containers/food/drinks/bottle/bestblend = 2,
+		/obj/item/reagent_containers/food/snacks/fishjerky = 3,
+		/obj/item/reagent_containers/food/snacks/pepperoniroll = 2,
+		/obj/item/reagent_containers/food/snacks/salmiak = 2,
+		/obj/item/reagent_containers/food/snacks/hakhspam = 2,
+		/obj/item/reagent_containers/food/snacks/pemmicanbar = 2,
+		/obj/item/reagent_containers/food/snacks/choctruffles = 2,
+		/obj/item/reagent_containers/food/snacks/peanutsnack = 3,
+		/obj/item/reagent_containers/food/snacks/peanutsnack/pepper = 2,
+		/obj/item/reagent_containers/food/snacks/peanutsnack/choc = 2,
+		/obj/item/reagent_containers/food/snacks/peanutsnack/masala = 2,
+		/obj/item/reagent_containers/food/snacks/chana = 3,
+		/obj/item/reagent_containers/food/snacks/chana/wild = 3,
+		/obj/item/reagent_containers/food/snacks/papad = 3,
+		/obj/item/reagent_containers/food/snacks/papad/garlic = 3,
+		/obj/item/reagent_containers/food/snacks/papad/ginger = 3,
+		/obj/item/reagent_containers/food/snacks/papad/apple = 3,
+		/obj/item/storage/box/fancy/foysnack = 2
 	)
 	prices = list(
 		/obj/item/reagent_containers/food/drinks/cans/himeokvass = 3.50,
@@ -322,4 +326,4 @@
 /obj/item/vending_refill/frontiervend
 	name = "frontiervend resupply canister"
 	vend_id = "frontiervend"
-	charges = 220
+	charges = 40

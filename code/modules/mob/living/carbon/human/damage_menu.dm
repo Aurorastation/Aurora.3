@@ -30,7 +30,7 @@
 	if(!user.client.holder)
 		return
 
-	var/mob/living/carbon/H = target_human.resolve()
+	var/mob/living/carbon/human/H = target_human.resolve()
 	if(!istype(H))
 		to_chat(user, SPAN_DANGER("The humanoid target couldn't be found, closing UI."))
 		SStgui.close_uis(src)
@@ -38,7 +38,8 @@
 
 	var/list/limbs = list()
 	for(var/name in H.species.has_limbs)
-		limbs += list(list("name" = capitalize_first_letters(parse_zone(name)), "present" = !!H.organs_by_name[name]))
+		var/obj/item/organ/external/E = GET_EXTERNAL_ORGAN(H, name)
+		limbs += list(list("name" = capitalize_first_letters(E::name), "present" = !!H.organs_by_name[name]))
 	var/list/organs = list()
 	for(var/name in H.species.has_organ)
 		organs += list(list("name" = capitalize_first_letters(name), "present" = !!H.internal_organs_by_name[name]))
@@ -61,7 +62,11 @@
 
 	switch(action)
 		if("limb")
-			var/obj/item/organ/external/L = H.organs_by_name[reverse_parse_zone(lowertext(params["name"]))]
+			var/obj/item/organ/external/L
+			for (var/obj/item/organ/external/organ in H.organs)
+				if (organ.name == lowertext(params["name"]))
+					L = organ
+					break
 			if(!L)
 				to_chat(usr, SPAN_WARNING("\The [H] doesn't have that limb!"))
 				return
@@ -77,7 +82,7 @@
 						L.take_damage(0, damage_dealt)
 						log_and_message_admins("used the Damage Menu to deploy deal [damage_dealt] [params["action"]] to [H]'s [params["name"]]", usr, get_turf(H))
 				if("infection")
-					switch(alert(usr, "Do you want to increase or decrease the infection level? (Current: [L.estimated_infection_level()])", "Infection Level", "Increase", "Decrease", "Cancel"))
+					switch(tgui_alert(usr, "Do you want to increase or decrease the infection level? (Current: [L.estimated_infection_level()])", "Infection Level", list("Increase", "Decrease", "Cancel")))
 						if("Increase")
 							L.increase_germ_level()
 							log_and_message_admins("used the Damage Menu to increase the infection level of [H]'s [params["name"]]", usr, get_turf(H))
@@ -91,18 +96,18 @@
 					log_and_message_admins("used the Damage Menu to shatter [H]'s [params["name"]]", usr, get_turf(H))
 				if("arterial")
 					if(L.status & ORGAN_ARTERY_CUT)
-						if(alert(usr, "Do you want to stop the arterial bleeding?", "Arterial Bleeding", "Yes", "No") == "Yes")
+						if(tgui_alert(usr, "Do you want to stop the arterial bleeding?", "Arterial Bleeding", list("Yes", "No")) == "Yes")
 							L.status &= ~ORGAN_ARTERY_CUT
 							L.update_damages()
 							log_and_message_admins("used the Damage Menu to stop an arterial bleed in [H]'s [params["name"]]", usr, get_turf(H))
 					else
-						if(alert(usr, "Do you want to start an arterial bleed?", "Arterial Bleeding", "Yes", "No") == "Yes")
+						if(tgui_alert(usr, "Do you want to start an arterial bleed?", "Arterial Bleeding", list("Yes", "No")) == "Yes")
 							if(L.sever_artery())
 								log_and_message_admins("used the Damage Menu to start an arterial bleed in [H]'s [params["name"]]", usr, get_turf(H))
 							else
 								to_chat(usr, SPAN_WARNING("For whatever reason, \the [L] cannot gain an arterial bleed!"))
 				if("sever")
-					switch(alert(usr, "Do you want to cleanly sever the limb, or gib it into blood and gore?", "Sever Limb", "Cleanly Sever", "Gib", "Cancel"))
+					switch(tgui_alert(usr, "Do you want to cleanly sever the limb, or gib it into blood and gore?", "Sever Limb", list("Cleanly Sever", "Gib", "Cancel")))
 						if("Cleanly Sever")
 							L.droplimb(TRUE, DROPLIMB_EDGE)
 							log_and_message_admins("used the Damage Menu to cleanly sever [H]'s [params["name"]]", usr, get_turf(H))
@@ -122,7 +127,7 @@
 						O.take_internal_damage(damage_dealt)
 						log_and_message_admins("used the Damage Menu to deal [damage_dealt] [params["action"]] to [H]'s [params["name"]]", usr, get_turf(H))
 				if("infection")
-					switch(alert(usr, "Do you want to increase or decrease the infection level? (Current: [O.estimated_infection_level()])", "Infection Level", "Increase", "Decrease", "Cancel"))
+					switch(tgui_alert(usr, "Do you want to increase or decrease the infection level? (Current: [O.estimated_infection_level()])", "Infection Level", list("Increase", "Decrease", "Cancel")))
 						if("Increase")
 							O.increase_germ_level()
 							log_and_message_admins("used the Damage Menu to increase the infection level of [H]'s [params["name"]]", usr, get_turf(H))

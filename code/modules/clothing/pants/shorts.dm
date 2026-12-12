@@ -3,7 +3,7 @@
 //
 
 // Shorts Parent Item
-/obj/item/clothing/pants/shorts
+ABSTRACT_TYPE(/obj/item/clothing/pants/shorts)
 	name = "shorts parent item"
 	desc = DESC_PARENT
 	body_parts_covered = LOWER_TORSO
@@ -23,6 +23,12 @@
 	desc = "A pair of cotton short shorts."
 	icon_state = "shorts_s_colourable"
 	item_state = "shorts_s_colourable"
+
+/obj/item/clothing/pants/shorts/colourable/cargo
+	name = "cargo shorts"
+	desc = "A pair of cargo shorts."
+	icon_state = "shorts_cargo"
+	item_state = "shorts_cargo"
 
 /obj/item/clothing/pants/shorts/black
 	name = "black shorts"
@@ -84,7 +90,7 @@
 
 /********** Athletic Shorts Start **********/
 // Athletic Shorts
-/obj/item/clothing/pants/shorts/athletic
+ABSTRACT_TYPE(/obj/item/clothing/pants/shorts/athletic)
 	name = "athletic shorts parent item"
 	desc = DESC_PARENT
 

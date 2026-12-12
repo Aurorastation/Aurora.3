@@ -12,6 +12,7 @@
 /obj/item/clothing/suit/fire
 	name = "firesuit"
 	desc = "A suit that protects against fire and heat."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/suit/firefighter.dmi'
 	icon_state = "firesuit"
 	item_state = "firesuit"
@@ -56,6 +57,7 @@
 /obj/item/clothing/suit/fire/atmos
 	name = "atmospheric technician firesuit"
 	desc = "A suit that protects against fire and heat, this one is designed for atmospheric technicians."
+	maxhealth = 400
 	siemens_coefficient = 0.35
 	max_heat_protection_temperature = FIRESUIT_MAX_HEAT_PROTECTION_TEMPERATURE + 15000
 	icon_state = "atmos_firesuit"
@@ -71,6 +73,7 @@
 /obj/item/clothing/head/bomb_hood
 	name = "bomb hood"
 	desc = "Use in case of bomb."
+	maxhealth = 300
 	icon_state = "bombsuit"
 	w_class = WEIGHT_CLASS_HUGE//Too large to fit in a backpack
 	item_flags = ITEM_FLAG_THICK_MATERIAL|ITEM_FLAG_BLOCK_GAS_SMOKE_EFFECT
@@ -98,6 +101,7 @@
 /obj/item/clothing/suit/bomb_suit
 	name = "bomb suit"
 	desc = "A suit designed for safety when handling explosives. It looks heavy and uncomfortable to wear for even a short time."
+	maxhealth = 400
 	icon_state = "bombsuit"
 	item_state = "bombsuit"
 	w_class = WEIGHT_CLASS_HUGE //bulky item
@@ -124,7 +128,7 @@
 	var/suit_temp = T20C
 
 /obj/item/clothing/suit/bomb_suit/equipped(var/mob/user, var/slot)
-	if (slot == slot_wear_suit)
+	if (slot == slot_wear_suit_str)
 		var/mob/living/carbon/human/H = user
 		H.visible_message(SPAN_NOTICE("[H] starts putting on \the [src]..."),
 							SPAN_NOTICE("You start putting on \the [src]..."))
@@ -206,6 +210,7 @@
 /obj/item/clothing/head/radiation
 	name = "radiation hood"
 	desc = "A hood with radiation protective properties. Label: Made with lead, do not eat insulation."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/head/radsuit.dmi'
 	item_icons = null
 	icon_state = "radhood"
@@ -225,6 +230,7 @@
 /obj/item/clothing/suit/radiation
 	name = "radiation suit"
 	desc = "A suit that protects against radiation. Label: Made with lead, do not eat insulation."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/suit/radsuit.dmi'
 	item_icons = null
 	icon_state = "radsuit"

@@ -11,6 +11,7 @@
 /obj/structure/machinery/vending/cola
 	name = "Idris Re-Fresh"
 	desc = "A soft drink vendor provided by an Idris subsidiary."
+	persistent_stock = TRUE
 	icon_state = "cola_machine"
 	icon_vend = "cola_machine-vend"
 	icon_deny = "cola_machine-deny"
@@ -75,6 +76,9 @@
 	vending_sound = 'sound/machines/vending/vending_cans.ogg'
 	temperature_setting = -1
 	light_color = COLOR_GUNMETAL
+
+/obj/structure/machinery/vending/cola/free
+	prices = list()
 
 /obj/structure/machinery/vending/cola/low_supply
 	products = list(
@@ -142,28 +146,29 @@
 /obj/structure/machinery/vending/zora
 	name = "Zo'ra Soda"
 	desc = "An energy drink vendor provided by the Getmore Corporation in partnership with the brood of Ta'Akaix'Xakt'yagz'isk Zo'ra."
+	persistent_stock = TRUE
 	icon_state = "zoda"
 	icon_vend = "zoda-vend"
 	product_slogans = "Safe for consumption by all species!;Made by hard-working bound drones!;The most refreshing energy drink around!;A product of two thousand years!"
 	product_ads = "Tired? Try some Zo'ra Soda!;Thirsty? Why not Zo'ra Soda?;Bored? Have some Zo'ra Soda!;Zo'ra Soda. Drink up!;ZZZOOO'RRRAAA SSSOOODDDAAA!"
 	vend_id = "zora"
 	products = list(
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cherry = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/phoron = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/klax = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cthur = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/venomgrass = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/kois = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/drone = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/mixedberry = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/lemonlime = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/xuizi = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/dyn = 5,
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/buzz = 5,
-		/obj/item/reagent_containers/food/drinks/waterbottle/sedantis_water = 5
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cherry = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/phoron = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/klax = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cthur = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/venomgrass = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/kois = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/drone = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/mixedberry = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/lemonlime = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/xuizi = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/dyn = 3,
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/buzz = 3,
+		/obj/item/reagent_containers/food/drinks/waterbottle/sedantis_water = 3
 	)
 	contraband = list(
-		/obj/item/reagent_containers/food/drinks/cans/zorasoda/hozm = 5
+		/obj/item/reagent_containers/food/drinks/cans/zorasoda/hozm = 3
 	)
 	premium = list(
 		/obj/item/reagent_containers/food/drinks/cans/zorasoda/jelly = 3
@@ -187,6 +192,9 @@
 	temperature_setting = -1
 	light_color = COLOR_CULT_REINFORCED
 
+/obj/structure/machinery/vending/zora/free
+	prices = list()
+
 /obj/structure/machinery/vending/zora/low_supply
 	products = list(
 		/obj/item/reagent_containers/food/drinks/cans/zorasoda/cherry = 2,
@@ -207,6 +215,7 @@
 /obj/structure/machinery/vending/sovietsoda
 	name = "BODA"
 	desc = "An old sweet water vending machine, how did this end up here?"
+	persistent_stock = TRUE
 	icon_state = "sovietsoda"
 	icon_vend = "sovietsoda-vend"
 	vend_id = "cola"

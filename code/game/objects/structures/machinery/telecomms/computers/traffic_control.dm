@@ -6,7 +6,7 @@
 	icon_keyboard = "green_key"
 	icon_keyboard_emis = "green_key_mask"
 	light_color = LIGHT_COLOR_GREEN
-	req_access = list(/datum/access/tcomsat::id)
+	req_access = list(/datum/access/horizon/tcomsat::id)
 
 	var/screen = 0				// the screen number:
 	var/list/servers = list()	// the servers located by the computer
@@ -66,6 +66,7 @@
 		update_ide()
 
 /obj/structure/machinery/computer/telecomms/traffic/attack_hand(mob/user as mob)
+	. = ..()
 	if(stat & (BROKEN|NOPOWER))
 		return
 	user.set_machine(src)

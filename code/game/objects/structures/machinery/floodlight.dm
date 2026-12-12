@@ -72,7 +72,7 @@
 	set_light_on(on)
 	update_icon()
 	if(loud)
-		visible_message(SPAN_NOTICE("\The [src] turns on."))
+		visible_message(SPAN_NOTICE("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
 
 /obj/structure/machinery/floodlight/proc/turn_off(var/loud = FALSE)
@@ -80,7 +80,7 @@
 	set_light_on(on)
 	update_icon()
 	if(loud)
-		visible_message(SPAN_NOTICE("\The [src] shuts down."))
+		visible_message(SPAN_NOTICE("\The [src] shuts down."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/floodlight/attack_ai(mob/user)
 	if(istype(user, /mob/living/silicon/robot) && Adjacent(user))
@@ -93,6 +93,7 @@
 			to_chat(user, SPAN_WARNING("You try to turn on \the [src] but it does not work."))
 
 /obj/structure/machinery/floodlight/attack_hand(mob/user)
+	. = ..()
 	if(open && cell)
 		component_parts -= cell
 		user.put_in_hands(cell)

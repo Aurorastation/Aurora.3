@@ -211,9 +211,7 @@
 			var/mob/mouse_dropped_over = over
 			if( !mouse_dropped_over.get_active_hand() )		//if active hand is empty
 				var/mob/living/carbon/human/H = user
-				var/obj/item/organ/external/temp = H.organs_by_name["r_hand"]
-				if (H.hand)
-					temp = H.organs_by_name["l_hand"]
+				var/obj/item/organ/external/temp = H.get_active_hand_organ()
 				if(temp && !temp.is_usable())
 					to_chat(H, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 					return
@@ -235,7 +233,7 @@
 		if(istype(A, /obj/structure/bed))
 			to_chat(user, SPAN_DANGER("There is already a [A.name] here."))
 			return
-		if(A.density && !istype(A, /obj/structure/railing))
+		if(A.density && !(A.atom_flags & ATOM_FLAG_CHECKS_BORDER))
 			to_chat(user, SPAN_DANGER("There is already something here."))
 			return
 

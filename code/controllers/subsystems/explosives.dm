@@ -45,11 +45,33 @@ SUBSYSTEM_DEF(explosives)
 		var/datum/explosiondata/data = A
 
 		if (data.spreading)
-			explosion_iter(data.epicenter, data.rec_pow, data.z_transfer)
+			start_cellular_explosion(data)
 		else
 			explosion(data)
 
 		work_queue -= data
+		for(var/datum/explosion_completion/completion as anything in data.completion_trackers)
+			completion.finish_work()
+		data.completion_trackers = null
+
+/datum/controller/subsystem/explosives/proc/start_cellular_explosion(datum/explosiondata/data)
+	var/turf/epicenter = get_turf(data.epicenter)
+	if(!epicenter || data.rec_pow <= 0)
+		return
+
+	cell_explosion(
+		epicenter,
+		data.rec_pow,
+		data.power_falloff || 1,
+		devastation_range = data.devastation_range,
+		heavy_impact_range = data.heavy_impact_range,
+		light_impact_range = data.light_impact_range,
+		max_damage_range = data.max_damage_range,
+		source_mob = data.source_mob,
+		source_name = data.source_name,
+		z_transfer = data.z_transfer,
+		completion_trackers = data.completion_trackers
+	)
 
 // Handle a non-recusrive explosion.
 /datum/controller/subsystem/explosives/proc/explosion(var/datum/explosiondata/data)
@@ -184,8 +206,8 @@ SUBSYSTEM_DEF(explosives)
 		E.set_up(epicenter)
 		E.start()
 
-	if(power >= 9)
-		new /obj/effect/shockwave(epicenter, power / 2)
+	if(power >= 150)
+		new /obj/effect/shockwave(epicenter, power / 60)
 
 	var/x0 = epicenter.x
 	var/y0 = epicenter.y
@@ -325,7 +347,7 @@ SUBSYSTEM_DEF(explosives)
 
 	var/sound/explosion_sound = sound(SFX_EXPLOSION)
 
-	if(power >= 100)
+	if(power >= 150)
 		new /obj/effect/shockwave(epicenter, power / 60)
 
 	for (var/thing in GLOB.player_list)
@@ -412,6 +434,12 @@ SUBSYSTEM_DEF(explosives)
 /datum/controller/subsystem/explosives/proc/queue(var/datum/explosiondata/data)
 	if (!data || !istype(data))
 		return
+	if(data.completion_callback)
+		var/datum/explosion_completion/completion = new(data.completion_callback)
+		LAZYADD(data.completion_trackers, completion)
+		data.completion_callback = null
+	for(var/datum/explosion_completion/completion as anything in data.completion_trackers)
+		completion.pending_work++
 
 	work_queue += data
 
@@ -434,6 +462,29 @@ SUBSYSTEM_DEF(explosives)
 	var/z_transfer
 	var/spreading
 	var/rec_pow
+	var/power_falloff
+	var/max_damage_range
+	var/mob/source_mob
+	var/source_name = "an explosion"
+	/// Invoked after this explosion has finished applying damage.
+	var/datum/callback/completion_callback
+	/// Completion groups inherited by cells and cross-deck child explosions.
+	var/list/completion_trackers
+
+/// A blast is complete only after its queued work and every descendant cell finish.
+/datum/explosion_completion
+	var/pending_work = 0
+	var/datum/callback/on_complete
+
+/datum/explosion_completion/New(datum/callback/completion_callback)
+	on_complete = completion_callback
+
+/datum/explosion_completion/proc/finish_work()
+	pending_work--
+	if(pending_work == 0)
+		var/datum/callback/callback = on_complete
+		on_complete = null
+		callback?.InvokeAsync()
 
 #undef EXPLFX_BOTH
 #undef EXPLFX_SOUND

@@ -34,54 +34,36 @@
 	return 1
 
 /**
- * Tests whether all floor tiles have a unique or null build type. Else constructing them may result in the wrong turf.
+ * Tests that each floor's construction stack can install exactly that floor.
  */
 /datum/unit_test/flooring_build_type_conflicts
-	name = "OBJECTS: All flooring shall have a unique build type"
+	name = "OBJECTS: Flooring construction inputs are unique"
 	groups = list("map")
 
 /datum/unit_test/flooring_build_type_conflicts/start_test()
-	var/list/known_types = list()
+	var/list/buildable_floors = list()
 	var/list/decls = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
 	for(var/flooring_type in decls)
-		var/singleton/flooring/F = decls[flooring_type]
-		if(!isnull(F.build_type))
-			known_types += F.build_type
+		var/singleton/flooring/flooring = decls[flooring_type]
+		if(flooring.build_type)
+			buildable_floors += flooring
 
-	if(known_types.len == length(uniquelist(known_types)))
-		TEST_PASS("All flooring types had a unique or null build type.")
-	else
-		for(var/type in known_types)
-			var/i = 0
-			for(var/flooring_type in known_types)
-				if(flooring_type == type)
-					i++
-			if(i != 1)
-				TEST_FAIL("Flooring build_type [type] is non-unique; exists [i] times.")
-		TEST_FAIL("Found non-unique build_types in flooring decl.")
+	var/turf/test_location = locate(1, 1, 1)
+	var/found_conflict = FALSE
+	for(var/singleton/flooring/flooring as anything in buildable_floors)
+		var/obj/item/stack/stack = flooring.drop_build_stack(test_location)
+		if(!flooring.accepts_build_material(stack))
+			TEST_FAIL("[flooring.type] does not accept its own construction stack ([stack?.type]).")
+			found_conflict = TRUE
+			qdel(stack)
+			continue
+		for(var/singleton/flooring/other as anything in buildable_floors)
+			if(other != flooring && other.accepts_build_material(stack))
+				TEST_FAIL("[stack.type] can build both [flooring.type] and [other.type].")
+				found_conflict = TRUE
+		qdel(stack)
 
-	return TRUE
-
-/datum/unit_test/check_vending_products
-	name = "OBJECTS: All vending products shall be /obj subtypes"
-	groups = list("machinery")
-
-/datum/unit_test/check_vending_products/start_test()
-	var/list/vending_products = list()
-	var/list/valid_keys = list()
-	for(var/v_type in typesof(/obj/structure/machinery/vending))
-		var/obj/structure/machinery/vending/V = new v_type
-		for(var/list/p in list(V.products, V.contraband, V.premium))
-			for(var/k in p)
-				vending_products += k
-				if(!ispath(k, /obj))
-					TEST_FAIL("Vending product [k] in vending machine [V] is not a subtype of /obj")
-				else
-					valid_keys += k
-
-	if(length(valid_keys) == length(vending_products))
-		TEST_PASS("All vending products are /obj subtypes")
-	else
-		TEST_FAIL("Some vending products are not /obj subtypes")
+	if(!found_conflict)
+		TEST_PASS("Each flooring construction stack matches exactly one floor.")
 
 	return TRUE

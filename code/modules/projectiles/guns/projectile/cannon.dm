@@ -34,6 +34,7 @@
 	icon = 'icons/obj/guns/faction/pra/maidhaztha.dmi'
 	icon_state = "blockbuster"
 	item_state = "blockbuster"
+	persistent_chamber = FALSE // The launcher fires directly from its warhead magazine.
 	caliber = "nuke"
 	w_class = WEIGHT_CLASS_BULKY
 	origin_tech = list(TECH_COMBAT = 5, TECH_MATERIAL = 4)
@@ -109,6 +110,9 @@
 /obj/item/gun/projectile/recoilless_rifle/unload_ammo(mob/user, var/allow_dump = 1, var/drop_mag = FALSE)
 	return FALSE
 
+/obj/item/gun/projectile/recoilless_rifle/has_eject_action()
+	return FALSE
+
 /obj/item/gun/projectile/peac
 	name = "\improper SCC-PEAC-1 anti-materiel cannon"
 	desc = "An SCC-designed, man-portable cannon meant to neutralize mechanized threats. The disgustingly large accelerator capacitors make room for only one shot, so make it count."
@@ -146,6 +150,7 @@
 	else
 		icon_state = "peac-empty"
 		item_state = "peac-empty"
+	update_held_icon()
 
 /obj/item/gun/projectile/peac/special_check(mob/user)
 	if(!wielded)

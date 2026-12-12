@@ -11,9 +11,9 @@
 		var/mob/living/simple_animal/construct/C = user
 		var/construct_class
 		if(GLOB.narsie_cometh)
-			construct_class = alert(C, "Please choose which type of construct you wish to become.", "Construct Selection", "Juggernaut", "Wraith", "Harvester")
+			construct_class = tgui_alert(C, "Please choose which type of construct you wish to become.", "Construct Selection", list("Juggernaut", "Wraith", "Harvester"))
 		else
-			construct_class = alert(C, "Please choose which type of construct you wish to become.", "Construct Selection", "Juggernaut", "Wraith", "Artificer")
+			construct_class = tgui_alert(C, "Please choose which type of construct you wish to become.", "Construct Selection", list("Juggernaut", "Wraith", "Artificer"))
 
 		var/list/static/construct_types = list("Juggernaut" = /mob/living/simple_animal/construct/armored,
 												"Wraith"     = /mob/living/simple_animal/construct/wraith,
@@ -31,10 +31,10 @@
 		Z.cancel_camera()
 
 	else if(ishuman(user))
-		user.equip_to_slot_or_del(new /obj/item/clothing/head/culthood/alt(user), slot_head)
-		user.equip_to_slot_or_del(new /obj/item/clothing/suit/cultrobes/alt(user), slot_wear_suit)
-		user.equip_to_slot_or_del(new /obj/item/clothing/shoes/cult(user), slot_shoes)
-		user.equip_to_slot_or_del(new /obj/item/storage/backpack/cultpack(user), slot_back)
+		user.equip_to_slot_or_del(new /obj/item/clothing/head/culthood/alt(user), slot_head_str)
+		user.equip_to_slot_or_del(new /obj/item/clothing/suit/cultrobes/alt(user), slot_wear_suit_str)
+		user.equip_to_slot_or_del(new /obj/item/clothing/shoes/cult(user), slot_shoes_str)
+		user.equip_to_slot_or_del(new /obj/item/storage/backpack/cultpack(user), slot_back_str)
 		user.put_in_hands(new /obj/item/melee/cultblade(user))
 
 	qdel(A)

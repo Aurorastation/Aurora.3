@@ -81,7 +81,7 @@
 			f_name += "oil-stained [name][infix]."
 
 	// Object name. I.e. "This is an Object. It is a normal-sized item."
-	. += "[icon2html(src, user)] That's [f_name] [suffix]"
+	. += "[get_examine_icon_html(user)] That's [f_name] [suffix]"
 
 	// Object description.
 	if(src.desc)
@@ -143,6 +143,10 @@
 		var/mob/living/carbon/human/H = user
 		if(H.glasses)
 			H.glasses.glasses_examine_atom(src, H)
+
+/// Preview displayed next to the name in the examine box.
+/atom/proc/get_examine_icon_html(mob/user)
+	return icon2html(src, user)
 
 /// What this atom should be called in examine tags
 /atom/proc/examine_descriptor(mob/user)
@@ -334,3 +338,13 @@
  */
 /atom/proc/feedback_hints(mob/user, distance, is_adjacent)
 	. = list()
+
+/**
+ * Used by mobs to determine the name for someone wearing a mask, or with a disfigured or missing face.
+ * By default just returns the atom's name.
+ *
+ * * add_id_name - If TRUE, ID information such as honorifics or name (if mismatched) are appended
+ * * force_real_name - If TRUE, will always return real_name and add (as face_name/id_name) if it doesn't match their appearance
+ */
+/atom/proc/get_visible_name(add_id_name = TRUE, force_real_name = FALSE)
+	return name

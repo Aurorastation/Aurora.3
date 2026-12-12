@@ -11,6 +11,9 @@
 	var/datum/weakref/attached
 	var/list/rand_icons
 
+/obj/item/sticker/get_persistence_hint()
+	return persistence_hint("Attaching this sticker has a 10% chance of leaving a sticker at that location between rounds aboard the SCCV Horizon. Removing it cancels persistence.")
+
 /obj/item/sticker/Initialize()
 	. = ..()
 	if(LAZYLEN(rand_icons))
@@ -40,6 +43,7 @@
 	var/atom/movable/attached_atom = attached.resolve()
 	if(attached_atom && user.Adjacent(attached_atom))
 		attack_hand(user)
+		return TRUE
 
 /obj/item/sticker/attackby(obj/item/attacking_item, mob/user)
 	if(!attached)

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/himeo_patrol_ship
+	starting_education = /singleton/education/offship/soldier
 	short_name = "himeo_patrol_ship_guard"
 	name = "Himean Planetary Guardsman"
 	desc = "You are a guard of the Himean Planetary Guard. Crew your patrol craft, track down pirates and other infiltrators to Coalition space, and help represent the Syndicates abroad."
@@ -24,6 +25,7 @@
 	origin_restriction = list(/singleton/origin_item/origin/himeo, /singleton/origin_item/origin/free_council)
 
 /datum/ghostspawner/human/himeo_patrol_ship/engineer
+	starting_education = /singleton/education/offship/engineer
 	short_name = "himeo_patrol_ship_engineer"
 	name = "Himean Planetary Guard Sapper"
 	desc = "You are a sapper of the Himean Planetary Guard. Operate the thrusters and thermoelectric generator of your patrol craft, repair damage to your vessel, and breach your way into sites or vessels of interest to the Syndicates."
@@ -41,6 +43,7 @@
 	special_role = "Himean Naval Alikersantti"
 
 /datum/ghostspawner/human/himeo_patrol_ship/medic
+	starting_education = /singleton/education/offship/medic
 	short_name = "himeo_patrol_ship_medic"
 	name = "Himean Planetary Guard Corpsman"
 	desc = "You are a corpsman of the Himean Planetary Guard. Keep your people alive to the very best of your abilities, make do with the rudimentary supplies your vessel affords you, and try not to get shot whilst representing the wishes of the Syndicates."
@@ -57,6 +60,8 @@
 	special_role = "Himean Naval Alikersantti"
 
 /datum/ghostspawner/human/himeo_patrol_ship/pilot
+	starting_education = /singleton/education/offship/soldier
+	starting_skills = list(/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL)
 	short_name = "himeo_patrol_ship_pilot"
 	name = "Himean Planetary Guard Fighter Pilot"
 	desc = "You are a fighter pilot of the Himean Planetary Guard. Pilot and maintain your shuttle, guard it on expeditions, and act as a transport or fighter pilot depending on the needs of your commander. "
@@ -73,6 +78,7 @@
 	special_role = "Himean Naval Alikersantti"
 
 /datum/ghostspawner/human/himeo_patrol_ship/officer
+	starting_education = /singleton/education/offship/officer
 	short_name = "himeo_patrol_ship_officer"
 	name = "Himean Planetary Guard Commander"
 	desc = "You are the commander of a Himean Planetary Guard patrol vessel. Give guidance and leadership to your fellow soldiers, lead expeditions to sites of interest, and act as a representative of the militant arm of revolution.  "
@@ -98,7 +104,7 @@
 	l_ear = /obj/item/radio/headset/ship
 	back = /obj/item/storage/backpack/rucksack/green
 	id = /obj/item/card/id/coalition
-	l_pocket = /obj/item/radio/off
+	l_pocket = /obj/item/radio
 	backpack_contents = list(
 		/obj/item/storage/box/survival/engineer = 1,
 		/obj/item/clothing/mask/gas/tactical = 1,
@@ -159,4 +165,4 @@
 	)
 
 /obj/outfit/admin/himeo_patrol_ship/get_id_access()
-	return list(/datum/access/enviro_testing_facility_access_sec::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/enviro_testing_facility_access_sec::id, /datum/access/horizon/external_airlocks::id)

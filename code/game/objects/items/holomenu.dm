@@ -9,7 +9,7 @@
 	light_color = LIGHT_COLOR_CYAN
 	light_range = 1.4
 
-	req_one_access = list(/datum/access/bar::id, /datum/access/galley::id, /datum/access/hydroponics::id)
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/hydroponics::id)
 
 	var/rave_mode = FALSE
 	var/menu_text = ""
@@ -145,6 +145,7 @@
 	. += "Note that holodecks do not support RAVE MODE."
 
 /obj/item/holomenu/holodeck/attack_hand(mob/user)
+	SHOULD_CALL_PARENT(FALSE) // The parent already opens a text prompt; this subtype supplies its own.
 	var/new_text = sanitize(input(user, "Enter new text for the hologram to display.", "Hologram Display", html2pencode(menu_text, TRUE)) as null|message)
 	if(!isnull(new_text))
 		menu_text = pencode2html(new_text)

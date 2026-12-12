@@ -214,7 +214,7 @@ GLOBAL_LIST_INIT(vision_cone_planes, list())
 		mymob?.client?.images -= pass.world_relay
 	QDEL_LIST_ASSOC_VAL(fov_planes)
 
-/// Live silhouettes clear the blocker over ourselves and the mob we are pulling.
+/// Live silhouettes clear the blocker over ourselves and the mobs we are grabbing.
 /// Their render targets include equipment and animations; no appearance copies are kept.
 /datum/hud/proc/update_vision_cone_exemptions(list/exempt_mobs)
 	for(var/mob/living/old_mob as anything in fov_exemptions)

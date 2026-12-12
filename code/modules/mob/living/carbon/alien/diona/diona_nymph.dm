@@ -58,11 +58,13 @@
 	/// Whether the nymph can crawl through vents.
 	var/dionae_vent_crawl = TRUE
 
-
 	var/datum/reagents/metabolism/ingested
 
 	/// Whether they can attach to a host.
 	var/can_attach = TRUE
+
+/mob/living/carbon/alien/diona/can_make_footfall()
+	return FALSE
 
 /mob/living/carbon/alien/diona/Initialize(var/mapload, var/flower_chance = 5)
 	if(prob(flower_chance))
@@ -153,19 +155,6 @@
 		to_chat(usr, SPAN_NOTICE("This light is comfortable and warm, Quite adequate for our needs."))
 	else
 		to_chat(usr, SPAN_NOTICE("This warm radiance is bliss. Here we are safe and energised! Stay a while..."))
-
-/mob/living/carbon/alien/diona/start_pulling(var/atom/movable/AM)
-	//TODO: Collapse these checks into one proc (see pai and drone)
-	if(istype(AM,/obj/item))
-		var/obj/item/O = AM
-		if(O.w_class > 2)
-			to_chat(src, SPAN_WARNING("You are too small to pull that."))
-			return
-		else
-			..()
-	else
-		to_chat(src, SPAN_WARNING("You are too small to pull that."))
-		return
 
 /mob/living/carbon/alien/diona/put_in_hands(obj/item/item_to_equip) // No hands.
 	item_to_equip.forceMove(get_turf(src))

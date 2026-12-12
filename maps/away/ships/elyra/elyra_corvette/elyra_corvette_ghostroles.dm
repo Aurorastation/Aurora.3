@@ -1,5 +1,6 @@
 // naval infantry
 /datum/ghostspawner/human/elyran_navy_crewman
+	starting_education = /singleton/education/offship/soldier
 	short_name = "elyran_navy_crewman"
 	name = "Elyran Naval Infantryman"
 	desc = "Crew the Elyran Corvette, and serve as the frontline in any combat situations. Assist in any ship operations as needed. Ensure the integrity and safety of the Serene Republic of Elyra's borders."
@@ -35,7 +36,7 @@
 
 
 /obj/outfit/admin/elyran_navy_crewman/get_id_access()
-	return list(/datum/access/elyran_naval_infantry_ship::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/elyran_naval_infantry_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/elyran_navy_crewman/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -48,6 +49,7 @@
 
 // senior crewman
 /datum/ghostspawner/human/elyran_navy_crewman/nco
+	starting_education = /singleton/education/offship/officer
 	short_name = "elyran_navy_crewman_nco"
 	name = "Elyran Navy Senior Crewman"
 	desc = "Crew the Elyran Corvette, and serve as the ship's second-in-command. Keep the rest of the crew in check. Ensure the integrity and safety of the Serene Republic of Elyra's borders."
@@ -67,6 +69,7 @@
 
 // engineer
 /datum/ghostspawner/human/elyran_navy_crewman/engineer
+	starting_education = /singleton/education/offship/engineer
 	short_name = "elyran_navy_crewman_engineer"
 	name = "Elyran Naval Engineer"
 	desc = "Crew the Elyran Corvette, and maintain the ship. You serve as the ship's engineer, as well as a combat engineer. Ensure the integrity and safety of the Serene Republic of Elyra's borders."
@@ -86,6 +89,7 @@
 
 // corpsman
 /datum/ghostspawner/human/elyran_navy_crewman/corpsman
+	starting_education = /singleton/education/offship/medic
 	short_name = "elyran_navy_crewman_corpsman"
 	name = "Elyran Navy Corpsman"
 	desc = "Crew the Elyran Corvette, and man the ship's medbay. You serve as the ship's doctor, as well as a combat medic. Ensure the integrity and safety of the Serene Republic of Elyra's borders."
@@ -105,6 +109,7 @@
 
 // officer
 /datum/ghostspawner/human/elyran_navy_crewman/officer
+	starting_education = /singleton/education/offship/officer
 	short_name = "elyran_navy_crewman_officer"
 	name = "Elyran Navy Officer"
 	desc = "Command the Elyran Corvette, and keep the crew on track. Ensure the integrity and safety of the Serene Republic of Elyra's borders."
@@ -126,4 +131,4 @@
 //items
 /obj/item/card/id/elyran_corvette
 	name = "elyran corvette id"
-	access = list(/datum/access/elyran_naval_infantry_ship::id, /datum/access/external_airlocks::id)
+	access = list(/datum/access/away/elyran_naval_infantry_ship::id, /datum/access/horizon/external_airlocks::id)

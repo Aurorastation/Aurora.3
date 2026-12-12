@@ -95,8 +95,10 @@
 	hud_used.fov_blocker.dir = dir
 
 	var/list/exempt_mobs = list(src)
-	if(isliving(pulling))
-		exempt_mobs += pulling
+	for(var/obj/item/grab/grip as anything in get_active_grabs())
+		var/mob/living/target = grip.get_grabbed_mob()
+		if(target)
+			exempt_mobs |= target
 	hud_used.update_vision_cone_exemptions(exempt_mobs)
 
 /atom/movable/screen/fov

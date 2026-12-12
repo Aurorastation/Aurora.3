@@ -306,11 +306,14 @@ SUBSYSTEM_DEF(jobs)
 		//Equip job items.
 		Debug("ER/([H]): Equipping custom loadout.")
 		job.pre_equip(H)
-		job.setup_account(H)
+		var/physical_starting_funds = job.setup_account(H)
 		job.after_spawn(H)
+		// Reserve selected loadout slots before the main job outfit fills empty slots.
 		EquipCustom(H, job, H.client.prefs, custom_equip_leftovers, spawn_in_storage, custom_equip_slots)
 
 		job.equip(H)
+		if(!isnull(physical_starting_funds))
+			job.equip_starting_funds(H, physical_starting_funds)
 
 		spawn_in_storage += EquipCustomDeferred(H, H.client.prefs, custom_equip_leftovers, custom_equip_slots)
 	else
@@ -368,12 +371,14 @@ SUBSYSTEM_DEF(jobs)
 	if(job.supervisors)
 		to_chat(H, "<b>As [job.intro_prefix] [alt_title ? alt_title : rank] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
 
-	//Gives glasses to the vision impaired
+	// Preserve chosen eyewear and add the needed prescription to it.
 	if(H.disabilities & NEARSIGHTED)
-		var/equipped = H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses, TRUE)
-		if(equipped != 1)
-			var/obj/item/clothing/glasses/G = H.glasses
-			G.prescription = 7
+		var/obj/item/clothing/glasses/G = H.glasses
+		if(G)
+			G.prescription = max(G.prescription, 7)
+			H.update_equipment_vision()
+		else
+			H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), slot_glasses_str)
 
 	if(H.species && !H.species_items_equipped)
 		H.species.equip_later_gear(H)
@@ -460,7 +465,7 @@ SUBSYSTEM_DEF(jobs)
 		GLOB.global_announcer.autosay("[H.real_name], [H.mind.role_alt_title], has entered long-term storage.", "[SSatlas.current_map.dock_name] Cryogenic Oversight")
 
 		H.visible_message(SPAN_NOTICE("[H.name] makes their way to the [SSatlas.current_map.dock_short]'s cryostorage, and departs."),
-							SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s cryostorage, and depart."), range = 3)
+							SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s cryostorage, and depart."), vision_distance = 3)
 
 		DespawnMob(H)
 	else
@@ -468,7 +473,7 @@ SUBSYSTEM_DEF(jobs)
 			GLOB.global_announcer.autosay("[H.real_name], [H.mind.role_alt_title], has entered robotic storage.", "[SSatlas.current_map.dock_name] Robotic Oversight")
 
 			H.visible_message(SPAN_NOTICE("[H.name] makes their way to the [SSatlas.current_map.dock_short]'s robotic storage, and departs."),
-								SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s robotic storage, and depart."), range = 3)
+								SPAN_NOTICE("You make your way into [SSatlas.current_map.dock_short]'s robotic storage, and depart."), vision_distance = 3)
 
 		DespawnMob(H)
 
@@ -686,9 +691,9 @@ SUBSYSTEM_DEF(jobs)
 				// This is a miserable way to fix the loadout overwrite bug, but the alternative requires
 				// adding an arg to a bunch of different procs. Will look into it after this merge. ~ Z
 				var/obj/item/CI = G.spawn_item(null,metadata, H)
-				if (H.equip_to_slot_or_del(CI, G.slot, TRUE))
+				if (H.equip_to_slot_or_del(CI, G.slot))
 					to_chat(H, SPAN_NOTICE("Equipping you with [thing]!"))
-					if(G.slot != slot_tie)
+					if(G.slot != slot_tie_str)
 						custom_equip_slots += G.slot
 					log_loadout("EC/([H]): Equipped [CI] successfully.")
 				else if (leftovers)
@@ -720,14 +725,15 @@ SUBSYSTEM_DEF(jobs)
 			else
 				metadata = list()
 
-			var/obj/item/CI = G.spawn_item(H, metadata, H)
+			// Failed attachments must not leave an unequipped item hidden in the mob.
+			var/obj/item/CI = G.spawn_item(null, metadata, H)
 			var/equip_slot = G.slot
 			var/handled_accessory = FALSE
 
 			if(isaccessory(CI))
 				var/datum/gear_tweak/accessory_slot/accessory_slot = locate(/datum/gear_tweak/accessory_slot) in G.gear_tweaks
-				if(accessory_slot && metadata["[accessory_slot]"])
-					var/selected_slot = metadata["[accessory_slot]"]
+				if(accessory_slot)
+					var/selected_slot = metadata["[accessory_slot]"] || accessory_slot.get_default()
 					switch(selected_slot)
 						if(GEAR_TWEAK_ACCESSORY_SLOT_UNDER)
 							if(isclothing(H.w_uniform))
@@ -744,7 +750,7 @@ SUBSYSTEM_DEF(jobs)
 									worn_suit.attach_accessory(H, CI)
 									handled_accessory = TRUE
 						if(GEAR_TWEAK_ACCESSORY_SLOT_SUIT_STANDALONE)
-							equip_slot = slot_wear_suit
+							equip_slot = slot_wear_suit_str
 
 			if(!handled_accessory)
 				if (H.equip_to_slot_or_del(CI, equip_slot, TRUE))
@@ -752,6 +758,9 @@ SUBSYSTEM_DEF(jobs)
 					used_slots += equip_slot
 					log_loadout("ECD/([H]): Equipped [thing] successfully.")
 				else
+					// A missing slot returns before equip_to_slot_or_del() can delete it.
+					if(!QDELETED(CI))
+						qdel(CI)
 					. += thing
 					log_loadout("ECD/([H]): Unable to equip [thing]; dumping into overflow.")
 
@@ -820,7 +829,7 @@ SUBSYSTEM_DEF(jobs)
 		return FALSE
 
 	var/datum/job/rank = H.mind ? GetJob(H.mind.assigned_role) : prefs.return_chosen_high_job()
-	switch (rank.title)
+	switch (rank?.title)
 		if ("AI", "Cyborg")
 			log_loadout("EA/([H]): Abort: synthetic.")
 			return FALSE
@@ -847,6 +856,10 @@ SUBSYSTEM_DEF(jobs)
 			if(!istype(A, /obj/item/organ/external))
 				var/obj/item/organ/external/affected = H.get_organ(A.parent_organ)
 				A.replaced(H, affected)
+				if(istype(A, /obj/item/organ/internal))
+					var/obj/item/organ/internal/internal_augment = A
+					if(internal_augment.on_mob_icon)
+						affected.get_icon()
 			H.update_body()
 
 	log_loadout("EA/([H]): Complete.")

@@ -13,11 +13,14 @@
 	atom_flags = ATOM_FLAG_CHECKS_BORDER
 	opacity = 0
 	var/obj/item/airlock_electronics/electronics = null
+	/// The thrown mob currently breaking through the windoor, allowing it to finish moving through before the windoor is deleted.
+	var/datum/weakref/mob_breakthrough_mob
 	explosion_resistance = 5
 	air_properties_vary_with_direction = 1
 
 	atmos_canpass = CANPASS_PROC
 	pass_flags_self = PASSGLASS
+	supports_painting = TRUE
 
 /obj/structure/machinery/door/window/Initialize(mapload)
 	. = ..()
@@ -29,6 +32,8 @@
 		base_state = icon_state
 
 /obj/structure/machinery/door/window/update_icon()
+	// Match pane layering so people north of the glass appear behind it.
+	layer = (dir == SOUTH || dir == NORTH) ? ABOVE_HUMAN_LAYER : initial(layer)
 	if(!density != !operating) //XOR, baby
 		icon_state = base_state
 	else
@@ -55,7 +60,7 @@
 	if(!operable())
 		if(do_after(M, 1 SECOND, src))
 			// The VM here is before open and the wording is backwards because density gets set after a background sleep in open
-			visible_message("\The [M] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].")
+			visible_message("\The [M] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
 			open()
 	else
 		open()
@@ -78,7 +83,7 @@
 	if(movingdir & dir)
 		if(air_group)
 			return FALSE
-		return !density
+		return !density || try_mob_breakthrough(mover)
 	else
 		return TRUE
 
@@ -86,9 +91,36 @@
 	if(istype(mover) && mover.pass_flags & PASSGLASS)
 		return 1
 	if(get_dir(loc, target) == dir)
-		return !density
+		return !density || try_mob_breakthrough(mover)
 	else
 		return 1
+
+/// Allows a thrower with twice the thrown mob's effective mass in lift capacity to send them through a windoor.
+/obj/structure/machinery/door/window/proc/try_mob_breakthrough(atom/movable/mover)
+	if(!isliving(mover) || !mover.throwing)
+		return FALSE
+
+	var/mob/living/thrown_mob = mover
+	var/mob/living/thrower = mover.throwing.get_thrower()
+	if(!istype(thrower) || thrower == thrown_mob)
+		return FALSE
+	if(thrower.get_lift_capacity() < thrown_mob.get_effective_mass() * MOB_STRENGTH_VERY_STRONG)
+		return FALSE
+
+	if(mob_breakthrough_mob)
+		return mob_breakthrough_mob.resolve() == thrown_mob
+	mob_breakthrough_mob = WEAKREF(thrown_mob)
+	addtimer(CALLBACK(src, PROC_REF(complete_mob_breakthrough), WEAKREF(thrown_mob), mover.throwing.speed), 0)
+	return TRUE
+
+/// Hurts the thrown mob and destroys the windoor after movement through it has been permitted.
+/obj/structure/machinery/door/window/proc/complete_mob_breakthrough(datum/weakref/thrown_mob_ref, throw_speed)
+	mob_breakthrough_mob = null
+	var/mob/living/thrown_mob = thrown_mob_ref.resolve()
+	if(!istype(thrown_mob) || QDELETED(src))
+		return
+	thrown_mob.turf_collision(src, throw_speed, SFX_GLASS_CRACK)
+	on_death(display_message = TRUE)
 
 /obj/structure/machinery/door/window/open(var/forced=FALSE)
 	set waitfor = FALSE
@@ -102,7 +134,7 @@
 	sleep(1 SECOND)
 
 	explosion_resistance = 0
-	density = FALSE
+	set_density(FALSE)
 	update_nearby_tiles()
 	operating = FALSE
 	return TRUE
@@ -117,7 +149,7 @@
 	playsound(src.loc, 'sound/machines/windowdoor.ogg', 100, 1)
 	update_icon()
 
-	density = TRUE
+	set_density(TRUE)
 	explosion_resistance = initial(explosion_resistance)
 	update_nearby_tiles()
 
@@ -135,10 +167,11 @@
 	src.density = FALSE
 	playsound(src, SFX_BREAK_GLASS, 70, 1)
 	if(display_message)
-		visible_message("[src] shatters!")
+		visible_message("[src] shatters!", visible_message_flags = LOCAL_MESSAGE)
 	qdel(src)
 
 /obj/structure/machinery/door/window/attack_hand(mob/user as mob)
+	. = ..()
 	var/mob/living/carbon/human/H = user
 	if(istype(H) && H.species.can_shred(H))
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -165,13 +198,18 @@
 	if (operating)
 		return TRUE
 
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return TRUE
+
 	//Emags and ninja swords? You may pass.
 	if (istype(attacking_item, /obj/item/melee/energy/blade))
 		if(emag_act(10, user))
 			spark(src.loc, 5)
 			playsound(src.loc, SFX_SPARKS, 50, 1)
 			playsound(src.loc, 'sound/weapons/blade.ogg', 50, 1)
-			visible_message(SPAN_WARNING("The glass door was sliced open by [user]!"))
+			visible_message(SPAN_WARNING("The glass door was sliced open by [user]!"), visible_message_flags = LOCAL_MESSAGE)
 		return TRUE
 
 	//If it's emagged, crowbar can pry electronics out.
@@ -189,7 +227,7 @@
 
 	if(isobj(attacking_item) && attacking_item.tool_behaviour == TOOL_CROWBAR && user.a_intent == I_HELP)
 		if(!operable())
-			visible_message("\The [user] forces \the [src] [density ? "open" : "closed"].")
+			visible_message("\The [user] forces \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
 			if(density)
 				open(TRUE)
 			else
@@ -203,7 +241,7 @@
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		var/aforce = attacking_item.force
 		playsound(src.loc, 'sound/effects/glass_hit.ogg', 75, 1)
-		visible_message(SPAN_DANGER("[src] was hit by [attacking_item]."))
+		visible_message(SPAN_DANGER("[src] was hit by [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.damtype == DAMAGE_BRUTE || attacking_item.damtype == DAMAGE_BURN)
 			add_damage(aforce, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 		return TRUE
@@ -218,7 +256,7 @@
 				return TRUE
 			if(!do_after(user, 1 SECOND, src))
 				return TRUE
-			visible_message("\The [user] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].")
+			visible_message("\The [user] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
 		if (src.density)
 			open()
 		else
@@ -230,7 +268,7 @@
 	icon = 'icons/obj/structure/window/window_panes.dmi'
 	icon_state = "leftsecure"
 	base_state = "leftsecure"
-	req_access = list(/datum/access/security::id)
+	req_access = list(/datum/access/horizon/security::id)
 	maxhealth = OBJECT_HEALTH_VERY_HIGH
 
 	var/id = null

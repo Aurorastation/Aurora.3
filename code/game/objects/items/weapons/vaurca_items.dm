@@ -143,8 +143,7 @@
 	damtype = "fire"
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 	to_chat(user, SPAN_NOTICE("\The [src] is now energised."))
 
 /obj/item/melee/energy/vaurca/deactivate(mob/living/user)
@@ -154,8 +153,7 @@
 	damtype = "brute"
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 	to_chat(user, SPAN_NOTICE("\The [src] is de-energised."))
 
 /obj/item/vaurca/box
@@ -405,7 +403,7 @@
 	throw_speed = 5
 	throw_range = 10
 	w_class = WEIGHT_CLASS_BULKY
-	slot_flags = list(SLOT_BACK, SLOT_BELT)
+	slot_flags = SLOT_BACK | SLOT_BELT
 	atom_flags = ATOM_FLAG_NO_BLOOD
 	obj_flags = OBJ_FLAG_CONDUCTABLE
 	attack_verb = list("stabbed", "chopped", "sliced", "cleaved", "slashed", "cut")
@@ -432,8 +430,7 @@
 	damtype = "fire"
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 	to_chat(user, SPAN_NOTICE("\The [src] is now energised."))
 
 /obj/item/melee/energy/vaurca_zweihander/deactivate(mob/living/user)
@@ -443,8 +440,7 @@
 	damtype = "brute"
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 	to_chat(user, SPAN_NOTICE("\The [src] is de-energised."))
 
 /obj/item/gun/launcher/crossbow/vaurca
@@ -455,7 +451,6 @@
 	icon_state = "gaussrifle"
 	item_state = "gaussrifle"
 	fire_sound = SFX_SHOOT_GAUSS
-	fire_sound_text = "a subdued boom"
 	fire_delay = 12
 	slot_flags = SLOT_BACK
 	needspin = TRUE
@@ -473,7 +468,7 @@
 /obj/item/gun/launcher/crossbow/vaurca/consume_next_projectile(mob/user=null)
 	return bolt
 
-/obj/item/gun/launcher/crossbow/vaurca/handle_post_fire(mob/user, atom/target)
+/obj/item/gun/launcher/crossbow/vaurca/post_fire(mob/user, atom/target)
 	bolt = null
 	tension = 1
 	..()
@@ -533,7 +528,7 @@
 		..()
 
 /obj/item/gun/launcher/crossbow/vaurca/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		unload(user)
 	else
 		..()

@@ -225,6 +225,10 @@
 	var/obj/item/organ/internal/augment/tesla_device/pda/access_point = loc
 	return access_point?.owner?.GetIdCard(TRUE)
 
+/obj/item/modular_computer/handheld/pda/tesla_internal/get_message_recipient()
+	var/obj/item/organ/internal/augment/tesla_device/pda/access_point = loc
+	return access_point?.owner
+
 /obj/item/modular_computer/handheld/pda/tesla_internal/ui_status(mob/user, datum/ui_state/state)
 	var/obj/item/organ/internal/augment/tesla_device/pda/access_point = loc
 	if(istype(access_point) && access_point.owner == user && !access_point.is_broken() && access_point.has_tesla_power())
@@ -288,7 +292,7 @@
 	if(!message || owner.stat != CONSCIOUS)
 		return FALSE
 	message = capitalize(message)
-	owner.say(message, owner.get_default_language(), "broadcasts")
+	owner.say(message, owner.get_default_language(), message_mods = list(SAY_MOD_VERB = "broadcasts", MODE_AMPLIFIED = TRUE))
 	playsound(owner, 'sound/items/megaphone.ogg', 75, FALSE, 1)
 	for(var/mob/living/carbon/human/H in range(owner, 2) - owner)
 		H.earpain((H in range(owner, 1)) ? 3 : 2, TRUE, 2)
@@ -366,7 +370,7 @@
 
 /obj/item/organ/internal/augment/tool/tesla/arc_welder/left
 	parent_organ = BP_L_HAND
-	aug_slot = slot_l_hand
+	aug_slot = BP_L_HAND
 
 /obj/item/organ/internal/augment/tool/tesla/arc_welder/process_initialize()
 	last_charge_generation = world.time
@@ -477,7 +481,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch the [src] on."))
 		else if(T)
-			T.visible_message(SPAN_DANGER("\The [src] turns on."))
+			T.visible_message(SPAN_DANGER("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_activate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 22
 		damtype = DAMAGE_BURN
@@ -491,7 +495,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch \the [src] off."))
 		else if(T)
-			T.visible_message(SPAN_WARNING("\The [src] turns off."))
+			T.visible_message(SPAN_WARNING("\The [src] turns off."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_deactivate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 3
 		damtype = DAMAGE_BRUTE
@@ -539,7 +543,7 @@
 
 /obj/item/organ/internal/augment/tool/tesla/lighter/left
 	parent_organ = BP_L_HAND
-	aug_slot = slot_l_hand
+	aug_slot = BP_L_HAND
 
 /obj/item/tesla_arc_lighter
 	name = "tesla arc lighter"
@@ -941,6 +945,7 @@
 	var/obj/item/robotanalyzer/augment/tesla/probe = new(owner)
 	probe.source_augment = src
 	probe.canremove = FALSE
+	probe.can_drop_to_retract = TRUE
 	if(!owner.put_in_hands(probe))
 		to_chat(owner, SPAN_WARNING("You need an empty hand to deploy your diagnostic probe."))
 		return FALSE
@@ -1012,14 +1017,14 @@
 	parent_organ = BP_R_HAND
 	activable = TRUE
 	cooldown = 10
-	var/hand_slot = slot_r_hand
+	var/hand_slot = BP_R_HAND
 	var/charging_load = 2700
 	var/obj/item/charging_target
 	var/obj/item/cell/device/charging_cell
 
 /obj/item/organ/internal/augment/tesla_device/charging_lead/left
 	parent_organ = BP_L_HAND
-	hand_slot = slot_l_hand
+	hand_slot = BP_L_HAND
 
 /obj/item/organ/internal/augment/tesla_device/charging_lead/Destroy()
 	stop_charging()

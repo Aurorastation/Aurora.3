@@ -194,6 +194,7 @@
 			go_out()
 
 /obj/structure/machinery/recharge_station/attackby(obj/item/attacking_item, mob/user)
+	. = ..()
 	if(!occupant)
 		if(default_deconstruction_screwdriver(user, attacking_item))
 			return TRUE
@@ -201,19 +202,6 @@
 			return TRUE
 		else if(default_part_replacement(user, attacking_item))
 			return TRUE
-
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/grab = attacking_item
-		var/mob/living/L = grab.affecting
-		if(!L.isSynthetic())
-			return TRUE
-
-		var/bucklestatus = L.bucklecheck(user)
-		if(!bucklestatus)
-			return TRUE
-
-		move_ipc(grab.affecting)
-		qdel(attacking_item)
 	return ..()
 
 /obj/structure/machinery/recharge_station/RefreshParts()
@@ -332,7 +320,7 @@
 
 /obj/structure/machinery/recharge_station/proc/move_ipc(var/mob/M) // For the grab/drag and drop
 	var/mob/living/R = M
-	usr.visible_message(SPAN_NOTICE("[usr] starts putting [R] into [src]."), SPAN_NOTICE("You start putting [R] into [src]."), range = 3)
+	usr.visible_message(SPAN_NOTICE("[usr] starts putting [R] into [src]."), SPAN_NOTICE("You start putting [R] into [src]."), vision_distance = 3)
 	if(do_mob(usr, R, 5 SECONDS))
 		if(go_in(R))
 			usr.visible_message(SPAN_NOTICE("After some effort, [usr] manages to get [R] into the recharging unit!"))

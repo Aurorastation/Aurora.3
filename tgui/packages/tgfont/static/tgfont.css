@@ -5,7 +5,6 @@
 
 [class^="tg-"],
 [class*=" tg-"] {
-	/* biome-ignore lint/complexity/noImportantStyles: Just leave it */
 	font-family: "tgfont" !important;
 	font-size: inherit;
 	font-style: normal;

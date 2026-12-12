@@ -168,3 +168,10 @@ BROKEN_DISABILITY(right_foot, "Right Foot", BP_R_FOOT)
 
 /datum/character_disabilities/nyctophobia/apply_self(mob/living/carbon/human/H)
 	H.AddElement(/datum/element/dark_afraid)
+
+/datum/character_disabilities/ultravision
+	name = "Ultraviolet Trichromacy"
+	desc = "You see in a Green-Blue-Ultraviolet spectrum."
+
+/datum/character_disabilities/ultravision/apply_self(mob/living/carbon/human/H)
+	H.add_client_color(/datum/client_color/ultravision, TRUE)

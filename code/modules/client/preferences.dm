@@ -130,6 +130,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/show_character_slots = FALSE
 	/// Whether the character setup is sending its lightweight opening payload.
 	var/character_setup_loading = FALSE
+	/// Whether the static data sent to the character setup had the loadout catalog. If not, it is sent again once it can be built.
+	var/loadout_catalog_sent = FALSE
 	var/static/list/preview_map_ids = list(
 		"1" = "character_setup_preview_north",
 		"2" = "character_setup_preview_south",
@@ -180,6 +182,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/list/disabilities = list()
 
 	var/economic_status = ECONOMICALLY_AVERAGE
+	var/starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
 
 	var/uplinklocation = "PDA"
 
@@ -305,6 +308,11 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		ui.open()
 		addtimer(CALLBACK(src, PROC_REF(check_character_setup_bootstrap), ui), 8 SECONDS)
 
+/datum/preferences/ui_assets(mob/user)
+	return list(
+		get_asset_datum(/datum/asset/spritesheet/loadout)
+	)
+
 /// Reloads only the Character Setup browser if its React frontend never mounts.
 /datum/preferences/proc/check_character_setup_bootstrap(datum/tgui/ui)
 	if(!character_setup_loading || QDELETED(ui) || ui.closing || ui.window?.locked_by != ui)
@@ -319,10 +327,16 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	. = ..()
 	show_character_slots = FALSE
 	character_setup_loading = FALSE
-	if(client)
+	if(client && user?.client)
 		for(var/map_id in preview_map_ids)
 			winset(client, preview_map_ids[map_id], "is-visible=false")
 	clear_character_previews()
+
+/datum/preferences/ui_static_data(mob/user)
+	// Like the rest of the preferences, the catalog is withheld from the lightweight opening payload
+	var/list/catalog = character_setup_loading ? null : get_loadout_ui_catalog()
+	loadout_catalog_sent = !!catalog
+	return list("loadout_catalog" = catalog)
 
 /datum/preferences/ui_data(mob/user)
 	var/list/data = list()
@@ -357,12 +371,17 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		if("character_setup_ready")
 			character_setup_loading = FALSE
 			// Always answer retries so a missed full payload can recover without F5.
-			return TRUE
+			// This is a full update, as the static data (eg. the loadout catalog) may have been missed too.
+			update_static_data(user, ui)
+			return FALSE
 
 		if("select_category")
 			var/datum/category_group/player_setup_category/category = locate(params["category"])
 			if(category && (category in player_setup.categories))
 				player_setup.selected_category = category
+				if(!loadout_catalog_sent && get_loadout_ui_catalog())
+					update_static_data(user, ui)
+					return FALSE
 				return TRUE
 
 		if("preference_topic")
@@ -438,9 +457,9 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		if("delete")
 			if(!GLOB.config.sql_saves)
 				return FALSE
-			if(alert(user, "You will be unable to re-create a character with the same name! Are you sure you want to permanently delete [real_name]? The slot cannot be restored.", "Permanently Delete Character", "No", "Yes") != "Yes")
+			if(tgui_alert(user, "You will be unable to re-create a character with the same name! Are you sure you want to permanently delete [real_name]? The slot cannot be restored.", "Permanently Delete Character", list("No", "Yes")) != "Yes")
 				return FALSE
-			if(alert(user, "Are you sure you want to PERMANENTLY delete your character?", "Confirm Permanent Deletion", "Yes", "No") != "Yes")
+			if(tgui_alert(user, "Are you sure you want to PERMANENTLY delete your character?", "Confirm Permanent Deletion", list("Yes", "No")) != "Yes")
 				return FALSE
 			delete_character_sql(user.client)
 			clear_character_previews()
@@ -651,7 +670,10 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	// Load all of the player-set skills first.
 	for(var/skill_type in skills)
 		var/singleton/skill/skill = GET_SINGLETON(skill_type)
-		skill.on_spawn(character, skills[skill.type])
+		var/skill_level = skills[skill.type]
+		skill.on_spawn(character, skill_level)
+		if(skill_level > SKILL_LEVEL_UNFAMILIAR)
+			LAZYSET(character.skills, skill.type, skill_level)
 
 	// Attempt to load all the "required" skills.
 	// Player-set skills won't be overwritten here as LoadComponent will never re-initialize a component that already exists.
@@ -811,6 +833,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		psionics = list()
 
 		economic_status = ECONOMICALLY_AVERAGE
+		starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
 
 // Deletes a character from the database
 /datum/preferences/proc/delete_character_sql(var/client/C)

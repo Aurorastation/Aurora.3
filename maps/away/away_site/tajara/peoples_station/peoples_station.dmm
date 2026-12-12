@@ -125,9 +125,9 @@
 "aF" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -224,6 +224,7 @@
 "be" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -275,6 +276,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -283,6 +285,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -12
 	},
@@ -293,7 +296,6 @@
 "bo" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Engineering";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -308,6 +310,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -380,9 +383,9 @@
 	},
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/peoples_station_transport)
 "bB" = (
@@ -422,6 +425,7 @@
 /area/peoples_station/mess_hall)
 "bH" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -544,7 +548,6 @@
 /area/peoples_station/hangar)
 "ck" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(209);
 	name = "Bridge";
 	dir = 1
 	},
@@ -556,6 +559,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -678,7 +682,6 @@
 "cF" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -690,6 +693,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -720,7 +724,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = 28;
-	dir = 8;
+	dir = 4;
 	pixel_x = -10
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -966,9 +970,9 @@
 /area/peoples_station/hangar)
 "dG" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 1;
-	req_access = list(209)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1231,7 +1235,6 @@
 "eM" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Fang Hangar";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -1242,6 +1245,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -1311,9 +1315,9 @@
 	},
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Crew Hangar";
-	req_access = list(209);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -1606,7 +1610,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -1659,7 +1662,7 @@
 /area/peoples_station/transport_hangar)
 "fU" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -1724,6 +1727,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 32;
 	pixel_x = -6
 	},
@@ -1895,7 +1899,6 @@
 "gU" = (
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Firing Range";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1909,6 +1912,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -1985,7 +1989,7 @@
 "ha" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/floor_decal/industrial/outline_door/red{
@@ -2198,7 +2202,6 @@
 	req_one_access = list(24,11,67,209)
 	},
 /obj/structure/machinery/door/airlock{
-	req_access = list(209);
 	name = "Restroom";
 	dir = 1
 	},
@@ -2209,6 +2212,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	temperature = 278.15
 	},
@@ -2371,9 +2375,9 @@
 "iD" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -2454,7 +2458,6 @@
 "iT" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
@@ -2467,6 +2470,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2514,12 +2518,12 @@
 "jl" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2612,7 +2616,6 @@
 "jL" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
@@ -2623,6 +2626,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2664,7 +2668,6 @@
 "jO" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Power Room";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -2682,6 +2685,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -2766,7 +2770,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee,
@@ -2822,13 +2826,13 @@
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Defenses";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3228,7 +3232,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /turf/simulated/floor/plating{
@@ -3322,12 +3325,12 @@
 "lC" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Fang Ammunition";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3339,7 +3342,6 @@
 	},
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Armory Distribution";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -3353,6 +3355,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3448,7 +3451,6 @@
 /obj/structure/machinery/button/remote/blast_door{
 	id = "peoples_station_armory";
 	name = "Armory Blastdoor";
-	req_access = list(209);
 	pixel_x = 32
 	},
 /obj/effect/floor_decal/corner/dark_blue{
@@ -3457,13 +3459,13 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
 /area/peoples_station/armory)
 "mp" = (
 /obj/structure/machinery/door/airlock/glass_medical{
-	req_access = list(209);
 	name = "Medbay";
 	dir = 4
 	},
@@ -3482,6 +3484,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -3492,7 +3495,6 @@
 	},
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -3502,6 +3504,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -3833,6 +3836,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -4
 	},
@@ -3874,9 +3878,9 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -28;
-	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 32
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -4042,7 +4046,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
 	pixel_y = -6;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/effect/decal/cleanable/dirt,
@@ -4171,9 +4175,9 @@
 "oU" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4295,7 +4299,6 @@
 "pw" = (
 /obj/structure/machinery/door/airlock/service{
 	name = "Custodial Closet";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -4308,6 +4311,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -4391,9 +4395,9 @@
 	dir = 10
 	},
 /obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 1;
-	req_access = list(209)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -4442,7 +4446,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = 28;
-	dir = 4;
+	dir = 8;
 	pixel_x = 10
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -4470,9 +4474,9 @@
 "pZ" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4632,9 +4636,9 @@
 	},
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/peoples_station_transport)
 "qJ" = (
@@ -4880,7 +4884,6 @@
 "rL" = (
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Checkpoint";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
@@ -4888,6 +4891,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -5187,7 +5191,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
 	pixel_y = -20;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee,
@@ -5275,7 +5278,6 @@
 /area/shuttle/peoples_station_transport)
 "ta" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(209);
 	name = "Commissar's Quarters";
 	dir = 4
 	},
@@ -5294,6 +5296,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/wood{
 	temperature = 278.15
 	},
@@ -5523,9 +5526,9 @@
 "tS" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -5652,12 +5655,12 @@
 	name = "peoples_station_fang"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /turf/simulated/floor/plating{
@@ -5766,7 +5769,6 @@
 /area/peoples_station/barracks)
 "uR" = (
 /obj/structure/machinery/door/airlock{
-	req_access = list(209);
 	name = "Barracks";
 	dir = 4
 	},
@@ -5785,6 +5787,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -5856,6 +5859,7 @@
 /area/peoples_station/visitor)
 "vt" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -5956,7 +5960,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
-	dir = 1;
 	pixel_y = 10
 	},
 /obj/structure/machinery/door/airlock/external,
@@ -6178,7 +6181,6 @@
 "wU" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/machinery/door/airlock/freezer{
-	req_access = list(209);
 	name = "Freezer";
 	dir = 1
 	},
@@ -6186,6 +6188,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -6572,13 +6575,13 @@
 /area/peoples_station/ammo_storage)
 "yq" = (
 /obj/structure/machinery/door/airlock{
-	req_access = list(209);
 	name = "Restroom";
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer{
 	temperature = 278.15
 	},
@@ -6942,7 +6945,6 @@
 /area/peoples_station/fang)
 "zJ" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(209);
 	name = "Bridge";
 	dir = 1
 	},
@@ -6951,6 +6953,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -6998,7 +7001,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -7147,9 +7150,9 @@
 "AB" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/fang)
 "AD" = (
@@ -7295,7 +7298,6 @@
 "Bq" = (
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Firing Range";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -7308,6 +7310,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -7428,9 +7431,8 @@
 "BH" = (
 /obj/structure/machinery/atmospherics/portables_connector/aux,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/structure/machinery/door/window/southright{
-	req_access = list(209)
-	},
+/obj/structure/machinery/door/window/southright,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -7450,12 +7452,12 @@
 /area/peoples_station)
 "BN" = (
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/peoples_station_fang{
-	dir = 8;
-	req_access = list(209)
+	dir = 8
 	},
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -7808,12 +7810,12 @@
 /obj/structure/table/steel,
 /obj/structure/machinery/button/remote/blast_door{
 	id = "peoples_station_hangar";
-	name = "Hangar Lockdown";
-	req_access = list(209)
+	name = "Hangar Lockdown"
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8011,9 +8013,9 @@
 "DM" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -8081,7 +8083,6 @@
 "Eg" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -8099,6 +8100,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8159,7 +8161,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/peoples_station/dock/aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -8337,9 +8338,9 @@
 "Fe" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -8502,6 +8503,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/peoples_station/dock/fore,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -12
 	},
@@ -8535,7 +8537,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee,
@@ -8704,20 +8706,20 @@
 /area/peoples_station/hangar)
 "Go" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 1;
-	req_access = list(209)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/peoples_station_transport)
 "Gq" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Fang Hangar";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8750,7 +8752,6 @@
 "GH" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Robotic Bay";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor{
@@ -8763,6 +8764,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -8941,17 +8943,16 @@
 /area/peoples_station/captain_quarters)
 "Hp" = (
 /obj/structure/machinery/door/window/westleft{
-	req_access = list(209);
 	name = "Kitchen"
 	},
 /obj/effect/floor_decal/corner/grey/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
 /area/peoples_station/mess_hall)
 "Hr" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(209);
 	name = "Captain's Quarters";
 	dir = 1
 	},
@@ -8965,6 +8966,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/wood{
 	temperature = 278.15
 	},
@@ -9085,9 +9087,8 @@
 "Ia" = (
 /obj/structure/machinery/atmospherics/portables_connector/aux,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/structure/machinery/door/window/southleft{
-	req_access = list(209)
-	},
+/obj/structure/machinery/door/window/southleft,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -9193,13 +9194,13 @@
 "IE" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9426,7 +9427,6 @@
 "JG" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -9439,6 +9439,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9584,6 +9585,7 @@
 /area/peoples_station/hangar)
 "Kj" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "peoples_station_fang_dock";
 	pixel_y = 28
@@ -9657,7 +9659,6 @@
 "KF" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Fang Ammunition";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -9670,6 +9671,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9717,7 +9719,7 @@
 /area/peoples_station/restroom)
 "KU" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -9826,9 +9828,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/structure/machinery/door/window/southright{
-	req_access = list(209)
-	},
+/obj/structure/machinery/door/window/southright,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/peoples_station_transport)
 "Lq" = (
@@ -9842,7 +9843,6 @@
 /area/peoples_station/living_quarters)
 "Ls" = (
 /obj/structure/machinery/door/airlock/glass_engineering{
-	req_access = list(209);
 	name = "EVA Storage";
 	dir = 1
 	},
@@ -9851,6 +9851,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -9968,9 +9969,9 @@
 "LH" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -10005,6 +10006,7 @@
 /area/peoples_station/transport_hangar)
 "LP" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -10316,13 +10318,13 @@
 "Ni" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -10532,7 +10534,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	pixel_y = -27
 	},
@@ -10579,9 +10581,9 @@
 "Ok" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -10911,7 +10913,7 @@
 "Px" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -10954,7 +10956,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/peoples_station/dock/aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -10998,9 +10999,9 @@
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Ammunition Storage";
-	req_access = list(209);
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -11268,9 +11269,9 @@
 	},
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/peoples_station_transport)
 "QX" = (
@@ -11409,7 +11410,6 @@
 	},
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Station Hatch";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -11419,6 +11419,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -11488,9 +11489,9 @@
 "RM" = (
 /obj/effect/map_effect/window_spawner/full/shuttle/raider{
 	spawn_firedoor = 1;
-	spawn_grille = 1;
-	req_one_access = list(209)
+	spawn_grille = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/pra,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -11735,7 +11736,6 @@
 "SM" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Fang Hangar";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -11746,6 +11746,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12288,7 +12289,6 @@
 "UH" = (
 /obj/structure/machinery/door/airlock/hatch{
 	name = "Telecomms";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/plasticflaps/airtight,
@@ -12296,6 +12296,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	name = "cooled floor";
 	temperature = 278
@@ -12389,7 +12390,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/cee{
@@ -12468,7 +12469,6 @@
 "Vn" = (
 /obj/structure/machinery/door/airlock/glass_security{
 	name = "Training Wing";
-	req_access = list(209);
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -12481,6 +12481,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12524,7 +12525,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/peoples_station/dock/starboard,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -12810,6 +12811,7 @@
 	name = "peoples_station_fang"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -12896,7 +12898,6 @@
 "Xo" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Crew Hangar";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -12909,6 +12910,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -12961,12 +12963,12 @@
 /area/peoples_station/fang)
 "Xy" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 4;
-	req_access = list(209)
+	dir = 4
 	},
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -13035,11 +13037,12 @@
 	icon_state = "2-8"
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "peoples_station_transport_dock";
-	pixel_y = 25;
-	req_access = list(209)
+	pixel_y = 25
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -13086,7 +13089,7 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 28;
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/reinforced,
 /area/shuttle/peoples_station_transport)
@@ -13444,6 +13447,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -13462,7 +13466,6 @@
 "Zp" = (
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Fang Preparation";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -13475,6 +13478,7 @@
 	dir = 8;
 	req_one_access = list(24,11,67,209)
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -13512,7 +13516,6 @@
 "Zw" = (
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Armory";
-	req_access = list(209);
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor{
@@ -13530,6 +13533,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
