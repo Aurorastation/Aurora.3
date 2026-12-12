@@ -395,3 +395,46 @@
 	path = /obj/item/organ/internal/augment/bioaug/head_fluff/lhand_fluff
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
 	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
+
+/datum/gear/augment/phoronic_induction
+	display_name = "SMES Induction Link"
+	description = "Charges the power cell of a held non-weapon device. Recharges in ten minutes."
+	path = /obj/item/organ/internal/augment/phoronic/induction
+	cost = 2
+	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_IPC_BISHOP, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_SHELL, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC, SPECIES_SKRELL_AXIORI, SPECIES_SKRELL, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+	origin_restriction = ORIGINS_BIESEL
+
+/datum/gear/augment/phoronic_magattract
+	display_name = "Superconductive MagAttract Cybernetic"
+	description = "Channels for three seconds to pull a small or medium loose item within four tiles."
+	path = /obj/item/organ/internal/augment/phoronic/magattract
+	cost = 2
+	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_IPC_BISHOP, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_SHELL, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC, SPECIES_SKRELL_AXIORI, SPECIES_SKRELL, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+	origin_restriction = ORIGINS_BIESEL
+
+/datum/gear/augment/phoronic_neural_wiring
+	display_name = "NT PhoronBoost Neural Wiring"
+	description = "A series of ultra-thin, insulated phoronic superconductive wires interspersed through key neural pathways of the brain and the peripheral nervous system, allowing faster neurotransmission and generally heightening the implantee's reflexes and cognition. When overclocked, the implantee experiences a surge in capabilities for a short duration, however incurs a risk of seizures. Designed by NanoTrasen Corporation and Jeonshi Biotech Incorporated."
+	path = /obj/item/organ/internal/augment/phoronic/neural_wiring
+	cost = 3
+	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD)
+	origin_restriction = list(/singleton/origin_item/origin/biesel)
+
+/datum/gear/augment/phoronic_ftlcast
+	display_name = "Bluespace FTLCast Implant"
+	description = "A miniaturised bluespace FTL communicator implanted in the wrist for emergency use. It has NanoTrasen Corporation branding."
+	path = /obj/item/organ/internal/augment/phoronic/ftlcast
+	cost = 1
+	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_IPC_BISHOP, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_SHELL, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC, SPECIES_SKRELL_AXIORI, SPECIES_SKRELL, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI, SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+	allowed_roles = list("Corporate Liaison", "Consular Officer")
+	origin_restriction = ORIGINS_BIESEL
+
+/datum/gear/augment/phoronic_fangs
+	display_name = "Organophoronic Fangs Bioaugment"
+	description = "A pair of biomodified, elongated teeth with Zeng-Hu Pharmaceuticals branding etched into them. A small sac above secretes organophoronic compounds through a channel in the teeth, but must be refilled with a special (expensive) single-use applicator when emptied."
+	path = /obj/item/organ/internal/augment/phoronic/fangs
+	backpack_contents = list(/obj/item/phoronic_fang_applicator = 2)
+	cost = 4
+	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, SPECIES_TAJARA, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
+	allowed_roles = list("Corporate Liaison", "Consular Officer", "Diplomatic Bodyguard")
+	origin_restriction = ORIGINS_BIESEL

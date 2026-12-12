@@ -533,6 +533,8 @@
 	for(var/datum/action/A in actions)
 		if(A.CheckRemoval(src))
 			A.Remove(src)
+		else if(A.processing)
+			A.Process()
 
 	update_camera_view_action()
 
