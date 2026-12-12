@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/coc_surveyor
+	starting_education = /singleton/education/offship/surveyor
 	short_name = "coc_surveyor"
 	name = "Coalition Surveyor"
 	desc = "Crew a Coalition of Colonies survey vessel and survey nearby planets and objects of interest."
@@ -50,6 +51,7 @@
 	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/coalition::id)
 
 /datum/ghostspawner/human/coc_surveyor/captain
+	starting_education = /singleton/education/offship/science_command
 	name = "Coalition Head Surveyor"
 	short_name = "coc_surveyor_captain"
 	desc = "Command a Coalition of Colonies survey vessel and survey nearby planets and objects of interest."

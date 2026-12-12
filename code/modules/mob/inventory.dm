@@ -373,6 +373,24 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	return 1
 
 
+/// Move an equipped item without clearing its old slot when the destination cannot accept it.
+/mob/proc/transfer_to_slot(obj/item/I, slot)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(I) || I.loc != src || (I.item_flags & ITEM_FLAG_NO_MOVE))
+		return FALSE
+	if(get_equipped_item(slot) || !I.mob_can_equip(src, slot))
+		return FALSE
+	if(!prepare_for_slotmove(I))
+		return FALSE
+
+	equip_to_slot_if_possible(I, slot)
+	if(!QDELETED(I) && get_equipped_item(slot) == I)
+		return TRUE
+	// Removal hooks may change whether equipping succeeds. Never leave an item without a slot.
+	if(!QDELETED(I) && I.loc == src)
+		drop_from_inventory(I)
+	return FALSE
+
 //This function is an unsafe proc used to prepare an item for being moved to a slot, or from a mob to a container
 //It should be equipped to a new slot or forcemoved somewhere immediately after this is called
 /mob/proc/prepare_for_slotmove(obj/item/I)
@@ -457,7 +475,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	if(istype(item, /obj/item/grab))
 		var/obj/item/grab/G = item
 		item = G.throw_held() //throw the person instead of the grab
-		if(ismob(item) && G.state >= GRAB_NECK)
+		var/is_fireman_carry = G.wielded && G.affecting?.buckled_to == src
+		if(ismob(item) && (G.state >= GRAB_NECK || is_fireman_carry))
 			var/mob/M = item
 			var/grabber_strength = get_lift_capacity()
 			var/target_mass = M.get_effective_mass()
@@ -472,8 +491,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 			if(start_T && end_T)
 				if(is_pacified())
 					to_chat(src, SPAN_NOTICE("You gently let go of [M]."))
-					src.remove_from_mob(item)
-					item.loc = src.loc
+					qdel(G)
+					M.forceMove(loc)
 					return TRUE
 				var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [get_area(start_T)]</font>"
 				var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [get_area(end_T)]</font>"

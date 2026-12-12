@@ -128,6 +128,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5
 	},
@@ -280,6 +281,7 @@
 /area/trove/vault)
 "br" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -5;
 	pixel_x = -30
 	},
@@ -661,7 +663,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/full,
@@ -870,7 +872,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -917,7 +919,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -2064,6 +2066,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6
 	},
@@ -2111,7 +2114,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2119,7 +2122,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/dark,
@@ -2280,6 +2283,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 33;
 	pixel_x = -29
 	},
@@ -2357,7 +2361,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2365,7 +2369,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/bed/handrail{
 	dir = 4
@@ -2432,7 +2436,7 @@
 	pixel_x = 24;
 	id_tag = "ranger_shuttle_dock";
 	name = "Ranger Shuttle docking port controller";
-	dir = 8
+	dir = 4
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/full,
@@ -2558,7 +2562,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -3233,7 +3236,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -5718,7 +5721,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/exoplanet/plating,
@@ -5801,6 +5804,7 @@
 /area/trove/beach)
 "HK" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
@@ -5843,10 +5847,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	frequency = 1395
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	frequency = 1395
 	},
@@ -5918,7 +5924,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -7351,7 +7357,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -8244,7 +8249,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 29;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -8525,6 +8529,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/random/dirt_75,

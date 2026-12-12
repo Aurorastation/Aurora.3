@@ -6,6 +6,8 @@
 /singleton/surgery_step/robotics
 	can_infect = FALSE
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
+	/// Internal prosthetics may also need servicing inside an organic body part.
+	var/requires_robotic_bodypart = TRUE
 
 /singleton/surgery_step/robotics/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -19,7 +21,7 @@
 		return FALSE
 	if(affected.status & ORGAN_DESTROYED)
 		return FALSE
-	if(!(BP_IS_ROBOTIC(affected)))
+	if(requires_robotic_bodypart && !BP_IS_ROBOTIC(affected))
 		return FALSE
 	return TRUE
 
@@ -47,7 +49,7 @@
 		return null
 	return alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)
 
-/singleton/surgery_step/robotics/prosthetic_detachment/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component)
+/singleton/surgery_step/robotics/prosthetic_detachment/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
 	if(preferred_skill_component && preferred_skill_component != ROBOTICS_SKILL_COMPONENT)
 		return null
 	if(user == target)
@@ -601,13 +603,14 @@
 	base_surgery_time = 10 SECONDS
 	requires_surgery_compatibility = FALSE
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
+	requires_robotic_bodypart = FALSE
 
 /singleton/surgery_step/robotics/attach_organ_robotic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(affected.open != ORGAN_ENCASED_RETRACTED)
+	if(!(IS_ORGAN_FULLY_OPEN))
 		return FALSE
 
 	target.op_stage.current_organ = null

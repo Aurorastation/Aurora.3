@@ -1039,6 +1039,15 @@
 /obj/structure/machinery/floodlight/randomcharge,
 /turf/simulated/floor/reinforced/airless,
 /area/crashed_elyran_tanker/tanks)
+"kf" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 1
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/crashed_elyran_tanker/crew)
 "kg" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/effect/floor_decal/industrial/outline/grey,
@@ -1458,7 +1467,6 @@
 /obj/random/junk,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = -22;
-	dir = 1
 	},
 /turf/simulated/floor,
 /area/crashed_elyran_tanker/crew)
@@ -2707,7 +2715,7 @@
 /obj/structure/foamedmetal,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 26;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/airless,
 /area/crashed_elyran_tanker/engineering)
@@ -3508,15 +3516,6 @@
 /obj/effect/floor_decal/industrial/warning/full,
 /turf/simulated/floor/airless,
 /area/crashed_elyran_tanker/tanks)
-"JB" = (
-/obj/structure/machinery/door/airlock/external{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor,
-/area/crashed_elyran_tanker/crew)
 "JM" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spider/stickyweb,
@@ -3974,6 +3973,7 @@
 "NZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = 32
 	},
 /turf/simulated/floor/airless,
@@ -4854,6 +4854,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/foamedmetal,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = 32
 	},
 /turf/simulated/floor/airless,
@@ -4870,7 +4871,7 @@
 "WO" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/crashed_elyran_tanker/crew)
@@ -43965,7 +43966,7 @@ Dg
 Dg
 Dg
 Dg
-JB
+Na
 rh
 Gx
 UC
@@ -44222,7 +44223,7 @@ Dg
 Dg
 Dg
 Dg
-Na
+kf
 Nj
 GM
 UC
@@ -46026,8 +46027,8 @@ Dg
 Dg
 Dg
 Pl
-Fd
 Vk
+Fd
 Pl
 Pl
 TU

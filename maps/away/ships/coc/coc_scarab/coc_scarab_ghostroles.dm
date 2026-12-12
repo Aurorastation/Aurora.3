@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/coc_scarab
+	starting_education = /singleton/education/offship/generalist
 	short_name = "coc_scarab"
 	name = "Scarab Salvager"
 	desc = "Crew a salvage ship sent to gather resources for the Scarab Fleet - mine precious minerals, salvage derelict ships, siphon valuable gasses from exoplanets, and care for your crew as your family. Remember, the fleet is always in need of more resources, and you need to make your expedition worth it. (OOC Note: Characters must have names and backgrounds consistent with the Scarab Fleet. This is enforceable by admin action.)"
@@ -40,6 +41,7 @@
 	return list(/datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/coc_scarab/captain
+	starting_education = /singleton/education/offship/captain
 	name = "Scarab Salvager Captain"
 	short_name = "coc_scarab_captain"
 	max_count = 1

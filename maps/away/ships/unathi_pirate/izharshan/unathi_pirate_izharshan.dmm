@@ -126,6 +126,7 @@
 /area/shuttle/unathi_pirate_izharshan/operations)
 "dy" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "unathi_pirate_izharshan_shuttle";
@@ -206,7 +207,7 @@
 	id_tag = "unathi_pirate_izharshan_sensor";
 	pixel_x = 25;
 	pixel_y = -6;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/unathi_pirate_izharshan/helm)
@@ -1508,14 +1509,14 @@
 	pixel_x = -24;
 	req_access = list(210);
 	pixel_y = -5;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
 	frequency = 1380;
 	id_tag = "unathi_pirate_izharshan_sensor";
 	pixel_x = -25;
 	pixel_y = 7;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/bed/handrail{
 	dir = 4
@@ -1738,7 +1739,7 @@
 	id_tag = "unathi_pirate_izharshan_sensor";
 	pixel_x = -25;
 	pixel_y = 9;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	name = "unathi_pirate_izharshan";
@@ -2221,7 +2222,7 @@
 	name = "interior access button";
 	pixel_x = 26;
 	pixel_y = -26;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,

@@ -42,7 +42,7 @@
 			src.open(user)
 			return 0
 
-		if (!( istype(over_object, /atom/movable/screen) ))
+		if (!( istype(over_object, /atom/movable/screen/inventory) ))
 			return 1
 
 		var/obj/item/real_master_item = special_master_item_handling ? get_master_item() : master_item
@@ -65,10 +65,8 @@
 			return 0
 
 		if (!( user.restrained() ) && !( user.stat ))
-			if(!user.prepare_for_slotmove(real_master_item)) //Prevents removing hardsuits when they have storage modules in them.
-				return 0
-			user.equip_to_slot_if_possible(real_master_item, target_slot)
-			real_master_item.add_fingerprint(user)
+			if(user.transfer_to_slot(real_master_item, target_slot))
+				real_master_item.add_fingerprint(user)
 			return 0
 	return 0
 

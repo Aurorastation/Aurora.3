@@ -345,7 +345,8 @@
 		var/check_pressure = XGM_PRESSURE(breath)
 		if(check_pressure < ONE_ATMOSPHERE / 5 || check_pressure > ONE_ATMOSPHERE * 5)
 			if(!is_lung_ruptured() && prob(5))
-				rupture_lung()
+				if(check_pressure >= ONE_ATMOSPHERE / 5 || !try_negate_vacuum_lung_rupture(src))
+					rupture_lung()
 
 	return breath
 
@@ -681,13 +682,10 @@
 		if(CE_HAUNTED in chem_effects)
 			var/haunted = chem_effects[CE_HAUNTED]
 			if(haunted < 5)
-				if(prob(20))
-					set_see_invisible(SEE_INVISIBLE_CULT)
 				if(prob(5))
 					emote("shiver")
 					to_chat(src, SPAN_GOOD(pick("You hear the clinking of dinner plates and laughter.", "You hear a distant voice of someone you know talking to you.", "Fond memories of a departed loved one flocks to your mind.", "You feel the reassuring presence of a departed loved one.", "You feel a hand squeezing yours.")))
 			if(haunted >= 5)
-				set_see_invisible(SEE_INVISIBLE_CULT)
 				make_jittery(5)
 				if(prob(5))
 					visible_message("<b>[src]</b> trembles uncontrollably.", SPAN_WARNING("You tremble uncontrollably."))

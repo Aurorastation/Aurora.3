@@ -205,13 +205,13 @@
 	req_one_access = list(113)
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/cable/green{
@@ -354,7 +354,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "nav_ihss_reclamation_dock4";
@@ -1213,13 +1213,13 @@
 "go" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -2096,6 +2096,7 @@
 "kO" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
@@ -3349,7 +3350,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "nav_ihss_reclamation_dock2";
@@ -3499,10 +3499,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -3526,7 +3528,7 @@
 	color = "#941307"
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 8;
+	dir = 4;
 	pixel_x = -25;
 	pixel_y = -6
 	},
@@ -4008,7 +4010,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 24;
 	id_tag = "reclamation_hangar";
 	name = "Hangar Docking Controller";
@@ -4312,10 +4314,12 @@
 /area/ihss_reclamation/hangar1)
 "ve" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
@@ -4613,7 +4617,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
@@ -5234,10 +5238,12 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -5491,7 +5497,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 36;
-	dir = 8;
+	dir = 4;
 	pixel_x = -12
 	},
 /turf/simulated/floor/plating,
@@ -5712,7 +5718,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_reclamation_shuttle";
@@ -6187,6 +6193,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
@@ -7336,7 +7343,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
@@ -7378,7 +7384,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/shuttle_landmark/nav_ihss_reclamation/dock4{
 	dir = 8
@@ -7476,7 +7482,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -7664,7 +7669,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/ihss_reclamation/southhall)
@@ -8125,13 +8130,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -8372,7 +8377,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_reclamation_shuttle";
@@ -9063,7 +9068,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "nav_ihss_reclamation_dock3";
@@ -9422,10 +9427,12 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -10756,7 +10763,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /turf/simulated/floor/plating,
@@ -10764,6 +10771,7 @@
 "ZY" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -8
 	},

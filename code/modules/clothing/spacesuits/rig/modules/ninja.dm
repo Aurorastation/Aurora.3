@@ -193,6 +193,7 @@
 	interface_name = "dead man's switch"
 	interface_desc = "An integrated self-destruct module. When the wearer dies, so does the surrounding area. Do not press this button."
 	var/list/explosion_values = list(3, 4, 5, 6)
+	var/detonating = FALSE
 
 	category = MODULE_SPECIAL
 
@@ -205,24 +206,56 @@
 /obj/item/rig_module/self_destruct/deactivate()
 	return
 
+/obj/item/rig_module/self_destruct/installed(obj/item/rig/new_holder)
+	..()
+	holder.verbs |= /obj/item/rig/proc/trigger_self_destruct
+	START_PROCESSING(SSprocessing, src)
+
+/obj/item/rig_module/self_destruct/removed()
+	holder.verbs -= /obj/item/rig/proc/trigger_self_destruct
+	STOP_PROCESSING(SSprocessing, src)
+	return ..()
+
+/obj/item/rig_module/self_destruct/Destroy()
+	if(holder)
+		holder.verbs -= /obj/item/rig/proc/trigger_self_destruct
+	STOP_PROCESSING(SSprocessing, src)
+	return ..()
+
 /obj/item/rig_module/self_destruct/process()
 	// Not being worn, leave it alone.
-	if(!holder || !holder.wearer || !holder.wearer.wear_suit == holder)
+	if(detonating || !holder || !holder.wearer || holder.wearer.back != holder)
 		return FALSE
 
 	//OH SHIT.
 	if(holder.wearer.stat == DEAD)
-		do_engage(1)
+		// Let the suit finish processing before destroying it.
+		addtimer(CALLBACK(src, PROC_REF(detonate)), 0, TIMER_UNIQUE)
 
-/obj/item/rig_module/self_destruct/engage(var/skip_check)
-	if(!skip_check && usr && tgui_alert(usr, "Are you sure you want to push that button?", "Self-destruct", list("No", "Yes")) == "No")
+/obj/item/rig_module/self_destruct/engage(atom/target, mob/user)
+	if(!holder || !holder.wearer || user != holder.wearer || user.back != holder || user.stat == DEAD)
+		return FALSE
+	if(tgui_alert(user, "Are you sure you want to push that button?", "Self-destruct", list("No", "Yes")) != "Yes")
+		return FALSE
+	if(QDELETED(src) || !holder || holder.wearer != user || user.back != holder)
+		return FALSE
+	detonate()
+	return FALSE // Detonation cleanup may delete the module and its holder.
+
+/obj/item/rig_module/self_destruct/proc/detonate()
+	if(detonating || QDELETED(src))
 		return
-	explosion(get_turf(src), explosion_values[1], explosion_values[2], explosion_values[3], explosion_values[4])
-	if(holder && holder.wearer)
-		holder.wearer.gib()
-		holder.wearer.drop_from_inventory(src)
-		qdel(holder)
-	qdel(src)
+	detonating = TRUE
+	var/obj/item/rig/suit = holder
+	var/mob/living/carbon/human/wearer = suit?.wearer
+	explosion(get_turf(src), explosion_values[1], explosion_values[2], explosion_values[3], explosion_values[4], completion_callback = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(finish_hardsuit_self_destruct), suit, wearer, src))
+
+// Use a global callback so cleanup survives the blast destroying the module.
+/proc/finish_hardsuit_self_destruct(obj/item/rig/suit, mob/living/carbon/human/wearer, obj/item/rig_module/self_destruct/module)
+	if(!QDELETED(wearer) && !wearer.transforming)
+		wearer.gib()
+	QDEL_NULL(suit)
+	qdel(module)
 
 /obj/item/rig_module/anti_theft
 	name = "anti-theft system"

@@ -744,6 +744,7 @@
 /area/ship/militia_ship)
 "iiZ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_shuttle";
 	name = "Port docking controller";
@@ -950,6 +951,7 @@
 	id_tag = "militia_ship_pump"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_ship_sensor";
 	pixel_y = 26
@@ -973,6 +975,7 @@
 /area/ship/militia_ship)
 "mEc" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_shuttle_dock";
 	pixel_y = 24
@@ -1508,6 +1511,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "militia_ship_port";
@@ -1641,6 +1645,7 @@
 /area/ship/militia_ship)
 "xcb" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "militia_ship_port";
@@ -1680,6 +1685,7 @@
 /area/ship/militia_ship)
 "xKJ" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "militia_ship_port";
 	pixel_y = 28;
