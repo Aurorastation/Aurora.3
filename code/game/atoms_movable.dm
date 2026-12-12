@@ -1338,7 +1338,7 @@
 
 	// TEMPORARY OFF because i remember this giving some issues on something i don't quite remember
 	if(set_dir_on_move && dir != direction && update_dir)
-		set_dir(direction)
+		set_dir(direction, TRUE)
 
 	//There should be some multitile code above, it was cut as we don't do multitile movement (yet)
 	if(!loc.Exit(src, direction))
@@ -1452,7 +1452,7 @@
 
 	last_move = direct
 	if(set_dir_on_move && dir != direct && update_dir)
-		set_dir(direct)
+		set_dir(direct, TRUE)
 
 /**
  * Adds the red drop-shadow filter when pointed to by a mob.
