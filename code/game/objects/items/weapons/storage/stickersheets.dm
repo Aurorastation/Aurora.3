@@ -177,3 +177,13 @@
 		/obj/item/sticker/flagpole/resistance/newouerea = 2,
 		/obj/item/sticker/generic/peace = 2
 	)
+
+/obj/item/storage/stickersheet/prayer_seals
+	name = "trinarist prayer seal sheet"
+	desc = "A sheet bearing several wax seals, used by faithful Trinarist to avert \
+		poor fortune and ensure full efficiency."
+	starts_with = list(
+		/obj/item/sticker/prayer_seal = 6,
+		/obj/item/sticker/prayer_seal/integrationist = 6
+	)
+

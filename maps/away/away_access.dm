@@ -581,3 +581,15 @@ ABSTRACT_TYPE(/obj/effect/map_effect/marker/access/req_all/away)
 /datum/access/away/modular_freelancer_ship
 	id = 267
 	desc = "Freelancer Ship Access"
+
+/datum/access/away/ecclesiastical
+	id = 268
+	desc = "Broad Ecclesiastical Access"
+
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical
+	name = "access marker (req_one: ecclesiastical)"
+	req_one_access = list(/datum/access/away/ecclesiastical::id)
+
+/obj/effect/map_effect/marker/access/req_all/away/ecclesiastical
+	name = "access marker (req_all: ecclesiastical)"
+	req_access = list(/datum/access/away/ecclesiastical::id)

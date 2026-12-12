@@ -187,6 +187,25 @@
 	contained_sprite = TRUE
 	slowdown = 0.15
 
+/obj/item/clothing/accessory/leg_guard/heavy/guardian
+	name = "guardian arm plates"
+	desc = "A pair of leg plates used by the Trinarist Order of Guardians made of interlocking sheets of metal. A closer inspection reveals that beneath the thin layer of steel lies both ablative and ballistic padding not out-of-place in most Spur militaries."
+	icon_state = "legguards_guardian"
+	item_state = "legguards_guardian"
+
+/obj/item/clothing/accessory/leg_guard/riot/lancer
+	name = "ceres lance leg guards"
+	desc = "A pair of the state-of-the-art leg guards used by Ceres Lance on low-intensity missions. They are made with additional layers of padding and are designed to protect operatives attempting to physically restrain hostile IPCs but have poor heat dissipation characteristics as a result."
+	icon_state = "legguards_lancer"
+	item_state = "legguards_lancer"
+	armor = list(
+		MELEE = ARMOR_MELEE_VERY_HIGH,
+		BULLET = ARMOR_BALLISTIC_MAJOR,
+		LASER = ARMOR_LASER_SMALL,
+		ENERGY = ARMOR_ENERGY_RESISTANT,
+		BOMB = ARMOR_BOMB_PADDED,
+	)
+
 //Arm guards.
 /obj/item/clothing/accessory/arm_guard
 	name = "corporate arm guards"
@@ -373,6 +392,12 @@
 	)
 	slowdown = 0.15
 
+/obj/item/clothing/accessory/arm_guard/heavy/guardian
+	name = "guardian arm plates"
+	desc = "A pair of armguards used by the Trinarist Order of Guardians made of interlocking sheets of metal. A closer inspection reveals that beneath the thin layer of steel lies both ablative and ballistic padding not out-of-place in most Spur militaries."
+	icon_state = "armguards_guardian"
+	item_state = "armguards_guardian"
+
 /obj/item/clothing/accessory/arm_guard/riot/lancer
 	name = "ceres lance arm guards"
 	desc = "A pair of the state-of-the-art arm guards used by Ceres Lance on low-intensity missions. They are made with additional layers of padding and are designed to protect operatives attempting to physically restrain hostile IPCs but have poor heat dissipation characteristics as a result."
@@ -386,15 +411,4 @@
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
-/obj/item/clothing/accessory/leg_guard/riot/lancer
-	name = "ceres lance leg guards"
-	desc = "A pair of the state-of-the-art leg guards used by Ceres Lance on low-intensity missions. They are made with additional layers of padding and are designed to protect operatives attempting to physically restrain hostile IPCs but have poor heat dissipation characteristics as a result."
-	icon_state = "legguards_lancer"
-	item_state = "legguards_lancer"
-	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_SMALL,
-		ENERGY = ARMOR_ENERGY_RESISTANT,
-		BOMB = ARMOR_BOMB_PADDED,
-	)
+

@@ -25,6 +25,10 @@
 	name = "damaged solarian powerloader"
 	h_l_hand = null
 
+/mob/living/heavy_vehicle/premade/ripley/loader/ecclesiastical
+	name = "ecclesiastical powerloader"
+	e_color = COLOR_RED_LIGHT
+
 /mob/living/heavy_vehicle/premade/ripley/loader/tcaf
 	name = "TCAF powerloader"
 	e_color = COLOR_TCAF
