@@ -115,8 +115,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 				set_light_range_power_color(2, 0.4, activated_color)
 				set_light_on(active)
 	user.update_action_buttons()
-	user.update_inv_l_hand(0)
-	user.update_inv_r_hand(1)
+	user.update_inv_hands()
 	if(ishuman(user))
 		var/mob/living/carbon/human/human_user = user
 		human_user.handle_vision()
@@ -323,7 +322,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 		if(change_item_state_on_flip) item_state = icon_state
 		to_chat(usr, SPAN_NOTICE("You push \the [src] [flip_up]"))
 	handle_additional_changes()
-	update_worn_icon()
+	usr.update_inv_glasses()
 	update_icon()
 	usr.update_action_buttons()
 
@@ -391,8 +390,8 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 	var/sprite_state = "military_goggles"
 	// Implementing this temporarily to use the generic goggle inhands until unique sprites are made.
 	item_state_slots = list(
-		slot_l_hand_str = "plaingoggles",
-		slot_r_hand_str = "plaingoggles"
+		BP_L_HAND = "plaingoggles",
+		BP_R_HAND = "plaingoggles"
 	)
 	flash_protection = FLASH_PROTECTION_MODERATE //This needs to be set even if the state changes later, otherwise it spawns with no flash protection while appearing to be down
 	change_item_state_on_flip = TRUE
@@ -418,8 +417,8 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 	var/sprite_state = "security_goggles"
 	// Implementing this temporarily to use the generic goggle inhands until unique sprites are made.
 	item_state_slots = list(
-		slot_l_hand_str = "plaingoggles",
-		slot_r_hand_str = "plaingoggles"
+		BP_L_HAND = "plaingoggles",
+		BP_R_HAND = "plaingoggles"
 	)
 	flash_protection = FLASH_PROTECTION_MODERATE
 	change_item_state_on_flip = TRUE
@@ -463,8 +462,8 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 	var/sprite_state = "security_goggles"
 	// Implementing this temporarily to use the generic goggle inhands until unique sprites are made.
 	item_state_slots = list(
-		slot_l_hand_str = "plaingoggles",
-		slot_r_hand_str = "plaingoggles"
+		BP_L_HAND = "plaingoggles",
+		BP_R_HAND = "plaingoggles"
 	)
 	change_item_state_on_flip = TRUE
 
@@ -564,6 +563,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 /obj/item/clothing/glasses/regular
 	name = "prescription glasses"
 	desc = "Made by Nerd. Co."
+	maxhealth = 125
 	icon_state = "glasses"
 	item_state = "glasses"
 	prescription = 7
@@ -594,6 +594,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 /obj/item/clothing/glasses/regular/scanners
 	name = "scanning goggles"
 	desc = "A very oddly shaped pair of goggles with bits of wire poking out the sides. A soft humming sound emanates from it."
+	maxhealth = 200
 	icon_state = "scanning"
 	item_state = "scanning"
 
@@ -615,6 +616,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 
 /obj/item/clothing/glasses/threedglasses
 	desc = "A long time ago, people used these glasses to makes images from screens three-dimensional."
+	maxhealth = 75
 	name = "3D glasses"
 	icon_state = "3d"
 	item_state = "3d"
@@ -659,6 +661,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 /obj/item/clothing/glasses/monocle
 	name = "monocle"
 	desc = "Such a dapper eyepiece!"
+	maxhealth = 100
 	icon_state = "monocle"
 	item_state = "monocle"
 	body_parts_covered = 0
@@ -1133,7 +1136,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 	desc = "A pair of designer sunglasses. They should put HUDs in these."
 	icon_state = "aviator_thr"
 	off_state = "aviator_off"
-	item_state_slots = list(slot_r_hand_str = "sunglasses", slot_l_hand_str = "sunglasses")
+	item_state_slots = list(BP_R_HAND = "sunglasses", BP_L_HAND = "sunglasses")
 	action_button_name = "Toggle HUD"
 	activation_sound = 'sound/effects/pop.ogg'
 	prescription = 7
@@ -1206,7 +1209,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 			H.CutOverlays(mob_overlay_bundle_parts, ATOM_ICON_CACHE_ALL)
 		rebuild_mob_overlay(H)
 
-	if(active && slot == slot_glasses)
+	if(active && slot == slot_glasses_str)
 		user.AddOverlays(mob_overlay_bundle_parts, ATOM_ICON_CACHE_PROTECTED)
 	else
 		user.CutOverlays(mob_overlay_bundle_parts, ATOM_ICON_CACHE_ALL)

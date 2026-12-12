@@ -116,6 +116,7 @@
 	last_process_time = world.time
 
 /obj/structure/machinery/replicator/attack_hand(mob/user as mob)
+	. = ..()
 	interact(user)
 
 /obj/structure/machinery/replicator/proc/get_deciphered_hint(atom/spawn_path, arch_skill)

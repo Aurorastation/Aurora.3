@@ -17,6 +17,8 @@
 	var/flags_1 = NONE
 	///Intearaction flags
 	var/interaction_flags_atom = NONE
+	/// Simple physical controls usable by tails and coarse graspers.
+	var/allow_restricted_hand_interaction = FALSE
 
 	var/update_icon_on_init	= FALSE // Default to 'no'.
 
@@ -87,6 +89,11 @@
 	var/light_pixel_x
 	///y offset for dynamic lights on this atom
 	var/light_pixel_y
+
+	var/tmp/default_pixel_x
+	var/tmp/default_pixel_y
+	var/tmp/default_pixel_z
+	var/tmp/default_pixel_w
 
 	/*
 	 * EXTRA DESCRIPTIONS
@@ -198,6 +205,12 @@
 	ricocheting_projectile.set_angle(new_angle_s)
 	return TRUE
 
+/atom/proc/CanMoveOnto(atom/movable/mover, turf/target, height=1.5, direction = 0)
+	//Purpose: Determines if the object can move through this
+	//Uses regular limitations plus whatever we think is an exception for the purpose of
+	//moving up and down z levles
+	return CanPass(mover, target, height, 0)
+
 /**
  * Purpose: Determines if the object (or airflow) can pass this atom.
  * Called by: Movement, airflow.
@@ -225,7 +238,7 @@
 	return (!density || !height || air_group)
 
 /**
- * An atom we are buckled or is contained within us has tried to move.
+ * An atom we have buckled or is contained within us has tried to move.
  */
 /atom/proc/relaymove(mob/living/user, direction)
 	SHOULD_NOT_SLEEP(TRUE)

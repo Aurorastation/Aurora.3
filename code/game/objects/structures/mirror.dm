@@ -50,6 +50,7 @@
 	GLOB.entered_event.register(current_turf, reflection, TYPE_PROC_REF(/obj/effect/reflection, update_reflections))
 
 /obj/structure/mirror/attack_hand(mob/user as mob)
+	. = ..()
 	if(shattered)
 		return
 

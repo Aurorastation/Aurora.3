@@ -257,6 +257,8 @@
 	icon_state = "fireball"
 	damage = 20
 	damage_type = DAMAGE_BURN
+	damage_flags = DAMAGE_FLAG_FIRE
+	check_armor = FIRE
 
 /obj/projectile/magic/fireball/on_hit(atom/target, blocked, def_zone)
 	explosion(get_turf(target), 0, 0, 4, spreading = TRUE)

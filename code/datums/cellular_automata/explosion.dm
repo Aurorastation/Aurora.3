@@ -153,7 +153,7 @@
 				thing.explosion_throw(power, direction)
 			if(ismob(thing))
 				var/mob/affected_mob = thing
-				for(var/obj/item/held_item in list(affected_mob.l_hand, affected_mob.r_hand))
+				for(var/obj/item/held_item in affected_mob.get_held_items())
 					if(held_item && affected_mob.drop_from_inventory(held_item, in_turf))
 						held_item.explosion_throw(power, direction)
 

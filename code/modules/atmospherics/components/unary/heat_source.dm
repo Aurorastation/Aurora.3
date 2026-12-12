@@ -99,6 +99,7 @@
 	ui_interact(user)
 
 /obj/structure/machinery/atmospherics/unary/heater/attack_hand(mob/user as mob)
+	. = ..()
 	ui_interact(user)
 
 /obj/structure/machinery/atmospherics/unary/heater/ui_interact(mob/user, var/datum/tgui/ui)

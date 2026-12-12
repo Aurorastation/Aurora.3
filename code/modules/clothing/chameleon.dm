@@ -223,6 +223,7 @@
 /obj/item/clothing/head/helmet/chameleon
 	name = "standard helmet"
 	desc = "A standard helmet that upon closer inspection reveal a holographic cloaker that allows it to change its appearance. It seems to have a small dial on the inside."
+	maxhealth = 200
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
 	icon_state = "helm_generic"
 	item_state = "helm_generic"
@@ -543,8 +544,7 @@
 	update_icon()
 	if (ismob(src.loc))
 		var/mob/M = src.loc
-		M.update_inv_r_hand()
-		M.update_inv_l_hand()
+		M.update_inv_hands()
 
 /obj/item/gun/energy/chameleon/disguise(var/newtype)
 	var/obj/item/gun/copy = ..()
@@ -574,5 +574,4 @@
 	//so our overlays update.
 	if (ismob(src.loc))
 		var/mob/M = src.loc
-		M.update_inv_r_hand()
-		M.update_inv_l_hand()
+		M.update_inv_hands()

@@ -2,7 +2,7 @@
 	display_name = "fingerless gloves"
 	path = /obj/item/clothing/gloves/fingerless
 	cost = 1
-	slot = slot_gloves
+	slot = slot_gloves_str
 
 /datum/gear/gloves/fingerless_colour
 	display_name = "fingerless gloves (colourable)"
