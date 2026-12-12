@@ -29,7 +29,6 @@
 	},
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/external/heph_cyclops/starboard{
@@ -124,6 +123,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 24;
 	pixel_y = 6
 	},
@@ -193,6 +193,7 @@
 /area/shuttle/cyclops_shuttle)
 "bC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -506,6 +507,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -706,6 +708,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28
 	},
@@ -780,6 +783,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 5;
 	pixel_y = 28
 	},
@@ -1159,6 +1163,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -1371,6 +1376,7 @@
 /area/hephmining_ship/cyclops/cyclops_hangar)
 "mb" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -1493,6 +1499,7 @@
 /area/hephmining_ship/cyclops/cyclops_kitchen)
 "nc" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -5;
 	pixel_y = 28
 	},
@@ -1748,7 +1755,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/cyclops_shuttle/shuttle{
@@ -2730,6 +2736,7 @@
 /area/hephmining_ship/cyclops/cyclops/bathroom)
 "yC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -3423,7 +3430,6 @@
 "Dt" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -3522,6 +3528,7 @@
 /area/hephmining_ship/cyclops/cyclops_hangar)
 "Ev" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "freight_ship_sensor";
 	pixel_y = 26
@@ -4380,6 +4387,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/cyclops_shuttle/shuttle{
@@ -4806,7 +4814,6 @@
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	id_tag = "airlock_cyclops_hangar";
 	pixel_y = -28;
-	dir = 1;
 	name = "Cyclops Shuttle docking port controller";
 	frequency = 1380
 	},

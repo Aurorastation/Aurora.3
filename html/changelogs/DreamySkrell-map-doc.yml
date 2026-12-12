@@ -1,6 +1,0 @@
-
-author: DreamySkrell
-
-delete-after: True
-changes:
-  - rscadd: "Adds `/map_helper/map_doc_comment`."

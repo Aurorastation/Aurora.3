@@ -20,7 +20,7 @@ emp_act
 			playsound(src, SFX_BULLET_MISS, 75, TRUE)
 			return BULLET_ACT_FORCE_PIERCE
 
-	def_zone = check_zone(def_zone)
+	def_zone = check_zone(def_zone, src)
 	if(!has_organ(def_zone))
 		return BULLET_ACT_FORCE_PIERCE //if they don't have the organ in question then the projectile just passes by.
 
@@ -47,7 +47,7 @@ emp_act
 				hitting_projectile.do_embed(organ, hitting_projectile.last_hit_wound)
 
 /mob/living/carbon/human/stun_effect_act(var/stun_amount, var/agony_amount, var/damage_type, var/def_zone, var/used_weapon, var/damage_flags, var/check_armor)
-	var/obj/item/organ/external/affected = get_organ(check_zone(def_zone))
+	var/obj/item/organ/external/affected = get_organ(check_zone(def_zone, src))
 	var/siemens_coeff = get_siemens_coefficient_organ(affected)
 	var/obj/attack_source = used_weapon
 	var/stun_after_armor = stun_amount
@@ -69,16 +69,16 @@ emp_act
 			eye_blurry += min((rand(1,3) * (agony_amount/40)), 12)
 			confused = min(max(confused, 2 * (agony_amount/40)), 8)
 		if(BP_L_HAND, BP_R_HAND)
-			var/c_hand
-			if (def_zone == BP_L_HAND)
-				c_hand = l_hand
-			else
-				c_hand = r_hand
+			var/datum/inventory_slot/slot = held_item_slots[affected.limb_name]
+			if(!slot || !slot.holding)
+				return ..(stun_amount, agony_amount, def_zone, used_weapon, damage_flags)
 
-			if(c_hand && (stun_amount || agony_amount > 10))
+			var/obj/item/held = slot.holding
+
+			if(held && (stun_amount || agony_amount > 10))
 				msg_admin_attack("[src.name] ([src.ckey]) was disarmed by a stun effect (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)",ckey=key_name(src))
 
-				drop_from_inventory(c_hand)
+				drop_from_inventory(held)
 				if (affected.status & ORGAN_ROBOT)
 					visible_message("<b>[src]</b> drops what they were holding, their [affected.name] malfunctioning!")
 				else
@@ -105,20 +105,20 @@ emp_act
 	if(chassis_plating)
 		. -= chassis_plating
 	if(!def_zone)
-		def_zone = ran_zone()
+		def_zone = ran_zone(src)
 	if(!istype(def_zone))
-		def_zone = get_organ(check_zone(def_zone))
+		def_zone = get_organ(check_zone(def_zone, src))
 	if(!def_zone)
 		return
-	var/list/protective_gear = list(head, wear_mask, wear_suit, w_uniform, gloves, shoes)
+	var/list/protective_gear = list(head, wear_mask, wear_suit, pants, w_uniform, gloves, shoes)
 	for(var/obj/item/clothing/gear in protective_gear)
 		if(gear.accessories && length(gear.accessories))
 			for(var/obj/item/clothing/accessory/bling in gear.accessories)
-				if(bling.body_parts_covered & def_zone.body_part)
+				if(bling.damaged_clothes != CLOTHING_SHREDDED && (bling.body_parts_covered & def_zone.body_part))
 					var/armor = bling.GetComponent(/datum/component/armor)
 					if(armor)
 						. += armor
-		if(gear.body_parts_covered & def_zone.body_part)
+		if(gear.damaged_clothes != CLOTHING_SHREDDED && (gear.body_parts_covered & def_zone.body_part))
 			var/armor = gear.GetComponent(/datum/component/armor)
 			if(armor)
 				. += armor
@@ -142,7 +142,7 @@ emp_act
 // Returns a list of clothing that is currently covering def_zone.
 /mob/living/carbon/human/proc/get_clothing_list_organ(var/obj/item/organ/external/def_zone, var/type)
 	var/list/results = list()
-	var/list/clothing_items = list(head, wear_mask, wear_suit, w_uniform, gloves, shoes)
+	var/list/clothing_items = list(head, wear_mask, wear_suit, w_uniform, pants, gloves, shoes)
 	for(var/obj/item/clothing/C in clothing_items)
 		if(istype(C) && (C.body_parts_covered & def_zone.body_part))
 			results.Add(C)
@@ -176,8 +176,11 @@ emp_act
 
 /mob/living/carbon/human/check_shields(damage, atom/damage_source, mob/attacker, def_zone, attack_text = "the attack")
 	var/result = BULLET_ACT_HIT
-	for(var/obj/item/shield in list(l_hand, r_hand, wear_suit, back))
+	for(var/obj/item/shield in get_held_items() + list(wear_suit, back))
 		if(!shield)
+			continue
+		var/obj/item/clothing/garment = shield
+		if(istype(garment) && garment.damaged_clothes == CLOTHING_SHREDDED)
 			continue
 		var/is_on_back = FALSE
 		if(back && back == shield)
@@ -207,24 +210,23 @@ emp_act
 
 /mob/living/carbon/human/get_attack_victim(obj/item/I, mob/living/user, var/target_zone)
 	if(a_intent != I_HELP)
-		var/list/holding = list(get_active_hand() = 60, get_inactive_hand() = 40)
-		for(var/obj/item/grab/G in holding)
-			if(G.affecting && prob(holding[G]) && G.affecting != user)
-				visible_message(SPAN_WARNING("[src] repositions \the [G.affecting] to block \the [I]'s attack!"), SPAN_NOTICE("You reposition \the [G.affecting] to block \the [I]'s attack!"))
-				return G.affecting
+		var/active_hand = get_active_hand()
+		for(var/obj/item/grab/G as anything in get_active_grabs())
+			var/successful_block = active_hand == G ? 60 : 40
+			if(G.grabbed && prob(successful_block) && G.grabbed != user && G.has_grab_flags(GRAB_SHIELDS_YOU))
+				visible_message(SPAN_WARNING("[src] repositions \the [G.grabbed] to block \the [I]'s attack!"), SPAN_NOTICE("You reposition \the [G.grabbed] to block \the [I]'s attack!"))
+				return G.grabbed
 	return src
 
 /mob/living/carbon/human/resolve_item_attack(obj/item/I, mob/living/user, var/target_zone)
-	if(check_attack_throat(I, user, target_zone))
-		return null
+	for (var/obj/item/grab/grab as anything in grabbed_by)
+		if(grab.resolve_item_attack(user, I, target_zone))
+			return null
 
 	if(user == src) // Attacking yourself can't miss
 		return target_zone
 
 	var/hit_zone = get_zone_with_miss_chance(target_zone, src)
-
-	if(user == src) // Attacking yourself can't miss
-		target_zone = user.zone_sel.selecting
 
 	if(!hit_zone)
 		visible_message(SPAN_DANGER("[user] misses [src] with \the [I]!"))
@@ -371,9 +373,9 @@ emp_act
 		var/zone
 		if (istype(O.throwing?.thrower?.resolve(), /mob/living))
 			var/mob/living/L = O.throwing?.thrower?.resolve()
-			zone = check_zone(L.zone_sel.selecting)
+			zone = check_zone(L.zone_sel.selecting, src)
 		else
-			zone = ran_zone(BP_CHEST,75)	//Hits a random part of the body, geared towards the chest
+			zone = ran_zone(src,BP_CHEST,75)	//Hits a random part of the body, geared towards the chest
 
 		//check if we hit
 		var/miss_chance = 15
@@ -501,11 +503,9 @@ emp_act
 		rig.take_hit(damage)
 
 	// We may also be taking a suit breach.
-	if(!wear_suit) return
-	if(!istype(wear_suit,/obj/item/clothing/suit/space)) return
-	var/obj/item/clothing/suit/space/SS = wear_suit
-	var/penetrated_dam = max(0,(damage - SS.breach_threshold))
-	if(penetrated_dam) SS.create_breaches(damtype, penetrated_dam)
+	var/obj/item/clothing/suit/space/suit = wear_suit
+	if(istype(suit))
+		suit.create_breaches(damtype, damage)
 
 /mob/living/carbon/human/reagent_permeability()
 	var/perm = 0
@@ -542,47 +542,6 @@ emp_act
 		perm += perm_by_part[part]
 
 	return perm
-
-/mob/living/carbon/human/proc/grabbedby(mob/living/carbon/human/user,var/supress_message = 0)
-	if(user == src || anchored)
-		return 0
-	if(user.is_pacified())
-		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [src]!"))
-		return 0
-
-	for(var/obj/item/grab/G in user.grabbed_by)
-		if(G.assailant == user)
-			to_chat(user, SPAN_NOTICE("You already grabbed [src]."))
-			return
-
-	if (!attempt_grab(user))
-		return
-	if(!user.pay_grab_cost())
-		return
-
-	if(src.w_uniform)
-		src.w_uniform.add_fingerprint(src)
-
-	var/obj/item/grab/G = new /obj/item/grab(user, user, src)
-	if(buckled_to)
-		to_chat(user, SPAN_NOTICE("You cannot grab [src], [get_pronoun("he")] [get_pronoun("is")] buckled in!"))
-	if(!G)	//the grab will delete itself in New if affecting is anchored
-		return
-	user.put_in_active_hand(G)
-	G.synch()
-	LAssailant = WEAKREF(user)
-
-	user.do_attack_animation(src)
-	playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
-	if(user.gloves && istype(user.gloves,/obj/item/clothing/gloves/force/syndicate)) //only antag gloves can do this for now
-		G.state = GRAB_AGGRESSIVE
-		G.icon_state = "grabbed1"
-		G.hud.icon_state = "reinforce1"
-		G.last_action = world.time
-		visible_message(SPAN_WARNING("[user] gets a strong grip on [src]!"))
-		return 1
-	visible_message(SPAN_WARNING("[user] has grabbed [src] passively!"))
-	return 1
 
 /mob/living/carbon/human/set_on_fire()
 	..()

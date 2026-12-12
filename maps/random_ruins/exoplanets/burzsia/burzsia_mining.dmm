@@ -261,6 +261,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -9
 	},
@@ -898,6 +899,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 22;
 	pixel_x = 28
 	},
@@ -1650,11 +1652,11 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -6
 	},
@@ -1978,7 +1980,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/external/burzsia_mining,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 28
 	},

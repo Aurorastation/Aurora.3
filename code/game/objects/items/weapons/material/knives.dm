@@ -29,9 +29,6 @@
 
 /obj/item/material/knife/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(active == 1)
-		var/mob/living/carbon/carbon_target = target_mob
-		if(istype(carbon_target) && carbon_target.check_attack_throat(src, user, target_zone))
-			return
 		if(target_zone != BP_EYES || target_mob.eyes_protected(src, FALSE))
 			return ..()
 		if((user.is_clumsy()) && prob(50))
@@ -143,8 +140,8 @@
 	icon_state = "butterfly"
 	item_state = null
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_knives.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_knives.dmi',
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_knives.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_knives.dmi',
 		)
 	hitsound = null
 	active = 0
