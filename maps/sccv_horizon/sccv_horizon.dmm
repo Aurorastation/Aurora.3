@@ -5442,9 +5442,9 @@
 /obj/structure/machinery/door/window/westright{
 	name = "Oxygen Supplies Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/mining,
 /obj/effect/map_effect/marker/access/req_one/cargo,
 /obj/effect/map_effect/marker/access/req_one/bridge_crew,
+/obj/effect/map_effect/marker/access/req_one/mining,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/mining_main/refinery)
 "aIt" = (
@@ -75808,13 +75808,13 @@
 /obj/structure/machinery/door/window/westleft{
 	name = "Oxygen Supplies Access"
 	},
-/obj/effect/map_effect/marker/access/req_all/mining,
 /obj/structure/machinery/camera/network/supply{
 	c_tag = "Operations - Mining Entrance";
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_one/cargo,
 /obj/effect/map_effect/marker/access/req_one/bridge_crew,
+/obj/effect/map_effect/marker/access/req_one/mining,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/operations/mining_main/refinery)
 "jId" = (
