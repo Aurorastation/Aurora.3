@@ -30,6 +30,7 @@
 /obj/item/clothing/mask/surgical
 	name = "surgical mask"
 	desc = "A surgical mask designed to help prevent the spread of diseases."
+	maxhealth = 75
 	icon_state = "surgical"
 	item_state = "surgical"
 	w_class = WEIGHT_CLASS_SMALL
@@ -118,6 +119,7 @@
 	desc = "A rubber pig mask."
 	icon_state = "pig"
 	item_state = "pig"
+	default_material = MATERIAL_RUBBER
 	flags_inv = HIDEFACE|BLOCKHAIR
 	w_class = WEIGHT_CLASS_SMALL
 	siemens_coefficient = 0.9

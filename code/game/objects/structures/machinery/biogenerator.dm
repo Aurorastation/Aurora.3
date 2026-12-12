@@ -466,6 +466,11 @@ CONSTRUCTION
 	object = /obj/item/stack/material/cloth
 	cost = 50
 
+/singleton/biorecipe/construction/rubber
+	name = "Rubber"
+	object = /obj/item/stack/material/rubber
+	cost = 50
+
 /singleton/biorecipe/construction/cardboard
 	name = "Cardboard"
 	object = /obj/item/stack/material/cardboard

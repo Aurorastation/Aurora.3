@@ -82,6 +82,33 @@
 	attached_radio.flip_attached_side(usr)
 
 /obj/item/clothing/attackby(obj/item/attacking_item, mob/user)
+	if(damaged_clothes != CLOTHING_PRISTINE && get_repair_maxhealth())
+		var/can_repair = FALSE
+		if(istype(attacking_item, /obj/item/stack/material))
+			var/repair_material = material?.stack_type ? material.type : MATERIAL_CLOTH
+			var/singleton/material/stack_material = attacking_item.get_material()
+			can_repair = stack_material?.type == repair_material
+		else if(istype(attacking_item, /obj/item/paper))
+			var/singleton/material/paper_material = attacking_item.get_material()
+			var/singleton/material/garment_material = material ? material : SSmaterials.get_material_by_id(default_material, FALSE)
+			can_repair = paper_material?.type == MATERIAL_PAPER && garment_material?.type == MATERIAL_PAPER
+		if(can_repair)
+			if(damaged_clothes == CLOTHING_SHREDDED)
+				INVOKE_ASYNC(src, PROC_REF(repair_shredded_clothing), attacking_item, user)
+			else
+				mend_clothing(attacking_item, user, 1)
+			return TRUE
+
+	if(tearable && !material && user.a_intent == I_HURT && is_sharp(attacking_item) && !attacking_item.noslice)
+		if(length(contents))
+			to_chat(user, SPAN_WARNING("Empty \the [src] and remove its attachments first."))
+			return TRUE
+		if(!isturf(loc) && !(src in user.get_inactive_held_items()))
+			to_chat(user, SPAN_WARNING("Hold \the [src] or place it on the ground first."))
+			return TRUE
+		INVOKE_ASYNC(src, PROC_REF(tear_into_strips), attacking_item, user)
+		return TRUE
+
 	if(istype(attacking_item, /obj/item/radio/headset/wrist/clip))
 		var/obj/item/radio/headset/wrist/clip/radio = attacking_item
 		if(!(ACCESSORY_SLOT_RADIO in valid_accessory_slots))
@@ -298,3 +325,47 @@
 	if(LAZYLEN(accessories))
 		for(var/obj/item/clothing/accessory/A in accessories)
 			A.emp_act(severity)
+
+/obj/item/clothing/proc/tear_into_strips(obj/item/tool, mob/user)
+	var/atom/start_loc = loc
+	user.visible_message(SPAN_NOTICE("\The [user] begins tearing \the [src] into strips."))
+	if(!do_after(user, 5 SECONDS, src) || QDELETED(src) || loc != start_loc)
+		return
+	if(length(contents) || user.get_active_hand() != tool || (!isturf(loc) && !(src in user.get_inactive_held_items())))
+		return
+	var/singleton/material/textile = SSmaterials.get_material_by_id(default_material)
+	var/stack_type = textile?.stack_type
+	if(!stack_type)
+		return
+	new stack_type(get_turf(src), 1)
+	user.visible_message(SPAN_NOTICE("\The [user] tears \the [src] into strips."))
+	qdel(src)
+
+/obj/item/clothing/proc/repair_shredded_clothing(obj/item/repair_item, mob/user)
+	if(damaged_clothes != CLOTHING_SHREDDED || QDELETED(repair_item) || user.get_active_hand() != repair_item)
+		return
+	var/obj/item/stack/material/repair_stack = repair_item
+	var/units = istype(repair_stack) ? 3 : 1
+	if(istype(repair_stack) && repair_stack.get_amount() < units)
+		to_chat(user, SPAN_WARNING("You need three units of [repair_stack.name] to mend \the [src]."))
+		return
+	to_chat(user, SPAN_NOTICE("You begin mending \the [src]."))
+	if(!do_after(user, 6 SECONDS, src, DO_UNIQUE))
+		return
+	if(QDELETED(src) || QDELETED(repair_item) || damaged_clothes != CLOTHING_SHREDDED || user.get_active_hand() != repair_item)
+		return
+	mend_clothing(repair_item, user, units)
+
+/obj/item/clothing/proc/mend_clothing(obj/item/repair_item, mob/user, units)
+	var/repair_maxhealth = get_repair_maxhealth()
+	if(!repair_maxhealth)
+		return
+	var/obj/item/stack/material/repair_stack = repair_item
+	if(istype(repair_stack))
+		if(!repair_stack.use(units))
+			return
+	else
+		qdel(repair_item)
+	health = repair_maxhealth
+	update_health()
+	to_chat(user, SPAN_NOTICE("You mend \the [src]."))

@@ -3,6 +3,7 @@
 	name = "insulated gloves"
 	icon_state = "yellow"
 	item_state = "yellow"
+	default_material = MATERIAL_RUBBER
 	siemens_coefficient = 0
 	permeability_coefficient = 0.05
 	drop_sound = 'sound/items/drop/rubber.ogg'
@@ -23,6 +24,7 @@
 	desc = "These work gloves are thick and fire-resistant."
 	icon_state = "black"
 	item_state = "black"
+	default_material = MATERIAL_LEATHER
 	siemens_coefficient = 0.50
 	permeability_coefficient = 0.05
 
@@ -30,6 +32,7 @@
 	min_cold_protection_temperature = GLOVES_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = HANDS
 	max_heat_protection_temperature = GLOVES_MAX_HEAT_PROTECTION_TEMPERATURE
+	fire_armor = 10
 
 /obj/item/clothing/gloves/orange
 	name = "orange gloves"
@@ -178,6 +181,7 @@
 	icon_state = "black_leather"
 	item_state = "black_leather"
 	contained_sprite = TRUE
+	default_material = MATERIAL_LEATHER
 
 /obj/item/clothing/gloves/black_leather/unathi
 	name = "black unathi leather gloves"

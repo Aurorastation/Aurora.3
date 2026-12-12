@@ -166,6 +166,7 @@
 	icon_state = "pelt"
 	item_state = "pelt"
 	contained_sprite = TRUE
+	default_material = MATERIAL_HIDE
 	desc_extended = "Tajara under the worship of Ma'ta'ke have a less celebratory and less ritualistic wedding ceremony, instead having a simple meeting between families with a \
 	clergyman to proclaim the lovers \"Zrrazhil Ekrratul\" (Continuation of the families), named for the simple notion of propagating the blood of the families involved."
 

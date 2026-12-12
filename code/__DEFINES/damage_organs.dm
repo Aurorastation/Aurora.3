@@ -24,6 +24,7 @@
 #define DAMAGE_FLAG_BIO       64
 #define DAMAGE_FLAG_PSIONIC   128
 #define DAMAGE_FLAG_IGNORE_PROSTHETICS 256 // Ignores prosthetics when applying damage, for things like radiation poisoning and toxins.
+#define DAMAGE_FLAG_FIRE      512 // Open flames and lava, distinct from lasers and other burns.
 
 #define STUN      "stun"
 #define WEAKEN    "weaken"

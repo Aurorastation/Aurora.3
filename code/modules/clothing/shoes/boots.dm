@@ -1,10 +1,12 @@
 /obj/item/clothing/shoes/jackboots
 	name = "jackboots"
 	desc = "Tall synthleather boots with an artificial shine."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
 	contained_sprite = TRUE
 	icon_state = "jackboots"
 	item_state = "jackboots"
+	default_material = MATERIAL_LEATHER
 	force = 3
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -57,10 +59,12 @@
 /obj/item/clothing/shoes/workboots
 	name = "workboots"
 	desc = "A pair of steel-toed work boots designed for use in industrial settings. Safety first."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
 	contained_sprite = TRUE
 	icon_state = "workboots"
 	item_state = "workboots"
+	default_material = MATERIAL_LEATHER
 	force = 3
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -130,6 +134,7 @@
 /obj/item/clothing/shoes/combat //basic syndicate combat boots for nuke ops and mob corpses
 	name = "combat boots"
 	desc = "High speed, low drag combat boots."
+	maxhealth = 275
 	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
 	icon_state = "combat"
 	item_state = "combat"
@@ -163,6 +168,7 @@
 	contained_sprite = TRUE
 	icon_state = "winterboots"
 	item_state = "winterboots"
+	default_material = MATERIAL_LEATHER
 	cold_protection = FEET|LEGS
 	min_cold_protection_temperature = WINTER_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = FEET|LEGS

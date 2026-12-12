@@ -11,6 +11,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 	slot_flags = SLOT_PANTS
 	contained_sprite = TRUE
 	body_parts_covered = LOWER_TORSO | LEGS
+	tearable = TRUE
 	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_PA
 	gender = PLURAL // some pants vs. a skirt
 	valid_accessory_slots = list(ACCESSORY_SLOT_PANTS)
@@ -102,6 +103,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/tacticool
 	name = "tacticool pants"
 	desc = "A pair of rugged camo pants. Pairs well with canned rations and an SKS."
+	maxhealth = 220
 	icon_state = "tacticoolpants"
 	item_state = "tacticoolpants"
 
@@ -118,6 +120,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/jeans
 	name = "jeans"
 	desc = "A nondescript pair of tough blue jeans."
+	maxhealth = 220
 	icon_state = "jeans"
 	item_state = "jeans"
 

@@ -89,6 +89,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 /obj/item/clothing/head/helmet/bucket
 	name = "bucket helmet"
 	desc = "It's a bucket with a large hole cut into it.  You could wear it on your head."
+	maxhealth = 200
 	flags_inv = HIDEEARS|HIDEEYES|BLOCKHAIR
 	icon = 'icons/obj/item/clothing/material_armor.dmi'
 	item_icons = list(
@@ -128,6 +129,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 
 /obj/item/clothing/head/helmet/material
 	name = "helmet"
+	maxhealth = null
 	flags_inv = HIDEEARS|HIDEEYES|BLOCKHAIR
 	default_material = MATERIAL_STEEL
 	has_storage = FALSE

@@ -226,3 +226,9 @@ ABSTRACT_TYPE(/obj/effect/decal/cleanable/greenglow/radioactive)
 	anchored = TRUE
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "acid_puddle"
+
+/obj/effect/decal/cleanable/clothing_shreds
+	name = "clothing shreds"
+	desc = "The shredded remains of a garment."
+	icon_state = "shreds"
+	gender = PLURAL

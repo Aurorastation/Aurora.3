@@ -135,6 +135,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 /obj/item/clothing/head/cardborg
 	name = "cardborg helmet"
 	desc = "A helmet made out of a box."
+	default_material = MATERIAL_CARDBOARD
 	icon_state = "cardborg_h"
 	item_state = "cardborg_h"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE
@@ -382,6 +383,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 /obj/item/clothing/head/sunflower_crown
 	name = "sunflower crown"
 	desc = "A flower crown weaved with sunflowers."
+	maxhealth = 60
 	icon_state = "sunflower_crown"
 	item_state = "sunflower_crown"
 	body_parts_covered = 0
@@ -391,6 +393,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 /obj/item/clothing/head/lavender_crown
 	name = "harebell crown"
 	desc = "A flower crown weaved with harebells."
+	maxhealth = 60
 	icon_state = "lavender_crown"
 	item_state = "lavender_crown"
 	body_parts_covered = 0
@@ -400,6 +403,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 /obj/item/clothing/head/poppy_crown
 	name = "poppy crown"
 	desc = "A flower crown weaved with poppies."
+	maxhealth = 60
 	icon_state = "poppy_crown"
 	item_state = "poppy_crown"
 	body_parts_covered = 0
@@ -424,6 +428,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 /obj/item/clothing/head/papersack
 	name = "paper sack hat"
 	desc = "A paper sack with crude holes cut out for eyes. Useful for hiding one's identity or ugliness."
+	default_material = MATERIAL_PAPER
 	icon_state = "papersack"
 	flags_inv = BLOCKHEADHAIR
 

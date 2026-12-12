@@ -64,6 +64,7 @@
 	contained_sprite = TRUE
 	icon_state = "galoshes"
 	item_state = "galoshes"
+	default_material = MATERIAL_RUBBER
 	permeability_coefficient = 0.05
 	item_flags = ITEM_FLAG_NO_SLIP
 	slowdown = 0.5

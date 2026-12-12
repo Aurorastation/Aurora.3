@@ -1,0 +1,12 @@
+author: GeneralCamo
+delete-after: True
+changes:
+  - rscadd: "Clothing now has durability based on its material and construction, including crafted clothing."
+  - imageadd: "Heavily damaged clothing now shows tears and scuffs on the ground, in inventory, and while worn."
+  - rscadd: "Clothing and armor shred at zero durability. Repair them to restore their benefits. Major explosions and extended fires can destroy clothing outright."
+  - rscadd: "You can mend damaged clothing with cloth or use a sharp tool on harm intent to cut eligible uniforms and pants into strips."
+  - rscadd: "Fire can damage exposed clothing and other objects when they get hot enough. Continued fire exposure can burn shredded clothing to ash. Heat-rated outer layers can shield clothing underneath."
+  - code_imp: "Added DAMAGE_FLAG_FIRE so damage from flames and lava uses fire armor separately from lasers and other energy damage."
+  - rscadd: "Duct tape temporarily seals the largest open breach in a spacesuit. Later damage can reopen the patch, and welding or sheets are still needed for a permanent repair."
+  - bugfix: "Spacesuits now apply their breach threshold once per hit and use the actual ambient pressure when calculating protection."
+  - bugfix: "Worn pants now provide armor to the body parts they cover."

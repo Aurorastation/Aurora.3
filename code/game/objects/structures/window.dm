@@ -12,6 +12,7 @@
 	atom_flags = ATOM_FLAG_CHECKS_BORDER
 	obj_flags = OBJ_FLAG_ROTATABLE|OBJ_FLAG_MOVES_UNSUPPORTED
 	maxhealth = OBJECT_HEALTH_FRAGILE
+	uses_material_fire_damage = FALSE
 	hitsound = 'sound/effects/glass_hit.ogg'
 	supports_painting = TRUE
 
@@ -348,10 +349,10 @@
 		M.apply_damage(7, damtype, def_zone, used_weapon = src)
 		hit(10)
 
-/obj/structure/window/proc/hit(var/damage, var/sound_effect = 1)
+/obj/structure/window/proc/hit(var/damage, var/sound_effect = 1, damage_flags, damage_type)
 	if(reinf)
 		damage *= 0.5
-	add_damage(damage)
+	add_damage(damage, damage_flags, damage_type)
 
 /obj/structure/window/proc/dismantle_window()
 	if(dir == SOUTHWEST)
@@ -422,7 +423,7 @@
 
 /obj/structure/window/fire_act(exposed_temperature, exposed_volume)
 	if(exposed_temperature > maximal_heat)
-		hit(damage_per_fire_tick, 0)
+		hit(damage_per_fire_tick, 0, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 	..()
 
 /********** Glass and Glass Panes **********/

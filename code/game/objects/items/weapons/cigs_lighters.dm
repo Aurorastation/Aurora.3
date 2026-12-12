@@ -19,6 +19,11 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/flame/isFlameSource()
 	return lit
 
+/obj/item/flame/damage_flags()
+	. = ..()
+	if(lit && damtype == DAMAGE_BURN)
+		. |= DAMAGE_FLAG_FIRE
+
 ///////////
 //MATCHES//
 ///////////

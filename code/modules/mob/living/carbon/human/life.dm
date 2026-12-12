@@ -151,7 +151,7 @@
 	else
 		// Otherwise calculate how much of that absolute pressure difference affects us, can be 0 to 1 (equals 0% to 100%).
 		// This is our relative difference.
-		pressure_difference *= get_pressure_weakness()
+		pressure_difference *= get_pressure_weakness(pressure)
 
 	// The difference is always positive to avoid extra calculations.
 	// Apply the relative difference on a standard atmosphere to get the final result.
@@ -1506,6 +1506,24 @@
 	if (thermal_protection < 1 && bodytemperature < burn_temperature)
 		var/temperature_increase = round(BODYTEMP_HEATING_MAX * (1 - thermal_protection) * seconds_per_tick, 1)
 		bodytemperature = min(bodytemperature + temperature_increase, burn_temperature)
+
+	apply_worn_fire_exposure(burn_temperature, seconds_per_tick)
+
+/mob/living/carbon/human/proc/apply_worn_fire_exposure(burn_temperature, seconds_per_tick, exposed_parts = NONE)
+	var/shielded_parts = NONE
+	for(var/obj/item/clothing/outer_layer in list(head, wear_suit))
+		if(outer_layer.max_heat_protection_temperature >= burn_temperature)
+			shielded_parts |= outer_layer.heat_protection
+
+	for(var/obj/item/clothing/garment as anything in get_equipped_items())
+		if(!istype(garment))
+			continue
+		var/coverage = garment.body_parts_covered
+		if(exposed_parts && !(coverage & exposed_parts))
+			continue
+		if(garment != head && garment != wear_suit && coverage && (coverage & shielded_parts) == coverage)
+			continue
+		garment.apply_fire_exposure(burn_temperature, seconds_per_tick)
 
 /mob/living/carbon/human/rejuvenate()
 	restore_blood()

@@ -35,6 +35,8 @@
 	var/noslice = FALSE
 	/// The armor of this object, turned into an armor component.
 	var/list/armor
+	/// Whether ambient fire damages this object's health through its material's melting point.
+	var/uses_material_fire_damage = TRUE
 	/// Set to TRUE when shocked by the tesla ball, to not repeatedly shock the object.
 	var/being_shocked = FALSE
 

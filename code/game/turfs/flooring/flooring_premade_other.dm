@@ -1,4 +1,6 @@
 
+#define LAVA_EXPOSURE_TEMPERATURE 5000
+
 /turf/simulated/floor/airless/lava
 	name = "lava"
 	icon = 'icons/turf/flooring/lava.dmi'
@@ -26,7 +28,10 @@
 				target_zone = pick(BP_L_FOOT, BP_R_FOOT, BP_L_LEG, BP_R_LEG)
 
 	//Try to apply the damage
-			var/success = L.apply_damage(50, DAMAGE_BURN, target_zone, used_weapon = src, armor_pen = 50)
+			if(ishuman(L))
+				var/mob/living/carbon/human/wearer = L
+				wearer.apply_worn_fire_exposure(LAVA_EXPOSURE_TEMPERATURE, 1, L.lying ? NONE : (LEGS | FEET))
+			var/success = L.apply_damage(50, DAMAGE_BURN, target_zone, used_weapon = src, damage_flags = DAMAGE_FLAG_FIRE, armor_pen = 50)
 	//Apply weakness, so the victim doesn't walk into more lava
 			L.Weaken(10)
 			L.IgniteMob(3)
@@ -49,7 +54,11 @@
 										SPAN_WARNING(FONT_LARGE(SPAN_DANGER("You step on \the [src], feel instant pain, and the skin on your [organ.name] begins to burn away!"))),
 										SPAN_WARNING("<b>You instant pain, and the skin on your [organ.name] begins to burn away!</b>"))
 		return TRUE
-	..()
+	. = ..()
+	if(!QDELETED(AM) && AM.loc == src && isitem(AM) && !has_lattice())
+		AM.fire_act(LAVA_EXPOSURE_TEMPERATURE)
+
+#undef LAVA_EXPOSURE_TEMPERATURE
 
 /turf/simulated/floor/airless/lava/Exited(atom/movable/AM, atom/newloc)
 	if(has_lattice())	// Should prevent people above lava from seeing messages about exiting it.

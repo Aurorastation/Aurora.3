@@ -54,6 +54,7 @@
 	desc = "A cheap rubber chicken costume."
 	icon_state = "chickensuit"
 	item_state = "chickensuit"
+	default_material = MATERIAL_RUBBER
 	body_parts_covered = UPPER_TORSO|ARMS|LOWER_TORSO|LEGS|FEET
 	flags_inv = HIDESHOES|HIDEJUMPSUIT
 	siemens_coefficient = 1.5
@@ -71,6 +72,7 @@
 /obj/item/clothing/suit/cardborg
 	name = "cardborg suit"
 	desc = "An ordinary cardboard box with holes cut in the sides."
+	default_material = MATERIAL_CARDBOARD
 	icon_state = "cardborg"
 	item_state = "cardborg"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
@@ -110,6 +112,7 @@
 	desc = "A long, thick black leather coat."
 	icon_state = "leathercoat_alt"
 	item_state = "leathercoat_alt"
+	default_material = MATERIAL_LEATHER
 	body_parts_covered = UPPER_TORSO|ARMS
 	cold_protection = UPPER_TORSO|ARMS
 	min_cold_protection_temperature = LIGHT_MIN_COLD_PROTECTION_TEMPERATURE
@@ -128,6 +131,7 @@
 	desc = "A thick, well-worn WW2 leather bomber jacket."
 	icon_state = "bomber"
 	item_state = "bomber"
+	default_material = MATERIAL_LEATHER
 	body_parts_covered = UPPER_TORSO|ARMS
 	cold_protection = UPPER_TORSO|ARMS
 	min_cold_protection_temperature = MODERATE_MIN_COLD_PROTECTION_TEMPERATURE
@@ -138,6 +142,7 @@
 	desc = "A black leather coat."
 	icon_state = "leather_jacket"
 	item_state = "leather_jacket"
+	default_material = MATERIAL_LEATHER
 	body_parts_covered = UPPER_TORSO|ARMS
 	cold_protection = UPPER_TORSO|ARMS
 	min_cold_protection_temperature = LIGHT_MIN_COLD_PROTECTION_TEMPERATURE
@@ -151,6 +156,7 @@
 	desc = "A black leather vest."
 	icon_state = "leather_jacket_sleeveless"
 	item_state = "leather_jacket_sleeveless"
+	default_material = MATERIAL_LEATHER
 	body_parts_covered = UPPER_TORSO
 
 /obj/item/clothing/suit/storage/toggle/leather_jacket/biker
@@ -172,6 +178,7 @@
 	desc = "A sophisticated, stylish leather jacket. It doesn't look cheap."
 	icon_state = "designer_jacket"
 	item_state = "designer_jacket"
+	default_material = MATERIAL_LEATHER_FINE
 
 /obj/item/clothing/suit/storage/toggle/leather_jacket/designer/black
 	icon_state = "blackdesigner_jacket"

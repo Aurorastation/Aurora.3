@@ -13,6 +13,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/pj)
 	icon_state = "harness"
 	worn_state = "harness"
 	item_state = "w_suit"
+	default_material = MATERIAL_LEATHER
 	body_parts_covered = 0
 	species_restricted = null
 	sprite_sheets = list(
@@ -439,6 +440,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 /obj/item/clothing/under/medical_gown
 	name = "medical gown"
 	desc = "A loose piece of clothing, commonly worn by medical patients."
+	maxhealth = 150
 	icon_state = "medicalgown"
 	item_state = "medicalgown"
 	has_sensor = SUIT_LOCKED_SENSORS
@@ -615,12 +617,16 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 
 /obj/item/clothing/under/xanu
 	name = "xanu armed forces fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by enlisted personnel of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by enlisted personnel of the All-Xanu Armed Forces."
+	maxhealth = 240
 	icon = 'icons/obj/item/clothing/under/human/coc/xanu.dmi'
 	icon_state = "xanu"
 	item_state = "xanu"
 	contained_sprite = TRUE
 	siemens_coefficient = 0.5
+	heat_protection = UPPER_TORSO | LOWER_TORSO | ARMS | LEGS
+	max_heat_protection_temperature = 1000
+	fire_armor = 10
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
 		BULLET = ARMOR_BALLISTIC_MINOR,
@@ -629,25 +635,25 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 
 /obj/item/clothing/under/xanu/med
 	name = "xanu armed forces medic fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by medics of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by medics of the All-Xanu Armed Forces."
 	icon_state = "xanu_med"
 	item_state = "xanu_med"
 
 /obj/item/clothing/under/xanu/engi
 	name = "xanu armed forces engineer fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by engineers of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by engineers of the All-Xanu Armed Forces."
 	icon_state = "xanu_engi"
 	item_state = "xanu_engi"
 
 /obj/item/clothing/under/xanu/maa
 	name = "xanu armed forces master-at-arms fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by masters-at-arms of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by masters-at-arms of the All-Xanu Armed Forces."
 	icon_state = "xanu_maa"
 	item_state = "xanu_maa"
 
 /obj/item/clothing/under/xanu/pilot
 	name = "xanu armed forces pilot fatigues"
-	desc = "Fireproof, kevlar-reinforced combat fatigues used by pilots of the All-Xanu Armed Forces."
+	desc = "Fire-resistant, Kevlar-reinforced combat fatigues used by pilots of the All-Xanu Armed Forces."
 	icon_state = "xanu_pilot"
 	item_state = "xanu_pilot"
 
@@ -749,6 +755,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 /obj/item/clothing/under/himeo
 	name = "himean planetary guard fatigues"
 	desc = "Reinforced synthetic fibres make up the bulk of this Himean planetary guard uniform, with hard plastic pads around the joints."
+	maxhealth = 240
 	icon = 'icons/obj/item/clothing/under/human/coc/himeo_military.dmi'
 	icon_state = "himeo_fatigues"
 	item_state = "himeo_fatigues"

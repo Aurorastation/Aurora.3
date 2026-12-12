@@ -70,6 +70,11 @@
 
 	persistent_objects_expiration_time_days = 180
 
+/obj/item/paper/get_material()
+	if(paper_like)
+		return GET_SINGLETON(MATERIAL_PAPER)
+	return ..()
+
 /obj/item/paper/Destroy()
 	info = null
 	info_links = null

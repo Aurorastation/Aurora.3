@@ -110,15 +110,15 @@ emp_act
 		def_zone = get_organ(check_zone(def_zone, src))
 	if(!def_zone)
 		return
-	var/list/protective_gear = list(head, wear_mask, wear_suit, w_uniform, gloves, shoes)
+	var/list/protective_gear = list(head, wear_mask, wear_suit, pants, w_uniform, gloves, shoes)
 	for(var/obj/item/clothing/gear in protective_gear)
 		if(gear.accessories && length(gear.accessories))
 			for(var/obj/item/clothing/accessory/bling in gear.accessories)
-				if(bling.body_parts_covered & def_zone.body_part)
+				if(bling.damaged_clothes != CLOTHING_SHREDDED && (bling.body_parts_covered & def_zone.body_part))
 					var/armor = bling.GetComponent(/datum/component/armor)
 					if(armor)
 						. += armor
-		if(gear.body_parts_covered & def_zone.body_part)
+		if(gear.damaged_clothes != CLOTHING_SHREDDED && (gear.body_parts_covered & def_zone.body_part))
 			var/armor = gear.GetComponent(/datum/component/armor)
 			if(armor)
 				. += armor
@@ -142,7 +142,7 @@ emp_act
 // Returns a list of clothing that is currently covering def_zone.
 /mob/living/carbon/human/proc/get_clothing_list_organ(var/obj/item/organ/external/def_zone, var/type)
 	var/list/results = list()
-	var/list/clothing_items = list(head, wear_mask, wear_suit, w_uniform, gloves, shoes)
+	var/list/clothing_items = list(head, wear_mask, wear_suit, w_uniform, pants, gloves, shoes)
 	for(var/obj/item/clothing/C in clothing_items)
 		if(istype(C) && (C.body_parts_covered & def_zone.body_part))
 			results.Add(C)
@@ -178,6 +178,9 @@ emp_act
 	var/result = BULLET_ACT_HIT
 	for(var/obj/item/shield in get_held_items() + list(wear_suit, back))
 		if(!shield)
+			continue
+		var/obj/item/clothing/garment = shield
+		if(istype(garment) && garment.damaged_clothes == CLOTHING_SHREDDED)
 			continue
 		var/is_on_back = FALSE
 		if(back && back == shield)
@@ -500,11 +503,9 @@ emp_act
 		rig.take_hit(damage)
 
 	// We may also be taking a suit breach.
-	if(!wear_suit) return
-	if(!istype(wear_suit,/obj/item/clothing/suit/space)) return
-	var/obj/item/clothing/suit/space/SS = wear_suit
-	var/penetrated_dam = max(0,(damage - SS.breach_threshold))
-	if(penetrated_dam) SS.create_breaches(damtype, penetrated_dam)
+	var/obj/item/clothing/suit/space/suit = wear_suit
+	if(istype(suit))
+		suit.create_breaches(damtype, damage)
 
 /mob/living/carbon/human/reagent_permeability()
 	var/perm = 0

@@ -166,6 +166,7 @@
 	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	name = "corporate armor plate"
 	desc = "A particularly light-weight armor plate in stylish corporate black. Unfortunately, not very good if you hold it with your hands."
+	maxhealth = 275
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "plate_sec"
 	item_state = "plate_sec"
@@ -265,6 +266,7 @@
 /obj/item/clothing/accessory/armor_plate/heavy
 	name = "heavy armor plate"
 	desc = "A heavy and menacing armor plate. Tan armor plates went out of style centuries ago!"
+	maxhealth = 350
 	icon_state = "plate_heavy"
 	item_state = "plate_heavy"
 	armor = list(
