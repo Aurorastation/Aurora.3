@@ -21,7 +21,7 @@
 	to_chat(user, SPAN_NOTICE("You query your internal diagnostics system and gather some information."))
 	open_diagnostics(user)
 
-/obj/item/organ/internal/machine/internal_diagnostics/proc/open_diagnostics(mob/user)
+/obj/item/organ/internal/machine/internal_diagnostics/proc/open_diagnostics(mob/user, obj/item/access_cable/connection)
 	if(!ishuman(user))
 		return
 
@@ -31,5 +31,9 @@
 
 	var/mob/living/carbon/human/human = user
 
-	var/datum/tgui_module/ipc_diagnostic/diagnostic = new(human, owner)
+	var/datum/tgui_module/ipc_diagnostic/diagnostic
+	if(connection)
+		diagnostic = new /datum/tgui_module/ipc_diagnostic/cable(human, owner, connection)
+	else
+		diagnostic = new(human, owner)
 	diagnostic.ui_interact(user)

@@ -52,21 +52,6 @@
 		surgery_planner = new
 	return surgery_planner
 
-/datum/computer_file/program/robotics/proc/get_patient_prosthetics(mob/living/carbon/human/patient)
-	var/list/prosthetics = list()
-	for(var/zone in patient.organs_by_name)
-		var/obj/item/organ/external/prosthetic = patient.organs_by_name[zone]
-		if(prosthetic && BP_IS_ROBOTIC(prosthetic))
-			prosthetics |= prosthetic
-	return prosthetics
-
-/**
- * Returns whether an internal organ has components the Robotics Interface can
- * service. This includes assisted organs, which are also visible to the patient monitor.
- */
-/datum/computer_file/program/robotics/proc/is_mechatronic_internal_organ(obj/item/organ/internal/organ)
-	return organ && ((organ.status & (ORGAN_ROBOT | ORGAN_ASSISTED)) || organ.robotic >= ROBOTIC_ASSISTED)
-
 /datum/computer_file/program/robotics/proc/get_damage_severity(damage, maximum)
 	if(damage <= 0)
 		return 0
@@ -364,40 +349,7 @@
 			for(var/key in armor_damage)
 				data["armor_data"] += list(list("key" = key, "status" = armor_damage[key]))
 	else
-		data["connected_zone_name"] = connected_prosthetic ? connected_prosthetic.name : connected_service_jack.name
-
-		// One prosthetic socket or service jack authenticates the patient's
-		// cybernetic network. Organic anatomy remains outside the interface's scope.
-		var/list/patient_prosthetics = get_patient_prosthetics(patient)
-		for(var/obj/item/organ/external/prosthetic as anything in patient_prosthetics)
-			data["limbs"] += list(list(
-				"name" = prosthetic.name,
-				"brute_damage" = LIMB_GET_BRUTE_DAMAGE(prosthetic),
-				"burn_damage" = LIMB_GET_BURN_DAMAGE(prosthetic),
-				"max_damage" = prosthetic.max_damage,
-				"foreign_bodies" = get_synthetic_foreign_body_findings(prosthetic)
-			))
-
-		for(var/obj/item/organ/internal/organ in patient.internal_organs)
-			var/obj/item/organ/external/parent = patient.get_organ(organ.parent_organ)
-			var/organ_is_mechatronic = is_mechatronic_internal_organ(organ)
-			if(!parent || (!BP_IS_ROBOTIC(parent) && !organ_is_mechatronic))
-				continue
-			var/list/organ_data = list(
-				"name" = organ.name,
-				"parent_organ" = organ.parent_organ,
-				"location" = parent.name,
-				"desc" = organ.desc,
-				"damage" = organ.get_damage(),
-				"max_damage" = organ.max_damage
-			)
-			if(istype(organ, /obj/item/organ/internal/machine))
-				var/obj/item/organ/internal/machine/machine_organ = organ
-				organ_data["wiring_status"] = machine_organ.wiring.get_status()
-				organ_data["plating_status"] = machine_organ.plating.get_status()
-				organ_data["electronics_status"] = machine_organ.electronics.get_status()
-				organ_data["diagnostics_info"] = machine_organ.get_diagnostics_info()
-			data["organs"] += list(organ_data)
+		add_cybernetic_diagnostics(data, patient, connected_prosthetic ? connected_prosthetic : connected_service_jack)
 
 	// Robotics Interface always uses its industrial repair-suite presentation,
 	// rather than inheriting the connected IPC chassis theme.
