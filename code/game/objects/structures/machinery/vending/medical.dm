@@ -166,6 +166,7 @@
 	desc = "A wall-mounted pharmaceuticals vending machine packed with over-the-counter bottles. For the sick salaried worker in you."
 	vend_id = "wallpharm"
 	icon_state = "wallpharm"
+	persistent_stock = TRUE
 	density = FALSE
 	products = list(
 		/obj/item/stack/medical/bruise_pack = 5,

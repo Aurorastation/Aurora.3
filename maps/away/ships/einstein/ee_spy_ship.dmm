@@ -390,6 +390,7 @@
 /area/ship/ee_spy_ship)
 "fws" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_spy_ship_port";
 	pixel_y = 28;
@@ -568,6 +569,7 @@
 /area/ship/ee_spy_ship)
 "iiZ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_shuttle";
 	name = "Port docking controller";
@@ -745,6 +747,7 @@
 /area/ship/ee_spy_ship)
 "mEc" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "orion_express_shuttle_dock";
 	pixel_y = 24
@@ -912,6 +915,7 @@
 	id_tag = "ee_spy_ship_pump"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_spy_ship_sensor";
 	pixel_y = 26
@@ -1003,6 +1007,7 @@
 "spX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "ee_spy_ship_port";
@@ -1086,6 +1091,7 @@
 /area/ship/ee_spy_ship)
 "uwT" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "ee_spy_ship_port";

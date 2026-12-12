@@ -77,15 +77,12 @@
 			buckled_to.Move(destination)
 			return TRUE
 
-	// Keep each load's horizontal position while moving it to the connected deck.
+	// Preflight every directly held load; Moved() performs the actual following once.
 	var/list/loads = list()
-	if(pulling)
-		loads |= pulling
-	for(var/obj/item/grab/G in list(l_hand, r_hand))
-		if(G.affecting && G.affecting.buckled_to != src)
-			loads |= G.affecting
-	var/list/load_destinations = list()
-	for(var/atom/movable/load in loads)
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(!QDELETED(G.grabbed) && G.grabbed != src && G.grabbed.buckled_to != src)
+			loads |= G.grabbed
+	for(var/atom/movable/load as anything in loads)
 		if(!isturf(load.loc) || load.z != start.z || get_dist(src, load) > 1 || load.anchored || load.buckled_to)
 			to_chat(src, SPAN_WARNING("You cannot bring \the [load] with you."))
 			return FALSE
@@ -95,32 +92,10 @@
 			to_chat(src, SPAN_WARNING("There is no clear passage for \the [load]."))
 			return FALSE
 		for(var/atom/blocker in load_destination)
-			if(!blocker.CanPass(load, load_start, 1.5, 0))
+			if(!blocker.CanMoveOnto(load, load_start, 1.5, direction))
 				to_chat(src, SPAN_WARNING("\The [blocker] blocks \the [load]."))
 				return FALSE
-		load_destinations[load] = load_destination
-
-	// Move() handles planar dragging, which would otherwise drop or move the pull incorrectly.
-	var/atom/movable/vertical_pull = pulling
-	pulling = null
-	var/moved = Move(destination, direction)
-	if(!QDELETED(vertical_pull) && vertical_pull.pulledby == src && !pulling)
-		pulling = vertical_pull
-		if(pullin)
-			pullin.icon_state = "pull1"
-	if(!moved)
-		return FALSE
-	for(var/atom/movable/load in load_destinations)
-		if(QDELETED(load))
-			continue
-		var/turf/load_destination = load_destinations[load]
-		if(load.loc == load_destination)
-			continue
-		if(!load.Move(load_destination, direction))
-			to_chat(src, SPAN_WARNING("You could not bring \the [load] with you."))
-			if(pulling == load)
-				stop_pulling()
-	return TRUE
+	return Move(destination, direction)
 
 /mob/living/carbon/human/zMove(direction)
 	if(istype(loc, /mob/living/heavy_vehicle))
@@ -388,9 +363,15 @@
 	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
 		return FALSE
 
+	// A load can reach the lower step first when falling processes it before its holder.
+	var/mob/living/holder = astype(src)
+	var/descending_stairs = locate(/obj/structure/stairs, below)
 	// See if something prevents us from falling.
 	for (var/atom/A in below)
 		if(!A.CanPass(src, dest))
+			var/atom/movable/load = astype(A)
+			if(descending_stairs && holder && load && !load.anchored && !load.buckled_to && load.has_push_grip(holder))
+				continue
 			return FALSE
 
 	// True otherwise.
@@ -403,15 +384,12 @@
 	if(checking_holder_support || !isturf(dest))
 		return FALSE
 	var/list/holders = list()
-	if(ismob(pulledby))
-		var/mob/puller = pulledby
-		if(puller.pulling == src)
-			holders |= puller
-	if(ismob(src))
-		var/mob/held_mob = src
-		for(var/obj/item/grab/G in held_mob.grabbed_by)
-			if(!QDELETED(G) && G.affecting == src && G.assailant && (G.assailant.l_hand == G || G.assailant.r_hand == G))
-				holders |= G.assailant
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(QDELETED(G) || G.grabbed != src || QDELETED(G.grabber) || G.loc != G.grabber)
+			continue
+		var/mob/living/holder = astype(G.grabber)
+		if(holder && (!holder.has_had_gripper || holder.is_holding(G)))
+			holders |= holder
 	checking_holder_support = TRUE
 	var/supported = FALSE
 	for(var/mob/holder in holders)

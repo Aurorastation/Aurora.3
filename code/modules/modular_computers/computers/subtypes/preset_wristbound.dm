@@ -185,7 +185,7 @@
 	card_slot.stored_item = new /obj/item/pen/fountain
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/miner
-	_app_preset_type = /datum/modular_computer_app_presets/civilian
+	_app_preset_type = /datum/modular_computer_app_presets/civilian/miner
 
 /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/om
 	icon_add = "qm"

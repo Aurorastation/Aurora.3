@@ -92,6 +92,9 @@
 	. = ..()
 	card_slot.stored_item = new /obj/item/pen/fountain
 
+/obj/item/modular_computer/handheld/preset/supply/miner
+	_app_preset_type = /datum/modular_computer_app_presets/civilian/miner
+
 /obj/item/modular_computer/handheld/preset/supply/machinist
 	_app_preset_type = /datum/modular_computer_app_presets/supply/machinist
 
