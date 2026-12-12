@@ -1,3 +1,5 @@
+GLOBAL_LIST_EMPTY(bluespace_beacons)
+
 /obj/structure/machinery/bluespace_beacon
 	name = "bluespace beacon"
 	desc = "A device that draws power from bluespace and creates a permanent tracking beacon."
@@ -14,9 +16,11 @@
 	. = ..()
 	var/turf/T = loc
 	beacon = new /obj/item/radio/beacon/fixed(T)
+	GLOB.bluespace_beacons += src
 	hide(!T.is_plating())
 
 /obj/structure/machinery/bluespace_beacon/Destroy()
+	GLOB.bluespace_beacons -= src
 	QDEL_NULL(beacon)
 	return ..()
 
