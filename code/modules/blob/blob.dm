@@ -240,7 +240,7 @@
 /obj/effect/blob/fire_act(exposed_temperature, exposed_volume)
 	. = ..()
 
-	add_damage(rand(5, 20) / fire_resist)
+	add_damage(rand(5, 20) / fire_resist, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 #define CORE_SHIELD_HIGH "high"
 #define CORE_SHIELD_LOW "low"

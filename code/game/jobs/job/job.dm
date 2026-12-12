@@ -124,10 +124,11 @@
 	H.species.before_equip(H, visualsOnly, src)
 	H.preEquipOutfit(get_outfit(H, alt_title), visualsOnly)
 
-/datum/job/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, alt_title = null)
+/datum/job/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, alt_title = null, obj/outfit/outfit_override)
 	if(!H)
 		return 0
-	H.equipOutfit(get_outfit(H, alt_title), visualsOnly)
+
+	H.equipOutfit(istype(outfit_override) ? outfit_override : get_outfit(H, alt_title), visualsOnly)
 
 	H.species.after_equip(H, visualsOnly, src)
 
@@ -193,10 +194,11 @@
 			physical_funds = charge_card
 
 	if(physical_funds)
-		H.equip_or_collect(physical_funds, slot_in_backpack)
+		H.equip_or_collect(physical_funds, slot_in_backpack_str)
 
 // overrideable separately so AIs/borgs can have cardborg hats without unneccessary new()/del()
-/datum/job/proc/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override)
+/datum/job/proc/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override, datum/callback/equip_loadout)
+	var/obj/outfit/outfit_override
 	if(faction_override)
 		var/faction = SSjobs.name_factions[faction_override]
 		if(faction)
@@ -206,28 +208,30 @@
 				if(ispath(new_outfit))
 					var/obj/outfit/O = new new_outfit
 					O.pre_equip(H, TRUE)
-					O.equip(H, TRUE)
+					outfit_override = O
 
-	pre_equip(H, TRUE)
-	. = equip(H, TRUE, FALSE, alt_title=alt_title)
+	if(!outfit_override)
+		pre_equip(H, TRUE)
 
-	// slightly hacky, but effectively what we're doing here is checking whether we want this preview mob to actually have the uniform we're putting onto it
-	// if not, we drop it from the inventory into nullspace, and then deleting it
-	// i don't THINK this'll make performance that much worse, considering how much we already do to equip the mob in the first place
+	// Match spawning: radio/backpack, selected loadout, then the main job outfit.
+	equip_loadout?.Invoke()
+	var/obj/item/selected_head = H.head
+	var/obj/item/selected_uniform = H.w_uniform
+	var/obj/item/selected_suit = H.wear_suit
+	. = equip(H, TRUE, FALSE, alt_title = alt_title, outfit_override = outfit_override)
+
+	// Hide disabled job layers without removing the selected loadout or custom items.
 
 	var/equip_preview_mob = prefs.equip_preview_mob
 
-	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_HAT) && H.head)
-		H.drop_from_inventory(H.head)
-		qdel(H.head)
+	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_HAT) && H.head != selected_head)
+		QDEL_NULL(H.head)
 
-	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_UNIFORM) && H.w_uniform)
-		H.drop_from_inventory(H.w_uniform)
-		qdel(H.w_uniform)
+	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_UNIFORM) && H.w_uniform != selected_uniform)
+		QDEL_NULL(H.w_uniform)
 
-	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_SUIT) && H.wear_suit)
-		H.drop_from_inventory(H.wear_suit)
-		qdel(H.wear_suit)
+	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_SUIT) && H.wear_suit != selected_suit)
+		QDEL_NULL(H.wear_suit)
 
 /datum/job/proc/get_access(selected_title)
 	SHOULD_NOT_SLEEP(TRUE)

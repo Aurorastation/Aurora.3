@@ -149,7 +149,8 @@
 		/obj/item/rig_module/datajack,
 		/obj/item/rig_module/chem_dispenser/ninja,
 		/obj/item/rig_module/anti_theft,
-		/obj/item/rig_module/actuators/combat
+		/obj/item/rig_module/actuators/combat,
+		/obj/item/rig_module/stealth_field
 	)
 
 	allowed_module_types = MODULE_GENERAL | MODULE_LIGHT_COMBAT | MODULE_HEAVY_COMBAT | MODULE_SPECIAL | MODULE_MEDICAL | MODULE_UTILITY | MODULE_VAURCA

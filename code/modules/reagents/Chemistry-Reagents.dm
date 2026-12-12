@@ -71,8 +71,8 @@
 	if(!isnull(newdata))
 		return newdata
 
-/singleton/reagent/proc/remove_self(var/amount, var/datum/reagents/holder) // Shortcut
-	holder.remove_reagent(type, amount) // Don't typecheck this, fix anywhere this is called with a null holder.
+/singleton/reagent/proc/remove_self(var/amount, var/datum/reagents/holder, metabolized = FALSE) // Shortcut
+	holder.remove_reagent(type, amount, metabolized = metabolized) // Don't typecheck this, fix anywhere this is called with a null holder.
 	if(ishuman(holder.my_atom))
 		var/mob/living/carbon/human/H = holder.my_atom
 		if(H.vessel && (/singleton/reagent/blood in H.vessel.reagent_data))
@@ -152,7 +152,7 @@
 			if(CHEM_BREATHE)
 				affect_breathe(M, alien, removed, holder)
 
-	remove_self(removed, holder)
+	remove_self(removed, holder, metabolized = TRUE)
 
 /// Called when a beaker is thrown or something is hit with it, AND the beaker doesn't break.
 /singleton/reagent/proc/apply_force(var/force, var/datum/reagents/holder)

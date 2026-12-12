@@ -698,6 +698,7 @@
 /area/tajara_safehouse)
 "uR" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "tajara_safehouse_shuttle_dock";
 	pixel_y = 24
@@ -1024,6 +1025,7 @@
 /area/tajara_safehouse)
 "IB" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "tajara_safehouse_shuttle";
 	name = "Port docking controller";

@@ -111,8 +111,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/fluff)
 		to_chat(user, SPAN_NOTICE("You turn \the [src] off."))
 
 	update_icon()
-	user.update_inv_l_hand(FALSE)
-	user.update_inv_r_hand()
+	user.update_inv_hands()
 
 /obj/item/clothing/mask/fluff/corvo_cigarette/update_icon()
 	if(active)
@@ -179,8 +178,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/fluff)
 		w_class = initial(w_class)
 
 	update_icon()
-	user.update_inv_l_hand(FALSE)
-	user.update_inv_r_hand()
+	user.update_inv_hands()
 
 /obj/item/cane/fluff/qrqil_cane/update_icon()
 	if(active)
@@ -250,6 +248,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/fluff)
 		icon_state = "stand"
 
 /obj/item/fluff/tokash_spear/attack_hand(var/mob/user)
+	SHOULD_CALL_PARENT(FALSE) // Remove the spearhead without picking up its stand; dragging handles pickup.
 	if(has_spear)
 		to_chat(user, SPAN_NOTICE("You remove the spearhead from \the [src]."))
 		var/obj/item/fluff/tokash_spearhead/piece = new(get_turf(user))
@@ -272,10 +271,8 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/fluff)
 		if(!istype(user, /mob/living/carbon/slime) && !istype(user, /mob/living/simple_animal))
 			if(!user.get_active_hand()) // If active hand is empty.
 				var/mob/living/carbon/human/H = over
-				var/obj/item/organ/external/temp = H.organs_by_name[BP_R_HAND]
+				var/obj/item/organ/external/temp = H.get_active_hand_organ()
 
-				if(H.hand)
-					temp = H.organs_by_name[BP_L_HAND]
 				if(temp && !temp.is_usable())
 					to_chat(H, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 					return
@@ -1004,6 +1001,16 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	item_state = "nietz_coat"
 	contained_sprite = TRUE
 
+/obj/item/clothing/suit/storage/fluff/nietz_coat/Initialize(mapload)
+	. = ..()
+	AddOverlays(emissive_appearance(icon, "[icon_state]-emissive", alpha = src.alpha))
+
+/obj/item/clothing/suit/storage/fluff/nietz_coat/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/I = ..()
+	if(slot == slot_wear_suit_str)
+		I.AddOverlays(emissive_appearance(mob_icon, "[mob_state]-emissive", alpha = src.alpha))
+	return I
+
 /obj/item/organ/external/leg/right/fluff/nines_autakh // Prosthetic Aut'akh Left Leg - Hazel #S-H9.09 - hazelmouse
 	robotize_type = PROSTHETIC_AUTAKH
 	skin_color = FALSE
@@ -1543,6 +1550,200 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	override_robotize_painted = FALSE
 	robotize_children = FALSE
 
+/obj/item/storage/briefcase/fluff/document_case // document case - Kathira El-Hashem
+	name = "document case"
+	desc = "A well-used document case for carrying papers and related writing equipment. \
+	Several smaller repairs on it indicates its age and use. \
+	It has been modified to have extra space for equipment, \
+	with the fittings having been reinforced alongside \
+	with the newer addition of a lock on the front to secure the case."
+	icon = 'icons/obj/custom_items/kathira_case.dmi'
+	icon_state = "case_closed"
+	item_state = "case_empty"
+	contained_sprite = TRUE
+	// Equal to a crime scene kit
+	max_storage_space = DEFAULT_DUFFELBAG_STORAGE
+	use_sound = 'sound/items/storage/briefcase.ogg'
+	drop_sound = 'sound/items/drop/backpack.ogg'
+	pickup_sound = 'sound/items/pickup/backpack.ogg'
+	var/is_open = FALSE
+	var/legs_extended = FALSE
+	var/lockpick_in_progress = FALSE
+	var/datum/lock/case_lock
+
+/obj/item/storage/briefcase/fluff/document_case/Initialize()
+	. = ..()
+	case_lock = new(src, 3)
+	case_lock.status = 0
+	new /obj/item/key/fluff/document_case(src, case_lock.lock_data)
+	update_icon()
+
+/obj/item/storage/briefcase/fluff/document_case/Destroy()
+	QDEL_NULL(case_lock)
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(legs_extended && !isturf(loc))
+		legs_extended = FALSE
+		update_icon()
+
+/obj/item/storage/briefcase/fluff/document_case/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use the case in your active hand, or Alt-click it while adjacent, to physically open or close it."
+	. += "Middle-click allows seeing the contents when the case is open."
+	. += "Ctrl-click the case while it is on the floor to extend or fold its legs."
+	. += "Use its matching key on the closed case to lock or unlock it. The case cannot be locked while its key is inside."
+	. += "A suitable improvised tool can be used to pick the lock without damaging it."
+
+/obj/item/storage/briefcase/fluff/document_case/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(distance <= 1)
+		if(case_lock?.isLocked())
+			. += "It is closed and locked."
+		else
+			. += "It is [is_open ? "open" : "closed and unlocked"]."
+		. += "Its folding legs are [legs_extended ? "extended" : "folded"]."
+
+/obj/item/storage/briefcase/fluff/document_case/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+	return toggle_case(user)
+
+/obj/item/storage/briefcase/fluff/document_case/AltClick(mob/user)
+	if(!use_check_and_message(user))
+		add_fingerprint(user)
+		return toggle_case(user)
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/CtrlClick(mob/user)
+	if(!isturf(loc))
+		return ..()
+	if(use_check_and_message(user))
+		return TRUE
+	add_fingerprint(user)
+	return toggle_legs(user)
+
+/obj/item/storage/briefcase/fluff/document_case/proc/toggle_legs(mob/user)
+	if(!isturf(loc))
+		to_chat(user, SPAN_WARNING("You must set \the [src] down before adjusting its legs."))
+		return TRUE
+	legs_extended = !legs_extended
+	user.visible_message(SPAN_NOTICE("\The [user] [legs_extended ? "extends" : "folds"] the legs beneath \the [src]."), SPAN_NOTICE("You [legs_extended ? "extend" : "fold"] the legs beneath \the [src]."))
+	playsound(src, 'sound/items/Ratchet.ogg', 30, TRUE)
+	update_icon()
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/proc/toggle_case(mob/user)
+	if(is_open)
+		close_all()
+		is_open = FALSE
+	else
+		if(case_lock?.isLocked())
+			to_chat(user, SPAN_WARNING("\The [src] is locked."))
+			return TRUE
+		is_open = TRUE
+	user.visible_message(SPAN_NOTICE("\The [user] [is_open ? "opens" : "closes"] \the [src]."), SPAN_NOTICE("You [is_open ? "open" : "close"] \the [src]."))
+	if(!is_open)
+		playsound(src, use_sound, 50, FALSE)
+	update_icon()
+	if(is_open)
+		open(user)
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/open(mob/user)
+	if(!is_open)
+		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
+		return
+	if(case_lock?.isLocked())
+		to_chat(user, SPAN_WARNING("\The [src] is locked."))
+		return
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE)
+	if(!is_open)
+		if(!stop_messages && usr)
+			to_chat(usr, SPAN_WARNING("You must open \the [src] first."))
+		return FALSE
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/do_additional_pickup_checks(mob/user)
+	if(legs_extended)
+		to_chat(user, SPAN_WARNING("You must fold the legs beneath \the [src] before picking it up."))
+		return FALSE
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/key) && !is_open)
+		add_fingerprint(user)
+		if(!case_lock.isLocked() && has_matching_key_inside())
+			to_chat(user, SPAN_WARNING("You cannot lock \the [src] while its key is inside."))
+			return TRUE
+		if(!case_lock.toggle(attacking_item, user))
+			to_chat(user, SPAN_WARNING("\The [attacking_item] does not fit \the [src]."))
+		else
+			playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
+		return TRUE
+	if(!is_open && case_lock?.isLocked() && attacking_item.lock_picking_level)
+		return try_pick_case_lock(user, attacking_item)
+	if(!is_open)
+		to_chat(user, SPAN_WARNING("You must open \the [src] first."))
+		return TRUE
+	return ..()
+
+/obj/item/storage/briefcase/fluff/document_case/proc/try_pick_case_lock(mob/user, obj/item/tool)
+	add_fingerprint(user)
+	if(lockpick_in_progress)
+		to_chat(user, SPAN_WARNING("\The [src]'s lock is already being picked."))
+		return TRUE
+	lockpick_in_progress = TRUE
+	var/picked_lock = case_lock.pick_lock(tool, user, can_break = FALSE, pick_time = 15 SECONDS)
+	if(QDELETED(src))
+		return TRUE
+	lockpick_in_progress = FALSE
+	if(picked_lock)
+		playsound(src, 'sound/machines/simple_door_lock_unlock.ogg', 30, TRUE)
+	return TRUE
+
+/obj/item/storage/briefcase/fluff/document_case/update_icon()
+	ClearOverlays()
+	underlays.Cut()
+	if(legs_extended)
+		underlays += mutable_appearance(icon, "case_legs")
+	if(!is_open)
+		icon_state = "case_closed"
+		return ..()
+	icon_state = "case_empty"
+	var/list/added_overlays = list()
+	for(var/obj/item/I in contents)
+		var/overlay_state = get_case_overlay_state(I)
+		if(overlay_state && !(overlay_state in added_overlays))
+			AddOverlays(mutable_appearance(icon, overlay_state))
+			added_overlays += overlay_state
+	..()
+
+/obj/item/storage/briefcase/fluff/document_case/proc/get_case_overlay_state(var/obj/item/I)
+	if(istype(I, /obj/item/stamp))
+		return "case_stamp-investigator"
+	if(istype(I, /obj/item/pen) && !istype(I, /obj/item/pen/crayon))
+		return "case_pen"
+	if(istype(I, /obj/item/paper))
+		return "case_paper"
+	if(istype(I, /obj/item/journal/fluff/kathira))
+		return "case_kath_journal_closed"
+	if(istype(I, /obj/item/journal/notepad))
+		return "case_notepad"
+
+/obj/item/storage/briefcase/fluff/document_case/proc/has_matching_key_inside()
+	for(var/obj/item/key/stored_key in search_contents_for(/obj/item/key))
+		if(cmptext(case_lock.lock_data, stored_key.key_data))
+			return TRUE
+	return FALSE
+
+// Automatically spawned by the document case.
+/obj/item/key/fluff/document_case  // document case key - Kathira El-Hashem
+	name = "document case key"
+	desc = "A small key made to fit a document case."
 
 /obj/item/clothing/suit/storage/toggle/labcoat/fluff/edgar_labcoat // Lowell Arcology Labcoat - Edgar Dawnguard - OstianFox
 	name = "\improper Lowell Arcology labcoat"

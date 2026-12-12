@@ -612,7 +612,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/door/airlock/external{
@@ -903,6 +903,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -1236,7 +1237,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_hallway)
 "aVP" = (
@@ -1412,6 +1413,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -1614,7 +1616,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/shuttle_landmark/decrepit_shipyard/upper/dock_2c,
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2c,
@@ -1651,7 +1653,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2b,
@@ -2434,7 +2435,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2a,
@@ -2645,7 +2646,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/central_north_hallway)
 "bSN" = (
@@ -3222,7 +3223,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1a,
@@ -3818,7 +3818,6 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -7;
 	pixel_y = -28;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1b,
 /turf/simulated/floor,
@@ -3943,7 +3942,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -7
 	},
@@ -4405,7 +4404,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception)
 "dcP" = (
@@ -5034,7 +5033,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/secondary,
@@ -5656,7 +5655,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/north_east,
 /turf/simulated/floor/tiled/dark/full,
@@ -6540,7 +6539,7 @@
 /obj/structure/plasticflaps/airtight{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/kitchen)
 "eCP" = (
@@ -6657,7 +6656,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/infirmary_maintenance)
 "eGQ" = (
@@ -7204,6 +7203,7 @@
 /area/decrepit_shipyard/main_workshop)
 "faB" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 7
 	},
@@ -8056,6 +8056,7 @@
 "fDf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -8519,7 +8520,7 @@
 	frequency = 1756;
 	name = "Reactor"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "fOH" = (
@@ -9253,7 +9254,6 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -28;
 	pixel_x = 7;
-	dir = 1
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/west,
@@ -9992,7 +9992,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/main,
@@ -11845,6 +11844,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -11870,7 +11870,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 30;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1d,
 /turf/simulated/floor/tiled/dark/full,
@@ -12178,6 +12178,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -13241,7 +13242,6 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -28;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/north_east,
 /turf/simulated/floor,
@@ -13594,7 +13594,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "jjT" = (
@@ -14082,6 +14082,7 @@
 "jzs" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 7;
 	pixel_y = 28
 	},
@@ -14246,7 +14247,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2a,
@@ -14449,7 +14449,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/accounts_reception)
 "jLA" = (
@@ -14834,7 +14834,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "jXZ" = (
@@ -14983,7 +14983,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -15150,7 +15150,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/workshop)
 "kfT" = (
@@ -15210,7 +15210,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "kjW" = (
@@ -15395,7 +15395,7 @@
 "kpL" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 22;
 	pixel_y = -7
 	},
@@ -15460,7 +15460,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance_hatch,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_equipment_room)
 "ksL" = (
@@ -15533,7 +15533,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -7;
 	pixel_x = -22;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/secondary,
 /turf/simulated/floor,
@@ -15683,7 +15683,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "kEC" = (
@@ -16251,6 +16251,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -2
 	},
@@ -16292,7 +16293,7 @@
 /obj/structure/machinery/door/airlock/maintenance{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception)
 "ldY" = (
@@ -16352,7 +16353,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1a,
@@ -16375,6 +16376,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -3
 	},
@@ -17132,7 +17134,7 @@
 	name = "Core B"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "lFp" = (
@@ -17645,7 +17647,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "lWo" = (
@@ -17945,7 +17947,6 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = -28;
 	pixel_x = 7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2b,
 /turf/simulated/floor,
@@ -18464,7 +18465,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
-	dir = 4;
+	dir = 8;
 	pixel_y = 30
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2b,
@@ -18738,7 +18739,6 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -28;
 	pixel_x = 7;
-	dir = 1
 	},
 /obj/structure/machinery/light/small/emergency{
 	dir = 1
@@ -19116,6 +19116,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 7
 	},
@@ -19130,6 +19131,7 @@
 /area/decrepit_shipyard/atmospherics)
 "mYu" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -7;
 	pixel_y = 26
 	},
@@ -19181,7 +19183,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/south_east,
 /turf/simulated/floor/tiled/dark/full,
@@ -20006,6 +20008,7 @@
 "nzm" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -7
 	},
@@ -20534,7 +20537,7 @@
 /obj/structure/machinery/door/airlock/maintenance{
 	name = "Supplies"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/commercial_atrium)
 "nTI" = (
@@ -20636,7 +20639,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
-	dir = 1;
 	pixel_y = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1b,
@@ -21453,6 +21455,7 @@
 /area/decrepit_shipyard/west_dry_dock_west_maintenance)
 "ouO" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = 7
 	},
@@ -21939,7 +21942,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/kitchen)
 "oIS" = (
@@ -22085,12 +22088,13 @@
 	id_tag = "decrepit_shipyard_engine_airlock"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -38;
 	frequency = 1756;
 	master_tag = "decrepit_shipyard_engine_airlock";
 	command = "cycle_interior"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "oMN" = (
@@ -22746,7 +22750,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/meeting_room_maintenance)
 "plG" = (
@@ -22997,7 +23001,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "puo" = (
@@ -23262,6 +23266,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -23552,7 +23557,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/workshop,
@@ -24374,7 +24379,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 22;
-	dir = 8;
+	dir = 4;
 	pixel_y = 7
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1c,
@@ -24655,7 +24660,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -23;
-	dir = 4;
+	dir = 8;
 	pixel_y = 30
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/secondary,
@@ -24974,6 +24979,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 30
 	},
@@ -25140,7 +25146,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "reN" = (
@@ -25317,7 +25323,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
-	dir = 4;
+	dir = 8;
 	pixel_y = 30
 	},
 /obj/effect/shuttle_landmark/decrepit_shipyard/upper/dock_1b,
@@ -25683,7 +25689,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -7;
 	pixel_x = -22;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/workshop,
 /turf/simulated/floor,
@@ -25909,7 +25915,7 @@
 /obj/structure/plasticflaps/airtight{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/kitchen)
 "rFG" = (
@@ -26950,7 +26956,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/shuttle_landmark/decrepit_shipyard/upper/dock_1d,
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1d,
@@ -27032,6 +27038,7 @@
 "srB" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 7;
 	pixel_y = 28
 	},
@@ -27404,7 +27411,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "sEi" = (
@@ -27969,7 +27976,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception)
 "tfx" = (
@@ -28007,7 +28014,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engineering_foyer)
 "tgf" = (
@@ -28043,7 +28050,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -7
 	},
@@ -28271,7 +28278,7 @@
 	dir = 4;
 	name = "Dry Dock #06-F EVA"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/workshop)
 "trA" = (
@@ -28455,7 +28462,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/north_east,
 /turf/simulated/floor/tiled/dark/full,
@@ -28741,7 +28748,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "tKy" = (
@@ -28825,7 +28832,6 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -7;
 	pixel_y = -28;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_2b,
 /turf/simulated/floor,
@@ -29086,7 +29092,6 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = -28;
 	pixel_x = 7;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1b,
 /turf/simulated/floor,
@@ -29629,7 +29634,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/upper/south_east,
 /turf/simulated/floor/tiled/dark/full,
@@ -29781,7 +29786,7 @@
 	frequency = 1756;
 	name = "Reactor"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "uGz" = (
@@ -29842,7 +29847,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/maintenance,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/main_workshop)
 "uIL" = (
@@ -30097,7 +30102,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/shuttle_landmark/decrepit_shipyard/upper/dock_1c,
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1c,
@@ -30214,7 +30218,7 @@
 	name = "Core A"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "uXl" = (
@@ -30491,7 +30495,6 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -28;
 	pixel_x = -7;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -31067,7 +31070,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = -31;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -31170,7 +31173,7 @@
 /obj/structure/machinery/door/airlock/maintenance_hatch{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/full,
 /area/decrepit_shipyard/accounts_reception_maintenance)
 "vIv" = (
@@ -31507,7 +31510,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 23;
 	pixel_y = -30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/decrepit_shipyard/upper/dock_1c,
 /turf/simulated/floor/tiled/dark/full,
@@ -32210,7 +32213,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller{
 	pixel_y = -25;
-	dir = 8;
+	dir = 4;
 	frequency = 1756;
 	id_tag = "decrepit_shipyard_engine_airlock";
 	tag_exterior_door = "decrepit_shipyard_engine_ext";
@@ -32218,7 +32221,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -38;
-	dir = 8;
+	dir = 4;
 	pixel_x = -1;
 	frequency = 1756;
 	master_tag = "decrepit_shipyard_engine_airlock";
@@ -32234,7 +32237,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/engine_room)
 "wzT" = (
@@ -32423,7 +32426,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/decrepit_shipyard_staff,
+/obj/effect/map_effect/marker/access/req_one/away/decrepit_shipyard_staff,
 /turf/simulated/floor/tiled/dark/full,
 /area/decrepit_shipyard/lounge)
 "wHA" = (
@@ -32477,7 +32480,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/workshop,
 /turf/simulated/floor/tiled/dark/full,
@@ -32783,7 +32785,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -34070,7 +34072,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 10;
 	pixel_y = 30;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/decrepit_shipyard/lower/main,
 /turf/simulated/floor/tiled/dark/full,
@@ -34331,7 +34333,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/door/airlock/external{

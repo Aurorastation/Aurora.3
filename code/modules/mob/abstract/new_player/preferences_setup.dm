@@ -221,11 +221,14 @@
 			equip_custom_items(mannequin, current_character, client.ckey, TRUE) // Equips body-related custom items, like augments and prosthetics.
 			equip_custom_items(mannequin, current_character, client.ckey, FALSE) // Equips all other custom items.
 
+		var/datum/callback/equip_loadout
 		if(equip_preview_mob & EQUIP_PREVIEW_LOADOUT)
-			SSjobs.EquipCustom(mannequin, previewJob, src, leftovers, null, used_slots)
+			equip_loadout = CALLBACK(SSjobs, TYPE_PROC_REF(/datum/controller/subsystem/jobs, EquipCustom), mannequin, previewJob, src, leftovers, null, used_slots)
 
-		if((equip_preview_mob & EQUIP_PREVIEW_JOB) && previewJob)
-			previewJob.equip_preview(mannequin, src, player_alt_titles[previewJob.title], faction)
+		if(equip_preview_mob & EQUIP_PREVIEW_JOB)
+			previewJob.equip_preview(mannequin, src, player_alt_titles[previewJob.title], faction, equip_loadout)
+		else
+			equip_loadout?.Invoke()
 
 		if((equip_preview_mob & EQUIP_PREVIEW_LOADOUT) && leftovers.len)
 			SSjobs.EquipCustomDeferred(mannequin, src, leftovers, used_slots)

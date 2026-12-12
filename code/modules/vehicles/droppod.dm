@@ -64,6 +64,8 @@
 	set category = "Vehicle"
 	set name = "Open launch interface"
 
+	if(!isliving(usr))
+		return
 	if(status == READY)
 		ui_interact(usr)
 
@@ -72,7 +74,7 @@
 	set category = "Vehicle"
 	set name = "Eject Pod"
 
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!isliving(usr) || !usr.canmove || usr.stat || usr.restrained())
 		return
 	unload(usr)
 
@@ -169,7 +171,7 @@
 		ui.open()
 
 /obj/vehicle/droppod/ui_state(mob/user)
-	return GLOB.always_state
+	return GLOB.default_state
 
 /obj/vehicle/droppod/ui_data(mob/user)
 	var/list/data = list()
@@ -211,8 +213,10 @@
 		if(A)
 			var/mob/user = usr
 			if(!(user in src))
-				if(tgui_alert(user, "WARNING: You are not in the droppod! Are you sure you wish to launch?", "Launch Confirmation", list("Yes", "No")) == "No")
+				if(tgui_alert(user, "WARNING: You are not in the droppod! Are you sure you wish to launch?", "Launch Confirmation", list("Yes", "No")) != "Yes")
 					return
+			if(QDELETED(src) || status != READY || ui_status(user, ui_state(user)) != UI_INTERACTIVE)
+				return
 			status = LAUNCHING
 
 			SStgui.close_uis(src)

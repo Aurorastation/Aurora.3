@@ -34,6 +34,7 @@
 #define MATERIAL_SHUTTLE_SKRELL             /singleton/material/shuttle/skrell
 #define MATERIAL_RUST                       /singleton/material/rust
 #define MATERIAL_CARDBOARD                  /singleton/material/cardboard
+#define MATERIAL_PAPER                      /singleton/material/paper
 #define MATERIAL_GRAPHITE                   /singleton/material/graphite
 #define MATERIAL_DEUTERIUM					/singleton/material/deuterium
 #define MATERIAL_SUPERMATTER				/singleton/material/phoron/supermatter
@@ -80,6 +81,7 @@
 #define MATERIAL_CARPET_ORANGE           /singleton/material/carpet/orange
 #define MATERIAL_CARPET_PURPLE           /singleton/material/carpet/purple
 #define MATERIAL_CARPET_RED              /singleton/material/carpet/red
+#define MATERIAL_RUBBER                  /singleton/material/rubber
 
 #define MATERIAL_ALTERATION_NONE 0
 #define MATERIAL_ALTERATION_NAME 1
