@@ -2,9 +2,9 @@
 // Variables to not even show in the list.
 // step_* and bound_* are here because they literally break the game and do nothing else.
 // parent_type is here because it's pointless to show in VV.
-/var/list/view_variables_hide_vars = list("bound_x", "bound_y", "bound_height", "bound_width", "bounds", "parent_type", "step_x", "step_y", "step_size")
+GLOBAL_LIST_INIT(view_variables_hide_vars, list("bound_x", "bound_y", "bound_height", "bound_width", "bounds", "parent_type", "step_x", "step_y", "step_size"))
 // Variables not to expand the lists of. Vars is pointless to expand, and overlays/underlays cannot be expanded.
-/var/list/view_variables_dont_expand = list("overlays", "underlays", "vars", "screen", "our_overlays", "priority_overlays", "queued_overlays")
+GLOBAL_LIST_INIT(view_variables_dont_expand, list("overlays", "underlays", "vars", "screen", "our_overlays", "priority_overlays", "queued_overlays"))
 
 // Acceptable 'in world', as VV would be incredibly hampered otherwise
 /client/proc/debug_variables(datum/D in world)
@@ -127,7 +127,7 @@
 	. = list()
 	for(var/x in vars)
 		CHECK_TICK
-		if(x in view_variables_hide_vars)
+		if(x in GLOB.view_variables_hide_vars)
 			continue
 		if(!can_vv_get(x))
 			continue
@@ -161,7 +161,7 @@
 		//Let's just compute it once instead of for every element
 		var/is_normal_list = IS_NORMAL_LIST(L)
 
-		if(!(varname in view_variables_dont_expand) && length(L) > 0 && length(L) < 100)
+		if(!(varname in GLOB.view_variables_dont_expand) && length(L) > 0 && length(L) < 100)
 			extra += "<ul>"
 
 			//Loop through the list and make the elements into html

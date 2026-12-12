@@ -109,7 +109,7 @@
 	var/turf/T = loc
 	var/datum/gas_mixture/env = T.return_air()
 	for (var/g in env.gas)
-		if(gas_data.flags[g] & XGM_GAS_OXIDIZER)
+		if(GLOB.gas_data.flags[g] & XGM_GAS_OXIDIZER)
 			total_oxidizer += env.gas[g]
 	if (total_oxidizer < TURF_FIRE_BURN_MINIMUM_OXYGEN_REQUIRED)
 		return FALSE

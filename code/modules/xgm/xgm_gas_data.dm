@@ -1,4 +1,4 @@
-var/global/datum/xgm_gas_data/gas_data
+GLOBAL_DATUM(gas_data, /datum/xgm_gas_data)
 
 /datum/xgm_gas_data
 	/// Simple list of all the gas IDs.
@@ -32,22 +32,22 @@ var/global/datum/xgm_gas_data/gas_data
 	var/flags = 0
 
 /hook/startup/proc/generateGasData()
-	gas_data = new
+	GLOB.gas_data = new
 	for(var/p in (typesof(/singleton/xgm_gas) - /singleton/xgm_gas))
 		var/singleton/xgm_gas/gas = new p //avoid initial() because of potential New() actions
 
-		if(gas.id in gas_data.gases)
+		if(gas.id in GLOB.gas_data.gases)
 			stack_trace("ERROR: Duplicate gas id `[gas.id]` in `[p]`")
 
-		gas_data.gases += gas.id
-		gas_data.name[gas.id] = gas.name
-		gas_data.specific_heat[gas.id] = gas.specific_heat
-		gas_data.molar_mass[gas.id] = gas.molar_mass
+		GLOB.gas_data.gases += gas.id
+		GLOB.gas_data.name[gas.id] = gas.name
+		GLOB.gas_data.specific_heat[gas.id] = gas.specific_heat
+		GLOB.gas_data.molar_mass[gas.id] = gas.molar_mass
 		if(gas.overlay_limit)
-			gas_data.overlay_limit[gas.id] = gas.overlay_limit
-			gas_data.tile_overlay[gas.id] = gas.tile_overlay
-			gas_data.tile_overlay_color[gas.id] = gas.tile_color
-		gas_data.flags[gas.id] = gas.flags
+			GLOB.gas_data.overlay_limit[gas.id] = gas.overlay_limit
+			GLOB.gas_data.tile_overlay[gas.id] = gas.tile_overlay
+			GLOB.gas_data.tile_overlay_color[gas.id] = gas.tile_color
+		GLOB.gas_data.flags[gas.id] = gas.flags
 
 	return 1
 
@@ -70,9 +70,9 @@ var/global/datum/xgm_gas_data/gas_data
 /obj/gas_overlay/Initialize(mapload, gas)
 	. = ..()
 	gas_id = gas
-	if(gas_data.tile_overlay[gas_id])
-		icon_state = gas_data.tile_overlay[gas_id]
-		color = gas_data.tile_overlay_color[gas_id]
+	if(GLOB.gas_data.tile_overlay[gas_id])
+		icon_state = GLOB.gas_data.tile_overlay[gas_id]
+		color = GLOB.gas_data.tile_overlay_color[gas_id]
 
 /obj/gas_overlay/heat
 	name = "gas"

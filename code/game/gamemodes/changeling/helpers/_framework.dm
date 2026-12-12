@@ -74,14 +74,14 @@ GLOBAL_LIST_INIT(possible_changeling_IDs, list("Alpha","Beta","Gamma","Delta","E
 
 	var/lesser_form = !ishuman(src)
 
-	if(!powerinstances.len)
-		for(var/P in powers)
-			powerinstances += new P()
+	if(!GLOB.powerinstances.len)
+		for(var/P in GLOB.powers)
+			GLOB.powerinstances += new P()
 
 	var/datum/changeling/changeling = changeling_mind.antag_datums[MODE_CHANGELING]
 
 	// Code to auto-purchase free powers.
-	for(var/datum/power/changeling/P in powerinstances)
+	for(var/datum/power/changeling/P in GLOB.powerinstances)
 		if(!P.genomecost) // Is it free?
 			if(!(P in changeling.purchasedpowers)) // Do we not have it already?
 				changeling.purchasePower(changeling_mind, P.name, 0) // Purchase it. Don't remake our verbs, we're doing it after this.
@@ -147,8 +147,8 @@ GLOBAL_LIST_INIT(possible_changeling_IDs, list("Alpha","Beta","Gamma","Delta","E
 
 			// Instead of deleting, return the power to the available list
 			changeling.purchasedpowers -= P
-			if(!(P in powerinstances)) // Ensure it's not duplicated
-				powerinstances += P
+			if(!(P in GLOB.powerinstances)) // Ensure it's not duplicated
+				GLOB.powerinstances += P
 	if(!reset_powers)
 		remove_language(LANGUAGE_CHANGELING)
 

@@ -32,7 +32,7 @@
 		drop_from_inventory(W)
 	set_species(species.primitive_form)
 	if(!kpg)
-		dna.SetSEState(MONKEYBLOCK,1)
+		dna.SetSEState(GLOB.MONKEYBLOCK,1)
 
 	to_chat(src, "<B>You are now [species.name]. </B>")
 	qdel(animation)
@@ -70,7 +70,7 @@
 		drop_from_inventory(W)
 	set_species(species.greater_form)
 	if(!kpg)
-		dna.SetSEState(MONKEYBLOCK,0)
+		dna.SetSEState(GLOB.MONKEYBLOCK,0)
 
 	to_chat(src, "<B>You are now [species.name]. </B>")
 	qdel(animation)

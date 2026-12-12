@@ -58,7 +58,7 @@
 	mutation=mHallucination
 
 /datum/dna/gene/disability/hallucinate/New()
-	block=HALLUCINATIONBLOCK
+	block=GLOB.HALLUCINATIONBLOCK
 
 /datum/dna/gene/disability/epilepsy
 	name="Epilepsy"
@@ -66,7 +66,7 @@
 	disability=EPILEPSY
 
 /datum/dna/gene/disability/epilepsy/New()
-	block=HEADACHEBLOCK
+	block=GLOB.HEADACHEBLOCK
 
 /datum/dna/gene/disability/cough
 	name="Coughing"
@@ -74,7 +74,7 @@
 	disability=COUGHING
 
 /datum/dna/gene/disability/cough/New()
-	block=COUGHBLOCK
+	block=GLOB.COUGHBLOCK
 
 /datum/dna/gene/disability/clumsy
 	name="Clumsiness"
@@ -82,7 +82,7 @@
 	mutation=CLUMSY
 
 /datum/dna/gene/disability/clumsy/New()
-	block=CLUMSYBLOCK
+	block=GLOB.CLUMSYBLOCK
 
 /datum/dna/gene/disability/stutter
 	name="Stuttering"
@@ -90,7 +90,7 @@
 	disability=STUTTERING
 
 /datum/dna/gene/disability/stutter/New()
-	block=STUTTERBLOCK
+	block=GLOB.STUTTERBLOCK
 
 /datum/dna/gene/disability/blindness
 	name="Blindness"
@@ -98,7 +98,7 @@
 	sdisability=BLIND
 
 /datum/dna/gene/disability/blindness/New()
-	block=BLINDBLOCK
+	block=GLOB.BLINDBLOCK
 
 /datum/dna/gene/disability/deaf
 	name="Deafness"
@@ -106,7 +106,7 @@
 	sdisability=DEAF
 
 /datum/dna/gene/disability/deaf/New()
-	block=DEAFBLOCK
+	block=GLOB.DEAFBLOCK
 
 /datum/dna/gene/disability/nearsighted
 	name="Nearsightedness"
@@ -114,4 +114,4 @@
 	disability=NEARSIGHTED
 
 /datum/dna/gene/disability/nearsighted/New()
-	block=GLASSESBLOCK
+	block=GLOB.GLASSESBLOCK

@@ -176,11 +176,11 @@ SUBSYSTEM_DEF(radio)
 /proc/frequency_span_class(var/frequency)
 	var/fstr = "[frequency]"
 	// Antags!
-	if (ANTAG_FREQS_ASSOC[fstr])
+	if (GLOB.ANTAG_FREQS_ASSOC[fstr])
 		return "syndradio"
 
 	// centcomm channels (deathsquid and ert)
-	if(CENT_FREQS_ASSOC[fstr])
+	if(GLOB.CENT_FREQS_ASSOC[fstr])
 		return "centradio"
 
 	// department radio formatting
@@ -214,29 +214,29 @@ SUBSYSTEM_DEF(radio)
 		if (COAL_FREQ) // Coalition navy (rangers, xanu, gadpathur, etc)
 			return "coalitionradio"
 
-	if(DEPT_FREQS_ASSOC[fstr])
+	if(GLOB.DEPT_FREQS_ASSOC[fstr])
 		return "deptradio"
 
-	for(var/channel in AWAY_FREQS_ASSIGNED)
-		if(AWAY_FREQS_ASSIGNED[channel] == frequency)
+	for(var/channel in GLOB.AWAY_FREQS_ASSIGNED)
+		if(GLOB.AWAY_FREQS_ASSIGNED[channel] == frequency)
 			return "shipradio"
 
 	return "radio"
 
 /proc/update_away_freq(old_channel, new_channel)
-	if(!old_channel || !new_channel || !(old_channel in AWAY_FREQS_ASSIGNED))
+	if(!old_channel || !new_channel || !(old_channel in GLOB.AWAY_FREQS_ASSIGNED))
 		return FALSE
 
-	var/freq = AWAY_FREQS_ASSIGNED[old_channel]
+	var/freq = GLOB.AWAY_FREQS_ASSIGNED[old_channel]
 	var/datum/radio_frequency/RF = SSradio.return_frequency(freq)
 
 	if(old_channel == new_channel)
 		return istype(RF) ? RF : assign_away_freq(new_channel)
 
-	LAZYREPLACEKEY(AWAY_FREQS_ASSIGNED, old_channel, new_channel)
-	LAZYREPLACEKEY(radiochannels, old_channel, new_channel)
-	LAZYREPLACEKEY(ALL_RADIO_CHANNELS, old_channel, new_channel)
-	reverseradiochannels["[freq]"] = new_channel
+	LAZYREPLACEKEY(GLOB.AWAY_FREQS_ASSIGNED, old_channel, new_channel)
+	LAZYREPLACEKEY(GLOB.radiochannels, old_channel, new_channel)
+	LAZYREPLACEKEY(GLOB.ALL_RADIO_CHANNELS, old_channel, new_channel)
+	GLOB.reverseradiochannels["[freq]"] = new_channel
 
 	for(var/obj/item/radio/R in RF.devices[RADIO_CHAT])
 		var/obj/item/radio/headset/H = R
@@ -252,16 +252,16 @@ SUBSYSTEM_DEF(radio)
 			LAZYREPLACEKEY(R.secure_radio_connections, old_channel, new_channel)
 
 /proc/assign_away_freq(channel)
-	if(channel in AWAY_FREQS_ASSIGNED)
-		return AWAY_FREQS_ASSIGNED[channel]
+	if(channel in GLOB.AWAY_FREQS_ASSIGNED)
+		return GLOB.AWAY_FREQS_ASSIGNED[channel]
 
-	if(!AWAY_FREQS_UNASSIGNED.len)
+	if(!GLOB.AWAY_FREQS_UNASSIGNED.len)
 		return FALSE
 
-	var/freq = pick_n_take(AWAY_FREQS_UNASSIGNED)
-	AWAY_FREQS_ASSIGNED[channel] = freq
-	radiochannels[channel] = freq
-	reverseradiochannels["[freq]"] = channel
-	ALL_RADIO_CHANNELS[channel] = TRUE
+	var/freq = pick_n_take(GLOB.AWAY_FREQS_UNASSIGNED)
+	GLOB.AWAY_FREQS_ASSIGNED[channel] = freq
+	GLOB.radiochannels[channel] = freq
+	GLOB.reverseradiochannels["[freq]"] = channel
+	GLOB.ALL_RADIO_CHANNELS[channel] = TRUE
 
 	return freq

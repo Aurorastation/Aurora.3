@@ -1,7 +1,7 @@
 
 /proc/power_failure(var/announce = 1, var/severity = 2)
 	if(announce)
-		command_announcement.Announce("Abnormal activity detected in [station_name()]'s powernet. As a precautionary measure, the ship's power will be shut off for an indeterminate duration.", "Critical Power Failure", new_sound = 'sound/AI/poweroff.ogg')
+		GLOB.command_announcement.Announce("Abnormal activity detected in [station_name()]'s powernet. As a precautionary measure, the ship's power will be shut off for an indeterminate duration.", "Critical Power Failure", new_sound = 'sound/AI/poweroff.ogg')
 
 	for(var/obj/structure/machinery/power/smes/buildable/S in SSmachinery.smes_units)
 		if(!S.is_critical)
@@ -16,7 +16,7 @@
 	var/list/skipped_areas = list(/area/horizon/ai)
 
 	if(announce)
-		command_announcement.Announce("The ship's power subroutines have been stabilized and restored.", "Power Systems Nominal", new_sound = 'sound/AI/poweron.ogg')
+		GLOB.command_announcement.Announce("The ship's power subroutines have been stabilized and restored.", "Power Systems Nominal", new_sound = 'sound/AI/poweron.ogg')
 	for(var/obj/structure/machinery/power/apc/C in SSmachinery.processing)
 		if(C.cell && is_station_level(C.z))
 			C.cell.charge = C.cell.maxcharge
@@ -31,7 +31,7 @@
 /proc/power_restore_quick(var/announce = 1)
 
 	if(announce)
-		command_announcement.Announce("The ship's power subroutines have been stabilized and restored.", "Power Systems Nominal", new_sound = 'sound/AI/poweron.ogg')
+		GLOB.command_announcement.Announce("The ship's power subroutines have been stabilized and restored.", "Power Systems Nominal", new_sound = 'sound/AI/poweron.ogg')
 	for(var/obj/structure/machinery/power/smes/S in SSmachinery.smes_units)
 		if(!is_station_level(S.z))
 			continue

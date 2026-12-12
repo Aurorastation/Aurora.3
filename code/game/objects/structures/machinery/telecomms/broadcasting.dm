@@ -297,7 +297,7 @@
 			if(SRV_FREQ)
 				SSstatistics.msg_service += blackbox_msg
 			else
-				if(frequency in AWAY_FREQS_ASSIGNED)
+				if(frequency in GLOB.AWAY_FREQS_ASSIGNED)
 					SSstatistics.msg_ship += blackbox_msg
 				else
 					SSstatistics.messages += blackbox_msg

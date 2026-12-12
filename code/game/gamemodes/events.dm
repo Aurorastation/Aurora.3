@@ -33,13 +33,13 @@
 				temp_timer.releasetime = 1
 
 		sleep(150)
-		command_announcement.Announce("Gr3y.T1d3 virus detected in [station_name()] imprisonment subroutines. Recommend station AI involvement.", "Security Alert")
+		GLOB.command_announcement.Announce("Gr3y.T1d3 virus detected in [station_name()] imprisonment subroutines. Recommend station AI involvement.", "Security Alert")
 	else
 		log_world("ERROR: Could not initate grey-tide. Unable find prison or brig area.")
 
 /proc/lightsout(isEvent = 0, lightsoutAmount = 1, lightsoutRange = 25, z_level = 0) //leave lightsoutAmount as 0 to break ALL lights
 	if(isEvent)
-		command_announcement.Announce("Attention: an electrical storm has been detected in your sector, please repair potential electronic overloads.", "Electrical Storm Alert")
+		GLOB.command_announcement.Announce("Attention: an electrical storm has been detected in your sector, please repair potential electronic overloads.", "Electrical Storm Alert")
 
 	if(lightsoutAmount)
 		var/list/epicentreList = list()

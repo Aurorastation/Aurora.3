@@ -161,7 +161,7 @@
 	post_comm_message(reporttitle, reportbody)
 
 	if(reportannounce == 1)
-		command_announcement.Announce(reportbody, reporttitle, new_sound = 'sound/AI/commandreport.ogg', do_newscast = 1, msg_sanitized = 1);
+		GLOB.command_announcement.Announce(reportbody, reporttitle, new_sound = 'sound/AI/commandreport.ogg', do_newscast = 1, msg_sanitized = 1);
 	if(reportannounce == 0)
 		to_world(SPAN_ALERT("New [SSatlas.current_map.boss_name] Update available at all communication consoles."))
 		sound_to_playing_players('sound/AI/commandreport.ogg')
@@ -223,9 +223,9 @@
 	//Announce that the fax has been sent
 	if(faxannounce == 1 || (faxannounce==2 && notifyresult==0))
 		if(sendsuccess.len < 1)
-			command_announcement.Announce("A fax message from Central Command could not be delivered because all of the following fax machines are inoperational: <br>"+jointext(targetlist, ", "), "Fax Delivery Failure", new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1);
+			GLOB.command_announcement.Announce("A fax message from Central Command could not be delivered because all of the following fax machines are inoperational: <br>"+jointext(targetlist, ", "), "Fax Delivery Failure", new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1);
 		else
-			command_announcement.Announce("A fax message from Central Command has been sent to the following fax machines: <br>"+jointext(sendsuccess, ", "), "Fax Received", new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1);
+			GLOB.command_announcement.Announce("A fax message from Central Command has been sent to the following fax machines: <br>"+jointext(sendsuccess, ", "), "Fax Received", new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1);
 
 	log_admin("[senderkey] sent a fax via the API: : [faxbody]")
 	message_admins("[senderkey] sent a fax via the API", 1)

@@ -69,9 +69,9 @@ SUBSYSTEM_DEF(auth)
 
 #ifdef TESTING
 	var/msg = "Admins Built:\n"
-	for(var/ckey in admin_datums)
+	for(var/ckey in GLOB.admin_datums)
 		var/rank
-		var/datum/admins/D = admin_datums[ckey]
+		var/datum/admins/D = GLOB.admin_datums[ckey]
 		if(D)	rank = D.rank
 		msg += "\t[ckey] - [rank]\n"
 	testing(msg)
@@ -142,7 +142,7 @@ SUBSYSTEM_DEF(auth)
 		D.associate(GLOB.directory[ckey])
 	qdel(query)
 
-	if(!admin_datums)
+	if(!GLOB.admin_datums)
 		log_world("ERROR: AdminRanks: The database query in load_admins() resulted in no admins being added to the list. Reverting to legacy system.")
 		log_misc("AdminRanks: The database query in load_admins() resulted in no admins being added to the list. Reverting to legacy system.")
 		GLOB.config.admin_legacy_system = 1
@@ -154,7 +154,7 @@ SUBSYSTEM_DEF(auth)
 /datum/controller/subsystem/auth/proc/clear_admins()
 	PRIVATE_PROC(TRUE)
 	//clear the datums references
-	admin_datums.Cut()
+	GLOB.admin_datums.Cut()
 	for(var/s in GLOB.staff)
 		var/client/C = s
 		C.remove_admin_verbs()

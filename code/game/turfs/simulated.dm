@@ -52,7 +52,7 @@
 		dirtoverlay.alpha = min((dirt - 50) * 5, 255)
 
 /turf/simulated/Entered(atom/movable/arrived, atom/old_loc)
-	if(movement_disabled && usr.ckey != movement_disabled_exception)
+	if(GLOB.movement_disabled && usr.ckey != GLOB.movement_disabled_exception)
 		to_chat(usr, SPAN_WARNING("Movement is admin-disabled.")) //This is to identify lag problems)
 		return
 

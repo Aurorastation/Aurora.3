@@ -13,7 +13,7 @@
 		)
 
 /datum/event/minispasm/announce()
-	command_announcement.Announce( \
+	GLOB.command_announcement.Announce( \
 		"PRIORITY ALERT: SIGMA-[rand(50,80)] NON-STANDARD PSIONIC SIGNAL-WAVE TRANSMISSION DETECTED - 97% MATCH, NON-VARIANT \
 		SIGNAL SOURCE TRIANGULATED TO DISTANT SITE: All personnel are advised to avoid \
 		exposure to active audio transmission equipment including radio headsets and intercoms \
@@ -60,6 +60,6 @@
 /datum/event/minispasm/announce_end()
 	. = ..()
 	if(.)
-		command_announcement.Announce( \
+		GLOB.command_announcement.Announce( \
 			"PRIORITY ALERT: SIGNAL BROADCAST HAS CEASED. Personnel are cleared to resume use of non-hardened radio transmission equipment. Have a nice day.", \
 			"Nralakk Federation Observation Probe TC-203 Sensor Array", new_sound = 'sound/ai/announcements/nightlight_old.ogg', zlevels = affecting_z)

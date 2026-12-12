@@ -1,19 +1,19 @@
-var/list/VVlocked = list("vars", "holder", "client", "virus", "viruses", "cuffed", "last_eaten", "unlock_content", "bound_x", "bound_y", "step_x", "step_y", "force_ending")
-var/list/VVicon_edit_lock = list("icon", "icon_state", "overlays", "underlays")
-var/list/VVckey_edit = list("key", "ckey")
+GLOBAL_LIST_INIT(VVlocked, list("vars", "holder", "client", "virus", "viruses", "cuffed", "last_eaten", "unlock_content", "bound_x", "bound_y", "step_x", "step_y", "force_ending"))
+GLOBAL_LIST_INIT(VVicon_edit_lock, list("icon", "icon_state", "overlays", "underlays"))
+GLOBAL_LIST_INIT(VVckey_edit, list("key", "ckey"))
 
 // The paranoia box. Specify a var name => bitflags required to edit it.
 // Allows the securing of specific variables for, for example, GLOB.config. That alter
 // how players could join! Definitely not something you want folks to touch if they
 // don't have the perms.
-var/list/VVdynamic_lock = list(
+GLOBAL_LIST_INIT(VVdynamic_lock, list(
 	"access_deny_new_players" = R_SERVER,
 	"access_deny_new_accounts" = R_SERVER,
 	"access_deny_vms" = R_SERVER,
 	"access_warn_vms" = R_SERVER,
 	"ipintel_rating_bad" = R_SERVER,
 	"ipintel_rating_kick" = R_SERVER
-)
+))
 
 /*
 /client/proc/cmd_modify_object_variables(obj/O as obj|mob|turf|area in world)   // Acceptable 'in world', as VV would be incredibly hampered otherwise
@@ -211,19 +211,19 @@ var/list/VVdynamic_lock = list(
 
 	var/dir
 
-	if(variable in VVlocked)
+	if(variable in GLOB.VVlocked)
 		if(!check_rights(R_DEBUG|R_DEV))	return
-	if(variable in VVckey_edit)
+	if(variable in GLOB.VVckey_edit)
 		if(!check_rights(R_FUN|R_DEBUG|R_DEV)) return
-	if(variable in VVicon_edit_lock)
+	if(variable in GLOB.VVicon_edit_lock)
 		if(!check_rights(R_FUN|R_DEBUG|R_DEV)) return
 
 	if(isnum(variable))
-		if((length(VVdynamic_lock) < variable) && VVdynamic_lock.Find(variable))
-			if(!check_rights(VVdynamic_lock[variable])) return
+		if((length(GLOB.VVdynamic_lock) < variable) && GLOB.VVdynamic_lock.Find(variable))
+			if(!check_rights(GLOB.VVdynamic_lock[variable])) return
 	else
-		if(VVdynamic_lock[variable])
-			if(!check_rights(VVdynamic_lock[variable])) return
+		if(GLOB.VVdynamic_lock[variable])
+			if(!check_rights(GLOB.VVdynamic_lock[variable])) return
 
 	if(isnull(variable))
 		to_chat(usr, "Unable to determine variable type.")
@@ -430,14 +430,14 @@ var/list/VVdynamic_lock = list(
 			to_chat(src, "A variable with this name ([param_var_name]) doesn't exist in this atom ([O])")
 			return
 
-		if(param_var_name in VVlocked)
+		if(param_var_name in GLOB.VVlocked)
 			if(!check_rights(R_DEBUG|R_DEV))	return
-		if(param_var_name in VVckey_edit)
+		if(param_var_name in GLOB.VVckey_edit)
 			if(!check_rights(R_FUN|R_DEBUG|R_DEV)) return
-		if(param_var_name in VVicon_edit_lock)
+		if(param_var_name in GLOB.VVicon_edit_lock)
 			if(!check_rights(R_FUN|R_DEBUG|R_DEV)) return
-		if(VVdynamic_lock[variable])
-			if(!check_rights(VVdynamic_lock[variable])) return
+		if(GLOB.VVdynamic_lock[variable])
+			if(!check_rights(GLOB.VVdynamic_lock[variable])) return
 
 		variable = param_var_name
 
@@ -495,14 +495,14 @@ var/list/VVdynamic_lock = list(
 			return
 		var_value = O.vars[variable]
 
-		if(variable in VVlocked)
+		if(variable in GLOB.VVlocked)
 			if(!check_rights(R_DEBUG|R_DEV)) return
-		if(variable in VVckey_edit)
+		if(variable in GLOB.VVckey_edit)
 			if(!check_rights(R_FUN|R_DEBUG|R_DEV)) return
-		if(variable in VVicon_edit_lock)
+		if(variable in GLOB.VVicon_edit_lock)
 			if(!check_rights(R_FUN|R_DEBUG|R_DEV)) return
-		if(VVdynamic_lock[variable])
-			if(!check_rights(VVdynamic_lock[variable])) return
+		if(GLOB.VVdynamic_lock[variable])
+			if(!check_rights(GLOB.VVdynamic_lock[variable])) return
 
 	if(!autodetect_class)
 

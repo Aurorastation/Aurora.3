@@ -124,31 +124,31 @@
 		log_and_message_admins("created [number] [english_list(paths)]")
 
 /mob/abstract/ghost/storyteller/proc/create_object(var/mob/user)
-	if (!create_object_html)
+	if (!GLOB.create_object_html)
 		var/objectjs = null
 		objectjs = jointext(typesof(/obj), ";")
-		create_object_html = file2text('html/create_object.html')
-		create_object_html = replacetext(create_object_html, "null /* object types */", "\"[objectjs]\"")
+		GLOB.create_object_html = file2text('html/create_object.html')
+		GLOB.create_object_html = replacetext(GLOB.create_object_html, "null /* object types */", "\"[objectjs]\"")
 
-	user << browse(replacetext(create_object_html, "/* ref src */", "[REF(src)]"), "window=create_object;size=700x700")
+	user << browse(replacetext(GLOB.create_object_html, "/* ref src */", "[REF(src)]"), "window=create_object;size=700x700")
 
 /mob/abstract/ghost/storyteller/proc/create_turf(var/mob/user)
-	if (!create_turf_html)
+	if (!GLOB.create_turf_html)
 		var/turfjs = null
 		turfjs = jointext(typesof(/turf), ";")
-		create_turf_html = file2text('html/create_object.html')
-		create_turf_html = replacetext(create_turf_html, "null /* object types */", "\"[turfjs]\"")
+		GLOB.create_turf_html = file2text('html/create_object.html')
+		GLOB.create_turf_html = replacetext(GLOB.create_turf_html, "null /* object types */", "\"[turfjs]\"")
 
-	user << browse(replacetext(create_turf_html, "/* ref src */", "[REF(src)]"), "window=create_turf;size=700x700")
+	user << browse(replacetext(GLOB.create_turf_html, "/* ref src */", "[REF(src)]"), "window=create_turf;size=700x700")
 
 /mob/abstract/ghost/storyteller/proc/create_mob(var/mob/user)
-	if (!create_mob_html)
+	if (!GLOB.create_mob_html)
 		var/mobjs = null
 		mobjs = jointext(typesof(/mob), ";")
-		create_mob_html = file2text('html/create_object.html')
-		create_mob_html = replacetext(create_mob_html, "null /* object types */", "\"[mobjs]\"")
+		GLOB.create_mob_html = file2text('html/create_object.html')
+		GLOB.create_mob_html = replacetext(GLOB.create_mob_html, "null /* object types */", "\"[mobjs]\"")
 
-	user << browse(replacetext(create_mob_html, "/* ref src */", "[REF(src)]"), "window=create_mob;size=700x700")
+	user << browse(replacetext(GLOB.create_mob_html, "/* ref src */", "[REF(src)]"), "window=create_mob;size=700x700")
 
 /mob/abstract/ghost/storyteller/verb/open_narrate_panel()
 	set name = "Narrate Panel"
@@ -291,7 +291,7 @@
 	var/announce = tgui_alert(usr, "Should this be announced to the general population?", "Announcement", list("Yes","No"))
 	switch(announce)
 		if("Yes")
-			command_announcement.Announce("[reportbody]", reporttitle, new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1);
+			GLOB.command_announcement.Announce("[reportbody]", reporttitle, new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1);
 		if("No")
 			to_world(SPAN_WARNING("New [SSatlas.current_map.company_name] Update available at all communication consoles."))
 			sound_to_playing_players('sound/AI/commandreport.ogg')
@@ -320,9 +320,9 @@
 	var/announce = tgui_alert(usr, "Should this be announced to the general population?", "Announcement", list("Yes","No"))
 	switch(announce)
 		if("Yes")
-			command_announcement.Announce("[reportbody]", reporttitle, new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1)
+			GLOB.command_announcement.Announce("[reportbody]", reporttitle, new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1)
 		if("No")
-			command_announcement.Announce("New [SSatlas.current_map.company_name] update available at all communication consoles.", "[SSatlas.current_map.company_name] Report", new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1)
+			GLOB.command_announcement.Announce("New [SSatlas.current_map.company_name] update available at all communication consoles.", "[SSatlas.current_map.company_name] Report", new_sound = 'sound/AI/commandreport.ogg', msg_sanitized = 1)
 
 	SSodyssey.scenario.unrestrict_away_site_landing()
 	log_admin("Storyteller [key_name(src)] has lifted the away site landing restrictions: [reportbody]")

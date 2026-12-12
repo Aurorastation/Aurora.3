@@ -1,13 +1,3 @@
-/// SSoverlays. Target the normal overlay cache.
-var/global/const/ATOM_ICON_CACHE_NORMAL = FLAG(0)
-
-/// SSoverlays. Target the protected overlay cache.
-var/global/const/ATOM_ICON_CACHE_PROTECTED = FLAG(1)
-
-/// SSoverlays. Target both normal and protected overlay caches.
-var/global/const/ATOM_ICON_CACHE_ALL = (ATOM_ICON_CACHE_NORMAL | ATOM_ICON_CACHE_PROTECTED)
-
-
 SUBSYSTEM_DEF(overlays)
 	name = "Overlays"
 	flags = SS_TICKER

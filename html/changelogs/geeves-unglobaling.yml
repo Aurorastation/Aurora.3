@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - refactor: "Migrated legacy BYOND globals to Aurora's managed global variable system and updated CI to catch new unmanaged declarations."

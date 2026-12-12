@@ -36,12 +36,12 @@
 	if (type == "world")
 		return ..()
 
-	if(ckey(key) in admin_datums)
+	if(ckey(key) in GLOB.admin_datums)
 		LOG_CLIENT_CONNECTION(ACCESS_STATUS_ADMINPERMITTED)
 		return ..()
 
 	var/ckey = ckey(key)
-	var/admin = (ckey in admin_datums)
+	var/admin = (ckey in GLOB.admin_datums)
 	var/client/C = GLOB.directory[ckey]
 
 	if (C && ckey == C.ckey && computer_id == C.computer_id && address == C.address)

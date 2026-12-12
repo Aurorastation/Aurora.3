@@ -1,7 +1,7 @@
 #define WHITELISTFILE "data/whitelist.txt"
 
-var/list/whitelist = list()
-var/list/whitelist_jobconfig = list()
+GLOBAL_LIST_EMPTY(whitelist)
+GLOBAL_LIST_EMPTY(whitelist_jobconfig)
 
 /**
 * The config/whitelist_jobconfig.json file contains a list that associates a job name with a whitelist_status.
@@ -21,7 +21,7 @@ var/list/whitelist_jobconfig = list()
 	if(fexists("config/whitelist_jobconfig.json"))
 		LOG_DEBUG("Whitelist JobConfig: Loading from json")
 		try
-			whitelist_jobconfig = json_decode(file2text("config/whitelist_jobconfig.json"))
+			GLOB.whitelist_jobconfig = json_decode(file2text("config/whitelist_jobconfig.json"))
 		catch(var/exception/e)
 			LOG_DEBUG("Whitelist JobConfig: Failed to load whitelist_jobconfig.json: [e]")
 
@@ -34,14 +34,14 @@ var/list/whitelist_jobconfig = list()
 		else
 			return
 
-	whitelist = file2list(WHITELISTFILE)
-	if (!whitelist.len)
-		whitelist = null
+	GLOB.whitelist = file2list(WHITELISTFILE)
+	if (!GLOB.whitelist.len)
+		GLOB.whitelist = null
 
 /proc/check_whitelist_rank(mob/M, var/rank)
-	if (length(whitelist_jobconfig))
-		if (rank in whitelist_jobconfig)
-			return check_whitelist(M, whitelist_jobconfig[rank])
+	if (length(GLOB.whitelist_jobconfig))
+		if (rank in GLOB.whitelist_jobconfig)
+			return check_whitelist(M, GLOB.whitelist_jobconfig[rank])
 		else
 			return TRUE //If the rank does not exist in the whitelist config, the rank isnt whitelisted
 	else
@@ -57,11 +57,11 @@ var/list/whitelist_jobconfig = list()
 
 		return 0
 	else
-		if (!whitelist)
+		if (!GLOB.whitelist)
 			return 0
-		return ("[M.ckey]" in whitelist)
+		return ("[M.ckey]" in GLOB.whitelist)
 
-/var/list/alien_whitelist = list()
+GLOBAL_LIST_EMPTY(alien_whitelist)
 
 /hook/startup/proc/loadAlienWhitelist()
 	if (GLOB.config.usealienwhitelist)
@@ -91,7 +91,7 @@ var/list/whitelist_jobconfig = list()
 		log_misc("Failed to load config/alienwhitelist.txt")
 		return 0
 	else
-		alien_whitelist = text2list(text, "\n")
+		GLOB.alien_whitelist = text2list(text, "\n")
 		return 1
 
 /proc/is_alien_whitelisted(mob/M, var/species)
@@ -112,7 +112,7 @@ var/list/whitelist_jobconfig = list()
 		if(S && !(S.spawn_flags & IS_WHITELISTED))
 			return 1
 
-	if (!alien_whitelist && !GLOB.config.sql_whitelists)
+	if (!GLOB.alien_whitelist && !GLOB.config.sql_whitelists)
 		return 0
 
 	if (GLOB.config.sql_whitelists)
@@ -120,7 +120,7 @@ var/list/whitelist_jobconfig = list()
 			return (M.client.whitelist_status & GLOB.whitelisted_species[species])
 	else
 		if (M && species)
-			for (var/s in alien_whitelist)
+			for (var/s in GLOB.alien_whitelist)
 				if (findtext(s,"[M.ckey] - [species]"))
 					return 1
 				if (findtext(s,"[M.ckey] - All"))

@@ -1,9 +1,9 @@
-var/list/datum/gender/gender_datums = list()
+GLOBAL_LIST_INIT_TYPED(gender_datums, /datum/gender, list())
 
 /hook/startup/proc/populate_gender_datum_list()
 	for(var/type in typesof(/datum/gender))
 		var/datum/gender/G = new type
-		gender_datums[G.key] = G
+		GLOB.gender_datums[G.key] = G
 	return 1
 
 /datum/gender
@@ -75,5 +75,5 @@ var/list/datum/gender/gender_datums = list()
 
 /atom/proc/get_pronoun(var/wordtype)
 	var/gender_to_use = get_gender()
-	var/datum/gender/gender_datum = gender_datums[gender_to_use]
+	var/datum/gender/gender_datum = GLOB.gender_datums[gender_to_use]
 	return gender_datum.vars[wordtype]

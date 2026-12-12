@@ -1,23 +1,23 @@
 #define TIME_OFFSET GLOB.config.time_offset
 
-var/roundstart_hour = 0
-var/round_start_time
+GLOBAL_VAR_INIT(roundstart_hour, 0)
+GLOBAL_VAR(round_start_time)
 
 //Returns the world time in english
 /proc/worldtime2text(time = world.time, timeshift = 1)
-	if(!roundstart_hour)
-		roundstart_hour = REALTIMEOFDAY - (TIME_OFFSET HOURS)
-	return timeshift ? time2text(time+roundstart_hour, "hh:mm") : time2text(time, "hh:mm")
+	if(!GLOB.roundstart_hour)
+		GLOB.roundstart_hour = REALTIMEOFDAY - (TIME_OFFSET HOURS)
+	return timeshift ? time2text(time+GLOB.roundstart_hour, "hh:mm") : time2text(time, "hh:mm")
 
 /proc/worldtime2hours()
-	if (!roundstart_hour)
+	if (!GLOB.roundstart_hour)
 		worldtime2text()
-	. = text2num(time2text(world.time+roundstart_hour, "hh"))
+	. = text2num(time2text(world.time+GLOB.roundstart_hour, "hh"))
 
 /proc/worldtime2minutes()
-	if (!roundstart_hour)
+	if (!GLOB.roundstart_hour)
 		worldtime2text()
-	. = text2num(time2text(world.time+roundstart_hour, "mm"))
+	. = text2num(time2text(world.time+GLOB.roundstart_hour, "mm"))
 
 /proc/worlddate2text()
 	return num2text(GLOB.game_year) + "-" + time2text(world.timeofday, "MM-DD")
@@ -47,13 +47,13 @@ var/round_start_time
 		//else
 			//return 1
 
-var/real_round_start_time
+GLOBAL_VAR(real_round_start_time)
 
 /**
  * Real time since round has started, in ticks.
  */
 /proc/get_round_duration()
-	return real_round_start_time ? (REALTIMEOFDAY - real_round_start_time) : 0
+	return GLOB.real_round_start_time ? (REALTIMEOFDAY - GLOB.real_round_start_time) : 0
 
 /**
  * Real time since round has started, in hours and minutes.
@@ -69,14 +69,14 @@ var/real_round_start_time
 
 	return "[hour]:[minute]"
 
-/var/midnight_rollovers = 0
-/var/rollovercheck_last_timeofday = 0
+GLOBAL_VAR_INIT(midnight_rollovers, 0)
+GLOBAL_VAR_INIT(rollovercheck_last_timeofday, 0)
 /proc/update_midnight_rollover()
 	// TIME IS GOING BACKWARDS!
-	if (world.timeofday < rollovercheck_last_timeofday)
-		midnight_rollovers += 1
-	rollovercheck_last_timeofday = world.timeofday
-	return midnight_rollovers
+	if (world.timeofday < GLOB.rollovercheck_last_timeofday)
+		GLOB.midnight_rollovers += 1
+	GLOB.rollovercheck_last_timeofday = world.timeofday
+	return GLOB.midnight_rollovers
 
 /**
  * Returns timestamp in a SQL- and ISO 8601-friendly format.

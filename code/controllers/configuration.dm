@@ -792,7 +792,7 @@ GENERAL_PROTECT_DATUM(/datum/configuration)
 					GLOB.config.popup_admin_pm = 1
 
 				if("allow_holidays")
-					Holiday = 1
+					GLOB.Holiday = 1
 
 				if("ticklag")
 					Ticklag = text2num(value)
@@ -1063,7 +1063,7 @@ GENERAL_PROTECT_DATUM(/datum/configuration)
 				if ("forum_api_path")
 					forum_api_path = value
 				if ("forum_api_key")
-					global.forum_api_key = value
+					GLOB.forum_api_key = value
 
 				if ("news_use_forum_api")
 					news_use_forum_api = TRUE

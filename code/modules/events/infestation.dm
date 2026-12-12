@@ -36,7 +36,7 @@
 	for(var/mob/living/carbon/human/H in GLOB.living_mob_list)
 		if(H.stat == CONSCIOUS && H.client)
 			player_count++
-			if(H.mind.assigned_role in armory_positions)
+			if(H.mind.assigned_role in GLOB.armory_positions)
 				armory_access = TRUE
 	if((player_count >= 15) && armory_access)
 		possible_mobs = list(
@@ -155,7 +155,7 @@
 
 /datum/event/infestation/announce()
 	location_name = get_area_display_name(chosen_area)
-	command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_name]. Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', zlevels = affecting_z)
+	GLOB.command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_name]. Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', zlevels = affecting_z)
 
 
 #undef INFESTATION_RATS
