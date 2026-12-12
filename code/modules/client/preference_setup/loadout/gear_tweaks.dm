@@ -394,6 +394,32 @@ Paper Data
 	BT.search_interval = metadata[3] SECONDS
 
 
+/*
+Thermal Insulation
+Added to gear that protects against the cold, see /datum/gear/proc/add_thermal_insulation_tweak()
+*/
+
+GLOBAL_DATUM_INIT(gear_tweak_thermal_insulation, /datum/gear_tweak/thermal_insulation, new())
+
+/datum/gear_tweak/thermal_insulation/get_contents(var/metadata)
+	return "Remove Thermal Insulation"
+
+/datum/gear_tweak/thermal_insulation/get_default()
+	return GEAR_TWEAK_INSULATION_ENABLED
+
+/// There is nothing to ask the user, as this is a checkbox: just flip the current value
+/datum/gear_tweak/thermal_insulation/get_metadata(var/user, var/metadata)
+	return metadata == GEAR_TWEAK_INSULATION_REMOVED ? GEAR_TWEAK_INSULATION_ENABLED : GEAR_TWEAK_INSULATION_REMOVED
+
+/datum/gear_tweak/thermal_insulation/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
+	if(metadata != GEAR_TWEAK_INSULATION_REMOVED)
+		return
+	I.remove_thermal_insulation()
+	// Hooded clothing keeps its hood, a separate item with its own insulation, inside itself
+	for(var/obj/item/clothing/head/winterhood/hood in I)
+		hood.remove_thermal_insulation()
+
+
 // Accessory Slot Settings
 
 GLOBAL_DATUM_INIT(gear_tweak_accessory_slot, /datum/gear_tweak/accessory_slot, new())

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Box, Button, Image, Input, Stack } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { useLocalState } from '../../backend';
 
 /** A gear of the static loadout catalog, see `/datum/gear/proc/get_ui_catalog_data` */
@@ -62,6 +63,8 @@ type LoadoutCharacter = {
 type LoadoutTweak = {
   label: string;
   preview_color?: string | null;
+  checkbox?: BooleanLike;
+  checked?: BooleanLike;
   topic: Record<string, string | number>;
 };
 
@@ -737,22 +740,34 @@ export const CharacterSetupLoadout = (props: {
               )}
               {!!chosenGear?.tweaks.length && (
                 <Box className="loadout-item__tweaks" mt={0.5}>
-                  {chosenGear.tweaks.map((tweak) => (
-                    <Button
-                      compact
-                      fluid
-                      key={tweak.label + tweak.topic.tweak}
-                      onClick={() => sendTopic(tweak.topic)}
-                    >
-                      {!!tweak.preview_color && (
-                        <Box
-                          className="preference-action__color"
-                          style={{ backgroundColor: tweak.preview_color }}
-                        />
-                      )}
-                      {tweak.label}
-                    </Button>
-                  ))}
+                  {chosenGear.tweaks.map((tweak) =>
+                    tweak.checkbox ? (
+                      <Button.Checkbox
+                        checked={!!tweak.checked}
+                        compact
+                        fluid
+                        key={tweak.label + tweak.topic.tweak}
+                        onClick={() => sendTopic(tweak.topic)}
+                      >
+                        {tweak.label}
+                      </Button.Checkbox>
+                    ) : (
+                      <Button
+                        compact
+                        fluid
+                        key={tweak.label + tweak.topic.tweak}
+                        onClick={() => sendTopic(tweak.topic)}
+                      >
+                        {!!tweak.preview_color && (
+                          <Box
+                            className="preference-action__color"
+                            style={{ backgroundColor: tweak.preview_color }}
+                          />
+                        )}
+                        {tweak.label}
+                      </Button>
+                    ),
+                  )}
                 </Box>
               )}
             </Box>
