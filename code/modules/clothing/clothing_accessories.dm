@@ -103,7 +103,7 @@
 		if(length(contents))
 			to_chat(user, SPAN_WARNING("Empty \the [src] and remove its attachments first."))
 			return TRUE
-		if(!isturf(loc) && src != user.get_inactive_hand())
+		if(!isturf(loc) && !(src in user.get_inactive_held_items()))
 			to_chat(user, SPAN_WARNING("Hold \the [src] or place it on the ground first."))
 			return TRUE
 		INVOKE_ASYNC(src, PROC_REF(tear_into_strips), attacking_item, user)
@@ -331,7 +331,7 @@
 	user.visible_message(SPAN_NOTICE("\The [user] begins tearing \the [src] into strips."))
 	if(!do_after(user, 5 SECONDS, src) || QDELETED(src) || loc != start_loc)
 		return
-	if(length(contents) || user.get_active_hand() != tool || (!isturf(loc) && src != user.get_inactive_hand()))
+	if(length(contents) || user.get_active_hand() != tool || (!isturf(loc) && !(src in user.get_inactive_held_items())))
 		return
 	var/singleton/material/textile = SSmaterials.get_material_by_id(default_material)
 	var/stack_type = textile?.stack_type
