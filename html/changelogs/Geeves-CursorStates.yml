@@ -1,4 +1,5 @@
 author: dessysalta, Geeves
 delete-after: True
 changes:
-  - rscadd: "Pick and preview a cursor theme in Character Setup under Global > UI. The Default theme uses your system cursor. The Crystal theme includes custom cursors for clicking, dragging, holding Shift, and throw mode, plus a crosshair when a gun is in your active hand. Sprites by dessysalta / remratsuken."
+  - rscadd: "You can now pick and preview your cursor in Character Setup under Global > UI."
+  - rscadd: "Added a new cursor theme, 'Crystal', sprited by dessysalta / remratsuken."
