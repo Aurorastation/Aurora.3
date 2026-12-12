@@ -1,45 +1,68 @@
-// -- Spark visual effect --
+// Keep the public path, but use an independent lifetime instead of /visual ticking.
 /obj/effect/visual/sparks
+	parent_type = /obj/effect
 	name = "sparks"
 	icon_state = "sparks"
-	anchored = 1
+	anchored = TRUE
+	simulated = FALSE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	/// Times are deciseconds, measured from start(), independent of subsystem ticks.
+	var/duration = 8
+	var/move_delay = 5
+	var/fade_duration = 2
+	var/started_at
+	var/started = FALSE
+	var/move_direction = NONE
+	var/movement_attempted = FALSE
+	var/pulse_timer
 
-/obj/effect/visual/sparks/Initialize(mapload)
-	. = ..(mapload)
-	life_ticks = rand(5,10)
+/obj/effect/visual/sparks/proc/start(direction = NONE)
+	if(QDELETED(src) || started)
+		return FALSE
+	started = TRUE
+	started_at = world.time
+	move_direction = direction
+	pulse_timer = addtimer(CALLBACK(src, PROC_REF(pulse)), 1, TIMER_STOPPABLE | TIMER_DELETE_ME)
+	return TRUE
 
-/obj/effect/visual/sparks/tick()
-	. = ..()
-	if (. == EFFECT_DESTROY)
+/obj/effect/visual/sparks/proc/pulse()
+	pulse_timer = null
+	if(QDELETED(src))
 		return
+	if(!update_state(world.time))
+		qdel(src)
+		return
+	pulse_timer = addtimer(CALLBACK(src, PROC_REF(pulse)), 1, TIMER_STOPPABLE | TIMER_DELETE_ME)
 
-	var/turf/T = get_turf(src)
-	if(T)
-		T.hotspot_expose(1000, 100)
-
-	if (life_ticks == 1)
-		animate(src, alpha = 0, time = 2, easing = SINE_EASING | EASE_IN)
-
-/obj/effect/visual/sparks/start(var/direction)
-	if (direction)
-		addtimer(CALLBACK(src, PROC_REF(do_step), direction), 5, TIMER_STOPPABLE | TIMER_DELETE_ME)
+/// The clock is explicit so movement and fading can be tested without sleeping.
+/// A delayed callback never replays missed ignition pulses or extends the lifetime.
+/obj/effect/visual/sparks/proc/update_state(now)
+	if(QDELETED(src) || !started)
+		return FALSE
+	var/age = now - started_at
+	if(age >= duration)
+		return FALSE
+	if(move_direction && !movement_attempted && age >= move_delay)
+		movement_attempted = TRUE
+		do_step(move_direction)
+		if(QDELETED(src))
+			return FALSE
+	var/turf/current_turf = get_turf(src)
+	if(current_turf)
+		current_turf.hotspot_expose(1000, 100)
+		if(QDELETED(src))
+			return FALSE
+	alpha = age <= duration - fade_duration ? 255 : round(255 * (duration - age) / fade_duration)
+	return TRUE
 
 /obj/effect/visual/sparks/proc/do_step(direction)
-	step(src, direction)
-
-#ifdef UNIT_TEST
-/obj/effect/visual/sparks
-	/// Store values rather than references so diagnostics cannot keep an emitter or turf alive.
-	var/gc_details
+	if(QDELETED(src))
+		return FALSE
+	return step(src, direction)
 
 /obj/effect/visual/sparks/Destroy()
-	gc_details = "Spark at deletion: life_ticks=[life_ticks], alpha=[alpha], timers=[length(_active_timers)], queued=[src in SSeffects.visuals], in_processing_snapshot=[src in SSeffects.processing_visuals]"
-	return ..()
-
-/obj/effect/visual/sparks/dump_harddel_info()
-	if(harddel_deets_dumped)
-		return
-	harddel_deets_dumped = TRUE
-	return gc_details
-#endif
+	if(pulse_timer)
+		deltimer(pulse_timer)
+		pulse_timer = null
+	move_direction = NONE
+	. = ..()

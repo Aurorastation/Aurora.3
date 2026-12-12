@@ -185,6 +185,8 @@
 	icon_state = "extinguisher_tank"
 	amount_per_transfer_from_this = 150 // Same volume as extinguisher refillers, quality of life value
 	reagents_to_add = list(/singleton/reagent/toxin/fertilizer/monoammoniumphosphate = 1000)
+	movable_flags = MOVABLE_FLAG_WHEELED
+
 	has_fill_levels = TRUE
 	is_persistent = TRUE
 
@@ -195,6 +197,8 @@
 	icon_state = "watertank"
 	amount_per_transfer_from_this = 300
 	reagents_to_add = list(/singleton/reagent/water = 1000)
+	movable_flags = MOVABLE_FLAG_WHEELED
+
 	has_fill_levels = TRUE
 	is_persistent = TRUE
 
@@ -205,6 +209,7 @@
 	amount_per_transfer_from_this = 30
 	has_fill_levels = TRUE
 	reagents_to_add = list(/singleton/reagent/lube = 1000)
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
@@ -216,6 +221,8 @@
 	var/armed = 0
 	var/obj/item/assembly_holder/rig = null
 	reagents_to_add = list(/singleton/reagent/fuel = 1000)
+	movable_flags = MOVABLE_FLAG_WHEELED
+
 	has_fill_levels = TRUE
 	is_persistent = TRUE
 
@@ -229,6 +236,7 @@
 		. += SPAN_NOTICE("There is some kind of device rigged to the tank.")
 
 /obj/structure/reagent_dispensers/fueltank/attack_hand(mob/user)
+	. = ..()
 	if (rig)
 		user.visible_message("[user] begins to detach [rig] from \the [src].", "You begin to detach [rig] from \the [src]")
 		if(do_after(user, 20))
@@ -334,6 +342,7 @@
 	icon_state = "lubetank"
 	amount_per_transfer_from_this = 30
 	reagents_to_add = list(/singleton/reagent/toxin/fertilizer = 1000)
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 //Wall Dispensers
 
@@ -410,6 +419,7 @@
 	material = MATERIAL_PLASTIC
 
 /obj/structure/reagent_dispensers/water_cooler/attack_hand(var/mob/user)
+	. = ..()
 	if(cups > 0)
 		var/visible_messages = DispenserMessages(user)
 		visible_message(SPAN_NOTICE(visible_messages[1]), SPAN_NOTICE(visible_messages[2]), visible_message_flags = LOCAL_MESSAGE)
@@ -530,6 +540,8 @@
 	amount_per_transfer_from_this = 120
 	capacity = 1000
 	reagents_to_add = list(/singleton/reagent/nutriment/triglyceride/oil/corn = 1000)
+	movable_flags = MOVABLE_FLAG_WHEELED
+
 	has_fill_levels = TRUE
 	is_persistent = TRUE
 

@@ -142,8 +142,6 @@
 	QDEL_NULL(wear_suit)
 	QDEL_NULL(wear_mask)
 	QDEL_NULL(back)
-	QDEL_NULL(l_hand)
-	QDEL_NULL(r_hand)
 	QDEL_NULL(wrists)
 	QDEL_NULL(pants)
 	// Do this last so the mob's stuff doesn't drop on del.
@@ -187,8 +185,8 @@
 			if(ishuman(victim) && !islesserform(M))
 				to_chat(src, SPAN_WARNING("You can't devour humanoids!"))
 				return FALSE
-			for(var/obj/item/grab/G in M.grabbed_by)
-				if(G && G.state < GRAB_NECK)
+			for(var/obj/item/grab/G as anything in M.grabbed_by)
+				if(!G.has_grab_flags(GRAB_RESTRAINS))
 					if(!silent)
 						to_chat(src, SPAN_WARNING("You need a tighter hold on \the [M]!"))
 					return FALSE
@@ -230,8 +228,9 @@
 
 	/// This needs to be updated to use signals.
 	var/holding_gps = FALSE
-	if(istype(src.get_active_hand(), /obj/item/gps) || istype(src.get_inactive_hand(), /obj/item/gps))
+	for(var/obj/item/device/gps in get_held_items())
 		holding_gps = TRUE
+		break
 
 	var/area/A = get_area(src)
 	var/area_name
@@ -378,7 +377,7 @@
 		return 1
 	if (istype(wear_suit, /obj/item/clothing/suit/straight_jacket))
 		return 1
-	return 0
+	return ..()
 
 /mob/living/carbon/human/show_inv(mob/user as mob)
 	if(!can_strip(user))
@@ -497,12 +496,14 @@
 	if(!(ground_zero in damage_areas))
 		damage_areas.Add(ground_zero) //sucks to suck, get more zappy time bitch
 
-	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero))
+	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero, src))
 	shock_damage *= get_siemens_coefficient_organ(contact)
+	// Stun severity depends on the insulated shock, before it decays along the arc.
+	var/effective_shock_damage = shock_damage
 
 	var/obj/item/organ/external/affecting
 	for (var/area in damage_areas)
-		affecting = get_organ(check_zone(area))
+		affecting = get_organ(check_zone(area, src))
 		var/emp_damage
 		switch(shock_damage)
 			if(-INFINITY to 5)
@@ -524,7 +525,7 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (shock_damage > 15)
+	if (effective_shock_damage > 15)
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
@@ -547,7 +548,7 @@
 /mob/living/carbon/human/Topic(href, href_list)
 	if (href_list["refresh"])
 		if((machine)&&(in_range(src, usr)))
-			show_inv(machine)
+			astype(machine, /mob).show_inv(usr)
 
 	if (href_list["mach_close"])
 		var/t1 = "window=[href_list["mach_close"]]"
@@ -882,7 +883,7 @@
 
 	var/obj/item/organ/affecting = internal_organs_by_name[brain_tag]
 
-	target_zone = check_zone(target_zone)
+	target_zone = check_zone(target_zone, src)
 	if(!affecting || affecting.parent_organ != target_zone)
 		return 0
 
@@ -915,15 +916,14 @@
 
 	return TRUE
 
-/mob/living/carbon/human/abiotic(var/full_body = 0)
-	if(full_body && ((src.l_hand && !( src.l_hand.abstract )) || (src.r_hand && !( src.r_hand.abstract )) || (src.back || src.wear_mask || src.head || src.shoes || src.w_uniform || src.wear_suit || src.glasses || src.l_ear || src.r_ear || src.gloves)))
-		return 1
+/mob/living/carbon/human/abiotic(full_body = FALSE)
+	if (..())
+		return TRUE
 
-	if( (src.l_hand && !src.l_hand.abstract) || (src.r_hand && !src.r_hand.abstract) )
-		return 1
+	if(full_body && (head || shoes || w_uniform || wear_suit || glasses || l_ear || r_ear || gloves || pants || belt || s_store || wrists ))
+		return TRUE
 
-	return 0
-
+	return FALSE
 
 /mob/living/carbon/human/proc/check_dna()
 	dna.check_integrity(src)
@@ -944,20 +944,26 @@
 			xylophone=0
 	return
 
-/mob/living/carbon/human/proc/check_has_mouth()
+/mob/living/carbon/human/check_has_eyes()
+	var/obj/item/organ/internal/eyes = GET_INTERNAL_ORGAN(src, BP_EYES)
+	. = eyes?.is_usable()
+
+/mob/living/carbon/human/check_has_mouth()
 	// Look, it's not really a mouth, but you gotta do what you gotta do.
 	// Imagine the Bender shit from Futurama where he opens his stomach hatch and drops shit in there.
 	if(should_have_organ(BP_REACTOR))
 		var/obj/item/organ/internal/machine/reactor/reactor = internal_organs_by_name[BP_REACTOR]
 		if(reactor && (reactor.power_supply_type & POWER_SUPPLY_BIOLOGICAL))
 			return TRUE
-
-	// Todo, check stomach organ when implemented.
-	var/obj/item/organ/external/E = get_organ(BP_HEAD)
-	if(E && !E.is_stump())
-		var/obj/item/organ/external/head/H = E
-		if(!H.can_intake_reagents)
+		else
 			return FALSE
+	else
+		// Todo, check stomach organ when implemented.
+		var/obj/item/organ/external/E = get_organ(BP_HEAD)
+		if(E && !E.is_stump())
+			var/obj/item/organ/external/head/H = E
+			if(!H.can_intake_reagents)
+				return FALSE
 	return TRUE
 
 /mob/living/proc/empty_stomach()
@@ -1691,21 +1697,6 @@
 
 /mob/living/carbon/human/proc/get_bp_coverage(var/bp)
 	. = BASE_INJECTION_MOD
-	var/static/list/bp_to_coverage = list(
-		BP_HEAD = HEAD,
-		BP_EYES = EYES,
-		BP_MOUTH = FACE,
-		BP_CHEST = UPPER_TORSO,
-		BP_GROIN = LOWER_TORSO,
-		BP_L_ARM = (ARMS|ARM_LEFT),
-		BP_R_ARM = (ARMS|ARM_RIGHT),
-		BP_L_HAND = (HANDS|HAND_LEFT),
-		BP_R_HAND = (HANDS|HAND_RIGHT),
-		BP_L_LEG = (LEGS|LEG_LEFT),
-		BP_R_LEG = (LEGS|LEG_RIGHT),
-		BP_L_FOOT = (FEET|FOOT_LEFT),
-		BP_R_FOOT = (FEET|FOOT_RIGHT)
-	)
 	for(var/obj/item/C in list(wear_suit, head, wear_mask, w_uniform, gloves, shoes))
 		var/injection_modifier = BASE_INJECTION_MOD
 		if(C.item_flags & ITEM_FLAG_INJECTION_PORT)
@@ -1714,7 +1705,7 @@
 			injection_modifier = INJECTION_FAIL
 		if(. == SUIT_INJECTION_MOD && injection_modifier != INJECTION_FAIL) // don't reset it back to the base, unless it completely blocks
 			continue
-		if(C.body_parts_covered & bp_to_coverage[bp])
+		if(C.body_parts_covered & GLOB.bp_to_coverage[bp])
 			. = injection_modifier
 		if(. == INJECTION_FAIL)
 			return

@@ -196,7 +196,7 @@
 	return power_supply?.cell
 
 /obj/item/ore_detector/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src && power_supply?.cell)
+	if(user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()

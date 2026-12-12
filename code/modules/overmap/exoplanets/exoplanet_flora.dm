@@ -160,6 +160,8 @@
 	return ..()
 
 /obj/structure/flora/harvestable/attack_hand(mob/user)
+	if(..())
+		return TRUE
 	if(!seed)
 		to_chat(user, SPAN_NOTICE("There is nothing to harvest."))
 		return

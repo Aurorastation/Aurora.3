@@ -3,6 +3,7 @@
 	var/desc = null
 	var/card_icon = "card_back"
 	var/back_icon = "card_back"
+	var/copy = 0
 
 /obj/item/deck
 	w_class = WEIGHT_CLASS_SMALL
@@ -63,7 +64,7 @@
 		cards += P
 
 /obj/item/deck/attack_hand(mob/user)
-	if(length(cards) && (user.l_hand == src || user.r_hand == src))
+	if(length(cards) && user.is_holding(src))
 		deal_card(user, user)
 	else
 		..()
@@ -94,12 +95,8 @@
 		to_chat(usr, SPAN_WARNING("There are no cards in \the [src]."))
 		return
 
-	var/obj/item/hand/H
-	if(user.l_hand && istype(user.l_hand, /obj/item/hand))
-		H = user.l_hand
-	else if(user.r_hand && istype(user.r_hand, /obj/item/hand))
-		H = user.r_hand
-	else
+	var/obj/item/hand/H = user.get_held_type(/obj/item/hand)
+	if(!H)
 		H = new hand_type(get_turf(src))
 		H.concealed = TRUE
 		if(!user.put_in_hands(H))
@@ -133,12 +130,8 @@
 		to_chat(usr, SPAN_WARNING("There are no cards in \the [src]."))
 		return
 
-	var/obj/item/hand/H
-	if(user.l_hand && istype(user.l_hand,/obj/item/hand))
-		H = user.l_hand
-	else if(user.r_hand && istype(user.r_hand,/obj/item/hand))
-		H = user.r_hand
-	else
+	var/obj/item/hand/H = user.get_held_type(/obj/item/hand)
+	if(!H)
 		H = new hand_type(get_turf(src))
 		user.put_in_hands(H)
 
@@ -245,12 +238,7 @@
 	. = ..()
 	if(use_check_and_message(user))
 		return
-	var/list/newcards = list()
-	while(length(cards))
-		var/datum/playingcard/P = pick(cards)
-		newcards += P
-		cards -= P
-	cards = newcards
+	cards = shuffle(cards)
 	playsound(src.loc, shuffle_sound, 100, 1, -4)
 	balloon_alert_to_viewers("shuffling")
 
@@ -346,7 +334,7 @@
 		qdel(src)
 
 /obj/item/hand/attack_hand(mob/user)
-	if(length(cards) > 1 && (user.l_hand == src || user.r_hand == src))
+	if(length(cards) > 1 && user.is_holding(src))
 		pick_card(user, FALSE)
 	else
 		..()

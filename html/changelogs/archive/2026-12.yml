@@ -228,3 +228,233 @@
   - bugfix: Weapon racks now start closed and locked.
   - bugfix: Sensor scans show images on the console properly.
   - bugfix: Fixed automated radio announcements, including arrivals announcements.
+2026-12-11:
+  ChangeMe:
+  - rscadd: Adds the camouflage module back to the regular stealthsuit.
+  DreamySkrell:
+  - rscadd: Adds `/map_helper/map_doc_comment`.
+  FabianK3:
+  - server: Reduced GitHub repo triage CI job frequency from every hour to every 6
+      hours.
+  - server: Updated changelog CI job schedule to run every 6 hours.
+  - rscadd: Added emissives to Z.I. Nietzschka police jacket (custom item).
+  Fenodyree:
+  - balance: The Idris coat now covers the arms and the longcoat covers the arms and
+      legs. This matches the sprite, it is still weaker the base security armor.
+  - balance: The Idris coats now have improved energy protection, 10->40. This gives
+      them a ~31% chance to downgrade an EMP. Traded off for their weaker ballistic
+      and laser protection.
+  - balance: Reduces shotgun AP by 5. This makes slugs more comparable to rifle rounds
+      against armor.
+  - balance: Increases the number of pellets in a shotgun shell from 3 to 9, reduces
+      the damage of each pellet from 25 to 9. Overall they are longer range, worse
+      against armor, slightly better against flesh.
+  - bugfix: Fixes buckshot and other pellets only counting as one projectile for embedding.
+      Now each pellet rolls to embed.
+  - bugfix: Fixes buckshot and other pellets including negative distance in their
+      calculation. 3 shotgun pellets no longer pretend to be 5 at point blank range.
+  - bugfix: Fixes embedding projectiles creating a new wound, instead of embedding
+      in the wound that the bullet made.
+  - bugfix: Fixes a runtime where shells with no type try and cross to the overmap.
+  - refactor: Refactors the material armor calculations to be accessable by anything
+      with an armor component.
+  - balance: Nerfs the health on reinforced walls. Plasteel 800 to 450, Plastitanium
+      (ship hull) 2400 to 900. Each now get armor instead.
+  - rscadd: Adds a default armor path, objects and structures with materials, but
+      no armor calculate their armor values from what they are made of.
+  - rscadd: Defaults machinery material to be steel, computers to be reinforced glass.
+  - bugfix: Fixes damage overlay calculations for walls. It now respects changes to
+      max health, instead of calculating from the materials it is made of.
+  GeneralCamo:
+  - balance: White smooth tiles now use plastic, dark tiles use steel, and light tiles
+      use aluminium.
+  - rscadd: Plasteel, titanium, plastitanium, and bronze sheets can be laid directly
+      as smooth floors. Each floor takes on its material's color.
+  - rscadd: Added crafting recipes for bitiles, gridded and ridged tiles, and several
+      tech floor variants. Cargo tiles can be made from aluminium, and brass-colored
+      cargo tiles can be made from bronze.
+  - qol: Bitiles can be rotated before placement. Tile stacks, placement previews,
+      and floor examine previews show the corresponding floor colors.
+  - rscadd: You can now fit steel or aluminium tiles onto anchored catwalks to make
+      grates, or use plasteel, titanium, or plastitanium sheets to make blast-resistant
+      reinforced grates. Standard and light smooth grates can be crafted from rods.
+  - rscadd: You can now crowbar a grate open to reach the pipes and wiring below while
+      leaving the frame walkable. The cover can be fitted again afterward.
+  - rscadd: Glass floors can be built over open space from standard, reinforced, borosilicate,
+      or reinforced borosilicate glass. Reinforced glass resists blasts, and borosilicate
+      glass resists scorching.
+  - imageadd: Added glass floor damage sprites and shared rust overlays for floors
+      and grates, with three rust severities.
+  - qol: The Horizon's elevator shafts now use dedicated shaft flooring.
+  - qol: The Horizon's central hallways now feature smooth grates.
+  - code_imp: Consolidated floor sprites under the turf icon directory and removed
+      obsolete duplicates.
+  Greenjoe:
+  - rscadd: Changes the names of Adhomian fauna and their food items to use their
+      Siik'maas names. Ceti Basic names are in the descriptions.
+  - spellcheck: Capitalises proper nouns and acronyms in the sames of various tajaran
+      related items.
+  SimpleMaroon:
+  - qol: Vaurcae (Workers, Myrmidons, Attendants) can now wear underwear through character
+      setup or an underwear wardrobe.
+  - imageadd: Added recolorable cargo shorts to the loadout under the recolorable
+      pants selection.
+  TheGreyWolf:
+  - bugfix: Fixed malfunctioning modular laser Tesla arcs lingering indefinitely.
+  - bugfix: Chainsaw cutting sparks no longer flash and blind the operator.
+  - bugfix: Airlocks cut open with a chainsaw now break and stop closing automatically.
+  - bugfix: Spectrocybin ghost sight now lasts five minutes per unit metabolized and
+      can be ended early with dialysis or chemical removal.
+  - bugfix: Prevented overlapping security level changes from playing the red alert
+      announcement more than once.
+  - bugfix: Fixed strong electric shocks failing to stun.
+  - bugfix: Fixed paragraph spacing and special character display in uplink exploitable
+      records.
+  - bugfix: Restricted ninja module uplink purchases to operatives again.
+  - bugfix: Uplink purchases now enforce category access restrictions.
+  - bugfix: Fixed uplink contract pagination, open/closed filtering, and status display.
+  - bugfix: New uplinks now open the gear category list instead of an empty category.
+  - bugfix: Special uplinks now honor configured starting crystal amounts, including
+      zero.
+  - bugfix: AI shell photos now sync to the controlling AI's photo gallery, and shells
+      can view that AI's stored photos.
+  - bugfix: Remote control selections now recheck availability before connecting,
+      preventing two AIs from taking over the same shell.
+  - bugfix: Deleting an occupied AI shell returns its controller to the core and removes
+      the shell from remote selection.
+  - bugfix: AI shells now show their controlling AI's laws through Show Laws and the
+      Law Manager.
+  - bugfix: AI shell cameras now use the station and robot networks instead of the
+      mercenary network.
+  - bugfix: Railings no longer act as solid radiation shields.
+  - bugfix: Fixed mech cockpit air exchange causing excessive room depressurization.
+  - bugfix: Updated the Horizon's weapon sensor scan to describe its starboard gunnery
+      wing and empty port artillery hardpoint.
+  - rscadd: Lone spacers can now open a ghost role slot for an additional crewmember
+      through the IC tab.
+  - bugfix: Borgs can no longer bypass airlock access using shift-click or door control
+      interfaces.
+  - bugfix: Fixed the captain and crew IDs on the wrecked Idris vault ship lacking
+      ship access.
+  - bugfix: Fixed duplicate movement notifications when objects are forcibly moved.
+  - code_imp: Rewrote sparks with a fixed 0.8-second lifetime, at most one movement
+      attempt after 0.5 seconds, and timer-driven fading without native animations.
+  - sounddel: Spark sounds now play once per burst instead of once per particle.
+  - code_imp: Smoke spreading now uses cancellable timers and weak particle references.
+  - bugfix: Prevented duplicate hivebot beacon activation and cancelled pending activation
+      when the beacon is deleted, disabled, or unconscious.
+  - bugfix: Hivebot beacons resume reinforcement spawning after recovering from unconsciousness.
+  - bugfix: Stopping a mob's AI now removes it from both normal and fast AI processing.
+  - bugfix: Fixed stopping aim unnecessarily creating a new aiming datum.
+  - bugfix: Fixed ash terrain displaying placeholder textures at its edges.
+  - bugfix: Fixed landing explosions damaging newly constructed drop pods.
+  - bugfix: Fixed emission rotation when laying down.
+  - bugfix: Mech vertical movement respects movement cooldowns, and Phazon movement
+      cannot cross disconnected Z-levels.
+  - qol: Admin GET offers a choice between moving a mech pilot alone or bringing their
+      occupied mech.
+  - bugfix: Pilots removed from mechs by teleportation have their cockpit controls
+      and HUD cleaned up.
+  - bugfix: Fixed various issues with the gauss cannon, including being able to blast
+      back anchored objects.
+  - bugfix: Fixes persistent cartridges, again.
+  - bugfix: Fixed injury and heart surge heartbeat sounds overlapping.
+  - bugfix: The XO can now access the command noticeboard again.
+  - bugfix: Mining was remapped to allow bridge crew access.
+  - bugfix: Fixed the access on the gun cabinet in the CIC.
+  - bugfix: The XO can now access external airlocks.
+  - bugfix: Failed drag transfers to occupied or unusable hands no longer clear worn
+      storage items from their inventory slots.
+  - bugfix: Inventory slot equip previews no longer remain stuck after clicking and
+      dragging away.
+  - bugfix: Fixed unexpected names breaking the Hivenet manifest.
+  - bugfix: Shaft Miners choosing wristbound PDAs or tablets now start with the Shuttle
+      Manifest program installed.
+  - bugfix: Fixed booster packs being unresponsive to clicks and pulling.
+  - bugfix: Announcement sounds now play in sequence instead of overlapping.
+  ThegreyWolf:
+  - bugfix: Added some safeguards to shuttles to prevent them from appearing on the
+      overmap.
+  Wowzewow (Wezzy):
+  - rscadd: Adds an alt KOG security uniform.
+  - bugfix: Fixes KOTAHI cards not shuffling properly, and draw 2 cards being invisible.
+  kano:
+  - refactor: Inverted wall mounted airlock machine sprites to be inline with the
+      rest of the wall mounted machines.
+  kermit:
+  - bugfix: Fixes the New Gibsonite uranium glass ring loadout selection.
+  nauticall:
+  - rscadd: The cell charger rack can now charge cells either one at a time or all
+      at once.
+  - rscadd: The cell charger rack can be loaded from a power cell backpack or other
+      container.
+  - qol: The cell charger rack shows each battery's capacity and time to full, and
+      can eject all or only charged batteries.
+  - qol: A battery can be moved to the front of the cell charger rack's queue.
+  - qol: Examining a cell charger or cell charger rack now shows what upgrades do.
+  - bugfix: Fixed a cell charger rack cell escaping EMPs while the rack was unpowered
+      or broken.
+  - bugfix: Fixed an empty rigged cell stalling the cell charger rack.
+  - bugfix: Fixed batteries being deleted when their cell charger rack was destroyed.
+  - imageadd: The cell charger rack has a new sprite, which shows its stored batteries
+      and charging status.
+  - rscadd: Maps cell charger racks into the machinist's office and engineering.
+  rattydew:
+  - qol: Replaced unsimulated turfs on Runtime with simulated turfs, to accomodate
+      more seamless testing of atmospherics mechanics.
+  - bugfix: Fixes an issue causing the Adhomian Circus off-ship.
+  - balance: Substantially reduced the stocks of many kinds of persistent vendors,
+      to ensure they can be restocked by custodial in a reasonable timeframe. Non-persistent
+      vendors, such as tool or medical vendors, are untouched.
+  - rscadd: Made the NanoPharm Mini vendor persistent.
+2026-12-12:
+  GeneralCamo:
+  - rscadd: Clothing now has durability based on its material and construction, including
+      crafted clothing.
+  - imageadd: Heavily damaged clothing now shows tears and scuffs on the ground, in
+      inventory, and while worn.
+  - rscadd: Clothing and armor shred at zero durability. Repair them to restore their
+      benefits. Major explosions and extended fires can destroy clothing outright.
+  - rscadd: You can mend damaged clothing with cloth or use a sharp tool on harm intent
+      to cut eligible uniforms and pants into strips.
+  - rscadd: Fire can damage exposed clothing and other objects when they get hot enough.
+      Continued fire exposure can burn shredded clothing to ash. Heat-rated outer
+      layers can shield clothing underneath.
+  - code_imp: Added DAMAGE_FLAG_FIRE so damage from flames and lava uses fire armor
+      separately from lasers and other energy damage.
+  - rscadd: Duct tape temporarily seals the largest open breach in a spacesuit. Later
+      damage can reopen the patch, and welding or sheets are still needed for a permanent
+      repair.
+  - bugfix: Spacesuits now apply their breach threshold once per hit and use the actual
+      ambient pressure when calculating protection.
+  - bugfix: Worn pants now provide armor to the body parts they cover.
+  JohnWildkins, MattAtlas, TheGreyWolf:
+  - refactor: Generalized handling of active and inactive hands, allowing for mobs
+      / species to have more than two hands.
+  - refactor: Moved all slot flags to be strings.
+  - refactor: Pulling removed. CTRL-Click will now grab objects, which should act
+      similarly to pulling them.
+  - refactor: Grabbing slows you down depending on the size of the object grabbed.
+      Wheeled objects, like carts, have a reduced penalty to movespeed.
+  - rscadd: The following moves are now available by using the grab object on your
+      grabbed target (including yourself)
+  - rscadd: 'Help intent, passive grab: inspect your targeted limb'
+  - rscadd: 'Help intent, aggressive grab: apply pressure to a wound on the targeted
+      limb.'
+  - rscadd: 'Disarm intent, aggressive grab (or higher): pin the grabbed target to
+      the ground.'
+  - rscadd: Grab intent on aggressive (or higher) grabs will jointlock the targeted
+      limb, causing pain if successful.
+  - rscadd: Harm intent on aggressive (or higher) grabs will dislocate the targeted
+      limb.
+  - refactor: Standardized attack_hand procs, requiring calling parent and splitting
+      out common functions into default_INTENT_interaction handlers.
+  TheGreyWolf:
+  - rscadd: Added a new layer for masks to appear under suits.
+  - bugfix: Fixed the inability for shuttles to depart the Horizon.
+  - bugfix: Antags can now pick an education when they change their skills.
+  rattydew:
+  - rscadd: Implemented a mostly aesthetic remap of the service department, inclusive
+      of moving several vendors there.
+  - rscadd: Moved the custodial refills vendor to the auxiliary closet, for ease of
+      use.

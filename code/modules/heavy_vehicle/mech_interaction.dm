@@ -279,6 +279,10 @@
 			to_chat(user, SPAN_NOTICE("You climb out of \the [src]."))
 
 	user.forceMove(get_turf(src))
+	remove_pilot(user)
+
+/** Detach cockpit controls and HUD when a pilot leaves, including through admin teleportation. */
+/mob/living/heavy_vehicle/proc/remove_pilot(mob/user)
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
 		user.client.screen -= hud_elements
@@ -741,6 +745,7 @@
 	return ..()
 
 /mob/living/heavy_vehicle/attack_hand(var/mob/user)
+	. = ..()
 	// Try to attack on harm intent.
 	if(user.a_intent == I_HURT)
 		attack_generic(user)

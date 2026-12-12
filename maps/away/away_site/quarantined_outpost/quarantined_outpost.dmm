@@ -462,6 +462,7 @@
 	frequency = 1515
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1515;
 	master_tag = "quarantined_outpost_portal_airlock_control";
@@ -14971,10 +14972,12 @@
 /obj/random/dirt_75,
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25;
 	pixel_x = -7
 	},
@@ -24002,7 +24005,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -20
 	},
@@ -25868,6 +25870,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -26310,6 +26313,7 @@
 	frequency = 1515
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1515;
 	master_tag = "quarantined_outpost_portal_airlock_control";
@@ -33390,7 +33394,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -8;
 	pixel_y = -28
 	},

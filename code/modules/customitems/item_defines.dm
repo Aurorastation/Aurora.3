@@ -111,8 +111,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/fluff)
 		to_chat(user, SPAN_NOTICE("You turn \the [src] off."))
 
 	update_icon()
-	user.update_inv_l_hand(FALSE)
-	user.update_inv_r_hand()
+	user.update_inv_hands()
 
 /obj/item/clothing/mask/fluff/corvo_cigarette/update_icon()
 	if(active)
@@ -179,8 +178,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/fluff)
 		w_class = initial(w_class)
 
 	update_icon()
-	user.update_inv_l_hand(FALSE)
-	user.update_inv_r_hand()
+	user.update_inv_hands()
 
 /obj/item/cane/fluff/qrqil_cane/update_icon()
 	if(active)
@@ -250,6 +248,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/fluff)
 		icon_state = "stand"
 
 /obj/item/fluff/tokash_spear/attack_hand(var/mob/user)
+	SHOULD_CALL_PARENT(FALSE) // Remove the spearhead without picking up its stand; dragging handles pickup.
 	if(has_spear)
 		to_chat(user, SPAN_NOTICE("You remove the spearhead from \the [src]."))
 		var/obj/item/fluff/tokash_spearhead/piece = new(get_turf(user))
@@ -272,10 +271,8 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes/fluff)
 		if(!istype(user, /mob/living/carbon/slime) && !istype(user, /mob/living/simple_animal))
 			if(!user.get_active_hand()) // If active hand is empty.
 				var/mob/living/carbon/human/H = over
-				var/obj/item/organ/external/temp = H.organs_by_name[BP_R_HAND]
+				var/obj/item/organ/external/temp = H.get_active_hand_organ()
 
-				if(H.hand)
-					temp = H.organs_by_name[BP_L_HAND]
 				if(temp && !temp.is_usable())
 					to_chat(H, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 					return
@@ -1003,6 +1000,16 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	icon_state = "nietz_coat"
 	item_state = "nietz_coat"
 	contained_sprite = TRUE
+
+/obj/item/clothing/suit/storage/fluff/nietz_coat/Initialize(mapload)
+	. = ..()
+	AddOverlays(emissive_appearance(icon, "[icon_state]-emissive", alpha = src.alpha))
+
+/obj/item/clothing/suit/storage/fluff/nietz_coat/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/I = ..()
+	if(slot == slot_wear_suit_str)
+		I.AddOverlays(emissive_appearance(mob_icon, "[mob_state]-emissive", alpha = src.alpha))
+	return I
 
 /obj/item/organ/external/leg/right/fluff/nines_autakh // Prosthetic Aut'akh Left Leg - Hazel #S-H9.09 - hazelmouse
 	robotize_type = PROSTHETIC_AUTAKH

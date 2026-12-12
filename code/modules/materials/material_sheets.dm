@@ -207,6 +207,14 @@
 	amount = max_amount
 	update_icon()
 
+/obj/item/stack/material/rubber
+	name = "rubber"
+	icon_state = "sheet-plastic"
+	item_state = "sheet-plastic"
+	default_type = MATERIAL_RUBBER
+	icon_has_variants = TRUE
+	apply_colour = TRUE
+
 /obj/item/stack/material/gold
 	name = "gold"
 	icon_state = "sheet-gold"
@@ -330,6 +338,10 @@
 	item_state = "sheet-metal"
 	default_type = MATERIAL_SHUTTLE
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/shuttle/Initialize(mapload, amount)
+	. = ..()
+	stacktype = /obj/item/stack/material/shuttle
 
 /obj/item/stack/material/shuttle/full/Initialize()
 	. = ..()
