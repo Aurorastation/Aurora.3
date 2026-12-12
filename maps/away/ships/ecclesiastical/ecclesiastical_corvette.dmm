@@ -61,15 +61,15 @@
 	dir = 10
 	},
 /obj/structure/weapons_rack{
-	name = "Rifles & Shotguns"
+	name = "Specialist Weapons"
 	},
 /obj/item/gun/projectile/dragunov/generic,
 /obj/item/gun/energy/rifle/laser/noctiluca,
-/obj/item/gun/projectile/shotgun/pump/unloaded,
 /obj/structure/sign/flag/ecclesiastical_axiom{
 	pixel_y = 32
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/item/gun/projectile/shotgun/doublebarrel,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "ao" = (
@@ -927,6 +927,8 @@
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
 /obj/item/ammo_magazine/a68/hotaki,
+/obj/item/storage/box/ammo/governmentammo,
+/obj/item/storage/box/ammo/governmentammo,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "ff" = (
@@ -3258,10 +3260,8 @@
 	dir = 10
 	},
 /obj/structure/weapons_rack{
-	name = "Gauss Weapons"
+	name = "Regular Rifles"
 	},
-/obj/item/gun/projectile/gauss,
-/obj/item/gun/projectile/gauss,
 /obj/item/sticker/prayer_seal{
 	pixel_x = 17;
 	pixel_y = 30
@@ -3269,6 +3269,10 @@
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/item/gun/projectile/gauss,
+/obj/item/gun/projectile/gauss,
+/obj/item/gun/projectile/shotgun/pump/lever_action,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "ta" = (
@@ -5632,8 +5636,6 @@
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
-/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
-/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /obj/item/sticker/prayer_seal/integrationist{
 	pixel_x = 17;
 	pixel_y = 33
@@ -5645,6 +5647,7 @@
 /obj/structure/engineer_maintenance/pipe/wall{
 	pixel_y = 28
 	},
+/obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "II" = (
