@@ -71,7 +71,10 @@
 	. = ..()
 	if(.)
 		return
+	return handle_hand_interaction(user)
 
+/// Shared hand checks run before the cargo or personnel pod's specific controls.
+/obj/structure/supply_pod/proc/handle_hand_interaction(mob/user)
 	if(pod_state != SUPPLY_POD_DOCKED)
 		to_chat(user, SPAN_WARNING("[src] is currently in transit."))
 		return

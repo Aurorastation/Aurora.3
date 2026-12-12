@@ -190,7 +190,7 @@
 	if(!QDELETED(transit_view_target) && (src in get_nested_locs(viewer)))
 		view_target[1] = transit_view_target
 
-/obj/structure/supply_pod/personnel/attack_hand(mob/user)
+/obj/structure/supply_pod/personnel/handle_hand_interaction(mob/user)
 	if(user.loc == src)
 		if(!user.incapacitated() && !user.restrained())
 			eject_person(user)
