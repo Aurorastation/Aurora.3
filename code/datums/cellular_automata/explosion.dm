@@ -343,7 +343,7 @@
 			clamp(target.y + round(rand(-scatter, scatter)), 1, world.maxy),
 			target.z
 		)
-	throw_at(target, throw_distance, max(1, throw_distance * 2.5))
+	throw_at(target, throw_distance, max(1, throw_distance * 2.5), check_armor = BOMB)
 
 /mob/living/explosion_throw(power, direction)
 	if(anchored || !isturf(loc))

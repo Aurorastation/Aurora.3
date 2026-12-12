@@ -308,7 +308,7 @@
 			return
 
 		src.visible_message(SPAN_WARNING("[src] has been hit by [O]."))
-		apply_damage(throw_damage, dtype, null, damage_flags = O.damage_flags(), used_weapon = O)
+		apply_damage(throw_damage, dtype, null, damage_flags = O.damage_flags(), used_weapon = O, check_armor = throwingdatum?.check_armor)
 
 		O.throwing?.finalize(hit = TRUE, target = src)		//it hit, so stop moving
 

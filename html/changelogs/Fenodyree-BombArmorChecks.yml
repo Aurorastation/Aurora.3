@@ -1,0 +1,9 @@
+author: Fenodyree
+
+delete-after: True
+
+changes:
+  - rscadd: "Thrown items can now be instructed what armor type to check, instead of always being resisted by melee armor."
+  - balance: "Items thrown by explosions now check bomb armor instead of melee armor."
+  - balance: "Reduced the throwforce of ore from 10 to 8."
+

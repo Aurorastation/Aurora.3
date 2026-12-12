@@ -79,6 +79,8 @@ SUBSYSTEM_DEF(throwing)
 	var/force = MOVE_FORCE_DEFAULT
 	///If the throw is gentle, then the thrownthing is harmless on impact.
 	var/gentle = FALSE
+	///Optional variable to change what armor type resists this thrown object. Default is melee.
+	var/check_armor
 	///How many tiles that need to be moved in order to travel to the target.
 	var/diagonal_error
 	///If a thrown thing has a callback, it can be invoked here within thrownthing.

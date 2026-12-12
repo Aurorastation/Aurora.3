@@ -397,7 +397,7 @@ emp_act
 
 		src.visible_message(SPAN_WARNING("[src] has been hit in the [hit_area] by [O]."),
 							SPAN_WARNING("<font size=2>You're hit in the [hit_area] by [O]!</font>"))
-		apply_damage(throw_damage, dtype, zone, used_weapon = O, damage_flags = O.damage_flags(), armor_pen = O.armor_penetration)
+		apply_damage(throw_damage, dtype, zone, used_weapon = O, damage_flags = O.damage_flags(), armor_pen = O.armor_penetration, check_armor = throwingdatum?.check_armor)
 
 		if(ismob(O.throwing?.thrower?.resolve()))
 			var/mob/M = O.throwing?.thrower?.resolve()
@@ -414,7 +414,7 @@ emp_act
 			if (!is_robot_module(I))
 				var/sharp = is_sharp(I)
 				var/damage = throw_damage
-				damage *= (1 - get_blocked_ratio(zone, DAMAGE_BRUTE, O.damage_flags(), O.armor_penetration, damage))
+				damage *= (1 - get_blocked_ratio(zone, DAMAGE_BRUTE, O.damage_flags(), O.armor_penetration, damage, throwingdatum?.check_armor))
 
 				//blunt objects should really not be embedding in things unless a huge amount of force is involved
 				var/embed_chance = sharp ? damage/I.w_class : damage/(I.w_class*3)
