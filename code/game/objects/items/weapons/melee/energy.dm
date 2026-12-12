@@ -383,11 +383,13 @@
 		wielder strike true in the pursuit of the coming Ascension. A \
 		common weapon in the Order of Guardians, able to puncture through \
 		even the thickest of armour with a concerted strike."
-	icon_state = "edagger0"
+	icon_state = "axiom_edagger0"
+	item_state = "axiom_edagger0"
 
 /obj/item/melee/energy/sword/knife/axiom/activate(mob/living/user)
 	..()
-	icon_state = "edagger1"
+	icon_state = "axiom_edagger1"
+	item_state = "axiom_edagger1"
 
 /obj/item/melee/energy/sword/knife/sol
 	name = "solarian energy dagger"

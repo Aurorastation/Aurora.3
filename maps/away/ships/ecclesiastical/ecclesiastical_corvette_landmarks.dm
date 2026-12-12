@@ -43,23 +43,23 @@
 	// --------
 
 // Airlock landmarks - none of these are for docking!
-/obj/effect/map_effect/marker/airlock/ecclesiastical/bridge
+/obj/effect/map_effect/marker/airlock/external/ecclesiastical/bridge
 	name = "Maintenance Hatch"
 	master_tag = "ecclesiastical_fore"
 
-/obj/effect/map_effect/marker/airlock/ecclesiastical/starboard
+/obj/effect/map_effect/marker/airlock/external/ecclesiastical/starboard
 	name = "Maintenance Hatch"
 	master_tag = "ecclesiastical_starboard"
 
-/obj/effect/map_effect/marker/airlock/ecclesiastical/portside
+/obj/effect/map_effect/marker/airlock/external/ecclesiastical/portside
 	name = "Maintenance Hatch"
 	master_tag = "ecclesiastical_portside"
 
-/obj/effect/map_effect/marker/airlock/ecclesiastical/cargo
+/obj/effect/map_effect/marker/airlock/external/ecclesiastical/cargo
 	name = "Maintenance Hatch"
 	master_tag = "ecclesiastical_cargo"
 
-/obj/effect/map_effect/marker/airlock/ecclesiastical/aft
+/obj/effect/map_effect/marker/airlock/external/ecclesiastical/aft
 	name = "Maintenance Hatch"
 	master_tag = "ecclesiastical_aft"
 // --------
