@@ -3,7 +3,7 @@ import {
   Button,
   TextArea
 } from 'tgui-core/components';
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 
 interface TextEditorProps {
   placeholder?: string;

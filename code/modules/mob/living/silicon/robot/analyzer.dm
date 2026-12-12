@@ -91,6 +91,7 @@
 /datum/component/robotics_analyzer
 	var/name = "cyborg analyzer"
 	var/scan_title
+	// Result lists contain generated HTML; names and other dynamic text must be escaped before caching.
 	var/list/status_results = list()
 	var/list/external_results = list()
 	var/list/internal_results = list()
@@ -115,10 +116,10 @@
 /datum/component/robotics_analyzer/ui_data(mob/user)
 	return list(
 		"scan_title" = scan_title,
-		"status_results" = status_results,
-		"external_results" = external_results,
-		"internal_results" = internal_results,
-		"tesla_results" = tesla_results
+		"status_results" = sanitize_ui_html_results(status_results),
+		"external_results" = sanitize_ui_html_results(external_results),
+		"internal_results" = sanitize_ui_html_results(internal_results),
+		"tesla_results" = sanitize_ui_html_results(tesla_results)
 	)
 
 /datum/component/robotics_analyzer/ui_act(action, list/params)
@@ -177,11 +178,11 @@
 		else if(istype(component, /obj/item/mech_component/sensors))
 			var/obj/item/mech_component/sensors/sensors = component
 			if(sensors.software)
-				details += "Installed software: [english_list(sensors.software.installed_software)]"
+				details += "Installed software: [html_encode(html_decode(english_list(sensors.software.installed_software)))]"
 			else
 				details += SPAN_WARNING("Control module missing or non-functional.")
 			details += sensors.radio ? "Radio integrity: <b>[round(((sensors.radio.max_dam - sensors.radio.total_dam) / sensors.radio.max_dam) * 100, 0.1)]%</b>" : SPAN_WARNING("Radio missing or non-functional.")
-		external_results += list(list("label" = capitalize_first_letters(component.name), "value" = details.Join("<br>")))
+		external_results += list(list("label" = html_encode(html_decode(capitalize_first_letters(component.name))), "value" = details.Join("<br>")))
 	status_results += "Component assemblies detected: [component_count]/4"
 	ui_interact(user)
 	owner.add_fingerprint(user)
@@ -204,7 +205,7 @@
 	status_results += "Overall status: [robot.stat > 1 ? SPAN_DANGER("fully disabled") : "[robot.health - robot.getHalLoss()]% functional"]"
 	status_results += "Damage: <b>Physical damage:</b> <span class='warning'>[get_robot_severity(robot.getBruteLoss())]</span>; <b>Burn damage:</b> <font color='#FFA500'>[get_robot_severity(robot.getFireLoss())]</font>"
 	if(robot.tod && robot.stat == DEAD)
-		status_results += "Time of disable: [robot.tod]"
+		status_results += "Time of disable: [html_encode(html_decode(robot.tod))]"
 	status_results += "Operating temperature: [round(robot.bodytemperature - T0C, 0.1)]&deg;C ([round(robot.bodytemperature * 1.8 - 459.67, 0.1)]&deg;F)"
 	if(robot.emagged && prob(5))
 		status_results += SPAN_DANGER("ERROR: INTERNAL SYSTEMS COMPROMISED")
@@ -214,7 +215,7 @@
 		for(var/datum/robot_component/component in damaged)
 			var/component_state = component.installed == -1 ? SPAN_DANGER("<b>DESTROYED</b>") : "[component.toggled ? "Toggled ON" : SPAN_WARNING("Toggled OFF")]; [component.powered ? "Power ON" : SPAN_WARNING("Power OFF")]"
 			var/damage = "<b>Physical damage:</b> <span class='warning'>[component.brute_damage]</span>; <b>Burn damage:</b> <font color='#FFA500'>[component.electronics_damage]</font>; [component_state]"
-			external_results += list(list("label" = capitalize(component.name), "value" = damage))
+			external_results += list(list("label" = html_encode(html_decode(capitalize(component.name))), "value" = damage))
 	else
 		external_results += list(list("label" = "Components", "value" = SPAN_GOOD("No localized damage detected.")))
 
@@ -229,7 +230,7 @@
 		if(!(external_organ.status & (ORGAN_ROBOT | ORGAN_ASSISTED)))
 			continue
 		var/damage = "<b>Physical damage:</b> <span class='warning'>[get_robot_severity(LIMB_GET_BRUTE_DAMAGE(external_organ))]</span>; <b>Burn damage:</b> <font color='#FFA500'>[get_robot_severity(LIMB_GET_BURN_DAMAGE(external_organ))]</font>"
-		external_results += list(list("label" = capitalize(external_organ.name), "value" = damage))
+		external_results += list(list("label" = html_encode(html_decode(capitalize(external_organ.name))), "value" = damage))
 	if(!length(external_results))
 		external_results += list(list("label" = "External prosthetics", "value" = "None detected."))
 
@@ -247,7 +248,7 @@
 				integrity = "<font color='#FFA500'>Integrity damage detected.</font>"
 		else if(internal_organ.get_damage())
 			integrity = SPAN_WARNING("Core damage detected.")
-		internal_results += list(list("label" = capitalize(internal_organ.name), "value" = integrity))
+		internal_results += list(list("label" = html_encode(html_decode(capitalize(internal_organ.name))), "value" = integrity))
 	if(!length(internal_results))
 		internal_results += list(list("label" = "Internal prosthetics", "value" = "None detected."))
 
@@ -265,7 +266,7 @@
 		if(augment == spine || !hascall(augment, "tesla_power_changed"))
 			continue
 		var/augment_status = augment.is_broken() ? SPAN_DANGER("Nonfunctional") : (augment.is_bruised() ? SPAN_WARNING("Damaged") : SPAN_GOOD("Operational"))
-		tesla_results += list(list("label" = capitalize(augment.name), "value" = augment_status))
+		tesla_results += list(list("label" = html_encode(html_decode(capitalize(augment.name))), "value" = augment_status))
 
 /proc/robotic_analyze_mob(var/mob/living/M, var/mob/living/user, var/just_scan = FALSE)
 	if(!just_scan)

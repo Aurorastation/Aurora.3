@@ -81,3 +81,64 @@ export function sanitizeText(
     FORBID_ATTR: forbidAttr,
   });
 }
+
+const analyzerClasses = new Set([
+  'scan_notice',
+  'scan_warning',
+  'scan_danger',
+  'scan_red',
+  'scan_green',
+  'scan_blue',
+  'scan_orange',
+  'scan_orange_danger',
+  'warning',
+  'danger',
+  'good',
+  'bad',
+  'average',
+  'notice',
+  'icon',
+  'icon-bandaged',
+  'icon-salved',
+  'icon-misc',
+]);
+
+/** Preserve scanner status highlighting and optional treatment icons. */
+export function sanitizeAnalyzerText(
+  input: string,
+  allowImages = false,
+): string {
+  const fragment = DOMPurify.sanitize(input, {
+    ALLOWED_TAGS: [
+      'b',
+      'strong',
+      'i',
+      'em',
+      'u',
+      'span',
+      'font',
+      'br',
+      ...(allowImages ? ['img'] : []),
+    ],
+    ALLOWED_ATTR: ['class', 'color', 'size', 'face', 'src', 'alt'],
+    ALLOW_DATA_ATTR: false,
+    ALLOW_ARIA_ATTR: false,
+    RETURN_DOM_FRAGMENT: true,
+  });
+  if (!fragment) {
+    return '';
+  }
+  for (const element of fragment.querySelectorAll('[class]')) {
+    const classes = Array.from(element.classList).filter((name) =>
+      analyzerClasses.has(name),
+    );
+    if (classes.length) {
+      element.setAttribute('class', classes.join(' '));
+    } else {
+      element.removeAttribute('class');
+    }
+  }
+  const container = document.createElement('div');
+  container.appendChild(fragment);
+  return container.innerHTML;
+}

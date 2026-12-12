@@ -4,7 +4,7 @@
 
 /datum/lore_console_entry/New(title_ = "", body_)
 	title = title_
-	body = body_
+	body = sanitize_ui_html(body_)
 
 /**
  * A useful object to convey the lore of your away_site maps, opposed to papers
@@ -69,7 +69,7 @@
 	var/list/data = list()
 	data["entries"] = list()
 	for(var/datum/lore_console_entry/entry as anything in entries)
-		data["entries"] += list(list("title" = entry.title, "body" = entry.body))
+		data["entries"] += list(list("title" = entry.title, "body" = sanitize_ui_html(entry.body)))
 
 	return data
 
@@ -87,7 +87,7 @@
 			switch(choice)
 				if("Add")
 					var/new_title = tgui_input_text(user, "Enter the title of the entry", "Entry Title")
-					var/new_body = tgui_input_text(user, "Enter the body of the entry", "Entry Body", multiline = TRUE)
+					var/new_body = tgui_input_text(user, "Enter the body of the entry", "Entry Body", multiline = TRUE, encode = TRUE)
 					if(!new_title || !new_body) // no info, no entries
 						return
 
@@ -106,7 +106,7 @@
 
 					var/datum/lore_console_entry/edit_datum = entry_titles[edit_choice]
 					edit_datum.title = tgui_input_text(user, "Enter the title of the entry", "Entry Title", default = edit_datum.title)
-					edit_datum.body = tgui_input_text(user, "Enter the body of the entry", "Entry Body", default = edit_datum.body, multiline = TRUE)
+					edit_datum.body = sanitize_ui_html(tgui_input_text(user, "Enter the body of the entry", "Entry Body", default = edit_datum.body, multiline = TRUE, encode = TRUE))
 					to_chat(user, SPAN_NOTICE("An entry has been edited."))
 					return
 

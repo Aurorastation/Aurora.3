@@ -253,7 +253,7 @@
 		data["can_change_class"] = identification.can_change_class
 		data["can_change_name"] = identification.can_change_name
 		if(contact_details)
-			data["contact_details"] = contact_details
+			data["contact_details"] = sanitize_ui_html(contact_details, allow_images = TRUE)
 	else
 		data["id_status"] = "MISSING"
 
@@ -350,12 +350,12 @@
 		if(istype(O) && !QDELETED(O))
 			if((O in view(7,linked))|| (O in contact_datums))
 				playsound(loc, 'sound/machines/dotprinter.ogg', 30, 1)
-				LAZYSET(last_scan, "data", O.get_scan_data(usr))
+				LAZYSET(last_scan, "data", sanitize_ui_html(O.get_scan_data(usr), allow_images = TRUE))
 				LAZYSET(last_scan, "location", "[O.x],[O.y]")
 				LAZYSET(last_scan, "name", "[O]")
 				to_chat(usr, SPAN_NOTICE("Successfully scanned [O]."))
 				contact_name = O.name
-				contact_details = O.get_scan_data(usr)
+				contact_details = sanitize_ui_html(O.get_scan_data(usr), allow_images = TRUE)
 		return TRUE
 
 	if (action == "request_datalink")

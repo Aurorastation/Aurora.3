@@ -2,6 +2,7 @@ import { type ReactNode, useEffect } from 'react';
 import { Box, Button, Icon, Section, Stack, Tabs } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeText } from '../sanitize';
 import { CharacterPreview } from './common/CharacterPreview';
 import {
   CharacterSetupLoadout,
@@ -1038,7 +1039,9 @@ export const CharacterSetup = () => {
             (section.description_html ? (
               <Box
                 color="label"
-                dangerouslySetInnerHTML={{ __html: section.description }}
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeText(section.description),
+                }}
                 mb={0.5}
               />
             ) : (
@@ -1050,7 +1053,9 @@ export const CharacterSetup = () => {
             (section.warning_html ? (
               <Box
                 color="bad"
-                dangerouslySetInnerHTML={{ __html: section.warning }}
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeText(section.warning),
+                }}
                 mb={0.5}
               />
             ) : (

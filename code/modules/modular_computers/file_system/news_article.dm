@@ -11,7 +11,7 @@
 /datum/computer_file/data/news_article/New(var/load_from_file = FALSE)
 	..()
 	if(server_file_path && load_from_file)
-		stored_data = file2text(server_file_path)
+		stored_data = sanitize_ui_html(file2text(server_file_path))
 	calculate_size()
 
 
