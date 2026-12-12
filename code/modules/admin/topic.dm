@@ -1482,7 +1482,7 @@
 			if(!ishuman(H))
 				to_chat(usr, SPAN_WARNING("Skills menu can only be opened for humanoids."))
 				return
-			var/datum/tgui_module/skills_menu/menu = new(H, null, TRUE)
+			var/datum/tgui_module/skills_menu/menu = new(H, null, admin_edit = TRUE, choose_education = TRUE)
 			menu.ui_interact(usr)
 
 	// player info stuff
