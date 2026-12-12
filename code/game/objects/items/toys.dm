@@ -1150,7 +1150,7 @@
 	poke_sound = 'sound/effects/creatures/ough.ogg'
 
 /obj/item/toy/plushie/coolschlorrgo
-	name = "Cool Schlorrgo plush"
+	name = "\improper Cool Schlorrgo plush"
 	desc = "A plushie of the popular cartoon character, Cool Schlorrgo. Hadii's grace!"
 	icon_state = "coolerschlorrgoplushie"
 	phrase = "Eough!"
@@ -1399,7 +1399,7 @@
 	icon_state = "aurora"
 
 /obj/item/toy/adhomian_map
-	name = "ancient adhomian map"
+	name = "ancient Adhomian map"
 	desc = "A replica of an Adhomian map found three years ago in Tau Ceti. What it leads to is unknown."
 	icon_state = "map"
 

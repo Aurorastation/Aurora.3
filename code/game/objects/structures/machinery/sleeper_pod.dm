@@ -70,6 +70,7 @@
 	if(filtering)
 		if(beaker)
 			if(beaker.reagents.total_volume < beaker.reagents.maximum_volume)
+				SEND_SIGNAL(occupant, COMSIG_CARBON_REAGENTS_PURGED)
 				var/pumped = 0
 				for(var/_x in occupant.reagents.reagent_volumes)
 					occupant.reagents.trans_to_obj(beaker, 3)

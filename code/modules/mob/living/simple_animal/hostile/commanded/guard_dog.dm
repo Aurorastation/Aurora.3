@@ -168,7 +168,7 @@
 	name = "domesticated ha'rron"
 	short_name = "ha'rron"
 
-	desc = "A carnivorous adhomian animal. Some domesticated breeds make excellent hunting companions."
+	desc = "A carnivorous adhomian tundra hound. Some domesticated breeds make excellent hunting companions."
 
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "harron"
@@ -180,7 +180,7 @@
 
 /mob/living/simple_animal/hostile/commanded/dog/harron/cybernetic
 	name = "cybernetic ha'rron"
-	desc = "A heavily augmented ha'rron. It is commonly used by the People's Strategic Intelligence Service."
+	desc = "A heavily augmented tundra hound. It is commonly used by the People's Strategic Intelligence Service."
 
 	icon_state = "cyber_harron"
 	icon_living = "cyber_harron"

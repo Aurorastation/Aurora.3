@@ -1,6 +1,7 @@
 /obj/structure/machinery/vending/games
 	name = "\improper Good Clean Fun"
 	desc = "Vends things your boss is not going to appreciate you playing with on the job..."
+	persistent_stock = TRUE
 	vend_id = "games"
 	icon_state = "games"
 	icon_vend = "games-vend"

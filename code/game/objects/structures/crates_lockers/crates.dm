@@ -544,6 +544,26 @@
 	icon_state = "drop_crate-grey"
 	door_hinge_x = 0.5
 
+/obj/structure/closet/crate/drop/grey/fabrication_materials
+	name = "fabrication materials crate"
+	desc = "A sturdy crate containing materials for fabrication."
+
+/obj/structure/closet/crate/drop/grey/fabrication_materials/fill()
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/plastic/full(src)
+	new /obj/item/stack/material/plasteel(src)
+	new /obj/item/stack/material/phoron(src)
+	new /obj/item/stack/material/plasteel(src)
+	new /obj/item/stack/material/uranium(src)
+	new /obj/item/stack/material/lead(src)
+
 /obj/structure/closet/crate/tool
 	name = "tool crate"
 	desc = "It's a crate for storing tools."

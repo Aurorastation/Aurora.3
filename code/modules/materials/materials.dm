@@ -487,7 +487,7 @@
 /singleton/material/plasteel
 	name = "plasteel"
 	stack_type = /obj/item/stack/material/plasteel
-	integrity = 400
+	integrity = 300
 	melting_point = 6000
 	wall_icon = 'icons/turf/smooth/composite_reinf.dmi'
 	icon_colour = "#545c68"
@@ -1177,7 +1177,7 @@
 	reinf_icon = "no_sprite"//placeholder
 	icon_base = "shuttle"
 	//wall_icon = 'icons/turf/smooth/composite_solid_color.dmi'
-	integrity = 1200
+	integrity = 600
 	melting_point = 6000       // Hull plating.
 	explosion_resistance = 200 // Hull plating.
 	hardness = 500

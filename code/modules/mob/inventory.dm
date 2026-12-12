@@ -373,6 +373,24 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	return 1
 
 
+/// Move an equipped item without clearing its old slot when the destination cannot accept it.
+/mob/proc/transfer_to_slot(obj/item/I, slot)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(I) || I.loc != src || (I.item_flags & ITEM_FLAG_NO_MOVE))
+		return FALSE
+	if(get_equipped_item(slot) || !I.mob_can_equip(src, slot))
+		return FALSE
+	if(!prepare_for_slotmove(I))
+		return FALSE
+
+	equip_to_slot_if_possible(I, slot)
+	if(!QDELETED(I) && get_equipped_item(slot) == I)
+		return TRUE
+	// Removal hooks may change whether equipping succeeds. Never leave an item without a slot.
+	if(!QDELETED(I) && I.loc == src)
+		drop_from_inventory(I)
+	return FALSE
+
 //This function is an unsafe proc used to prepare an item for being moved to a slot, or from a mob to a container
 //It should be equipped to a new slot or forcemoved somewhere immediately after this is called
 /mob/proc/prepare_for_slotmove(obj/item/I)

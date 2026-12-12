@@ -19,7 +19,6 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/cable{
@@ -372,6 +371,7 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	frequency = 1394
 	},
@@ -1800,7 +1800,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	name = "ranger_shuttle_dock2";
@@ -2297,6 +2297,7 @@
 /area/ship/ranger_corvette/engine1)
 "iQH" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = 21;
 	pixel_x = -4;
 	id_tag = "ranger_shuttle_dock";
@@ -2850,6 +2851,7 @@
 	req_one_access = null
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -23;
 	pixel_y = 22;
 	frequency = 1394
@@ -2865,7 +2867,7 @@
 "lkY" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	frequency = 2137
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
@@ -3047,7 +3049,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 24;
 	pixel_y = -32;
-	dir = 8;
+	dir = 4;
 	frequency = 2137
 	},
 /obj/effect/map_effect/marker/airlock/docking/ranger_corvette/aft,
@@ -3560,7 +3562,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	name = "ranger_shuttle_dock2";
@@ -3709,7 +3711,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1;
 	frequency = 2137;
 	req_access = list(222)
 	},
@@ -4704,7 +4705,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4;
+	dir = 8;
 	frequency = 1394
 	},
 /obj/effect/shuttle_landmark/ranger_shuttle/hangar{
@@ -4896,6 +4897,7 @@
 "sCd" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	frequency = 1394
 	},
@@ -5782,7 +5784,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	name = "ranger_shuttle_dock2";
@@ -6381,7 +6383,7 @@
 /area/ship/ranger_corvette/atmospherics)
 "wHL" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	frequency = 2137
 	},
@@ -6610,10 +6612,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	frequency = 1395
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	frequency = 1395
 	},
@@ -6649,7 +6653,7 @@
 	pixel_x = 24;
 	id_tag = "ranger_shuttle_dock";
 	name = "Ranger Shuttle docking port controller";
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor/tiled/full,
 /area/shuttle/ranger_shuttle)

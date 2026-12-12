@@ -528,6 +528,7 @@
 #include "code\datums\components\movable_physics.dm"
 #include "code\datums\components\orbiter.dm"
 #include "code\datums\components\overlay_lighting.dm"
+#include "code\datums\components\spectrocybin.dm"
 #include "code\datums\components\timed_life_component.dm"
 #include "code\datums\components\armor\_armor.dm"
 #include "code\datums\components\armor\synthetic_armor.dm"

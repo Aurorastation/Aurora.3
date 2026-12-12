@@ -472,7 +472,7 @@
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/supply/miner
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/miner
-	tablet = /obj/item/modular_computer/handheld/preset/civilian
+	tablet = /obj/item/modular_computer/handheld/preset/supply/miner
 
 	headset = /obj/item/radio/headset/headset_mining
 	bowman = /obj/item/radio/headset/headset_mining/alt

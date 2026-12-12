@@ -1004,6 +1004,16 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	item_state = "nietz_coat"
 	contained_sprite = TRUE
 
+/obj/item/clothing/suit/storage/fluff/nietz_coat/Initialize(mapload)
+	. = ..()
+	AddOverlays(emissive_appearance(icon, "[icon_state]-emissive", alpha = src.alpha))
+
+/obj/item/clothing/suit/storage/fluff/nietz_coat/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	var/image/I = ..()
+	if(slot == slot_wear_suit_str)
+		I.AddOverlays(emissive_appearance(mob_icon, "[mob_state]-emissive", alpha = src.alpha))
+	return I
+
 /obj/item/organ/external/leg/right/fluff/nines_autakh // Prosthetic Aut'akh Left Leg - Hazel #S-H9.09 - hazelmouse
 	robotize_type = PROSTHETIC_AUTAKH
 	skin_color = FALSE

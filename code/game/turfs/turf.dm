@@ -1,5 +1,6 @@
 /turf
-	icon = 'icons/turf/floors.dmi'
+	icon = 'icons/turf/flooring/plating.dmi'
+	icon_state = "plating"
 	level = 1
 
 	layer = TURF_LAYER

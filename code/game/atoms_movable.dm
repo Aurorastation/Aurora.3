@@ -580,11 +580,12 @@
 		loc.Exited(src, destination)
 	var/oldloc = loc
 
-	SET_ACTIVE_MOVEMENT(oldloc, NONE, TRUE, null)
+	SET_ACTIVE_MOVEMENT(oldloc, get_dir(oldloc, destination), TRUE, null)
 
 	loc = destination
 	loc.Entered(src, oldloc)
-	Moved(oldloc, get_dir(oldloc, destination), TRUE)
+	// Resolve the packet here so the final cleanup cannot notify listeners twice.
+	RESOLVE_ACTIVE_MOVEMENT
 
 	if(bound_overlay)
 		move_bound_overlay()
