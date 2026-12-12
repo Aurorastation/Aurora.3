@@ -521,7 +521,7 @@
 		return FALSE
 
 	var/area/A = T.loc
-	if(!A.has_gravity() && !Check_Shoegrip() && !can_walk_on_zero_gravity_deck(T))
+	if(!A.has_gravity() && !Check_Shoegrip(grip_types = SHOE_GRIP_TRACTION | SHOE_GRIP_ZERO_GRAVITY, ground = T))
 		return FALSE
 
 	return TRUE
@@ -548,12 +548,9 @@
 
 	return FALSE
 
-/// Checks the turf and stance before the mob can use its zero-gravity footing trait.
-/mob/proc/can_walk_on_zero_gravity_deck(turf/ground)
-	return HAS_TRAIT(src, TRAIT_ZERO_GRAVITY_FOOTING) && ground && !ground.is_hole && !lying && !buckled_to && !length(grabbed_by)
-
-/mob/proc/Check_Shoegrip()
-	return 0
+/// Returns whether the mob has any of the requested grip types. Zero-gravity footing requires a solid ground turf.
+/mob/proc/Check_Shoegrip(checkSpecies = TRUE, grip_types = SHOE_GRIP_TRACTION, turf/ground)
+	return (grip_types & SHOE_GRIP_ZERO_GRAVITY) && HAS_TRAIT(src, TRAIT_ZERO_GRAVITY_FOOTING) && ground && !ground.is_hole && !lying && !buckled_to && !length(grabbed_by)
 
 /mob/proc/slip_chance(var/prob_slip = 5)
 	if(stat)

@@ -428,7 +428,7 @@
 
 		if(!M.is_floating && (is_hole || !has_gravity))
 			M.update_floating()
-		else if(M.is_floating && !is_hole && (has_gravity || M.can_walk_on_zero_gravity_deck(src)))
+		else if(M.is_floating && !is_hole && (has_gravity || M.Check_Shoegrip(grip_types = SHOE_GRIP_ZERO_GRAVITY, ground = src)))
 			M.update_floating()
 
 	if(does_footprint && footprint_color && ishuman(arrived))
@@ -532,11 +532,11 @@
 		return
 	if((istype(A, /mob/) && src.x > 2 && src.x < (world.maxx - 1) && src.y > 2 && src.y < (world.maxy-1)))
 		var/mob/M = A
-		if(M.can_walk_on_zero_gravity_deck(src) || M.Allow_Spacemove(1))
+		if(M.Check_Shoegrip(grip_types = SHOE_GRIP_ZERO_GRAVITY, ground = src) || M.Allow_Spacemove(1))
 			M.inertia_dir = 0
 			return
 		spawn(5)
-			if(M && !M.anchored && !M.pulledby && M.loc == src && !M.can_walk_on_zero_gravity_deck(src))
+			if(M && !M.anchored && !M.pulledby && M.loc == src && !M.Check_Shoegrip(grip_types = SHOE_GRIP_ZERO_GRAVITY, ground = src))
 				if(M.inertia_dir)
 					step(M, M.inertia_dir)
 					return

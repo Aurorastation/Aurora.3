@@ -114,15 +114,17 @@
 
 	return prob_slip
 
-/mob/living/carbon/human/Check_Shoegrip(checkSpecies = TRUE)
-	//magboots + dense_object = no floating. Doesn't work if lying. Grabbedby and buckled_to are for mob carrying, wheelchairs, roller beds, etc.
-	if(shoes && (shoes.item_flags & ITEM_FLAG_NO_SLIP) && istype(shoes, /obj/item/clothing/shoes/magboots) && !lying && !buckled_to && !length(grabbed_by))
-		return TRUE
-	if(HAS_TRAIT(src, TRAIT_SHOE_GRIP))
-		return TRUE
-	if(SEND_SIGNAL(src, COMSIG_CHECK_SHOE_GRIP) & COMPONENT_HAS_SHOE_GRIP)
-		return TRUE
-	return FALSE
+/mob/living/carbon/human/Check_Shoegrip(checkSpecies = TRUE, grip_types = SHOE_GRIP_TRACTION, turf/ground)
+	if(grip_types & SHOE_GRIP_TRACTION)
+		// Magboots need an upright wearer who can keep their feet on the ground.
+		if(shoes && (shoes.item_flags & ITEM_FLAG_NO_SLIP) && istype(shoes, /obj/item/clothing/shoes/magboots) && !lying && !buckled_to && !length(grabbed_by))
+			return TRUE
+		if(HAS_TRAIT(src, TRAIT_SHOE_GRIP))
+			return TRUE
+		if(SEND_SIGNAL(src, COMSIG_CHECK_SHOE_GRIP) & COMPONENT_HAS_SHOE_GRIP)
+			return TRUE
+
+	return ..()
 
 /mob/living/carbon/human/set_dir(var/new_dir, ignore_facing_dir = FALSE)
 	. = ..()
