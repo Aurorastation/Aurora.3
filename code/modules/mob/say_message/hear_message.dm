@@ -232,7 +232,7 @@
 
 	// In thin air, non-pressureproof languages are muffled.
 	var/muffled = FALSE
-	var/sound_vol = msg.sound_vol
+	var/sound_vol = msg.speech_sound ? msg.sound_vol : (msg.whisper ? 10 : 20)
 	if(msg.say_mode != SAYMODE_RADIO && !isghost(src) && !(msg.single_language?.flags & PRESSUREPROOF))
 		var/turf/T = get_turf(src)
 		if(T)
@@ -266,6 +266,18 @@
 			playsound_local(source, msg.speech_sound, sound_vol, vary = TRUE, pressure_affected = FALSE)
 			return
 		playsound(source, msg.speech_sound, sound_vol, vary = TRUE)
+		return
+	if(msg.speech_sound || msg.say_mode != SAYMODE_SPOKEN || !ishuman(speaker) || !client?.prefs)
+		return
+	var/blip = client.prefs.pick_speech_blip()
+	if(!blip)
+		return
+	var/turf/source = get_turf(speaker)
+	var/turf/listener = get_turf(src)
+	var/max_distance = min(SOUND_RANGE, world.view)
+	if(!source || !listener || source.z != listener.z || get_dist(source, listener) > max_distance)
+		return
+	playsound_local(source, blip, sound_vol, vary = FALSE, pressure_affected = !speaker.get_local_speech_container(), max_distance = max_distance)
 
 /proc/say_timestamp()
 	return "<span class='say_quote'>\[[worldtime2text()]\]</span>"

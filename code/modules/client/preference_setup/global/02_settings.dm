@@ -1,3 +1,56 @@
+GLOBAL_LIST_INIT(speech_blip_sets, list(
+	"Off" = null,
+	"Typewriter" = list('sound/effects/speech.ogg'),
+	"Standard Male" = list(
+		'sound/voice/dialogue_blips/male_standard_1.ogg',
+		'sound/voice/dialogue_blips/male_standard_2.ogg',
+		'sound/voice/dialogue_blips/male_standard_3.ogg',
+		'sound/voice/dialogue_blips/male_standard_4.ogg'
+	),
+	"Deep Male" = list(
+		'sound/voice/dialogue_blips/male_deep_1.ogg',
+		'sound/voice/dialogue_blips/male_deep_2.ogg',
+		'sound/voice/dialogue_blips/male_deep_3.ogg',
+		'sound/voice/dialogue_blips/male_deep_4.ogg'
+	),
+	"Standard Female" = list(
+		'sound/voice/dialogue_blips/female_standard_1.ogg',
+		'sound/voice/dialogue_blips/female_standard_2.ogg',
+		'sound/voice/dialogue_blips/female_standard_3.ogg',
+		'sound/voice/dialogue_blips/female_standard_4.ogg'
+	),
+	"Light Female" = list(
+		'sound/voice/dialogue_blips/female_light_1.ogg',
+		'sound/voice/dialogue_blips/female_light_2.ogg',
+		'sound/voice/dialogue_blips/female_light_3.ogg',
+		'sound/voice/dialogue_blips/female_light_4.ogg'
+	),
+	"Demon" = list(
+		'sound/voice/dialogue_blips/demon_1.ogg',
+		'sound/voice/dialogue_blips/demon_2.ogg',
+		'sound/voice/dialogue_blips/demon_3.ogg',
+		'sound/voice/dialogue_blips/demon_4.ogg'
+	),
+	"Quick" = list(
+		'sound/voice/dialogue_blips/quick_1.ogg',
+		'sound/voice/dialogue_blips/quick_2.ogg',
+		'sound/voice/dialogue_blips/quick_3.ogg',
+		'sound/voice/dialogue_blips/quick_4.ogg'
+	),
+	"Whisper" = list(
+		'sound/voice/dialogue_blips/whisper_1.ogg',
+		'sound/voice/dialogue_blips/whisper_2.ogg',
+		'sound/voice/dialogue_blips/whisper_3.ogg',
+		'sound/voice/dialogue_blips/whisper_4.ogg'
+	),
+	"Robot" = list(
+		'sound/voice/dialogue_blips/robot_1.ogg',
+		'sound/voice/dialogue_blips/robot_2.ogg',
+		'sound/voice/dialogue_blips/robot_3.ogg',
+		'sound/voice/dialogue_blips/robot_4.ogg'
+	)
+))
+
 /datum/category_item/player_setup_item/player_global/settings
 	name = "Settings"
 	sort_order = 2
@@ -10,6 +63,7 @@
 	S["toggles_secondary"] >> pref.toggles_secondary
 	S["lobby_music_vol"] >> pref.lobby_music_vol
 	S["looping_sound_volume"] >> pref.looping_sound_volume
+	S["speech_blip"] >> pref.speech_blip
 
 /datum/category_item/player_setup_item/player_global/settings/save_preferences(var/savefile/S)
 	S["lastchangelog"]    << pref.lastchangelog
@@ -19,6 +73,7 @@
 	S["toggles_secondary"] << pref.toggles_secondary
 	S["lobby_music_vol"] << pref.lobby_music_vol
 	S["looping_sound_volume"] << pref.looping_sound_volume
+	S["speech_blip"] << pref.speech_blip
 
 /datum/category_item/player_setup_item/player_global/settings/gather_load_query()
 	return list(
@@ -30,7 +85,8 @@
 				"sfx_toggles",
 				"toggles_secondary",
 				"lobby_music_vol",
-				"looping_sound_volume"
+				"looping_sound_volume",
+				"speech_blip"
 			),
 			"args" = list("ckey")
 		)
@@ -50,6 +106,7 @@
 			"toggles_secondary",
 			"lobby_music_vol",
 			"looping_sound_volume",
+			"speech_blip"
 		)
 	)
 
@@ -62,7 +119,8 @@
 		"sfx_toggles" = pref.sfx_toggles,
 		"toggles_secondary" = pref.toggles_secondary,
 		"lobby_music_vol" = pref.lobby_music_vol,
-		"looping_sound_volume" = pref.looping_sound_volume
+		"looping_sound_volume" = pref.looping_sound_volume,
+		"speech_blip" = pref.speech_blip
 	)
 
 /datum/category_item/player_setup_item/player_global/settings/sanitize_preferences(var/sql_load = 0)
@@ -77,11 +135,27 @@
 	pref.toggles_secondary  = sanitize_integer(text2num(pref.toggles_secondary), 0, BITFIELDMAX, initial(pref.toggles_secondary))
 	pref.lobby_music_vol = sanitize_integer(text2num(pref.lobby_music_vol), 0, BITFIELDMAX, initial(pref.lobby_music_vol))
 	pref.looping_sound_volume = sanitize_integer(text2num(pref.looping_sound_volume), 0, 100, initial(pref.looping_sound_volume))
+	// Convert numbered choices saved by the original speech blip menu.
+	if(istext(pref.speech_blip) && copytext(pref.speech_blip, -2, -1) == " " && (copytext(pref.speech_blip, -1) in list("1", "2", "3", "4")))
+		pref.speech_blip = copytext(pref.speech_blip, 1, -2)
+	if(!(pref.speech_blip in GLOB.speech_blip_sets))
+		pref.speech_blip = initial(pref.speech_blip)
 
 /datum/category_item/player_setup_item/player_global/settings/ui_data(mob/user)
-	var/list/fields = list(
+	var/list/speech_blip_field = list(
+		"label" = "Speech Blip",
+		"value" = pref.speech_blip,
+		"action" = "select_speech_blip",
+		"note" = "Plays a random clip from your selected set for nearby speech without a species vocalization."
+	)
+	if(GLOB.speech_blip_sets[pref.speech_blip])
+		speech_blip_field["actions"] = list(list("label" = "Preview", "action" = "preview_speech_blip", "icon" = "volume-high"))
+	var/list/audio_fields = list(
 		list("label" = "Play Admin MIDIs", "value" = (pref.toggles & SOUND_MIDI) ? "Yes" : "No", "action" = "toggle", "action_value" = SOUND_MIDI),
 		list("label" = "Lobby Music Volume", "value" = pref.lobby_music_vol, "action" = "select_volume"),
+		speech_blip_field
+	)
+	var/list/fields = list(
 		list("label" = "Ghost Ears", "value" = (pref.toggles & CHAT_GHOSTEARS) ? "All Speech" : "Nearest Creatures", "action" = "toggle", "action_value" = CHAT_GHOSTEARS),
 		list("label" = "Ghost Sight", "value" = (pref.toggles & CHAT_GHOSTSIGHT) ? "All Emotes" : "Nearest Creatures", "action" = "toggle", "action_value" = CHAT_GHOSTSIGHT),
 		list("label" = "Ghost Radio", "value" = (pref.toggles & CHAT_GHOSTRADIO) ? "All Chatter" : "Nearest Speakers", "action" = "toggle", "action_value" = CHAT_GHOSTRADIO),
@@ -96,7 +170,10 @@
 		"kind" = "form",
 		"name" = name,
 		"ref" = REF(src),
-		"sections" = list(list("title" = "Game Settings", "fields" = fields))
+		"sections" = list(
+			list("title" = "Audio", "fields" = audio_fields),
+			list("title" = "Game Settings", "fields" = fields)
+		)
 	)
 
 /datum/category_item/player_setup_item/player_global/settings/OnTopic(var/href,var/list/href_list, var/mob/user)
@@ -111,6 +188,19 @@
 			return
 		pref.lobby_music_vol = lobby_music_vol_new
 		return TOPIC_REFRESH
+
+	if(href_list["select_speech_blip"])
+		var/selected_blip = tgui_input_list(user, "Choose a sound set for nearby speech.", "Speech Blip", GLOB.speech_blip_sets, pref.speech_blip, preview_sounds = GLOB.speech_blip_sets)
+		if(!(selected_blip in GLOB.speech_blip_sets))
+			return
+		pref.speech_blip = selected_blip
+		return TOPIC_REFRESH
+
+	if(href_list["preview_speech_blip"])
+		var/clip = pref.pick_speech_blip()
+		if(clip)
+			user.playsound_local(null, clip, 20, vary = FALSE)
+		return TOPIC_HANDLED
 
 	if(href_list["paratoggle"])
 		var/flag = text2num(href_list["paratoggle"])
