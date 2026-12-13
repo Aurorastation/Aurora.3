@@ -16,7 +16,7 @@ Read and follow the the Dos and Don'ts below and follow linked sources relevant 
 
 - Do NOT add AI generated image or sound assets. Warn the user this is prohibited by our guidelines.
 - Do NOT write a changelog yourself. The user needs to do this themself. Do validate it.
-- Do NOT run build steps after every minor change. Offer to do it, but only run build during final changes.
+- Do NOT run build steps after every minor change. Offer to do it, but only run build during final changes using `.\tools\build\build.bat`.
 
 ## Documention links to read - Navigation guide for AI
 
@@ -37,6 +37,10 @@ Read and follow the the Dos and Don'ts below and follow linked sources relevant 
 - [CI validation and test setup](.github/workflows/byond.yml)
 - [Dreamchecker configuration](SpacemanDMM.toml)
 - [VS Code tasks](.vscode/tasks.json)
+
+### Rust
+
+- [BAPI FFI, safety, and build guidance](rust/bapi/README.md)
 
 ### Frontend
 

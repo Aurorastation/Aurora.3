@@ -69,7 +69,7 @@ No mentions of issues or other PRs.
 - [ ] I have discussed changes that affect lore with the respective lore team and I will ask for them to give their written approval on this PR.
 - [ ] This PR requires changes in the wiki due to gameplay changes and I will make these changes or ask the wiki maintainer team for assistance.
 - [ ] I have written a changelog following the [changelog guide](https://github.com/Aurorastation/Aurora.3/blob/master/html/changelogs/__CHANGELOG_README.txt).
-- [ ] If SQL was changed; The database changes are tested against a local database and work.
+- [ ] Database changes are tested against a local database and work locally.
 - [ ] If AI was used in this PR; Any generated code has been carefully reviewed for correctness and compliance with project standards.
 - [ ] If AI was used in this PR; The model used was:
 <!--
