@@ -1,4 +1,4 @@
-author: geeves
+author: The Dev Team
 delete-after: True
 changes:
   - rscadd: "Reworked the HUD into a sidebar that sits alongside the game view, freeing up screen space."
