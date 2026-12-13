@@ -675,6 +675,20 @@
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
+"dE" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
+/obj/structure/cable/green{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/plating,
+/area/ship/ecclesiastical_corvette/cargo)
 "dG" = (
 /obj/effect/shuttle_landmark/ecclesiastical/transit,
 /turf/space/transit/north,
@@ -5577,7 +5591,12 @@
 /obj/structure/machinery/light/floor{
 	dir = 1
 	},
-/obj/structure/flora/pottedplant/subterranean,
+/obj/structure/machinery/shieldwallgen{
+	anchored = 1
+	},
+/obj/structure/cable/green{
+	icon_state = "0-8"
+	},
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/cargo)
 "He" = (
@@ -7557,6 +7576,12 @@
 /obj/structure/machinery/light/floor{
 	dir = 1
 	},
+/obj/structure/machinery/shieldwallgen{
+	anchored = 1
+	},
+/obj/structure/cable/green{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/cargo)
 "Uk" = (
@@ -8397,6 +8422,7 @@
 /obj/structure/bed/handrail{
 	dir = 4
 	},
+/obj/structure/flora/pottedplant/subterranean,
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/cargo)
 "YP" = (
@@ -41015,7 +41041,7 @@ CV
 SU
 FJ
 AP
-DU
+dE
 DU
 nM
 TC
