@@ -89,4 +89,7 @@ No previews.
 <!--
   Thank you again for contributing to our Aurora!
 	This project lives from volunteered contributions!
+
+	When you have opened the PR, comment "!review" in the comment section to request reviews
+	and add "!bugfix" (in a seperate comment) to mark this PR as a bugfix to accelerate merge.
 -->
