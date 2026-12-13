@@ -1,7 +1,8 @@
 /obj/effect/overmap/visitable/ship/landable/ecclesiastical
 	name = "Ecclesiastical Shuttle"
 	class = "EAV"
-	desc = "MUST FILL IN"
+	desc = "This is a Temple-class freight shuttle, a very simple design of orbital well-jumper \
+		derived from the Hephaestus Industries Wisp-class by the Lodge of Temple Architect."
 	shuttle = "EAV Shuttle"
 	icon_state = "shuttle"
 	moving_state = "shuttle_moving"
@@ -16,7 +17,7 @@
 	vessel_size = SHIP_SIZE_TINY
 
 /obj/effect/overmap/visitable/ship/landable/ecclesiastical/New()
-	designation = "[pick("")]"
+	designation = "[pick("Goods-mover", "Well-hopper", "Pitswine")]"
 	..()
 
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/ecclesiastical

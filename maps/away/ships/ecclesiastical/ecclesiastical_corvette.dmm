@@ -2437,7 +2437,7 @@
 /obj/effect/floor_decal/corner/blue/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "nd" = (
 /obj/structure/bed/stool/chair/office/dark{
@@ -2600,7 +2600,7 @@
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/fabricator/autolathe,
 /obj/item/sticker/prayer_seal/integrationist{
-	pixel_x = -5;
+	pixel_x = -8;
 	pixel_y = 1
 	},
 /obj/structure/machinery/light/small{
@@ -2803,7 +2803,11 @@
 	},
 /obj/item/storage/toolbox/mechanical{
 	pixel_x = 3;
-	pixel_y = 2
+	pixel_y = -1
+	},
+/obj/item/hand_labeler{
+	pixel_x = -3;
+	pixel_y = -5
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
@@ -2822,7 +2826,7 @@
 	pixel_x = 7;
 	pixel_y = 8
 	},
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "pv" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -3020,7 +3024,7 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "qH" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -3338,7 +3342,7 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "sq" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -3389,10 +3393,6 @@
 	dir = 6
 	},
 /obj/structure/table/reinforced/steel,
-/obj/item/hand_labeler{
-	pixel_x = -2;
-	pixel_y = 21
-	},
 /obj/item/radio{
 	pixel_x = 7;
 	pixel_y = 6
@@ -5592,7 +5592,8 @@
 	dir = 1
 	},
 /obj/structure/machinery/shieldwallgen{
-	anchored = 1
+	anchored = 1;
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-8"
@@ -6399,7 +6400,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "Mf" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -6562,7 +6563,7 @@
 /area/shuttle/ecclesiastical)
 "Nk" = (
 /obj/item/nullrod/clockworkstave{
-	pixel_y = 8
+	pixel_y = 6
 	},
 /obj/structure/table/fancy,
 /turf/simulated/floor/tiled/dark/full,
@@ -7031,7 +7032,7 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "QV" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -7577,7 +7578,8 @@
 	dir = 1
 	},
 /obj/structure/machinery/shieldwallgen{
-	anchored = 1
+	anchored = 1;
+	req_access = list(268)
 	},
 /obj/structure/cable/green{
 	icon_state = "0-4"
@@ -7854,7 +7856,7 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/turf/simulated/floor/tiled/gridded,
+/turf/simulated/floor/tiled/dark,
 /area/ship/ecclesiastical_corvette/hydro)
 "VN" = (
 /obj/effect/floor_decal/corner/yellow{

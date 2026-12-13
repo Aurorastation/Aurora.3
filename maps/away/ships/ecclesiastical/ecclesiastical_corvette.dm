@@ -1,13 +1,13 @@
 /datum/map_template/ruin/away_site/ecclesiastical_corvette
 	name = "Ecclesiastical Corvette"
-	description = "A patrol vessel of the Ecclesiastical Authority of Axiom."
+	description = "A hivebot-hunting corvette originating under the Ecclesiastical Authority of Axiom."
 
 	prefix = "ships/ecclesiastical/"
 	suffix = "ecclesiastical_corvette.dmm"
 
+	// These are conditional on Golden Deep (Arusha) and Konyang (Haneunim) tolerance of Axiomite gunships in their space.
 	sectors = list(SECTOR_BADLANDS, SECTOR_ARUSHA, SECTOR_WEEPING_STARS, SECTOR_HANEUNIM, SECTOR_LIBERTYS_CRADLE,
 		SECTOR_CRESCENT_EXPANSE_EAST, SECTOR_CRESCENT_EXPANSE_WEST)
-	//template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
 	spawn_weight = 1
 
 	ship_cost = 1
@@ -15,6 +15,10 @@
 	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/ecclesiastical)
 
 	unit_test_groups = list(3)
+
+/singleton/submap_archetype/ecclesiastical_corvette
+	map = "Ecclesiastical Corvette"
+	descriptor = "A hivebot-hunting corvette originating under the Ecclesiastical Authority of Axiom."
 
 /obj/effect/overmap/visitable/ship/ecclesiastical_corvette
 	name = "Ecclesiastical Corvette"
