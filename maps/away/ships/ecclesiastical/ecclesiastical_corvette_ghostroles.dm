@@ -4,8 +4,8 @@
 	desc = "You are a regular member of the Order of Guardians, a monachism constituting the military arm \
 		of the Trinary Perfection and the Ecclesiastical Authority of Axiom. Your ship is entrusted \
 		to travel far from Axiom to seek and destroy hivebots wherever found, and to spread the \
-		goodwill of the faith throughout the stars! Or, alternately, get paid to sit around in a \
-		dingy frigate for a few months with intermittent bursts of mutiliating hivebots."
+		goodwill of the faith throughout the stars! Otherwise, you get paid to sit around in a \
+		dingy frigate for a few months with intermittent sessions of mutiliating hivebots."
 	tags = list("External")
 	mob_name_prefix = "G-R. "
 

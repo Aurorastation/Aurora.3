@@ -3913,7 +3913,7 @@
 /turf/simulated/floor/airless,
 /area/ship/ecclesiastical_corvette/exterior)
 "vR" = (
-/obj/structure/machinery/ammunition_loader{
+/obj/structure/machinery/ammunition_loader/grauwolf{
 	weapon_id = "Ecclesiastical Grauwolf Flak Battery"
 	},
 /turf/simulated/floor/tiled/dark/full,
