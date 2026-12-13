@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: true
-changes:
-  - bugfix: "Fixed floors in the abandoned relay station exposing space instead of ground turfs."

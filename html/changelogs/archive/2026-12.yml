@@ -458,3 +458,61 @@
       of moving several vendors there.
   - rscadd: Moved the custodial refills vendor to the auxiliary closet, for ease of
       use.
+2026-12-13:
+  DreamySkrell:
+  - code_imp: Pinned the build_bapi workflow runner to ubuntu-24.04, so the BAPI library
+      it builds can be loaded by the unit test runners.
+  ElorgRHG:
+  - imageadd: 'Resprited various TCAF assets: uniforms, soft caps, berets, officer
+      cap and greatcoat.'
+  - imageadd: Added the TCAF espatier jumpsuit.
+  - imagedel: Separate TCAF shirts and pants have been removed.
+  GeneralCamo:
+  - rscadd: Added skeleton crew access. Defaulting to 12 or less crew, with 15 required
+      to disable it.
+  - qol: The ID Card Modification Program highlights skeleton crew grants in purple.
+      Shift-click toggles a temporary grant, and printed access reports list temporary
+      grants separately.
+  - rscadd: Jobs and alternate titles now enforce disability eligibility at roundstart
+      and late join.
+  - rscadd: "Added the Zavodskoi Pyr\xE9n\xE9es heavy machine gun, using 100-round\
+      \ 12.5mm belt boxes. Secure it to a deployed weapon mount to operate it."
+  - rscadd: "Replaced the PEAC cabinet in security with a heavy weapons cabinet, which\
+      \ now also includes the Pyr\xE9n\xE9es."
+  - rscadd: "Cargo can now order 100-round 12.5mm belt boxes for the Pyr\xE9n\xE9\
+      es heavy machine gun, with live or practice ammunition."
+  - imageadd: "Added sprites for the Pyr\xE9n\xE9es HMG, its ammunition, and its deployable\
+      \ mount."
+  - soundadd: Added randomized HMG firing reports with a non-overlapping tail starting
+      on each shot, plus chambering, reloading, setup, and rotation sounds.
+  - code_imp: Added reusable item deployment, weapon attachment, mounted operation,
+      and continuous-feed assistance components, plus shared gun-user tracking.
+  TheGreyWolf:
+  - rscadd: Reworked the record programs into the employee directory.
+  - rscadd: Added persistent comments to the records.
+  - bugfix: Fixed an issue preventing reopening antag skill configuration.
+  - bugfix: Fixed the HMG so it can shoot.
+  - rscadd: Added transport pods to the third deck of operations. They are one-way
+      for landing zone dropping, or two way if their destination is a landing pad.
+  - rscadd: Added a landing platform and a gravitational tether kits to the mining
+      bay.
+  - bugfix: Fixed the access to the oxygen canister by mining.
+  - bugfix: Quickee's Plastic Surgeon can apply prosthetic limbs again.
+  - bugfix: Fixed floors in the abandoned relay station exposing space instead of
+      ground turfs.
+  - bugfix: Several augs and IPC abilities that doesn't require using hands, can now
+      be mentally activated when prone or restrained.
+  ThegreyWolf:
+  - bugfix: Chairs and some other objects can now be properly dismantled again.
+  geeves:
+  - rscadd: Added Squidqueen's single-use High Visibility Offworlder-Modified Advanced
+      Voidsuit Module for the Chief Engineer's hardsuit.
+  nauticall:
+  - rscadd: Added '/ten' presets of material stacks that come with ten sheets of material.
+  - bugfix: Fixes the machinist fabrication crate having only one of each rare material.
+  rattydew:
+  - bugfix: Resolved starlight issues in several off-sites.
+  - rscadd: Introduced more varied lighting and randomised dirt to the TCAF Corvette.
+  - bugfix: TCAF Corvette no longer renders starlight funny on its external radiators
+      and rigging.
+  - bugfix: Fixed incorrectly entered access in the bar.
