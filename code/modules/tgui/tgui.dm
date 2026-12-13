@@ -111,11 +111,20 @@
 			inline_html = initial_html)
 	else
 		window.send_message("ping")
+	// Browser initialization can yield while a body transfer closes this UI
+	// and assigns the same dock to the new mob.
+	if(closing || window?.locked_by != src || !user?.client)
+		return FALSE
 	window.preloaded_hidden = FALSE
 	send_assets()
-	window.send_message("update", get_payload(
+	if(closing || window?.locked_by != src || !user?.client)
+		return FALSE
+	var/list/payload = get_payload(
 		with_data = TRUE,
-		with_static_data = TRUE))
+		with_static_data = TRUE)
+	if(closing || window?.locked_by != src || !payload)
+		return FALSE
+	window.send_message("update", payload)
 	SStgui.on_open(src)
 
 	return TRUE

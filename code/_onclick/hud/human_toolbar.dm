@@ -23,10 +23,10 @@
 // resize anchors, so the rail reserves real space without covering any map pixels.
 #define HUMAN_TOOLBAR_WIDTH 235
 
-/client/var/datum/human_toolbar/toolbar_layout_owner
+/client/var/datum/toolbar_layout_owner
 /client/var/toolbar_width = 0
 
-/client/proc/layout_human_toolbar(datum/human_toolbar/owner)
+/client/proc/layout_human_toolbar(datum/owner)
 	set waitfor = FALSE
 	toolbar_layout_owner = owner
 	var/list/pane = splittext(winget(src, "mapwindow", "size"), "x")
@@ -210,27 +210,29 @@
 /datum/human_toolbar/ui_assets(mob/user)
 	return hud.ui_assets(user)
 
-/datum/human_toolbar/ui_static_data(mob/user)
-	var/mob/living/carbon/human/H = user
+/atom/movable/screen/zone_sel/proc/sidebar_zone_map()
 	// Keep the native hit test for targeting, including eyes, mouth and feet.
 	var/list/zone_map = list()
-	if(user.zone_sel)
-		for(var/y in 1 to 32)
-			var/list/row = list()
-			for(var/x in 1 to 32)
-				row += list(user.zone_sel.get_zone_at(x, y))
-			zone_map += list(row)
+	for(var/y in 1 to 32)
+		var/list/row = list()
+		for(var/x in 1 to 32)
+			row += list(get_zone_at(x, y))
+		zone_map += list(row)
+	return zone_map
+
+/datum/human_toolbar/ui_static_data(mob/user)
+	var/mob/living/carbon/human/H = user
 	var/list/hand_overlays = list()
 	for(var/state in list("l_hand_removed", "r_hand_removed", "l_hand_disabled", "r_hand_disabled", "l_hand_hud_handcuffs", "r_hand_hud_handcuffs"))
 		hand_overlays[state] = icon2base64html(icon('icons/hud/mob/screen_gen.dmi', state, SOUTH, 1), TRUE)
 	return list(
 		"sprites" = hud.hud_sprites(user, list(user.zone_sel?.icon_state)),
-		"healthParts" = health_doll_parts(H.species.damage_mask),
-		"zoneMap" = zone_map,
+		"healthParts" = sidebar_doll_parts(H.species.damage_mask),
+		"zoneMap" = user.zone_sel?.sidebar_zone_map() || list(),
 		"handOverlays" = hand_overlays
 	)
 
-/datum/human_toolbar/proc/health_doll_parts(mask_file)
+/proc/sidebar_doll_parts(mask_file)
 	var/static/list/mask_cache = list()
 	if(mask_cache[mask_file])
 		return mask_cache[mask_file]

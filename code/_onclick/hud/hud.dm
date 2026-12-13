@@ -147,6 +147,7 @@ GLOBAL_LIST(global_huds)
 	var/atom/movable/screen/help_intent
 
 	var/datum/human_toolbar/toolbar
+	var/datum/mob_sidebar/mob_sidebar
 	var/list/adding
 	var/list/other
 	var/list/atom/movable/screen/hotkeybuttons
@@ -182,6 +183,7 @@ GLOBAL_LIST(global_huds)
 	..()
 
 /datum/hud/Destroy()
+	QDEL_NULL(mob_sidebar)
 	QDEL_NULL(toolbar)
 	if(mymob?.client)
 		mymob.client.screen -= gun_actions
@@ -237,6 +239,9 @@ GLOBAL_LIST(global_huds)
 	var/ui_alpha = mymob.client.prefs.UI_style_alpha
 
 	mymob.instantiate_hud(src, ui_style, ui_color, ui_alpha)
+	if(isobserver(mymob) || isanimal(mymob) || issilicon(mymob))
+		mob_sidebar = new(src)
+		addtimer(CALLBACK(mob_sidebar, TYPE_PROC_REF(/datum/mob_sidebar, ui_interact), mymob), 0)
 
 	plane_masters_update()
 

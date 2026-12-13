@@ -107,6 +107,7 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 	GLOB.robot_inventory.icon = 'icons/hud/mob/robot.dmi'
 	GLOB.robot_inventory.icon_state = "inventory"
 	GLOB.robot_inventory.screen_loc = ui_borg_inventory
+	other += GLOB.robot_inventory
 
 //Temp
 
@@ -142,7 +143,6 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 		r.cells,
 		mymob.up_hint,
 		mymob.pullin,
-		GLOB.robot_inventory,
 		mymob.gun_setting_icon,
 		r.computer
 		)

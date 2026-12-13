@@ -1,15 +1,16 @@
+import { allIntents, IntentKeys } from './HumanToolbar/IntentKeys';
 import {
   type DragEvent,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react';
 import { Button, Icon, ProgressBar } from 'tgui-core/components';
 import { useBackend } from '../backend';
+import { TargetingDoll, picturePoint, type HealthPart } from './HumanToolbar/TargetingDoll';
 import { focusMap } from '../focus';
 import { Pane } from '../layouts';
 import { HudIcon, type HudIconName } from './HumanToolbar/HudIcon';
@@ -38,16 +39,6 @@ type StorageShortcut = {
   name: string;
   slot: string;
   sprite: string | null;
-};
-type HealthPart = {
-  zone: string;
-  mask: string;
-  frameWidth: number;
-  frameHeight: number;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
 };
 type PowerGroup = 'spells' | 'abilities' | 'psionics' | 'technomancer';
 type ItemAction = {
@@ -421,12 +412,6 @@ const captions: Record<string, string> = {
   'allow item use': 'Items',
   'allow radio use': 'Radio',
 };
-const intentIcons = {
-  help: 'help',
-  disarm: 'disarm',
-  grab: 'grab',
-  harm: 'harm',
-} as const;
 const healthBadges = {
   softcrit: { text: 'Trauma', title: 'Severe trauma' },
   hardcrit: { text: 'Critical', title: 'Critical condition' },
@@ -490,15 +475,6 @@ function warningTone(level: number) {
   return Math.abs(level) >= 2 ? 'danger' : level ? 'warning' : 'idle';
 }
 
-function zoneLabel(zone: string) {
-  return zone
-    .replace(/^l_/, 'left_')
-    .replace(/^r_/, 'right_')
-    .split('_')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
 export function HumanToolbar() {
   const { act, data } = useBackend<Data>();
   const backgrounds = useSidebarBackgrounds();
@@ -518,25 +494,6 @@ export function HumanToolbar() {
   const eyeAction = data.eyesClosed ? 'Open Eyes' : 'Close Eyes';
   const dragged = useRef<{ key: string; itemRef: string } | null>(null);
   const [dragOver, setDragOver] = useState('');
-  const { targetPoints, headBounds } = useMemo(() => {
-    const points = new Map<string, { x: number; y: number }>();
-    let left = Infinity;
-    let right = 0;
-    let bottom = Infinity;
-    let top = 0;
-    for (let y = data.zoneMap.length - 1; y >= 0; y--) {
-      data.zoneMap[y].forEach((zone, x) => {
-        if (zone && !points.has(zone)) points.set(zone, { x: x + 1, y: y + 1 });
-        if (zone === 'head' || zone === 'eyes' || zone === 'mouth') {
-          left = Math.min(left, x + 1);
-          right = Math.max(right, x + 1);
-          bottom = Math.min(bottom, y + 1);
-          top = Math.max(top, y + 1);
-        }
-      });
-    }
-    return { targetPoints: points, headBounds: { left, right, bottom, top } };
-  }, [data.zoneMap]);
   useEffect(() => {
     act('mounted');
     if (Byond.IS_BYOND) {
@@ -550,17 +507,6 @@ export function HumanToolbar() {
       });
     }
   }, []);
-
-  function picturePoint(ev: MouseEvent<HTMLElement>) {
-    const rect = ev.currentTarget
-      .querySelector('.HumanToolbar__picture')
-      ?.getBoundingClientRect();
-    if (!rect || (!ev.detail && ev.type === 'click')) return { x: 16, y: 18 };
-    return {
-      x: 1 + Math.floor(((ev.clientX - rect.left) * 32) / rect.width),
-      y: 32 - Math.floor(((ev.clientY - rect.top) * 32) / rect.height),
-    };
-  }
 
   function press(
     key: string,
@@ -595,135 +541,6 @@ export function HumanToolbar() {
       y: String(y),
       button: 'left',
     });
-  }
-
-  function stepTarget(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-    const zones = Array.from(targetPoints.keys());
-    const index = zones.indexOf(data.zone);
-    const direction = event.key === 'ArrowUp' ? -1 : 1;
-    const next = index < 0 ? 0 : (index + direction + zones.length) % zones.length;
-    const point = targetPoints.get(zones[next]);
-    if (point) {
-      event.preventDefault();
-      selectTarget(point);
-    }
-  }
-
-  function headTarget(event: MouseEvent<HTMLButtonElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const { left, right, bottom, top } = headBounds;
-    const x = Math.min(right, left + Math.floor((event.clientX - rect.left) / rect.width * (right - left + 1)));
-    const y = Math.max(bottom, top - Math.floor((event.clientY - rect.top) / rect.height * (top - bottom + 1)));
-    return data.zoneMap[y - 1]?.[x - 1] ? { x, y } : undefined;
-  }
-
-  function healthDoll() {
-    const sprite = buttons.health?.sprite;
-    const target = buttons['damage zone'];
-    if (!target) {
-      return sprite && (
-        <div className="HumanToolbar__healthTarget">
-          <img className="HumanToolbar__doll" src={sprite} alt="Limb health" />
-        </div>
-      );
-    }
-
-    const selectedPart = ['eyes', 'mouth'].includes(data.zone) ? 'head' : data.zone;
-    return (
-      <div className="HumanToolbar__healthTarget">
-        {sprite && data.healthParts?.length ? (
-          <div
-            className="HumanToolbar__splitDoll"
-            role="group"
-            aria-label="Limb health and targeting"
-            onKeyDown={stepTarget}
-          >
-            {data.healthParts.map((part) => {
-              const point = targetPoints.get(part.zone);
-              if (!point) return null;
-              const frameSize = Math.max(part.frameWidth, part.frameHeight);
-              const scaled = (pixels: number) =>
-                `calc(var(--doll-size) * ${pixels / frameSize})`;
-              const imageSize = `${scaled(part.frameWidth)} ${scaled(part.frameHeight)}`;
-              const imagePosition = `${scaled(-part.x)} ${scaled(-part.y)}`;
-              const bleeding = buttons.health.bleedingZones?.includes(part.zone);
-              const fractured = buttons.health.fractureZones?.includes(part.zone);
-              const injury = bleeding
-                ? 'bleeding'
-                : fractured
-                  ? 'fracture'
-                  : undefined;
-              const label = [
-                zoneLabel(part.zone),
-                bleeding && 'Bleeding',
-                fractured && 'Fractured',
-              ]
-                .filter(Boolean)
-                .join(' · ');
-              const selected = part.zone === selectedPart;
-              return (
-                <button
-                  key={part.zone}
-                  type="button"
-                  className="HumanToolbar__dollPart"
-                  aria-label={label}
-                  title={label}
-                  aria-pressed={selected}
-                  data-injury={injury}
-                  style={{
-                    gridArea: part.zone.replaceAll('_', '-'),
-                    width: scaled(part.width),
-                    height: scaled(part.height),
-                  }}
-                  onClick={(event) => {
-                    const face = part.zone === 'head' && event.detail ? headTarget(event) : undefined;
-                    selectTarget(face ?? point);
-                    if (event.detail) focusMap();
-                  }}
-                >
-                  <span className="HumanToolbar__dollContour">
-                    <span
-                      className="HumanToolbar__dollPixels"
-                      style={{
-                        backgroundImage: `url("${sprite}")`,
-                        backgroundSize: imageSize,
-                        backgroundPosition: imagePosition,
-                        maskImage: `url("${part.mask}")`,
-                        maskSize: imageSize,
-                        maskPosition: imagePosition,
-                      }}
-                    />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="HumanToolbar__targetDoll"
-            aria-label={`Limb health and targeting · ${zoneLabel(data.zone)}`}
-            title="Click a body part to target it"
-            onKeyDown={stepTarget}
-            onClick={(event) => {
-              const point = event.detail ? picturePoint(event) : targetPoints.get(data.zone);
-              if (point && data.zoneMap[point.y - 1]?.[point.x - 1]) {
-                selectTarget(point);
-                if (event.detail) focusMap();
-              }
-            }}
-          >
-            <span className="HumanToolbar__picture">
-              <img
-                src={sprite || sprites[target.state]}
-                alt=""
-                draggable={false}
-              />
-            </span>
-          </button>
-        )}
-      </div>    );
   }
 
   function vital(
@@ -806,7 +623,9 @@ export function HumanToolbar() {
     return (
       <div className="HumanToolbar__condition">
         {(buttons.health || buttons['damage zone']) && sidebarBackground('health')}
-        {healthDoll()}
+        <TargetingDoll zone={data.zone} zoneMap={data.zoneMap} parts={buttons.health?.sprite ? data.healthParts : undefined}
+          sprite={buttons.health?.sprite} target={!!buttons['damage zone']} fallbackSprite={sprites[buttons['damage zone']?.state]}
+          bleedingZones={buttons.health?.bleedingZones} fractureZones={buttons.health?.fractureZones} selectTarget={selectTarget} />
         {sustenanceReadings.map(({ key, icon, label, value, tone }) =>
           vital(key, icon, label, value, tone),
         )}
@@ -1205,34 +1024,11 @@ export function HumanToolbar() {
               })}
             </div>
             {buttons.act_intent && (
-              <div
-                className="HumanToolbar__intents"
-                role="group"
-                aria-label="Action intent"
-              >
-                {Object.entries(intentIcons)
-                  .filter(([key]) => buttons[key])
-                  .map(([key, icon]) => {
-                    const selected = data.activeIntent
-                      ? data.activeIntent === key
-                      : buttons.act_intent.state === 'intent_' + key;
-                    return (
-                      <Button
-                        key={key}
-                        {...{ role: 'button' }}
-                        color="transparent"
-                        compact
-                        selected={selected}
-                        aria-pressed={selected}
-                        data-intent={key}
-                        onClick={(ev) => press(key, ev)}
-                      >
-                        <HudIcon name={icon} />
-                        {key}
-                      </Button>
-                    );
-                  })}
-              </div>
+              <IntentKeys
+                choices={allIntents.filter((intent) => buttons[intent])}
+                active={data.activeIntent || buttons.act_intent.state.replace(/^intent_/, '')}
+                onSelect={press}
+              />
             )}
           </section>
           <div className="HumanToolbar__middle">
