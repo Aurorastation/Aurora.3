@@ -864,7 +864,7 @@
 	TEST_ASSERT(!mech.cockpit_action(pilot, params), "A former pilot retained control.")
 	qdel(pilot)
 	qdel(mech)
-	TEST_PASS("Cockpit controls follow the current pilot.")
+	return TEST_PASS("Cockpit controls follow the current pilot.")
 
 /datum/unit_test/human_toolbar
 	name = "MOB: TGUI toolbar hands off native HUD slots"
