@@ -306,13 +306,6 @@
 /obj/item/gun/energy/tesla,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"fG" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/structure/lattice,
-/turf/simulated/floor/exoplanet/asteroid/ash/rocky,
-/area/wrecked_nt_ship/exterior)
 "fS" = (
 /obj/structure/closet/crate/loot,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
@@ -385,13 +378,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"hG" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/simulated/floor/exoplanet/asteroid/ash/rocky,
-/area/wrecked_nt_ship/exterior)
 "hH" = (
 /obj/item/slime_extract/metal,
 /turf/simulated/floor/tiled/steel/airless,
@@ -413,7 +399,7 @@
 	icon_state = "shrapnelmedium"
 	},
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "iy" = (
 /turf/simulated/floor/tiled/airless{
 	burnt = 3
@@ -422,10 +408,6 @@
 "iz" = (
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /turf/simulated/floor/tiled/white/airless,
-/area/wrecked_nt_ship)
-"iA" = (
-/obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "iF" = (
 /obj/structure/machinery/vending/snack,
@@ -547,15 +529,6 @@
 	},
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"lH" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
-	icon_state = "orange-1"
-	},
-/turf/template_noop,
-/area/space)
 "lO" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/airless,
@@ -653,14 +626,6 @@
 /obj/effect/floor_decal/asteroid,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/wrecked_nt_ship/exterior)
-"nY" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/effect/floor_decal/asteroid,
-/turf/template_noop,
-/area/space)
 "nZ" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
@@ -754,11 +719,6 @@
 	},
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"qh" = (
-/obj/item/material/shard,
-/obj/structure/lattice,
-/turf/template_noop,
-/area/space)
 "qo" = (
 /obj/random/seed,
 /obj/structure/machinery/space_heater,
@@ -928,7 +888,7 @@
 /obj/structure/lattice,
 /obj/item/material/shard,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "tI" = (
 /obj/item/material/shard,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -1021,13 +981,6 @@
 	},
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"wf" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/template_noop,
-/area/space)
 "wj" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
@@ -1315,14 +1268,6 @@
 /obj/item/ore/glass,
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
-"Ep" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/item/ore/glass,
-/turf/template_noop,
-/area/space)
 "Eq" = (
 /obj/effect/decal/remains/human,
 /turf/simulated/floor/tiled/steel/airless,
@@ -1454,7 +1399,7 @@
 /obj/structure/lattice,
 /obj/structure/grille/broken,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "HD" = (
 /obj/structure/sign/flag/nanotrasen,
 /turf/simulated/wall/r_wall,
@@ -1546,9 +1491,6 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "JI" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
 /obj/effect/golemrune/random_type,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -1565,7 +1507,7 @@
 "Kh" = (
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "Kn" = (
 /turf/template_noop,
 /area/space)
@@ -1574,12 +1516,6 @@
 /obj/item/integrated_circuit_printer/upgraded,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"Lb" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/simulated/floor/exoplanet/asteroid/ash/rocky,
-/area/wrecked_nt_ship/exterior)
 "Lh" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/stack/material/gold,
@@ -1677,12 +1613,6 @@
 /obj/structure/lattice,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/wrecked_nt_ship/exterior)
-"Nq" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/unsimulated/mineral/asteroid,
-/area/wrecked_nt_ship/exterior)
 "Nr" = (
 /obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/steel/airless,
@@ -1734,7 +1664,7 @@
 "OM" = (
 /obj/item/reagent_containers/blood/ripped,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "OQ" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/structure/machinery/light/colored/red{
@@ -1796,12 +1726,6 @@
 	},
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"PQ" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/template_noop,
-/area/space)
 "Qb" = (
 /obj/structure/machinery/atmospherics/unary/outlet_injector,
 /obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
@@ -1811,12 +1735,6 @@
 /area/wrecked_nt_ship)
 "Qc" = (
 /obj/item/gun/energy/rifle/laser,
-/turf/simulated/floor/airless,
-/area/wrecked_nt_ship)
-"Qe" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "Qo" = (
@@ -2056,15 +1974,9 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "WI" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
+/obj/item/material/shard,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "WM" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/tiled/steel/airless,
@@ -2076,7 +1988,7 @@
 "WV" = (
 /obj/item/paper/crumpled/bloody,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "WW" = (
 /obj/structure/curtain/black,
 /obj/structure/bed,
@@ -30918,7 +30830,7 @@ pM
 vx
 kC
 ot
-Kh
+Kn
 Kn
 ot
 Kn
@@ -31148,7 +31060,7 @@ ll
 BS
 ll
 dK
-iA
+Jc
 ll
 uV
 ot
@@ -31171,13 +31083,13 @@ qw
 jM
 jM
 Kh
-WI
+Kh
 tt
 ll
 ot
-Kh
-Kh
-HB
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -31434,9 +31346,9 @@ bO
 kO
 dU
 ll
-Kh
-Kh
-HB
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -31685,15 +31597,15 @@ jM
 ll
 pM
 Pp
-Kn
-PQ
-Kn
-Kn
+hZ
+hZ
+hZ
+hZ
 vx
 RT
-PQ
-wf
-wf
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -31945,11 +31857,11 @@ vx
 vx
 ll
 ll
-Kn
+hZ
 vx
-Qe
-PQ
-Kh
+hZ
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -32978,7 +32890,7 @@ vx
 vx
 vx
 Kn
-PQ
+Kn
 Kn
 Kn
 Kn
@@ -33234,8 +33146,8 @@ ot
 Tl
 vx
 dB
-Kh
-Kh
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -33466,7 +33378,7 @@ am
 ll
 ot
 uR
-iA
+Jc
 vx
 Vr
 ll
@@ -33490,7 +33402,7 @@ YE
 vx
 vx
 vx
-Kh
+Kn
 Kn
 Kn
 Kn
@@ -33740,14 +33652,14 @@ ot
 iz
 vx
 vx
-Qe
+vx
 YE
 Kh
 YE
 vx
-PQ
-tt
-wf
+Kn
+Kn
+Kn
 Kn
 PA
 Kn
@@ -33996,16 +33908,16 @@ uC
 ot
 YE
 WV
-Kn
-PQ
-wf
+hZ
+hZ
+Kh
 YE
 ax
 ot
 vx
 vx
-HB
-wf
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -34252,9 +34164,9 @@ bg
 FY
 ot
 GK
-Kn
-Kn
-nq
+hZ
+hZ
+WI
 Kh
 Wb
 Dz
@@ -34265,7 +34177,7 @@ yd
 Kn
 Kn
 nq
-Ep
+PA
 Kn
 Kn
 Kn
@@ -34489,7 +34401,7 @@ ot
 ot
 sb
 aY
-iA
+Jc
 ll
 IW
 ot
@@ -34509,9 +34421,9 @@ ot
 ak
 ot
 sC
-Kn
-PQ
-Kn
+hZ
+hZ
+hZ
 sI
 vx
 BF
@@ -34520,9 +34432,9 @@ ll
 Cb
 ot
 Kn
-PQ
-Kh
-Kh
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -34766,9 +34678,9 @@ BC
 BF
 ot
 Ak
-nq
-Kn
-Kn
+WI
+hZ
+hZ
 pv
 RT
 YE
@@ -34779,8 +34691,8 @@ ot
 ot
 zs
 yd
-tt
-NX
+Kn
+Kn
 ot
 ot
 Kn
@@ -35035,9 +34947,9 @@ aY
 nI
 pp
 vx
-Kh
 Kn
-lH
+Kn
+Kn
 yV
 ot
 ot
@@ -35283,7 +35195,7 @@ vx
 Wb
 Kh
 Kh
-Kn
+hZ
 ab
 tp
 ot
@@ -35539,7 +35451,7 @@ ot
 YE
 TN
 Kh
-PQ
+hZ
 Dz
 YE
 YE
@@ -36051,7 +35963,7 @@ Uo
 BF
 ot
 uY
-Kn
+YE
 YE
 YE
 YE
@@ -36308,10 +36220,10 @@ ot
 ot
 ot
 ot
-PQ
 Kn
-Kh
-wf
+Kn
+Kn
+Kn
 ot
 ot
 ot
@@ -36554,7 +36466,7 @@ AD
 vx
 vx
 fz
-PQ
+Kn
 Kn
 nq
 Kn
@@ -36568,7 +36480,7 @@ Kn
 Kn
 Kn
 Kn
-NX
+Kn
 Kn
 Kn
 Kn
@@ -36806,11 +36718,11 @@ AD
 AD
 AD
 AD
-Lb
+AD
 qH
 qH
 vx
-Kh
+Kn
 Kn
 nq
 nq
@@ -37322,12 +37234,12 @@ xi
 xi
 Uk
 IT
-fG
+Nj
 vx
-Qe
+vx
 Kn
 nq
-PQ
+Kn
 Kn
 Kn
 Kn
@@ -37581,8 +37493,8 @@ Uf
 AD
 OH
 vx
-HB
-Kh
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -37836,12 +37748,12 @@ xi
 xi
 AD
 AD
-hG
+Nj
 vx
-qh
 Kn
 Kn
-PQ
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -38108,7 +38020,7 @@ Kn
 Kn
 nq
 Kn
-Kh
+Kn
 Kn
 Kn
 Kn
@@ -38364,8 +38276,8 @@ ot
 zs
 zs
 TC
-Kh
-NX
+Kn
+Kn
 zs
 zs
 zs
@@ -38613,7 +38525,7 @@ ot
 Cd
 Cd
 PK
-iA
+Jc
 nR
 mF
 ll
@@ -38621,8 +38533,8 @@ ot
 UP
 nk
 aU
-Kh
-nY
+Kn
+Kn
 RS
 RS
 zs
@@ -39396,7 +39308,7 @@ zs
 zs
 zs
 vx
-HB
+Kn
 PA
 Kn
 Kn
@@ -39907,10 +39819,10 @@ zs
 zs
 vx
 vx
-Kh
+Kn
 vx
-tt
-HB
+Kn
+Kn
 Kn
 nq
 Kn
@@ -40142,7 +40054,7 @@ II
 AD
 AD
 AD
-Lb
+AD
 Py
 ps
 QS
@@ -40166,8 +40078,8 @@ dB
 wY
 eQ
 vx
-Kh
-Ep
+Kn
+NX
 Kn
 Kn
 Kn
@@ -40397,7 +40309,7 @@ AD
 AD
 AD
 AD
-Lb
+AD
 nW
 AD
 AD
@@ -40425,7 +40337,7 @@ dB
 vx
 sE
 Kn
-PQ
+Kn
 Kn
 Kn
 Kn
@@ -40916,7 +40828,7 @@ xi
 AD
 ND
 vx
-Qe
+vx
 dB
 ph
 ll
@@ -40936,7 +40848,7 @@ zs
 yd
 vx
 zs
-HB
+Kn
 Kn
 vx
 PA
@@ -41940,8 +41852,8 @@ AD
 AD
 AD
 AD
-Nq
-Nq
+xi
+xi
 xi
 uV
 aY
