@@ -380,7 +380,6 @@
 		common weapon in the Order of Guardians, able to puncture through \
 		even the thickest of armour with a concerted strike."
 	icon_state = "axiom_edagger0"
-	item_state = "axiom_edagger0"
 
 /obj/item/melee/energy/sword/knife/axiom/activate(mob/living/user)
 	..()
