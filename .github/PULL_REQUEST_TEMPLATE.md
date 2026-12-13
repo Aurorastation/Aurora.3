@@ -73,7 +73,8 @@ No mentions of issues or other PRs.
 - [ ] If AI was used in this PR; Any generated code has been carefully reviewed for correctness and compliance with project standards.
 - [ ] If AI was used in this PR; The model used was:
 <!--
-  Add the model name you used in creating this PR below, e.g.: OpenAI - GPT-6.0 Sol
+  Add the model name you used in creating this PR to the point above, e.g.:
+	- [x] If AI was used in this PR; The model used was: OpenAI - GPT-6.0 Sol
 -->
 
 
