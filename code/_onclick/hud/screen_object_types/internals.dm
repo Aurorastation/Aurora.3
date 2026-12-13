@@ -170,9 +170,7 @@
 					playsound(src, 'sound/effects/internals.ogg', 100, 1)
 					C.internal = tankcheck[best]
 
-
-				if(C.internal)
-				else
+				if(!C.internal)
 					to_chat(C, SPAN_NOTICE("You don't have a[breathes==GAS_OXYGEN ? "n oxygen" : addtext(" ",breathes)] tank."))
 
 /mob/living/carbon/human/proc/lose_internals()
