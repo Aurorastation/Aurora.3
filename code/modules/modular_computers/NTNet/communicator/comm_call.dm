@@ -97,6 +97,10 @@
 
 		var/speaker_range = communicator.speakerphone_on ? world.view : 0
 		var/list/comm_listeners = get_hearers_in_view(speaker_range, receiver)
+		// Playback is local speech from the receiving device, including inside sealed pods.
+		for(var/mob/listener in comm_listeners.Copy())
+			if(!listener.can_receive_local_speech(receiver))
+				comm_listeners -= listener
 		receiver.langchat_speech(text, comm_listeners, speaking, speaker.langchat_color)
 
 		for(var/mob/listener in comm_listeners)

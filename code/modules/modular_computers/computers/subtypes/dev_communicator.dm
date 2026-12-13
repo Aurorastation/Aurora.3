@@ -295,7 +295,8 @@
 
 /obj/item/modular_computer/handheld/communicator/landline/equipped(mob/user, slot, assisted_equip)
 	. = ..()
-	if(slot == slot_l_hand || slot == slot_r_hand)
+	var/mob/living/holder = user
+	if(istype(holder) && LAZYACCESS(holder.held_item_slots, slot))
 		track_holder(user)
 	else
 		addtimer(CALLBACK(src, PROC_REF(return_to_cradle)), 0)
@@ -306,7 +307,7 @@
 
 /obj/item/modular_computer/handheld/communicator/landline/on_slotmove(mob/living/user, slot)
 	. = ..()
-	if(slot && slot != slot_l_hand && slot != slot_r_hand)
+	if(slot && !LAZYACCESS(user.held_item_slots, slot))
 		addtimer(CALLBACK(src, PROC_REF(return_to_cradle)), 0)
 
 /obj/item/modular_computer/handheld/communicator/landline/on_enter_storage(obj/item/storage/storage)
@@ -334,7 +335,7 @@
 	handpiece_holder = null
 
 /obj/item/modular_computer/handheld/communicator/landline/proc/check_tether_range()
-	if(!landline_cradle || !handpiece_holder || loc != handpiece_holder || !(src == handpiece_holder.get_active_hand() || src == handpiece_holder.get_inactive_hand()))
+	if(!landline_cradle || !handpiece_holder || loc != handpiece_holder || !handpiece_holder.is_holding(src))
 		return_to_cradle()
 		return
 	var/turf/cradle_turf = get_turf(landline_cradle)

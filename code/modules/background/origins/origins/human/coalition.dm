@@ -69,10 +69,6 @@
 	possible_religions = list(RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_SIKHISM, RELIGION_OTHER)
 	origin_traits_descriptions = list("have a small resistance to radiation")
 
-/singleton/origin_item/origin/gadpathur/on_apply(var/mob/living/carbon/human/H)
-	. = ..()
-	H.AddComponent(/datum/component/armor, list(RAD = ARMOR_RAD_MINOR))
-
 /singleton/origin_item/origin/gadpathur/on_remove(mob/living/carbon/human/H)
 	. = ..()
 	var/datum/component/armor/armor_component = H.GetComponent(/datum/component/armor)
@@ -85,10 +81,6 @@
 	possible_citizenships = list(CITIZENSHIP_COALITION, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_COALITION
 	origin_traits_descriptions = list("have a small resistance to radiation")
-
-/singleton/origin_item/origin/gadpathur_exile/on_apply(var/mob/living/carbon/human/H)
-	. = ..()
-	H.AddComponent(/datum/component/armor, list(RAD = ARMOR_RAD_MINOR))
 
 /singleton/origin_item/origin/gadpathur_exile/on_remove(mob/living/carbon/human/H)
 	. = ..()
