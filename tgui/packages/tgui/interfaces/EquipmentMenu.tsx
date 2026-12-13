@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Icon } from 'tgui-core/components';
 import { UI_DISABLED, UI_INTERACTIVE } from 'tgui-core/constants';
 import type { BooleanLike } from 'tgui-core/react';
@@ -51,46 +51,9 @@ type EquipmentData = {
     state: string;
     item: string | null;
     sprite: string | null;
-    restricted: boolean;
+    side: 'left' | 'right' | 'tail';
+    restricted: BooleanLike;
   }[];
-  heldRef: string | null;
-  pocketOwnerRef: string | null;
-  canStow: BooleanLike;
-  canTake: BooleanLike;
-  tooLarge: BooleanLike;
-};
-
-type Slot = {
-  key: string;
-  label: string;
-  group: string;
-  item: string | null;
-  itemRef: string | null;
-  sprite: string | null;
-  description: string | null;
-  underneath?: string;
-  attach?: BooleanLike;
-  attachments?: { name: string; ref: string }[];
-  pockets?: Pocket[];
-  storagePocket?: Pocket;
-  blocker: string | null;
-  blockerRef: string | null;
-  available: BooleanLike;
-  removable: BooleanLike;
-  equipLabel: string | null;
-};
-
-type EquipmentData = {
-  viewTiles: [number, number];
-  folding: BooleanLike;
-  slots: Slot[];
-  innatePockets: Pocket[];
-  quickEquipSlot: string | null;
-  activeHand: 'left' | 'right';
-  leftHand: string | null;
-  rightHand: string | null;
-  leftSprite: string | null;
-  rightSprite: string | null;
   heldRef: string | null;
 };
 
@@ -120,6 +83,40 @@ export const EquipmentMenu = () => {
   function selectItem(key: string) {
     setSelection(key);
     setShowDetails(true);
+  }
+
+  const mainHands: ReactNode[] = [];
+  const smallGrips: ReactNode[] = [];
+  for (const grip of data.hands ?? []) {
+    const compact = grip.side === 'tail' || !!grip.restricted;
+    const active = grip.state === 'hand_active';
+    const label = grip.item || 'Empty';
+    const description = [grip.name, label, grip.restricted && 'Pocket-sized items and buttons only']
+      .filter(Boolean)
+      .join(' \u00b7 ');
+    const row = compact ? smallGrips : mainHands;
+    row.push(
+      <button
+        type="button"
+        className="EquipmentMenu__hand"
+        key={grip.key}
+        title={description}
+        aria-label={description}
+        aria-pressed={active}
+        onClick={() => act('hand', { hand: grip.key })}
+      >
+        <span className="EquipmentMenu__handIcon">
+          <Sprite src={grip.sprite} fallback="hand-paper" />
+        </span>
+        <span className="EquipmentMenu__handLabel">
+          <small>
+            {compact ? grip.name.replace(/ grasper$/, '') : grip.name}
+            {active && !compact && ' \u00b7 Active'}
+          </small>
+          <strong>{label}</strong>
+        </span>
+      </button>,
+    );
   }
 
   const groups = [
@@ -157,32 +154,10 @@ export const EquipmentMenu = () => {
           <Icon name="chevron-down" />
         </button>
         <div className="EquipmentMenu__hands">
-          {data.hands?.map(({ key: hand, name, state, item, sprite, restricted }) => {
-            const active = state === 'hand_active';
-            return (
-              <button
-                type="button"
-                className="EquipmentMenu__hand"
-                key={hand}
-                title={restricted ? 'Pocket-sized items and buttons only' : name}
-                aria-pressed={active}
-                onClick={() => act('hand', { hand })}
-              >
-                <span className="EquipmentMenu__handIcon">
-                  <Sprite src={sprite} fallback="hand-paper" />
-                </span>
-                <span>
-                  <small>
-                    {name}
-                    {active && ' \u00b7 Active'}
-                  </small>
-                  <strong>
-                    {item || 'Empty'}
-                  </strong>
-                </span>
-              </button>
-            );
-          })}
+          {mainHands}
+          {!!smallGrips.length && (
+            <div className="EquipmentMenu__smallGrips">{smallGrips}</div>
+          )}
           {quickTarget && (
             <button
               type="button"
@@ -213,6 +188,7 @@ export const EquipmentMenu = () => {
                   checked={showEmpty}
                   onChange={(event) => setShowEmpty(event.currentTarget.checked)}
                 />
+                <Icon name={showEmpty ? 'check-square-o' : 'square-o'} />
                 Empty slots
               </label>
             </div>
@@ -441,7 +417,7 @@ function ItemDetails({
           <>
             <button
               type="button"
-              className="EquipmentMenu__primary"
+              className="EquipmentMenu__remove"
               title={
                 held
                   ? 'Empty your active hand to remove this item'
@@ -452,20 +428,16 @@ function ItemDetails({
             >
               <Icon name="arrow-up" /> Remove
             </button>
-            <button
-              type="button"
-              disabled={!!slot.blocker}
-              title={
-                slot.attach
-                  ? 'Attach the held accessory'
-                  : 'Alt-click for the alternate action'
-              }
-              onClick={(event) =>
-                act('interact', { ...params, alternate: event.altKey })
-              }
-            >
-              {slot.attach ? 'Attach ' + held : 'Use item'}
-            </button>
+            {!!slot.attach && (
+              <button
+                type="button"
+                disabled={!!slot.blocker}
+                title="Attach the held accessory"
+                onClick={() => act('interact', params)}
+              >
+                Attach {held}
+              </button>
+            )}
           </>
         )}
       </div>

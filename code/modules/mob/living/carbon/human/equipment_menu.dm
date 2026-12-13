@@ -27,7 +27,13 @@
 
 /datum/tgui/equipment/close(can_be_suspended = TRUE)
 	if(window?.client && window.locked_by == src)
-		winset(window.client, window.id, "is-visible=false;size=1x1")
+		if(istype(src, /datum/tgui/equipment/toolbar))
+			// Keep the shared browser loaded across body transfers. Failed loads need a fresh page.
+			if(initialized && window.can_be_suspended())
+				return ..(TRUE)
+			winset(window.client, window.id, "is-visible=false")
+		else
+			winset(window.client, window.id, "is-visible=false;size=1x1")
 	return ..(FALSE)
 
 /datum/hud/ui_host(mob/user)

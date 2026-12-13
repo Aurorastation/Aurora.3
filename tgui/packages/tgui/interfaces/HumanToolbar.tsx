@@ -30,7 +30,6 @@ type Control = {
   side?: 'left' | 'right' | 'tail';
   condition?: string;
   restricted?: boolean;
-  upper?: boolean;
   item?: string;
   itemRef?: string;
   sprite?: string;
@@ -63,7 +62,6 @@ type Power = {
   side?: 'left' | 'right' | 'tail';
   condition?: string;
   restricted?: boolean;
-  upper?: boolean;
   silenced?: boolean | number;
 };
 type Powers = {
@@ -211,10 +209,10 @@ function ItemActionSection({
     <CollapsibleSection title={title}>
       <ul className="HumanToolbar__powerList HumanToolbar__spriteButtonList">
         {entries.map(({ ref, name, item, sprite, available }) => (
-          <li key={ref} title={`${name} Ã‚Â· ${item}`}>
+          <li key={ref} title={`${name} \u00b7 ${item}`}>
             <button
               type="button"
-              aria-label={`${name} Ã‚Â· ${item}`}
+              aria-label={`${name} \u00b7 ${item}`}
               disabled={!available}
               onClick={(event) => {
                 act('useItemAction', { ref });
@@ -351,10 +349,10 @@ function PowerPanel({
                       }}
                       title={
                         silenced
-                          ? `${name} Ã‚Â· Silenced`
+                          ? `${name} \u00b7 Silenced`
                           : charge == null
                             ? name
-                            : `${name} Ã‚Â· ${Math.round(charge * 100)}% charged`
+                            : `${name} \u00b7 ${Math.round(charge * 100)}% charged`
                       }
                       onClick={(event) => {
                         act('usePower', { ref, shift: event.shiftKey });
@@ -392,7 +390,7 @@ function PowerPanel({
               name="Frenzy"
               value={vampire.frenzy}
               max={120}
-              readout={vampire.frenzied ? `Frenzied Ã‚Â· ${vampire.frenzy}` : vampire.frenzy}
+              readout={vampire.frenzied ? `Frenzied \u00b7 ${vampire.frenzy}` : vampire.frenzy}
               alert={vampire.frenzy >= 80 || !!vampire.frenzied}
               onClick={() => vampireControl('frenzy')}
             />
@@ -494,7 +492,7 @@ export function HumanToolbar() {
   const movementMode = running ? 'Running' : 'Walking';
   const maneuver = data.preparedManeuver;
   const maneuverLabel = maneuver
-    ? `Select a maneuver Ã‚Â· ${maneuver.name} prepared`
+    ? `Select a maneuver \u00b7 ${maneuver.name} prepared`
     : 'Select a maneuver';
   const upHint = buttons['up hint'];
   const openAbove = upHint?.state === 'uphint1';
@@ -566,8 +564,8 @@ export function HumanToolbar() {
         className="HumanToolbar__vitalButton"
         data-vital={key}
         data-status={tone}
-        aria-label={`${label} Ã‚Â· ${value}`}
-        title={`${label} Ã‚Â· ${value}`}
+        aria-label={`${label} \u00b7 ${value}`}
+        title={`${label} \u00b7 ${value}`}
         onClick={(event) => {
           if (inspect) {
             inspect();
@@ -750,10 +748,11 @@ export function HumanToolbar() {
       >
         {side ? (
           <span className="HumanToolbar__handTab" aria-hidden="true">
-            {side === 'tail' ? 'Tail' : (
+            {side === 'tail' ? (
+              <Icon name="t" />
+            ) : (
               <HudIcon name={side === 'left' ? 'leftHandMarker' : 'rightHandMarker'} />
             )}
-            {!!control.upper && 'Upper'}
           </span>
         ) : (
           <span className="HumanToolbar__caption">{caption}</span>
@@ -776,6 +775,60 @@ export function HumanToolbar() {
           </span>
         )}
       </button>
+    );
+  }
+
+  const hands: string[] = [];
+  const smallGrips: string[] = [];
+  for (const key of data.hands ?? []) {
+    const grip = buttons[key];
+    if (!grip) continue;
+    if (grip.side === 'tail' || grip.restricted) {
+      smallGrips.push(key);
+    } else {
+      hands.push(key);
+    }
+  }
+
+  function handSlot(key: string) {
+    const hand = buttons[key];
+    if (!hand) return null;
+    const active = hand.state.endsWith('_active');
+    const actions = data.gunActions?.filter(
+      ({ gunRef }) => gunRef === hand.itemRef,
+    );
+    return (
+      <div
+        key={key}
+        className="HumanToolbar__handSlot"
+        data-tail={hand.side === 'tail'}
+        data-gun-controls={!!actions?.length}
+      >
+        {button(key)}
+        {!!actions?.length && (
+          <div
+            className="HumanToolbar__gunActions"
+            role="group"
+            aria-label="Held gun controls"
+          >
+            {actions.map(({ key, label, sprite, gunRef }) => (
+              <button
+                key={key}
+                type="button"
+                title={active ? label : `${label} \u00b7 Select this hand to use`}
+                aria-label={label}
+                disabled={!active}
+                onClick={(event) => {
+                  act('gunAction', { key, gunRef });
+                  if (event.detail) focusMap();
+                }}
+              >
+                <img src={sprite} alt="" draggable={false} />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     );
   }
 
@@ -871,11 +924,11 @@ export function HumanToolbar() {
                   <Button
                     {...{
                       role: 'button',
-                      title: openAbove ? 'Look Up Ã‚Â· Open air above' : 'Look Up',
+                      title: openAbove ? 'Look Up \u00b7 Open air above' : 'Look Up',
                     }}
                     color="transparent"
                     selected={openAbove}
-                    aria-label={openAbove ? 'Look Up Ã‚Â· Open air above' : 'Look Up'}
+                    aria-label={openAbove ? 'Look Up \u00b7 Open air above' : 'Look Up'}
                     onClick={(event) => press('up hint', event)}
                   >
                     <HudIcon name="lookUp" />
@@ -899,7 +952,7 @@ export function HumanToolbar() {
                   <Button
                     {...{
                       role: 'button',
-                      title: `Pull Punches Ã‚Â· ${data.pullingPunches ? 'On' : 'Off'}`,
+                      title: `Pull Punches \u00b7 ${data.pullingPunches ? 'On' : 'Off'}`,
                     }}
                     color="transparent"
                     selected={data.pullingPunches}
@@ -948,7 +1001,7 @@ export function HumanToolbar() {
                 <Button
                   {...{
                     role: 'button',
-                    title: `${movementMode} Ã‚Â· Click to switch modes. Alt-click for walk speed.`,
+                    title: `${movementMode} \u00b7 Click to switch modes. Alt-click for walk speed.`,
                   }}
                   color="transparent"
                   compact
@@ -983,49 +1036,17 @@ export function HumanToolbar() {
             </div>
           </section>
           <section className="HumanToolbar__loadout" aria-label="Hands and intent">
-            <div className="HumanToolbar__hands" data-count={data.hands?.length}>
-              {!!data.hands?.length && sidebarBackground('hands')}
-              {data.hands?.map((key) => {
-                const hand = buttons[key];
-                if (!hand) return null;
-                const active = hand.state.endsWith('_active');
-                const actions = data.gunActions?.filter(
-                  ({ gunRef }) => gunRef === hand.itemRef,
-                );
-                return (
-                  <div
-                    key={key}
-                    className="HumanToolbar__handSlot"
-                    data-gun-controls={!!actions?.length}
-                  >
-                    {button(key)}
-                    {!!actions?.length && (
-                      <div
-                        className="HumanToolbar__gunActions"
-                        role="group"
-                        aria-label="Held gun controls"
-                      >
-                        {actions.map(({ key, label, sprite, gunRef }) => (
-                          <button
-                            key={key}
-                            type="button"
-                            title={active ? label : `${label} Ã‚Â· Select this hand to use`}
-                            aria-label={label}
-                            disabled={!active}
-                            onClick={(event) => {
-                              act('gunAction', { key, gunRef });
-                              if (event.detail) focusMap();
-                            }}
-                          >
-                            <img src={sprite} alt="" draggable={false} />
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            {!!hands.length && (
+              <div className="HumanToolbar__hands" data-count={hands.length}>
+                {sidebarBackground('hands')}
+                {hands.map(handSlot)}
+              </div>
+            )}
+            {!!smallGrips.length && (
+              <div className="HumanToolbar__smallGrips">
+                {smallGrips.map(handSlot)}
+              </div>
+            )}
             {buttons.act_intent && (
               <IntentKeys
                 choices={allIntents.filter((intent) => buttons[intent])}
@@ -1081,7 +1102,7 @@ export function HumanToolbar() {
                     <Button
                       {...{
                         role: 'button',
-                        title: `Open ${name} Ã‚Â· ${slot}`,
+                        title: `Open ${name} \u00b7 ${slot}`,
                       }}
                       className="HumanToolbar__storageShortcut"
                       color="transparent"
@@ -1099,7 +1120,7 @@ export function HumanToolbar() {
                         <small>{slot}</small>
                       </span>
                       <span className="HumanToolbar__storageArrow" aria-hidden="true">
-                        Ã¢â‚¬Âº
+                        &rsaquo;
                       </span>
                     </Button>
                   </li>
@@ -1116,7 +1137,7 @@ export function HumanToolbar() {
                     tooLarge,
                   } = pocket;
                   const canMove = item ? pocket.canTake : pocket.canStow;
-                  const contents = `${label} Ã‚Â· ${item || 'Empty'}${tooLarge ? ' Ã‚Â· Too large' : ''}`;
+                  const contents = `${label} \u00b7 ${item || 'Empty'}${tooLarge ? ' \u00b7 Too large' : ''}`;
                   const params = { slot: key, itemRef, heldRef, pocketOwnerRef };
                   return (
                     <li key={key}>

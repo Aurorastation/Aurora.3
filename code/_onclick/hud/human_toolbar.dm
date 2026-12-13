@@ -29,6 +29,20 @@
 /client/proc/layout_human_toolbar(datum/owner)
 	set waitfor = FALSE
 	toolbar_layout_owner = owner
+	if(owner && toolbar_width)
+		// The dock is already sized and anchored. Changing bodies only changes its contents.
+		winset(src, "mapwindow.hud_toolbar", "is-visible=true")
+		return
+	if(!owner)
+		var/datum/tgui_window/dock = tgui_windows["mapwindow.hud_toolbar"]
+		// F12 keeps its window locked. A closing UI releases it before ui_close(),
+		// so allow the next body's deferred HUD to claim it before resizing the map.
+		if(!dock?.locked_by)
+			// Login can yield before the replacement even acquires the dock.
+			// Keep its width for the same interval TGUI allows for initialization.
+			sleep(TGUI_PING_TIMEOUT)
+			if(!src || toolbar_layout_owner)
+				return
 	var/list/pane = splittext(winget(src, "mapwindow", "size"), "x")
 	if(toolbar_layout_owner != owner || length(pane) != 2)
 		return
@@ -36,12 +50,12 @@
 	var/height = text2num(pane[2])
 	if(width < 1 || height < 1)
 		return
-	var/previous_toolbar_width = toolbar_width
-	toolbar_width = owner ? min(HUMAN_TOOLBAR_WIDTH, round(width / 4)) : 0
-	winset(src, "mapwindow.map", "pos=[toolbar_width],0;size=[width - toolbar_width]x[height];anchor1=0,0;anchor2=100,100")
 	var/status_pos = winget(src, "mapwindow.status_bar", "pos")
 	if(toolbar_layout_owner != owner)
 		return
+	var/previous_toolbar_width = toolbar_width
+	toolbar_width = owner ? min(HUMAN_TOOLBAR_WIDTH, round(width / 4)) : 0
+	winset(src, "mapwindow.map", "pos=[toolbar_width],0;size=[width - toolbar_width]x[height];anchor1=0,0;anchor2=100,100")
 	var/list/point = splittext(status_pos, ",")
 	if(length(point) == 2)
 		winset(src, "mapwindow.status_bar", "pos=[toolbar_width],[point[2]]")
@@ -653,7 +667,7 @@
 
 /mob/living/carbon/human/proc/sidebar_hands()
 	var/list/rows = list()
-	var/list/order = list(BP_L_HAND, BP_R_HAND, BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+	var/list/order = list(BP_L_HAND_UPPER, BP_R_HAND_UPPER, BP_L_HAND, BP_R_HAND)
 	if(length(held_item_slots))
 		order |= held_item_slots
 	for(var/bp in order)
@@ -665,8 +679,7 @@
 		var/active = bp == get_active_held_item_slot()
 		rows += list(list(
 			"key" = bp,
-			"name" = capitalize(grip.display_name || parse_zone(bp)),
-			"upper" = bp == BP_L_HAND_UPPER || bp == BP_R_HAND_UPPER,
+			"name" = capitalize(grip.display_name || replacetext(parse_zone(bp), "upper ", "")),
 			"side" = bp == BP_GROIN ? "tail" : (left ? "left" : "right"),
 			"restricted" = !can_fine_manipulate(bp),
 			"condition" = hand_condition(bp, left ? "l" : "r"),

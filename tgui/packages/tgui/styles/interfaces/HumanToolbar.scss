@@ -1,38 +1,9 @@
+@use './sidebar-bevel';
 @use '../chat-palette';
 
 @keyframes sidebar-status-label-in {
   from { opacity: 0; transform: translateX(-3px); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-@mixin sidebar-bevel {
-  --bevel-fill: var(--sidebar-bevel-face);
-  border: 1px solid var(--sidebar-bevel-edge);
-  border-radius: 3px;
-  &, &:hover {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--bevel-fill), var(--sidebar-bevel-highlight) 20%),
-      var(--bevel-fill) 65%
-    );
-  }
-  box-shadow: inset 0 1px var(--sidebar-bevel-highlight),
-    inset 0 -1px var(--sidebar-bevel-shadow), 0 1px var(--sidebar-bevel-edge);
-
-  &:hover {
-    --bevel-fill: var(--sidebar-bevel-hover);
-  }
-
-  &:active, &.Button--selected {
-    color: var(--sidebar-bevel-active-icon);
-    border-color: var(--sidebar-bevel-active-edge);
-    background-image: linear-gradient(
-      var(--sidebar-bevel-active-top),
-      var(--sidebar-bevel-active-face) 72%
-    );
-    box-shadow: inset 0 1px var(--sidebar-bevel-active-highlight),
-      inset 0 -1px var(--sidebar-bevel-active-shadow), 0 1px var(--sidebar-bevel-edge);
-  }
 }
 
 @keyframes oxygen-warning-pulse {
@@ -64,17 +35,7 @@
   --sidebar-key-highlight: #49565d;
   --sidebar-key-shadow: #151d21;
   --sidebar-key-hover: #35444b;
-  --sidebar-bevel-face: #2c2935;
-  --sidebar-bevel-edge: #101014;
-  --sidebar-bevel-highlight: #494553;
-  --sidebar-bevel-shadow: #211e2a;
-  --sidebar-bevel-hover: #393543;
-  --sidebar-bevel-active-top: #375154;
-  --sidebar-bevel-active-face: #2d4146;
-  --sidebar-bevel-active-edge: #243536;
-  --sidebar-bevel-active-highlight: #557375;
-  --sidebar-bevel-active-shadow: #283a3d;
-  --sidebar-bevel-active-icon: #dcf4f2;
+  @include sidebar-bevel.palette;
   --sidebar-hand: #141a1d;
   --sidebar-hand-tab: #222b30;
   --sidebar-hand-tab-active: #2e3d43;
@@ -342,6 +303,9 @@
       box-shadow: none;
     }
 
+    &[data-zone='r_arm'], &[data-zone='r_hand'] { left: 2px; }
+    &[data-zone='l_arm'], &[data-zone='l_hand'] { right: 2px; }
+
     &:hover .HumanToolbar__dollContour {
       filter: drop-shadow(0 0 1px var(--tab-color-selected));
     }
@@ -377,7 +341,7 @@
     image-rendering: pixelated;
   }
   button#{&}__vitalButton {
-    @include sidebar-bevel;
+    @include sidebar-bevel.button;
     --status-color: color-mix(in srgb, var(--chat-text-color) 78%, var(--color-section));
     display: grid;
     place-items: center;
@@ -536,7 +500,7 @@
     padding-inline: 5px 0;
 
     > .Button {
-      @include sidebar-bevel;
+      @include sidebar-bevel.button;
       flex: 1 1 0;
       min-width: 0;
       --button-height: 25px;
@@ -614,7 +578,8 @@
   }
   &__loadout {
     display: grid;
-    gap: 6px;
+
+    > .HumanToolbar__intents { margin-top: 6px; }
   }
   &__gunActions {
     position: absolute;
@@ -657,7 +622,7 @@
     gap: 4px;
     > span:first-child { font-weight: 700; }
     > .Button {
-      @include sidebar-bevel;
+      @include sidebar-bevel.button;
       --button-height: 24px;
       grid-column: 3;
       grid-row: 1;
@@ -708,9 +673,30 @@
     border: 1px solid var(--sidebar-rule);
     background: var(--sidebar-hand);
 
-    &[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     &[data-count='4'] .HumanToolbar__handSlot > button { height: 80px; }
     &[data-count='4'] .HumanToolbar__handSlot:nth-last-child(2) { border-inline-start: none; }
+  }
+  &__smallGrips {
+    display: flex;
+    justify-self: center;
+
+    .HumanToolbar__handSlot {
+      box-sizing: border-box;
+      width: 68px;
+      aspect-ratio: 1;
+      border: 1px solid var(--sidebar-rule);
+      background: var(--sidebar-hand);
+
+      & + .HumanToolbar__handSlot { margin-inline-start: -1px; }
+      > button { height: 100%; }
+      &[data-tail='true'] .HumanToolbar__handTab {
+        justify-content: center;
+        font-size: 8px;
+      }
+      .HumanToolbar__picture { width: 28px; }
+      .HumanToolbar__held[data-empty='true'] .HumanToolbar__picture { width: 38px; }
+      .HumanToolbar__itemName { font-size: 11px; }
+    }
   }
   &__handSlot {
     position: relative;
@@ -749,7 +735,7 @@
       background: var(--sidebar-hand-tab-active);
       box-shadow: inset 0 -1px var(--sidebar-indicator);
 
-      svg { color: var(--sidebar-indicator); }
+      color: var(--sidebar-indicator);
     }
     &[aria-pressed='true'] .HumanToolbar__held::after {
       content: '';
@@ -788,11 +774,11 @@
     font-size: 10px;
     line-height: 10px;
     background: var(--sidebar-hand-tab);
+    color: var(--sidebar-muted);
 
     svg {
       width: 10px;
       height: 10px;
-      color: var(--sidebar-muted);
     }
   }
   &__held {
@@ -1183,7 +1169,7 @@
     border: 1px solid var(--sidebar-rule);
     border-radius: 0;
     font-weight: 700;
-    &::after { content: 'â€º'; }
+    &::after { content: '\203a'; }
   }
   button[data-over='true'] { outline: 2px solid var(--tab-color-selected); outline-offset: -2px; }
 }

@@ -106,7 +106,9 @@
 	if (inline_js)
 		inline_js = "<script>\n'use strict';\n[isfile(inline_js) ? file2text(inline_js) : inline_js]\n</script>"
 		html = replacetextEx(html, "<!-- tgui:inline-js -->", inline_js)
-	// Inject inline CSS
+	// Keep the dock neutral before the bundle loads and between bodies.
+	if(id == "mapwindow.hud_toolbar")
+		inline_css += "html { background-color: #151515; } html\[data-sidebar-theme='light'\] { background-color: #eee; }"
 	if (inline_css)
 		inline_css = "<style>\n[isfile(inline_css) ? file2text(inline_css) : inline_css]\n</style>"
 		html = replacetextEx(html, "<!-- tgui:inline-css -->", inline_css)
@@ -176,9 +178,7 @@
  */
 /datum/tgui_window/proc/can_be_suspended()
 	return !fatally_errored \
-		&& pooled \
-		&& pool_index > 0 \
-		&& pool_index <= TGUI_WINDOW_SOFT_LIMIT \
+		&& (id == "mapwindow.hud_toolbar" || (pooled && pool_index > 0 && pool_index <= TGUI_WINDOW_SOFT_LIMIT)) \
 		&& status == TGUI_WINDOW_READY
 
 /**

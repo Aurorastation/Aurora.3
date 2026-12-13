@@ -101,6 +101,9 @@ export function RoutedComponent() {
   const { suspended, config, debug } = useAtomValue(backendStateAtom);
 
   if (suspended) {
+    // Window hides the native browser on mount. Keep the dock visible
+    // so the outgoing sidebar can fade over the next body.
+    if (Byond.windowId === 'mapwindow.hud_toolbar') return null;
     return <SuspendedWindow />;
   }
   if (config.refreshing) {

@@ -135,6 +135,7 @@ export function TargetingDoll({
                 aria-label={label}
                 title={label}
                 aria-pressed={selected}
+                data-zone={part.zone}
                 data-injury={injury}
                 style={{
                   gridArea: part.zone.replaceAll('_', '-'),
