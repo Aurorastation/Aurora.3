@@ -785,6 +785,10 @@
 	spawn_firedoor = 1;
 	spawn_grille = 1
 	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown";
+	dir = 2
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/aft)
 "er" = (
