@@ -7281,6 +7281,7 @@
 /area/ship/ecclesiastical_corvette/exterior)
 "SM" = (
 /obj/effect/floor_decal/industrial/outline/operations,
+/obj/structure/machinery/vending/cigarette/low_supply,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/aft)
 "SO" = (
