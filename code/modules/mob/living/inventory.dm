@@ -93,6 +93,8 @@
 	held_item_slot_selected = slot
 	SEND_SIGNAL(src, COMSIG_MOB_ACTIVE_HAND_CHANGED)
 	queue_hand_ui_update()
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 	for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
 		hand.update_icon()
 	hud_used?.update_gun_actions()

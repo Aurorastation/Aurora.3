@@ -17,7 +17,9 @@
 	return
 
 /mob/proc/update_inv_hands(update_icons = TRUE)
+	SHOULD_CALL_PARENT(TRUE)
 	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 		queue_hand_ui_update()
 
 /mob/proc/queue_hand_ui_update()
