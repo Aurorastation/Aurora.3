@@ -156,7 +156,7 @@ export function Cockpit({ mech, children, alerts, active, intents, onIntent }: P
             {control('sensors', 'satellite-dish', 'Sensors', mech.sensors)}
             {control('speakers', 'bullhorn', 'Speakers', mech.speakers)}
             {!!mech.sealed && control('radio', 'headset', 'Radio')}
-            {control('maintenance', 'wrench', 'Service', mech.maintenance)}
+            {control('maintenance', 'wrench', 'Maintenance', mech.maintenance)}
             {control('rename', 'pen', 'Rename')}
           </div>
           <div className="Cockpit__exit">
