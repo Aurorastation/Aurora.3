@@ -1,0 +1,5 @@
+author: TheGreyWolf
+delete-after: true
+changes:
+  - qol: "Removed the separate Medical and Security intercom channels. Security access now grants Interrogation on shortwaves; departmental intercom and medical phone presets use the normal departmental channels."
+  - bugfix: "Shortwaves now grant Operations and Hailing channels through cargo, robotics, or mining access. Robotics access no longer grants Science communications."
