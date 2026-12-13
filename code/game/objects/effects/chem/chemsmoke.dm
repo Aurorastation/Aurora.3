@@ -45,10 +45,9 @@
 
 /obj/effect/smoke/chem/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	..()
-
 	splash_target(arrived)
 
-/// Keep initial exposure, cloud movement, and objects entering smoke consistent.
+/// Applies the smoke's reagents to a target.
 /obj/effect/smoke/chem/proc/splash_target(atom/movable/target)
 	if(istype(target, /obj/effect/smoke/chem))
 		return
