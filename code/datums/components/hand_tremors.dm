@@ -48,10 +48,12 @@
 
 	next_tremor_time = REALTIMEOFDAY + rand(min_tremor_time, max_tremor_time)
 	var/dropped_anything = FALSE
-	if(owner.l_hand && owner.unEquip(owner.l_hand))
-		dropped_anything = TRUE
-	if(owner.r_hand && owner.unEquip(owner.r_hand))
-		dropped_anything = TRUE
+	for(var/obj/item/held_item in owner.get_held_items())
+		// Dropping a wielded item can also remove its supporting grip.
+		if(QDELETED(held_item) || !owner.is_holding(held_item))
+			continue
+		if(owner.canUnEquip(held_item) && owner.drop_from_inventory(held_item))
+			dropped_anything = TRUE
 
 	if(dropped_anything)
 		owner.visible_message(

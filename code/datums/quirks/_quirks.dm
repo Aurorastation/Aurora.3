@@ -147,7 +147,7 @@
 		var/obj/item/clothing/glasses/worn_glasses = character.glasses
 		worn_glasses.prescription = 7
 	else
-		character.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(character), slot_glasses, TRUE)
+		character.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(character), slot_glasses_str, TRUE)
 
 /singleton/quirk/stutter
 	slot_cost = 0
