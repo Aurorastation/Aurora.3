@@ -80,7 +80,8 @@ type SupplyEndpointData = {
 };
 
 export const SupplyEndpoint = (props) => {
-  const { act: backendAct, data: backendData } = useBackend<SupplyEndpointData>();
+  const { act: backendAct, data: backendData } =
+    useBackend<SupplyEndpointData>();
   const [selectedBay, setSelectedBay] = useLocalState<number>('bay', 0);
   const bayIndex = Math.min(selectedBay, (backendData.bays?.length || 1) - 1);
   const data = {
@@ -104,7 +105,9 @@ export const SupplyEndpoint = (props) => {
             }
           >
             {!data.pads?.length && (
-              <NoticeBox>No unassigned pad is within connection range.</NoticeBox>
+              <NoticeBox>
+                No unassigned pad is within connection range.
+              </NoticeBox>
             )}
             <Stack vertical>
               {data.pads?.map((pad) => (
@@ -291,7 +294,9 @@ export const SupplyEndpoint = (props) => {
             }
           >
             {!data.drop_zones?.length && !data.drop_beacons?.length && (
-              <NoticeBox>No landing zones or beacons are in drop range.</NoticeBox>
+              <NoticeBox>
+                No landing zones or beacons are in drop range.
+              </NoticeBox>
             )}
             <Stack vertical>
               {data.drop_zones?.map((zone) => (
@@ -339,7 +344,8 @@ export const SupplyEndpoint = (props) => {
           >
             {!!data.pod_incoming && data.pod_eta > 0 && data.pod_eta <= 10 && (
               <NoticeBox danger>
-                Pod landing in {data.pod_eta} seconds. Keep the center tile clear!
+                Pod landing in {data.pod_eta} seconds. Keep the landing zone
+                clear!
               </NoticeBox>
             )}
             <LabeledList>
@@ -359,7 +365,9 @@ export const SupplyEndpoint = (props) => {
               {data.pod_eta > 0 && (
                 <>
                   <LabeledList.Item
-                    label={data.pod_incoming ? 'Incoming pod' : 'Time to arrival'}
+                    label={
+                      data.pod_incoming ? 'Incoming pod' : 'Time to arrival'
+                    }
                   >
                     {data.pod_eta} seconds
                   </LabeledList.Item>
@@ -413,7 +421,9 @@ export const SupplyEndpoint = (props) => {
                   )}
                   <Stack.Item>
                     <Button
-                      content={data.pod_personnel ? 'Eject Occupants' : 'Unload'}
+                      content={
+                        data.pod_personnel ? 'Eject Occupants' : 'Unload'
+                      }
                       disabled={
                         disabled || (!data.pod_personnel && !data.pod_open)
                       }
@@ -427,7 +437,9 @@ export const SupplyEndpoint = (props) => {
                         fluid
                         color="good"
                         content="Send Pod"
-                        disabled={disabled || !data.linked || !data.pod_can_send}
+                        disabled={
+                          disabled || !data.linked || !data.pod_can_send
+                        }
                         icon="rocket"
                         onClick={() => act('send')}
                       />
