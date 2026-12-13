@@ -6,13 +6,13 @@
 	item_state = "kataphract_helm"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	siemens_coefficient = 0.35
 	species_restricted = list(BODYTYPE_UNATHI)
@@ -28,13 +28,13 @@
 	slowdown = 0.5
 	w_class = WEIGHT_CLASS_NORMAL
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/gun,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/melee/energy/sword,/obj/item/handcuffs)
 	siemens_coefficient = 0.35
@@ -75,13 +75,13 @@
 	item_state = "rig0-unathipirate"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	light_overlay = "helmet_light_dual_low"
 	light_range = 6
@@ -96,13 +96,13 @@
 	item_state = "rig-unathipirate"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	allowed = list(/obj/item/gun,/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/material/sword,/obj/item/melee/hammer,/obj/item/melee/energy)
 	species_restricted = list(BODYTYPE_UNATHI)
@@ -131,13 +131,13 @@
 	contained_sprite = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	allowed = list(/obj/item/gun,/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/material/sword,/obj/item/melee/hammer,/obj/item/melee/energy)
 	species_restricted = list(BODYTYPE_UNATHI)
@@ -153,9 +153,9 @@
 	item_state = "hegemony-voidhelm"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
@@ -210,9 +210,9 @@
 	icon_state = "rig-tarwapirate"
 	item_state = "rig-tarwapirate"
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
@@ -235,9 +235,9 @@
 	icon_state = "rig-tarwapirate-helmet"
 	item_state = "rig-tarwapirate-helmet"
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
@@ -252,9 +252,9 @@
 	icon_state = "rig-tarwacaptain-helmet"
 	item_state = "rig-tarwacaptain-helmet"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_CARBINE,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		BOMB = ARMOR_BOMB_RESISTANT,
 		BIO = ARMOR_BIO_SHIELDED,
 		RAD = ARMOR_RAD_SHIELDED

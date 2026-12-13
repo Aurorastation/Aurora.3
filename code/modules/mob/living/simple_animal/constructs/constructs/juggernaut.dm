@@ -21,10 +21,10 @@
 	status_flags = 0
 	resistance = 10
 	natural_armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH, // Shouldnt crowbar these guys
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTITANIUM, // Shouldnt crowbar these guys
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	construct_spells = list(/spell/aoe_turf/conjure/forcewall/lesser)

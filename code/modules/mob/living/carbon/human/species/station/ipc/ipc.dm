@@ -159,8 +159,8 @@
 
 	natural_armor_type = /datum/component/armor/synthetic
 	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_MINOR,
-		melee = ARMOR_MELEE_KNIVES
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_STEEL
 	)
 
 	species_components = list(/datum/component/synthetic_endoskeleton)

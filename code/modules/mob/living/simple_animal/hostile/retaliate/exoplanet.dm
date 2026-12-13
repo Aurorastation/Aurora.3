@@ -23,7 +23,7 @@
 	melee_damage_lower = 10
 	melee_damage_upper = 15
 	natural_armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT
+		MELEE = ARMOR_MELEE_PLASTEEL
 		)
 
 	emote_see = list("skitters","oozes liquid from its mouth", "scratches at the ground", "clicks its claws")
@@ -47,7 +47,7 @@
 	melee_damage_upper = 10
 	blood_color = COLOR_RED
 	natural_armor = list(
-		LASER = ARMOR_LASER_PISTOL
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 
 /mob/living/simple_animal/hostile/retaliate/beast/charbaby/on_attack_mob(var/mob/hit_mob)

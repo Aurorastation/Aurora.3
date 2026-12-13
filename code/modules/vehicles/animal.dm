@@ -30,8 +30,8 @@
 	organic = TRUE
 	on = TRUE
 	var/list/armor_values = list( //some default values that seem about right for an average animal
-		MELEE = ARMOR_MELEE_MEDIUM,
-		BULLET = ARMOR_BALLISTIC_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		BOMB = ARMOR_BOMB_MINOR
 	)
 
@@ -245,9 +245,9 @@
 	storage_type = /obj/item/storage/toolbox/bike_storage/saddle
 	corpse = /mob/living/simple_animal/hostile/retaliate/hegeranzi/saddle
 	armor_values = list( //big tough war beast, has some more armor particularly against bullets and melee
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		BOMB = ARMOR_BOMB_MINOR
 	)
 

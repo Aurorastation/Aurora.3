@@ -636,9 +636,9 @@ ABSTRACT_TYPE(/obj/structure/stairs/urban/road_ramp_assun)
 	pass_flags_self = PASSGRILLE
 	climbable = FALSE
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_SMALL,
-		LASER = ARMOR_LASER_PISTOL
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 
 /obj/structure/rod_railing/jailbar/bars_slot
