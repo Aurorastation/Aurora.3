@@ -561,11 +561,12 @@
 	new /obj/item/stack/material/aluminium/full(src)
 	new /obj/item/stack/material/aluminium/full(src)
 	new /obj/item/stack/material/plastic/full(src)
-	new /obj/item/stack/material/plasteel(src)
-	new /obj/item/stack/material/phoron(src)
-	new /obj/item/stack/material/plasteel(src)
-	new /obj/item/stack/material/uranium(src)
-	new /obj/item/stack/material/lead(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/uranium/ten(src)
+	new /obj/item/stack/material/lead/ten(src)
 
 /obj/structure/closet/crate/tool
 	name = "tool crate"

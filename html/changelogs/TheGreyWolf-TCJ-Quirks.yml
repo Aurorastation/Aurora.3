@@ -1,0 +1,6 @@
+author: TheGreyWolf & TCJ
+
+delete-after: True
+
+changes:
+  - rscadd: "Changed the disability selection into an expanded quirks menu in a new tab, with several new quirks available."
