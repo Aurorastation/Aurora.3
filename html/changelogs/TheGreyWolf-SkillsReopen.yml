@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: True
+changes:
+  - bugfix: "Fixed an issue preventing reopening antag skill configuration."

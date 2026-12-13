@@ -10,6 +10,9 @@
 // when we expand maxx and maxy (do we ever do this)
 #define COMSIG_GLOB_EXPANDED_WORLD_BOUNDS "!expanded_world_bounds"
 
+/// Sent to the departing mind, or its mob if it has no mind, by the jobs subsystem's round despawn path.
+#define COMSIG_ROUND_DEPARTURE "round_departure"
+
 //////////////////////////////////////////////////////////////////
 
 
