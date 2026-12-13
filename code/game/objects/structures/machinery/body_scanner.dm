@@ -391,6 +391,8 @@
 		"name" = null,
 		"species" = null,
 		"brain_activity" = null,
+		"hearing" = null,
+		"hearing_color" = null,
 		"pulse" = null,
 		"blood_pressure" = null,
 		"blood_pressure_level" = null,
@@ -463,6 +465,8 @@
 		data["name"] = occupant.name
 		data["species"] = occupant.get_species()
 		data["brain_activity"] = brain_result
+		data["hearing"] = occupant.get_hearing_scan_result()
+		data["hearing_color"] = occupant.get_hearing_scan_color()
 		data["pulse"] = text2num(pulse_result)
 		data["blood_pressure"] = occupant.get_blood_pressure()
 		data["blood_pressure_level"] = occupant.get_blood_pressure_alert()
@@ -768,6 +772,8 @@
 		"species" = H.get_species(),
 
 		"brain_activity" = H.get_brain_status(),
+		"hearing" = H.get_hearing_scan_result(),
+		"hearing_color" = H.get_hearing_scan_color(),
 		"pulse" = text2num(pulse_result),
 		"blood_volume" = H.get_blood_volume(),
 		"blood_oxygenation" = H.get_blood_oxygenation(),
@@ -848,6 +854,8 @@
 	dat += "Burn Severity:      [occ["fireloss"]]<br>"
 	dat += "Oxygen Deprivation: [occ["oxyloss"]]<br>"
 	dat += "Toxin Exposure:     [occ["toxloss"]]<br>"
+
+	dat += "Hearing: <font color='[occ["hearing_color"]]'>[occ["hearing"]]</font><br>"
 
 	dat += "<br><b>Body Status</b><HR>"
 

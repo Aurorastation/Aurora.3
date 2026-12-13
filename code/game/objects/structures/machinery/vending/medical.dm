@@ -40,6 +40,7 @@
 		/obj/item/reagent_containers/pill/perconol = 6,
 		/obj/item/reagent_containers/glass/beaker/medcup = 4,
 		/obj/item/storage/pill_bottle = 4,
+		/obj/item/storage/pill_bottle/inacusiate = 1,
 		/obj/item/reagent_containers/spray/sterilizine = 2
 	)
 	contraband = list(
