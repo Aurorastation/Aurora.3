@@ -1185,6 +1185,7 @@ There are several things that need to be remembered:
 	hud_used?.update_gun_actions()
 	if (QDELETED(src))
 		return
+	..()
 
 	held_item_overlays = list()
 	// Clear each side once; empty or additional slots must not erase other hands.

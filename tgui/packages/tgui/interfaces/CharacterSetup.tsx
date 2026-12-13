@@ -1,5 +1,13 @@
 import { type ReactNode, useEffect } from 'react';
-import { Box, Button, Icon, Section, Stack, Tabs } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Icon,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
@@ -47,7 +55,9 @@ type FormField = {
   inline_actions?: boolean;
   label: string;
   note?: string;
+  options?: { displayText: string; value: string }[];
   pencode?: boolean;
+  preview?: { image: string } | { icon: string };
   actions_below?: boolean;
   topic?: Record<string, string | number>;
   value?: string | number;
@@ -1081,7 +1091,54 @@ export const CharacterSetup = () => {
                       style={{ backgroundColor: field.color }}
                     />
                   )}
-                  {field.pencode ? (
+                  {field.options && field.action ? (
+                    <Stack align="center">
+                      <Stack.Item grow>
+                        <Dropdown
+                          fluid
+                          width="100%"
+                          options={field.options}
+                          selected={String(field.value ?? '')}
+                          displayText={
+                            field.options.find(
+                              (option) => option.value === field.value,
+                            )?.displayText
+                          }
+                          onSelected={(value) =>
+                            sendPreferenceAction(item, field.action!, value)
+                          }
+                        />
+                      </Stack.Item>
+                      {field.preview && (
+                        <Stack.Item>
+                          <Box
+                            inline
+                            textAlign="center"
+                            width="32px"
+                            height="32px"
+                            lineHeight="32px"
+                          >
+                            {'image' in field.preview ? (
+                              <img
+                                alt="Cursor preview"
+                                src={`data:image/png;base64,${field.preview.image}`}
+                                width={32}
+                                height={32}
+                                style={{
+                                  imageRendering: 'pixelated',
+                                  verticalAlign: 'middle',
+                                }}
+                              />
+                            ) : (
+                              <span role="img" aria-label="Cursor preview">
+                                <Icon name={field.preview.icon} />
+                              </span>
+                            )}
+                          </Box>
+                        </Stack.Item>
+                      )}
+                    </Stack>
+                  ) : field.pencode ? (
                     <span style={{ fontFamily: field.font }}>
                       {renderPencode(String(field.value ?? ''))}
                     </span>

@@ -22,6 +22,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/ooccolor = "#010000"			//Whatever this is set to acts as 'reset' color and is thus unusable as an actual custom color
 	var/list/be_special_role = list()		//Special role selection
 	var/UI_style = "Midnight"
+	var/cursor_theme = "byond"
 	var/toggles = TOGGLES_DEFAULT
 	var/sfx_toggles = ASFX_DEFAULT
 	var/UI_style_color = "#ffffff"
@@ -398,6 +399,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 		if("reload")
 			load_preferences()
+			SScursor.apply_theme(user.client)
 			load_character()
 			update_preview_icon()
 			show_character_previews()
