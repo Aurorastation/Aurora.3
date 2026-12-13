@@ -84369,10 +84369,12 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/bar,
-/obj/effect/map_effect/marker/access/req_all/janitor,
 /obj/effect/map_effect/marker/access/req_one/janitor,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
+/obj/effect/map_effect/marker/access/req_one/bar,
+/obj/effect/map_effect/door_helper/unres{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "kLQ" = (
@@ -135793,7 +135795,6 @@
 	},
 /obj/structure/disposalpipe/segment/mainline,
 /obj/effect/map_effect/marker/access/req_one/bar,
-/obj/effect/map_effect/marker/access/req_one/paramedic,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar/backroom)
 "rny" = (
@@ -139708,6 +139709,9 @@
 /obj/effect/map_effect/marker/access/req_one/bar,
 /obj/effect/map_effect/marker/access/req_one/janitor,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
+/obj/effect/map_effect/door_helper/unres{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "rNx" = (
