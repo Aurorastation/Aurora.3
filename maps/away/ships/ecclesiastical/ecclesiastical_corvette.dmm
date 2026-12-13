@@ -3088,12 +3088,12 @@
 	pixel_y = 4;
 	pixel_x = 2
 	},
-/obj/structure/sign/flag/salamasian_republic{
-	pixel_y = 32
-	},
 /obj/item/storage/firstaid/large/adv{
 	pixel_x = 1;
 	pixel_y = -3
+	},
+/obj/structure/reagent_dispensers/peppertank/spacecleaner{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -7332,9 +7332,6 @@
 	pixel_y = 17;
 	pixel_x = -5
 	},
-/obj/structure/reagent_dispensers/peppertank/spacecleaner{
-	pixel_y = 32
-	},
 /obj/item/stack/nanopaste{
 	pixel_x = 13;
 	pixel_y = 5
@@ -7342,6 +7339,9 @@
 /obj/item/storage/firstaid/combat{
 	pixel_x = -3;
 	pixel_y = 4
+	},
+/obj/structure/sign/flag/salamasian_republic{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
