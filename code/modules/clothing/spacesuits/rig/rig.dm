@@ -36,6 +36,12 @@
 
 	var/has_sealed_state = FALSE
 	var/has_hidden_jumpsuit = FALSE
+	/// Modkit type that supplied the current finish.
+	var/appearance_modkit
+	/// Restore the stock appearance when the character who applied the modkit leaves the round.
+	var/reset_modkit_on_round_departure = FALSE
+	/// The departing character to watch for, tracked independently of the current wearer.
+	var/datum/weakref/modkit_applier
 
 	/// Used for AI moving.
 	var/wearer_move_delay
@@ -114,6 +120,8 @@
 	/// Should we be applying suit maluses? Note that this is tristate: 0 = online; 1 = offline, modules still active; 2 = offline, inc. modules
 	/// Generally speaking, a suit is 0 when on, 1 when just turned off, and 2 after it has run process(), which deactivates all modules if offline == 1
 	var/offline = 0
+	/// Whether worn emissive sprites require the suit to be online.
+	var/worn_emissives_require_power = FALSE
 	/// If the suit is deployed and unpowered, it sets slowdown to this.
 	var/offline_slowdown = 1.5
 	var/vision_restriction = TINT_NONE
@@ -428,10 +436,10 @@
 	sealing = null
 
 	if(failed_to_seal)
-		for(var/obj/item/piece in list(helmet,boots,gloves,chest))
+		for(var/obj/item/clothing/piece in list(helmet,boots,gloves,chest))
 			if(!piece)
 				continue
-			piece.icon_state = "[initial(icon_state)][!seal_target ? "" : "_sealed"]"
+			update_sealed_piece_icon(piece, !seal_target)
 		canremove = !seal_target
 		if(airtight)
 			update_component_sealed()
@@ -445,7 +453,7 @@
 	to_chat(wearer, SPAN_NOTICE("<b>Your entire suit [canremove ? "loosens as the components relax" : "tightens around you as the components lock into place"].</b>"))
 	playsound(src, 'sound/items/rped.ogg', 30, FALSE)
 	if (has_sealed_state)
-		icon_state = canremove ? initial(icon_state) : "[initial(icon_state)]_sealed"
+		icon_state = canremove ? item_state : "[item_state]_sealed"
 	if(dnaLock && !offline)
 		if(dnaLock != wearer.dna)
 			visible_message("[icon2html(src, viewers(get_turf(src)))] <b>[src]</b> announces, <span class='notice'>\"DNA mismatch. Unauthorized access detected.\"</span>", visible_message_flags = LOCAL_MESSAGE)
@@ -467,8 +475,8 @@
 
 /// Sets the piece's icon and item state based on the seal target, can be overriden for custom functionality
 /obj/item/rig/proc/update_sealed_piece_icon(var/obj/item/clothing/piece, var/seal_target)
-	piece.icon_state = "[initial(icon_state)][!seal_target ? "_sealed" : ""]_[piece.clothing_class()]"
-	piece.item_state = "[initial(icon_state)][!seal_target ? "_sealed" : ""]"
+	piece.item_state = "[item_state][!seal_target ? "_sealed" : ""]"
+	piece.icon_state = "[piece.item_state]_[piece.clothing_class()]"
 
 /obj/item/rig/proc/update_component_sealed()
 	for(var/obj/item/piece in list(helmet,boots,gloves,chest))
@@ -625,12 +633,23 @@
 
 /obj/item/rig/get_mob_overlay(var/mob/living/carbon/human/H, var/mob_icon, var/mob_state, var/slot)
 	var/image/I = ..()
+	if(slot == slot_back_str)
+		add_emissive(I, mob_icon, mob_state)
 	if(length(installed_modules))
 		if((chest_type && (chest && wearer?.wear_suit == chest)))
 			for(var/obj/item/rig_module/module in installed_modules)
 				if(module.suit_overlay)
 					I.AddOverlays(image('icons/mob/rig_modules.dmi', null, module.suit_overlay))
 	return I
+
+/// Adds an emissive overlay if the worn sprite has a matching emissive state.
+/obj/item/rig/proc/add_emissive(image/worn_overlay, mob_icon, mob_state)
+	if(worn_emissives_require_power && offline)
+		return
+
+	var/emissive_state = "[mob_state]-emissive"
+	if(emissive_state in GLOB.mob_icon_icon_states[mob_icon])
+		worn_overlay.AddOverlays(emissive_appearance(mob_icon, emissive_state))
 
 /obj/item/rig/get_cell()
 	if(cell)

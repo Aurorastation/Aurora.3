@@ -195,6 +195,7 @@
 	desc = "An advanced voidsuit that protects against hazardous, low pressure environments. Shines with a high polish."
 	icon = 'icons/obj/item/clothing/rig/ce.dmi'
 	icon_state = "ce_rig"
+	reset_modkit_on_round_departure = TRUE
 	icon_supported_species_tags = list("ipc", "skr", "taj", "una")
 	armor = list(
 		MELEE = ARMOR_MELEE_RESISTANT,
