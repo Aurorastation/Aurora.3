@@ -144,7 +144,7 @@
 		return FALSE
 	if(!user.client || (operator == user && input_client != user.client) || user.lying || user.resting || support.use_check(user, USE_ALLOW_NON_ADJACENT))
 		return FALSE
-	if(require_free_hands && (user.get_active_hand() || user.get_empty_hand_slot()))
+	if(require_free_hands && length(user.get_held_items()))
 		if(!(SEND_SIGNAL(weapon, COMSIG_GUN_ALLOW_RELOAD_HANDS, user) & COMPONENT_ALLOW_RELOAD_HANDS))
 			return FALSE
 	if(operator_check)
@@ -305,7 +305,7 @@
 	PRIVATE_PROC(TRUE)
 	if(!trigger_held || user != operator || controller != parent || !can_operate(operator) || weapon.get_gun_user() != operator || !is_fire_target(target, clickparams))
 		return COMPONENT_BLOCK_GUN_FIRE
-	if(require_free_hands && (length(operator.get_empty_hand_slots()) == 0))
+	if(require_free_hands && (length(operator.get_held_items()) || length(operator.get_empty_hand_slots()) < 2))
 		return COMPONENT_BLOCK_GUN_FIRE
 
 /datum/component/mounted_weapon/proc/resolve_target(atom/target, list/modifiers)
@@ -333,7 +333,7 @@
 		return
 	if(!is_fire_target(target, modifiers))
 		return
-	if(require_free_hands && (operator.get_active_hand() || operator.get_empty_hand_slot()))
+	if(require_free_hands && (length(operator.get_held_items()) || length(operator.get_empty_hand_slots()) < 2))
 		var/obj/support = parent
 		support.balloon_alert(operator, "need both hands free!")
 		return
