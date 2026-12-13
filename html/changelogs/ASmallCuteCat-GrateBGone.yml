@@ -58,3 +58,4 @@ changes:
   - bugfix: "Banishes a rogue air vent that somehow made its way to the Deck 3 Starboard Hallway."
   - bugfix: "Removes a grate hiding beneath an airlock at the new Drop Pod room."
   - bugfix: "You can now leave the Drop Pod room without having to be a member of Command."
+  - qol: "Added door bolt controls for the Drop Pod room's airlocks."

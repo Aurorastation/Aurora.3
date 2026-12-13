@@ -25306,10 +25306,24 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/alarm/north,
 /obj/structure/table/standard,
-/obj/item/stack/material/steel/full{
-	pixel_x = 1;
-	pixel_y = 5
+/obj/structure/machinery/button/remote/airlock{
+	pixel_x = 6;
+	name = "Operations Bay Hallway door bolt control";
+	dir = 1;
+	id = "opsbay_hallway";
+	specialfunctions = 4
 	},
+/obj/structure/machinery/button/remote/airlock{
+	pixel_x = -6;
+	name = "Operations Bay Docking Arm airlock bolt control";
+	dir = 1;
+	id = "opsbay_docking";
+	specialfunctions = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/heads,
+/obj/effect/map_effect/marker/access/req_one/cargo,
+/obj/effect/map_effect/marker/access/req_one/mining,
+/obj/effect/map_effect/marker/access/req_one/robotics,
 /turf/simulated/floor/tiled,
 /area/horizon/operations/office_aux)
 "diA" = (
@@ -94029,12 +94043,16 @@
 	pixel_y = 32
 	},
 /obj/item/folder/yellow{
-	pixel_x = -2;
+	pixel_x = -5;
 	pixel_y = 2
 	},
 /obj/item/pen/black{
-	pixel_x = -2;
+	pixel_x = -5;
 	pixel_y = 1
+	},
+/obj/item/stack/material/steel/full{
+	pixel_x = 8;
+	pixel_y = 10
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/operations/office_aux)
@@ -97274,8 +97292,9 @@
 	},
 /obj/structure/machinery/door/airlock/mining{
 	dir = 1;
-	name = "Operations Bay";
-	glass = 1
+	name = "Operations Bay - Starboard Docking Arm";
+	glass = 1;
+	id_tag = "opsbay_docking"
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -106927,8 +106946,9 @@
 	},
 /obj/structure/machinery/door/airlock/mining{
 	dir = 4;
-	name = "Operations Bay";
-	glass = 1
+	name = "Operations Bay - Hallway";
+	glass = 1;
+	id_tag = "opsbay_hallway"
 	},
 /obj/effect/map_effect/marker/access/req_one/heads,
 /obj/effect/map_effect/door_helper/unres{
@@ -183689,6 +183709,11 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/outline/red,
+/obj/structure/machinery/button/remote/blast_door{
+	id = "entrance_shutters";
+	name = "Entrance Shutters Control";
+	pixel_y = -2
+	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/hallway)
 "xnI" = (
