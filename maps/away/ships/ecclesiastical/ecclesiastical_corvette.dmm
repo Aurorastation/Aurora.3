@@ -971,6 +971,8 @@
 /obj/item/clothing/accessory/flagpatch/salamasian,
 /obj/item/clothing/accessory/storage/webbing,
 /obj/item/clothing/accessory/storage/webbing,
+/obj/item/clothing/glasses/regular,
+/obj/item/clothing/glasses/regular/circle,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "eV" = (
@@ -1460,20 +1462,16 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "hp" = (
-/obj/item/clothing/ears/antenna/trinary_halo{
-	pixel_x = 10;
-	pixel_y = 5
-	},
 /obj/item/flame/candle{
-	pixel_x = -9;
+	pixel_x = -10;
 	pixel_y = 7
 	},
 /obj/item/flame/candle{
-	pixel_x = -5;
+	pixel_x = -6;
 	pixel_y = 1
 	},
 /obj/item/flame/candle{
-	pixel_x = -1;
+	pixel_x = -2;
 	pixel_y = 5
 	},
 /obj/structure/sign/kiddieplaque{
@@ -1486,6 +1484,14 @@
 	pixel_y = 33
 	},
 /obj/structure/table/fancy,
+/obj/item/reagent_containers/spray/aspergillum{
+	pixel_x = 9;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/food/drinks/bottle/holywater{
+	pixel_x = 5;
+	pixel_y = 17
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/cargo)
 "hs" = (
@@ -1870,6 +1876,10 @@
 	},
 /obj/item/melee/energy/sword/knife/axiom{
 	pixel_y = -6
+	},
+/obj/item/eightball{
+	pixel_x = -6;
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
@@ -2625,6 +2635,10 @@
 	pixel_x = -24;
 	pixel_y = 24
 	},
+/obj/item/clothing/ears/earphones/earbuds{
+	pixel_x = -2;
+	pixel_y = -11
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "ol" = (
@@ -2776,19 +2790,16 @@
 	dir = 8
 	},
 /obj/item/storage/box/shells/buckshot{
-	pixel_x = -3;
+	pixel_x = -2;
 	pixel_y = 17
 	},
 /obj/item/storage/box/shells/buckshot{
-	pixel_x = -3;
-	pixel_y = 8
+	pixel_x = -2;
+	pixel_y = 10
 	},
 /obj/item/storage/toolbox/mechanical{
-	pixel_x = 3
-	},
-/obj/item/hand_labeler{
-	pixel_x = -3;
-	pixel_y = -11
+	pixel_x = 3;
+	pixel_y = 2
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
@@ -3374,13 +3385,17 @@
 	dir = 6
 	},
 /obj/structure/table/reinforced/steel,
-/obj/structure/machinery/recharger{
-	pixel_x = -5;
-	pixel_y = 2
+/obj/item/hand_labeler{
+	pixel_x = -2;
+	pixel_y = 21
 	},
-/obj/structure/machinery/recharger{
-	pixel_x = 6;
-	pixel_y = 2
+/obj/item/radio{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/item/radio{
+	pixel_x = -5;
+	pixel_y = 6
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
@@ -5938,7 +5953,7 @@
 	},
 /obj/item/flame/candle{
 	pixel_x = 7;
-	pixel_y = 4
+	pixel_y = 5
 	},
 /obj/structure/machinery/light{
 	dir = 4
@@ -5948,11 +5963,11 @@
 	pixel_y = 16
 	},
 /obj/item/flashlight/lantern{
-	pixel_x = -11;
+	pixel_x = -13;
 	pixel_y = 6
 	},
 /obj/item/storage/stickersheet/prayer_seals{
-	pixel_y = -1
+	pixel_y = 2
 	},
 /obj/structure/table/fancy,
 /turf/simulated/floor/tiled/dark/full,
@@ -7233,16 +7248,7 @@
 /turf/space,
 /area/ship/ecclesiastical_corvette/exterior)
 "SM" = (
-/obj/structure/machinery/telecomms/allinone/ship,
 /obj/effect/floor_decal/industrial/outline/operations,
-/obj/item/sticker/prayer_seal{
-	pixel_x = 9;
-	pixel_y = 3
-	},
-/obj/item/sticker/prayer_seal/integrationist{
-	pixel_x = 2;
-	pixel_y = 3
-	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/aft)
 "SO" = (
@@ -7852,6 +7858,7 @@
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
+/obj/item/stack/barricade/full,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "VO" = (
@@ -8156,8 +8163,16 @@
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/equipment)
 "Xm" = (
-/obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/telecomms/allinone/ship,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = 9;
+	pixel_y = 3
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/bridge)
 "Xo" = (
