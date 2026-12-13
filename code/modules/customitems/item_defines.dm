@@ -1757,9 +1757,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 
 /obj/item/voidsuit_modkit/rig/fluff/orion_rig_modkit // Orion Laniakea - Squidqueen
 	name = "\improper High Visibility Offworlder-Modified Advanced Voidsuit Module"
-	desc = "The High Visibility Offworlder-Modified Advanced Vodisuit Module is modification on the standard Advanced Rigsuit designed for incredibly hostile environments. \
-	This one is made with complex, long interlocking plates which makes it unable to be worn by non-humans, and only truly comfortable to offworlders. \
-	It is painted with a unique snow white pattern, and has OSHA approved neon hazard stripes for visibility."
+	desc = "The High Visibility Offworlder-Modified Advanced Voidsuit Module is a modification of the standard Advanced Rigsuit designed for incredibly hostile environments. \
+	This one is made with complex, long interlocking plates, which make it unable to be worn by non-humans and only truly comfortable to offworlders. \
+	It is painted with a unique snow-white pattern and has corporate-workplace-safety-approved neon hazard stripes for visibility."
 	target_rig_type = /obj/item/rig/ce
 	apply_description = TRUE
 	appearance_icon = 'icons/obj/custom_items/squidqueenrig_emissive.dmi'
