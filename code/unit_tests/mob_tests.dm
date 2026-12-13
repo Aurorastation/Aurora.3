@@ -837,6 +837,35 @@
 	TEST_ASSERT(wearer.gloves == ring && wearer.get_active_hand() == gloves, "Removing gloves must leave the ring equipped.")
 	return TEST_PASS("Worn layers survive previews and changes in the equipment menu.")
 
+/datum/unit_test/mech_sidebar
+	name = "MOB: Cockpit follows its pilot and rejects stale module actions"
+	groups = list("mob")
+
+/datum/unit_test/mech_sidebar/start_test()
+	var/mob/living/heavy_vehicle/premade/ripley/mech = new(locate(8, 7, 1))
+	var/mob/living/carbon/human/pilot = new(locate(8, 6, 1))
+	mech.hatch_closed = FALSE
+	TEST_ASSERT(mech.enter(pilot, TRUE), "Could not enter the power loader.")
+	TEST_ASSERT(pilot.piloted_mech() == mech, "The pilot has no cockpit.")
+	var/list/data = mech.cockpit_data()
+	TEST_ASSERT(!data["sealed"] && length(data["mounts"]) == length(mech.hardpoints), "Incorrect loader controls.")
+	var/list/health_sprites = data["healthSprites"]
+	for(var/part in list("base", "error", "Head", "Chassis", "Arms", "Legs"))
+		TEST_ASSERT(health_sprites[part], "Missing cockpit health sprite for [part].")
+	var/obj/item/tool = mech.hardpoints[HARDPOINT_RIGHT_HAND]
+	TEST_ASSERT(tool && !tool.screen_loc, "The clamp should be installed without a map HUD slot.")
+	var/list/params = list("command" = "mount", "mech" = REF(mech), "tag" = HARDPOINT_RIGHT_HAND, "module" = "stale")
+	TEST_ASSERT(!mech.cockpit_action(pilot, params), "A stale module reference was accepted.")
+	params["module"] = REF(tool)
+	mech.cockpit_action(pilot, params)
+	TEST_ASSERT(mech.selected_system == tool, "The clamp was not selected.")
+	mech.cockpit_action(pilot, list("command" = "eject", "mech" = REF(mech)))
+	TEST_ASSERT(!pilot.piloted_mech() && !(pilot in mech.pilots), "The cockpit remained after ejection.")
+	TEST_ASSERT(!mech.cockpit_action(pilot, params), "A former pilot retained control.")
+	qdel(pilot)
+	qdel(mech)
+	TEST_PASS("Cockpit controls follow the current pilot.")
+
 /datum/unit_test/human_toolbar
 	name = "MOB: TGUI toolbar hands off native HUD slots"
 	groups = list("mob")

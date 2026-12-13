@@ -239,7 +239,7 @@ GLOBAL_LIST(global_huds)
 	var/ui_alpha = mymob.client.prefs.UI_style_alpha
 
 	mymob.instantiate_hud(src, ui_style, ui_color, ui_alpha)
-	if(isobserver(mymob) || isanimal(mymob) || issilicon(mymob))
+	if(isobserver(mymob) || isanimal(mymob) || issilicon(mymob) || istype(mymob, /mob/living/heavy_vehicle))
 		mob_sidebar = new(src)
 		addtimer(CALLBACK(mob_sidebar, TYPE_PROC_REF(/datum/mob_sidebar, ui_interact), mymob), 0)
 

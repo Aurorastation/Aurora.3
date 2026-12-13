@@ -269,6 +269,7 @@
 	if(istype(robot))
 		meters += list(list("label" = "Cell charge", "percent" = robot.cell ? round(robot.cell.percent()) : null))
 	var/list/data = list("activeIntent" = user.a_intent, "role" = role, "morph" = istype(user, /mob/living/simple_animal/hostile/morph), "meters" = meters, "controls" = rows, "commands" = commands)
+	data["cockpit"] = user.piloted_mech()?.cockpit_data()
 
 	if(isobserver(user))
 		data["spectating"] = spectating_data(user)
@@ -359,6 +360,8 @@
 		viewer = usr.client
 		viewer.layout_human_toolbar(src)
 		return TRUE
+	if(action == "cockpit")
+		return usr.piloted_mech()?.cockpit_action(usr, params)
 	if(action == "open_ticket")
 		if(!can_view_staff_tickets(usr))
 			return

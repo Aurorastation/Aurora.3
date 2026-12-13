@@ -101,17 +101,8 @@
 
 	UnregisterSignal(module_to_forget, COMSIG_QDELETING)
 
-	var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[target]
-	H.holding = null
-
-	hud_elements -= module_to_forget
 	refresh_hud()
 	queue_icon_update()
-
-	for(var/thing in pilots)
-		var/mob/pilot = thing
-		if(pilot && pilot.client)
-			pilot.client.screen -= module_to_forget
 
 /mob/living/heavy_vehicle/proc/install_system(var/obj/item/system, var/system_hardpoint, var/mob/user)
 	if(hardpoints_locked || hardpoints[system_hardpoint])
@@ -149,13 +140,6 @@
 	system.forceMove(src)
 	hardpoints[system_hardpoint] = system
 
-	var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[system_hardpoint]
-	H.holding = system
-
-	system.screen_loc = H.screen_loc
-	system.hud_layerise()
-
-	hud_elements |= system
 	refresh_hud()
 	queue_icon_update()
 
@@ -195,19 +179,8 @@
 	if(istype(ME))
 		ME.uninstalled()
 	system.forceMove(get_turf(src))
-	system.screen_loc = null
-	system.layer = initial(system.layer)
 	UnregisterSignal(system, COMSIG_QDELETING)
 
-	var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[system_hardpoint]
-	H.holding = null
-
-	for(var/thing in pilots)
-		var/mob/pilot = thing
-		if(pilot && pilot.client)
-			pilot.client.screen -= system
-
-	hud_elements -= system
 	refresh_hud()
 	SSicon_update.add_to_queue(src)
 

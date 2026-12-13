@@ -2,6 +2,7 @@ import { type MouseEvent, useEffect, useState } from 'react';
 import { Icon, ProgressBar } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { focusMap } from '../focus';
+import { Cockpit, type CockpitData } from './HumanToolbar/Cockpit';
 import { Pane } from '../layouts';
 import { SidebarBackground, useSidebarBackgrounds } from './HumanToolbar/SidebarBackgrounds';
 import { IntentKeys, type Intent } from './HumanToolbar/IntentKeys';
@@ -14,7 +15,9 @@ type Entry = { name: string; group: string; ref?: string; sprite?: string; value
 type Meter = { label: string; percent: number | null };
 type FollowTarget = { ref: string; name: string; sprite: string; following: boolean };
 type Ticket = { id: number; owner: string; excerpt?: string };
-type Data = { tickets?: Ticket[]; spectating?: { nearby: FollowTarget[]; recent: FollowTarget[] }; activeIntent?: string; role: string; morph?: boolean; meters: Meter[]; controls: Entry[]; commands: Entry[]; targetParts?: HealthPart[]; zoneMap?: (string | null)[][] };
+type Data = {
+  cockpit?: CockpitData | null;
+ tickets?: Ticket[]; spectating?: { nearby: FollowTarget[]; recent: FollowTarget[] }; activeIntent?: string; role: string; morph?: boolean; meters: Meter[]; controls: Entry[]; commands: Entry[]; targetParts?: HealthPart[]; zoneMap?: (string | null)[][] };
 type Presented = { entry: Entry; label: string; icon?: string };
 type Key = [section: string, label: string, icon?: string];
 
@@ -121,6 +124,7 @@ export function MobSidebar() {
   return (
     <Pane>
       <Pane.Content fitted className="HumanToolbar MobSidebar" data-organized={organized}>
+        <Cockpit key={data.cockpit?.ref} mech={data.cockpit} active={data.activeIntent} intents={intentControl?.intents} onIntent={(intent) => { act('intent', { intent }); focusMap(); }}>
         {aim && data.zoneMap && (
           <section className="HumanToolbar__healthRow MobSidebar__target" aria-label="Targeting">
             <div className="HumanToolbar__vitals">
@@ -201,6 +205,7 @@ export function MobSidebar() {
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => { if (event.key === 'Escape') { setQuery(''); focusMap(); } }} />
         </label>
+        </Cockpit>
       </Pane.Content>
     </Pane>
   );

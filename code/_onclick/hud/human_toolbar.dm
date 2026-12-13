@@ -306,6 +306,7 @@
 		pockets += list(headtails)
 	return list(
 		"shown" = hud.hud_shown,
+		"cockpit" = user.piloted_mech()?.cockpit_data(),
 		"buttons" = buttons,
 		"eyesClosed" = eyes?.eyes_closed,
 		"pullingPunches" = !!H.pulling_punches,
@@ -812,6 +813,8 @@
 		return TRUE
 	if(!active || !hud.hud_shown)
 		return
+	if(action == "cockpit")
+		return usr.piloted_mech()?.cockpit_action(usr, params)
 	if(action == "releasePull")
 		for(var/obj/item/grab/grip in usr.get_held_items())
 			if(grip.grabbed && REF(grip.grabbed) == params["ref"])

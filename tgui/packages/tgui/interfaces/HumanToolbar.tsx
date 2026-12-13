@@ -12,6 +12,7 @@ import { Button, Icon, ProgressBar } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { TargetingDoll, picturePoint, type HealthPart } from './HumanToolbar/TargetingDoll';
 import { focusMap } from '../focus';
+import { Cockpit, type CockpitData } from './HumanToolbar/Cockpit';
 import { Pane } from '../layouts';
 import { HudIcon, type HudIconName } from './HumanToolbar/HudIcon';
 import {
@@ -77,6 +78,8 @@ type Powers = {
   technomancer?: { energy: number; maxEnergy: number; instability: number };
 };
 type Data = {
+  cockpit?: CockpitData | null;
+
   storage: StorageShortcut[];
   pockets: Pocket[];
   gunActions: { key: string; label: string; sprite: string; gunRef: string }[];
@@ -835,6 +838,7 @@ export function HumanToolbar() {
   return (
     <Pane>
       <Pane.Content fitted className="HumanToolbar">
+        <Cockpit key={data.cockpit?.ref} mech={data.cockpit} active={data.activeIntent} intents={allIntents.filter((intent) => buttons[intent])} onIntent={press} alerts={activeStatuses.length}>
         <div className="HumanToolbar__upper">
           <div className="HumanToolbar__healthRow">
             <section
@@ -1182,6 +1186,7 @@ export function HumanToolbar() {
           <BackgroundSettingsMenu settings={backgrounds.settings} save={backgrounds.save} />
           {button('equipment')}
         </div>
+        </Cockpit>
       </Pane.Content>
     </Pane>
   );

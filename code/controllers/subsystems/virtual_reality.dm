@@ -238,8 +238,7 @@ SUBSYSTEM_DEF(virtualreality)
 		mech_pilot.sync_operator_skills(user)
 	if(!mind_transfer(user, remote_pilot))
 		return
-	if(remote_pilot.client)
-		remote_pilot.client.screen |= chosen_mech.hud_elements
+	remote_pilot.refresh_cockpit()
 
 
 /// Returns a list with all remote controlable robots on the given network
