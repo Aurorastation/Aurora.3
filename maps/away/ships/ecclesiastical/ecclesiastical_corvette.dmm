@@ -5071,7 +5071,15 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/structure/machinery/vending/cigarette/low_supply,
+/obj/structure/machinery/vending/frontiervend/low_supply,
+/obj/item/sticker/flagpole/coalition/xanu{
+	pixel_x = -3;
+	pixel_y = 10
+	},
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 7;
+	pixel_y = 6
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/kitchen)
 "Eq" = (
@@ -7680,39 +7688,31 @@
 /obj/item/tank/jetpack/carbondioxide,
 /obj/item/tank/jetpack/carbondioxide,
 /obj/item/tank/jetpack/carbondioxide,
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
-/obj/item/gps{
-	gps_prefix = "TCAF";
-	gpstag = "TCAF0"
-	},
 /obj/structure/table/rack,
+/obj/item/gps{
+	gps_prefix = "EAV";
+	gpstag = "EAV0"
+	},
+/obj/item/gps{
+	gps_prefix = "EAV";
+	gpstag = "EAV1"
+	},
+/obj/item/gps{
+	gps_prefix = "EAV";
+	gpstag = "EAV2"
+	},
+/obj/item/gps{
+	gps_prefix = "EAV";
+	gpstag = "EAV3"
+	},
+/obj/item/gps{
+	gps_prefix = "EAV";
+	gpstag = "EAV4"
+	},
+/obj/item/gps{
+	gps_prefix = "EAV";
+	gpstag = "EAV5"
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "UM" = (
