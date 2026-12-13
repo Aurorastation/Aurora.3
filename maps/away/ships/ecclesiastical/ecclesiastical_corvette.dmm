@@ -671,19 +671,6 @@
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
-"dE" = (
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#c24f4f";
-	frame_color = "#c24f4f";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/structure/machinery/door/blast/shutters/open{
-	id = "ecclesiastical_lockdown";
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/ecclesiastical_corvette/equipment)
 "dG" = (
 /obj/effect/shuttle_landmark/ecclesiastical/transit,
 /turf/space/transit/north,
@@ -1696,19 +1683,6 @@
 	},
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/cargo)
-"iu" = (
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	color = "#c24f4f";
-	frame_color = "#c24f4f";
-	spawn_firedoor = 1;
-	spawn_grille = 1
-	},
-/obj/structure/machinery/door/blast/shutters/open{
-	id = "ecclesiastical_lockdown";
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/ecclesiastical_corvette/captain_office)
 "iy" = (
 /obj/structure/bed/stool/bar/padded/red{
 	dir = 4
@@ -1741,7 +1715,7 @@
 /obj/structure/sign/waste_station{
 	pixel_y = 36
 	},
-/obj/structure/trashbags,
+/obj/structure/trash_pile,
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/atmospherics)
 "iB" = (
@@ -5184,6 +5158,8 @@
 /obj/item/storage/toolbox/mechanical{
 	pixel_y = 2
 	},
+/obj/random/smokable,
+/obj/random/smokable,
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/atmospherics)
 "ED" = (
@@ -5519,6 +5495,7 @@
 /obj/item/storage/bag/circuits/all,
 /obj/item/gun/energy/plasmacutter,
 /obj/item/storage/belt/utility/alt,
+/obj/random/survival_weapon,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/power)
 "GK" = (
@@ -39735,7 +39712,7 @@ Yj
 Yj
 Yj
 xe
-dE
+Yj
 Yj
 wU
 Fy
@@ -42303,7 +42280,7 @@ Uu
 hJ
 Yj
 mw
-dE
+Yj
 Rx
 Yj
 Yj
@@ -42829,9 +42806,9 @@ bK
 ta
 ta
 gC
-iu
+ta
 FT
-MS
+FT
 MS
 FT
 FT
