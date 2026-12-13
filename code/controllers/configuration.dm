@@ -228,6 +228,9 @@ GLOBAL_LIST_EMPTY(gamemode_cache)
 	var/mod_tempban_max = 1440
 	var/mod_job_tempban_max = 1440
 	var/load_jobs_from_txt = 0
+	var/allow_skeleton_crew_access = TRUE
+	var/skeleton_crew_threshold = 12
+	var/skeleton_crew_escape_threshold = 15
 	var/automute_on = 0					//enables automuting/spam prevention
 	var/macro_trigger = 5				// The grace period between messages before it's counted as abusing a macro.
 	var/override_map
@@ -763,6 +766,15 @@ GENERAL_PROTECT_DATUM(/datum/configuration)
 
 				if("load_jobs_from_txt")
 					load_jobs_from_txt = 1
+
+				if("disable_skeleton_crew_access")
+					allow_skeleton_crew_access = FALSE
+
+				if("skeleton_crew_threshold")
+					skeleton_crew_threshold = max(0, text2num(value))
+
+				if("skeleton_crew_escape_threshold")
+					skeleton_crew_escape_threshold = max(1, text2num(value))
 
 				if("alert_red_upto")
 					GLOB.config.alert_desc_red_upto = value

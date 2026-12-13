@@ -78,11 +78,14 @@
 				LOG_DEBUG("Could not find docking controller for shuttle waypoint '[name]', docking tag was '[docking_tag]'.")
 
 	if(auto_register)
+		var/obj/effect/overmap/visitable/map_origin
 		if(z)
-			var/obj/effect/overmap/visitable/map_origin = get_map_sector(src)
+			map_origin = get_map_sector(src)
+		if(map_origin)
 			map_origin.add_landmark(src, shuttle_restricted)
 			dbg_assert(!ispath(base_turf, /turf/space/transit), "auto_register is enabled for a transit landmark: [name], [landmark_tag]")
 		else
+			// Runtime map loading can initialize landmarks before their sector is registered.
 			LAZYDISTINCTADD(SSshuttle.landmarks_awaiting_sector, src)
 
 /obj/effect/shuttle_landmark/forceMove(atom/destination)
@@ -163,6 +166,10 @@
 
 		if(!target)
 			return TRUE //collides with edge of map
+		// The system map is a display, never physical space for a shuttle's hull.
+		// Check the level as well as the turf so this also protects space outside the drawn grid.
+		if(SSmapping.level_trait(target.z, ZTRAIT_OVERMAP) || istype(target, /turf/unsimulated/map) || istype(get_area(target), /area/overmap))
+			return TRUE
 
 		// IMPORTANT: The below area check is commented out as it is not compatible with the Horizon,
 		// which has docking ports with clashing turfs + areas! There's no good reason for this not to

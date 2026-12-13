@@ -79,7 +79,7 @@
 
 	user.visible_message("[SPAN_BOLD("[user]")] begins freeing \the [buckled] from \the [src]...", SPAN_NOTICE("You carefully begin to free \the [buckled] from \the [src]..."), SPAN_NOTICE("You hear metal creaking."))
 
-	if(do_after(user, time_to_escape))
+	if(do_after(user, round(time_to_escape * get_xenoarch_dig_multiplier(user))))
 		user.visible_message("[SPAN_BOLD("[user]")] frees \the [buckled] from \the [src].", SPAN_NOTICE("You free \the [buckled] from \the [src]."))
 		unbuckle()
 		anchored = FALSE
@@ -95,8 +95,17 @@
 	..()
 
 /obj/item/trap/proc/disarm_trap(var/mob/user)
+	var/disarm_duration = 6 SECONDS
+	var/disarm_chance = 100
+	SEND_SIGNAL(user, COMSIG_GET_TRAP_DISARM_MODIFIERS, src, &disarm_chance, &disarm_duration)
+	disarm_duration = max(1 SECOND, round(disarm_duration))
+	disarm_chance = clamp(disarm_chance, 0, 100)
+
 	user.visible_message("[SPAN_BOLD("[user]")] starts disarming \the [src]...", SPAN_NOTICE("You begin disarming \the [src]..."), SPAN_WARNING("You hear a latch click followed by the slow creaking of a spring."))
-	if(do_after(user, 6 SECONDS))
+	if(do_after(user, disarm_duration))
+		if(!prob(disarm_chance))
+			to_chat(user, SPAN_WARNING("You fumble with \the [src] and fail to disarm it!"))
+			return
 		user.visible_message("[SPAN_BOLD("[user]")] disarms \the [src]!", SPAN_NOTICE("You disarm \the [src]!"))
 		deployed = FALSE
 		if(unsecure_on_disarm)
@@ -104,7 +113,7 @@
 		update_icon()
 
 /obj/item/trap/proc/attack_mob(mob/living/L)
-	var/target_zone = L.lying ? ran_zone() : pick(BP_L_FOOT, BP_R_FOOT, BP_L_LEG, BP_R_LEG)
+	var/target_zone = L.lying ? ran_zone(L) : pick(BP_L_FOOT, BP_R_FOOT, BP_L_LEG, BP_R_LEG)
 
 	var/success = L.apply_damage(30, DAMAGE_BRUTE, target_zone, used_weapon = src, armor_pen = activated_armor_penetration)
 	if(!success)
@@ -115,7 +124,7 @@
 	var/did_trap = TRUE
 	if(ishuman(L))
 		var/mob/living/carbon/human/H = L
-		var/obj/item/organ/external/limb = H.get_organ(check_zone(target_zone))
+		var/obj/item/organ/external/limb = H.get_organ(check_zone(target_zone, H))
 		if(!limb || limb.is_stump()) // oops, we took the limb clean off
 			did_trap = FALSE
 
@@ -146,6 +155,8 @@
 	if(deployed && isliving(arrived))
 		var/mob/living/L = arrived
 		if(L.pass_flags & PASSTABLE)
+			return
+		if(!istype(src, /obj/item/trap/tripwire) && try_xenoarch_trap_evasion(L, src))
 			return
 		INVOKE_ASYNC(src, PROC_REF(attack_mob), L)
 		update_icon()
@@ -210,8 +221,17 @@
 	return FALSE
 
 /obj/item/trap/tripwire/disarm_trap(var/mob/user)
+	var/disarm_duration = 6 SECONDS
+	var/disarm_chance = 100
+	SEND_SIGNAL(user, COMSIG_GET_TRAP_DISARM_MODIFIERS, src, &disarm_chance, &disarm_duration)
+	disarm_duration = max(1 SECOND, round(disarm_duration))
+	disarm_chance = clamp(disarm_chance, 0, 100)
+
 	user.visible_message(SPAN_NOTICE("\The [user] starts to take \the [src] down..."), SPAN_NOTICE("You begin taking \the [src] down..."), SPAN_WARNING("You hear a latch click followed by the slow creaking of a spring."))
-	if(do_after(user, 6 SECONDS))
+	if(do_after(user, disarm_duration))
+		if(!prob(disarm_chance))
+			to_chat(user, SPAN_WARNING("You fumble with \the [src] and fail to take it down!"))
+			return
 		deployed = FALSE
 		if(unsecure_on_disarm)
 			anchored = FALSE
@@ -224,6 +244,13 @@
 	var/mob/living/carbon/human/H = L
 	if(!H.organs_by_name[BP_L_LEG] && !H.organs_by_name[BP_R_LEG]) // tripwires are triggered by shin, so if you don't have legs, assume you fly or crawl
 		return
+
+	var/arch_skill = GET_SKILL_LEVEL(L, ARCHAOLOGY_SKILL_COMPONENT)
+	if(!L.lying && arch_skill >= SKILL_LEVEL_FAMILIAR)
+		var/step_over_chance = (L.m_intent == M_WALK) ? 100 : clamp((arch_skill - SKILL_LEVEL_UNFAMILIAR) * 35, 0, 100)
+		if(prob(step_over_chance))
+			to_chat(L, SPAN_NOTICE("You spot \the [src] in time and deftly step over it."))
+			return
 
 	if(!L.lying && (L.m_intent == M_RUN) || prob(5))
 		L.visible_message(SPAN_DANGER("\The [L] trips over \the [src]!"), FONT_LARGE(SPAN_DANGER("You trip over \the [src]!")))
@@ -250,6 +277,8 @@
 /obj/item/trap/punji/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	if(deployed && isliving(arrived))
 		var/mob/living/L = arrived
+		if(try_xenoarch_trap_evasion(L, src, reveal_trap = TRUE))
+			return
 		attack_mob(L)
 		update_icon()
 
@@ -366,9 +395,28 @@
 	anchored = TRUE
 	invisibility = 0
 
+/obj/item/trap/jagged_rock/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) >= SKILL_LEVEL_FAMILIAR)
+		. += SPAN_WARNING("Your geological training warns you that \the [src] is razor-sharp and unstable — stepping on it will impale you, though it can be broken apart with a pickaxe or shovel.")
+
+/obj/item/trap/jagged_rock/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/pickaxe) || istype(attacking_item, /obj/item/shovel))
+		user.visible_message(
+			SPAN_NOTICE("\The [user] starts breaking apart \the [src] with \the [attacking_item]."),
+			SPAN_NOTICE("You start breaking apart the hazardous outcropping of \the [src] with \the [attacking_item].")
+		)
+		if(do_after(user, round((4 SECONDS) * get_xenoarch_dig_multiplier(user)), src))
+			to_chat(user, SPAN_NOTICE("You shatter the treacherous spines of \the [src], clearing the hazard."))
+			qdel(src)
+		return
+	return ..()
+
 /obj/item/trap/jagged_rock/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	if(isliving(arrived))
 		var/mob/living/L = arrived
+		if(try_xenoarch_trap_evasion(L, src))
+			return
 		attack_mob(L)
 		update_icon()
 
@@ -700,27 +748,30 @@
 	update_icon()
 	layer = initial(layer)
 
+/obj/item/trap/animal/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/capturing = G.get_grabbed_mob()
+	if(!istype(capturing))
+		return FALSE
+
+	if(!G.has_grab_flags(GRAB_FORCE_HARM))
+		to_chat(user, SPAN_WARNING("You need a better grip on \the [capturing]!"))
+		return FALSE
+
+	if(capturing.mob_size > max_mob_size)
+		to_chat(user, SPAN_WARNING("\The [capturing] won't fit in \the [src]!"))
+		return FALSE
+
+	user.visible_message(SPAN_NOTICE("[user] starts putting \the [capturing] into \the [src]."), SPAN_NOTICE("You start putting \the [capturing] into \the [src]."))
+
+	if(do_mob(user, capturing, 3 SECONDS, needhand = FALSE))
+		if(captured?.resolve())
+			return FALSE
+		capture(capturing)
+		return TRUE
+	return FALSE
+
 /obj/item/trap/animal/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/grab = attacking_item
-		var/mob/living/capturing_mob = grab.affecting
-
-		if (grab.state == GRAB_PASSIVE || grab.state == GRAB_UPGRADING)
-			to_chat(user, SPAN_NOTICE("You need a better grip on \the [capturing_mob]!"))
-			return
-
-		user.visible_message("[SPAN_BOLD("[user]")] starts putting \the [capturing_mob] into \the [src].", SPAN_NOTICE("You start putting \the [capturing_mob] into \the [src]."))
-
-		if(capturing_mob.mob_size > max_mob_size)
-			to_chat(user, SPAN_WARNING("\The [capturing_mob] won't fit in there!"))
-			return
-
-		if (do_mob(user, capturing_mob, 3 SECONDS, needhand = FALSE))
-			if(captured?.resolve())
-				return
-			capture(capturing_mob)
-
-	else if(attacking_item.tool_behaviour == TOOL_WELDER)
+	if(attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/WT = attacking_item
 		if(!WT.isOn())
 			to_chat(user, SPAN_WARNING("\The [WT] is off!"))

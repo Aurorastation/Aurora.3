@@ -97,7 +97,7 @@
 /area/adhomai_fallout_bunker)
 "eB" = (
 /obj/structure/machinery/vending/tool,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -132,7 +132,7 @@
 	name = "Living Quarters";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -289,7 +289,7 @@
 	name = "Food Storage";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -402,7 +402,7 @@
 	name = "Bunker Observation";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -591,7 +591,7 @@
 	name = "Bunker Entry";
 	id = "bunker_door"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/exoplanet/snow/cold,
 /area/adhomai_fallout_bunker)
 "uq" = (
@@ -601,7 +601,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/floor_decal/industrial/warning/cee,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -835,7 +835,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -875,7 +875,7 @@
 	name = "Medbay";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -915,7 +915,7 @@
 	dir = 4;
 	uid = "bunker_entry"
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/exoplanet/snow/cold,
 /area/adhomai_fallout_bunker)
 "EM" = (
@@ -986,7 +986,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1316,7 +1316,7 @@
 	name = "Barracks";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/dark{
 	temperature = 278.15
 	},
@@ -1446,7 +1446,7 @@
 	name = "Maintenance Equipment Storage";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1456,7 +1456,7 @@
 	name = "Radiation Suit Storage";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},

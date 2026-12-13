@@ -21,15 +21,6 @@
 	if(lock)
 		. += SPAN_NOTICE("It appears to have a lock.")
 
-/obj/structure/simple_door/fire_act(exposed_temperature, exposed_volume)
-	. = ..()
-
-	TemperatureAct(exposed_temperature)
-
-/obj/structure/simple_door/proc/TemperatureAct(temperature)
-	health -= material.combustion_effect(get_turf(src),temperature, 0.3)
-	CheckHealth()
-
 /obj/structure/simple_door/New(var/newloc, var/newmaterial, var/locked)
 	..()
 	if(!newmaterial)
@@ -79,7 +70,9 @@
 		return TryToSwitchState(user)
 
 /obj/structure/simple_door/attack_hand(mob/user as mob)
-	return TryToSwitchState(user)
+	. = ..()
+	if(!.)
+		return TryToSwitchState(user)
 
 /obj/structure/simple_door/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(istype(user, /mob/living/simple_animal/construct)) // don't know of any other attack_generic smart enough to open doors

@@ -114,6 +114,8 @@
 /datum/action/proc/Checks()// returns 1 if all checks pass
 	if(!owner)
 		return 0
+	if(isitem(target) && !owner.can_use_held_item(target))
+		return 0
 	if(check_flags & AB_CHECK_RESTRAINED)
 		if(owner.restrained())
 			return 0
@@ -279,6 +281,30 @@
 	var/obj/item/organ/O = target
 	if(istype(O))
 		O.refresh_action_button()
+
+/datum/action/item_action/organ/internal_diagnostics
+	check_flags = AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE
+
+// Internal controls do not require free hands or an upright posture.
+/datum/action/item_action/organ/internal_control
+	check_flags = AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE
+
+/datum/action/item_action/organ/internal_control/Checks()
+	if(!..())
+		return FALSE
+	return !owner.incapacitated(INCAPACITATION_KNOCKOUT|INCAPACITATION_STUNNED)
+
+/datum/action/item_action/organ/internal_control/vision_enhancement
+	check_flags = AB_CHECK_LYING|AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE
+
+// Physical organ actions still require free hands, but can be used while prone.
+/datum/action/item_action/organ/prone_allowed
+	check_flags = AB_CHECK_RESTRAINED|AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE
+
+/datum/action/item_action/organ/prone_allowed/Checks()
+	if(!..())
+		return FALSE
+	return !owner.incapacitated(INCAPACITATION_KNOCKOUT|INCAPACITATION_STUNNED)
 
 /datum/action/item_action/organ/night_eyes
 	check_flags = AB_CHECK_STUNNED|AB_CHECK_ALIVE|AB_CHECK_INSIDE

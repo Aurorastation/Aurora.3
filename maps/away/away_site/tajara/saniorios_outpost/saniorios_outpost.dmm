@@ -113,6 +113,7 @@
 "cw" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(214)
 	},
@@ -166,7 +167,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -215,7 +216,7 @@
 	dir = 1;
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost/hangar)
 "dZ" = (
@@ -444,7 +445,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -499,7 +500,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -527,7 +528,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -675,7 +676,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "jj" = (
@@ -769,7 +770,7 @@
 	name = "Restroom";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -878,7 +879,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1062,7 +1063,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "oU" = (
@@ -1215,7 +1216,7 @@
 /obj/structure/machinery/door/firedoor{
 	req_one_access = list(24,11,67,214)
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled/white{
 	temperature = 278.15
 	},
@@ -1310,13 +1311,13 @@
 /area/saniorios_outpost/barracks)
 "ry" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -1391,6 +1392,7 @@
 "sq" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -1555,14 +1557,14 @@
 "vy" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -1606,7 +1608,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1639,7 +1641,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -1884,7 +1886,7 @@
 	dir = 1;
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/tiled{
 	temperature = 278.15
 	},
@@ -2094,7 +2096,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost/atmos)
 "DM" = (
@@ -2158,7 +2160,7 @@
 	dir = 1
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "Ez" = (
@@ -2328,7 +2330,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost)
 "Gd" = (
@@ -2442,7 +2444,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
@@ -2480,7 +2481,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	req_access = list(214)
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -3278,7 +3278,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/dpra,
+/obj/effect/map_effect/marker/access/req_all/away/dpra,
 /turf/simulated/floor/plating/cooled,
 /area/saniorios_outpost/atmos)
 "WU" = (
@@ -3326,7 +3326,6 @@
 	frequency = 1380;
 	id_tag = "tajara_saniorios_outpost_dock";
 	tag_door = "saniorios_dock_doors";
-	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/binary/pump/high_power{

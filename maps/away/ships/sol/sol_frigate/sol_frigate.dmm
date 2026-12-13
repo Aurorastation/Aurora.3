@@ -74,7 +74,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_mid)
 "as" = (
@@ -123,7 +123,7 @@
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "SFLD"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/engineering)
 "aA" = (
@@ -274,6 +274,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 25
 	},
@@ -400,7 +401,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/cic)
 "bQ" = (
@@ -680,7 +681,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/cic)
 "di" = (
@@ -793,6 +794,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -33;
 	req_access = list(222)
 	},
@@ -915,7 +917,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/ocountry)
 "dS" = (
@@ -1040,7 +1042,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/engineering)
 "ex" = (
@@ -1184,7 +1186,7 @@
 /obj/structure/machinery/door/airlock/security,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/safe_room)
 "fe" = (
@@ -1380,7 +1382,7 @@
 	dir = 10;
 	pixel_y = 28
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_fore)
 "fI" = (
@@ -1607,7 +1609,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/solfrig_shuttle)
 "hf" = (
@@ -1936,7 +1938,7 @@
 	id = "SFLD"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hangar)
 "iv" = (
@@ -2112,10 +2114,12 @@
 "iW" = (
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/port_dock,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -27;
 	pixel_x = 7
 	},
@@ -2373,10 +2377,10 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -2390,7 +2394,7 @@
 "kk" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -2564,7 +2568,7 @@
 	dir = 10;
 	pixel_y = -1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/cic)
 "lb" = (
@@ -2601,7 +2605,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/head)
 "lf" = (
@@ -2844,7 +2848,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/engineering)
 "mx" = (
@@ -2934,7 +2938,7 @@
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/aft_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
@@ -2943,7 +2947,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = -5;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/ship/sol_frigate/engineering)
@@ -2984,7 +2988,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_thrusters)
 "nb" = (
@@ -3022,7 +3026,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/port_battery)
 "np" = (
@@ -3035,13 +3039,13 @@
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkA,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor/tiled/dark,
@@ -3075,7 +3079,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_mid)
 "nw" = (
@@ -3094,7 +3098,7 @@
 /obj/structure/machinery/computer/ship/sensors/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/cic)
 "nF" = (
@@ -3281,7 +3285,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_battery)
 "on" = (
@@ -3292,7 +3296,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/engineering)
 "oo" = (
@@ -3632,7 +3636,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_battery)
 "pS" = (
@@ -3707,7 +3711,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/armoury)
 "qc" = (
@@ -3975,7 +3979,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/port_battery)
 "rC" = (
@@ -4161,7 +4165,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/engineering)
 "sI" = (
@@ -4337,7 +4341,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
@@ -4456,7 +4460,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(203)
@@ -4584,7 +4588,7 @@
 "up" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -4592,7 +4596,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/corner/orange/diagonal,
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -4884,7 +4888,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/Exo_Bay)
 "vC" = (
@@ -5001,7 +5005,7 @@
 	id = "SFLD";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/Starboard_docking_port)
 "wb" = (
@@ -5023,7 +5027,7 @@
 	name = "Midships hallway"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_fore)
 "we" = (
@@ -5053,7 +5057,7 @@
 	id = "SFLD";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/Port_docking_port)
 "wo" = (
@@ -5178,7 +5182,7 @@
 	door_color = "#304b77";
 	name = "Aft quarter hallway"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_gunnery)
 "xf" = (
@@ -5264,7 +5268,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sol_frigate/head)
 "xI" = (
@@ -5317,7 +5321,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sol_frigate/oquarters)
 "yl" = (
@@ -5431,7 +5435,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_fore)
 "yY" = (
@@ -5645,7 +5649,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/safe_room)
 "zU" = (
@@ -5674,7 +5678,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/brig)
 "zW" = (
@@ -5788,6 +5792,7 @@
 /area/ship/sol_frigate/hangar)
 "Az" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -5796,6 +5801,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/starboard_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -27;
 	pixel_x = 7
 	},
@@ -5919,7 +5925,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/port_battery)
 "AY" = (
@@ -5939,7 +5945,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -29;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/dark,
@@ -5967,7 +5972,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/port_dock,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(222)
@@ -6212,6 +6217,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5;
 	req_access = list(203)
@@ -6312,7 +6318,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/engineering)
 "CA" = (
@@ -6447,7 +6453,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -32;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -6508,7 +6513,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/cic)
 "DI" = (
@@ -6655,7 +6660,7 @@
 	dir = 9
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/solfrig_shuttle)
 "Ei" = (
@@ -6935,7 +6940,7 @@
 	name = "Crew Berthing Compartment"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/bunks)
 "FW" = (
@@ -6979,7 +6984,7 @@
 /obj/effect/floor_decal/corner/red{
 	dir = 10
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_battery)
 "Gh" = (
@@ -7534,7 +7539,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/brig)
 "Iq" = (
@@ -7618,7 +7623,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/captain_office)
 "IQ" = (
@@ -7680,7 +7685,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/starboard_dock,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(203)
@@ -7745,7 +7750,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/canteen)
 "Jj" = (
@@ -7803,7 +7808,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sol_frigate/oquarters)
 "Jr" = (
@@ -7831,6 +7836,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5;
 	req_access = list(222)
@@ -7851,7 +7857,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/safe_room)
 "JE" = (
@@ -7883,7 +7889,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 29;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "SFLD"
@@ -7934,7 +7939,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_battery)
 "Kj" = (
@@ -8011,7 +8016,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/oquarters)
 "KE" = (
@@ -8165,7 +8170,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sol_frigate/oquarters)
 "KX" = (
@@ -8181,7 +8186,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/eva_storage)
 "KY" = (
@@ -8268,7 +8273,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/white,
 /area/ship/sol_frigate/sickbay)
 "Lo" = (
@@ -8366,13 +8371,13 @@
 "Lw" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkB,
@@ -8832,7 +8837,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkB,
 /obj/structure/machinery/door/blast/shutters/open{
@@ -8931,7 +8936,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/port_thrusters)
 "Oh" = (
@@ -9102,7 +9107,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_gunnery)
 "OT" = (
@@ -9128,7 +9133,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/ocountry)
 "OX" = (
@@ -9177,6 +9182,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -9697,6 +9703,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkA,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5;
 	req_access = list(203)
@@ -9725,7 +9732,7 @@
 	door_color = "#304b77";
 	name = "Aft quarter hallway"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/starboard_gunnery)
 "Sm" = (
@@ -9876,7 +9883,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/crew_lounge)
 "Tg" = (
@@ -9910,7 +9917,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/safe_room)
 "TE" = (
@@ -9952,6 +9959,7 @@
 	id = "SFLD"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(203)
 	},
@@ -10030,7 +10038,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/exoplanet/wood,
 /area/ship/sol_frigate/captain_cabin)
 "Up" = (
@@ -10086,7 +10094,7 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_fore)
 "UI" = (
@@ -10106,7 +10114,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_fore)
 "UL" = (
@@ -10147,7 +10155,7 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_mid)
 "UU" = (
@@ -10294,7 +10302,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/port_battery)
 "Vt" = (
@@ -10331,7 +10339,7 @@
 	name = "Sick Bay"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/sickbay)
 "VB" = (
@@ -10490,6 +10498,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/landmark/entry_point/aft,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 1
 	},
@@ -10753,7 +10762,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(203)
@@ -10941,7 +10950,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/freezer)
 "YF" = (
@@ -11187,7 +11196,7 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/cic)
 "ZE" = (
@@ -11228,7 +11237,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sol_frigate/hallway_mid)
 "ZL" = (

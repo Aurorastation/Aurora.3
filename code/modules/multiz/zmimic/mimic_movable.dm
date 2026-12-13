@@ -3,6 +3,16 @@
 	if (. && bound_overlay)
 		bound_overlay.set_dir(ndir)
 
+/// Follow the destination's actual deck connection, including reserved map levels.
+/atom/movable/proc/move_bound_overlay()
+	var/turf/tile = loc
+	if(!isturf(tile) || !TURF_IS_MIMICING(tile.above))
+		qdel(bound_overlay)
+		return
+	bound_overlay.forceMove(tile.above)
+	if(bound_overlay.dir != dir)
+		bound_overlay.set_dir(dir)
+
 /atom/movable/update_above()
 	if (!bound_overlay)
 		return
@@ -112,6 +122,7 @@
 	to_chat(user, SPAN_NOTICE("\The [src] is too far away."))
 
 /atom/movable/openspace/mimic/attack_hand(mob/user)
+	SHOULD_CALL_PARENT(FALSE)
 	to_chat(user, SPAN_NOTICE("You cannot reach \the [src] from here."))
 
 /atom/movable/openspace/mimic/examine(mob/user, distance, is_adjacent, infix, suffix, show_extended)
@@ -144,6 +155,7 @@
 	loc.attackby(attacking_item, user)
 
 /atom/movable/openspace/turf_proxy/attack_hand(mob/user as mob)
+	SHOULD_CALL_PARENT(FALSE)
 	loc.attack_hand(user)
 
 /atom/movable/openspace/turf_proxy/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
@@ -172,6 +184,7 @@
 	loc.attackby(attacking_item, user)
 
 /atom/movable/openspace/turf_mimic/attack_hand(mob/user as mob)
+	SHOULD_CALL_PARENT(FALSE)
 	to_chat(user, SPAN_NOTICE("You cannot reach \the [src] from here."))
 
 /atom/movable/openspace/turf_mimic/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
