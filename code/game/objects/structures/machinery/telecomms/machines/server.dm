@@ -25,13 +25,12 @@
 	var/list/log_entries = list()
 	var/totaltraffic = 0 // gigabytes (if > 1024, divide by 1024 -> terrabytes)
 
-	var/rawcode = ""	// the code to compile (raw text)
-	var/datum/ntsl2_program/tcomm/Program // NTSL2++ datum responsible for script execution
-	var/autoruncode = 0		// 1 if the code is set to run every time a signal is picked up
-
-/obj/structure/machinery/telecomms/server/Initialize()
-	. = ..()
-	Program = SSntsl2.new_program_tcomm(src)
+	/// Compiled NTSL source, also retained for editing.
+	var/rawcode = ""
+	var/autoruncode = FALSE
+	var/ntsl_revision = 0
+	var/ntsl_memory = "{}"
+	var/ntsl_error
 
 /obj/structure/machinery/telecomms/server/receive_information(datum/signal/subspace/vocal/signal, obj/structure/machinery/telecomms/machine_from)
 	// can't log non-vocal signals
@@ -85,20 +84,12 @@
 	log.name = "data packet ([md5(identifier)])"
 	log_entries.Add(log)
 
-	if(istype(Program))
-		Program.process_message(signal, CALLBACK(src, PROC_REF(program_receive_information), signal))
+	if(autoruncode && length(rawcode))
+		run_ntsl(signal)
 
 	finish_receive_information(signal)
-
-/obj/structure/machinery/telecomms/server/proc/program_receive_information(datum/signal/signal)
-	Program.retrieve_messages(CALLBACK(src, PROC_REF(finish_receive_information), signal))
 
 /obj/structure/machinery/telecomms/server/proc/finish_receive_information(datum/signal/signal)
 	var/can_send = relay_information(signal, /obj/structure/machinery/telecomms/hub)
 	if(!can_send)
 		relay_information(signal, /obj/structure/machinery/telecomms/broadcaster)
-
-/obj/structure/machinery/telecomms/server/process()
-	. = ..()
-	if(istype(Program))
-		Program.retrieve_messages()

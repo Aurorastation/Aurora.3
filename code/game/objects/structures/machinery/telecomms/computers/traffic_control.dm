@@ -1,5 +1,3 @@
-//This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:32
-
 /obj/structure/machinery/computer/telecomms/traffic
 	name = "telecommunications traffic control"
 	icon_screen = "computer_generic"
@@ -8,199 +6,152 @@
 	light_color = LIGHT_COLOR_GREEN
 	req_access = list(/datum/access/horizon/tcomsat::id)
 
-	var/screen = 0				// the screen number:
-	var/list/servers = list()	// the servers located by the computer
-	var/mob/editingcode
-	var/mob/lasteditor
-	var/list/viewingcode = list()
-	var/obj/structure/machinery/telecomms/server/SelectedServer
+	/// Network probed by this console. Map variants can choose another network.
+	var/network = "tcommsat"
+	/// Servers found by the latest scan.
+	var/list/obj/structure/machinery/telecomms/server/servers
+	/// Editor feedback is kept for the operator who ran the action.
+	var/list/feedback_by_user
 
-	var/network = "NULL"		// the network to probe
-	var/temp = ""				// temporary feedback messages
-
-	var/storedcode = ""			// code stored
-
-
-/obj/structure/machinery/computer/telecomms/traffic/proc/update_ide()
-	// loop if there's someone manning the keyboard
-	while(editingcode)
-		if(!editingcode.client)
-			editingcode = null
-			break
-
-		// For the typer, the input is enabled. Buffer the typed text
-		if(editingcode)
-			storedcode = "[winget(editingcode, "tcscode", "text")]"
-		if(editingcode) // double if's to work around a runtime error
-			winset(editingcode, "tcscode", "is-disabled=false")
-
-		// If the player's not manning the keyboard anymore, adjust everything
-		if( (!(editingcode in range(1, src)) && !issilicon(editingcode)) || (editingcode.machine != src && !issilicon(editingcode)))
-			if(editingcode)
-				winshow(editingcode, "Telecomms IDE", 0) // hide the window!
-			editingcode = null
-			break
-
-		// For other people viewing the typer type code, the input is disabled and they can only view the code
-		// (this is put in place so that there's not any magical shenanigans with 50 people inputting different code all at once)
-
-		if(length(viewingcode))
-			// This piece of code is very important - it escapes quotation marks so string aren't cut off by the input element
-			var/showcode = replacetext(storedcode, "\\\"", "\\\\\"")
-			showcode = replacetext(storedcode, "\"", "\\\"")
-
-			for(var/mob/M in viewingcode)
-
-				if((M.machine == src && (M in view(1, src))) || issilicon(M))
-					winset(M, "tcscode", "is-disabled=true")
-					winset(M, "tcscode", "text=\"[showcode]\"")
-				else
-					viewingcode.Remove(M)
-					winshow(M, "Telecomms IDE", 0) // hide the window!
-
-		sleep(5)
-
-	if(length(viewingcode) > 0)
-		editingcode = pick(viewingcode)
-		viewingcode.Remove(editingcode)
-		update_ide()
-
-/obj/structure/machinery/computer/telecomms/traffic/attack_hand(mob/user as mob)
+/obj/structure/machinery/computer/telecomms/traffic/attack_hand(mob/user)
 	. = ..()
 	if(stat & (BROKEN|NOPOWER))
 		return
-	user.set_machine(src)
-	var/dat = "<center><b>Telecommunications Traffic Control</b></center>"
+	ui_interact(user)
 
-	switch(screen)
+/obj/structure/machinery/computer/telecomms/traffic/attack_ai(mob/user)
+	if(ai_can_interact(user) && !(stat & (BROKEN|NOPOWER)))
+		ui_interact(user)
 
+/obj/structure/machinery/computer/telecomms/traffic/ui_interact(mob/user, datum/tgui/ui)
+	if(!servers && (allowed(user) || emagged))
+		scan_network()
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "TelecommsTrafficControl", "Telecommunications Traffic Control")
+		ui.open()
 
-		// --- Main Menu ---
+/obj/structure/machinery/computer/telecomms/traffic/ui_close(mob/user)
+	LAZYREMOVE(feedback_by_user, REF(user))
+	return ..()
 
-		if(0)
-			dat += "<br>[temp]<br>"
-			dat += "<br>Current Network: <a href='byond://?src=[REF(src)];network=1'>[network]</a><br>"
-			if(servers.len)
-				dat += "<br>Detected Telecommunication Servers:<ul>"
-				for(var/obj/structure/machinery/telecomms/T in servers)
-					dat += "<li><a href='byond://?src=[REF(src)];viewserver=[T.id]'>[REF(T)] [T.name]</a> ([T.id])</li>"
-				dat += "</ul>"
-				dat += "<br><a href='byond://?src=[REF(src)];operation=release'>\[Flush Buffer\]</a>"
+/obj/structure/machinery/computer/telecomms/traffic/proc/scan_network()
+	servers = list()
+	for(var/obj/structure/machinery/telecomms/server/server in range(25, src))
+		if(server.network == network)
+			servers += server
 
-			else
-				dat += "<br>No servers detected. Scan for servers: <a href='byond://?src=[REF(src)];operation=scan'>\[Scan\]</a>"
+/obj/structure/machinery/computer/telecomms/traffic/proc/server_available(obj/structure/machinery/telecomms/server/server)
+	return !QDELETED(server) && server.network == network && server.z == z && get_dist(src, server) <= 25
 
+/obj/structure/machinery/computer/telecomms/traffic/ui_data(mob/user)
+	if(!(allowed(user) || emagged))
+		return list("authorized" = FALSE)
 
-		// --- Viewing Server ---
+	var/list/server_data = list()
+	for(var/obj/structure/machinery/telecomms/server/server as anything in servers)
+		if(!server_available(server))
+			continue
+		server_data += list(list(
+			"ref" = REF(server),
+			"id" = server.id,
+			"online" = server.use_power && !(server.stat & BROKEN),
+			"source" = server.rawcode,
+			"revision" = server.ntsl_revision,
+			"enabled" = server.autoruncode,
+			"error" = server.ntsl_error,
+			"frequencies" = length(server.freq_listening) ? server.freq_listening : list(PUB_FREQ),
+		))
+	return list(
+		"authorized" = TRUE,
+		"network" = network,
+		"servers" = server_data,
+		"feedback" = LAZYACCESS(feedback_by_user, REF(user)),
+	)
 
-		if(1)
-			dat += "<br>[temp]<br>"
-			dat += "<center><a href='byond://?src=[REF(src)];operation=mainmenu'>\[Main Menu\]</a>     <a href='byond://?src=[REF(src)];operation=refresh'>\[Refresh\]</a></center>"
-			dat += "<br>Current Network: [network]"
-			dat += "<br>Selected Server: [SelectedServer.id]<br><br>"
-			dat += "<br><a href='byond://?src=[REF(src)];operation=editcode'>\[Edit Code\]</a>"
-			dat += "<br>Signal Execution: "
-			if(SelectedServer.autoruncode)
-				dat += "<a href='byond://?src=[REF(src)];operation=togglerun'>ALWAYS</a>"
-			else
-				dat += "<a href='byond://?src=[REF(src)];operation=togglerun'>NEVER</a>"
-
-
-	user << browse(HTML_SKELETON_TITLE("Telecommunication Traffic Control", dat), "window=traffic_control;size=575x400")
-	onclose(user, "server_control")
-
-	temp = ""
-	return
-
-
-/obj/structure/machinery/computer/telecomms/traffic/Topic(href, href_list)
-	if(..())
+/obj/structure/machinery/computer/telecomms/traffic/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
 		return
+	var/mob/user = ui.user
+	if((stat & (BROKEN|NOPOWER)) || !(allowed(user) || emagged))
+		return FALSE
 
+	if(action == "open_reference")
+		if(!GLOB.ntsl_script_reference)
+			GLOB.ntsl_script_reference = new
+		GLOB.ntsl_script_reference.ui_interact(user)
+		return TRUE
 
-	add_fingerprint(usr)
-	usr.set_machine(src)
-	if(!src.allowed(usr) && !emagged)
-		to_chat(usr, SPAN_WARNING("ACCESS DENIED."))
-		return
+	if(action == "scan")
+		var/requested_network = params["network"]
+		if(istext(requested_network))
+			requested_network = trim(requested_network)
+			if(!length(requested_network) || length(requested_network) > 15)
+				return FALSE
+			network = requested_network
+		LAZYREMOVE(feedback_by_user, REF(user))
+		scan_network()
+		return TRUE
 
-	if(href_list["viewserver"])
-		screen = 1
-		for(var/obj/structure/machinery/telecomms/T in servers)
-			if(T.id == href_list["viewserver"])
-				SelectedServer = T
-				break
+	var/obj/structure/machinery/telecomms/server/server
+	for(var/obj/structure/machinery/telecomms/server/candidate as anything in servers)
+		if(server_available(candidate) && REF(candidate) == params["server"])
+			server = candidate
+			break
+	if(!server)
+		return FALSE
+	switch(action)
+		if("save", "test")
+			var/source = params["source"]
+			if(!istext(source))
+				return FALSE
+			if(length(source) > NTSL_MAX_SOURCE)
+				return editor_feedback(user, server, "error", "The script exceeds [NTSL_MAX_SOURCE] bytes.")
+			if(action == "test")
+				return test_ntsl(user, server, source, params)
+			if(server.ntsl_revision != params["revision"])
+				return editor_feedback(user, server, "error", "The saved script changed. Reload it before saving your draft.")
+			var/error = server.set_ntsl_code(source)
+			if(error)
+				return editor_feedback(user, server, "error", error)
+			return editor_feedback(user, server, "success", length(source) ? "Script compiled and saved." : "Script removed.")
+		if("set_enabled")
+			if(!length(server.rawcode) || server.ntsl_revision != params["revision"])
+				return editor_feedback(user, server, "error", "Reload the saved script before changing signal execution.")
+			server.autoruncode = params["enabled"] == TRUE
+			return editor_feedback(user, server, "success", server.autoruncode ? "Signal execution enabled." : "Signal execution paused.")
+		if("clear_memory")
+			server.ntsl_memory = "{}"
+			return editor_feedback(user, server, "success", "Script memory cleared.")
+	return FALSE
 
-	if(href_list["operation"])
-		switch(href_list["operation"])
+/obj/structure/machinery/computer/telecomms/traffic/proc/editor_feedback(mob/user, obj/structure/machinery/telecomms/server/server, kind, message, list/preview)
+	LAZYSET(feedback_by_user, REF(user), list("server" = REF(server), "kind" = kind, "message" = message, "preview" = preview))
+	return TRUE
 
-			if("release")
-				servers = list()
-				screen = 0
+/obj/structure/machinery/computer/telecomms/traffic/proc/test_ntsl(mob/user, obj/structure/machinery/telecomms/server/server, source, list/params)
+	var/message = params["message"]
+	if(!istext(message) || !length(message) || length(message) >= MAX_MESSAGE_LEN)
+		return editor_feedback(user, server, "error", "Enter a test message within the radio message limit.")
+	var/frequency = server.ntsl_frequency(params["frequency"], PUB_FREQ)
+	if(length(server.freq_listening) && !(frequency in server.freq_listening))
+		return editor_feedback(user, server, "error", "The server does not handle that test frequency.")
 
-			if("mainmenu")
-				screen = 0
-
-			if("scan")
-				if(servers.len > 0)
-					temp = "<font color = #D70B00>- FAILED: CANNOT PROBE WHEN BUFFER FULL -</font>"
-
-				else
-					for(var/obj/structure/machinery/telecomms/server/T in range(25, src))
-						if(T.network == network)
-							servers.Add(T)
-
-					if(!servers.len)
-						temp = "<font color = #D70B00>- FAILED: UNABLE TO LOCATE SERVERS IN \[[network]\] -</font>"
-					else
-						temp = "<font color = #336699>- [servers.len] SERVERS PROBED & BUFFERED -</font>"
-
-					screen = 0
-
-			if("editcode")
-				if(editingcode == usr) return
-				if(usr in viewingcode) return
-
-				if(!editingcode)
-					lasteditor = usr
-					editingcode = usr
-					winshow(editingcode, "Telecomms IDE", 1) // show the IDE
-					winset(editingcode, "tcscode", "is-disabled=false")
-					winset(editingcode, "tcscode", "text=\"\"")
-					var/showcode = replacetext(storedcode, "\\\"", "\\\\\"")
-					showcode = replacetext(storedcode, "\"", "\\\"")
-					winset(editingcode, "tcscode", "text=\"[showcode]\"")
-					spawn()
-						update_ide()
-
-				else
-					viewingcode.Add(usr)
-					winshow(usr, "Telecomms IDE", 1) // show the IDE
-					winset(usr, "tcscode", "is-disabled=true")
-					winset(editingcode, "tcscode", "text=\"\"")
-					var/showcode = replacetext(storedcode, "\"", "\\\"")
-					winset(usr, "tcscode", "text=\"[showcode]\"")
-
-			if("togglerun")
-				SelectedServer.autoruncode = !(SelectedServer.autoruncode)
-
-	if(href_list["network"])
-
-		var/newnet = sanitize(input(usr, "Which network do you want to view?", "Comm Monitor", network) as null|text)
-
-		if(newnet && ((usr in range(1, src)) || issilicon(usr)))
-			if(length(newnet) > 15)
-				temp = "<font color = #D70B00>- FAILED: NETWORK TAG STRING TOO LENGHTLY -</font>"
-
-			else
-
-				network = newnet
-				screen = 0
-				servers = list()
-				temp = "<font color = #336699>- NEW NETWORK TAG SET IN ADDRESS \[[network]\] -</font>"
-
-	updateUsrDialog()
-	return
+	var/datum/signal/subspace/vocal/signal = new(server, frequency, WEAKREF(user), GLOB.all_languages[LANGUAGE_TCB], html_encode(message), "says")
+	var/list/result = server.evaluate_ntsl(signal, source)
+	if(!result?["ok"])
+		return editor_feedback(user, server, "error", result?["error"] || "The NTSL interpreter is unavailable.")
+	var/list/output = result["signal"]
+	var/list/broadcasts = result["broadcasts"]
+	var/list/preview = list(
+		"passed" = output["pass"] && length(output["content"]),
+		"frequency" = server.ntsl_frequency(output["freq"], frequency),
+		"source" = output["source"],
+		"content" = output["content"],
+		"broadcasts" = length(broadcasts),
+	)
+	return editor_feedback(user, server, "test", "Test completed.", preview)
 
 /obj/structure/machinery/computer/telecomms/traffic/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
@@ -228,7 +179,7 @@
 				A.icon_state = "4"
 				A.anchored = 1
 				qdel(src)
-	src.updateUsrDialog()
+	SStgui.update_uis(src)
 	return
 
 /obj/structure/machinery/computer/telecomms/traffic/emag_act(var/remaining_charges, var/mob/user)
@@ -236,5 +187,29 @@
 		playsound(src.loc, 'sound/effects/sparks4.ogg', 75, 1)
 		emagged = 1
 		to_chat(user, SPAN_NOTICE("You disable the security protocols."))
-		src.updateUsrDialog()
+		SStgui.update_uis(src)
 		return 1
+
+/// Read-only popup. The editor has a different UI host so both windows can stay open.
+GLOBAL_DATUM(ntsl_script_reference, /datum/ntsl_script_reference)
+
+/datum/ntsl_script_reference/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/ntsl_script_reference/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "NtslScriptReference", "NTSL Script Reference")
+		ui.set_autoupdate(FALSE)
+		ui.open()
+
+/datum/ntsl_script_reference/ui_static_data(mob/user)
+	var/list/languages = list()
+	for(var/key in GLOB.ntsl_languages)
+		var/name = GLOB.ntsl_languages[key]
+		var/datum/language/language = GLOB.all_languages[name]
+		languages[key] = list("name" = name, "assignable" = !!(language?.flags & TCOMSSIM))
+	return list("reference" = list(
+		"channels" = GLOB.ntsl_channels,
+		"languages" = languages,
+	))

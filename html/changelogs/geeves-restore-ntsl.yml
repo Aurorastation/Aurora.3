@@ -1,0 +1,5 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Restored telecommunications scripting. Use the Traffic Control console to edit, preview, and enable scripts, or open the script reference for examples."
+  - bugfix: "Fixed Common radio routing through Runtime's telecommunications server."
