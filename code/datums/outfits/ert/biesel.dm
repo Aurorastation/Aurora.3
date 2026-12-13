@@ -1,7 +1,6 @@
 /obj/outfit/admin/ert/tcaf
 	name = "TCAF Republic Espatiers Legionnaire"
-	uniform = /obj/item/clothing/under/dressshirt/tcaf/espatier
-	pants = /obj/item/clothing/pants/tcaf
+	uniform = /obj/item/clothing/under/tcaf/crew/espatier
 	suit = /obj/item/clothing/suit/space/void/tcaf
 	head = /obj/item/clothing/head/helmet/space/void/tcaf
 	gloves = /obj/item/clothing/gloves/tcaf
