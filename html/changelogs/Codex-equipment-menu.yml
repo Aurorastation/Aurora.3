@@ -1,4 +1,13 @@
-author: Codex
+author: geeves
 delete-after: True
 changes:
-  - rscadd: "Open Equipment from the inventory HUD button or the IC tab to put on clothing, manage worn layers and attachments, or take gear into your hand."
+  - rscadd: "Reworked the HUD into a sidebar that sits alongside the game view, freeing up screen space."
+  - rscadd: "Added an Equipment menu for managing worn clothing, accessories and carried equipment."
+  - rscadd: "Combined the health and targeting dolls. Click a body part to target it. Bleeding and fractured limbs are highlighted."
+  - rscadd: "Added Quick Storage, providing easy access to worn containers, pockets, Skrell headtails and G1 chassis storage."
+  - rscadd: "Reworked storage inventories into windows that can be opened simultaneously, with a compact list view and storage capacity indicators."
+  - rscadd: "Moved item actions, augments, abilities, spells and their associated resource meters into collapsible sidebar sections."
+  - rscadd: "Added dedicated sidebar layouts for ghosts, simple animals, silicons and other non-human mobs."
+  - qol: "Ghosts can now quickly follow nearby and recently followed mobs from their sidebar."
+  - qol: "Added customizable animated sidebar backgrounds and support for the chat panel's light and dark themes."
+  - admin: "Admin ghosts can quickly access tickets they have taken or replied to from their sidebar."
