@@ -104,7 +104,7 @@
 	name = "Ecclesiastical Missionary"
 	short_name = "ecclesiastical_missionary"
 	desc = "You are a missionary operating on behalf of the Trinary Perfection, having been assigned \
-		to a Corkfell-class corvette to provide chaplaincy for the Guardians on-board, and salvation \
+		to a Corkfell-class frigate to provide chaplaincy for the Guardians on-board, and salvation \
 		to any potential converts you may encounter on the ship's path. This is a dark, dirty, miserable \
 		little ship, but does the fate of Saint Patricia Corkfell's not teach us the value of suffering? \
 		That's what you tell yourself, anyway."
