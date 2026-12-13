@@ -24,7 +24,7 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	back = /obj/item/storage/backpack/industrial
 	id = /obj/item/card/id
-		accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1,
+	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1,
 		/obj/item/clothing/accessory/holster/hip = 1)
 	l_ear = /obj/item/radio/headset/ship
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1)
@@ -52,7 +52,7 @@
 	spawnpoints = list("guardian_gefreiter")
 	max_count = 1
 
-	outfit = /obj/outfit/admin/guardian_regular/officer
+	outfit = /obj/outfit/admin/guardian_regular
 
 	assigned_role = "Gefreiter of the Order"
 	special_role = "Gefreiter of the Order"
@@ -67,7 +67,7 @@
 	spawnpoints = list("guardian_captain")
 	max_count = 1
 
-	outfit = /obj/outfit/admin/guardian_regular
+	outfit = /obj/outfit/admin/guardian_regular/officer
 
 	assigned_role = "Captain of the Order"
 	special_role = "Captain of the Order"
