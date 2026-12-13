@@ -1,4 +1,4 @@
-/atom/movable/set_dir(ndir)
+/atom/movable/set_dir(ndir, from_movement = FALSE)
 	. = ..()
 	if (. && bound_overlay)
 		bound_overlay.set_dir(ndir)

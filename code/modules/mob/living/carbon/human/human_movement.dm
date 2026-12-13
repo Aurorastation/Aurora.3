@@ -119,7 +119,7 @@
 		return TRUE
 	return FALSE
 
-/mob/living/carbon/human/set_dir(var/new_dir, ignore_facing_dir = FALSE)
+/mob/living/carbon/human/set_dir(new_dir, from_movement = FALSE)
 	. = ..()
 	if(. && tail_style)
 		update_tail_showing(!lying)
