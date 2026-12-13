@@ -57,3 +57,6 @@ delete-after: True
 changes:
   - rscadd: "Added a ghostrole and equipment, available on the uplink, for the Order of Guardians, the militant arm of the Trinary Perfection."
   - rscadd: "Added the option to play Consular Officers, Diplomatic Aides, and Diplomatic Bodyguards with Axiomite citizenship."
+  - rscadd: "Added a generic version of the Dragunov rifle, for use in non-Adhomian off-ships."
+  - rscadd: "Added prayer seals, a kind of wax sticker associated with the Trinary Perfection! They provide blessings, supposedly."
+  - imageadd: "Introduced uniforms and voidsuits for the Order of Guardians. All spritework done by Stryker."
