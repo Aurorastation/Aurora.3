@@ -234,5 +234,5 @@ sound/effects/speech.ogg -- Typewriters noises by Sebiscuit3 -- https://freesoun
 ATTRIBUTIONS SECTOR END
 
 ATTRIBUTIONS SECTOR START
-sound/voice/dialogue_blips/*.ogg - "Dialog vocal samples" by MirceaKitsune, licensed under CC0 1.0. Obtained from https://opengameart.org/content/dialog-vocal-samples
+sound/voice/dialogue_blips/*.ogg - "Dialog vocal samples" by MirceaKitsune, licensed under CC0 1.0. Obtained from https://opengameart.org/content/dialog-vocal-samples and adjusted to match the Typewriter speech blip level.
 ATTRIBUTIONS SECTOR END
