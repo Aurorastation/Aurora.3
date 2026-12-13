@@ -514,6 +514,8 @@
 /obj/item/gun/projectile/dartgun,
 /obj/item/reagent_containers/glass/bottle/polysomnine,
 /obj/item/melee/energy/sword/powersword,
+/obj/item/clothing/ears/antenna/trinary_halo,
+/obj/item/clothing/shoes/jackboots/cavalry,
 /turf/simulated/floor/carpet/lightblue,
 /area/ship/ecclesiastical_corvette/captain_quarters)
 "cK" = (
@@ -7982,10 +7984,6 @@
 	pixel_x = 6;
 	pixel_y = 1
 	},
-/obj/item/clothing/accessory/badge/passport/salamasian{
-	pixel_x = 6;
-	pixel_y = 3
-	},
 /obj/item/clothing/accessory/badge/passport/axiom{
 	pixel_x = -5
 	},
@@ -8000,6 +7998,10 @@
 /obj/item/clothing/accessory/badge/passport/axiom{
 	pixel_x = -5;
 	pixel_y = 6
+	},
+/obj/item/clothing/accessory/badge/passport/salamasian{
+	pixel_x = 6;
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
