@@ -503,6 +503,11 @@
 	//Because snowflake aurora BS, this is how we calculate what to hit if anything with a mob
 	while(ismob(selected_target))
 		var/miss_modifier = max(15*(distance-1) - round(25*accuracy), 0)
+
+		if(homing && homing_target)
+			if(selected_target != homing_target)
+				miss_modifier = 90 // The homing projectile is likely to 'path around'/miss the target.
+
 		def_zone = get_zone_with_miss_chance(aimed_zone, selected_target, miss_modifier, (distance > 1 || original != selected_target), point_blank)
 		if (!def_zone)
 			selected_target.visible_message(SPAN_NOTICE("\The [src] misses [selected_target] narrowly!"), visible_message_flags = (ismob(selected_target) ? NONE : LOCAL_MESSAGE))
@@ -1015,7 +1020,17 @@
 
 /obj/projectile/proc/process_homing() //may need speeding up in the future performance wise.
 	if(!homing_target)
+		homing = FALSE
+		homing_target = null
 		return FALSE
+
+	var/turf/target_turf = get_turf(homing_target)
+	var/turf/projectile_turf = get_turf(src)
+	if(!target_turf || !projectile_turf)
+		homing = FALSE
+		homing_target = null
+		return FALSE
+
 	var/datum/point/PT = RETURN_PRECISE_POINT(homing_target)
 	PT.x += clamp(homing_offset_x, 1, world.maxx)
 	PT.y += clamp(homing_offset_y, 1, world.maxy)
@@ -1023,7 +1038,7 @@
 	set_angle(Angle + clamp(angle, -homing_turn_speed, homing_turn_speed))
 
 /obj/projectile/proc/set_homing_target(atom/A)
-	if(!A || (!isturf(A) && !isturf(A.loc)))
+	if(!A || (isturf(A)))
 		return FALSE
 	homing = TRUE
 	homing_target = A

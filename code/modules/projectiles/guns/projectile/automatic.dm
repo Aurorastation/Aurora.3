@@ -1067,3 +1067,33 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 /obj/item/gun/projectile/automatic/tempestsmg/update_icon()
 	..()
 	icon_state = (ammo_magazine)? "tempestsmg" : "tempestsmg-empty"
+
+// EE Smart Guns
+/obj/item/gun/projectile/automatic/smart_smg
+	name = "\improper Whirlwind smart gun"
+	desc = "A smart submachinegun designed by Einstein Engines, with inbuilt IFF and guidance systems which pilot micromissile projectiles."
+	desc_extended = "The Whirlwind smart gun is a micromissile launcher in a submachinegun-style frame. It is the staple of Einstein Engines' firearms \
+	line, used by high-end corporate security and law enforcement around the Spur, where its guided micromissile munitions ensure accurate fire and \
+	minimal collateral. Its high-tech systems and ammunition make it a more expensive option though, and so it has carved out its own niche alongside \
+	Zavodskoi's more conventional armaments."
+
+	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
+	icon_state = "wt550" //placeholder
+	item_state = "wt550" //placeholder
+
+	w_class = WEIGHT_CLASS_NORMAL
+	caliber = "12mm missile"
+
+	origin_tech = list(TECH_COMBAT = 7, TECH_MATERIAL = 4, TECH_ILLEGAL = 1)
+	slot_flags = SLOT_BELT
+
+	ammo_type = /obj/item/ammo_casing/smartmicromissile
+	fire_sound = 'sound/weapons/gunshot/gunshot_pistol.ogg'
+	load_method = MAGAZINE
+
+	magazine_type = /obj/item/ammo_magazine/smart_smg
+	allowed_magazines = list(/obj/item/ammo_magazine/smart_smg)
+
+	can_suppress = FALSE
+	suppressor_x_offset = 10
+	suppressor_y_offset = -1

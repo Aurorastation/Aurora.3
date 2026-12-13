@@ -671,3 +671,36 @@
 		P.firer = src
 		P.fired_from = src
 		P.fire()
+
+// EE Smart Projectiles
+/obj/projectile/bullet/smartmicromissile
+	name = "micromissile"
+	damage = 30
+	armor_penetration = 15
+	homing_turn_speed = 8
+
+/obj/projectile/bullet/smartmicromissile/fire(angle, atom/direct_target)
+	var/atom/target = direct_target || original
+	if(target)
+		set_homing_target(target)
+	return ..()
+
+/obj/projectile/bullet/smartmicromissile/incendiary
+	damage = 20
+	armor_penetration = 0
+	incinerate = 4
+
+/obj/projectile/bullet/smartmicromissile/tracking
+	damage = 15
+	armor_penetration = 15
+	embed_chance = 60
+	shrapnel_type = /obj/item/implant/tracking
+
+/obj/projectile/bullet/smartmicromissile/tracking/do_embed(obj/item/organ/external/organ, datum/wound/supplied_wound)
+	. = ..(organ, supplied_wound)
+	if(.)
+		var/obj/item/implant/tracking/T = .
+		T.implanted = TRUE
+		T.imp_in = organ.owner
+		T.part = organ
+		LAZYADD(organ.implants, T)
