@@ -176,12 +176,17 @@
 	user.put_in_hands(src)
 
 /obj/item/communicator_landline/attack_hand(mob/user)
+	. = ..()
 	if(!user)
 		return FALSE
 	if(handpiece?.loc == src)
 		return take_handpiece(user)
 	to_chat(user, SPAN_NOTICE("The handpiece is already off the hook."))
 	return TRUE
+
+/// Cradle pickup is handled explicitly by mouse_drop_dragged(); clicks operate the handpiece.
+/obj/item/communicator_landline/try_pickup(mob/user)
+	return FALSE
 
 /// Using the receiver on its cradle hangs it up, including when it is still held.
 /obj/item/communicator_landline/attackby(obj/item/attacking_item, mob/user)
