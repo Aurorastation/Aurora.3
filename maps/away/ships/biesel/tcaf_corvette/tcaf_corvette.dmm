@@ -9,8 +9,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "ad" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -55,7 +54,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "aj" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -77,7 +76,6 @@
 /obj/item/binoculars{
 	pixel_y = 13
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
 "ao" = (
@@ -86,6 +84,16 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/turbolift/tcaf_corvette/tcaf_lift)
+"aq" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "at" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
@@ -98,8 +106,16 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
+"au" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
+	dir = 8
+	},
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped,
+/turf/space,
+/area/tcaf_corvette/exterior)
 "az" = (
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 9
@@ -116,23 +132,20 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/structure/machinery/light{
-	dir = 1;
-	name = "adjusted light fixture"
-	},
 /obj/effect/floor_decal/corner_wide/brown/full{
 	dir = 8
 	},
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "aB" = (
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cic)
 "aC" = (
@@ -191,7 +204,6 @@
 /area/shuttle/tcaf)
 "aO" = (
 /obj/effect/decal/cleanable/floor_damage/rust,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light/small/broken{
 	dir = 4
 	},
@@ -231,7 +243,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "aU" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -253,7 +265,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "aZ" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -276,7 +288,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "bb" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -286,8 +298,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "bc" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -333,7 +344,7 @@
 	pixel_x = -9;
 	pixel_y = 24
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/custodial)
 "bl" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -342,7 +353,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
 "bm" = (
@@ -374,15 +384,14 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "bs" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "bt" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -399,7 +408,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "bv" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -409,8 +418,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "by" = (
 /obj/structure/machinery/button/remote/blast_door{
@@ -421,7 +429,6 @@
 	name = "Fuel Storage Shutters"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
@@ -438,13 +445,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "bB" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "bC" = (
@@ -483,7 +489,6 @@
 	must_start_working = 1
 	},
 /obj/structure/table/reinforced/steel,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/flame/lighter{
 	pixel_y = 18;
 	pixel_x = 7
@@ -537,21 +542,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
 "bL" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "bN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 9
 	},
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "bR" = (
 /obj/structure/machinery/light/small{
@@ -565,7 +568,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "bS" = (
@@ -585,7 +587,6 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/floor_damage/rust,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/cargo_bay)
 "bT" = (
@@ -635,12 +636,18 @@
 	pixel_y = 3;
 	pixel_x = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/poster/lore/tcaf{
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
+"bW" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/black{
+	dir = 8
+	},
+/obj/structure/railing/mapped,
+/turf/simulated/floor,
+/area/tcaf_corvette/engine)
 "bY" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, brig"
@@ -663,7 +670,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "cc" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -676,7 +683,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/cargo_bay)
 "cg" = (
@@ -684,7 +690,7 @@
 /obj/structure/closet/crate/loot,
 /obj/item/target,
 /obj/item/target,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "ch" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -736,7 +742,6 @@
 	icon_state = "1-4"
 	},
 /obj/structure/cable/green,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/power/apc/super/south{
 	req_access = list(111)
 	},
@@ -746,7 +751,6 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "cs" = (
@@ -774,11 +778,13 @@
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "cw" = (
 /obj/structure/machinery/appliance/cooker/oven,
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/machinery/light/small{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "cx" = (
@@ -787,13 +793,8 @@
 	dir = 8;
 	must_start_working = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
-"cy" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
-/area/tcaf_corvette/hangar)
 "cz" = (
 /turf/simulated/wall/shuttle/legion,
 /area/tcaf_corvette/morgue)
@@ -811,7 +812,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "cI" = (
 /obj/structure/machinery/atmospherics/unary/engine,
@@ -853,7 +854,6 @@
 	pixel_x = 1;
 	pixel_y = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "cP" = (
@@ -862,7 +862,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "cR" = (
 /obj/structure/machinery/computer/shuttle_control/multi/lift/tcaf{
@@ -894,9 +894,8 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/target_stake,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "cZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/siphon/atmos{
@@ -920,10 +919,8 @@
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light{
-	dir = 1;
-	name = "adjusted light fixture"
+	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tcaf_corvette/hydroponics)
 "dc" = (
@@ -947,7 +944,7 @@
 /obj/structure/sign/poster/lore/tcaf2{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "dg" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -975,7 +972,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "dh" = (
 /obj/effect/floor_decal/corner/brown{
@@ -994,8 +991,7 @@
 /obj/structure/machinery/microscope{
 	pixel_y = 3
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "dm" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -1017,7 +1013,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "du" = (
@@ -1038,14 +1033,12 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "dB" = (
 /obj/structure/machinery/fabricator/autolathe/hacked,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light/small,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tcaf_corvette/workshop)
 "dG" = (
@@ -1063,8 +1056,7 @@
 	pixel_x = -9;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/custodial)
 "dM" = (
 /obj/structure/table/stone/marble,
@@ -1083,7 +1075,6 @@
 	pixel_y = 12;
 	pixel_x = -10
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "dN" = (
@@ -1103,7 +1094,6 @@
 /obj/structure/machinery/light/spot{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "dO" = (
@@ -1119,13 +1109,12 @@
 /obj/structure/sign/flag/biesel/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "dQ" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "dS" = (
@@ -1138,7 +1127,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "dU" = (
@@ -1167,8 +1155,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/spiderling_remains,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "dX" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -1196,7 +1183,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "dZ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black,
@@ -1208,23 +1195,6 @@
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
-"ea" = (
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/bed/stool/padded/brown{
-	dir = 8
-	},
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 9
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/white,
-/area/tcaf_corvette/messhall)
 "eb" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 6
@@ -1233,7 +1203,6 @@
 /obj/structure/machinery/computer/ship/navigation/terminal{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "ed" = (
@@ -1281,7 +1250,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/cargo_bay)
 "en" = (
 /obj/effect/floor_decal/corner_wide/brown/full{
@@ -1303,7 +1272,7 @@
 	name = "adjusted light fixture";
 	pixel_y = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "er" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -1329,7 +1298,6 @@
 /obj/structure/machinery/atmospherics/pipe/zpipe/down/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/open,
 /area/tcaf_corvette/engine)
 "ex" = (
@@ -1340,7 +1308,6 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/poster/engineering/bay_52{
 	pixel_y = 32
 	},
@@ -1355,7 +1322,7 @@
 	name = "sink";
 	pixel_x = 21
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "ez" = (
 /obj/structure/bed/stool/chair/office/dark{
@@ -1373,7 +1340,7 @@
 	weapon_id = "tcaf_autocannon"
 	},
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/autocannon)
 "eI" = (
 /obj/structure/cable/green{
@@ -1383,7 +1350,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/cargo_bay)
 "eK" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -1398,7 +1365,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "eS" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -1415,13 +1382,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/medical)
-"eU" = (
-/obj/effect/floor_decal/corner_wide/dark_blue{
-	dir = 9
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/central_lift)
 "eW" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 9
@@ -1450,7 +1410,6 @@
 /obj/item/reagent_containers/food/condiment/flour,
 /obj/item/reagent_containers/food/condiment/sugar,
 /obj/item/storage/box/fancy/vkrexi_swollen_organ,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
@@ -1465,12 +1424,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "fh" = (
@@ -1506,11 +1465,10 @@
 	icon_state = "0-8"
 	},
 /obj/structure/table/glass,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/chemical_dispenser/coffee{
 	pixel_y = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "fr" = (
 /obj/structure/machinery/alarm/south{
@@ -1532,7 +1490,6 @@
 /obj/item/toy/desk/fan{
 	pixel_x = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "fs" = (
@@ -1550,8 +1507,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "fC" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -1586,7 +1542,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "fE" = (
 /obj/effect/floor_decal/industrial/warning/corner{
@@ -1596,7 +1552,6 @@
 /obj/item/storage/toolbox/mechanical{
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "fG" = (
@@ -1658,8 +1613,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "fK" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
@@ -1681,15 +1635,13 @@
 /obj/vehicle/bike/speeder{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "fU" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 5
 	},
 /obj/structure/machinery/seed_storage/garden,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/hydroponics)
 "fW" = (
@@ -1711,7 +1663,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
@@ -1726,8 +1677,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "gb" = (
 /obj/structure/machinery/alarm/north{
@@ -1744,7 +1694,6 @@
 	pixel_x = -3;
 	pixel_y = -5
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
@@ -1760,8 +1709,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "ge" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -1771,8 +1719,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "gf" = (
 /obj/effect/floor_decal/corner_wide/brown/full{
@@ -1784,8 +1731,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "gg" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -1801,13 +1747,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "gj" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
@@ -1829,9 +1774,8 @@
 /obj/structure/machinery/alarm/south{
 	req_one_access = list(111)
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/weightlifter,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "gp" = (
 /obj/structure/machinery/power/apc/east{
@@ -1850,7 +1794,6 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
@@ -1891,7 +1834,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "gx" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -1905,20 +1848,27 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "gy" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/suit_cycler/offship/biesel,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/rubber,
 /area/tcaf_corvette/storage)
 "gz" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
+"gC" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped,
+/turf/space,
+/area/tcaf_corvette/exterior)
 "gF" = (
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external{
@@ -1928,12 +1878,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = 25
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "gG" = (
@@ -1957,7 +1907,7 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/crew)
 "gI" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -1966,7 +1916,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/autocannon)
 "gJ" = (
@@ -1996,7 +1945,6 @@
 "gM" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/undies_wardrobe,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/techfloor,
 /area/tcaf_corvette/crew)
 "gP" = (
@@ -2006,8 +1954,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "gQ" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
@@ -2016,7 +1963,6 @@
 	target_pressure = 15000
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "gR" = (
@@ -2037,15 +1983,13 @@
 	icon_state = "0-8"
 	},
 /obj/structure/bed/stool/chair/sofa/right/beige,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "gT" = (
 /obj/effect/floor_decal/industrial/arrow/yellow{
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -2088,7 +2032,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/cargo_bay)
 "hc" = (
 /turf/simulated/floor/reinforced/carbon_dioxide,
@@ -2103,8 +2047,7 @@
 	input_tag = "tcaf_cell_3_injection";
 	sensors = list("tcaf_cell_3_sensor"="Gas Sensor")
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "hf" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -2116,11 +2059,9 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/autocannon)
 "hk" = (
@@ -2135,7 +2076,7 @@
 "hm" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/cargo_receptacle,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "hn" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -2144,7 +2085,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "ho" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -2158,14 +2099,13 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "hp" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/portable_atmospherics/canister/empty/carbon_dioxide,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
@@ -2194,7 +2134,6 @@
 /obj/effect/floor_decal/industrial/loading/security{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/button/switch/crematorium{
 	_wifi_id = "tcaf_crema";
 	pixel_y = -21;
@@ -2205,7 +2144,6 @@
 "hF" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/vending/mredispenser,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "hK" = (
@@ -2233,8 +2171,7 @@
 /obj/structure/machinery/power/apc/north{
 	req_access = list(111)
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "hQ" = (
 /obj/structure/machinery/light{
@@ -2247,7 +2184,6 @@
 /obj/structure/machinery/papershredder{
 	pixel_x = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/magenta,
 /area/tcaf_corvette/captain)
 "hS" = (
@@ -2263,7 +2199,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "hW" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -2283,13 +2219,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "ia" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "ig" = (
 /obj/structure/machinery/computer/ship/sensors/terminal{
@@ -2303,8 +2239,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/warning/corner,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "in" = (
 /obj/effect/floor_decal/corner/brown/full{
@@ -2321,7 +2256,6 @@
 /obj/item/screwdriver{
 	pixel_y = -8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/stack/cable_coil/orange{
 	pixel_y = -10;
 	pixel_x = 9
@@ -2333,7 +2267,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/vending/hydronutrients,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/hydroponics)
 "ir" = (
@@ -2348,7 +2281,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "iw" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -2365,7 +2298,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "iz" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -2378,10 +2311,10 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_fore,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = 28
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "iD" = (
@@ -2407,7 +2340,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "iF" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
@@ -2444,14 +2377,13 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "iK" = (
 /obj/effect/floor_decal/corner_wide/brown/full{
 	dir = 4
 	},
 /obj/structure/machinery/seed_extractor,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/hydroponics)
 "iL" = (
@@ -2477,7 +2409,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "iQ" = (
@@ -2485,7 +2416,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "iR" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -2497,7 +2428,6 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -2509,13 +2439,12 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "iU" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/table/steel,
 /obj/item/flame/lighter/zippo/nralakk{
 	pixel_y = -12;
@@ -2525,12 +2454,11 @@
 	pixel_y = -8;
 	pixel_x = -8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/flashlight/lamp/lava/purple{
 	pixel_x = 7;
 	pixel_y = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "iV" = (
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/tcaf_shuttle{
@@ -2554,11 +2482,10 @@
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/loot,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/mesmetron,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "iY" = (
 /turf/simulated/floor/carpet/brown,
@@ -2570,7 +2497,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "je" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2597,7 +2524,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "jl" = (
 /obj/effect/floor_decal/industrial/warning/corner{
@@ -2614,10 +2541,6 @@
 /obj/effect/floor_decal/industrial/outline/medical/dark_green,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/medical)
-"jo" = (
-/obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/full,
-/area/tcaf_corvette/hangar)
 "js" = (
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Hydroponics Bay";
@@ -2635,7 +2558,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hydroponics)
 "jy" = (
 /obj/effect/floor_decal/industrial/outline/custodial,
@@ -2646,8 +2569,7 @@
 	dir = 4
 	},
 /obj/item/reagent_containers/glass/bucket,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/custodial)
 "jz" = (
 /obj/structure/cable/green{
@@ -2660,7 +2582,6 @@
 	pixel_y = 6;
 	pixel_x = -3
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/reagent_containers/food/drinks/drinkingglass/newglass/coffeecup/tcaf{
 	pixel_x = 10;
 	pixel_y = 7
@@ -2680,7 +2601,7 @@
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "jF" = (
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -2695,19 +2616,11 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "jK" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
-"jN" = (
-/obj/structure/machinery/portable_atmospherics/hydroponics,
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/gunmetal/full,
-/area/tcaf_corvette/hydroponics)
 "jO" = (
 /obj/structure/machinery/door/airlock/highsecurity{
 	dir = 8;
@@ -2716,7 +2629,6 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -2751,7 +2663,6 @@
 	pixel_x = -4;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "jZ" = (
@@ -2777,7 +2688,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "kd" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -2823,13 +2734,11 @@
 	pixel_y = 28;
 	pixel_x = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "kj" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/powered/pump/filled,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "kk" = (
@@ -2882,7 +2791,7 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "ku" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -2910,7 +2819,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "kF" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -2918,7 +2827,6 @@
 /obj/structure/machinery/alarm/west{
 	req_one_access = list(111)
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/rubber,
 /area/tcaf_corvette/storage)
 "kL" = (
@@ -2932,7 +2840,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "kT" = (
@@ -2942,8 +2849,7 @@
 /obj/structure/bed/stool/chair/sofa/left/beige{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "kU" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -2964,7 +2870,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "lc" = (
 /obj/structure/machinery/door/airlock/glass_command{
@@ -2990,7 +2896,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "le" = (
 /obj/structure/bed/stool/chair/office/light{
@@ -3007,7 +2913,7 @@
 	name = "adjusted light fixture";
 	pixel_y = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "lm" = (
 /obj/structure/cable/green{
@@ -3037,7 +2943,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
@@ -3071,7 +2977,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "lw" = (
@@ -3141,15 +3046,8 @@
 /area/shuttle/tcaf)
 "lL" = (
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
-"lM" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 6
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark,
-/area/tcaf_corvette/storage)
 "lP" = (
 /obj/effect/floor_decal/corner_wide/green{
 	dir = 4
@@ -3167,8 +3065,7 @@
 	pixel_y = -5;
 	pixel_x = -6
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "lS" = (
 /obj/effect/floor_decal/corner_wide/green{
@@ -3189,8 +3086,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "lU" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -3208,7 +3104,7 @@
 	dir = 8;
 	level = 2
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "lW" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -3218,11 +3114,21 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "lX" = (
 /turf/simulated/wall/shuttle/legion,
 /area/tcaf_corvette/brig)
+"lZ" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "md" = (
 /obj/structure/cable/green{
 	d1 = 4;
@@ -3296,7 +3202,7 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "mn" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -3330,14 +3236,13 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_fore,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/central_ring)
 "mw" = (
@@ -3407,19 +3312,24 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "mF" = (
 /obj/effect/floor_decal/corner_wide/dark_green/full,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/power/emitter{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
+"mG" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "mH" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
 	color = "#5F78A0";
@@ -3436,11 +3346,6 @@
 /obj/effect/map_effect/marker/access/req_one/tcaf,
 /turf/simulated/floor,
 /area/tcaf_corvette/freezer)
-"mI" = (
-/obj/effect/floor_decal/industrial/warning,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
-/area/tcaf_corvette/hangar)
 "mJ" = (
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external{
@@ -3457,9 +3362,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -32;
 	pixel_y = -25;
-	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "mL" = (
@@ -3478,7 +3381,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "mM" = (
@@ -3498,12 +3400,11 @@
 	pixel_y = 15;
 	pixel_x = -7
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/storage/box/janitorgloves{
 	pixel_x = 6;
 	pixel_y = 4
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/custodial)
 "mO" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -3518,7 +3419,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "mQ" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
@@ -3527,7 +3428,6 @@
 	target_pressure = 15000
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "mR" = (
@@ -3544,8 +3444,7 @@
 /obj/structure/bed/stool/chair/padded/beige{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "mT" = (
 /obj/structure/machinery/r_n_d/fabricator/mecha_part_fabricator{
@@ -3553,7 +3452,6 @@
 	req_access = list(111)
 	},
 /obj/effect/floor_decal/industrial/outline/operations,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
@@ -3566,7 +3464,7 @@
 /obj/structure/machinery/alarm/south{
 	req_one_access = list(111)
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "mV" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -3584,8 +3482,7 @@
 /obj/item/pen/red{
 	pixel_y = 7
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "mW" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -3597,8 +3494,7 @@
 	req_one_access = list(111);
 	pixel_y = 3
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "mX" = (
 /obj/effect/floor_decal/corner/brown{
@@ -3613,7 +3509,6 @@
 	pixel_y = 5;
 	pixel_x = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "mY" = (
@@ -3638,7 +3533,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/messhall)
 "mZ" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
@@ -3651,7 +3546,6 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
@@ -3663,11 +3557,10 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 4;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "ne" = (
@@ -3690,7 +3583,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "ng" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -3728,7 +3621,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "nn" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -3737,7 +3630,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "np" = (
 /obj/structure/machinery/door/airlock/hatch{
@@ -3749,7 +3642,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
@@ -3822,7 +3714,6 @@
 	pixel_y = 33;
 	pixel_x = 3
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/rubber,
 /area/tcaf_corvette/storage)
 "nG" = (
@@ -3845,7 +3736,6 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/floodlight{
 	dir = 8
 	},
@@ -3857,7 +3747,7 @@
 	pixel_y = 1;
 	pixel_x = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "nN" = (
 /obj/structure/table/rack,
@@ -3907,7 +3797,6 @@
 /obj/item/recharger_backpack/high,
 /obj/item/recharger_backpack/high,
 /obj/item/recharger_backpack/high,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/rig/combat/tcaf/equipped{
 	pixel_x = 3;
 	pixel_y = -4
@@ -3929,7 +3818,7 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/medical)
 "nS" = (
 /obj/structure/table/rack,
@@ -3958,11 +3847,10 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "nU" = (
 /obj/effect/decal/cleanable/floor_damage/rust,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/flora/pottedplant/subterranean,
 /turf/simulated/floor,
 /area/tcaf_corvette/cargo_bay)
@@ -3973,11 +3861,10 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "nY" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/table/steel,
 /obj/item/skrell_projector{
 	pixel_y = 3;
@@ -3999,20 +3886,20 @@
 	pixel_y = 5;
 	pixel_x = -7
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "ob" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 6
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "of" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/crate/freezer/rations,
 /obj/item/reagent_containers/food/snacks/koisbar,
 /obj/item/reagent_containers/food/snacks/koisbar,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "oh" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -4025,9 +3912,6 @@
 /obj/effect/shuttle_landmark/lift/tcaf_first_deck,
 /turf/simulated/floor/tiled/dark/full,
 /area/turbolift/tcaf_corvette/tcaf_lift)
-"ot" = (
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "ow" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/cable/green{
@@ -4059,7 +3943,6 @@
 /obj/structure/machinery/computer/ship/navigation/terminal{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/autocannon)
 "oE" = (
@@ -4074,7 +3957,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "oJ" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -4110,7 +3993,7 @@
 /obj/item/flag/biesel,
 /obj/item/flag/biesel,
 /obj/item/flag/biesel,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "oS" = (
 /obj/structure/curtain/open/shower,
@@ -4123,17 +4006,6 @@
 /obj/item/soap,
 /turf/simulated/floor/marble,
 /area/tcaf_corvette/washroom)
-"oU" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 9
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "oX" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
@@ -4153,7 +4025,7 @@
 /obj/structure/machinery/computer/guestpass{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "oZ" = (
 /obj/effect/floor_decal/corner_wide/dark_green{
@@ -4194,8 +4066,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "pk" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -4204,7 +4075,6 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/cargo_bay)
 "pm" = (
@@ -4212,15 +4082,13 @@
 	dir = 4;
 	_wifi_id = "tcaf_crema"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "pn" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "pp" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -4239,27 +4107,11 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/medical)
-"pt" = (
-/obj/effect/floor_decal/corner_wide/dark_blue/full{
-	dir = 8
-	},
-/obj/structure/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark,
-/area/tcaf_corvette/brig)
 "pw" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "pB" = (
 /obj/structure/ship_weapon_dummy,
@@ -4276,14 +4128,13 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_fore,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/central_ring)
 "pE" = (
@@ -4294,7 +4145,6 @@
 	req_access = list(111)
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "pF" = (
@@ -4308,14 +4158,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "pI" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/workshop)
@@ -4336,7 +4184,6 @@
 	target_pressure = 15000
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "pN" = (
@@ -4359,7 +4206,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/grauwolf)
@@ -4373,14 +4219,13 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "pR" = (
 /obj/structure/machinery/atmospherics/binary/circulator{
 	anchored = 1;
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "pV" = (
@@ -4410,8 +4255,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "qg" = (
 /obj/effect/floor_decal/corner_wide/brown/full,
@@ -4427,8 +4271,7 @@
 	dir = 5
 	},
 /obj/structure/flora/pottedplant/cherrytree,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "qh" = (
 /obj/structure/closet/secure_closet/guncabinet{
@@ -4452,7 +4295,6 @@
 /obj/item/ammo_magazine/a556/carbine,
 /obj/item/ammo_magazine/a556/carbine,
 /obj/item/ammo_magazine/a556/carbine/ap,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/gun/energy/blaster,
 /obj/item/gun/energy/blaster,
 /obj/item/gun/energy/blaster,
@@ -4485,7 +4327,6 @@
 	density = 0
 	},
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "qq" = (
@@ -4499,7 +4340,6 @@
 	pixel_y = 32
 	},
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "qr" = (
@@ -4522,7 +4362,6 @@
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "qx" = (
@@ -4545,7 +4384,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "qE" = (
 /obj/structure/machinery/door/airlock/external,
@@ -4554,11 +4393,9 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "qG" = (
@@ -4585,7 +4422,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "qI" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -4622,7 +4459,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "qO" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -4638,7 +4475,8 @@
 	dir = 5
 	},
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/obj/structure/railing/mapped,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "qW" = (
 /obj/structure/table/stone/marble,
@@ -4653,7 +4491,6 @@
 	pixel_x = 7;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "qX" = (
@@ -4683,12 +4520,12 @@
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor,
@@ -4706,7 +4543,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "rb" = (
 /obj/effect/floor_decal/corner/brown{
@@ -4714,7 +4551,6 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/telecomms/allinone/ship,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "rc" = (
@@ -4726,7 +4562,6 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
 "rg" = (
@@ -4760,7 +4595,8 @@
 	dir = 9
 	},
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/obj/structure/railing/mapped,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "rw" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -4769,7 +4605,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "rB" = (
 /obj/structure/machinery/atmospherics/omni/mixer{
@@ -4780,7 +4616,6 @@
 	tag_south_con = 0.6
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "rD" = (
@@ -4806,7 +4641,6 @@
 	pixel_x = 7;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/storage/box/masks{
 	pixel_x = -5;
 	pixel_y = 2
@@ -4819,7 +4653,6 @@
 	name = "Connectors to Cold Loop"
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "rI" = (
@@ -4838,7 +4671,6 @@
 /obj/structure/bed/stool/padded/brown{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "rJ" = (
@@ -4876,13 +4708,13 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "rU" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 10
 	},
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "rV" = (
 /obj/structure/cable/green{
@@ -4930,7 +4762,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "se" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -4939,7 +4771,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
@@ -4951,12 +4782,11 @@
 	dir = 4
 	},
 /obj/structure/bed/stool/chair/sofa/corner/convex/beige,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/eightball{
 	pixel_x = -2;
 	pixel_y = -7
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "sl" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -4966,11 +4796,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "sm" = (
@@ -4992,10 +4821,12 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27
 	},
 /obj/structure/cable/green{
@@ -5009,7 +4840,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "sy" = (
@@ -5022,17 +4852,14 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "sC" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light,
 /obj/structure/machinery/suit_cycler/offship/biesel,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/rubber,
 /area/tcaf_corvette/storage)
 "sE" = (
@@ -5052,8 +4879,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "sK" = (
 /turf/simulated/wall/shuttle/legion,
@@ -5066,7 +4892,6 @@
 	req_access = list(111)
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "sO" = (
@@ -5079,8 +4904,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "sV" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -5097,7 +4921,7 @@
 	pixel_y = 6;
 	pixel_x = 6
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "sW" = (
 /obj/structure/machinery/atmospherics/unary/outlet_injector{
@@ -5116,9 +4940,8 @@
 	name = "Cargo Bay Storage"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "td" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -5141,7 +4964,6 @@
 	name = "tcaf_corvette_co2";
 	master_tag = "tcaf_corvette_co2"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "tj" = (
@@ -5154,7 +4976,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "tm" = (
@@ -5166,8 +4987,7 @@
 	pixel_y = 3;
 	pixel_x = -5
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "tp" = (
 /obj/structure/bed/stool/chair/wood{
@@ -5213,7 +5033,6 @@
 /obj/structure/machinery/alarm/south{
 	req_one_access = list(111)
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/hydroponics)
 "tx" = (
@@ -5237,13 +5056,6 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /turf/simulated/floor/marble,
 /area/tcaf_corvette/washroom)
-"tA" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
-/area/tcaf_corvette/hangar)
 "tC" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 9
@@ -5260,7 +5072,6 @@
 	pixel_x = 5;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "tH" = (
@@ -5292,7 +5103,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/autocannon)
@@ -5321,7 +5131,7 @@
 /obj/structure/sign/flag/biesel/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "tX" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -5334,8 +5144,7 @@
 /obj/vehicle/bike/speeder{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "tZ" = (
 /obj/structure/table/glass,
@@ -5343,7 +5152,6 @@
 	pixel_y = 5;
 	pixel_x = -16
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/magenta,
 /area/tcaf_corvette/captain)
 "uc" = (
@@ -5359,7 +5167,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "ud" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -5368,8 +5176,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "uf" = (
 /obj/structure/cable/green{
@@ -5382,13 +5189,11 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/techfloor,
 /area/tcaf_corvette/crew)
 "ug" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "uh" = (
@@ -5405,7 +5210,6 @@
 /area/tcaf_corvette/engineering)
 "uk" = (
 /obj/structure/machinery/appliance/cooker/stove,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "um" = (
@@ -5424,15 +5228,14 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/port_small_aft,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "uq" = (
@@ -5444,7 +5247,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "ut" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -5452,7 +5255,6 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "uw" = (
@@ -5475,7 +5277,6 @@
 	must_start_working = 1
 	},
 /obj/structure/closet/crate/drop,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/robotanalyzer,
 /obj/item/stack/cable_coil/orange,
 /obj/item/stack/cable_coil/orange,
@@ -5500,13 +5301,23 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/washroom)
+"uD" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
+	dir = 8
+	},
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "uE" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "uG" = (
 /obj/effect/step_trigger/teleporter,
@@ -5519,11 +5330,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "uI" = (
@@ -5542,10 +5352,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "uO" = (
@@ -5562,7 +5372,6 @@
 	pixel_y = 6;
 	pixel_x = 7
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
 "uP" = (
@@ -5574,12 +5383,12 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -32
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "uQ" = (
@@ -5590,7 +5399,6 @@
 /area/space)
 "uR" = (
 /obj/structure/machinery/smartfridge/foodheater,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "uW" = (
@@ -5613,7 +5421,6 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/light/small,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/central_ring)
 "uZ" = (
@@ -5654,7 +5461,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "vp" = (
 /obj/structure/table/rack,
@@ -5688,8 +5495,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "vt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -5701,9 +5507,8 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "vv" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -5711,7 +5516,6 @@
 	dir = 4;
 	pixel_x = -21
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/spiderling_remains,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
@@ -5726,8 +5530,7 @@
 /obj/vehicle/bike/speeder{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "vy" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -5746,8 +5549,7 @@
 /obj/structure/machinery/papershredder{
 	pixel_x = 7
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "vB" = (
 /obj/structure/machinery/atmospherics/unary/engine,
@@ -5763,7 +5565,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "vE" = (
@@ -5778,7 +5579,6 @@
 	dir = 4;
 	id = "tcaf_engine_storage"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "vH" = (
@@ -5792,7 +5592,7 @@
 	pixel_y = 9
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "vN" = (
 /obj/structure/machinery/door/airlock/external{
@@ -5801,7 +5601,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "vO" = (
@@ -5816,7 +5615,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "vR" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -5837,10 +5636,8 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -24;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "vY" = (
@@ -5854,7 +5651,6 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced/steel,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/storage/toolbox/mechanical{
 	pixel_y = 13
 	},
@@ -5882,7 +5678,6 @@
 /obj/structure/machinery/computer/ship/navigation/terminal{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
 "wf" = (
@@ -5894,7 +5689,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "wg" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -5906,7 +5701,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "wj" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -5931,8 +5726,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "wn" = (
 /obj/structure/machinery/door/airlock/medical{
@@ -5942,19 +5736,18 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/medical)
 "wp" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "wt" = (
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/flag/biesel,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "wu" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/red{
@@ -5981,7 +5774,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "wB" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -5994,7 +5787,6 @@
 	anchored = 1;
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "wG" = (
@@ -6012,7 +5804,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "wI" = (
 /obj/structure/machinery/bodyscanner,
@@ -6026,8 +5818,7 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "wN" = (
 /obj/effect/floor_decal/corner_wide/blue/full{
@@ -6067,7 +5858,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 32;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_aft,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -6076,19 +5866,6 @@
 "wW" = (
 /turf/simulated/floor/carpet/magenta,
 /area/tcaf_corvette/captain)
-"wX" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 10
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
-	dir = 8
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/gridded,
-/area/tcaf_corvette/engine)
 "xa" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
@@ -6104,11 +5881,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "xd" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "xf" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -6118,8 +5895,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "xh" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -6144,7 +5920,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/grauwolf)
 "xm" = (
@@ -6152,18 +5927,8 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
-"xo" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 9
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "xp" = (
 /obj/structure/ship_weapon_dummy,
 /turf/simulated/floor/reinforced,
@@ -6204,11 +5969,10 @@
 	pixel_x = 8;
 	pixel_y = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(111)
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "xE" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -6219,7 +5983,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "xF" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -6247,7 +6011,6 @@
 	pixel_y = 15
 	},
 /obj/structure/curtain/open/bed,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/techfloor,
 /area/tcaf_corvette/crew)
 "xI" = (
@@ -6271,7 +6034,6 @@
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "xP" = (
@@ -6281,7 +6043,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "xX" = (
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
@@ -6289,7 +6051,6 @@
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "yc" = (
@@ -6299,7 +6060,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "ye" = (
@@ -6314,13 +6074,12 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "yk" = (
 /obj/structure/ship_weapon_dummy/barrel,
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/grauwolf)
 "yl" = (
 /obj/structure/table/reinforced/steel,
@@ -6334,7 +6093,6 @@
 /obj/item/sticker/flagpole/biesel/gibson{
 	pixel_x = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/eftpos,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
@@ -6348,7 +6106,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
@@ -6367,7 +6124,6 @@
 	pixel_y = -38;
 	pixel_x = 3
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/rubber,
 /area/tcaf_corvette/storage)
 "yp" = (
@@ -6377,7 +6133,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "yt" = (
@@ -6391,8 +6146,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "yu" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -6409,7 +6163,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "yx" = (
 /obj/structure/cable/green{
@@ -6427,7 +6181,7 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "yy" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -6457,24 +6211,8 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
-"yG" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
-/area/tcaf_corvette/hangar)
-"yH" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 5
-	},
-/obj/structure/railing/mapped{
-	dir = 1
-	},
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "yJ" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, combustible storage"
@@ -6501,20 +6239,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
-"yU" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 6
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "yV" = (
 /obj/structure/machinery/recharger/wallcharger{
@@ -6533,7 +6258,6 @@
 	},
 /obj/item/radio/intercom/expedition/north,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
 "yW" = (
@@ -6543,7 +6267,6 @@
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /mob/living/heavy_vehicle/premade/ripley/loader/tcaf{
 	dir = 1
 	},
@@ -6567,15 +6290,14 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "zc" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "zn" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -6585,7 +6307,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "zp" = (
 /obj/structure/cable/green{
@@ -6624,7 +6346,6 @@
 	name = "Fuel Injection Pump";
 	target_pressure = 15000
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "zx" = (
@@ -6640,7 +6361,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "zA" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -6650,12 +6371,11 @@
 	dir = 8;
 	must_start_working = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "zB" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/table/rack/folding_table,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/ship_ammunition/grauwolf_probe{
 	pixel_y = 3
 	},
@@ -6694,7 +6414,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "zE" = (
 /obj/structure/machinery/power/apc/north{
@@ -6706,7 +6426,6 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/techfloor,
 /area/tcaf_corvette/crew)
 "zF" = (
@@ -6716,7 +6435,6 @@
 /obj/structure/machinery/atmospherics/portables_connector/aux,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "zL" = (
@@ -6737,7 +6455,7 @@
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/medical)
 "zM" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -6759,7 +6477,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "zR" = (
 /obj/structure/machinery/door/airlock/highsecurity{
@@ -6769,7 +6487,6 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -6793,7 +6510,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/grauwolf)
 "zV" = (
@@ -6821,8 +6537,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Aa" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -6834,8 +6549,7 @@
 /obj/structure/machinery/computer/guestpass{
 	pixel_x = -32
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ac" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -6847,9 +6561,8 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -6;
-	dir = 8
+	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "Ak" = (
@@ -6863,7 +6576,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Al" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -6874,7 +6587,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Am" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -6892,7 +6605,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "An" = (
 /obj/structure/cable/green{
@@ -6910,7 +6623,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
@@ -6939,14 +6651,14 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/morgue)
 "At" = (
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Hydroponics Bay"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hydroponics)
 "Au" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -6955,8 +6667,7 @@
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Ax" = (
 /obj/structure/bed/stool/chair/office/bridge/legion{
@@ -6967,11 +6678,9 @@
 /area/tcaf_corvette/captain)
 "Az" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "AF" = (
@@ -7008,7 +6717,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "AJ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7024,7 +6733,7 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "AS" = (
 /obj/structure/table/standard,
@@ -7051,7 +6760,7 @@
 "AV" = (
 /obj/structure/ship_weapon_dummy/barrel,
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/autocannon)
 "AX" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7083,7 +6792,6 @@
 	pixel_y = -1;
 	pixel_x = -7
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "Bg" = (
@@ -7102,7 +6810,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Bk" = (
 /obj/structure/closet/secure_closet/guncabinet{
@@ -7157,7 +6865,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Bt" = (
@@ -7179,7 +6886,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/autocannon)
 "BB" = (
@@ -7212,7 +6918,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/autocannon)
 "BM" = (
@@ -7220,10 +6925,9 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "BP" = (
@@ -7248,7 +6952,6 @@
 	pixel_y = 11;
 	pixel_x = -6
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/folder/yellow{
 	pixel_x = -7;
 	pixel_y = -11
@@ -7282,7 +6985,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "Cb" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -7294,7 +6997,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "Cc" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -7307,8 +7010,7 @@
 /obj/structure/railing/mapped{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Cg" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -7317,7 +7019,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ch" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -7333,14 +7035,13 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Cm" = (
 /obj/effect/decal/fake_object{
 	desc = "Climb it to reach higher places!";
 	name = "ladder"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tcaf_corvette/workshop)
 "Cu" = (
@@ -7367,7 +7068,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Cy" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -7376,15 +7077,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "CA" = (
 /turf/simulated/wall/r_wall,
-/area/tcaf_corvette/engine)
-"CC" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "CE" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -7399,7 +7095,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "CF" = (
 /obj/structure/ship_weapon_dummy/barrel,
@@ -7423,7 +7119,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/messhall)
 "CI" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7440,7 +7136,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "CN" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -7472,14 +7168,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "CX" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "CY" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -7488,20 +7183,19 @@
 /obj/structure/sign/poster/civilian/bay_51{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "Da" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 10
 	},
 /obj/structure/machinery/biogenerator,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/hydroponics)
 "Dd" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Dg" = (
 /obj/effect/floor_decal/corner_wide/dark_green{
@@ -7522,13 +7216,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
 	dir = 1
 	},
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "Dl" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "Dm" = (
 /obj/effect/floor_decal/corner_wide/green{
@@ -7563,7 +7257,6 @@
 	dir = 4
 	},
 /obj/structure/table/wood,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/synthesized_instrument/guitar{
 	pixel_y = 22;
 	pixel_x = 2
@@ -7576,7 +7269,7 @@
 	pixel_x = 7;
 	pixel_y = 3
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "Ds" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
@@ -7590,10 +7283,10 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/port_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "Dv" = (
@@ -7608,7 +7301,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "DB" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -7622,8 +7315,7 @@
 /obj/structure/bed/stool/chair/padded/beige{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "DM" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -7636,7 +7328,7 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "DQ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7663,8 +7355,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "Eb" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7686,7 +7377,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Ej" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -7740,7 +7431,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "En" = (
 /turf/simulated/wall/shuttle/legion,
@@ -7787,7 +7478,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "EA" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -7807,17 +7498,16 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/flag/zora/large/west{
 	pixel_x = -32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "EE" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "EG" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7835,7 +7525,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "EL" = (
@@ -7848,7 +7537,6 @@
 	},
 /obj/structure/railing/mapped,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/ridged,
 /area/tcaf_corvette/cic)
 "EN" = (
@@ -7861,14 +7549,13 @@
 /obj/structure/machinery/computer/guestpass{
 	pixel_x = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "EP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
 /obj/effect/decal/cleanable/floor_damage/broken4,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "ER" = (
@@ -7876,7 +7563,7 @@
 	dir = 10
 	},
 /obj/structure/railing/mapped,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "ES" = (
 /obj/effect/landmark/entry_point/port{
@@ -7893,7 +7580,6 @@
 	},
 /obj/structure/machinery/computer/ship/helm/terminal,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
@@ -7909,7 +7595,6 @@
 /obj/item/ammo_casing/peac,
 /obj/item/ammo_casing/peac/shrapnel,
 /obj/item/ammo_casing/peac/he,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/storage)
 "Fd" = (
@@ -7919,7 +7604,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "Fe" = (
 /obj/structure/machinery/door/airlock/external,
@@ -7927,29 +7612,19 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Ff" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/storage)
 "Fh" = (
 /obj/structure/platform,
 /obj/structure/machinery/computer/ship/navigation/terminal,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
-"Fi" = (
-/obj/effect/floor_decal/corner_wide/dark_blue{
-	dir = 9
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/central_ring)
 "Fk" = (
 /obj/effect/landmark/entry_point/fore{
 	name = "fore, hangar fore"
@@ -7973,14 +7648,7 @@
 /obj/item/flame/candle{
 	pixel_x = -9
 	},
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
-"Fo" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 6
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Fq" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7993,11 +7661,10 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "Fu" = (
@@ -8005,7 +7672,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "Fv" = (
 /obj/structure/cable/green{
@@ -8020,13 +7687,13 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "Fy" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 6
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "FA" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -8076,11 +7743,11 @@
 /obj/item/storage/box/autoinjectors,
 /obj/item/storage/box/inhalers_auto,
 /obj/item/storage/box/syringes,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/medical)
 "FF" = (
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/grauwolf)
 "FG" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
@@ -8100,7 +7767,6 @@
 "FI" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/vending/cigarette,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "FL" = (
@@ -8110,11 +7776,19 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/target_stake,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
+"FO" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "FR" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -8180,7 +7854,6 @@
 	pixel_x = 14;
 	pixel_y = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/spacecash/c50{
 	pixel_y = 8;
 	pixel_x = -4
@@ -8196,19 +7869,8 @@
 /obj/structure/sign/flag/portantillia/large/south{
 	pixel_y = -32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
-"Gi" = (
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
-	dir = 8
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark/full,
-/area/tcaf_corvette/central_ring)
 "Gk" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled/gridded,
@@ -8231,7 +7893,6 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/ridged,
 /area/tcaf_corvette/cic)
 "Gp" = (
@@ -8259,7 +7920,6 @@
 	},
 /obj/structure/machinery/computer/ship/engines/terminal,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
 "Gu" = (
@@ -8280,17 +7940,15 @@
 	must_start_working = 1
 	},
 /obj/structure/flora/pottedplant/fernovergrown,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/flag/valkyrie/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "Gy" = (
 /obj/structure/platform,
 /obj/structure/machinery/computer/ship/sensors/terminal,
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
 "Gz" = (
@@ -8307,7 +7965,7 @@
 	input_tag = "tcaf_cell_2_injection";
 	sensors = list("tcaf_cell_2_sensor"="Gas Sensor")
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "GF" = (
 /obj/structure/closet/crate/secure/tcaf{
@@ -8328,7 +7986,7 @@
 /obj/item/contraband/poster/lore/tcaf,
 /obj/item/contraband/poster/lore/tcaf2,
 /obj/item/contraband/poster/lore/tcaf2,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "GI" = (
 /obj/effect/floor_decal/industrial/warning,
@@ -8349,7 +8007,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/autocannon)
 "GP" = (
@@ -8360,7 +8017,6 @@
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /mob/living/heavy_vehicle/premade/combat/tcaf,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/workshop)
 "GT" = (
@@ -8377,14 +8033,13 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "GY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 5
 	},
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "Ha" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -8394,8 +8049,7 @@
 /obj/vehicle/bike/speeder{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "Hb" = (
 /obj/structure/cable/green{
@@ -8426,7 +8080,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Hh" = (
 /obj/effect/landmark/entry_point/port{
@@ -8438,7 +8092,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/medical)
 "Hm" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -8459,7 +8113,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ho" = (
 /obj/structure/machinery/body_scanconsole{
@@ -8491,15 +8145,13 @@
 	dir = 5
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Hv" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Hw" = (
@@ -8507,7 +8159,7 @@
 	name = "Kitchen"
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hydroponics)
 "Hx" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -8535,8 +8187,7 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "HC" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -8545,10 +8196,9 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/hangar)
 "HD" = (
@@ -8579,7 +8229,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "HK" = (
 /obj/effect/floor_decal/corner_wide/green{
@@ -8614,7 +8264,6 @@
 /obj/item/clothing/accessory/temperature/volcano,
 /obj/item/clothing/accessory/dominia,
 /obj/item/deck/tarot/nonnralakk,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/clothing/accessory/scarf{
 	color = "#4D6857"
 	},
@@ -8679,7 +8328,7 @@
 	color = "#554444"
 	},
 /obj/item/gamehelm/black,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "HU" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -8688,7 +8337,6 @@
 /obj/structure/sign/securearea{
 	pixel_y = 32
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/table/steel,
 /obj/item/reagent_containers/food/drinks/bottle/small/midynhr_water{
 	pixel_y = 17;
@@ -8704,7 +8352,7 @@
 /obj/item/deck/tarot/adhomai{
 	pixel_x = -6
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "HW" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -8713,7 +8361,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "HY" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -8722,7 +8370,7 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "HZ" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -8731,7 +8379,7 @@
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(111)
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ib" = (
 /obj/structure/machinery/alarm/freezer/south{
@@ -8761,7 +8409,6 @@
 	id = "tcaf_igniter";
 	pixel_y = 26
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "Ij" = (
@@ -8789,7 +8436,6 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "In" = (
@@ -8801,8 +8447,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Iq" = (
 /obj/effect/landmark/entry_point/port{
@@ -8823,8 +8468,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Iu" = (
 /obj/structure/machinery/power/generator{
@@ -8833,7 +8477,6 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Iw" = (
@@ -8877,7 +8520,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "IF" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -8892,7 +8535,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "IK" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -8906,7 +8549,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "IP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
@@ -8921,7 +8564,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "IW" = (
 /obj/effect/shuttle_landmark/tcaf_corvette/nav1,
@@ -8931,7 +8574,6 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/grauwolf)
 "IY" = (
@@ -8955,14 +8597,13 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -29;
 	pixel_y = 9;
-	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/tcaf)
 "IZ" = (
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/ship_weapon_dummy,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/autocannon)
 "Je" = (
 /obj/effect/floor_decal/industrial/outline/operations,
@@ -9016,7 +8657,7 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "Jj" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9035,7 +8676,7 @@
 	dir = 1;
 	pixel_y = 29
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Jo" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -9046,15 +8687,14 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_aft,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Jq" = (
@@ -9062,7 +8702,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Jr" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9077,7 +8717,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Js" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9086,7 +8726,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ju" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9102,15 +8742,14 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Jv" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 6
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Jw" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
@@ -9134,7 +8773,7 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "JE" = (
 /obj/structure/cable/green{
@@ -9152,7 +8791,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
@@ -9172,7 +8810,7 @@
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "JK" = (
 /turf/unsimulated/wall/fakepdoor,
@@ -9200,7 +8838,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/mucus,
 /obj/effect/decal/cleanable/floor_damage/rust,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -9231,7 +8868,7 @@
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "Ki" = (
 /obj/effect/landmark/entry_point/port{
@@ -9282,7 +8919,7 @@
 /area/shuttle/tcaf)
 "Km" = (
 /obj/effect/floor_decal/corner_wide/dark_blue,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ko" = (
 /obj/effect/landmark/entry_point/aft{
@@ -9290,26 +8927,16 @@
 	},
 /turf/simulated/wall/shuttle/legion,
 /area/tcaf_corvette/cargo_bay)
-"Kq" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 9
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "Ks" = (
 /obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/machinery/vending/zora,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "Ku" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Kv" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -9328,7 +8955,6 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/shieldwallgen,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
@@ -9369,8 +8995,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
 /obj/item/storage/bag/inflatable/emergency,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "KI" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
@@ -9389,7 +9014,6 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "KN" = (
@@ -9406,7 +9030,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/spiderling_remains,
 /turf/simulated/floor,
 /area/tcaf_corvette/grauwolf)
@@ -9420,7 +9043,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/custodial)
 "KQ" = (
 /turf/simulated/wall/shuttle/legion,
@@ -9433,7 +9056,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "KV" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -9458,7 +9081,6 @@
 	pixel_x = 2;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
 "Lb" = (
@@ -9524,8 +9146,7 @@
 	pixel_x = 5;
 	pixel_y = 22
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "Lq" = (
 /obj/structure/machinery/atmospherics/pipe/tank{
@@ -9546,7 +9167,6 @@
 	pixel_y = -12;
 	pixel_x = 3
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "Lt" = (
@@ -9572,7 +9192,6 @@
 	pixel_x = 17;
 	pixel_y = 12
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "Lu" = (
@@ -9590,7 +9209,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "Lv" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9599,7 +9218,7 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Lw" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9608,7 +9227,7 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Lx" = (
 /obj/structure/cable/green{
@@ -9630,7 +9249,6 @@
 /obj/structure/bed/stool/padded/brown{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "LA" = (
@@ -9646,7 +9264,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "LB" = (
 /obj/structure/machinery/door/blast/regular/open{
@@ -9670,7 +9288,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/cargo_bay)
 "LF" = (
 /obj/structure/closet/secure_closet/guncabinet{
@@ -9691,7 +9309,6 @@
 /obj/item/deployable_kit/legion_barrier,
 /obj/item/deployable_kit/legion_turret,
 /obj/item/deployable_kit/legion_turret,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/storage)
 "LH" = (
@@ -9708,7 +9325,6 @@
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/machinery/mech_recharger,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /mob/living/heavy_vehicle/premade/ripley/loader/tcaf,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/workshop)
@@ -9733,7 +9349,6 @@
 	dir = 4
 	},
 /obj/structure/table/reinforced/steel,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/reagent_containers/food/drinks/flask/barflask{
 	pixel_y = 10;
 	pixel_x = -7
@@ -9770,8 +9385,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/custodial)
 "LX" = (
 /obj/structure/machinery/atmospherics/unary/engine,
@@ -9794,8 +9408,16 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
+"Mi" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
+/turf/space,
+/area/tcaf_corvette/exterior)
 "Ml" = (
 /obj/structure/table/wood,
 /obj/item/storage/box/fancy/cigarettes/cigar{
@@ -9847,7 +9469,6 @@
 /obj/structure/noticeboard{
 	pixel_y = 32
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
@@ -9864,7 +9485,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Mq" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -9876,25 +9497,18 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Mu" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 9
 	},
+/obj/structure/railing/mapped,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Mv" = (
 /turf/template_noop,
 /area/space)
-"Mw" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
-/area/tcaf_corvette/hangar)
 "Mx" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
 	dir = 8
@@ -9902,12 +9516,11 @@
 /obj/structure/sign/securearea{
 	pixel_y = 32
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Mz" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -9919,8 +9532,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "MA" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -9952,8 +9564,15 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
+"MC" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "MF" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/structure/machinery/alarm/south{
@@ -9970,7 +9589,6 @@
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/dispenser/oxygen,
 /obj/structure/machinery/light,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/storage)
 "MI" = (
@@ -9981,7 +9599,7 @@
 	dir = 8;
 	level = 2
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "MK" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -9990,7 +9608,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "MP" = (
 /obj/structure/machinery/light,
@@ -10008,8 +9626,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "MS" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -10018,7 +9635,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "MX" = (
 /obj/structure/cable/green{
@@ -10031,11 +9648,10 @@
 	dir = 5
 	},
 /obj/structure/bed/stool/chair/sofa/beige,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/flag/newgibson/large/north{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "MZ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -10044,13 +9660,6 @@
 /obj/structure/ship_weapon_dummy,
 /turf/simulated/floor/reinforced,
 /area/tcaf_corvette/autocannon)
-"Nc" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor,
-/area/tcaf_corvette/engine)
 "Ne" = (
 /turf/simulated/wall/shuttle/legion,
 /area/tcaf_corvette/central_ring)
@@ -10073,11 +9682,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/tcaf)
-"Nj" = (
-/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging,
-/obj/effect/map_effect/perma_light/starlight/wide,
-/turf/simulated/open/airless,
-/area/tcaf_corvette/exterior)
 "Np" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -10098,7 +9702,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 5
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Nx" = (
@@ -10116,7 +9719,6 @@
 /area/tcaf_corvette/workshop)
 "NA" = (
 /obj/effect/floor_decal/corner/brown,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "NB" = (
@@ -10131,7 +9733,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "ND" = (
 /obj/structure/cable/green{
@@ -10145,7 +9747,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "NF" = (
 /obj/effect/floor_decal/corner_wide/brown/full{
@@ -10160,23 +9762,20 @@
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(111)
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "NO" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "NP" = (
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/autocannon)
 "NQ" = (
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/vending/overloaders,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
@@ -10187,7 +9786,6 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/item/reagent_containers/food/drinks/bottle/whiskey,
 /obj/structure/closet/crate,
 /obj/item/reagent_containers/food/drinks/bottle/vodka,
@@ -10241,7 +9839,7 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing/mapped,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Oe" = (
@@ -10252,8 +9850,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Of" = (
 /obj/structure/machinery/hologram/holopad/long_range,
@@ -10269,15 +9866,13 @@
 /area/tcaf_corvette/cic)
 "Oh" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/machinery/light{
-	dir = 1;
-	name = "adjusted light fixture"
-	},
 /obj/structure/table/rack,
 /obj/item/material/hatchet,
 /obj/item/material/minihoe,
 /obj/item/wirecutters/clippers,
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/hydroponics)
 "Ok" = (
@@ -10285,7 +9880,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "Ol" = (
@@ -10296,7 +9890,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/light/small,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/oil,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
@@ -10319,13 +9912,13 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "Oq" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 6
 	},
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/exterior)
 "Or" = (
 /obj/structure/cable/green{
@@ -10339,7 +9932,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor,
 /area/tcaf_corvette/central_ring)
 "Os" = (
@@ -10350,11 +9943,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/stool/padded/purple{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "OB" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -10372,8 +9964,7 @@
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "OC" = (
 /obj/effect/floor_decal/corner_wide/dark_green{
@@ -10394,7 +9985,6 @@
 	req_access = list(111)
 	},
 /obj/structure/cable/green,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/clothing/glasses/welding,
 /obj/item/clothing/glasses/welding,
 /obj/item/gun/energy/plasmacutter{
@@ -10454,7 +10044,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "OQ" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -10477,8 +10067,7 @@
 	pixel_x = -1;
 	pixel_y = 2
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "OT" = (
 /obj/structure/bed/stool/chair/office/bridge/legion,
@@ -10492,8 +10081,7 @@
 /obj/vehicle/bike/speeder{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "OY" = (
 /obj/structure/table/standard,
@@ -10531,7 +10119,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "Pj" = (
 /obj/structure/machinery/door/airlock/glass{
@@ -10540,7 +10128,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "Pk" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -10557,12 +10145,10 @@
 /obj/structure/machinery/atmospherics/portables_connector/aux,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Pr" = (
 /obj/structure/machinery/appliance/cooker/fryer,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "Ps" = (
@@ -10571,9 +10157,15 @@
 	},
 /obj/structure/machinery/vending/dinnerware,
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
+"Px" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "Py" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
@@ -10594,9 +10186,18 @@
 	pixel_x = 4
 	},
 /obj/structure/machinery/light/small,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
+"PC" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
+	dir = 8
+	},
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "PD" = (
 /turf/simulated/wall/shuttle/legion,
 /area/tcaf_corvette/freezer)
@@ -10605,7 +10206,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/tiled/dark/full/airless,
 /area/tcaf_corvette/engine)
 "PT" = (
 /obj/structure/machinery/hologram/holopad/long_range,
@@ -10630,7 +10231,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "PV" = (
 /obj/structure/cable/green{
@@ -10643,7 +10244,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/captain)
 "Qb" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black,
@@ -10666,8 +10267,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "Qd" = (
 /obj/structure/machinery/light/small{
@@ -10685,7 +10285,6 @@
 /obj/item/clothing/head/helmet/pilot/tcaf{
 	pixel_y = -6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
 "Qe" = (
@@ -10702,7 +10301,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/grauwolf)
 "Qf" = (
@@ -10710,12 +10308,11 @@
 	dir = 1
 	},
 /obj/item/storage/briefcase/crimekit,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/drop/grey,
 /obj/item/autopsy_scanner,
 /obj/item/ipc_tag_scanner,
 /obj/effect/floor_decal/industrial/outline/security,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/forensics)
 "Qi" = (
 /obj/effect/floor_decal/corner_wide/blue/full{
@@ -10813,7 +10410,7 @@
 /area/shuttle/tcaf)
 "QA" = (
 /obj/effect/floor_decal/corner_wide/brown,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "QC" = (
 /obj/structure/machinery/light/small{
@@ -10831,7 +10428,6 @@
 "QI" = (
 /obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tcaf_corvette/hydroponics)
@@ -10854,11 +10450,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "QS" = (
 /obj/structure/machinery/door/firedoor/noid,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "QT" = (
 /obj/effect/landmark/entry_point/starboard{
@@ -10905,8 +10501,7 @@
 /obj/structure/closet/crate/bin{
 	name = "trashbin"
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/captain)
 "Rg" = (
 /obj/structure/cable/green{
@@ -10925,15 +10520,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
-/area/tcaf_corvette/hangar)
-"Rj" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 5
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
 /area/tcaf_corvette/hangar)
 "Rl" = (
 /obj/structure/machinery/light{
@@ -10958,7 +10545,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Ro" = (
 /turf/simulated/wall/shuttle/legion,
@@ -10984,7 +10571,6 @@
 	pixel_x = -9;
 	pixel_y = -1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "Rt" = (
@@ -10992,7 +10578,6 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/gunmetal,
 /area/tcaf_corvette/cic)
@@ -11006,8 +10591,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Rw" = (
 /obj/structure/closet/cabinet{
@@ -11027,7 +10611,6 @@
 /obj/item/clothing/head/beret/tcaf/field,
 /obj/item/clothing/head/beret/tcaf/field,
 /obj/item/clothing/head/beret/tcaf/field,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/reagent_containers/food/drinks/flask/barflask,
 /obj/item/reagent_containers/food/drinks/flask/barflask,
 /obj/item/reagent_containers/food/drinks/flask/barflask,
@@ -11051,7 +10634,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "RH" = (
 /obj/structure/cable/green{
@@ -11070,7 +10653,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/autocannon)
@@ -11079,7 +10661,6 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/shieldwallgen,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
@@ -11112,7 +10693,6 @@
 /area/tcaf_corvette/medical)
 "RS" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "RU" = (
@@ -11138,7 +10718,6 @@
 	pixel_x = 6
 	},
 /obj/item/radio/intercom/expedition/north,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/ridged,
 /area/tcaf_corvette/cic)
 "RX" = (
@@ -11149,7 +10728,6 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "RZ" = (
@@ -11165,12 +10743,6 @@
 	},
 /turf/simulated/floor,
 /area/tcaf_corvette/workshop)
-"Sf" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 10
-	},
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "Sh" = (
 /obj/effect/floor_decal/corner_wide/blue{
 	dir = 10
@@ -11190,7 +10762,6 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/structure/machinery/light,
 /obj/structure/machinery/portable_atmospherics/canister/sleeping_agent,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "Sm" = (
@@ -11225,7 +10796,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Sq" = (
 /obj/structure/machinery/iv_drip,
@@ -11241,7 +10812,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Ss" = (
@@ -11258,7 +10828,7 @@
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = -23;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/reinforced,
 /area/shuttle/tcaf)
@@ -11269,7 +10839,6 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/autocannon)
@@ -11316,7 +10885,7 @@
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "SD" = (
 /obj/effect/floor_decal/corner/brown{
@@ -11326,7 +10895,6 @@
 	pixel_y = 32
 	},
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/engine)
 "SE" = (
@@ -11372,7 +10940,6 @@
 	name = "Thermal Relief Valve"
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "SH" = (
@@ -11438,7 +11005,7 @@
 	pixel_x = 6;
 	pixel_y = 16
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "SS" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -11507,7 +11074,6 @@
 /obj/structure/sign/flag/biesel/large/west{
 	pixel_x = -32
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/magenta,
 /area/tcaf_corvette/captain)
 "Th" = (
@@ -11535,14 +11101,14 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/lounge)
 "Tp" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 10
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "Tq" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -11569,8 +11135,7 @@
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "Tu" = (
 /obj/item/sleeping_bag,
@@ -11594,7 +11159,7 @@
 /obj/item/material/stool/chair/folding/camping,
 /obj/item/material/stool/chair/folding/camping,
 /obj/item/material/hatchet/lumber,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Tx" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -11605,8 +11170,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Tz" = (
 /obj/structure/cable/green{
@@ -11621,7 +11185,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/lounge)
 "TC" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -11640,15 +11204,8 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
-"TF" = (
-/obj/effect/floor_decal/corner_wide/dark_blue{
-	dir = 6
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/central_ring)
 "TI" = (
 /obj/structure/machinery/atmospherics/unary/engine,
 /turf/simulated/floor,
@@ -11660,11 +11217,9 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/aft_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "TK" = (
@@ -11678,11 +11233,10 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -5;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "TL" = (
@@ -11695,8 +11249,7 @@
 	input_tag = "tcaf_cell_1_injection";
 	sensors = list("tcaf_cell_1_sensor"="Gas Sensor")
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "TM" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
@@ -11717,7 +11270,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "TN" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -11753,8 +11306,7 @@
 /obj/item/tank/air,
 /obj/item/tank/air,
 /obj/item/storage/toolbox/emergency,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "TS" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -11780,19 +11332,17 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "Uc" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/stool/bar/padded/beige{
 	dir = 8;
 	pixel_y = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Ud" = (
 /turf/simulated/floor,
@@ -11826,7 +11376,6 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced/steel,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/paper/fluff/tcaf_corvette_engine_guide,
 /obj/item/reagent_containers/pill/nicotine{
 	pixel_x = -9;
@@ -11851,8 +11400,7 @@
 	pixel_y = 32
 	},
 /obj/item/storage/bag/inflatable/emergency,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Uo" = (
 /obj/structure/cable/green{
@@ -11871,7 +11419,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/grauwolf)
@@ -11883,7 +11430,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/decal/cleanable/dirt,
 /obj/item/broken_bottle{
 	pixel_x = -14;
 	pixel_y = -6
@@ -11904,7 +11450,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "Uy" = (
@@ -11921,10 +11466,10 @@
 /obj/effect/map_effect/marker/airlock/external/tcaf_corvette/starboard_small_fore,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 28
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "UE" = (
@@ -11935,7 +11480,6 @@
 	dir = 5
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/poster/engineering/bay_53{
 	pixel_y = 32
 	},
@@ -11956,7 +11500,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "UM" = (
@@ -11967,8 +11510,7 @@
 /obj/vehicle/bike/speeder{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/cargo_bay)
 "UN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -11986,8 +11528,7 @@
 	icon_state = "0-2"
 	},
 /obj/structure/machinery/recharge_station,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/custodial)
 "UT" = (
 /obj/effect/landmark/entry_point/starboard{
@@ -12012,16 +11553,6 @@
 /obj/effect/landmark/entry_point/starboard,
 /turf/simulated/wall/shuttle/legion,
 /area/shuttle/tcaf)
-"UZ" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 6
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "Vb" = (
 /obj/structure/machinery/computer/ship/navigation/terminal{
 	dir = 8
@@ -12031,7 +11562,6 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/security,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/ridged,
 /area/tcaf_corvette/cic)
 "Vg" = (
@@ -12042,14 +11572,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/stool/padded/brown{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Vi" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/table/rack/folding_table,
 /obj/item/flashlight/heavy{
 	pixel_y = 6;
@@ -12068,7 +11596,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Vl" = (
 /obj/structure/bed/padded,
@@ -12082,11 +11610,9 @@
 	identifier = "tcaf_crewman"
 	},
 /obj/structure/curtain/open/bed,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/techfloor,
 /area/tcaf_corvette/crew)
 "Vn" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /obj/structure/bed/stool/chair/fancy{
 	dir = 8
@@ -12121,13 +11647,11 @@
 /obj/structure/machinery/floodlight{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Vw" = (
 /obj/structure/trash_pile,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "VD" = (
@@ -12163,7 +11687,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "VM" = (
 /obj/structure/bed/stool/chair/shuttle{
@@ -12187,7 +11711,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "VQ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -12213,7 +11737,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Wa" = (
 /obj/effect/floor_decal/spline/plain/blue{
@@ -12250,7 +11774,7 @@
 "We" = (
 /obj/structure/ship_weapon_dummy,
 /obj/structure/lattice/catwalk/indoor,
-/turf/simulated/open/airless,
+/turf/space,
 /area/tcaf_corvette/grauwolf)
 "Wh" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -12270,14 +11794,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "Wi" = (
 /obj/effect/floor_decal/industrial/arrow/yellow{
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -12302,12 +11825,10 @@
 	dir = 5
 	},
 /obj/structure/bed/stool/chair/office/bridge/legion,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/autocannon)
 "Wq" = (
 /obj/structure/machinery/light/small,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/computer/rdconsole/robotics{
 	dir = 8
 	},
@@ -12350,7 +11871,7 @@
 	pixel_x = -7;
 	pixel_y = 11
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "WE" = (
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -12372,8 +11893,7 @@
 	name = "\improper uniform regulations plaque";
 	desc = "This is a plaque, marked with the imagery of the Tau Ceti Armed Forces, declaring in large bold letters: all active-service staff must be clearly recognizable as Tau Ceti Armed Forces personnel. A series of addendums in smaller print below this clarify that personal accessories and facial or head coverings may be worn if permitted by a present commanding officer."
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "WH" = (
 /obj/effect/map_effect/window_spawner/full/shuttle{
@@ -12395,7 +11915,6 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "WK" = (
@@ -12407,7 +11926,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/power/breakerbox,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engine)
 "WO" = (
@@ -12420,9 +11938,8 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 6;
-	dir = 4
+	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "WR" = (
@@ -12483,7 +12000,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "WZ" = (
 /obj/structure/cable/green{
@@ -12492,7 +12009,7 @@
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 9
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/cargo_bay)
 "Xc" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -12507,14 +12024,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Xd" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Xe" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -12532,7 +12048,7 @@
 /obj/item/tank/air,
 /obj/item/tank/air,
 /obj/item/storage/toolbox/emergency,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "Xf" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -12541,8 +12057,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Xh" = (
 /obj/structure/table/rack,
@@ -12589,7 +12104,6 @@
 /area/tcaf_corvette/ammo1)
 "Xm" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/gridded,
 /area/tcaf_corvette/engineering)
 "Xn" = (
@@ -12609,18 +12123,17 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/fore_dock,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "Xw" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/hydrogen,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "XB" = (
@@ -12635,7 +12148,6 @@
 /obj/item/reagent_containers/food/drinks/cans/zorasoda/hozm{
 	pixel_x = -9
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/messhall)
 "XD" = (
@@ -12654,13 +12166,11 @@
 /obj/item/suit_cooling_unit,
 /obj/item/suit_cooling_unit,
 /obj/item/suit_cooling_unit,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/carpet/rubber,
 /area/tcaf_corvette/storage)
 "XE" = (
 /obj/structure/curtain/open/privacy,
 /obj/structure/toilet,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/brig)
 "XH" = (
@@ -12678,7 +12188,6 @@
 /obj/structure/bed/stool/chair/office/light{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "XK" = (
@@ -12699,7 +12208,6 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "XO" = (
@@ -12716,7 +12224,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/autocannon)
 "XP" = (
@@ -12726,8 +12233,7 @@
 /obj/structure/bed/stool/padded/brown{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "XQ" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -12765,16 +12271,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "Ye" = (
 /obj/effect/floor_decal/corner_wide/green/full{
 	dir = 1
-	},
-/obj/structure/machinery/light{
-	dir = 1;
-	invisibility = 101;
-	name = "adjusted light fixture"
 	},
 /obj/structure/table/steel,
 /obj/item/storage/firstaid/adv{
@@ -12793,12 +12294,24 @@
 	pixel_x = 7;
 	pixel_y = 4
 	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/tcaf_corvette/medical)
 "Yf" = (
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
+"Yh" = (
+/obj/structure/lattice/catwalk/indoor,
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/space,
+/area/tcaf_corvette/exterior)
 "Yi" = (
 /obj/structure/ship_weapon_dummy,
 /obj/effect/floor_decal/industrial/warning/corner,
@@ -12840,7 +12353,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing/mapped,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "Yo" = (
@@ -12864,7 +12377,7 @@
 	dir = 8
 	},
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "Yr" = (
 /obj/effect/floor_decal/industrial/warning/corner{
@@ -12875,6 +12388,9 @@
 /area/tcaf_corvette/engine)
 "Ys" = (
 /obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/obj/structure/machinery/light/floor{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
@@ -12906,7 +12422,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_ring)
 "Yz" = (
 /obj/structure/machinery/hologram/holopad/long_range,
@@ -12928,7 +12444,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/meter,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "YE" = (
@@ -12943,7 +12458,7 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing/mapped,
 /turf/simulated/floor,
 /area/tcaf_corvette/engine)
 "YI" = (
@@ -12967,12 +12482,10 @@
 	dir = 1;
 	level = 2
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "YN" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/forensics)
 "YO" = (
 /turf/simulated/wall/shuttle/legion,
@@ -12986,12 +12499,12 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 32
 	},
 /obj/effect/map_effect/marker/airlock/docking/tcaf_corvette/starboard_dock,
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
 "YS" = (
@@ -13015,8 +12528,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/lounge)
 "YX" = (
 /obj/structure/cable/green{
@@ -13030,7 +12542,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/map_effect/marker/access/req_all/tcaf,
-/turf/simulated/floor/tiled/full,
+/turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/central_lift)
 "YY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -13059,6 +12571,9 @@
 /obj/item/reagent_containers/toothbrush{
 	pixel_y = -3
 	},
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/marble,
 /area/tcaf_corvette/washroom)
 "Zc" = (
@@ -13069,7 +12584,7 @@
 	req_access = list(111)
 	},
 /obj/structure/cable/green,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/storage)
 "Zd" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
@@ -13077,14 +12592,13 @@
 	target_pressure = 15000
 	},
 /obj/effect/floor_decal/industrial/hatch_tiny/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/engine)
 "Zf" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 5
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_lift)
 "Zh" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -13095,7 +12609,6 @@
 	id_tag = "tcaf_cell_1_sensor";
 	output = 31
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/brig)
 "Zi" = (
@@ -13118,17 +12631,8 @@
 /area/shuttle/tcaf)
 "Zj" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/full,
 /area/tcaf_corvette/hangar)
-"Zk" = (
-/obj/effect/floor_decal/industrial/warning,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled/dark,
-/area/tcaf_corvette/engine)
 "Zm" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -13148,14 +12652,12 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "Zz" = (
 /obj/effect/floor_decal/corner_wide/dark_blue{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -13166,7 +12668,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "ZA" = (
 /obj/structure/cable/green{
@@ -13181,7 +12683,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/tcaf_corvette/cargo_bay)
 "ZD" = (
@@ -13211,7 +12712,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/central_ring)
 "ZG" = (
 /obj/effect/floor_decal/corner_wide/brown{
@@ -13219,8 +12720,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/cargo_bay)
 "ZH" = (
 /obj/effect/floor_decal/corner_wide/dark_blue/full{
@@ -13259,12 +12759,6 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/tcaf_corvette/grauwolf)
-"ZW" = (
-/obj/effect/floor_decal/corner_wide/brown{
-	dir = 9
-	},
-/turf/simulated/floor/tiled,
-/area/tcaf_corvette/hangar)
 "ZY" = (
 /obj/effect/floor_decal/corner_wide/brown{
 	dir = 5
@@ -13276,12 +12770,13 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	name = "TCAF Gunship Hangar Docking Controller";
 	id_tag = "tcaf_shuttle_dock";
 	pixel_y = 24
 	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/tiled/dark,
 /area/tcaf_corvette/hangar)
 "ZZ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
@@ -44253,12 +43748,12 @@ qA
 qA
 nf
 qA
-oU
-oU
+qA
+qA
 MQ
 fA
-xo
-xo
+fA
+fA
 jd
 GW
 WD
@@ -44501,13 +43996,13 @@ WI
 yW
 tV
 hm
-jo
+Zj
 vP
 ob
 nn
 ob
-Fo
-Fo
+ob
+ob
 lV
 ob
 ob
@@ -44517,7 +44012,7 @@ ob
 ob
 ob
 nn
-Fo
+ob
 pn
 Uc
 yW
@@ -44764,18 +44259,18 @@ EG
 jZ
 jZ
 jZ
-tA
-tA
 jZ
 jZ
 jZ
 jZ
 jZ
 jZ
-tA
-tA
+jZ
+jZ
+jZ
+jZ
 co
-Rj
+mm
 Xd
 kj
 yW
@@ -45017,7 +44512,7 @@ cE
 oR
 of
 VK
-yG
+qM
 Gp
 nl
 nl
@@ -45030,8 +44525,8 @@ Qz
 kk
 CF
 Gp
-cy
-mI
+Gp
+vO
 mm
 Xd
 kj
@@ -45264,17 +44759,17 @@ TJ
 BM
 uH
 dW
-Kq
 cv
-Kq
+cv
+cv
 ab
 pi
 iu
 qN
-ot
-ot
+jK
+jK
 VK
-yG
+qM
 aH
 TI
 rc
@@ -45290,7 +44785,7 @@ Gp
 Gp
 vO
 mm
-Sf
+Xd
 Vu
 Fk
 Mv
@@ -45523,15 +45018,15 @@ Sr
 gf
 ob
 ob
-Fo
+ob
 pn
 QA
 HY
 ob
-UZ
+HY
 pn
 VK
-yG
+qM
 gs
 nl
 nl
@@ -45547,7 +45042,7 @@ SE
 Gp
 vO
 mm
-Sf
+Xd
 Zj
 yW
 Mv
@@ -46039,7 +45534,7 @@ vx
 OW
 Us
 ve
-Sf
+Xd
 Gu
 cR
 Cc
@@ -46300,7 +45795,7 @@ ER
 Ra
 hK
 aU
-yH
+Cf
 eK
 qM
 nl
@@ -46573,7 +46068,7 @@ kd
 kd
 SE
 Gp
-mI
+vO
 mm
 im
 yW
@@ -46814,9 +46309,9 @@ zY
 Tx
 sF
 jK
-ot
+jK
 VK
-yG
+qM
 Ss
 TI
 rc
@@ -46830,7 +46325,7 @@ VJ
 xt
 Gp
 Gp
-mI
+vO
 mm
 ge
 Fe
@@ -47073,8 +46568,8 @@ ZY
 sV
 SR
 VK
-yG
-cy
+qM
+Gp
 nl
 nl
 Gp
@@ -47087,8 +46582,8 @@ Gp
 Gp
 Gp
 Gp
-mI
-Rj
+vO
+mm
 xf
 qE
 HC
@@ -47343,9 +46838,9 @@ Ln
 Ln
 Ln
 Ln
-Mw
+Ln
 dQ
-Rj
+mm
 Rv
 yW
 yW
@@ -47585,21 +47080,21 @@ WI
 yW
 Mq
 cg
-jo
+Zj
 yP
-ZW
+GW
 rw
-ZW
-ZW
-ZW
+GW
+GW
+GW
 xP
-ZW
-ZW
-ZW
+GW
+GW
+GW
 xP
-ZW
-ZW
-ZW
+GW
+GW
+GW
 rw
 GW
 Ku
@@ -47847,11 +47342,11 @@ vq
 ud
 xE
 CL
-yU
-yU
+CL
+CL
 yt
-yU
-yU
+CL
+CL
 CL
 Vk
 zn
@@ -107966,15 +107461,15 @@ Mv
 Mv
 Mv
 Mv
-lL
-lL
-lL
-lL
-lL
-lL
-lL
-lL
-lL
+FO
+Px
+Px
+Px
+Px
+Px
+Px
+Px
+gC
 Mv
 Mv
 Mv
@@ -108223,7 +107718,7 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 Oq
 xd
 xd
@@ -108258,8 +107753,8 @@ Mv
 Mv
 Mv
 Mv
-Mv
-Mv
+Yh
+Px
 PD
 bd
 ku
@@ -108480,15 +107975,15 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 rU
 xd
 xd
-Nj
+xd
 xd
 xd
 GY
-iQ
+au
 Mv
 Mv
 Mv
@@ -108510,11 +108005,11 @@ Mv
 Mv
 Mv
 Mv
-lL
-lL
-lL
-lL
-lL
+FO
+Px
+Px
+Px
+Px
 lL
 sE
 PD
@@ -108737,7 +108232,7 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 Oq
 xd
 xd
@@ -108746,7 +108241,7 @@ xd
 xd
 bN
 iQ
-Mv
+PC
 Et
 Et
 Et
@@ -108994,7 +108489,7 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 rU
 xd
 xd
@@ -109028,7 +108523,7 @@ ms
 qQ
 db
 Vp
-jN
+FR
 GT
 cw
 vv
@@ -109251,11 +108746,11 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 Oq
 xd
 xd
-Nj
+xd
 xd
 bN
 pK
@@ -109265,7 +108760,7 @@ LF
 NA
 dh
 dh
-lM
+dh
 bL
 sC
 Et
@@ -109285,7 +108780,7 @@ UB
 qQ
 QI
 qk
-jN
+FR
 GT
 uk
 KI
@@ -109556,7 +109051,7 @@ vz
 pm
 zF
 XE
-pt
+Vt
 YL
 lX
 XE
@@ -109795,11 +109290,11 @@ Ne
 Ne
 Jf
 Ne
-Gi
+ch
 qQ
 FR
 LP
-jN
+FR
 GT
 uR
 dM
@@ -110042,14 +109537,14 @@ Ff
 Et
 NQ
 Zz
-Fi
+ia
 ia
 WX
 ia
 wg
 zA
 Aa
-Fi
+ia
 VP
 ia
 wy
@@ -110059,7 +109554,7 @@ LP
 tu
 qQ
 aA
-ea
+Ij
 Ij
 Ij
 Lc
@@ -110791,13 +110286,13 @@ pK
 zs
 Bf
 fE
-Zk
+rn
 RS
 by
 Ud
 ty
 xA
-Nc
+xA
 YG
 dN
 MX
@@ -110806,7 +110301,7 @@ En
 Mx
 bs
 Mn
-eU
+EE
 EE
 iU
 nY
@@ -111049,7 +110544,7 @@ Ej
 CA
 Ih
 rn
-CC
+Ud
 Ud
 Ud
 Zm
@@ -111826,7 +111321,7 @@ RP
 SG
 YC
 pL
-Kc
+bW
 fY
 dZ
 dp
@@ -112086,7 +111581,7 @@ rG
 Mu
 Lt
 QJ
-wX
+qL
 En
 Vg
 Xc
@@ -112333,7 +111828,7 @@ pK
 BT
 bE
 Uf
-Zk
+rn
 RS
 Vw
 xX
@@ -113135,7 +112630,7 @@ Lw
 EN
 CE
 Fy
-TF
+Fy
 wk
 Ro
 LL
@@ -113877,11 +113372,11 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 rU
 xd
 xd
-Nj
+xd
 xd
 GY
 pK
@@ -114134,7 +113629,7 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 Oq
 xd
 xd
@@ -114391,7 +113886,7 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 rU
 xd
 xd
@@ -114400,7 +113895,7 @@ xd
 xd
 GY
 iQ
-Mv
+uD
 sK
 sK
 sK
@@ -114648,15 +114143,15 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 Oq
 xd
 xd
-Nj
+xd
 xd
 xd
 bN
-iQ
+au
 Mv
 Mv
 Mv
@@ -114678,11 +114173,11 @@ Mv
 Mv
 Mv
 Mv
-lL
-lL
-lL
-lL
-lL
+aq
+MC
+MC
+MC
+MC
 lL
 cs
 pN
@@ -114905,7 +114400,7 @@ Mv
 Mv
 Mv
 Mv
-lL
+mG
 rU
 xd
 xd
@@ -114940,8 +114435,8 @@ Mv
 Mv
 Mv
 Mv
-Mv
-Mv
+aq
+MC
 pN
 fn
 AS
@@ -115162,15 +114657,15 @@ Mv
 Mv
 Mv
 Mv
-lL
-lL
-lL
-lL
-lL
-lL
-lL
-lL
-lL
+lZ
+MC
+MC
+MC
+MC
+MC
+MC
+MC
+Mi
 Mv
 Mv
 Mv

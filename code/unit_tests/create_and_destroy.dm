@@ -2,10 +2,12 @@
 /datum/unit_test/create_and_destroy
 	name = "Create and Destroy Test"
 	groups = list("create and destroy")
-	var/result = null
 
 GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
-/datum/unit_test/create_and_destroy/start_test()
+// Let all creation-time locals and iterator snapshots leave the stack before
+// waiting for GC. A suspended test proc must not keep its own fixtures alive.
+/datum/unit_test/create_and_destroy/proc/create_and_destroy_atoms()
+	var/result = UNIT_TEST_PASSED
 	//We'll spawn everything here
 	var/turf/spawn_at = locate()
 
@@ -197,7 +199,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			//We change it back to prevent baseturfs stacking and hitting the limit
 			spawn_at.ChangeTurf(original_turf_type)
 			if(original_baseturf_count != length(spawn_at.baseturf))
-				TEST_FAIL("[type_path] changed the amount of baseturfs from [original_baseturf_count] to [length(spawn_at.baseturf)]; [english_list(original_baseturf)] to [islist(spawn_at.baseturf) ? english_list(spawn_at.baseturf) : spawn_at.baseturf]")
+				result = TEST_FAIL("[type_path] changed the amount of baseturfs from [original_baseturf_count] to [length(spawn_at.baseturf)]; [english_list(original_baseturf)] to [islist(spawn_at.baseturf) ? english_list(spawn_at.baseturf) : spawn_at.baseturf]")
 				//Warn if it changes again
 				original_baseturf = islist(spawn_at.baseturf) ? spawn_at.baseturf:Copy() : spawn_at.baseturf
 				original_baseturf_count = length(original_baseturf)
@@ -222,14 +224,23 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			to_del.Cut()
 
 	GLOB.running_create_and_destroy = FALSE
+	// TEST_FAIL returns null, so wrap the result to distinguish an assertion failure
+	// from a runtime that aborted this helper before it finished creating fixtures.
+	return list(result)
+
+/datum/unit_test/create_and_destroy/start_test()
+	var/list/creation_result = create_and_destroy_atoms()
+	if(isnull(creation_result))
+		GLOB.running_create_and_destroy = FALSE
+		return
+	var/result = creation_result[1]
+	creation_result = null
 
 	//Hell code, we're bound to have ended the round somehow so let's stop if from ending while we work
 	SSticker.delay_end = TRUE
 
 	// Drastically lower the amount of time it takes to GC, since we don't have clients that can hold it up.
 	SSgarbage.collection_timeout[GC_QUEUE_CHECK] = 10 SECONDS
-	//Clear it, just in case
-	cached_contents.Cut()
 
 	var/list/queues_we_care_about = list()
 	// All of em, I want hard deletes too, since we rely on the debug info from them
@@ -257,6 +268,9 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			var/list/oldest_packet = queue_to_check[1]
 			//Pull out the time we inserted at
 			var/qdeld_at = oldest_packet[GC_QUEUE_ITEM_GCD_DESTROYED]
+			// The packet contains a strong reference to the object. Do not retain it across sleep:
+			// Queue() creates a new packet when advancing queues, so this one can outlive its queue entry.
+			oldest_packet = null
 
 			oldest_packet_creation = min(qdeld_at, oldest_packet_creation)
 
@@ -267,7 +281,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			break
 
 		if(REALTIMEOFDAY > real_start_time + time_needed + 50 MINUTES) //If this gets us gitbanned I'm going to laugh so hard
-			TEST_FAIL("Something has gone horribly wrong, the garbage queue has been processing for well over 30 minutes. What the hell did you do")
+			result = TEST_FAIL("Something has gone horribly wrong, the garbage queue has been processing for well over 30 minutes. What the hell did you do")
 			break
 
 		//Immediately fire the gc right after
@@ -280,7 +294,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	for(var/path in cache_for_sonic_speed)
 		var/datum/qdel_item/item = cache_for_sonic_speed[path]
 		if(item.failures)
-			result = TEST_FAIL("[item.name] hard deleted [item.failures] times out of a total del count of [item.qdels]")
+			result = TEST_FAIL("[item.name] failed GC checks [item.failures] times out of [item.qdels] qdel calls; actual hard deletes=[item.hard_deletes].")
 		if(item.no_respect_force)
 			result = TEST_FAIL("[item.name] failed to respect force deletion [item.no_respect_force] times out of a total del count of [item.qdels]")
 		if(item.no_hint)
@@ -303,4 +317,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	//This shouldn't be needed, but let's be polite
 	SSgarbage.collection_timeout[GC_QUEUE_CHECK] = GC_CHECK_QUEUE
 
-	return result ? result : TEST_PASS("All paths are created and destroyed successfully, without hard deletions or other unwanted behaviors")
+	if(result == UNIT_TEST_PASSED)
+		TEST_PASS("All paths are created and destroyed successfully, without hard deletions or other unwanted behaviors")
+	// TEST_FAIL has already recorded any failures; the runner requires a non-null completion value.
+	return TRUE

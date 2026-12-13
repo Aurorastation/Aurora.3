@@ -61,7 +61,7 @@
 	var/mob/living/carbon/human/H = mymob
 	if(user != H || !istype(H))
 		return list()
-	var/atom/movable/screen/hand = r_hand_hud_object
+	var/atom/movable/screen/hand = length(hand_hud_objects) ? hand_hud_objects[1] : null
 	var/skin = hand?.icon || H.species.hud.icon || ui_style2icon(H.client?.prefs.UI_style)
 	var/tint = hand?.color || H.client?.prefs.UI_style_color
 	var/list/sprites = list()
@@ -89,7 +89,7 @@
 	for(var/key in H.species.hud.gear)
 		var/list/gear = H.species.hud.gear[key]
 		var/slot = gear["slot"]
-		if(slot in list(slot_l_store, slot_r_store))
+		if(slot in list(slot_l_store_str, slot_r_store_str))
 			continue
 		var/obj/item/worn = H.get_equipped_item(slot)
 		var/list/row = equipment_slot_data(H, key, gear, worn, held)
@@ -118,11 +118,7 @@
 		"folding" = equipment_folding,
 		"slots" = slots,
 		"quickEquipSlot" = quick_equip_key,
-		"leftHand" = H.l_hand?.name,
-		"rightHand" = H.r_hand?.name,
-		"leftSprite" = icon2base64html(H.l_hand, sourceonly = TRUE),
-		"rightSprite" = icon2base64html(H.r_hand, sourceonly = TRUE),
-		"activeHand" = H.hand ? "left" : "right",
+		"hands" = H.sidebar_hands(),
 		"heldRef" = held ? REF(held) : null
 	)
 
@@ -133,18 +129,18 @@
 		return pockets
 	var/obj/item/owner = w_uniform || pants
 	var/obj/item/held = get_active_hand()
-	var/obj/item/organ/external/active_hand = get_organ(hand ? BP_L_HAND : BP_R_HAND)
+	var/obj/item/organ/external/active_hand = get_active_hand_organ()
 	var/can_access = active_hand?.is_usable() && !active_hand.is_malfunctioning()
 	var/held_too_large = held && !held.fits_in_pocket()
 	var/can_stow_held = can_access && held && !(held.item_flags & ITEM_FLAG_NO_MOVE) && !held_too_large
 	for(var/key in species.hud.gear)
 		var/slot = species.hud.gear[key]["slot"]
-		if(!(slot in list(slot_l_store, slot_r_store)))
+		if(!(slot in list(slot_l_store_str, slot_r_store_str)))
 			continue
 		var/obj/item/stored = get_equipped_item(slot)
 		pockets += list(list(
 			"key" = key,
-			"label" = slot == slot_l_store ? "Left pocket" : "Right pocket",
+			"label" = slot == slot_l_store_str ? "Left pocket" : "Right pocket",
 			"item" = stored?.name,
 			"sprite" = icon2base64html(stored, sourceonly = TRUE),
 			"itemRef" = stored ? REF(stored) : null,
@@ -162,7 +158,7 @@
 		return
 	var/obj/item/stored = locate(/obj/item) in headtails
 	var/obj/item/held = get_active_hand()
-	var/obj/item/organ/external/active_hand = get_organ(hand ? BP_L_HAND : BP_R_HAND)
+	var/obj/item/organ/external/active_hand = get_active_hand_organ()
 	var/can_access = active_hand?.is_usable() && !active_hand.is_malfunctioning()
 	var/too_large = !stored && held && (headtails.item_exceeds_size_limit(held) || held.get_storage_cost() > headtails.max_storage_space)
 	return list(
@@ -215,11 +211,11 @@
 	if(!held || (held.item_flags & ITEM_FLAG_NO_MOVE))
 		return
 	if(worn)
-		if(slot == slot_shoes && istype(held, /obj/item/clothing/shoes/magboots) && istype(worn, /obj/item/clothing/shoes))
+		if(slot == slot_shoes_str && istype(held, /obj/item/clothing/shoes/magboots) && istype(worn, /obj/item/clothing/shoes))
 			var/obj/item/clothing/shoes/under_shoes = worn
 			if(!under_shoes.overshoes && under_shoes.canremove)
 				return "Equip"
-		if(slot == slot_gloves && istype(held, /obj/item/clothing/gloves) && istype(worn, /obj/item/clothing/ring))
+		if(slot == slot_gloves_str && istype(held, /obj/item/clothing/gloves) && istype(worn, /obj/item/clothing/ring))
 			var/obj/item/clothing/ring/under_ring = worn
 			if(under_ring.undergloves && under_ring.canremove)
 				return "Equip"
@@ -235,8 +231,8 @@
 	if(!istype(H) || usr != H || ui.user != H || !H.canClick() || H.use_check_and_message(H, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR))
 		return
 	if(action == "hand")
-		if(params["hand"] in list("left", "right"))
-			H.activate_hand(params["hand"])
+		if(istext(params["hand"]) && (params["hand"] in H.held_item_slots))
+			H.select_held_item_slot(params["hand"])
 		return TRUE
 	if(action == "pocket" && params["slot"] == "headtails")
 		H.access_headtail_pocket(params)
@@ -245,7 +241,7 @@
 	if(!istext(key) || !(key in H.species.hud.gear))
 		return
 	var/slot = H.species.hud.gear[key]["slot"]
-	var/is_pocket = slot == slot_l_store || slot == slot_r_store
+	var/is_pocket = slot == slot_l_store_str || slot == slot_r_store_str
 	if(is_pocket != (action == "pocket"))
 		return
 	if(is_pocket)
@@ -256,7 +252,7 @@
 	var/obj/item/held = H.get_active_hand()
 	if(params["itemRef"] != (worn ? REF(worn) : null) || params["heldRef"] != (held ? REF(held) : null))
 		return TRUE // The slot or hand changed since the player saw it.
-	var/obj/item/organ/external/active_hand = H.get_organ(H.hand ? BP_L_HAND : BP_R_HAND)
+	var/obj/item/organ/external/active_hand = H.get_active_hand_organ()
 	if(!active_hand?.is_usable())
 		return
 	if((worn || held) && !H.slot_is_accessible(slot, worn || held, H))
@@ -269,7 +265,7 @@
 				return TRUE
 			if(held || !worn.canremove || (worn.item_flags & ITEM_FLAG_NO_MOVE))
 				return TRUE
-			var/hand_slot = H.hand ? slot_l_hand : slot_r_hand
+			var/hand_slot = H.get_active_held_item_slot()
 			if(!worn.mob_can_equip(H, hand_slot) || !H.prepare_for_slotmove(worn))
 				return TRUE
 			H.put_in_active_hand(worn)

@@ -185,16 +185,13 @@
 		return
 	if(!over || over == src)
 		return
-	if(istype(over, /atom/movable/screen/inventory))
-		var/atom/movable/screen/inventory/S = over
-		if(S.slot_id == src.equip_slot)
-			return
 	if(ishuman(user) || issmall(user)) //so monkeys can take off their backpacks -- Urist
 		if(over == user && Adjacent(user)) // this must come before the screen objects only block
 			src.open(user)
 			return
-		if(!(istype(over, /atom/movable/screen)))
-			return ..()
+		var/atom/movable/screen/inventory/inventory_slot = over
+		if(!istype(inventory_slot) || inventory_slot.slot_id == src.equip_slot)
+			return
 
 		//makes sure that the storage is equipped, so that we can't drag it into our hand from miles away.
 		//there's got to be a better way of doing this.
@@ -202,17 +199,10 @@
 			return
 		if(use_check_and_message(user))
 			return
-		if((src.loc == user) && !user.unEquip(src))
+		if(!(inventory_slot.slot_id in user.get_empty_hand_slots()))
 			return
-
-		switch(over.name)
-			if("right hand")
-				user.u_equip(src)
-				user.equip_to_slot_if_possible(src, slot_r_hand)
-			if("left hand")
-				user.u_equip(src)
-				user.equip_to_slot_if_possible(src, slot_l_hand)
-		src.add_fingerprint(user)
+		if(user.transfer_to_slot(src, inventory_slot.slot_id))
+			src.add_fingerprint(user)
 
 /obj/item/storage/AltClick(var/mob/user)
 	if(!canremove)

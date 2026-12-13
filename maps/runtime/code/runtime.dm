@@ -2,6 +2,7 @@
 	name = "Runtime Ship"
 	full_name = "Runtime Debugging Ship"
 	path = "runtime"
+	allow_local_supply_transfers = TRUE
 
 	traits = list(
 		//Z1

@@ -41,7 +41,7 @@
 
 	// Mob currently piloting the mech.
 	var/list/pilots
-	/// Whether the pilot commanding the current movement is trying to trample mobs.
+	/// Whether the pilot commanding the current movement is trying to trample mobs and ram obstacles.
 	var/trample_on_move = FALSE
 	/// A collision knocked a target prone, allowing the current Move to retry once.
 	var/trample_retry = FALSE
@@ -121,6 +121,8 @@
 
 	hardpoints = null
 
+	var/obj/structure/supply_pod/personnel/carrier = loc
+	var/atom/pilot_destination = istype(carrier) ? carrier : get_turf(src)
 	for(var/thing in pilots)
 		var/mob/pilot = thing
 		if(pilot.client)
@@ -129,7 +131,10 @@
 		if (!QDELETED(pilot)) // Forcemove doesn't accept QDELETED inputs.
 			remove_verb(pilot, /mob/proc/toggle_exosuit_camera)
 			remove_verb(pilot, /mob/proc/change_exosuit_camera_network)
-			pilot.forceMove(get_turf(src))
+			pilot.forceMove(pilot_destination)
+			if(istype(carrier))
+				LAZYREMOVE(pilot.additional_vision_handlers, src)
+				carrier.update_passenger_view(pilot, boarding = TRUE)
 	pilots = null
 
 	QDEL_LIST(hud_elements)
@@ -160,7 +165,7 @@
 
 /mob/living/heavy_vehicle/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "Use both run and harm intent to trample people."
+	. += "Use both run and harm intent to trample people and ram low obstacles."
 
 /mob/living/heavy_vehicle/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	SHOULD_CALL_PARENT(FALSE) //Special snowflake case
@@ -230,8 +235,6 @@
 		if(source_frame.legs)
 			source_frame.legs.forceMove(src)
 			legs = source_frame.legs
-			if(legs.hover) //Checks here if hoverthrusters
-				pass_flags |= PASSRAILING
 		if(source_frame.head)
 			source_frame.head.forceMove(src)
 			head = source_frame.head
@@ -257,6 +260,7 @@
 		camera.c_tag = name
 		camera.replace_networks(list(NETWORK_MECHS))
 
+	update_propulsion_pass_flags()
 	// Create HUD.
 	instantiate_hud()
 
@@ -324,9 +328,9 @@
 		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
 
 /obj/item/radio/exosuit
+	uses_device_cell = FALSE
 	shortwave_overlays = FALSE
 	name = "exosuit radio"
-	cell = null
 
 /obj/item/radio/exosuit/get_cell()
 	. = ..()

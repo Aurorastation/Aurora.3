@@ -45,6 +45,47 @@ type EquipmentData = {
   slots: Slot[];
   innatePockets: Pocket[];
   quickEquipSlot: string | null;
+  hands: {
+    key: string;
+    name: string;
+    state: string;
+    item: string | null;
+    sprite: string | null;
+    restricted: boolean;
+  }[];
+  heldRef: string | null;
+  pocketOwnerRef: string | null;
+  canStow: BooleanLike;
+  canTake: BooleanLike;
+  tooLarge: BooleanLike;
+};
+
+type Slot = {
+  key: string;
+  label: string;
+  group: string;
+  item: string | null;
+  itemRef: string | null;
+  sprite: string | null;
+  description: string | null;
+  underneath?: string;
+  attach?: BooleanLike;
+  attachments?: { name: string; ref: string }[];
+  pockets?: Pocket[];
+  storagePocket?: Pocket;
+  blocker: string | null;
+  blockerRef: string | null;
+  available: BooleanLike;
+  removable: BooleanLike;
+  equipLabel: string | null;
+};
+
+type EquipmentData = {
+  viewTiles: [number, number];
+  folding: BooleanLike;
+  slots: Slot[];
+  innatePockets: Pocket[];
+  quickEquipSlot: string | null;
   activeHand: 'left' | 'right';
   leftHand: string | null;
   rightHand: string | null;
@@ -116,28 +157,27 @@ export const EquipmentMenu = () => {
           <Icon name="chevron-down" />
         </button>
         <div className="EquipmentMenu__hands">
-          {(['left', 'right'] as const).map((hand) => {
-            const left = hand === 'left';
-            const active = data.activeHand === hand;
-            const heldSprite = left ? data.leftSprite : data.rightSprite;
+          {data.hands?.map(({ key: hand, name, state, item, sprite, restricted }) => {
+            const active = state === 'hand_active';
             return (
               <button
                 type="button"
                 className="EquipmentMenu__hand"
                 key={hand}
+                title={restricted ? 'Pocket-sized items and buttons only' : name}
                 aria-pressed={active}
                 onClick={() => act('hand', { hand })}
               >
                 <span className="EquipmentMenu__handIcon">
-                  <Sprite src={heldSprite} fallback="hand-paper" />
+                  <Sprite src={sprite} fallback="hand-paper" />
                 </span>
                 <span>
                   <small>
-                    {left ? 'Left Hand' : 'Right Hand'}
+                    {name}
                     {active && ' \u00b7 Active'}
                   </small>
                   <strong>
-                    {(left ? data.leftHand : data.rightHand) || 'Empty'}
+                    {item || 'Empty'}
                   </strong>
                 </span>
               </button>
@@ -301,7 +341,7 @@ function ItemDetails({
     itemRef: slot.itemRef,
     heldRef: data.heldRef,
   };
-  const held = data.activeHand === 'left' ? data.leftHand : data.rightHand;
+  const held = data.hands?.find((hand) => hand.state === 'hand_active')?.item;
   const covering = data.slots.find(
     (other) => slot.blockerRef && other.itemRef === slot.blockerRef,
   );

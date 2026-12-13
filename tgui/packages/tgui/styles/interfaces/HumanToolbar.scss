@@ -707,6 +707,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--sidebar-rule);
     background: var(--sidebar-hand);
+
+    &[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    &[data-count='4'] .HumanToolbar__handSlot > button { height: 80px; }
+    &[data-count='4'] .HumanToolbar__handSlot:nth-last-child(2) { border-inline-start: none; }
   }
   &__handSlot {
     position: relative;
@@ -780,6 +784,9 @@
     align-items: center;
     justify-content: flex-start;
     padding: 1px 5px 2px;
+    gap: 4px;
+    font-size: 10px;
+    line-height: 10px;
     background: var(--sidebar-hand-tab);
 
     svg {
@@ -1176,7 +1183,7 @@
     border: 1px solid var(--sidebar-rule);
     border-radius: 0;
     font-weight: 700;
-    &::after { content: '›'; }
+    &::after { content: 'â€º'; }
   }
   button[data-over='true'] { outline: 2px solid var(--tab-color-selected); outline-offset: -2px; }
 }

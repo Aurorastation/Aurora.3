@@ -93,6 +93,7 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	return ..()
 
 /obj/structure/machinery/computer/ship/attack_hand(mob/user)
+	. = ..()
 	var/piloting_difference =  user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level - connected.pilot_class
 	var/pilot_level = user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 	if(stat & (NOPOWER|BROKEN))

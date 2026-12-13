@@ -7,23 +7,30 @@
 	if(!ishuman(mymob))
 		for(var/atom/movable/screen/gun_action/button in gun_actions)
 			button.master = null
+		mymob.update_held_item_screen_locs()
 		return
 
 	var/obj/item/gun/gun = mymob.get_active_hand()
-	if(!length(gun_actions) && (istype(gun) || istype(mymob.get_inactive_hand(), /obj/item/gun)))
-		for(var/action_type in list("safety", "unique action", "eject", "fire mode", "scope"))
+	if(!istype(gun))
+		var/list/controlled = list()
+		SEND_SIGNAL(mymob, COMSIG_MOB_GET_MOUNTED_GUN, controlled)
+		gun = controlled["gun"]
+	if(!length(gun_actions) && (istype(gun) || length(mymob.get_held_items())))
+		for(var/action_type in list("safety", "unique action", "eject", "fire mode", "scope", "reload"))
 			var/atom/movable/screen/gun_action/button = new
 			button.action_type = action_type
 			gun_actions += button
 	if(!istype(gun) || QDELETED(gun))
 		for(var/atom/movable/screen/gun_action/button in gun_actions)
 			button.master = null
+		mymob.update_held_item_screen_locs()
 		return
 
 	// Scoping hides the inventory HUD; keep these controls available to unzoom.
 	if(hud_shown != 1 && !gun.zoom)
 		for(var/atom/movable/screen/gun_action/button in gun_actions)
 			button.master = null
+		mymob.update_held_item_screen_locs()
 		return
 
 	var/next_button_x = 0
@@ -42,6 +49,7 @@
 		button.pixel_x = 0
 		next_button_x += bounds[3]
 		mymob.client.screen |= button
+	mymob.update_held_item_screen_locs()
 
 /atom/movable/screen/gun_action
 	icon = 'icons/hud/action_buttons/gun_actions.dmi'
@@ -51,9 +59,9 @@
 /atom/movable/screen/gun_action/Click(location, control, params)
 	var/mob/living/user = usr
 	var/obj/item/gun/gun = master
-	if(!istype(user) || !istype(gun) || QDELETED(gun) || user.get_active_hand() != gun)
+	if(!istype(user) || !istype(gun) || QDELETED(gun))
 		return
-	if(user.next_move >= world.time || gun.use_check(user, USE_FORCE_SRC_IN_USER))
+	if(user.next_move >= world.time || !gun.can_use_gun_action(user))
 		return
 	switch(action_type)
 		if("safety")
@@ -70,6 +78,8 @@
 		if("eject")
 			if(gun.has_eject_action())
 				gun.eject(user)
+		if("reload")
+			gun.reload_action(user)
 	user.hud_used?.update_gun_actions()
 
 /atom/movable/screen/gun_action/update_icon()
@@ -105,6 +115,10 @@
 			if(gun.has_unique_gun_action)
 				var/obj/item/gun/projectile/ballistic_gun = gun
 				var/label = istype(ballistic_gun) && ballistic_gun.persistent_chamber ? "Rack" : "Unique Action"
+				return list("state" = "unique_action", "label" = label)
+		if("reload")
+			var/label = gun.get_reload_action_name()
+			if(label)
 				return list("state" = "unique_action", "label" = label)
 
 /// Cached visible bounds: left padding, bottom padding, width, height (in pixels).
@@ -188,9 +202,23 @@
 
 /// Refresh state changes made through verbs, shortcuts, or automatic mode switches.
 /obj/item/gun/proc/update_gun_actions()
-	if(ismob(loc))
-		var/mob/user = loc
-		if(user.get_active_hand() == src)
-			user.hud_used?.update_gun_actions()
-		else if(user.get_inactive_hand() == src)
-			user.hud_used?.toolbar?.queue_update()
+	var/mob/user = get_gun_user()
+	if(user)
+		user.hud_used?.update_gun_actions()
+
+/// Shared authorization for held and operated weapon controls.
+/obj/item/gun/proc/can_use_gun_action(mob/user)
+	// Installed guns are inside their support, which validates the operator's reach.
+	if(QDELETED(user) || use_check(user, USE_ALLOW_NON_ADJACENT))
+		return FALSE
+	if(loc == user && user.get_active_hand() == src)
+		return TRUE
+	var/list/controlled = list()
+	SEND_SIGNAL(user, COMSIG_MOB_GET_MOUNTED_GUN, controlled)
+	return controlled["gun"] == src
+
+/obj/item/gun/proc/get_reload_action_name()
+	return null
+
+/obj/item/gun/proc/reload_action(mob/user)
+	return FALSE

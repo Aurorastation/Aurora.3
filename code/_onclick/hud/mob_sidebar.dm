@@ -91,7 +91,7 @@
 	var/mob/living/simple_animal/borer/borer = user
 	if(istype(borer) && borer.host?.healths)
 		groups[borer.host.healths] = "Host"
-	var/list/standard = list(user.healths, user.pullin, user.zone_sel, user.purged, user.cells, user.hands, user.throw_icon, user.up_hint, hud.move_intent, user.gun_setting_icon, user.gun_move_icon, user.item_use_icon, user.radio_use_icon)
+	var/list/standard = list(user.healths, user.zone_sel, user.purged, user.cells, user.hands, user.throw_icon, user.up_hint, hud.move_intent, user.gun_setting_icon, user.gun_move_icon, user.item_use_icon, user.radio_use_icon)
 	standard |= hud.adding || list()
 	standard |= hud.other || list()
 	standard |= hud.hotkeybuttons || list()
@@ -106,7 +106,7 @@
 		if(/mob/living/silicon/robot/verb/self_diagnosis_verb in robot.verbs)
 			meter_controls += robot.healths
 	for(var/atom/movable/control as anything in user.client.screen)
-		if((control in meter_controls) || (istype(robot) && control == robot.pullin && !robot.pulling))
+		if(control in meter_controls)
 			groups[control] = "Hidden"
 		else if(control in standard)
 			groups[control] = "Controls"
@@ -178,9 +178,7 @@
 			row["group"] = "Module slots"
 			sprite_source = tool
 		else if(istype(robot))
-			if(control == robot.pullin)
-				row["value"] = robot.pulling?.name
-			else if(control.name == "inventory")
+			if(control.name == "inventory")
 				row["active"] = robot.shown_robot_modules
 		else if(isAI(user))
 			var/mob/living/silicon/ai/ai = user

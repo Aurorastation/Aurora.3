@@ -16,11 +16,7 @@
 /mob/proc/update_inv_back()
 	return
 
-/mob/proc/update_inv_l_hand(update_icons = TRUE)
-	if(client)
-		queue_hand_ui_update()
-
-/mob/proc/update_inv_r_hand(update_icons = TRUE)
+/mob/proc/update_inv_hands(update_icons = TRUE)
 	if(client)
 		queue_hand_ui_update()
 

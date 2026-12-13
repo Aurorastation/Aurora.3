@@ -64,6 +64,8 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define MOVABLE_FLAG_EFFECTMOVE FLAG(2)
 ///Shuttle transition will delete this.
 #define MOVABLE_FLAG_DEL_SHUTTLE FLAG(3)
+/// Movable has reduced stamina cost/speed reduction when pulled.
+#define MOVABLE_FLAG_WHEELED BITFLAG(4)
 
 // Atom flags
 
@@ -89,7 +91,7 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ITEM_FLAG_NO_BLUDGEON FLAG(0)
 /// Does not get contaminated by phoron.
 #define ITEM_FLAG_PHORON_GUARD FLAG(1)
-/// Prevents syringes, parapens and hyposprays if equiped to slot_suit or slot_head.
+/// Prevents syringes, parapens and hyposprays if equiped to slot_suit or slot_head_str.
 #define ITEM_FLAG_THICK_MATERIAL FLAG(2)
 /// Functions with internals
 #define ITEM_FLAG_AIRTIGHT FLAG(3)
@@ -113,6 +115,12 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ITEM_FLAG_NO_MOVE FLAG(12)
 /// Can be used for surgery, giving the "You're not sure what you can do with this." message if no surgery is available.
 #define ITEM_FLAG_SURGERY FLAG(13)
+
+// Deployable-item lifecycle flags.
+#define DEPLOY_ON_INITIALIZE FLAG(14)
+#define IS_DEPLOYED FLAG(15)
+#define DEPLOYED_NO_PICKUP FLAG(16)
+#define DEPLOYED_WRENCH_DISASSEMBLE FLAG(17)
 
 ///All the cardinal direction bitflags.
 #define ALL_CARDINALS (NORTH|SOUTH|EAST|WEST)

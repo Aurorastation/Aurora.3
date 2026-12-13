@@ -104,16 +104,16 @@ ABSTRACT_TYPE(/singleton/fabricator_recipe/devices)
 
 /singleton/fabricator_recipe/devices/radio_engineering
 	name = "engineering shortwave radio"
-	path = /obj/item/radio/eng/off
+	path = /obj/item/radio/eng
 
 /singleton/fabricator_recipe/devices/radio_medical
 	name = "medical shortwave radio"
-	path = /obj/item/radio/med/off
+	path = /obj/item/radio/med
 
 /singleton/fabricator_recipe/devices/radio_security
 	name = "security shortwave radio"
-	path = /obj/item/radio/sec/off
+	path = /obj/item/radio/sec
 
 /singleton/fabricator_recipe/devices/radio_science
 	name = "science shortwave radio"
-	path = /obj/item/radio/sci/off
+	path = /obj/item/radio/sci

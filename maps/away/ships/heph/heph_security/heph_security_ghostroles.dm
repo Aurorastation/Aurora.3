@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/heph_security
+	starting_education = /singleton/education/offship/soldier
 	name = "Hephaestus Asset Protection Agent"
 	short_name = "hephsec"
 	desc = "Crew a Hephaestus asset protection vessel. Ensure the company's operations in the sector stay secure and profitable."
@@ -45,13 +46,13 @@
 /obj/outfit/admin/heph_security/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(isoffworlder(H))
-		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack_str)
 	if(isvaurca(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask)
+		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask_str)
 		var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 		H.internal = preserve
 		H.internals.icon_state = "internal1"
-		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack_str)
 	if(H?.wear_suit)
 		H.wear_suit.color = pick("#4f3911", "#292826")
 	if(isipc(H))
@@ -63,6 +64,7 @@
 	return list(/datum/access/away/hephaestus::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/heph_security/captain
+	starting_education = /singleton/education/offship/officer
 	name = "Hephaestus Asset Protection Squad Leader"
 	short_name = "hephsec_boss"
 	desc = "Command a Hephaestus asset protection vessel. Ensure that your crew keeps the company's investments in the sector safe, secure and profitable. Keep an eye out for any unions."

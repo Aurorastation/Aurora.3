@@ -105,7 +105,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/trove/vault)
 "aC" = (
@@ -128,12 +128,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "aG" = (
@@ -280,6 +281,7 @@
 /area/trove/vault)
 "br" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -5;
 	pixel_x = -30
 	},
@@ -661,7 +663,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/full,
@@ -870,7 +872,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -917,7 +919,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -1182,7 +1184,7 @@
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating/asteroid,
 /area/trove/vault)
 "gp" = (
@@ -1477,7 +1479,7 @@
 	spawn_grille = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/trove/vault)
 "ig" = (
@@ -1557,8 +1559,8 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/lino/diamond,
 /area/trove/vault)
 "ix" = (
@@ -1886,7 +1888,7 @@
 /obj/item/clothing/under/xanu/pilot,
 /obj/item/clothing/under/xanu/pilot,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark,
 /area/trove/vault)
 "kt" = (
@@ -2064,6 +2066,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6
 	},
@@ -2111,7 +2114,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2119,7 +2122,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/dark,
@@ -2280,6 +2283,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 33;
 	pixel_x = -29
 	},
@@ -2337,7 +2341,7 @@
 	name = "Cockpit"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/trove/vault)
 "nb" = (
@@ -2357,7 +2361,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -2365,7 +2369,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/bed/handrail{
 	dir = 4
@@ -2432,7 +2436,7 @@
 	pixel_x = 24;
 	id_tag = "ranger_shuttle_dock";
 	name = "Ranger Shuttle docking port controller";
-	dir = 8
+	dir = 4
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled/full,
@@ -2558,7 +2562,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -2646,7 +2649,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/trove/vault)
 "oQ" = (
@@ -2901,8 +2904,8 @@
 /obj/item/gun/energy/pistol/goldendeep,
 /obj/item/flag/goldendeep,
 /obj/item/flag/goldendeep/l,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "qz" = (
@@ -3033,7 +3036,7 @@
 /obj/random/rig_module,
 /obj/random/rig_module,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating/asteroid,
 /area/trove/vault)
 "ra" = (
@@ -3233,7 +3236,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -3270,7 +3273,7 @@
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating/asteroid,
 /area/trove/vault)
 "ss" = (
@@ -4468,8 +4471,8 @@
 	},
 /obj/item/clothing/suit/space/void/golden_deep/menial,
 /obj/item/clothing/head/helmet/space/void/golden_deep/menial,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "AK" = (
@@ -4722,8 +4725,8 @@
 	},
 /obj/item/clothing/suit/space/void/golden_deep/hoplan,
 /obj/item/clothing/head/helmet/space/void/golden_deep/hoplan,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "Ca" = (
@@ -4780,8 +4783,8 @@
 /obj/item/clothing/head/goldendeep/cubehood,
 /obj/item/clothing/head/goldendeep/hoplan,
 /obj/item/clothing/under/goldendeep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "Co" = (
@@ -5718,7 +5721,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/exoplanet/plating,
@@ -5801,6 +5804,7 @@
 /area/trove/beach)
 "HK" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
@@ -5843,10 +5847,12 @@
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	frequency = 1395
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	frequency = 1395
 	},
@@ -5918,7 +5924,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -5978,8 +5984,8 @@
 	pixel_x = -9
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/lino/diamond,
 /area/trove/vault)
 "IK" = (
@@ -6103,8 +6109,8 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "Jy" = (
@@ -6216,8 +6222,8 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "Ke" = (
@@ -6394,7 +6400,7 @@
 /obj/item/oxycandle,
 /obj/item/storage/bag/inflatable,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/trove/vault)
 "Li" = (
@@ -6676,7 +6682,7 @@
 	spawn_grille = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/trove/vault)
 "MR" = (
@@ -7099,8 +7105,8 @@
 /obj/item/clothing/under/dressshirt/goldendeep,
 /obj/item/clothing/under/dressshirt/goldendeep/black,
 /obj/item/clothing/under/dressshirt/goldendeep/clothwrappeduniform,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "OX" = (
@@ -7228,7 +7234,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/trove/vault)
 "PA" = (
@@ -7277,7 +7283,7 @@
 	spawn_grille = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/idris,
+/obj/effect/map_effect/marker/access/req_one/away/idris,
 /turf/simulated/floor/tiled,
 /area/trove/vault)
 "PM" = (
@@ -7342,8 +7348,8 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/coalition,
-/obj/effect/map_effect/marker/access/req_one/coalition_navy,
+/obj/effect/map_effect/marker/access/req_one/away/coalition,
+/obj/effect/map_effect/marker/access/req_one/away/coalition_navy,
 /turf/simulated/floor/plating,
 /area/trove/vault)
 "PU" = (
@@ -7351,12 +7357,11 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/coalition_navy,
+/obj/effect/map_effect/marker/access/req_all/away/coalition_navy,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "PV" = (
@@ -7901,8 +7906,8 @@
 	},
 /obj/item/clothing/suit/space/void/golden_deep,
 /obj/item/clothing/head/helmet/space/void/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "Te" = (
@@ -8244,7 +8249,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 29;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -8279,7 +8283,7 @@
 	name = "Engine Compartment"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating,
 /area/trove/vault)
 "Vc" = (
@@ -8525,6 +8529,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/random/dirt_75,
@@ -8705,8 +8710,8 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_one/golden_deep,
-/obj/effect/map_effect/marker/access/req_one/golden_deep_owned,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep,
+/obj/effect/map_effect/marker/access/req_one/away/golden_deep_owned,
 /turf/simulated/floor/tiled/dark/full,
 /area/trove/vault)
 "Xj" = (
@@ -8800,7 +8805,7 @@
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/idris,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/plating/asteroid,
 /area/trove/vault)
 "XR" = (

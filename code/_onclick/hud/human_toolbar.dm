@@ -199,12 +199,7 @@
 		hud.move_intent?.update_move_icon(H)
 	if(H.hud_used == hud)
 		H.update_action_buttons()
-	if(H.l_hand)
-		H.l_hand.screen_loc = enabled ? null : ui_lhand
-	if(H.r_hand)
-		H.r_hand.screen_loc = enabled ? null : ui_rhand
-	for(var/obj/item/grab/G in list(H.l_hand, H.r_hand))
-		G.synch()
+	H.update_held_item_screen_locs()
 	hud.update_equipment_shortcuts()
 
 /datum/human_toolbar/ui_assets(mob/user)
@@ -274,7 +269,11 @@
 	var/mob/living/carbon/human/H = user
 	set_active(mounted && hud.hud_shown)
 	var/list/buttons = list()
+	var/list/hand_keys = list()
 	if(hud.hud_shown)
+		for(var/list/grip in H.sidebar_hands())
+			buttons[grip["key"]] = grip
+			hand_keys += grip["key"]
 		for(var/key in controls)
 			var/atom/movable/screen/button = controls[key]
 			if(!(button in H.client.screen))
@@ -290,11 +289,7 @@
 					row["slot"] = TRUE
 					row["item"] = item?.name
 					row["itemRef"] = item ? REF(item) : null
-					if(istype(item, /obj/item/grab))
-						var/obj/item/grab/grab = item
-						row["sprite"] = icon2base64html(grab.hud, TRUE)
-					else
-						row["sprite"] = icon2base64html(item, TRUE)
+					row["sprite"] = icon2base64html(item, TRUE)
 			buttons[key] = row
 	var/obj/item/organ/internal/eyes/eyes = H.get_eyes()
 	var/list/pockets = hud.hud_shown ? H.pocket_slot_data() : list()
@@ -319,8 +314,7 @@
 		"statuses" = hud.hud_shown ? status_data(H) : list(),
 		"itemActions" = hud.hud_shown ? item_action_data(H) : list(),
 		"powers" = hud.hud_shown ? powers_data(H) : null,
-		"leftCondition" = hand_condition(H, BP_L_HAND, "l"),
-		"rightCondition" = hand_condition(H, BP_R_HAND, "r")
+		"hands" = hand_keys
 	)
 
 /datum/human_toolbar/proc/item_action_data(mob/living/carbon/human/H)
@@ -329,6 +323,8 @@
 		if(QDELETED(item_action) || !item_action.is_item_action() || QDELETED(item_action.target))
 			continue
 		var/obj/item/organ/organ = item_action.target
+		if(istype(organ, /obj/item/organ/internal/machine/internal_storage))
+			continue // Already in Quick Storage.
 		var/is_augment = istype(organ) && organ.is_augment
 		var/action_name = item_action.UpdateName()
 		if(is_augment && findtext(action_name, "Activate ") == 1)
@@ -345,7 +341,7 @@
 
 /datum/human_toolbar/proc/gun_action_data(mob/living/carbon/human/H)
 	var/list/actions = list()
-	for(var/obj/item/gun/gun in list(H.l_hand, H.r_hand))
+	for(var/obj/item/gun/gun in H.get_held_items())
 		if(QDELETED(gun))
 			continue
 		for(var/atom/movable/screen/gun_action/button in hud.gun_actions)
@@ -491,7 +487,8 @@
 	return list("name" = capitalize(maneuver.name), "icon" = icon_name)
 
 /datum/human_toolbar/proc/pull_target_data(mob/H)
-	var/atom/movable/target = H.pulling
+	var/obj/item/grab/grip = locate() in H.get_held_items()
+	var/atom/movable/target = grip?.grabbed
 	if(QDELETED(target))
 		last_pull_appearance = null
 		pull_sprite = null
@@ -560,6 +557,9 @@
 
 /mob/living/carbon/human/proc/sidebar_storage_targets()
 	var/list/targets = list()
+	var/obj/item/organ/internal/machine/internal_storage/hatch = internal_organs_by_name[BP_INTERNAL_STORAGE]
+	if(istype(hatch) && hatch.owner == src && !QDELETED(hatch.storage))
+		targets[hatch] = "Chassis"
 	for(var/key in species.hud.gear)
 		var/list/gear = species.hud.gear[key]
 		var/label = capitalize(gear["name"])
@@ -651,13 +651,46 @@
 		last_health_appearance = current_appearance
 	return health_sprite
 
-/datum/human_toolbar/proc/hand_condition(mob/living/carbon/human/H, limb, side)
-	var/obj/item/organ/external/O = H.organs_by_name[limb]
+/mob/living/carbon/human/proc/sidebar_hands()
+	var/list/rows = list()
+	var/list/order = list(BP_L_HAND, BP_R_HAND, BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+	if(length(held_item_slots))
+		order |= held_item_slots
+	for(var/bp in order)
+		var/datum/inventory_slot/grip = LAZYACCESS(held_item_slots, bp)
+		if(!grip)
+			continue
+		var/obj/item/item = grip.holding
+		var/left = get_held_item_slot_side(bp) == BP_L_HAND
+		var/active = bp == get_active_held_item_slot()
+		rows += list(list(
+			"key" = bp,
+			"name" = capitalize(grip.display_name || parse_zone(bp)),
+			"upper" = bp == BP_L_HAND_UPPER || bp == BP_R_HAND_UPPER,
+			"side" = bp == BP_GROIN ? "tail" : (left ? "left" : "right"),
+			"restricted" = !can_fine_manipulate(bp),
+			"condition" = hand_condition(bp, left ? "l" : "r"),
+			"state" = active ? "hand_active" : "hand",
+			"slot" = TRUE,
+			"item" = item?.name,
+			"itemRef" = item ? REF(item) : null,
+			"sprite" = icon2base64html(item, TRUE)
+		))
+	return rows
+
+/datum/human_toolbar/proc/find_control(key)
+	for(var/atom/movable/screen/inventory/hand/button in hud.hand_hud_objects)
+		if(button.slot_id == key)
+			return button
+	return controls[key]
+
+/mob/living/carbon/human/proc/hand_condition(limb, side)
+	var/obj/item/organ/external/O = organs_by_name[limb]
 	if(!O || O.is_stump())
 		return "[side]_hand_removed"
 	if(!O.is_usable() || O.is_malfunctioning())
 		return "[side]_hand_disabled"
-	if(H.handcuffed)
+	if(handcuffed)
 		return "[side]_hand_hud_handcuffs"
 
 /datum/human_toolbar/proc/press_status(mob/living/carbon/human/H, status_ref)
@@ -782,8 +815,10 @@
 	if(!active || !hud.hud_shown)
 		return
 	if(action == "releasePull")
-		if(!QDELETED(usr.pulling) && REF(usr.pulling) == params["ref"])
-			usr.stop_pulling()
+		for(var/obj/item/grab/grip in usr.get_held_items())
+			if(grip.grabbed && REF(grip.grabbed) == params["ref"])
+				usr.drop_from_inventory(grip)
+				break
 		return TRUE
 	if(action == "checkBloodLoss")
 		var/mob/living/carbon/human/H = usr
@@ -872,7 +907,12 @@
 		var/mob/living/carbon/human/H = usr
 		var/list/targets = H.sidebar_storage_targets()
 		var/obj/item/target = locate(params["ref"]) in targets
-		if(istype(target, /obj/item/storage))
+		if(istype(target, /obj/item/organ/internal/machine/internal_storage))
+			for(var/datum/action/access as anything in H.actions)
+				if(access.target == target && access.owner == H && access.is_item_action() && !access.CheckRemoval(H) && access.IsAvailable())
+					access.press()
+					break
+		else if(istype(target, /obj/item/storage))
 			var/obj/item/storage/container = target
 			if(container.storage_ui_accessible(H) && H.shared_ui_interaction(container) == UI_INTERACTIVE)
 				container.open(H)
@@ -881,7 +921,7 @@
 		return TRUE
 	if(!(action in list("press", "drag")))
 		return
-	var/atom/movable/screen/button = controls[params["key"]]
+	var/atom/movable/screen/button = find_control(params["key"])
 	if(!button || !(button in usr.client.screen))
 		return
 	if(button == usr.up_hint)
@@ -905,7 +945,7 @@
 	modifiers["button"] = click_button
 	var/click_params = list2params(modifiers)
 	if(action == "drag")
-		var/atom/movable/screen/target = controls[params["target"]]
+		var/atom/movable/screen/target = find_control(params["target"])
 		if(!item || !target || !(target in usr.client.screen))
 			return
 		var/atom/over = target
@@ -920,9 +960,6 @@
 		else
 			return
 		item.MouseDrop(over, null, null, "mapwindow.map", "mapwindow.map", click_params)
-	else if(istype(item, /obj/item/grab) && params["itemClick"])
-		var/obj/item/grab/grab = item
-		grab.hud?.Click(null, "mapwindow.map", click_params)
 	else if(item && params["itemClick"])
 		item.Click(null, "mapwindow.map", click_params)
 	else

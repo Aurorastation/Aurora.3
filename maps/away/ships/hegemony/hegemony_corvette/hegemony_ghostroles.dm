@@ -1,5 +1,6 @@
 
 /datum/ghostspawner/human/izweski
+	starting_education = /singleton/education/offship/soldier
 	short_name = "heg_crew"
 	name = "Hegemony Navy Crewman"
 	desc = "You are a sworn warrior of the Izweski Hegemony Navy, your life and honor pledged to Hegemon Not'zar. Abide by the Warrior's Code, and follow the orders of your superior officers. Remember, you serve the Izweski Hegemony."
@@ -21,6 +22,7 @@
 	away_site = TRUE
 
 /datum/ghostspawner/human/izweski/klax
+	starting_education = /singleton/education/offship/soldier
 	short_name = "heg_crew_klax"
 	name = "Hegemony K'laxan Auxiliary"
 	desc = "You are a Warrior of the Hive K'lax, assigned to serve with the Izweski Hegemony Navy. Follow the orders of your superiors, and act to ensure the Hegemony's victory over its enemies."
@@ -33,6 +35,7 @@
 	welcome_message = "As a K'laxan auxiliary, you are fundamentally an outsider to the ship and the crew you have been assigned to. Attempt to act according to Unathi codes of honor, even if you do not fully understand them yourself."
 
 /datum/ghostspawner/human/izweski/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "heg_cap"
 	name = "Hegemony Navy Captain"
 	desc = "You are an officer in the Izweski Hegemony Navy, your life and honor pledged to Hegemon Not'zar. Abide by the Warrior's Code, and lead your crew with honor. Remember, you serve the Izweski Hegemony."
@@ -46,6 +49,7 @@
 	spawnpoints = list("hegemony_cap")
 
 /datum/ghostspawner/human/izweski/specialist
+	starting_education = /singleton/education/offship/officer
 	short_name = "heg_spec"
 	name = "Hegemony Navy Specialist"
 	desc = "You are a specialist in the Izweski Hegemony Navy, your life and honor pledged to Hegemon Not'zar. Act as the right hand of your captain, and always abide by the Warrior's Code. Remember, you serve the Izweski Hegemony."
@@ -54,6 +58,7 @@
 	special_role = "Izweski Navy Specialist"
 
 /datum/ghostspawner/human/izweski/warpriest
+	starting_education = /singleton/education/offship/priest
 	short_name = "heg_pri"
 	name = "Hegemony Navy Warpriest"
 	desc = "You are a Sk'akh Priest of the Warrior, serving as an officer  with the Izweski Hegemony Navy. Ensure that the warriors on your vessel abide by the Warrior's Code, and call upon Sk'akh's name to bless your crew against harm. Remember, you serve the Izweski Hegemony."
@@ -95,7 +100,7 @@
 	id = /obj/item/card/id/distress/kataphract
 	back = /obj/item/storage/backpack/satchel/hegemony
 
-	l_hand = /obj/item/martial_manual/vaurca
+	hands = list(/obj/item/martial_manual/vaurca)
 
 
 	backpack_contents = list(

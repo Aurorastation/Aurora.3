@@ -28,7 +28,10 @@
   }
 
   &__hands {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :last-child:nth-child(odd) { grid-column: 1 / -1; }
     flex: none;
     gap: 4px;
     padding: 5px;

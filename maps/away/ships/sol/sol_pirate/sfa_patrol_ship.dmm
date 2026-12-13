@@ -136,15 +136,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Officer)
-"apT" = (
-/obj/structure/machinery/alarm/east,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/decal/cleanable/floor_damage/random_wood_broken,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/wood,
-/area/ship/sfa_patrol_ship/Quarters)
 "ard" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
@@ -228,26 +219,6 @@
 /obj/item/stack/material/tritium/ten,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Engineering)
-"ayl" = (
-/obj/structure/machinery/door/airlock/hatch{
-	name = "Engines";
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Engine1)
 "ayx" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/decal/cleanable/liquid_fuel,
@@ -296,25 +267,6 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/ship/sfa_patrol_ship/Engineering)
-"aDq" = (
-/obj/structure/machinery/door/airlock/security{
-	name = "Armory";
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/SFA_Armory)
 "aEm" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -413,6 +365,15 @@
 /obj/structure/machinery/computer/ship/targeting{
 	dir = 8
 	},
+/turf/simulated/floor/tiled/dark/cooled,
+/area/ship/sfa_patrol_ship/Telecomms)
+"aPH" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/machinery/alarm/west,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark/cooled,
 /area/ship/sfa_patrol_ship/Telecomms)
 "aSi" = (
@@ -618,6 +579,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engine2)
+"boH" = (
+/obj/structure/machinery/door/airlock/security{
+	name = "EVA";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Suit_Storage)
 "bpn" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -673,6 +642,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/head)
+"bwb" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/obj/structure/machinery/door/window/southright,
+/obj/effect/map_effect/marker/access/req_all/away/elyran_naval_infantry_ship,
+/turf/simulated/floor/tiled/dark/full,
+/area/shuttle/sfa_shuttle)
 "byl" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/corner/dark_blue{
@@ -694,17 +671,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship)
-"bFk" = (
-/obj/structure/machinery/computer/ship/targeting{
-	dir = 1
-	},
-/obj/structure/railing/mapped,
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 10
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/Bridge)
 "bFQ" = (
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 6
@@ -816,15 +782,6 @@
 /obj/structure/closet/firecloset,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/atmos)
-"chW" = (
-/obj/structure/bed/stool/chair{
-	dir = 1
-	},
-/obj/structure/machinery/alarm/west,
-/obj/effect/floor_decal/corner/dark_blue/full,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/Brig)
 "cia" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 8
@@ -854,6 +811,21 @@
 "ciL" = (
 /turf/simulated/wall,
 /area/ship/sfa_patrol_ship/Engineering)
+"ckG" = (
+/obj/structure/machinery/door/airlock/security{
+	name = "Engineering";
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/red,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/hangar)
 "cot" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/tiled/dark,
@@ -865,6 +837,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/head)
+"cti" = (
+/obj/structure/machinery/alarm/south,
+/obj/effect/floor_decal/corner/red{
+	dir = 10
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/SFA_Armory)
 "ctr" = (
 /obj/item/stack/rods{
 	pixel_x = -8;
@@ -1025,30 +1005,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
-"cUD" = (
-/obj/structure/machinery/door/airlock/security{
-	name = "Engineering";
-	dir = 1
+"cVo" = (
+/obj/structure/machinery/alarm/north,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/red,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
-"cYP" = (
-/obj/structure/bed/stool,
-/obj/structure/machinery/alarm/south,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/TreasureRoom)
 "cZV" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1116,48 +1080,6 @@
 /obj/effect/decal/cleanable/liquid_fuel,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Engineering)
-"dnA" = (
-/obj/structure/machinery/alarm/north{
-	req_one_access = list(24,11,203)
-	},
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/table/rack,
-/obj/item/clothing/glasses/safety/goggles/tactical,
-/obj/item/clothing/glasses/safety/goggles/tactical,
-/obj/item/clothing/glasses/safety/goggles/tactical,
-/obj/item/clothing/glasses/safety/goggles/tactical,
-/obj/item/clothing/glasses/safety/goggles/tactical,
-/obj/item/clothing/mask/gas/half,
-/obj/item/clothing/mask/gas/half,
-/obj/item/clothing/mask/gas/half,
-/obj/item/clothing/mask/gas/half,
-/obj/item/clothing/mask/gas/half,
-/obj/item/gps,
-/obj/item/gps,
-/obj/item/gps,
-/obj/item/gps,
-/obj/item/gps,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/radio/off,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/structure/cable/green{
-	icon_state = "0-4"
-	},
-/obj/structure/machinery/power/apc/west{
-	req_access = list(203)
-	},
-/obj/random/voidsuit/freebooter,
-/obj/random/voidsuit/freebooter,
-/obj/random/voidsuit/freebooter,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/Suit_Storage)
 "dnC" = (
 /obj/item/storage/box/gloves{
 	pixel_x = -6;
@@ -1200,6 +1122,12 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
+"duZ" = (
+/obj/effect/floor_decal/corner/paleblue/diagonal,
+/obj/structure/machinery/alarm/west,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/white,
+/area/ship/sfa_patrol_ship/kitchenmedbay)
 "dxv" = (
 /obj/structure/girder,
 /obj/structure/lattice,
@@ -1270,14 +1198,6 @@
 	},
 /turf/simulated/floor/carpet/art,
 /area/ship/sfa_patrol_ship/Officer)
-"dHE" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
-	dir = 4
-	},
-/obj/structure/machinery/alarm/south,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/atmos)
 "dLj" = (
 /turf/simulated/floor/reinforced/airless,
 /area/ship/sfa_patrol_ship/destroyedammo)
@@ -1433,12 +1353,6 @@
 /obj/effect/decal/cleanable/blood/oil,
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
-"ejH" = (
-/obj/effect/floor_decal/corner/paleblue/diagonal,
-/obj/structure/machinery/alarm/west,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/white,
-/area/ship/sfa_patrol_ship/kitchenmedbay)
 "ekC" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 1;
@@ -1537,6 +1451,13 @@
 "etL" = (
 /turf/space/transit/north,
 /area/space)
+"eun" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 8
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/cooled,
+/area/ship/sfa_patrol_ship/Telecomms)
 "euO" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/inflatable/wall,
@@ -1692,19 +1613,6 @@
 /obj/structure/inflatable/wall,
 /turf/simulated/floor/airless,
 /area/ship/sfa_patrol_ship/Engineering)
-"eVI" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 8
-	},
-/obj/effect/map_effect/marker/airlock/docking{
-	landmark_tag = "nav_sfa_port_airlock";
-	master_tag = "airlock_sfa_port_airlock";
-	name = "airlock_sfa_port_airlock"
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/docking)
 "eXO" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -1769,11 +1677,6 @@
 	pixel_x = 6;
 	pixel_y = 5
 	},
-/turf/simulated/floor/carpet/art,
-/area/ship/sfa_patrol_ship/Officer)
-"fcC" = (
-/obj/structure/machinery/alarm/east,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
 /turf/simulated/floor/carpet/art,
 /area/ship/sfa_patrol_ship/Officer)
 "fdq" = (
@@ -2045,21 +1948,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/atmos)
-"fQq" = (
-/obj/structure/bed/stool/chair/shuttle{
-	dir = 4
-	},
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/obj/structure/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/machinery/alarm/west,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/shuttle/sfa_shuttle)
 "fRF" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -2076,6 +1964,15 @@
 "fUi" = (
 /turf/simulated/floor/wood,
 /area/ship/sfa_patrol_ship/Quarters)
+"fVT" = (
+/obj/structure/machinery/alarm/north,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Engineering)
 "fWB" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
@@ -2098,6 +1995,25 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship)
+"gas" = (
+/obj/structure/machinery/door/airlock/security{
+	name = "Brig";
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 6
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship)
 "gaO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2135,17 +2051,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/airless,
 /area/ship/sfa_patrol_ship/Engineering)
-"gka" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/machinery/alarm/east,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Engine1)
 "gkM" = (
 /obj/item/material/shard{
 	pixel_x = -1;
@@ -2194,22 +2099,48 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Engineering)
-"gsD" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
+"grY" = (
+/obj/structure/machinery/alarm/north{
+	req_one_access = list(24,11,203)
 	},
-/obj/structure/machinery/door/airlock/freezer{
-	name = "Freezer";
-	dir = 4
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/table/rack,
+/obj/item/clothing/glasses/safety/goggles/tactical,
+/obj/item/clothing/glasses/safety/goggles/tactical,
+/obj/item/clothing/glasses/safety/goggles/tactical,
+/obj/item/clothing/glasses/safety/goggles/tactical,
+/obj/item/clothing/glasses/safety/goggles/tactical,
+/obj/item/clothing/mask/gas/half,
+/obj/item/clothing/mask/gas/half,
+/obj/item/clothing/mask/gas/half,
+/obj/item/clothing/mask/gas/half,
+/obj/item/clothing/mask/gas/half,
+/obj/item/gps,
+/obj/item/gps,
+/obj/item/gps,
+/obj/item/gps,
+/obj/item/gps,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/radio,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/structure/cable/green{
+	icon_state = "0-4"
 	},
-/obj/structure/plasticflaps/airtight{
-	dir = 4
+/obj/structure/machinery/power/apc/west{
+	req_access = list(203)
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/kitchenmedbay)
+/obj/random/voidsuit/freebooter,
+/obj/random/voidsuit/freebooter,
+/obj/random/voidsuit/freebooter,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/Suit_Storage)
 "gsQ" = (
 /obj/structure/machinery/hologram/holopad/long_range,
 /obj/effect/floor_decal/spline/plain/black{
@@ -2373,23 +2304,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/sfa_shuttle)
-"gHg" = (
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/security{
-	name = "Armory";
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/SFA_Armory)
 "gJf" = (
 /obj/structure/inflatable/wall,
 /turf/simulated/floor/tiled/white,
@@ -2435,6 +2349,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 32;
 	pixel_x = -6
 	},
@@ -2468,20 +2383,6 @@
 	},
 /turf/template_noop,
 /area/space)
-"hcA" = (
-/obj/structure/machinery/door/airlock/security{
-	name = "EVA";
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/Suit_Storage)
 "hcW" = (
 /obj/structure/closet/crate{
 	desc = "A rectangular steel footlocker.";
@@ -2539,7 +2440,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
 	pixel_y = -6;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/effect/decal/cleanable/dirt,
@@ -2639,6 +2540,23 @@
 	},
 /turf/simulated/wall/shuttle/raider,
 /area/ship/sfa_patrol_ship/Engineering)
+"hDp" = (
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/security{
+	name = "Armory";
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/SFA_Armory)
 "hFs" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/machinery/computer/operating{
@@ -2651,20 +2569,6 @@
 /obj/structure/machinery/optable,
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
-"hJh" = (
-/obj/structure/table/rack,
-/obj/item/grenade/chem_grenade{
-	pixel_x = 5;
-	pixel_y = -4
-	},
-/obj/item/grenade/chem_grenade{
-	pixel_x = -5;
-	pixel_y = 2
-	},
-/obj/structure/machinery/alarm/west,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/reinforced/airless,
-/area/ship/sfa_patrol_ship/destroyedammo)
 "hKh" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2823,23 +2727,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/SFA_Armory)
-"ioo" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 5
-	},
-/obj/structure/machinery/alarm/north,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship)
 "ios" = (
 /obj/item/circuitboard/unary_atmos/engine{
 	pixel_x = -8;
@@ -2911,6 +2798,15 @@
 "izK" = (
 /turf/simulated/wall/shuttle/raider,
 /area/ship/sfa_patrol_ship/destroyedrec)
+"iAA" = (
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/machinery/alarm/west,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/white,
+/area/ship/sfa_patrol_ship/head)
 "iCp" = (
 /obj/effect/landmark/entry_point/starboard{
 	name = "starboard, bridge hall"
@@ -3131,6 +3027,31 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/destroyedrec)
+"jbW" = (
+/obj/structure/machinery/door/airlock/service{
+	dir = 8;
+	name = "Crew Quarters"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/Quarters)
 "jff" = (
 /obj/structure/closet/crate/freezer,
 /obj/item/reagent_containers/blood/OMinus,
@@ -3209,20 +3130,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
-"jqd" = (
-/obj/structure/table/steel,
-/obj/structure/machinery/alarm/east,
-/obj/effect/floor_decal/corner/red{
-	dir = 6
-	},
-/obj/item/clothing/suit/storage/vest/legion,
-/obj/item/clothing/head/helmet/tcaf/tcaf_novisor{
-	pixel_x = -6;
-	pixel_y = 6
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/SFA_Armory)
 "jqA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -3396,20 +3303,27 @@
 	},
 /turf/simulated/floor/tiled/dark/airless,
 /area/ship/sfa_patrol_ship/destroyedrec)
-"jMr" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/door/airlock/command{
-	name = "Bridge"
-	},
-/obj/structure/machinery/door/firedoor/noid,
+"jKK" = (
+/obj/structure/machinery/alarm/east,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/decal/cleanable/floor_damage/random_wood_broken,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/wood,
+/area/ship/sfa_patrol_ship/Quarters)
+"jMf" = (
+/obj/structure/machinery/door/airlock/command/gold{
+	name = "Lieutenant's Office"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/Bridge)
+/area/ship/sfa_patrol_ship/Officer)
 "jMJ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -3429,7 +3343,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 37;
-	dir = 1;
 	pixel_y = 7
 	},
 /obj/structure/machinery/door/airlock/external,
@@ -3444,7 +3357,6 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_x = 26;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/landmark/entry_point/aft{
 	name = "aft, airlock"
@@ -3559,6 +3471,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 32
 	},
@@ -3575,14 +3488,6 @@
 /obj/effect/shuttle_landmark/sfa_patrol_ship/nav3,
 /turf/template_noop,
 /area/space)
-"kmF" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 1
-	},
-/obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Bridge)
 "koL" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
@@ -3683,14 +3588,6 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/SFA_Armory)
-"kJT" = (
-/obj/structure/machinery/door/airlock/security{
-	name = "EVA";
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Suit_Storage)
 "kJX" = (
 /obj/structure/cable/green{
 	icon_state = "0-2"
@@ -3736,6 +3633,20 @@
 	temperature = 253.15
 	},
 /area/ship/sfa_patrol_ship/kitchenmedbay)
+"kVN" = (
+/obj/structure/machinery/door/airlock/highsecurity{
+	name = "Ammunition";
+	dir = 1
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full/airless,
+/area/ship/sfa_patrol_ship/destroyedammo)
 "kWk" = (
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 1
@@ -3752,18 +3663,6 @@
 "kYY" = (
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/head)
-"kZP" = (
-/obj/structure/machinery/door/airlock/command/gold{
-	name = "Lieutenant's Office"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/Officer)
 "lcg" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
@@ -3794,40 +3693,19 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
+"lgz" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/shuttle/sfa_shuttle)
 "lit" = (
 /obj/structure/machinery/ammunition_loader/grauwolf{
 	weapon_id = "SFA Grauwolf Flak Battery"
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/SFA_Armory)
-"liE" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Mess Hall"
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/kitchenmedbay)
-"liS" = (
-/obj/structure/machinery/alarm/north,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/hangar)
 "llg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 9
@@ -3843,21 +3721,26 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/docking)
-"lmp" = (
+"lmR" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/security{
+	name = "Cargo";
+	dir = 4
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
+	dir = 4
 	},
-/obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/elyran_naval_infantry_ship,
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark/full,
-/area/shuttle/sfa_shuttle)
-"lmO" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 8
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/cooled,
-/area/ship/sfa_patrol_ship/Telecomms)
+/area/ship/sfa_patrol_ship/TreasureRoom)
 "lnd" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
@@ -3958,6 +3841,29 @@
 	},
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
+"lGh" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 8
+	},
+/obj/structure/machinery/door/airlock/engineering{
+	dir = 4;
+	name = "Atmospherics"
+	},
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/atmos)
 "lGR" = (
 /obj/structure/bed/handrail{
 	dir = 8
@@ -4079,15 +3985,6 @@
 	},
 /turf/space/dynamic,
 /area/ship/sfa_patrol_ship/destroyedrec)
-"lXy" = (
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/machinery/alarm/west,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/white,
-/area/ship/sfa_patrol_ship/head)
 "lYx" = (
 /obj/structure/machinery/vending/sovietsoda{
 	name = "Soda Water Machine"
@@ -4108,15 +4005,6 @@
 "mfx" = (
 /turf/simulated/wall/shuttle/raider,
 /area/ship/sfa_patrol_ship/head)
-"mfK" = (
-/obj/structure/machinery/alarm/north,
-/obj/effect/decal/cleanable/blood/oil,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Engineering)
 "mgf" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/light{
@@ -4255,6 +4143,21 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Engineering)
+"mwJ" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/door/airlock/service{
+	name = "Custodial"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/custodialammo)
 "mwM" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -4286,10 +4189,12 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -4323,26 +4228,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship)
-"mJs" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/security{
-	name = "Cargo";
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/TreasureRoom)
 "mJD" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled/dark,
@@ -4545,21 +4430,6 @@
 	pixel_y = 4
 	},
 /turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/custodialammo)
-"nnv" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/door/airlock/service{
-	name = "Custodial"
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/custodialammo)
 "nny" = (
 /obj/structure/table/steel,
@@ -4770,14 +4640,17 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/head)
-"obG" = (
-/obj/structure/machinery/alarm/south,
-/obj/effect/floor_decal/corner/red{
-	dir = 10
+"ofN" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/machinery/alarm/east,
+/obj/structure/cable/green{
+	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/SFA_Armory)
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Engine1)
 "okW" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -4814,6 +4687,30 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/docking)
+"omZ" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/machinery/alarm/west,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Engine2)
+"oqk" = (
+/obj/structure/table/rack,
+/obj/item/grenade/chem_grenade{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/obj/item/grenade/chem_grenade{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/obj/structure/machinery/alarm/west,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/reinforced/airless,
+/area/ship/sfa_patrol_ship/destroyedammo)
 "oqI" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
 /obj/structure/machinery/light{
@@ -4842,6 +4739,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
+"ovS" = (
+/obj/structure/machinery/computer/ship/helm{
+	dir = 1
+	},
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Bridge)
 "oxI" = (
 /obj/item/ammo_casing{
 	pixel_x = 7;
@@ -4865,18 +4770,23 @@
 "oyS" = (
 /turf/simulated/floor/carpet/art,
 /area/ship/sfa_patrol_ship/Officer)
+"ozn" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/machinery/door/airlock/command{
+	name = "Bridge"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/Bridge)
 "ozI" = (
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
-"ozP" = (
-/obj/structure/machinery/door/airlock/security{
-	name = "Cell";
-	dir = 1
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/Brig)
 "oEi" = (
 /obj/structure/table/steel,
 /obj/structure/machinery/door/window/desk/southright,
@@ -4987,6 +4897,25 @@
 	},
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
+"oUw" = (
+/obj/structure/machinery/door/airlock/security{
+	name = "Armory";
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/SFA_Armory)
 "oZk" = (
 /obj/structure/girder,
 /turf/space/dynamic,
@@ -5088,6 +5017,12 @@
 	},
 /turf/simulated/floor/airless,
 /area/ship/sfa_patrol_ship)
+"pne" = (
+/obj/structure/machinery/alarm/west,
+/obj/effect/floor_decal/corner/green/diagonal,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/white/airless,
+/area/ship/sfa_patrol_ship/destroyedmedbay)
 "pse" = (
 /obj/effect/floor_decal/corner/paleblue/diagonal,
 /obj/structure/table/stone/marble,
@@ -5145,46 +5080,23 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/docking)
-"pAw" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 8
-	},
-/obj/structure/machinery/alarm/north,
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 5
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/docking)
 "pBY" = (
 /obj/structure/inflatable/door,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Engineering)
-"pFv" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+"pCd" = (
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/corner/red{
+	dir = 10
+	},
+/obj/structure/machinery/light/small/emergency{
 	dir = 4
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 8
-	},
-/obj/structure/machinery/door/airlock/engineering{
-	dir = 4;
-	name = "Atmospherics"
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/structure/machinery/computer/ship/targeting,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/atmos)
+/area/ship/sfa_patrol_ship/SFA_Armory)
 "pGT" = (
 /obj/structure/machinery/shipsensors/weak,
 /obj/structure/railing/mapped,
@@ -5273,6 +5185,20 @@
 	},
 /turf/simulated/wall/shuttle/raider,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
+"pPR" = (
+/obj/structure/machinery/door/airlock/security{
+	name = "EVA";
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/door/firedoor/noid,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/Suit_Storage)
 "pPT" = (
 /obj/effect/shuttle_landmark/sfa_patrol_ship/nav2,
 /turf/template_noop,
@@ -5284,14 +5210,6 @@
 	},
 /turf/template_noop,
 /area/space)
-"pPW" = (
-/obj/structure/machinery/alarm/south,
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 10
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship)
 "pQU" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
@@ -5327,31 +5245,15 @@
 	},
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
-"pVO" = (
-/obj/structure/machinery/door/airlock/service{
-	dir = 8;
-	name = "Crew Quarters"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
+"pSZ" = (
+/obj/structure/bed/stool,
+/obj/structure/machinery/alarm/south,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/Quarters)
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/TreasureRoom)
 "pXd" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
@@ -5479,6 +5381,23 @@
 	},
 /turf/simulated/wall/shuttle/raider,
 /area/shuttle/sfa_shuttle)
+"qsb" = (
+/obj/structure/machinery/door/airlock/multi_tile{
+	dir = 1;
+	name = "Medbay"
+	},
+/obj/structure/machinery/door/firedoor/multi_tile{
+	dir = 2;
+	req_one_access = list(24,11,203)
+	},
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/destroyedmedbay)
 "qsM" = (
 /obj/item/storage/firstaid{
 	pixel_x = 5;
@@ -5491,6 +5410,15 @@
 /obj/structure/lattice,
 /turf/space,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
+"qsP" = (
+/obj/structure/machinery/door/airlock/glass_service{
+	dir = 1;
+	name = "Mess Hall"
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/kitchenmedbay)
 "que" = (
 /obj/effect/step_trigger/teleporter,
 /turf/space/transit/north,
@@ -5557,20 +5485,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/SFA_Armory)
-"qDd" = (
-/obj/structure/machinery/door/airlock/highsecurity{
-	name = "Ammunition";
-	dir = 1
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full/airless,
-/area/ship/sfa_patrol_ship/destroyedammo)
 "qDV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -5586,13 +5500,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/sfa_patrol_ship/docking)
-"qGI" = (
-/obj/structure/machinery/computer/ship/helm{
-	dir = 1
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/shuttle/sfa_shuttle)
 "qHm" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
@@ -5764,6 +5671,26 @@
 "rjl" = (
 /turf/simulated/wall,
 /area/ship/sfa_patrol_ship/SFA_Armory)
+"rqm" = (
+/obj/structure/machinery/door/airlock/hatch{
+	name = "Engines";
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Engine1)
 "rrj" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -5787,6 +5714,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/sfa_shuttle)
+"rvs" = (
+/obj/structure/machinery/alarm/east,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/carpet/art,
+/area/ship/sfa_patrol_ship/Officer)
 "rvt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
@@ -5807,6 +5739,26 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
+"ryz" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock{
+	dir = 4;
+	name = "Showers"
+	},
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/white,
+/area/ship/sfa_patrol_ship/head)
 "rzY" = (
 /obj/structure/table/standard,
 /obj/item/broken_bottle{
@@ -5836,18 +5788,15 @@
 	},
 /turf/simulated/floor/wood,
 /area/ship/sfa_patrol_ship/Quarters)
-"rCw" = (
-/obj/structure/railing/mapped,
-/obj/effect/floor_decal/corner/red{
-	dir = 10
+"rBG" = (
+/obj/structure/bed/stool/chair{
+	dir = 1
 	},
-/obj/structure/machinery/light/small/emergency{
-	dir = 4
-	},
-/obj/structure/machinery/computer/ship/targeting,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/structure/machinery/alarm/west,
+/obj/effect/floor_decal/corner/dark_blue/full,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
 /turf/simulated/floor/tiled/dark,
-/area/ship/sfa_patrol_ship/SFA_Armory)
+/area/ship/sfa_patrol_ship/Brig)
 "rDx" = (
 /obj/structure/machinery/atmospherics/pipe/tank/air{
 	dir = 4
@@ -5908,7 +5857,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/shuttle_landmark/sfa_patrol_ship/airlock{
 	dir = 8
@@ -5943,6 +5892,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -6009,26 +5959,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/docking)
-"rYA" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock/hatch{
-	name = "Engines";
-	dir = 4
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Engineering)
 "rYR" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
@@ -6061,6 +5991,18 @@
 /obj/structure/machinery/vending/dinnerware,
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
+"seZ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 8
+	},
+/obj/structure/machinery/alarm/north,
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 5
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/docking)
 "sfE" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -6168,6 +6110,15 @@
 	},
 /turf/simulated/wall/shuttle/raider,
 /area/shuttle/sfa_shuttle)
+"syE" = (
+/obj/structure/machinery/door/airlock/security{
+	name = "Cell";
+	dir = 1
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/Brig)
 "syJ" = (
 /turf/simulated/wall,
 /area/ship/sfa_patrol_ship/Bridge)
@@ -6195,6 +6146,20 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/hangar)
+"sHf" = (
+/obj/structure/table/steel,
+/obj/structure/machinery/alarm/east,
+/obj/effect/floor_decal/corner/red{
+	dir = 6
+	},
+/obj/item/clothing/suit/storage/vest/legion,
+/obj/item/clothing/head/helmet/tcaf/tcaf_novisor{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/SFA_Armory)
 "sHg" = (
 /obj/structure/machinery/power/smes/buildable/third_party_shuttle,
 /obj/structure/cable/green{
@@ -6208,6 +6173,19 @@
 	},
 /turf/simulated/floor/carpet/art,
 /area/ship/sfa_patrol_ship/Officer)
+"sJN" = (
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/effect/map_effect/marker/airlock/docking{
+	landmark_tag = "nav_sfa_port_airlock";
+	master_tag = "airlock_sfa_port_airlock";
+	name = "airlock_sfa_port_airlock"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/docking)
 "sOb" = (
 /turf/simulated/wall/shuttle/raider,
 /area/ship/sfa_patrol_ship/destroyedammo)
@@ -6219,6 +6197,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/docking)
+"sRO" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
+	dir = 4
+	},
+/obj/structure/machinery/alarm/south,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/atmos)
 "sTR" = (
 /obj/structure/machinery/atmospherics/binary/pump/high_power{
 	dir = 8;
@@ -6291,6 +6277,17 @@
 /obj/effect/floor_decal/corner/green/diagonal,
 /turf/simulated/floor/tiled/white/airless,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
+"trw" = (
+/obj/structure/machinery/computer/ship/targeting{
+	dir = 1
+	},
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 10
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/Bridge)
 "ttY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark,
@@ -6357,15 +6354,6 @@
 	},
 /turf/simulated/floor/tiled/dark/airless,
 /area/ship/sfa_patrol_ship/destroyedrec)
-"tDi" = (
-/obj/structure/machinery/door/airlock/highsecurity{
-	name = "Grauwolf";
-	dir = 1
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/SFA_Armory)
 "tEe" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -6427,12 +6415,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Brig)
-"tNe" = (
-/obj/structure/machinery/alarm/west,
-/obj/effect/floor_decal/corner/green/diagonal,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/white/airless,
-/area/ship/sfa_patrol_ship/destroyedmedbay)
 "tOc" = (
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 5
@@ -6440,25 +6422,6 @@
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/Brig)
-"tPO" = (
-/obj/structure/machinery/door/airlock/security{
-	name = "Brig";
-	dir = 1
-	},
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 6
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/machinery/door/firedoor/noid,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship)
 "tRB" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -6472,6 +6435,16 @@
 /obj/structure/lattice,
 /turf/space,
 /area/ship/sfa_patrol_ship/destroyedmedbay)
+"tUb" = (
+/obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/effect/map_effect/marker/airlock/docking{
+	landmark_tag = "nav_sfa_port_airlock";
+	master_tag = "airlock_sfa_port_airlock";
+	name = "airlock_sfa_port_airlock"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/docking)
 "tVV" = (
 /obj/structure/machinery/computer/cryopod{
 	pixel_y = 32
@@ -6572,6 +6545,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/Engine2)
+"uqM" = (
+/obj/structure/machinery/door/airlock/highsecurity{
+	name = "Grauwolf";
+	dir = 1
+	},
+/obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/SFA_Armory)
 "uqX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -6664,26 +6646,6 @@
 /obj/item/mecha_equipment/mounted_system/plasmacutter,
 /turf/simulated/floor/reinforced/airless,
 /area/ship/sfa_patrol_ship/destroyedammo)
-"uMx" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/machinery/door/airlock{
-	dir = 4;
-	name = "Showers"
-	},
-/obj/structure/machinery/door/firedoor/noid{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/white,
-/area/ship/sfa_patrol_ship/head)
 "uNE" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
@@ -6815,6 +6777,22 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/TreasureRoom)
+"vpm" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/freezer{
+	name = "Freezer";
+	dir = 4
+	},
+/obj/structure/plasticflaps/airtight{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/ship/sfa_patrol_ship/kitchenmedbay)
 "vrk" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -6957,16 +6935,23 @@
 /obj/effect/decal/cleanable/blood/oil,
 /turf/simulated/floor/airless,
 /area/ship/sfa_patrol_ship/Engineering)
-"wbw" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/map_effect/marker/airlock/docking{
-	landmark_tag = "nav_sfa_port_airlock";
-	master_tag = "airlock_sfa_port_airlock";
-	name = "airlock_sfa_port_airlock"
+"vZH" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/docking)
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 5
+	},
+/obj/structure/machinery/alarm/north,
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship)
 "wbH" = (
 /obj/structure/table/wood,
 /obj/item/modular_computer/laptop/preset/civilian{
@@ -6978,24 +6963,6 @@
 /obj/structure/inflatable/wall,
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/hangar)
-"wfy" = (
-/obj/structure/machinery/door/airlock/glass_service{
-	dir = 1;
-	name = "Mess Hall"
-	},
-/obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/tiled/dark/full,
-/area/ship/sfa_patrol_ship/kitchenmedbay)
-"wfI" = (
-/obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/machinery/alarm/west,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/tiled/dark/cooled,
-/area/ship/sfa_patrol_ship/Telecomms)
 "wgm" = (
 /obj/structure/table/rack,
 /obj/item/ammo_casing,
@@ -7071,6 +7038,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -4
 	},
@@ -7179,16 +7147,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/sfa_patrol_ship/kitchenmedbay)
-"wJw" = (
-/obj/structure/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/machinery/alarm/west,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/map_effect/marker/access/req_one/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/Engine2)
 "wNH" = (
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
 /turf/simulated/floor/tiled/dark,
@@ -7217,7 +7175,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	id_tag = "sfa_shuttle_dock";
-	dir = 8;
+	dir = 4;
 	name = "SFA Shuttle docking port controller";
 	frequency = 1380;
 	pixel_x = 26
@@ -7267,23 +7225,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/docking)
-"xhi" = (
-/obj/structure/machinery/door/airlock/multi_tile{
-	dir = 1;
-	name = "Medbay"
-	},
-/obj/structure/machinery/door/firedoor/multi_tile{
-	dir = 2;
-	req_one_access = list(24,11,203)
-	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
-/turf/simulated/floor/plating,
-/area/ship/sfa_patrol_ship/destroyedmedbay)
 "xjP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
@@ -7344,6 +7285,26 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/TreasureRoom)
+"xta" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_service{
+	dir = 4;
+	name = "Mess Hall"
+	},
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship/kitchenmedbay)
 "xxU" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/effect/floor_decal/corner/green/diagonal,
@@ -7366,6 +7327,14 @@
 	},
 /turf/simulated/wall/shuttle/raider,
 /area/shuttle/sfa_shuttle)
+"xEh" = (
+/obj/structure/machinery/alarm/south,
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 10
+	},
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark,
+/area/ship/sfa_patrol_ship)
 "xEt" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -7388,6 +7357,26 @@
 	},
 /turf/simulated/floor/plating,
 /area/ship/sfa_patrol_ship/hangar)
+"xFm" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/hatch{
+	name = "Engines";
+	dir = 4
+	},
+/obj/structure/machinery/door/firedoor/noid{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
+/turf/simulated/floor/plating,
+/area/ship/sfa_patrol_ship/Engineering)
 "xGB" = (
 /obj/effect/floor_decal/corner/green/diagonal,
 /obj/structure/machinery/smartfridge/chemistry,
@@ -7602,6 +7591,21 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/sfa_patrol_ship/docking)
+"ygh" = (
+/obj/structure/bed/stool/chair/shuttle{
+	dir = 4
+	},
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/structure/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/machinery/alarm/west,
+/obj/effect/map_effect/marker/access/req_one/away/sol_ships,
+/turf/simulated/floor/tiled/dark/full,
+/area/shuttle/sfa_shuttle)
 "yil" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
 /turf/simulated/wall/shuttle/raider,
@@ -40868,7 +40872,7 @@ whn
 jlF
 iSw
 hCg
-cYP
+pSZ
 vSl
 tMM
 pIo
@@ -40876,7 +40880,7 @@ pJa
 tvp
 kyk
 ntt
-chW
+rBG
 yjk
 wEB
 yjk
@@ -41387,21 +41391,21 @@ vSl
 pJa
 mKO
 pJa
-ozP
+syE
 tOc
 lnd
 eGG
-tPO
+gas
 heM
 eOY
 gvE
 phC
 nHg
 nvz
-bFk
+trw
 gsQ
 lIM
-kmF
+ovS
 dTw
 xRX
 xRX
@@ -41650,7 +41654,7 @@ sXe
 rip
 wzk
 xRe
-pPW
+xEh
 gvE
 fkH
 nHg
@@ -41896,7 +41900,7 @@ nTk
 nTk
 nTk
 nTk
-mJs
+lmR
 dMQ
 ybc
 eNv
@@ -41908,7 +41912,7 @@ eNv
 yjk
 xRe
 cwy
-jMr
+ozn
 aHv
 rvt
 brj
@@ -42147,7 +42151,7 @@ tCy
 bck
 bSp
 lKf
-tNe
+pne
 pJx
 nTk
 xLi
@@ -42674,7 +42678,7 @@ gUT
 gUT
 feN
 eme
-kJT
+boH
 gUT
 gUT
 xRe
@@ -42924,11 +42928,11 @@ nTk
 tTG
 nKl
 nTk
-ioo
+vZH
 sBA
 ews
 gUT
-dnA
+grY
 tIq
 wQt
 wQt
@@ -42936,7 +42940,7 @@ eJN
 gUT
 uQa
 cKa
-kZP
+jMf
 dDt
 fRF
 jsy
@@ -43184,7 +43188,7 @@ nTk
 pQU
 jMJ
 auB
-hcA
+pPR
 lRa
 krq
 eJj
@@ -43453,7 +43457,7 @@ vKl
 qWe
 fcm
 xOs
-fcC
+rvs
 jYZ
 aoS
 xRX
@@ -43676,12 +43680,12 @@ nSE
 xjP
 mnb
 dVy
-gka
+ofN
 fGs
 uAK
 ceI
 nsy
-dHE
+sRO
 uAK
 izK
 agN
@@ -43690,7 +43694,7 @@ jbh
 nTk
 nTk
 imx
-xhi
+qsb
 nTk
 nTk
 vQR
@@ -43934,7 +43938,7 @@ bce
 nAC
 bce
 bce
-ayl
+rqm
 uAK
 jIq
 vJQ
@@ -44709,7 +44713,7 @@ xEt
 uAK
 nSX
 uAK
-pFv
+lGh
 mLa
 wha
 rDU
@@ -44718,7 +44722,7 @@ nYj
 ikP
 mfb
 qil
-fQq
+ygh
 pvg
 ikP
 ikP
@@ -45234,10 +45238,10 @@ wnd
 oKX
 nMC
 wyk
-lmp
+bwb
 dSA
 nCi
-qGI
+lgz
 glW
 ozI
 lfp
@@ -45738,7 +45742,7 @@ uiW
 eXO
 eXO
 iOh
-cUD
+ckG
 hRm
 rDU
 aSJ
@@ -45990,7 +45994,7 @@ aaI
 szP
 qcx
 ciL
-mfK
+fVT
 hYW
 hyd
 hyd
@@ -46510,7 +46514,7 @@ wNH
 aZM
 fJu
 mLa
-liS
+cVo
 wrJ
 cot
 siL
@@ -46770,7 +46774,7 @@ dOc
 lKy
 lKy
 lKy
-pVO
+jbW
 rGo
 dOc
 dOc
@@ -46789,7 +46793,7 @@ kbA
 sOb
 wgm
 dLj
-hJh
+oqk
 qwZ
 dWf
 xRX
@@ -47043,7 +47047,7 @@ fLg
 mni
 pXd
 swy
-qDd
+kVN
 vBP
 xKh
 bjO
@@ -47291,7 +47295,7 @@ wzs
 mLa
 wwd
 koL
-nnv
+mwJ
 fnU
 sfE
 peB
@@ -47532,7 +47536,7 @@ pdZ
 jjk
 pdZ
 pdZ
-rYA
+xFm
 bMW
 bMW
 bMW
@@ -47788,11 +47792,11 @@ viA
 bcm
 gtX
 slg
-wJw
+omZ
 nGY
 pvE
 fzq
-wfI
+aPH
 iSy
 dOc
 tVV
@@ -47804,7 +47808,7 @@ bLU
 hcW
 mYQ
 mYQ
-liE
+xta
 qSk
 qSk
 mYQ
@@ -48054,7 +48058,7 @@ mZv
 fJh
 eLQ
 aac
-apT
+jKK
 qyZ
 dxy
 fUi
@@ -48066,7 +48070,7 @@ fvA
 lOC
 lfE
 jGx
-ejH
+duZ
 mhc
 qSk
 gut
@@ -48075,7 +48079,7 @@ xOJ
 kKN
 imn
 oQT
-obG
+cti
 gma
 xRX
 xRX
@@ -48306,13 +48310,13 @@ ucn
 els
 bMW
 vwF
-lmO
+eun
 aOU
 sdF
 mfx
 mfx
 mfx
-uMx
+ryz
 mfx
 fbf
 mfx
@@ -48325,7 +48329,7 @@ jGx
 jGx
 jGx
 jGx
-wfy
+qsP
 xIh
 nsV
 gma
@@ -48568,7 +48572,7 @@ uVa
 mfx
 uWQ
 kJX
-lXy
+iAA
 lui
 oaR
 msN
@@ -48844,7 +48848,7 @@ iNb
 nsV
 gma
 gma
-gHg
+hDp
 gma
 gma
 gma
@@ -49099,7 +49103,7 @@ ciE
 qSk
 rTq
 cEm
-aDq
+oUw
 vbm
 aHw
 faR
@@ -49608,17 +49612,17 @@ mYQ
 mYQ
 qSk
 qSk
-gsD
+vpm
 qSk
 mYQ
-pAw
+seZ
 sQX
 gma
 veb
 nQe
 bHq
 imn
-tDi
+uqM
 inE
 bOZ
 vmq
@@ -49872,7 +49876,7 @@ lmk
 byl
 kWW
 nny
-jqd
+sHf
 hZq
 nel
 gma
@@ -50134,7 +50138,7 @@ gma
 gfP
 gma
 xbK
-rCw
+pCd
 woR
 iOD
 yjW
@@ -50640,7 +50644,7 @@ qSk
 mYQ
 mYQ
 mEJ
-eVI
+sJN
 gyl
 xRX
 xRX
@@ -50896,8 +50900,8 @@ xRX
 xRX
 xRX
 fbF
-wbw
-wbw
+tUb
+tUb
 gyl
 xRX
 xRX
