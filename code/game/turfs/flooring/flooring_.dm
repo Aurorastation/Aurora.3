@@ -14,6 +14,8 @@
 	var/icon
 	var/icon_base
 	var/color
+	/// Material whose product colour is used when this flooring has no explicit tint.
+	var/force_material
 
 	/// Basically if you want your turf to have variants, e.g. snow and grass. this number sets upper bound, starts at 0.
 	var/has_base_range
@@ -24,15 +26,21 @@
 	/// Ssame as damage state for burn.
 	var/has_burn_state
 	var/damage_uses_color = FALSE // see wood.
+	/// Whether a newly installed tile starts rusted.
+	var/starts_rusted = FALSE
 	var/damage_temperature
+	/// Extra blast absorption while installed. Reinforced finishes resist cracking from light blasts.
+	var/blast_reinforcement = 0
 	var/apply_thermal_conductivity
 	var/apply_heat_capacity
 
 	/// The type of floor that can make this, if it's not set (`null`), this flooring is unbuildable.
 	var/obj/item/stack/build_type
+	/// Optional material path for a material-stack family. Use a concrete build_type for materials without a canonical stack.
+	var/build_material
 	var/build_cost = 1  // Stack units.
 	var/build_time = 0  // BYOND ticks.
-	/// Installed in an opening and leaves an opening when removed with a crowbar.
+	/// Installs over open space instead of exposed plating.
 	var/covers_open_space = FALSE
 
 	var/descriptor = "tiles"
@@ -57,10 +65,12 @@
 	//There are no lists for spaces
 
 /singleton/flooring/proc/on_install(turf/simulated/floor/floor)
-	return
+	if(blast_reinforcement)
+		floor.explosion_resistance += blast_reinforcement
 
 /singleton/flooring/proc/on_remove(turf/simulated/floor/floor)
-	return
+	if(blast_reinforcement)
+		floor.explosion_resistance -= blast_reinforcement
 
 /singleton/flooring/proc/get_base_icon_state(turf/simulated/floor/floor)
 	return icon_base
@@ -69,8 +79,37 @@
 /singleton/flooring/proc/get_zmimic_backdrop(turf/simulated/floor/floor)
 	return null
 
-/singleton/flooring/proc/accepts_build_material(obj/item/stack/material_stack)
-	return build_type && istype(material_stack) && (material_stack.type == build_type || material_stack.build_type == build_type)
+/// Resolve the unpainted tint used by the installed floor and its previews.
+/singleton/flooring/proc/get_default_color()
+	if(!isnull(color))
+		return color
+	if(force_material)
+		var/singleton/material/floor_material = GET_SINGLETON(force_material)
+		return floor_material.icon_colour
+	return null
+
+/// Check whether a stack can install this flooring.
+/singleton/flooring/proc/accepts_build_material(obj/item/stack/stack)
+	if(!build_type || !istype(stack))
+		return FALSE
+	if(!build_material)
+		return stack.type == build_type || stack.build_type == build_type
+	if(!istype(stack, build_type) && stack.build_type != build_type)
+		return FALSE
+	var/singleton/material/stack_material = stack.get_material()
+	return stack_material?.type == build_material
+
+/// Return the flooring's construction product when removed intact.
+/singleton/flooring/proc/drop_build_stack(turf/location)
+	if(!build_type)
+		return
+	if(!build_material)
+		return new build_type(location)
+	var/singleton/material/material = GET_SINGLETON(build_material)
+	var/stack_type = material.stack_type || build_type
+	if(!ispath(stack_type, build_type))
+		CRASH("[type] requires a material whose stack is a subtype of [build_type].")
+	return new stack_type(location, build_cost)
 
 /singleton/flooring/proc/can_build_on(turf/target)
 	if(covers_open_space)
@@ -92,13 +131,20 @@
 			return TRUE
 		if(QDELETED(user) || QDELETED(material_stack) || QDELETED(target) || user.get_active_hand() != material_stack || !can_build_on(target))
 			return TRUE
+	var/obj/item/stack/tile/floor/bitile/bitile = material_stack
+	var/placement_dir = istype(bitile) ? bitile.turf_dir : null
 	if(!material_stack.use(build_cost))
 		return TRUE
 
 	var/turf/simulated/floor/floor = target
-	if(covers_open_space)
+	var/open_base
+	if(!istype(floor))
+		open_base = target.type
 		floor = target.ChangeTurf(/turf/simulated/floor/airless)
 	floor.set_flooring(src)
+	floor.flooring_open_base = open_base
+	if(placement_dir)
+		floor.set_dir(placement_dir)
 	floor.update_icon(TRUE)
 	playsound(floor, 'sound/items/Deconstruct.ogg', 80, 1)
 	return TRUE
@@ -257,12 +303,14 @@
 /singleton/flooring/tiling/steel
 	name = "floor"
 	desc = "You wonder how something rusts in an oxygenless enviroment."
+	starts_rusted = TRUE
 	build_type = /obj/item/stack/tile/floor/rust
 
 /singleton/flooring/tiling/white
 	desc = "How sterile."
 	icon_base = "white"
 	color = COLOR_STERILE
+	force_material = MATERIAL_PLASTIC
 	build_type = /obj/item/stack/tile/floor_white
 
 /singleton/flooring/tiling/yellow
@@ -274,6 +322,7 @@
 	desc = "How ominous."
 	icon_base = "dark"
 	color = COLOR_DARK_GUNMETAL
+	force_material = MATERIAL_STEEL
 	build_type = /obj/item/stack/tile/floor_dark
 
 /singleton/flooring/tiling/dark/full
@@ -283,10 +332,40 @@
 /singleton/flooring/tiling/light
 	icon_base = "tiled"
 	color = COLOR_GRAY70
-	build_type = null
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor_light
 
 /singleton/flooring/tiling/light/full
 	icon_base = "monotile"
+	build_type = /obj/item/stack/tile/floor_light/full
+
+/singleton/flooring/tiling/mono/plasteel
+	name = "plasteel floor"
+	color = null
+	force_material = MATERIAL_PLASTEEL
+	build_type = /obj/item/stack/material/plasteel
+	build_material = MATERIAL_PLASTEEL
+
+/singleton/flooring/tiling/mono/titanium
+	name = "titanium floor"
+	color = null
+	force_material = MATERIAL_TITANIUM
+	build_type = /obj/item/stack/material/titanium
+	build_material = MATERIAL_TITANIUM
+
+/singleton/flooring/tiling/mono/plastitanium
+	name = "plastitanium floor"
+	color = COLOR_DARK_GUNMETAL
+	force_material = MATERIAL_SHUTTLE
+	build_type = /obj/item/stack/material/shuttle
+	build_material = MATERIAL_SHUTTLE
+
+/singleton/flooring/tiling/mono/bronze
+	name = "bronze floor"
+	color = null
+	force_material = MATERIAL_BRONZE
+	build_type = /obj/item/stack/material/bronze
+	build_material = MATERIAL_BRONZE
 
 /singleton/flooring/tiling/gunmetal
 	icon_base = "tiled"
@@ -307,29 +386,43 @@
 /singleton/flooring/tiling/cargo
 	icon_base = "cargo"
 	color = COLOR_ALUMINIUM
-	build_type = null
+	build_type = /obj/item/stack/tile/floor_light/cargo
 
 /singleton/flooring/tiling/cargo/full
 	icon_base = "cargo_monotile"
+	build_type = /obj/item/stack/tile/floor_light/cargo/full
 
 /singleton/flooring/tiling/cargo/brass
 	icon_base = "cargo"
 	color = COLOR_BRASS
-	build_type = null
+	build_type = /obj/item/stack/tile/cargo_brass
 
 /singleton/flooring/tiling/cargo/brass/full
 	icon_base = "cargo_monotile"
+	build_type = /obj/item/stack/tile/cargo_brass/full
 
 /singleton/flooring/tiling/bitile
 	icon_base = "bitile"
 	color = COLOR_TILED
-	build_type = null
+	build_type = /obj/item/stack/tile/floor/bitile
+
+/singleton/flooring/tiling/bitile/drop_build_stack(turf/location)
+	var/obj/item/stack/tile/floor/bitile/tile = ..()
+	if(tile)
+		var/recovered_dir = location.dir
+		if(!(recovered_dir in tile.placement_dirs))
+			recovered_dir = turn(recovered_dir, 180)
+		if(recovered_dir in tile.placement_dirs)
+			tile.turf_dir = recovered_dir
+	return tile
 
 /singleton/flooring/tiling/bitile/middle
 	icon_base = "bitile_middle"
+	build_type = /obj/item/stack/tile/floor/bitile/middle
 
 /singleton/flooring/tiling/bitile/light
 	color = COLOR_GRAY70
+	build_type = null
 
 /singleton/flooring/tiling/bitile/light/middle
 	icon_base = "bitile_middle"
@@ -337,22 +430,51 @@
 /singleton/flooring/tiling/gridded
 	icon_base = "grid"
 	color = COLOR_GRAY40
-	build_type = null
+	build_type = /obj/item/stack/tile/floor/grid
+
+/singleton/flooring/tiling/gridded/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/grid/light
 
 /singleton/flooring/tiling/ridged
 	icon_base = "ridged"
 	color = COLOR_GUNMETAL
-	build_type = null
+	build_type = /obj/item/stack/tile/floor/ridge
+
+/singleton/flooring/tiling/ridged/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/ridge/light
 
 /singleton/flooring/tiling/techmaint
 	icon_base = "techmaint"
 	color = COLOR_GRAY30
-	build_type = null
+	build_type = /obj/item/stack/tile/floor/techmaint
+
+/singleton/flooring/tiling/techmaint/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/techmaint/light
 
 /singleton/flooring/tiling/techfloor
 	icon_base = "techfloor"
 	color = COLOR_GRAY40
-	build_type = null
+	build_type = /obj/item/stack/tile/floor/techfloor
+
+/singleton/flooring/tiling/techfloor/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/techfloor/light
+
+/singleton/flooring/tiling/techfloor/grid
+	icon_base = "techfloor_grid"
+	build_type = /obj/item/stack/tile/floor/techfloor/grid
+
+/singleton/flooring/tiling/techfloor/grid/light
+	color = COLOR_GRAY70
+	force_material = MATERIAL_ALUMINIUM
+	build_type = /obj/item/stack/tile/floor/techfloor/grid/light
 
 /singleton/flooring/tiling/freezer
 	name = "floor"

@@ -226,6 +226,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	req_access = list(203)
 	},
@@ -606,7 +607,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	req_access = list(203);
-	dir = 1;
 	pixel_y = 6
 	},
 /obj/effect/landmark/entry_point/aft,
@@ -1158,7 +1158,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 8
@@ -1515,13 +1514,13 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -23;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -1869,6 +1868,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	req_access = list(203)
 	},
@@ -5276,13 +5276,13 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	req_access = list(203)
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/ssrm_ship/shuttle_port,
@@ -5378,7 +5378,7 @@
 /obj/structure/lattice/catwalk,
 /obj/structure/machinery/access_button{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 7
 	},
 /turf/space/dynamic,
@@ -5738,11 +5738,13 @@
 	req_access = list(203)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6;
 	req_access = list(203)
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/yellow{
@@ -6550,13 +6552,13 @@
 "odZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -23;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -7381,6 +7383,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/ssrm_shuttle,
@@ -7826,6 +7829,7 @@
 /area/ship/ssrm_corvette/starboard_battery)
 "rFs" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	name = "SSRM Shuttle Docking Controller";
 	id_tag = "ssrm_shuttle_dock";
 	pixel_y = 58
@@ -8556,7 +8560,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/external/ssrm_ship/aft,
 /obj/structure/machinery/door/blast/regular/open{
@@ -9473,13 +9476,13 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	req_access = list(203)
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -10322,6 +10325,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27
 	},
 /obj/effect/map_effect/marker/airlock/external/ssrm_ship/aft,

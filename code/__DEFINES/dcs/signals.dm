@@ -10,6 +10,9 @@
 // when we expand maxx and maxy (do we ever do this)
 #define COMSIG_GLOB_EXPANDED_WORLD_BOUNDS "!expanded_world_bounds"
 
+/// Sent to the departing mind, or its mob if it has no mind, by the jobs subsystem's round despawn path.
+#define COMSIG_ROUND_DEPARTURE "round_departure"
+
 //////////////////////////////////////////////////////////////////
 
 
@@ -71,6 +74,8 @@
 #define COMSIG_ITEM_ICON_UPDATE "icon_update"
 /// when a gun mag is emptied
 #define COMSIG_EMPTIED_MAGAZINE "emptied_magazine"
+
+#define COMSIG_ORGAN_DISMEMBERED "organ_dismembered"
 
 // tgui signals
 #define COMSIG_TGUI_CLOSE "tgui_close"

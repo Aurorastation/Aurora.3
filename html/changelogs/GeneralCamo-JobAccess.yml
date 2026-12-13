@@ -1,0 +1,6 @@
+author: GeneralCamo
+delete-after: True
+changes:
+  - rscadd: "Added skeleton crew access. Defaulting to 12 or less crew, with 15 required to disable it."
+  - qol: "The ID Card Modification Program highlights skeleton crew grants in purple. Shift-click toggles a temporary grant, and printed access reports list temporary grants separately."
+  - rscadd: "Jobs and alternate titles now enforce disability eligibility at roundstart and late join."

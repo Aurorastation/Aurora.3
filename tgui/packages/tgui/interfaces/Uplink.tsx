@@ -1,10 +1,4 @@
-import {
-  Box,
-  Button,
-  LabeledList,
-  Section,
-  Table,
-} from 'tgui-core/components';
+import { Box, Button, LabeledList, Section, Table } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
@@ -320,11 +314,11 @@ const ExploitRecordSection = (act: any, data: UplinkData) => {
           </LabeledList.Item>
           <LabeledList.Item label="Acquired Information" />
         </LabeledList>
-        <span>
+        <Box style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
           {exploit.tgui_exploit_record
             ? exploit.tgui_exploit_record
             : 'No additional information acquired.'}
-        </span>
+        </Box>
       </Section>
     );
   } else {
@@ -411,8 +405,8 @@ const ContractDetailsSection = (act: any, data: UplinkData) => (
           {data.contract.contractee}
         </LabeledList.Item>
         <LabeledList.Item label="Status">
-          <Box backgroundColor={data.contract.status === true ? 'good' : 'bad'}>
-            {data.contract.status === true ? 'Open' : 'Closed'}
+          <Box backgroundColor={data.contract.status ? 'good' : 'bad'}>
+            {data.contract.status ? 'Open' : 'Closed'}
           </Box>
         </LabeledList.Item>
         <LabeledList.Item label="Title">{data.contract.title}</LabeledList.Item>

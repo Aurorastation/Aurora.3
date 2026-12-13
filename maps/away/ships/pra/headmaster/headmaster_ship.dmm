@@ -667,7 +667,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	pixel_y = 11;
-	dir = 1
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -1002,13 +1001,13 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	req_access = list(209)
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -1247,6 +1246,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5
 	},
@@ -1974,7 +1974,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -25;
-	dir = 1;
 	req_access = list(212);
 	pixel_x = -32
 	},
@@ -2168,7 +2167,7 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 6;
 	pixel_x = 23;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	cycle_to_external_air = 1;
@@ -2379,7 +2378,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	req_access = list(209);
-	dir = 1;
 	pixel_y = 11
 	},
 /obj/effect/landmark/entry_point/aft,
@@ -2754,10 +2752,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = 6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25;
 	pixel_x = -6
 	},
@@ -2774,6 +2774,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5
 	},
@@ -3838,7 +3839,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -25;
-	dir = 1;
 	req_access = list(212);
 	pixel_x = 32
 	},
@@ -4009,6 +4009,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5
 	},
@@ -4673,13 +4674,13 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/headmaster_ship/shuttle_port{
@@ -7854,7 +7855,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
-	dir = 4;
+	dir = 8;
 	req_access = list(212);
 	pixel_x = 5
 	},
@@ -7963,10 +7964,12 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25;
 	pixel_x = 5
 	},
@@ -8371,11 +8374,13 @@
 	req_access = list(209)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = -6;
 	req_access = list(209)
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_x = 27
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/yellow{
@@ -10008,7 +10013,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -5;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/shuttle_landmark/headmaster_ship/dock/starboard{
@@ -10755,13 +10760,13 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -11481,13 +11486,13 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/lattice/catwalk/indoor,
@@ -11859,6 +11864,7 @@
 	req_access = list(209)
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5
 	},
@@ -11885,7 +11891,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking/headmaster_ship/fore_dock,

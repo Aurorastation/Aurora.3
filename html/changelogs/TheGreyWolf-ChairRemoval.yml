@@ -1,0 +1,4 @@
+author: "ThegreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Chairs and some other objects can now be properly dismantled again."
