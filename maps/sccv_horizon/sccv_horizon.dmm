@@ -97283,6 +97283,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/map_effect/marker/access/req_one/heads,
+/obj/effect/map_effect/door_helper/unres{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/office_aux)
 "msH" = (
@@ -106928,7 +106931,9 @@
 	glass = 1
 	},
 /obj/effect/map_effect/marker/access/req_one/heads,
-/obj/structure/lattice/catwalk/indoor/grate/smooth,
+/obj/effect/map_effect/door_helper/unres{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/operations/office_aux)
 "nGC" = (
