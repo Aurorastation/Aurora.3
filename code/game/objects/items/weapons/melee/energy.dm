@@ -389,7 +389,6 @@
 /obj/item/melee/energy/sword/knife/axiom/activate(mob/living/user)
 	..()
 	icon_state = "axiom_edagger1"
-	item_state = "axiom_edagger1"
 
 /obj/item/melee/energy/sword/knife/sol
 	name = "solarian energy dagger"

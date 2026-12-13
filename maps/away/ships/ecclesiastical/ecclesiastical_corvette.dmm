@@ -88,20 +88,17 @@
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/blue,
 /area/shuttle/ecclesiastical)
-"aw" = (
-/obj/structure/sign/urban/restroom{
-	pixel_x = -7;
-	pixel_y = 12
-	},
-/turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/ship/ecclesiastical_corvette/kitchen)
 "ax" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/structure/machinery/light/small,
-/obj/structure/trashbags,
+/obj/structure/machinery/vending/overloaders,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = 4;
+	pixel_y = 4
+	},
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/propulsion)
 "az" = (
@@ -390,18 +387,6 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
-/obj/item/clothing/ears/antenna/trinary_halo{
-	pixel_x = -5;
-	pixel_y = 2
-	},
-/obj/item/stack/nanopaste{
-	pixel_x = 11;
-	pixel_y = 11
-	},
-/obj/item/stack/nanopaste{
-	pixel_x = 11;
-	pixel_y = 3
-	},
 /obj/item/sticker/prayer_seal{
 	pixel_x = 17;
 	pixel_y = 38
@@ -411,6 +396,17 @@
 	pixel_y = 29
 	},
 /obj/structure/table/wood/maple,
+/obj/item/reagent_containers/glass/rag/handkerchief{
+	pixel_x = -4
+	},
+/obj/item/reagent_containers/glass/rag/handkerchief{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/stack/nanopaste/surge{
+	pixel_x = 13;
+	pixel_y = 5
+	},
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/captain_office)
 "bY" = (
@@ -503,7 +499,17 @@
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
-/obj/item/memorywiper,
+/obj/item/clothing/accessory/temperature/cold,
+/obj/item/clothing/accessory/temperature/warm,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
+/obj/item/clothing/accessory/poncho/trinary/blue,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/mictlan,
+/obj/item/clothing/accessory/poncho/trinary/mictlan,
+/obj/item/clothing/under/dressshirt/goldendeep/black,
+/obj/item/clothing/gloves/ballistic,
+/obj/item/gun/projectile/dartgun,
+/obj/item/reagent_containers/glass/bottle/polysomnine,
+/obj/item/melee/energy/sword/powersword,
 /turf/simulated/floor/carpet/lightblue,
 /area/ship/ecclesiastical_corvette/captain_quarters)
 "cK" = (
@@ -951,6 +957,20 @@
 /obj/item/clothing/accessory/goldendeep{
 	color = "#333333"
 	},
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/mask/trinary_mask,
+/obj/item/clothing/accessory/storage/white_vest,
+/obj/item/clothing/accessory/storage/white_vest,
+/obj/item/clothing/accessory/flagpatch/salamasian,
+/obj/item/clothing/accessory/flagpatch/salamasian,
+/obj/item/clothing/accessory/flagpatch/salamasian,
+/obj/item/clothing/accessory/flagpatch/salamasian,
+/obj/item/clothing/accessory/storage/webbing,
+/obj/item/clothing/accessory/storage/webbing,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "eV" = (
@@ -1767,16 +1787,14 @@
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
-/obj/item/clothing/mask/trinary_mask,
-/obj/item/clothing/mask/trinary_mask,
-/obj/item/clothing/mask/trinary_mask,
-/obj/item/clothing/mask/trinary_mask,
-/obj/item/clothing/mask/trinary_mask,
-/obj/item/clothing/mask/trinary_mask,
-/obj/item/clothing/accessory/flagpatch/salamasian,
-/obj/item/clothing/accessory/flagpatch/salamasian,
-/obj/item/clothing/accessory/flagpatch/salamasian,
-/obj/item/clothing/accessory/flagpatch/salamasian,
+/obj/item/clothing/accessory/holster/waist/brown,
+/obj/item/clothing/accessory/holster/waist/brown,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/bandolier,
+/obj/item/clothing/accessory/storage/pouches/brown,
+/obj/item/clothing/accessory/storage/pouches/brown,
+/obj/item/clothing/accessory/storage/overalls/engineer,
+/obj/item/clothing/accessory/storage/overalls/engineer,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "iR" = (
@@ -1842,10 +1860,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/table/wood/maple,
-/obj/item/ammo_magazine/c38{
-	pixel_x = -1;
-	pixel_y = 6
-	},
 /obj/item/reagent_containers/food/drinks/flask/barflask{
 	pixel_x = 9;
 	pixel_y = -11
@@ -1853,18 +1867,6 @@
 /obj/item/reagent_containers/food/drinks/flask/barflask{
 	pixel_x = 9;
 	pixel_y = -15
-	},
-/obj/item/ammo_magazine/c38{
-	pixel_x = -1;
-	pixel_y = 6
-	},
-/obj/item/ammo_magazine/c38{
-	pixel_x = -1;
-	pixel_y = 6
-	},
-/obj/item/ammo_magazine/c38{
-	pixel_x = -1;
-	pixel_y = 6
 	},
 /obj/item/melee/energy/sword/knife/axiom{
 	pixel_y = -6
@@ -1929,10 +1931,8 @@
 "jM" = (
 /obj/structure/table/steel,
 /obj/item/reagent_containers/toothpaste{
-	pixel_y = 14
-	},
-/obj/item/reagent_containers/toothpaste{
-	pixel_y = 8
+	pixel_y = 9;
+	pixel_x = -3
 	},
 /obj/item/reagent_containers/toothbrush/green{
 	pixel_y = 3
@@ -1951,6 +1951,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/firealarm/east,
+/obj/item/reagent_containers/food/drinks/flask/vacuumflask/mouthwash{
+	pixel_x = 7;
+	pixel_y = 24
+	},
 /turf/simulated/floor/tiled/freezer,
 /area/ship/ecclesiastical_corvette/washroom)
 "jP" = (
@@ -2602,7 +2606,7 @@
 	},
 /obj/structure/table/wood/maple,
 /obj/item/debugger{
-	pixel_x = 10;
+	pixel_x = 7;
 	pixel_y = 4
 	},
 /obj/item/versebook/trinary{
@@ -2616,9 +2620,6 @@
 /obj/item/versebook/trinary{
 	pixel_x = -7;
 	pixel_y = 2
-	},
-/obj/item/gun/projectile/revolver/detective{
-	pixel_y = -13
 	},
 /obj/item/sticker/religious/trinary{
 	pixel_x = -24;
@@ -3069,6 +3070,10 @@
 /obj/structure/sign/flag/salamasian_republic{
 	pixel_y = 32
 	},
+/obj/item/storage/firstaid/large/adv{
+	pixel_x = 1;
+	pixel_y = -3
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "qQ" = (
@@ -3419,6 +3424,10 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/structure/sign/urban/restroom{
+	pixel_x = 23;
+	pixel_y = -20
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/kitchen)
 "sW" = (
@@ -3434,11 +3443,11 @@
 	},
 /obj/item/gun/projectile/gauss,
 /obj/item/gun/projectile/gauss,
-/obj/item/gun/projectile/shotgun/doublebarrel,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /obj/structure/machinery/light{
 	dir = 1
 	},
+/obj/item/gun/projectile/shotgun/doublebarrel/pellet,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "ta" = (
@@ -3805,8 +3814,12 @@
 	pixel_y = -6
 	},
 /obj/item/flora/pottedplant_small/crystal{
-	pixel_x = -5;
-	pixel_y = 12
+	pixel_x = -7;
+	pixel_y = 11
+	},
+/obj/item/flora/pottedplant_small/subterranean{
+	pixel_x = -15;
+	pixel_y = 11
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/crew_quarters)
@@ -3961,11 +3974,15 @@
 /obj/structure/table/reinforced/steel,
 /obj/structure/machinery/reagentgrinder{
 	pixel_x = 6;
-	pixel_y = 10
+	pixel_y = 8
 	},
 /obj/item/reagent_containers/glass/beaker/cryoxadone{
-	pixel_x = -6;
-	pixel_y = 11
+	pixel_x = -3;
+	pixel_y = 14
+	},
+/obj/item/flora/pottedplant_small/crystal{
+	pixel_x = -7;
+	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -3982,10 +3999,13 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 6
 	},
-/obj/structure/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/light/small{
 	dir = 8
+	},
+/obj/structure/machinery/computer/ship/engines/terminal{
+	req_access = list(209);
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
@@ -4330,7 +4350,6 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/power)
 "zB" = (
-/obj/structure/bed/stool/chair/office/bridge/generic,
 /obj/item/sticker/prayer_seal{
 	pixel_x = -16;
 	pixel_y = 35
@@ -4339,6 +4358,7 @@
 /obj/structure/engineer_maintenance/pipe/wall{
 	pixel_y = 28
 	},
+/obj/structure/bed/stool/chair/office/dark,
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/bridge)
 "zC" = (
@@ -4702,10 +4722,10 @@
 /obj/effect/floor_decal/spline/plain/blue{
 	dir = 4
 	},
-/obj/structure/bed/stool/chair/office/bridge/generic,
 /obj/structure/machinery/alarm/north{
 	req_one_access = list(268)
 	},
+/obj/structure/bed/stool/chair/office/dark,
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/bridge)
 "Cm" = (
@@ -5028,7 +5048,7 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/structure/machinery/vending/cigarette,
+/obj/structure/machinery/vending/cigarette/low_supply,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/kitchen)
 "Eq" = (
@@ -5145,6 +5165,10 @@
 "EC" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/blue,
+/obj/structure/table/rack,
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = 2
+	},
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/atmospherics)
 "ED" = (
@@ -5663,17 +5687,16 @@
 /area/ship/ecclesiastical_corvette/bridge)
 "HJ" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/storage/belt/medical/paramedic/combat{
-	pixel_x = 5;
+/obj/item/storage/box/bodybags{
+	pixel_x = 6;
+	pixel_y = 9
+	},
+/obj/item/storage/box/gloves{
+	pixel_x = 6;
 	pixel_y = 1
 	},
-/obj/item/reagent_containers/hypospray{
-	pixel_x = -5;
-	pixel_y = 11
-	},
-/obj/item/flora/pottedplant_small/crystal{
-	pixel_x = -6;
-	pixel_y = -8
+/obj/item/flora/pottedplant_small/subterranean{
+	pixel_x = -6
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -6044,9 +6067,6 @@
 /turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/ship/ecclesiastical_corvette/bridge)
 "Km" = (
-/obj/structure/machinery/computer/ship/engines/terminal{
-	req_access = list(209)
-	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow{
 	dir = 10
@@ -6057,6 +6077,7 @@
 /obj/structure/machinery/power/terminal{
 	dir = 1
 	},
+/obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
 "Kr" = (
@@ -6503,8 +6524,7 @@
 /area/shuttle/ecclesiastical)
 "Nk" = (
 /obj/item/nullrod/clockworkstave{
-	pixel_y = 3;
-	pixel_x = -1
+	pixel_y = 8
 	},
 /obj/structure/table/fancy,
 /turf/simulated/floor/tiled/dark/full,
@@ -6602,10 +6622,6 @@
 /obj/effect/floor_decal/corner/yellow{
 	dir = 6
 	},
-/obj/item/clothing/accessory/storage/pouches/black,
-/obj/item/clothing/accessory/storage/pouches/black,
-/obj/item/clothing/accessory/storage/pouches/black,
-/obj/item/clothing/accessory/storage/pouches/black,
 /obj/structure/closet/crate/secure/weapon/alt{
 	req_access = list(268);
 	name = "Armour of the Faithful"
@@ -7063,15 +7079,20 @@
 	dir = 8
 	},
 /obj/item/paper_bin{
-	pixel_y = 11
+	pixel_y = 15;
+	pixel_x = -3
 	},
 /obj/item/pen/fountain/captain{
-	pixel_y = 12
+	pixel_y = 16;
+	pixel_x = -2
 	},
 /obj/structure/table/wood/maple,
-/obj/item/flora/pottedplant_small/crystal{
-	pixel_x = 6;
-	pixel_y = -2
+/obj/item/storage/briefcase/crimekit{
+	pixel_x = 5;
+	pixel_y = 8
+	},
+/obj/item/flora/pottedplant_small/subterranean{
+	pixel_x = -8
 	},
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/captain_office)
@@ -7267,8 +7288,8 @@
 "Tc" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/storage/box/unique/sharps{
-	pixel_y = 4;
-	pixel_x = -3
+	pixel_y = 17;
+	pixel_x = -5
 	},
 /obj/structure/reagent_dispensers/peppertank/spacecleaner{
 	pixel_y = 32
@@ -7276,6 +7297,10 @@
 /obj/item/stack/nanopaste{
 	pixel_x = 13;
 	pixel_y = 5
+	},
+/obj/item/storage/firstaid/combat{
+	pixel_x = -3;
+	pixel_y = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -7392,8 +7417,8 @@
 	pixel_y = 6
 	},
 /obj/item/reagent_containers/food/drinks/drinkingglass/newglass/rocks{
-	pixel_x = -3;
-	pixel_y = -7
+	pixel_x = -4;
+	pixel_y = -10
 	},
 /obj/item/reagent_containers/food/condiment/shaker/peppermill{
 	pixel_x = 10;
@@ -7827,12 +7852,6 @@
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
-/obj/item/clothing/accessory/holster/thigh/brown,
-/obj/item/clothing/accessory/holster/thigh/brown,
-/obj/item/clothing/accessory/holster/waist/brown,
-/obj/item/clothing/accessory/holster/waist/brown,
-/obj/item/clothing/accessory/storage/webbing,
-/obj/item/clothing/accessory/storage/webbing,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "VO" = (
@@ -7856,16 +7875,13 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
 "VS" = (
-/obj/item/storage/box/gloves,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/clothing/accessory/storage/pouches/white,
 /obj/item/clothing/accessory/armband/med,
 /obj/structure/closet/crate/medical,
 /obj/effect/floor_decal/industrial/outline/medical,
 /obj/item/portable_whiteboard,
-/obj/item/storage/firstaid/large/adv,
 /obj/item/storage/firstaid/combat,
-/obj/item/storage/box/bodybags,
 /obj/item/cane/crutch,
 /obj/item/mass_spectrometer,
 /obj/item/material/stool/chair/wheelchair,
@@ -7874,7 +7890,10 @@
 	pixel_y = 32
 	},
 /obj/item/clothing/head/beret/medical,
-/obj/item/clothing/accessory/storage/white_vest,
+/obj/item/storage/belt/medical/paramedic/combat,
+/obj/item/reagent_containers/hypospray,
+/obj/item/reagent_containers/syringe/antiparasitic,
+/obj/item/storage/box/syringes,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "VW" = (
@@ -41775,7 +41794,7 @@ FT
 FT
 lO
 LT
-aw
+lO
 lO
 Cj
 LY

@@ -24,7 +24,8 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	back = /obj/item/storage/backpack/industrial
 	id = /obj/item/card/id
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom, /obj/item/clothing/accessory/badge/trinary, /obj/item/clothing/accessory/holster/hip)
+		accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1,
+		/obj/item/clothing/accessory/holster/hip = 1)
 	l_ear = /obj/item/radio/headset/ship
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1)
 
@@ -83,7 +84,8 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	back = /obj/item/storage/backpack/satchel/eng
 	id = /obj/item/card/id
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom, /obj/item/clothing/accessory/badge/trinary, /obj/item/clothing/accessory/holster/hip)
+	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1,
+		/obj/item/clothing/accessory/holster/hip = 1)
 	l_ear = /obj/item/radio/headset/ship
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, /obj/item/gun/projectile/revolver/mateba = 1, /obj/item/ammo_magazine/a454 = 4)
 
@@ -109,7 +111,7 @@
 	name = "Ecclesiastical Missionary"
 	head = /obj/item/clothing/head/trinary/ecclesiastical
 	suit = /obj/item/clothing/accessory/poncho/trinary
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom, /obj/item/clothing/accessory/badge/trinary)
+	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
 	uniform = /obj/item/clothing/under/dressshirt/axiom_tunic/ecclesiastical
 	pants = /obj/item/clothing/pants/guardian
 	shoes = /obj/item/clothing/shoes/jackboots
