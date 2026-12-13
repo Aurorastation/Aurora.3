@@ -640,7 +640,7 @@
 
 	var/button_number = 0
 	for(var/datum/action/A in actions)
-		if(QDELETED(A) || (toolbar?.active && A.is_item_action()))
+		if(QDELETED(A) || (hud_used.uses_human_sidebar() && A.is_item_action()))
 			continue
 
 		button_number++

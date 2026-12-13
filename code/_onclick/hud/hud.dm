@@ -218,7 +218,7 @@ GLOBAL_LIST(global_huds)
 		var/list/slot = H.species.hud.gear[key]
 		var/obj/item/item = H.get_equipped_item(slot["slot"])
 		if(item)
-			item.screen_loc = hud_shown && !toolbar?.active ? slot["loc"] : null
+			item.screen_loc = null
 
 /**
  * Instantiate an HUD to the current mob that own is
@@ -252,7 +252,13 @@ GLOBAL_LIST(global_huds)
 		PM.backdrop(mymob)
 		mymob.client.add_to_screen(PM)
 
+/datum/hud/proc/uses_human_sidebar()
+	return ishuman(mymob)
+
 /datum/hud/proc/rebuild_hands(list/adding, list/removing, skip_client_update = FALSE)
+	if(uses_human_sidebar())
+		toolbar?.queue_update()
+		return
 	if(isnull(removing))
 		if(!skip_client_update)
 			mymob?.client?.screen -= hand_hud_objects
@@ -331,87 +337,16 @@ GLOBAL_LIST(global_huds)
 	if(client.view != world.view)
 		return
 
-	if(hud_used.hud_shown)
-		hud_used.hud_shown = 0
-		if(src.hud_used.adding)
-			src.client.screen -= src.hud_used.adding
-		if(src.hud_used.other)
-			src.client.screen -= src.hud_used.other
-		if(src.hud_used.hotkeybuttons)
-			src.client.screen -= src.hud_used.hotkeybuttons
-
-		//Due to some poor coding some things need special treatment:
-		//These ones are a part of 'adding', 'other' or 'hotkeybuttons' but we want them to stay
-		if(!full)
-			src.client.screen += src.hud_used.hand_hud_objects	//we want the hands to be visible
-			src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
-			src.hud_used.action_intent.screen_loc = ui_acti_alt	//move this to the alternative position, where zone_select usually is.
-		else
-			src.client.screen -= src.healths
-			src.client.screen -= src.internals
-			src.client.screen -= src.gun_setting_icon
-
-		//These ones are not a part of 'adding', 'other' or 'hotkeybuttons' but we want them gone.
-		src.client.screen -= src.zone_sel	//zone_sel is a mob variable for some reason.
-
-	else
-		hud_used.hud_shown = 1
-		if(src.hud_used.adding)
-			src.client.screen += src.hud_used.adding
-		if(src.hud_used.other && src.hud_used.inventory_shown)
-			src.client.screen += src.hud_used.other
-		if(src.hud_used.hotkeybuttons && !src.hud_used.hotkey_ui_hidden)
-			src.client.screen += src.hud_used.hotkeybuttons
-		if(src.healths)
-			src.client.screen |= src.healths
-		if(src.internals)
-			src.client.screen |= src.internals
-		if(src.gun_setting_icon)
-			src.client.screen |= src.gun_setting_icon
-
-		src.hud_used.action_intent.screen_loc = ui_acti //Restore intent selection to the original position
-		src.client.screen += src.zone_sel				//This one is a special snowflake
-
-	hud_used.update_equipment_shortcuts()
+	hud_used.hud_shown = !hud_used.hud_shown
 	if(hud_used.toolbar)
 		SStgui.update_uis(hud_used.toolbar)
 	hud_used.reorganize_alerts()
 	update_action_buttons()
 
-//Similar to button_pressed_F12() but keeps zone_sel, gun_setting_icon, and healths.
 /mob/proc/toggle_zoom_hud()
-	if(!hud_used)
+	if(!hud_used || !ishuman(src) || !client || client.view != world.view)
 		return
-	if(!ishuman(src))
-		return
-	if(!client)
-		return
-	if(client.view != world.view)
-		return
-
-	if(hud_used.hud_shown)
-		hud_used.hud_shown = 0
-		if(src.hud_used.adding)
-			src.client.screen -= src.hud_used.adding
-		if(src.hud_used.other)
-			src.client.screen -= src.hud_used.other
-		if(src.hud_used.hotkeybuttons)
-			src.client.screen -= src.hud_used.hotkeybuttons
-		src.client.screen -= src.internals
-		src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
-	else
-		hud_used.hud_shown = 1
-		if(src.hud_used.adding)
-			src.client.screen += src.hud_used.adding
-		if(src.hud_used.other && src.hud_used.inventory_shown)
-			src.client.screen += src.hud_used.other
-		if(src.hud_used.hotkeybuttons && !src.hud_used.hotkey_ui_hidden)
-			src.client.screen += src.hud_used.hotkeybuttons
-		if(src.internals)
-			src.client.screen |= src.internals
-		src.hud_used.action_intent.screen_loc = ui_acti //Restore intent selection to the original position
-
-	hud_used.update_equipment_shortcuts()
+	hud_used.hud_shown = !hud_used.hud_shown
 	if(hud_used.toolbar)
 		SStgui.update_uis(hud_used.toolbar)
 	update_action_buttons()

@@ -69,12 +69,6 @@
 							cleaned_human.clean_blood(1)
 							to_chat(cleaned_human, SPAN_WARNING("\The [src] runs its bottom mounted bristles all over you!"))
 
-	if(client)
-		var/turf/T = get_turf(src)
-		var/turf/B = GET_TURF_ABOVE(T)
-		if(up_hint)
-			up_hint.icon_state = "uphint[(B ? !!B.is_hole : 0)]"
-
 /mob/living/silicon/robot/movement_delay()
 	. = speed
 	for(var/obj/item/grab/G as anything in get_active_grabs())

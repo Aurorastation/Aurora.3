@@ -68,7 +68,7 @@
 
 	for(var/i = 1; i <= spell_objects.len; i++)
 		var/atom/movable/screen/spell/S = spell_objects[i]
-		if(spell_holder?.hud_used?.toolbar?.active)
+		if(spell_holder?.hud_used?.uses_human_sidebar())
 			S.set_invisibility(INVISIBILITY_ABSTRACT)
 		var/xpos = x_position + (x_position < 8 ? 1 : -1)*(i%7)
 		var/ypos = y_position + (y_position < 8 ? round(i/7) : -round(i/7))

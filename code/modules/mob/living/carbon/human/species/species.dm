@@ -870,7 +870,7 @@
 	if (H.stamina > cost)
 		if(!pre_move)
 			H.set_stamina(H.stamina - cost)
-			H.hud_used.move_intent.update_move_icon(H)
+			H.hud_used?.toolbar?.queue_update()
 		return 1
 	else if (H.stamina > 0)
 		remainder = cost - H.stamina
@@ -901,13 +901,13 @@
 
 	if((shock + H.getOxyLoss()*2) >= (exhaust_threshold * 0.8))
 		H.m_intent = M_WALK
-		H.hud_used.move_intent.update_move_icon(H)
+		H.hud_used?.toolbar?.queue_update()
 		to_chat(H, SPAN_DANGER("You're too exhausted to run anymore!"))
 		H.flash_pain(shock)
 		return 0
 
 	if(!pre_move)
-		H.hud_used.move_intent.update_move_icon(H)
+		H.hud_used?.toolbar?.queue_update()
 	return 1
 
 /datum/species/proc/get_light_color(mob/living/carbon/human/H)
@@ -1128,7 +1128,7 @@
 /datum/species/proc/drain_stamina(var/mob/living/carbon/human/human, var/stamina_cost)
 	SEND_SIGNAL(human, COMSIG_STAMINA_DRAIN_MODIFIERS, &stamina_cost)
 	human.set_stamina(human.stamina - stamina_cost)
-	human.hud_used.move_intent.update_move_icon(human)
+	human.hud_used?.toolbar?.queue_update()
 
 /datum/species/proc/handle_middle_mouse_click(var/atom/target)
 	return

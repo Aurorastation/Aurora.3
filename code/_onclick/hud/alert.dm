@@ -218,7 +218,7 @@
 	var/native_index = 0
 	for(var/i = 1, i <= length(alerts), i++)
 		var/atom/movable/screen/alert/alert = alerts[alerts[i]]
-		if(toolbar?.active && toolbar.status_alert_id(alert))
+		if(toolbar?.status_alert_id(alert))
 			screenmob.client.screen -= alert
 			continue
 		native_index++

@@ -1166,8 +1166,7 @@ There are several things that need to be remembered:
 
 		if(m_intent != M_WALK)
 			m_intent = M_WALK
-			if(hud_used && hud_used.move_intent)
-				hud_used.move_intent.icon_state = "walking"
+			hud_used?.toolbar?.queue_update()
 
 	else
 		overlays_raw[LEGCUFF_LAYER] = null

@@ -844,28 +844,24 @@
 /datum/unit_test/human_toolbar/start_test()
 	var/mob/living/carbon/human/H = new(locate(1, 1, 1))
 	H.hud_used = new(H)
-	var/atom/movable/screen/key = new
-	key.name = "Equipment"
 	H.healths = new
 	H.healths.name = "health"
 	H.healths.icon = 'icons/hud/mob/screen1_health.dmi'
 	H.healths.icon_state = "blank"
 	H.healths.overlays += image('icons/hud/mob/screen1_health.dmi', "fullhealth")
-	H.internals = new /atom/movable/screen/internals
-	H.hud_used.adding = list(key)
+	H.hud_used.adding = list()
 	H.hud_used.hotkeybuttons = list()
 	H.hud_used.toolbar = new(H.hud_used)
-	. = check_slots(H, key)
+	. = check_slots(H)
 	qdel(H)
-	qdel(key)
 
-/datum/unit_test/human_toolbar/proc/check_slots(mob/living/carbon/human/H, atom/movable/screen/key)
+/datum/unit_test/human_toolbar/proc/check_slots(mob/living/carbon/human/H)
 	var/obj/item/storage/backpack/bag = new(H)
 	var/obj/item/pen/pen = new(H)
 	TEST_ASSERT(H.equip_to_slot_if_possible(bag, slot_back_str), "Could not equip the test backpack.")
 	TEST_ASSERT(H.put_in_active_hand(pen), "Could not equip the test pen.")
 	H.hud_used.toolbar.set_active(TRUE)
-	TEST_ASSERT(H.healths.invisibility == INVISIBILITY_ABSTRACT && H.internals.invisibility == INVISIBILITY_ABSTRACT, "Vitals still drawn on the map.")
+	TEST_ASSERT(H.healths.invisibility == INVISIBILITY_ABSTRACT, "Vitals still drawn on the map.")
 	var/list/baseline = H.hud_used.toolbar.health_doll_data(H.healths)
 	H.healths.overlays.Cut()
 	H.healths.overlays += image('icons/hud/mob/screen1_health.dmi', "hardcrit")
@@ -875,14 +871,61 @@
 	H.healths.overlays += image('icons/ss13_32.png')
 	var/list/with_window_icon = H.hud_used.toolbar.health_doll_data(H.healths)
 	TEST_ASSERT(with_window_icon["sprite"] == critical["sprite"], "The native control's base icon and unrelated overlays must stay out of the sidebar doll.")
-	TEST_ASSERT(key.invisibility == INVISIBILITY_ABSTRACT, "Native control still visible behind TGUI.")
 	TEST_ASSERT(isnull(pen.screen_loc) && isnull(bag.screen_loc), "Migrated items still drawn on the map HUD.")
 	TEST_ASSERT(H.get_active_hand() == pen && H.back == bag, "Switching renderers changed inventory.")
 	H.hud_used.toolbar.set_active(FALSE)
-	TEST_ASSERT(!H.healths.invisibility && !H.internals.invisibility, "Native vitals were not restored when the sidebar closed.")
-	TEST_ASSERT(!key.invisibility && bag.screen_loc == ui_back, "Native equipment shortcuts were not restored.")
-	TEST_ASSERT(pen.screen_loc == H.get_held_item_screen_loc(H.get_active_held_item_slot()), "Native hand was not restored.")
-	return TEST_PASS("Toolbar preserves and restores native HUD state.")
+	TEST_ASSERT(isnull(pen.screen_loc) && isnull(bag.screen_loc), "Closing the toolbar restored native inventory controls.")
+	TEST_ASSERT(H.get_active_hand() == pen && H.back == bag, "Closing the toolbar changed inventory.")
+	return TEST_PASS("Toolbar preserves inventory without native slots.")
+
+/datum/unit_test/sidebar_without_buttons
+	name = "MOB: Sidebar state and actions work without native buttons"
+	groups = list("mob")
+
+/datum/unit_test/sidebar_without_buttons/start_test()
+	var/turf/T = locate(1, 1, 1)
+	var/mob/living/carbon/human/H = new(T)
+	H.hud_used = new(H)
+	var/datum/hud/hud = H.hud_used
+	hud.vital_states = list("oxygen" = "oxy0")
+	hud.adding = list()
+	hud.hotkeybuttons = list()
+	hud.toolbar = new(hud)
+	hud.rebuild_hands()
+	TEST_ASSERT(!length(hud.hand_hud_objects), "Sidebar allocated native hand slots.")
+	TEST_ASSERT(hud.set_vital("oxygen", "oxy1") && hud.vital_states["oxygen"] == "oxy1", "Oxygen updates require a native indicator.")
+	TEST_ASSERT(!hud.set_vital("oxygen", "oxy1") && !hud.set_vital("unknown", "oxy0"), "Unchanged or unsupported indicators triggered an update.")
+	H.set_hud_status("bleeding", TRUE, "Test message")
+	var/list/statuses = hud.toolbar.status_data(H)
+	TEST_ASSERT(length(statuses) && statuses[1]["description"] == "Test message", "Status missing without an overlay.")
+	H.set_hud_status("bleeding", FALSE)
+	TEST_ASSERT(!length(H.hud_status_messages), "Cleared status still present.")
+	H.m_intent = M_WALK
+	H.change_movement_intent()
+	TEST_ASSERT(H.m_intent == M_RUN && !hud.move_intent, "Could not change movement without a button.")
+	H.a_intent_change(I_GRAB)
+	TEST_ASSERT(H.a_intent == I_GRAB && !hud.action_intent, "Could not change intent without a button.")
+	qdel(H)
+
+	var/mob/living/silicon/robot/R = new(T)
+	R.hud_used = new(R)
+	var/datum/mob_sidebar/sidebar = new(R.hud_used)
+	var/obj/item/gripper/tool = new(R)
+	R.module_state_1 = tool
+	R.select_module(1)
+	TEST_ASSERT(R.module_active == tool, "Robot selection depended on native slots.")
+	var/slot_count = 0
+	for(var/list/row in sidebar.sidebar_buttons(R))
+		if(row["group"] == "Module slots")
+			slot_count++
+			if(row["name"] == "Slot 1")
+				TEST_ASSERT(row["active"] && row["value"] == tool.name, "Sidebar lost the selected module.")
+	TEST_ASSERT_EQUAL(slot_count, 3, "Sidebar did not include all module slots.")
+	R.deselect_module(1)
+	TEST_ASSERT(!R.module_active, "Could not deselect the active module.")
+	qdel(sidebar)
+	qdel(R)
+	return TEST_PASS("Sidebar gameplay works independently of the native buttons.")
 
 /datum/unit_test/sidebar_species_inventory
 	name = "MOB: Sidebar shows species grips and chassis storage"
@@ -1643,33 +1686,25 @@
 	var/datum/hud/HUD = new(user)
 	user.hud_used = HUD
 	HUD.rebuild_hands()
-	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 4, "The HUD did not create one button for each hand.")
-	HUD.rebuild_hands(list("test_hand_3"), list())
-	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 4, "Rebuilding a registered hand duplicated its button.")
-	var/atom/movable/screen/inventory/hand/extra_button
-	for(var/atom/movable/screen/inventory/hand/button in HUD.hand_hud_objects)
-		var/is_left = button.slot_id == BP_L_HAND || button.slot_id == "test_hand_3"
-		TEST_ASSERT_EQUAL(button.disabled_hand_overlay.icon_state, is_left ? "l_hand_disabled" : "r_hand_disabled", "A HUD button used the wrong hand's status overlay.")
-		if(button.slot_id == "test_hand_3")
-			extra_button = button
+	TEST_ASSERT(!length(HUD.hand_hud_objects), "Human inventory created map HUD slots.")
+	TEST_ASSERT_EQUAL(length(user.sidebar_hands()), 4, "The sidebar did not include all registered hands.")
+	for(var/list/row in user.sidebar_hands())
+		var/is_left = row["key"] == BP_L_HAND || row["key"] == "test_hand_3"
+		TEST_ASSERT_EQUAL(row["side"], is_left ? "left" : "right", "A sidebar hand used the wrong side.")
 	TEST_ASSERT(user.select_held_item_slot("test_hand_3"), "Could not select the extra hand.")
 	TEST_ASSERT(!user.select_held_item_slot("missing_hand"), "An unregistered hand could be selected.")
 	TEST_ASSERT_EQUAL(user.get_active_held_item_slot(), "test_hand_3", "An invalid selection changed the active hand.")
 	user.remove_held_item_slot("test_hand_3")
-	TEST_ASSERT(QDELETED(extra_button), "Removing a hand left its HUD button alive.")
-	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 3, "Removing a hand left a duplicate or missing HUD button.")
 	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 1, "Removing the extra hand erased another hand's sprite.")
-	var/list/buttons = HUD.hand_hud_objects.Copy()
+	TEST_ASSERT_EQUAL(length(user.sidebar_hands()), 3, "The sidebar retained a removed hand.")
 	user.hud_used = null
 	qdel(HUD)
-	for(var/atom/movable/screen/inventory/hand/button as anything in buttons)
-		TEST_ASSERT(QDELETED(button), "Deleting the HUD left an orphaned hand button.")
 	user.remove_held_item_slot(BP_L_HAND)
 	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 0, "Removing the last left hand left a stale sprite.")
 	qdel(first)
 	qdel(second)
 	qdel(user)
-	TEST_PASS("Extra hand slots preserve held sprites and selection, use correct status overlays, and clean up HUD buttons.")
+	TEST_PASS("Extra hand slots preserve held sprites and selection, and update the sidebar.")
 	return TRUE
 
 /datum/unit_test/grab_visual_ownership

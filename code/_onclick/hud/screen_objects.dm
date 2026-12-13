@@ -269,7 +269,6 @@
 	if(!usr)
 		return TRUE
 	var/list/modifiers = params2list(params)
-	var/client/viewer_client = usr?.client
 	switch(name)
 		if("Equipment")
 			if(ishuman(usr))
@@ -288,18 +287,10 @@
 
 		if("act_intent")
 			usr.a_intent_change("right")
-		if(I_HELP)
-			usr.set_intent(I_HELP)
-			usr.hud_used.action_intent.icon_state = "intent_help"
-		if(I_HURT)
-			usr.set_intent(I_HURT)
-			usr.hud_used.action_intent.icon_state = "intent_harm"
-		if(I_GRAB)
-			usr.set_intent(I_GRAB)
-			usr.hud_used.action_intent.icon_state = "intent_grab"
-		if(I_DISARM)
-			usr.set_intent(I_DISARM)
-			usr.hud_used.action_intent.icon_state = "intent_disarm"
+		if(I_HELP, I_HURT, I_GRAB, I_DISARM)
+			usr.set_intent(name)
+			if(usr.hud_used?.action_intent)
+				usr.hud_used.action_intent.icon_state = "intent_[name]"
 
 		if("throw")
 			if(!usr.stat && isturf(usr.loc) && !usr.restrained())
@@ -309,108 +300,24 @@
 				usr.client.drop_item()
 
 		if("up hint")
-			if(modifiers["alt"])
-				if(isliving(usr))
-					var/mob/living/looker = usr
-					looker.look_down_open_space(get_turf(looker))
-				return
-			if(modifiers["shift"])
-				if(ishuman(usr))
-					var/mob/living/carbon/human/H = usr
-					if(H.last_special + 50 > world.time)
-						to_chat(usr, "You cannot do that again so quickly.")
-						return
-					H.last_special = world.time
-				to_chat(usr, SPAN_NOTICE("You take look around to see if there are any holes in the roof around."))
-				for(var/turf/T in view(viewer_client.view, usr))
-					if(T.density)
-						continue
-					var/turf/above_turf = GET_TURF_ABOVE(T)
-					if(!isopenturf(above_turf))
-						continue
-					var/image/point_up = image(icon = 'icons/hud/mob/generic.dmi', icon_state = "arrow_up", loc = T)
-					point_up.plane = GAME_PLANE
-					point_up.layer = POINTER_LAYER
-					viewer_client?.images += point_up
-					addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), point_up, viewer_client), 3 SECONDS)
-				return
+			if(isliving(usr))
+				var/mob/living/user = usr
+				user.check_above(modifiers)
 
-			if(!isliving(usr))
-				return
-			var/mob/living/user = usr
-			var/turf/T1 = get_turf(user)
-			var/turf/T = GET_TURF_ABOVE(T1)
-			if (!T)
-				to_chat(user, SPAN_NOTICE("There is nothing above you!"))
-			else if (isopenturf(T))
-				user.look_up_open_space(T1)
-			else
-				to_chat(user, SPAN_NOTICE("You see a ceiling staring back at you."))
-
-		if("module")
+		if("module", "Return-to-core", "health", "inventory", "radio", "panel", "store")
 			if(isrobot(usr))
 				var/mob/living/silicon/robot/R = usr
-				if(modifiers["shift"])
-					if(R.module)
-						to_chat(R, SPAN_NOTICE("You currently have the [R.module.name] active."))
-					else
-						to_chat(R, SPAN_WARNING("You don't have a module active currently."))
-					return
-				R.pick_module()
-
-		if("Return-to-core")
-			if (istype(usr, /mob/living/silicon/robot/shell))
-				usr.body_return()
-				return
-
-		if("health")
-			if(isrobot(usr))
-				if(modifiers["shift"])
-					var/mob/living/silicon/robot/R = usr
-					R.self_diagnosis_verb()
-
-		if("inventory")
-			if(isrobot(usr))
-				var/mob/living/silicon/robot/R = usr
-				if(R.module)
-					R.hud_used.toggle_show_robot_modules()
-					return 1
-				else
-					to_chat(R, "You haven't selected a module yet.")
-
-		if("radio")
-			if(isrobot(usr))
-				var/mob/living/silicon/robot/R = usr
-				if(modifiers["shift"])
-					if(!R.radio.radio_desc)
-						R.radio.setupRadioDescription()
-					to_chat(R, SPAN_NOTICE("You analyze your integrated radio:"))
-					to_chat(R, R.radio.radio_desc)
-					return
-
-				R.radio_menu()
-
-		if("panel")
-			if(isrobot(usr))
-				var/mob/living/silicon/robot/R = usr
-				R.installed_modules()
-
-		if("store")
-			if(isrobot(usr))
-				var/mob/living/silicon/robot/R = usr
-				if(!R.module)
-					to_chat(R, SPAN_WARNING("You haven't selected a module yet."))
-					return
-				if(modifiers["alt"])
-					R.uneq_all()
-					return
-				R.uneq_active()
+				R.run_robot_command(name, modifiers)
 
 		else
 			return 0
 	return 1
 
 /atom/movable/screen/inventory/Click(location, control, params)
+	if(isliving(usr))
+		var/mob/living/user = usr
+		if(LAZYACCESS(user.held_item_slots, slot_id))
+			return user.press_hand_slot(slot_id, params2list(params))
 	// At this point in client Click() code we have passed the 1/10 sec check and little else
 	// We don't even know if it's a middle click
 	if(!usr.canClick())
@@ -434,10 +341,6 @@
 	if(use_check_and_message(usr, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR)) //You're always adjacent to your inventory in practice.
 		return TRUE
 
-	var/mob/living/L = astype(usr)
-	if(L && (slot_id in L.held_item_slots))
-		L.select_held_item_slot(slot_id)
-		return TRUE
 	switch(name)
 		if("swap")
 			usr.swap_hand()
@@ -481,43 +384,10 @@
 
 
 /atom/movable/screen/movement_intent/Click(location, control, params)
-	if(!usr)
-		return 1
-	var/list/modifiers = params2list(params)
-
-	if(iscarbon(usr))
-		var/mob/living/carbon/C = usr
-		if (modifiers["alt"])
-			C.set_walk_speed()
-			return
-
-		if(C.legcuffed)
-			to_chat(C, SPAN_NOTICE("You are legcuffed! You cannot run until you get [C.legcuffed] removed!"))
-			C.m_intent = M_WALK	//Just incase
-			C.hud_used.move_intent.icon_state = "walking"
-			return 1
-
-		switch(usr.m_intent)
-			if(M_RUN)
-				usr.m_intent = M_WALK
-			if(M_WALK)
-				usr.m_intent = M_RUN
-
-		if(modifiers["button"] == "middle")
-			C.lay_down()
-
-		C.update_canmove()
-		C.update_icon()
-
-	else if(istype(usr, /mob/living/simple_animal/hostile/morph))
-		var/mob/living/simple_animal/hostile/morph/M = usr
-		switch(usr.m_intent)
-			if(M_RUN)
-				usr.m_intent = M_WALK
-			if(M_WALK)
-				usr.m_intent = M_RUN
-		M.update_speed()
-	update_move_icon(usr)
+	if(isliving(usr))
+		var/mob/living/user = usr
+		var/list/modifiers = params2list(params)
+		user.change_movement_intent(modifiers["alt"], modifiers["button"] == "middle")
 
 /// Hand slots are special to handle the handcuffs overlay
 /atom/movable/screen/inventory/hand

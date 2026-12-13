@@ -429,7 +429,7 @@
 
 /// Keep the saved hand layout unchanged so closing storage or hiding gun controls restores it.
 /mob/living/proc/get_held_item_screen_loc(slot, hud_offset)
-	if(hud_used?.toolbar?.active)
+	if(hud_used?.uses_human_sidebar())
 		return null
 	var/datum/inventory_slot/hand_slot = LAZYACCESS(held_item_slots, slot)
 	if(!hand_slot)
@@ -459,3 +459,20 @@
 		var/datum/inventory_slot/hand_slot = held_item_slots[slot]
 		if(hand_slot?.holding)
 			hand_slot.holding.screen_loc = get_held_item_screen_loc(slot, hud_offset)
+
+/mob/living/proc/press_hand_slot(slot, list/modifiers)
+	if(!canClick() || !LAZYACCESS(held_item_slots, slot))
+		return TRUE
+	var/obj/item/item = get_equipped_item(slot)
+	if(item && LAZYACCESS(modifiers, ALT_CLICK))
+		if(LAZYACCESS(modifiers, SHIFT_CLICK))
+			item.AltShiftClick(src)
+		else
+			item.AltClick(src)
+		return TRUE
+	if(item && LAZYACCESS(modifiers, SHIFT_CLICK))
+		item.ShiftClick(src)
+		return TRUE
+	if(!use_check_and_message(src, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR))
+		select_held_item_slot(slot)
+	return TRUE

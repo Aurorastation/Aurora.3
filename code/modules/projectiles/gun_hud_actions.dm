@@ -34,13 +34,12 @@
 		return
 
 	var/next_button_x = 0
-	var/show_native = !toolbar?.active || !hud_shown
 	for(var/atom/movable/screen/gun_action/button in gun_actions)
 		button.master = gun
 		if(!button.update_icon())
 			button.master = null
 			continue
-		if(!show_native)
+		if(hud_shown)
 			continue
 		// Place the visible edge after the previous button.
 		var/list/bounds = button.get_sprite_bounds(button.icon_state)

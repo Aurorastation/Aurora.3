@@ -17,6 +17,8 @@
 		return
 	if(!toolbar)
 		toolbar = new(src)
+	var/mob/living/carbon/human/H = mymob
+	H.update_up_hint()
 	toolbar.ui_interact(mymob)
 
 // The rail and the map are sibling controls in mapwindow. The map keeps its native
@@ -74,9 +76,8 @@
 	var/client/layout_client
 	var/datum/hud/hud
 	var/datum/human_toolbar_status/status_overlay
-	/// Keep the native controls as action handlers and as a fallback during loading or F12.
+	/// Shared controls still consumed by other game systems.
 	var/list/controls = list()
-	var/list/native_visibility = list()
 	var/mounted = FALSE
 	var/active = FALSE
 	var/last_snapshot
@@ -94,12 +95,9 @@
 	..()
 	hud = owner
 	var/mob/H = hud.mymob
-	var/list/buttons = hud.adding + hud.hotkeybuttons + list(H.healths, H.nutrition_icon, H.hydration_icon, H.oxygen, H.toxin, H.pressure, H.bodytemp, H.paralysis_indicator, H.cells, H.internals, H.up_hint, H.zone_sel, H.gun_setting_icon, H.gun_move_icon, H.item_use_icon, H.radio_use_icon)
+	var/list/buttons = list(H.healths, H.zone_sel, H.gun_setting_icon, H.gun_move_icon, H.item_use_icon, H.radio_use_icon)
 	for(var/atom/movable/screen/button in buttons)
-		native_visibility[button] = button.invisibility
-		// Carried slots are managed by the equipment drawer.
-		if(istype(button, /atom/movable/screen/inventory) && !istype(button, /atom/movable/screen/inventory/hand))
-			continue
+		button.invisibility = INVISIBILITY_ABSTRACT
 		controls[lowertext(button.name)] = button
 	RegisterSignal(H, COMSIG_INTENT_CHANGE, PROC_REF(update_intent))
 
@@ -110,7 +108,6 @@
 	set_active(FALSE)
 	hud = null
 	controls.Cut()
-	native_visibility.Cut()
 	return ..()
 
 /datum/human_toolbar/proc/queue_health_update()
@@ -197,20 +194,12 @@
 			layout_client.layout_human_toolbar(null)
 		layout_client = null
 		QDEL_NULL(status_overlay)
-	for(var/atom/movable/screen/button as anything in native_visibility)
-		if(!QDELETED(button))
-			button.invisibility = enabled ? INVISIBILITY_ABSTRACT : native_visibility[button]
 	var/mob/living/carbon/human/H = hud?.mymob
 	if(!istype(H))
 		return
 	sync_native_powers(H)
-	for(var/key in H.status_overlays)
-		var/atom/movable/screen/status/status = H.status_overlays[key]
-		status.invisibility = enabled ? INVISIBILITY_ABSTRACT : initial(status.invisibility)
 	if(H.hud_used == hud && length(H.alerts))
 		hud.reorganize_alerts()
-	if(H.hud_used == hud && hud.hud_shown)
-		hud.move_intent?.update_move_icon(H)
 	if(H.hud_used == hud)
 		H.update_action_buttons()
 	H.update_held_item_screen_locs()
@@ -285,25 +274,30 @@
 	var/list/buttons = list()
 	var/list/hand_keys = list()
 	if(hud.hud_shown)
+		var/datum/hud_data/layout = H.species.hud
+		if(length(layout.gear))
+			buttons["equipment"] = list("name" = "Equipment", "state" = "other")
+		if(layout.has_a_intent)
+			buttons["act_intent"] = list("name" = "act_intent", "state" = "intent_[H.a_intent]")
+			for(var/intent in list(I_HELP, I_DISARM, I_GRAB, I_HURT))
+				buttons[intent] = list("name" = intent, "state" = intent)
+		if(layout.has_m_intent)
+			buttons["mov_intent"] = list("name" = "mov_intent", "state" = H.m_intent == M_RUN ? "running" : "walking")
+		if(layout.has_internals)
+			buttons["internal"] = list("name" = "internal", "state" = H.internal ? "internal1" : "internal0")
+		for(var/key in hud.vital_states)
+			buttons[key] = list("name" = key, "state" = hud.vital_states[key])
 		for(var/list/grip in H.sidebar_hands())
 			buttons[grip["key"]] = grip
 			hand_keys += grip["key"]
 		for(var/key in controls)
 			var/atom/movable/screen/button = controls[key]
-			if(!(button in H.client.screen))
+			if(button != H.healths && button != H.zone_sel && !(button in H.client.screen))
 				continue
 			var/list/row = list("name" = button.name, "state" = button.icon_state)
 			if(button == H.healths)
 				row += health_doll_data(button)
 				row += limb_injuries(H)
-			else if(istype(button, /atom/movable/screen/inventory))
-				var/atom/movable/screen/inventory/slot = button
-				if(slot.slot_id)
-					var/obj/item/item = H.get_equipped_item(slot.slot_id)
-					row["slot"] = TRUE
-					row["item"] = item?.name
-					row["itemRef"] = item ? REF(item) : null
-					row["sprite"] = icon2base64html(item, TRUE)
 			buttons[key] = row
 	var/obj/item/organ/internal/eyes/eyes = H.get_eyes()
 	var/list/pockets = hud.hud_shown ? H.pocket_slot_data() : list()
@@ -322,7 +316,7 @@
 		"gunActions" = hud.hud_shown ? gun_action_data(H) : list(),
 		"zone" = H.zone_sel?.selecting,
 		"stamina" = H.max_stamina > 0 ? clamp(H.stamina / H.max_stamina, 0, 1) : 1,
-		"batteryCharge" = H.cells ? battery_charge(H) : null,
+		"batteryCharge" = H.species.hud.has_cell ? battery_charge(H) : null,
 		"bloodLoss" = hud.hud_shown ? blood_loss_state(H) : null,
 		"activeIntent" = H.a_intent,
 		"statuses" = hud.hud_shown ? status_data(H) : list(),
@@ -400,11 +394,9 @@
 	var/datum/vampire/vampire = power_vampire(H)
 	var/list/native = buttons + H.spell_masters + list(H.psi?.ui, vampire?.blood_hud, vampire?.frenzy_hud, vampire?.blood_suck_hud)
 	for(var/atom/movable/screen/button in native)
-		var/visibility = active ? INVISIBILITY_ABSTRACT : initial(button.invisibility)
-		if(button.invisibility != visibility)
-			button.set_invisibility(visibility)
+		if(button.invisibility != INVISIBILITY_ABSTRACT)
+			button.set_invisibility(INVISIBILITY_ABSTRACT)
 	H.ability_master?.update_icon()
-	H.wiz_energy_update_hud()
 
 /datum/human_toolbar/proc/power_sprite(icon_file, icon_state)
 	if(!icon_state)
@@ -545,9 +537,8 @@
 
 /datum/human_toolbar/proc/status_data(mob/living/carbon/human/H)
 	var/list/statuses = list()
-	for(var/key in H.status_overlays)
-		var/atom/movable/screen/status/status = H.status_overlays[key]
-		statuses += list(list("id" = key, "ref" = REF(status), "description" = html_decode(strip_html_properly(status.status_message))))
+	for(var/key in H.hud_status_messages)
+		statuses += list(list("id" = key, "ref" = key, "description" = html_decode(strip_html_properly(H.hud_status_messages[key]))))
 	for(var/key in H.alerts)
 		var/atom/movable/screen/alert/alert = H.alerts[key]
 		var/id = status_alert_id(alert)
@@ -691,12 +682,6 @@
 		))
 	return rows
 
-/datum/human_toolbar/proc/find_control(key)
-	for(var/atom/movable/screen/inventory/hand/button in hud.hand_hud_objects)
-		if(button.slot_id == key)
-			return button
-	return controls[key]
-
 /mob/living/carbon/human/proc/hand_condition(limb, side)
 	var/obj/item/organ/external/O = organs_by_name[limb]
 	if(!O || O.is_stump())
@@ -707,13 +692,13 @@
 		return "[side]_hand_hud_handcuffs"
 
 /datum/human_toolbar/proc/press_status(mob/living/carbon/human/H, status_ref)
+	if(!istext(status_ref))
+		return
+	if(status_ref in H.hud_status_messages)
+		to_chat(H, H.hud_status_messages[status_ref])
+		return
 	var/atom/movable/screen/target = locate(status_ref)
-	if(istype(target, /atom/movable/screen/status))
-		for(var/key in H.status_overlays)
-			if(H.status_overlays[key] == target)
-				target.Click(null, "mapwindow.map", "left=1;shift=1")
-				break
-	else if(istype(target, /atom/movable/screen/alert) && status_alert_id(target))
+	if(istype(target, /atom/movable/screen/alert) && status_alert_id(target))
 		for(var/key in H.alerts)
 			if(H.alerts[key] == target)
 				target.Click(null, "mapwindow.map", "left=1")
@@ -873,7 +858,8 @@
 		else if(istype(button, /atom/movable/screen/ability))
 			var/atom/movable/screen/ability/target = locate(params["target"]) in buttons
 			if(istype(target) && !QDELETED(target))
-				button.mouse_drop_dragged(target, H)
+				var/atom/movable/screen/ability/source = button
+				source.swap_with(target)
 		return TRUE
 	if(action == "openPsionicShop")
 		var/mob/living/carbon/human/H = usr
@@ -934,19 +920,43 @@
 		return TRUE
 	if(!(action in list("press", "drag")))
 		return
-	var/atom/movable/screen/button = find_control(params["key"])
-	if(!button || !(button in usr.client.screen))
+	var/mob/living/carbon/human/user = usr
+	var/key = params["key"]
+	if(!istext(key))
 		return
-	if(button == usr.up_hint)
-		if(action == "press")
-			var/mob/living/carbon/human/H = usr
-			H.look_up_open_space(get_turf(H))
+	var/datum/hud_data/layout = user.species.hud
+	if(action == "press")
+		switch(key)
+			if("equipment")
+				if(length(layout.gear))
+					user.open_equipment_menu()
+				return TRUE
+			if(I_HELP, I_DISARM, I_GRAB, I_HURT)
+				if(layout.has_a_intent)
+					user.a_intent_change(key)
+				return TRUE
+			if("mov_intent")
+				if(layout.has_m_intent)
+					user.change_movement_intent(params["alt"], params["button"] == "middle")
+				return TRUE
+			if("internal")
+				if(layout.has_internals)
+					user.toggle_own_internals()
+				return TRUE
+			if("up hint")
+				if(layout.has_up_hint)
+					user.check_above(params)
+				return TRUE
+		if(key in hud.vital_states)
+			user.describe_vital(key)
 			return TRUE
+	var/atom/movable/screen/button = controls[key]
+	var/is_grip = !!LAZYACCESS(user.held_item_slots, key)
+	if(!is_grip && (!button || (button != user.zone_sel && button != user.healths && !(button in user.client.screen))))
 		return
 	var/obj/item/item
-	if(istype(button, /atom/movable/screen/inventory))
-		var/atom/movable/screen/inventory/slot = button
-		item = usr.get_equipped_item(slot.slot_id)
+	if(is_grip)
+		item = user.get_equipped_item(key)
 		if(params["itemRef"] != (item ? REF(item) : null))
 			return TRUE
 	var/list/modifiers = list("icon-x" = clamp(round(text2num(params["x"])), 1, 32), "icon-y" = clamp(round(text2num(params["y"])), 1, 32))
@@ -958,23 +968,27 @@
 	modifiers["button"] = click_button
 	var/click_params = list2params(modifiers)
 	if(action == "drag")
-		var/atom/movable/screen/target = find_control(params["target"])
-		if(!item || !target || !(target in usr.client.screen))
+		var/destination = params["target"]
+		if(!item || !istext(destination))
 			return
-		var/atom/over = target
-		if(target.name == "Equipment")
-			over = usr
-		else if(istype(target, /atom/movable/screen/inventory))
-			var/atom/movable/screen/inventory/target_slot = target
-			var/obj/item/target_item = usr.get_equipped_item(target_slot.slot_id)
-			if(params["targetRef"] != (target_item ? REF(target_item) : null))
+		if(destination == "equipment" && length(layout.gear))
+			item.MouseDrop(user, null, null, "mapwindow.map", "mapwindow.map", click_params)
+		else if(LAZYACCESS(user.held_item_slots, destination))
+			var/obj/item/other = user.get_equipped_item(destination)
+			if(params["targetRef"] != (other ? REF(other) : null))
 				return TRUE
-			over = target_item || target
-		else
-			return
-		item.MouseDrop(over, null, null, "mapwindow.map", "mapwindow.map", click_params)
+			// Legacy MouseDrop handlers identify an empty destination by its slot_id.
+			var/atom/movable/screen/inventory/hand/drop_target
+			if(!other)
+				drop_target = new
+				drop_target.slot_id = destination
+				drop_target.hud = hud
+			item.MouseDrop(other || drop_target, null, null, "mapwindow.map", "mapwindow.map", click_params)
+			QDEL_NULL(drop_target)
 	else if(item && params["itemClick"])
 		item.Click(null, "mapwindow.map", click_params)
+	else if(is_grip)
+		user.press_hand_slot(key, modifiers)
 	else
 		button.Click(null, "mapwindow.map", click_params)
 	return TRUE

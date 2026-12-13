@@ -11,6 +11,24 @@
 	var/list/follow_sprites = list()
 	var/last_snapshot
 
+	var/static/list/ai_commands = list(
+		"core" = "AI Core",
+		"camera_list" = "Show Camera List",
+		"camera_track" = "Track With Camera",
+		"camera_light" = "Toggle Camera Light",
+		"crew_manifest" = "Show Crew Manifest",
+		"announcement" = "Announcement",
+		"call_shuttle" = "Call Evacuation",
+		"state_laws" = "State Laws",
+		"take_image" = "Take Image",
+		"view_image" = "View Images",
+		"sensor_aug" = "Set Sensor Augmentation",
+		"remote_mech" = "Remote Control Shell",
+		"move_up" = "Move Up",
+		"move_down" = "Move Down",
+	)
+	var/static/list/robot_commands = list("inventory", "radio", "panel", "store", "up hint")
+
 /datum/mob_sidebar/New(datum/hud/owner)
 	..()
 	hud = owner
@@ -26,6 +44,8 @@
 		UnregisterSignal(hud.mymob, COMSIG_INTENT_CHANGE)
 	SStgui.close_uis(src)
 	undock()
+	for(var/atom/movable/control as anything in (hidden_controls | item_positions))
+		restore(control)
 	hud = null
 	return ..()
 
@@ -72,11 +92,6 @@
 	sprites -= control
 
 /datum/mob_sidebar/proc/undock()
-	for(var/atom/movable/control as anything in (hidden_controls | item_positions))
-		restore(control)
-	var/mob/living/simple_animal/borer/borer = hud?.mymob
-	if(istype(borer) && viewer && viewer.mob == borer && borer.host?.healths)
-		viewer.screen |= borer.host.healths
 	if(viewer?.toolbar_layout_owner == src)
 		viewer.layout_human_toolbar(null)
 	viewer = null
@@ -91,7 +106,7 @@
 	var/mob/living/simple_animal/borer/borer = user
 	if(istype(borer) && borer.host?.healths)
 		groups[borer.host.healths] = "Host"
-	var/list/standard = list(user.healths, user.zone_sel, user.purged, user.cells, user.hands, user.throw_icon, user.up_hint, hud.move_intent, user.gun_setting_icon, user.gun_move_icon, user.item_use_icon, user.radio_use_icon)
+	var/list/standard = list(user.healths, user.zone_sel, user.purged, user.throw_icon, hud.move_intent, user.gun_setting_icon, user.gun_move_icon, user.item_use_icon, user.radio_use_icon)
 	standard |= hud.adding || list()
 	standard |= hud.other || list()
 	standard |= hud.hotkeybuttons || list()
@@ -99,16 +114,8 @@
 		var/mob/living/silicon/silicon = user
 		standard |= list(silicon.computer)
 	var/mob/living/silicon/robot/robot = user
-	var/list/meter_controls = list()
-	if(istype(robot))
-		meter_controls += robot.cells
-		// The separate diagnostic verb handles the health icon's shift-click.
-		if(/mob/living/silicon/robot/verb/self_diagnosis_verb in robot.verbs)
-			meter_controls += robot.healths
 	for(var/atom/movable/control as anything in user.client.screen)
-		if(control in meter_controls)
-			groups[control] = "Hidden"
-		else if(control in standard)
+		if(control in standard)
 			groups[control] = "Controls"
 		else if(istype(control, /atom/movable/screen/alert))
 			groups[control] = "Alerts"
@@ -117,8 +124,6 @@
 		else if(istype(robot) && robot.module && (control in robot.module.modules))
 			// The equipped tools have their own three interactive slots.
 			groups[control] = control == robot.module_state_1 || control == robot.module_state_2 || control == robot.module_state_3 ? "Hidden" : "Modules"
-		else if(istype(robot) && control == robot.robot_modules_background)
-			groups[control] = "Hidden"
 	for(var/atom/movable/screen/movable/spell_master/master in user.spell_masters)
 		if(master.spell_holder != user)
 			continue
@@ -135,9 +140,51 @@
 	if(user.zone_sel)
 		return list("zoneMap" = user.zone_sel.sidebar_zone_map(), "targetParts" = sidebar_doll_parts('icons/mob/human_races/masks/dam_mask_human.dmi'))
 
+/datum/mob_sidebar/proc/robot_button_names(mob/living/silicon/robot/R)
+	var/list/names = robot_commands.Copy()
+	names += istype(R, /mob/living/silicon/robot/shell) ? "Return-to-core" : "module"
+	if(!(/mob/living/silicon/robot/verb/self_diagnosis_verb in R.verbs))
+		names += "health"
+	return names
+
+/datum/mob_sidebar/proc/sidebar_buttons(mob/user)
+	var/list/rows = list()
+	if(isAI(user))
+		var/mob/living/silicon/ai/ai = user
+		for(var/kind in ai_commands)
+			var/list/row = list("name" = ai_commands[kind], "ref" = kind, "group" = "Controls")
+			if(kind == "camera_light")
+				row["active"] = !!ai.camera_light_on
+			else if(kind == "take_image")
+				row["active"] = !!ai.ai_camera?.in_camera_mode
+			rows += list(row)
+	else if(isrobot(user))
+		var/mob/living/silicon/robot/R = user
+		rows += list(list("name" = "act_intent", "ref" = "intent", "group" = "Controls", "intents" = intent_choices))
+		for(var/key in robot_button_names(R))
+			var/list/row = list("ref" = key, "name" = key, "group" = "Controls")
+			if(key == "inventory")
+				row["active"] = R.shown_robot_modules
+			rows += list(row)
+		var/list/slots = list(R.module_state_1, R.module_state_2, R.module_state_3)
+		for(var/index in 1 to 3)
+			var/obj/item/tool = slots[index]
+			var/id = "Slot [index]"
+			var/list/row = list("ref" = id, "name" = id, "group" = "Module slots", "value" = tool?.name || "Empty", "active" = !!tool && R.module_active == tool)
+			if(tool)
+				if(appearances[id] != tool.appearance)
+					appearances[id] = tool.appearance
+					sprites[id] = icon2base64html(getFlatIcon(image(tool.appearance), no_anim = TRUE), TRUE)
+				row["sprite"] = sprites[id]
+			rows += list(row)
+	else if(istype(user, /mob/living/simple_animal/hostile/morph))
+		rows += list(list("name" = "mov_intent", "ref" = "pace", "group" = "Controls", "value" = user.m_intent == M_RUN ? "Running" : "Walking"))
+		rows += list(list("name" = "resist", "ref" = "resist", "group" = "Controls"))
+	return rows
+
 /datum/mob_sidebar/ui_data(mob/user)
 	var/list/groups = control_groups(user)
-	var/list/rows = list()
+	var/list/rows = sidebar_buttons(user)
 	var/mob/living/silicon/robot/robot = user
 	for(var/atom/movable/old as anything in ((hidden_controls | item_positions) - groups))
 		restore(old)
@@ -168,24 +215,6 @@
 			row["value"] = user.m_intent == M_RUN ? "Running" : "Walking"
 		if(isanimal(user) && control == user.healths)
 			continue
-		if(istype(robot) && istype(control, /atom/movable/screen/module))
-			var/atom/movable/screen/module/slot = control
-			var/list/slots = list(robot.module_state_1, robot.module_state_2, robot.module_state_3)
-			var/obj/item/tool = slots[slot.mod_pos]
-			row["name"] = "Slot [slot.mod_pos]"
-			row["value"] = tool?.name || "Empty"
-			row["active"] = tool && robot.module_active == tool
-			row["group"] = "Module slots"
-			sprite_source = tool
-		else if(istype(robot))
-			if(control.name == "inventory")
-				row["active"] = robot.shown_robot_modules
-		else if(isAI(user))
-			var/mob/living/silicon/ai/ai = user
-			if(istype(control, /atom/movable/screen/ai/camera_light))
-				row["active"] = !!ai.camera_light_on
-			else if(istype(control, /atom/movable/screen/ai/take_image))
-				row["active"] = !!ai.ai_camera?.in_camera_mode
 		if(sprite_source)
 			var/current_appearance = sprite_source.appearance
 			if(appearances[control] != current_appearance)
@@ -352,12 +381,37 @@
 			ghost.ManualFollow(target)
 		return TRUE
 	if(action == "intent")
-		if(!intent_choices || !(params["intent"] in intent_choices) || !(hud.action_intent in usr.client.screen))
+		if(!intent_choices || !(params["intent"] in intent_choices))
 			return
 		usr.a_intent_change(params["intent"])
 		return TRUE
 	if(action == "press")
-		var/atom/movable/control = locate(params["ref"])
+		var/id = params["ref"]
+		if(!istext(id))
+			return
+		if(isAI(usr))
+			var/mob/living/silicon/ai/ai = usr
+			if(id in ai_commands)
+				ai.run_ai_command(id)
+				return TRUE
+		else if(isrobot(usr))
+			var/mob/living/silicon/robot/R = usr
+			if(id in robot_button_names(R))
+				R.run_robot_command(id, params)
+				return TRUE
+			for(var/index in 1 to 3)
+				if(id == "Slot [index]")
+					R.toggle_module(index)
+					return TRUE
+		else if(istype(usr, /mob/living/simple_animal/hostile/morph))
+			var/mob/living/M = usr
+			if(id == "pace")
+				M.change_movement_intent(params["alt"])
+				return TRUE
+			if(id == "resist")
+				M.resist()
+				return TRUE
+		var/atom/movable/control = locate(id)
 		var/list/groups = control_groups(usr)
 		if(QDELETED(control) || !(control in groups) || groups[control] == "Hidden" || !isnum(params["x"]) || !isnum(params["y"]))
 			return

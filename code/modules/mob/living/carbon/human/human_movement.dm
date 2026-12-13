@@ -192,13 +192,12 @@
 		stop_crawling_under_table()
 
 /mob/living/carbon/human/proc/update_up_hint()
-	if(!up_hint || !client)
+	if(!client || !species?.hud?.has_up_hint)
 		return
 	var/turf/current = get_turf(src)
 	var/turf/above = current ? GET_TURF_ABOVE(current) : null
 	var/state = above && isopenturf(above) ? "uphint1" : "uphint0"
-	if(up_hint.icon_state != state)
-		up_hint.icon_state = state
+	if(hud_used?.set_vital("up hint", state))
 		SEND_SIGNAL(src, COMSIG_HUMAN_UP_HINT_CHANGED)
 
 /mob/living/carbon/human/forceMove(atom/destination)

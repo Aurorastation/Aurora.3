@@ -231,7 +231,7 @@ export async function recallWindowGeometry(
     );
     if (options.initialOffset) {
       pos = constraintPosition(
-        vecAdd(pos, [options.initialOffset, options.initialOffset]),
+        [pos[0] + options.initialOffset, pos[1] + options.initialOffset],
         size,
       )[1];
     }
