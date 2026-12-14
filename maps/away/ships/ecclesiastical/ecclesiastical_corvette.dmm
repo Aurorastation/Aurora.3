@@ -2819,6 +2819,10 @@
 	pixel_x = -3;
 	pixel_y = -5
 	},
+/obj/item/sticker/prayer_seal{
+	pixel_x = -22;
+	pixel_y = 4
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "pp" = (
@@ -3403,13 +3407,13 @@
 	dir = 6
 	},
 /obj/structure/table/reinforced/steel,
-/obj/item/gun/projectile/revolver/security{
-	pixel_x = 2;
-	pixel_y = 10
+/obj/item/radio{
+	pixel_x = -6;
+	pixel_y = 7
 	},
-/obj/item/ammo_magazine/c45/revolver{
-	pixel_x = 5;
-	pixel_y = 1
+/obj/item/radio{
+	pixel_x = 6;
+	pixel_y = 7
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
@@ -3466,18 +3470,10 @@
 /obj/structure/weapons_rack{
 	name = "Regular Firearms"
 	},
-/obj/item/sticker/prayer_seal{
-	pixel_x = 18;
-	pixel_y = 30
-	},
 /obj/item/gun/projectile/gauss,
 /obj/item/gun/projectile/gauss,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /obj/item/gun/projectile/shotgun/doublebarrel/pellet,
-/obj/item/sticker/prayer_seal/integrationist{
-	pixel_x = -16;
-	pixel_y = 29
-	},
 /obj/structure/machinery/light{
 	dir = 1
 	},
@@ -5889,6 +5885,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /obj/item/gun/projectile/revolver/security,
+/obj/item/gun/projectile/revolver/security,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "II" = (
@@ -7900,8 +7897,6 @@
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/stack/barricade/full,
-/obj/item/radio,
-/obj/item/radio,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "VO" = (
