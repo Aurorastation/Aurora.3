@@ -490,7 +490,7 @@
 	if(!landing || !landing.CanPass(user, origin, 1, 0))
 		return FALSE
 	for(var/atom/blocker in landing)
-		if(blocker == src || ismob(blocker))
+		if(blocker == src || ismob(blocker) || istype(blocker, /obj/structure/platform/ledge))
 			continue
 		if(!blocker.CanPass(user, origin, 1, 0))
 			return FALSE

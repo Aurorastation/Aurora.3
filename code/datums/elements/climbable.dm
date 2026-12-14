@@ -9,6 +9,7 @@
 	structure.verbs |= /obj/structure/proc/climb_on
 	RegisterSignal(target, COMSIG_MOUSEDROPPED_ONTO, PROC_REF(on_mouse_drop))
 	RegisterSignal(target, COMSIG_ATOM_EXAMINE_TAGS, PROC_REF(on_examine_tags))
+	RegisterSignal(target, COMSIG_ATOM_MECHANICS_HINTS, PROC_REF(on_mechanics_hints))
 	RegisterSignal(target, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_attack_hand))
 	RegisterSignal(target, COMSIG_ATOM_CHECK_CLIMBABLE, PROC_REF(on_check_climb))
 	RegisterSignal(target, COMSIG_ATOM_TRY_CLIMBABLE, PROC_REF(on_try_climb))
@@ -19,16 +20,21 @@
 	UnregisterSignal(source, list(
 		COMSIG_MOUSEDROPPED_ONTO,
 		COMSIG_ATOM_EXAMINE_TAGS,
+		COMSIG_ATOM_MECHANICS_HINTS,
 		COMSIG_ATOM_ATTACK_HAND,
 		COMSIG_ATOM_CHECK_CLIMBABLE,
 		COMSIG_ATOM_TRY_CLIMBABLE,
 	))
 	return ..()
 
-///Adds to the parent's examine text
 /datum/element/climbable/proc/on_examine_tags(obj/structure/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	examine_list["climbable"] = "Drag yourself onto it or middle-click it to climb. Drag someone your size or smaller onto it to help them climb."
+	examine_list["climbable"] += "This can be climbed on by mobs."
+
+/datum/element/climbable/proc/on_mechanics_hints(obj/structure/source, mob/user, distance, is_adjacent, list/hints)
+	SIGNAL_HANDLER
+	hints += "Drag yourself onto it or middle-click it to climb."
+	hints += "Drag someone your size or smaller onto it to help them climb."
 
 /datum/element/climbable/proc/on_attack_hand(obj/structure/source, mob/user)
 	SIGNAL_HANDLER
@@ -161,12 +167,12 @@
 
 	if(origin != destination && origin.z == destination.z)
 		for(var/obj/obstacle in origin)
-			if(obstacle != source && !obstacle.CheckExit(user, destination))
+			if(obstacle != source && !istype(obstacle, /obj/structure/platform/ledge) && !obstacle.CheckExit(user, destination))
 				to_chat(user, SPAN_WARNING("\The [obstacle] blocks your climb."))
 				return FALSE
 
 	for(var/obj/obstacle in destination)
-		if(obstacle == source)
+		if(obstacle == source || istype(obstacle, /obj/structure/platform/ledge))
 			continue
 		var/obj/structure/surface = obstacle
 		if(istype(surface) && surface.climbable && !(surface.atom_flags & ATOM_FLAG_CHECKS_BORDER))
