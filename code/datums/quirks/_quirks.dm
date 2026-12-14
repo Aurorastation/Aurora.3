@@ -43,6 +43,8 @@
 	var/background_trait
 	/// Origin or culture paths that receive this quirk for 0 points and 0 slots.
 	var/list/free_origins = list()
+	/// Origin paths that always grant this quirk, without spending points or slots.
+	var/list/required_origins = list()
 
 /**
  * Returns whether this quirk may be selected for the supplied character
@@ -63,6 +65,8 @@
 /singleton/quirk/proc/is_free_for_background(datum/preferences/preferences)
 	if(!preferences)
 		return FALSE
+	if(is_required_for_background(preferences))
+		return TRUE
 	var/origin_path = text2path(preferences.origin)
 	var/culture_path = text2path(preferences.culture)
 	if(length(free_origins) && ((origin_path in free_origins) || (culture_path in free_origins)))
@@ -74,6 +78,10 @@
 			return TRUE
 	return FALSE
 
+/// Mandatory background quirks are derived from the current origin, rather than saved as player selections.
+/singleton/quirk/proc/is_required_for_background(datum/preferences/preferences)
+	return preferences && (text2path(preferences.origin) in required_origins)
+
 /// Returns the point cost for this quirk given the character's current preferences.
 /singleton/quirk/proc/get_point_cost(datum/preferences/preferences)
 	return is_free_for_background(preferences) ? 0 : point_cost
@@ -84,6 +92,8 @@
 
 /// Returns the description shown in character setup for this quirk.
 /singleton/quirk/proc/get_description(datum/preferences/preferences)
+	if(is_required_for_background(preferences))
+		return "[description] (Required by your character's origin.)"
 	if(is_free_for_background(preferences))
 		return "[description] (Free from your character's background.)"
 	return description
@@ -360,6 +370,11 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	category = /singleton/quirk_category/sensory
 	element_type = /datum/element/light_sensitivity
 	legacy_names = list("Photosensitivity")
+	required_origins = list(
+		/singleton/origin_item/origin/jupiter_eur,
+		/singleton/origin_item/origin/himeo,
+		/singleton/origin_item/origin/caria
+	)
 
 /singleton/quirk/nyctophobia
 	slot_cost = 0
