@@ -516,3 +516,38 @@
   - bugfix: TCAF Corvette no longer renders starlight funny on its external radiators
       and rigging.
   - bugfix: Fixed incorrectly entered access in the bar.
+2026-12-14:
+  ASmallCuteCat:
+  - bugfix: Banishes a rogue air vent that somehow made its way to the Deck 3 Starboard
+      Hallway.
+  - bugfix: Removes a grate hiding beneath an airlock at the new Drop Pod room.
+  - bugfix: You can now leave the Drop Pod room without having to be a member of Command.
+  - qol: Added door bolt controls for the Drop Pod room's airlocks.
+  FabianK3:
+  - bugfix: Added a fireproof camera preset, applied to reactors and burn chambers.
+  MattAtlas:
+  - bugfix: The admin UI when opening an airlock is no longer abysmally bad and broken.
+  TheGreyWolf:
+  - bugfix: Fixed the chance of two AIs spawning in a round.
+  - bugfix: Clothing now covers emissive details beneath it.
+  - bugfix: Hoist hooks can be clicked and dragged onto again. Fixed attaching people
+      and releasing loads from hoists.
+  - bugfix: Protective eyewear now prevents ambient-light discomfort from Photosensitivity.
+  - bugfix: Photosensitivity's morale penalty now displays a description instead of
+      the default moodlet text.
+  - bugfix: Prevented hemophilia from killing people immediately.
+  - balance: Prevented a few quirk combinations that would kill people due to lowered
+      heart efficiency.
+  TheGreyWolf & TCJ:
+  - rscadd: Changed the disability selection into an expanded quirks menu in a new
+      tab, with several new quirks available.
+  dessysalta, Geeves:
+  - rscadd: You can now pick and preview your cursor in Character Setup under Global
+      > UI.
+  - rscadd: Added a new cursor theme, 'Chainlink', sprited by dessysalta / remratsuken.
+  mineymonkey, Greenjoe:
+  - rscadd: Adds a birthdate system for characters, replacing manual age selection.
+      Characters will automatically age up upon reaching their birthday each year.
+      Existing characters will migrate to a default birthdate which can be updated.
+  - rscadd: IPC min_age is changed to 0 to allow for fresh off the line synthetics
+      with the birthdate system.

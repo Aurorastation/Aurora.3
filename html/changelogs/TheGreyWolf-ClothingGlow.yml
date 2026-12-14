@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: true
-changes:
-  - bugfix: "Clothing now covers emissive details beneath it."

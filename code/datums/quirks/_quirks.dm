@@ -250,6 +250,12 @@
 	legacy_names = list("Major Hemophilia")
 	trait_type = TRAIT_DISABILITY_HEMOPHILIA_MAJOR
 
+/singleton/quirk/hemophilia/major/can_select(datum/preferences/preferences)
+	return !(/singleton/quirk/organ_scarring/heart in preferences?.quirks) && !(/singleton/quirk/will_to_die in preferences?.quirks) && !(/singleton/quirk/pathetic in preferences?.quirks)
+
+/singleton/quirk/hemophilia/major/get_unavailable_reason(datum/preferences/preferences)
+	return "Cannot be combined with Scarred Organ: Heart, Will To Die, or Pathetic."
+
 ABSTRACT_TYPE(/singleton/quirk/organ_scarring)
 	name = "Organ Scarring"
 	slot_cost = 0
@@ -281,6 +287,14 @@ ORGAN_QUIRK(heart, "Heart", BP_HEART, "Your Heart is permanently scarred, reduci
 /singleton/quirk/organ_scarring/heart
 	point_cost = -1
 	slot_cost = 1
+
+/singleton/quirk/organ_scarring/heart/can_select(datum/preferences/preferences)
+	return !(/singleton/quirk/will_to_die in preferences?.quirks) && !(/singleton/quirk/pathetic in preferences?.quirks) && !(/singleton/quirk/hemophilia/major in preferences?.quirks)
+
+/singleton/quirk/organ_scarring/heart/get_unavailable_reason(datum/preferences/preferences)
+	if(/singleton/quirk/hemophilia/major in preferences?.quirks)
+		return "Cannot be combined with Major Hemophilia."
+	return "Cannot be combined with Will To Die or Pathetic: combined circulation penalties can cause brain damage without an injury."
 
 /singleton/quirk/organ_scarring/heart/on_post_spawn(mob/living/carbon/human/character, selection)
 	..()
@@ -478,9 +492,13 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	point_cost = -1
 
 /singleton/quirk/pathetic/can_select(datum/preferences/preferences)
-	return !(/singleton/quirk/peak_physicality in preferences?.quirks)
+	return !(/singleton/quirk/peak_physicality in preferences?.quirks) && !(/singleton/quirk/organ_scarring/heart in preferences?.quirks) && !(/singleton/quirk/hemophilia/major in preferences?.quirks)
 
 /singleton/quirk/pathetic/get_unavailable_reason(datum/preferences/preferences)
+	if(/singleton/quirk/hemophilia/major in preferences?.quirks)
+		return "Cannot be combined with Major Hemophilia."
+	if(/singleton/quirk/organ_scarring/heart in preferences?.quirks)
+		return "Cannot be combined with Scarred Organ: Heart: combined circulation penalties can cause brain damage without an injury."
 	return "Cannot be combined with Peak Physicality."
 
 /singleton/quirk/pathetic/on_post_spawn(mob/living/carbon/human/character, selection)
@@ -501,9 +519,13 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	return tenacity?.get_cost(tenacity_level) || 0
 
 /singleton/quirk/will_to_die/can_select(datum/preferences/preferences)
-	return get_tenacity_points(preferences) > 0
+	return get_tenacity_points(preferences) > 0 && !(/singleton/quirk/organ_scarring/heart in preferences?.quirks) && !(/singleton/quirk/hemophilia/major in preferences?.quirks)
 
 /singleton/quirk/will_to_die/get_unavailable_reason(datum/preferences/preferences)
+	if(/singleton/quirk/hemophilia/major in preferences?.quirks)
+		return "Cannot be combined with Major Hemophilia."
+	if(/singleton/quirk/organ_scarring/heart in preferences?.quirks)
+		return "Cannot be combined with Scarred Organ: Heart: combined circulation penalties can cause brain damage without an injury."
 	return "Requires at least 1 point spent in Tenacity."
 
 /singleton/quirk/will_to_die/get_point_cost(datum/preferences/preferences)

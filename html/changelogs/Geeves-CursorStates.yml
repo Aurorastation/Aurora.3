@@ -1,5 +1,0 @@
-author: dessysalta, Geeves
-delete-after: True
-changes:
-  - rscadd: "You can now pick and preview your cursor in Character Setup under Global > UI."
-  - rscadd: "Added a new cursor theme, 'Chainlink', sprited by dessysalta / remratsuken."
