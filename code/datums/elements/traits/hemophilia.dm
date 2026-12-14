@@ -1,4 +1,4 @@
-/// Element used by the Hemophilia quirks to amplify bloodloss and circulatory strain.
+/// Modifies blood loss and heart efficiency for clotting quirks.
 /datum/element/hemophilia
 	element_flags = ELEMENT_DETACH_ON_HOST_DESTROY
 
@@ -35,7 +35,8 @@
 /datum/element/hemophilia/major
 	cut_bloodloss_mult = 2.0
 	arterial_bloodloss_mult = 1.75
-	pulse_mod_mult = 0.8
+	// Leaves an otherwise healthy character at 86% circulation, above BLOOD_VOLUME_SAFE (85%).
+	pulse_mod_mult = 0.86
 	min_efficiency_mult = 0.8
 
 /// Beneficial variant used by Quick Clotting.
