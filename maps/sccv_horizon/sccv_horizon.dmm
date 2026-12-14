@@ -11617,7 +11617,6 @@
 /obj/effect/floor_decal/corner/lime{
 	dir = 5
 	},
-/obj/structure/sign/poster/civilian/bay_55,
 /turf/simulated/floor/tiled/white{
 	name = "cooled white floor";
 	temperature = 278.15
@@ -183705,11 +183704,6 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/structure/machinery/button/remote/blast_door{
-	id = "entrance_shutters";
-	name = "Entrance Shutters Control";
-	pixel_y = -2
-	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/hallway)
 "xnI" = (
