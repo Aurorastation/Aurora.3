@@ -97,8 +97,11 @@
 	else
 		user.visible_message(SPAN_NOTICE("[user] starts climbing [crossing_border ? "over" : "onto"] \the [source]."), SPAN_NOTICE("You start climbing [crossing_border ? "over" : "onto"] \the [source]."))
 	LAZYADD(source.climbers, user)
-	// Our climbers fitness level, which removes some climb time and speeds up our climbing do_after, assuming they worked out
+	// Conditioning decreases time to climb
 	var/climb_delay = actor.get_conditioning_action_delay(source.get_climb_action_time())
+	// Doubles climb delay if your hands are full
+	if(length(actor.held_item_slots) && !actor.get_empty_hand_slot())
+		climb_delay *= 2
 	var/datum/callback/assist_check
 	if(helper)
 		//help your buddies over faster than climbing yourself
