@@ -1,17 +1,16 @@
-// Input capture and keybinding datums based on tgstation's in-code keyboard system.
+// Input capture and shared keybinding definitions.
 GLOBAL_LIST_INIT(keybindings_by_name, init_keybindings())
 GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 
 /proc/init_keybindings()
 	var/list/bindings = list()
-	for(var/binding_type in subtypesof(/datum/keybinding))
-		var/datum/keybinding/binding = new binding_type
+	for(var/singleton/keybinding/binding as anything in GET_SINGLETON_SUBTYPE_LIST(/singleton/keybinding))
 		if(!binding.name || bindings[binding.name])
 			CRASH("Missing or duplicate keybinding ID on [binding.type]")
 		bindings[binding.name] = binding
 	return bindings
 
-/datum/keybinding
+ABSTRACT_TYPE(/singleton/keybinding)
 	var/name
 	var/full_name
 	var/description
@@ -28,20 +27,20 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	var/can_edit = TRUE
 	var/keybind_signal
 
-/datum/keybinding/proc/can_use(client/user)
+/singleton/keybinding/proc/can_use(client/user)
 	if(!user.mob || (admin_only && !user.holder))
 		return FALSE
 	if((robot_only && !isrobot(user.mob)) || (nonrobot_only && isrobot(user.mob)))
 		return FALSE
 	return (!living_only || isliving(user.mob)) && (!carbon_only || iscarbon(user.mob))
 
-/datum/keybinding/New()
+/singleton/keybinding/Initialize()
 	. = ..()
 	keybind_signal = COMSIG_KB_DOWN(name)
 	if(isnull(classic_keys) && islist(hotkey_keys))
 		classic_keys = hotkey_keys.Copy()
 
-/datum/keybinding/proc/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/proc/down(client/user, turf/target, mouse_x, mouse_y)
 	var/client_action = category == "Client" || category == "Admin"
 	var/datum/receiver = client_action ? user.mob : user.mob?.focus
 	if(QDELETED(receiver))
@@ -53,7 +52,7 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	// A separate focus owns gameplay input; client controls remain available.
 	return !client_action && !movement_direction && receiver != user.mob
 
-/datum/keybinding/proc/up(client/user)
+/singleton/keybinding/proc/up(client/user)
 	var/client_action = category == "Client" || category == "Admin"
 	var/datum/receiver = client_action ? user.mob : user.mob?.focus
 	if(!QDELETED(receiver))
@@ -93,7 +92,7 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	if(prefs.initialize_keybindings() && prefs.path)
 		prefs.save_preferences()
 	for(var/id in GLOB.keybindings_by_name)
-		var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		for(var/bound_key in prefs.get_keybinding_keys(binding, hotkey_mode))
 			LAZYADD(keybindings_by_key[normalize_keybinding_key(bound_key)], binding)
 	var/datum/tgui/hotkeys_ui = SStgui.get_open_ui(mob, GLOB.hotkeys_help)
@@ -138,7 +137,7 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 	key_combos_held[key_name] = full_key
 	var/list/click_data = get_keybinding_target(mouse_x, mouse_y, view_x, view_y)
 	var/datum/input_focus = mob.focus
-	for(var/datum/keybinding/binding in keybindings_by_key[full_key])
+	for(var/singleton/keybinding/binding in keybindings_by_key[full_key])
 		if(!binding.can_use(src))
 			continue
 		LAZYADD(held_keybindings[key_name], binding)
@@ -175,7 +174,7 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 		held_keybindings -= held_key
 		key_combos_held -= held_key
 		held_movement_keys -= held_key
-		for(var/datum/keybinding/binding as anything in bindings)
+		for(var/singleton/keybinding/binding as anything in bindings)
 			binding.up(src)
 	var/datum/input_focus = mob?.focus
 	if(!QDELETED(input_focus))
@@ -354,7 +353,7 @@ SUBSYSTEM_DEF(keyboard_input)
 	show_keybindings = TRUE
 	hide_character_previews()
 
-/datum/preferences/proc/get_keybinding_keys(datum/keybinding/binding, hotkeys)
+/datum/preferences/proc/get_keybinding_keys(singleton/keybinding/binding, hotkeys)
 	if(!binding.can_edit)
 		return hotkeys ? binding.hotkey_keys : binding.classic_keys
 	var/list/layout = keybinding_overrides[hotkeys ? "hotkeys" : "classic"]
@@ -380,7 +379,7 @@ SUBSYSTEM_DEF(keyboard_input)
 			continue
 		var/list/layout = keybinding_overrides[mode]
 		for(var/id in GLOB.keybindings_by_name)
-			var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+			var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 			if(!binding.can_edit)
 				continue
 			var/list/keys = sanitize_keybinding_keys(source_layout[id], TRUE)
@@ -397,12 +396,12 @@ SUBSYSTEM_DEF(keyboard_input)
 		var/list/layout = keybinding_overrides[mode]
 		var/list/occupied = list()
 		for(var/id in GLOB.keybindings_by_name)
-			var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+			var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 			var/list/keys = binding.can_edit ? layout[id] : (mode == "hotkeys" ? binding.hotkey_keys : binding.classic_keys)
 			for(var/key in keys)
 				LAZYADD(occupied[normalize_keybinding_key(key)], binding)
 		for(var/id in GLOB.keybindings_by_name)
-			var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+			var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 			if(!binding.can_edit || (id in layout))
 				continue
 			var/list/keys = list()
@@ -410,7 +409,7 @@ SUBSYSTEM_DEF(keyboard_input)
 			for(var/default_key in default_keys)
 				var/key = normalize_keybinding_key(default_key)
 				var/available = TRUE
-				for(var/datum/keybinding/other in occupied[key])
+				for(var/singleton/keybinding/other in occupied[key])
 					if(binding.conflicts_with(other))
 						available = FALSE
 						break
@@ -425,7 +424,7 @@ SUBSYSTEM_DEF(keyboard_input)
 		to_chat(client, SPAN_WARNING("Some new keybinding defaults conflict with your saved controls and were left unbound: [english_list(conflicts)]. Open Keybindings in Preferences to assign them."))
 	return changed
 
-/datum/keybinding/proc/conflicts_with(datum/keybinding/other)
+/singleton/keybinding/proc/conflicts_with(singleton/keybinding/other)
 	if((robot_only && other.nonrobot_only) || (nonrobot_only && other.robot_only))
 		return FALSE
 	if((carbon_only && other.robot_only) || (robot_only && other.carbon_only))
@@ -436,7 +435,7 @@ SUBSYSTEM_DEF(keyboard_input)
 	var/mode = client.hotkey_mode ? "hotkeys" : "classic"
 	var/list/layout = keybinding_overrides[mode]
 	for(var/id in GLOB.keybindings_by_name)
-		var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		if(!binding.can_edit || (binding_id && binding_id != id))
 			continue
 		var/list/default_keys = client.hotkey_mode ? binding.hotkey_keys : binding.classic_keys
@@ -451,7 +450,7 @@ SUBSYSTEM_DEF(keyboard_input)
 		return
 	var/list/reserved_keys = list()
 	for(var/id in GLOB.keybindings_by_name)
-		var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		if(binding.can_edit)
 			continue
 		for(var/key in (binding.hotkey_keys | binding.classic_keys))
@@ -469,7 +468,7 @@ SUBSYSTEM_DEF(keyboard_input)
 /datum/preferences/proc/keybinding_ui_data()
 	var/list/bindings = list()
 	for(var/id in GLOB.keybindings_by_name)
-		var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		var/list/keys = list()
 		for(var/key in get_keybinding_keys(binding, client.hotkey_mode))
 			keys += format_keybinding_key(key)
@@ -498,7 +497,7 @@ SUBSYSTEM_DEF(keyboard_input)
 /datum/asset/simple/keybindings/register()
 	var/list/keybindings = list()
 	for(var/id in GLOB.keybindings_by_name)
-		var/datum/keybinding/binding = GLOB.keybindings_by_name[id]
+		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		var/category = uppertext(binding.category)
 		if(!keybindings[category])
 			keybindings[category] = list()
@@ -543,7 +542,7 @@ SUBSYSTEM_DEF(keyboard_input)
 	var/list/bindings_by_key = viewer.keybindings_by_key.Copy()
 	for(var/key in sortTim(bindings_by_key.Copy(), GLOBAL_PROC_REF(cmp_text_asc)))
 		var/list/binding_names = list()
-		for(var/datum/keybinding/binding in bindings_by_key[key])
+		for(var/singleton/keybinding/binding in bindings_by_key[key])
 			if(binding.can_use(viewer))
 				binding_names += list(list("name" = binding.full_name, "desc" = binding.description))
 		if(length(binding_names))

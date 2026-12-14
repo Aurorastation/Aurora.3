@@ -384,7 +384,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 			if(!show_keybindings || user.client != client || !path)
 				return FALSE
 			var/binding_id = params["keybind_name"]
-			var/datum/keybinding/binding = istext(binding_id) ? GLOB.keybindings_by_name[binding_id] : null
+			var/singleton/keybinding/binding = istext(binding_id) ? GLOB.keybindings_by_name[binding_id] : null
 			if(action == "reset_all_keybinds")
 				reset_keybindings()
 			else if(!binding || !binding.can_edit)

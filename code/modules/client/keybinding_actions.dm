@@ -1,18 +1,17 @@
-// Default to shared controls first, retaining Aurora alternatives where they do not conflict.
-/datum/keybinding/swap_hands_row
+/singleton/keybinding/swap_hands_row
 	name = "swap_hands_row"
 	full_name = "Swap Hands / Cycle Modules"
 	category = "Inventory"
 	hotkey_keys = list("X", "CtrlX")
 	classic_keys = list("CtrlX")
 
-/datum/keybinding/swap_hands_row/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/swap_hands_row/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.swap_hand()
 	return TRUE
 
-/datum/keybinding/drop_item
+/singleton/keybinding/drop_item
 	name = "drop_item"
 	full_name = "Drop Item"
 	category = "Inventory"
@@ -20,13 +19,13 @@
 	classic_keys = list("CtrlQ", "Northwest")
 	nonrobot_only = TRUE
 
-/datum/keybinding/drop_item/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/drop_item/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.keybind_drop_item()
 	return TRUE
 
-/datum/keybinding/robot_drop_item
+/singleton/keybinding/robot_drop_item
 	name = "robot_drop_item"
 	full_name = "Drop Gripped Item"
 	category = "Silicon"
@@ -34,33 +33,33 @@
 	classic_keys = list("CtrlQ", "Northwest")
 	robot_only = TRUE
 
-/datum/keybinding/robot_drop_item/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/robot_drop_item/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.keybind_drop_item()
 	return TRUE
 
-/datum/keybinding/self_activate
+/singleton/keybinding/self_activate
 	name = "self_activate"
 	full_name = "Activate Held Object"
 	category = "Inventory"
 	hotkey_keys = list("Z", "CtrlZ")
 	classic_keys = list("CtrlZ")
 
-/datum/keybinding/self_activate/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/self_activate/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.mode()
 	return TRUE
 
-/datum/keybinding/quick_equip
+/singleton/keybinding/quick_equip
 	name = "quick_equip"
 	full_name = "Quick Equip"
 	category = "Inventory"
 	hotkey_keys = list("E", "CtrlE")
 	classic_keys = list("CtrlE")
 
-/datum/keybinding/quick_equip/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/quick_equip/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/carbon/human/human = user.mob
@@ -68,27 +67,27 @@
 		human.quick_equip()
 	return TRUE
 
-/datum/keybinding/holster
+/singleton/keybinding/holster
 	name = "holster"
 	full_name = "Holster / Draw"
 	category = "Inventory"
 	hotkey_keys = list("CtrlH")
 	classic_keys = list("CtrlH")
 
-/datum/keybinding/holster/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/holster/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.keybind_holster()
 	return TRUE
 
-/datum/keybinding/pull
+/singleton/keybinding/pull
 	name = "pull"
 	full_name = "Stop Pulling"
 	category = "Inventory"
 	hotkey_keys = list("H", "Delete")
 	classic_keys = list("Delete")
 
-/datum/keybinding/pull/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/pull/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	if(user.mob.pulling)
@@ -97,14 +96,14 @@
 		to_chat(user, SPAN_NOTICE("You are not pulling anything."))
 	return TRUE
 
-/datum/keybinding/toggle_throw_mode
+/singleton/keybinding/toggle_throw_mode
 	name = "toggle_throw_mode"
 	full_name = "Toggle Throw Mode"
 	category = "Combat"
 	hotkey_keys = list("R", "CtrlR", "Southwest")
 	classic_keys = list("CtrlR", "Southwest")
 
-/datum/keybinding/toggle_throw_mode/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/toggle_throw_mode/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
@@ -112,14 +111,14 @@
 		operator.toggle_throw_mode()
 	return TRUE
 
-/datum/keybinding/unique_gun_action
+/singleton/keybinding/unique_gun_action
 	name = "unique_gun_action"
 	full_name = "Gun Unique Action"
 	category = "Combat"
 	hotkey_keys = list("V", "CtrlV")
 	classic_keys = list("CtrlV")
 
-/datum/keybinding/unique_gun_action/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/unique_gun_action/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
@@ -127,14 +126,14 @@
 		operator.unique_action()
 	return TRUE
 
-/datum/keybinding/toggle_firing_mode
+/singleton/keybinding/toggle_firing_mode
 	name = "toggle_firing_mode"
 	full_name = "Toggle Firing Mode"
 	category = "Combat"
 	hotkey_keys = list("ShiftV")
 	classic_keys = list("CtrlShiftV")
 
-/datum/keybinding/toggle_firing_mode/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/toggle_firing_mode/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
@@ -142,111 +141,111 @@
 		operator.toggle_firing_mode()
 	return TRUE
 
-/datum/keybinding/aim_mode
+/singleton/keybinding/aim_mode
 	name = "aim_mode"
 	full_name = "Toggle Gun Targeting"
 	category = "Combat"
 	hotkey_keys = list("J", "CtrlJ")
 	classic_keys = list()
 
-/datum/keybinding/aim_mode/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/aim_mode/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.toggle_gun_mode()
 	return TRUE
 
-/datum/keybinding/intent_left
+/singleton/keybinding/intent_left
 	name = "intent_left"
 	full_name = "Previous Intent"
 	category = "Combat"
 	hotkey_keys = list("F", "CtrlF")
 	classic_keys = list("CtrlF")
 
-/datum/keybinding/intent_left/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/intent_left/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("left")
 	return TRUE
 
-/datum/keybinding/intent_right
+/singleton/keybinding/intent_right
 	name = "intent_right"
 	full_name = "Next Intent"
 	category = "Combat"
 	hotkey_keys = list("G", "CtrlG", "Insert")
 	classic_keys = list("CtrlG", "Insert")
 
-/datum/keybinding/intent_right/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/intent_right/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("right")
 	return TRUE
 
-/datum/keybinding/say
+/singleton/keybinding/say
 	name = "say"
 	full_name = "Say"
 	category = "Communication"
 	hotkey_keys = list("T", "CtrlT")
 	classic_keys = list("CtrlT")
 
-/datum/keybinding/say/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/say/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.open_keybound_chat(SAY_CHANNEL)
 	return TRUE
 
-/datum/keybinding/ooc
+/singleton/keybinding/ooc
 	name = "ooc"
 	full_name = "OOC"
 	category = "Communication"
 	hotkey_keys = list("O", "CtrlO")
 	classic_keys = list("CtrlO")
 
-/datum/keybinding/ooc/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/ooc/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.open_keybound_chat(OOC_CHANNEL)
 	return TRUE
 
-/datum/keybinding/me
+/singleton/keybinding/me
 	name = "me"
 	full_name = "Emote"
 	category = "Communication"
 	hotkey_keys = list("M", "5", "F4")
 	classic_keys = list("F4")
 
-/datum/keybinding/me/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/me/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.open_keybound_chat(ME_CHANNEL)
 	return TRUE
 
-/datum/keybinding/move_up
+/singleton/keybinding/move_up
 	name = "move_up"
 	full_name = "Move Up a Level"
 	category = "Movement"
 	hotkey_keys = list("Northeast", ",", "CtrlNortheast")
 	classic_keys = list("Northeast", "CtrlNortheast")
 
-/datum/keybinding/move_up/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/move_up/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.up()
 	return TRUE
 
-/datum/keybinding/move_down
+/singleton/keybinding/move_down
 	name = "move_down"
 	full_name = "Move Down a Level"
 	category = "Movement"
 	hotkey_keys = list("Southeast", ".", "CtrlSoutheast")
 	classic_keys = list("Southeast", "CtrlSoutheast")
 
-/datum/keybinding/move_down/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/move_down/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.down()
 	return TRUE
 
-/datum/keybinding/robot_unequip
+/singleton/keybinding/robot_unequip
 	name = "robot_unequip"
 	full_name = "Deselect Borg Module"
 	category = "Silicon"
@@ -254,14 +253,14 @@
 	classic_keys = list()
 	robot_only = TRUE
 
-/datum/keybinding/robot_unequip/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/robot_unequip/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/silicon/robot/robot = user.mob
 	robot.cmd_unequip_module()
 	return TRUE
 
-/datum/keybinding/robot_intent_left
+/singleton/keybinding/robot_intent_left
 	name = "robot_intent_left"
 	full_name = "Previous Borg Intent"
 	category = "Silicon"
@@ -269,13 +268,13 @@
 	classic_keys = list("Ctrl4")
 	robot_only = TRUE
 
-/datum/keybinding/robot_intent_left/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/robot_intent_left/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("left")
 	return TRUE
 
-/datum/keybinding/intent_help
+/singleton/keybinding/intent_help
 	name = "intent_help"
 	full_name = "Help Intent"
 	category = "Combat"
@@ -283,13 +282,13 @@
 	classic_keys = list("Ctrl1")
 	nonrobot_only = TRUE
 
-/datum/keybinding/intent_help/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/intent_help/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("help")
 	return TRUE
 
-/datum/keybinding/intent_disarm
+/singleton/keybinding/intent_disarm
 	name = "intent_disarm"
 	full_name = "Disarm Intent"
 	category = "Combat"
@@ -297,13 +296,13 @@
 	classic_keys = list("Ctrl2")
 	nonrobot_only = TRUE
 
-/datum/keybinding/intent_disarm/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/intent_disarm/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("disarm")
 	return TRUE
 
-/datum/keybinding/intent_grab
+/singleton/keybinding/intent_grab
 	name = "intent_grab"
 	full_name = "Grab Intent"
 	category = "Combat"
@@ -311,13 +310,13 @@
 	classic_keys = list("Ctrl3")
 	nonrobot_only = TRUE
 
-/datum/keybinding/intent_grab/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/intent_grab/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("grab")
 	return TRUE
 
-/datum/keybinding/intent_harm
+/singleton/keybinding/intent_harm
 	name = "intent_harm"
 	full_name = "Harm Intent"
 	category = "Combat"
@@ -325,13 +324,13 @@
 	classic_keys = list("Ctrl4")
 	nonrobot_only = TRUE
 
-/datum/keybinding/intent_harm/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/intent_harm/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.a_intent_change("harm")
 	return TRUE
 
-/datum/keybinding/robot_module_1
+/singleton/keybinding/robot_module_1
 	name = "robot_module_1"
 	full_name = "Select Borg Module 1"
 	category = "Silicon"
@@ -339,14 +338,14 @@
 	classic_keys = list("Ctrl1")
 	robot_only = TRUE
 
-/datum/keybinding/robot_module_1/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/robot_module_1/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/silicon/robot/robot = user.mob
 	robot.toggle_module(1)
 	return TRUE
 
-/datum/keybinding/robot_module_2
+/singleton/keybinding/robot_module_2
 	name = "robot_module_2"
 	full_name = "Select Borg Module 2"
 	category = "Silicon"
@@ -354,14 +353,14 @@
 	classic_keys = list("Ctrl2")
 	robot_only = TRUE
 
-/datum/keybinding/robot_module_2/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/robot_module_2/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/silicon/robot/robot = user.mob
 	robot.toggle_module(2)
 	return TRUE
 
-/datum/keybinding/robot_module_3
+/singleton/keybinding/robot_module_3
 	name = "robot_module_3"
 	full_name = "Select Borg Module 3"
 	category = "Silicon"
@@ -369,105 +368,105 @@
 	classic_keys = list("Ctrl3")
 	robot_only = TRUE
 
-/datum/keybinding/robot_module_3/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/robot_module_3/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/silicon/robot/robot = user.mob
 	robot.toggle_module(3)
 	return TRUE
 
-/datum/keybinding/target_head
+/singleton/keybinding/target_head
 	name = "target_head"
 	full_name = "Target head"
 	category = "Combat"
 	hotkey_keys = list("Numpad8")
 	classic_keys = list("CtrlNumpad8")
 
-/datum/keybinding/target_head/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_head/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_HEAD, BP_EYES, BP_MOUTH))
 	return TRUE
 
-/datum/keybinding/target_chest
+/singleton/keybinding/target_chest
 	name = "target_chest"
 	full_name = "Target chest"
 	category = "Combat"
 	hotkey_keys = list("Numpad5")
 	classic_keys = list("CtrlNumpad5")
 
-/datum/keybinding/target_chest/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_chest/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_CHEST))
 	return TRUE
 
-/datum/keybinding/target_right_arm
+/singleton/keybinding/target_right_arm
 	name = "target_right_arm"
 	full_name = "Target right arm"
 	category = "Combat"
 	hotkey_keys = list("Numpad4")
 	classic_keys = list("CtrlNumpad4")
 
-/datum/keybinding/target_right_arm/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_right_arm/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_R_ARM, BP_R_HAND))
 	return TRUE
 
-/datum/keybinding/target_left_arm
+/singleton/keybinding/target_left_arm
 	name = "target_left_arm"
 	full_name = "Target left arm"
 	category = "Combat"
 	hotkey_keys = list("Numpad6")
 	classic_keys = list("CtrlNumpad6")
 
-/datum/keybinding/target_left_arm/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_left_arm/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_L_ARM, BP_L_HAND))
 	return TRUE
 
-/datum/keybinding/target_groin
+/singleton/keybinding/target_groin
 	name = "target_groin"
 	full_name = "Target groin"
 	category = "Combat"
 	hotkey_keys = list("Numpad2")
 	classic_keys = list("CtrlNumpad2")
 
-/datum/keybinding/target_groin/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_groin/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_GROIN))
 	return TRUE
 
-/datum/keybinding/target_right_leg
+/singleton/keybinding/target_right_leg
 	name = "target_right_leg"
 	full_name = "Target right leg"
 	category = "Combat"
 	hotkey_keys = list("Numpad1")
 	classic_keys = list("CtrlNumpad1")
 
-/datum/keybinding/target_right_leg/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_right_leg/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_R_LEG, BP_R_FOOT))
 	return TRUE
 
-/datum/keybinding/target_left_leg
+/singleton/keybinding/target_left_leg
 	name = "target_left_leg"
 	full_name = "Target left leg"
 	category = "Combat"
 	hotkey_keys = list("Numpad3")
 	classic_keys = list("CtrlNumpad3")
 
-/datum/keybinding/target_left_leg/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/target_left_leg/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.toggle_zone_sel(list(BP_L_LEG, BP_L_FOOT))
 	return TRUE
 
-/datum/keybinding/move_north
+/singleton/keybinding/move_north
 	name = "move_north"
 	full_name = "Move North"
 	category = "Movement"
@@ -475,33 +474,33 @@
 	classic_keys = list("North", "CtrlW")
 	movement_direction = NORTH
 
-/datum/keybinding/face_north
+/singleton/keybinding/face_north
 	name = "face_north"
 	full_name = "Face North"
 	category = "Movement"
 	hotkey_keys = list("CtrlNorth")
 	classic_keys = list("CtrlNorth")
 
-/datum/keybinding/face_north/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/face_north/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.facedir(user.client_dir(NORTH))
 	return TRUE
 
-/datum/keybinding/lock_north
+/singleton/keybinding/lock_north
 	name = "lock_north"
 	full_name = "Lock Facing North"
 	category = "Movement"
 	hotkey_keys = list("AltNorth")
 	classic_keys = list("AltNorth")
 
-/datum/keybinding/lock_north/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/lock_north/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.set_face_dir(user.client_dir(NORTH))
 	return TRUE
 
-/datum/keybinding/move_south
+/singleton/keybinding/move_south
 	name = "move_south"
 	full_name = "Move South"
 	category = "Movement"
@@ -509,33 +508,33 @@
 	classic_keys = list("South", "CtrlS")
 	movement_direction = SOUTH
 
-/datum/keybinding/face_south
+/singleton/keybinding/face_south
 	name = "face_south"
 	full_name = "Face South"
 	category = "Movement"
 	hotkey_keys = list("CtrlSouth")
 	classic_keys = list("CtrlSouth")
 
-/datum/keybinding/face_south/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/face_south/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.facedir(user.client_dir(SOUTH))
 	return TRUE
 
-/datum/keybinding/lock_south
+/singleton/keybinding/lock_south
 	name = "lock_south"
 	full_name = "Lock Facing South"
 	category = "Movement"
 	hotkey_keys = list("AltSouth")
 	classic_keys = list("AltSouth")
 
-/datum/keybinding/lock_south/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/lock_south/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.set_face_dir(user.client_dir(SOUTH))
 	return TRUE
 
-/datum/keybinding/move_west
+/singleton/keybinding/move_west
 	name = "move_west"
 	full_name = "Move West"
 	category = "Movement"
@@ -543,33 +542,33 @@
 	classic_keys = list("West", "CtrlA")
 	movement_direction = WEST
 
-/datum/keybinding/face_west
+/singleton/keybinding/face_west
 	name = "face_west"
 	full_name = "Face West"
 	category = "Movement"
 	hotkey_keys = list("CtrlWest")
 	classic_keys = list("CtrlWest")
 
-/datum/keybinding/face_west/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/face_west/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.facedir(user.client_dir(WEST))
 	return TRUE
 
-/datum/keybinding/lock_west
+/singleton/keybinding/lock_west
 	name = "lock_west"
 	full_name = "Lock Facing West"
 	category = "Movement"
 	hotkey_keys = list("AltWest")
 	classic_keys = list("AltWest")
 
-/datum/keybinding/lock_west/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/lock_west/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.set_face_dir(user.client_dir(WEST))
 	return TRUE
 
-/datum/keybinding/move_east
+/singleton/keybinding/move_east
 	name = "move_east"
 	full_name = "Move East"
 	category = "Movement"
@@ -577,33 +576,33 @@
 	classic_keys = list("East", "CtrlD")
 	movement_direction = EAST
 
-/datum/keybinding/face_east
+/singleton/keybinding/face_east
 	name = "face_east"
 	full_name = "Face East"
 	category = "Movement"
 	hotkey_keys = list("CtrlEast")
 	classic_keys = list("CtrlEast")
 
-/datum/keybinding/face_east/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/face_east/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.facedir(user.client_dir(EAST))
 	return TRUE
 
-/datum/keybinding/lock_east
+/singleton/keybinding/lock_east
 	name = "lock_east"
 	full_name = "Lock Facing East"
 	category = "Movement"
 	hotkey_keys = list("AltEast")
 	classic_keys = list("AltEast")
 
-/datum/keybinding/lock_east/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/lock_east/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.set_face_dir(user.client_dir(EAST))
 	return TRUE
 
-/datum/keybinding/resist
+/singleton/keybinding/resist
 	name = "resist"
 	full_name = "Resist"
 	category = "Combat"
@@ -611,14 +610,14 @@
 	classic_keys = list("CtrlB")
 	living_only = TRUE
 
-/datum/keybinding/resist/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/resist/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
 	operator.resist()
 	return TRUE
 
-/datum/keybinding/rest
+/singleton/keybinding/rest
 	name = "rest"
 	full_name = "Rest / Get Up"
 	category = "Movement"
@@ -626,14 +625,14 @@
 	classic_keys = list("CtrlU")
 	living_only = TRUE
 
-/datum/keybinding/rest/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/rest/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
 	operator.lay_down()
 	return TRUE
 
-/datum/keybinding/hold_move_intent
+/singleton/keybinding/hold_move_intent
 	name = "hold_move_intent"
 	full_name = "Hold to Switch Walk / Run"
 	category = "Movement"
@@ -642,21 +641,21 @@
 	description = "Switch movement intent while held; release to switch back."
 	living_only = TRUE
 
-/datum/keybinding/hold_move_intent/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/hold_move_intent/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
 	operator.toggle_run_intent()
 	return TRUE
 
-/datum/keybinding/hold_move_intent/up(client/user)
+/singleton/keybinding/hold_move_intent/up(client/user)
 	if(..())
 		return
 	if(isliving(user.mob))
 		var/mob/living/operator = user.mob
 		operator.toggle_run_intent()
 
-/datum/keybinding/toggle_move_intent
+/singleton/keybinding/toggle_move_intent
 	name = "toggle_move_intent"
 	full_name = "Toggle Walk / Run"
 	category = "Movement"
@@ -664,14 +663,14 @@
 	classic_keys = list()
 	living_only = TRUE
 
-/datum/keybinding/toggle_move_intent/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/toggle_move_intent/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/operator = user.mob
 	operator.toggle_run_intent()
 	return TRUE
 
-/datum/keybinding/internals
+/singleton/keybinding/internals
 	name = "internals"
 	full_name = "Toggle Internals"
 	category = "Inventory"
@@ -679,14 +678,14 @@
 	classic_keys = list("CtrlI")
 	carbon_only = TRUE
 
-/datum/keybinding/internals/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/internals/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/mob/living/carbon/operator = user.mob
 	operator.internals?.Click()
 	return TRUE
 
-/datum/keybinding/gun_safety
+/singleton/keybinding/gun_safety
 	name = "gun_safety"
 	full_name = "Toggle Gun Safety"
 	category = "Combat"
@@ -694,7 +693,7 @@
 	classic_keys = list("CtrlSpace")
 	living_only = TRUE
 
-/datum/keybinding/gun_safety/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/gun_safety/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/obj/item/gun/weapon = user.mob.get_active_hand()
@@ -702,7 +701,7 @@
 		weapon.toggle_safety(user.mob)
 	return TRUE
 
-/datum/keybinding/eject_ammunition
+/singleton/keybinding/eject_ammunition
 	name = "eject_ammunition"
 	full_name = "Eject Ammunition"
 	category = "Combat"
@@ -710,7 +709,7 @@
 	classic_keys = list("CtrlShiftR")
 	living_only = TRUE
 
-/datum/keybinding/eject_ammunition/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/eject_ammunition/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	var/obj/item/gun/weapon = user.mob.get_active_hand()
@@ -718,20 +717,20 @@
 		weapon.eject(user.mob)
 	return TRUE
 
-/datum/keybinding/radio
+/singleton/keybinding/radio
 	name = "radio"
 	full_name = "Radio"
 	category = "Communication"
 	hotkey_keys = list("Y")
 	classic_keys = list("CtrlY")
 
-/datum/keybinding/radio/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/radio/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.open_keybound_chat(RADIO_CHANNEL)
 	return TRUE
 
-/datum/keybinding/whisper
+/singleton/keybinding/whisper
 	name = "whisper"
 	full_name = "Whisper"
 	category = "Communication"
@@ -739,26 +738,26 @@
 	classic_keys = list("CtrlShiftT")
 	living_only = TRUE
 
-/datum/keybinding/whisper/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/whisper/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.open_keybound_chat(WHISPER_CHANNEL)
 	return TRUE
 
-/datum/keybinding/looc
+/singleton/keybinding/looc
 	name = "looc"
 	full_name = "LOOC"
 	category = "Communication"
 	hotkey_keys = list("L")
 	classic_keys = list("CtrlL")
 
-/datum/keybinding/looc/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/looc/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.open_keybound_chat(LOOC_CHANNEL)
 	return TRUE
 
-/datum/keybinding/toggle_input_focus
+/singleton/keybinding/toggle_input_focus
 	name = "toggle_input_focus"
 	full_name = "Switch Map / Input Focus"
 	description = "Switch focus between the map and input bar without changing your control mode."
@@ -766,54 +765,54 @@
 	hotkey_keys = list("Tab")
 	classic_keys = list("Tab")
 
-/datum/keybinding/toggle_input_focus/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/toggle_input_focus/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.reset_held_keys()
 	winset(user, null, "input.focus=true?mapwindow.map.focus=true:input.focus=true")
 	return TRUE
 
-/datum/keybinding/release_keys
+/singleton/keybinding/release_keys
 	name = "release_keys"
 	full_name = "Release Held Keys"
 	category = "Client"
 	hotkey_keys = list("Escape")
 	classic_keys = list("Escape")
 
-/datum/keybinding/release_keys/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/release_keys/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.reset_held_keys()
 	return TRUE
 
-/datum/keybinding/admin_help
+/singleton/keybinding/admin_help
 	name = "admin_help"
 	full_name = "Admin Help"
 	category = "Client"
 	hotkey_keys = list("F1")
 	classic_keys = list("F1")
 
-/datum/keybinding/admin_help/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/admin_help/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.reset_held_keys()
 	winset(user, null, "command=adminhelp")
 	return TRUE
 
-/datum/keybinding/byond_options
+/singleton/keybinding/byond_options
 	name = "byond_options"
 	full_name = "BYOND Options"
 	category = "Client"
 	hotkey_keys = list("CtrlShiftF1")
 	classic_keys = list("CtrlShiftF1")
 
-/datum/keybinding/byond_options/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/byond_options/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	winset(user, null, "command=.options")
 	return TRUE
 
-/datum/keybinding/screenshot
+/singleton/keybinding/screenshot
 	name = "screenshot"
 	full_name = "Quick Screenshot"
 	category = "Client"
@@ -822,13 +821,13 @@
 	description = "Built-in BYOND screenshot shortcut; cannot be rebound."
 	can_edit = FALSE
 
-/datum/keybinding/screenshot/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/screenshot/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	// BYOND handles this built-in shortcut directly.
 	return TRUE
 
-/datum/keybinding/screenshot_as
+/singleton/keybinding/screenshot_as
 	name = "screenshot_as"
 	full_name = "Save Screenshot As"
 	category = "Client"
@@ -837,39 +836,39 @@
 	description = "Built-in BYOND screenshot shortcut; cannot be rebound."
 	can_edit = FALSE
 
-/datum/keybinding/screenshot_as/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/screenshot_as/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	// BYOND handles this built-in shortcut directly.
 	return TRUE
 
-/datum/keybinding/minimal_hud
+/singleton/keybinding/minimal_hud
 	name = "minimal_hud"
 	full_name = "Cycle HUD Visibility"
 	category = "Client"
 	hotkey_keys = list("F12")
 	classic_keys = list("F12")
 
-/datum/keybinding/minimal_hud/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/minimal_hud/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.mob.button_pressed_F12()
 	return TRUE
 
-/datum/keybinding/graphics_hardware
+/singleton/keybinding/graphics_hardware
 	name = "graphics_hardware"
 	full_name = "Enable Hardware Graphics"
 	category = "Client"
 	hotkey_keys = list("CtrlShiftG")
 	classic_keys = list("CtrlShiftG")
 
-/datum/keybinding/graphics_hardware/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/graphics_hardware/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	winset(user, null, "command=.configure graphics-hwmode on")
 	return TRUE
 
-/datum/keybinding/admin_say
+/singleton/keybinding/admin_say
 	name = "admin_say"
 	full_name = "Admin Say"
 	category = "Admin"
@@ -877,14 +876,14 @@
 	classic_keys = list("F3", "F5")
 	admin_only = TRUE
 
-/datum/keybinding/admin_say/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/admin_say/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.reset_held_keys()
 	winset(user, null, "command=asay")
 	return TRUE
 
-/datum/keybinding/player_panel
+/singleton/keybinding/player_panel
 	name = "player_panel"
 	full_name = "Player Panel"
 	category = "Admin"
@@ -892,13 +891,13 @@
 	classic_keys = list("F6")
 	admin_only = TRUE
 
-/datum/keybinding/player_panel/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/player_panel/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.player_panel_modern()
 	return TRUE
 
-/datum/keybinding/admin_pm
+/singleton/keybinding/admin_pm
 	name = "admin_pm"
 	full_name = "Admin PM"
 	category = "Admin"
@@ -906,13 +905,13 @@
 	classic_keys = list("F7")
 	admin_only = TRUE
 
-/datum/keybinding/admin_pm/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/admin_pm/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.cmd_admin_pm_panel()
 	return TRUE
 
-/datum/keybinding/invisimin
+/singleton/keybinding/invisimin
 	name = "invisimin"
 	full_name = "Admin Invisibility"
 	category = "Admin"
@@ -920,7 +919,7 @@
 	classic_keys = list("F8")
 	admin_only = TRUE
 
-/datum/keybinding/invisimin/down(client/user, turf/target, mouse_x, mouse_y)
+/singleton/keybinding/invisimin/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
 	user.invisimin()
