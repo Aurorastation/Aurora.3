@@ -1131,7 +1131,7 @@
 /mob/set_dir(ndir, from_movement = FALSE)
 	// don't turn from movement if we're holding mousedown
 	if(from_movement && client)
-		if(client.autofire_aiming_at)
+		if(client.autofire_aiming_at[1])
 			return
 
 	if(facing_dir)
