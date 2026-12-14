@@ -44177,11 +44177,6 @@
 	},
 /area/centcom/distress_prep)
 "fFH" = (
-/obj/structure/machinery/camera/network/engineering{
-	c_tag = "Engineering - Port Combustion Chamber";
-	dir = 1;
-	pixel_x = -11
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 5
 	},
@@ -60097,7 +60092,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
 	},
-/obj/structure/machinery/camera/network/reactor{
+/obj/structure/machinery/camera/network/reactor/fireproof{
 	c_tag = "Engineering - INDRA Reactor Core"
 	},
 /turf/simulated/floor/reinforced/airless,
@@ -97413,6 +97408,9 @@
 "mtO" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 4
+	},
+/obj/structure/machinery/camera/network/engineering/fireproof{
+	c_tag = "Engineering - Starboard Combustion Chamber"
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/engineering/atmos/propulsion/starboard)
@@ -141404,11 +141402,6 @@
 /turf/simulated/floor/carpet,
 /area/horizon/command/heads/om)
 "rZq" = (
-/obj/structure/machinery/camera/network/engineering{
-	c_tag = "Engineering - Starboard Combustion Chamber";
-	dir = 1;
-	pixel_x = -11
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 9
 	},
@@ -173887,6 +173880,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 4
 	},
+/obj/structure/machinery/camera/network/engineering/fireproof{
+	c_tag = "Engineering - Port Combustion Chamber"
+	},
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/engineering/atmos/propulsion)
 "wet" = (
@@ -189800,11 +189796,11 @@
 /turf/simulated/floor/wood,
 /area/horizon/rnd/conference)
 "yen" = (
-/obj/structure/machinery/camera/network/reactor{
-	c_tag = "Engineering - Supermatter Reactor Crystal"
-	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
+	},
+/obj/structure/machinery/camera/network/reactor/fireproof{
+	c_tag = "Engineering - Supermatter Reactor Crystal"
 	},
 /turf/simulated/floor/reinforced/reactor,
 /area/horizon/engineering/reactor/supermatter/mainchamber)
