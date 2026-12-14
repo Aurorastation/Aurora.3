@@ -970,8 +970,7 @@
 		current_flags[1] = sound(pick(speech_sounds))
 		current_flags[2] = 50
 	else
-		current_flags[1] = sound('sound/effects/speech.ogg')
-		current_flags[2] = 50
+		playsound(H, 'sound/effects/speech.ogg', 30, FALSE, use_reverb = FALSE)
 	return current_flags
 
 /datum/species/proc/get_vision_organ(mob/living/carbon/human/H)
