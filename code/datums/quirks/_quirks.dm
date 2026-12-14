@@ -131,7 +131,7 @@
 
 /singleton/quirk/face_blindness
 	name = "Face Blindness"
-	description = "You cannot recognize other people by their faces. On examination, their worn ID can still identify them. Security and medical HUDs compensate for this difficulty, and voice recognition is unaffected."
+	description = "You cannot recognize other people by their faces. On examination, their worn ID can still identify them. Security and medical HUDs with an NTNet connection can identify people with matching records, and voice recognition is unaffected."
 	category = /singleton/quirk_category/sensory
 	selections = list("Everyone", "Other species")
 	/// Add new recognition policies here; presentation code is shared by all variants.

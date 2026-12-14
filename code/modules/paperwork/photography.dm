@@ -37,8 +37,8 @@ GLOBAL_VAR_INIT(photo_count, 1)
 	w_class = WEIGHT_CLASS_TINY
 	/// Who and/or what's in the picture.
 	var/picture_desc
-	/// Immutable snapshots shared by photo copies; they do not keep the pictured mobs alive.
-	var/list/face_identities = list()
+	/// Automatic description without humanoid names, for either face-blindness variant.
+	var/anonymous_picture_desc
 	/// The photo's id
 	var/id
 	/// Big photo image
@@ -75,21 +75,10 @@ GLOBAL_VAR_INIT(photo_count, 1)
 
 /// Automatic visual description, kept separate from handwritten captions and metadata.
 /obj/item/photo/proc/get_picture_description(mob/viewer)
-	if(!length(face_identities) || !viewer)
-		return picture_desc
-	return viewer.obscure_visible_message(picture_desc, face_identities)
-
-/// Preserve the face as photographed, even if its owner changes name/species or is deleted.
-/datum/photographed_face
-	var/visible_name
-	var/species_group
-	var/datum/weakref/subject
-
-/datum/photographed_face/New(mob/living/carbon/human/person)
-	..()
-	visible_name = person.name
-	species_group = person.species?.get_face_recognition_group()
-	subject = WEAKREF(person)
+	// HUD records identify live people, not faces in a photograph.
+	if(viewer?.GetComponent(/datum/component/face_blindness))
+		return isnull(anonymous_picture_desc) ? "You cannot recognize the faces in this photo." : anonymous_picture_desc
+	return picture_desc
 
 /obj/item/photo/attack_self(mob/user as mob)
 	examinate(user, src)
@@ -236,21 +225,22 @@ GLOBAL_VAR_INIT(photo_count, 1)
 /obj/item/camera/AltClick(var/mob/user)
 	change_size()
 
-/obj/item/camera/proc/get_mobs(turf/the_turf as turf, list/face_identities = null)
+/obj/item/camera/proc/get_mobs(turf/the_turf as turf, anonymous = FALSE)
 	var/mob_detail
 	for(var/mob/living/carbon/A in the_turf)
 		if(A.invisibility) continue
-		if(ishuman(A) && !isnull(face_identities))
-			face_identities += new /datum/photographed_face(A)
+		var/subject_name = anonymous && ishuman(A) ? "someone" : "[A]"
 		var/list/held_items = list()
 		for(var/obj/item/I as anything in A.get_held_items())
-			held_items += "\a [I]"
+			// A grip's generated label can contain the held person's name.
+			var/item_name = anonymous && istype(I, /obj/item/grab) ? initial(I.name) : "[I]"
+			held_items += "\a [item_name]"
 		var/holding = "[A.get_pronoun("He")] [A.get_pronoun("is")] holding [english_list(held_items)]."
 
 		if(!mob_detail)
-			mob_detail = "You can see [A] in the photo[A.health < 75 ? " - [A] looks hurt":""].[holding ? " [holding]":"."]. "
+			mob_detail = "You can see [subject_name] in the photo[A.health < 75 ? " - [subject_name] looks hurt":""].[holding ? " [holding]":"."]. "
 		else
-			mob_detail += "You can also see [A] in the photo[A.health < 75 ? " - [A] looks hurt":""].[holding ? " [holding]":"."]."
+			mob_detail += "You can also see [subject_name] in the photo[A.health < 75 ? " - [subject_name] looks hurt":""].[holding ? " [holding]":"."]."
 	return mob_detail
 
 /obj/item/camera/afterattack(atom/target as mob|obj|turf|area, mob/user as mob, flag)
@@ -297,7 +287,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 
 /obj/item/camera/proc/createpicture(atom/target, mob/living/user, flag)
 	var/mobs = ""
-	var/list/face_identities = list()
+	var/anonymous_mobs = ""
 	var/list/turfs = list()
 	var/x_c = target.x - (size-1)/2
 	var/y_c = target.y - (size-1)/2
@@ -321,7 +311,8 @@ GLOBAL_VAR_INIT(photo_count, 1)
 		if(T.x < x_c || T.x >= x_c + size || T.y < y_c || T.y >= y_c + size)
 			continue
 		if (user.can_capture_turf(T))
-			mobs += get_mobs(T, face_identities)
+			mobs += get_mobs(T)
+			anonymous_mobs += get_mobs(T, anonymous = TRUE)
 			turfs += T
 
 	END_FOR_DVIEW
@@ -346,7 +337,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 		p.img.MapColors(rgb(77,77,77), rgb(150,150,150), rgb(28,28,28), rgb(0,0,0))
 		p.tiny.MapColors(rgb(77,77,77), rgb(150,150,150), rgb(28,28,28), rgb(0,0,0))
 	p.picture_desc = mobs
-	p.face_identities = face_identities
+	p.anonymous_picture_desc = anonymous_mobs
 	p.pixel_x = rand(-10, 10)
 	p.pixel_y = rand(-10, 10)
 	p.photo_size = size
@@ -377,7 +368,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 	p.tiny = icon(tiny)
 	p.img = icon(img)
 	p.picture_desc = picture_desc
-	p.face_identities = face_identities.Copy()
+	p.anonymous_picture_desc = anonymous_picture_desc
 	p.pixel_x = pixel_x
 	p.pixel_y = pixel_y
 	p.photo_size = photo_size
