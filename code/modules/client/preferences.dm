@@ -702,9 +702,17 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 /// Applies early-stage quirk hooks (elements, components, traits) during character creation.
 /datum/preferences/proc/apply_spawn_quirks(mob/character)
+	if(!ishuman(character))
+		return
 	// Preview mobs are reused across origin and quirk changes. Clear the old
-	// photosensitivity before applying the current explicit or mandatory quirk.
+	// background quirk effects before applying the current selections and grants.
 	character.RemoveElement(/datum/element/light_sensitivity)
+	character.RemoveElement(/datum/element/dark_afraid)
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.background_trait)
+			REMOVE_TRAIT(character, quirk.background_trait, TRAIT_SOURCE_QUIRK)
+	var/datum/component/armor/quirk_radiation_resistance/radiation_armor = character.GetComponent(/datum/component/armor/quirk_radiation_resistance)
+	qdel(radiation_armor)
 	apply_quirk_stage(character, post_spawn = FALSE)
 
 /**

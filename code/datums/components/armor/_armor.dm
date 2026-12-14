@@ -22,6 +22,12 @@
 	/// Used with ARMOR_TYPE_RIG.
 	var/sealed = FALSE
 
+/// A separate component lets character preferences remove this quirk without deleting species armor.
+/datum/component/armor/quirk_radiation_resistance
+
+/datum/component/armor/quirk_radiation_resistance/Initialize()
+	return ..(list(RAD = ARMOR_RAD_MINOR))
+
 /datum/component/armor/Initialize(list/armor, armor_type, hidden)
 	..()
 	if(armor)
