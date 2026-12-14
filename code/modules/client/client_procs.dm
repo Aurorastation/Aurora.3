@@ -962,7 +962,6 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	. = ..()
 
-	mob.face_atom(over_object)
 	if(over_object)
 		if(autofire_aiming_at[1])
 			autofire_aiming_at[1] = over_object
