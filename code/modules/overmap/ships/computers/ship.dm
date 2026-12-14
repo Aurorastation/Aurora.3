@@ -21,14 +21,14 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 
 /obj/structure/machinery/computer/antagonist_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Consoles like these are typically access-locked."
-	. += "You can remove this lock with <b>wirecutters</b>, but it would take awhile! Alternatively, you can also use a cryptographic sequencer (emag) for instant removal."
-	. += "Hotwiring with wirecutters looks identical to attempting an emergency power bypass at first glance. You can avoid early suspicion doing it with equipment power out."
+	. += " - Consoles like these are typically access-locked."
+	. += " - You can remove this lock with <b>wirecutters</b>, but it would take awhile! Alternatively, you can also use a cryptographic sequencer (emag) for instant removal."
+	. += " - Hotwiring with wirecutters looks identical to attempting an emergency power bypass at first glance. You can avoid early suspicion doing it with equipment power out."
 
 /obj/structure/machinery/computer/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	if(user.GetComponent(ELECTRICAL_ENGINEERING_SKILL_COMPONENT)?.skill_level >= SKILL_LEVEL_FAMILIAR)
-		. += "Ship consoles like these can be directly given batterylife in emergencies. Simply use a power cell on it when unpowered to attempt a bypass with some of the charge." \
+	if(isghost(user) || user.GetComponent(ELECTRICAL_ENGINEERING_SKILL_COMPONENT)?.skill_level >= SKILL_LEVEL_FAMILIAR)
+		. += " - Ship consoles like these can be directly given batterylife in emergencies. Simply use a power cell on it when unpowered to attempt a bypass with some of the charge." \
 		+ " Batterylife efficiency scales with Electrical Engineering and bypass completion is faster when Familiar with Piloting Spacecraft."
 
 /obj/structure/machinery/computer/ship/attackby(obj/item/attacking_item, mob/user)
@@ -51,7 +51,7 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 					var/bypass_value = battery.maxcharge/10
 					emergency_power_window += bypass_value/((100 - pilot_level * 3)/electrical_level) SECONDS // should be 10m for high-caps
 					playsound(src.loc, 'sound/machines/click.ogg', 30)
-					battery.charge -= bypass_value
+					battery.use(bypass_value)
 					user.visible_message("<b>[user]</b> presses into some port with a click.<BR><i>\The [src]'s power bypass timer notifies there are <b>[round((emergency_power_window - world.time)/10)]</b> seconds of emergency power remaining.</i>", SPAN_NOTICE("You press into the port with \the [battery] transferring 10% into \the [src] and leaving \the [battery] with [battery.percent()]%<BR>\The [src]'s power bypass timer notifies there are <b>[round((emergency_power_window - world.time)/10)]</b> seconds of emergency power remaining."))
 					stat &= ~NOPOWER
 					update_icon()
@@ -94,8 +94,11 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 
 /obj/structure/machinery/computer/ship/attack_hand(mob/user)
 	. = ..()
-	var/piloting_difference =  user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level - connected.pilot_class
 	var/pilot_level = user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+	if(!isnull(pilot_level))
+		pilot_level = pilot_level - SKILL_LEVEL_UNFAMILIAR
+	// A difference of 0 means the skill level matches the pilot class. Negative means they're underqualified.
+	var/piloting_difference = pilot_level - connected.pilot_class
 	if(stat & (NOPOWER|BROKEN))
 		return FALSE
 	if(emergency_power_window && world.time >= emergency_power_window)
@@ -106,6 +109,7 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 		else
 			visible_message(SPAN_NOTICE("\The [src] hums as it transitions from emergency power to main."), visible_message_flags = LOCAL_MESSAGE)
 		update_icon()
+
 	// Snowflake case for checking player characters for a Pilot Spacecraft Skill.
 	// Only player characters will have the component. Which will both always be present on them, and will only enable its own return logic if it exists.
 	// NPCs, Ghostroles, and Offship Antags that don't generate skills are unaffected by this check by intentional design so that we don't have to account for them.
@@ -113,8 +117,8 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	// No pilot_class means it's probably a station, so only Unfamiliar is checked for
 		to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin."))
 		return FALSE
-	// A lack of a difference means skill level (1-4) is less than pilot_class (1-3)
-	if(pilot_level && piloting_difference <= 0)
+
+	if(!isnull(pilot_level) && piloting_difference <= -1)
 		if(connected.pilot_class == PILOTING_CLASS_SHUTTLE)
 			user.visible_message("<b>[user]</b> starts indecisively messing with \the [src].", SPAN_WARNING("There's just so many buttons... You have no idea where to even begin, but..."))
 			if(do_after(user, 10 SECONDS) && Adjacent(user))
@@ -128,10 +132,10 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 			else
 				to_chat(user, SPAN_WARNING("You can't keep track of controls while moving."))
 				return
-		else
+		else if(piloting_difference > -2)
 			to_chat(user, SPAN_WARNING("This ship's class is notably more complex than you're used to, but you can still grasp the core controls."))
-	// Conversely, Non-Unfamiliar skill level (2-4) will always be higher than pilot class (1-3)
-	if(pilot_level && pilot_level < connected.pilot_class)
+
+	if(!isnull(pilot_level) && piloting_difference <= -2) // Hard restricted from controlling ships two levels above your skill
 		to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin, this is far too complex for you."))
 		return
 	if(use_check_and_message(user))
