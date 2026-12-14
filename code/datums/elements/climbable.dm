@@ -119,21 +119,21 @@
 
 	var/turf/origin = user.loc
 	var/list/grabs
-	if(origin != destination)
+	if(origin != destination && origin.z == destination.z)
 		// Bring grabbed mobs to the takeoff tile before moving, then carry them across.
-		grabs = list(user.get_active_hand(), user.get_inactive_hand())
+		grabs = user.get_active_grabs()
 		for(var/obj/item/grab/grab in grabs)
-			var/mob/living/held = grab.affecting
-			if(!QDELETED(held) && !held.anchored && !held.buckled_to && held.loc != origin && user.Adjacent(held))
+			var/mob/living/held = astype(grab.grabbed)
+			if(held && !QDELETED(held) && !held.anchored && !held.buckled_to && held.loc != origin && user.Adjacent(held))
 				held.forceMove(origin)
 
 	if(!user.forceMove(destination) || user.loc != destination)
 		return FALSE
 	for(var/obj/item/grab/grab in grabs)
-		if(QDELETED(grab) || grab.assailant != user)
+		if(QDELETED(grab) || grab.grabber != user)
 			continue
-		var/mob/living/held = grab.affecting
-		if(!QDELETED(held) && !held.anchored && !held.buckled_to && held.loc == origin)
+		var/mob/living/held = astype(grab.grabbed)
+		if(held && !QDELETED(held) && !held.anchored && !held.buckled_to && held.loc == origin)
 			held.forceMove(destination)
 	if(helper)
 		user.visible_message(SPAN_NOTICE("[helper] helps [user] climb [crossing_border ? "over" : "onto"] \the [source]."))
@@ -159,7 +159,7 @@
 		to_chat(user, SPAN_WARNING("You can't climb into \the [destination]."))
 		return FALSE
 
-	if(origin != destination)
+	if(origin != destination && origin.z == destination.z)
 		for(var/obj/obstacle in origin)
 			if(obstacle != source && !obstacle.CheckExit(user, destination))
 				to_chat(user, SPAN_WARNING("\The [obstacle] blocks your climb."))

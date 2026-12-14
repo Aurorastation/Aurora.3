@@ -294,16 +294,9 @@
 	if(QDELETED(climber) || get_turf(climber) != start || !climber.forceMove(landing) || get_turf(climber) != landing)
 		return FALSE
 
-	if(isliving(climber))
-		var/mob/living/living_climber = climber
-		if(living_climber.pulling)
-			living_climber.pulling.forceMove(landing)
-		for(var/obj/item/grab/grab in living_climber)
-			if(grab.affecting)
-				grab.affecting.forceMove(landing)
-		if(ishuman(living_climber))
-			playsound(src, 'sound/effects/stairs_step.ogg', 50)
-			playsound(landing, 'sound/effects/stairs_step.ogg', 50)
+	if(ishuman(climber))
+		playsound(src, 'sound/effects/stairs_step.ogg', 50)
+		playsound(landing, 'sound/effects/stairs_step.ogg', 50)
 	return TRUE
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)

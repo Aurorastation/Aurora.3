@@ -643,6 +643,8 @@ default behaviour is:
 	. = ..()
 	if(QDELETED(src) || old_loc == loc)
 		return
+	var/adjacent_step = isturf(old_loc) && isturf(loc) && old_loc.z == z && get_dist(old_loc, loc) == 1
+	update_surface_elevation(adjacent_step)
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		if(istype(G.current_grab, /singleton/grab/fireman) && G.validate_grab(check_range = FALSE))
 			G.adjust_position(TRUE)

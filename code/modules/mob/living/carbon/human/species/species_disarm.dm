@@ -108,7 +108,7 @@
 		else
 			target.visible_message(SPAN_DANGER("[user] shoves [target] over the railing!"), SPAN_DANGER("[user] shoves you over the railing!"))
 			target.apply_effect(5, WEAKEN)
-			target.forceMove(same_loc ? problem_railing.loc : problem_railing.get_destination_turf(src))
+			target.forceMove(same_loc ? problem_railing.loc : problem_railing.get_climb_destination(target))
 			return TRUE
 
 	var/obj/item/clothing/gloves/force/fgloves = user.gloves

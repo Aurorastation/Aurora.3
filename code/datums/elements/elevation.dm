@@ -106,13 +106,6 @@
 	/// Current contribution from the walking surface to pixel_z.
 	var/surface_elevation = 0
 
-/mob/living/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
-	. = ..()
-	var/turf/destination = loc
-	var/turf/origin = old_loc
-	var/adjacent_step = isturf(origin) && isturf(destination) && origin.z == destination.z && get_dist(origin, destination) == 1
-	update_surface_elevation(adjacent_step)
-
 /mob/living/proc/update_surface_elevation(animate_step = FALSE)
 	var/turf/surface = loc
 	if(HAS_TRAIT(src, TRAIT_IGNORE_ELEVATION))

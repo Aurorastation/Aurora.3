@@ -37,14 +37,14 @@
 
 /atom/proc/attack_hand(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
-	SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_HAND, user)
-	return
 
 	if(!user.can_use_hand())
 		return TRUE
 
 	if(handle_grab_interaction(user))
 		return TRUE
+
+	SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_HAND, user)
 
 /atom/proc/attack_ranged(mob/user, params)
 	return
