@@ -41,24 +41,26 @@ ABSTRACT_TYPE(/singleton/keybinding)
 		classic_keys = hotkey_keys.Copy()
 
 /singleton/keybinding/proc/down(client/user, turf/target, mouse_x, mouse_y)
+	SHOULD_CALL_PARENT(TRUE)
 	var/client_action = category == "Client" || category == "Admin"
-	var/datum/receiver = client_action ? user.mob : user.mob?.focus
+	var/mob/receiver = user.mob
 	if(QDELETED(receiver))
 		return TRUE
-	if(SEND_SIGNAL(receiver, keybind_signal, user, target, mouse_x, mouse_y) & COMSIG_KB_ACTIVATED)
+	if(SEND_SIGNAL(receiver, keybind_signal, target) & COMSIG_KB_ACTIVATED)
 		return TRUE
-	if(QDELETED(receiver) || (client_action ? user.mob != receiver : user.mob?.focus != receiver))
+	if(QDELETED(receiver) || user.mob != receiver)
 		return TRUE
 	// A separate focus owns gameplay input; client controls remain available.
-	return !client_action && !movement_direction && receiver != user.mob
+	return !client_action && !movement_direction && receiver.focus != receiver
 
-/singleton/keybinding/proc/up(client/user)
+/singleton/keybinding/proc/up(client/user, turf/target)
+	SHOULD_CALL_PARENT(TRUE)
 	var/client_action = category == "Client" || category == "Admin"
-	var/datum/receiver = client_action ? user.mob : user.mob?.focus
+	var/mob/receiver = user.mob
 	if(!QDELETED(receiver))
-		if(SEND_SIGNAL(receiver, COMSIG_KB_UP(name), user) & COMSIG_KB_ACTIVATED)
+		if(SEND_SIGNAL(receiver, DEACTIVATE_KEYBIND(keybind_signal), target) & COMSIG_KB_ACTIVATED)
 			return TRUE
-	return !client_action && receiver != user.mob
+	return !client_action && (QDELETED(receiver) || receiver.focus != receiver)
 
 /client
 	var/hotkey_mode = FALSE
@@ -131,6 +133,8 @@ ABSTRACT_TYPE(/singleton/keybinding)
 	if(length(keys_held) >= MAX_HELD_KEYS)
 		release_keybinding(keys_held[1])
 	keys_held[key_name] = TRUE
+	if(key_name == "shift")
+		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, TRUE)
 	var/full_key = "[("alt" in keys_held) ? "alt" : ""][("ctrl" in keys_held) ? "ctrl" : ""][("shift" in keys_held) ? "shift" : ""]"
 	if(!(key_name in list("alt", "ctrl", "shift")))
 		full_key += key_name
@@ -158,12 +162,15 @@ ABSTRACT_TYPE(/singleton/keybinding)
 	set instant = TRUE
 	var/key_name = normalize_keybinding_key(raw_key)
 	if(key_name)
-		release_keybinding(key_name)
+		var/list/click_data = get_keybinding_target(mouse_x, mouse_y, view_x, view_y)
+		release_keybinding(key_name, click_data[1])
 
-/client/proc/release_keybinding(key_name)
+/client/proc/release_keybinding(key_name, turf/target)
 	if(!(key_name in keys_held))
 		return
 	keys_held -= key_name
+	if(key_name == "shift")
+		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, FALSE)
 	var/modifier = key_name in list("alt", "ctrl", "shift")
 	for(var/held_key in key_combos_held.Copy())
 		var/full_key = key_combos_held[held_key]
@@ -175,7 +182,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 		key_combos_held -= held_key
 		held_movement_keys -= held_key
 		for(var/singleton/keybinding/binding as anything in bindings)
-			binding.up(src)
+			binding.up(src, target)
 	var/datum/input_focus = mob?.focus
 	if(!QDELETED(input_focus))
 		input_focus.key_up(key_name, src)
@@ -189,6 +196,8 @@ ABSTRACT_TYPE(/singleton/keybinding)
 	last_cardinal_direction = 0
 	for(var/key_name in keys_held.Copy())
 		release_keybinding(key_name)
+	if(cursor_shift_held)
+		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, FALSE)
 	SSkeyboard_input.keyloop_clients -= src
 
 /client/proc/process_held_keys()

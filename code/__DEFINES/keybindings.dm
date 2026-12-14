@@ -1,11 +1,16 @@
 #define MAX_KEYBINDING_KEYS 3
 #define MAX_HELD_KEYS 15
 
-/// Sent to the input focus before an action: (client/user, turf/target, mouse_x, mouse_y).
+//Signals
+
+//General
+#define COMSIG_KB_ACTIVATED (1<<0)
+
+///Signal sent when a keybind is deactivated
+#define DEACTIVATE_KEYBIND(A) "[A]_DEACTIVATED"
+
+/// Sent to the user's mob before an action: (turf/target).
 #define COMSIG_KB_DOWN(binding_name) ("keybinding_" + (binding_name) + "_down")
-/// Sent to the input focus when an action is released: (client/user).
-#define COMSIG_KB_UP(binding_name) ("keybinding_" + (binding_name) + "_up")
-	#define COMSIG_KB_ACTIVATED (1<<0)
 
 /// Raw key pressed on an input focus: (key, client/user, full_key).
 #define COMSIG_INPUT_KEY_DOWN "input_key_down"
