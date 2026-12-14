@@ -1,9 +1,0 @@
-author: TheGreyWolf
-
-delete-after: True
-
-changes:
-  - bugfix: "Protective eyewear now prevents ambient-light discomfort from Photosensitivity."
-  - bugfix: "Photosensitivity's morale penalty now displays a description instead of the default moodlet text."
-  - bugfix: "Prevented hemophilia from killing people immediately."
-  - balance: "Prevented a few quirk combinations that would kill people due to lowered heart efficiency."
