@@ -1,4 +1,11 @@
-export type Channel = 'Say' | 'Radio' | 'Me' | 'OOC' | 'Whisper' | 'LOOC' | 'Admin';
+export type Channel =
+  | 'Say'
+  | 'Radio'
+  | 'Me'
+  | 'OOC'
+  | 'Whisper'
+  | 'LOOC'
+  | 'Admin';
 
 /**
  * ### ChannelIterator
