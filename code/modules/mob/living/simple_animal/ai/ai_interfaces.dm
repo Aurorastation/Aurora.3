@@ -189,11 +189,12 @@
 			continue
 		var/threat_value = possible_threat.maxhealth
 		if(ishuman(possible_threat))
-			var/obj/item/active_item = possible_threat.get_active_hand()
-			var/obj/item/inactive_item = possible_threat.get_inactive_hand()
-			var/active_weapon = istype(active_item, /obj/item/gun) || (active_item && active_item.force >= 10)
-			var/inactive_weapon = istype(inactive_item, /obj/item/gun) || (inactive_item && inactive_item.force >= 10)
-			if(!active_weapon && !inactive_weapon)
+			var/has_weapon = FALSE
+			for(var/obj/item/held_item in possible_threat.get_held_items())
+				if(istype(held_item, /obj/item/gun) || held_item.force >= 10)
+					has_weapon = TRUE
+					break
+			if(!has_weapon)
 				threat_value *= 0.5
 		threat += threat_value
 	return threat
@@ -266,7 +267,7 @@
 	return !stop_thinking && stat == CONSCIOUS
 
 /mob/living/simple_animal/AICanMove()
-	if(stop_automated_movement || resting || (pulledby && stop_automated_movement_when_pulled))
+	if(stop_automated_movement || resting || (length(grabbed_by) && stop_automated_movement_when_pulled))
 		return FALSE
 	return ..()
 

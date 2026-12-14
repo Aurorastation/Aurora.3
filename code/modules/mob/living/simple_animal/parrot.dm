@@ -466,10 +466,12 @@
 		if(I && I.w_class <= WEIGHT_CLASS_SMALL)
 			return I
 
-		var/mob/M = astype(AM)
+		var/mob/living/M = astype(AM)
+		if(!M || M == src)
+			continue
 		for(var/obj/item/held in M.get_held_items())
 			if(held.w_class <= WEIGHT_CLASS_SMALL)
-				return held
+				return M
 
 	return null
 
@@ -495,10 +497,12 @@
 		if(I && I.w_class <= WEIGHT_CLASS_SMALL)
 			return I
 
-		var/mob/M = astype(AM)
+		var/mob/living/M = astype(AM)
+		if(!M || M == src)
+			continue
 		for(var/obj/item/held in M.get_held_items())
 			if(held.w_class <= WEIGHT_CLASS_SMALL)
-				return held
+				return M
 	return null
 
 

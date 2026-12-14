@@ -128,7 +128,7 @@
 	return wander && !commanding_spell && stance == AI_STANCE_IDLE && !leader
 
 /datum/ai_holder/proc/handle_wander_movement()
-	if(QDELETED(holder) || !holder.AICanMove() || (!wander_when_pulled && (holder.pulledby || length(holder.grabbed_by))))
+	if(QDELETED(holder) || !holder.AICanMove() || (!wander_when_pulled && length(holder.grabbed_by)))
 		return
 	if(wander_delay-- > 0)
 		return
