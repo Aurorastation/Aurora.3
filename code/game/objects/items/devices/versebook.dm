@@ -34,7 +34,7 @@
 	q = pick(randomquip)
 
 	if(do_after(user, 2.5 SECONDS))
-		to_chat(user, SPAN_NOTICE("You notice a particular verse: [q]"))
+		to_chat(user, SPAN_GOOD("You notice a particular verse: <strong>[q]</strong>"))
 	reading = FALSE
 
 /obj/item/versebook/tribunal
