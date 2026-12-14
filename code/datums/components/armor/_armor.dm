@@ -22,11 +22,30 @@
 	/// Used with ARMOR_TYPE_RIG.
 	var/sealed = FALSE
 
-/// A separate component lets character preferences remove this quirk without deleting species armor.
-/datum/component/armor/quirk_radiation_resistance
+/// Adds a removable bonus to existing armor, as the Queendom origin did before quirks.
+/datum/component/quirk_radiation_resistance
+	var/datum/weakref/armor_ref
+	var/applied_bonus = 0
 
-/datum/component/armor/quirk_radiation_resistance/Initialize()
-	return ..(list(RAD = ARMOR_RAD_MINOR))
+/datum/component/quirk_radiation_resistance/Initialize()
+	. = ..()
+	if(!ishuman(parent))
+		return COMPONENT_INCOMPATIBLE
+	var/mob/living/carbon/human/human = parent
+	var/datum/component/armor/armor_component = human.LoadComponent(human.species.natural_armor_type, list())
+	armor_ref = WEAKREF(armor_component)
+	var/old_value = armor_component.get_value(RAD)
+	armor_component.set_value(RAD, old_value + ARMOR_RAD_MINOR)
+	applied_bonus = armor_component.get_value(RAD) - old_value
+
+/datum/component/quirk_radiation_resistance/Destroy()
+	var/datum/component/armor/armor_component = armor_ref?.resolve()
+	if(!QDELETED(armor_component))
+		var/mob/living/carbon/human/human = parent
+		var/base_rad_armor = human.species.natural_armor?[RAD] || 0
+		armor_component.set_value(RAD, max(base_rad_armor, armor_component.get_value(RAD) - applied_bonus))
+	armor_ref = null
+	return ..()
 
 /datum/component/armor/Initialize(list/armor, armor_type, hidden)
 	..()

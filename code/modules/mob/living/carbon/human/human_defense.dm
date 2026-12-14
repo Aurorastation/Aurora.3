@@ -100,13 +100,6 @@ emp_act
 
 /mob/living/carbon/human/get_armors_by_zone(obj/item/organ/external/def_zone, damage_type, damage_flags)
 	. = ..()
-	// The radiation resistance quirk coexists with the species' natural armor.
-	var/datum/component/armor/natural_armor = GetComponent(species.natural_armor_type)
-	if(natural_armor)
-		. |= natural_armor
-	var/datum/component/armor/quirk_radiation_resistance/radiation_armor = GetComponent(/datum/component/armor/quirk_radiation_resistance)
-	if(radiation_armor)
-		. |= radiation_armor
 	// Synthetic chassis plating is the innermost armor layer and is reached after worn protection.
 	var/datum/component/armor/synthetic/chassis_plating = GetComponent(/datum/component/armor/synthetic)
 	if(chassis_plating)

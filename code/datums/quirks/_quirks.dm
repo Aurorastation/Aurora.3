@@ -650,7 +650,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	description = "You have a minor innate resistance to radiation."
 	category = /singleton/quirk_category/physical
 	point_cost = 2
-	component_type = /datum/component/armor/quirk_radiation_resistance
+	component_type = /datum/component/quirk_radiation_resistance
 	free_origins = list(
 		/singleton/origin_item/origin/gadpathur,
 		/singleton/origin_item/origin/gadpathur_exile,
