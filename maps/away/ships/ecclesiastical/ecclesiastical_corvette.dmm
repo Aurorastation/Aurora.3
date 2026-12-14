@@ -194,10 +194,22 @@
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
-/obj/item/ammo_magazine/a357,
-/obj/item/ammo_magazine/a357,
-/obj/item/ammo_magazine/a357,
-/obj/item/ammo_magazine/a357,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver,
+/obj/item/ammo_magazine/c45/revolver/rubber,
+/obj/item/ammo_magazine/c45/revolver/rubber,
+/obj/item/ammo_magazine/c45/revolver/rubber,
+/obj/item/ammo_magazine/c45/revolver/rubber,
+/obj/item/ammo_magazine/c45/revolver/flash,
+/obj/item/ammo_magazine/c45/revolver/flash,
+/obj/item/ammo_magazine/c45/revolver/flash,
+/obj/item/ammo_magazine/c45/revolver/flash,
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
@@ -513,9 +525,9 @@
 /obj/item/clothing/gloves/ballistic,
 /obj/item/gun/projectile/dartgun,
 /obj/item/reagent_containers/glass/bottle/polysomnine,
-/obj/item/melee/energy/sword/powersword,
 /obj/item/clothing/ears/antenna/trinary_halo,
 /obj/item/clothing/shoes/jackboots/cavalry,
+/obj/item/melee/chainsword,
 /turf/simulated/floor/carpet/lightblue,
 /area/ship/ecclesiastical_corvette/captain_quarters)
 "cK" = (
@@ -1015,10 +1027,6 @@
 	name = "Rifle Ammunition";
 	req_access = list(268)
 	},
-/obj/item/ammo_magazine/gauss,
-/obj/item/ammo_magazine/gauss,
-/obj/item/ammo_magazine/gauss,
-/obj/item/ammo_magazine/gauss,
 /obj/item/ammo_magazine/gauss,
 /obj/item/ammo_magazine/gauss,
 /obj/item/ammo_magazine/gauss,
@@ -3465,10 +3473,14 @@
 /obj/item/gun/projectile/gauss,
 /obj/item/gun/projectile/gauss,
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/item/gun/projectile/shotgun/doublebarrel/pellet,
+/obj/item/sticker/prayer_seal/integrationist{
+	pixel_x = -16;
+	pixel_y = 29
+	},
 /obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/item/gun/projectile/shotgun/doublebarrel/pellet,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "ta" = (
@@ -5869,12 +5881,6 @@
 	},
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
-/obj/item/gun/projectile/revolver,
-/obj/item/gun/projectile/revolver,
-/obj/item/sticker/prayer_seal/integrationist{
-	pixel_x = 16;
-	pixel_y = 33
-	},
 /obj/structure/machinery/light/small{
 	dir = 8
 	},
@@ -5883,6 +5889,8 @@
 	pixel_y = 28
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
+/obj/item/gun/projectile/revolver/security,
+/obj/item/gun/projectile/revolver/security,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "II" = (
