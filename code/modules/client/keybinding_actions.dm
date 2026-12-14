@@ -82,7 +82,7 @@
 
 /singleton/keybinding/pull
 	name = "pull"
-	full_name = "Stop Pulling"
+	full_name = "Stop Pulling / Release Grabs"
 	category = "Inventory"
 	hotkey_keys = list("H", "Delete")
 	classic_keys = list("Delete")
@@ -90,9 +90,10 @@
 /singleton/keybinding/pull/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	if(user.mob.pulling)
-		user.mob.stop_pulling()
-	else
+	var/list/grabs = user.mob.get_active_grabs()
+	for(var/obj/item/grab/grab as anything in grabs)
+		grab.current_grab.let_go(grab)
+	if(!length(grabs))
 		to_chat(user, SPAN_NOTICE("You are not pulling anything."))
 	return TRUE
 
@@ -648,7 +649,7 @@
 	operator.toggle_run_intent()
 	return TRUE
 
-/singleton/keybinding/hold_move_intent/up(client/user)
+/singleton/keybinding/hold_move_intent/up(client/user, turf/target)
 	if(..())
 		return
 	if(isliving(user.mob))
