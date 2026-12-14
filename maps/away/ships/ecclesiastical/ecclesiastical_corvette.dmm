@@ -3403,13 +3403,13 @@
 	dir = 6
 	},
 /obj/structure/table/reinforced/steel,
-/obj/item/radio{
-	pixel_x = 7;
-	pixel_y = 6
+/obj/item/gun/projectile/revolver/security{
+	pixel_x = 2;
+	pixel_y = 10
 	},
-/obj/item/radio{
-	pixel_x = -5;
-	pixel_y = 6
+/obj/item/ammo_magazine/c45/revolver{
+	pixel_x = 5;
+	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
@@ -5890,7 +5890,6 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/away/ecclesiastical,
 /obj/item/gun/projectile/revolver/security,
-/obj/item/gun/projectile/revolver/security,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "II" = (
@@ -7902,6 +7901,8 @@
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/stack/barricade/full,
+/obj/item/radio,
+/obj/item/radio,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "VO" = (

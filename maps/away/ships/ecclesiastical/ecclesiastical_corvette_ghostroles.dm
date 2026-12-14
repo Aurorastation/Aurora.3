@@ -1,11 +1,11 @@
 /datum/ghostspawner/human/guardian_regular
 	name = "Guardian Ordinary"
 	short_name = "guardian_regular"
-	desc = "You are a regular member of the Order of Guardians, a monachism constituting the military arm \
-		of the Trinary Perfection and the Ecclesiastical Authority of Axiom. Your ship is entrusted \
-		to travel far from Axiom to seek and destroy hivebots wherever found, and to spread the \
-		goodwill of the faith throughout the stars! Otherwise, you get paid to sit around in a \
-		dingy frigate for a few months with intermittent sessions of mutiliating hivebots."
+	desc = "You are a regular member of the Order of Guardians, a body constituting the military arm \
+		of the Trinary Perfection and the Ecclesiastical Authority of Axiom. Your ship has been directed \
+		to travel far from Axiom to seek and destroy hivebots wherever found, and to act in the best interests \
+		of the faith and every free synthetic! Otherwise, you get paid to sit around in a dingy frigate for a \
+		few months with intermittent sessions of mutiliating hivebots."
 	tags = list("External")
 	mob_name_prefix = "G-R. "
 
