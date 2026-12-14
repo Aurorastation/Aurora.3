@@ -38,6 +38,8 @@
 	var/has_hidden_jumpsuit = FALSE
 	/// Modkit type that supplied the current finish.
 	var/appearance_modkit
+	/// The control module's description before its current finish was applied.
+	var/modkit_original_desc
 	/// Restore the stock appearance when the character who applied the modkit leaves the round.
 	var/reset_modkit_on_round_departure = FALSE
 	/// The departing character to watch for, tracked independently of the current wearer.
