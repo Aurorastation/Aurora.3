@@ -711,8 +711,9 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
 		if(quirk.background_trait)
 			REMOVE_TRAIT(character, quirk.background_trait, TRAIT_SOURCE_QUIRK)
-	var/datum/component/quirk_radiation_resistance/radiation_resistance = character.GetComponent(/datum/component/quirk_radiation_resistance)
-	qdel(radiation_resistance)
+	var/mob/living/carbon/human/human = character
+	var/datum/component/armor/armor_component = human.GetComponent(human.species.natural_armor_type)
+	armor_component?.set_quirk_radiation_resistance(FALSE)
 	apply_quirk_stage(character, post_spawn = FALSE)
 
 /**

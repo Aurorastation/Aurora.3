@@ -1,5 +1,7 @@
 /datum/component/armor
 	var/list/armor_values
+	/// Actual radiation armor supplied by the quirk, accounting for the armor cap.
+	var/quirk_radiation_bonus = 0
 	var/full_block_message = "Your armor absorbs the blow!"
 	var/partial_block_message = "Your armor softens the blow!"
 
@@ -21,31 +23,6 @@
 
 	/// Used with ARMOR_TYPE_RIG.
 	var/sealed = FALSE
-
-/// Adds a removable bonus to existing armor, as the Queendom origin did before quirks.
-/datum/component/quirk_radiation_resistance
-	var/datum/weakref/armor_ref
-	var/applied_bonus = 0
-
-/datum/component/quirk_radiation_resistance/Initialize()
-	. = ..()
-	if(!ishuman(parent))
-		return COMPONENT_INCOMPATIBLE
-	var/mob/living/carbon/human/human = parent
-	var/datum/component/armor/armor_component = human.LoadComponent(human.species.natural_armor_type, list())
-	armor_ref = WEAKREF(armor_component)
-	var/old_value = armor_component.get_value(RAD)
-	armor_component.set_value(RAD, old_value + ARMOR_RAD_MINOR)
-	applied_bonus = armor_component.get_value(RAD) - old_value
-
-/datum/component/quirk_radiation_resistance/Destroy()
-	var/datum/component/armor/armor_component = armor_ref?.resolve()
-	if(!QDELETED(armor_component))
-		var/mob/living/carbon/human/human = parent
-		var/base_rad_armor = human.species.natural_armor?[RAD] || 0
-		armor_component.set_value(RAD, max(base_rad_armor, armor_component.get_value(RAD) - applied_bonus))
-	armor_ref = null
-	return ..()
 
 /datum/component/armor/Initialize(list/armor, armor_type, hidden)
 	..()
@@ -125,6 +102,15 @@
 
 /datum/component/armor/proc/set_value(key, newval)
 	armor_values[key] = clamp(newval, 0, 100)
+
+/// Refresh or remove the quirk's bonus without stacking it or deleting natural armor.
+/datum/component/armor/proc/set_quirk_radiation_resistance(enabled)
+	set_value(RAD, get_value(RAD) - quirk_radiation_bonus)
+	quirk_radiation_bonus = 0
+	if(enabled)
+		var/base_rad_armor = get_value(RAD)
+		set_value(RAD, base_rad_armor + ARMOR_RAD_MINOR)
+		quirk_radiation_bonus = get_value(RAD) - base_rad_armor
 
 // There is a disconnect between legacy damage and armor code. This here helps bridge the gap.
 /proc/get_armor_key(damage_type, damage_flags)
