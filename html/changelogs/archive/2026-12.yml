@@ -458,3 +458,96 @@
       of moving several vendors there.
   - rscadd: Moved the custodial refills vendor to the auxiliary closet, for ease of
       use.
+2026-12-13:
+  DreamySkrell:
+  - code_imp: Pinned the build_bapi workflow runner to ubuntu-24.04, so the BAPI library
+      it builds can be loaded by the unit test runners.
+  ElorgRHG:
+  - imageadd: 'Resprited various TCAF assets: uniforms, soft caps, berets, officer
+      cap and greatcoat.'
+  - imageadd: Added the TCAF espatier jumpsuit.
+  - imagedel: Separate TCAF shirts and pants have been removed.
+  GeneralCamo:
+  - rscadd: Added skeleton crew access. Defaulting to 12 or less crew, with 15 required
+      to disable it.
+  - qol: The ID Card Modification Program highlights skeleton crew grants in purple.
+      Shift-click toggles a temporary grant, and printed access reports list temporary
+      grants separately.
+  - rscadd: Jobs and alternate titles now enforce disability eligibility at roundstart
+      and late join.
+  - rscadd: "Added the Zavodskoi Pyr\xE9n\xE9es heavy machine gun, using 100-round\
+      \ 12.5mm belt boxes. Secure it to a deployed weapon mount to operate it."
+  - rscadd: "Replaced the PEAC cabinet in security with a heavy weapons cabinet, which\
+      \ now also includes the Pyr\xE9n\xE9es."
+  - rscadd: "Cargo can now order 100-round 12.5mm belt boxes for the Pyr\xE9n\xE9\
+      es heavy machine gun, with live or practice ammunition."
+  - imageadd: "Added sprites for the Pyr\xE9n\xE9es HMG, its ammunition, and its deployable\
+      \ mount."
+  - soundadd: Added randomized HMG firing reports with a non-overlapping tail starting
+      on each shot, plus chambering, reloading, setup, and rotation sounds.
+  - code_imp: Added reusable item deployment, weapon attachment, mounted operation,
+      and continuous-feed assistance components, plus shared gun-user tracking.
+  TheGreyWolf:
+  - rscadd: Reworked the record programs into the employee directory.
+  - rscadd: Added persistent comments to the records.
+  - bugfix: Fixed an issue preventing reopening antag skill configuration.
+  - bugfix: Fixed the HMG so it can shoot.
+  - rscadd: Added transport pods to the third deck of operations. They are one-way
+      for landing zone dropping, or two way if their destination is a landing pad.
+  - rscadd: Added a landing platform and a gravitational tether kits to the mining
+      bay.
+  - bugfix: Fixed the access to the oxygen canister by mining.
+  - bugfix: Quickee's Plastic Surgeon can apply prosthetic limbs again.
+  - bugfix: Fixed floors in the abandoned relay station exposing space instead of
+      ground turfs.
+  - bugfix: Several augs and IPC abilities that doesn't require using hands, can now
+      be mentally activated when prone or restrained.
+  ThegreyWolf:
+  - bugfix: Chairs and some other objects can now be properly dismantled again.
+  geeves:
+  - rscadd: Added Squidqueen's single-use High Visibility Offworlder-Modified Advanced
+      Voidsuit Module for the Chief Engineer's hardsuit.
+  nauticall:
+  - rscadd: Added '/ten' presets of material stacks that come with ten sheets of material.
+  - bugfix: Fixes the machinist fabrication crate having only one of each rare material.
+  rattydew:
+  - bugfix: Resolved starlight issues in several off-sites.
+  - rscadd: Introduced more varied lighting and randomised dirt to the TCAF Corvette.
+  - bugfix: TCAF Corvette no longer renders starlight funny on its external radiators
+      and rigging.
+  - bugfix: Fixed incorrectly entered access in the bar.
+2026-12-14:
+  ASmallCuteCat:
+  - bugfix: Banishes a rogue air vent that somehow made its way to the Deck 3 Starboard
+      Hallway.
+  - bugfix: Removes a grate hiding beneath an airlock at the new Drop Pod room.
+  - bugfix: You can now leave the Drop Pod room without having to be a member of Command.
+  - qol: Added door bolt controls for the Drop Pod room's airlocks.
+  FabianK3:
+  - bugfix: Added a fireproof camera preset, applied to reactors and burn chambers.
+  MattAtlas:
+  - bugfix: The admin UI when opening an airlock is no longer abysmally bad and broken.
+  TheGreyWolf:
+  - bugfix: Fixed the chance of two AIs spawning in a round.
+  - bugfix: Clothing now covers emissive details beneath it.
+  - bugfix: Hoist hooks can be clicked and dragged onto again. Fixed attaching people
+      and releasing loads from hoists.
+  - bugfix: Protective eyewear now prevents ambient-light discomfort from Photosensitivity.
+  - bugfix: Photosensitivity's morale penalty now displays a description instead of
+      the default moodlet text.
+  - bugfix: Prevented hemophilia from killing people immediately.
+  - balance: Prevented a few quirk combinations that would kill people due to lowered
+      heart efficiency.
+  TheGreyWolf & TCJ:
+  - rscadd: Changed the disability selection into an expanded quirks menu in a new
+      tab, with several new quirks available.
+  dessysalta, Geeves:
+  - rscadd: You can now pick and preview your cursor in Character Setup under Global
+      > UI.
+  - rscadd: Added a new cursor theme, 'Chainlink', sprited by dessysalta / remratsuken.
+  mineymonkey, Greenjoe:
+  - rscadd: Adds a birthdate system for characters, replacing manual age selection.
+      Characters will automatically age up upon reaching their birthday each year.
+      Existing characters will migrate to a default birthdate which can be updated.
+  - rscadd: IPC min_age is changed to 0 to allow for fresh off the line synthetics
+      with the birthdate system.

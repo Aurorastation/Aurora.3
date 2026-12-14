@@ -695,6 +695,19 @@
 		if(secure && secure_lights)
 			update_secure_overlays()
 
+	update_emissive_blocker()
+
+/obj/structure/closet/get_generic_emissive_blocker()
+	var/mutable_appearance/blocker = ..()
+	if(!is_animating_door)
+		if(opened)
+			blocker.overlays += emissive_blocker(icon, "[icon_door_override ? icon_door : icon_state]_open")
+		else
+			blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door")
+			if(double_doors)
+				blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door_alt")
+	return blocker
+
 /obj/structure/closet/proc/update_secure_overlays()
 	AddOverlays("[icon_door_overlay]securitypanel")
 	if(broken)

@@ -10,6 +10,8 @@ GLOBAL_LIST_EMPTY(empty_playable_ai_cores)
 			continue
 		if(locate(/mob/living) in S.loc)
 			continue
+		if(locate(/obj/structure/AIcore) in S.loc)
+			continue
 		GLOB.empty_playable_ai_cores += new /obj/structure/AIcore/deactivated(get_turf(S))
 
 	return 1
