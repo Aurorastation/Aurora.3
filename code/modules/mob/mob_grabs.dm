@@ -13,15 +13,15 @@
 
 /mob/can_be_grabbed(mob/grabber, target_zone)
 	if(!grabber.can_pull_mobs)
-		to_chat(grabber, SPAN_WARNING("\The [src] won't budge!"))
+		to_chat(grabber, SPAN_WARNING("\The [src.get_name_for(grabber)] won't budge!"))
 		return FALSE
 	. = ..() && !buckled
 	if(.)
 		if((grabber.mob_size < mob_size) && grabber.can_pull_mobs != MOB_PULL_LARGER)
-			to_chat(grabber, SPAN_WARNING("You are too small to move \the [src]!"))
+			to_chat(grabber, SPAN_WARNING("You are too small to move \the [src.get_name_for(grabber)]!"))
 			return FALSE
 		if((grabber.mob_size == mob_size) && grabber.can_pull_mobs == MOB_PULL_SMALLER)
-			to_chat(grabber, SPAN_WARNING("\The [src] is too large for you to move!"))
+			to_chat(grabber, SPAN_WARNING("\The [src.get_name_for(grabber)] is too large for you to move!"))
 			return FALSE
 
 /// Collect each target once, even when multiple grips or buckle relationships form a cycle.

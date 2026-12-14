@@ -344,7 +344,7 @@
 		to_chat(user, SPAN_WARNING("\The [src] is already occupied!"))
 		return FALSE
 	if(patient.buckled)
-		to_chat(user, SPAN_NOTICE("Unbuckle \the [patient] first!"))
+		to_chat(user, SPAN_NOTICE("Unbuckle \the [patient.get_name_for(user)] first!"))
 		return FALSE
 	if(patient.anchored)
 		return FALSE

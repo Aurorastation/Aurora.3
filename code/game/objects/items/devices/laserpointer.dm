@@ -67,7 +67,7 @@
 	if( !(user in (viewers(7,target))) )
 		return
 	if (!diode)
-		to_chat(user, SPAN_NOTICE("You point \the [src] at \the [target], but nothing happens!"))
+		to_chat(user, SPAN_NOTICE("You point \the [src] at \the [target.get_name_for(user)], but nothing happens!"))
 		return
 	if (!user.IsAdvancedToolUser())
 		to_chat(user, SPAN_WARNING("You don't have the dexterity to do this!"))

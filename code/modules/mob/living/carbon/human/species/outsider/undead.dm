@@ -464,10 +464,10 @@
 	for (var/mob/living/carbon/human/L in get_turf(src))
 		if (L != src && (L.lying || L.stat == DEAD))
 			if (iszombie(L))
-				to_chat(src, SPAN_WARNING("\The [L] isn't fresh anymore!"))
+				to_chat(src, SPAN_WARNING("\The [L.get_name_for(src)] isn't fresh anymore!"))
 				continue
 			if (!L.species.zombie_type || L.is_diona() || L.isSynthetic())
-				to_chat(src, SPAN_WARNING("You'd break your teeth on \the [L]!"))
+				to_chat(src, SPAN_WARNING("You'd break your teeth on \the [L.get_name_for(src)]!"))
 				continue
 			victims += L
 
@@ -486,7 +486,7 @@
 	if (!target)
 		return
 	if (get_turf(src) != get_turf(target) || !(target.lying || target.stat == DEAD))
-		to_chat(src, SPAN_WARNING("You're no longer on top of \the [target]!"))
+		to_chat(src, SPAN_WARNING("You're no longer on top of \the [target.get_name_for(src)]!"))
 		return
 
 	last_special = world.time + 5 SECONDS
@@ -513,15 +513,15 @@
 
 		if (target.getBruteLoss() > target.maxhealth * 3)
 			if (target.stat != DEAD)
-				to_chat(src,SPAN_WARNING("You've scraped \the [target] down to the bones already!."))
+				to_chat(src,SPAN_WARNING("You've scraped \the [target.get_name_for(src)] down to the bones already!."))
 			else
-				to_chat(src,SPAN_DANGER("You shred and rip apart \the [target]'s remains!."))
+				to_chat(src,SPAN_DANGER("You shred and rip apart \the [target.get_name_for(src)]'s remains!."))
 				target.gib()
 				playsound(loc, 'sound/effects/splat.ogg', 40, 1)
 			return
 
-		to_chat(target,SPAN_DANGER("\The [src] scrapes your flesh from your bones!"))
-		to_chat(src,SPAN_DANGER("You feed hungrily off \the [target]'s flesh."))
+		to_chat(target,SPAN_DANGER("\The [src.get_name_for(target)] scrapes your flesh from your bones!"))
+		to_chat(src,SPAN_DANGER("You feed hungrily off \the [target.get_name_for(src)]'s flesh."))
 
 		if (iszombie(target)) //Just in case they turn whilst being eaten
 			return

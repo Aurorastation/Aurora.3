@@ -249,7 +249,7 @@
 	if(do_mob(user, victim, 3 SECONDS, needhand = FALSE))
 		for(var/mob/living/carbon/slime/M in range(1, victim))
 			if(M.victim == victim)
-				to_chat(user, SPAN_WARNING("[victim] will not fit into \the [src] because they have a slime latched onto their head."))
+				to_chat(user, SPAN_WARNING("[victim.get_name_for(user)] will not fit into \the [src] because they have a slime latched onto their head."))
 				return FALSE
 		if(put_mob(victim))
 			user.visible_message(SPAN_NOTICE("[user] puts [victim] into \the [src]."), SPAN_NOTICE("You put [victim] into \the [src]."), vision_distance = 3)
@@ -285,7 +285,7 @@
 	var/mob/living/L = dropped
 	for(var/mob/living/carbon/slime/M in range(1,L))
 		if(M.victim == L)
-			to_chat(usr, SPAN_WARNING("[L.name] will not fit into the cryo because they have a slime latched onto their head."))
+			to_chat(usr, SPAN_WARNING("[L.get_name_for(usr)] will not fit into the cryo because they have a slime latched onto their head."))
 			return
 
 	var/bucklestatus = L.bucklecheck(user)

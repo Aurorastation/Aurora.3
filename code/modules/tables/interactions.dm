@@ -115,13 +115,13 @@
 		to_chat(user, SPAN_WARNING("You cannot pull someone out from under a table while standing on one yourself!"))
 		return TRUE
 	if(user.get_active_hand())
-		to_chat(user, SPAN_WARNING("You need an empty active hand to grab [target]."))
+		to_chat(user, SPAN_WARNING("You need an empty active hand to grab [target.get_name_for(user)]."))
 		return TRUE
 	if(target.anchored || target.buckled_to)
-		to_chat(user, SPAN_WARNING("You cannot drag [target] out while [target.get_pronoun("he")] [target.get_pronoun("is")] secured in place."))
+		to_chat(user, SPAN_WARNING("You cannot drag [target.get_name_for(user)] out while [target.get_pronoun("he")] [target.get_pronoun("is")] secured in place."))
 		return TRUE
 	if(user.is_pacified())
-		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
+		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target.get_name_for(user)]!"))
 		return TRUE
 	if(!user.can_grab(target, user.get_target_zone()) || !target.can_be_grabbed(user, user.get_target_zone()))
 		return TRUE

@@ -188,7 +188,7 @@
 		user.visible_message(SPAN_NOTICE("[user] starts fitting \the [src] onto [H]'s chest."))
 
 		if(!do_after(user, 2 SECONDS, H))
-			to_chat(user, SPAN_DANGER("Failed fitting \the [src] onto [H]! Both you and [H] must remain still for you to do that!"))
+			to_chat(user, SPAN_DANGER("Failed fitting \the [src] onto [H.get_name_for(user)]! Both you and [H.get_name_for(user)] must remain still for you to do that!"))
 			return
 
 		if(user.unEquip(src))

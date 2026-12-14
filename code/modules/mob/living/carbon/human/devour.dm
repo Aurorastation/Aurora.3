@@ -95,7 +95,7 @@
 			if(nutrition >= (max_nutrition - 60))
 				to_chat(src, SPAN_DANGER("Your stomach is full!"))
 			if (victim && !QDELETED(victim) && victimloc != victim.loc) //This procs when the victim gets moved to nullspace.
-				to_chat(src, SPAN_DANGER("[victim] moved away, you need to keep it still. Try grabbing, stunning or killing it first."))
+				to_chat(src, SPAN_DANGER("[victim.get_name_for(src)] moved away, you need to keep it still. Try grabbing, stunning or killing it first."))
 			else if (ourloc != src.loc)
 				to_chat(src, SPAN_DANGER("You moved! Devouring cancelled."))
 			break

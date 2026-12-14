@@ -105,7 +105,7 @@
 				return
 
 			if(O.anchored)
-				to_chat(user, SPAN_WARNING("\The [target] is firmly secured."))
+				to_chat(user, SPAN_WARNING("\The [target.get_name_for(user)] is firmly secured."))
 				return
 
 
@@ -129,11 +129,11 @@
 					return
 				M.attack_generic(owner, max(0, melee_damage), "slammed") //Honestly you should not be able to do this without hands, but still
 				M.throw_at(get_edge_target_turf(owner ,owner.dir),5, 2)
-				to_chat(user, SPAN_WARNING("You slam [target] with [src.name]."))
+				to_chat(user, SPAN_WARNING("You slam [target.get_name_for(user)] with [src.name]."))
 				owner.visible_message(SPAN_DANGER("[owner] slams [target] with the hydraulic clamp."))
 			else
 				step_away(M, owner)
-				to_chat(user, SPAN_NOTICE("You push [target] out of the way."))
+				to_chat(user, SPAN_NOTICE("You push [target.get_name_for(user)] out of the way."))
 				owner.visible_message(SPAN_NOTICE("[owner] pushes [target] out of the way."))
 
 /obj/item/mecha_equipment/clamp/proc/break_door(var/obj/structure/machinery/door/airlock/Airlock)
@@ -347,7 +347,7 @@
 					equipment_delay = 5
 					var/atom/movable/AM = target
 					if(!istype(AM) || AM.anchored || !AM.simulated)
-						to_chat(user, SPAN_NOTICE("Unable to lock on [target]."))
+						to_chat(user, SPAN_NOTICE("Unable to lock on [target.get_name_for(user)]."))
 						return
 					locked = AM
 					beam = owner.Beam(BeamTarget = target, icon_state = "r_beam", maxdistance = max_dist, beam_type = /obj/effect/ebeam/warp)
@@ -512,7 +512,7 @@
 				if(istype(target, /turf/simulated/wall))
 					var/turf/simulated/wall/W = target
 					if(max(W.material.hardness, W.reinf_material ? W.reinf_material.hardness : 0) > drill_head.material.hardness)
-						to_chat(user, SPAN_WARNING("\The [target] is too hard to drill through with this drill head."))
+						to_chat(user, SPAN_WARNING("\The [target.get_name_for(user)] is too hard to drill through with this drill head."))
 					target.ex_act(2)
 					drill_head.durability -= 1
 					log_and_message_admins("used [src] on the wall [W].", user, owner.loc)

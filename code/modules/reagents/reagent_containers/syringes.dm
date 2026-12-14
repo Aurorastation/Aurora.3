@@ -144,7 +144,7 @@
 				to_chat(usr, SPAN_WARNING("\The [src] won't pierce through [P] carapace!"))
 				return
 			if(L.rescued == TRUE)
-				to_chat(usr, SPAN_NOTICE("[H]'s ribs are already punctured!"))
+				to_chat(usr, SPAN_NOTICE("[H.get_name_for(usr)]'s ribs are already punctured!"))
 				return
 			last_jab = world.time
 			user.visible_message("<b>[user]</b> aims \the [src] between [P] ribs!", SPAN_NOTICE("You aim \the [src] between [SM] ribs!"))
@@ -210,13 +210,13 @@
 
 					T.take_blood(src,amount)
 
-					to_chat(user, SPAN_NOTICE("You take a blood sample from [target]."))
+					to_chat(user, SPAN_NOTICE("You take a blood sample from [target.get_name_for(user)]."))
 					for(var/mob/O in viewers(4, user))
 						O.show_message(SPAN_NOTICE("[user] takes a blood sample from [target]."), 1)
 
 			else //if not mob
 				if(!target.reagents.total_volume)
-					to_chat(user, SPAN_NOTICE("[target] is empty."))
+					to_chat(user, SPAN_NOTICE("[target.get_name_for(user)] is empty."))
 					return
 
 				if(!target.is_open_container() && !istype(target, /obj/structure/reagent_dispensers) && !istype(target, /obj/item/slime_extract))
@@ -243,7 +243,7 @@
 				to_chat(user, SPAN_NOTICE("You cannot directly fill this object."))
 				return
 			if(!REAGENTS_FREE_SPACE(target.reagents))
-				to_chat(user, SPAN_NOTICE("[target] is full."))
+				to_chat(user, SPAN_NOTICE("[target.get_name_for(user)] is full."))
 				return
 
 			var/mob/living/carbon/human/H = target
@@ -251,7 +251,7 @@
 			if(istype(H))
 				affected = H.get_organ(user.zone_sel.selecting)
 				if(!affected)
-					to_chat(user, SPAN_DANGER("\The [H] is missing that limb!"))
+					to_chat(user, SPAN_DANGER("\The [H.get_name_for(user)] is missing that limb!"))
 					return
 				else if(affected.status & ORGAN_ROBOT)
 					to_chat(user, SPAN_DANGER("You cannot inject a robotic limb."))
@@ -286,7 +286,7 @@
 				if(med_skill <= SKILL_LEVEL_UNFAMILIAR && isliving(target))
 					var/mob/living/L = target
 					L.apply_damage(1, DAMAGE_BRUTE, user.zone_sel.selecting)
-					to_chat(L, SPAN_WARNING("[user] jabs the needle in clumsily!"))
+					to_chat(L, SPAN_WARNING("[user.get_name_for(L)] jabs the needle in clumsily!"))
 			var/trans
 			if(ismob(target))
 				var/contained = reagentlist()

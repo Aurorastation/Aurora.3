@@ -1001,13 +1001,13 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 		else
 			var/response = ""
 			user.visible_message(SPAN_NOTICE("\The <b>[user]</b> holds up \the [src] to \the [M]'s mouth."), SPAN_NOTICE("You hold up \the [src] to \the [M]'s mouth, waiting for them to accept."))
-			response = tgui_alert(M, "\The [user] offers to light your [cig.name]. Do you accept?", "Lighter offer", list("Accept", "Decline"))
+			response = tgui_alert(M, "\The [user.get_name_for(M)] offers to light your [cig.name]. Do you accept?", "Lighter offer", list("Accept", "Decline"))
 			if(response != "Accept")
 				M.visible_message(SPAN_NOTICE("<b>[M]</b> pushes [user]'s [src] away."))
 				return
 			if(!M.Adjacent(user))
 				to_chat(user, SPAN_WARNING("You need to stay in reaching distance to do that."))
-				to_chat(M, SPAN_WARNING("\The [user] moved too far away."))
+				to_chat(M, SPAN_WARNING("\The [user.get_name_for(M)] moved too far away."))
 				return
 			if(istype(src, /obj/item/flame/lighter/zippo))
 				cig.light(SPAN_NOTICE("In one smooth motion, \the <b>[user]</b> whips \the [name] out and lights \the [M]'s [cig.name]."))

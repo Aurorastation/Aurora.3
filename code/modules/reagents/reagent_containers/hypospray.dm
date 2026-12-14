@@ -100,7 +100,7 @@
 
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
 	user.do_attack_animation(M)
-	to_chat(user, SPAN_NOTICE("You inject \the [M] with \the [src]."))
+	to_chat(user, SPAN_NOTICE("You inject \the [M.get_name_for(user)] with \the [src]."))
 	to_chat(M, SPAN_NOTICE("You feel a tiny prick!"))
 	playsound(src, 'sound/items/hypospray.ogg',25)
 

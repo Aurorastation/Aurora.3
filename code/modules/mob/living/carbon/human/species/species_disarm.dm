@@ -11,7 +11,7 @@
 		if(user.is_drowsy())
 			disarm_cost *= 1.25
 		if(user.stamina <= disarm_cost)
-			to_chat(user, SPAN_DANGER("You're too tired to disarm [target]!"))
+			to_chat(user, SPAN_DANGER("You're too tired to disarm [target.get_name_for(user)]!"))
 			return FALSE
 		// Skill difference will be negative if the opponent is stronger than us.
 		if(skill_difference < 0)
@@ -20,7 +20,7 @@
 	else
 		disarm_cost = user.max_nutrition / 6
 		if(user.nutrition <= disarm_cost)
-			to_chat(user, SPAN_DANGER("You don't have enough power to disarm [target]"))
+			to_chat(user, SPAN_DANGER("You don't have enough power to disarm [target.get_name_for(user)]"))
 			return FALSE
 		user.nutrition = clamp(user.nutrition - disarm_cost, 0, user.max_nutrition)
 
@@ -29,7 +29,7 @@
 		return FALSE
 
 	if(user.is_pacified())
-		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
+		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target.get_name_for(user)]!"))
 		return FALSE
 
 	var/attacker_skill_level = SKILL_LEVEL_UNFAMILIAR

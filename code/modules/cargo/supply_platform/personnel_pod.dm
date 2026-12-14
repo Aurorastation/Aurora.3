@@ -260,7 +260,7 @@
 	if(!isturf(loc) || !isturf(person.loc) || !Adjacent(user) || !person.Adjacent(user) || !Adjacent(person))
 		return FALSE
 	if(person.anchored || person.buckled_to)
-		to_chat(user, SPAN_WARNING("[person] must be unbuckled and free to move before boarding."))
+		to_chat(user, SPAN_WARNING("[person.get_name_for(user)] must be unbuckled and free to move before boarding."))
 		return FALSE
 	if(get_used_capacity() >= max_capacity)
 		to_chat(user, SPAN_WARNING("Both passenger slots are occupied."))

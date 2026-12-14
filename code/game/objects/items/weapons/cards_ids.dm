@@ -307,14 +307,14 @@
 		var/mob/living/carbon/human/target_human = target_mob
 
 		if(dna_hash == ID_CARD_UNSET && ishuman(user))
-			var/response = tgui_alert(user, "This ID card has not been imprinted with biometric data. Would you like to imprint [target_human]'s now?", "Biometric Imprinting", list("Yes", "No"))
+			var/response = tgui_alert(user, "This ID card has not been imprinted with biometric data. Would you like to imprint [target_human.get_name_for(user)]'s now?", "Biometric Imprinting", list("Yes", "No"))
 			if (response == "Yes")
 				if(!user.Adjacent(target_human) || user.restrained() || user.lying || user.stat)
-					to_chat(user, SPAN_WARNING("You must remain adjacent to [target_human] to scan their biometric data."))
+					to_chat(user, SPAN_WARNING("You must remain adjacent to [target_human.get_name_for(user)] to scan their biometric data."))
 					return FALSE
 
 				if(target_human.gloves)
-					to_chat(user, SPAN_WARNING("\The [target_human] is wearing gloves."))
+					to_chat(user, SPAN_WARNING("\The [target_human.get_name_for(user)] is wearing gloves."))
 					return FALSE
 
 				user.visible_message("[user] tries to take \the [target_human]'s prints to scan their biometric data to the card.")

@@ -30,17 +30,17 @@
 		return
 
 	if(!ishuman(L))
-		to_chat(user, SPAN_WARNING("\The [src] has no effect on \the [L]."))
+		to_chat(user, SPAN_WARNING("\The [src] has no effect on \the [L.get_name_for(user)]."))
 		return
 
 	var/mob/living/carbon/human/H = L
 
 	if(!(H.species.name in augment_type.species_restricted))
-		to_chat(user, SPAN_WARNING("\The [augment_type] is not compatible with \the [H]'s body."))
+		to_chat(user, SPAN_WARNING("\The [augment_type] is not compatible with \the [H.get_name_for(user)]'s body."))
 		return
 
 	if(H.internal_organs_by_name[augment_type.organ_tag])
-		to_chat(user, SPAN_WARNING("\The [H] already has a [augment_type]."))
+		to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] already has a [augment_type]."))
 		return
 
 	if(!do_mob(user, H, 4 SECONDS))

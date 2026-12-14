@@ -58,7 +58,7 @@ ABSTRACT_TYPE(/obj/item/implant)
 /obj/item/implant/proc/canImplant(mob/M, mob/user, target_zone)
 	var/mob/living/carbon/human/H = M
 	if(istype(H) && !H.get_organ(target_zone))
-		to_chat(user, SPAN_WARNING("\The [M] is missing that body part!"))
+		to_chat(user, SPAN_WARNING("\The [M.get_name_for(user)] is missing that body part!"))
 		return FALSE
 	return TRUE
 

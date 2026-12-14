@@ -88,8 +88,8 @@
 		user.visible_message("[user] starts to unbuckle [load] from \the [src]!")
 		if(do_after(user, 8 SECONDS, src))
 			unload(load)
-			to_chat(user, "You unbuckle [load] from \the [src]")
-			to_chat(load, "You were unbuckled from \the [src] by [user]")
+			to_chat(user, "You unbuckle [load?.get_name_for(user)] from \the [src]")
+			to_chat(load, "You were unbuckled from \the [src] by [user.get_name_for(load)]")
 
 /obj/vehicle/animal/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
 	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)

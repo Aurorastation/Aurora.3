@@ -18,7 +18,7 @@
 			var/pressure = SAFE_XGM_PRESSURE(air)
 			if(pressure < SOUND_MINIMUM_PRESSURE && get_dist(speaker, src) > 1)
 				if(feedback && get_dist(speaker, src) <= 4 && !msg.italics)
-					to_chat(src, SPAN_NOTICE("[speaker?.name] talks, but you're in a vacuum. Maybe if you were close enough for the sound to transmit through touch..."))
+					to_chat(src, SPAN_NOTICE("[speaker?.get_name_for(src)] talks, but you're in a vacuum. Maybe if you were close enough for the sound to transmit through touch..."))
 				return CLARITY_NONE
 
 	// vr_mob is a Psionic mob in the dream. They hear clearly even when not conscious.
@@ -36,7 +36,7 @@
 			else if(speaker == src)
 				to_chat(src, SPAN_WARNING("You cannot hear yourself speak!"))
 			else
-				to_chat(src, "<span class='name'>[speaker?.name]</span>[msg.message_mods[SAY_MOD_NAME_SUFFIX]] talks but you cannot hear them.")
+				to_chat(src, "<span class='name'>[speaker?.get_name_for(src)]</span>[msg.message_mods[SAY_MOD_NAME_SUFFIX]] talks but you cannot hear them.")
 			return CLARITY_NONE
 		return msg.base_clarity
 

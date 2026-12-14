@@ -255,7 +255,7 @@
 
 
 	else
-		to_chat(user, SPAN_WARNING("You need to target the mouth or head to shave \the [H]!"))
+		to_chat(user, SPAN_WARNING("You need to target the mouth or head to shave \the [H.get_name_for(user)]!"))
 		return
 
 

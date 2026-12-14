@@ -20,7 +20,7 @@
 		return FALSE
 	if(!user.Adjacent(target))
 		if(!silent)
-			to_chat(user, SPAN_WARNING("You are too far away to kick [target]."))
+			to_chat(user, SPAN_WARNING("You are too far away to kick [target.get_name_for(user)]."))
 		return FALSE
 	if(ishuman(user))
 		var/mob/living/carbon/human/human_user = user

@@ -133,7 +133,7 @@
 	var/stun = stunforce
 
 	if(user.is_pacified())
-		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target_mob]!"))
+		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target_mob.get_name_for(user)]!"))
 		return 0
 
 	target_zone = check_zone(target_zone, target_mob)

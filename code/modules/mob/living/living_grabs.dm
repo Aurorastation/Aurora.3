@@ -84,7 +84,7 @@
 
 	if(QDELETED(G))
 		if(original_target != src && ismob(original_target))
-			to_chat(original_target, SPAN_WARNING("\The [src] fails to grab you!"))
+			to_chat(original_target, SPAN_WARNING("\The [src.get_name_for(original_target)] fails to grab you!"))
 	return G
 
 /mob/living/add_grab(obj/item/grab/G, defer_hand = FALSE)

@@ -51,11 +51,11 @@
 		return FALSE
 
 	if(grabbed.loc != get_turf(src))
-		to_chat(user, SPAN_NOTICE("[grabbed] needs to be on the toilet."))
+		to_chat(user, SPAN_NOTICE("[grabbed.get_name_for(user)] needs to be on the toilet."))
 		return FALSE
 
 	if(!G.has_grab_flags(GRAB_FORCE_HARM))
-		to_chat(user, "You need a stronger grip on [grabbed]!")
+		to_chat(user, "You need a stronger grip on [grabbed.get_name_for(user)]!")
 		return FALSE
 
 	if(open && !swirlie)
@@ -123,7 +123,7 @@
 		return FALSE
 
 	if(grabbed.loc != get_turf(src))
-		to_chat(user, SPAN_NOTICE("[grabbed] needs to be on the urinal to do that!"))
+		to_chat(user, SPAN_NOTICE("[grabbed.get_name_for(user)] needs to be on the urinal to do that!"))
 		return FALSE
 
 	user.visible_message(SPAN_DANGER("[user] slams [grabbed] into \the [src]!"), SPAN_NOTICE("You slam [grabbed] into \the [src]!"))

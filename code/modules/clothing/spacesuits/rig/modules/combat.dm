@@ -371,7 +371,7 @@
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
-			to_chat(user, SPAN_WARNING("[M]'s hands are full."))
+			to_chat(user, SPAN_WARNING("[M.get_name_for(user)]'s hands are full."))
 		deactivate()
 		return
 
@@ -428,7 +428,7 @@
 			if(H == user)
 				to_chat(H, SPAN_WARNING("Your hands are full."))
 			else
-				to_chat(user, SPAN_WARNING("[H]'s hands are full."))
+				to_chat(user, SPAN_WARNING("[H.get_name_for(user)]'s hands are full."))
 		else
 			var/obj/item/new_weapon = new fabrication_type(H)
 			if(!H.put_in_hands(new_weapon))

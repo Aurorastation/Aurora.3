@@ -480,7 +480,7 @@
 		return FALSE
 
 	if(contents.len > 0)
-		to_chat(user, SPAN_WARNING("\The [src] is too cluttered for [grabbed] to fit!"))
+		to_chat(user, SPAN_WARNING("\The [src] is too cluttered for [grabbed.get_name_for(user)] to fit!"))
 		return FALSE
 
 	user.visible_message(SPAN_NOTICE("[user] starts putting [grabbed] into \the [src]."), SPAN_NOTICE("You start putting [grabbed] into \the [src]."), vision_distance = 3)

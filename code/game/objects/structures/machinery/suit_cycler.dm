@@ -208,7 +208,7 @@
 		return FALSE
 
 	if(contents.len > 0)
-		to_chat(user, SPAN_WARNING("There is no room inside \the [src] for \the [target]."))
+		to_chat(user, SPAN_WARNING("There is no room inside \the [src] for \the [target.get_name_for(user)]."))
 		return FALSE
 
 	visible_message(SPAN_WARNING("\The [user] starts putting \the [target] into \the [src]."))

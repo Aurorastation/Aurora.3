@@ -27,7 +27,7 @@ Contains:
 
 /obj/item/stack/medical/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if (!istype(target_mob) || istype(target_mob, /mob/living/silicon) || istype(target_mob, /mob/living/simple_animal/spiderbot))
-		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [target_mob]!"))
+		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [target_mob.get_name_for(user)]!"))
 		return 1
 
 	if ( ! (istype(user, /mob/living/carbon/human) || \
@@ -54,7 +54,7 @@ Contains:
 
 		if(affecting.status & ORGAN_LIFELIKE)
 			if(!(LIMB_GET_BRUTE_DAMAGE(affecting) || LIMB_GET_BURN_DAMAGE(affecting)))
-				to_chat(user, SPAN_NOTICE("\The [target_mob] seems healthy, there are no wounds to treat! "))
+				to_chat(user, SPAN_NOTICE("\The [target_mob.get_name_for(user)] seems healthy, there are no wounds to treat! "))
 				return 1
 
 			user.visible_message( \
@@ -73,7 +73,7 @@ Contains:
 
 	else
 		if (!target_mob.getBruteLoss() && !target_mob.getFireLoss())
-			to_chat(user, SPAN_NOTICE("\The [target_mob] seems healthy, there are no wounds to treat! "))
+			to_chat(user, SPAN_NOTICE("\The [target_mob.get_name_for(user)] seems healthy, there are no wounds to treat! "))
 			return 1
 
 		user.visible_message( \
@@ -141,7 +141,7 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_bandaged())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been bandaged."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been bandaged."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -218,7 +218,7 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_salved())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been salved."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been salved."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -270,7 +270,7 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_bandaged() && affecting.is_disinfected())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been treated."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been treated."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -344,7 +344,7 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_salved())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been salved."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been salved."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -399,7 +399,7 @@ Contains:
 			to_chat(user, SPAN_DANGER("You can't apply a splint there!"))
 			return
 		if(affecting.status & ORGAN_SPLINTED)
-			to_chat(user, SPAN_DANGER("[target_mob]'s [limb] is already splinted!"))
+			to_chat(user, SPAN_DANGER("[target_mob.get_name_for(user)]'s [limb] is already splinted!"))
 			return
 		if (target_mob != user)
 			user.visible_message(SPAN_DANGER("[user] starts to apply \the [src] to [target_mob]'s [limb]."), SPAN_DANGER("You start to apply \the [src] to [target_mob]'s [limb]."), SPAN_DANGER("You hear something being wrapped."))

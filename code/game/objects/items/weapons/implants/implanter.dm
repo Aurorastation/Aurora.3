@@ -93,7 +93,7 @@
 		return
 
 	if(H.internal_organs_by_name[BP_IPCTAG])
-		to_chat(user, SPAN_WARNING("\The [H] is already tagged!"))
+		to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] is already tagged!"))
 		return
 
 	user.visible_message(SPAN_WARNING("\The [user] tags \the [target_mob] with \the [src]!"), SPAN_NOTICE("You tag \the [target_mob] with \the [src]."), vision_distance = 3)

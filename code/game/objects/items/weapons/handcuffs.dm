@@ -66,7 +66,7 @@
 
 	if((!legcuff && !H.has_organ_for_slot(slot_handcuffed_str)) || (legcuff && !H.has_organ_for_slot(slot_legcuffed_str)))
 		if(user)
-			to_chat(user, SPAN_DANGER("\The [H] needs at least two [legcuff ? "ankles" : "wrists"] before you can cuff them together!"))
+			to_chat(user, SPAN_DANGER("\The [H.get_name_for(user)] needs at least two [legcuff ? "ankles" : "wrists"] before you can cuff them together!"))
 		return FALSE
 
 	if(!elastic) // Can't cuff someone who's in a deployed hardsuit.

@@ -35,13 +35,16 @@
 
 /// A policy only: self-recognition and HUD compensation are handled by can_recognize().
 /datum/component/face_blindness/proc/recognizes_face(mob/living/carbon/human/person)
+	return recognizes_species_group(person.species?.get_face_recognition_group())
+
+/// Also used for photographed faces, whose species is recorded at capture time.
+/datum/component/face_blindness/proc/recognizes_species_group(species_group)
 	return FALSE
 
-/datum/component/face_blindness/other_species/recognizes_face(mob/living/carbon/human/person)
+/datum/component/face_blindness/other_species/recognizes_species_group(species_group)
 	var/own_group = owner.species?.get_face_recognition_group()
-	var/other_group = person.species?.get_face_recognition_group()
 	// An unset category must not make unrelated, uncategorized species equivalent.
-	return own_group && other_group && own_group == other_group
+	return own_group && species_group && own_group == species_group
 
 /datum/component/face_blindness/proc/has_identification_hud()
 	if(hasHUD(owner, SEC_HUDTYPE) || hasHUD(owner, MED_HUDTYPE))
@@ -149,17 +152,27 @@
  * radio, records, or ID cards. Match all names in one pass so replacements cannot
  * rewrite one another, and prefer longer names when one is a prefix of another.
  */
-/datum/component/face_blindness/proc/obscure_message(message)
+/datum/component/face_blindness/proc/obscure_message(message, list/face_identities = null)
 	if(!istext(message) || has_identification_hud())
 		return message
 	var/list/replacements = list()
 	var/list/display_names = list()
 	var/has_obscured_name = FALSE
-	for(var/mob/living/carbon/human/person as anything in GLOB.human_mob_list)
-		if(!length(person.name))
+	var/list/people = isnull(face_identities) ? GLOB.human_mob_list : face_identities
+	for(var/person as anything in people)
+		var/person_name
+		var/recognized
+		if(istype(person, /datum/photographed_face))
+			var/datum/photographed_face/face = person
+			person_name = face.visible_name
+			recognized = face.subject?.resolve() == owner || recognizes_species_group(face.species_group)
+		else if(ishuman(person))
+			var/mob/living/carbon/human/human = person
+			person_name = human.name
+			recognized = human == owner || recognizes_face(human)
+		if(!length(person_name))
 			continue
-		var/recognized = person == owner || recognizes_face(person)
-		for(var/display_name in list(person.name, html_encode(person.name)))
+		for(var/display_name in list(person_name, html_encode(person_name)))
 			if(!findtextEx(message, display_name))
 				continue
 			// If two people share a name, do not erase the viewer's own name or
@@ -205,6 +218,6 @@
 	return id_name ? "Unknown (as [id_name])" : "Unknown"
 
 /// Apply facial recognition only after a message's perceived sense is known.
-/mob/proc/obscure_visible_message(message)
+/mob/proc/obscure_visible_message(message, list/face_identities = null)
 	var/datum/component/face_blindness/recognition = GetComponent(/datum/component/face_blindness)
-	return recognition ? recognition.obscure_message(message) : message
+	return recognition ? recognition.obscure_message(message, face_identities) : message

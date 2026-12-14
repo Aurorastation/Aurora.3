@@ -356,16 +356,16 @@
 			return
 		if(target_mob != user)
 			if(!use_check(target_mob))
-				to_chat(user, SPAN_WARNING("[target_mob.name] is in no condition to handle items!"))
+				to_chat(user, SPAN_WARNING("[target_mob.get_name_for(user)] is in no condition to handle items!"))
 				return
 			user.visible_message(SPAN_NOTICE("\The <b>[user]</b> holds up the open [src.name] to \the [target_mob]'s mouth."), SPAN_NOTICE("You hold up the open [src.name] to \the [target_mob]'s mouth, waiting for them to accept."))
-			var/response = tgui_alert(target_mob, "\The [user] offers you \a [cig.name]. Do you accept?", "Smokable Offer", list("Accept", "Decline"))
+			var/response = tgui_alert(target_mob, "\The [user.get_name_for(target_mob)] offers you \a [cig.name]. Do you accept?", "Smokable Offer", list("Accept", "Decline"))
 			if(response != "Accept")
 				target_mob.visible_message(SPAN_NOTICE("<b>[target_mob]</b> pushes [user]'s [src.name] away."))
 				return
 			if(!target_mob.Adjacent(user))
 				to_chat(user, SPAN_WARNING("You need to stay in reaching distance while giving an object."))
-				to_chat(target_mob, SPAN_WARNING("\The [user] moved too far away."))
+				to_chat(target_mob, SPAN_WARNING("\The [user.get_name_for(target_mob)] moved too far away."))
 				return
 		remove_from_storage(cig, get_turf(target_mob))
 		target_mob.equip_to_slot_if_possible(cig, slot_wear_mask_str)

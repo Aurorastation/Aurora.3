@@ -173,7 +173,7 @@
 		return FALSE
 
 	if(victim.abiotic(1))
-		to_chat(user, SPAN_DANGER("[victim] may not have abiotic items on."))
+		to_chat(user, SPAN_DANGER("[victim.get_name_for(user)] may not have abiotic items on."))
 		return FALSE
 
 	user.visible_message(SPAN_DANGER("[user] starts to put [victim] into [src]!"))

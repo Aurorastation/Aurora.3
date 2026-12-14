@@ -383,7 +383,7 @@
 
 		if(O.species_restricted)
 			if(!(target.species.name in O.species_restricted))
-				to_chat(user, SPAN_WARNING("\The [O] is not compatible with \the [target]'s biology."))
+				to_chat(user, SPAN_WARNING("\The [O] is not compatible with \the [target.get_name_for(user)]'s biology."))
 				return SURGERY_FAILURE
 
 		if(O.is_augment)
@@ -402,7 +402,7 @@
 		if(!target.internal_organs_by_name[O.organ_tag])
 			organ_missing = TRUE
 		else
-			to_chat(user, SPAN_WARNING("\The [target] already has [o_a][O.organ_tag]."))
+			to_chat(user, SPAN_WARNING("\The [target.get_name_for(user)] already has [o_a][O.organ_tag]."))
 			return SURGERY_FAILURE
 
 		if(O && affected.limb_name == O.parent_organ)

@@ -37,7 +37,7 @@
 	user.visible_message(SPAN_NOTICE("\The [user] starts analyzing \the [target_mob] with \the [src]..."), SPAN_NOTICE("You start analyzing \the [target_mob] with \the [src]..."))
 	if(do_after(user, 5 SECONDS, src, DO_UNIQUE))
 		if(!isipc(target_mob))
-			to_chat(user, SPAN_WARNING("You analyze \the [target_mob], but find that they're not an IPC at all!"))
+			to_chat(user, SPAN_WARNING("You analyze \the [target_mob.get_name_for(user)], but find that they're not an IPC at all!"))
 			return
 		var/mob/living/carbon/human/IPC = target_mob
 		var/obj/item/organ/internal/machine/ipc_tag/tag = IPC.internal_organs_by_name[BP_IPCTAG]

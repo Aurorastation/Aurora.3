@@ -51,19 +51,19 @@
 		var/mob/living/carbon/human/H = target
 		var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = H.get_held_type(/obj/item/reagent_containers/food/drinks/drinkingglass)
 		if(!use_check(H))
-			to_chat(user, SPAN_WARNING("[H] is in no condition to perform a toast!"))
+			to_chat(user, SPAN_WARNING("[H.get_name_for(user)] is in no condition to perform a toast!"))
 			return
 		else if(!glass)
-			to_chat(user, SPAN_WARNING("[H] needs to be holding a glass to perform a toast."))
+			to_chat(user, SPAN_WARNING("[H.get_name_for(user)] needs to be holding a glass to perform a toast."))
 			return
 		else
 			user.visible_message("<b>[user]</b> holds \the [src] out for a toast with [H].")
-			if(tgui_alert(H, "[user] wants to do a toast with you. Will you accept it?", , list("Yes", "No")) == "No")
+			if(tgui_alert(H, "[user.get_name_for(H)] wants to do a toast with you. Will you accept it?", , list("Yes", "No")) == "No")
 				H.visible_message("<b>[H]</b> pushes [user]'s hand away.")
 				return
 			if(!user.Adjacent(H))
-				to_chat(user, SPAN_WARNING("You need to remain next to [H]!"))
-				to_chat(H, SPAN_WARNING("You need to remain next to [user]!"))
+				to_chat(user, SPAN_WARNING("You need to remain next to [H.get_name_for(user)]!"))
+				to_chat(H, SPAN_WARNING("You need to remain next to [user.get_name_for(H)]!"))
 				return
 			user.visible_message("<b>[user]</b> clinks \the [src] with [H]'s [glass.name].")
 			playsound(user.loc, pick('sound/items/glass_clink_1.ogg', 'sound/items/glass_clink_2.ogg', 'sound/items/glass_clink_3.ogg'), 50, 0, vary = FALSE)

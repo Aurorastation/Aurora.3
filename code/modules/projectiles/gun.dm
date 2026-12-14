@@ -316,7 +316,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		to_chat(user, SPAN_NOTICE("\The [src] is now set to [new_mode.name]."))
 		update_firing_delays()
 	for(var/M in message_mobs)
-		to_chat(M, SPAN_NOTICE("[user] has set \the [src] to [new_mode.name]."))
+		to_chat(M, SPAN_NOTICE("[user.get_name_for(M)] has set \the [src] to [new_mode.name]."))
 
 //Checks whether a given mob can use the gun
 //Any checks that shouldn't result in handle_click_empty() being called if they fail should go here.

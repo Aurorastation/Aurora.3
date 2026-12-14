@@ -136,7 +136,7 @@
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		var/atom/movable/grabbed = G.grabbed
 		if(!QDELETED(grabbed) && grabbed.get_effective_mass() > get_lift_capacity())
-			to_chat(src, SPAN_WARNING("[grabbed] is too heavy for you to lift up \the [ladder]!"))
+			to_chat(src, SPAN_WARNING("[grabbed.get_name_for(src)] is too heavy for you to lift up \the [ladder]!"))
 			return FALSE
 	return TRUE
 

@@ -111,7 +111,7 @@
 	if(driver?.m_intent != M_RUN)
 		return
 	visible_message(SPAN_WARNING("\The [src] collides with \the [target_mob], jolting its driver!"), visible_message_flags = LOCAL_MESSAGE)
-	to_chat(driver, SPAN_WARNING("You collide with \the [target_mob]! They are too big to run over."))
+	to_chat(driver, SPAN_WARNING("You collide with \the [target_mob.get_name_for(driver)]! They are too big to run over."))
 	driver.apply_damage(10, DAMAGE_PAIN)
 	driver.Stun(1)
 	driver.setMoveCooldown(1 SECONDS)

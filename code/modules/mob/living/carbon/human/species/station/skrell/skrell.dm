@@ -130,7 +130,7 @@
 				return
 			var/obj/item/organ/external/head = H.organs_by_name[BP_HEAD]
 			if(!head || istype(head, /obj/item/organ/external/stump))
-				to_chat(user, SPAN_WARNING("\The [H] doesn't have a head!"))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] doesn't have a head!"))
 				return
 			var/obj/item/storage/internal/skrell/S = locate() in head
 			if(!S)

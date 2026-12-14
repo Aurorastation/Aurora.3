@@ -543,7 +543,7 @@
 	for(var/obj/item/gun/projectile/peac/G in H.get_held_items())
 		if(G && !G.wielded)
 			to_chat(H, SPAN_WARNING("You need to wield [G] before it can be loaded!"))
-			to_chat(user, SPAN_WARNING("[H] needs to wield [G] before you can load it!"))
+			to_chat(user, SPAN_WARNING("[H.get_name_for(user)] needs to wield [G] before you can load it!"))
 			return TRUE
 		if(G && G.get_ammo() <= 0 && G.loaded.len < G.max_shells && G.caliber == caliber && src.loc == user)
 			if(!do_after(user, 0.5 SECONDS, G))

@@ -20,13 +20,13 @@
 		if(target_zone == BP_EYES)
 
 			if(!H.organs_by_name[BP_HEAD])
-				to_chat(user, SPAN_WARNING("\The [H] doesn't have a head."))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] doesn't have a head."))
 				return
 			if(!H.has_eyes())
-				to_chat(user, SPAN_WARNING("\The [H] doesn't have any eyes."))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] doesn't have any eyes."))
 				return
 			if(H.glasses)
-				to_chat(user, SPAN_WARNING("\The [H] is already wearing something on their eyes."))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] is already wearing something on their eyes."))
 				return
 			if(H.head && (H.head.body_parts_covered & FACE))
 				to_chat(user, SPAN_WARNING("Remove their [H.head] first."))
@@ -47,13 +47,13 @@
 
 		else if(target_zone == BP_MOUTH || target_zone == BP_HEAD)
 			if(!H.organs_by_name[BP_HEAD])
-				to_chat(user, SPAN_WARNING("\The [H] doesn't have a head."))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] doesn't have a head."))
 				return
 			if(!H.check_has_mouth())
-				to_chat(user, SPAN_WARNING("\The [H] doesn't have a mouth."))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] doesn't have a mouth."))
 				return
 			if(H.wear_mask)
-				to_chat(user, SPAN_WARNING("\The [H] is already wearing a mask."))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] is already wearing a mask."))
 				return
 			if(H.head && (H.head.body_parts_covered & FACE))
 				to_chat(user, SPAN_WARNING("Remove their [H.head] first."))

@@ -116,7 +116,7 @@
 			set_fine_target(human_target, target_id)
 			to_chat(user, SPAN_NOTICE("Fine recipient set to [target_id.registered_name]."))
 		else
-			to_chat(user, SPAN_WARNING("Unable to locate a registered ID on [human_target]."))
+			to_chat(user, SPAN_WARNING("Unable to locate a registered ID on [human_target.get_name_for(user)]."))
 	else
 		to_chat(user, SPAN_WARNING("Only a person wearing a registered ID can be selected as a fine recipient."))
 

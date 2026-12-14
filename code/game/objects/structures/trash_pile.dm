@@ -68,7 +68,7 @@
 			return
 		H.visible_message("<b>[user]</b> starts searching through \the [src]...", SPAN_NOTICE("You start searching through \the [src]..."))
 		if(hider)
-			to_chat(hider, SPAN_WARNING("[user] is searching the trash pile you're in!"))
+			to_chat(hider, SPAN_WARNING("[user.get_name_for(hider)] is searching the trash pile you're in!"))
 		//Do the searching
 		if(do_after(user, rand(4 SECONDS, 6 SECONDS), src, DO_UNIQUE))
 			var/unique_string = "[user.ckey]-[user.real_name]"

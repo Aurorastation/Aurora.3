@@ -149,7 +149,7 @@
 	attack_verb = list("banned")
 
 /obj/item/banhammer/attack(mob/living/target_mob, mob/living/user, target_zone)
-	to_chat(target_mob, SPAN_WARNING("<b> You have been banned FOR NO REISIN by [user]</b>"))
-	to_chat(user, SPAN_WARNING(" You have <b>BANNED</b> [target_mob]"))
+	to_chat(target_mob, SPAN_WARNING("<b> You have been banned FOR NO REISIN by [user.get_name_for(target_mob)]</b>"))
+	to_chat(user, SPAN_WARNING(" You have <b>BANNED</b> [target_mob.get_name_for(user)]"))
 	playsound(loc, 'sound/effects/adminhelp.ogg', 15)
 

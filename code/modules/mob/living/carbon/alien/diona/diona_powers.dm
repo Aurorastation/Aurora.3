@@ -14,7 +14,7 @@
 		if(!Adjacent(H) || !H.client)
 			continue
 		if(!H.client)
-			to_chat(src, SPAN_WARNING("The gestalt [H] seems to not have a mind, we can't merge with them..."))
+			to_chat(src, SPAN_WARNING("The gestalt [H.get_name_for(src)] seems to not have a mind, we can't merge with them..."))
 			continue
 		if(is_diona(H) == DIONA_WORKER)
 			choices += H
@@ -31,10 +31,10 @@
 	if(!istype(H) || !Adjacent(H))
 		return FALSE
 
-	to_chat(src, SPAN_WARNING("Requesting consent from [H]"))
+	to_chat(src, SPAN_WARNING("Requesting consent from [H.get_name_for(src)]"))
 	var/r = tgui_alert(H, "[src] wishes to join your collective, and become a part of your gestalt. If you accept they will become an equal part of you, though you will remain in control.", "[src] wishes to join you", list("Welcome!", "No, leave us.."))
 	if(r != "Welcome!")
-		to_chat(src, SPAN_WARNING("[H.name] has rejected your wish to merge!"))
+		to_chat(src, SPAN_WARNING("[H.get_name_for(src)] has rejected your wish to merge!"))
 		return FALSE
 
 	H.visible_message(SPAN_WARNING("[H] starts absorbing [src] into its body."), SPAN_WARNING("You start absorbing [src]. This will take 15 seconds and both of you must remain still."), SPAN_WARNING("You hear a strange, alien, sucking noise."))
@@ -43,7 +43,7 @@
 	H.face_atom(get_turf(src))
 	if(do_mob(src, H, 150, needhand = FALSE))
 		if(!Adjacent(H) || !isturf(loc)) //The loc check prevents us from absorbing the same nymph multiple times at once
-			to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H], cancelling."))
+			to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H.get_name_for(src)], cancelling."))
 			return FALSE
 
 		gestalt = H
@@ -52,13 +52,13 @@
 		sleep(2) //Altering the verbs list takes some time and it wont complete after the nymph is moved in. This sleep is necessary
 		to_chat(H, SPAN_NOTICE("You feel your being twine with that of \the [src] as it merges with your biomass."))
 		H.status_flags |= PASSEMOTES
-		to_chat(src, SPAN_NOTICE("You feel your being twine with that of \the [H] as you merge with its biomass."))
+		to_chat(src, SPAN_NOTICE("You feel your being twine with that of \the [H.get_name_for(src)] as you merge with its biomass."))
 		for(var/obj/O in src.contents)
 			drop_from_inventory(O)
 		hat = null
 		src.forceMove(H)
 	else
-		to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H], cancelling."))
+		to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H.get_name_for(src)], cancelling."))
 		return FALSE
 	return TRUE
 

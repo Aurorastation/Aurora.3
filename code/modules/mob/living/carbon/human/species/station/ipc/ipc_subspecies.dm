@@ -221,7 +221,7 @@
 	if(!storage)
 		return
 	if(!organ.is_externally_accessible())
-		to_chat(user, SPAN_WARNING("\The [H]'s internal storage hatch is locked."))
+		to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)]'s internal storage hatch is locked."))
 		return
 	H.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s internal storage!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))

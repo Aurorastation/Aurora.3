@@ -132,7 +132,7 @@
 	var/mob/living/carbon/human/H = target_mob
 
 	if (!istype(H))
-		to_chat(user,SPAN_WARNING("You can't find a way to use \the [src] on \the [H]!"))
+		to_chat(user,SPAN_WARNING("You can't find a way to use \the [src] on \the [target_mob.get_name_for(user)]!"))
 		return
 
 	if(!stored_cartridge)
@@ -172,7 +172,7 @@
 		user.visible_message(SPAN_WARNING("[user] attempts to administer \the [src] to [H]..."),
 								SPAN_NOTICE("You attempt to administer \the [src] to [H]..."))
 		if (!do_after(user, 1 SECONDS, H))
-			to_chat(user,SPAN_NOTICE("You and \the [H] need to be standing still in order to inject \the [src]."))
+			to_chat(user,SPAN_NOTICE("You and \the [H.get_name_for(user)] need to be standing still in order to inject \the [src]."))
 			return
 
 		user.visible_message(SPAN_NOTICE("[user] sticks \the [src] in [H]'s mouth and presses the injection button."),

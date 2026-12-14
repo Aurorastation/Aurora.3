@@ -250,7 +250,7 @@
 		return FALSE
 
 	if(!check_mob_size(victim))
-		to_chat(user, SPAN_NOTICE("\The [victim] won't fit in \the [src]!"))
+		to_chat(user, SPAN_NOTICE("\The [victim.get_name_for(user)] won't fit in \the [src]!"))
 		return FALSE
 
 	visible_message("[user] starts putting [victim] into \the [src].", vision_distance = 3)

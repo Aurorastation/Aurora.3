@@ -443,7 +443,7 @@
 		return
 	for(var/mob/living/carbon/slime/S in range(1, M))
 		if(S.victim == M)
-			to_chat(usr, SPAN_WARNING("[M.name] will not fit into \the [src] because they have a slime latched onto their head!"))
+			to_chat(usr, SPAN_WARNING("[M.get_name_for(usr)] will not fit into \the [src] because they have a slime latched onto their head!"))
 		if(S.victim == user)
 			to_chat(usr, SPAN_WARNING("You cannot fit into \the [src] do this while a slime is latched onto your head!"))
 			return

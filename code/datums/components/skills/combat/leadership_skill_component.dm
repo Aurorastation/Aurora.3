@@ -75,7 +75,7 @@
 		return
 
 	if (!target.client)
-		to_chat(owner, SPAN_NOTICE("[target] cannot hear your speech."))
+		to_chat(owner, SPAN_NOTICE("[target.get_name_for(owner)] cannot hear your speech."))
 		return
 
 	owner.visible_message(SPAN_NOTICE("[owner] prepares to deliver a speech."))
@@ -91,26 +91,26 @@
 	switch(speech_type)
 		if ("Say")
 			if (get_dist(owner, target) >= 7)
-				to_chat(owner, SPAN_NOTICE("You must be closer to [target] to give them words of encouragement"))
+				to_chat(owner, SPAN_NOTICE("You must be closer to [target.get_name_for(owner)] to give them words of encouragement"))
 				return
 			if (!owner.say(speech_text))
 				return
 		if ("Whisper")
 			if (get_dist(owner, target) >= 2)
-				to_chat(owner, SPAN_NOTICE("You must be adjacent to [target] to whisper them words of encouragement"))
+				to_chat(owner, SPAN_NOTICE("You must be adjacent to [target.get_name_for(owner)] to whisper them words of encouragement"))
 				return
 			if (!owner.whisper(speech_text))
 				return
 		if ("Emote")
 			if (get_dist(owner, target) >= 7)
-				to_chat(owner, SPAN_NOTICE("You must be closer to [target] to give them words of encouragement"))
+				to_chat(owner, SPAN_NOTICE("You must be closer to [target.get_name_for(owner)] to give them words of encouragement"))
 				return
 			owner.emote(speech_text)
 
 	if (speech_type != "Emote")
 		var/datum/say_message/msg = owner.build_say_message(speech_text)
 		if (!listener_understands_speech(owner, target, msg))
-			to_chat(owner, SPAN_NOTICE("[target] cannot understand your speech."))
+			to_chat(owner, SPAN_NOTICE("[target.get_name_for(owner)] cannot understand your speech."))
 			return
 
 	var/datum/component/skill/leadership/leadership_skill = owner.GetComponent(LEADERSHIP_SKILL_COMPONENT)

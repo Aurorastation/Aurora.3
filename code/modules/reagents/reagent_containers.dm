@@ -255,7 +255,7 @@
 		if(istype(target, /mob/living/carbon/human))
 			H = target
 			if(!H.check_has_mouth())
-				to_chat(user, "Where do you intend to put \the [src]? \The [H] doesn't have a mouth!")
+				to_chat(user, "Where do you intend to put \the [src]? \The [H.get_name_for(user)] doesn't have a mouth!")
 				return
 			var/obj/item/blocked = H.check_mouth_coverage()
 			if(blocked)

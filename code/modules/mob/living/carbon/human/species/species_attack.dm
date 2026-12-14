@@ -191,7 +191,7 @@
 		if(L == target)
 			continue
 		L.apply_damage(rand(5,20), DAMAGE_BRUTE, zone, armor)
-		to_chat(L, SPAN_DANGER("\The [user] [pick(attack_verb)] you with its [attack_noun]!"))
+		to_chat(L, SPAN_DANGER("\The [user.get_name_for(L)] [pick(attack_verb)] you with its [attack_noun]!"))
 		hit_mobs++
 	if(hit_mobs)
 		to_chat(user, SPAN_DANGER("You used \the [attack_noun] to attack [hit_mobs] other target\s!"))

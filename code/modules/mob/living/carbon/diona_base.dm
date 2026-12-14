@@ -689,7 +689,7 @@ Most of these values are calculated from information configured at authortime in
 
 			update_languages(user)
 	else
-		to_chat(user, SPAN_WARNING("Something went wrong while trying to sample [H], both you and the target must remain still."))
+		to_chat(user, SPAN_WARNING("Something went wrong while trying to sample [H.get_name_for(user)], both you and the target must remain still."))
 
 /datum/dionastats/proc/memory_transfer(var/mob/user, var/mob/donor)
 	var/memory_drain = tgui_input_text(donor, "[user] just drained some of your blood, including some of your memory. Tell us something about yourself...", "Diona Memory Transfer")

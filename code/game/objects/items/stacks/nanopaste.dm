@@ -207,8 +207,8 @@
 				used = TRUE
 				return TRUE
 
-			to_chat(user, SPAN_WARNING("[(M == user) ? ("You already have") : ("[M] already has")] fully functional surge prevention module installed."))
+			to_chat(user, SPAN_WARNING("[(M == user) ? ("You already have") : ("[M.get_name_for(user)] already has")] fully functional surge prevention module installed."))
 			return FALSE
 	else
-		to_chat(user, SPAN_WARNING("[src]'s nanites refuse to work on [(M == user) ? ("you") : (M)]."))
+		to_chat(user, SPAN_WARNING("[src]'s nanites refuse to work on [(M == user) ? ("you") : M.get_name_for(user)]."))
 		return FALSE

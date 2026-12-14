@@ -37,6 +37,8 @@ GLOBAL_VAR_INIT(photo_count, 1)
 	w_class = WEIGHT_CLASS_TINY
 	/// Who and/or what's in the picture.
 	var/picture_desc
+	/// Immutable snapshots shared by photo copies; they do not keep the pictured mobs alive.
+	var/list/face_identities = list()
 	/// The photo's id
 	var/id
 	/// Big photo image
@@ -63,13 +65,31 @@ GLOBAL_VAR_INIT(photo_count, 1)
 	. += ..()
 	if(distance <= 1 || in_slide_projector(user))
 		show(user)
-		. += SPAN_NOTICE("[picture_desc]")
+		. += SPAN_NOTICE("[get_picture_description(user)]")
 	else
 		. += SPAN_NOTICE("You are too far away to discern its contents.")
 
 /obj/item/photo/New()
 	. = ..()
 	id = GLOB.photo_count++
+
+/// Automatic visual description, kept separate from handwritten captions and metadata.
+/obj/item/photo/proc/get_picture_description(mob/viewer)
+	if(!length(face_identities) || !viewer)
+		return picture_desc
+	return viewer.obscure_visible_message(picture_desc, face_identities)
+
+/// Preserve the face as photographed, even if its owner changes name/species or is deleted.
+/datum/photographed_face
+	var/visible_name
+	var/species_group
+	var/datum/weakref/subject
+
+/datum/photographed_face/New(mob/living/carbon/human/person)
+	..()
+	visible_name = person.name
+	species_group = person.species?.get_face_recognition_group()
+	subject = WEAKREF(person)
 
 /obj/item/photo/attack_self(mob/user as mob)
 	examinate(user, src)
@@ -216,10 +236,12 @@ GLOBAL_VAR_INIT(photo_count, 1)
 /obj/item/camera/AltClick(var/mob/user)
 	change_size()
 
-/obj/item/camera/proc/get_mobs(turf/the_turf as turf)
+/obj/item/camera/proc/get_mobs(turf/the_turf as turf, list/face_identities = null)
 	var/mob_detail
 	for(var/mob/living/carbon/A in the_turf)
 		if(A.invisibility) continue
+		if(ishuman(A) && !isnull(face_identities))
+			face_identities += new /datum/photographed_face(A)
 		var/list/held_items = list()
 		for(var/obj/item/I as anything in A.get_held_items())
 			held_items += "\a [I]"
@@ -275,6 +297,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 
 /obj/item/camera/proc/createpicture(atom/target, mob/living/user, flag)
 	var/mobs = ""
+	var/list/face_identities = list()
 	var/list/turfs = list()
 	var/x_c = target.x - (size-1)/2
 	var/y_c = target.y - (size-1)/2
@@ -298,7 +321,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 		if(T.x < x_c || T.x >= x_c + size || T.y < y_c || T.y >= y_c + size)
 			continue
 		if (user.can_capture_turf(T))
-			mobs += get_mobs(T)
+			mobs += get_mobs(T, face_identities)
 			turfs += T
 
 	END_FOR_DVIEW
@@ -323,6 +346,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 		p.img.MapColors(rgb(77,77,77), rgb(150,150,150), rgb(28,28,28), rgb(0,0,0))
 		p.tiny.MapColors(rgb(77,77,77), rgb(150,150,150), rgb(28,28,28), rgb(0,0,0))
 	p.picture_desc = mobs
+	p.face_identities = face_identities
 	p.pixel_x = rand(-10, 10)
 	p.pixel_y = rand(-10, 10)
 	p.photo_size = size
@@ -353,6 +377,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 	p.tiny = icon(tiny)
 	p.img = icon(img)
 	p.picture_desc = picture_desc
+	p.face_identities = face_identities.Copy()
 	p.pixel_x = pixel_x
 	p.pixel_y = pixel_y
 	p.photo_size = photo_size
@@ -475,7 +500,7 @@ GLOBAL_VAR_INIT(photo_count, 1)
 			"id" = photo.id,
 			"name" = photo.name,
 			"image" = filename,
-			"description" = photo.picture_desc,
+			"description" = photo.get_picture_description(user),
 			"taken_at" = photo.time_taken,
 			"location" = photo.location_taken,
 			"taken_by" = photo.taken_by,

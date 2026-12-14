@@ -288,7 +288,7 @@
 	var/mob/living/target = null
 	var/text = null
 
-	target = input("Select a creature!", "Speak to creature", null, null) as null|anything in targets
+	target = tgui_input_list(src, "Select a creature!", "Speak to creature", targets)
 
 	if(!target)
 		return
@@ -1469,7 +1469,7 @@
 			var/obj/item/organ/internal/augment/language/vekatak/V = player.internal_organs_by_name[BP_AUG_LANGUAGE_VEKATAK]
 			if(istype(V))
 				LAZYADD(available_vaurca, player)
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to ban", "Hivenet Ban", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to ban", "Hivenet Ban", available_vaurca, use_face_recognition = FALSE)
 	if(!target)
 		return
 	var/obj/item/organ/internal/vaurca/neuralsocket/S = target.internal_organs_by_name[BP_NEURAL_SOCKET]
@@ -1574,7 +1574,7 @@
 			var/player_surname = player_fullname[2]
 			if(player_surname == surname || HAS_TRAIT(src, TRAIT_ORIGIN_ELECTRONIC_WARFARE))
 				LAZYADD(available_vaurca, player)
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to void", "Hivenet Void", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to void", "Hivenet Void", available_vaurca, use_face_recognition = FALSE)
 	if(!target || !isvaurca(target))
 		return
 	var/choice = tgui_alert(src, "Are you sure you want to void [target]? This cannot be undone!", "Void User?", list("Proceed", "Cancel"))
@@ -1650,7 +1650,7 @@
 			if(istype(V))
 				LAZYADD(available_vaurca, player)
 
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to mute", "Hivenet Mute", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to mute", "Hivenet Mute", available_vaurca, use_face_recognition = FALSE)
 	if(!target)
 		return
 	var/obj/item/organ/internal/vaurca/neuralsocket/S = target.internal_organs_by_name[BP_NEURAL_SOCKET]
@@ -1837,7 +1837,7 @@
 			var/obj/item/organ/internal/augment/language/vekatak/V = player.internal_organs_by_name[BP_AUG_LANGUAGE_VEKATAK]
 			if(istype(V))
 				LAZYADD(available_vaurca, player)
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a Vaurca to observe.", "Hivenet Remote Observation", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a Vaurca to observe.", "Hivenet Remote Observation", available_vaurca, use_face_recognition = FALSE)
 	if(!target)
 		remoteview_target = null
 		reset_view(0)
@@ -1907,7 +1907,7 @@
 			var/obj/item/organ/internal/augment/language/vekatak/V = player.internal_organs_by_name[BP_AUG_LANGUAGE_VEKATAK]
 			if(istype(V))
 				LAZYADD(available_vaurca, player)
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to shock", "Neural Shock", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to shock", "Neural Shock", available_vaurca, use_face_recognition = FALSE)
 	if(!target)
 		return
 	var/obj/item/organ/internal/augment/language/vekatak/V = target.internal_organs_by_name[BP_AUG_LANGUAGE_VEKATAK]
@@ -1970,7 +1970,7 @@
 	if(length(host.shielded_sockets))
 		var/choice = tgui_alert(src, "Do you wish to remove your protection from a Vaurca?", "Hivenet Defensive Lattice", list("No", "Yes"))
 		if(choice == "Yes")
-			var/mob/living/carbon/human/H = tgui_input_list(src, "Select a Vaurca to remove your defenses from.", "Hivenet Defensive Lattice", host.shielded_mobs)
+			var/mob/living/carbon/human/H = tgui_input_list(src, "Select a Vaurca to remove your defenses from.", "Hivenet Defensive Lattice", host.shielded_mobs, use_face_recognition = FALSE)
 			var/obj/item/organ/internal/vaurca/neuralsocket/S = H.internal_organs_by_name[BP_NEURAL_SOCKET]
 			to_chat(src, SPAN_NOTICE("You remove your protection from [H]'s neural socket."))
 			to_chat(H, SPAN_WARNING("You feel [src]'s protection vanish from you, leaving your neural socket exposed."))
@@ -2022,7 +2022,7 @@
 			if(istype(V))
 				LAZYADD(available_vaurca, player)
 	LAZYADD(available_vaurca, "Cancel")
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to disrupt", "Hivenet Disrupt", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to disrupt", "Hivenet Disrupt", available_vaurca, use_face_recognition = FALSE)
 	if(!istype(target))
 		return
 	var/obj/item/organ/internal/augment/language/vekatak/V = target.internal_organs_by_name[BP_AUG_LANGUAGE_VEKATAK]
@@ -2060,7 +2060,7 @@
 			continue
 		if(isvaurca(player) && player.internal_organs_by_name[BP_NEURAL_SOCKET])
 			LAZYADD(available_vaurca, player)
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to shock", "Neural Shock", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to shock", "Neural Shock", available_vaurca, use_face_recognition = FALSE)
 	if(!istype(target))
 		to_chat(src, SPAN_WARNING("Invalid target!"))
 		return
@@ -2105,7 +2105,7 @@
 			if(player.stat != CONSCIOUS)
 				continue
 			LAZYADD(available_vaurca, player)
-	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to observe", "Hivenet Sensory Hijack", available_vaurca)
+	var/mob/living/carbon/human/target = tgui_input_list(src, "Select a target to observe", "Hivenet Sensory Hijack", available_vaurca, use_face_recognition = FALSE)
 	if(!target || !isvaurca(target))
 		remoteview_target = null
 		reset_view(0)

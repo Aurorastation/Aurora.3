@@ -6,12 +6,12 @@
 
 /mob/living/carbon/proc/do_give(var/mob/living/carbon/human/target)
 	if(use_check(target))
-		to_chat(src, SPAN_WARNING("[target.name] is in no condition to handle items!"))
+		to_chat(src, SPAN_WARNING("[target.get_name_for(src)] is in no condition to handle items!"))
 		return
 
 	var/obj/item/I = get_active_hand()
 	if(!I)
-		to_chat(src, SPAN_WARNING("You don't have anything in your hand to give to \the [target]."))
+		to_chat(src, SPAN_WARNING("You don't have anything in your hand to give to \the [target.get_name_for(src)]."))
 		return
 
 	if(I.too_heavy_to_throw())
@@ -21,7 +21,7 @@
 	face_atom(target, TRUE)
 	usr.visible_message(SPAN_NOTICE("\The [src] holds out \the [I] to \the [target]."), SPAN_NOTICE("You hold out \the [I] to \the [target], waiting for them to accept it."))
 
-	if(tgui_alert(target, "[src] wants to give you \a [I]. Will you accept it?", "Give", list("Yes","No")) == "No")
+	if(tgui_alert(target, "[src.get_name_for(target)] wants to give you \a [I]. Will you accept it?", "Give", list("Yes","No")) == "No")
 		target.visible_message("<b>[target]</b> pushes [src]'s hand away.")
 		return
 
@@ -30,12 +30,12 @@
 
 	if(!Adjacent(target))
 		to_chat(src, SPAN_WARNING("You need to stay in reaching distance while giving an object."))
-		to_chat(target, SPAN_WARNING("\The [src] moved too far away."))
+		to_chat(target, SPAN_WARNING("\The [src.get_name_for(target)] moved too far away."))
 		return
 
 	if(I.loc != src || !src.is_holding(I))
 		to_chat(src, SPAN_WARNING("You need to keep the item in your hands."))
-		to_chat(target, SPAN_WARNING("\The [src] seems to have given up on passing \the [I] to you."))
+		to_chat(target, SPAN_WARNING("\The [src.get_name_for(target)] seems to have given up on passing \the [I] to you."))
 		return
 
 	if(!target.get_empty_hand_slot())

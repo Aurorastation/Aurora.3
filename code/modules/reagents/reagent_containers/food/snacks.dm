@@ -79,7 +79,7 @@
 		m_bitesize = min(m_bitesize, reagents.total_volume)
 
 		if (!SA.can_eat() || ((user.reagents.maximum_volume - user.reagents.total_volume) < m_bitesize * 0.5))
-			to_chat(user, SPAN_DANGER("\The [target.name] can't stomach anymore food!"))
+			to_chat(user, SPAN_DANGER("\The [target.get_name_for(user)] can't stomach anymore food!"))
 			return
 
 		amount_eaten = reagents.trans_to_mob(SA, min(reagents.total_volume,m_bitesize), CHEM_INGEST)
@@ -91,11 +91,11 @@
 			if (amount_eaten >= m_bitesize)
 				user.visible_message(SPAN_NOTICE("\The [user] feeds \the [target] \the [src]."))
 				if (!istype(target.loc, /turf))//held mobs don't see visible messages
-					to_chat(target, SPAN_NOTICE("\The [user] feeds you \the [src]."))
+					to_chat(target, SPAN_NOTICE("\The [user.get_name_for(target)] feeds you \the [src]."))
 			else
 				user.visible_message(SPAN_NOTICE("\The [user] feeds \the [target] a tiny bit of \the [src]. <b>It looks full.</b>"))
 				if (!istype(target.loc, /turf))
-					to_chat(target, SPAN_NOTICE("\The [user] feeds you a tiny bit of \the [src]. <b>You feel pretty full!</b>"))
+					to_chat(target, SPAN_NOTICE("\The [user.get_name_for(target)] feeds you a tiny bit of \the [src]. <b>You feel pretty full!</b>"))
 			return 1
 	else
 		var/fullness = 0
@@ -139,7 +139,7 @@
 			if(!target.can_force_feed(user, src))
 				return
 			if(is_full)
-				to_chat(user, SPAN_WARNING("\The [target] can't stomach any more food!"))
+				to_chat(user, SPAN_WARNING("\The [target.get_name_for(user)] can't stomach any more food!"))
 				return
 
 			other_feed_message_start(user,target)
