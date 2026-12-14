@@ -523,6 +523,8 @@
   - bugfix: Removes a grate hiding beneath an airlock at the new Drop Pod room.
   - bugfix: You can now leave the Drop Pod room without having to be a member of Command.
   - qol: Added door bolt controls for the Drop Pod room's airlocks.
+  - bugfix: Removes a shutter control button that somehow made its way outside the
+      operating theaters.
   FabianK3:
   - bugfix: Added a fireproof camera preset, applied to reactors and burn chambers.
   MattAtlas:
@@ -538,6 +540,8 @@
   - bugfix: Prevented hemophilia from killing people immediately.
   - balance: Prevented a few quirk combinations that would kill people due to lowered
       heart efficiency.
+  - bugfix: Fixed issues with smoke entering sealed beakers.
+  - bugfix: Player announcements made aboard the Horizon now appear on newscasters.
   TheGreyWolf & TCJ:
   - rscadd: Changed the disability selection into an expanded quirks menu in a new
       tab, with several new quirks available.
@@ -545,6 +549,8 @@
   - rscadd: You can now pick and preview your cursor in Character Setup under Global
       > UI.
   - rscadd: Added a new cursor theme, 'Chainlink', sprited by dessysalta / remratsuken.
+  geeves:
+  - bugfix: Fixed custom hardsuit modkit description not applying.
   mineymonkey, Greenjoe:
   - rscadd: Adds a birthdate system for characters, replacing manual age selection.
       Characters will automatically age up upon reaching their birthday each year.
