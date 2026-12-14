@@ -4609,7 +4609,6 @@
 	pixel_x = -29;
 	pixel_y = -8
 	},
-/obj/effect/floor_decal/spline/plain/full/red,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/cargo)
 "AY" = (
