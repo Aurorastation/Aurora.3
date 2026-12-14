@@ -197,6 +197,8 @@
 	if(stat == UNCONSCIOUS || sleeping > 0)
 		msg = "<I>... You can almost hear someone talking ...</I>"
 		type = 0
+	if(type & VISIBLE_MESSAGE)
+		msg = obscure_visible_message(msg)
 	to_chat(src, msg, avoid_highlighting = avoid_highlighting)
 	// Aurora's overhead renderer needs the perceived sense to avoid revealing the primary text.
 	return list(msg, type)

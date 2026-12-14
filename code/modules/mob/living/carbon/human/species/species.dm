@@ -547,6 +547,11 @@
 /datum/species/proc/get_station_variant()
 	return name
 
+/// Overarching facial-recognition family; subspecies inherit their parent's category.
+/// Override this for species that should share (or split) recognition independently of chargen.
+/datum/species/proc/get_face_recognition_group()
+	return category_name || name
+
 /datum/species/proc/get_bodytype()
 	if(!bodytype)
 		bodytype = name

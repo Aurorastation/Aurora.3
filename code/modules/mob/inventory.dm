@@ -529,7 +529,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		var/grabber_strength = get_lift_capacity()
 		var/target_mass = M.get_effective_mass()
 		if(target_mass > grabber_strength)
-			to_chat(src, SPAN_WARNING("[M] is heavier (or more unwieldy) than your limit of [grabber_strength]kg, you cannot throw them!"))
+			to_chat(src, SPAN_WARNING("[M.get_name_for(src)] is heavier (or more unwieldy) than your limit of [grabber_strength]kg, you cannot throw them!"))
 			return
 
 		item = M
@@ -539,7 +539,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		var/turf/end_T = get_turf(target)
 		if(start_T && end_T)
 			if(is_pacified())
-				to_chat(src, SPAN_NOTICE("You gently let go of [M]."))
+				to_chat(src, SPAN_NOTICE("You gently let go of [M.get_name_for(src)]."))
 				qdel(G)
 				M.forceMove(loc)
 				return TRUE
@@ -577,7 +577,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 					H.put_in_hands(I) // If this fails it will just end up on the floor, but that's fitting for things like dionaea.
 					visible_message("<b>[src]</b> hands \the [H] \a [I].", SPAN_NOTICE("You give \the [target] \a [I]."))
 			else
-				to_chat(src, SPAN_NOTICE("You offer \the [I] to \the [target]."))
+				to_chat(src, SPAN_NOTICE("You offer \the [I] to \the [target.get_name_for(src)]."))
 				do_give(H)
 			return TRUE
 

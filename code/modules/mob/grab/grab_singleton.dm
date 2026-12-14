@@ -102,7 +102,7 @@ ABSTRACT_TYPE(/singleton/grab)
 
 /singleton/grab/proc/let_go(obj/item/grab/G)
 	if(G.grabber && G.grabbed)
-		to_chat(G.grabber, SPAN_NOTICE("You release \the [G.grabbed]."))
+		to_chat(G.grabber, SPAN_NOTICE("You release \the [G.grabbed.get_name_for(G.grabber)]."))
 	let_go_effect(G)
 	G.force_drop()
 
@@ -127,7 +127,7 @@ ABSTRACT_TYPE(/singleton/grab)
 		return FALSE
 
 	if(!G.check_action_cooldown())
-		to_chat(G.grabber, SPAN_WARNING("You have to wait before manipulating \the [G.grabbed] again!"))
+		to_chat(G.grabber, SPAN_WARNING("You have to wait before manipulating \the [G.grabbed.get_name_for(G.grabber)] again!"))
 		return FALSE
 
 	var/version = G.state_version

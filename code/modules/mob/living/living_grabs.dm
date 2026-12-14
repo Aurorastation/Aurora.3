@@ -22,7 +22,7 @@
 /// Fires when a mob attempts to grab a target. Must return TRUE if the mob is capable of grabbing, and FALSE with a warning message otherwise.
 /mob/living/proc/can_grab(atom/movable/target, target_zone, defer_hand = FALSE)
 	if(!ismob(target) && target.anchored)
-		to_chat(src, SPAN_WARNING("\The [target] won't budge!"))
+		to_chat(src, SPAN_WARNING("\The [target.get_name_for(src)] won't budge!"))
 		return FALSE
 	if(!check_grab_hand(defer_hand))
 		return FALSE
@@ -38,12 +38,12 @@
 		if(G.grabbed != target || G.has_grab_flags(GRAB_WIELDED))
 			continue
 		if(!target_zone || !ismob(target))
-			to_chat(src, SPAN_WARNING("You already have a grip on \the [target]!"))
+			to_chat(src, SPAN_WARNING("You already have a grip on \the [target.get_name_for(src)]!"))
 			return FALSE
 		if(G.target_zone == target_zone)
 			var/obj/O = G.get_targeted_organ()
 			if(O)
-				to_chat(src, SPAN_WARNING("You already have a grip on \the [target]'s [O.name]!"))
+				to_chat(src, SPAN_WARNING("You already have a grip on \the [target.get_name_for(src)]'s [O.name]!"))
 				return FALSE
 	return TRUE
 
@@ -59,7 +59,7 @@
 		grabbing_mob = grabbing_mob.buckled_to
 	if(grabbing_mob && grabbing_mob != original_target)
 		target = grabbing_mob
-		to_chat(src, SPAN_WARNING("As \the [original_target] is buckled to \the [target], you try to grab that instead!"))
+		to_chat(src, SPAN_WARNING("As \the [original_target.get_name_for(src)] is buckled to \the [target.get_name_for(src)], you try to grab that instead!"))
 
 	if(!istype(target) || !Adjacent(target))
 		return

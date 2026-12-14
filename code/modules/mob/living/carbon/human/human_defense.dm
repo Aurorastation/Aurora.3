@@ -346,9 +346,9 @@ emp_act
 		to_chat(user, SPAN_WARNING("That limb isn't robotic."))
 		return -1
 	if(affecting.sabotaged)
-		to_chat(user, SPAN_WARNING("[src]'s [affecting.name] is already sabotaged!"))
+		to_chat(user, SPAN_WARNING("[get_name_for(user)]'s [affecting.name] is already sabotaged!"))
 		return -1
-	to_chat(user, SPAN_NOTICE("You sneakily slide [emag_source] into the dataport on [src]'s [affecting.name] and short out the safeties."))
+	to_chat(user, SPAN_NOTICE("You sneakily slide [emag_source] into the dataport on [get_name_for(user)]'s [affecting.name] and short out the safeties."))
 	affecting.sabotaged = 1
 	return 1
 

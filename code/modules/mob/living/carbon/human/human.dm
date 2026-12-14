@@ -171,7 +171,7 @@
 
 	if(!stomach.can_eat_atom(victim))
 		if(!silent)
-			to_chat(src, SPAN_WARNING("You are not capable of devouring \the [victim] whole!"))
+			to_chat(src, SPAN_WARNING("You are not capable of devouring \the [victim.get_name_for(src)] whole!"))
 		return FALSE
 
 	if(stomach.is_full(victim))
@@ -188,7 +188,7 @@
 			for(var/obj/item/grab/G as anything in M.grabbed_by)
 				if(!G.has_grab_flags(GRAB_RESTRAINS))
 					if(!silent)
-						to_chat(src, SPAN_WARNING("You need a tighter hold on \the [M]!"))
+						to_chat(src, SPAN_WARNING("You need a tighter hold on \the [M.get_name_for(src)]!"))
 					return FALSE
 
 	. = stomach.get_devour_time(victim) || ..()
@@ -1441,7 +1441,7 @@
 		self = 1
 
 	if ((src.species.flags & NO_BLOOD) || (status_flags & FAKEDEATH))
-		to_chat(usr, SPAN_WARNING("[self ? "You have" : "[src] has"] no pulse!"))
+		to_chat(usr, SPAN_WARNING("[self ? "You have" : "[get_name_for(usr)] has"] no pulse!"))
 		return
 
 	if(!self)
@@ -1452,15 +1452,15 @@
 		"You begin counting your pulse.")
 
 	if(pulse())
-		to_chat(usr, SPAN_NOTICE("[self ? "You have a" : "[src] has a"] pulse! Counting..."))
+		to_chat(usr, SPAN_NOTICE("[self ? "You have a" : "[get_name_for(usr)] has a"] pulse! Counting..."))
 	else
-		to_chat(usr, SPAN_WARNING("[src] has no pulse!"))	//it is REALLY UNLIKELY that a dead person would check his own pulse)
+		to_chat(usr, SPAN_WARNING("[get_name_for(usr)] has no pulse!"))	//it is REALLY UNLIKELY that a dead person would check his own pulse)
 		return
 
 	to_chat(usr, "You must[self ? "" : " both"] remain still until counting is finished.")
 	if(do_mob(usr, src, 60))
 		var/pulsae = src.get_pulse(GETPULSE_HAND)
-		var/introspect = self ? "Your" : "[src]'s"
+		var/introspect = self ? "Your" : "[get_name_for(usr)]'s"
 		to_chat(usr, SPAN_NOTICE("[introspect] pulse is [pulsae]."))
 	else
 		to_chat(usr, SPAN_WARNING("You failed to check the pulse. Try again."))

@@ -249,7 +249,7 @@
 		return
 	if(!(cpr && H.Adjacent(src) && (is_asystole() || (status_flags & FAKEDEATH) || failed_last_breath))) //Keeps doing CPR unless cancelled, or the target recovers
 		cpr = FALSE
-		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [src]."))
+		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [get_name_for(H)]."))
 		return
 	else if (starting)
 		var/list/options = list(
@@ -262,9 +262,9 @@
 			cpr = FALSE
 			return
 
-		var/cpr_attempt_message = SPAN_DANGER("You have no idea how to perform CPR on \the [src]... but you're going to try your best!")
+		var/cpr_attempt_message = SPAN_DANGER("You have no idea how to perform CPR on \the [get_name_for(H)]... but you're going to try your best!")
 		if(medicine_skill > SKILL_LEVEL_UNFAMILIAR)
-			cpr_attempt_message = SPAN_NOTICE("You begin performing [cpr_mode] on \the [src].")
+			cpr_attempt_message = SPAN_NOTICE("You begin performing [cpr_mode] on \the [get_name_for(H)].")
 
 		to_chat(H, cpr_attempt_message)
 
@@ -274,7 +274,7 @@
 	animate(src, pixel_y = starting_pixel_y, time = 2)
 
 	if(!do_after(H, 8, do_flags = DO_DEFAULT | DO_USER_UNIQUE_ACT)) //Chest compressions are fast, need to wait for the loading bar to do mouth to mouth
-		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [src]."))
+		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [get_name_for(H)]."))
 		cpr = FALSE //If it cancelled, cancel it. Simple.
 
 	if(cpr_mode == "Full CPR")
@@ -322,7 +322,7 @@
 		to_chat(H, SPAN_WARNING("You need to remove your mouth covering for mouth-to-mouth resuscitation!"))
 		return 0
 	if((head && (head.body_parts_covered & FACE)) || (wear_mask && (wear_mask.body_parts_covered & FACE)))
-		to_chat(H, SPAN_WARNING("You need to remove \the [src]'s mouth covering for mouth-to-mouth resuscitation!"))
+		to_chat(H, SPAN_WARNING("You need to remove \the [get_name_for(H)]'s mouth covering for mouth-to-mouth resuscitation!"))
 		return 0
 	if (!H.internal_organs_by_name[H.species.breathing_organ])
 		to_chat(H, SPAN_DANGER("You need lungs for mouth-to-mouth resuscitation!"))
@@ -374,7 +374,7 @@
 
 	if(organ.applied_pressure)
 		var/message = SPAN_WARNING("[ismob(organ.applied_pressure)? "Someone" : "\A [organ.applied_pressure]"] is already applying pressure to [user == src? "your [organ.name]" : "[src]'s [organ.name]"].")
-		to_chat(user, message)
+		to_chat(user, user.obscure_visible_message(message))
 		return 0
 
 	if(user == src)

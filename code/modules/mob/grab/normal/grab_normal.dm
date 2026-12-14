@@ -54,7 +54,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	var/obj/item/organ/external/limb = G.get_targeted_organ()
 	if(!istype(limb))
-		to_chat(grabber, SPAN_WARNING("\The [grabbed] is missing that body part!"))
+		to_chat(grabber, SPAN_WARNING("\The [grabbed.get_name_for(grabber)] is missing that body part!"))
 		return FALSE
 
 	grabber.visible_message(SPAN_DANGER("\The [grabber] begins to [pick("bend", "twist")] \the [grabbed]'s [limb.joint] into a jointlock!"))
@@ -84,7 +84,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	var/obj/item/organ/external/limb = G.get_targeted_organ()
 	if(!istype(limb))
-		to_chat(grabber, SPAN_WARNING("\The [grabbed] is missing that body part!"))
+		to_chat(grabber, SPAN_WARNING("\The [grabbed.get_name_for(grabber)] is missing that body part!"))
 		return FALSE
 
 	if(!ORGAN_IS_DISLOCATED(limb) && LIMB_GET_DISLOCATED(limb) != -1) // mfw
@@ -101,9 +101,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		return FALSE
 
 	if(ORGAN_IS_DISLOCATED(limb))
-		to_chat(grabber, SPAN_WARNING("\The [grabbed]'s [limb.joint] is already dislocated!"))
+		to_chat(grabber, SPAN_WARNING("\The [grabbed.get_name_for(grabber)]'s [limb.joint] is already dislocated!"))
 	else
-		to_chat(grabber, SPAN_WARNING("You can't dislocate \the [grabbed]'s [limb.joint]!"))
+		to_chat(grabber, SPAN_WARNING("You can't dislocate \the [grabbed.get_name_for(grabber)]'s [limb.joint]!"))
 	return FALSE
 
 /singleton/grab/normal/resolve_openhand_attack(obj/item/grab/G)
@@ -131,7 +131,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 			to_chat(attacker, SPAN_DANGER("You're going to need to remove the eye covering first!"))
 			return
 	if(!target.check_has_eyes())
-		to_chat(attacker, SPAN_DANGER("[target] doesn't have eyes!"))
+		to_chat(attacker, SPAN_DANGER("[target.get_name_for(attacker)] doesn't have eyes!"))
 		return
 
 	admin_attack_log(attacker, target, "Grab attacked the victim's eyes.", "Had their eyes grab attacked.", "attacked the eyes, using a grab action, of")
@@ -202,11 +202,11 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	switch(G.target_zone)
 		if(BP_MOUTH)
 			if(!grabbed_mob.check_has_mouth())
-				to_chat(G.grabber, SPAN_WARNING("You cannot locate a mouth on [G.grabbed]!"))
+				to_chat(G.grabber, SPAN_WARNING("You cannot locate a mouth on [G.grabbed.get_name_for(G.grabber)]!"))
 				return FALSE
 		if(BP_EYES)
 			if(!grabbed_mob.check_has_eyes())
-				to_chat(G.grabber, SPAN_WARNING("You cannot locate any eyes on [G.grabbed]!"))
+				to_chat(G.grabber, SPAN_WARNING("You cannot locate any eyes on [G.grabbed.get_name_for(G.grabber)]!"))
 				return FALSE
 	return TRUE
 

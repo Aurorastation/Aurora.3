@@ -85,6 +85,8 @@
 		delivered_mobs |= hearing_mob
 		if(visible_message_flags & EMOTE_MESSAGE && perceived[2] && runechat_prefs_check(hearing_mob))
 			var/bubble_text = perceived[2] == VISIBLE_MESSAGE ? raw_msg : blind_message
+			if(perceived[2] == VISIBLE_MESSAGE)
+				bubble_text = hearing_mob.obscure_visible_message(bubble_text)
 			if(bubble_text)
 				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(hearing_mob), additional_styles = list("emote", "langchat_small"))
 
@@ -123,12 +125,15 @@
 		self_message = span("emote", self_message)
 	var/list/perceived
 	if(visible_message_flags & ALWAYS_SHOW_SELF_MESSAGE)
+		self_message = obscure_visible_message(self_message)
 		to_chat(src, self_message, avoid_highlighting = block_self_highlight)
 		perceived = list(self_message, VISIBLE_MESSAGE)
 	else
 		perceived = show_message(self_message, VISIBLE_MESSAGE, blind_message, AUDIBLE_MESSAGE, block_self_highlight)
 	if(perceived && perceived[2] && (visible_message_flags & EMOTE_MESSAGE) && runechat_prefs_check(src))
 		var/bubble_text = perceived[2] == VISIBLE_MESSAGE ? raw_self_message : blind_message
+		if(perceived[2] == VISIBLE_MESSAGE)
+			bubble_text = obscure_visible_message(bubble_text)
 		if(bubble_text)
 			// Append self's bubble without clearing the audience bubbles created by the parent.
 			INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(src), additional_styles = list("emote", "langchat_small"))
@@ -195,6 +200,8 @@
 		delivered_mobs |= hearing_mob
 		if(audible_message_flags & EMOTE_MESSAGE && perceived[2] && runechat_prefs_check(hearing_mob))
 			var/bubble_text = perceived[2] == AUDIBLE_MESSAGE ? raw_msg : deaf_message
+			if(perceived[2] == VISIBLE_MESSAGE)
+				bubble_text = hearing_mob.obscure_visible_message(bubble_text)
 			if(bubble_text)
 				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(hearing_mob), additional_styles = list("emote", "langchat_small"))
 
@@ -230,6 +237,8 @@
 		perceived = show_message(self_message, AUDIBLE_MESSAGE, deaf_message, VISIBLE_MESSAGE, block_self_highlight)
 	if(perceived && perceived[2] && (audible_message_flags & EMOTE_MESSAGE) && runechat_prefs_check(src))
 		var/bubble_text = perceived[2] == AUDIBLE_MESSAGE ? raw_self_message : deaf_message
+		if(perceived[2] == VISIBLE_MESSAGE)
+			bubble_text = obscure_visible_message(bubble_text)
 		if(bubble_text)
 			INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(src), additional_styles = list("emote", "langchat_small"))
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, langchat_drop_images)), 4 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)

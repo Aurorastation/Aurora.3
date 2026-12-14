@@ -24,7 +24,7 @@
 		return 1
 	if(feedback)
 		if(status[1] == HUMAN_EATING_NO_MOUTH)
-			to_chat(feeder, "Where do you intend to put \the [food]? \The [src] doesn't have a mouth!")
+			to_chat(feeder, "Where do you intend to put \the [food]? \The [get_name_for(feeder)] doesn't have a mouth!")
 		else if(status[1] == HUMAN_EATING_BLOCKED_MOUTH)
 			to_chat(feeder, SPAN_WARNING("\The [status[2]] is in the way!"))
 	return 0
@@ -566,7 +566,7 @@
 		possible_limbs[capitalize_first_letters(limb.name)] = limb
 
 	if(!length(possible_limbs))
-		to_chat(remover, SPAN_WARNING("\The [src] has no bandages you can remove!"))
+		to_chat(remover, SPAN_WARNING("\The [get_name_for(remover)] has no bandages you can remove!"))
 		return
 
 	possible_limbs["All"] = TRUE
@@ -576,7 +576,7 @@
 		return
 
 	if(!remover.Adjacent(src))
-		to_chat(remover, SPAN_WARNING("You need to stay next to \the [src]!"))
+		to_chat(remover, SPAN_WARNING("You need to stay next to \the [get_name_for(remover)]!"))
 		return
 
 	if(selected_limb == "All")

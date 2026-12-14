@@ -101,7 +101,7 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		pocket_sessions[user] = list("revealed" = FALSE)
-		ui = new(user, src, "StripMenu", "Stripping [target.name]", 380, 440)
+		ui = new(user, src, "StripMenu", "Stripping [target.get_name_for(user)]", 380, 440)
 		ui.open()
 
 /datum/strip_menu/ui_close(mob/user)
@@ -169,7 +169,7 @@
 	return list(get_asset_datum(/datum/asset/simple/strip_menu))
 
 /datum/strip_menu/ui_data(mob/user)
-	var/list/data = list("name" = target.name, "busy" = (user in busy_users), "internals" = !!target.internal)
+	var/list/data = list("name" = target.get_name_for(user), "busy" = (user in busy_users), "internals" = !!target.internal)
 	data["can_toggle_internals"] = target.can_toggle_strip_internals()
 	data["can_remove_splints"] = target.can_remove_strip_splints()
 	data["active_slot"] = busy_users[user]
@@ -211,7 +211,7 @@
 			"label" = available_slots[slot],
 			"hand_side" = (slot in target.held_item_slots) ? target.get_held_item_slot_side(slot) : null,
 			"hand_label" = hand_slot?.ui_label,
-			"name" = item?.name,
+			"name" = item?.get_name_for(user),
 			"ref" = item ? REF(item) : null,
 			"icon" = item ? icon_images[slot] : null,
 			"obscured" = obscured,

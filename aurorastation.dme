@@ -526,6 +526,7 @@
 #include "code\datums\components\deployable_item.dm"
 #include "code\datums\components\drift.dm"
 #include "code\datums\components\gun_audio.dm"
+#include "code\datums\components\face_blindness.dm"
 #include "code\datums\components\hand_tremors.dm"
 #include "code\datums\components\jukebox.dm"
 #include "code\datums\components\large_object_transparency.dm"

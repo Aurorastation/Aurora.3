@@ -97,6 +97,7 @@
 
 	//Update our name based on whether our face is obscured/disfigured
 	name = get_visible_name()
+	SEND_SIGNAL(src, COMSIG_HUMAN_IDENTITY_UPDATED)
 
 	if(mind)
 		var/datum/vampire/vampire = mind.antag_datums[MODE_VAMPIRE]
