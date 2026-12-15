@@ -45,6 +45,8 @@
 	mind?.handle_mob_deletion(src)
 	mind = null
 
+	focus = null
+
 	QDEL_NULL(ability_master)
 	QDEL_NULL(zone_sel)
 	if (istype(machine, /obj/structure) && length(machine.climbers))

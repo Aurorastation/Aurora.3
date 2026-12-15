@@ -1,4 +1,19 @@
-// Removes all existing macros before installing the current input configuration.
+// Set a client's focus to an object and override these procs on that object to let it handle keypresses
+
+/datum/proc/key_down(key, client/user, full_key) // Called when a key is pressed down initially
+	SHOULD_CALL_PARENT(TRUE)
+	SEND_SIGNAL(src, COMSIG_INPUT_KEY_DOWN, key, user, full_key)
+	return
+
+/datum/proc/key_up(key, client/user) // Called when a key is released
+	SEND_SIGNAL(src, COMSIG_INPUT_KEY_UP, key, user)
+	return
+
+/datum/proc/keyLoop(client/user)// Called once every frame
+	set waitfor = FALSE
+	return SEND_SIGNAL(src, COMSIG_INPUT_KEY_LOOP, user, user.intended_direction | user.next_move_dir_add) & COMSIG_KB_ACTIVATED
+
+/// Removes all existing macros before installing the current input configuration.
 /client/proc/erase_all_macros()
 	var/erase_output = ""
 	var/list/macro_set = params2list(winget(src, "default.*", "command"))
@@ -49,11 +64,14 @@
 			winset(src, macro_id, "parent=default;name=[url_encode(format_keybinding_key(key))];command=[command]")
 			special_keybind_macros += macro_id
 
+/// Manually clears any held keys, in case due to lag or other undefined behavior a key gets stuck.
 /client/verb/reset_held_keys()
 	set name = "Reset-Held-Keys"
 	set hidden = TRUE
 	for(var/key in keys_held.Copy())
 		keyUp(key)
+
+	//In case one got stuck and the previous loop didn't clean it, somehow.
 	for(var/key in key_combos_held.Copy())
 		keyUp(key_combos_held[key])
 	intended_direction = NONE
