@@ -304,7 +304,7 @@
 			var/mob/living/H = usr
 			var/pilot_level = H.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 			if(!isnull(pilot_level))
-				pilot_level = pilot_level - SKILL_LEVEL_FAMILIAR
+				pilot_level = pilot_level - SKILL_LEVEL_UNFAMILIAR
 			var/unconfident =  (pilot_level - connected.pilot_class) <= -1
 
 			if(!isnull(pilot_level) && unconfident)
@@ -382,11 +382,11 @@
 				var/mob/living/carbon/human/H = usr
 				var/pilot_level =  H.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 				if(!isnull(pilot_level))
-					pilot_level = pilot_level - SKILL_LEVEL_TRAINED
+					pilot_level = pilot_level - SKILL_LEVEL_UNFAMILIAR
 				var/unconfident = (pilot_level - connected.pilot_class) <= -1
 
-				to_chat(H, SPAN_NOTICE("You begin clamping down the vessel's speed..."))
 				if(!isnull(pilot_level) && unconfident)
+					to_chat(H, SPAN_NOTICE("You begin clamping down the vessel's speed..."))
 					if((connected.pilot_class != PILOTING_CLASS_TWO && do_after(H, 2 SECONDS)) || (connected.pilot_class == PILOTING_CLASS_TWO && do_after(H, 1 SECOND)))
 						connected.decelerate()
 						if(prob(60)) // Can't ignore the 1s burn_delay, so manually do decelerate()'s effects instead

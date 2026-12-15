@@ -114,10 +114,11 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	// Only player characters will have the component. Which will both always be present on them, and will only enable its own return logic if it exists.
 	// NPCs, Ghostroles, and Offship Antags that don't generate skills are unaffected by this check by intentional design so that we don't have to account for them.
 	if (!connected.pilot_class && pilot_level && pilot_level <= SKILL_LEVEL_UNFAMILIAR)
-	// No pilot_class means it's probably a station, so only Unfamiliar is checked for
+		// No pilot_class means it's probably a station, so only Unfamiliar is checked for
 		to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin."))
 		return FALSE
 
+	// The Sharp Mind quirk is very useful here as it allows you to pilot ships a level higher w/o penalties for no skill points.
 	if(!isnull(pilot_level) && piloting_difference <= -1)
 		if(connected.pilot_class == PILOTING_CLASS_SHUTTLE)
 			user.visible_message("<b>[user]</b> starts indecisively messing with \the [src].", SPAN_WARNING("There's just so many buttons... You have no idea where to even begin, but..."))
@@ -135,7 +136,8 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 		else if(piloting_difference > -2)
 			to_chat(user, SPAN_WARNING("This ship's class is notably more complex than you're used to, but you can still grasp the core controls."))
 
-	if(!isnull(pilot_level) && piloting_difference <= -2) // Hard restricted from controlling ships two levels above your skill
+	// Sharp Mind quirk nudges people at Familiar Piloting to be in skill range to pilot the Horizon (still with penalties)
+	if(!isnull(pilot_level) && piloting_difference <= -2)
 		to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin, this is far too complex for you."))
 		return
 	if(use_check_and_message(user))
