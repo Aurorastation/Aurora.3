@@ -376,7 +376,7 @@
 
 	post_buckle(buckling_atom)
 	buckled_original_layer = buckling_atom.layer
-	buckling_atom.layer = layer + 0.1
+	buckling_atom.set_layer(layer + 0.1)
 	return TRUE
 
 /atom/movable/proc/unbuckle()
@@ -385,7 +385,7 @@
 		. = MA
 		MA.buckled_to = null
 		if(buckled_original_layer)
-			MA.layer = buckled_original_layer
+			MA.set_layer(buckled_original_layer)
 			buckled_original_layer = null
 		MA.anchored = initial(MA.anchored)
 		buckled = null
@@ -1075,7 +1075,7 @@
 		return
 
 	var/image/attack_image = image(icon = 'icons/effects/effects.dmi', icon_state = visual_effect_icon)
-	attack_image.plane = attacked_atom.plane + 1
+	attack_image.plane = attacked_atom.get_render_plane() + 1
 	// Scale the icon.
 	attack_image.transform *= 0.4
 	// The icon should not rotate.
@@ -1114,7 +1114,7 @@
 	if (length(angle_override))
 		used_icon_angle = angle_override[1]
 
-	attack_image.plane = attacked_atom.plane + 1
+	attack_image.plane = attacked_atom.get_render_plane() + 1
 	attack_image.pixel_w = attacker.get_standard_pixel_x() + attacker.pixel_w - attacked_atom.get_standard_pixel_x() - attacked_atom.pixel_w
 	attack_image.pixel_z = attacker.get_standard_pixel_y() + attacker.pixel_z - attacked_atom.get_standard_pixel_y() - attacked_atom.pixel_z
 	// Scale the icon.

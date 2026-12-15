@@ -408,8 +408,7 @@
 		if(user.loc != src.loc)
 			to_chat(OCCUPANT, SPAN_NOTICE("You leave the not-so-cozy confines of the SSU."))
 
-		src.OCCUPANT.client.eye = src.OCCUPANT.client.mob
-		src.OCCUPANT.client.perspective = MOB_PERSPECTIVE
+		src.OCCUPANT.client.set_eye(src.OCCUPANT.client.mob, MOB_PERSPECTIVE)
 	src.OCCUPANT.forceMove(src.loc)
 	src.OCCUPANT = null
 	if(!src.isopen)
@@ -452,8 +451,7 @@
 						SPAN_NOTICE("You start squeezing into [src]!"), vision_distance = 3)
 
 	if(do_after(usr, 1 SECOND, src, DO_UNIQUE))
-		usr.client.perspective = EYE_PERSPECTIVE
-		usr.client.eye = src
+		usr.client.set_eye(src, EYE_PERSPECTIVE)
 		usr.forceMove(src)
 		src.OCCUPANT = usr
 		src.isopen = 0 //Close the thing after the guy gets inside
@@ -488,8 +486,7 @@
 		if(!G || !G.grabbed || (grabbed != G.grabbed))
 			return FALSE
 		if(grabbed.client)
-			grabbed.client.perspective = EYE_PERSPECTIVE
-			grabbed.client.eye = src
+			grabbed.client.set_eye(src, EYE_PERSPECTIVE)
 		grabbed.forceMove(src)
 		OCCUPANT = grabbed
 		isopen = FALSE

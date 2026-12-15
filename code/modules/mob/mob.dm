@@ -312,18 +312,16 @@
 		SEND_SIGNAL(src, COMSIG_MOB_RESET_VIEW, view_target)
 		A = view_target[1]
 		if (istype(A, /atom/movable))
-			client.perspective = EYE_PERSPECTIVE
-			client.eye = A
+			client.set_eye(A, EYE_PERSPECTIVE)
 		else
 			if (isturf(loc))
-				client.eye = client.mob
-				client.perspective = MOB_PERSPECTIVE
+				client.set_eye(client.mob, MOB_PERSPECTIVE)
 			else
-				client.perspective = EYE_PERSPECTIVE
-				client.eye = loc
+				client.set_eye(loc, EYE_PERSPECTIVE)
 	if(istype(src, /mob/living))
 		var/mob/living/living_mob = src
 		living_mob.update_camera_view_action()
+	update_vision_cone()
 	update_tent_roof_visibility()
 	return
 
@@ -629,7 +627,7 @@
 	var/mob/mob_eye = creatures[eye_name]
 
 	if(client && mob_eye)
-		client.eye = mob_eye
+		client.set_eye(mob_eye)
 		if (is_admin)
 			client.adminobs = 1
 			if(mob_eye == client.mob || client.eye == client.mob)
@@ -800,6 +798,7 @@
 		if(lying)
 			SEND_SIGNAL(src, COMSIG_MOB_LYING_DOWN)
 
+	update_vision_cone()
 	return canmove
 
 /mob/proc/facedir(var/ndir, var/force_change = FALSE)

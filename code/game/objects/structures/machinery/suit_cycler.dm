@@ -183,8 +183,7 @@
 	user.visible_message("<b>\The [M]</b> starts climbing into \the [src]...", SPAN_NOTICE("You start climbing into \the [src]..."), vision_distance = 3)
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(M.client)
-			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
+			M.client.set_eye(src, EYE_PERSPECTIVE)
 		user.visible_message("<b>\The [user]</b> climbs into \the [src].", SPAN_NOTICE("You climb into \the [src]."), vision_distance = 3)
 		M.forceMove(src)
 		occupant = M
@@ -216,8 +215,7 @@
 		if(!istype(target) || locked || (contents.len > 0) || !target.Adjacent(user) || !user.Adjacent(src) || user.incapacitated())
 			return FALSE
 		if(target.client)
-			target.client.perspective = EYE_PERSPECTIVE
-			target.client.eye = src
+			target.client.set_eye(src, EYE_PERSPECTIVE)
 		target.forceMove(src)
 		occupant = target
 		add_fingerprint(user)
@@ -538,8 +536,7 @@
 		return
 
 	if(occupant.client)
-		occupant.client.eye = occupant.client.mob
-		occupant.client.perspective = MOB_PERSPECTIVE
+		occupant.client.set_eye(occupant.client.mob, MOB_PERSPECTIVE)
 
 	occupant.forceMove(get_turf(src))
 	occupant = null
