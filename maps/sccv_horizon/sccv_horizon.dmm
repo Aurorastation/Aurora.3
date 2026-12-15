@@ -6520,10 +6520,10 @@
 /turf/simulated/floor/airless,
 /area/horizon/engineering/atmos)
 "aQD" = (
-/obj/structure/table/wood,
 /obj/structure/machinery/power/outlet{
 	pixel_y = 3
 	},
+/obj/structure/table/wood/ebony,
 /turf/simulated/floor/wood/mahogany,
 /area/horizon/hallway/primary/deck_3/central)
 "aQE" = (
@@ -7014,10 +7014,10 @@
 /area/centcom/bar)
 "aUp" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "aUF" = (
@@ -10551,13 +10551,13 @@
 /turf/simulated/floor/tiled,
 /area/horizon/command/bridge/bridge_crew)
 "bqY" = (
-/obj/structure/table/wood,
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
 	},
 /obj/structure/machinery/power/outlet{
 	pixel_y = 3
 	},
+/obj/structure/table/wood/ebony,
 /turf/simulated/floor/wood/mahogany,
 /area/horizon/hallway/primary/deck_3/central)
 "bqZ" = (
@@ -17545,6 +17545,15 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/holding)
+"cmn" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
+/turf/simulated/floor,
+/area/horizon/hallway/primary/deck_3/central)
 "cmx" = (
 /obj/item/circuitboard/ghettosmes{
 	pixel_x = -4;
@@ -92539,7 +92548,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "lOz" = (
@@ -118518,7 +118527,7 @@
 "phl" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "phm" = (
@@ -138674,6 +138683,13 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
 /turf/simulated/floor/tiled/full,
 /area/horizon/medical/hallway)
+"rJA" = (
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 6
+	},
+/obj/item/radio/intercom/east,
+/turf/simulated/floor/tiled,
+/area/horizon/hallway/primary/deck_3/central)
 "rJD" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -140604,7 +140620,8 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
+/turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/central)
 "rVp" = (
 /obj/structure/bed/handrail{
@@ -148332,10 +148349,10 @@
 	dir = 5
 	},
 /obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "sUf" = (
@@ -151248,10 +151265,10 @@
 /obj/structure/disposalpipe/junction{
 	icon_state = "pipe-j2"
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "tmW" = (
@@ -188588,7 +188605,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/disposal/small/west,
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "xWO" = (
@@ -188823,7 +188840,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/storage/eva)
 "xYr" = (
-/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/service/cafeteria)
 "xYA" = (
@@ -354935,9 +354952,9 @@ qvc
 aHF
 ecW
 gRv
-ygW
-ygW
-ygW
+cmn
+cmn
+cmn
 rVn
 ygW
 psm
@@ -354948,7 +354965,7 @@ qZy
 unB
 unB
 ygW
-unB
+giT
 giT
 giT
 giT
@@ -355193,7 +355210,7 @@ nLb
 vJr
 jVF
 jDY
-cjA
+rJA
 tyc
 tyc
 tyc
