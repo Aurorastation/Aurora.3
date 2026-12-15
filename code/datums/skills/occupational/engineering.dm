@@ -33,7 +33,7 @@
 /singleton/skill/mechanical_engineering
 	name = "Mechanical Engineering"
 	description = "\[PHYSICAL & MENTAL SKILL\] Mechanical engineering has to do with general construction of objects, walls, windows, and so on. \
-			 This skill is also commonly used for crafting items out of raw materials, and heavily governs the quality of said objects. \
+			This skill is also commonly used for crafting items out of raw materials, and heavily governs the quality of said objects. \
 			It also modifies the damage you deal when attacking structures such as airlocks and windows."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_FAMILIAR
