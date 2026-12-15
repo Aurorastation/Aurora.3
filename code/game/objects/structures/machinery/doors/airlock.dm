@@ -161,7 +161,7 @@
 		return
 
 	var/selection = tgui_alert(user, "Select the airlock group for this airlock.", "Airlock Group", list("Cancel", "Exterior", "Interior"))
-	if(selection == "Cancel")
+	if(!selection || selection == "Cancel")
 		return
 
 	balloon_alert(user, "airlock linked")

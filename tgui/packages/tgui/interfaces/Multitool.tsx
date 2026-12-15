@@ -5,6 +5,7 @@ import { Window } from '../layouts';
 
 export type MultitoolData = {
   tracking_apc: BooleanLike;
+  buffer_name?: string | null;
   selected_io: SelectedIo;
 };
 
@@ -30,6 +31,22 @@ export const Multitool = (props) => {
             }
             tooltip="Enabling this will update the multitool's icon to point in the direction of the nearest APC within your area."
             onClick={() => act('track_apc')}
+          />
+        </Section>
+        <Section title="Device Buffer">
+          <LabeledList>
+            <LabeledList.Item label="Buffered">
+              {data.buffer_name || 'Empty'}
+            </LabeledList.Item>
+          </LabeledList>
+          <Button
+            mt={1}
+            content="Clear Buffer"
+            icon="trash"
+            color="bad"
+            disabled={!data.buffer_name}
+            tooltip="Clears the machine currently stored in the multitool's linking buffer."
+            onClick={() => act('clear_buffer')}
           />
         </Section>
         {data.selected_io ? <IoWindow /> : ''}

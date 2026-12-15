@@ -243,11 +243,11 @@
 					to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
 					return
 
-				var/selection = tgui_alert(user, "Select the side this sensor is located at.", "Airlock Sensor Configuration", list("Cancel", "Exterior", "Standard"))
-				if(selection == "Cancel")
+				var/selection = tgui_alert(user, "Select the side this sensor is located at.", "Airlock Sensor Configuration", list("Cancel", "Exterior", "Chamber"))
+				if(!selection || selection == "Cancel")
 					return
 
-				if(selection == "Standard")
+				if(selection == "Chamber")
 					id_tag = "[AC.id_tag]_sensor_chamber"
 				else
 					id_tag = "[AC.id_tag]_sensor_exterior"
@@ -431,7 +431,7 @@
 					return
 
 				var/selection = tgui_alert(user, "Select the side this button is located at.", "Access Button Configuration", list("Cancel", "Exterior", "Interior"))
-				if(selection == "Cancel")
+				if(!selection || selection == "Cancel")
 					return
 
 				if(selection == "Interior")
