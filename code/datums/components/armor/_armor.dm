@@ -1,5 +1,7 @@
 /datum/component/armor
 	var/list/armor_values
+	/// Actual radiation armor supplied by the quirk, accounting for the armor cap.
+	var/quirk_radiation_bonus = 0
 	var/full_block_message = "Your armor absorbs the blow!"
 	var/partial_block_message = "Your armor softens the blow!"
 
@@ -100,6 +102,15 @@
 
 /datum/component/armor/proc/set_value(key, newval)
 	armor_values[key] = clamp(newval, 0, 100)
+
+/// Refresh or remove the quirk's bonus without stacking it or deleting natural armor.
+/datum/component/armor/proc/set_quirk_radiation_resistance(enabled)
+	set_value(RAD, get_value(RAD) - quirk_radiation_bonus)
+	quirk_radiation_bonus = 0
+	if(enabled)
+		var/base_rad_armor = get_value(RAD)
+		set_value(RAD, base_rad_armor + ARMOR_RAD_MINOR)
+		quirk_radiation_bonus = get_value(RAD) - base_rad_armor
 
 // There is a disconnect between legacy damage and armor code. This here helps bridge the gap.
 /proc/get_armor_key(damage_type, damage_flags)

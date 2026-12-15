@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: true
+changes:
+  - bugfix: "Integrated circuit weapons now respects firing pins."

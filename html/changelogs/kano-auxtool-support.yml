@@ -1,0 +1,4 @@
+author: kano
+delete-after: True
+changes:
+  - rscadd: "Added a debug launch option for sohpea's auxtools, and added to recommended extensions."
