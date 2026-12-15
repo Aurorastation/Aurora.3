@@ -13,8 +13,9 @@ GLOBAL_DATUM_INIT(hotkeys_help, /datum/hotkeys_help, new)
 ABSTRACT_TYPE(/singleton/keybinding)
 	var/name
 	var/full_name
-	var/description
-	var/category
+	var/description = ""
+	var/category = CATEGORY_MISC
+	var/weight = WEIGHT_LOWEST
 	var/list/hotkey_keys
 	var/list/classic_keys
 	var/movement_direction
@@ -42,7 +43,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 
 /singleton/keybinding/proc/down(client/user, turf/target, mouse_x, mouse_y)
 	SHOULD_CALL_PARENT(TRUE)
-	var/client_action = category == "Client" || category == "Admin"
+	var/client_action = istype(src, /singleton/keybinding/client) || istype(src, /singleton/keybinding/admin)
 	var/mob/receiver = user.mob
 	if(QDELETED(receiver))
 		return TRUE
@@ -55,7 +56,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 
 /singleton/keybinding/proc/up(client/user, turf/target)
 	SHOULD_CALL_PARENT(TRUE)
-	var/client_action = category == "Client" || category == "Admin"
+	var/client_action = istype(src, /singleton/keybinding/client) || istype(src, /singleton/keybinding/admin)
 	var/mob/receiver = user.mob
 	if(!QDELETED(receiver))
 		if(SEND_SIGNAL(receiver, DEACTIVATE_KEYBIND(keybind_signal), target) & COMSIG_KB_ACTIVATED)
@@ -131,38 +132,8 @@ ABSTRACT_TYPE(/singleton/keybinding)
 	keybinding_overrides = list("version" = 3, "hotkeys" = list(), "classic" = list())
 	if(!islist(saved))
 		return
-	// Convert earlier action IDs only while loading saved preferences.
-	var/static/list/previous_ids = list(
-		"activate_inhand" = "self_activate",
-		"stop_pulling" = "pull",
-		"Say" = "say",
-		"OOC" = "ooc",
-		"Me" = "me",
-		"Radio" = "radio",
-		"Admin" = "admin_say",
-		"Upwards" = "move_up",
-		"Downwards" = "move_down",
-		"North" = "move_north",
-		"South" = "move_south",
-		"East" = "move_east",
-		"West" = "move_west",
-		"unequip_module" = "robot_unequip",
-		"module_one" = "robot_module_1",
-		"module_two" = "robot_module_2",
-		"module_three" = "robot_module_3",
-		"toggle_move_intent" = "hold_move_intent",
-		"toggle_move_intent_alt" = "toggle_move_intent",
-		"target_head_cycle" = "target_head",
-		"target_body_chest" = "target_chest",
-		"target_r_arm" = "target_right_arm",
-		"target_body_groin" = "target_groin",
-		"quick screenshot" = "screenshot",
-		"screenshot as" = "screenshot_as",
-		"player_panel_new" = "player_panel"
-	)
 	for(var/mode in list("hotkeys", "classic"))
-		// Migrate the original shared overrides into each independent layout once.
-		var/list/source_layout = (saved["version"] in list(2, 3)) ? saved[mode] : saved
+		var/list/source_layout = saved[mode]
 		if(!islist(source_layout))
 			continue
 		var/list/layout = keybinding_overrides[mode]
@@ -170,8 +141,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 			var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 			if(!binding.can_edit)
 				continue
-			var/saved_id = saved["version"] == 3 ? id : (previous_ids[id] || id)
-			var/list/keys = sanitize_keybinding_keys(source_layout[saved_id], TRUE)
+			var/list/keys = sanitize_keybinding_keys(source_layout[id], TRUE)
 			if(islist(keys))
 				layout[id] = keys
 
@@ -264,7 +234,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 		bindings[id] = keys
 	return bindings
 
-/// Display BYOND key names with their modifier prefixes intact for tgstation's TGUI.
+/// Display BYOND key names with their modifier prefixes intact for TGUI.
 /proc/format_keybinding_key(key)
 	var/remainder = lowertext(key)
 	var/prefixes = ""
@@ -287,7 +257,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 	var/list/keybindings = list()
 	for(var/id in GLOB.keybindings_by_name)
 		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
-		var/category = uppertext(binding.category)
+		var/category = binding.category
 		if(!keybindings[category])
 			keybindings[category] = list()
 		keybindings[category][id] = list(
