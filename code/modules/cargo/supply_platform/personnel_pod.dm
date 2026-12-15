@@ -8,6 +8,8 @@
 	var/datum/gas_mixture/cabin_air
 	var/atom/transit_view_target
 	var/list/transit_viewers = list()
+	/// Let the pilot release the boarding movement key before it can eject the mech.
+	var/mech_movement_exit_time = 0
 
 /obj/structure/supply_pod/personnel/Initialize(mapload)
 	. = ..()
@@ -281,6 +283,9 @@
 		qdel(grab)
 	if(!person.forceMove(src))
 		return FALSE
+	if(istype(person, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = person
+		mech_movement_exit_time = max(world.time + PERSONNEL_POD_MECH_EXIT_DELAY, mech.next_mecha_move)
 	update_passenger_view(person, boarding = TRUE)
 	open = FALSE
 	density = TRUE
@@ -305,8 +310,16 @@
 
 /obj/structure/supply_pod/personnel/relaymove(mob/user, direction)
 	. = ..()
+	if(istype(user, /mob/living/heavy_vehicle) && world.time < mech_movement_exit_time)
+		return
 	if(user.loc == src && !user.incapacitated() && !user.restrained())
 		eject_person(user)
+
+/obj/structure/supply_pod/personnel/finish_landing()
+	. = ..()
+	if(.)
+		// Boarding protection must not delay departure after a completed flight.
+		mech_movement_exit_time = 0
 
 /obj/structure/supply_pod/personnel/verb/eject()
 	set src in view(1)
