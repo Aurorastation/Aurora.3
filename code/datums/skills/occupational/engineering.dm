@@ -46,12 +46,12 @@
 		SKILL_LEVEL_UNFAMILIAR = "You have little to no experience working with physical machinery.<br>" \
 			+ " - Items you craft will typically be of low quality.<br>" \
 			+ " - You take twice as long to craft anything.<br>" \
-			+ " - You cannot craft any object that requires this skill.<br>",// \
-			// + " - You cannot interact with most Engineering machinery.",
+			+ " - You cannot craft any object that requires this skill.<br>" \
+			+ " - Most flatpaks take 10 seconds longer to deploy.",
 		SKILL_LEVEL_FAMILIAR = "You have some experience working with physical machinery, though are not formally trained.<br>" \
 			+ " - Items you craft will be of slightly lower than average quality.<br>" \
 			+ " - You take 50% longer to craft anything.<br>" \
-/*			+ " - You can interact with some Engineering-related machinery.<br>" \ */
+			+ " - Most flatpaks take 5 seconds longer to deploy.<br>" \
 			+ " - You deal 10% more damage when attacking structures such as airlocks, windows, and machinery.<br>" \
 			+ " - You can repair exosuits 25% faster<br>" \
 			+ " - Each use of a welder on an exosuit repairs 5 more damage.<br>" \
@@ -61,7 +61,7 @@
 		SKILL_LEVEL_TRAINED = "You have formal training in general Engineering concepts, equivalent to a Bachelor's Degree. <br>" \
 			+ " - You can craft items at the standard speed.<br>" \
 			+ " - Items you craft are generally at average quality.<br>" \
-/*			+ " - You can interact with most if not all Engineering equipment.<br>" \ */
+			+ " - Most flatpaks take no extra time to deploy.<br>" \
 			+ " - You deal 15% more damage when attacking structures such as airlocks, windows, and machinery.<br>" \
 			+ " - You can repair exosuits 50% faster<br>" \
 			+ " - Each use of a welder on an exosuit repairs 10 more damage.<br>" \
@@ -71,6 +71,7 @@
 		SKILL_LEVEL_PROFESSIONAL = "You have many years of training in general Engineering concepts, equivalent to a Master's Degree or better.<br>" \
 			+ " - You can craft items 50% faster.<br>" \
 			+ " - Items you craft are of much higher quality on average.<br>" \
+			+ " - Most flatpaks take 5 seconds less to deploy.<br>" \
 			+ " - You deal 20% more damage when attacking structures such as airlocks, windows, and machinery.<br>" \
 			+ " - You can repair exosuits 75% faster<br>" \
 			+ " - Each use of a welder on an exosuit repairs 15 more damage.<br>" \
