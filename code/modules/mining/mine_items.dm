@@ -315,9 +315,9 @@
 
 /obj/item/shovel/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Right-click in your hand while standing on snow to gather loose snow. Use the shovel on empty sandbags to fill them from loose ground."
+	. += "Use in your hand while standing on snow to gather loose snow. Use the shovel on empty sandbags to fill them from loose ground."
 
-/obj/item/shovel/attack_self_secondary(mob/user, modifiers)
+/obj/item/shovel/attack_self(mob/user)
 	if(..())
 		return TRUE
 	var/turf/T = get_turf(user)

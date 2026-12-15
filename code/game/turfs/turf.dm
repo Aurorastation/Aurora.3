@@ -252,6 +252,8 @@
 
 	if(best_interceptor)
 		best_interceptor.OnHandInterception(user)
+	else if(!user.pulling && is_fortification_snow() && isliving(user) && user.can_use_hands() && user.can_use_hand() && !user.get_active_hand() && Adjacent(user))
+		gather_snow_by_hand(user)
 
 	return TRUE
 
@@ -810,6 +812,29 @@
 
 /turf/proc/is_fortification_snow()
 	return istype(src, /turf/simulated/floor/exoplanet/snow) || istype(src, /turf/simulated/floor/exoplanet/plating/snow) || istype(src, /turf/simulated/floor/snow) || istype(src, /turf/simulated/floor/plating/snow) || istype(src, /turf/unsimulated/floor/xmas)
+
+/turf/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(is_fortification_snow())
+		. += "Click with an empty hand to scoop up a pile of snow, or gather it in bulk with a shovel."
+
+/turf/proc/gather_snow_by_hand(mob/living/user)
+	if(!is_fortification_snow() || fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return FALSE
+	balloon_alert_to_viewers("scooping snow...")
+	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !Adjacent(user) || user.pulling || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || user.get_active_hand() || !is_fortification_snow())
+		return FALSE
+	if(fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return FALSE
+	fortification_snow_remaining--
+	var/obj/item/stack/snow/pile = new(get_turf(user))
+	pile.add_fingerprint(user)
+	var/obj/item/stack/snow/held_snow = user.get_inactive_hand()
+	if(!istype(held_snow) || !pile.transfer_to(held_snow))
+		user.put_in_hands(pile)
+	return TRUE
 
 /turf/proc/is_fortification_fill()
 	if(is_fortification_snow())

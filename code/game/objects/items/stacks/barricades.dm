@@ -205,15 +205,15 @@ ABSTRACT_TYPE(/obj/item/stack/fortification_bag)
 
 /obj/item/stack/sandbags/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Right-click in your hand to empty a bag."
+	. += "Use in your hand with harm intent to empty a bag."
 
-/obj/item/stack/sandbags/attack_self_secondary(mob/user, modifiers)
-	if(..())
-		return TRUE
-	if(do_after(user, 0.5 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && use(1))
+/obj/item/stack/sandbags/attack_self(mob/living/user)
+	if(user.a_intent != I_HURT)
+		return ..()
+	if(do_after(user, 0.5 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src && use(1))
 		var/obj/item/stack/sandbags_empty/bag = new(get_turf(user), 1)
 		bag.add_to_stacks(user)
-		return TRUE
+	return TRUE
 
 /obj/item/stack/snow
 	parent_type = /obj/item/stack/material
@@ -234,7 +234,11 @@ ABSTRACT_TYPE(/obj/item/stack/fortification_bag)
 
 /obj/item/stack/snow/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Use five piles of snow while standing on snow-covered ground to build a snow berm."
+	. += "Craft a snowball from one pile of snow, or build a snow berm from five piles while standing on snow-covered ground."
 
-/obj/item/stack/snow/attack_self(mob/living/user)
-	deploy_barricade(user, /obj/structure/barricade/snow, 5, 3 SECONDS, SFX_SHOVEL)
+/obj/item/stack/snow/produce_recipe(datum/stack_recipe/recipe, quantity, mob/user)
+	if(recipe.result_type == /obj/structure/barricade/snow)
+		if(quantity == 1)
+			deploy_barricade(user, recipe.result_type, recipe.req_amount, recipe.time, SFX_SHOVEL)
+		return
+	return ..()

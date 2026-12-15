@@ -240,6 +240,11 @@
 			new /datum/stack_recipe("yellow folder", /obj/item/folder/yellow)
 		))
 
+/singleton/material/snow/generate_recipes()
+	..()
+	recipes += new /datum/stack_recipe("snowball", /obj/item/material/snowball, 1, time = 1 SECOND)
+	recipes += new /datum/stack_recipe("snow berm", /obj/structure/barricade/snow, 5, time = 3 SECONDS, on_floor = TRUE)
+
 /singleton/material/cloth/generate_recipes()
 	..()
 	recipes += new /datum/stack_recipe("empty sandbags (5)", /obj/item/stack/sandbags_empty, 1, 5, 50, time = 2 SECONDS)
