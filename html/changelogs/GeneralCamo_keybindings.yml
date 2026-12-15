@@ -5,3 +5,5 @@ changes:
   - rscadd: "Several commands, including for administrators, storytellers, mobs, etc. now have keybindings. Check the hotkeys menu or the keybinding options page for more details."
   - qol: "The Hotkeys help window lists your current bindings and opens the keybinding editor."
   - qol: "Many existing keybinds are now using tgstation defaults. Aurorastation defaults have been kept as secondaries, where possible."
+  - refactor: "Ported input subsystem from tgstation; all inputs are now routed through the subsystem except in cases of extreme lag."
+  - qol: "Adminhelp now opens a TGUI window by default. A TGUI-less window remains as a fallback."
