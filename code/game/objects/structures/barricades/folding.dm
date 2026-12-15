@@ -96,11 +96,11 @@
 	var/obj/item/stack/folding_barricade/packed = new(get_turf(src))
 	transfer_fingerprints_to(packed)
 	packed.add_fingerprint(user)
-	var/obj/item/stack/folding_barricade/held = user.get_active_hand()
-	if(!istype(held) || !packed.transfer_to(held))
-		held = user.get_inactive_hand()
-		if(!istype(held) || !packed.transfer_to(held))
-			user.put_in_hands(packed)
+	for(var/obj/item/stack/folding_barricade/held in user.get_held_items())
+		if(packed.transfer_to(held))
+			break
+	if(!QDELETED(packed))
+		user.put_in_hands(packed)
 	playsound(src, 'sound/items/wrench.ogg', 40, TRUE)
 	density = FALSE
 	qdel(src)

@@ -252,7 +252,7 @@
 
 	if(best_interceptor)
 		best_interceptor.OnHandInterception(user)
-	else if(!user.pulling && is_fortification_snow() && isliving(user) && user.can_use_hands() && user.can_use_hand() && !user.get_active_hand() && Adjacent(user))
+	else if(!user.pulling && is_fortification_snow() && isliving(user) && user.can_use_hands() && user.can_use_hand() && (user.get_active_held_item_slot() in user.get_empty_hand_slots(active_pair_only = TRUE)) && Adjacent(user))
 		gather_snow_by_hand(user)
 
 	return TRUE
@@ -823,7 +823,7 @@
 		balloon_alert(user, "no loose snow left")
 		return FALSE
 	balloon_alert_to_viewers("scooping snow...")
-	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !Adjacent(user) || user.pulling || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || user.get_active_hand() || !is_fortification_snow())
+	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !Adjacent(user) || user.pulling || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || !(user.get_active_held_item_slot() in user.get_empty_hand_slots(active_pair_only = TRUE)) || !is_fortification_snow())
 		return FALSE
 	if(fortification_snow_remaining <= 0)
 		balloon_alert(user, "no loose snow left")
@@ -831,9 +831,10 @@
 	fortification_snow_remaining--
 	var/obj/item/stack/snow/pile = new(get_turf(user))
 	pile.add_fingerprint(user)
-	var/obj/item/stack/snow/held_snow = user.get_inactive_hand()
-	if(!istype(held_snow) || !pile.transfer_to(held_snow))
-		user.put_in_hands(pile)
+	for(var/obj/item/stack/snow/held_snow in user.get_inactive_held_items())
+		if(pile.transfer_to(held_snow))
+			return TRUE
+	user.put_in_hands(pile)
 	return TRUE
 
 /turf/proc/is_fortification_fill()
