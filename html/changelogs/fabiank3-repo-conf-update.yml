@@ -1,0 +1,7 @@
+author: FabianK3
+
+delete-after: True
+
+changes:
+  - code_imp: "Updated contribution guidelines and coding standards."
+  - code_imp: "Added a new PR template."
