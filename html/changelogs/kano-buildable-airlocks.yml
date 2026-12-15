@@ -1,0 +1,5 @@
+author: kano
+delete-after: True
+changes:
+  - rscadd: "Added machine frames for: airlock controller, airlock sensor, access button. Added a multitool linking method to link all these together."
+  - rscadd: "Added a delete buffer option for multitool."
