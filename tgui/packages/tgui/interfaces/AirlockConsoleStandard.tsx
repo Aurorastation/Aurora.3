@@ -24,6 +24,7 @@ export type StandardAirlockConsoleData = {
   component_links?: Record<string, ComponentLink>;
   controller_powered: BooleanLike;
   cycle_status?: string;
+  external_air_cycling?: BooleanLike;
   exterior_door_lock?: string;
   exterior_door_power?: BooleanLike;
   exterior_door_state?: string;
@@ -44,8 +45,11 @@ const setupComponents = [
   { slot: 'exterior_door', label: 'Exterior Door', required: true },
   { slot: 'chamber_pump', label: 'Chamber Vent Pump', required: true },
   { slot: 'chamber_sensor', label: 'Chamber Sensor', required: true },
-  { slot: 'interior_sensor', label: 'Interior Sensor', required: false },
+  { slot: 'interior_button', label: 'Interior Access Button', required: true },
+  { slot: 'exterior_button', label: 'Exterior Access Button', required: true },
   { slot: 'exterior_sensor', label: 'Exterior Sensor', required: false },
+  { slot: 'pump_out_internal', label: 'Out Vent', required: false },
+  { slot: 'pump_out_external', label: 'Exterior Vent', required: false },
 ];
 
 const doorStatus = (state = 'closed', lock = 'unknown', power?: BooleanLike) => {
@@ -81,6 +85,10 @@ export const AirlockConsoleStandard = (props) => {
   const chamberSensorLink = data.component_links?.chamber_sensor;
   const chamberSensorNeedsClose =
     !!chamberSensorLink?.linked && !chamberSensorLink?.online;
+  const hasPartialExternalVents =
+    !data.external_air_cycling &&
+    (!!data.component_links?.pump_out_internal?.linked ||
+      !!data.component_links?.pump_out_external?.linked);
 
   return (
     <Window>
@@ -103,17 +111,18 @@ export const AirlockConsoleStandard = (props) => {
             )}
             <Box mb={1} color="label">
               Use a multitool on this controller to buffer it, then use the
-              multitool on each door, vent pump, and sensor to link them.
+              multitool on each door, vent pump, sensor, and access button to
+              link them.
             </Box>
             <LabeledList>
               {setupComponents.map(({ slot, label, required }) => {
                 const link = data.component_links?.[slot];
                 const linked = !!link?.linked;
                 const count = link?.count ?? 0;
-                const isOfflineSensor = linked && !link?.online;
+                const isPanelOpen = linked && !link?.online;
 
                 const color = linked
-                  ? isOfflineSensor
+                  ? isPanelOpen
                     ? 'average'
                     : 'good'
                   : required
@@ -121,7 +130,7 @@ export const AirlockConsoleStandard = (props) => {
                     : 'label';
 
                 const icon = linked
-                  ? isOfflineSensor
+                  ? isPanelOpen
                     ? 'exclamation-triangle'
                     : 'check-circle'
                   : required
@@ -129,8 +138,8 @@ export const AirlockConsoleStandard = (props) => {
                     : 'minus-circle';
 
                 const statusText = linked
-                  ? isOfflineSensor
-                    ? 'Linked (Close sensor panel)'
+                  ? isPanelOpen
+                    ? 'Linked (Close panel)'
                     : count > 1
                       ? `Connected (${count}x)`
                       : 'Connected'
@@ -151,6 +160,17 @@ export const AirlockConsoleStandard = (props) => {
                 );
               })}
             </LabeledList>
+            {data.external_air_cycling ? (
+              <Box color="good" mt={1}>
+                <Icon name="wind" mr={0.75} />
+                External air cycling enabled (purges chamber between cycles).
+              </Box>
+            ) : hasPartialExternalVents ? (
+              <Box color="average" mt={1}>
+                <Icon name="exclamation-triangle" mr={0.75} />
+                Link both Out and Exterior vents to enable external air cycling.
+              </Box>
+            ) : null}
             <Stack mt={2} align="center">
               <Stack.Item>
                 <Button

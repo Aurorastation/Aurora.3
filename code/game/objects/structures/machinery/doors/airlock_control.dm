@@ -181,6 +181,19 @@
 		SSradio.remove_object(src,frequency)
 	return ..()
 
+/obj/structure/machinery/airlock_sensor/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+
+	if(distance > 1)
+		return
+
+	if(!buildstage)
+		. += "<br>There are no connected wires."
+		return
+
+	if(panel_open)
+		. += "<br>Maintenance panel is screwed open. You can use a multitool to link \the [src] to a device saved in machinery buffer."
+
 /obj/structure/machinery/airlock_sensor/proc/set_frequency(new_frequency)
 	SSradio.remove_object(src, frequency)
 	frequency = new_frequency
@@ -230,10 +243,18 @@
 					to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
 					return
 
+				var/selection = tgui_alert(user, "Select the side this sensor is located at.", "Airlock Sensor Configuration", list("Cancel", "Exterior", "Standard"))
+				if(selection == "Cancel")
+					return
+
+				if(selection == "Standard")
+					id_tag = "[AC.id_tag]_sensor_chamber"
+				else
+					id_tag = "[AC.id_tag]_sensor_exterior"
+
 				balloon_alert(user, "airlock sensor linked")
 				set_frequency(AC.frequency)
 				master_tag = "[AC.id_tag]"
-				id_tag = "[AC.id_tag]_sensor_chamber"
 
 			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 				balloon_alert(user, "cables removed")
@@ -345,13 +366,25 @@
 	pixel_x = ((dir & (NORTH|SOUTH)) ? 0 : (dir == EAST ? 22 : -22))
 	pixel_y = ((dir & (NORTH|SOUTH)) ? (dir == NORTH ? 32 : -19) : 0)
 
-	update_icon() 	// this just changes on/off state, since all mapped-in buttons start as on,
-					// no need to be concerned about the early return
+	update_icon()
 
 /obj/structure/machinery/access_button/Destroy()
 	if(SSradio)
 		SSradio.remove_object(src, frequency)
 	return ..()
+
+/obj/structure/machinery/access_button/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+
+	if(distance > 1)
+		return
+
+	if(!buildstage)
+		. += "<br>There are no connected wires."
+		return
+
+	if(panel_open)
+		. += "<br>Maintenance panel is screwed open. You can use a multitool to link \the [src] to a device saved in machinery buffer."
 
 /obj/structure/machinery/access_button/proc/set_frequency(new_frequency)
 	SSradio.remove_object(src, frequency)

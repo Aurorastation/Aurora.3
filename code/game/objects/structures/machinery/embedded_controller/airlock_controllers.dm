@@ -124,10 +124,23 @@
 	id_tag = "airlock_[rand(100000, 999999)]_[uid]"
 	tag_airpump = "[id_tag]_airpump_chamber"
 	tag_chamber_sensor = "[id_tag]_sensor_chamber"
-	tag_interior_sensor = "[id_tag]_sensor_interior"
 	tag_exterior_sensor = "[id_tag]_sensor_exterior"
 	tag_exterior_door = "[id_tag]_door_exterior"
 	tag_interior_door = "[id_tag]_door_interior"
+
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+
+	if(distance > 1)
+		return
+
+	if(!buildstage)
+		. += "<br>There are no connected wires."
+		return
+
+	if(panel_open)
+		. += "<br>Maintenance panel is screwed open. You can use a multitool to link \the [src] into machinery buffer, which will let you \
+		connect airlock components like airlock sensors, air vents and access buttons."
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.GetID())
@@ -198,8 +211,11 @@
 		"exterior_door" = list(),
 		"chamber_pump" = list(),
 		"chamber_sensor" = list(),
-		"interior_sensor" = list(),
-		"exterior_sensor" = list()
+		"interior_button" = list(),
+		"exterior_button" = list(),
+		"exterior_sensor" = list(),
+		"pump_out_internal" = list(),
+		"pump_out_external" = list()
 	)
 	if(!radio_connection)
 		return links
@@ -233,22 +249,32 @@
 			var/obj/structure/machinery/atmospherics/unary/vent_pump/pump = device
 			if(pump.id_tag == tag_airpump)
 				links["chamber_pump"] += pump
+			else if(pump.id_tag == "[id_tag]_pump_out_internal")
+				links["pump_out_internal"] += pump
+			else if(pump.id_tag == "[id_tag]_pump_out_external")
+				links["pump_out_external"] += pump
 
 		else if(istype(device, /obj/structure/machinery/airlock_sensor))
 			var/obj/structure/machinery/airlock_sensor/sensor = device
 			if(sensor.id_tag == tag_chamber_sensor)
 				links["chamber_sensor"] += sensor
-			else if(sensor.id_tag == tag_interior_sensor)
-				links["interior_sensor"] += sensor
 			else if(sensor.id_tag == tag_exterior_sensor)
 				links["exterior_sensor"] += sensor
+
+		else if(istype(device, /obj/structure/machinery/access_button))
+			var/obj/structure/machinery/access_button/button = device
+			if(button.master_tag == id_tag)
+				if(button.command == "cycle_interior")
+					links["interior_button"] += button
+				else if(button.command == "cycle_exterior")
+					links["exterior_button"] += button
 
 	return links
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=360)
+		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=450)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_data(mob/user)
@@ -263,20 +289,24 @@
 		for(var/slot in links)
 			var/list/slot_devices = links[slot]
 			var/obj/first_device = length(slot_devices) ? slot_devices[1] : null
-			var/sensor_online = TRUE
+			var/device_online = TRUE
 			if(istype(first_device, /obj/structure/machinery/airlock_sensor))
 				var/obj/structure/machinery/airlock_sensor/sensor = first_device
-				sensor_online = sensor.on && !sensor.panel_open
+				device_online = sensor.on && !sensor.panel_open
+			else if(istype(first_device, /obj/structure/machinery/access_button))
+				var/obj/structure/machinery/access_button/button = first_device
+				device_online = button.on && !button.panel_open
 			component_links[slot] = list(
 				"linked" = length(slot_devices) > 0,
 				"count" = length(slot_devices),
 				"name" = first_device ? first_device.name : null,
-				"online" = sensor_online
+				"online" = device_online
 			)
 
 		var/required_linked = length(links["interior_door"]) && length(links["exterior_door"]) && length(links["chamber_pump"]) && length(links["chamber_sensor"])
 		data["setup_available"] = (buildstage == 1)
 		data["ready_to_activate"] = (buildstage == 1 && !!required_linked)
+		data["external_air_cycling"] = !!(length(links["pump_out_internal"]) && length(links["pump_out_external"]))
 		data["component_links"] = component_links
 		data["id_tag"] = id_tag
 		data["frequency"] = frequency
@@ -312,12 +342,12 @@
 		if(!length(links["interior_door"]) || !length(links["exterior_door"]) || !length(links["chamber_pump"]) || !length(links["chamber_sensor"]))
 			return TRUE
 
-		for(var/slot in list("chamber_sensor", "interior_sensor", "exterior_sensor"))
+		for(var/slot in list("chamber_sensor", "exterior_sensor"))
 			for(var/obj/structure/machinery/airlock_sensor/sensor in links[slot])
 				sensor.previousPressure = null
 
-		has_interior_sensor = length(links["interior_sensor"]) > 0
 		has_exterior_sensor = length(links["exterior_sensor"]) > 0
+		cycle_to_external_air = !!(length(links["pump_out_internal"]) && length(links["pump_out_external"]))
 		program = new /datum/computer/file/embedded_program/airlock(src)
 		update_icon()
 		SStgui.update_uis(src)
