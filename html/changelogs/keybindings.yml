@@ -15,3 +15,6 @@ changes:
   - qol: "F1 and Admin Help now open tgstation's Create Adminhelp window, connected to Aurora's tickets."
   - refactor: "Replaced the fixed gameplay macros with an in-code keybinding system based on tgstation's implementation, using shared singleton action definitions."
   - refactor: "Ported tgstation's input subsystem to install keyboard macros at runtime and process queued clicks before held movement."
+  - qol: "Gun special actions now default to Space, with Shift+Space switching firing modes, matching Shiptest. Ctrl+Space continues to toggle gun safety."
+  - refactor: "Organized keybindings into tgstation-style categories with shared names and weights."
+  - qol: "Added configurable Aghost, build mode, stealth, deadchat, deadmin, and readmin shortcuts using tgstation and Shiptest defaults where available. Build mode defaults to F7; Admin PM defaults to Ctrl+F7. Existing saved assignments are preserved."
