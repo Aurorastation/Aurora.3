@@ -43,7 +43,7 @@
 	var/frequency
 	var/say_verb
 
-/datum/random_radio_transmission/New(speaker = "Unknown", message, datum/language/language = GLOB.all_languages[LANGUAGE_TCB], frequency = HAIL_FREQ, say_verb = "says")
+/datum/random_radio_transmission/New(speaker = "Unknown", message, datum/language/language = GLOB.all_languages[LANGUAGE_TCB], frequency = "Hailing", say_verb = "transmits")
 	. = ..()
 
 	if(speaker)
@@ -158,6 +158,10 @@
 	/// This gets converted into a formatted list after initialization like so: list(RADIO_BROADCASTS = list(/datum/lore_radio_broadcast), RADIO_NEXT_BROADCAST = world.time, RADIO_BROADCAST_INDEX = the entry in the list that will be broadcasted)
 	var/list/lore_radio_stations = null //what radio stations can be heard by the lore radio item here
 
+	/// Similar to lore_radio_stations but for random/scripted radio transmissions.
+	/// Set this to a .txt in '.../texts/random_radio_transmissions/'. It will be converted into a formatted list after init, as: list(RADIO_BROADCASTS = list(/datum/random_radio_broadcast), RADIO_NEXT_BROADCAST = world.time
+	/// Usable tags: [LANGUAGE=Language Name], [FREQUENCY=Frequency Name], [VERB=Verb], [SPEAKER=Speaker]. See: '/texts/random_radio_transmissions/megacorp/tau_ceti.txt' for a comprehensive example.
+	/// As transmissions are played, they are removed from the list. When the list is empty, it is nulled.
 	var/list/random_radio_transmissions = null
 
 	var/list/sector_lobby_art = null //if this is set, it will override the map lobby icons
@@ -335,7 +339,7 @@
 
 		random_radio_transmissions = list(
 			RADIO_BROADCASTS = radio_transmissions,
-			RADIO_NEXT_BROADCAST = 0 // start ASAP
+			RADIO_NEXT_BROADCAST = 5000 // give the round a little time before starting
 		)
 
 	if(length(lore_radio_stations) || random_radio_transmissions)
@@ -347,7 +351,6 @@
 
 /datum/space_sector/process(seconds_per_tick)
 	if(!length(lore_radio_stations) && (!random_radio_transmissions || !length(random_radio_transmissions[RADIO_BROADCASTS])))
-		to_world("no lore radio stations or random radio transmissions: stopping processing.")
 		STOP_PROCESSING(SSprocessing, src)
 		return
 
@@ -381,7 +384,7 @@
 		available_transmissions -= transmission // remove transmissions once they are used, to avoid duplicate traffic control instructions/similar
 
 		if(length(available_transmissions))
-			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(5, 10) MINUTES) // don't want to spam Hailing
+			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(4, 10) MINUTES) // don't want to spam Hailing
 		else // clean up, once all available transmissions have been removed from the list
 			QDEL_LIST(available_transmissions)
 			random_radio_transmissions = null
