@@ -583,6 +583,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 		if(holder.rights & R_MOD)			add_verb(src, GLOB.admin_verbs_mod)
 		if(holder.rights & R_DEV)			add_verb(src, GLOB.admin_verbs_dev)
 		if(holder.rights & R_CCIAA)			add_verb(src, GLOB.admin_verbs_cciaa)
+	update_special_keybinds()
 
 /client/proc/remove_admin_verbs()
 	remove_verb(src, GLOB.admin_verbs_default)

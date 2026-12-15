@@ -5,6 +5,22 @@
 /client
 	parent_type = /datum
 
+// Keyboard input
+	var/hotkeys = FALSE
+	var/client_keysend_amount = 0
+	var/next_keysend_reset = 0
+	var/next_keysend_trip_reset = 0
+	var/keysend_tripped = FALSE
+	var/list/movement_keys = list()
+	var/movement_locked = FALSE
+	var/list/keys_held = list()
+	var/list/key_combos_held = list()
+	var/intended_direction = NONE
+	var/next_move_dir_add = NONE
+	var/next_move_dir_sub = NONE
+	VAR_PRIVATE/last_cardinal_direction = NONE
+	VAR_PRIVATE/list/special_keybind_macros = list()
+
 	/// Cursor inputs tracked by the cursor subsystem.
 	var/tmp/cursor_shift_held = FALSE
 	var/tmp/cursor_mouse_held = FALSE

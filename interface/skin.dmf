@@ -1,10 +1,4 @@
 macro "default"
-	elem
-		name = "Any"
-		command = "KeyDown [[*]] [[mapwindow.map.mouse-pos]] [[mapwindow.map.size]]"
-	elem
-		name = "Any+UP"
-		command = "KeyUp [[*]] [[mapwindow.map.mouse-pos]] [[mapwindow.map.size]]"
 
 menu "menu"
 	elem
@@ -498,7 +492,6 @@ window "tgui-window-5"
 		can-minimize = false
 		can-resize = false
 		background-color = #11151c
-		on-show = ".winset \"tgui-window-5.is-visible=false\""
 	elem "browser"
 		type = BROWSER
 		pos = 0,0

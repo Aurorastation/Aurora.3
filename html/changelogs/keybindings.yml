@@ -1,0 +1,17 @@
+author: GeneralCamo
+delete-after: True
+changes:
+  - rscadd: "Added configurable keyboard controls under Keybindings in Preferences. You can assign multiple keys to an action, unbind actions, and restore defaults."
+  - qol: "The Hotkeys help window lists your current bindings and opens the keybinding editor."
+  - qol: "Added keyboard controls for resisting, resting, movement intent, internals, gun safety, ammunition ejection, radio, whispering, and LOOC. Shared actions use tgstation defaults first, retaining compatible Aurora alternatives."
+  - qol: "Client and admin shortcuts can now be rebound in Preferences. BYOND's built-in screenshot shortcuts are listed but remain fixed."
+  - qol: "Modern and classic controls save separate layouts. New keybinding defaults will not replace your existing assignments when they conflict."
+  - bugfix: "Fixed classic-mode typing triggering gameplay actions, modifier-only bindings, and held shortcuts remaining active after releasing their modifiers."
+  - bugfix: "Successful diagonal movement now takes proportionally longer, including for player-controlled simple animals."
+  - qol: "All player keyboard movement remains cardinal-only, including player-controlled simple animals. AI movement is unaffected."
+  - refactor: "Keyboard actions now expose component signals and support redirecting input to a controlled object."
+  - bugfix: "Say, radio, emote, OOC, whisper, and LOOC shortcuts now respect the TGUI Inputs preference."
+  - qol: "The Admin Say hotkey now opens the TGUI Say window."
+  - qol: "F1 and Admin Help now open tgstation's Create Adminhelp window, connected to Aurora's tickets."
+  - refactor: "Replaced the fixed gameplay macros with an in-code keybinding system based on tgstation's implementation, using shared singleton action definitions."
+  - refactor: "Ported tgstation's input subsystem to install keyboard macros at runtime and process queued clicks before held movement."

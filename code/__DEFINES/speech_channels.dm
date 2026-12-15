@@ -5,3 +5,4 @@
 #define OOC_CHANNEL "OOC"
 #define WHISPER_CHANNEL "Whisper"
 #define LOOC_CHANNEL "LOOC"
+#define ADMIN_CHANNEL "Admin"

@@ -149,6 +149,21 @@
  * This is called when a client tries to move, usually it dispatches the moving request to the mob it's controlling
  */
 /client/Move(new_loc, direct)
+	if(world.time < move_delay)
+		return FALSE
+	next_move_dir_add = NONE
+	next_move_dir_sub = NONE
+	if(NSCOMPONENT(direct) && EWCOMPONENT(direct))
+		var/vertical = NSCOMPONENT(direct)
+		var/horizontal = EWCOMPONENT(direct)
+		if(last_cardinal_direction == vertical)
+			direct = horizontal
+		else if(last_cardinal_direction == horizontal)
+			direct = vertical
+		else
+			direct = pick(vertical, horizontal)
+		new_loc = get_step(mob, direct)
+	last_cardinal_direction = direct
 	if(moving || world.time < move_delay) //do not move anything ahead of this check please
 		return FALSE
 

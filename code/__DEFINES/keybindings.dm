@@ -1,5 +1,7 @@
 #define MAX_KEYBINDING_KEYS 3
-#define MAX_HELD_KEYS 15
+
+///if the running average click latency is above this amount then clicks will never queue and will execute immediately
+#define MAXIMUM_CLICK_LATENCY (0.5 DECISECONDS)
 
 //Signals
 
@@ -18,3 +20,8 @@
 #define COMSIG_INPUT_KEY_UP "input_key_up"
 /// Held input processed by a focus: (client/user, direction). Return COMSIG_KB_ACTIVATED to override movement.
 #define COMSIG_INPUT_KEY_LOOP "input_key_loop"
+
+#define MAX_KEYPRESS_COMMANDLENGTH 16
+#define MAX_COMMANDS_PER_KEY 5
+#define MAX_KEYPRESS_AUTOKICK 50
+#define HELD_KEY_BUFFER_LENGTH 15

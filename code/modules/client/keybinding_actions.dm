@@ -40,7 +40,7 @@
 	return TRUE
 
 /singleton/keybinding/self_activate
-	name = "self_activate"
+	name = "activate_inhand"
 	full_name = "Activate Held Object"
 	category = "Inventory"
 	hotkey_keys = list("Z", "CtrlZ")
@@ -81,7 +81,7 @@
 	return TRUE
 
 /singleton/keybinding/pull
-	name = "pull"
+	name = "stop_pulling"
 	full_name = "Stop Pulling / Release Grabs"
 	category = "Inventory"
 	hotkey_keys = list("H", "Delete")
@@ -157,7 +157,7 @@
 
 /singleton/keybinding/intent_left
 	name = "intent_left"
-	full_name = "Previous Intent"
+	full_name = "Intent: Previous"
 	category = "Combat"
 	hotkey_keys = list("F", "CtrlF")
 	classic_keys = list("CtrlF")
@@ -170,7 +170,7 @@
 
 /singleton/keybinding/intent_right
 	name = "intent_right"
-	full_name = "Next Intent"
+	full_name = "Intent: Next"
 	category = "Combat"
 	hotkey_keys = list("G", "CtrlG", "Insert")
 	classic_keys = list("CtrlG", "Insert")
@@ -182,8 +182,8 @@
 	return TRUE
 
 /singleton/keybinding/say
-	name = "say"
-	full_name = "Say"
+	name = SAY_CHANNEL
+	full_name = "In-Character Say (IC)"
 	category = "Communication"
 	hotkey_keys = list("T", "CtrlT")
 	classic_keys = list("CtrlT")
@@ -191,12 +191,16 @@
 /singleton/keybinding/say/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.open_keybound_chat(SAY_CHANNEL)
+	if(!user.prefs.tgui_inputs)
+		winset(user, null, "command=[VERB_SAY]")
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(SAY_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
 	return TRUE
 
 /singleton/keybinding/ooc
-	name = "ooc"
-	full_name = "OOC"
+	name = OOC_CHANNEL
+	full_name = "Out Of Character Say (OOC)"
 	category = "Communication"
 	hotkey_keys = list("O", "CtrlO")
 	classic_keys = list("CtrlO")
@@ -204,12 +208,16 @@
 /singleton/keybinding/ooc/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.open_keybound_chat(OOC_CHANNEL)
+	if(!user.prefs.tgui_inputs)
+		winset(user, null, "command=[VERB_OOC]")
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(OOC_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
 	return TRUE
 
 /singleton/keybinding/me
-	name = "me"
-	full_name = "Emote"
+	name = ME_CHANNEL
+	full_name = "Custom Emote (/Me)"
 	category = "Communication"
 	hotkey_keys = list("M", "5", "F4")
 	classic_keys = list("F4")
@@ -217,11 +225,15 @@
 /singleton/keybinding/me/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.open_keybound_chat(ME_CHANNEL)
+	if(!user.prefs.tgui_inputs)
+		winset(user, null, "command=[VERB_ME]")
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(ME_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
 	return TRUE
 
 /singleton/keybinding/move_up
-	name = "move_up"
+	name = "Upwards"
 	full_name = "Move Up a Level"
 	category = "Movement"
 	hotkey_keys = list("Northeast", ",", "CtrlNortheast")
@@ -234,7 +246,7 @@
 	return TRUE
 
 /singleton/keybinding/move_down
-	name = "move_down"
+	name = "Downwards"
 	full_name = "Move Down a Level"
 	category = "Movement"
 	hotkey_keys = list("Southeast", ".", "CtrlSoutheast")
@@ -247,7 +259,7 @@
 	return TRUE
 
 /singleton/keybinding/robot_unequip
-	name = "robot_unequip"
+	name = "unequip_module"
 	full_name = "Deselect Borg Module"
 	category = "Silicon"
 	hotkey_keys = list("Q", "CtrlQ")
@@ -263,7 +275,7 @@
 
 /singleton/keybinding/robot_intent_left
 	name = "robot_intent_left"
-	full_name = "Previous Borg Intent"
+	full_name = "Intent: Previous (Borg)"
 	category = "Silicon"
 	hotkey_keys = list("4", "Ctrl4")
 	classic_keys = list("Ctrl4")
@@ -277,7 +289,7 @@
 
 /singleton/keybinding/intent_help
 	name = "intent_help"
-	full_name = "Help Intent"
+	full_name = "Intent: Help"
 	category = "Combat"
 	hotkey_keys = list("1", "Ctrl1")
 	classic_keys = list("Ctrl1")
@@ -291,7 +303,7 @@
 
 /singleton/keybinding/intent_disarm
 	name = "intent_disarm"
-	full_name = "Disarm Intent"
+	full_name = "Intent: Disarm"
 	category = "Combat"
 	hotkey_keys = list("2", "Ctrl2")
 	classic_keys = list("Ctrl2")
@@ -305,7 +317,7 @@
 
 /singleton/keybinding/intent_grab
 	name = "intent_grab"
-	full_name = "Grab Intent"
+	full_name = "Intent: Grab"
 	category = "Combat"
 	hotkey_keys = list("3", "Ctrl3")
 	classic_keys = list("Ctrl3")
@@ -319,7 +331,7 @@
 
 /singleton/keybinding/intent_harm
 	name = "intent_harm"
-	full_name = "Harm Intent"
+	full_name = "Intent: Harm"
 	category = "Combat"
 	hotkey_keys = list("4", "Ctrl4")
 	classic_keys = list("Ctrl4")
@@ -332,7 +344,7 @@
 	return TRUE
 
 /singleton/keybinding/robot_module_1
-	name = "robot_module_1"
+	name = "module_one"
 	full_name = "Select Borg Module 1"
 	category = "Silicon"
 	hotkey_keys = list("1", "Ctrl1")
@@ -347,7 +359,7 @@
 	return TRUE
 
 /singleton/keybinding/robot_module_2
-	name = "robot_module_2"
+	name = "module_two"
 	full_name = "Select Borg Module 2"
 	category = "Silicon"
 	hotkey_keys = list("2", "Ctrl2")
@@ -362,7 +374,7 @@
 	return TRUE
 
 /singleton/keybinding/robot_module_3
-	name = "robot_module_3"
+	name = "module_three"
 	full_name = "Select Borg Module 3"
 	category = "Silicon"
 	hotkey_keys = list("3", "Ctrl3")
@@ -377,7 +389,7 @@
 	return TRUE
 
 /singleton/keybinding/target_head
-	name = "target_head"
+	name = "target_head_cycle"
 	full_name = "Target head"
 	category = "Combat"
 	hotkey_keys = list("Numpad8")
@@ -390,7 +402,7 @@
 	return TRUE
 
 /singleton/keybinding/target_chest
-	name = "target_chest"
+	name = "target_body_chest"
 	full_name = "Target chest"
 	category = "Combat"
 	hotkey_keys = list("Numpad5")
@@ -403,7 +415,7 @@
 	return TRUE
 
 /singleton/keybinding/target_right_arm
-	name = "target_right_arm"
+	name = "target_r_arm"
 	full_name = "Target right arm"
 	category = "Combat"
 	hotkey_keys = list("Numpad4")
@@ -429,7 +441,7 @@
 	return TRUE
 
 /singleton/keybinding/target_groin
-	name = "target_groin"
+	name = "target_body_groin"
 	full_name = "Target groin"
 	category = "Combat"
 	hotkey_keys = list("Numpad2")
@@ -468,7 +480,7 @@
 	return TRUE
 
 /singleton/keybinding/move_north
-	name = "move_north"
+	name = "North"
 	full_name = "Move North"
 	category = "Movement"
 	hotkey_keys = list("W", "North", "CtrlW")
@@ -502,7 +514,7 @@
 	return TRUE
 
 /singleton/keybinding/move_south
-	name = "move_south"
+	name = "South"
 	full_name = "Move South"
 	category = "Movement"
 	hotkey_keys = list("S", "South", "CtrlS")
@@ -536,7 +548,7 @@
 	return TRUE
 
 /singleton/keybinding/move_west
-	name = "move_west"
+	name = "West"
 	full_name = "Move West"
 	category = "Movement"
 	hotkey_keys = list("A", "West", "CtrlA")
@@ -570,7 +582,7 @@
 	return TRUE
 
 /singleton/keybinding/move_east
-	name = "move_east"
+	name = "East"
 	full_name = "Move East"
 	category = "Movement"
 	hotkey_keys = list("D", "East", "CtrlD")
@@ -634,7 +646,7 @@
 	return TRUE
 
 /singleton/keybinding/hold_move_intent
-	name = "hold_move_intent"
+	name = "toggle_move_intent"
 	full_name = "Hold to Switch Walk / Run"
 	category = "Movement"
 	hotkey_keys = list("C")
@@ -657,7 +669,7 @@
 		operator.toggle_run_intent()
 
 /singleton/keybinding/toggle_move_intent
-	name = "toggle_move_intent"
+	name = "toggle_move_intent_alt"
 	full_name = "Toggle Walk / Run"
 	category = "Movement"
 	hotkey_keys = list()
@@ -719,8 +731,8 @@
 	return TRUE
 
 /singleton/keybinding/radio
-	name = "radio"
-	full_name = "Radio"
+	name = RADIO_CHANNEL
+	full_name = "IC Radio (;)"
 	category = "Communication"
 	hotkey_keys = list("Y")
 	classic_keys = list("CtrlY")
@@ -728,7 +740,11 @@
 /singleton/keybinding/radio/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.open_keybound_chat(RADIO_CHANNEL)
+	if(!user.prefs.tgui_inputs)
+		winset(user, null, "command=[VERB_RADIO]")
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(RADIO_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
 	return TRUE
 
 /singleton/keybinding/whisper
@@ -742,12 +758,16 @@
 /singleton/keybinding/whisper/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.open_keybound_chat(WHISPER_CHANNEL)
+	if(!user.prefs.tgui_inputs)
+		winset(user, null, "command=[VERB_WHISPER]")
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(WHISPER_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
 	return TRUE
 
 /singleton/keybinding/looc
 	name = "looc"
-	full_name = "LOOC"
+	full_name = "Local Out Of Character Say (LOOC)"
 	category = "Communication"
 	hotkey_keys = list("L")
 	classic_keys = list("CtrlL")
@@ -755,7 +775,11 @@
 /singleton/keybinding/looc/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.open_keybound_chat(LOOC_CHANNEL)
+	if(!user.prefs.tgui_inputs)
+		winset(user, null, "command=[VERB_LOOC]")
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(LOOC_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
 	return TRUE
 
 /singleton/keybinding/toggle_input_focus
@@ -797,7 +821,7 @@
 	if(..())
 		return TRUE
 	user.reset_held_keys()
-	winset(user, null, "command=adminhelp")
+	user.adminhelp()
 	return TRUE
 
 /singleton/keybinding/byond_options
@@ -814,7 +838,7 @@
 	return TRUE
 
 /singleton/keybinding/screenshot
-	name = "screenshot"
+	name = "quick screenshot"
 	full_name = "Quick Screenshot"
 	category = "Client"
 	hotkey_keys = list("F2")
@@ -829,7 +853,7 @@
 	return TRUE
 
 /singleton/keybinding/screenshot_as
-	name = "screenshot_as"
+	name = "screenshot as"
 	full_name = "Save Screenshot As"
 	category = "Client"
 	hotkey_keys = list("ShiftF2")
@@ -870,22 +894,18 @@
 	return TRUE
 
 /singleton/keybinding/admin_say
-	name = "admin_say"
+	name = ADMIN_CHANNEL
 	full_name = "Admin Say"
 	category = "Admin"
 	hotkey_keys = list("F3", "F5")
 	classic_keys = list("F3", "F5")
 	admin_only = TRUE
 
-/singleton/keybinding/admin_say/down(client/user, turf/target, mouse_x, mouse_y)
-	if(..())
-		return TRUE
-	user.reset_held_keys()
-	winset(user, null, "command=asay")
-	return TRUE
+/singleton/keybinding/admin_say/can_use(client/user)
+	return ..() && (user.holder.rights & R_ADMIN)
 
 /singleton/keybinding/player_panel
-	name = "player_panel"
+	name = "player_panel_new"
 	full_name = "Player Panel"
 	category = "Admin"
 	hotkey_keys = list("F6")
