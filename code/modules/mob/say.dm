@@ -213,3 +213,8 @@
 		else
 			cleaned += segment
 	return cleaned
+
+/client/verb/radio(message as text)
+	set name = VERB_RADIO
+	set hidden = TRUE
+	mob.say_verb(";" + message)

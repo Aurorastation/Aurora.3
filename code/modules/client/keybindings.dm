@@ -62,258 +62,6 @@ ABSTRACT_TYPE(/singleton/keybinding)
 			return TRUE
 	return !client_action && (QDELETED(receiver) || receiver.focus != receiver)
 
-/client
-	var/hotkey_mode = FALSE
-	var/list/keybindings_by_key = list()
-	var/list/keys_held = list()
-	var/list/key_combos_held = list()
-	var/list/held_keybindings = list()
-	var/list/held_movement_keys = list()
-	var/pressed_movement_direction = 0
-	/// Last cardinal input used to resolve simultaneous movement keys.
-	VAR_PRIVATE/last_cardinal_direction = 0
-
-/client/proc/set_hotkey_mode(enabled)
-	reset_held_keys()
-	hotkey_mode = enabled
-	refresh_keybindings()
-	winset(src, null, enabled ? "mapwindow.map.focus=true" : "input.focus=true")
-
-/client/verb/configure_keybindings()
-	set hidden = TRUE
-	if(prefs && mob)
-		prefs.open_keybindings()
-		prefs.ui_interact(mob)
-		SStgui.update_uis(prefs)
-
-/client/proc/refresh_keybindings()
-	reset_held_keys()
-	keybindings_by_key = list()
-	if(!prefs)
-		return
-	if(prefs.initialize_keybindings() && prefs.path)
-		prefs.save_preferences()
-	for(var/id in GLOB.keybindings_by_name)
-		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
-		for(var/bound_key in prefs.get_keybinding_keys(binding, hotkey_mode))
-			LAZYADD(keybindings_by_key[normalize_keybinding_key(bound_key)], binding)
-	var/datum/tgui/hotkeys_ui = SStgui.get_open_ui(mob, GLOB.hotkeys_help)
-	hotkeys_ui?.send_update()
-
-/// Normalize browser and BYOND key names, including modifier-only combinations.
-/proc/normalize_keybinding_key(raw_key)
-	if(!istext(raw_key) || !length(raw_key) || length(raw_key) > 48)
-		return
-	var/key_name = lowertext(raw_key)
-	if(key_name == "control")
-		key_name = "ctrl"
-	var/prefix = ""
-	for(var/modifier in list("alt", "ctrl", "shift", "numpad"))
-		if(findtext(key_name, modifier, 1, length(modifier) + 1) == 1)
-			prefix += modifier
-			key_name = copytext(key_name, length(modifier) + 1)
-	var/static/list/aliases = list("backspace" = "back", "esc" = "escape", "home" = "northwest", "end" = "southwest", "pageup" = "northeast", "pagedown" = "southeast", "arrowup" = "north", "arrowdown" = "south", "arrowleft" = "west", "arrowright" = "east", " " = "space")
-	key_name = aliases[key_name] || key_name
-	var/static/regex/valid_key = regex(@"^([!-~]|f([1-9]|1[0-9]|2[0-4])|north|south|east|west|northeast|northwest|southeast|southwest|center|back|enter|return|space|tab|escape|delete|insert)$")
-	if((!length(key_name) && length(prefix) && prefix != "numpad") || valid_key.Find(key_name))
-		return prefix + key_name
-
-/client/verb/KeyDown(raw_key as text, mouse_x as num, mouse_y as num, view_x as num, view_y as num)
-	set hidden = TRUE
-	set instant = TRUE
-	if(!prefs || !mob || prefs.show_keybindings)
-		return
-	var/key_name = normalize_keybinding_key(raw_key)
-	if(!key_name || (key_name in keys_held))
-		return
-	// Plain text must reach the input bar before any gameplay bindings run.
-	if(!hotkey_mode && length(raw_key) == 1 && !keys_held["alt"] && !keys_held["ctrl"] && !keys_held["shift"])
-		winset(src, null, "input.focus=true;input.text=[url_encode(raw_key)]")
-		return
-	if(length(keys_held) >= MAX_HELD_KEYS)
-		release_keybinding(keys_held[1])
-	keys_held[key_name] = TRUE
-	if(key_name == "shift")
-		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, TRUE)
-	var/full_key = "[("alt" in keys_held) ? "alt" : ""][("ctrl" in keys_held) ? "ctrl" : ""][("shift" in keys_held) ? "shift" : ""]"
-	if(!(key_name in list("alt", "ctrl", "shift")))
-		full_key += key_name
-	key_combos_held[key_name] = full_key
-	var/list/click_data = get_keybinding_target(mouse_x, mouse_y, view_x, view_y)
-	var/datum/input_focus = mob.focus
-	for(var/singleton/keybinding/binding in keybindings_by_key[full_key])
-		if(!binding.can_use(src))
-			continue
-		LAZYADD(held_keybindings[key_name], binding)
-		var/handled = binding.down(src, click_data[1], click_data[2], click_data[3])
-		if(handled || !(key_name in keys_held))
-			break
-		if(binding.movement_direction)
-			held_movement_keys[key_name] = binding.movement_direction
-			pressed_movement_direction |= binding.movement_direction
-			break
-	if(!QDELETED(input_focus) && mob?.focus == input_focus)
-		input_focus.key_down(key_name, src, full_key)
-	if(length(keys_held) || pressed_movement_direction)
-		SSkeyboard_input.keyloop_clients |= src
-
-/client/verb/KeyUp(raw_key as text, mouse_x as num, mouse_y as num, view_x as num, view_y as num)
-	set hidden = TRUE
-	set instant = TRUE
-	var/key_name = normalize_keybinding_key(raw_key)
-	if(key_name)
-		var/list/click_data = get_keybinding_target(mouse_x, mouse_y, view_x, view_y)
-		release_keybinding(key_name, click_data[1])
-
-/client/proc/release_keybinding(key_name, turf/target)
-	if(!(key_name in keys_held))
-		return
-	keys_held -= key_name
-	if(key_name == "shift")
-		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, FALSE)
-	var/modifier = key_name in list("alt", "ctrl", "shift")
-	for(var/held_key in key_combos_held.Copy())
-		var/full_key = key_combos_held[held_key]
-		var/prefix = copytext(full_key, 1, length(full_key) - length(held_key) + 1)
-		if(held_key != key_name && !(modifier && findtext(prefix, key_name)))
-			continue
-		var/list/bindings = held_keybindings[held_key]
-		held_keybindings -= held_key
-		key_combos_held -= held_key
-		held_movement_keys -= held_key
-		for(var/singleton/keybinding/binding as anything in bindings)
-			binding.up(src, target)
-	var/datum/input_focus = mob?.focus
-	if(!QDELETED(input_focus))
-		input_focus.key_up(key_name, src)
-	if(!length(keys_held) && !pressed_movement_direction)
-		last_cardinal_direction = 0
-		SSkeyboard_input.keyloop_clients -= src
-
-/client/verb/reset_held_keys()
-	set hidden = TRUE
-	pressed_movement_direction = 0
-	last_cardinal_direction = 0
-	for(var/key_name in keys_held.Copy())
-		release_keybinding(key_name)
-	if(cursor_shift_held)
-		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, FALSE)
-	SSkeyboard_input.keyloop_clients -= src
-
-/client/proc/process_held_keys()
-	var/datum/input_focus = mob?.focus
-	if(QDELETED(input_focus))
-		reset_held_keys()
-		return
-	if(input_focus == mob && world.time < move_delay)
-		return
-	var/direction = pressed_movement_direction
-	pressed_movement_direction = 0
-	for(var/key_name in held_movement_keys)
-		direction |= held_movement_keys[key_name]
-	if((direction & NORTH) && (direction & SOUTH))
-		direction &= ~(NORTH | SOUTH)
-	if((direction & WEST) && (direction & EAST))
-		direction &= ~(WEST | EAST)
-	// Keep player input cardinal-only. Prefer the other axis when a second direction is pressed.
-	if(!(NSCOMPONENT(direction) && EWCOMPONENT(direction)))
-		last_cardinal_direction = direction
-	else
-		var/vertical = NSCOMPONENT(direction)
-		var/horizontal = EWCOMPONENT(direction)
-		if(last_cardinal_direction == vertical)
-			direction = horizontal
-		else if(last_cardinal_direction == horizontal)
-			direction = vertical
-		else
-			direction = pick(vertical, horizontal)
-			last_cardinal_direction = direction
-	input_focus.keyLoop(src, direction)
-	if(!length(keys_held) && !pressed_movement_direction)
-		SSkeyboard_input.keyloop_clients -= src
-
-/mob
-	/// Receives gameplay keyboard input. Changed through set_focus().
-	var/datum/focus
-
-/mob/proc/set_focus(datum/new_focus)
-	if(focus == new_focus)
-		return
-	client?.reset_held_keys()
-	if(focus && focus != src)
-		UnregisterSignal(focus, COMSIG_QDELETING)
-	focus = new_focus
-	if(focus && focus != src)
-		RegisterSignal(focus, COMSIG_QDELETING, PROC_REF(on_focus_deleted))
-
-/mob/proc/on_focus_deleted(datum/source)
-	SIGNAL_HANDLER
-	PRIVATE_PROC(TRUE)
-	set_focus(src)
-
-/datum/proc/key_down(key, client/user, full_key)
-	SEND_SIGNAL(src, COMSIG_INPUT_KEY_DOWN, key, user, full_key)
-
-/datum/proc/key_up(key, client/user)
-	SEND_SIGNAL(src, COMSIG_INPUT_KEY_UP, key, user)
-
-/datum/proc/keyLoop(client/user, direction)
-	return SEND_SIGNAL(src, COMSIG_INPUT_KEY_LOOP, user, direction) & COMSIG_KB_ACTIVATED
-
-/mob/keyLoop(client/user, direction)
-	if(..())
-		return TRUE
-	if(user.mob == src && direction && loc)
-		direction = user.client_dir(direction)
-		return user.Move(get_step(src, direction), direction)
-
-// Resolve cursor coordinates for bindings without introducing a global mouse helper.
-/client/proc/get_keybinding_target(mouse_x, mouse_y, width, height)
-	var/turf/origin = get_turf(eye)
-	if(!origin || width <= 0 || height <= 0)
-		return list(null, 0, 0)
-	var/list/view_size = getviewsize(view)
-	var/map_width = view_size[1] * world.icon_size
-	var/map_height = view_size[2] * world.icon_size
-	var/scale = min(width / map_width, height / map_height)
-	var/x = (mouse_x - (width - map_width * scale) / 2) / scale - map_width / 2 + world.icon_size / 2 + pixel_x + pixel_w
-	var/y = map_height / 2 - (mouse_y - (height - map_height * scale) / 2) / scale + world.icon_size / 2 - 1 + pixel_y + pixel_z
-	var/turf/target = locate(clamp(origin.x + FLOOR(x / world.icon_size, 1), 1, world.maxx), clamp(origin.y + FLOOR(y / world.icon_size, 1), 1, world.maxy), origin.z)
-	return list(target, MODULUS(x, world.icon_size), MODULUS(y, world.icon_size))
-
-/client/proc/open_keybound_chat(channel)
-	set waitfor = FALSE
-	reset_held_keys()
-	if(!mob || !prefs)
-		return
-	if(prefs.tgui_inputs)
-		winset(src, null, "command=[tgui_say_create_open_command(channel)]")
-		return
-	var/mob/speaker = mob
-	var/message = input(src, "Enter your message.", channel) as null|text
-	if(!length(message) || QDELETED(speaker) || mob != speaker)
-		return
-	tgui_say.delegate_speech(message, channel)
-
-SUBSYSTEM_DEF(keyboard_input)
-	name = "Keyboard Input"
-	flags = SS_TICKER | SS_NO_INIT
-	wait = 1
-	runlevels = RUNLEVEL_LOBBY | RUNLEVELS_DEFAULT
-	var/list/keyloop_clients = list()
-	var/list/currentrun = list()
-
-/datum/controller/subsystem/keyboard_input/fire(resumed)
-	if(!resumed)
-		currentrun = keyloop_clients.Copy()
-	while(length(currentrun))
-		var/client/user = currentrun[length(currentrun)]
-		currentrun.len--
-		if(!QDELETED(user))
-			user.process_held_keys()
-		if(MC_TICK_CHECK)
-			return
-
 /client/proc/keybind_drop_item()
 	var/cancelled = FALSE
 	SEND_SIGNAL(mob, COMSIG_INPUT_KEY_DROP, &cancelled)
@@ -356,10 +104,12 @@ SUBSYSTEM_DEF(keyboard_input)
 	/// Versioned modern/classic layouts stored in player preferences. Empty action lists explicitly unbind them.
 	var/list/keybinding_overrides = list()
 	var/show_keybindings = FALSE
+	var/list/key_bindings_by_key = list()
 
 /datum/preferences/proc/open_keybindings()
 	client.reset_held_keys()
 	show_keybindings = TRUE
+	client.update_special_keybinds()
 	hide_character_previews()
 
 /datum/preferences/proc/get_keybinding_keys(singleton/keybinding/binding, hotkeys)
@@ -378,12 +128,41 @@ SUBSYSTEM_DEF(keyboard_input)
 			saved = null
 	else
 		saved = keybinding_overrides
-	keybinding_overrides = list("version" = 2, "hotkeys" = list(), "classic" = list())
+	keybinding_overrides = list("version" = 3, "hotkeys" = list(), "classic" = list())
 	if(!islist(saved))
 		return
+	// Convert earlier action IDs only while loading saved preferences.
+	var/static/list/previous_ids = list(
+		"activate_inhand" = "self_activate",
+		"stop_pulling" = "pull",
+		"Say" = "say",
+		"OOC" = "ooc",
+		"Me" = "me",
+		"Radio" = "radio",
+		"Admin" = "admin_say",
+		"Upwards" = "move_up",
+		"Downwards" = "move_down",
+		"North" = "move_north",
+		"South" = "move_south",
+		"East" = "move_east",
+		"West" = "move_west",
+		"unequip_module" = "robot_unequip",
+		"module_one" = "robot_module_1",
+		"module_two" = "robot_module_2",
+		"module_three" = "robot_module_3",
+		"toggle_move_intent" = "hold_move_intent",
+		"toggle_move_intent_alt" = "toggle_move_intent",
+		"target_head_cycle" = "target_head",
+		"target_body_chest" = "target_chest",
+		"target_r_arm" = "target_right_arm",
+		"target_body_groin" = "target_groin",
+		"quick screenshot" = "screenshot",
+		"screenshot as" = "screenshot_as",
+		"player_panel_new" = "player_panel"
+	)
 	for(var/mode in list("hotkeys", "classic"))
 		// Migrate the original shared overrides into each independent layout once.
-		var/list/source_layout = saved["version"] == 2 ? saved[mode] : saved
+		var/list/source_layout = (saved["version"] in list(2, 3)) ? saved[mode] : saved
 		if(!islist(source_layout))
 			continue
 		var/list/layout = keybinding_overrides[mode]
@@ -391,15 +170,16 @@ SUBSYSTEM_DEF(keyboard_input)
 			var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 			if(!binding.can_edit)
 				continue
-			var/list/keys = sanitize_keybinding_keys(source_layout[id], TRUE)
+			var/saved_id = saved["version"] == 3 ? id : (previous_ids[id] || id)
+			var/list/keys = sanitize_keybinding_keys(source_layout[saved_id], TRUE)
 			if(islist(keys))
 				layout[id] = keys
 
 // Preserve known bindings and add new actions only where their defaults are available.
 /datum/preferences/proc/initialize_keybindings()
-	if(!islist(keybinding_overrides) || keybinding_overrides["version"] != 2)
+	var/changed = !islist(keybinding_overrides) || keybinding_overrides["version"] != 3
+	if(changed)
 		sanitize_keybinding_overrides()
-	var/changed = FALSE
 	var/list/conflicts = list()
 	for(var/mode in list("hotkeys", "classic"))
 		var/list/layout = keybinding_overrides[mode]
@@ -441,17 +221,17 @@ SUBSYSTEM_DEF(keyboard_input)
 	return TRUE
 
 /datum/preferences/proc/reset_keybindings(binding_id)
-	var/mode = client.hotkey_mode ? "hotkeys" : "classic"
+	var/mode = client.hotkeys ? "hotkeys" : "classic"
 	var/list/layout = keybinding_overrides[mode]
 	for(var/id in GLOB.keybindings_by_name)
 		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		if(!binding.can_edit || (binding_id && binding_id != id))
 			continue
-		var/list/default_keys = client.hotkey_mode ? binding.hotkey_keys : binding.classic_keys
+		var/list/default_keys = client.hotkeys ? binding.hotkey_keys : binding.classic_keys
 		layout[id] = default_keys ? default_keys.Copy() : list()
 
 /datum/preferences/proc/set_keybinding_keys(binding_id, list/keys)
-	var/list/layout = keybinding_overrides[client.hotkey_mode ? "hotkeys" : "classic"]
+	var/list/layout = keybinding_overrides[client.hotkeys ? "hotkeys" : "classic"]
 	layout[binding_id] = keys
 
 /datum/preferences/proc/sanitize_keybinding_keys(list/keys, truncate = FALSE)
@@ -479,7 +259,7 @@ SUBSYSTEM_DEF(keyboard_input)
 	for(var/id in GLOB.keybindings_by_name)
 		var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 		var/list/keys = list()
-		for(var/key in get_keybinding_keys(binding, client.hotkey_mode))
+		for(var/key in get_keybinding_keys(binding, client.hotkeys))
 			keys += format_keybinding_key(key)
 		bindings[id] = keys
 	return bindings
@@ -548,12 +328,50 @@ SUBSYSTEM_DEF(keyboard_input)
 	var/client/viewer = user.client
 	if(!viewer)
 		return list("hotkeys" = hotkeys)
-	var/list/bindings_by_key = viewer.keybindings_by_key.Copy()
+	var/list/bindings_by_key = viewer.prefs.key_bindings_by_key.Copy()
 	for(var/key in sortTim(bindings_by_key.Copy(), GLOBAL_PROC_REF(cmp_text_asc)))
 		var/list/binding_names = list()
-		for(var/singleton/keybinding/binding in bindings_by_key[key])
+		for(var/id in bindings_by_key[key])
+			var/singleton/keybinding/binding = GLOB.keybindings_by_name[id]
 			if(binding.can_use(viewer))
 				binding_names += list(list("name" = binding.full_name, "desc" = binding.description))
 		if(length(binding_names))
 			hotkeys += list(list("key" = format_keybinding_key(key), "bindings" = binding_names))
 	return list("hotkeys" = hotkeys)
+
+/client/verb/configure_keybindings()
+	set hidden = TRUE
+	if(prefs && mob)
+		prefs.open_keybindings()
+		prefs.ui_interact(mob)
+		SStgui.update_uis(prefs)
+
+
+/// Normalize browser and BYOND key names, including modifier-only combinations.
+/proc/normalize_keybinding_key(raw_key)
+	if(!istext(raw_key) || !length(raw_key) || length(raw_key) > 48)
+		return
+	var/key_name = lowertext(raw_key)
+	if(key_name == "control")
+		key_name = "ctrl"
+	var/prefix = ""
+	for(var/modifier in list("alt", "ctrl", "shift", "numpad"))
+		if(findtext(key_name, modifier, 1, length(modifier) + 1) == 1)
+			prefix += modifier
+			key_name = copytext(key_name, length(modifier) + 1)
+	var/static/list/aliases = list("backspace" = "back", "esc" = "escape", "home" = "northwest", "end" = "southwest", "pageup" = "northeast", "pagedown" = "southeast", "arrowup" = "north", "arrowdown" = "south", "arrowleft" = "west", "arrowright" = "east", " " = "space")
+	key_name = aliases[key_name] || key_name
+	var/static/regex/valid_key = regex(@"^([!-~]|f([1-9]|1[0-9]|2[0-4])|north|south|east|west|northeast|northwest|southeast|southwest|center|back|enter|return|space|tab|escape|delete|insert)$")
+	if((!length(key_name) && length(prefix) && prefix != "numpad") || valid_key.Find(key_name))
+		return prefix + key_name
+
+
+/// Inverts the active key bindings for keyboard dispatch and Hotkeys Help.
+/datum/preferences/proc/get_key_bindings_by_key(list/key_bindings)
+	var/list/output = list()
+	for(var/action in GLOB.keybindings_by_name)
+		var/singleton/keybinding/binding = GLOB.keybindings_by_name[action]
+		var/list/keys = binding.can_edit ? key_bindings[action] : (client.hotkeys ? binding.hotkey_keys : binding.classic_keys)
+		for(var/key in keys)
+			LAZYADD(output[format_keybinding_key(key)], action)
+	return output

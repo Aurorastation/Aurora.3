@@ -84,9 +84,12 @@
 /datum/tgui_say/proc/open(payload)
 	if(!payload?["channel"])
 		CRASH("No channel provided to an open TGUI-Say")
+	client.reset_held_keys()
 	window.send_message("context", list("holopadMode" = isAI(client?.mob)))
 	window_open = TRUE
-	if(!(payload["channel"] in list(OOC_CHANNEL, LOOC_CHANNEL)))
+	if(payload["channel"] in list(OOC_CHANNEL, LOOC_CHANNEL, ADMIN_CHANNEL))
+		stop_thinking()
+	else
 		start_thinking()
 	return TRUE
 

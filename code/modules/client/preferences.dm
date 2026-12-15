@@ -329,6 +329,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 /datum/preferences/ui_close(mob/user)
 	. = ..()
 	show_keybindings = FALSE
+	client?.update_special_keybinds()
 	show_character_slots = FALSE
 	character_setup_loading = FALSE
 	if(user?.client)
@@ -378,6 +379,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 		if("close_keybindings")
 			show_keybindings = FALSE
+			client?.update_special_keybinds()
 			return TRUE
 
 		if("set_keybindings", "reset_keybinds_to_defaults", "reset_all_keybinds")
@@ -397,7 +399,11 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 					to_chat(user, SPAN_WARNING("That key combination is unavailable."))
 					return TRUE
 				set_keybinding_keys(binding_id, keys)
-			client.refresh_keybindings()
+			client.reset_held_keys()
+			key_bindings_by_key = get_key_bindings_by_key(keybinding_overrides[client.hotkeys ? "hotkeys" : "classic"])
+			client.update_special_keybinds()
+			var/datum/tgui/hotkeys_ui = SStgui.get_open_ui(user, GLOB.hotkeys_help)
+			hotkeys_ui?.send_update()
 			save_preferences()
 			return TRUE
 
