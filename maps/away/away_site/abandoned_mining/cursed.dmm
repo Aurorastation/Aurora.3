@@ -772,7 +772,22 @@
 /turf/simulated/floor/tiled/yellow,
 /area/cursed/mineral_processing)
 "eFw" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = 8
+	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/machinery/airlock_sensor{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = -4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_cursed_front";
+	name = "airlock_horizon_deck_2_starboard_aft"
+	},
 /turf/simulated/floor,
 /area/cursed/eva_storage)
 "eID" = (
@@ -1249,6 +1264,15 @@
 	},
 /turf/simulated/floor/tiled/yellow,
 /area/cursed/storage)
+"hos" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_cursed_front";
+	name = "airlock_horizon_deck_2_starboard_aft"
+	},
+/turf/simulated/floor,
+/area/cursed/eva_storage)
 "huo" = (
 /obj/structure/table/stone/marble,
 /obj/item/toy/comic,
@@ -1486,6 +1510,17 @@
 	},
 /turf/simulated/floor,
 /area/cursed/hangar)
+"jkR" = (
+/obj/structure/machinery/access_button{
+	pixel_y = -21
+	},
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_cursed_front";
+	name = "airlock_horizon_deck_2_starboard_aft"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/cursed/eva_storage)
 "jlo" = (
 /obj/structure/railing/mapped{
 	dir = 4
@@ -1789,6 +1824,15 @@
 /turf/simulated/floor,
 /area/cursed/eva_storage)
 "kSw" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 1
+	},
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_cursed_front";
+	name = "airlock_horizon_deck_2_starboard_aft"
+	},
 /turf/simulated/floor,
 /area/cursed/eva_storage)
 "kVx" = (
@@ -2186,8 +2230,17 @@
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/mine)
 "mYo" = (
-/obj/effect/map_effect/airlock/s_to_n/long,
-/turf/simulated/wall,
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/access_button{
+	dir = 1;
+	pixel_y = 28
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_cursed_front";
+	name = "airlock_horizon_deck_2_starboard_aft"
+	},
+/turf/simulated/floor,
 /area/cursed/eva_storage)
 "mYB" = (
 /obj/structure/machinery/door/airlock/glass_mining{
@@ -3138,9 +3191,13 @@
 /turf/simulated/floor/wood,
 /area/cursed/living_area)
 "rMm" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light/small{
 	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_cursed_front";
+	name = "airlock_horizon_deck_2_starboard_aft"
 	},
 /turf/simulated/floor,
 /area/cursed/eva_storage)
@@ -33488,11 +33545,11 @@ mHz
 mHz
 mHz
 mHz
-mHz
+jkR
 rqz
 rqz
 rqz
-mYo
+rqz
 juT
 kNP
 nVe
@@ -33746,7 +33803,7 @@ mHz
 mHz
 dzr
 mHz
-kSw
+hos
 rMm
 eFw
 kSw
@@ -34007,7 +34064,7 @@ rqz
 eyW
 eyW
 rqz
-kNP
+mYo
 axE
 stt
 rqz

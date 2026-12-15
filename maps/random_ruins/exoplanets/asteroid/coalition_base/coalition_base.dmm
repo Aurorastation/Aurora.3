@@ -180,6 +180,12 @@
 /obj/item/trash/cigbutt,
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/telecomms)
+"dA" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 5
+	},
+/turf/simulated/wall/r_wall,
+/area/coalition_base/eva_prep)
 "dC" = (
 /obj/structure/barricade/wooden,
 /obj/effect/decal/cleanable/cobweb2{
@@ -338,8 +344,9 @@
 /turf/simulated/floor/plating,
 /area/coalition_base/engineering)
 "ha" = (
-/obj/structure/sign/flag/coalition,
-/obj/effect/map_effect/airlock/long/square,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 8
+	},
 /turf/simulated/wall/r_wall,
 /area/coalition_base/eva_prep)
 "hf" = (
@@ -354,6 +361,12 @@
 /obj/effect/decal/cleanable/blood/drip,
 /turf/simulated/floor/wood,
 /area/coalition_base/barracks)
+"hh" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/turf/simulated/wall/r_wall,
+/area/coalition_base/eva_prep)
 "hj" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/effect/decal/cleanable/dirt,
@@ -394,8 +407,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/telecomms)
 "hT" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/coalition_base/eva_prep)
 "hU" = (
@@ -839,12 +858,21 @@
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/armoury)
 "pq" = (
-/obj/effect/decal/cleanable/cobweb2{
-	icon_state = "cobweb1"
-	},
 /obj/structure/cable/yellow{
 	dir = 1;
 	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/airlock/external,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base_2";
+	name = null
+	},
+/obj/structure/machinery/access_button{
+	pixel_x = 31;
+	dir = 1;
+	pixel_y = -2
 	},
 /turf/simulated/floor/plating,
 /area/coalition_base/engineering)
@@ -863,6 +891,23 @@
 /obj/item/stock_parts/capacitor,
 /turf/simulated/floor/plating,
 /area/coalition_base/telecomms)
+"pV" = (
+/obj/structure/cable/yellow{
+	dir = 1;
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base_2";
+	name = null
+	},
+/obj/structure/machinery/access_button{
+	pixel_y = 9;
+	pixel_x = -29
+	},
+/turf/simulated/floor/plating,
+/area/coalition_base/engineering)
 "pY" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -875,6 +920,18 @@
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/telecomms)
 "qO" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = -4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/coalition_base/eva_prep)
@@ -1028,7 +1085,25 @@
 	},
 /turf/simulated/floor/tiled/freezer,
 /area/coalition_base/bathroom)
+"ty" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/turf/simulated/floor/plating,
+/area/coalition_base/eva_prep)
 "tF" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
 /turf/simulated/floor/plating,
 /area/coalition_base/eva_prep)
 "tT" = (
@@ -1123,6 +1198,12 @@
 /obj/item/material/ashtray/plastic,
 /turf/simulated/floor/lino,
 /area/coalition_base/lounge)
+"wj" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 6
+	},
+/turf/simulated/wall/r_wall,
+/area/coalition_base/eva_prep)
 "wn" = (
 /obj/effect/floor_decal/corner/brown/diagonal,
 /obj/effect/decal/cleanable/dirt,
@@ -1157,9 +1238,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/coalition_base/eva_prep)
 "wV" = (
-/obj/effect/map_effect/airlock/s_to_n,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 4
+	},
 /turf/simulated/wall/r_wall,
-/area/coalition_base/engineering)
+/area/coalition_base/eva_prep)
 "wZ" = (
 /obj/structure/machinery/alarm/west,
 /obj/effect/floor_decal/industrial/outline/emergency_closet,
@@ -1618,6 +1701,12 @@
 /obj/structure/sign/flag/coalition,
 /turf/simulated/wall/r_wall,
 /area/coalition_base/kitchen)
+"Ij" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 9
+	},
+/turf/simulated/wall/r_wall,
+/area/coalition_base/eva_prep)
 "Ik" = (
 /obj/item/ammo_casing/rifle/used,
 /obj/random/pottedplant,
@@ -1722,6 +1811,20 @@
 	},
 /turf/simulated/floor/wood,
 /area/coalition_base/barracks)
+"JA" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/structure/machinery/access_button{
+	pixel_x = 31;
+	dir = 1;
+	pixel_y = -2
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/coalition_base/eva_prep)
 "JH" = (
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 9
@@ -1788,6 +1891,21 @@
 /obj/structure/cable/yellow{
 	dir = 1;
 	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base_2";
+	name = null
+	},
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = 8
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = -4
 	},
 /turf/simulated/floor/plating,
 /area/coalition_base/engineering)
@@ -2180,6 +2298,22 @@
 	},
 /turf/simulated/floor/tiled,
 /area/coalition_base/hydroponics)
+"SR" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = 8
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
+/obj/structure/lattice/catwalk/indoor/grate,
+/turf/simulated/floor/plating,
+/area/coalition_base/eva_prep)
 "ST" = (
 /obj/structure/machinery/power/smes,
 /obj/structure/cable/yellow{
@@ -2383,6 +2517,20 @@
 /obj/structure/sign/flag/coalition/large/north,
 /turf/simulated/wall/r_wall,
 /area/coalition_base/lounge)
+"Yp" = (
+/obj/structure/machinery/access_button{
+	pixel_y = 9;
+	pixel_x = -29
+	},
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_asteroid_coalition_base";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/coalition_base/eva_prep)
 "YC" = (
 /obj/structure/railing/mapped,
 /obj/effect/decal/cleanable/generic,
@@ -2766,7 +2914,7 @@ KL
 KL
 DU
 DU
-wV
+DU
 NS
 xo
 NS
@@ -2796,7 +2944,7 @@ or
 FX
 hF
 hF
-Kt
+pV
 Kt
 pq
 LG
@@ -2940,10 +3088,10 @@ xy
 wZ
 wS
 ER
-sC
-sC
-sC
+wj
 ha
+dA
+bY
 dG
 rU
 rU
@@ -2972,9 +3120,9 @@ hM
 lf
 rB
 se
-tF
+Yp
 qO
-qO
+SR
 tF
 dG
 rU
@@ -3004,10 +3152,10 @@ vT
 Fu
 Iz
 bP
-tF
+ty
 hT
 hT
-tF
+JA
 rU
 rU
 rU
@@ -3036,10 +3184,10 @@ tj
 tj
 sC
 sC
+hh
+wV
+Ij
 sC
-sC
-sC
-bY
 dG
 rU
 rU
