@@ -32,7 +32,7 @@
 		"52.4 Raging Tides" = 'texts/lore_radio/tauceti/52.4_Raging_Tides.txt'
 	)
 
-	random_hailing_transmissions = 'texts/random_hailing_transmissions/megacorp/tau_ceti.txt'
+	random_radio_transmissions = 'texts/random_radio_transmissions/megacorp/tau_ceti.txt'
 
 /datum/space_sector/romanovich
 	name = SECTOR_ROMANOVICH

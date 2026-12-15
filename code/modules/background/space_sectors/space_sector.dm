@@ -36,18 +36,28 @@
 
 	return new /datum/lore_radio_broadcast(message, language)
 
-/datum/random_hailing_transmission
-	var/speaker = "Unknown"
+/datum/random_radio_transmission
+	var/speaker
 	var/message
-	var/datum/language/language = GLOB.all_languages[LANGUAGE_TCB]
+	var/datum/language/language
+	var/frequency
+	var/say_verb
 
-/datum/random_hailing_transmission/New(speaker, message, datum/language/language)
+/datum/random_radio_transmission/New(speaker = "Unknown", message, datum/language/language = GLOB.all_languages[LANGUAGE_TCB], frequency = HAIL_FREQ, say_verb = "says")
 	. = ..()
-	src.speaker = speaker
-	src.message = message
-	src.language = language
 
-/proc/parse_random_hailing_transmission(message)
+	if(speaker)
+		src.speaker = speaker
+	if(language)
+		src.language = language
+	if(frequency)
+		src.frequency = frequency
+	if(say_verb)
+		src.say_verb = say_verb
+
+	src.message = message
+
+/proc/parse_random_radio_transmission(message)
 	var/datum/language/language
 	var/static/language_tag = "\[LANGUAGE="
 	var/language_tag_start = findtext(message, language_tag)
@@ -76,6 +86,19 @@
 			if(speaker)
 				message = trim_left(copytext(message, 1, name_tag_start) + copytext(message, name_tag_end + 1))
 
+	var/frequency
+	var/static/frequency_tag = "\[FREQUENCY="
+	var/frequency_tag_start = findtext(message, frequency_tag)
+	if(frequency_tag_start)
+		var/frequency_name_start = frequency_tag_start + length(frequency_tag)
+		var/frequency_tag_end = findtext(message, "\]", frequency_name_start)
+
+		if(frequency_tag_end)
+			var/frequency_name = copytext(message, frequency_name_start, frequency_tag_end)
+			frequency = frequency_name
+			if(frequency)
+				message = trim_left(copytext(message, 1, frequency_tag_start) + copytext(message, frequency_tag_end + 1))
+
 	var/regex/italics_regex = regex("/(.*?)/")
 	message = replacetext(message, italics_regex, "<i>$1</i>")
 	if(findtext(message, "\[RANDOMNOTE\]"))
@@ -84,7 +107,7 @@
 			message = replacetext(message, "  ", " ")
 		message = trim(message)
 
-	return new /datum/random_hailing_transmission(speaker, message, language)
+	return new /datum/random_radio_transmission(speaker, message, language, frequency)
 
 /datum/space_sector
 	var/name
@@ -121,7 +144,7 @@
 	/// This gets converted into a formatted list after initialization like so: list(RADIO_BROADCASTS = list(/datum/lore_radio_broadcast), RADIO_NEXT_BROADCAST = world.time, RADIO_BROADCAST_INDEX = the entry in the list that will be broadcasted)
 	var/list/lore_radio_stations = null //what radio stations can be heard by the lore radio item here
 
-	var/list/random_hailing_transmissions = null
+	var/list/random_radio_transmissions = null
 
 	var/list/sector_lobby_art = null //if this is set, it will override the map lobby icons
 	var/sector_lobby_transitions = null //if this is set, it will override the map lobby transition
@@ -288,22 +311,20 @@
 				RADIO_BROADCAST_INDEX = rand(1, broadcast_length) // start randomly in the broadcast so it isn't in the same sequence every time
 			)
 
-	if(random_hailing_transmissions)
-		var/list/hailing_transmissions = file2list(random_hailing_transmissions)
+	if(random_radio_transmissions)
+		var/list/radio_transmissions = file2list(random_radio_transmissions)
 
 		var/text_transmission_index = 1
-		for(var/transmission in hailing_transmissions)
-			hailing_transmissions[text_transmission_index] = parse_random_hailing_transmission(transmission)
+		for(var/transmission in radio_transmissions)
+			radio_transmissions[text_transmission_index] = parse_random_radio_transmission(transmission)
 			text_transmission_index++
 
-		var/transmission_length = length(hailing_transmissions)
-		random_hailing_transmissions = list(
-			RADIO_BROADCASTS = hailing_transmissions,
-			RADIO_NEXT_BROADCAST = 0, // start ASAP
-			RADIO_BROADCAST_INDEX = rand(1, transmission_length) // start randomly in the broadcast so it isn't in the same sequence every time
+		random_radio_transmissions = list(
+			RADIO_BROADCASTS = radio_transmissions,
+			RADIO_NEXT_BROADCAST = 0 // start ASAP
 		)
 
-	if(length(lore_radio_stations) || random_hailing_transmissions)
+	if(length(lore_radio_stations) || random_radio_transmissions)
 		START_PROCESSING(SSprocessing, src)
 
 /datum/space_sector/Destroy(force)
@@ -311,6 +332,10 @@
 	return ..()
 
 /datum/space_sector/process(seconds_per_tick)
+	if(!length(random_radio_transmissions[RADIO_BROADCASTS]) && !length(lore_radio_stations))
+		STOP_PROCESSING(SSprocessing, src)
+		return
+
 	for(var/station in lore_radio_stations)
 		var/list/broadcast_info = lore_radio_stations[station]
 		if(world.time < broadcast_info[RADIO_NEXT_BROADCAST])
@@ -328,21 +353,23 @@
 			broadcast_info[RADIO_BROADCAST_INDEX]++
 			broadcast_info[RADIO_NEXT_BROADCAST] = world.time + (rand(10, 14) SECONDS) // otherwise, throw in a randomish delay (considering we're on SSprocessing, it'll uusssuaaalllyyy be about 2 seconds at minimum)
 
-	if(random_hailing_transmissions)
-		if(world.time < random_hailing_transmissions[RADIO_NEXT_BROADCAST])
+	if(random_radio_transmissions)
+		if(world.time < random_radio_transmissions[RADIO_NEXT_BROADCAST])
 			return
 
-		var/transmission_index = random_hailing_transmissions[RADIO_BROADCAST_INDEX]
-		var/datum/random_hailing_transmission/transmission = random_hailing_transmissions[RADIO_BROADCASTS][transmission_index]
+		var/list/available_transmissions = random_radio_transmissions[RADIO_BROADCASTS]
 
-		GLOB.global_announcer.autosay(transmission.message, transmission.speaker, "Hailing", transmission.language)
+		var/transmission_index = rand(1, length(available_transmissions))
+		var/datum/random_radio_transmission/transmission = available_transmissions[transmission_index]
 
-		if(transmission_index == length(random_hailing_transmissions[RADIO_BROADCASTS]))
-			random_hailing_transmissions[RADIO_BROADCAST_INDEX] = 1
-			random_hailing_transmissions[RADIO_NEXT_BROADCAST] = world.time + 30 SECONDS
+		GLOB.global_announcer.autosay(transmission.message, transmission.speaker, transmission.frequency, transmission.language, transmission.say_verb)
+		available_transmissions.Remove(transmission)
+
+		if(length(available_transmissions))
+			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(4, 10) MINUTES)
 		else
-			random_hailing_transmissions[RADIO_BROADCAST_INDEX]++
-			random_hailing_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(10, 14) SECONDS)
+			available_transmissions = null
+			QDEL_LIST(available_transmissions)
 
 /datum/space_sector/proc/get_chat_description()
 	return "<hr><div align='center'><hr1><B>Current Sector: [name]!</B></hr1><br><i>[description]</i><hr></div>"
