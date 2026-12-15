@@ -36,6 +36,56 @@
 
 	return new /datum/lore_radio_broadcast(message, language)
 
+/datum/random_hailing_transmission
+	var/speaker = "Unknown"
+	var/message
+	var/datum/language/language = GLOB.all_languages[LANGUAGE_TCB]
+
+/datum/random_hailing_transmission/New(speaker, message, datum/language/language)
+	. = ..()
+	src.speaker = speaker
+	src.message = message
+	src.language = language
+
+/proc/parse_random_hailing_transmission(message)
+	var/datum/language/language
+	var/static/language_tag = "\[LANGUAGE="
+	var/language_tag_start = findtext(message, language_tag)
+	if(language_tag_start)
+		var/language_name_start = language_tag_start + length(language_tag)
+		var/language_tag_end = findtext(message, "\]", language_name_start)
+
+		if(language_tag_end)
+			var/language_name = copytext(message, language_name_start, language_tag_end)
+			language = GLOB.all_languages[language_name]
+			if(language)
+				message = trim_left(copytext(message, 1, language_tag_start) + copytext(message, language_tag_end + 1))
+			else
+				log_error("Random radio transmission specifies unknown language '[language_name]': [message]")
+
+	var/speaker
+	var/static/name_tag = "\[SPEAKER="
+	var/name_tag_start = findtext(message, name_tag)
+	if(name_tag_start)
+		var/name_name_start = name_tag_start + length(name_tag)
+		var/name_tag_end = findtext(message, "\]", name_name_start)
+
+		if(name_tag_end)
+			var/speaker_name = copytext(message, name_name_start, name_tag_end)
+			speaker = speaker_name
+			if(speaker)
+				message = trim_left(copytext(message, 1, name_tag_start) + copytext(message, name_tag_end + 1))
+
+	var/regex/italics_regex = regex("/(.*?)/")
+	message = replacetext(message, italics_regex, "<i>$1</i>")
+	if(findtext(message, "\[RANDOMNOTE\]"))
+		message = replacetext(message, "\[RANDOMNOTE\]", " [pick("\u2669", "\u266A", "\u266B")] ")
+		while(findtext(message, "  "))
+			message = replacetext(message, "  ", " ")
+		message = trim(message)
+
+	return new /datum/random_hailing_transmission(speaker, message, language)
+
 /datum/space_sector
 	var/name
 	var/description
@@ -70,6 +120,8 @@
 	/// Broadcast lines may start with [LANGUAGE=Language Name]. Untagged lines are universally understood.
 	/// This gets converted into a formatted list after initialization like so: list(RADIO_BROADCASTS = list(/datum/lore_radio_broadcast), RADIO_NEXT_BROADCAST = world.time, RADIO_BROADCAST_INDEX = the entry in the list that will be broadcasted)
 	var/list/lore_radio_stations = null //what radio stations can be heard by the lore radio item here
+
+	var/list/random_hailing_transmissions = null
 
 	var/list/sector_lobby_art = null //if this is set, it will override the map lobby icons
 	var/sector_lobby_transitions = null //if this is set, it will override the map lobby transition
@@ -219,7 +271,7 @@
 		next_port_visit_string = days_calculated == 0 ? "Today" : days_calculated == 1 ? "in [days_calculated] day" : "in [days_calculated] days"
 
 	// For now, i've put processing to only happen if the sector has a radio station
-	// but if, in the future, you add more stuff for the processor to handle, feel free to move it out of the if block
+	// but if, in the future, you add more stuff for the processor to handle, feel free to move it out of the if block // it now does random radio transmissions too!
 	if(length(lore_radio_stations))
 		for(var/station in lore_radio_stations)
 			var/list/station_broadcasts = file2list(lore_radio_stations[station])
@@ -236,6 +288,22 @@
 				RADIO_BROADCAST_INDEX = rand(1, broadcast_length) // start randomly in the broadcast so it isn't in the same sequence every time
 			)
 
+	if(random_hailing_transmissions)
+		var/list/hailing_transmissions = file2list(random_hailing_transmissions)
+
+		var/text_transmission_index = 1
+		for(var/transmission in hailing_transmissions)
+			hailing_transmissions[text_transmission_index] = parse_random_hailing_transmission(transmission)
+			text_transmission_index++
+
+		var/transmission_length = length(hailing_transmissions)
+		random_hailing_transmissions = list(
+			RADIO_BROADCASTS = hailing_transmissions,
+			RADIO_NEXT_BROADCAST = 0, // start ASAP
+			RADIO_BROADCAST_INDEX = rand(1, transmission_length) // start randomly in the broadcast so it isn't in the same sequence every time
+		)
+
+	if(length(lore_radio_stations) || random_hailing_transmissions)
 		START_PROCESSING(SSprocessing, src)
 
 /datum/space_sector/Destroy(force)
@@ -259,6 +327,22 @@
 		else
 			broadcast_info[RADIO_BROADCAST_INDEX]++
 			broadcast_info[RADIO_NEXT_BROADCAST] = world.time + (rand(10, 14) SECONDS) // otherwise, throw in a randomish delay (considering we're on SSprocessing, it'll uusssuaaalllyyy be about 2 seconds at minimum)
+
+	if(random_hailing_transmissions)
+		if(world.time < random_hailing_transmissions[RADIO_NEXT_BROADCAST])
+			return
+
+		var/transmission_index = random_hailing_transmissions[RADIO_BROADCAST_INDEX]
+		var/datum/random_hailing_transmission/transmission = random_hailing_transmissions[RADIO_BROADCASTS][transmission_index]
+
+		GLOB.global_announcer.autosay(transmission.message, transmission.speaker, "Hailing", transmission.language)
+
+		if(transmission_index == length(random_hailing_transmissions[RADIO_BROADCASTS]))
+			random_hailing_transmissions[RADIO_BROADCAST_INDEX] = 1
+			random_hailing_transmissions[RADIO_NEXT_BROADCAST] = world.time + 30 SECONDS
+		else
+			random_hailing_transmissions[RADIO_BROADCAST_INDEX]++
+			random_hailing_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(10, 14) SECONDS)
 
 /datum/space_sector/proc/get_chat_description()
 	return "<hr><div align='center'><hr1><B>Current Sector: [name]!</B></hr1><br><i>[description]</i><hr></div>"
