@@ -177,6 +177,7 @@
 /singleton/flooring/snow
 	name = "snow"
 	desc = "Free snowmen, some assembly required."
+	force_material = MATERIAL_SNOW
 	icon = 'icons/turf/flooring/grass.dmi'
 	icon_base = "snow"
 	has_base_range = 2

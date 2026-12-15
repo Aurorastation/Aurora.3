@@ -804,3 +804,19 @@
 
 /turf/proc/IgniteTurf(power, fire_color)
 	return
+
+/// A snow-covered tile has enough loose material for one berm.
+/turf/var/fortification_snow_remaining = 5
+
+/turf/proc/is_fortification_snow()
+	return istype(src, /turf/simulated/floor/exoplanet/snow) || istype(src, /turf/simulated/floor/exoplanet/plating/snow) || istype(src, /turf/simulated/floor/snow) || istype(src, /turf/simulated/floor/plating/snow) || istype(src, /turf/unsimulated/floor/xmas)
+
+/turf/proc/is_fortification_fill()
+	if(is_fortification_snow())
+		return TRUE
+	if(istype(src, /turf/simulated/floor/beach/sand))
+		return TRUE
+	if(istype(src, /turf/simulated/floor/exoplanet))
+		var/turf/simulated/floor/exoplanet/terrain = src
+		return terrain.diggable && (istype(src, /turf/simulated/floor/exoplanet/desert) || istype(src, /turf/simulated/floor/exoplanet/grass) || istype(src, /turf/simulated/floor/exoplanet/dirt_konyang))
+	return FALSE
