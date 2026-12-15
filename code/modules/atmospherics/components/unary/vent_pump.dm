@@ -407,6 +407,26 @@
 			to_chat(user, SPAN_WARNING("You need more welding fuel to complete this task."))
 		return TRUE
 
+	if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
+		var/obj/item/multitool/MT = attacking_item
+		var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+		if(!istype(AC))
+			to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+			return
+
+		var/selection = tgui_alert(user, "Select the role of this vent. \n\"Regular\": cycles air normally, pressure/repressure. \n\"Out\": siphons contaminant gases when cycling-in.", "Air Vent Configuration", list("Cancel", "Out", "Regular"))
+		if(selection == "Cancel")
+			return
+
+		balloon_alert(user, "air vent linked")
+		unregister_radio(src, frequency)
+		frequency = AC.frequency
+		setup_radio()
+
+		if(selection == "Regular")
+			id_tag = "[AC.id_tag]_airpump_chamber"
+		else
+			id_tag = "[AC.id_tag]_pump_out_external"
 
 	else if(istype(attacking_item, /obj/item/melee/arm_blade))
 		if(!welded)

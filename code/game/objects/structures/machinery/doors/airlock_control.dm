@@ -128,9 +128,8 @@
 
 /obj/structure/machinery/door/airlock/proc/set_frequency(new_frequency)
 	SSradio.remove_object(src, frequency)
-	if(new_frequency)
-		frequency = new_frequency
-		radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
+	frequency = new_frequency
+	radio_connection = new_frequency ? SSradio.add_object(src, frequency, RADIO_AIRLOCK) : null
 
 // ------ Airlock sensor
 
@@ -208,9 +207,11 @@
 
 	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
 		on = !on
+		if(on)
+			previousPressure = null
 		update_icon()
 		balloon_alert(user, "panel [panel_open ? "opened" : "closed"]")
-		return
+		return TRUE
 
 	if(!panel_open)
 		balloon_alert(user, "you need the panel open first")
@@ -219,10 +220,20 @@
 	switch(buildstage)
 		if(1)
 			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
-				var/obj/item/multitool/MT = attacking_item
-				MT.set_buffer(src)
-				to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
-				return
+				var/obj/item/multitool/MT = user.get_active_hand()
+				if(isrobot(user))
+					var/mob/living/silicon/robot/R = user
+					MT = R.return_multitool()
+
+				var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+				if(!istype(AC))
+					to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+					return
+
+				balloon_alert(user, "airlock sensor linked")
+				set_frequency(AC.frequency)
+				master_tag = "[AC.id_tag]"
+				id_tag = "[AC.id_tag]_sensor_chamber"
 
 			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 				balloon_alert(user, "cables removed")
@@ -376,10 +387,28 @@
 	switch(buildstage)
 		if(1)
 			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
-				var/obj/item/multitool/MT = attacking_item
-				MT.set_buffer(src)
-				to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
-				return
+				var/obj/item/multitool/MT = user.get_active_hand()
+				if(isrobot(user))
+					var/mob/living/silicon/robot/R = user
+					MT = R.return_multitool()
+
+				var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+				if(!istype(AC))
+					to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+					return
+
+				var/selection = tgui_alert(user, "Select the side this button is located at.", "Access Button Configuration", list("Cancel", "Exterior", "Interior"))
+				if(selection == "Cancel")
+					return
+
+				if(selection == "Interior")
+					command = "cycle_interior"
+				else
+					command = "cycle_exterior"
+
+				balloon_alert(user, "access button linked")
+				set_frequency(AC.frequency)
+				master_tag = "[AC.id_tag]"
 
 			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 				balloon_alert(user, "cables removed")

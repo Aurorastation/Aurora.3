@@ -1,3 +1,5 @@
+#define DEVICE_CONTROL_RANGE 15 // vaguely the size of the viewpoint
+
 //base type for controllers of two-door systems
 /obj/structure/machinery/embedded_controller/radio/airlock
 	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
@@ -17,8 +19,8 @@
 	var/has_interior_sensor
 	var/has_exterior_sensor
 
-/obj/structure/machinery/embedded_controller/radio/airlock/Initialize(mapload, given_id_tag, given_frequency, given_tag_exterior_door, given_tag_interior_door, given_tag_airpump, given_tag_chamber_sensor)
-	. = ..()
+/obj/structure/machinery/embedded_controller/radio/airlock/Initialize(mapload, given_id_tag, given_frequency, given_tag_exterior_door, given_tag_interior_door, given_tag_airpump, given_tag_chamber_sensor, given_tag_exterior_sensor, given_tag_interior_sensor, defer_program = FALSE)
+	. = ..(mapload)
 	if(given_id_tag)
 		id_tag = given_id_tag
 	if(given_frequency)
@@ -31,7 +33,12 @@
 		tag_airpump = given_tag_airpump
 	if(given_tag_chamber_sensor)
 		tag_chamber_sensor = given_tag_chamber_sensor
-	program = new /datum/computer/file/embedded_program/airlock(src)
+	if(given_tag_exterior_sensor)
+		tag_exterior_sensor = given_tag_exterior_sensor
+	if(given_tag_interior_sensor)
+		tag_interior_sensor = given_tag_interior_sensor
+	if(!defer_program)
+		program = new /datum/computer/file/embedded_program/airlock(src)
 
 /obj/structure/machinery/embedded_controller/radio/airlock/attackby(obj/item/attacking_item, mob/user)
 	//Swiping ID on the access button
@@ -98,55 +105,79 @@
 	var/buildstage = 1
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/Initialize(mapload, dir, building = 0)
-	. = ..()
 	if(!building)
-		return
+		return ..()
 
+	// Defer program creation for player-built controllers and avoid forwarding dir/building as tag args
+	. = ..(mapload, null, null, null, null, null, null, null, null, TRUE)
 	if(dir)
-		src.set_dir(dir)
+		set_dir(dir)
 	deconstruction_protected = FALSE
 	on = FALSE
 	buildstage = 0
 	panel_open = TRUE
+	set_frequency(1380)
 	pixel_x = ((dir & (NORTH|SOUTH)) ? 0 : (dir == EAST ? 22 : -22))
 	pixel_y = ((dir & (NORTH|SOUTH)) ? (dir == NORTH ? 32 : -19) : 0)
 
+	assign_uid()
+	id_tag = "airlock_[rand(100000, 999999)]_[uid]"
+	tag_airpump = "[id_tag]_airpump_chamber"
+	tag_chamber_sensor = "[id_tag]_sensor_chamber"
+	tag_interior_sensor = "[id_tag]_sensor_interior"
+	tag_exterior_sensor = "[id_tag]_sensor_exterior"
+	tag_exterior_door = "[id_tag]_door_exterior"
+	tag_interior_door = "[id_tag]_door_interior"
+
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/attackby(obj/item/attacking_item, mob/user)
+	if(attacking_item.GetID())
+		return ..()
+
 	if(deconstruction_protected)
 		to_chat(user, SPAN_WARNING("You cannot seem to get past the anti-tampering protections of this device!"))
 		return ..()
 
 	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
+		// default_deconstruction_screwdriver() handles the "panel_open" on/off
 		on = !on
 		update_icon()
 		balloon_alert(user, "panel [panel_open ? "opened" : "closed"]")
-		return
+		SStgui.update_uis(src)
+		return TRUE
 
 	if(!panel_open)
-		balloon_alert(user, "you need the panel open first")
+		balloon_alert(user, "you need the panel open first!")
 		return ..()
 
 	switch(buildstage)
 		if(1)
+
 			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
 				var/obj/item/multitool/MT = attacking_item
 				MT.set_buffer(src)
 				to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
-				return
+				return TRUE
 
-			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
+			if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
+				if(program)
+					program.unset_master()
+					QDEL_NULL(program)
+				on = FALSE
+				update_icon()
 				balloon_alert(user, "cables removed")
-				new/obj/item/stack/cable_coil(get_turf(src), 5)
+				new /obj/item/stack/cable_coil(get_turf(src), 5)
 				playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
 				buildstage = 0
-				return
+				SStgui.update_uis(src)
+				return TRUE
 
 		if(0)
 			if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
 				var/obj/item/stack/cable_coil/C = attacking_item
-				if (C.use(5))
+				if(C.use(5))
 					balloon_alert(user, "cables inserted")
 					buildstage = 1
+					SStgui.update_uis(src)
 				else
 					balloon_alert(user, "insufficient cables, at least 5 needed")
 				return TRUE
@@ -161,16 +192,96 @@
 
 	return ..()
 
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/proc/get_linked_components()
+	var/list/links = list(
+		"interior_door" = list(),
+		"exterior_door" = list(),
+		"chamber_pump" = list(),
+		"chamber_sensor" = list(),
+		"interior_sensor" = list(),
+		"exterior_sensor" = list()
+	)
+	if(!radio_connection)
+		return links
+
+	var/turf/controller_turf = get_turf(src)
+	if(!controller_turf)
+		return links
+
+	var/list/candidates = list()
+	if(radio_connection.devices[RADIO_AIRLOCK])
+		candidates += radio_connection.devices[RADIO_AIRLOCK]
+	if(radio_connection.devices[RADIO_DEFAULT])
+		candidates += radio_connection.devices[RADIO_DEFAULT]
+
+	for(var/obj/device in candidates)
+		if(device == src || QDELETED(device))
+			continue
+
+		var/turf/device_turf = get_turf(device)
+		if(!device_turf || device_turf.z != controller_turf.z || get_dist(controller_turf, device_turf) > DEVICE_CONTROL_RANGE)
+			continue
+
+		if(istype(device, /obj/structure/machinery/door/airlock))
+			var/obj/structure/machinery/door/airlock/door = device
+			if(door.id_tag == tag_interior_door)
+				links["interior_door"] += door
+			else if(door.id_tag == tag_exterior_door)
+				links["exterior_door"] += door
+
+		else if(istype(device, /obj/structure/machinery/atmospherics/unary/vent_pump))
+			var/obj/structure/machinery/atmospherics/unary/vent_pump/pump = device
+			if(pump.id_tag == tag_airpump)
+				links["chamber_pump"] += pump
+
+		else if(istype(device, /obj/structure/machinery/airlock_sensor))
+			var/obj/structure/machinery/airlock_sensor/sensor = device
+			if(sensor.id_tag == tag_chamber_sensor)
+				links["chamber_sensor"] += sensor
+			else if(sensor.id_tag == tag_interior_sensor)
+				links["interior_sensor"] += sensor
+			else if(sensor.id_tag == tag_exterior_sensor)
+				links["exterior_sensor"] += sensor
+
+	return links
+
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=330)
+		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=360)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_data(mob/user)
 	var/list/data = list()
 
 	data["controller_powered"] = !(stat & NOPOWER)
+	data["setup_mode"] = !deconstruction_protected && !program
+
+	if(!deconstruction_protected && !program)
+		var/list/links = get_linked_components()
+		var/list/component_links = list()
+		for(var/slot in links)
+			var/list/slot_devices = links[slot]
+			var/obj/first_device = length(slot_devices) ? slot_devices[1] : null
+			var/sensor_online = TRUE
+			if(istype(first_device, /obj/structure/machinery/airlock_sensor))
+				var/obj/structure/machinery/airlock_sensor/sensor = first_device
+				sensor_online = sensor.on && !sensor.panel_open
+			component_links[slot] = list(
+				"linked" = length(slot_devices) > 0,
+				"count" = length(slot_devices),
+				"name" = first_device ? first_device.name : null,
+				"online" = sensor_online
+			)
+
+		var/required_linked = length(links["interior_door"]) && length(links["exterior_door"]) && length(links["chamber_pump"]) && length(links["chamber_sensor"])
+		data["setup_available"] = (buildstage == 1)
+		data["ready_to_activate"] = (buildstage == 1 && !!required_linked)
+		data["component_links"] = component_links
+		data["id_tag"] = id_tag
+		data["frequency"] = frequency
+		return data
+
 	data["chamber_pressure"] = round(program.memory["chamber_sensor_pressure"])
 	data["cycle_status"] = program.memory["cycle_status"]
 	data["exterior_door_state"] = program.memory["exterior_status"]["state"]
@@ -189,9 +300,33 @@
 	if(.)
 		return
 
+	if(action == "refresh")
+		SStgui.update_uis(src)
+		return TRUE
+
+	if(action == "finish_setup")
+		if(program || deconstruction_protected || buildstage != 1)
+			return TRUE
+
+		var/list/links = get_linked_components()
+		if(!length(links["interior_door"]) || !length(links["exterior_door"]) || !length(links["chamber_pump"]) || !length(links["chamber_sensor"]))
+			return TRUE
+
+		for(var/slot in list("chamber_sensor", "interior_sensor", "exterior_sensor"))
+			for(var/obj/structure/machinery/airlock_sensor/sensor in links[slot])
+				sensor.previousPressure = null
+
+		has_interior_sensor = length(links["interior_sensor"]) > 0
+		has_exterior_sensor = length(links["exterior_sensor"]) > 0
+		program = new /datum/computer/file/embedded_program/airlock(src)
+		update_icon()
+		SStgui.update_uis(src)
+		return TRUE
+
 	if(action == "command")
 		var/command_name = sanitize(params["command"])
-		program.receive_user_command(command_name)
+		if(program)
+			program.receive_user_command(command_name)
 
 //Access controller for door control - used in virology and the like
 /obj/structure/machinery/embedded_controller/radio/airlock/access_controller
@@ -237,3 +372,5 @@
 	if(action == "command")
 		var/command_name = sanitize(params["command"])
 		program.receive_user_command(command_name)
+
+#undef DEVICE_CONTROL_RANGE
