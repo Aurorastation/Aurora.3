@@ -20,6 +20,7 @@ import { TabbedMenu } from './TabbedMenu';
 
 type PreferencesMenuData = {
   can_save: boolean;
+  hotkeys: BooleanLike;
   keybindings: Record<string, string[]>;
 };
 
@@ -28,6 +29,7 @@ type Keybinding = {
   description?: string;
   can_edit: BooleanLike;
   default?: string[];
+  classic_default?: string[];
 };
 
 type Keybindings = Record<string, Record<string, Keybinding>>;
@@ -152,6 +154,7 @@ class KeybindingButton extends Component<{
     return (
       this.props.typingHotkey !== nextProps.typingHotkey ||
       this.props.disabled !== nextProps.disabled ||
+      this.props.defaults !== nextProps.defaults ||
       this.props.currentHotkey !== nextProps.currentHotkey
     );
   }
@@ -254,6 +257,7 @@ function getKeybindingNodes(
   getTypingHotkey: (keybindingId: string, slot: number) => string | undefined,
   getKeybindingOnClick: (keybindingId: string, slot: number) => () => void,
   canSave: boolean,
+  hotkeys: BooleanLike,
 ) {
   return sortKeybindings(Object.entries(input))
     .map(([keybindingId, keybinding]) => {
@@ -284,7 +288,9 @@ function getKeybindingNodes(
                   currentHotkey={keys[key]}
                   typingHotkey={getTypingHotkey(keybindingId, key)}
                   onClick={getKeybindingOnClick(keybindingId, key)}
-                  defaults={keybinding.default}
+                  defaults={
+                    hotkeys ? keybinding.default : keybinding.classic_default
+                  }
                 />
               </Stack.Item>
             ))}
@@ -532,6 +538,7 @@ export class KeybindingsPage extends Component<any, KeybindingsPageState> {
                       this.getTypingHotkey.bind(this),
                       this.getKeybindingOnClick.bind(this),
                       data.can_save,
+                      data.hotkeys,
                     ),
                   ];
                 },

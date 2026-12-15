@@ -18,3 +18,4 @@ changes:
   - qol: "Gun special actions now default to Space, with Shift+Space switching firing modes, matching Shiptest. Ctrl+Space continues to toggle gun safety."
   - refactor: "Organized keybindings into tgstation-style categories with shared names and weights."
   - qol: "Added configurable Aghost, build mode, stealth, deadchat, deadmin, and readmin shortcuts using tgstation and Shiptest defaults where available. Build mode defaults to F7; Admin PM defaults to Ctrl+F7. Existing saved assignments are preserved."
+  - qol: "Added configurable storyteller shortcuts for panels, narration, screen text, command reports, landing restrictions, Hivenet echoes, and explosions. These start unbound; storytellers can also use the shared F7 build-mode shortcut."

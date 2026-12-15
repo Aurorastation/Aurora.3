@@ -3,6 +3,14 @@ ABSTRACT_TYPE(/singleton/keybinding/admin)
 	weight = WEIGHT_ADMIN
 	admin_only = TRUE
 
+ABSTRACT_TYPE(/singleton/keybinding/storyteller)
+	category = CATEGORY_STORYTELLER
+	weight = WEIGHT_DEAD
+	hotkey_keys = list()
+
+/singleton/keybinding/storyteller/can_use(client/user)
+	return ..() && isstoryteller(user.mob)
+
 ABSTRACT_TYPE(/singleton/keybinding/client)
 	category = CATEGORY_CLIENT
 	weight = WEIGHT_HIGHEST
@@ -943,14 +951,19 @@ ABSTRACT_TYPE(/singleton/keybinding/carbon)
 	full_name = "Toggle Buildmode Self"
 	description = "Toggles buildmode"
 	hotkey_keys = list("F7")
+	admin_only = FALSE
 
 /singleton/keybinding/admin/toggle_buildmode_self/can_use(client/user)
-	return ..() && (/client/proc/togglebuildmodeself in user.verbs)
+	return ..() && (isstoryteller(user.mob) || (user.holder && (/client/proc/togglebuildmodeself in user.verbs)))
 
 /singleton/keybinding/admin/toggle_buildmode_self/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
 		return TRUE
-	user.togglebuildmodeself()
+	if(isstoryteller(user.mob))
+		var/mob/abstract/ghost/storyteller/storyteller = user.mob
+		storyteller.toggle_build_mode()
+	else
+		user.togglebuildmodeself()
 	return TRUE
 
 /singleton/keybinding/admin/stealthmode
@@ -1009,4 +1022,124 @@ ABSTRACT_TYPE(/singleton/keybinding/carbon)
 	if(..())
 		return TRUE
 	user.readmin_self()
+	return TRUE
+
+/singleton/keybinding/storyteller/storyteller_panel
+	name = "storyteller_panel"
+	full_name = "Storyteller Panel"
+	description = "Open the object, turf, and mob creation panel."
+
+/singleton/keybinding/storyteller/storyteller_panel/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.storyteller_panel()
+	return TRUE
+
+/singleton/keybinding/storyteller/odyssey_panel
+	name = "storyteller_odyssey_panel"
+	full_name = "Odyssey Panel"
+	description = "Open the Odyssey round controls."
+
+/singleton/keybinding/storyteller/odyssey_panel/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.odyssey_panel()
+	return TRUE
+
+/singleton/keybinding/storyteller/open_narrate_panel
+	name = "storyteller_narrate_panel"
+	full_name = "Narrate Panel"
+	description = "Open the narration panel."
+
+/singleton/keybinding/storyteller/open_narrate_panel/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.open_narrate_panel()
+	return TRUE
+
+/singleton/keybinding/storyteller/direct_narrate
+	name = "storyteller_direct_narrate"
+	full_name = "Direct Narrate"
+	description = "Choose a player to receive a narration message."
+
+/singleton/keybinding/storyteller/direct_narrate/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.storyteller_direct_narrate()
+	return TRUE
+
+/singleton/keybinding/storyteller/local_screen_text
+	name = "storyteller_local_screen_text"
+	full_name = "Local Screen Text"
+	description = "Send screen text to nearby players."
+
+/singleton/keybinding/storyteller/local_screen_text/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.local_screen_text()
+	return TRUE
+
+/singleton/keybinding/storyteller/global_screen_text
+	name = "storyteller_global_screen_text"
+	full_name = "Global Screen Text"
+	description = "Send screen text to all players."
+
+/singleton/keybinding/storyteller/global_screen_text/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.global_screen_text()
+	return TRUE
+
+/singleton/keybinding/storyteller/command_report
+	name = "storyteller_command_report"
+	full_name = "Create Command Report"
+	description = "Write a command report for communication consoles."
+
+/singleton/keybinding/storyteller/command_report/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.command_report()
+	return TRUE
+
+/singleton/keybinding/storyteller/send_odyssey_message
+	name = "storyteller_send_odyssey_message"
+	full_name = "Unrestrict Away Site Landing"
+	description = "Send a report and lift the away site landing restrictions."
+
+/singleton/keybinding/storyteller/send_odyssey_message/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.send_odyssey_message()
+	return TRUE
+
+/singleton/keybinding/storyteller/switch_hivenet_echoes
+	name = "storyteller_switch_hivenet_echoes"
+	full_name = "Switch Off/On Hivenet Echoes"
+	description = "Toggle whether Vaurcae hear echoes of the greater Hivenet."
+
+/singleton/keybinding/storyteller/switch_hivenet_echoes/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.SwitchHivenetEchoes()
+	return TRUE
+
+/singleton/keybinding/storyteller/create_explosion
+	name = "storyteller_create_explosion"
+	full_name = "Create Explosion"
+	description = "Create an explosion at your current location."
+
+/singleton/keybinding/storyteller/create_explosion/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	var/mob/abstract/ghost/storyteller/storyteller = user.mob
+	storyteller.create_explosion()
 	return TRUE

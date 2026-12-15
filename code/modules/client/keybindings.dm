@@ -265,6 +265,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 			"description" = binding.description,
 			"can_edit" = binding.can_edit,
 			"default" = binding.hotkey_keys || list(),
+			"classic_default" = binding.classic_keys || list(),
 		)
 	var/filename = "data/keybindings.json"
 	fdel(filename)
