@@ -1,3 +1,3 @@
-[FREQUENCY=Hailing][SPEAKER=Huginn][LANGUAGE=Ceti Basic][ACCENT=BSL][VERB=states]Hello, I am doing traffic control today.
-[FREQUENCY=Common][SPEAKER=Muginn][LANGUAGE=Encoded Audio Language][ACCENT=BSL][VERB=says]I'm still doing traffic control.
-[FREQUENCY=Entertainment][SPEAKER=Tuginn][LANGUAGE=Sol Common][ACCENT=BSL][VERB=shouts]Now I've stopped doing traffic control.
+[FREQUENCY=Hailing][SPEAKER=Huginn][LANGUAGE=Ceti Basic][VERB=states]Hello, I am doing traffic control today.
+[FREQUENCY=Common][SPEAKER=Muginn][LANGUAGE=Encoded Audio Language][VERB=says]I'm still doing traffic control.
+[FREQUENCY=Entertainment][SPEAKER=Tuginn][LANGUAGE=Sol Common][VERB=shouts]Now I've stopped doing traffic control.

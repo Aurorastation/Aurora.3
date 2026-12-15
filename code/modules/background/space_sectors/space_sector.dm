@@ -57,6 +57,7 @@
 
 	src.message = message
 
+// this is uggo af & repetitive - i might scrap it at some point if/when i try to add passive npc overmap ships
 /proc/parse_random_radio_transmission(message)
 	var/datum/language/language
 	var/static/language_tag = "\[LANGUAGE="
@@ -98,6 +99,19 @@
 			frequency = frequency_name
 			if(frequency)
 				message = trim_left(copytext(message, 1, frequency_tag_start) + copytext(message, frequency_tag_end + 1))
+
+	var/say_verb
+	var/static/verb_tag = "\[VERB="
+	var/verb_tag_start = findtext(message, verb_tag)
+	if(verb_tag_start)
+		var/verb_name_start = verb_tag_start + length(verb_tag)
+		var/verb_tag_end = findtext(message, "\]", verb_name_start)
+
+		if(verb_tag_end)
+			var/verb_name = copytext(message, verb_name_start, verb_tag_end)
+			say_verb = verb_name
+			if(say_verb)
+				message = trim_left(copytext(message, 1, verb_tag_start) + copytext(message, verb_tag_end + 1))
 
 	var/regex/italics_regex = regex("/(.*?)/")
 	message = replacetext(message, italics_regex, "<i>$1</i>")
@@ -332,7 +346,8 @@
 	return ..()
 
 /datum/space_sector/process(seconds_per_tick)
-	if(!length(random_radio_transmissions[RADIO_BROADCASTS]) && !length(lore_radio_stations))
+	if(!length(lore_radio_stations) && (!random_radio_transmissions || !length(random_radio_transmissions[RADIO_BROADCASTS])))
+		to_world("no lore radio stations or random radio transmissions: stopping processing.")
 		STOP_PROCESSING(SSprocessing, src)
 		return
 
@@ -363,13 +378,13 @@
 		var/datum/random_radio_transmission/transmission = available_transmissions[transmission_index]
 
 		GLOB.global_announcer.autosay(transmission.message, transmission.speaker, transmission.frequency, transmission.language, transmission.say_verb)
-		available_transmissions.Remove(transmission)
+		available_transmissions -= transmission // remove transmissions once they are used, to avoid duplicate traffic control instructions/similar
 
 		if(length(available_transmissions))
-			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(4, 10) MINUTES)
-		else
-			available_transmissions = null
+			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(5, 10) MINUTES) // don't want to spam Hailing
+		else // clean up, once all available transmissions have been removed from the list
 			QDEL_LIST(available_transmissions)
+			random_radio_transmissions = null
 
 /datum/space_sector/proc/get_chat_description()
 	return "<hr><div align='center'><hr1><B>Current Sector: [name]!</B></hr1><br><i>[description]</i><hr></div>"
