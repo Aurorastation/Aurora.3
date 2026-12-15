@@ -42,7 +42,7 @@ No changes.
   This section helps link PRs to issue to resolve them or mentions other PRs that might be blocking this PR.
 	Replace the "No mentions of issues or other PRs." with one or multiple of the following:
 
-- This PR fixes issue >Link to issue<
+- This PR fixes >Link to issue<
 
 - This PR is blocked by >Link to pull request<
 
