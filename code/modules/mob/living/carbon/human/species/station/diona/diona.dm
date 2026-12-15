@@ -70,7 +70,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	pain_item_drop_cry = list("creaks loudly and ", "rustles erratically and ", "twitches for a moment and ")
 
 	natural_armor = list(
-		MELEE = ARMOR_MELEE_MEDIUM
+		MELEE = ARMOR_MELEE_STEEL
 	)
 
 	pain_mod = 0.5

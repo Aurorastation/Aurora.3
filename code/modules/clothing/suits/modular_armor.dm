@@ -12,6 +12,78 @@
 	pockets = null
 	movement_sounds = SFX_LIGHT_ARMOUR_FOOTSTEPS
 	movement_sound_volume = 10
+	/// The armor plate connected to this carrier. No plate stacking for you!
+	var/obj/item/armor_plate/plate
+
+/obj/item/clothing/suit/armor/carrier/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+	if(plate)
+		examine_armor_plate(user)
+	else
+		. += SPAN_NOTICE("It does not have an armour plate slotted in.")
+
+/obj/item/clothing/suit/armor/carrier/proc/examine_armor_plate(mob/user)
+	if(!plate)
+		return
+	if(plate.plate_flags & ARMOUR_PLATE_BROKEN)
+		. += SPAN_DANGER("The [SPAN_DANGER("[plate]")] is [SPAN_BOLD("SHATTERED")] and will not provide any protection!")
+	else
+		. += SPAN_NOTICE("The [SPAN_NOTICE("[plate]")] looks to be [get_armor_plate_status(plate.get_integrity())].")
+
+/obj/item/clothing/suit/armor/carrier/proc/get_armor_plate_status(integrity_percentage)
+	switch(integrity_percentage)
+		if(0 to 25)
+			return "significantly damaged"
+		if(26 to 50)
+			return "damaged"
+		if(51 to 75)
+			return "moderately damaged"
+		if(76 to 100)
+			return "in good condition"
+
+/obj/item/clothing/suit/armor/carrier/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += SPAN_NOTICE("<b>Alt-Click</b> to remove the armour plate.")
+
+/obj/item/clothing/suit/armor/carrier/attackby(obj/item/attacking_item, mob/user)
+	..()
+	if(istype(attacking_item, /obj/item/armor_plate))
+		var/obj/item/armor_plate/new_plate = attacking_item
+		if(istype(plate))
+			remove_plate(user)
+		add_plate(new_plate, user)
+
+/obj/item/clothing/suit/armor/carrier/proc/remove_plate(mob/living/carbon/human/user)
+	if(user)
+		user.visible_message(SPAN_NOTICE("[user] starts shuffling the plate out of [user.get_pronoun("his")] [src]..."), SPAN_NOTICE("You start shuffling the plate out of your [src]."))
+		if(!do_after(user, 3 SECONDS))
+			return
+		user.put_in_hands(plate)
+		user.visible_message(SPAN_NOTICE("[user] removes \the [plate] from [user.get_pronoun("his")] [src]."), SPAN_NOTICE("You remove \the [plate] from your [src]."))
+	else
+		plate.forceMove(get_turf(loc))
+	plate = null
+
+/obj/item/clothing/suit/armor/carrier/proc/add_plate(obj/item/armor_plate/new_plate, mob/living/carbon/human/user)
+	if(!istype(new_plate))
+		return
+
+	if(user)
+		user.visible_message(SPAN_NOTICE("[user] starts slotting \the [new_plate] into \the [user.get_pronoun("his")] [src]..."), SPAN_NOTICE("You start slotting \the [new_plate] into your [src]..."))
+		if(!do_after(user, 2 SECONDS))
+			return
+		user.visible_message(SPAN_NOTICE("[user] slots \the [new_plate] into [user.get_pronoun("his")] [src]"), SPAN_NOTICE("You slot \the [new_plate] into your [src]."))
+		user.drop_from_inventory(new_plate)
+	plate = new_plate
+	plate.forceMove(src)
+
+/obj/item/clothing/suit/armor/carrier/AltClick(mob/user)
+	. = ..()
+	if(plate)
+		remove_plate(user)
+
+/obj/item/clothing/suit/armor/carrier/get_armor_component(obj/item/organ/external/def_zone)
+	return plate ? plate.GetComponent(/datum/component/armor) : ..()
 
 /obj/item/clothing/suit/armor/carrier/dominia
 	name = "imperial army flak vest"
@@ -21,10 +93,10 @@
 	much to the dismay of officers."
 	icon_state = "dom_carrier"
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_KEVLAR,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 
@@ -176,10 +248,10 @@
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
 	w_class = WEIGHT_CLASS_NORMAL
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_KEVLAR,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 
@@ -213,9 +285,9 @@
 	icon_state = "plate_ballistic"
 	item_state = "plate_ballistic"
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_RIFLE,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_FULL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
@@ -227,9 +299,9 @@
 	icon_state = "plate_riot"
 	item_state = "plate_riot"
 	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_PLASTITANIUM,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
@@ -241,9 +313,9 @@
 	icon_state = "plate_ablative"
 	item_state = "plate_ablative"
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MAJOR,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_HIGH_HEAT,
 		ENERGY = ARMOR_ENERGY_RESISTANT
 	)
 	slowdown = 0.2
@@ -255,10 +327,10 @@
 	icon_state = "plate_military"
 	item_state = "plate_military"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 	slowdown = 0.2
@@ -270,10 +342,10 @@
 	icon_state = "plate_heavy"
 	item_state = "plate_heavy"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 	slowdown = 0.2
@@ -313,10 +385,10 @@
 	item_state = "tcaf_plate"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 	slowdown = 0.2
@@ -331,10 +403,10 @@
 	icon_state = "tcaf_plate_light"
 	item_state = "tcaf_plate_light"
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_KEVLAR,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	slowdown = 0
@@ -345,9 +417,9 @@
 	icon_state = "lancer_plate"
 	item_state = "lancer_plate"
 	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_PLASTITANIUM,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_RESISTANT,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
@@ -413,10 +485,10 @@
 	icon_state = "plate_sec_heavy"
 	item_state = "plate_sec_heavy"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_MEDIUM,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	slowdown = 0.2
@@ -460,10 +532,10 @@
 	icon_state = "helm_sec_heavy"
 	item_state = "helm_sec_heavy"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_MEDIUM,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
@@ -475,10 +547,10 @@
 	icon_state = "helm_military"
 	item_state = "helm_military"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_MEDIUM,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
@@ -492,10 +564,10 @@
 	icon_state = "dom_helmet"
 	item_state = "dom_helmet"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_MEDIUM,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
@@ -513,10 +585,10 @@
 	icon_state = "tcaf_helm_face"
 	item_state = "tcaf_helm_face"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_MEDIUM,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
@@ -540,10 +612,10 @@
 	icon_state = "hoplan_helm"
 	item_state = "hoplan_helm"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_MEDIUM,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 

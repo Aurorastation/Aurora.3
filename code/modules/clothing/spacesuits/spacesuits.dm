@@ -13,7 +13,7 @@
 	permeability_coefficient = 0.01
 	armor = list(
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|BLOCKHAIR
 	body_parts_covered = HEAD|FACE|EYES
@@ -55,7 +55,7 @@
 	slowdown = 0.4
 	armor = list(
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	flags_inv = HIDEWRISTS|HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
 	cold_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS

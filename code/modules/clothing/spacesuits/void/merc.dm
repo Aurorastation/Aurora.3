@@ -9,13 +9,13 @@
 	icon_supported_species_tags = list("skr", "taj", "una", "ipc")
 	refittable_species = list(BODYTYPE_HUMAN, BODYTYPE_TAJARA, BODYTYPE_IPC, BODYTYPE_UNATHI, BODYTYPE_SKRELL)
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	siemens_coefficient = 0.35
 	species_restricted = list(BODYTYPE_HUMAN)
@@ -35,13 +35,13 @@
 	slowdown = 0.5
 	w_class = WEIGHT_CLASS_NORMAL
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/gun,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/melee/energy/sword,/obj/item/handcuffs)
 	siemens_coefficient = 0.35

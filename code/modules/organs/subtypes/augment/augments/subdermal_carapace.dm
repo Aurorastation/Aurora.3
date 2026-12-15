@@ -12,14 +12,14 @@
 	if(!owner)
 		return
 
-	owner.AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_SMALL, BULLET = ARMOR_BALLISTIC_MINOR))
+	owner.AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_STEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER))
 
 /obj/item/organ/internal/augment/bioaug/subdermal_carapace/replaced()
 	. = ..()
 	if(!owner)
 		return
 
-	owner.AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_SMALL, BULLET = ARMOR_BALLISTIC_MINOR))
+	owner.AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_STEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER))
 
 /obj/item/organ/internal/augment/bioaug/subdermal_carapace/removed()
 	if(!owner)

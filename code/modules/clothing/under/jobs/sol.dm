@@ -7,9 +7,9 @@
 	item_state = "navy_coveralls"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 		)
 
 /obj/item/clothing/under/rank/sol/marine //green sol marine fatigues

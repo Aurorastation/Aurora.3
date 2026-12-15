@@ -37,6 +37,8 @@
 	var/list/armor
 	/// Whether ambient fire damages this object's health through its material's melting point.
 	var/uses_material_fire_damage = TRUE
+	/// The type of armour component to spawn.
+	var/armor_component_type = /datum/component/armor
 	/// Set to TRUE when shocked by the tesla ball, to not repeatedly shock the object.
 	var/being_shocked = FALSE
 
@@ -141,10 +143,10 @@
 	if(islist(armor))
 		for(var/type in armor)
 			if(armor[type])
-				AddComponent(/datum/component/armor, armor)
+				AddComponent(armor_component_type, armor)
 				break
 	else if(should_use_health)
-		AddComponent(/datum/component/armor, GLOB.default_object_armor, TRUE)
+		AddComponent(armor_component_type, GLOB.default_object_armor, TRUE)
 
 	if(req_access)
 		if(!islist(req_access))

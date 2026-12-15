@@ -523,9 +523,9 @@
 	maxhealth = OBJECT_HEALTH_EXTREMELY_HIGH
 	destroy_hits = 30
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_MEDIUM
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT
 	)
 	features_powerloss_manual_override = FALSE
 	ai_bolting_delay = 10
@@ -783,8 +783,8 @@
 	features_powerloss_manual_override = FALSE
 	hashatch = FALSE
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR,
-		BULLET = ARMOR_BALLISTIC_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER
 	)
 	material = MATERIAL_DIONA
 

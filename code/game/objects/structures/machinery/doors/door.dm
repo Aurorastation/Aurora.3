@@ -13,9 +13,9 @@
 	dir = SOUTH
 	hitsound = 'sound/weapons/smash.ogg' //sound door makes when hit with a weapon
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_SMALL,
-		LASER = ARMOR_LASER_PISTOL
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 	var/hitsound_light = 'sound/effects/glass_hit.ogg'//Sound door makes when hit very gently
 

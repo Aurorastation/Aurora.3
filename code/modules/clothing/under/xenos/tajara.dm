@@ -70,8 +70,8 @@
 	starting_accessories = (/obj/item/clothing/accessory/storage/bayonet)
 	siemens_coefficient = 0.5 // Every Kosmostrelki is expected to assist in repairs when push comes to shove, so their uniform is slightly better at absorbing shocks compared to other combat uniforms
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR)
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER)
 
 /obj/item/clothing/under/tajaran/cosmonaut/commissar
 	name = "\improper Kosmostrelki commissar uniform"
@@ -250,8 +250,8 @@
 	starting_accessories = list(/obj/item/clothing/accessory/storage/bayonet)
 	siemens_coefficient = 0.7
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR)
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER)
 
 /obj/item/clothing/under/tajaran/nka_uniform
 	name = "\improper Imperial Adhomian Army uniform"
@@ -259,7 +259,7 @@
 	icon_state = "nka_uniform"
 	item_state = "nka_uniform"
 	starting_accessories = list(/obj/item/clothing/accessory/storage/bayonet)
-	armor = list(MELEE = ARMOR_MELEE_SMALL)
+	armor = list(MELEE = ARMOR_MELEE_STEEL)
 
 /obj/item/clothing/under/tajaran/nka_uniform/nosheath
 	starting_accessories = null
@@ -374,8 +374,8 @@
 	starting_accessories = (/obj/item/clothing/accessory/storage/bayonet)
 	siemens_coefficient = 0.5
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR)
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER)
 
 /obj/item/clothing/under/tajaran/pvsm/captain
 	name = "\improper People's Volunteer Spacer Militia captain uniform"
@@ -391,8 +391,8 @@
 	starting_accessories = list(/obj/item/clothing/accessory/storage/bayonet)
 	siemens_coefficient = 0.7
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR)
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER)
 
 /obj/item/clothing/under/tajaran/ala/wraps
 	icon_state = "ala-grunt-wraps"

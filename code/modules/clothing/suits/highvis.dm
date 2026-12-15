@@ -9,7 +9,7 @@
 	body_parts_covered = UPPER_TORSO|ARMS
 	siemens_coefficient = 0.8
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
 		BIO = ARMOR_BIO_MINOR
 	)
 	protects_against_weather = TRUE

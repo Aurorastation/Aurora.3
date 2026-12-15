@@ -356,7 +356,7 @@
 	)
 
 	natural_armor = list(
-		MELEE = ARMOR_MELEE_MEDIUM
+		MELEE = ARMOR_MELEE_STEEL
 	)
 
 	brute_mod = 0.4

@@ -19,7 +19,7 @@
 	var/bleed_timer = 0
 
 	/// Above this amount wounds you will need to treat the wound to stop bleeding, regardless of bleed_timer
-	var/bleed_threshold = 30
+	var/bleed_threshold = 10
 
 	/// amount of damage the current wound type requires(less means we need to apply the next healing stage)
 	var/min_damage = 0
@@ -50,7 +50,7 @@
 	var/damage_type = INJURY_TYPE_CUT
 	/// whether this wound needs a bandage/salve to heal at all
 	/// the maximum amount of damage that this wound can have and still autoheal
-	var/autoheal_cutoff = 15
+	var/autoheal_cutoff = 5
 
 
 

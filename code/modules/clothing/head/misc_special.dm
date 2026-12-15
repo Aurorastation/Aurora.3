@@ -23,7 +23,7 @@
 	matter = list(MATERIAL_STEEL = 3000, MATERIAL_GLASS = 1000)
 	var/up = 0
 	armor = list(
-			MELEE = ARMOR_MELEE_SMALL
+			MELEE = ARMOR_MELEE_STEEL
 		)
 	flags_inv = (HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE)
 	body_parts_covered = HEAD|FACE|EYES
@@ -194,7 +194,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 	body_parts_covered = HEAD
 	attack_verb = list("warned", "cautioned", "smashed")
-	armor = list(melee = 5, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 0, rad = 0)
+	armor = list(MELEE = ARMOR_MELEE_STEEL, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, RAD = 0)
 
 /obj/item/clothing/head/cone/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()

@@ -51,10 +51,10 @@
 	metabolism_mod = 1.1		// They pump blood very quickly
 
 	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_MINOR,
-		melee = ARMOR_MELEE_KNIVES,
-		laser = ARMOR_LASER_MINOR,
-		rad =  ARMOR_RAD_MINOR
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_STEEL,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		RAD =  ARMOR_RAD_MINOR
 	)							// Osteodermous integumentary system
 
 	climb_coeff = 0.8			// Acclimated to quick movement through trees
@@ -149,11 +149,11 @@
 	flash_mod = 1.1				// Parietal eye sensitivity
 
 	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_MINOR,
-		melee = ARMOR_MELEE_KNIVES,
-		laser = ARMOR_LASER_SMALL,
-		rad =  ARMOR_RAD_MINOR,
-		bio = ARMOR_BIO_MINOR
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_STEEL,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		RAD =  ARMOR_RAD_MINOR,
+		BIO = ARMOR_BIO_MINOR
 
 	)							// Tuberculate integumentary system plus subtympanic shield
 
