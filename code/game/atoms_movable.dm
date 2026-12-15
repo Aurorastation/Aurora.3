@@ -377,6 +377,8 @@
 	post_buckle(buckling_atom)
 	buckled_original_layer = buckling_atom.layer
 	buckling_atom.layer = layer + 0.1
+	if(isliving(buckling_atom) && buckling_atom.buckled_to == src)
+		SEND_SIGNAL(buckling_atom, COMSIG_LIVING_SET_BUCKLED, src)
 	return TRUE
 
 /atom/movable/proc/unbuckle()
@@ -393,6 +395,8 @@
 			var/mob/living/M = MA
 			M.update_canmove()
 		post_buckle(.)
+		if(isliving(MA) && !MA.buckled_to)
+			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
 
 /atom/movable/proc/post_buckle(atom/movable/MA)
 	return
