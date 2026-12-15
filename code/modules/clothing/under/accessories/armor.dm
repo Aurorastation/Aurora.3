@@ -10,6 +10,7 @@
 	slot = ACCESSORY_SLOT_LEG_GUARDS
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	w_class = WEIGHT_CLASS_NORMAL
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,
@@ -199,6 +200,7 @@
 	slot = ACCESSORY_SLOT_ARM_GUARDS
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	body_parts_covered = ARMS
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,
