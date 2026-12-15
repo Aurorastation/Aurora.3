@@ -66,11 +66,10 @@ VERB_MANAGER_SUBSYSTEM_DEF(input)
 	..()
 
 	var/moves_this_run = 0
-	for(var/client/user as anything in GLOB.clients.Copy())
-		if(!QDELETED(user) && user.mob?.focus)
-			moves_this_run += !!user.mob.focus.keyLoop(user)
+	for(var/mob/user in GLOB.player_list)
+		moves_this_run += user.focus?.keyLoop(user.client)
 
-	movements_per_second = MC_AVG_SECONDS(movements_per_second, moves_this_run, wait SECONDS)
+	movements_per_second = MC_AVG_SECONDS(movements_per_second, moves_this_run, wait TICKS)
 
 /datum/controller/subsystem/verb_manager/input/run_verb_queue()
 	var/deferred_clicks_this_run = 0 //acts like current_clicks but doesn't count clicks that don't get processed by SSinput
