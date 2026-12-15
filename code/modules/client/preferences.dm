@@ -353,6 +353,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	data["slot_dialog"] = show_character_slots ? get_character_slot_data(user) : null
 	data["loading"] = character_setup_loading
 	data["keybindings"] = show_keybindings ? keybinding_ui_data() : null
+	data["hotkeys"] = client.hotkeys
 
 	var/list/categories = list()
 	for(var/datum/category_group/player_setup_category/category in player_setup.categories)
