@@ -13,6 +13,8 @@
 	var/away_site_canon
 	/// If offships are canon or not. It's a bit more complex than just that; see the relevant defines.
 	var/offship_canon
+	/// If this canonicity should spawn a storyteller.
+	var/should_spawn_storyteller = FALSE
 
 /**
  * This proc is automatically called on /datum/game_mode/proc/pre_game_setup().
@@ -134,6 +136,7 @@
 	character_death_canon = LIMITED_CHARACTER_DEATH
 	away_site_canon = AWAY_SITE_CANON_LIMITED
 	offship_canon = OFFSHIP_CANON_LIMITED
+	should_spawn_storyteller = TRUE
 
 /singleton/canonicity/odyssey
 	name = "Odyssey Canon"
@@ -152,6 +155,7 @@
 	character_death_canon = LIMITED_CHARACTER_DEATH
 	away_site_canon = AWAY_SITE_CANON_LIMITED
 	offship_canon = OFFSHIP_CANON_LIMITED
+	should_spawn_storyteller = TRUE
 
 /singleton/canonicity/canon_event
 	name = "Full Canon"
