@@ -1172,3 +1172,45 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	panel.ui_interact(usr)
 
 	feedback_add_details("admin_verb", "PERSIST")
+
+// Random radio transmissions
+/client/proc/toggle_random_radio_transmissions()
+	set category = "Special Verbs.Narration/Messaging"
+	set name = "Toggle Random Radio Transmissions & Lore Radios"
+
+	if(!check_rights(R_MOD, TRUE) || isstoryteller(usr))
+		return
+
+	if(!SSatlas.current_sector)
+		to_chat(usr, "There is no sector playing radio transmissions or lore radios.")
+		return
+
+	if(SSatlas.current_sector.sector_broadcasts)
+		SSatlas.current_sector.sector_broadcasts = FALSE
+	else
+		SSatlas.current_sector.sector_broadcasts = TRUE
+
+	log_admin("[key_name(usr)] toggled random radio transmissions/lore radios.")
+	message_admins("[key_name(usr)] toggled random radio transmissions/lore radios.", 1)
+	feedback_add_details("admin_verb","ToggleSectorBroadcasts")
+
+/client/proc/radio_transmission()
+	set category = "Special Verbs.Narration/Messaging"
+	set name = "Send Radio Transmission"
+	set desc = "Sends a single radio transmission with a given frequency, speaker, and language."
+
+	if(!check_rights(R_MOD, TRUE) || isstoryteller(usr))
+		return
+
+	var/message = sanitize(input("Input a message", "Set Message", null))
+	var/frequency = sanitize(input("Enter an existing channel name as appears in chat (default: Hailing).", "Set Frequency", "Hailing"))
+	var/speaker = sanitize(input("Input a speaker", "Set Speaker", "Unknown"))
+	var/language_name = sanitize(input("Enter an existing language as named (default: Ceti Basic)", "Set Language", "Ceti Basic"))
+
+	var/language = GLOB.all_languages[language_name]
+
+	GLOB.global_announcer.autosay(message, speaker, frequency, language)
+
+	log_admin("[key_name(usr)] sent admin radio transmission: ([frequency], by: [speaker] in [language]) '[message]'.")
+	message_admins("[key_name(usr)] sent admin radio transmission: ([frequency], by: [speaker] in [language]) '[message]'.", 1)
+	feedback_add_details("admin_verb","RadioTransmission")

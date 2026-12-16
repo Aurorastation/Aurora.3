@@ -463,7 +463,9 @@ GLOBAL_LIST_INIT(admin_verbs_mod, list(
 	/client/proc/aooc,
 	/client/proc/toggle_aooc,
 	/client/proc/alooc,
-	/client/proc/allow_character_respawn
+	/client/proc/allow_character_respawn,
+	/client/proc/toggle_random_radio_transmissions,
+	/client/proc/radio_transmission
 ))
 
 
@@ -550,7 +552,9 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/datum/admins/proc/call_supply_drop,
 	/datum/admins/proc/call_drop_pod,
 	/client/proc/event_manager_panel,
-	/client/proc/toggle_random_events
+	/client/proc/toggle_random_events,
+	/client/proc/toggle_random_radio_transmissions,
+	/client/proc/radio_transmission
 ))
 
 
