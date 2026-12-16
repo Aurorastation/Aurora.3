@@ -53,6 +53,8 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ATOM_FLAG_ALWAYS_ALLOW_PICKUP FLAG(7)
 /// A reagent container that can dispense when being attacked by another container.
 #define ATOM_FLAG_DISPENSER FLAG(8)
+/// While dense, this atom covers lower-layer atoms on its turf.
+#define ATOM_FLAG_OBSCURES_BELOW FLAG(9)
 
 #define ATOM_AWAITING_OVERLAY_UPDATE FLAG(10)
 

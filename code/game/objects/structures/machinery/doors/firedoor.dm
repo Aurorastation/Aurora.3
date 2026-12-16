@@ -8,6 +8,7 @@
 
 /obj/structure/machinery/door/firedoor
 	name = "emergency shutter"
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW
 	desc = "An airtight emergency shutter designed to seal off areas from hostile environments. It flashes a warning light if it detects an environmental hazard on any side."
 	icon = 'icons/obj/doors/basic/single/emergency/firedoor.dmi'
 	icon_state = "door_open"

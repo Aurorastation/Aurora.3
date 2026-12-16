@@ -223,6 +223,12 @@
 /turf/ex_act(severity)
 	return 0
 
+/turf/IsObscured()
+	for(var/atom/movable/cover as anything in contents)
+		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW))
+			return TRUE
+	return FALSE
+
 /turf/proc/is_solid_structure()
 	return !(turf_flags & TURF_FLAG_BACKGROUND) || locate(/obj/structure/lattice, src)
 

@@ -224,6 +224,16 @@
 
 	return (!density || !height || air_group)
 
+/// Whether a dense object above this atom covers it on the same turf.
+/atom/proc/IsObscured()
+	if(!isturf(loc))
+		return FALSE
+	var/turf/target_turf = loc
+	for(var/atom/movable/cover as anything in target_turf.contents)
+		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW) && cover.layer > layer)
+			return TRUE
+	return FALSE
+
 /**
  * An atom we have buckled or is contained within us has tried to move.
  */

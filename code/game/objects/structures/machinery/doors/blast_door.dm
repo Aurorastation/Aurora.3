@@ -261,6 +261,7 @@
 // Nicer looking, and also weaker, shutters. Found in kitchen and similar areas.
 /obj/structure/machinery/door/blast/shutters
 	name = "shutter"
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW
 	icon_state_open = "shutter0"
 	icon_state_opening = "shutterc0"
 	icon_state_closed = "shutter1"
