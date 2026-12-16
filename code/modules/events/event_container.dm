@@ -374,7 +374,7 @@ GLOBAL_LIST_INIT(severity_to_string, alist(EVENT_LEVEL_MUNDANE = "Mundane", EVEN
 			25, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 5), TRUE),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Major Infestation", /datum/event/infestation/major,
-			15, list(ASSIGNMENT_SECURITY = 20, ASSIGNMENT_MEDICAL = 10, ASSIGNMENT_ENGINEER = 10)),
+			25, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 10, ASSIGNMENT_ENGINEER = 10)),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Drone Revolution", /datum/event/rogue_maint_drones,
 			0, list(ASSIGNMENT_ENGINEER = 10, ASSIGNMENT_MEDICAL = 5, ASSIGNMENT_SECURITY = 5),
