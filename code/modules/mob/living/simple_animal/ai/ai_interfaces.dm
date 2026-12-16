@@ -14,11 +14,11 @@
 	if(!AICanMove() || !istype(new_location))
 		return AI_MOVEMENT_FAILED
 	var/turf/old_location = get_turf(src)
-	if(!old_location?.Adjacent(new_location))
+	if(!old_location || old_location.z != new_location.z || get_dist(old_location, new_location) != 1)
 		return AI_MOVEMENT_FAILED
 	if(safety && !AIIsSafeTurf(new_location))
 		return AI_MOVEMENT_FAILED
-	return SelfMove(new_location) ? AI_MOVEMENT_SUCCESS : AI_MOVEMENT_FAILED
+	return SelfMove(new_location, get_dir(old_location, new_location)) ? AI_MOVEMENT_SUCCESS : AI_MOVEMENT_FAILED
 
 /mob/living/proc/AIIsSafeTurf(turf/new_location)
 	if(!new_location || new_location.density)
