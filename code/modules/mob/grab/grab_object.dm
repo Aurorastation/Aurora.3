@@ -109,6 +109,7 @@
 
 	var/mob/living/grabbed_mob = get_grabbed_mob()
 	if(grabbed_mob)
+		grabbed_mob.reset_pixel_shift()
 		grabbed_mob.update_icon()
 		var/mob/living/carbon/human/H = grabbed_mob
 		if(istype(H))
