@@ -22215,6 +22215,15 @@
 /obj/structure/closet/cabinet,
 /turf/simulated/floor/wood,
 /area/shuttle/skipjack)
+"cPK" = (
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/exterior/no_shields)
 "cPO" = (
 /obj/item/flashlight/lamp/holodeck,
 /turf/simulated/floor/holofloor/snow,
@@ -363589,10 +363598,10 @@ lpj
 lpj
 lpj
 lpj
+lpj
+lpj
+lpj
 ryE
-vfC
-vfC
-vfC
 vfC
 vfC
 vfC
@@ -363846,10 +363855,10 @@ eSV
 eSV
 eSV
 eSV
+eSV
+eSV
+eSV
 jXG
-lpj
-lpj
-lpj
 ryE
 vfC
 vfC
@@ -364369,9 +364378,9 @@ hOo
 hOo
 ijb
 jXG
+cPK
+lpj
 ryE
-vfC
-vfC
 vfC
 vfC
 vfC
@@ -364626,9 +364635,9 @@ tOa
 tOa
 tOa
 tOa
+tOa
+tOa
 tAV
-vfC
-vfC
 vfC
 vfC
 vfC
@@ -364883,9 +364892,9 @@ tOa
 tOa
 tOa
 tOa
-jXG
-lpj
-ryE
+tOa
+tOa
+tAV
 vfC
 vfC
 vfC
