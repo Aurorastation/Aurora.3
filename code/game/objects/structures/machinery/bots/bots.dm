@@ -150,8 +150,8 @@
 	//	for(var/turf/simulated/t in oview(src,1))
 
 	for(var/d in GLOB.cardinals)
-		var/turf/simulated/T = get_step(src, d)
-		if(istype(T) && !T.density)
+		var/turf/T = get_step(src, d)
+		if((istype(T, /turf/simulated) || istype(T, /turf/unsimulated/floor)) && !T.density)
 			if(!LegacyLinkBlockedWithAccess(src, T, ID))
 				L.Add(T)
 	return L
