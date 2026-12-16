@@ -40,6 +40,37 @@
 	if(invalid_doppler_arrays)
 		GLOB.doppler_arrays -= invalid_doppler_arrays
 
+/// Plays an explosion and describes its direction and distance only if the sound reaches this listener.
+/mob/proc/hear_explosion(turf/epicenter, close_distance, volume, pressure_affected = TRUE)
+	var/turf/listener_turf = get_turf(src)
+	if(!listener_turf || !epicenter)
+		return 0
+
+	var/extended_distance = close_distance
+	if(ishuman(src))
+		var/mob/living/carbon/human/listener = src
+		switch(listener.get_hearing_sensitivity())
+			if(HEARING_SENSITIVE)
+				extended_distance = round(close_distance * (listener.is_listening() ? 1.5 : 1.2), 1)
+			if(HEARING_VERY_SENSITIVE)
+				extended_distance = close_distance * (listener.is_listening() ? 2 : 1.5)
+
+	// Sound positioning treats one deck as five tiles of vertical distance.
+	var/distance = max(abs(listener_turf.x - epicenter.x), abs(listener_turf.y - epicenter.y), abs(listener_turf.z - epicenter.z) * 5)
+	var/nearby = distance <= extended_distance
+	var/heard_volume = playsound_local(epicenter, nearby ? SFX_EXPLOSION : 'sound/effects/explosionfar.ogg', min(100, volume), vary = TRUE, falloff_distance = nearby ? 5 : 1000, pressure_affected = pressure_affected)
+	if(heard_volume <= 0)
+		return 0
+
+	var/explosion_direction = angle2text(get_angle(listener_turf, epicenter))
+	if(distance <= close_distance)
+		to_chat(src, FONT_LARGE(SPAN_WARNING("You hear the sound of a nearby explosion coming from \the [explosion_direction].")))
+	else if(nearby)
+		to_chat(src, FONT_LARGE(SPAN_WARNING("You hear the sound of a semi-close explosion coming from \the [explosion_direction].")))
+	else
+		to_chat(src, FONT_LARGE(SPAN_NOTICE("You hear the sound of a distant explosion coming from \the [explosion_direction].")))
+	return heard_volume
+
 // == Recursive Explosions stuff ==
 
 /client/proc/kaboom()

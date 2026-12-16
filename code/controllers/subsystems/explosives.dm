@@ -102,20 +102,6 @@ SUBSYSTEM_DEF(explosives)
 
 	var/max_range = max(devastation_range, heavy_impact_range, light_impact_range, flash_range)
 
-	// Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
-	// Stereo users will also hear the direction of the explosion!
-	// Calculate far explosion sound range. Only allow the sound effect for heavy/devastating explosions.
-	// 3/7/14 will calculate to 80 + 35
-	var/far_dist = 0
-	far_dist += heavy_impact_range * 5
-	far_dist += devastation_range * 20
-	// Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
-
-	// Stereo users will also hear the direction of the explosion!
-
-	// Calculate far explosion sound range. Only allow the sound effect for heavy/devastating explosions.
-
-	// 3/7/14 will calculate to 80 + 35
 	var/volume = 10 + (power * 20)
 
 	var/closedist = round(max_range + world.view - 2, 1)
@@ -158,41 +144,12 @@ SUBSYSTEM_DEF(explosives)
 					if (!reception)
 						continue
 
-					var/dist = get_dist(M_turf, epicenter)
-					var/explosion_dir = angle2text(get_angle(M_turf, epicenter))
-					if (reception == 2 && (M.ear_deaf <= 0 || !M.ear_deaf)) //Dont play sounds to deaf people
+					var/dist = get_dist(M_turf, epicenter) || 1
+					if (reception == 2)
+						M.hear_explosion(epicenter, closedist, volume)
 
-						// Anyone with sensitive hearing gets a bonus to hearing explosions
-						var/extendeddist = closedist
-						if(ishuman(M))
-							var/mob/living/carbon/human/H = M
-							var/hearing_sensitivity = H.get_hearing_sensitivity()
-							if (hearing_sensitivity)
-								if(H.is_listening())
-									if (hearing_sensitivity == HEARING_VERY_SENSITIVE)
-										extendeddist *= 2
-									else
-										extendeddist = round(closedist * 1.5, 1)
-								else
-									if (hearing_sensitivity == HEARING_VERY_SENSITIVE)
-										extendeddist *= 1.5
-									else
-										extendeddist = round(closedist * 1.2, 1)
-
-						// If inside the blast radius + world.view - 2
-						if (dist <= closedist)
-							to_chat(M, FONT_LARGE(SPAN_WARNING("You hear the sound of a nearby explosion coming from \the [explosion_dir].")))
-							M.playsound_local(epicenter, SFX_EXPLOSION, min(100, volume), vary = TRUE, falloff_distance = 5)
-						else if (dist > closedist && dist <= extendeddist) // People with sensitive hearing get a better idea of how far it is
-							to_chat(M, FONT_LARGE(SPAN_WARNING("You hear the sound of a semi-close explosion coming from \the [explosion_dir].")))
-							M.playsound_local(epicenter, SFX_EXPLOSION, min(100, volume), vary = TRUE, falloff_distance = 5)
-						else //You hear a far explosion if you're outside the blast radius. Small bombs shouldn't be heard all over the station.
-							volume = M.playsound_local(epicenter, 'sound/effects/explosionfar.ogg', volume, vary = TRUE, falloff_distance = 1000, pressure_affected = TRUE)
-							if(volume)
-								to_chat(M, FONT_LARGE(SPAN_NOTICE("You hear the sound of a distant explosion coming from \the [explosion_dir].")))
-
-					//Deaf people will feel vibrations though
-					if (volume > 0)//Only shake camera if someone was close enough to hear it
+					// Vibrations are independent of whether the listener can hear.
+					if (volume > 0)
 						shake_camera(M, min(30,max(2,(power*2) / dist)), min(3.5,((power/3) / dist)),0.05)
 						//Maximum duration is 3 seconds, and max strength is 3.5
 						//Becuse values higher than those just get really silly
@@ -345,8 +302,6 @@ SUBSYSTEM_DEF(explosives)
 
 	var/close_dist = round(power + world.view - 2, 1)
 
-	var/sound/explosion_sound = sound(SFX_EXPLOSION)
-
 	if(power >= 150)
 		new /obj/effect/shockwave(epicenter, power / 60)
 
@@ -376,12 +331,8 @@ SUBSYSTEM_DEF(explosives)
 				continue
 
 		var/dist = get_dist(M, epicenter) || 1
-		if ((reception & EXPLFX_SOUND) && !isdeaf(M))
-			if (dist <= close_dist)
-				M.playsound_local(epicenter, explosion_sound, min(100, volume), vary = TRUE, falloff_distance = 5)
-				//You hear a far explosion if you're outside the blast radius. Small bombs shouldn't be heard all over the station.
-			else
-				volume = M.playsound_local(epicenter, 'sound/effects/explosionfar.ogg', volume, vary = TRUE, falloff_distance = 1000, pressure_affected = FALSE)
+		if (reception & EXPLFX_SOUND)
+			M.hear_explosion(epicenter, close_dist, volume, pressure_affected = FALSE)
 
 		if ((reception & EXPLFX_SHAKE) && volume > 0)
 			shake_camera(M, min(30, max(2,(power*2) / dist)), min(3.5, ((power/3) / dist)),0.05)
