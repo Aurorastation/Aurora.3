@@ -64,14 +64,14 @@
 	corpseid = TRUE
 	corpseidjob = "Security Officer (Idris)"
 	corpseidicon = "idrissec_card"
-	corpseidaccess = "Idris Ship Crew Member"
+	corpseidaccess = list(/datum/access/away/idris::id)
 	corpsepocket1 = /obj/item/storage/wallet/random
 	species = SPECIES_HUMAN
 
 /obj/effect/landmark/corpse/idris/do_extra_customization(mob/living/carbon/human/M)
 	if(prob(25))
-		M.equip_to_slot_or_del(new /obj/item/clothing/suit/space/void/security(M), slot_wear_suit)
-		M.equip_to_slot_or_del(new /obj/item/tank/oxygen(M), slot_s_store)
+		M.equip_to_slot_or_del(new /obj/item/clothing/suit/space/void/security(M), slot_wear_suit_str)
+		M.equip_to_slot_or_del(new /obj/item/tank/oxygen(M), slot_s_store_str)
 	M.ChangeToHusk()
 	M.adjustBruteLoss(rand(200,400))
 	M.dir = pick(GLOB.cardinals)
@@ -82,14 +82,14 @@
 	corpseglasses = /obj/item/clothing/glasses/sunglasses/sechud/aviator/idris
 	corpsesuit = /obj/item/clothing/suit/storage/toggle/armor/vest/idris/longcoat
 	corpsehelmet = null
-	corpseback = /obj/item/device/suit_cooling_unit
+	corpseback = /obj/item/suit_cooling_unit
 	corpseidjob = "Idris Security Unit"
 	species = SPECIES_IPC
 
 /obj/effect/landmark/corpse/idris/robot/do_extra_customization(mob/living/carbon/human/M)
 	M.adjustBruteLoss(rand(200,400))
 	M.dir = pick(GLOB.cardinals)
-	var/obj/item/organ/internal/ipc_tag/tag = M.internal_organs_by_name[BP_IPCTAG]
+	var/obj/item/organ/internal/machine/ipc_tag/tag = M.internal_organs_by_name[BP_IPCTAG]
 	if(istype(tag))
 		tag.serial_number = uppertext(dd_limittext(md5(M.real_name), 12))
 		tag.ownership_info = IPC_OWNERSHIP_COMPANY
@@ -119,7 +119,7 @@
 
 /obj/effect/landmark/corpse/izharshan/do_extra_customization(mob/living/carbon/human/M)
 	M.ChangeToHusk()
-	M.equip_to_slot_or_del(new /obj/item/tank/oxygen(M), slot_s_store)
+	M.equip_to_slot_or_del(new /obj/item/tank/oxygen(M), slot_s_store_str)
 	M.adjustFireLoss(rand(200,400))
 	M.dir = pick(GLOB.cardinals)
 

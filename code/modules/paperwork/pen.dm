@@ -49,7 +49,7 @@
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 7
 	throw_range = 15
-	matter = list(DEFAULT_WALL_MATERIAL = 10)
+	matter = list(MATERIAL_STEEL = 10)
 	drop_sound = 'sound/items/drop/accessory.ogg'
 	pickup_sound = 'sound/items/pickup/accessory.ogg'
 
@@ -57,13 +57,11 @@
 	var/colour = "black"
 	/// Done here so other pen variants can access the cursive variable.
 	var/cursive = FALSE
+	tool_behaviour = TOOL_PEN
 
 /obj/item/pen/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Pens can be used on paper to write, or on a wide variety of objects, machinery, etc. to label or rename them."
-
-/obj/item/pen/ispen()
-	return TRUE
 
 /*
  * PDA Pens

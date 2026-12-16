@@ -26,7 +26,7 @@
 	lift_floor_label = "Deck 1"
 	lift_floor_name = "Lower Deck"
 
-	base_turf = /turf/simulated/floor/plating
+	base_turf = /turf/simulated/floor/plating/elevatorshaft
 
 /area/turbolift/primary/deck_2
 	name = "Primary Lift - Deck 2"
@@ -64,7 +64,7 @@
 	lift_floor_label = "Deck 1"
 	lift_floor_name = "Lower Deck"
 
-	base_turf = /turf/simulated/floor/plating
+	base_turf = /turf/simulated/floor/plating/elevatorshaft
 
 /area/turbolift/research/deck_2
 	name = "Research Lift - Deck 2"
@@ -96,7 +96,7 @@
 	landmark_tag = "nav_morgue_lift_bottom"
 	landmark_flags = SLANDMARK_FLAG_AUTOSET
 	base_area = /area/horizon/medical/morgue
-	base_turf = /turf/simulated/floor/plating
+	base_turf = /turf/simulated/floor/plating/elevatorshaft
 
 /area/turbolift/scc_ship/morgue_lift
 	name = "Morgue Lift"
@@ -118,7 +118,7 @@
 	name = "Operations Lift - First Deck"
 	landmark_tag = "nav_operations_lift_first_deck"
 	base_area = /area/horizon/operations/warehouse
-	base_turf = /turf/simulated/floor/plating
+	base_turf = /turf/simulated/floor/plating/elevatorshaft
 
 /obj/effect/shuttle_landmark/lift/operations_second_deck
 	name = "Operations Lift - Second Deck"
@@ -132,17 +132,15 @@
 	base_area = /area/horizon/operations/office_aux
 	base_turf = /turf/simulated/open
 
-/obj/machinery/computer/shuttle_control/multi/lift/operations
+/obj/structure/machinery/computer/shuttle_control/multi/lift/operations
 	shuttle_tag = "Operations Lift"
 
-/obj/machinery/computer/shuttle_control/multi/lift/wall/operations
+/obj/structure/machinery/computer/shuttle_control/multi/lift/wall/operations
 	shuttle_tag = "Operations Lift"
 
 /area/turbolift/scc_ship/operations_lift
 	name = "Operations Lift"
 	sound_environment = SOUND_AREA_TUNNEL_ENCLOSED
-	ambience = AMBIENCE_GHOSTLY
-
 
 //Robotics Lift
 /datum/shuttle/autodock/multi/lift/robotics
@@ -160,7 +158,7 @@
 	landmark_tag = "nav_robotics_lift_first_deck"
 	landmark_flags = SLANDMARK_FLAG_AUTOSET
 	base_area = /area/horizon/rnd/eva
-	base_turf = /turf/simulated/floor/plating
+	base_turf = /turf/simulated/floor/plating/elevatorshaft
 
 /obj/effect/shuttle_landmark/lift/robotics_second_deck
 	name = "Robotics Lift - Second Deck"
@@ -176,15 +174,12 @@
 	base_area = /area/horizon/medical/hallway
 	base_turf = /turf/simulated/open
 
-/obj/machinery/computer/shuttle_control/multi/lift/robotics
+/obj/structure/machinery/computer/shuttle_control/multi/lift/robotics
 	shuttle_tag = "Robotics Lift 2"
 
-/obj/machinery/computer/shuttle_control/multi/lift/wall/robotics
+/obj/structure/machinery/computer/shuttle_control/multi/lift/wall/robotics
 	shuttle_tag = "Robotics Lift 2"
 
 /area/turbolift/scc_ship/robotics_lift
 	name = "Robotics Lift"
 	sound_environment = SOUND_AREA_TUNNEL_ENCLOSED
-	ambience = AMBIENCE_GHOSTLY
-
-

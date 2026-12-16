@@ -75,7 +75,7 @@
 
 	var/list/valid_directions = GLOB.alldirs.Copy()
 
-	var/can_zmove = !(locate(/obj/machinery/containment_field) in view(12,src))
+	var/can_zmove = !(locate(/obj/structure/machinery/containment_field) in view(12,src))
 	if(can_zmove && prob(10))
 		valid_directions.Add(UP)
 		valid_directions.Add(DOWN)
@@ -115,15 +115,15 @@
 	if(can_move(T) && can_dunk(get_turf(src),T,move_dir))
 		switch(z_move)
 			if(1)
-				visible_message(SPAN_DANGER("\The [src] gravitates upwards!"))
+				visible_message(SPAN_DANGER("\The [src] gravitates upwards!"), visible_message_flags = LOCAL_MESSAGE)
 				zMove(UP)
-				visible_message(SPAN_DANGER("\The [src] gravitates from below!"))
+				visible_message(SPAN_DANGER("\The [src] gravitates from below!"), visible_message_flags = LOCAL_MESSAGE)
 			if(0)
 				Move(T)
 			if(-1)
-				visible_message(SPAN_DANGER("\The [src] gravitates downwards!"))
+				visible_message(SPAN_DANGER("\The [src] gravitates downwards!"), visible_message_flags = LOCAL_MESSAGE)
 				zMove(DOWN)
-				visible_message(SPAN_DANGER("\The [src] gravitates from above!"))
+				visible_message(SPAN_DANGER("\The [src] gravitates from above!"), visible_message_flags = LOCAL_MESSAGE)
 
 		if(dir in GLOB.alldirs)
 			dir = move_dir
@@ -260,7 +260,7 @@
 /obj/singularity/energy_ball/proc/dust_mobs(atom/A)
 	if(!iscarbon(A))
 		return
-	for(var/obj/machinery/power/grounding_rod/GR in orange(src, 2))
+	for(var/obj/structure/machinery/power/grounding_rod/GR in orange(src, 2))
 		if(GR.anchored)
 			return
 	var/mob/living/carbon/C = A
@@ -276,34 +276,34 @@
 
 	var/closest_dist = 0
 	var/closest_atom
-	var/obj/machinery/power/tesla_coil/closest_tesla_coil
-	var/obj/machinery/power/grounding_rod/closest_grounding_rod
+	var/obj/structure/machinery/power/tesla_coil/closest_tesla_coil
+	var/obj/structure/machinery/power/grounding_rod/closest_grounding_rod
 	var/mob/living/closest_mob
-	var/obj/machinery/closest_machine
+	var/obj/structure/machinery/closest_machine
 	var/obj/structure/closest_structure
-	var/obj/machinery/power/emitter/closest_emitter // Use only if Tesla is too grown. Will escape.
+	var/obj/structure/machinery/power/emitter/closest_emitter // Use only if Tesla is too grown. Will escape.
 	var/static/list/blacklisted_types = typecacheof(list(
-		/obj/machinery/atmospherics,
-		/obj/machinery/field_generator,
+		/obj/structure/machinery/atmospherics,
+		/obj/structure/machinery/field_generator,
 		/mob/living/simple_animal,
-		/obj/machinery/particle_accelerator/control_box,
+		/obj/structure/machinery/particle_accelerator/control_box,
 		/obj/structure/particle_accelerator/fuel_chamber,
 		/obj/structure/particle_accelerator/particle_emitter/center,
 		/obj/structure/particle_accelerator/particle_emitter/left,
 		/obj/structure/particle_accelerator/particle_emitter/right,
 		/obj/structure/particle_accelerator/power_box,
 		/obj/structure/particle_accelerator/end_cap,
-		/obj/machinery/containment_field,
+		/obj/structure/machinery/containment_field,
 		/obj/structure/disposalpipe,
 		/obj/structure/sign,
-		/obj/machinery/gateway,
+		/obj/structure/machinery/gateway,
 		/obj/structure/lattice,
 		/obj/structure/grille,
-		/obj/machinery/the_singularitygen/tesla,
-		/obj/machinery/atmospherics/pipe
+		/obj/structure/machinery/the_singularitygen/tesla,
+		/obj/structure/machinery/atmospherics/pipe
 	))
 	var/static/list/things_to_shock = typecacheof(list(
-		/obj/machinery,
+		/obj/structure/machinery,
 		/mob/living,
 		/obj/structure
 	))
@@ -312,20 +312,20 @@
 	var/beam_range = zap_range + 2
 	for(var/A in typecache_filter_multi_list_exclusion(oview(source, beam_range), things_to_shock, blacklisted_types))
 
-		if(istype(source, /obj/singularity/energy_ball) && istype(A, /obj/machinery/power/tesla_beacon))
-			var/obj/machinery/power/tesla_beacon/E = A
+		if(istype(source, /obj/singularity/energy_ball) && istype(A, /obj/structure/machinery/power/tesla_beacon))
+			var/obj/structure/machinery/power/tesla_beacon/E = A
 			var/obj/singularity/energy_ball/B = source
 			if(!E.active)
 				return
-			B.visible_message("\The [B] discharges entirely at [A] until it dissapears and [A] melts down")
+			B.visible_message("\The [B] discharges entirely at [A] until it dissapears and [A] melts down", visible_message_flags = LOCAL_MESSAGE)
 			B.Beam(E, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time=2, maxdistance=beam_range)
 			E.tesla_act(0, TRUE)
 			qdel(B)
 			return
 
-		else if(istype(A, /obj/machinery/power/tesla_coil))
+		else if(istype(A, /obj/structure/machinery/power/tesla_coil))
 			var/dist = get_dist(source, A)
-			var/obj/machinery/power/tesla_coil/C = A
+			var/obj/structure/machinery/power/tesla_coil/C = A
 			if(dist <= zap_range && (dist < closest_dist || !closest_tesla_coil) && !C.being_shocked)
 				closest_dist = dist
 
@@ -335,11 +335,11 @@
 				closest_atom = C
 
 		else if(closest_tesla_coil)
-			if(istype(A, /obj/machinery/power/grounding_rod)) // to count number of rods
+			if(istype(A, /obj/structure/machinery/power/grounding_rod)) // to count number of rods
 				rods_count += 1
 			continue //no need checking these other things
 
-		else if(istype(A, /obj/machinery/power/grounding_rod))
+		else if(istype(A, /obj/structure/machinery/power/grounding_rod))
 			rods_count += 1
 			var/dist = get_dist(source, A)-2
 			if(dist <= zap_range && (dist < closest_dist || !closest_grounding_rod))
@@ -350,8 +350,8 @@
 		else if(closest_grounding_rod)
 			continue
 
-		else if(istype(A, /obj/machinery/power/emitter))
-			var/obj/machinery/power/emitter/e = A
+		else if(istype(A, /obj/structure/machinery/power/emitter))
+			var/obj/structure/machinery/power/emitter/e = A
 			closest_emitter = e
 
 		else if(closest_emitter)
@@ -368,13 +368,6 @@
 		else if(closest_mob)
 			continue
 
-		else if(istype(A, /obj/machinery))
-			var/obj/machinery/M = A
-			var/dist = get_dist(source, A)
-			if(dist <= zap_range && (dist < closest_dist || !closest_machine) && !M.being_shocked)
-				closest_machine = M
-				closest_atom = A
-				closest_dist = dist
 
 		else if(closest_mob)
 			continue
@@ -392,7 +385,7 @@
 		var/obj/singularity/energy_ball/E = source
 		if(E.energy && (E.orbiting_balls.len > rods_count * 4)) // so that miniballs don't fry stuff.
 			melt =  TRUE // 1 grounding rod can handle max 4 balls
-			E.visible_message(SPAN_DANGER("All [E.orbiting_balls.len] energize for a second, sending their energy to the main ball, which redirects it at the nearest object! Sacrificing one of its miniballs!"))
+			E.visible_message(SPAN_DANGER("All [E.orbiting_balls.len] energize for a second, sending their energy to the main ball, which redirects it at the nearest object! Sacrificing one of its miniballs!"), visible_message_flags = LOCAL_MESSAGE)
 			for(var/obj/singularity/energy_ball/mini in E.orbiting_balls)
 				mini.Beam(source, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time=2)
 			playsound(source.loc, 'sound/magic/lightning_chargeup.ogg', 100, 1, extrarange = 30)
@@ -407,7 +400,7 @@
 	//Alright, we've done our loop, now lets see if was anything interesting in range
 	if(closest_atom)
 		//common stuff
-		source.Beam(closest_atom, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time= 5)
+		source.Beam(closest_atom, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time= 5, beam_datum_type = /datum/beam/held)
 		var/zapdir = get_dir(source, closest_atom)
 		if(zapdir)
 			. = zapdir

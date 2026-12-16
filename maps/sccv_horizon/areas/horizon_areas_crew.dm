@@ -201,6 +201,7 @@
 /area/horizon/repoffice
 	name = "Representative Office (PARENT AREA - DON'T USE)"
 	icon_state = "law"
+	area_lighting = LIGHT_HIGHSEC_COLORS
 	sound_environment = SOUND_AREA_MEDIUM_SOFTFLOOR
 	holomap_color = HOLOMAP_AREACOLOR_CIVILIAN
 	horizon_deck = 3
@@ -225,8 +226,8 @@
 	icon_state = "law_rep_b"
 
 /// Uncategorized/general
-/area/horizon/crew/journalistoffice
-	name = "Journalist's Office"
+/area/horizon/crew/media_office
+	name = "Media Office"
 	sound_environment = SOUND_AREA_SMALL_SOFTFLOOR
 	horizon_deck = 3
 	lightswitch = FALSE
@@ -236,11 +237,26 @@
 	icon_state = "lounge"
 	horizon_deck = 3
 
+/area/horizon/crew/central_ring_lounge
+	name = "Central Ring Lounge"
+	icon_state = "lounge"
+	horizon_deck = 2
+	location_ew = LOC_AMIDSHIPS
+	sound_environment = SOUND_AREA_SMALL_SOFTFLOOR
+	area_blurb = "Comfortable seating and wooden furnishings offer a quiet place to unwind beside the Horizon's central ring."
+
 /area/horizon/crew/chargebay
 	name = "Charge Bay"
 	icon_state = "mechbay"
 	horizon_deck = 1
 	area_blurb = "A discrete compartment frequented by the ship's many synthetics and IPCs."
+
+// In case we make all the supply closets their own /areas in future.
+/area/horizon/crew/emergency_closet/deck_2/starboard
+	name = "Emergency Supply Closet"
+	icon_state = "maintenance"
+	horizon_deck = 2
+	area_blurb = "Contains emergency supplies, surprisingly enough."
 
 // Rad shielded because common afk area.
 /area/horizon/crew/washroom

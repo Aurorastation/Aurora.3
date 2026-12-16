@@ -25,8 +25,8 @@
 /obj/item/toy
 	icon = 'icons/obj/toy.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_toy.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_toy.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_toy.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_toy.dmi',
 		)
 	throwforce = 0
 	throw_speed = 4
@@ -82,7 +82,7 @@
 
 /obj/item/toy/waterballoon/throw_impact(atom/hit_atom)
 	if(src.reagents.total_volume >= 1)
-		src.visible_message(SPAN_WARNING("\The [src] bursts!"),"You hear a pop and a splash.")
+		src.visible_message(SPAN_WARNING("\The [src] bursts!"),blind_message = "You hear a pop and a splash.", visible_message_flags = LOCAL_MESSAGE)
 		src.reagents.touch_turf(get_turf(hit_atom))
 		for(var/atom/A in get_turf(hit_atom))
 			src.reagents.touch(A)
@@ -178,10 +178,10 @@
 
 	burst()
 
-/obj/item/toy/balloon/fire_act(temperature, volume)
+/obj/item/toy/balloon/fire_act(exposed_temperature, exposed_volume)
 	. = ..()
 
-	if(temperature > T0C+100)
+	if(exposed_temperature > T0C+100)
 		burst()
 	return
 
@@ -247,6 +247,16 @@
 	desc = "Oh no, it's a ghost! Oh wait, it's just a kitschy balloon. Phew!"
 	desc_extended = "There's a tag that reads: \"Apparition Halloween LLC.\""
 	icon_state = "ghostballoon"
+
+/obj/item/toy/balloon/heart/red
+	name = "red heart balloon"
+	desc = "A big red balloon in a traditional heart shape. Represents love, not medical work!"
+	icon_state = "heartballoonred"
+
+/obj/item/toy/balloon/heart/pink
+	name = "pink heart balloon"
+	desc = "A big pink balloon in a traditional heart shape. Represents love, not medical work!"
+	icon_state = "heartballoonpink"
 
 /obj/item/toy/balloon/color /// To color it, VV the 'color' var with a hex color code with the # included.
 	desc = "It's a plain little balloon. Comes in many colors!"
@@ -342,12 +352,14 @@
 	item_state = "comic"
 
 /obj/item/toy/comic/azmarian/issue_1
+	name = "az'marian comic - issue 1"
 	desc_extended = "Issue 1 - The Az'Marian Landing! - In this issue, the would-be hero departs from Az'Mar and lands in a war-torn \
 	town in the outskirts of the Kingdom, witnessing the townspeople terrorised by a Zhan'Khazan maniacal terrorist. After mutilating \
 	his body with alien technology and even cutting off his own arms to replace with robotic equivalents, the cybernetically enhanced \
 	Corporal Khara'zan will not let his reign of terror be stopped easily. Will the visitor from Az'mar manage to stand in his way and prevail?"
 
 /obj/item/toy/comic/azmarian/issue_2
+	name = "az'marian comic - issue 2"
 	desc_extended = "Issue 2 - The Road Towards A Dark Future - In this issue, the Az'Marian meets the local nobility whom he had saved from \
 	terror, learning that the Kingdom is threatened on all fronts. The superhero embarks on a journey through bandit-infested lands towards the \
 	headquarters of evil, meeting an unlikely ally and his band of friends. However, all is not what it seems, and the superhero will soon face \
@@ -355,24 +367,28 @@
 	faces the modern threat of depraved Tajara."
 
 /obj/item/toy/comic/azmarian/issue_3
+	name = "az'marian comic - issue 3"
 	desc_extended = "Issue 3 - The Swamp Debacle - In this issue, the Az'Marian and his loyal but dim-witted sidekick Murr'zhul reach a poisonous \
 	swamp polluted by waste-producing factories. A chemical-obsessed scientist looks to experiment and find the perfect poison for his evil deeds, \
 	killing the surrounding nature and turning residents sickly. A lumbering creature hiding in the swamp caves, a mad researcher about to find the \
 	perfect toxin, and the duo seeking to halt his plans. Will they find a way to shut him down?"
 
 /obj/item/toy/comic/azmarian/issue_4
+	name = "az'marian comic - issue 4"
 	desc_extended = "Issue 4 - The Den of Evil! - In this issue, the hero and his loyal but dim-witted sidekick Murr'zhul reach the stronghold of \
 	the retreating Corporal Khara'zan. The superhero uncovers a sinister plot orchestrated by the Corporal's superior to turn all of the local living \
 	beings into cyborgs. The leader, Director Shul'tyz, is not yet aware of the Az'Marian's presence, and the time is ripe. Met with a slumbering horde \
 	of cybernetic ha'rrons, schlorrgos and even Tajara, the superhero encounters a threat that will truly test his mettle."
 
 /obj/item/toy/comic/azmarian/issue_5
+	name = "az'marian comic - issue 5"
 	desc_extended = "Issue 5 - Path to Recovery - In this issue, the hero, who has faced a successful confrontation with Director Shul'tyz, managed to \
 	free the local populace of cybernetic mind control, but at a heavy price. The syringe that was shot into him started coursing through his veins, preventing \
 	him from using his powers in a rapidly degrading state. His loyal sidekick Murr'zhul helps bring the hero to the capital of the ancient Kingdom to seek aid. \
 	Met with internal politics, a mixed reception, sinister plots and a meeting with the King, will the hero find a way to recover from the illness that plagues him?"
 
 /obj/item/toy/comic/azmarian/issue_6
+	name = "az'marian comic - issue 6"
 	desc_extended = "Issue 6 - The Pilgrimage - Steppe Trouble! - In this issue, the hero and his loyal but dim-witted sidekick Murr'zhul embark on a journey \
 	to a sacred shrine in the mountains built by the early Ancient Tajara. Having received a blessing to prevent his state from degrading from the local priests, \
 	the hero has little time to waste before the blessing wanes. A meeting with wandering nomads, an audience with their ruler, and a perilous journey across \
@@ -380,12 +396,14 @@
 	trusted Hharar side-kick manage to reach the mountains?"
 
 /obj/item/toy/comic/azmarian/issue_7
+	name = "az'marian comic - issue 7"
 	desc_extended = "Issue 7 - The Pilgrimage Pt. 2 - Mountain Survival - In this issue, the hero and his loyal but dim-witted sidekick Murr'zhul reach \
 	the mountains that contain the ancient shrine of the Suns, where he would be able to recover from his illness caused by Director Shul'tyz. Trailed \
 	by Sham'tyrs, facing freezing winds and snow, the two will trek to reach the shrine in hope of recovery. Bandits encampments, a village in need of help, \
 	a chance encounter with the S'Mara, and a shape-shifting spy amongst the Sham'tyrs, will the heroes make their way in one piece?"
 
 /obj/item/toy/comic/azmarian/issue_8
+	name = "az'marian comic - issue 8"
 	desc_extended = "Issue 8 - The Shrine - In this issue, the hero and his loyal but dim-witted sidekick Murr'zhul meet the Parivara at the ancient shrine. \
 	Tended to by the Sun Sister with the blessing of Messa, the Az'Marian manages to recover from his affliction over the course of a week. He learns of an \
 	evil plan staged by a group of Cae'rrin living in caves nearby to desecrate the shrine and eat its attendants, and the two embark on a journey to put a \
@@ -569,8 +587,8 @@
 	icon_state = "sword0"
 	item_state = "sword0"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_energy.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_energy.dmi',
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_energy.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_energy.dmi',
 		)
 	drop_sound = 'sound/items/drop/gun.ogg'
 	pickup_sound = 'sound/items/pickup/gun.ogg'
@@ -599,8 +617,7 @@
 
 		if(istype(user,/mob/living/carbon/human))
 			var/mob/living/carbon/human/H = user
-			H.update_inv_l_hand()
-			H.update_inv_r_hand()
+			H.update_inv_hands()
 
 		src.add_fingerprint(user)
 		return
@@ -618,8 +635,8 @@
 	icon_state = "katana"
 	item_state = "katana"
 	drop_sound = 'sound/items/drop/gun.ogg'
-	pickup_sound = /singleton/sound_category/sword_pickup_sound
-	equip_sound = /singleton/sound_category/sword_equip_sound
+	pickup_sound = SFX_PICKUP_SWORD
+	equip_sound = SFX_EQUIP_SWORD
 	obj_flags = OBJ_FLAG_CONDUCTABLE
 	slot_flags = SLOT_BELT | SLOT_BACK
 	force = 11
@@ -668,7 +685,7 @@
 /obj/item/toy/snappop/proc/do_pop()
 	spark(src, 3, GLOB.alldirs)
 	new /obj/effect/decal/cleanable/ash(get_turf(src))
-	visible_message(SPAN_WARNING("\The [src] explodes!"), SPAN_WARNING("You hear a snap!"))
+	visible_message(SPAN_WARNING("\The [src] explodes!"), blind_message = SPAN_WARNING("You hear a snap!"), visible_message_flags = LOCAL_MESSAGE)
 	playsound(get_turf(src), 'sound/effects/snap.ogg', 50, TRUE)
 	qdel(src)
 
@@ -1036,7 +1053,7 @@
 								SPAN_NOTICE("You poke the [src]."))
 
 		playsound(src, poke_sound, 25, 0)
-		visible_message("[src] says, \"[phrase]\"")
+		visible_message("[src] says, \"[phrase]\"", visible_message_flags = LOCAL_MESSAGE)
 
 //Large plushies.
 
@@ -1132,7 +1149,7 @@
 	poke_sound = 'sound/effects/creatures/ough.ogg'
 
 /obj/item/toy/plushie/coolschlorrgo
-	name = "Cool Schlorrgo plush"
+	name = "\improper Cool Schlorrgo plush"
 	desc = "A plushie of the popular cartoon character, Cool Schlorrgo. Hadii's grace!"
 	icon_state = "coolerschlorrgoplushie"
 	phrase = "Eough!"
@@ -1317,7 +1334,7 @@
 			SPAN_NOTICE("You poke \the [src].")
 		)
 		playsound(src, 'sound/items/plushies/herring_gull/alarm_call.ogg', 75, FALSE)
-		visible_message("<b>\The [src]</b> says, \"[phrase]\"")
+		visible_message("<b>\The [src]</b> says, \"[phrase]\"", visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/toy/plushie/herring_gull/AltClick(mob/user)
 	if(lying)
@@ -1369,7 +1386,7 @@
 	desc = "No bother to sink or swim when you can just float!"
 	icon_state = "inflatable"
 	item_state = "inflatable"
-	icon = 'icons/obj/clothing/belts.dmi'
+	icon = 'icons/obj/item/clothing/belts/belt.dmi'
 	slot_flags = SLOT_BELT
 	drop_sound = 'sound/items/drop/rubber.ogg'
 	pickup_sound = 'sound/items/pickup/rubber.ogg'
@@ -1381,7 +1398,7 @@
 	icon_state = "aurora"
 
 /obj/item/toy/adhomian_map
-	name = "ancient adhomian map"
+	name = "ancient Adhomian map"
 	desc = "A replica of an Adhomian map found three years ago in Tau Ceti. What it leads to is unknown."
 	icon_state = "map"
 
@@ -1398,6 +1415,7 @@
 	. += "Use the Harm intent to signal a disqualification."
 
 /obj/item/toy/ringbell/attack_hand(mob/user)
+	. = ..()
 	switch(user.a_intent)
 		if (I_HELP)
 			user.visible_message(FONT_LARGE(SPAN_NOTICE("[user] rings \the [src], signalling the beginning of the contest.")), SPAN_NOTICE("You ring \the [src] to signal the beginning of the contest!"))
@@ -1413,7 +1431,7 @@
 
 /obj/item/toy/desk
 	var/on = FALSE
-	var/activation_sound = /singleton/sound_category/switch_sound
+	var/activation_sound = SFX_SWITCH
 
 /obj/item/toy/desk/update_icon()
 	if(on)
@@ -1641,7 +1659,7 @@
 		var/mob/dropped_onto_mob = over
 		if(ishuman(dropped_onto_mob) && !dropped_onto_mob.get_active_hand())
 			var/mob/living/carbon/human/H = user
-			var/obj/item/organ/external/temp = H.organs_by_name[H.hand?BP_L_HAND:BP_R_HAND]
+			var/obj/item/organ/external/temp = H.get_active_hand_organ()
 
 			if(temp && !temp.is_usable())
 				to_chat(user, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))

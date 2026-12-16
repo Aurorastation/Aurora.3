@@ -2,8 +2,7 @@
 	display_name = "belt (colorable)"
 	description = "A generic colorable belt."
 	path = /obj/item/storage/belt/generic
-	slot = slot_belt
-	sort_category = "Belts"
+	slot = slot_belt_str
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/belt/resize
@@ -30,7 +29,7 @@
 	description = "An alternative look to a standard toolbelt."
 	cost = 1
 	path = /obj/item/storage/belt/utility/alt
-	allowed_roles = list("Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Machinist", "Research Director", "Engineering Personnel", "Operations Personnel")
+	allowed_roles = list("Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Machinist", "Research Director", "Engineering Personnel", "Operations Personnel")
 	flags = null
 
 /datum/gear/belt/securitybelt_alt

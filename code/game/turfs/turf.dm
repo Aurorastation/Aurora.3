@@ -1,5 +1,6 @@
 /turf
-	icon = 'icons/turf/floors.dmi'
+	icon = 'icons/turf/flooring/plating.dmi'
+	icon_state = "plating"
 	level = 1
 
 	layer = TURF_LAYER
@@ -25,10 +26,12 @@
 	/// Has the turf been blessed?
 	var/blessed = 0
 
-	var/footstep_sound = /singleton/sound_category/tiles_footstep
+	var/footstep_sound = SFX_FOOTSTEP_TILES
 
 	var/list/decals
 	var/list/blueprints
+	/// Cellular automata currently occupying this turf.
+	var/list/datum/automata_cell/autocells
 
 	/// If true, turf will be treated as space or a hole
 	var/is_hole
@@ -132,6 +135,9 @@
 
 	if(A.base_turf)
 		baseturf = A.base_turf
+	else if(!baseturf)
+		// Hard-coding this for performance reasons.
+		baseturf = SSatlas.current_map.base_turf_by_z["[z]"] || /turf/space
 
 	update_starlight()
 
@@ -145,10 +151,6 @@
 
 	if(opacity)
 		directional_opacity = ALL_CARDINALS
-
-	else if(!baseturf)
-		// Hard-coding this for performance reasons.
-		baseturf = SSatlas.current_map.base_turf_by_z["[z]"] || /turf/space
 
 	if (A.area_flags & AREA_FLAG_SPAWN_ROOF)
 		spawn_roof()
@@ -172,14 +174,13 @@
 	if (is_station_level(z))
 		GLOB.station_turfs -= src
 
-	remove_cleanables()
+	remove_cleanables(TRUE)
 	cleanup_roof()
 
 	if (z_flags & ZM_MIMIC_BELOW)
 		cleanup_zmimic()
 
-	if (z_flags & ZM_MIMIC_BELOW)
-		cleanup_zmimic()
+	QDEL_NULL(mimic_proxy)
 
 	resource_indicator = null
 
@@ -233,26 +234,27 @@
 /turf/proc/is_intact()
 	return 0
 
+/turf/grab_attack(obj/item/grab/G, mob/user)
+	if(G.grabbed != user && !G.has_grab_flags(GRAB_SHARE_TILE))
+		user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
+		step(G.grabbed, get_dir(G.grabbed.loc, src))
+	return TRUE
+
 /turf/attack_hand(mob/user)
+	. = ..()
 	if(!(user.canmove) || user.restrained())
 		return FALSE
-	if(user.pulling)
-		if(user.pulling.anchored || !isturf(user.pulling.loc))
-			return FALSE
-		if(user.pulling.loc != user.loc && get_dist(user, user.pulling) > 1)
-			return FALSE
-		if(ismob(user.pulling))
-			var/mob/M = user.pulling
-			var/atom/movable/t = M.pulling
-			M.stop_pulling()
-			step(user.pulling, get_dir(user.pulling.loc, src))
-			M.start_pulling(t)
-		else
-			step(user.pulling, get_dir(user.pulling.loc, src))
 
-	. = handle_hand_interception(user)
-	if (!.)
-		return TRUE
+	// Check if objects in the turf want to intercept the click.
+	var/datum/component/turf_hand/best_interceptor
+	for(var/atom/A in src)
+		var/datum/component/turf_hand/TH = A.GetComponent(/datum/component/turf_hand)
+		if(TH && (!best_interceptor || TH.priority > best_interceptor.priority))
+			best_interceptor = TH
+
+	if(best_interceptor)
+		best_interceptor.OnHandInterception(user)
+
 	return TRUE
 
 /// Call to move a turf from its current area to a new one
@@ -277,8 +279,9 @@
 
 		if(is_new_area_valid)
 			new_area.Entered(AM)
-			if(istype(AM, /obj/machinery))
-				var/obj/machinery/M = AM
+			// The loc is due to multi-tile doors moving otherwise because they occupy multiple places.
+			if(AM.loc == src && istype(AM, /obj/structure/machinery))
+				var/obj/structure/machinery/M = AM
 				M.shuttle_move(src)
 
 	last_outside_check = OUTSIDE_UNCERTAIN
@@ -292,16 +295,6 @@
 /// Allows for reactions to an area change without inherently requiring change_area() be called (I hate maploading)
 /turf/proc/on_change_area(area/old_area, area/new_area)
 	transfer_area_lighting(old_area, new_area)
-
-/turf/proc/handle_hand_interception(var/mob/user)
-	var/datum/component/turf_hand/THE
-	for (var/atom/A in src)
-		var/datum/component/turf_hand/TH = A.GetComponent(/datum/component/turf_hand)
-		if (istype(TH) && TH.priority > THE?.priority) //Only overwrite if the new one is higher. For matching values, its first come first served
-			THE = TH
-
-	if (THE)
-		return THE.OnHandInterception(user)
 
 // /turf/Enter(atom/movable/mover as mob|obj, atom/forget as mob|obj|turf|area)
 // 	if(movement_disabled && usr.ckey != movement_disabled_exception)
@@ -408,6 +401,7 @@
 	return TRUE
 
 /turf/Entered(atom/movable/arrived, atom/old_loc)
+	SEND_SIGNAL(arrived, COMSIG_TURF_ENTERED, src, old_loc)
 	if(movement_disabled)
 		to_chat(usr, SPAN_WARNING("Movement is admin-disabled.")) //This is to identify lag problems)
 		return
@@ -435,12 +429,7 @@
 
 	if(does_footprint && footprint_color && ishuman(arrived))
 		var/mob/living/carbon/human/H = arrived
-		var/obj/item/organ/external/l_foot = H.get_organ(BP_L_FOOT)
-		var/obj/item/organ/external/r_foot = H.get_organ(BP_R_FOOT)
-		var/has_feet = TRUE
-		if((!l_foot || l_foot.is_stump()) && (!r_foot || r_foot.is_stump()))
-			has_feet = FALSE
-		if(!H.buckled_to && !H.lying && has_feet)
+		if(H.can_make_footfall())
 			if(H.shoes) //Adding ash to shoes
 				var/obj/item/clothing/shoes/S = H.shoes
 				if(istype(S))
@@ -462,7 +451,9 @@
 
 	if(tracks_footprint && ishuman(arrived))
 		var/mob/living/carbon/human/H = arrived
-		H.species?.deploy_trail(H, src)
+		// Prone movement can still leave a body trail without producing a footfall.
+		if(H.can_make_footfall() || (H.lying && !H.buckled_to && !HAS_TRAIT(H, TRAIT_NO_FOOTFALL)))
+			H.species?.deploy_trail(H, src)
 
 	..()
 
@@ -523,10 +514,7 @@
 	return can_have_cabling()
 
 /turf/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/grab = attacking_item
-		step(grab.affecting, get_dir(grab.affecting, src))
-	if (can_lay_cable() && attacking_item.iscoil())
+	if (can_lay_cable() && attacking_item.tool_behaviour == TOOL_CABLECOIL)
 		var/obj/item/stack/cable_coil/coil = attacking_item
 		coil.turf_place(src, user)
 	else
@@ -541,7 +529,7 @@
 			M.inertia_dir = 0
 			return
 		spawn(5)
-			if((M && !(M.anchored) && !(M.pulledby) && (M.loc == src)))
+			if((M && !(M.anchored) && !(LAZYLEN(M.grabbed_by)) && (M.loc == src)))
 				if(M.inertia_dir)
 					step(M, M.inertia_dir)
 					return
@@ -604,7 +592,8 @@
 
 		for(var/obj/effect/O in src)
 			if(istype(O, /obj/effect/decal/cleanable))
-				qdel(O)
+				var/obj/effect/decal/cleanable/cleanable = O
+				cleanable.clean_with_basic_cleaner()
 
 			if(istype(O, /obj/effect/overlay))
 				var/obj/effect/overlay/OV = O
@@ -674,11 +663,10 @@
 	var/static/list/allowed = typecacheof(list(
 		/obj/structure/table,
 		/obj/structure/closet,
-		/obj/machinery/constructable_frame,
 		/obj/structure/target_stake,
 		/obj/structure/cable,
 		/obj/structure/disposalpipe,
-		/obj/machinery,
+		/obj/structure/machinery,
 		/mob
 	))
 
@@ -695,7 +683,7 @@
 				if(!O.density)
 					add = 1
 					break
-				if(istype(O, /obj/machinery/door))
+				if(istype(O, /obj/structure/machinery/door))
 					//not sure why this doesn't fire on LinkBlocked()
 					add = 0
 					break
@@ -723,8 +711,8 @@
 	if(density)
 		return OUTSIDE_NO
 
-	for(var/obj/structure/S in src) // Dense structures like full windows should probably also block weather.
-		if(S.density || istype(S, /obj/structure/component/tent_canvas))
+	for(var/obj/structure/S in src)
+		if(istype(S, /obj/structure/component/tent_canvas))
 			return OUTSIDE_NO
 
 	if(last_outside_check != OUTSIDE_UNCERTAIN)
@@ -803,8 +791,18 @@
 		if(below)
 			below.update_weather(new_weather)
 
-/turf/proc/remove_cleanables()
+/turf/proc/remove_cleanables(var/force = FALSE)
 	for(var/obj/effect/O in src)
-		if(istype(O,/obj/effect/rune) || istype(O,/obj/effect/decal/cleanable))
+		if(istype(O, /obj/effect/decal/cleanable))
+			var/obj/effect/decal/cleanable/cleanable = O
+			if(force)
+				qdel(cleanable)
+			else
+				cleanable.clean_with_basic_cleaner()
+			continue
+		if(istype(O,/obj/effect/rune))
 			qdel(O)
 	clean_blood()
+
+/turf/proc/IgniteTurf(power, fire_color)
+	return

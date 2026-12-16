@@ -1,7 +1,7 @@
 /obj/structure/closet/secure_closet/personal
 	name = "personal closet"
 	desc = "It's a secure locker for personnel. The first card swiped gains control."
-	req_access = list(ACCESS_ALL_PERSONAL_LOCKERS)
+	req_access = list(/datum/access/horizon/all_personal_lockers::id)
 	var/registered_name = null
 
 /obj/structure/closet/secure_closet/personal/fill()
@@ -9,8 +9,8 @@
 		new /obj/item/storage/backpack(src)
 	else
 		new /obj/item/storage/backpack/satchel(src)
-	new /obj/item/device/radio/headset(src)
-	new /obj/item/device/radio/headset/alt(src)
+	new /obj/item/radio/headset(src)
+	new /obj/item/radio/headset/alt(src)
 
 /obj/structure/closet/secure_closet/personal/patient
 	name = "patient's closet"
@@ -33,14 +33,11 @@
 
 /obj/structure/closet/secure_closet/personal/cabinet/fill()
 	new /obj/item/storage/backpack/satchel/leather/withwallet(src)
-	new /obj/item/device/radio/headset(src)
-	new /obj/item/device/radio/headset/alt(src)
+	new /obj/item/radio/headset(src)
+	new /obj/item/radio/headset/alt(src)
 
 /obj/structure/closet/secure_closet/personal/attackby(obj/item/attacking_item, mob/user)
 	if (opened)
-		if (istype(attacking_item, /obj/item/grab))
-			var/obj/item/grab/G = attacking_item
-			mouse_drop_receive(G.affecting, user)      //act like they were dragged onto the closet
 		if(attacking_item)
 			user.drop_from_inventory(attacking_item,loc)
 		else
@@ -70,7 +67,7 @@
 		if(emag_act(INFINITY, user, "The locker has been sliced open by [user] with \an [blade]!", "You hear metal being sliced and sparks flying."))
 			blade.spark_system.queue()
 			playsound(loc, 'sound/weapons/blade.ogg', 50, 1)
-			playsound(loc, /singleton/sound_category/spark_sound, 50, 1)
+			playsound(loc, SFX_SPARKS, 50, 1)
 	else
 		to_chat(user, SPAN_WARNING("Access denied"))
 	return
@@ -82,7 +79,7 @@
 		desc = "It appears to be broken."
 		update_icon()
 		if(visual_feedback)
-			visible_message(SPAN_WARNING("[visual_feedback]"), SPAN_WARNING("[audible_feedback]"))
+			visible_message(SPAN_WARNING("[visual_feedback]"), blind_message = SPAN_WARNING("[audible_feedback]"), visible_message_flags = LOCAL_MESSAGE)
 		return 1
 
 /obj/structure/closet/secure_closet/personal/verb/reset()

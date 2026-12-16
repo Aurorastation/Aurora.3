@@ -1,8 +1,7 @@
 /datum/gear/head
 	display_name = "headwear, circuitry (empty)"
 	path = /obj/item/clothing/head/circuitry
-	sort_category = "Hats and Headwear"
-	slot = slot_head
+	slot = slot_head_str
 
 /datum/gear/head/New()
 	..()
@@ -97,7 +96,7 @@
 /datum/gear/head/hardhat
 	display_name = "hard hat selection"
 	path = /obj/item/clothing/head/hardhat
-	allowed_roles = list("Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Operations Manager", "Hangar Technician", "Shaft Miner", "Xenoarchaeologist", "Engineering Personnel", "Operations Personnel")
+	allowed_roles = list("Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Operations Manager", "Hangar Technician", "Shaft Miner", "Xenoarchaeologist", "Engineering Personnel", "Operations Personnel")
 
 /datum/gear/head/hardhat/New()
 	..()
@@ -191,17 +190,18 @@
 
 /datum/gear/head/tcaf
 	display_name = "tcaf hat selection"
-	path = /obj/item/clothing/head/beret/legion
+	path = /obj/item/clothing/head/beret/tcaf
 	flags = GEAR_HAS_DESC_SELECTION
 
 /datum/gear/head/tcaf/New()
 	..()
 	var/list/tcaf = list()
-	tcaf["tcaf beret, dress"] = /obj/item/clothing/head/beret/legion/tcaf
-	tcaf["tcaf beret, field"] = /obj/item/clothing/head/beret/legion/tcaf/tcaf_field
-	tcaf["tcfl beret, dress"] = /obj/item/clothing/head/beret/legion
-	tcaf["tcfl beret, field"] = /obj/item/clothing/head/beret/legion/field
-	tcaf["tcfl softcap"] = /obj/item/clothing/head/softcap/tcfl
+	tcaf["tcaf beret, dress"] = /obj/item/clothing/head/beret/tcaf
+	tcaf["tcaf beret, field"] = /obj/item/clothing/head/beret/tcaf/field
+	tcaf["tcaf foreign legions beret, dress"] = /obj/item/clothing/head/beret/tcaf/foreign_legion
+	tcaf["tcaf foreign legions beret, field"] = /obj/item/clothing/head/beret/tcaf/foreign_legion/field
+	tcaf["tcaf elite espatier beret"] = /obj/item/clothing/head/beret/tcaf/elite_espatier
+	tcaf["tcaf softcap"] = /obj/item/clothing/head/softcap/tcaf_cap
 	gear_tweaks += new /datum/gear_tweak/path(tcaf)
 
 /datum/gear/head/peakedcap

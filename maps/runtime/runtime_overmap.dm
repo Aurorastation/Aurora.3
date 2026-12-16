@@ -23,31 +23,90 @@
 	fore_dir = WEST
 	vessel_size = SHIP_SIZE_SMALL
 
-/obj/machinery/computer/shuttle_control/explore/runtime
+/obj/structure/machinery/computer/shuttle_control/explore/terminal/runtime
 	name = "whiletrue control console"
 	shuttle_tag = "WhileTrue"
-	req_access = list()
 
 /area/shuttle/runtime
 	name = "While True"
 	base_turf = /turf/simulated/floor/shuttle/black
+	requires_power = TRUE
 
 /datum/shuttle/autodock/overmap/runtime
 	name = "WhileTrue"
 	move_time = 90
 	shuttle_area = list(/area/shuttle/runtime)
-	dock_target = "runtime_shuttle"
-	current_location = "nav_runtime_hangar"
+	dock_target = "airlock_runtime_shuttle"
+	current_location = "nav_runtime_dock_north"
 	landmark_transition = "nav_transit_runtime"
 	range = 1
 	fuel_consumption = 4
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling
 
-/obj/effect/shuttle_landmark/runtime/hangar
-	name = "Runtime Hangar"
-	landmark_tag = "nav_runtime_hangar"
-	base_area = /area/construction
-	base_turf = /turf/simulated/floor/plating
+ABSTRACT_TYPE(/obj/effect/shuttle_landmark/runtime/dock)
+	base_area = /area/space
+	base_turf = /turf/simulated/floor/airless
+	movable_flags = MOVABLE_FLAG_EFFECTMOVE
+	auto_register = TRUE
+	shuttle_restricted = "WhileTrue"
+
+/obj/effect/shuttle_landmark/runtime/dock/north
+	name = "Runtime Dock - North Facing"
+	dir = NORTH
+	landmark_tag = "nav_runtime_dock_north"
+	docking_controller = "nav_runtime_dock_north"
+
+/obj/effect/shuttle_landmark/runtime/dock/east
+	name = "Runtime Dock - East Facing"
+	dir = EAST
+	landmark_tag = "nav_runtime_dock_east"
+	docking_controller = "nav_runtime_dock_east"
+
+/obj/effect/shuttle_landmark/runtime/dock/south
+	name = "Runtime Dock - South Facing"
+	dir = SOUTH
+	landmark_tag = "nav_runtime_dock_south"
+	docking_controller = "nav_runtime_dock_south"
+
+/obj/effect/shuttle_landmark/runtime/dock/west
+	name = "Runtime Dock - West Facing"
+	dir = WEST
+	landmark_tag = "nav_runtime_dock_west"
+	docking_controller = "nav_runtime_dock_west"
+
+// runtime dock airlocks
+ABSTRACT_TYPE(/obj/effect/map_effect/marker/airlock/docking/runtime/dock)
+
+/obj/effect/map_effect/marker/airlock/docking/runtime/dock/north
+	name = "Shuttle Dock - North Facing"
+	dir = NORTH
+	landmark_tag = "nav_runtime_dock_north"
+	master_tag = "nav_runtime_dock_north"
+
+/obj/effect/map_effect/marker/airlock/docking/runtime/dock/east
+	name = "Shuttle Dock - East Facing"
+	dir = EAST
+	landmark_tag = "nav_runtime_dock_east"
+	master_tag = "nav_runtime_dock_east"
+
+/obj/effect/map_effect/marker/airlock/docking/runtime/dock/south
+	name = "Shuttle Dock - South Facing"
+	dir = SOUTH
+	landmark_tag = "nav_runtime_dock_south"
+	master_tag = "nav_runtime_dock_south"
+
+/obj/effect/map_effect/marker/airlock/docking/runtime/dock/west
+	name = "Shuttle Dock - West Facing"
+	dir = WEST
+	landmark_tag = "nav_runtime_dock_west"
+	master_tag = "nav_runtime_dock_west"
+
+// runtime shuttle airlocks
+/obj/effect/map_effect/marker/airlock/shuttle/runtime
+	name = "WhileTrue"
+	shuttle_tag = "WhileTrue"
+	master_tag = "airlock_runtime_shuttle"
+	cycle_to_external_air = TRUE
 
 /obj/effect/shuttle_landmark/runtime/transit
 	name = "In transit"

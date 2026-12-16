@@ -279,11 +279,11 @@
 			vampire.blood_suck_hud = new /atom/movable/screen/vampire/suck()
 			client.screen += vampire.blood_suck_hud
 
-		vampire.blood_hud.maptext = SMALL_FONTS(7, vampire.blood_usable)
+		vampire.blood_hud.maptext = MAPTEXT_TINY_UNICODE(vampire.blood_usable)
 		if(vampire.frenzy)
 			if(!vampire.frenzy_hud.alpha)
 				animate(vampire.frenzy_hud, 1 SECOND, alpha = 255, LINEAR_EASING)
-			vampire.frenzy_hud.maptext = SMALL_FONTS(7, vampire.frenzy)
+			vampire.frenzy_hud.maptext = MAPTEXT_TINY_UNICODE(vampire.frenzy)
 		else
 			if(vampire.frenzy_hud.alpha)
 				animate(vampire.frenzy_hud, 1 SECOND, alpha = 0, LINEAR_EASING)
@@ -298,3 +298,31 @@
 	if (vamp_flags && !(vampire.status & vamp_flags))
 		return FALSE
 	return TRUE
+
+/obj/item/vampiric_jumpstarter
+	name = "vampiric jumpstarter"
+	desc = "Use this to morph into a vampire. This won't work on synthetics! This item is definitely not canon."
+	icon = 'icons/obj/item/clothing/hats.dmi'
+	icon_state = "amp"
+	contained_sprite = FALSE
+
+/obj/item/vampiric_jumpstarter/attack_self(mob/user)
+	. = ..()
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/H = user
+	if(isipc(H)) //should this check for diona?
+		to_chat(H, SPAN_WARNING("You don't have any vampiric potential."))
+		return
+
+	var/datum/vampire/vampire = H.mind.antag_datums[MODE_VAMPIRE]
+	if(vampire)
+		to_chat(H, SPAN_WARNING("You've already awakened your vampiric potential!"))
+		return
+
+	//H.make_vampire()
+	if(GLOB.vamp.add_antagonist(H.mind))
+		to_chat(H, SPAN_NOTICE("You've awakened your vampiric potential!"))
+		qdel(src)
+	else
+		to_chat(H, SPAN_WARNING("Something prevented you from becoming a vampire."))

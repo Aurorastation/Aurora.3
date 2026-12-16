@@ -33,7 +33,7 @@
 /obj/structure/fireaxecabinet/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	user.do_attack_animation(src)
 	playsound(user, 'sound/effects/glass_hit.ogg', 50, 1)
-	visible_message(SPAN_WARNING("\The [user] [attack_verb] \the [src]!"))
+	visible_message(SPAN_WARNING("\The [user] [attack_verb] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	if(damage_threshold >= damage)
 		to_chat(user, SPAN_WARNING("Your strike is deflected by the reinforced glass!"))
 		return
@@ -42,7 +42,7 @@
 	shattered = TRUE
 	unlocked = TRUE
 	open = TRUE
-	playsound(user, /singleton/sound_category/glass_break_sound, 100, 1)
+	playsound(user, SFX_BREAK_GLASS, 100, 1)
 	update_icon()
 
 /obj/structure/fireaxecabinet/update_icon()
@@ -82,6 +82,7 @@
 	toggle_lock(user)
 
 /obj/structure/fireaxecabinet/attack_hand(var/mob/user)
+	. = ..()
 	if(!unlocked)
 		to_chat(user, SPAN_NOTICE("\The [src] is locked."))
 		return
@@ -115,7 +116,7 @@
 	return ..()
 
 /obj/structure/fireaxecabinet/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.ismultitool())
+	if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
 		toggle_lock(user)
 		return
 

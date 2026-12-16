@@ -9,18 +9,43 @@
 	var/max_butts = 10
 	w_class = WEIGHT_CLASS_TINY
 
+/obj/item/material/ashtray/get_persistence_hint()
+	return persistence_hint("This ashtray, its material and the number of cigarette butts inside remain available between rounds when left aboard the SCCV Horizon.")
+
 /obj/item/material/ashtray/Initialize(newloc, material_key)
 	. = ..()
-	if(!material)
-		return INITIALIZE_HINT_QDEL
+	persistent_objects_expiration_time_days = rand(7, 180) // Imagine they get stolen, lost or break...
 	max_butts = round(material.hardness/10) //This is arbitrary but whatever.
 	randpixel_xy()
 	update_icon()
+	SSpersistence.objectsRegisterTrack(src, null)
+
+/obj/item/material/ashtray/persistent_objects_get_content()
+	var/list/content = list()
+	content["fill_count"] = length(contents)
+	content["material"] = material.type
+	return content
+
+/obj/item/material/ashtray/persistent_objects_apply_content(content, x, y, z)
+	src.x = x
+	src.y = y
+	src.z = z
+	if(content["material"])
+		set_material(content["material"])
+		max_butts = round(material.hardness/10)
+		update_icon()
+	var/fill_count = content["fill_count"]
+	if(fill_count)
+		if(fill_count > max_butts)
+			fill_count = max_butts
+		for(var/i = 1; i <= fill_count; i++)
+			var/obj/item/trash/cigbutt/cigarbutt/cigbutt = new /obj/item/trash/cigbutt(src)
+			cigbutt.forceMove(src)
 
 /obj/item/material/ashtray/shatter()
 	..()
 	if(emptyout(get_turf(src)))
-		visible_message(SPAN_DANGER("The contents of [src] spill everywhere!"))
+		visible_message(SPAN_DANGER("The contents of [src] spill everywhere!"), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/material/ashtray/proc/emptyout(atom/dest)
 	if(!contents.len)
@@ -67,6 +92,9 @@
 		user.remove_from_mob(attacking_item)
 		attacking_item.forceMove(src)
 
+		if(istype(attacking_item, /obj/item/trash/cigbutt))
+			SSpersistence.objectsDeregisterTrack(attacking_item) // Ashtray will handle the persistent contents in it itself
+
 		if (istype(attacking_item,/obj/item/clothing/mask/smokable/cigarette))
 			var/obj/item/clothing/mask/smokable/cigarette/cig = attacking_item
 			if (cig.lit == TRUE)
@@ -87,8 +115,7 @@
 		else
 			user.visible_message("<b>[user]</b> places [attacking_item] in [src].", SPAN_NOTICE("You place [attacking_item] in [src]."))
 
-		user.update_inv_l_hand()
-		user.update_inv_r_hand()
+		user.update_inv_hands()
 		add_fingerprint(user)
 		update_icon()
 	else
@@ -103,12 +130,16 @@
 	if (health > 0)
 		health = max(0,health - 3)
 		if(emptyout(get_turf(src)))
-			visible_message(SPAN_DANGER("[src] slams into [hit_atom], spilling its contents everywhere!"))
+			visible_message(SPAN_DANGER("[src] slams into [hit_atom], spilling its contents everywhere!"), visible_message_flags = LOCAL_MESSAGE)
 		if (health < 1)
 			shatter()
 			return
 		update_icon()
 	return ..()
+
+/obj/item/material/ashtray/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use help intent to empty into a disposal. Use harm intent to put into a disposal."
 
 /obj/item/material/ashtray/plastic/Initialize(newloc, material_key)
 	. = ..(newloc, MATERIAL_PLASTIC)

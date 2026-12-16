@@ -9,7 +9,7 @@
 	var/window_path = /obj/structure/window/basic
 	var/frame_path = /obj/structure/window_frame
 	var/grille_path = /obj/structure/grille/over
-	var/firedoor_path = /obj/machinery/door/firedoor
+	var/firedoor_path = /obj/structure/machinery/door/firedoor
 
 	/// For full window panes and full windows
 	var/single_window = FALSE
@@ -28,6 +28,7 @@
 	return FALSE
 
 /obj/effect/map_effect/window_spawner/attack_hand()
+	. = ..()
 	attack_generic()
 
 /obj/effect/map_effect/window_spawner/attack_ghost()
@@ -39,6 +40,9 @@
 /obj/effect/map_effect/window_spawner/Initialize(mapload)
 	if (!window_path)
 		return INITIALIZE_HINT_QDEL
+
+	if (color && !frame_color)
+		frame_color = color
 
 	..()
 
@@ -56,7 +60,7 @@
 	if(spawn_grille)
 		new grille_path(loc)
 	if(spawn_firedoor)
-		var/obj/machinery/door/firedoor/new_firedoor = new firedoor_path(loc)
+		var/obj/structure/machinery/door/firedoor/new_firedoor = new firedoor_path(loc)
 		if(req_one_access)
 			new_firedoor.req_one_access = req_one_access
 	if(!single_window)
@@ -208,6 +212,11 @@
 	icon_state = "full_ip_rwindow"
 	window_path = /obj/structure/window/full/reinforced/polarized/indestructible
 
+// Concrete Polarized Window
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/concrete
+	name = "polarized reinforced concrete window grille spawner"
+	frame_path = /obj/structure/window_frame/concrete
+
 // Borosilicate Window
 /obj/effect/map_effect/window_spawner/full/borosilicate // Unused.
 	name = "unused"
@@ -231,10 +240,25 @@
 	frame_path = /obj/structure/window_frame/wood
 	window_path = /obj/structure/window/full/reinforced
 
+/obj/effect/map_effect/window_spawner/full/concrete
+	name = "full concrete window spawner"
+	icon_state = "full_rwindow"
+	frame_path = /obj/structure/window_frame/concrete
+	window_path = /obj/structure/window/full/reinforced
+
+// ---------- Shuttle windows
+
 /obj/effect/map_effect/window_spawner/full/shuttle
 	name = "full reinforced window spawner"
 	icon_state = "full_rwindow_shuttle"
+	frame_path = /obj/structure/window_frame/shuttle
 	window_path = /obj/structure/window/full/reinforced
+
+/obj/effect/map_effect/window_spawner/full/shuttle/grille
+	spawn_grille = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/grille/firedoor
+	spawn_firedoor = TRUE
 
 /obj/effect/map_effect/window_spawner/full/shuttle/scc
 	icon_state = "full_rwindow_shuttle_scc"
@@ -242,12 +266,37 @@
 
 /obj/effect/map_effect/window_spawner/full/shuttle/mercenary
 	icon_state = "full_rwindow_shuttle_merc"
-	frame_color = "#5B5B5B"
+	frame_color = /turf/simulated/wall/shuttle/space_ship/mercenary::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/mercenary/grille
+	spawn_grille = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/mercenary/grille/firedoor
+	spawn_firedoor = TRUE
 
 /obj/effect/map_effect/window_spawner/full/shuttle/raider
 	icon_state = "full_rwindow_shuttle"
-	frame_color = "#6C7364"
-	color = "#6C7364"
+	frame_color = /turf/simulated/wall/shuttle/raider::color
+	color = /turf/simulated/wall/shuttle/raider::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/raider/grille
+	spawn_grille = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/raider/grille/firedoor
+	spawn_firedoor = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/industrial
+	icon_state = "full_rwindow_shuttle"
+	frame_color = /turf/simulated/wall/shuttle/space_ship/industrial::color
+	color = /turf/simulated/wall/shuttle/space_ship/industrial::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/brown
+	icon_state = "full_rwindow_shuttle"
+	frame_color = /turf/simulated/wall/shuttle/brown::color
+	color = /turf/simulated/wall/shuttle/brown::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/brown/firedoor
+	spawn_firedoor = TRUE
 
 //Coalition window frames
 /obj/effect/map_effect/window_spawner/full/shuttle/coalition
@@ -269,4 +318,34 @@
 /obj/effect/map_effect/window_spawner/full/shuttle/coalition/grille/firedoor
 	name = "coalition reinforced window spawner with grille and firedoor"
 	icon_state = "coalition_window-gf"
+	spawn_firedoor = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/palepurple
+	frame_color = /turf/simulated/wall/shuttle/palepurple::color
+	color = /turf/simulated/wall/shuttle/palepurple::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/palepurple/grille
+	spawn_grille = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/palepurple/grille/firedoor
+	spawn_firedoor = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/palepurple
+	frame_color = /turf/simulated/wall/shuttle/palepurple::color
+	color = /turf/simulated/wall/shuttle/palepurple::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/palepurple/grille
+	spawn_grille = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/palepurple/grille/firedoor
+	spawn_firedoor = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/legion
+	frame_color = /turf/simulated/wall/shuttle/legion::color
+	color = /turf/simulated/wall/shuttle/legion::color
+
+/obj/effect/map_effect/window_spawner/full/shuttle/legion/grille
+	spawn_grille = TRUE
+
+/obj/effect/map_effect/window_spawner/full/shuttle/legion/grille/firedoor
 	spawn_firedoor = TRUE

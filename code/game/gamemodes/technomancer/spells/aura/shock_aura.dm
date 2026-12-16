@@ -19,11 +19,12 @@
 /obj/item/spell/aura/shock/process()
 	if(!pay_energy(500))
 		qdel(src)
+		return
 	var/list/nearby_mobs = range(calculate_spell_power(4), owner)
 	var/power = calculate_spell_power(7)
 	if(check_for_scepter())
 		power = calculate_spell_power(15)
-	for(var/obj/machinery/light/light in range(calculate_spell_power(7), owner))
+	for(var/obj/structure/machinery/light/light in range(calculate_spell_power(7), owner))
 		light.flicker()
 	for(var/mob/living/L in nearby_mobs)
 		if(is_ally(L))
@@ -38,7 +39,7 @@
 
 		if(ishuman(L))
 			var/mob/living/carbon/human/H = L
-			var/obj/item/organ/external/affected = H.get_organ(check_zone(BP_CHEST))
+			var/obj/item/organ/external/affected = H.get_organ(check_zone(BP_CHEST, H))
 			H.electrocute_act(power, src, H.get_siemens_coefficient_organ(affected), BP_CHEST)
 		else
 			L.electrocute_act(power, src, 0.75, BP_CHEST)

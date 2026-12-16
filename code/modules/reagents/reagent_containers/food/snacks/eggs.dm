@@ -33,7 +33,7 @@
 	..()
 	new/obj/effect/decal/cleanable/egg_smudge(src.loc)
 	src.reagents.splash(hit_atom, reagents.total_volume)
-	src.visible_message(SPAN_WARNING("\The [src] has been squashed!"), SPAN_WARNING("You hear a smack."))
+	src.visible_message(SPAN_WARNING("\The [src] has been squashed!"), blind_message = SPAN_WARNING("You hear a smack."), visible_message_flags = LOCAL_MESSAGE)
 	qdel(src)
 
 /obj/item/reagent_containers/food/snacks/egg/attackby(obj/item/attacking_item, mob/user)
@@ -62,7 +62,7 @@
 	if(isturf(loc))
 		amount_grown += rand(1,2)
 		if(amount_grown >= 100)
-			visible_message("[src] hatches with a quiet cracking sound.")
+			visible_message("[src] hatches with a quiet cracking sound.", visible_message_flags = LOCAL_MESSAGE)
 			new hatchling(get_turf(src))
 			STOP_PROCESSING(SSprocessing, src)
 			qdel(src)
@@ -113,8 +113,8 @@
 	fertile = TRUE
 
 /obj/item/reagent_containers/food/snacks/egg/ice_tunnelers
-	name = "ice tunneler egg"
-	desc = "An egg laid by an Adhomian animal."
+	name = "sfahn'nfran egg"
+	desc = "An egg laid by an Adhomian ice tunneler."
 	icon_state = "tunneler_egg"
 	filling_color = "#eff5e9"
 	hatchling = /mob/living/simple_animal/ice_tunneler/baby
@@ -176,16 +176,30 @@
 	filling_color = "#FC5647"
 
 /obj/item/reagent_containers/food/snacks/omelette
+	name = "omelette"
+	desc = "An eggy omelette, neatly folded and entirely fromageless."
+	icon = 'icons/obj/item/reagent_containers/food/egg.dmi'
+	icon_state = "omelette_plain"
+	filling_color = "#ffce47"
+	reagents_to_add = list(/singleton/reagent/nutriment/protein/egg = 6)
+	bitesize = 1
+
+/obj/item/reagent_containers/food/snacks/omelette/veggie
+	name = "veggie omelette"
+	desc = "An omelette full of herbs, green onions, and other stuff that's probably good for you. Start your day off right!"
+	icon_state = "omelette_veggie"
+	reagents_to_add = list(/singleton/reagent/nutriment/protein/egg = 3, /singleton/reagent/nutriment = 3)
+	reagent_data = list(/singleton/reagent/nutriment = list("veggies" = 3))
+
+/obj/item/reagent_containers/food/snacks/omelette/fromage
 	name = "omelette du fromage"
 	desc = "That's all you can say!"
-	icon = 'icons/obj/item/reagent_containers/food/egg.dmi'
 	icon_state = "omelette"
 	trash = /obj/item/trash/plate
 	filling_color = "#FFF9A8"
 	center_of_mass = list("x"=16, "y"=13)
-	bitesize = 1
-
 	reagents_to_add = list(/singleton/reagent/nutriment/protein/egg = 8)
+	reagent_data = list(/singleton/reagent/nutriment/protein/egg = list("cheesy egg" = 3))
 
 /obj/item/reagent_containers/food/snacks/poachedegg
 	name = "poached egg"

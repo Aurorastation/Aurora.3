@@ -4,7 +4,8 @@
 	species_restricted = list(BODYTYPE_TAJARA)
 
 /obj/item/clothing/gloves/black/tajara
-	desc = "Black gloves made for Tajara use."
+	name = "tajaran work gloves"
+	desc = "These work gloves are thick and fire-resistant. These are made for Tajaran use."
 	species_restricted = list(BODYTYPE_TAJARA)
 
 /obj/item/clothing/gloves/red/tajara
@@ -48,7 +49,8 @@
 	species_restricted = list(BODYTYPE_TAJARA)
 
 /obj/item/clothing/gloves/black_leather/tajara
-	desc = "Black leather gloves made for Tajaran use."
+	name = "black tajaran leather gloves"
+	desc = "A pair of tight-fitting leather gloves made for Tajaran use."
 	species_restricted = list(BODYTYPE_TAJARA)
 
 /obj/item/clothing/gloves/black/tajara/smithgloves
@@ -63,7 +65,7 @@
 	work in government run factories and spaceports, with stable but strict work hours and schedule the Hadii regime boasts of its fairness to the worker."
 
 /obj/item/clothing/gloves/tajaran_gauntlets
-	name = "adhomian gauntlets"
+	name = "\improper Adhomian gauntlets"
 	desc = "A pair of armored gauntlets made for Tajaran use."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "armored_arms"

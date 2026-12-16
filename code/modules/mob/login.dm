@@ -16,7 +16,7 @@
 				if( (client.connection != "web") && (M.computer_id == client.computer_id) )
 					if(matches)	matches += " and "
 					matches += "ID ([client.computer_id])"
-					spawn() alert("You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
+					spawn() tgui_alert(usr, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
 				if(matches)
 					if(M.client)
 						message_admins(SPAN_WARNING("<B>Notice: </B></span><span class='notice'><A href='byond://?src=[REF(usr)];priv_msg=[REF(src)]'>[key_name_admin(src)]</A> has the same [matches] as <A href='byond://?src=[REF(usr)];priv_msg=[REF(M)]'>[key_name_admin(M)]</A>."), 1)
@@ -24,9 +24,6 @@
 					else
 						message_admins(SPAN_WARNING("<B>Notice: </B></span><span class='notice'><A href='byond://?src=[REF(usr)];priv_msg=[REF(src)]'>[key_name_admin(src)]</A> has the same [matches] as [key_name_admin(M)] (no longer logged in). "), 1)
 						log_access("Notice: [key_name(src)] has the same [matches] as [key_name(M)] (no longer logged in).")
-
-/mob
-	var/client/my_client // Need to keep track of this ourselves, since by the time Logout() is called the client has already been nulled
 
 /**
  * Currently marked as SHOULD_NOT_OVERRIDE.
@@ -60,6 +57,7 @@
 	SHOULD_NOT_SLEEP(TRUE)
 	SHOULD_CALL_PARENT(TRUE)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGIN)
+	SScursor.apply_theme(client)
 
 	GLOB.player_list |= src
 	update_Login_details()
@@ -100,13 +98,13 @@
 	clear_important_client_contents()
 	enable_client_mobs_in_contents()
 
-	update_client_color()
+	update_client_color(no_animate = TRUE)
 	add_click_catcher()
 
 	if(client) //Should work based on "change_view" but we lack the infrastructure behind to make it useful, for now
 		client.attempt_auto_fit_viewport()
 
-	if(machine)
+	if(isobj(machine))
 		machine.on_user_login(src)
 
 	// Check code/modules/admin/verbs/antag-ooc.dm for definition
@@ -119,3 +117,5 @@
 		for(var/atom/movable/screen/movable/spell_master/spell_master in spell_masters)
 			spell_master.toggle_open(1)
 			client.screen -= spell_master
+
+	SEND_SIGNAL(src, COMSIG_MOB_AFTER_LOGIN)

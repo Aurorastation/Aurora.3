@@ -9,7 +9,7 @@
 	mob_size = 4
 	composition_reagent = /singleton/reagent/slimejelly
 	layer = MOB_LAYER
-	maxHealth = 150
+	maxhealth = 150
 	health = 150
 	gender = NEUTER
 	accent = ACCENT_BLUESPACE
@@ -94,6 +94,7 @@
 	for(var/mob/friend in friends)
 		friends -= friend
 	friends.Cut()
+	speech_buffer.Cut()
 	QDEL_NULL(ingested)
 	return ..()
 
@@ -155,7 +156,7 @@
 	return toxloss
 
 /mob/living/carbon/slime/adjustToxLoss(var/amount)
-	toxloss = clamp(toxloss + amount, 0, maxHealth)
+	toxloss = clamp(toxloss + amount, 0, maxhealth)
 
 /mob/living/carbon/slime/setToxLoss(var/amount)
 	adjustToxLoss(amount-getToxLoss())
@@ -166,7 +167,7 @@
 
 	var/tally = 0
 
-	var/health_deficiency = (maxHealth - health)
+	var/health_deficiency = (maxhealth - health)
 	if(health_deficiency >= 30)
 		tally += (health_deficiency / 25)
 
@@ -214,7 +215,7 @@
 					if(is_adult || prob(5))
 						INVOKE_ASYNC(src, PROC_REF(UnarmedAttack), AM)
 						Atkcool = TRUE
-						addtimer(CALLBACK(src, PROC_REF(reset_atkcooldown)), 45)
+						addtimer(CALLBACK(src, PROC_REF(reset_atkcooldown)), 45, TIMER_DELETE_ME)
 
 	if(ismob(AM))
 		var/mob/tmob = AM
@@ -239,7 +240,7 @@
 /mob/living/carbon/slime/get_status_tab_items()
 	. = ..()
 
-	. += "Health: [round((health / maxHealth) * 100)]%"
+	. += "Health: [round((health / maxhealth) * 100)]%"
 	. += "Intent: [a_intent]"
 
 	if(client.statpanel == "Status")
@@ -288,19 +289,17 @@
 	updatehealth()
 
 /mob/living/carbon/slime/u_equip(obj/item/W as obj)
-	return
+	return ..()
 
 /mob/living/carbon/slime/attack_ui(slot)
 	return
 
 /mob/living/carbon/slime/attack_hand(mob/living/carbon/human/M as mob)
-	..()
-
 	if(victim)
 		if(victim == M)
 			if(prob(60))
 				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off!"))
-				playsound(loc, /singleton/sound_category/punchmiss_sound, 25, 1, -1)
+				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
 				visible_message(SPAN_WARNING("[M] manages to wrestle \the [name] off!"))
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
@@ -316,12 +315,12 @@
 				anchored = FALSE
 				step_away(src,M)
 
-			return
+			return TRUE
 
 		else
 			if(prob(30))
 				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off of [victim]!"))
-				playsound(loc, /singleton/sound_category/punchmiss_sound, 25, 1, -1)
+				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
 				visible_message(SPAN_WARNING("[M] manages to wrestle \the [name] off of [victim]!"))
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
@@ -341,55 +340,49 @@
 				anchored = FALSE
 				step_away(src,M)
 
-			return
+			return TRUE
 
-	switch(M.a_intent)
-		if(I_HELP)
-			help_shake_act(M)
+	return ..()
 
-		if(I_GRAB)
-			if(M == src || anchored)
-				return
-			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
+/mob/living/carbon/slime/default_disarm_interaction(mob/user)
+	return hit_by(user) || ..()
 
-			M.put_in_active_hand(G)
+/mob/living/carbon/slime/default_hurt_interaction(mob/user)
+	return hit_by(user) || ..()
 
-			G.synch()
+/mob/living/carbon/slime/proc/hit_by(mob/user)
+	var/damage = rand(1, 9)
+	var/mob/living/carbon/human/M = user
 
-			LAssailant = WEAKREF(M)
+	if(!istype(M))
+		return FALSE
 
-			playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
-			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))
+	attacked += 10
+	if(prob(90))
+		if((user.mutations & HULK))
+			damage += 5
+			if(victim || target)
+				victim = null
+				target = null
+				anchored = 0
+				if(prob(80) && !client)
+					discipline++
+			spawn(0)
+				step_away(src,M,15)
+				sleep(3)
+				step_away(src,M,15)
 
-		else
+		playsound(loc, SFX_PUNCH, 25, 1, -1)
+		visible_message(SPAN_DANGER("[M] has punched [src]!"), \
+				SPAN_DANGER("[M] has punched [src]!"))
 
-			var/damage = rand(1, 9)
+		adjustBruteLoss(damage)
+		updatehealth()
+	else
+		playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
+		visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
 
-			attacked += 10
-			if(prob(90))
-				if((M.mutations & HULK))
-					damage += 5
-					if(victim || target)
-						victim = null
-						target = null
-						anchored = 0
-						if(prob(80) && !client)
-							discipline++
-					spawn(0)
-						step_away(src,M,15)
-						sleep(3)
-						step_away(src,M,15)
-
-				playsound(loc, /singleton/sound_category/punch_sound, 25, 1, -1)
-				visible_message(SPAN_DANGER("[M] has punched [src]!"), \
-						SPAN_DANGER("[M] has punched [src]!"))
-
-				adjustBruteLoss(damage)
-				updatehealth()
-			else
-				playsound(loc, /singleton/sound_category/punchmiss_sound, 25, 1, -1)
-				visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
-	return
+	return TRUE
 
 /mob/living/carbon/slime/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.force > 0)

@@ -8,6 +8,11 @@
 	var/floor_type = /turf/simulated/floor/plating
 	var/wall_type = /turf/simulated/wall
 
+/datum/build_mode/room_builder/Destroy()
+	coordinate_A = null
+	coordinate_B = null
+	. = ..()
+
 /datum/build_mode/room_builder/Help()
 	to_chat(user, SPAN_NOTICE("***********************************************************"))
 	to_chat(user, SPAN_NOTICE("Left Click on Turf               = Select as point A"))
@@ -18,7 +23,7 @@
 	to_chat(user, SPAN_NOTICE("***********************************************************"))
 
 /datum/build_mode/room_builder/Configurate()
-	var/choice = alert("Would you like to set the floor or wall type?", name, "Floor", "Wall", "Cancel")
+	var/choice = tgui_alert(usr, "Would you like to set the floor or wall type?", name, list("Floor", "Wall", "Cancel"))
 	switch(choice)
 		if("Floor")
 			floor_type = select_subpath(floor_type) || floor_type

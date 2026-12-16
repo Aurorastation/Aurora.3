@@ -24,6 +24,7 @@
 	var/list/bite_sizes = list(1,2,3,4,5)
 	use_material_name = FALSE
 	applies_material_colour = FALSE
+	default_material = MATERIAL_ALUMINIUM
 
 /obj/item/material/kitchen/utensil/Initialize(newloc, material_key)
 	. = ..()
@@ -38,7 +39,7 @@
 		return ..()
 
 	if(user.a_intent != I_HELP)
-		if((target_zone == BP_HEAD || target_zone == BP_EYES) && !M.eyes_protected(src, FALSE))
+		if(target_zone == BP_EYES && !M.eyes_protected(src, FALSE))
 			if((user.is_clumsy()) && prob(50))
 				M = user
 			return eyestab(M,user)
@@ -55,6 +56,8 @@
 				return
 			M.visible_message(SPAN_NOTICE("\The [user] feeds some [loaded] to \the [M] with \the [src]."), SPAN_NOTICE("You feed some [loaded] to \the [M] with \the [src]."))
 		reagents.trans_to_mob(M, reagents.total_volume, CHEM_INGEST)
+		SEND_SIGNAL(src, COMSIG_FOOD_EATEN, M, user)
+		qdel(GetComponent(/datum/component/food_moodlet_provider))
 		if(is_liquid)
 			playsound(user.loc, 'sound/items/drink.ogg', rand(10, 50), 1)
 			is_liquid = FALSE
@@ -68,6 +71,7 @@
 
 /obj/item/material/kitchen/utensil/on_rag_wipe()
 	. = ..()
+	qdel(GetComponent(/datum/component/food_moodlet_provider))
 	if(reagents.total_volume > 0)
 		reagents.clear_reagents()
 		is_liquid = FALSE
@@ -93,6 +97,12 @@
 	sharp = TRUE
 	surgerysound = 'sound/items/surgery/hemostat.ogg'
 
+/obj/item/material/kitchen/utensil/fork/bamboo
+	icon_state = "plastic_fork"
+	default_material = MATERIAL_BAMBOO
+	use_material_name = TRUE
+	applies_material_colour = TRUE
+
 /obj/item/material/kitchen/utensil/fork/plastic
 	icon_state = "plastic_fork"
 	item_state = "fork"
@@ -100,11 +110,20 @@
 	use_material_name = TRUE
 	applies_material_colour = TRUE
 
+/obj/item/material/kitchen/utensil/fork/steel
+	default_material = MATERIAL_STEEL
+
 /obj/item/material/kitchen/utensil/spork
 	name = "spork"
 	desc = "It's a spork. It's much like a fork, but much blunter."
 	icon_state = "spork"
 	item_state = "fork"
+
+/obj/item/material/kitchen/utensil/spork/bamboo
+	icon_state = "plastic_spork"
+	default_material = MATERIAL_BAMBOO
+	use_material_name = TRUE
+	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/spork/plastic
 	icon_state = "plastic_spork"
@@ -112,6 +131,9 @@
 	default_material = MATERIAL_PLASTIC
 	use_material_name = TRUE
 	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/spork/steel
+	default_material = MATERIAL_STEEL
 
 /obj/item/material/kitchen/utensil/fork/chopsticks
 	name = "chopsticks"
@@ -126,6 +148,15 @@
 	use_material_name = TRUE
 	applies_material_colour = TRUE
 
+/obj/item/material/kitchen/utensil/fork/chopsticks/plastic
+	icon_state = "plastic_chopsticks"
+	default_material = MATERIAL_PLASTIC
+	use_material_name = TRUE
+	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/fork/chopsticks/steel
+	default_material = MATERIAL_STEEL
+
 /obj/item/material/kitchen/utensil/spoon
 	name = "spoon"
 	desc = "It's a spoon. You can see your own upside-down face in it."
@@ -134,12 +165,25 @@
 	attack_verb = list("attacked", "poked")
 	force_divisor = 0.1 //2 when wielded with weight 20 (steel)
 
+/obj/item/material/kitchen/utensil/spoon/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Characters with high bartending skill can click on a drink with a spoon to stir it, improving the quality of the drink and the morale boost it provides."
+
+/obj/item/material/kitchen/utensil/spoon/bamboo
+	icon_state = "plastic_spoon"
+	default_material = MATERIAL_BAMBOO
+	use_material_name = TRUE
+	applies_material_colour = TRUE
+
 /obj/item/material/kitchen/utensil/spoon/plastic
 	icon_state = "plastic_spoon"
 	item_state = "spoon"
 	default_material = MATERIAL_PLASTIC
 	use_material_name = TRUE
 	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/spoon/steel
+	default_material = MATERIAL_STEEL
 
 /*
  * Knives
@@ -172,12 +216,21 @@
 		return
 	return ..()
 
+/obj/item/material/kitchen/utensil/knife/bamboo
+	icon_state = "plastic_knife"
+	default_material = MATERIAL_BAMBOO
+	use_material_name = TRUE
+	applies_material_colour = TRUE
+
 /obj/item/material/kitchen/utensil/knife/plastic
 	icon_state = "plastic_knife"
 	item_state = "knife"
 	default_material = MATERIAL_PLASTIC
 	use_material_name = TRUE
 	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/knife/steel
+	default_material = MATERIAL_STEEL
 
 /*
  * Rolling Pins
@@ -189,7 +242,7 @@
 	icon_state = "rolling_pin"
 	item_state = "rolling_pin"
 	attack_verb = list("bashed", "battered", "bludgeoned", "thrashed", "whacked")
-	default_material = "wood"
+	default_material = MATERIAL_WOOD
 	force_divisor = 0.7 // 10 when wielded with weight 15 (wood)
 	thrown_force_divisor = 1 // as above
 	use_material_name = TRUE

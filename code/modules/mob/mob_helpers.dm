@@ -28,7 +28,7 @@
 /proc/isMMI(A)
 	if(isbrain(A))
 		var/mob/living/carbon/brain/B = A
-		return istype(B.container, /obj/item/device/mmi)
+		return istype(B.container, /obj/item/mmi)
 
 /mob/living/bot/isSynthetic()
 	return 1
@@ -68,6 +68,10 @@
 		var/mob/living/carbon/human/H = A
 		switch(H.get_species())
 			if (SPECIES_UNATHI)
+				return 1
+			if (SPECIES_UNATHI_URAWANI)
+				return 1
+			if (SPECIES_UNATHI_ZIRALIXI)
 				return 1
 			if (SPECIES_ZOMBIE_UNATHI)
 				return 1
@@ -303,15 +307,25 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		var/mob/Buckled = buckled_to
 		. = Buckled.lowest_buckled_mob()
 
-/proc/check_zone(zone)
-	if(!zone)
-		return BP_CHEST
-	switch(zone)
-		if(BP_EYES)
-			zone = BP_HEAD
-		if(BP_MOUTH)
-			zone = BP_HEAD
-	return zone
+/// Human-readable names for selectors and character setup, including optional hand tags.
+/proc/parse_zone(zone)
+	var/static/list/zone_names = list(
+		BP_L_HAND = "left hand", BP_R_HAND = "right hand",
+		BP_L_ARM = "left arm", BP_R_ARM = "right arm",
+		BP_L_FOOT = "left foot", BP_R_FOOT = "right foot",
+		BP_L_LEG = "left leg", BP_R_LEG = "right leg",
+		BP_L_HAND_UPPER = "upper left grasper", BP_R_HAND_UPPER = "upper right grasper",
+		BP_M_HAND = "middle hand"
+	)
+	return zone_names[zone] || replacetext(zone || BP_CHEST, "_", " ")
+
+/proc/check_zone(zone, mob/target, var/base_zone_only)
+	. = zone || BP_CHEST
+	if (. == BP_EYES || . == BP_MOUTH)
+		. = BP_HEAD
+	if (ishuman(target) && !base_zone_only)
+		var/mob/living/carbon/human/H = target
+		. = H.species.get_limb_from_zone(.)
 
 /**
  * Return the zone or randomly, another valid zone
@@ -321,11 +335,11 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
  * probability controls the chance it chooses the passed in zone, or another random zone
  * defaults to 80
  */
-/proc/ran_zone(zone, probability = 80, list/weighted_list)
+/proc/ran_zone(mob/target, zone, probability = 80, list/weighted_list)
 	if(prob(probability))
-		zone = check_zone(zone)
+		zone = check_zone(zone, target)
 	else
-		zone = pick_weight(weighted_list ? weighted_list : GLOB.organ_rel_size) //Slightly different from TG, we have a list with organ sizes
+		zone = pickweight(weighted_list ? weighted_list : GLOB.organ_rel_size) //Slightly different from TG, we have a list with organ sizes
 	return zone
 
 /**
@@ -334,26 +348,35 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
  * miss_chance_mod can be negative.
  */
 /proc/get_zone_with_miss_chance(zone, var/mob/target, var/miss_chance_mod = 0, var/ranged_attack=0, var/point_blank = FALSE)
-	zone = check_zone(zone)
+	zone = check_zone(zone, target)
 
 	if(!ranged_attack)
 		// you cannot miss if your target is prone or restrained
 		if(target.buckled_to || target.lying)
 			return zone
 		// if your target is being grabbed aggressively by someone you cannot miss either
-		for(var/obj/item/grab/G in target.grabbed_by)
-			if(G.state >= GRAB_AGGRESSIVE)
+		for(var/obj/item/grab/G as anything in target.grabbed_by)
+			if(G.has_grab_flags(GRAB_FORCE_HARM))
 				return zone
 		if(point_blank)
 			return zone //Point blank shots don't miss.
 
 	return target.calculate_zone_with_miss_chance(zone, miss_chance_mod)
 
+/mob/proc/get_modifier_miss_chance_modifier()
+	if(!modifiers)
+		return 0
+	var/total_modifier = 0
+	for(var/datum/modifier/M in modifiers)
+		if(M.active)
+			total_modifier += M.miss_chance_modifier
+	return total_modifier
+
 /mob/proc/calculate_zone_with_miss_chance(var/zone, var/miss_chance_mod)
 	var/miss_chance = 10
 	if (zone in GLOB.base_miss_chance)
 		miss_chance = GLOB.base_miss_chance[zone]
-	miss_chance = max(miss_chance + miss_chance_mod, 0)
+	miss_chance = max(miss_chance + miss_chance_mod + get_modifier_miss_chance_modifier(), 0)
 	if(prob(miss_chance))
 		if(prob(70))
 			return null
@@ -367,7 +390,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	var/miss_chance = 10
 	if(zone in GLOB.base_miss_chance)
 		miss_chance = GLOB.base_miss_chance[zone]
-	miss_chance = max(miss_chance + miss_chance_mod, 0)
+	miss_chance = max(miss_chance + miss_chance_mod + get_modifier_miss_chance_modifier(), 0)
 	if(prob(miss_chance))
 		return pick(GLOB.base_miss_chance)
 	return zone
@@ -479,23 +502,56 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		p=p+n_mod
 	return sanitize(t)
 
-#define TICKS_PER_RECOIL_ANIM 2
-#define PIXELS_PER_STRENGTH_VAL 16
+#define TILES_PER_SECOND 0.7
+/// Shake the camera of the person viewing the mob SO REAL!
+/// Takes the mob to shake, the time span to shake for, and the amount of tiles we're allowed to shake by in tiles.
+/// Set drift to exactly TRUE for slower, gentler movement instead of impact-like shaking.
+/// Duration isn't taken as a strict limit, since we don't trust our coders to not make things feel shitty. So it's more like a soft cap.
+/proc/shake_camera(mob/M, duration, strength=1, drift = FALSE)
+	if(!M || !M.client || duration < 1)
+		return
+	// This variable exists simply to reduce total strength of screenshake; in the future, it should be hooked to a client preference setting (standard/reduced screenshake for motion-sickness)
+	var/reduction_modifier = 0.4 // 0 lower -> 1 higher screenshake, above 0.5 it becomes jarring
+	var/drift_mode = (drift == TRUE)
+	var/client/C = M.client
+	var/oldx = C.pixel_x
+	var/oldy = C.pixel_y
+	var/max_x = strength*ICON_SIZE_X*(reduction_modifier)
+	var/max_y = strength*ICON_SIZE_Y*(reduction_modifier)
+	var/min_x = -(strength*ICON_SIZE_X)*(reduction_modifier)
+	var/min_y = -(strength*ICON_SIZE_Y)*(reduction_modifier)
 
-/proc/shake_camera(mob/M, duration, strength = 1)
-	var/current_time = world.time
-	if(!M || !M.client || (M.shakecamera > current_time)|| M.stat || isEye(M) || isAI(M))
-		return
-	if(((M.client.view != world.view) || (M.client.pixel_x != 0) || (M.client.pixel_y != 0))) //to prevent it while zooming, because zoom does not play well with this code
-		return
-	M.shakecamera = current_time + max(TICKS_PER_RECOIL_ANIM, duration)
-	strength = abs(strength)*PIXELS_PER_STRENGTH_VAL
-	var/steps = min(1, FLOOR(duration/TICKS_PER_RECOIL_ANIM, 1))-1
-	animate(M.client, pixel_x = rand(-(strength), strength), pixel_y = rand(-(strength), strength), time = TICKS_PER_RECOIL_ANIM, easing = JUMP_EASING|EASE_IN)
-	if(steps)
-		for(var/i = 1 to steps)
-			animate(pixel_x =  0 + rand(-(strength), strength), pixel_y = 0 + rand(-(strength), strength), time = TICKS_PER_RECOIL_ANIM, easing = JUMP_EASING|EASE_IN)
-	animate(pixel_x = 0, pixel_y = 0, time = TICKS_PER_RECOIL_ANIM)
+	//How much time to allot for each pixel moved
+	var/time_scalar = (1 / ICON_SIZE_ALL) * TILES_PER_SECOND
+	var/last_x = oldx
+	var/last_y = oldy
+
+	var/time_spent = 0
+	while(time_spent < duration)
+		//Get a random pos in our box
+		var/x_pos = rand(min_x, max_x) + oldx
+		var/y_pos = rand(min_y, max_y) + oldy
+
+		var/time
+		if(drift_mode)
+			time = round(clamp(max(abs(last_x - x_pos), abs(last_y - y_pos)) * time_scalar * 6, 6, 20))
+		else
+			//We take the smaller of our two distances so things still have the propencity to feel somewhat jerky
+			time = round(max(min(abs(last_x - x_pos), abs(last_y - y_pos)) * time_scalar, 1))
+
+		if (time_spent == 0)
+			animate(C, pixel_x=x_pos, pixel_y=y_pos, time=time)
+		else
+			animate(pixel_x=x_pos, pixel_y=y_pos, time=time)
+
+		last_x = x_pos
+		last_y = y_pos
+		//We go based on time spent, so there is a chance we'll overshoot our duration. Don't care
+		time_spent += time
+
+	animate(pixel_x=oldx, pixel_y=oldy, time = drift_mode ? 10 : 3)
+
+#undef TILES_PER_SECOND
 
 /proc/findname(msg)
 	for(var/mob/M in GLOB.mob_list)
@@ -504,14 +560,12 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	return 0
 
 
-/mob/proc/abiotic(var/full_body = 0)
-	if(full_body && ((src.l_hand && !( src.l_hand.abstract )) || (src.r_hand && !( src.r_hand.abstract )) || (src.back || src.wear_mask)))
-		return 1
-
-	if((src.l_hand && !( src.l_hand.abstract )) || (src.r_hand && !( src.r_hand.abstract )))
-		return 1
-
-	return 0
+/mob/proc/abiotic(full_body = FALSE)
+	if(length(get_held_items()) > 0)
+		return TRUE
+	if(full_body && (back || wear_mask))
+		return TRUE
+	return FALSE
 
 ///converts intent-strings into numbers and back
 /proc/intent_numeric(argument)
@@ -661,13 +715,13 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		else
 			say_dead_direct("<span class='name'>[name]</span> no longer [pick("skulks","lurks","prowls","creeps","stalks")] in the realm of the dead. [message]")
 
-/mob/proc/switch_to_camera(var/obj/machinery/camera/C)
+/mob/proc/switch_to_camera(var/obj/structure/machinery/camera/C)
 	if (!C.can_use() || stat || (get_dist(C, src) > 1 || machine != src || blinded || !canmove))
 		return 0
 	check_eye(src)
 	return 1
 
-/mob/living/silicon/ai/switch_to_camera(var/obj/machinery/camera/C)
+/mob/living/silicon/ai/switch_to_camera(var/obj/structure/machinery/camera/C)
 	if(!C.can_use() || !is_in_chassis())
 		return 0
 
@@ -714,11 +768,8 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		threatcount += 4
 
 	if(auth_weapons && !access_obj.allowed(src))
-		if(istype(l_hand, /obj/item/gun) || istype(l_hand, /obj/item/melee))
-			threatcount += 4
-
-		if(istype(r_hand, /obj/item/gun) || istype(r_hand, /obj/item/melee))
-			threatcount += 4
+		for(var/obj/item/I in get_held_items())
+			threatcount += 4 * (istype(I, /obj/item/gun) || istype(I, /obj/item/melee))
 
 		if(istype(belt, /obj/item/gun) || istype(belt, /obj/item/melee))
 			threatcount += 2
@@ -768,7 +819,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		return
 	if(stat == DEAD)
 		return
-	if(chem_effects[CE_ANTIEMETIC])
+	if(chem_effects[CE_ANTIEMETIC] || HAS_TRAIT(src, TRAIT_IRON_STOMACH))
 		to_chat(src, SPAN_WARNING("You feel a very brief wave of nausea, but it quickly disapparates."))
 		return
 
@@ -792,44 +843,44 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 
 	var/mob/living/carbon/human/H = loc
 
+	for(var/slot in H.held_item_slots)
+		var/datum/inventory_slot/inv_slot = H.held_item_slots[slot]
+		if(inv_slot?.holding == src)
+			return slot
 
 	//Now we check various slots on the mob, the order of these is optimised based on how likely we are to be in that slot
-	if (H.l_hand == src)
-		return slot_l_hand
-	else if (H.r_hand == src)
-		return slot_r_hand
-	else if (H.l_store == src)
-		return slot_l_store
+	if (H.l_store == src)
+		return slot_l_store_str
 	else if (H.r_store == src)
-		return slot_r_store
+		return slot_r_store_str
 	else if (H.head == src)
-		return slot_head
+		return slot_head_str
 	else if (H.wear_suit == src)
-		return slot_wear_suit
+		return slot_wear_suit_str
 	else if (H.s_store == src)
-		return slot_s_store
+		return slot_s_store_str
 	else if (H.wear_mask == src)
-		return slot_wear_mask
+		return slot_wear_mask_str
 	else if (H.wear_id == src)
-		return slot_wear_id
+		return slot_wear_id_str
 	else if (H.w_uniform == src)
-		return slot_w_uniform
+		return slot_w_uniform_str
 	else if (H.gloves == src)
-		return slot_gloves
+		return slot_gloves_str
 	else if (H.belt == src)
-		return slot_belt
+		return slot_belt_str
 	else if (H.back == src)
-		return slot_back
+		return slot_back_str
 	else if (H.r_ear == src)
-		return slot_r_ear
+		return slot_r_ear_str
 	else if (H.l_ear == src)
-		return slot_l_ear
+		return slot_l_ear_str
 	else if (H.shoes == src)
-		return slot_shoes
+		return slot_shoes_str
 	else if (H.wrists == src)
-		return slot_wrists
+		return slot_wrists_str
 	else if (H.pants == src)
-		return slot_pants
+		return slot_pants_str
 	else
 		return null//We failed to find the slot
 
@@ -855,11 +906,23 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 
 	*/
 
+/obj/item/proc/get_bps_covered(var/reduced_coverage)
+	var/mob/M = loc
+	if(!istype(M))
+		return null
+
+	. = list()
+
+	var/static/list/coverage_to_bp = reverseList(GLOB.bp_to_coverage)
+	for(var/coverage in coverage_to_bp)
+		if(coverage & body_parts_covered)
+			. += coverage_to_bp[coverage]
+
 /obj/proc/report_onmob_location(var/justmoved, var/slot = null, var/mob/reportto)
 	if(istype(reportto.loc, /mob/living/bot))
 		to_chat(reportto, SPAN_NOTICE("You are currently housed within \the [reportto.loc]."))
 		return
-	var/mob/living/carbon/human/H//The person who the item is on
+	var/mob/living/carbon/human/H //The person who the item is on
 	var/newlocation
 	var/preposition= ""
 	var/action = ""
@@ -875,22 +938,15 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 
 
 	if (slot != null)
-
-		if (slot_l_hand == slot)
+		if (slot in H.held_item_slots)
+			var/obj/item/organ/external/E = GET_EXTERNAL_ORGAN(H, slot)
 			if (justmoved)
 				action += "now "
 			preposition = "in"
 			action += "being held"
 			action3 = "holds"
-			newlocation = "left hand"
-		else if (slot_r_hand == slot)
-			if (justmoved)
-				action += "now "
-			preposition = "in"
-			action += "being held"
-			action3 = "holds"
-			newlocation = "right hand"
-		else if (slot_l_store == slot)
+			newlocation = E::name
+		else if (slot_l_store_str == slot)
 			if (justmoved)
 				preposition = "into"
 				action = "placed"
@@ -898,7 +954,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 			else
 				preposition = "inside"
 			newlocation = "left pocket"
-		else if (slot_r_store == slot)
+		else if (slot_r_store_str == slot)
 			if (justmoved)
 				preposition = "into"
 				action = "placed"
@@ -906,7 +962,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 			else
 				preposition = "inside"
 			newlocation = "right pocket"
-		else if (slot_s_store == slot)
+		else if (slot_s_store_str == slot)
 			if (justmoved)
 				preposition = "into"
 				action = "placed"
@@ -919,47 +975,47 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 				action += "now "
 			action += "being worn"
 
-			if (slot_head == slot)
+			if (slot_head_str == slot)
 				preposition = "as"
 				action3 = "wears"
 				newlocation = "hat"
-			else if (slot_wear_suit == slot)
+			else if (slot_wear_suit_str == slot)
 				preposition = "over"
 				action3 = "wears"
 				newlocation = "uniform"
-			else if (slot_wear_mask == slot)
+			else if (slot_wear_mask_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "face"
-			else if (slot_wear_id == slot)
+			else if (slot_wear_id_str == slot)
 				preposition = "as"
 				action3 = "wears"
 				newlocation = "ID"
-			else if (slot_w_uniform == slot)
+			else if (slot_w_uniform_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "body"
-			else if (slot_gloves == slot)
+			else if (slot_gloves_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "hands"
-			else if (slot_belt == slot)
+			else if (slot_belt_str == slot)
 				preposition = "around"
 				action3 = "wears"
 				newlocation = "waist"
-			else if (slot_back == slot)
+			else if (slot_back_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "back"
-			else if (slot_r_ear == slot)
+			else if (slot_r_ear_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "right shoulder"//Ill use ear slots for wearing mobs on the shoulder in future
-			else if (slot_l_ear == slot)
+			else if (slot_l_ear_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "left shoulder"
-			else if (slot_shoes == slot)
+			else if (slot_shoes_str == slot)
 				preposition = "on"
 				action3 = "wears"
 				newlocation = "feet"
@@ -1116,8 +1172,8 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 
 #undef SAFE_PERP
 
-/mob/proc/get_multitool(var/obj/P)
-	if(P?.ismultitool())
+/mob/proc/get_multitool(var/obj/item/P)
+	if(P?.tool_behaviour == TOOL_MULTITOOL)
 		return P
 
 /mob/abstract/ghost/observer/get_multitool()
@@ -1227,9 +1283,11 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 
 /mob/proc/set_intent(var/set_intent)
 	a_intent = set_intent
+	SEND_SIGNAL(src, COMSIG_INTENT_CHANGE, set_intent)
 
-/mob/proc/get_accent_icon(var/datum/language/speaking, var/mob/hearer, var/force_accent)
+/mob/get_accent_icon(var/datum/language/speaking, var/mob/hearer, var/force_accent)
 	SHOULD_CALL_PARENT(TRUE)
+	. = ..()
 	var/used_accent = force_accent ? force_accent : accent
 	if(used_accent && (speaking?.allow_accents || !speaking))
 		var/datum/accent/a = SSrecords.accents[used_accent]
@@ -1270,14 +1328,6 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 				M.client.eye = M.client.mob
 				M.client.perspective = MOB_PERSPECTIVE
 
-/mob/proc/in_neck_grab()
-	for(var/thing in grabbed_by)
-		var/obj/item/grab/G = thing
-		if(istype(G))
-			if(G.state >= GRAB_NECK)
-				return TRUE
-	return FALSE
-
 /mob/get_cell()
 	return FALSE
 
@@ -1298,9 +1348,6 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	voice_name = real_name
 	if(mind)
 		mind.name = real_name
-
-/mob/proc/get_organ_name_from_zone(var/def_zone)
-	return parse_zone(def_zone)
 
 /mob/living/silicon/robot/set_name(var/new_name, var/prefix)
 	..()
@@ -1357,3 +1404,96 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		message_notifications.Cut(1, 2)
 
 	message_notifications[key_check] = world.time + next_message_time
+
+/// Gets a mob's strength.
+/mob/proc/get_mob_strength()
+	return mob_weight + mob_strength
+
+/// Choose a single pose so several grips cannot stack offsets or overwrite a carry.
+/mob/proc/get_visual_grab()
+	var/obj/item/grab/selected
+	var/selected_priority = 0
+	var/selected_shift = -1
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(QDELETED(G) || QDELETED(G.grabber) || !G.current_grab || G.grabber == src || G.grabbed != src || !isturf(G.grabber.loc))
+			continue
+		var/priority = G.grabber == buckled_to ? 3 : G.has_grab_flags(GRAB_SHARE_TILE) ? 2 : 1
+		var/shift = abs(G.current_grab.shift) + abs(G.current_grab.shift_y)
+		if(priority > selected_priority || (priority == selected_priority && shift > selected_shift))
+			selected = G
+			selected_priority = priority
+			selected_shift = shift
+	return selected
+
+/mob/reset_plane_and_layer()
+	. = ..()
+	var/obj/item/grab/G = get_visual_grab()
+	if(!isturf(loc) || !G || !G.has_grab_flags(GRAB_SHARE_TILE))
+		return
+	if(istype(G.current_grab, /singleton/grab/fireman) && buckled_to != G.grabber)
+		return
+	if(G.current_grab.adjust_plane)
+		plane = G.grabber.plane
+	if(G.current_grab.adjust_layer)
+		if(buckled_to == G.grabber)
+			layer = G.grabber.layer + 0.1
+		else
+			layer = G.grabber.layer + (G.grabber.dir == NORTH ? -0.01 : 0.01)
+
+/**
+ * If you ever want to change how a mob offsets by default, you MUST add the offset
+ * changes to this proc and call it from your new feature code. This prevents conflicting
+ * animations and offsets from getting weird and ovewriting each other.
+ */
+/mob/reset_offsets(var/anim_time = 2)
+	var/last_pixel_x = pixel_x
+	var/last_pixel_y = pixel_y
+	var/last_pixel_z = pixel_z
+
+	var/new_pixel_x =  default_pixel_x
+	var/new_pixel_y =  default_pixel_y
+	var/new_pixel_z =  default_pixel_z
+
+	if(isturf(loc))
+		// One grip owns the pose: carry, then same-tile hold, then strongest shift.
+		var/obj/item/grab/grab = get_visual_grab()
+		if(grab)
+			var/grab_dir = grab.has_grab_flags(GRAB_SHARE_TILE) ? grab.grabber.dir : get_dir(grab.grabber, src)
+			if(grab_dir & WEST)
+				new_pixel_x += grab.current_grab.shift
+			else if(grab_dir & EAST)
+				new_pixel_x -= grab.current_grab.shift
+			if(grab_dir & NORTH)
+				new_pixel_y -= grab.current_grab.shift
+			else if(grab_dir & SOUTH)
+				new_pixel_y += grab.current_grab.shift
+			new_pixel_y += grab.current_grab.shift_y
+
+	if(last_pixel_x != new_pixel_x || last_pixel_y != new_pixel_y || last_pixel_z != new_pixel_z)
+		if(anim_time > 0)
+			animate(src, pixel_x = new_pixel_x, pixel_y = new_pixel_y, pixel_z = new_pixel_z, anim_time, 1, (LINEAR_EASING|EASE_IN))
+		else
+			pixel_x = new_pixel_x
+			pixel_y = new_pixel_y
+			pixel_z = new_pixel_z
+
+/**
+ * Returns the maximum mass, in kilograms, that this mob can comfortably lift.
+ * Conditioning modifies effective mass, while species strength supplies the
+ * same final multiplier used by fireman carries and throwing grabbed mobs.
+ */
+/mob/proc/get_lift_capacity()
+	return get_effective_mass() * mob_strength
+
+/**
+ * Returns the movement delay caused by moving a load beyond this mob's
+ * comfortable lift capacity. Loads within capacity add no mass-based delay.
+ */
+/mob/proc/get_load_movement_delay(atom/movable/load)
+	if(!load)
+		return 0
+	var/lift_capacity = get_lift_capacity()
+	var/load_mass = load.get_effective_mass()
+	if(load_mass <= lift_capacity)
+		return 0
+	return load_mass / max(lift_capacity, 1)

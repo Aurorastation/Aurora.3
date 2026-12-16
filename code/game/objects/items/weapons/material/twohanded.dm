@@ -21,7 +21,7 @@
 	var/wielded = 0
 	var/force_wielded = 0
 	var/force_unwielded
-	var/wield_sound = /singleton/sound_category/generic_wield_sound
+	var/wield_sound = SFX_WIELD
 	var/unwield_sound = null
 	var/base_name
 	var/unwielded_force_divisor = 0.25
@@ -29,12 +29,12 @@
 	action_button_name = "Wield two-handed weapon"
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_twohanded.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_twohanded.dmi'
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_twohanded.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_twohanded.dmi'
 		)
 	drop_sound = 'sound/items/drop/sword.ogg'
-	pickup_sound = /singleton/sound_category/sword_pickup_sound
-	equip_sound = /singleton/sound_category/sword_equip_sound
+	pickup_sound = SFX_PICKUP_SWORD
+	equip_sound = SFX_EQUIP_SWORD
 	hitsound = 'sound/weapons/bladeslice.ogg'
 
 /obj/item/material/twohanded/proc/wield()
@@ -44,7 +44,11 @@
 	if(src.wield_sound)
 		playsound(src.loc, wield_sound, 25, 1)
 
+/obj/item/material/twohanded/on_support_lost()
+	unwield()
+
 /obj/item/material/twohanded/proc/unwield()
+	release_support_hand()
 	wielded = 0
 	force = force_unwielded
 	name = "[base_name]"
@@ -67,36 +71,21 @@
 	. = ..()
 	update_icon()
 
-/obj/item/material/twohanded/mob_can_equip(var/mob/user, slot, disable_warning = FALSE)
-	if(wielded)
-		unwield()
-		var/obj/item/material/twohanded/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-	return ..()
-
 /obj/item/material/twohanded/can_swap_hands(mob/user)
 	if(wielded)
 		unwield()
-		var/obj/item/material/twohanded/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
 	return ..()
 
 /obj/item/material/twohanded/dropped(mob/user)
 	. = ..()
 	//handles unwielding a twohanded weapon when dropped as well as clearing up the offhand
-	if(user)
-		var/obj/item/material/twohanded/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-	return	unwield()
+	return unwield()
 
 //Allow a small chance of parrying melee attacks when wielded - maybe generalize this to other weapons someday
 /obj/item/material/twohanded/handle_shield(mob/user, var/on_back, var/damage, atom/damage_source = null, mob/attacker = null, var/def_zone = null, var/attack_text = "the attack")
 	if(wielded && default_parry_check(user, attacker, damage_source) && prob(parry_chance))
 		user.visible_message(SPAN_DANGER("\The [user] parries [attack_text] with \the [src]!"))
-		playsound(user.loc, /singleton/sound_category/punchmiss_sound, 50, 1)
+		playsound(user.loc, SFX_PUNCH_MISS, 50, 1)
 		return BULLET_ACT_BLOCK
 	return BULLET_ACT_HIT
 
@@ -120,7 +109,7 @@
 	else
 		return
 
-	if(!istype(user.get_active_hand(), src))
+	if(user.get_active_hand() != src)
 		to_chat(user, SPAN_WARNING("You need to be holding the [name] in your active hand."))
 		return
 
@@ -128,30 +117,16 @@
 		unwield()
 		to_chat(user, SPAN_NOTICE("You are now carrying the [name] with one hand."))
 
-		var/obj/item/material/twohanded/offhand/O = user.get_inactive_hand()
-		if(O && istype(O))
-			user.u_equip(O)
-			O.unwield()
-
 	else //Trying to wield it
-		var/obj/item/offhand_item = user.get_inactive_hand()
-		if(offhand_item)
-			user.unEquip(offhand_item, FALSE, user.loc)
-		if(user.get_inactive_hand())
-			to_chat(user, SPAN_WARNING("You need your other hand to be empty."))
+		if(!reserve_support_hand(user))
+			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
 			return
 		wield()
 		to_chat(user, SPAN_NOTICE("You grip the [base_name] with both hands."))
 
-		var/obj/item/material/twohanded/offhand/O = new /obj/item/material/twohanded/offhand(user) ////Let's reserve his other hand~
-		O.name = "[base_name] - offhand"
-		O.desc = "Your second grip on the [base_name]."
-		user.put_in_inactive_hand(O)
-
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 	return
 
@@ -166,33 +141,9 @@
 
 	attack_self(usr)
 
-///////////OFFHAND///////////////
+// Retain the old path for compatibility; ownership now lives in the shared reservation.
 /obj/item/material/twohanded/offhand
-	w_class = WEIGHT_CLASS_HUGE
-	icon_state = "offhand"
-	name = "offhand"
-	default_material = "placeholder"
-	drop_sound = null
-	pickup_sound = null
-	equip_sound = null
-	use_material_sound = FALSE
-
-/obj/item/material/twohanded/offhand/unwield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/material/twohanded/offhand/wield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/material/twohanded/offhand/update_icon()
-	return
+	parent_type = /obj/item/offhand
 
 /*
  * Fireaxe
@@ -200,11 +151,12 @@
 /obj/item/material/twohanded/fireaxe  // DEM AXES MAN, marker -Agouri
 	icon_state = "fireaxe0"
 	base_icon = "fireaxe"
+	icon_angle = -180
 	name = "fire axe"
 	desc = "Truly, the weapon of a madman. Who would think to fight fire with an axe?"
 	unwielded_force_divisor = 0.25
 	force_divisor = 0.7 // 10/42 with hardness 60 (steel) and 0.25 unwielded divisor
-	sharp = 1
+	sharp = FALSE
 	edge = TRUE
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = SLOT_BACK
@@ -243,6 +195,7 @@
 /obj/item/material/twohanded/spear
 	icon_state = "spearglass0"
 	base_icon = "spearglass"
+	icon_angle = -45
 	name = "spear"
 	desc = "A haphazardly-constructed yet still deadly weapon of ancient design."
 	force = 15
@@ -255,7 +208,7 @@
 	sharp = 0
 	mob_throw_hit_sound =  'sound/weapons/pierce.ogg'
 	attack_verb = list("attacked", "poked", "jabbed", "torn", "gored")
-	default_material = "glass"
+	default_material = MATERIAL_GLASS
 	var/obj/item/grenade/explosive = null
 	use_material_sound = FALSE
 	worth_multiplier = 7 //blade + stuff
@@ -287,7 +240,7 @@
 		MA.layer = FLOAT_LAYER
 		HS.AddOverlays(MA)
 		HS.name = "[attacking_item.name] on a spear"
-		HS.material = material.name
+		HS.material = material.type
 		qdel(src)
 		return
 
@@ -347,6 +300,7 @@
 	anchored = 1
 
 /obj/structure/headspear/attack_hand(mob/living/user)
+	. = ..()
 	user.visible_message(SPAN_WARNING("[user] kicks over \the [src]!"), SPAN_DANGER("You kick down \the [src]!"))
 	new /obj/item/material/twohanded/spear(user.loc, material)
 	for(var/obj/item/organ/external/head/H in src)
@@ -371,7 +325,7 @@
 	attack_verb = list("chopped", "sliced", "shredded", "slashed", "cut", "ripped")
 	can_embed = FALSE
 	applies_material_colour = FALSE
-	default_material = "steel"
+	default_material = MATERIAL_STEEL
 	parry_chance = 5
 	var/fuel_type = /singleton/reagent/fuel
 	var/opendelay = 30 // How long it takes to perform a door opening action with this chainsaw, in seconds.
@@ -415,7 +369,7 @@
 	fuel_cost = 0.5
 	unbreakable = TRUE
 	parry_chance = 100 //Gotta punish those validhunters
-	default_material = "plasteel"
+	default_material = MATERIAL_PLASTEEL
 
 /obj/item/material/twohanded/chainsaw/op/Initialize()
 	. = ..()
@@ -423,7 +377,7 @@
 
 /obj/item/material/twohanded/chainsaw/proc/PowerUp()
 	var/turf/T = get_turf(src)
-	T.audible_message(SPAN_NOTICE("\The [src] rumbles to life."))
+	T.audible_message(SPAN_NOTICE("\The [src] rumbles to life."), audible_message_flags = LOCAL_MESSAGE)
 	playsound(src, 'sound/weapons/saw/chainsawstart.ogg', 25, 0, 30)
 	force_unwielded = 30
 	force = force_unwielded
@@ -440,7 +394,7 @@
 
 /obj/item/material/twohanded/chainsaw/proc/PowerDown()
 	var/turf/T = get_turf(src)
-	T.audible_message(SPAN_NOTICE("\The [src] slowly powers down."))
+	T.audible_message(SPAN_NOTICE("\The [src] slowly powers down."), audible_message_flags = LOCAL_MESSAGE)
 	force_unwielded = initial(force_unwielded)
 	force = force_unwielded
 	force_wielded = initial(force_wielded)
@@ -483,9 +437,6 @@
 		playsound(loc, 'sound/weapons/saw/chainsawloop2.ogg', 25, 0, 30)
 		if(prob(75))
 			spark(src, 3, GLOB.alldirs)
-			if(prob(25) && isliving(loc))
-				if(loc.flash_act())
-					to_chat(loc, SPAN_DANGER("Some stray sparks fly into your eyes!"))
 	else
 		playsound(loc, 'sound/weapons/saw/chainsawloop1.ogg', 25, 0, 30)
 
@@ -557,7 +508,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = SLOT_BACK
 	attack_verb = list("attacked", "poked", "jabbed", "gored", "stabbed")
-	default_material = "steel"
+	default_material = MATERIAL_STEEL
 	reach = 2
 	applies_material_colour = 0
 	can_embed = 0
@@ -596,7 +547,7 @@
 	desc = "For the republic!"
 	icon_state = "flag_biesel0"
 	base_icon = "flag_biesel"
-	default_material = "bronze"
+	default_material = MATERIAL_STEEL
 	can_embed = 1
 	use_material_name = FALSE
 	unbreakable = TRUE
@@ -662,7 +613,7 @@
 	edge = TRUE
 	sharp = 1
 	attack_verb = list("attacked", "chopped", "cleaved", "torn", "cut")
-	default_material = "steel"
+	default_material = MATERIAL_STEEL
 	parry_chance = 60
 	can_embed = 0
 	worth_multiplier = 35

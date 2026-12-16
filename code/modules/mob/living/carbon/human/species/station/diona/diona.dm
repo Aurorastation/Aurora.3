@@ -35,7 +35,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 		/mob/living/carbon/proc/sample,
 	)
 	//primitive_form = "Nymph"
-	slowdown = 4
+	slowdown = 1.6
 	rarity_value = 4
 	hud_type = /datum/hud_data/diona
 	siemens_coefficient = 0.3
@@ -57,12 +57,12 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	Dionae survive primarily on off of the electromagnetic spectrum and biological matter."
 
 	organ_low_pain_message = "<b>The nymph making up our %PARTNAME% feels injured.</b>"
-	organ_med_pain_message = "<b><font size=3>The nymph making up our %PARTNAME% can barely manage the pain!</font></b>"
-	organ_high_pain_message = "<b><font size=3>The nymph making up our %PARTNAME% screams out in pain!</font></b>"
+	organ_med_pain_message = "<b><font size=4>The nymph making up our %PARTNAME% can barely manage the pain!</font></b>"
+	organ_high_pain_message = "<b><font size=5>The nymph making up our %PARTNAME% screams out in pain!</font></b>"
 
 	organ_low_burn_message = "<b>The nymph making up our %PARTNAME% notes a burning injury.</b>"
-	organ_med_burn_message = SPAN_DANGER("<font size=3>The nymph making up our %PARTNAME% burns terribly!</font>")
-	organ_high_burn_message = SPAN_DANGER("<font size=3>The nymph making up our %PARTNAME% screams in agony at the burning!</font>")
+	organ_med_burn_message = SPAN_DANGER("<font size=4>The nymph making up our %PARTNAME% burns terribly!</font>")
+	organ_high_burn_message = SPAN_DANGER("<font size=5>The nymph making up our %PARTNAME% screams in agony at the burning!</font>")
 
 	halloss_message = "creaks and crumbles to the floor."
 	halloss_message_self = "We can't take this much pain..."
@@ -75,7 +75,6 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 
 	pain_mod = 0.5
 	grab_mod = 0.6 // Viney Tentacles and shit to cling onto
-	resist_mod = 1.5 // Reasonably stronk, not moreso than an Unathi or robot.
 
 	has_organ = list(BP_STOMACH = /obj/item/organ/internal/stomach/diona)
 
@@ -148,6 +147,8 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	tail_animation = 'icons/mob/species/diona/tail.dmi'
 	selectable_tails = list("No Tail", "Unathi Tail")
 
+	mass_modifier = REFERENCE_MASS_DIONA / REFERENCE_MASS_HUMAN
+
 /datum/species/diona/can_understand(var/mob/other)
 	var/mob/living/carbon/alien/diona/D = other
 	if(istype(D))
@@ -156,6 +157,26 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 
 /datum/species/diona/get_vision_organ(mob/living/carbon/human/H)
 	return H.organs_by_name[vision_organ]
+
+/datum/species/diona/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
+	if(action != "tail" || !H.can_strip(user) || H.species != src)
+		return
+	var/obj/item/organ/external/groin/G = H.organs_by_name[BP_GROIN]
+	var/obj/item/storage/internal/tail/storage = G?.tail_storage
+	if(!storage || !H.tail_style || H.tail_style == "No Tail")
+		return
+	H.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s tail!"))
+	if(!do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
+		return
+	if(!H.can_strip(user) || H.species != src || QDELETED(storage) || H.organs_by_name[BP_GROIN] != G || G.tail_storage != storage || storage.loc != G)
+		return
+	H.strip_menu?.open_storage(user, storage)
+
+/datum/species/diona/get_strip_actions(var/mob/living/carbon/human/H)
+	. = list()
+	var/obj/item/organ/external/groin/G = H.organs_by_name[BP_GROIN]
+	if(G?.tail_storage && H.tail_style && H.tail_style != "No Tail")
+		.["tail"] = "Search tail storage"
 
 /datum/species/diona/handle_post_spawn(var/mob/living/carbon/human/H)
 	if (ishuman(H))
@@ -191,13 +212,13 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 		if((!D.client && !D.mind) || D.stat == DEAD)
 			qdel(D)
 
-//This handles nymphs, which are the only diona specie that can run, since they don't breathe they just take pain damage instead
+//Used to just handle running for nymphs. Dionae take pain damage the longer they run, no lungs.
 /datum/species/diona/handle_sprint_cost(mob/living/carbon/human/H, cost, pre_move)
 	if(!pre_move)
 		H.adjustHalLoss(cost*0.3)
 		H.updatehealth()
 
-	if(H.getHalLoss() > (H.maxHealth*0.6))
+	if(H.getHalLoss() > (H.maxhealth*0.6))
 		var/shock = H.get_shock()
 		if(prob(shock * 2))
 			to_chat(H, SPAN_DANGER("You feel a sharp pain in your nervous system! You can't run anymore, or you might die!"))
@@ -217,7 +238,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 			if(SB)
 				break
 	if(SB)
-		SB.handle_item_insertion(new /obj/item/device/flashlight/survival(get_turf(H)), TRUE)
+		SB.handle_item_insertion(new /obj/item/flashlight/survival(get_turf(H)), TRUE)
 
 /datum/species/diona/is_naturally_insulated()
 	return TRUE

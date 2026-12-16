@@ -2,8 +2,7 @@
 /datum/gear/suit
 	display_name = "san colette bridge crew jacket"
 	path = /obj/item/clothing/suit/storage/toggle/brown_jacket/scc/sancol
-	slot = slot_wear_suit
-	sort_category = "Suits and Overwear"
+	slot = slot_wear_suit_str
 	cost = 1
 
 /datum/gear/suit/colorvest
@@ -306,6 +305,19 @@
 	greatcoat["greatcoat, brown"] = /obj/item/clothing/suit/storage/toggle/greatcoat/brown
 	gear_tweaks += new /datum/gear_tweak/path(greatcoat)
 
+/datum/gear/suit/greatcoat_recolors
+	display_name = "colorable greatcoats selection"
+	description = "A greatcoat capable of being recolored."
+	path = /obj/item/clothing/suit/storage/toggle/greatcoat/recolor
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
+/datum/gear/suit/greatcoat_recolors/New()
+	..()
+	var/list/greatcoat = list()
+	greatcoat["greatcoat"] = /obj/item/clothing/suit/storage/toggle/greatcoat/recolor
+	greatcoat["greatcoat, alt"] = /obj/item/clothing/suit/storage/toggle/greatcoat/recolor/alt
+	gear_tweaks += new /datum/gear_tweak/path(greatcoat)
+
 /datum/gear/suit/ian
 	display_name = "worn shirt"
 	description = "A worn out, curiously comfortable t-shirt with a picture of Ian."
@@ -313,7 +325,7 @@
 
 
 /datum/gear/suit/winter
-	display_name = "winter coat selection"
+	display_name = "departmental winter coat selection"
 	description = "A selection of coats for the thermally challenged."
 	path = /obj/item/clothing/suit/storage/hooded/wintercoat
 
@@ -332,13 +344,23 @@
 	wintercoat["winter coat, hydroponics"] = /obj/item/clothing/suit/storage/hooded/wintercoat/hydro
 	wintercoat["winter coat, operations"] = /obj/item/clothing/suit/storage/hooded/wintercoat/cargo
 	wintercoat["winter coat, mining"] = /obj/item/clothing/suit/storage/hooded/wintercoat/miner
+	wintercoat["parka, vintage"] = /obj/item/clothing/suit/storage/hooded/wintercoat/parka/vintage
+	wintercoat["winter jacket"] = /obj/item/clothing/suit/storage/hooded/wintercoat/jacket
 	gear_tweaks += new /datum/gear_tweak/path(wintercoat)
 
 /datum/gear/suit/winter_colorable
-	display_name = "colorable winter coat"
+	display_name = "colorable winter coat selection"
 	description = "A colorable winter coat for the thermally challenged."
 	path = /obj/item/clothing/suit/storage/hooded/wintercoat/colorable
-	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
+/datum/gear/suit/winter_colorable/New()
+	..()
+	var/list/wintercoat_colorable = list()
+	wintercoat_colorable["winter coat"] = /obj/item/clothing/suit/storage/hooded/wintercoat/colorable
+	wintercoat_colorable["parka"] = /obj/item/clothing/suit/storage/hooded/wintercoat/parka/colorable
+	wintercoat_colorable["winter jacket"] = /obj/item/clothing/suit/storage/hooded/wintercoat/jacket/colorable
+	gear_tweaks += new /datum/gear_tweak/path(wintercoat_colorable)
 
 /datum/gear/suit/highloft_colorable
 	display_name = "colorable high loft jacket"
@@ -349,7 +371,7 @@
 /datum/gear/suit/dominia_cape
 	display_name = "dominian cape"
 	path = /obj/item/clothing/accessory/poncho/dominia_cape
-	slot = slot_in_backpack
+	slot = slot_in_backpack_str
 	flags = GEAR_HAS_DESC_SELECTION
 	culture_restriction = list(/singleton/origin_item/culture/dominia, /singleton/origin_item/culture/dominian_unathi)
 
@@ -376,7 +398,7 @@
 /datum/gear/suit/dominia_cape_colorable
 	display_name = "dominian cape selection, colorable"
 	path = /obj/item/clothing/accessory/poncho/dominia_cape/colorable
-	slot = slot_in_backpack
+	slot = slot_in_backpack_str
 	flags = GEAR_HAS_DESC_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
 	description = "A black or white Dominian cape with a colorable stripe that can be used to represent either a generic cape or a Minor House."
 	culture_restriction = list(/singleton/origin_item/culture/dominia, /singleton/origin_item/culture/dominian_unathi)
@@ -391,7 +413,7 @@
 /datum/gear/suit/dominia_medical_cape
 	display_name = "tribunalist medical cape"
 	path = /obj/item/clothing/accessory/poncho/dominia_cape/tribunalist/medical
-	slot = slot_in_backpack
+	slot = slot_in_backpack_str
 	flags = GEAR_HAS_DESC_SELECTION
 	allowed_roles = list("Chief Medical Officer", "Physician", "Surgeon", "Pharmacist", "Paramedic", "Medical Intern")
 	culture_restriction = list(/singleton/origin_item/culture/dominia, /singleton/origin_item/culture/dominian_unathi)
@@ -431,15 +453,15 @@
 /datum/gear/suit/tcaf
 	display_name = "Tau Ceti Armed Forces jacket selection"
 	description = "A selection of fine, surplus jackets of the Armed Forces."
-	path = /obj/item/clothing/suit/storage/legion
-	flags = GEAR_HAS_DESC_SELECTION
+	path = /obj/item/clothing/suit/storage/tcaf
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
 
 /datum/gear/suit/tcaf/New()
 	..()
 	var/list/tcafjacket = list()
-	tcafjacket ["tcaf jacket"] = /obj/item/clothing/suit/storage/legion/tcaf
-	tcafjacket ["tcfl jacket"] = /obj/item/clothing/suit/storage/legion
-	tcafjacket ["tcfl jacket, flight"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/flight/legion
+	tcafjacket ["tcaf jacket"] = /obj/item/clothing/suit/storage/tcaf
+	tcafjacket ["tcaf foreign legions jacket"] = /obj/item/clothing/suit/storage/tcaf/legion
+	tcafjacket ["tcaf jacket, flight"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/flight/tcaf
 	gear_tweaks += new /datum/gear_tweak/path(tcafjacket)
 
 /datum/gear/suit/dep_jacket
@@ -660,3 +682,26 @@ ABSTRACT_TYPE(/datum/gear/suit/miscellaneous)
 	description = "A heavy threaded tweed gray jacket. For a different sort of Gentleman."
 	path = /obj/item/clothing/suit/storage/toggle/wizrobe/gentlecoat
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
+
+/datum/gear/suit/reade_racing_jacket
+	display_name = "reade extreme racing jackets selection"
+	description = "A selection of racing jackets often seen on those at once involved in the underground racing scenes of Reade."
+	path = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+	origin_restriction = list(/singleton/origin_item/origin/reade, /singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel, /singleton/origin_item/origin/ipc_tau_ceti)
+
+/datum/gear/suit/reade_racing_jacket/New()
+	..()
+	var/list/jackets = list()
+	jackets["racing jacket, no decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing
+	jackets["racing jacket, black-and-white checkers decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/checker
+	jackets["racing jacket, eagle decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/eagle
+	jackets["racing jacket, eagle decal variant"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/eagle2
+	jackets["racing jacket, skull decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/skull
+	jackets["racing jacket, flame decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/flames
+	jackets["racing jacket, knife decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/knife
+	jackets["racing jacket, crown decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/crown
+	jackets["racing jacket, zombie decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/zombie
+	jackets["racing jacket, cat decal"] = /obj/item/clothing/suit/storage/toggle/leather_jacket/reade_racing/cat
+
+	gear_tweaks += new /datum/gear_tweak/path(jackets)

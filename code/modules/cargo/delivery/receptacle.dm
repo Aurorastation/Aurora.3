@@ -10,7 +10,7 @@ GLOBAL_LIST_INIT_TYPED(all_cargo_receptacles, /obj/structure/cargo_receptacle, l
 		These are set up by Orion to expand its small-scale shipping network, especially in more remote areas, like outer edges of the Frontier or Coalition. \
 		It is a common sight all over the Spur, however, where Orion Express services depend on ordinary people and ships picking up and delivering packages for each other, \
 		with Orion Express only delivering to automated stations and other distribution points."
-	icon = 'icons/obj/orion_delivery.dmi'
+	icon = 'icons/obj/package.dmi'
 	icon_state = "delivery_point"
 	density = TRUE
 
@@ -45,7 +45,7 @@ GLOBAL_LIST_INIT_TYPED(all_cargo_receptacles, /obj/structure/cargo_receptacle, l
 	delivery_id = "#[rand(1, 9)][rand(1, 9)][rand(1, 9)]"
 	name += " ([delivery_id])"
 	var/turf/current_turf = get_turf(loc)
-	var/obj/effect/overmap/visitable/my_sector = GLOB.map_sectors["[current_turf.z]"]
+	var/obj/effect/overmap/visitable/my_sector = get_map_sector(current_turf.z)
 
 	if(SSatlas.current_map.use_overmap)
 		if(my_sector)
@@ -86,7 +86,7 @@ GLOBAL_LIST_INIT_TYPED(all_cargo_receptacles, /obj/structure/cargo_receptacle, l
 	for(var/i = 1 to package_amount)
 		var/turf/random_turf = pick_n_take(warehouse_turfs)
 		if(random_turf)
-			new /obj/item/cargo_package(random_turf, src)
+			new /obj/item/package/delivery(random_turf, src)
 	if(late_spawner)
 		playsound(pick(warehouse_turfs), 'sound/machines/twobeep.ogg', 50, 1)
 		GLOB.global_announcer.autosay(announcement_message, capitalize_first_letters(announcer_name), channel)
@@ -96,15 +96,15 @@ GLOBAL_LIST_INIT_TYPED(all_cargo_receptacles, /obj/structure/cargo_receptacle, l
 	return ..()
 
 /obj/structure/cargo_receptacle/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/cargo_package))
-		var/obj/item/cargo_package/package = attacking_item
+	if(istype(attacking_item, /obj/item/package/delivery))
+		var/obj/item/package/delivery/package = attacking_item
 		if(!package.associated_delivery_point)
 			to_chat(user, SPAN_WARNING("Something's wrong with the cargo package, submit a bug report. ERRCODE: 0"))
 			return
 
 		if(package.associated_delivery_point.resolve() != src)
 			playsound(loc, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
-			visible_message(SPAN_WARNING("\The [src] buzzes harshly, \"Invalid package! Check the delivery ID!\""))
+			visible_message(SPAN_WARNING("\The [src] buzzes harshly, \"Invalid package! Check the delivery ID!\""), visible_message_flags = LOCAL_MESSAGE)
 			return
 
 		var/pays_horizon_account = package.pays_horizon_account
@@ -117,17 +117,17 @@ GLOBAL_LIST_INIT_TYPED(all_cargo_receptacles, /obj/structure/cargo_receptacle, l
 
 			var/obj/structure/cargo_receptacle/selected_delivery_point = get_cargo_package_delivery_point(src)
 			if(selected_delivery_point)
-				visible_message("\The [src] beeps, \"[SPAN_NOTICE("New package available for delivery.")]\"")
-				playsound(src, /singleton/sound_category/print_sound, 50, TRUE)
+				visible_message("\The [src] beeps, \"[SPAN_NOTICE("New package available for delivery.")]\"", visible_message_flags = LOCAL_MESSAGE)
+				playsound(src, SFX_PRINT, 50, TRUE)
 
-				var/obj/item/cargo_package/printed_package = new /obj/item/cargo_package/offship(get_turf(user), selected_delivery_point)
+				var/obj/item/package/delivery/printed_package = new /obj/item/package/delivery/offship(get_turf(user), selected_delivery_point)
 				printed_package.pays_horizon_account = pays_horizon_account
 				animate(printed_package, alpha = 0, alpha = 255, time = 1 SECOND) // Makes them fade in
 
 		return
 	return ..()
 
-/obj/structure/cargo_receptacle/proc/pay_account(var/mob/living/carbon/human/courier, var/obj/item/cargo_package/package)
+/obj/structure/cargo_receptacle/proc/pay_account(var/mob/living/carbon/human/courier, var/obj/item/package/delivery/package)
 	if(package.pays_horizon_account)
 		var/datum/money_account/supply_account = SScargo.supply_account
 		if(supply_account && !supply_account.suspended)
@@ -166,13 +166,13 @@ GLOBAL_LIST_INIT_TYPED(all_cargo_receptacles, /obj/structure/cargo_receptacle, l
 	// if a third party ambushed and stole the package, we want to let them collect the tip wirelessly
 	if(!found_user_account)
 		playsound(loc, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
-		visible_message("\The [src] buzzes harshly, \"[SPAN_WARNING("Delivery complete! User account details not found... printing cash tip...")]\"")
-		playsound(loc, /singleton/sound_category/print_sound, 50, TRUE)
+		visible_message("\The [src] buzzes harshly, \"[SPAN_WARNING("Delivery complete! User account details not found... printing cash tip...")]\"", visible_message_flags = LOCAL_MESSAGE)
+		playsound(loc, SFX_PRINT, 50, TRUE)
 		var/obj/item/spacecash/bundle/cash_tip = new /obj/item/spacecash/bundle(loc)
 		cash_tip.worth = package.pay_amount * 0.02
 		cash_tip.update_icon()
 	else
-		visible_message("\The [src] pings, \"[SPAN_NOTICE("Delivery complete! Cash deposited into supply account, tip wirelessly transmitted into courier account.")]\"")
+		visible_message("\The [src] pings, \"[SPAN_NOTICE("Delivery complete! Cash deposited into supply account, tip wirelessly transmitted into courier account.")]\"", visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/machines/ping.ogg', 50, FALSE)
 
 /obj/structure/cargo_receptacle/horizon

@@ -4,6 +4,19 @@
 	if (MC_TICK_CHECK) return;		\
 	continue;
 
+/**
+ * Notes for potential future development.
+ *
+ * Falling subsystem currently treats 'falling' as a event that happens instantly in the presence of gravity, which (presently) is a binary true/false condition.
+ * To handle more strengths of gravity beyond 0g and 1g, falling logic will need to be able to handle things falling 'slowly'. The easiest way to implement this
+ * will probably be to provide handling for an component/element (if pending fall in low-g, give an AM an additional highlight or examine-able info), and also
+ * provide in-game feedback in some way to the player- ideally through a UI grav condition button like /tg/'s, that indicates how long it'll take before you drift
+ * down a Z-level.
+ *
+ * This would also give us more granular control over levels of sub-1 gravity. Instead of 'no grav, low grav, standard grav', we could have 0.0 -> 1.0 grav just be
+ * the the delay factor on the falling subsystem's fire() logic, and the thresholds over which that a z-level fall happens gently (or not gently).
+ */
+
 SUBSYSTEM_DEF(falling)
 	name = "Falling"
 	flags = SS_NO_INIT
@@ -66,6 +79,14 @@ SUBSYSTEM_DEF(falling)
 				victim.fall_impact(falling[victim], TRUE)
 				victim.fall_collateral(falling[victim], TRUE)
 
+			// Holds only support a load while the holder remains supported. Keep checking
+			// so releasing it or losing jetpack stabilization allows gravity to resume.
+			var/has_holder = length(victim.grabbed_by)
+			if(has_holder)
+				falling[victim] = 0
+				if(MC_TICK_CHECK)
+					return
+				continue
 			REMOVE_AND_CONTINUE
 
 		// Iterate the falling counter. This is how many levels the mob has fallen
@@ -82,17 +103,11 @@ SUBSYSTEM_DEF(falling)
 			if(mob_openturf.is_hole)
 				victim.begin_falling(victim.loc, below)
 				victim.forceMove(below)
-				if(victim.pulledby && victim.pulledby.z != victim.z)
-					var/mob/M = victim.pulledby
-					M.stop_pulling()
 
 				if (locate(/obj/structure/stairs) in victim.loc)	// If there's stairs, we're probably going down them.
 					if (falling[victim] <= 1)	// Just moving down a flight, skip damage.
 						victim.multiz_falling = 0
 						falling -= victim
-						for(var/obj/item/grab/grab in victim)
-							if(grab.affecting)
-								grab.affecting.forceMove(victim.loc)
 					else
 						// Falling more than a level, fuck 'em up.
 						victim.fall_impact(falling[victim], FALSE)

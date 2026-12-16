@@ -19,7 +19,7 @@
 	duration = rand(2, 4) MINUTES
 	switch(rand(1, 3))
 		if(1)
-			sound_to(holder, 'sound/misc/announcements/notice.ogg')
+			sound_to(holder, 'sound/ai/announcements/notice.ogg')
 			to_chat(holder, "<h2 class='alert'>Ion Storm?</h2>")
 			to_chat(holder, SPAN_ALERT("It has come to our attention that the [station_name(TRUE)] has passed through an unusual ion storm. Several crewmembers are exhibiting unusual abilities."))
 		if(2)
@@ -28,7 +28,7 @@
 			holder.flash_act(ignore_inherent = TRUE)
 		if(3)
 			to_chat(holder, FONT_LARGE(SPAN_DANGER("You feel a sudden pain in your head, as if it's being ripped in two! When it subsides to a dull throbbing a moment later, you feel... different.")))
-			holder.visible_message("<b>[holder]</b> winces.")
+			holder.visible_message("<b>[holder]</b> winces.", visible_message_flags = (ismob(holder) ? NONE : LOCAL_MESSAGE))
 			if(ishuman(holder))
 				var/mob/living/carbon/human/H = holder
 				var/obj/item/organ/external/O = H.get_organ(BP_HEAD)
@@ -106,7 +106,7 @@
 	duration = rand(2, 4) MINUTES
 	switch(rand(1, 3))
 		if(1)
-			sound_to(holder, 'sound/misc/announcements/notice.ogg')
+			sound_to(holder, 'sound/ai/announcements/notice.ogg')
 			to_chat(holder, "<h2 class='alert'>Ion Storm?</h2>")
 			to_chat(holder, SPAN_ALERT("It has come to our attention that the [station_name(TRUE)] has passed through an unusual ion storm. Several crewmembers are exhibiting unusual abilities."))
 		if(2)
@@ -115,7 +115,7 @@
 			holder.flash_act(ignore_inherent = TRUE)
 		if(3)
 			to_chat(holder, FONT_LARGE(SPAN_DANGER("You feel a sudden pain in your head, as if it's being ripped in two! When it subsides to a dull throbbing a moment later, you feel... different.")))
-			holder.visible_message("<b>[holder]</b> winces.")
+			holder.visible_message("<b>[holder]</b> winces.", visible_message_flags = (ismob(holder) ? NONE : LOCAL_MESSAGE))
 			if(ishuman(holder))
 				var/mob/living/carbon/human/H = holder
 				var/obj/item/organ/external/O = H.get_organ(BP_HEAD)

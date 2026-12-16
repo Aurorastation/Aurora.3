@@ -17,8 +17,8 @@
 	siemens_coefficient = 0.35
 	action_button_name = "Toggle Visor"
 	var/visor_toggled = FALSE
-	var/obj/machinery/computer/shuttle_control/linked_console
-	var/obj/machinery/computer/ship/helm/linked_helm
+	var/obj/structure/machinery/computer/shuttle_control/linked_console
+	var/obj/structure/machinery/computer/ship/helm/linked_helm
 
 	var/obj/pilot_overlay_holder/hud_overlay
 	var/obj/pilot_overlay_holder/ship_hud/ship_overlay
@@ -37,7 +37,7 @@
 		linked_console = null
 	return ..()
 
-/obj/item/clothing/head/helmet/pilot/proc/set_console(var/obj/machinery/computer/C)
+/obj/item/clothing/head/helmet/pilot/proc/set_console(var/obj/structure/machinery/computer/C)
 	if(linked_console)
 		linked_console.linked_helmets -= src
 		linked_console = null
@@ -46,12 +46,12 @@
 		linked_helm = null
 
 	if(!isnull(C))
-		if(istype(C, /obj/machinery/computer/shuttle_control))
+		if(istype(C, /obj/structure/machinery/computer/shuttle_control))
 			linked_console = C
 			linked_console.linked_helmets += src
 			hud_overlay.maptext_height = initial(hud_overlay.maptext_height)
 			hud_overlay.maptext_y = initial(hud_overlay.maptext_y)
-		else if(istype(C, /obj/machinery/computer/ship/helm))
+		else if(istype(C, /obj/structure/machinery/computer/ship/helm))
 			linked_helm = C
 			linked_helm.linked_helmets += src
 			hud_overlay.maptext_height = 64
@@ -100,7 +100,7 @@
 		return
 	if(!equip_slot)
 		equip_slot = get_equip_slot()
-	if(!visor_toggled && (equip_slot == slot_head))
+	if(!visor_toggled && (equip_slot == slot_head_str))
 		user.client.screen |= hud_overlay
 	else
 		user.client.screen -= hud_overlay
@@ -125,7 +125,7 @@
 		ship_overlay.icon = null
 		ship_overlay.icon_state = null
 
-	if(!visor_toggled && (equip_slot == slot_head))
+	if(!visor_toggled && (equip_slot == slot_head_str))
 		user.client.screen |= ship_overlay
 	else
 		user.client.screen -= ship_overlay
@@ -135,7 +135,7 @@
 		hud_overlay.screen_loc = "CENTER:-80,NORTH:-6" // text longer than 26 usually breaks into two lines, we need to shift the screen_loc else it looks weird
 	else
 		hud_overlay.screen_loc = initial(screen_loc)
-	hud_overlay.maptext = SMALL_FONTS(7, "<center>[text]</center>")
+	hud_overlay.maptext = MAPTEXT_SPESSFONT("<center>[text]</center>")
 
 /obj/item/clothing/head/helmet/pilot/scc
 	name = "conglomerate flight helmet"
@@ -150,13 +150,6 @@
 	sprite_sheets = null // Can be filled in with unique species-specific sprites for races with snouts, see parent type. Keep null until sprites are implemented.
 	icon_state = "tcaf_pilot"
 	item_state = "tcaf_pilot"
-
-/obj/item/clothing/head/helmet/pilot/legion
-	name = "foreign legion flight helmet"
-	desc = "A helmet clearly belonging to a TCFL pilot, it has aged pilot visor attached to it. The visor feeds its wearer in-flight information via an integrated heads-up display."
-	icon_state = "legion_pilot"
-	item_state = "legion_pilot"
-	camera = /obj/machinery/camera/network/tcfl
 
 /obj/item/clothing/head/helmet/pilot/himeo
 	name = "himean naval flight helmet"

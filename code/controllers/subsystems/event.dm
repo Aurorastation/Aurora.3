@@ -27,7 +27,7 @@ SUBSYSTEM_DEF(events)
 
 /datum/controller/subsystem/events/Initialize()
 	allEvents = subtypesof(/datum/event)
-	event_containers = list(
+	event_containers = alist(
 		EVENT_LEVEL_MUNDANE  = new/datum/event_container/mundane,
 		EVENT_LEVEL_MODERATE = new/datum/event_container/moderate,
 		EVENT_LEVEL_MAJOR    = new/datum/event_container/major
@@ -35,7 +35,11 @@ SUBSYSTEM_DEF(events)
 	initialized = TRUE
 
 	if(SSatlas.current_map.use_overmap)
-		overmap_event_handler.create_events(SSatlas.current_map.overmap_z, SSatlas.current_map.overmap_size, SSatlas.current_map.overmap_event_areas)
+		var/overmap_event_areas = SSatlas.current_map.overmap_event_areas
+		if(SSatlas.current_sector)
+			overmap_event_areas = round(overmap_event_areas * SSatlas.current_sector.overmap_hazards_multiplier)
+		LOG_DEBUG("<b>Creating [overmap_event_areas] events</b>")
+		overmap_event_handler.create_events(SSatlas.current_map.overmap_z, SSatlas.current_map.overmap_size, overmap_event_areas)
 
 	return SS_INIT_SUCCESS
 
@@ -106,7 +110,7 @@ SUBSYSTEM_DEF(events)
 	if(!report_at_round_end)
 		return
 
-	to_world("<br><br><br><font size=3><b>Random Events This Round:</b></font>")
+	to_world("<br><br><br><font size=4><b>Random Events This Round:</b></font>")
 	for(var/datum/event/E in active_events|finished_events)
 		var/datum/event_meta/EM = E.event_meta
 		if(EM.name == "Nothing")
@@ -267,7 +271,7 @@ SUBSYSTEM_DEF(events)
 			EC.delay_modifier = delay
 			log_and_message_admins("has set the interval modifier for [GLOB.severity_to_string[EC.severity]] events to [EC.delay_modifier].")
 	else if(href_list["stop"])
-		if(alert("Stopping an event may have unintended side-effects. Continue?","Stopping Event!","Yes","No") != "Yes")
+		if(tgui_alert(usr, "Stopping an event may have unintended side-effects. Continue?", "Stopping Event!", list("Yes", "No")) != "Yes")
 			return
 		var/datum/event/E = locate(href_list["stop"])
 		var/datum/event_meta/EM = E.event_meta
@@ -305,7 +309,7 @@ SUBSYSTEM_DEF(events)
 		EM.enabled = !EM.enabled
 		log_and_message_admins("has [EM.enabled ? "enabled" : "disabled"] the [GLOB.severity_to_string[EM.severity]] event '[EM.name]'.")
 	else if(href_list["remove"])
-		if(alert("This will remove the event from rotation. Continue?","Removing Event!","Yes","No") != "Yes")
+		if(tgui_alert(usr, "This will remove the event from rotation. Continue?", "Removing Event!", list("Yes", "No")) != "Yes")
 			return
 		var/datum/event_meta/EM = locate(href_list["remove"])
 		var/datum/event_container/EC = locate(href_list["EC"])
@@ -314,7 +318,7 @@ SUBSYSTEM_DEF(events)
 	else if(href_list["add"])
 		if(!new_event.name || !new_event.event_type)
 			return
-		if(alert("This will add a new event to the rotation. Continue?","Add Event!","Yes","No") != "Yes")
+		if(tgui_alert(usr, "This will add a new event to the rotation. Continue?", "Add Event!", list("Yes", "No")) != "Yes")
 			return
 		new_event.severity = selected_event_container.severity
 		selected_event_container.available_events += new_event

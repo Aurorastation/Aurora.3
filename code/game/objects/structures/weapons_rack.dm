@@ -39,6 +39,7 @@
 	visual_holder.filters += mask_for_rifles_filter
 
 	src.vis_contents += visual_holder
+	RegisterSignal(src, COMSIG_ATOM_ACCESS_MARKER_APPLIED, PROC_REF(update_initial_lock))
 
 	return INITIALIZE_HINT_LATELOAD
 
@@ -54,9 +55,12 @@
 			stack_trace("Weapon rack at [src.x],[src.y],[src.z] is full and still find weapons to load on init in the turf!")
 			qdel(gun)
 
-		if(length(req_one_access))
-			locked = TRUE
+	update_initial_lock()
 
+/// Access markers may run before or after this rack's LateInitialize.
+/obj/structure/weapons_rack/proc/update_initial_lock()
+	SIGNAL_HANDLER
+	locked = length(req_access) || length(req_one_access)
 	update_icon()
 
 /obj/structure/weapons_rack/Destroy()
@@ -87,7 +91,7 @@
 	//Hit with ID, to lock/unlock the rack
 	else if(istype(attacking_item, /obj/item/card/id))
 		var/obj/item/card/id/identification_card = attacking_item
-		if(!forced_open && has_access(req_one_access = src.req_one_access, accesses = identification_card.access))
+		if(!forced_open && has_access(req_access = src.req_access, req_one_access = src.req_one_access, accesses = identification_card.access))
 			balloon_alert_to_viewers("[locked ? "unlocked" : "locked"]")
 			playsound(src, 'sound/items/metal_shutter.ogg', 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 			toggle_lock(user)
@@ -96,7 +100,7 @@
 			balloon_alert(user, "it won't budge!")
 			to_chat(user, SPAN_WARNING("You lack the required access to operate this rack's lock, or the lock mechanism is broken."))
 
-	else if(locked && attacking_item.iswelder())
+	else if(locked && attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/WT = attacking_item
 
 		balloon_alert_to_viewers("cutting through the lock...")
@@ -147,7 +151,7 @@
 #define INTER_OFFSET_RIFLE_SLOT 7
 /obj/structure/weapons_rack/update_icon()
 	. = ..()
-	visual_holder.overlays.Cut()
+	visual_holder.ClearOverlays()
 	ClearOverlays()
 
 	for(var/i in 1 to length(src.contents))
@@ -162,7 +166,7 @@
 		var/mutable_appearance/weapon_appearance = mutable_appearance(G.icon, G.icon_state, plane = src.plane, layer = G.layer)
 		weapon_appearance.transform = transform_matrix
 
-		visual_holder.overlays += weapon_appearance
+		visual_holder.AddOverlays(weapon_appearance)
 
 	if(locked)
 		AddOverlays(image(src.icon, "locked_overlay", layer = ABOVE_OBJ_LAYER))
@@ -205,7 +209,7 @@
 				forced_open = TRUE
 
 		else
-			var/picked = pick_weight(list("burn_weapon" = 2, "explode_ammos" = 10, "nothing" = 80))
+			var/picked = pickweight(list("burn_weapon" = 2, "explode_ammos" = 10, "nothing" = 80))
 
 			//Burn down one of the guns
 			if(picked == "burn_weapon" && length(src.contents))

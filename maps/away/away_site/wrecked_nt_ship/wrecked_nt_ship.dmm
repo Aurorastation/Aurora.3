@@ -1,6 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/machinery/door/airlock/external{
+/obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/airless{
@@ -19,11 +19,11 @@
 /area/wrecked_nt_ship)
 "ag" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
-/obj/machinery/door/blast/regular,
+/obj/structure/machinery/door/blast/regular,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "ah" = (
-/obj/machinery/door/airlock/centcom{
+/obj/structure/machinery/door/airlock/centcom{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -35,13 +35,13 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "aj" = (
-/obj/machinery/shower,
+/obj/structure/machinery/shower,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/soap,
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
 "ak" = (
-/obj/machinery/door/airlock/centcom{
+/obj/structure/machinery/door/airlock/centcom{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/white/airless,
@@ -75,7 +75,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "as" = (
-/obj/machinery/door/airlock/glass{
+/obj/structure/machinery/door/airlock/glass{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -101,8 +101,8 @@
 /turf/simulated/wall/r_wall,
 /area/wrecked_nt_ship)
 "aU" = (
-/obj/machinery/portable_atmospherics/hydroponics,
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "aY" = (
@@ -115,7 +115,7 @@
 /area/wrecked_nt_ship)
 "bn" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/portable_atmospherics/canister/empty/phoron,
+/obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
 /turf/simulated/floor/tiled/airless,
 /area/wrecked_nt_ship)
 "bs" = (
@@ -155,7 +155,7 @@
 /turf/simulated/wall/r_wall,
 /area/wrecked_nt_ship)
 "bT" = (
-/obj/machinery/door/airlock/glass{
+/obj/structure/machinery/door/airlock/glass{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -167,7 +167,7 @@
 /turf/simulated/wall/r_wall,
 /area/wrecked_nt_ship)
 "ca" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_2"
 	},
 /obj/item/stack/cable_coil/random,
@@ -185,7 +185,7 @@
 /area/wrecked_nt_ship)
 "cm" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/recharger,
+/obj/structure/machinery/recharger,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "cA" = (
@@ -198,7 +198,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "dh" = (
-/obj/machinery/portable_atmospherics/canister/empty/phoron{
+/obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
 /turf/template_noop,
@@ -220,7 +220,7 @@
 /area/wrecked_nt_ship)
 "dK" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/device/multitool,
+/obj/item/multitool,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "dP" = (
@@ -245,11 +245,11 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship/exterior)
 "eQ" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "eZ" = (
-/obj/machinery/shower,
+/obj/structure/machinery/shower,
 /obj/item/bikehorn/rubberducky{
 	name = "Lucie"
 	},
@@ -272,16 +272,16 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "fg" = (
-/obj/machinery/recharge_station,
+/obj/structure/machinery/recharge_station,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "fi" = (
-/obj/machinery/floodlight,
+/obj/structure/machinery/floodlight,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "fo" = (
-/obj/machinery/power/smes/batteryrack/makeshift,
+/obj/structure/machinery/power/smes/batteryrack/makeshift,
 /obj/effect/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -306,13 +306,6 @@
 /obj/item/gun/energy/tesla,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"fG" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/structure/lattice,
-/turf/simulated/floor/exoplanet/asteroid/ash/rocky,
-/area/wrecked_nt_ship/exterior)
 "fS" = (
 /obj/structure/closet/crate/loot,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
@@ -324,7 +317,7 @@
 /turf/simulated/wall/r_wall,
 /area/wrecked_nt_ship)
 "gn" = (
-/obj/machinery/mech_recharger,
+/obj/structure/machinery/mech_recharger,
 /obj/structure/mech_wreckage,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -350,7 +343,7 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
 /obj/item/stack/cable_coil/random{
@@ -372,7 +365,7 @@
 /area/wrecked_nt_ship)
 "hu" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/artifact,
+/obj/structure/machinery/artifact,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "hw" = (
@@ -381,17 +374,10 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "hC" = (
-/obj/machinery/autolathe,
+/obj/structure/machinery/fabricator/autolathe,
 /obj/effect/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"hG" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/simulated/floor/exoplanet/asteroid/ash/rocky,
-/area/wrecked_nt_ship/exterior)
 "hH" = (
 /obj/item/slime_extract/metal,
 /turf/simulated/floor/tiled/steel/airless,
@@ -404,7 +390,7 @@
 /turf/template_noop,
 /area/wrecked_nt_ship)
 "is" = (
-/obj/machinery/vending/cigarette,
+/obj/structure/machinery/vending/cigarette,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "iv" = (
@@ -413,7 +399,7 @@
 	icon_state = "shrapnelmedium"
 	},
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "iy" = (
 /turf/simulated/floor/tiled/airless{
 	burnt = 3
@@ -423,12 +409,8 @@
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
-"iA" = (
-/obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/steel/airless,
-/area/wrecked_nt_ship)
 "iF" = (
-/obj/machinery/vending/snack,
+/obj/structure/machinery/vending/snack,
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "iI" = (
@@ -441,7 +423,7 @@
 /turf/simulated/floor/tiled/airless,
 /area/wrecked_nt_ship)
 "iR" = (
-/obj/machinery/door/airlock/external{
+/obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/airless,
@@ -493,19 +475,19 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "ki" = (
-/obj/machinery/slime_extractor,
+/obj/structure/machinery/slime_extractor,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "ko" = (
-/obj/machinery/vending/boozeomat,
+/obj/structure/machinery/vending/boozeomat,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship/exterior)
 "kt" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "kC" = (
-/obj/machinery/constructable_frame/temp_deco,
+/obj/structure/machinery/constructable_frame/temp_deco,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "kD" = (
@@ -516,7 +498,7 @@
 /area/wrecked_nt_ship/exterior)
 "kE" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/crystal,
+/obj/structure/machinery/crystal,
 /obj/structure/table/reinforced/steel,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -542,20 +524,11 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship/exterior)
 "lC" = (
-/obj/machinery/light/colored/red{
+/obj/structure/machinery/light/colored/red{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"lH" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/machinery/portable_atmospherics/canister/empty/phoron{
-	icon_state = "orange-1"
-	},
-/turf/template_noop,
-/area/space)
 "lO" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/airless,
@@ -583,7 +556,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "mt" = (
-/obj/machinery/portable_atmospherics/canister/empty/phoron{
+/obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -591,7 +564,7 @@
 /area/wrecked_nt_ship)
 "mF" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/light/colored/red{
+/obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
 /obj/item/reagent_containers/food/snacks/soup/kois,
@@ -599,19 +572,19 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "mT" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/floor_damage/random_tiled_broken,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "mX" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship/exterior)
 "nf" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/portable_atmospherics/canister/empty/phoron,
+/obj/structure/machinery/portable_atmospherics/canister/empty/phoron,
 /turf/simulated/floor/tiled/airless{
 	burnt = 3
 	},
@@ -621,8 +594,8 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "nk" = (
-/obj/machinery/portable_atmospherics/hydroponics,
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel/airless,
@@ -633,11 +606,11 @@
 /area/space)
 "nF" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
-/obj/machinery/door/blast/regular/open,
+/obj/structure/machinery/door/blast/regular/open,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "nI" = (
-/obj/machinery/door/airlock/hatch{
+/obj/structure/machinery/door/airlock/hatch{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -653,17 +626,9 @@
 /obj/effect/floor_decal/asteroid,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/wrecked_nt_ship/exterior)
-"nY" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/effect/floor_decal/asteroid,
-/turf/template_noop,
-/area/space)
 "nZ" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/portable_atmospherics/canister/phoron,
+/obj/structure/machinery/portable_atmospherics/canister/phoron,
 /turf/simulated/floor/tiled/airless,
 /area/wrecked_nt_ship)
 "os" = (
@@ -681,7 +646,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "oz" = (
-/obj/machinery/light/colored/red,
+/obj/structure/machinery/light/colored/red,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "oM" = (
@@ -716,7 +681,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "pw" = (
-/obj/machinery/vending/tool,
+/obj/structure/machinery/vending/tool,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "px" = (
@@ -729,7 +694,7 @@
 /area/wrecked_nt_ship)
 "py" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/portable_atmospherics/canister/empty/phoron{
+/obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
 /turf/simulated/floor/tiled/airless,
@@ -754,18 +719,13 @@
 	},
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"qh" = (
-/obj/item/material/shard,
-/obj/structure/lattice,
-/turf/template_noop,
-/area/space)
 "qo" = (
 /obj/random/seed,
-/obj/machinery/space_heater,
+/obj/structure/machinery/space_heater,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "qq" = (
-/obj/machinery/door/airlock/highsecurity{
+/obj/structure/machinery/door/airlock/highsecurity{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -791,7 +751,7 @@
 /obj/structure/table/reinforced/steel,
 /obj/item/mecha_equipment/shield,
 /obj/item/stack/cable_coil/random,
-/obj/item/device/integrated_circuit_printer/upgraded,
+/obj/item/integrated_circuit_printer/upgraded,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "qY" = (
@@ -810,7 +770,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "rA" = (
-/obj/machinery/door/airlock/external{
+/obj/structure/machinery/door/airlock/external{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/airless{
@@ -830,12 +790,11 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "rG" = (
-/obj/item/circuitboard/mecha/phazon/peripherals,
 /obj/structure/largecrate/hoverpod,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "rN" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_2"
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -866,7 +825,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "sp" = (
-/obj/machinery/papershredder,
+/obj/structure/machinery/papershredder,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "su" = (
@@ -899,11 +858,11 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "tg" = (
-/obj/machinery/vending/coffee,
+/obj/structure/machinery/vending/coffee,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "th" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel/airless,
@@ -914,7 +873,7 @@
 /area/space)
 "to" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/portable_atmospherics/canister/phoron_scarce,
+/obj/structure/machinery/portable_atmospherics/canister/phoron_scarce,
 /turf/simulated/floor/tiled/airless,
 /area/wrecked_nt_ship)
 "tp" = (
@@ -929,7 +888,7 @@
 /obj/structure/lattice,
 /obj/item/material/shard,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "tI" = (
 /obj/item/material/shard,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -946,7 +905,7 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "tY" = (
-/obj/machinery/mech_recharger,
+/obj/structure/machinery/mech_recharger,
 /obj/item/robot_parts/robot_component/armor/mech/combat,
 /obj/item/stack/cable_coil/random,
 /turf/simulated/floor/airless,
@@ -958,13 +917,13 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "ug" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
 "uk" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
 /obj/item/stack/cable_coil/random{
@@ -976,7 +935,7 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "uD" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/structure/diona/bulb,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel/airless,
@@ -986,7 +945,6 @@
 /obj/structure/window/reinforced/tinted{
 	dir = 8
 	},
-/obj/item/circuitboard/mecha/phazon/main,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "uR" = (
@@ -1023,13 +981,6 @@
 	},
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"wf" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/template_noop,
-/area/space)
 "wj" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/dirt,
@@ -1040,7 +991,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship/exterior)
 "wO" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/wulumunushaseed{
 	icon_state = ""
 	},
@@ -1051,13 +1002,13 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelmedium"
 	},
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_1"
 	},
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "wY" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
@@ -1120,7 +1071,7 @@
 /area/wrecked_nt_ship/exterior)
 "yw" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/device/vending_refill/seeds,
+/obj/item/vending_refill/seeds,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "yK" = (
@@ -1129,7 +1080,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "yV" = (
-/obj/machinery/atmospherics/unary/outlet_injector,
+/obj/structure/machinery/atmospherics/unary/outlet_injector,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "zc" = (
@@ -1161,7 +1112,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "zP" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
 /turf/simulated/floor/airless,
@@ -1216,7 +1167,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "BC" = (
-/obj/machinery/door/airlock/centcom{
+/obj/structure/machinery/door/airlock/centcom{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -1233,7 +1184,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship/exterior)
 "BR" = (
-/obj/machinery/constructable_frame/temp_deco,
+/obj/structure/machinery/constructable_frame/temp_deco,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "BS" = (
@@ -1251,7 +1202,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Cd" = (
-/obj/machinery/seed_storage/xenobotany,
+/obj/structure/machinery/seed_storage/garden/xenobotany,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Cf" = (
@@ -1288,7 +1239,7 @@
 /area/wrecked_nt_ship)
 "Di" = (
 /obj/item/crowbar/rescue_axe/red,
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_2"
 	},
 /turf/simulated/floor/airless,
@@ -1306,25 +1257,17 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "DT" = (
-/obj/machinery/vending/cola,
+/obj/structure/machinery/vending/cola,
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "Eg" = (
-/obj/machinery/vending/tool,
+/obj/structure/machinery/vending/tool,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "Ej" = (
 /obj/item/ore/glass,
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
-"Ep" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/item/ore/glass,
-/turf/template_noop,
-/area/space)
 "Eq" = (
 /obj/effect/decal/remains/human,
 /turf/simulated/floor/tiled/steel/airless,
@@ -1335,7 +1278,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "Fw" = (
-/obj/machinery/door/airlock/centcom{
+/obj/structure/machinery/door/airlock/centcom{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/white/airless{
@@ -1357,7 +1300,7 @@
 /turf/template_noop,
 /area/wrecked_nt_ship)
 "FS" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/replicapod{
 	icon_state = ""
 	},
@@ -1389,7 +1332,7 @@
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/wrecked_nt_ship/exterior)
 "GK" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_2"
 	},
 /turf/simulated/floor/tiled/white/airless,
@@ -1432,7 +1375,7 @@
 /turf/template_noop,
 /area/space)
 "Hn" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_1"
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -1456,7 +1399,7 @@
 /obj/structure/lattice,
 /obj/structure/grille/broken,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "HD" = (
 /obj/structure/sign/flag/nanotrasen,
 /turf/simulated/wall/r_wall,
@@ -1531,7 +1474,6 @@
 /area/wrecked_nt_ship)
 "Jc" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/circuitboard/mecha/phazon,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Jw" = (
@@ -1549,9 +1491,6 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "JI" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
 /obj/effect/golemrune/random_type,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -1568,21 +1507,15 @@
 "Kh" = (
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "Kn" = (
 /turf/template_noop,
 /area/space)
 "Kt" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/device/integrated_circuit_printer/upgraded,
+/obj/item/integrated_circuit_printer/upgraded,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"Lb" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/simulated/floor/exoplanet/asteroid/ash/rocky,
-/area/wrecked_nt_ship/exterior)
 "Lh" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/stack/material/gold,
@@ -1607,7 +1540,7 @@
 /obj/item/material/shard/shrapnel{
 	icon_state = "shrapnelsmall"
 	},
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_1"
 	},
 /turf/simulated/floor/tiled/steel/airless,
@@ -1622,7 +1555,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "LQ" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_2"
 	},
 /turf/simulated/floor/tiled/airless,
@@ -1653,7 +1586,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "MW" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -1668,7 +1601,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Nf" = (
-/obj/machinery/artifact,
+/obj/structure/machinery/artifact,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/wrecked_nt_ship/exterior)
 "Ni" = (
@@ -1680,14 +1613,8 @@
 /obj/structure/lattice,
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/wrecked_nt_ship/exterior)
-"Nq" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/unsimulated/mineral/asteroid,
-/area/wrecked_nt_ship/exterior)
 "Nr" = (
-/obj/machinery/recharge_station,
+/obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Ny" = (
@@ -1699,7 +1626,7 @@
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
 "NS" = (
-/obj/machinery/seed_extractor,
+/obj/structure/machinery/seed_extractor,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "NX" = (
@@ -1737,10 +1664,10 @@
 "OM" = (
 /obj/item/reagent_containers/blood/ripped,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "OQ" = (
-/obj/machinery/portable_atmospherics/hydroponics,
-/obj/machinery/light/colored/red{
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
 /obj/random/seed,
@@ -1786,7 +1713,7 @@
 /area/space)
 "PK" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/light/colored/red{
+/obj/structure/machinery/light/colored/red{
 	dir = 8
 	},
 /obj/item/seeds/koisspore,
@@ -1799,15 +1726,9 @@
 	},
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
-"PQ" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/template_noop,
-/area/space)
 "Qb" = (
-/obj/machinery/atmospherics/unary/outlet_injector,
-/obj/machinery/portable_atmospherics/canister/empty/phoron{
+/obj/structure/machinery/atmospherics/unary/outlet_injector,
+/obj/structure/machinery/portable_atmospherics/canister/empty/phoron{
 	icon_state = "orange-1"
 	},
 /turf/simulated/floor/tiled/airless,
@@ -1816,14 +1737,8 @@
 /obj/item/gun/energy/rifle/laser,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
-"Qe" = (
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/turf/simulated/floor/airless,
-/area/wrecked_nt_ship)
 "Qo" = (
-/obj/machinery/vending/dinnerware,
+/obj/structure/machinery/vending/dinnerware,
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "QJ" = (
@@ -1848,7 +1763,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "QV" = (
-/obj/machinery/mech_recharger,
+/obj/structure/machinery/mech_recharger,
 /obj/item/anomaly_core,
 /mob/living/heavy_vehicle/premade/random/extra,
 /turf/simulated/floor/airless,
@@ -1865,7 +1780,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "RS" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/item/seeds/koisspore,
 /turf/simulated/floor/airless,
 /area/wrecked_nt_ship)
@@ -1883,7 +1798,7 @@
 /turf/simulated/floor/wood/airless,
 /area/wrecked_nt_ship)
 "St" = (
-/obj/machinery/constructable_frame/temp_deco,
+/obj/structure/machinery/constructable_frame/temp_deco,
 /obj/item/stack/cable_coil/random,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
@@ -1893,7 +1808,7 @@
 /area/wrecked_nt_ship)
 "Sw" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/device/integrated_circuit_printer/upgraded,
+/obj/item/integrated_circuit_printer/upgraded,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "SE" = (
@@ -1912,7 +1827,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Th" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "box_2"
 	},
 /turf/simulated/floor/airless,
@@ -1955,7 +1870,7 @@
 /area/wrecked_nt_ship)
 "Ub" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/cell_charger,
+/obj/structure/machinery/cell_charger,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Uf" = (
@@ -1987,16 +1902,16 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "UP" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "UR" = (
-/obj/machinery/portable_atmospherics/canister/oxygen,
+/obj/structure/machinery/portable_atmospherics/canister/oxygen,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "UW" = (
-/obj/machinery/constructable_frame/temp_deco{
+/obj/structure/machinery/constructable_frame/temp_deco{
 	icon_state = "vbox_0"
 	},
 /turf/simulated/floor/airless,
@@ -2006,7 +1921,7 @@
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
 "Vl" = (
-/obj/machinery/optable,
+/obj/structure/machinery/optable,
 /obj/effect/decal/remains/human,
 /obj/item/organ/internal/parasite/kois,
 /turf/simulated/floor/tiled/white/airless,
@@ -2042,7 +1957,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "Wl" = (
-/obj/machinery/constructable_frame/temp_deco,
+/obj/structure/machinery/constructable_frame/temp_deco,
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship/exterior)
 "Wo" = (
@@ -2059,15 +1974,9 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "WI" = (
-/obj/structure/lattice,
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
-/obj/item/stack/rods{
-	icon_state = "rods-1"
-	},
+/obj/item/material/shard,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "WM" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/tiled/steel/airless,
@@ -2079,7 +1988,7 @@
 "WV" = (
 /obj/item/paper/crumpled/bloody,
 /turf/template_noop,
-/area/space)
+/area/wrecked_nt_ship)
 "WW" = (
 /obj/structure/curtain/black,
 /obj/structure/bed,
@@ -2171,7 +2080,7 @@
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
 "ZE" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/steel/airless,
@@ -30921,7 +30830,7 @@ pM
 vx
 kC
 ot
-Kh
+Kn
 Kn
 ot
 Kn
@@ -31151,7 +31060,7 @@ ll
 BS
 ll
 dK
-iA
+Jc
 ll
 uV
 ot
@@ -31174,13 +31083,13 @@ qw
 jM
 jM
 Kh
-WI
+Kh
 tt
 ll
 ot
-Kh
-Kh
-HB
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -31437,9 +31346,9 @@ bO
 kO
 dU
 ll
-Kh
-Kh
-HB
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -31688,15 +31597,15 @@ jM
 ll
 pM
 Pp
-Kn
-PQ
-Kn
-Kn
+hZ
+hZ
+hZ
+hZ
 vx
 RT
-PQ
-wf
-wf
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -31948,11 +31857,11 @@ vx
 vx
 ll
 ll
-Kn
+hZ
 vx
-Qe
-PQ
-Kh
+hZ
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -32981,7 +32890,7 @@ vx
 vx
 vx
 Kn
-PQ
+Kn
 Kn
 Kn
 Kn
@@ -33237,8 +33146,8 @@ ot
 Tl
 vx
 dB
-Kh
-Kh
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -33469,7 +33378,7 @@ am
 ll
 ot
 uR
-iA
+Jc
 vx
 Vr
 ll
@@ -33493,7 +33402,7 @@ YE
 vx
 vx
 vx
-Kh
+Kn
 Kn
 Kn
 Kn
@@ -33743,14 +33652,14 @@ ot
 iz
 vx
 vx
-Qe
+vx
 YE
 Kh
 YE
 vx
-PQ
-tt
-wf
+Kn
+Kn
+Kn
 Kn
 PA
 Kn
@@ -33999,16 +33908,16 @@ uC
 ot
 YE
 WV
-Kn
-PQ
-wf
+hZ
+hZ
+Kh
 YE
 ax
 ot
 vx
 vx
-HB
-wf
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -34255,9 +34164,9 @@ bg
 FY
 ot
 GK
-Kn
-Kn
-nq
+hZ
+hZ
+WI
 Kh
 Wb
 Dz
@@ -34268,7 +34177,7 @@ yd
 Kn
 Kn
 nq
-Ep
+PA
 Kn
 Kn
 Kn
@@ -34492,7 +34401,7 @@ ot
 ot
 sb
 aY
-iA
+Jc
 ll
 IW
 ot
@@ -34512,9 +34421,9 @@ ot
 ak
 ot
 sC
-Kn
-PQ
-Kn
+hZ
+hZ
+hZ
 sI
 vx
 BF
@@ -34523,9 +34432,9 @@ ll
 Cb
 ot
 Kn
-PQ
-Kh
-Kh
+Kn
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -34769,9 +34678,9 @@ BC
 BF
 ot
 Ak
-nq
-Kn
-Kn
+WI
+hZ
+hZ
 pv
 RT
 YE
@@ -34782,8 +34691,8 @@ ot
 ot
 zs
 yd
-tt
-NX
+Kn
+Kn
 ot
 ot
 Kn
@@ -35038,9 +34947,9 @@ aY
 nI
 pp
 vx
-Kh
 Kn
-lH
+Kn
+Kn
 yV
 ot
 ot
@@ -35286,7 +35195,7 @@ vx
 Wb
 Kh
 Kh
-Kn
+hZ
 ab
 tp
 ot
@@ -35542,7 +35451,7 @@ ot
 YE
 TN
 Kh
-PQ
+hZ
 Dz
 YE
 YE
@@ -36054,7 +35963,7 @@ Uo
 BF
 ot
 uY
-Kn
+YE
 YE
 YE
 YE
@@ -36311,10 +36220,10 @@ ot
 ot
 ot
 ot
-PQ
 Kn
-Kh
-wf
+Kn
+Kn
+Kn
 ot
 ot
 ot
@@ -36557,7 +36466,7 @@ AD
 vx
 vx
 fz
-PQ
+Kn
 Kn
 nq
 Kn
@@ -36571,7 +36480,7 @@ Kn
 Kn
 Kn
 Kn
-NX
+Kn
 Kn
 Kn
 Kn
@@ -36809,11 +36718,11 @@ AD
 AD
 AD
 AD
-Lb
+AD
 qH
 qH
 vx
-Kh
+Kn
 Kn
 nq
 nq
@@ -37325,12 +37234,12 @@ xi
 xi
 Uk
 IT
-fG
+Nj
 vx
-Qe
+vx
 Kn
 nq
-PQ
+Kn
 Kn
 Kn
 Kn
@@ -37584,8 +37493,8 @@ Uf
 AD
 OH
 vx
-HB
-Kh
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -37839,12 +37748,12 @@ xi
 xi
 AD
 AD
-hG
+Nj
 vx
-qh
 Kn
 Kn
-PQ
+Kn
+Kn
 Kn
 Kn
 Kn
@@ -38111,7 +38020,7 @@ Kn
 Kn
 nq
 Kn
-Kh
+Kn
 Kn
 Kn
 Kn
@@ -38367,8 +38276,8 @@ ot
 zs
 zs
 TC
-Kh
-NX
+Kn
+Kn
 zs
 zs
 zs
@@ -38616,7 +38525,7 @@ ot
 Cd
 Cd
 PK
-iA
+Jc
 nR
 mF
 ll
@@ -38624,8 +38533,8 @@ ot
 UP
 nk
 aU
-Kh
-nY
+Kn
+Kn
 RS
 RS
 zs
@@ -39399,7 +39308,7 @@ zs
 zs
 zs
 vx
-HB
+Kn
 PA
 Kn
 Kn
@@ -39910,10 +39819,10 @@ zs
 zs
 vx
 vx
-Kh
+Kn
 vx
-tt
-HB
+Kn
+Kn
 Kn
 nq
 Kn
@@ -40145,7 +40054,7 @@ II
 AD
 AD
 AD
-Lb
+AD
 Py
 ps
 QS
@@ -40169,8 +40078,8 @@ dB
 wY
 eQ
 vx
-Kh
-Ep
+Kn
+NX
 Kn
 Kn
 Kn
@@ -40400,7 +40309,7 @@ AD
 AD
 AD
 AD
-Lb
+AD
 nW
 AD
 AD
@@ -40428,7 +40337,7 @@ dB
 vx
 sE
 Kn
-PQ
+Kn
 Kn
 Kn
 Kn
@@ -40919,7 +40828,7 @@ xi
 AD
 ND
 vx
-Qe
+vx
 dB
 ph
 ll
@@ -40939,7 +40848,7 @@ zs
 yd
 vx
 zs
-HB
+Kn
 Kn
 vx
 PA
@@ -41943,8 +41852,8 @@ AD
 AD
 AD
 AD
-Nq
-Nq
+xi
+xi
 xi
 uV
 aY

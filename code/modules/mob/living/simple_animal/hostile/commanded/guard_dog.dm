@@ -9,7 +9,7 @@
 	icon_dead = "german_dead"
 
 	health = 75
-	maxHealth = 75
+	maxhealth = 75
 
 	stop_automated_movement_when_pulled = 1 //so people can drag the dog around
 	density = 1
@@ -23,12 +23,12 @@
 	sad_emote = list("whines")
 	emote_sounds = list('sound/effects/creatures/dog_bark.ogg', 'sound/effects/creatures/dog_bark2.ogg', 'sound/effects/creatures/dog_bark3.ogg')
 
-	attacktext = "bitten"
+	attacktext = "bites"
 	attack_sound = 'sound/effects/creatures/dog_bark.ogg'
 	harm_intent_damage = 5
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	resist_mod = 2
+	mob_strength = MOB_STRENGTH_STRONG
 
 	mob_size = 5
 
@@ -45,11 +45,12 @@
 
 	destroy_surroundings = FALSE
 	attack_emote = "growls at"
+	attack_vis_effect = ATTACK_EFFECT_BITE
 
 	butchering_products = list(/obj/item/stack/material/animalhide = 2)
 
 /mob/living/simple_animal/hostile/commanded/dog/verb/befriend()
-	set name = "Befriend Dog"
+	set name = "Befriend Creature"
 	set category = "IC.Critters"
 	set src in view(1)
 
@@ -83,11 +84,55 @@
 	gender = MALE
 
 	health = 125
-	maxHealth = 125
+	maxhealth = 125
 
 	icon_state = "columbo"
 	icon_living = "columbo"
 	icon_dead = "columbo_dead"
+
+/mob/living/simple_animal/hostile/commanded/dog/tamed_carp
+	name = "armored carp"
+	short_name = "carp"
+	desc = "A ferocious, fang-bearing creature that resembles a fish. This one is armored with a tanned hide and gold. It seems somewhat tame compared to a wild carp."
+
+	health = 125
+	maxhealth = 125
+
+	icon_state = "armored_carp"
+	icon_living = "armored_carp"
+	icon_dead = "armored_carp_dead"
+	icon_rest = "armored_carp_rest"
+	//Carp code
+	speak = list("Glub!", "Glub")
+	speak_emote = list("glubs", "glubs")
+	emote_hear = list("glubs", "glubs")
+	sad_emote = list("sad glubs", "pained glubs")
+	emote_sounds = NONE
+	attack_sound = 'sound/weapons/bite.ogg'
+	meat_type = /obj/item/reagent_containers/food/snacks/fish/carpmeat
+	butchering_products = list(/obj/item/reagent_containers/food/snacks/fish/roe = 1)
+	organ_names = list("head", "chest", "tail", "left flipper", "right flipper")
+	response_help = "pets the"
+	response_disarm = "gently pushes aside the"
+	response_harm = "hits the"
+
+	can_be_milked = TRUE
+	udder_size = 3
+	milk_type = /singleton/reagent/toxin/carpotoxin
+	milk_regeneration = list(1, 2)
+	blood_overlay_icon = 'icons/mob/npc/blood_overlay_carp.dmi'
+	min_oxy = 0
+	max_oxy = 0
+	min_tox = 0
+	max_tox = 0
+	min_co2 = 0
+	max_co2 = 0
+	min_n2 = 0
+	max_n2 = 0
+	minbodytemp = 0
+	attack_emote = "nashes at"
+	flying = TRUE
+	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
 
 /mob/living/simple_animal/hostile/commanded/dog/pug
 	name = "pug"
@@ -98,7 +143,7 @@
 	icon_dead = "pug_dead"
 
 	health = 25
-	maxHealth = 25
+	maxhealth = 25
 
 	density = 0
 
@@ -123,7 +168,7 @@
 	name = "domesticated ha'rron"
 	short_name = "ha'rron"
 
-	desc = "A carnivorous adhomian animal. Some domesticated breeds make excellent hunting companions."
+	desc = "A carnivorous adhomian tundra hound. Some domesticated breeds make excellent hunting companions."
 
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "harron"
@@ -135,7 +180,7 @@
 
 /mob/living/simple_animal/hostile/commanded/dog/harron/cybernetic
 	name = "cybernetic ha'rron"
-	desc = "A heavily augmented ha'rron. It is commonly used by the People's Strategic Intelligence Service."
+	desc = "A heavily augmented tundra hound. It is commonly used by the People's Strategic Intelligence Service."
 
 	icon_state = "cyber_harron"
 	icon_living = "cyber_harron"
@@ -143,10 +188,11 @@
 
 	melee_damage_lower = 20
 	melee_damage_upper = 20
-	resist_mod = 4
+	mob_strength = MOB_STRENGTH_STRONG
+	mob_weight = MOB_WEIGHT_HEAVY
 
 	health = 100
-	maxHealth = 100
+	maxhealth = 100
 
 	meat_amount = 3
 

@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/emotional_manipulator
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "emotional manipulator"
 	desc = "A Zeng Hu brain implant to manipulate the brain's chemicals to induce a calming or happy feeling. " \
 		+ "This is one of the most popular implants across the company."
@@ -17,6 +19,9 @@
 		"Happiness",
 		"Calmness",
 	)
+
+/obj/item/organ/internal/augment/emotional_manipulator/process_initialize()
+	START_PROCESSING(SSprocessing, src)
 
 /obj/item/organ/internal/augment/emotional_manipulator/attack_self(var/mob/user)
 	. = ..()

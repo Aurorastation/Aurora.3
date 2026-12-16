@@ -8,7 +8,7 @@
 	name = "animal"
 	icon = 'icons/mob/npc/animal.dmi'
 	health = 20
-	maxHealth = 20
+	maxhealth = 20
 
 	mob_bump_flag = SIMPLE_ANIMAL
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
@@ -26,7 +26,7 @@
 	/// We only try to show a gibbing animation if this exists
 	var/icon_gib = null
 
-	appearance_flags = KEEP_TOGETHER
+	appearance_flags = KEEP_TOGETHER | DEFAULT_APPEARANCE_FLAGS | TILE_BOUND | LONG_GLIDE
 
 	/// Blood colour for impact visuals
 	var/blood_type = COLOR_HUMAN_BLOOD
@@ -118,16 +118,15 @@
 	//LETTING SIMPLE ANIMALS ATTACK? WHAT COULD GO WRONG. Defaults to zero so Ian can still be cuddly
 	var/melee_damage_lower = 0
 	var/melee_damage_upper = 0
+	var/melee_reach = 1
 	var/armor_penetration = 0
 	var/attack_flags = 0
-	var/attacktext = "attacked"
-	var/attack_sound = /singleton/sound_category/swing_hit_sound
+	var/attacktext = "attacks"
+	var/attack_sound = SFX_SWING_HIT
 	var/friendly = "nuzzles"
 	var/environment_smash = 0
 	/// Damage reduction
 	var/resistance = 0
-	/// A multiplier for the chance the animal has to break out
-	var/resist_mod = 1
 
 	//Null rod stuff
 	var/supernatural = 0
@@ -194,7 +193,7 @@
 	var/milk_type = /singleton/reagent/drink/milk
 
 	/// If anything else is created when butchering this creature, like bones and leather
-	var/list/butchering_products
+	var/alist/butchering_products
 
 	var/psi_pingable = TRUE
 
@@ -224,9 +223,9 @@
 	. = ..()
 	seek_move_delay = (1 / seek_speed) * 10	//number of ds between moves
 	turns_since_scan = rand(min_scan_interval, max_scan_interval)//Randomise this at the start so animals don't sync up
-	health = maxHealth
+	health = maxhealth
 	remove_verb(src, /mob/verb/observe)
-	health = maxHealth
+	health = maxhealth
 	if (mob_size)
 		update_nutrition_stats()
 		reagents = new/datum/reagents(stomach_size_mult*mob_size, src)
@@ -250,18 +249,26 @@
 
 /mob/living/simple_animal/Destroy()
 	CutOverlays(blood_overlay)
-	movement_target = null
+	QDEL_NULL(blood_overlay)
+	lostMovementTarget()
 	QDEL_NULL(udder)
 
 	. = ..()
-	GC_TEMPORARY_HARDDEL
 
-/mob/living/simple_animal/Move(NewLoc, direct)
+/mob/living/simple_animal/proc/lostMovementTarget()
+	if(movement_target)
+		UnregisterSignal(movement_target, COMSIG_QDELETING)
+		movement_target = null
+
+/mob/living/simple_animal/Move(NewLoc, direct, glide_size_override = 0, update_dir = TRUE)
 	// this is a janky way to prevent mobs wandering into chasms, but allows them to be thrown into it by someone else if the mob is dead
 	if(ischasm(NewLoc))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice) in NewLoc
 		if(!L && stat != DEAD)
 			return
+	if(!client && !glide_size_override && !move_packet?.running_loop)
+		var/glide_delay = speed ? movement_delay() : (seek_move_delay + movement_delay())
+		set_glide_size(DELAY_TO_GLIDE_SIZE(glide_delay))
 	. = ..()
 	if(.)
 		if(src.nutrition && src.stat != DEAD && hunger_enabled)
@@ -287,9 +294,9 @@
 	. = ..()
 	if (stat == DEAD)
 		. += SPAN_DANGER("It looks dead.")
-	if (health < maxHealth * 0.5)
+	if (health < maxhealth * 0.5)
 		. += SPAN_DANGER("It looks badly wounded.")
-	else if (health < maxHealth)
+	else if (health < maxhealth)
 		. += SPAN_WARNING("It looks wounded.")
 
 /mob/living/simple_animal/can_name(var/mob/living/M)
@@ -309,8 +316,8 @@
 	//Health
 	updatehealth()
 
-	if(health > maxHealth)
-		health = maxHealth
+	if(health > maxhealth)
+		health = maxhealth
 
 	handle_blood()
 	handle_stunned()
@@ -384,7 +391,7 @@
 
 	if(wander && !anchored && !stop_automated_movement)
 		if(isturf(loc) && !resting && !buckled_to && canmove)
-			if(!(pulledby && stop_automated_movement_when_pulled))
+			if(!(LAZYLEN(grabbed_by) && stop_automated_movement_when_pulled))
 				step_rand(src)
 
 	//Speaking
@@ -444,7 +451,7 @@
 		death()
 
 	var/current_blood_state = blood_state
-	var/blood_mod = health / maxHealth
+	var/blood_mod = health / maxhealth
 	if(blood_mod > 0.9)
 		blood_state = BLOOD_NONE
 	else if(blood_mod >= 0.7)
@@ -527,7 +534,7 @@
 	if (!hunger_enabled || nutrition > max_nutrition * 0.9)
 		return 0//full
 
-	else if ((nutrition > max_nutrition * 0.8) || health < maxHealth)
+	else if ((nutrition > max_nutrition * 0.8) || health < maxhealth)
 		return 1//content
 
 	else return 2//hungry
@@ -581,18 +588,12 @@
 			if (!(status_flags & CANPUSH))
 				return
 
-			if (!attempt_grab(M))
+			if (!try_make_grab(M))
 				return
 
-			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
-
-			M.put_in_active_hand(G)
-
-			G.synch()
-			G.affecting = src
 			LAssailant = WEAKREF(M)
 
-			M.visible_message(SPAN_WARNING("\The [M] has grabbed \the [src] passively!"))
+			M.visible_message(SPAN_WARNING("\The [M] has grabbed \the [src]!"))
 			M.do_attack_animation(src)
 			poke(1)
 			handle_attack_by(M)
@@ -614,21 +615,21 @@
 		if(!actual_damage)
 			actual_damage = harm_intent_damage ? rand(1, harm_intent_damage) : 0
 		apply_damage(actual_damage, attack.damage_type)
-		user.do_attack_animation(src, FIST_ATTACK_ANIMATION)
+		user.do_attack_animation(src)
 		return
 	simple_harm_attack(user)
 
 /mob/living/simple_animal/proc/simple_harm_attack(var/mob/living/user)
 	apply_damage(harm_intent_damage, damage_type, used_weapon = "Attack by [user.name]")
 	user.visible_message(SPAN_WARNING("<b>\The [user]</b> [response_harm] \the [src]!"), SPAN_WARNING("You [response_harm] \the [src]!"))
-	user.do_attack_animation(src, FIST_ATTACK_ANIMATION)
+	user.do_attack_animation(src)
 	poke(TRUE)
 
 /mob/living/simple_animal/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/saddle) && vehicle_version && (stat != DEAD))
 		var/obj/vehicle/V = new vehicle_version (get_turf(src))
 		V.health = health
-		V.maxhealth = maxHealth
+		V.maxhealth = maxhealth
 		to_chat(user, SPAN_WARNING("You place \the [attacking_item] on the \the [src]."))
 		user.drop_from_inventory(attacking_item)
 		attacking_item.forceMove(get_turf(src))
@@ -712,7 +713,7 @@
 	if(ismob(hitting_projectile.firer))
 		handle_attack_by(hitting_projectile.firer)
 
-/mob/living/simple_animal/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE)
+/mob/living/simple_animal/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE, check_armor)
 	. = ..()
 	handle_bleeding_timer(damage)
 	handle_blood()
@@ -753,11 +754,11 @@
 /mob/living/simple_animal/cat/proc/handle_movement_target()
 	//if our target is neither inside a turf or inside a human(???), stop
 	if((movement_target) && !(isturf(movement_target.loc) || ishuman(movement_target.loc) ))
-		movement_target = null
+		lostMovementTarget()
 		stop_automated_movement = 0
 	//if we have no target or our current one is out of sight/too far away
 	if( !movement_target || !(movement_target.loc in oview(src, 4)) )
-		movement_target = null
+		lostMovementTarget()
 		stop_automated_movement = 0
 
 	if(movement_target)
@@ -768,7 +769,7 @@
 	. = ..()
 
 	if(show_stat_health)
-		. += "Health: [round((health / maxHealth) * 100)]%"
+		. += "Health: [round((health / maxhealth) * 100)]%"
 		. += "Nutrition: [nutrition]/[max_nutrition]"
 
 /mob/living/simple_animal/updatehealth()
@@ -778,7 +779,7 @@
 
 /mob/living/simple_animal/death(gibbed, deathmessage = "dies!")
 	GLOB.move_manager.stop_looping(src)
-	movement_target = null
+	lostMovementTarget()
 	ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_MOB_DEATH)
 	if (isopenturf(loc))
 		ADD_FALLING_ATOM(src)
@@ -807,12 +808,12 @@
 		var/mob/living/L = target_mob
 		if(!L.stat)
 			return FALSE
-	else if(istype(target_mob, /obj/machinery/bot))
-		var/obj/machinery/bot/B = target_mob
+	else if(istype(target_mob, /obj/structure/machinery/bot))
+		var/obj/structure/machinery/bot/B = target_mob
 		if(B.health > 0)
 			return FALSE
-	else if(istype(target_mob, /obj/machinery/porta_turret))
-		var/obj/machinery/porta_turret/T = target_mob
+	else if(istype(target_mob, /obj/structure/machinery/porta_turret))
+		var/obj/structure/machinery/porta_turret/T = target_mob
 		if(T.health > 0)
 			return FALSE
 	else if(istype(target_mob, /obj/effect/energy_field))
@@ -870,9 +871,10 @@
 /mob/living/simple_animal/proc/reset_sound_time()
 	sound_time = TRUE
 
-/mob/living/simple_animal/say(var/message, var/datum/language/speaking = null, var/verb="says", var/alt_name="", var/ghost_hearing = GHOSTS_ALL_HEAR, var/whisper = FALSE, var/skip_edit = FALSE)
+/mob/living/simple_animal/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
+	message_mods = message_mods ? message_mods.Copy() : list()
 	if(speak_emote.len)
-		verb = pick(speak_emote)
+		message_mods[SAY_MOD_VERB] = pick(speak_emote)
 
 	if(LAZYLEN(emote_sounds))
 		var/sound_chance = TRUE
@@ -880,8 +882,8 @@
 			sound_chance = prob(50)
 		make_noise(sound_chance)
 
-	var/can_ghosts_hear = client ? GHOSTS_ALL_HEAR : ONLY_GHOSTS_IN_VIEW
-	..(message, speaking, verb, ghost_hearing = can_ghosts_hear)
+	var/can_ghosts_hear = client ? ghost_hearing : ONLY_GHOSTS_IN_VIEW
+	return ..(text, speaking, message_mods, can_ghosts_hear, whisper, skip_edit, message_range, spans, sanitize)
 
 /mob/living/simple_animal/get_speech_ending(verb, var/ending)
 	return verb
@@ -894,27 +896,33 @@
 	return FALSE
 
 /// Harvest an animal's delicious byproducts
-/mob/living/simple_animal/proc/harvest(var/mob/user)
-	var/actual_meat_amount = max(1,(meat_amount*0.75))
-	if(meat_type && actual_meat_amount>0 && (stat == DEAD))
-		for(var/i=0;i<actual_meat_amount;i++)
-			new meat_type(get_turf(src))
+/mob/living/simple_animal/proc/harvest(mob/user)
+	if (!meat_type || (stat != DEAD))
+		return
 
-		if(butchering_products)
-			for(var/path in butchering_products)
-				var/number = butchering_products[path]
-				for(var/i in 1 to number)
-					new path(get_turf(src))
+	var/base_meat_amount = meat_amount - rand(0, 2)
+	var/butchering_bonus = 0
+	SEND_SIGNAL(user, COMSIG_GET_BUTCHERING_MODIFIERS, src, &base_meat_amount, &butchering_bonus)
+	if (base_meat_amount <= 0)
+		return
 
-		if(issmall(src))
-			user.visible_message("<b>\The [user]</b> chops up \the [src]!")
-			var/obj/effect/decal/cleanable/blood/splatter/S = new /obj/effect/decal/cleanable/blood/splatter(get_turf(src))
-			S.basecolor = blood_type
-			S.update_icon()
-			qdel(src)
-		else
-			user.visible_message("<b>\The [user]</b> butchers \the [src] messily!")
-			gib()
+	for (var/i = 0; i < base_meat_amount; i++)
+		new meat_type(get_turf(src))
+
+	for (var/path, number in butchering_products)
+		var/total_product = number + butchering_bonus
+		for (var/i in 1 to total_product)
+			new path(get_turf(src))
+
+	if (issmall(src))
+		user.visible_message("<b>\The [user]</b> chops up \the [src]!")
+		var/obj/effect/decal/cleanable/blood/splatter/S = new /obj/effect/decal/cleanable/blood/splatter(get_turf(src))
+		S.basecolor = blood_type
+		S.update_icon()
+		qdel(src)
+	else
+		user.visible_message("<b>\The [user]</b> butchers \the [src] messily!")
+		gib()
 
 /// For picking up small animals
 /mob/living/simple_animal/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -944,7 +952,7 @@
 		canmove = 0
 		wander = 0
 		GLOB.move_manager.stop_looping(src)
-		movement_target = null
+		lostMovementTarget()
 		update_icon()
 
 /// Wakes the mob up from sleeping
@@ -975,12 +983,14 @@
 
 	to_chat(src, SPAN_NOTICE("You are now [resting ? "resting" : "getting up"]."))
 
+	SEND_SIGNAL(src, COMSIG_MOB_RESTED)
+
 	update_icon()
 
 //Todo: add snowflakey shit to it.
 /mob/living/simple_animal/electrocute_act(var/shock_damage, var/obj/source, var/base_siemens_coeff = 1.0, var/def_zone = null, var/tesla_shock = 0, var/ground_zero)
 	apply_damage(shock_damage, DAMAGE_BURN)
-	playsound(loc, /singleton/sound_category/spark_sound, 50, 1, -1)
+	playsound(loc, SFX_SPARKS, 50, 1, -1)
 	spark(loc, 5, GLOB.alldirs)
 	visible_message(SPAN_WARNING("\The [src] was shocked by \the [source]!"), SPAN_WARNING("You are shocked by \the [source]!"), SPAN_WARNING("You hear an electrical crack!"))
 
@@ -1032,8 +1042,43 @@
 				B.transform = M.Scale(scale)
 				B.update_icon()
 
-/mob/living/simple_animal/get_resist_power()
-	return resist_mod
+
+/mob/living/simple_animal/handle_fire(seconds_per_tick, datum/gas_mixture/environment)
+	if(..())
+		return
+
+	var/burn_temperature = fire_burn_temperature(environment)
+	var/thermal_protection = get_heat_protection()
+
+	if (thermal_protection < 1 && bodytemperature < burn_temperature)
+		bodytemperature += round(BODYTEMP_HEATING_MAX*(1-thermal_protection) * 20 * seconds_per_tick, 1)
+
+	burn_temperature -= maxbodytemp
+
+	if(burn_temperature < 1)
+		return
+
+	// Simple animals convert burn damage into brute loss at half strength.
+	apply_damage(2 * log(10, burn_temperature + 10), DAMAGE_BURN, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE, silent = TRUE)
+
+/mob/living/simple_animal/update_fire()
+	. = ..()
+	var/image/upper_fire_overlay = image("icon" = 'icons/mob/burning/burning_generic.dmi', "icon_state" = "upper", layer = MOB_UPPER_FIRE_OVERLAY)
+	var/image/upper_fire_emissive = emissive_appearance("icon" = 'icons/mob/burning/burning_generic.dmi', "icon_state" = "upper", layer = MOB_UPPER_FIRE_OVERLAY)
+	var/image/lower_fire_overlay = image("icon" = 'icons/mob/burning/burning_generic.dmi', "icon_state" = "lower", layer = MOB_LOWER_FIRE_OVERLAY)
+	var/image/lower_fire_emissive = emissive_appearance("icon" = 'icons/mob/burning/burning_generic.dmi', "icon_state" = "lower", layer = MOB_LOWER_FIRE_OVERLAY)
+	CutOverlays(upper_fire_overlay)
+	CutOverlays(upper_fire_emissive)
+	CutOverlays(lower_fire_overlay)
+	CutOverlays(lower_fire_emissive)
+	if(on_fire)
+		AddOverlays(upper_fire_overlay)
+		AddOverlays(upper_fire_emissive)
+		AddOverlays(lower_fire_overlay)
+		AddOverlays(lower_fire_emissive)
+		throw_alert(ALERT_FIRE, /atom/movable/screen/alert/fire)
+	else
+		clear_alert(ALERT_FIRE)
 
 
 /mob/living/simple_animal/get_gibs_type()
@@ -1045,9 +1090,6 @@
 /mob/living/simple_animal/set_respawn_time()
 	set_death_time(ANIMAL, world.time)
 
-/mob/living/simple_animal/get_organ_name_from_zone(var/def_zone)
-	return pick(organ_names)
-
 /mob/living/simple_animal/is_anti_materiel_vulnerable()
 	if(isSynthetic())
 		return TRUE
@@ -1056,11 +1098,7 @@
 
 /mob/living/simple_animal/proc/reflect_unarmed_damage(var/mob/living/carbon/human/attacker, var/damage_type, var/description)
 	if(attacker.a_intent == I_HURT)
-		var/hand_hurtie
-		if(attacker.hand)
-			hand_hurtie = BP_L_HAND
-		else
-			hand_hurtie = BP_R_HAND
+		var/hand_hurtie = get_active_held_item_slot()
 		attacker.apply_damage(rand(return_damage_min, return_damage_max), damage_type, hand_hurtie, used_weapon = description)
 		if(rand(25))
 			to_chat(attacker, SPAN_WARNING("Your attack has no obvious effect on \the [src]'s [description]!"))
@@ -1085,6 +1123,31 @@
 /mob/living/simple_animal/proc/derez()
 	visible_message(SPAN_NOTICE("\The [src] fades away!"))
 	qdel(src)
+
+//Taken from /obj/item/proc/attack_can_reach
+/mob/living/simple_animal/proc/attack_can_reach(var/atom/us, var/atom/them, var/range)
+	if(us.Adjacent(them))
+		return TRUE // Already adjacent.
+	else if(range <= 1)
+		return FALSE
+	if(AStar(get_turf(us), get_turf(them), /turf/proc/AdjacentTurfsRanged, /turf/proc/Distance, max_nodes=25, max_node_depth=range))
+		return TRUE
+	return FALSE
+
+/mob/living/simple_animal/do_attack_animation(atom/attacked_atom, visual_effect_icon, used_item, no_effect)
+	if(!no_effect && !visual_effect_icon && melee_damage_upper)
+		if(attack_vis_effect && !iswall(attacked_atom)) // override the standard visual effect.
+			visual_effect_icon = attack_vis_effect
+		else if(melee_damage_upper < 10)
+			visual_effect_icon = ATTACK_EFFECT_PUNCH
+		else
+			visual_effect_icon = ATTACK_EFFECT_SMASH
+	..()
+
+/mob/living/simple_animal/load_footstep_component()
+	if(flying || !footstep_sound)
+		return
+	return ..()
 
 #undef BLOOD_NONE
 #undef BLOOD_LIGHT

@@ -1,4 +1,4 @@
-/obj/machinery/portable_atmospherics/hydroponics/process()
+/obj/structure/machinery/portable_atmospherics/hydroponics/process()
 
 	// If there is no power, and stasis is enabled, disable stasis.
 	if((stat & (NOPOWER|BROKEN)) && stasis)
@@ -53,7 +53,11 @@
 	// Other plants also mutate if enough mutagenic compounds have been added.
 	if(!GET_SEED_TRAIT(seed, TRAIT_IMMUTABLE))
 		if(prob(min(mutation_level,100)))
-			mutate((rand(100) < 15) ? 2 : 1)
+			var/mob/mut_user = last_mutagen_user?.resolve()
+			var/species_mut_chance = 15
+			if(mut_user)
+				SEND_SIGNAL(mut_user, COMSIG_BOTANY_INDUCE_MUTATION, seed, &species_mut_chance, null, null)
+			mutate((rand(100) < clamp(species_mut_chance, 0, 100)) ? 2 : 1, mut_user)
 			mutation_level = 0
 
 	// Maintain tray nutrient and water levels.
@@ -66,9 +70,9 @@
 	// water and nutrients will cause a plant to become healthier.
 	var/healthmod = rand(1,3) * HYDRO_SPEED_MULTIPLIER
 	if(GET_SEED_TRAIT(seed, TRAIT_REQUIRES_NUTRIENTS) && prob(35))
-		health += (nutrilevel < 2 ? -healthmod : healthmod)
+		plant_health += (nutrilevel < 2 ? -healthmod : healthmod)
 	if(GET_SEED_TRAIT(seed, TRAIT_REQUIRES_WATER) && prob(35))
-		health += (waterlevel < 10 ? -healthmod : healthmod)
+		plant_health += (waterlevel < 10 ? -healthmod : healthmod)
 
 	// Check that pressure, heat and light are all within bounds.
 	// First, handle an open system or an unconnected closed system.
@@ -94,8 +98,8 @@
 		environmental_damage = seed.handle_environment(T,environment)
 		probability_of_growth = seed.get_probability_of_growth(T,environment)
 
-	// Reduce health by however much handle_environent returned.
-	health -= environmental_damage
+	// Reduce plant_health by however much handle_environent returned.
+	plant_health -= environmental_damage
 
 	// If we're attached to a pipenet, then we should let the pipenet know we might have modified some gasses
 	if (closed_system && connected_port)
@@ -104,7 +108,7 @@
 	// Handle light requirements for upcoming logic.
 	var/light_supplied
 	if(!closed_system)
-		light_supplied = T.get_lumcount(0, 3) * 10
+		light_supplied = T.get_lumcount(0, 3) * 5
 	else
 		light_supplied = tray_light
 
@@ -118,25 +122,25 @@
 	if(toxins > 0)
 		var/toxin_uptake = max(1,round(toxins/10))
 		if(toxins > GET_SEED_TRAIT(seed, TRAIT_TOXINS_TOLERANCE))
-			health -= toxin_uptake
+			plant_health -= toxin_uptake
 		toxins -= toxin_uptake
 
 	// Check for pests and weeds.
 	// Some carnivorous plants happily eat pests.
 	if(pestlevel > 0)
 		if(GET_SEED_TRAIT(seed, TRAIT_CARNIVOROUS))
-			health += HYDRO_SPEED_MULTIPLIER
+			plant_health += HYDRO_SPEED_MULTIPLIER
 			pestlevel -= HYDRO_SPEED_MULTIPLIER
 		else if (pestlevel >= GET_SEED_TRAIT(seed, TRAIT_PEST_TOLERANCE))
-			health -= HYDRO_SPEED_MULTIPLIER
+			plant_health -= HYDRO_SPEED_MULTIPLIER
 
 	// Some plants thrive and live off of weeds.
 	if(weedlevel > 0)
 		if(GET_SEED_TRAIT(seed, TRAIT_PARASITE))
-			health += HYDRO_SPEED_MULTIPLIER
+			plant_health += HYDRO_SPEED_MULTIPLIER
 			weedlevel -= HYDRO_SPEED_MULTIPLIER
 		else if (weedlevel >= GET_SEED_TRAIT(seed, TRAIT_WEED_TOLERANCE))
-			health -= HYDRO_SPEED_MULTIPLIER
+			plant_health -= HYDRO_SPEED_MULTIPLIER
 
 	// Handle life and death.
 	// When the plant dies, weeds thrive and pests die off.
@@ -153,7 +157,7 @@
 		lastproduce = age
 		if(GET_SEED_TRAIT(seed, TRAIT_SPOROUS) && !closed_system)
 			seed.create_spores(get_turf(src))
-			visible_message(SPAN_DANGER("\The [src] releases its spores!"))
+			visible_message(SPAN_DANGER("\The [src] releases its spores!"), visible_message_flags = LOCAL_MESSAGE)
 
 	// If we're a vine which is not in a closed tray and is at least half mature, and there's no vine currently on our turf: make one (maybe)
 	if(!closed_system && GET_SEED_TRAIT(seed, TRAIT_SPREAD) == 2 && 2 * age >= GET_SEED_TRAIT(seed, TRAIT_MATURATION) && !(locate(/obj/effect/plant) in get_turf(src)) && \

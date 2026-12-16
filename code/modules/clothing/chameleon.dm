@@ -57,7 +57,7 @@
 /obj/item/clothing/under/chameleon/Initialize()
 	. = ..()
 	if(!clothing_choices)
-		var/blocked = list(src.type, /obj/item/clothing/under/gimmick, /obj/item/clothing/under/rank/centcom_officer/bst)//Prevent infinite loops and bad jumpsuits.
+		var/blocked = list(src.type, /obj/item/clothing/under/rank/centcom_officer/bst)//Prevent infinite loops and bad jumpsuits.
 		clothing_choices = generate_chameleon_choices(/obj/item/clothing/under, blocked)
 
 /obj/item/clothing/under/chameleon/emp_act(severity)
@@ -90,7 +90,7 @@
 /obj/item/clothing/head/chameleon
 	name = "grey cap"
 	desc = "It looks like a softcap in a tasteless color, but upon closer inspection there's an advanced holographic array installed inside. It seems to have a small dial inside."
-	icon = 'icons/obj/clothing/hats/soft_caps.dmi'
+	icon = 'icons/obj/item/clothing/hats/soft_caps.dmi'
 	icon_state = "softcap"
 	item_state = "softcap"
 	origin_tech = list(TECH_ILLEGAL = 3)
@@ -140,7 +140,7 @@
 /obj/item/clothing/suit/chameleon/Initialize()
 	. = ..()
 	if(!clothing_choices)
-		var/blocked = list(src.type, /obj/item/clothing/suit/cyborg_suit, /obj/item/clothing/suit/justice)
+		var/blocked = list(src.type, /obj/item/clothing/suit/justice)
 		clothing_choices = generate_chameleon_choices(/obj/item/clothing/suit, blocked)
 
 /obj/item/clothing/suit/chameleon/emp_act(severity) //Because we don't have psych for all slots right now but still want a downside to EMP.  In this case your cover's blown.
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/suit/armor/chameleon
 	name = "standard plate carrier"
-	icon = 'icons/obj/clothing/suits.dmi'
+	icon = 'icons/obj/item/clothing/suits.dmi'
 	contained_sprite = TRUE
 	icon_state = "plate_chameleon"
 	item_state = "plate_chameleon"
@@ -191,7 +191,7 @@
 /obj/item/clothing/suit/armor/chameleon/Initialize()
 	. = ..()
 	if(!clothing_choices)
-		var/blocked = list(src.type, /obj/item/clothing/suit/cyborg_suit, /obj/item/clothing/suit/justice)
+		var/blocked = list(src.type, /obj/item/clothing/suit/justice)
 		clothing_choices = generate_chameleon_choices(/obj/item/clothing/suit, blocked)
 
 /obj/item/clothing/suit/armor/chameleon/emp_act(severity) //Because we don't have psych for all slots right now but still want a downside to EMP.  In this case your cover's blown.
@@ -223,6 +223,7 @@
 /obj/item/clothing/head/helmet/chameleon
 	name = "standard helmet"
 	desc = "A standard helmet that upon closer inspection reveal a holographic cloaker that allows it to change its appearance. It seems to have a small dial on the inside."
+	maxhealth = 200
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
 	icon_state = "helm_generic"
 	item_state = "helm_generic"
@@ -270,8 +271,10 @@
 //*******************
 /obj/item/clothing/shoes/chameleon
 	name = "black shoes"
+	icon = 'icons/obj/item/clothing/shoes/sneakers.dmi'
 	icon_state = "black"
 	item_state = "black"
+	contained_sprite = TRUE
 	desc = "They're comfy black shoes, with clever cloaking technology built in. It seems to have a small dial on the back of each shoe."
 	silent = 1
 	origin_tech = list(TECH_ILLEGAL = 3)
@@ -289,8 +292,10 @@
 
 	name = "black shoes"
 	desc = "A pair of black shoes."
+	icon = 'icons/obj/item/clothing/shoes/sneakers.dmi'
 	icon_state = "black"
 	item_state = "black"
+	contained_sprite = TRUE
 	update_icon()
 	update_clothing_icon()
 
@@ -360,7 +365,7 @@
 //********************
 
 /obj/item/clothing/gloves/chameleon
-	name = "black gloves"
+	name = "work gloves"
 	icon_state = "black"
 	item_state = "black"
 	desc = "It looks like a pair of gloves, but it seems to have a small dial inside."
@@ -377,7 +382,7 @@
 /obj/item/clothing/gloves/chameleon/emp_act(severity) //Because we don't have psych for all slots right now but still want a downside to EMP.  In this case your cover's blown.
 	. = ..()
 
-	name = "black gloves"
+	name = "work gloves"
 	desc = "It looks like a pair of gloves, but it seems to have a small dial inside."
 	icon_state = "black"
 	update_icon()
@@ -479,9 +484,9 @@
 //**Chameleon Gun**
 //*****************
 /obj/item/gun/energy/chameleon
-	name = "desert eagle"
+	name = "\improper Desert Eagle pistol"
 	desc = null
-	icon = 'icons/obj/guns/deagle.dmi'
+	icon = 'icons/obj/guns/faction/antique/deagle.dmi'
 	icon_state = "deagle"
 	w_class = WEIGHT_CLASS_NORMAL
 	origin_tech = list(TECH_COMBAT = 2, TECH_MATERIAL = 2, TECH_ILLEGAL = 8)
@@ -539,15 +544,13 @@
 	update_icon()
 	if (ismob(src.loc))
 		var/mob/M = src.loc
-		M.update_inv_r_hand()
-		M.update_inv_l_hand()
+		M.update_inv_hands()
 
 /obj/item/gun/energy/chameleon/disguise(var/newtype)
 	var/obj/item/gun/copy = ..()
 
 	flags_inv = copy.flags_inv
 	fire_sound = copy.fire_sound
-	fire_sound_text = copy.fire_sound_text
 
 	var/obj/item/gun/energy/E = copy
 	if(istype(E))
@@ -571,5 +574,4 @@
 	//so our overlays update.
 	if (ismob(src.loc))
 		var/mob/M = src.loc
-		M.update_inv_r_hand()
-		M.update_inv_l_hand()
+		M.update_inv_hands()

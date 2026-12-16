@@ -86,7 +86,7 @@
 /obj/effect/spresent/attackby(obj/item/attacking_item, mob/user)
 	..()
 
-	if (!attacking_item.iswirecutter())
+	if (attacking_item.tool_behaviour != TOOL_WIRECUTTER)
 		to_chat(user, SPAN_WARNING("I need wirecutters for that."))
 		return
 
@@ -139,10 +139,10 @@
 		/obj/item/toy/sword,
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiadeus,
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiavulgaris,
-		/obj/item/device/paicard,
-		/obj/item/device/synthesized_instrument/violin,
+		/obj/item/paicard,
+		/obj/item/synthesized_instrument/violin,
 		/obj/item/storage/belt/utility/full,
-		/obj/item/clothing/accessory/horrible)
+		/obj/item/clothing/accessory/tie/horrible)
 
 	if(!ispath(gift_type,/obj/item))	return
 
@@ -224,12 +224,12 @@
 		/obj/item/toy/mech/phazon,
 		/obj/item/toy/mech/ripley,
 		/obj/item/toy/mech/seraph,
-		/obj/item/device/paicard,
-		/obj/item/clothing/accessory/horrible,
-		/obj/item/device/camera,
+		/obj/item/paicard,
+		/obj/item/clothing/accessory/tie/horrible,
+		/obj/item/camera,
 		/obj/item/bluespace_crystal,
 		/obj/item/flame/lighter/zippo,
-		/obj/item/device/taperecorder,
+		/obj/item/taperecorder,
 		/obj/item/storage/box/fancy/cigarettes/dromedaryco,
 		/obj/item/toy/bosunwhistle,
 		/obj/item/clothing/mask/fakemoustache,
@@ -291,12 +291,12 @@
 		/obj/item/toy/sword,
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiadeus,
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiavulgaris,
-		/obj/item/device/paicard,
-		/obj/item/clothing/accessory/horrible,
+		/obj/item/paicard,
+		/obj/item/clothing/accessory/tie/horrible,
 		/obj/item/clothing/shoes/heels,
 		/obj/item/storage/box/unique/donkpockets,
 		/obj/item/reagent_containers/glass/beaker/teapot,
-		/obj/item/device/flashlight/lantern,
+		/obj/item/flashlight/lantern,
 		/obj/item/clothing/mask/balaclava,
 		/obj/item/clothing/accessory/badge/old,
 		/obj/item/clothing/mask/gas/mime,
@@ -312,10 +312,10 @@
 		/obj/item/contraband/poster,
 		/obj/item/clothing/head/hardhat/atmos,
 		/mob/living/bot/cleanbot,
-		/obj/item/device/binoculars,
-		/obj/item/device/camera,
-		/obj/item/device/gps,
-		/obj/item/device/uv_light,
+		/obj/item/binoculars,
+		/obj/item/camera,
+		/obj/item/gps,
+		/obj/item/uv_light,
 		/obj/random/loot,
 		/obj/random/contraband,
 		/obj/item/autochisel,
@@ -323,12 +323,12 @@
 		/obj/item/ore/coal,
 		/obj/item/ore/coal,
 		/obj/item/phone,
-		/obj/item/device/dociler,
-		/obj/item/device/flashlight/maglight,
-		/obj/item/device/megaphone,
-		/obj/item/device/synthesized_instrument/violin,
-		/obj/item/device/synthesized_instrument/guitar,
-		/obj/item/device/synthesized_instrument/trumpet)
+		/obj/item/dociler,
+		/obj/item/flashlight/maglight,
+		/obj/item/megaphone,
+		/obj/item/synthesized_instrument/violin,
+		/obj/item/synthesized_instrument/guitar,
+		/obj/item/synthesized_instrument/trumpet)
 
 	return picked_gift_type
 
@@ -383,6 +383,7 @@
 	name = "festive paper hat"
 	icon_state = "xmashat"
 	desc = "A crappy paper hat that you are REQUIRED to wear."
+	default_material = MATERIAL_PAPER
 	flags_inv = 0
 	body_parts_covered = 0
 	armor = null
@@ -391,6 +392,7 @@
 	name = "santa hat"
 	icon_state = "santahat"
 	desc = "A cheap fabric santa hat."
+	default_material = MATERIAL_CLOTH
 
 /obj/item/clothing/head/festive/santa/beard
 	desc = "A cheap fabric santa hat, this one with a beard."

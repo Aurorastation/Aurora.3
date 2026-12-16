@@ -4,18 +4,22 @@
 	voice_name = "unknown"
 	icon = 'icons/mob/human.dmi'
 	icon_state = "body_m_s"
-
 	mob_size = 9 //Based on average weight of a human
+	mob_bump_flag = HUMAN
+	mob_push_flags = ~HEAVY
+	mob_swap_flags = ~HEAVY
+	light_system = MOVABLE_LIGHT
+	blocks_emissive = EMISSIVE_BLOCK_NONE
+	footstep_component_type = /datum/component/mob_footsteps/human
 
-	var/pronouns = NEUTER
+/// Returns whether the human has at least one foot capable of touching the ground.
+/mob/living/carbon/human/proc/has_usable_foot()
+	var/obj/item/organ/external/left_foot = get_organ(BP_L_FOOT)
+	var/obj/item/organ/external/right_foot = get_organ(BP_R_FOOT)
+	return (left_foot && !left_foot.is_stump()) || (right_foot && !right_foot.is_stump())
 
-	var/species_items_equipped // used so species that need special items (autoinhalers for vaurca/RMT for offworlders) don't get them twice when they shouldn't.
-
-	var/list/hud_list[11]
-	var/embedded_flag	  //To check if we've need to roll for damage on movement while an item is imbedded in us.
-	var/obj/item/rig/wearing_rig // This is very not good, but it's much much better than calling get_rig() every update_canmove() call.
-	/// Pref holder for the speech bubble style.
-	var/speech_bubble_type
+/mob/living/carbon/human/can_make_footfall()
+	return ..() && has_usable_foot()
 
 /mob/living/carbon/human/Initialize(mapload, var/new_species = null)
 	if(!dna)
@@ -102,21 +106,23 @@
 		set_default_attack(species.unarmed_attacks[1])
 
 /mob/living/carbon/human/Destroy(force)
+	QDEL_NULL(strip_menu)
 	ghost_spawner = null
+	QDEL_NULL(pending_skills_menu)
 
 	//Srom (Shared Dreaming)
 	srom_pulled_by = null
 	srom_pulling = null
-	bg = null //Just to be sure.
 
 	GLOB.human_mob_list -= src
 	GLOB.intent_listener -= src
+	// This is apparently a different list entirely from the list of organs on /mob/living/carbon.
+	// It's actually the set of all Limbs (left arm, head, leg leg, etc) we have. We Qdel and null the set of all limbs, which is unique to /human.
 	QDEL_LIST(organs)
-	internal_organs_by_name = null
-	internal_organs = null
-	organs_by_name = null
-	bad_internal_organs = null
-	bad_external_organs = null
+	// Then also null the associative list of those same limbs, which contains the same references.
+	QDEL_LIST_ASSOC_VAL(organs_by_name)
+	bad_internal_organs?.Cut()
+	bad_external_organs?.Cut()
 
 	QDEL_NULL(vessel)
 
@@ -135,19 +141,23 @@
 	QDEL_NULL(s_store)
 	QDEL_NULL(wear_suit)
 	QDEL_NULL(wear_mask)
+	QDEL_NULL(back)
+	QDEL_NULL(wrists)
+	QDEL_NULL(pants)
 	// Do this last so the mob's stuff doesn't drop on del.
 	QDEL_NULL(w_uniform)
 
 	//Yes this is shit, but since someone had the brillant mind to use images for this, we must suffer
 	if(length(hud_list))
 		for(var/image/hud_overlay/an_hud_overlay in hud_list)
-			if(an_hud_overlay.owner)
-				an_hud_overlay.owner.client?.images -= an_hud_overlay
+			if(length(an_hud_overlay.owner?.client?.images))
+				an_hud_overlay.owner.client.images -= an_hud_overlay
 			an_hud_overlay.owner = null
 			qdel(an_hud_overlay)
-		hud_list = null
+		hud_list.Cut()
 
-	. = ..()
+	wearing_rig = null
+	return ..()
 
 /mob/living/carbon/human/can_devour(atom/movable/victim, var/silent = FALSE)
 	if(!should_have_organ(BP_STOMACH))
@@ -175,8 +185,8 @@
 			if(ishuman(victim) && !islesserform(M))
 				to_chat(src, SPAN_WARNING("You can't devour humanoids!"))
 				return FALSE
-			for(var/obj/item/grab/G in M.grabbed_by)
-				if(G && G.state < GRAB_NECK)
+			for(var/obj/item/grab/G as anything in M.grabbed_by)
+				if(!G.has_grab_flags(GRAB_RESTRAINS))
 					if(!silent)
 						to_chat(src, SPAN_WARNING("You need a tighter hold on \the [M]!"))
 					return FALSE
@@ -188,6 +198,15 @@
 		var/obj/item/organ/internal/stomach/stomach = internal_organs_by_name[BP_STOMACH]
 		if(stomach)
 			return stomach.ingested
+
+	if(should_have_organ(BP_REACTOR))
+		var/obj/item/organ/internal/machine/reactor/reactor = internal_organs_by_name[BP_REACTOR]
+		if(!reactor)
+			return
+		if(reactor.is_broken())
+			return FALSE
+		if(reactor.power_supply_type & POWER_SUPPLY_BIOLOGICAL)
+			return reactor.bio_reagents
 	return touching
 
 /mob/living/carbon/human/proc/metabolize_ingested_reagents()
@@ -209,8 +228,9 @@
 
 	/// This needs to be updated to use signals.
 	var/holding_gps = FALSE
-	if(istype(src.get_active_hand(), /obj/item/device/gps) || istype(src.get_inactive_hand(), /obj/item/device/gps))
+	for(var/obj/item/device/gps in get_held_items())
 		holding_gps = TRUE
+		break
 
 	var/area/A = get_area(src)
 	var/area_name
@@ -218,9 +238,10 @@
 		area_name = get_area_display_name(A)
 		. += "[area_name]"
 		. += ""
-	if(A.area_blurb)
+	if(A?.area_blurb)
 		. += "[A.area_blurb]"
 		. += ""
+
 	. += "Intent: [a_intent]"
 	. += "Move Mode: [m_intent]"
 	if(is_diona() && DS)
@@ -236,12 +257,19 @@
 			qdel(internal)
 		else
 			. += "Internal Atmosphere Info: [internal.name]"
-			. += "Tank Pressure: [internal.air_contents.return_pressure()]"
+			. += "Tank Pressure: [XGM_PRESSURE(internal.air_contents)]"
 			. += "Distribution Pressure: [internal.distribute_pressure]"
 
-	var/obj/item/organ/internal/cell/IC = internal_organs_by_name[BP_CELL]
+	var/obj/item/organ/internal/machine/power_core/IC = internal_organs_by_name[BP_CELL]
 	if(IC && IC.cell)
-		. += "Battery charge: [IC.get_charge()]/[IC.cell.maxcharge]"
+		. += "Battery Charge: [IC.get_charge()]/[IC.cell.maxcharge]"
+
+	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics = internal_organs_by_name[BP_DIAGNOSTICS_SUITE]
+	if(diagnostics)
+		if((diagnostics.get_integrity() < IPC_INTEGRITY_THRESHOLD_HIGH) || !diagnostics.is_broken())
+			. += "Temperature: [round(bodytemperature - T0C, 1)]°C"
+		else
+			. += "Temperature: E#RR"
 
 	if(mind)
 		var/datum/vampire/vampire = mind.antag_datums[MODE_VAMPIRE]
@@ -252,6 +280,13 @@
 		if(changeling)
 			. += "Chemical Storage: [changeling.chem_charges]"
 			. += "Genetic Damage Time: [changeling.geneticdamage]"
+
+		if(mind.special_role) //we are an antag
+			. += "Current Antagonists:"
+			for(var/antag_type in GLOB.all_antag_types)
+				var/datum/antagonist/validhunted = GLOB.all_antag_types[antag_type]
+				if(length(validhunted.current_antagonists))
+					. += "- [validhunted.role_text]: [length(validhunted.current_antagonists)]"
 
 	if(. && istype(back,/obj/item/rig))
 		var/obj/item/rig/R = back
@@ -302,13 +337,15 @@
 			if (prob(50))
 				Paralyse(10)
 
+	var/target_zone = ran_zone()
+
 	// focus most of the blast on one organ
-	apply_damage(0.7 * b_loss, DAMAGE_BRUTE, null, DAMAGE_FLAG_EXPLODE, used_weapon = "Explosive blast")
-	apply_damage(0.7 * f_loss, DAMAGE_BURN, null, DAMAGE_FLAG_EXPLODE, used_weapon = "Explosive blast")
+	apply_damage(0.7 * b_loss, DAMAGE_BRUTE, target_zone, "Explosive blast", DAMAGE_FLAG_EXPLODE)
+	apply_damage(0.7 * f_loss, DAMAGE_BURN, target_zone, "Explosive blast", DAMAGE_FLAG_EXPLODE)
 
 	// distribute the remaining 30% on all limbs equally (including the one already dealt damage)
-	apply_damage(0.3 * b_loss, DAMAGE_BRUTE, null, DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED, used_weapon = "Explosive blast")
-	apply_damage(0.3 * f_loss, DAMAGE_BURN, null, DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED, used_weapon = "Explosive blast")
+	apply_damage(0.3 * b_loss, DAMAGE_BRUTE, null, "Explosive blast", DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED)
+	apply_damage(0.3 * f_loss, DAMAGE_BURN, null, "Explosive blast", DAMAGE_FLAG_EXPLODE | DAMAGE_FLAG_DISPERSED)
 
 	UpdateDamageIcon()
 
@@ -340,87 +377,16 @@
 		return 1
 	if (istype(wear_suit, /obj/item/clothing/suit/straight_jacket))
 		return 1
-	return 0
+	return ..()
 
 /mob/living/carbon/human/show_inv(mob/user as mob)
-	if(user.incapacitated() || !user.Adjacent(src))
+	if(!can_strip(user))
 		return
+	if(!strip_menu)
+		strip_menu = new(src)
+	strip_menu.ui_interact(user)
 
-	var/obj/item/clothing/under/suit = null
-	if(istype(w_uniform, /obj/item/clothing/under))
-		suit = w_uniform
-
-	user.set_machine(src)
-	var/dat = "<B><HR><FONT size=3>[name]</FONT></B><BR><HR>"
-
-	if(internals)
-		dat += "<B>Internals: [internal ? "On" : "Off"]</B><BR>"
-
-	if(suit)
-		var/list/modes = list("Off" = 1, "Binary Sensors" = 2, "Vitals Tracker" = 3, "Tracking Beacon" = 4)
-		dat += "<B>Suit Sensors: [modes[suit.sensor_mode + 1]]</B><BR>"
-
-	if(internals || suit)
-		dat += "<HR>"
-
-	for(var/entry in species.hud.gear)
-		var/list/slot_ref = species.hud.gear[entry]
-		if((slot_ref["slot"] in list(slot_l_store, slot_r_store)))
-			continue
-		var/obj/item/thing_in_slot = get_equipped_item(slot_ref["slot"])
-		dat += "<BR><B>[slot_ref["name"]]:</b> <a href='byond://?src=[REF(src)];item=[slot_ref["slot"]]'>[istype(thing_in_slot) ? thing_in_slot : "nothing"]</a>"
-
-	dat += "<BR><HR>"
-
-	if(species.hud.has_hands)
-		dat += "<BR><b>Left hand:</b> <A href='byond://?src=[REF(src)];item=[slot_l_hand]'>[istype(l_hand) ? l_hand : "nothing"]</A>"
-		dat += "<BR><b>Right hand:</b> <A href='byond://?src=[REF(src)];item=[slot_r_hand]'>[istype(r_hand) ? r_hand : "nothing"]</A>"
-
-	var/has_mask // 0, no mask | 1, mask but it's down | 2, mask and it's ready
-	var/has_helmet
-	if(istype(wear_mask, /obj/item/clothing/mask))
-		var/obj/item/clothing/mask/M = wear_mask
-		has_mask = 1
-		if(!M.hanging)
-			has_mask = 2
-	if(istype(head, /obj/item/clothing/head/helmet/space))
-		has_helmet = TRUE
-
-	var/has_tank
-	if(istype(back, /obj/item/tank) || istype(belt, /obj/item/tank) || istype(s_store, /obj/item/tank))
-		has_tank = TRUE
-
-	if((has_mask == 2|| has_helmet) && has_tank)
-		dat += "<BR><A href='byond://?src=[REF(src)];item=internals'>Toggle internals [internal ? "off" : "on"]</A>"
-
-	// Other incidentals.
-	if(istype(suit) && suit.has_sensor == 1)
-		dat += "<BR><A href='byond://?src=[REF(src)];item=sensors'>Set sensors</A>"
-	if(handcuffed)
-		dat += "<BR><A href='byond://?src=[REF(src)];item=[slot_handcuffed]'>Handcuffed</A>"
-	if(legcuffed)
-		dat += "<BR><A href='byond://?src=[REF(src)];item=[slot_legcuffed]'>Legcuffed</A>"
-
-	if(has_mask)
-		var/obj/item/clothing/mask/M = wear_mask
-		if(M.adjustable)
-			dat += "<BR><A href='byond://?src=[REF(src)];item=mask'>Adjust mask</A>"
-	if(has_tank && internal)
-		dat += "<BR><A href='byond://?src=[REF(src)];item=tank'>Check air tank</A>"
-	if(suit && LAZYLEN(suit.accessories))
-		dat += "<BR><A href='byond://?src=[REF(src)];item=tie'>Remove accessory</A>"
-	dat += "<BR><A href='byond://?src=[REF(src)];item=splints'>Remove splints</A>"
-	dat += "<BR><A href='byond://?src=[REF(src)];item=pockets'>Empty pockets</A>"
-	dat += species.get_strip_info("[REF(src)]")
-	dat += "<BR><A href='byond://?src=[REF(user)];refresh=1'>Refresh</A>"
-	dat += "<BR><A href='byond://?src=[REF(user)];mach_close=mob[name]'>Close</A>"
-
-	var/datum/browser/mob_win = new(user, "mob[name]", capitalize_first_letters(name), 350, 550)
-	mob_win.set_content(dat)
-	mob_win.open()
-
-// called when something steps onto a human
-// this handles vehicles
+/// Called when something steps onto a human. This handles vehicles
 /mob/living/carbon/human/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	..()
 
@@ -428,7 +394,7 @@
 		var/obj/vehicle/V = arrived
 		V.RunOver(src)
 
-// Get rank from ID, ID inside PDA, PDA, ID in wallet, etc.
+/// Get rank from ID, ID inside PDA, PDA, ID in wallet, etc.
 /mob/living/carbon/human/proc/get_authentification_rank(var/if_no_id = "No id", var/if_no_job = "No job")
 	var/obj/item/card/id/id = GetIdCard()
 	if(!istype(id))
@@ -436,8 +402,7 @@
 	else
 		return id.rank ? id.rank : if_no_job
 
-//gets assignment from ID or ID inside PDA or PDA itself
-//Useful when player do something with computers
+/// Gets assignment from ID or ID inside PDA or PDA itself. Useful when player does something with computers.
 /mob/living/carbon/human/proc/get_assignment(var/if_no_id = "No ID", var/if_no_job = "No Job")
 	var/obj/item/card/id/I = GetIdCard()
 	if(istype(I))
@@ -445,8 +410,7 @@
 	else
 		return if_no_id
 
-//gets name from ID or ID inside PDA or PDA itself
-//Useful when player do something with computers
+/// Gets name from ID or ID inside PDA or PDA itself. Useful when player does something with computers.
 /mob/living/carbon/human/proc/get_authentification_name(var/if_no_id = "Unknown")
 	var/obj/item/card/id/I = GetIdCard()
 	if(istype(I))
@@ -454,27 +418,29 @@
 	else
 		return if_no_id
 
-//repurposed proc. Now it combines get_id_name() and get_face_name() to determine a mob's name variable. Made into a seperate proc as it'll be useful elsewhere
-/mob/living/carbon/human/proc/get_visible_name()
+/// Repurposed proc. Now it combines get_id_name() and get_face_name() to determine a mob's name variable.
+/mob/living/carbon/human/get_visible_name()
 	if( wear_mask && (wear_mask.flags_inv&HIDEFACE) )	//Wearing a mask which hides our face, use id-name if possible
 		return get_id_name("Unknown")
 	if( head && (head.flags_inv&HIDEFACE) )
 		return get_id_name("Unknown")		//Likewise for hats
+	if(istype(wear_suit, /obj/item/clothing/suit/vaurca/shaper)) //Check for Preimminent robes which obscures Hive affiliation
+		var/list/hiveless_name = splittext(real_name, " ") //then remove Hive surname, ignore ID for obvious reason.
+		return hiveless_name[1]
 	var/face_name = get_face_name()
 	var/id_name = get_id_name("")
 	if(id_name && (id_name != face_name))
 		return "[face_name] (as [id_name])"
 	return face_name
 
-//Returns "Unknown" if facially disfigured and real_name if not. Useful for setting name when polyacided or when updating a human's name variable
+/// Returns "Unknown" if facially disfigured and real_name if not. Useful for setting name when polyacided or when updating a human's name variable
 /mob/living/carbon/human/proc/get_face_name()
 	var/obj/item/organ/external/head = get_organ(BP_HEAD)
 	if(!head || head.disfigured || head.is_stump() || !real_name || (mutations & HUSK))	//disfigured. use id-name if possible
 		return "Unknown"
 	return real_name
 
-//gets name from ID or PDA itself, ID inside PDA doesn't matter
-//Useful when player is being seen by other mobs
+/// Gets name from ID or PDA itself, ID inside PDA doesn't matter. Useful when player is being seen by other mobs
 /mob/living/carbon/human/proc/get_id_name(var/if_no_id = "Unknown")
 	. = if_no_id
 	var/obj/item/card/id/I = GetIdCard()
@@ -482,7 +448,7 @@
 		return I.registered_name
 	return
 
-//gets ID card object from special clothes slot or null.
+/// Gets ID card object from special clothes slot or null.
 /mob/living/carbon/human/proc/get_idcard()
 	if(wear_id)
 		return wear_id.GetID()
@@ -530,12 +496,14 @@
 	if(!(ground_zero in damage_areas))
 		damage_areas.Add(ground_zero) //sucks to suck, get more zappy time bitch
 
-	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero))
+	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero, src))
 	shock_damage *= get_siemens_coefficient_organ(contact)
+	// Stun severity depends on the insulated shock, before it decays along the arc.
+	var/effective_shock_damage = shock_damage
 
 	var/obj/item/organ/external/affecting
 	for (var/area in damage_areas)
-		affecting = get_organ(check_zone(area))
+		affecting = get_organ(check_zone(area, src))
 		var/emp_damage
 		switch(shock_damage)
 			if(-INFINITY to 5)
@@ -555,9 +523,9 @@
 
 		apply_damage(shock_damage, DAMAGE_BURN, area, used_weapon="Electrocution")
 		shock_damage *= 0.4
-		playsound(loc, /singleton/sound_category/spark_sound, 50, 1, -1)
+		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (shock_damage > 15)
+	if (effective_shock_damage > 15)
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
@@ -580,18 +548,12 @@
 /mob/living/carbon/human/Topic(href, href_list)
 	if (href_list["refresh"])
 		if((machine)&&(in_range(src, usr)))
-			show_inv(machine)
+			astype(machine, /mob).show_inv(usr)
 
 	if (href_list["mach_close"])
 		var/t1 = "window=[href_list["mach_close"]]"
 		unset_machine()
 		src << browse(null, t1)
-
-	if(href_list["item"])
-		handle_strip(href_list["item"],usr)
-
-	if(href_list["species"])
-		species.handle_strip(usr, src, href_list["species"])
 
 	if(href_list["criminal"])
 		if(hasHUD(usr,"security"))
@@ -667,7 +629,11 @@
 					read = 1
 					if(R.security.comments.len > 0)
 						for(var/comment in R.security.comments)
-							message += comment + "\n\n"
+							if(istype(comment, /datum/record/record_comment))
+								var/datum/record/record_comment/record_comment = comment
+								message += record_comment.as_html() + "\n\n"
+							else
+								message += comment + "\n\n"
 					else
 						message += "No comments found.\n"
 					message += "<a href='byond://?src=[REF(src)];secrecordadd=`'>\[Add Comment\]</a>"
@@ -691,10 +657,11 @@
 					return
 				if(istype(usr,/mob/living/carbon/human))
 					var/mob/living/carbon/human/U = usr
-					R.security.comments += "Made by [U.get_authentification_name()] ([U.get_assignment()]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("security", t1, "[U.get_authentification_name()] ([U.get_assignment()])", U.ckey, get_id_card_character_id(U.GetIdCard()))
 				if(istype(usr,/mob/living/silicon/robot))
 					var/mob/living/silicon/robot/U = usr
-					R.security.comments += "Made by [U.name] ([U.mod_type] [U.braintype]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("security", t1, "[U.name] ([U.mod_type] [U.braintype])", U.ckey)
+				SSrecords.onModify(R)
 
 	if (href_list["medical"])
 		if(hasHUD(usr,"medical"))
@@ -742,7 +709,6 @@
 					var/message = "<b>Medical Records: [R.name]</b>\n\n" \
 						+ "<b>Name:</b> [R.name] <b>Blood Type:</b> [R.medical.blood_type]\n" \
 						+ "<b>DNA:</b> [R.medical.blood_dna]\n" \
-						+ "<b>Disabilities:</b> [R.medical.disabilities]\n" \
 						+ "<b>Notes:</b> [R.medical.notes]\n" \
 						+ "<a href='byond://?src=[REF(src)];medrecordComment=`'>\[View Comment Log\]</a>"
 					to_chat(usr, EXAMINE_BLOCK_DEEP_CYAN(message))
@@ -768,7 +734,11 @@
 					read = 1
 					if(R.medical.comments.len > 0)
 						for(var/comment in R.medical.comments)
-							message += comment + "\n\n"
+							if(istype(comment, /datum/record/record_comment))
+								var/datum/record/record_comment/record_comment = comment
+								message += record_comment.as_html() + "\n\n"
+							else
+								message += comment + "\n\n"
 					else
 						message += "No comments found.\n"
 					message += "<a href='byond://?src=[REF(src)];medrecordadd=`'>\[Add Comment\]</a>"
@@ -792,17 +762,18 @@
 					return
 				if(ishuman(usr))
 					var/mob/living/carbon/human/U = usr
-					R.medical.comments += "Made by [U.get_authentification_name()] ([U.get_assignment()]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("medical", t1, "[U.get_authentification_name()] ([U.get_assignment()])", U.ckey, get_id_card_character_id(U.GetIdCard()))
 				if(isrobot(usr))
 					var/mob/living/silicon/robot/U = usr
-					R.medical.comments += "Made by [U.name] ([U.mod_type] [U.braintype]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("medical", t1, "[U.name] ([U.mod_type] [U.braintype])", U.ckey)
+				SSrecords.onModify(R)
 
 	if(href_list["triagetag"])
 		if(hasHUD(usr, "medical"))
 			var/static/list/tags = list()
 			if(!length(tags))
 				for(var/thing in list(TRIAGE_NONE, TRIAGE_GREEN, TRIAGE_YELLOW, TRIAGE_RED, TRIAGE_BLACK))
-					tags[thing] = image(icon = 'icons/mob/screen/triage_tag.dmi', icon_state = thing)
+					tags[thing] = image(icon = 'icons/hud/mob/triage_tag.dmi', icon_state = thing)
 			var/chosen_tag = show_radial_menu(usr, src, tags, radius = 42, tooltips = TRUE)
 			if(chosen_tag)
 				triage_tag = chosen_tag
@@ -866,9 +837,14 @@
 	..()
 	return
 
-///eyecheck()
-///Returns a number between -1 to 2
+
+/**
+ * Returns a numerical value between -INFINITY and +INFINITY representing a user's flash protection value.
+ * As a friendly reminder, do not use the == operator on this proc, use >= or <= instead.
+ */
 /mob/living/carbon/human/get_flash_protection(ignore_inherent = FALSE)
+
+	// Handle all the exits first before we do the standard method.
 
 	//Ling
 	var/datum/changeling/changeling = changeling_power(0, 0, 0)
@@ -882,32 +858,42 @@
 	if (I && I.status & ORGAN_CUT_AWAY)
 		return FLASH_PROTECTION_MAJOR
 
-	if (!ignore_inherent && species.inherent_eye_protection)
-		. = max(species.inherent_eye_protection, flash_protection)
-	else
-		return flash_protection
+	// Standard method, sum of modifiers.
+	// Physical eye protection still works while our viewpoint prevents its visual effects from being cached.
+	var/base_flash_protection = get_equipment_flash_protection()
 
-	if(HAS_TRAIT(src, TRAIT_ORIGIN_LIGHT_SENSITIVE))
-		return max(. - 1, FLASH_PROTECTION_REDUCED)
+	// Fetch flash protection modifiers via ECS methods.
+	// Anything in this proc that doesn't hook into this signal should eventually be replaced with signal registry methods for simplicity.
+	SEND_SIGNAL(src, COMSIG_GET_FLASH_PROTECTION_MODIFIERS, &base_flash_protection)
+
+	if (!ignore_inherent)
+		base_flash_protection += species.inherent_eye_protection
+
+	return base_flash_protection
 
 /mob/living/carbon/human/flash_act(intensity = FLASH_PROTECTION_MODERATE, override_blindness_check = FALSE, affect_silicon = FALSE, ignore_inherent = FALSE, type = /atom/movable/screen/fullscreen/flash, length = 2.5 SECONDS)
+	if(eyes_are_closed())
+		return FALSE
+
 	if(..())
 		var/obj/item/organ/E = get_eyes(no_synthetic = !affect_silicon)
 		if(istype(E))
 			return E.flash_act(intensity, override_blindness_check, affect_silicon, ignore_inherent, type, length)
-	else if(intensity == get_flash_protection(ignore_inherent))
+	else if(intensity >= get_flash_protection(ignore_inherent))
 		if(prob(20))
 			to_chat(src, SPAN_NOTICE("Something bright flashes in the corner of your vision!"))
 
-//Used by various things that knock people out by applying blunt trauma to the head.
-//Checks that the species has a BP_HEAD (brain containing organ) and that hit_zone refers to it.
+/**
+ * Used by various things that knock people out by applying blunt trauma to the head.
+ * Checks that the species has a BP_HEAD (brain containing organ) and that hit_zone refers to it.
+ */
 /mob/living/carbon/human/proc/headcheck(var/target_zone, var/brain_tag = BP_BRAIN)
 	if(!species.has_organ[brain_tag])
 		return 0
 
 	var/obj/item/organ/affecting = internal_organs_by_name[brain_tag]
 
-	target_zone = check_zone(target_zone)
+	target_zone = check_zone(target_zone, src)
 	if(!affecting || affecting.parent_organ != target_zone)
 		return 0
 
@@ -940,15 +926,14 @@
 
 	return TRUE
 
-/mob/living/carbon/human/abiotic(var/full_body = 0)
-	if(full_body && ((src.l_hand && !( src.l_hand.abstract )) || (src.r_hand && !( src.r_hand.abstract )) || (src.back || src.wear_mask || src.head || src.shoes || src.w_uniform || src.wear_suit || src.glasses || src.l_ear || src.r_ear || src.gloves)))
-		return 1
+/mob/living/carbon/human/abiotic(full_body = FALSE)
+	if (..())
+		return TRUE
 
-	if( (src.l_hand && !src.l_hand.abstract) || (src.r_hand && !src.r_hand.abstract) )
-		return 1
+	if(full_body && (head || shoes || w_uniform || wear_suit || glasses || l_ear || r_ear || gloves || pants || belt || s_store || wrists ))
+		return TRUE
 
-	return 0
-
+	return FALSE
 
 /mob/living/carbon/human/proc/check_dna()
 	dna.check_integrity(src)
@@ -969,13 +954,26 @@
 			xylophone=0
 	return
 
-/mob/living/carbon/human/proc/check_has_mouth()
-	// Todo, check stomach organ when implemented.
-	var/obj/item/organ/external/E = get_organ(BP_HEAD)
-	if(E && !E.is_stump())
-		var/obj/item/organ/external/head/H = E
-		if(!H.can_intake_reagents)
+/mob/living/carbon/human/check_has_eyes()
+	var/obj/item/organ/internal/eyes = GET_INTERNAL_ORGAN(src, BP_EYES)
+	. = eyes?.is_usable()
+
+/mob/living/carbon/human/check_has_mouth()
+	// Look, it's not really a mouth, but you gotta do what you gotta do.
+	// Imagine the Bender shit from Futurama where he opens his stomach hatch and drops shit in there.
+	if(should_have_organ(BP_REACTOR))
+		var/obj/item/organ/internal/machine/reactor/reactor = internal_organs_by_name[BP_REACTOR]
+		if(reactor && (reactor.power_supply_type & POWER_SUPPLY_BIOLOGICAL))
+			return TRUE
+		else
 			return FALSE
+	else
+		// Todo, check stomach organ when implemented.
+		var/obj/item/organ/external/E = get_organ(BP_HEAD)
+		if(E && !E.is_stump())
+			var/obj/item/organ/external/head/H = E
+			if(!H.can_intake_reagents)
+				return FALSE
 	return TRUE
 
 /mob/living/proc/empty_stomach()
@@ -996,7 +994,7 @@
 		custom_emote(VISIBLE_MESSAGE,"dry heaves.")
 		return
 
-	var/list/vomitCandidate = typecacheof(/obj/machinery/disposal) + typecacheof(/obj/structure/sink) + typecacheof(/obj/structure/toilet)
+	var/list/vomitCandidate = typecacheof(/obj/structure/machinery/disposal) + typecacheof(/obj/structure/sink) + typecacheof(/obj/structure/toilet)
 	var/obj/vomitReceptacle
 	for(var/obj/vessel in view(1, src))
 		if(!is_type_in_typecache(vessel, vomitCandidate))
@@ -1054,7 +1052,7 @@
 	if(!check_has_mouth() || isSynthetic() || !timevomit || !level || stat == DEAD || lastpuke)
 		return
 
-	if(chem_effects[CE_ANTIEMETIC])
+	if(chem_effects[CE_ANTIEMETIC] || (!deliberate && HAS_TRAIT(src, TRAIT_IRON_STOMACH)))
 		to_chat(src, SPAN_WARNING("You feel a very brief wave of nausea, but it quickly disapparates."))
 		return
 
@@ -1070,23 +1068,24 @@
 	timevomit = clamp(timevomit, 1, 10)
 	level = clamp(level, 1, 3)
 
+	var/delay = rand(100,175)
 	lastpuke = TRUE
 	to_chat(src, SPAN_WARNING("You feel nauseous..."))
 	if(level > 1)
-		sleep(150 / timevomit)	//15 seconds until second warning
+		sleep(delay / timevomit)
 		to_chat(src, SPAN_WARNING("You feel like you are about to throw up!"))
 		if(level > 2)
-			sleep(100 / timevomit)	//and you have 10 more for mad dash to the bucket
+			sleep(delay / timevomit)
 			empty_stomach()
-	sleep(350)	//wait 35 seconds before next volley
+	sleep(delay * 2)
 	lastpuke = FALSE
 
-// A damaged stomach can put blood in your vomit.
+/// A damaged stomach can put blood in your vomit.
 /mob/living/carbon/human/handle_additional_vomit_reagents(obj/effect/decal/cleanable/vomit/vomit)
 	..()
 	if(should_have_organ(BP_STOMACH))
 		var/obj/item/organ/internal/stomach/stomach = internal_organs_by_name[BP_STOMACH]
-		if(!stomach || stomach.is_broken() || (stomach.is_bruised() && prob(stomach.damage)))
+		if(!stomach || stomach.is_broken() || (stomach.is_bruised() && prob(stomach.get_damage())))
 			if(should_have_organ(BP_HEART))
 				vessel.trans_to_obj(vomit, 5)
 			else
@@ -1165,7 +1164,7 @@
 	if(new_style)
 		f_style = new_style
 
-	var/new_gender = alert(usr, "Please select gender.", "Character Generation", "Male", "Female")
+	var/new_gender = tgui_alert(usr, "Please select gender.", "Character Generation", list("Male", "Female"))
 	if (new_gender)
 		if(new_gender == "Male")
 			gender = MALE
@@ -1252,8 +1251,8 @@
 /mob/living/carbon/human/succumb()
 	set hidden = TRUE
 
-	if(shock_stage > 50 && (maxHealth * 0.6) > get_total_health())
-		adjustBrainLoss(health + maxHealth * 2) // Deal 2x health in BrainLoss damage, as before but variable.
+	if(shock_stage > 50 && (maxhealth * 0.6) > get_total_health())
+		adjustBrainLoss(health + maxhealth * 2) // Deal 2x health in BrainLoss damage, as before but variable.
 		to_chat(src, SPAN_NOTICE("You have given up life and succumbed to death."))
 	else
 		to_chat(src, SPAN_WARNING("You are not injured enough to succumb to death!"))
@@ -1350,7 +1349,7 @@
 	var/obj/item/organ/internal/lungs/L = internal_organs_by_name[species_organ]
 	return L && L.rescued
 
-//returns 1 if made bloody, returns 0 otherwise
+/// Returns 1 if made bloody, returns 0 otherwise
 /mob/living/carbon/human/add_blood(mob/living/carbon/C as mob)
 	if (!..())
 		return FALSE
@@ -1393,14 +1392,15 @@
 		blood_color = null
 		return 1
 
-/mob/living/carbon/human/get_visible_implants(var/class = 0)
+/mob/living/carbon/human/get_visible_implants(var/class = 0) //Default class 0, class 1 is tiny objects, so class 0 will show everything.
 
 	var/list/visible_implants = list()
 	for(var/obj/item/organ/external/organ in src.organs)
 		for(var/obj/item/O in organ.implants)
 			if(!istype(O,/obj/item/implant) && (O.w_class > class) && !istype(O,/obj/item/material/shard/shrapnel))
 				visible_implants += O
-
+			if(istype(O,/obj/item/material/shard/shrapnel) && (O.w_class > class + 2)) //If the shrapnel is larger than class 2 (small), it is visible.
+				visible_implants += O
 	return(visible_implants)
 
 /mob/living/carbon/human/embedded_needs_process()
@@ -1441,7 +1441,7 @@
 		self = 1
 
 	if ((src.species.flags & NO_BLOOD) || (status_flags & FAKEDEATH))
-		to_chat(usr, SPAN_WARNING(self ? "You have no pulse." : "[src] has no pulse!"))
+		to_chat(usr, SPAN_WARNING("[self ? "You have" : "[src] has"] no pulse!"))
 		return
 
 	if(!self)
@@ -1465,7 +1465,7 @@
 	else
 		to_chat(usr, SPAN_WARNING("You failed to check the pulse. Try again."))
 
-/mob/living/carbon/human/proc/set_species(var/new_species, var/default_colour, var/kpg=0, var/change_hair = TRUE)
+/mob/living/carbon/human/proc/set_species(new_species, default_colour, kpg = 0, change_hair = TRUE)
 	cached_bodytype = null
 	if(!dna)
 		if(!new_species)
@@ -1490,6 +1490,8 @@
 			remove_language(species.default_language)
 		// Clear out their species abilities.
 		species.remove_inherent_verbs(src)
+		if(species.name == SPECIES_REVENANT)
+			REMOVE_TRAIT(src, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
@@ -1524,8 +1526,8 @@
 
 	species.handle_post_spawn(src,kpg) // should be zero by default
 
-	maxHealth = species.total_health
-	health = maxHealth
+	maxhealth = species.total_health
+	health = maxhealth
 
 	regenerate_icons()
 	if (vessel)
@@ -1592,6 +1594,7 @@
 		client.init_verbs()
 
 	update_emotes()
+	mass = initial(mass) * species.mass_modifier
 
 	if(species)
 		return TRUE
@@ -1706,21 +1709,6 @@
 
 /mob/living/carbon/human/proc/get_bp_coverage(var/bp)
 	. = BASE_INJECTION_MOD
-	var/static/list/bp_to_coverage = list(
-		BP_HEAD = HEAD,
-		BP_EYES = EYES,
-		BP_MOUTH = FACE,
-		BP_CHEST = UPPER_TORSO,
-		BP_GROIN = LOWER_TORSO,
-		BP_L_ARM = (ARMS|ARM_LEFT),
-		BP_R_ARM = (ARMS|ARM_RIGHT),
-		BP_L_HAND = (HANDS|HAND_LEFT),
-		BP_R_HAND = (HANDS|HAND_RIGHT),
-		BP_L_LEG = (LEGS|LEG_LEFT),
-		BP_R_LEG = (LEGS|LEG_RIGHT),
-		BP_L_FOOT = (FEET|FOOT_LEFT),
-		BP_R_FOOT = (FEET|FOOT_RIGHT)
-	)
 	for(var/obj/item/C in list(wear_suit, head, wear_mask, w_uniform, gloves, shoes))
 		var/injection_modifier = BASE_INJECTION_MOD
 		if(C.item_flags & ITEM_FLAG_INJECTION_PORT)
@@ -1729,7 +1717,7 @@
 			injection_modifier = INJECTION_FAIL
 		if(. == SUIT_INJECTION_MOD && injection_modifier != INJECTION_FAIL) // don't reset it back to the base, unless it completely blocks
 			continue
-		if(C.body_parts_covered & bp_to_coverage[bp])
+		if(C.body_parts_covered & GLOB.bp_to_coverage[bp])
 			. = injection_modifier
 		if(. == INJECTION_FAIL)
 			return
@@ -1833,7 +1821,7 @@
 	var/list/limbs = list()
 	for(var/limb in organs_by_name)
 		var/obj/item/organ/external/current_limb = organs_by_name[limb]
-		if(current_limb && current_limb.dislocated == 2)
+		if(current_limb && LIMB_GET_DISLOCATED(current_limb) == 2)
 			limbs |= limb
 	var/choice = tgui_input_list(usr, "Which joint do you wish to relocate?", "Relocate Joint", limbs)
 
@@ -1857,17 +1845,21 @@
 	if(self)
 		U.visible_message(SPAN_DANGER("[U] pops their [current_limb.joint] back in!"), \
 		SPAN_DANGER("You pop your [current_limb.joint] back in!"))
-		playsound(src.loc, /singleton/sound_category/fracture_sound, 50, 1, -2)
+		playsound(src.loc, SFX_FRACTURE, 50, 1, -2)
 	else
 		U.visible_message(SPAN_DANGER("[U] pops [S]'s [current_limb.joint] back in!"), \
 		SPAN_DANGER("You pop [S]'s [current_limb.joint] back in!"))
-		playsound(src.loc, /singleton/sound_category/fracture_sound, 50, 1, -2)
+		playsound(src.loc, SFX_FRACTURE, 50, 1, -2)
 	current_limb.undislocate()
 
-/mob/living/carbon/human/drop_from_inventory(var/obj/item/W, var/atom/target = null)
-	if(W in organs)
+/mob/living/carbon/human/drop_from_inventory(obj/item/W, atom/target, update_icons = TRUE, force = FALSE)
+	if(!force && (W in organs))
 		return
-	..()
+	if(!target && istype(loc, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = loc
+		if(src in mech.pilots)
+			target = get_turf(mech)
+	return ..()
 
 /mob/living/carbon/human/reset_view(atom/A, update_hud = 1)
 	..()
@@ -1877,17 +1869,21 @@
 		eyeobj.remove_visual(src)
 
 
-/mob/living/carbon/human/can_stand_overridden()
+/mob/living/carbon/human/proc/can_stand_overridden()
 	if(wearing_rig && wearing_rig.ai_can_move_suit(check_for_ai = 1))
 		// Actually missing a leg will screw you up. Everything else can be compensated for.
 		for(var/limbcheck in list(BP_L_LEG,BP_R_LEG))
 			var/obj/item/organ/affecting = get_organ(limbcheck)
 			if(!affecting)
-				return 0
-		return 1
-	return 0
+				return FALSE
+		return TRUE
+	return FALSE
 
 /mob/living/carbon/human/proc/can_drink(var/obj/item/I)
+	if(should_have_organ(BP_REACTOR))
+		var/obj/item/organ/internal/machine/reactor/reactor = internal_organs_by_name[BP_REACTOR]
+		if(reactor && (reactor.power_supply_type & POWER_SUPPLY_BIOLOGICAL))
+			return TRUE
 	if(!check_has_mouth())
 		to_chat(src, SPAN_NOTICE("Where do you intend to put \the [I]? You don't have a mouth!"))
 		return FALSE
@@ -2066,12 +2062,12 @@
 
 //Point at which you dun breathe no more. Separate from asystole crit, which is heart-related.
 /mob/living/carbon/human/nervous_system_failure()
-	return getBrainLoss() >= maxHealth * 0.75
+	return getBrainLoss() >= maxhealth * 0.75
 
 // Check if we should die.
 /mob/living/carbon/human/proc/handle_death_check()
-	if(should_have_organ(BP_BRAIN) && !is_mechanical()) //robots don't die via brain damage
-		var/obj/item/organ/internal/brain/brain = internal_organs_by_name[BP_BRAIN]
+	if(should_have_organ(BP_BRAIN))
+		var/obj/item/organ/internal/brain = internal_organs_by_name[BP_BRAIN]
 		if(!brain || (brain.status & ORGAN_DEAD))
 			return TRUE
 	return species.handle_death_check(src)
@@ -2275,14 +2271,18 @@
 	look_up_open_space(get_turf(src))
 
 /mob/living/proc/look_up_open_space(var/turf/T)
-	if(client && !is_physically_disabled())
-		if(z_eye)
-			reset_view(null)
-			QDEL_NULL(z_eye)
+	if(client && !MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
+		var/was_looking_up = istype(z_eye, /atom/movable/z_observer/z_up) && is_viewing_z_eye()
+		clear_z_eye()
+		if(was_looking_up)
 			return
 		var/turf/above = GET_TURF_ABOVE(T)
 		if(TURF_IS_MIMICING(above))
-			z_eye = new /atom/movable/z_observer/z_up(src, src, T)
+			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_up(T, src, T)
+			if(QDELETED(observer))
+				return
+			unset_machine()
+			z_eye = observer
 			visible_message(SPAN_NOTICE("[src] looks up."), SPAN_NOTICE("You look up."))
 			reset_view(z_eye)
 			return
@@ -2298,20 +2298,28 @@
 	look_down_open_space(get_turf(src))
 
 /mob/living/proc/look_down_open_space(var/turf/T)
-	if(client && !is_physically_disabled())
-		if(z_eye)
-			reset_view(null)
-			QDEL_NULL(z_eye)
+	if(client && !MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
+		var/was_looking_down = istype(z_eye, /atom/movable/z_observer/z_down) && is_viewing_z_eye()
+		clear_z_eye()
+		if(was_looking_down)
 			return
 		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
-			z_eye = new /atom/movable/z_observer/z_down(T, src, T)
+			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
+			if(QDELETED(observer))
+				return
+			unset_machine()
+			z_eye = observer
 			visible_message(SPAN_NOTICE("[src] looks below."), SPAN_NOTICE("You look below."))
 			reset_view(z_eye)
 			return
 		else
 			T = get_step(T, dir)
 			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
-				z_eye = new /atom/movable/z_observer/z_down(T, src, T)
+				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
+				if(QDELETED(observer))
+					return
+				unset_machine()
+				z_eye = observer
 				visible_message(SPAN_NOTICE("[src] leans over to look below."), SPAN_NOTICE("You lean over to look below."))
 				reset_view(z_eye)
 				return

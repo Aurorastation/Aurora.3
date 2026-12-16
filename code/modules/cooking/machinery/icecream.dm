@@ -9,7 +9,7 @@
 
 // Ported wholesale from Apollo Station.
 
-/obj/machinery/icecream_vat
+/obj/structure/machinery/icecream_vat
 	name = "icecream vat"
 	desc = "Ding-aling ding dong. Get your corporate-approved ice cream!"
 	icon = 'icons/obj/machinery/cooking_machines.dmi'
@@ -29,7 +29,7 @@
 		/singleton/reagent/drink/ice = 5
 	)
 
-/obj/machinery/icecream_vat/proc/get_ingredient_list(var/type)
+/obj/structure/machinery/icecream_vat/proc/get_ingredient_list(var/type)
 	switch(type)
 		if(ICECREAM_CHOCOLATE)
 			return list(/singleton/reagent/drink/milk, /singleton/reagent/drink/ice, /singleton/reagent/nutriment/coco)
@@ -48,7 +48,7 @@
 		else
 			return list(/singleton/reagent/drink/milk, /singleton/reagent/drink/ice)
 
-/obj/machinery/icecream_vat/proc/get_flavour_name(var/flavour_type)
+/obj/structure/machinery/icecream_vat/proc/get_flavour_name(var/flavour_type)
 	switch(flavour_type)
 		if(ICECREAM_CHOCOLATE)
 			return "chocolate"
@@ -67,17 +67,18 @@
 		else
 			return "vanilla"
 
-/obj/machinery/icecream_vat/Initialize()
+/obj/structure/machinery/icecream_vat/Initialize()
 	. = ..()
 	create_reagents(100)
 	while(length(product_types) < CONE_CHOC)
 		product_types.Add(5)
 
-/obj/machinery/icecream_vat/attack_hand(mob/user as mob)
+/obj/structure/machinery/icecream_vat/attack_hand(mob/user as mob)
+	. = ..()
 	user.set_machine(src)
 	interact(user)
 
-/obj/machinery/icecream_vat/interact(mob/user as mob)
+/obj/structure/machinery/icecream_vat/interact(mob/user as mob)
 	var/dat
 	dat += "<b>ICECREAM</b><br><div class='statusDisplay'>"
 	dat += "<b>Dispensing: [flavour_name] icecream </b> <br><br>"
@@ -102,12 +103,12 @@
 	popup.set_content(dat)
 	popup.open()
 
-/obj/machinery/icecream_vat/attackby(obj/item/attacking_item, mob/user)
+/obj/structure/machinery/icecream_vat/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/reagent_containers/food/snacks/icecream))
 		var/obj/item/reagent_containers/food/snacks/icecream/I = attacking_item
 		if(!I.ice_creamed)
 			if(product_types[dispense_flavour] > 0)
-				visible_message("[icon2html(src, viewers(get_turf(src)))] <b>[user]</b> scoops [flavour_name] icecream into [I].")
+				visible_message("[icon2html(src, viewers(get_turf(src)))] <b>[user]</b> scoops [flavour_name] icecream into [I].", visible_message_flags = LOCAL_MESSAGE)
 				product_types[dispense_flavour]--
 				I.add_ice_cream(flavour_name)
 			//	if(beaker)
@@ -124,7 +125,7 @@
 		return
 	..()
 
-/obj/machinery/icecream_vat/proc/make(var/mob/user, var/make_type, var/amount)
+/obj/structure/machinery/icecream_vat/proc/make(var/mob/user, var/make_type, var/amount)
 	for(var/R in get_ingredient_list(make_type))
 		if(reagents.has_reagent(R, amount))
 			continue
@@ -136,13 +137,13 @@
 		product_types[make_type] += amount
 		var/flavour = get_flavour_name(make_type)
 		if(make_type > 6)
-			visible_message("<b>[user]</b> cooks up some [flavour] cones.")
+			visible_message("<b>[user]</b> cooks up some [flavour] cones.", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("<b>[user]</b> whips up some [flavour] icecream.")
+			visible_message("<b>[user]</b> whips up some [flavour] icecream.", visible_message_flags = LOCAL_MESSAGE)
 	else
 		to_chat(user, SPAN_WARNING("You don't have the ingredients to make this."))
 
-/obj/machinery/icecream_vat/Topic(href, href_list)
+/obj/structure/machinery/icecream_vat/Topic(href, href_list)
 
 	if(..())
 		return
@@ -150,7 +151,7 @@
 	if(href_list["select"])
 		dispense_flavour = text2num(href_list["select"])
 		flavour_name = get_flavour_name(dispense_flavour)
-		visible_message("<b>[usr]</b> sets [src] to dispense [flavour_name] flavoured icecream.")
+		visible_message("<b>[usr]</b> sets [src] to dispense [flavour_name] flavoured icecream.", visible_message_flags = LOCAL_MESSAGE)
 
 	if(href_list["cone"])
 		var/dispense_cone = text2num(href_list["cone"])
@@ -163,7 +164,7 @@
 		I.cone_type = cone_name
 		I.icon_state = "icecream_cone_[cone_name]"
 		I.desc = "Delicious [cone_name] cone, but no ice cream."
-		visible_message("<b>[usr]</b> dispenses a crunchy [cone_name] cone from [src].")
+		visible_message("<b>[usr]</b> dispenses a crunchy [cone_name] cone from [src].", visible_message_flags = LOCAL_MESSAGE)
 
 	if(href_list["make"])
 		var/amount = (text2num(href_list["amount"]))

@@ -1,10 +1,9 @@
 ABSTRACT_TYPE(/datum/gear/accessory)
-	sort_category = "Accessories"
 
 /datum/gear/accessory/locket
 	display_name = "silver locket"
 	path = /obj/item/clothing/accessory/locket
-	slot = slot_tie
+	slot = slot_tie_str
 
 /datum/gear/accessory/suspenders
 	display_name = "suspenders"
@@ -34,29 +33,39 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	chaps["chaps, black"] = /obj/item/clothing/accessory/chaps/black
 	gear_tweaks += new /datum/gear_tweak/path(chaps)
 
+/datum/gear/accessory/armband_colourable
+	display_name = "armband selection (colourable)"
+	path = /obj/item/clothing/accessory/armband/colourable
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+
+/datum/gear/accessory/armband_colourable/New()
+	..()
+	var/list/armbands_colourable = list()
+	armbands_colourable["colourable armband"] = /obj/item/clothing/accessory/armband/colourable
+	armbands_colourable["colourable armband, double"] = /obj/item/clothing/accessory/armband/colourable/double
+	gear_tweaks += new /datum/gear_tweak/path(armbands_colourable)
+
 /datum/gear/accessory/armband
 	display_name = "armband selection"
-	path = /obj/item/clothing/accessory/armband
+	path = /obj/item/clothing/accessory/armband/white
 
 /datum/gear/accessory/armband/New()
 	..()
 	var/list/armbands = list()
-	armbands["red armband"] = /obj/item/clothing/accessory/armband
-	armbands["security armband"] = /obj/item/clothing/accessory/armband/sec
-	armbands["operations armband"] = /obj/item/clothing/accessory/armband/operations
-	armbands["paramedic armband"] = /obj/item/clothing/accessory/armband/medgreen
+	armbands["white armband"] = /obj/item/clothing/accessory/armband/white
+	armbands["black armband"] = /obj/item/clothing/accessory/armband/black
+	armbands["red armband"] = /obj/item/clothing/accessory/armband/red
+
+	armbands["research armband"] = /obj/item/clothing/accessory/armband/science
 	armbands["medical armband"] = /obj/item/clothing/accessory/armband/med
 	armbands["engineering armband"] = /obj/item/clothing/accessory/armband/engine
+	armbands["security armband"] = /obj/item/clothing/accessory/armband/sec
 	armbands["hydroponics armband"] = /obj/item/clothing/accessory/armband/hydro
-	armbands["science armband"] = /obj/item/clothing/accessory/armband/science
-	armbands["IAC armband"] = /obj/item/clothing/accessory/armband/iac
-	armbands["tau ceti armband"] = /obj/item/clothing/accessory/armband/tauceti
-	gear_tweaks += new /datum/gear_tweak/path(armbands)
+	armbands["operations armband"] = /obj/item/clothing/accessory/armband/operations
 
-/datum/gear/accessory/armband_coloured
-	display_name = "armband (colourable)"
-	path = /obj/item/clothing/accessory/armband/colourable
-	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+	armbands["IAC armband"] = /obj/item/clothing/accessory/armband/iac
+	armbands["Tau Ceti armband"] = /obj/item/clothing/accessory/armband/tauceti
+	gear_tweaks += new /datum/gear_tweak/path(armbands)
 
 /datum/gear/accessory/holster
 	display_name = "holster selection"
@@ -92,7 +101,7 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 
 /datum/gear/accessory/horrible_tie
 	display_name = "horrible tie"
-	path = /obj/item/clothing/accessory/horrible
+	path = /obj/item/clothing/accessory/tie/horrible
 
 /datum/gear/accessory/neck_accessories_colourable
 	display_name = "neck accessories selection (colourable)"
@@ -111,7 +120,7 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 /datum/gear/accessory/brown_vest
 	display_name = "webbing, engineering"
 	path = /obj/item/clothing/accessory/storage/brown_vest
-	allowed_roles = list("Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel")
+	allowed_roles = list("Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel")
 
 /datum/gear/accessory/black_vest
 	display_name = "webbing, security"
@@ -158,7 +167,7 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 /datum/gear/accessory/brown_pouches
 	display_name = "drop pouches, engineering"
 	path = /obj/item/clothing/accessory/storage/pouches/brown
-	allowed_roles = list("Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel")
+	allowed_roles = list("Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel")
 
 /datum/gear/accessory/black_pouches
 	display_name = "drop pouches, security"
@@ -179,7 +188,7 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 /datum/gear/accessory/overalls_engineer
 	display_name = "overalls, engineering"
 	path = /obj/item/clothing/accessory/storage/overalls/engineer
-	allowed_roles = list("Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel")
+	allowed_roles = list("Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel")
 	cost = 2
 
 /datum/gear/accessory/overalls_mining
@@ -303,15 +312,25 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	badge["badge, electronic"] = /obj/item/clothing/accessory/badge/idbadge/intel
 	gear_tweaks += new /datum/gear_tweak/path(badge)
 
+/datum/gear/accessory/pressbadge
+	display_name = "press badge, corporate"
+	path = /obj/item/clothing/accessory/badge/press
+	allowed_roles = list("Corporate Reporter")
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
+
+/datum/gear/accessory/pressbadge/independent
+	display_name = "press badge, independent"
+	path = /obj/item/clothing/accessory/badge/press/independent
+
 /datum/gear/accessory/namepin
 	display_name = "pins selection"
-	path = /obj/item/clothing/accessory/badge/namepin
+	path = /obj/item/clothing/accessory/namepin
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/accessory/namepin/New()
 	..()
 	var/list/pin = list()
-	pin["pin, name tag"] = /obj/item/clothing/accessory/badge/namepin
+	pin["pin, name tag"] = /obj/item/clothing/accessory/namepin
 	pin["pin, any/all pronouns"] = /obj/item/clothing/accessory/pronoun
 	pin["pin, he/him pronouns"] = /obj/item/clothing/accessory/pronoun/hehim
 	pin["pin, he/they pronouns"] = /obj/item/clothing/accessory/pronoun/hethey
@@ -416,15 +435,25 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	passcard["passcard, pluto"] = /obj/item/clothing/accessory/badge/passcard/sol/pluto
 	passcard["passcard, reconstruction mandate"] = /obj/item/clothing/accessory/badge/passcard/sol/restricted_mandate
 	passcard["passcard, mars"] = /obj/item/clothing/accessory/badge/passcard/sol/restricted_mars
+	passcard["passcard, lycoris"] = /obj/item/clothing/accessory/badge/passcard/sol/restricted_lycoris
 	passcard["passcard, san colette"] = /obj/item/clothing/accessory/badge/passcard/sol/san_colette
 	passcard["passcard, sankt frederick"] = /obj/item/clothing/accessory/badge/passcard/sol/sankt_frederick
 	passcard["passcard, silversun"] = /obj/item/clothing/accessory/badge/passcard/sol/silversun
 	passcard["passcard, venus"] = /obj/item/clothing/accessory/badge/passcard/sol/venus
 	passcard["passcard, visegrad"] = /obj/item/clothing/accessory/badge/passcard/sol/visegrad
+	passcard["passcard, enceladus"] = /obj/item/clothing/accessory/badge/passcard/sol/enceladus
+	passcard["passcard, lhokgon"] = /obj/item/clothing/accessory/badge/passcard/sol/lhokgon
+	passcard["passcard, new peoria"] = /obj/item/clothing/accessory/badge/passcard/sol/new_peoria
+	passcard["passcard, novo igman"] = /obj/item/clothing/accessory/badge/passcard/sol/novo_igman
+	passcard["passcard, old mars"] = /obj/item/clothing/accessory/badge/passcard/sol/mars
+	passcard["passcard, unity station"] = /obj/item/clothing/accessory/badge/passcard/sol/unity_station
+	passcard["passcard, eris & dysnomia"] = /obj/item/clothing/accessory/badge/passcard/sol/eris
+	passcard["passcard, ganymede"] = /obj/item/clothing/accessory/badge/passcard/sol/ganymede
 	passcard["passcard, eridani"] = /obj/item/clothing/accessory/badge/passcard/eridani
 	passcard["passcard, elyra"] = /obj/item/clothing/accessory/badge/passcard/elyra
 	passcard["passcard, dominia"] = /obj/item/clothing/accessory/badge/passcard/dominia
 	passcard["passcard, coalition"] = /obj/item/clothing/accessory/badge/passcard/coalition
+	passcard["passcard, xanu"] = /obj/item/clothing/accessory/badge/passcard/coalition/xanu
 	passcard["passcard, himeo"] = /obj/item/clothing/accessory/badge/passcard/himeo
 	passcard["passcard, vysoka"] = /obj/item/clothing/accessory/badge/passcard/vysoka
 	passcard["passcard, gadpathur"] = /obj/item/clothing/accessory/badge/passcard/gad
@@ -451,6 +480,8 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	passport["passport, elyra"] = /obj/item/clothing/accessory/badge/passport/elyra
 	passport["passport, dominia"] = /obj/item/clothing/accessory/badge/passport/dominia
 	passport["passport, coalition"] = /obj/item/clothing/accessory/badge/passport/coc
+	passport["passport, axiom"] = /obj/item/clothing/accessory/badge/passport/axiom
+	passport["passport, salamasian"] = /obj/item/clothing/accessory/badge/passport/salamasian
 	gear_tweaks += new /datum/gear_tweak/path(passport)
 
 /datum/gear/accessory/TCAFcard
@@ -464,6 +495,12 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	TCAFcard["reservist"] = /obj/item/clothing/accessory/badge/tcaf_papers/service/reservist
 	TCAFcard["veteran"] = /obj/item/clothing/accessory/badge/tcaf_papers/service/veteran
 	gear_tweaks += new /datum/gear_tweak/path(TCAFcard)
+
+/datum/gear/accessory/xanu_mil_card
+	display_name = "xanu militia reservist card"
+	description = "An identification document issued to reservists of the All-Xanu National Militia."
+	path = /obj/item/clothing/accessory/badge/passcard/coalition/xanu/military
+	citizenship = CITIZENSHIP_COALITION
 
 /datum/gear/accessory/kneepads
 	display_name = "kneepads"
@@ -561,6 +598,9 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	flagpatch_national["flagpatch, k'lax"] = /obj/item/clothing/accessory/flagpatch/klax
 	flagpatch_national["flagpatch, c'thur"] = /obj/item/clothing/accessory/flagpatch/cthur
 	flagpatch_national["flagpatch, burzsia"] = /obj/item/clothing/accessory/flagpatch/burzsia
+	flagpatch_national["flagpatch, golden deep"] = /obj/item/clothing/accessory/flagpatch/goldendeep
+	flagpatch_national["flagpatch, axiom"] = /obj/item/clothing/accessory/flagpatch/axiom
+	flagpatch_national["flagpatch, salamasia"] = /obj/item/clothing/accessory/flagpatch/salamasian
 	gear_tweaks += new /datum/gear_tweak/path(flagpatch_national)
 
 /datum/gear/accessory/aodai
@@ -627,6 +667,12 @@ ABSTRACT_TYPE(/datum/gear/accessory)
 	necklace_uncolored["large golden pendant"] = /obj/item/clothing/accessory/necklace/colorable/twopiece/pendant/fat
 	necklace_uncolored["large silver pendant"] = /obj/item/clothing/accessory/necklace/colorable/twopiece/pendant/silver/fat
 	gear_tweaks += new /datum/gear_tweak/path(necklace_uncolored)
+
+/datum/gear/accessory/newgibson_uraniumglass_necklace
+	display_name = "new gibsonite uranium glass necklace"
+	path = /obj/item/clothing/accessory/newgibson_uraniumglass_necklace
+	flags = GEAR_HAS_DESC_SELECTION
+	origin_restriction = list(/singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel, /singleton/origin_item/origin/ipc_tau_ceti)
 
 /datum/gear/accessory/visegradi_sweater
 	display_name = "visegradi patterned sweater"

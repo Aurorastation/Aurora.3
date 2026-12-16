@@ -9,7 +9,7 @@
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-/obj/machinery/chem_master
+/obj/structure/machinery/chem_master
 	name = "ChemMaster 3000"
 	density = 1
 	anchored = 1
@@ -18,7 +18,7 @@
 	use_power = POWER_USE_IDLE
 	idle_power_usage = 20
 	layer = BELOW_OBJ_LAYER
-	clicksound = /singleton/sound_category/button_sound
+	clicksound = SFX_BUTTON
 
 	var/obj/item/reagent_containers/glass/beaker = null
 	var/obj/item/storage/pill_bottle/loaded_pill_bottle = null
@@ -35,11 +35,11 @@
 	var/datum/tgui/ui = null
 	var/list/analysis = list()
 
-/obj/machinery/chem_master/Initialize()
+/obj/structure/machinery/chem_master/Initialize()
 	. = ..()
 	create_reagents(300)
 
-/obj/machinery/chem_master/ex_act(severity)
+/obj/structure/machinery/chem_master/ex_act(severity)
 	switch(severity)
 		if(1.0)
 			qdel(src)
@@ -49,7 +49,7 @@
 				qdel(src)
 				return
 
-/obj/machinery/chem_master/proc/eject()
+/obj/structure/machinery/chem_master/proc/eject()
 	if(beaker && usr)
 		if(!use_check_and_message(usr))
 			usr.put_in_hands(beaker, TRUE)
@@ -60,11 +60,11 @@
 		icon_state = "mixer0"
 		return TRUE
 
-/obj/machinery/chem_master/AltClick()
+/obj/structure/machinery/chem_master/AltClick()
 	if(!use_check_and_message(usr))
 		eject()
 
-/obj/machinery/chem_master/attackby(obj/item/attacking_item, mob/user)
+/obj/structure/machinery/chem_master/attackby(obj/item/attacking_item, mob/user)
 
 	if(istype(attacking_item, /obj/item/reagent_containers/glass))
 
@@ -77,7 +77,7 @@
 		src.beaker = attacking_item
 		user.drop_from_inventory(attacking_item, src)
 		to_chat(user, "You add the beaker to the machine!")
-		src.updateUsrDialog()
+		SStgui.update_uis(src)
 		icon_state = "mixer1"
 		CHEMMASTER_BOTTLE_SOUND
 
@@ -91,8 +91,8 @@
 		src.loaded_pill_bottle = attacking_item
 		user.drop_from_inventory(attacking_item, src)
 		to_chat(user, "You add the pill bottle into the dispenser slot!")
-		src.updateUsrDialog()
-	else if(attacking_item.iswrench())
+		SStgui.update_uis(src)
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		anchored = !anchored
 		to_chat(user, "You [anchored ? "attach" : "detach"] the [src] [anchored ? "to" : "from"] the ground")
 		attacking_item.play_tool_sound(get_turf(src), 75)
@@ -101,13 +101,13 @@
 		ui = SStgui.try_update_ui(user, src, ui)
 
 
-/obj/machinery/chem_master/ui_interact(mob/user, datum/tgui/ui)
+/obj/structure/machinery/chem_master/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "ChemMaster")
 		ui.open()
 
-/obj/machinery/chem_master/ui_data(mob/user)
+/obj/structure/machinery/chem_master/ui_data(mob/user)
 	var/list/data = list()
 
 	var/list/reagents_in_internal_storage = list()
@@ -121,36 +121,44 @@
 	data["analysis"] = analysis
 
 
+	var/pharm_skill = get_pharmacology_skill(user)
+	var/obfuscate_chems = !condi && (pharm_skill <= SKILL_LEVEL_UNFAMILIAR)
+
 	// Process the beaker
 	if(beaker)
 		var/datum/reagents/beaker_reagents = beaker.reagents
+		var/beaker_idx = 0
 		for(var/reagent in beaker_reagents.reagent_volumes)
-
+			beaker_idx++
 			var/singleton/reagent/reagent_singleton = GET_SINGLETON(reagent)
-			reagents_in_beaker += list(list("name" = reagent_singleton.name, "volume" = REAGENT_VOLUME(beaker_reagents, reagent), "typepath" = reagent_singleton.type))
+			var/display_name = (obfuscate_chems && !is_basic_everyday_reagent(reagent_singleton)) ? "Unknown Compound #[beaker_idx]" : reagent_singleton.name
+			reagents_in_beaker += list(list("name" = display_name, "volume" = REAGENT_VOLUME(beaker_reagents, reagent), "typepath" = reagent_singleton.type))
 
 	data["reagents_in_beaker"] = reagents_in_beaker
 
 	//Process the machine content
+	var/buffer_idx = 0
 	for(var/reagent in src.reagents.reagent_volumes)
+		buffer_idx++
 		var/singleton/reagent/reagent_singleton = GET_SINGLETON(reagent)
-		reagents_in_internal_storage += list(list("name" = reagent_singleton.name, "volume" = REAGENT_VOLUME(reagents, reagent), "typepath" = reagent_singleton.type))
+		var/display_name = (obfuscate_chems && !is_basic_everyday_reagent(reagent_singleton)) ? "Unknown Compound #[buffer_idx]" : reagent_singleton.name
+		reagents_in_internal_storage += list(list("name" = display_name, "volume" = REAGENT_VOLUME(reagents, reagent), "typepath" = reagent_singleton.type))
 	data["reagents_in_internal_storage"] = reagents_in_internal_storage
 
 
 	return data
 
-/obj/machinery/chem_master/LateInitialize()
+/obj/structure/machinery/chem_master/LateInitialize()
 	. = ..()
 	if(!chem_asset)
 		chem_asset = get_asset_datum(/datum/asset/spritesheet/chem_master)
 
-/obj/machinery/chem_master/ui_assets(mob/user)
+/obj/structure/machinery/chem_master/ui_assets(mob/user)
 	return list(
 		get_asset_datum(/datum/asset/spritesheet/chem_master)
 	)
 
-/obj/machinery/chem_master/ui_static_data(mob/user)
+/obj/structure/machinery/chem_master/ui_static_data(mob/user)
 	. = ..()
 	var/list/data = list()
 
@@ -176,7 +184,7 @@
 	return data
 
 
-/obj/machinery/chem_master/ui_act(action, params)
+/obj/structure/machinery/chem_master/ui_act(action, params)
 	. = ..()
 
 	if(.)
@@ -217,6 +225,9 @@
 			if(params["amount"])
 				var/rtype = text2path(params["add"])
 				var/amount = clamp((text2num(params["amount"])), 0, 200)
+				if(!condi && get_pharmacology_skill(usr) <= SKILL_LEVEL_UNFAMILIAR && amount < 200)
+					amount = clamp(amount + pick(-2, -1, 1, 2), 1, 200)
+					to_chat(usr, SPAN_WARNING("You clumsily misjudge the transfer valve controls!"))
 				beaker.reagents.trans_type_to(src, rtype, amount)
 			return TRUE
 
@@ -224,6 +235,9 @@
 			if(params["amount"])
 				var/rtype = text2path(params["remove"])
 				var/amount = clamp((text2num(params["amount"])), 0, 200)
+				if(!condi && get_pharmacology_skill(usr) <= SKILL_LEVEL_UNFAMILIAR && amount < 200)
+					amount = clamp(amount + pick(-2, -1, 1, 2), 1, 200)
+					to_chat(usr, SPAN_WARNING("You clumsily misjudge the buffer valve controls!"))
 				if(mode)
 					reagents.trans_type_to(beaker, rtype, amount)
 				else
@@ -258,13 +272,19 @@
 
 	else if (action == "createpill" || action == "createpill_multiple")
 		var/count = 1
+		var/pharm_skill = get_pharmacology_skill(usr)
+		var/effective_max_pills = max_pill_count
+		if(pharm_skill >= SKILL_LEVEL_PROFESSIONAL)
+			effective_max_pills = 40
+		else if(pharm_skill == SKILL_LEVEL_TRAINED)
+			effective_max_pills = 30
 
 		if(reagents.total_volume/count < 1) //Sanity checking.
 			return TRUE
 
 		if (action == "createpill_multiple")
-			count = tgui_input_number(usr, "Select the number of pills to make.", src.name, pillamount, max_pill_count, 1)
-			count = clamp(count, 1, max_pill_count)
+			count = tgui_input_number(usr, "Select the number of pills to make.", src.name, pillamount, effective_max_pills, 1)
+			count = clamp(count, 1, effective_max_pills)
 
 		if(reagents.total_volume/count < 1) //Sanity checking.
 			return TRUE
@@ -272,18 +292,21 @@
 		var/amount_per_pill = reagents.total_volume/count
 		if (amount_per_pill > 60) amount_per_pill = 60
 
-		var/name = tgui_input_text(usr, "Name your pill.", src.name, "[reagents.get_primary_reagent_name()] ([amount_per_pill] units)", MAX_NAME_LEN)
+		var/default_pill_name = (!condi && pharm_skill <= SKILL_LEVEL_UNFAMILIAR) ? "Unknown ([amount_per_pill] units)" : "[reagents.get_primary_reagent_name()] ([amount_per_pill] units)"
+		var/name = tgui_input_text(usr, "Name your pill.", src.name, default_pill_name, MAX_NAME_LEN)
 
 		if(reagents.total_volume/count < 1) //Sanity checking.
 			return TRUE
 		while (count-- && count >= 0)
 			var/obj/item/reagent_containers/pill/P = new/obj/item/reagent_containers/pill(get_turf(src))
-			if(!name) name = reagents.get_primary_reagent_name()
+			if(!name)
+				name = (!condi && pharm_skill <= SKILL_LEVEL_UNFAMILIAR) ? "Unknown" : reagents.get_primary_reagent_name()
 			P.name = "[name] pill"
 			P.pixel_x = rand(-7, 7) //random position
 			P.pixel_y = rand(-7, 7)
 			P.icon_state = pillsprite
 			reagents.trans_to_obj(P,amount_per_pill)
+			apply_pharmacology_skill_to_pill(P, pharm_skill)
 			if(src.loaded_pill_bottle)
 				loaded_pill_bottle.insert_into_storage(P)
 		CHEMMASTER_DISPENSE_SOUND
@@ -300,36 +323,37 @@
 		return TRUE
 	return TRUE
 
-/obj/machinery/chem_master/ui_status(mob/user, datum/ui_state/state)
+/obj/structure/machinery/chem_master/ui_status(mob/user, datum/ui_state/state)
 	if(!operable())
 		return UI_DISABLED
 
 	. = ..()
 
 
-/obj/machinery/chem_master/Topic(href, href_list)
+/obj/structure/machinery/chem_master/Topic(href, href_list)
 	if(..())
 		return 1
 	return
 
-/obj/machinery/chem_master/attack_ai(mob/user as mob)
+/obj/structure/machinery/chem_master/attack_ai(mob/user as mob)
 	if(!ai_can_interact(user))
 		return
 	return src.attack_hand(user)
 
-/obj/machinery/chem_master/attack_hand(mob/user as mob)
+/obj/structure/machinery/chem_master/attack_hand(mob/user as mob)
+	. = ..()
 	if(!operable())
 		return
 	user.set_machine(src)
 	ui_interact(user)
 
-/obj/machinery/chem_master/condimaster
+/obj/structure/machinery/chem_master/condimaster
 	name = "CondiMaster 3000"
 	condi = 1
 
 ////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////
-/obj/machinery/reagentgrinder
+/obj/structure/machinery/reagentgrinder
 
 	name = "All-In-One Grinder"
 	icon = 'icons/obj/machinery/cooking_machines.dmi'
@@ -365,15 +389,15 @@
 		/obj/item/reagent_containers/cooking_container
 	)
 
-/obj/machinery/reagentgrinder/Initialize()
+/obj/structure/machinery/reagentgrinder/Initialize()
 	. = ..()
 	beaker = new /obj/item/reagent_containers/glass/beaker/large(src)
 
-/obj/machinery/reagentgrinder/update_icon()
+/obj/structure/machinery/reagentgrinder/update_icon()
 	icon_state = "juicer"+num2text(!isnull(beaker))
 	return
 
-/obj/machinery/reagentgrinder/attackby(obj/item/attacking_item, mob/user)
+/obj/structure/machinery/reagentgrinder/attackby(obj/item/attacking_item, mob/user)
 	if (is_type_in_list(attacking_item, beaker_types))
 		if (beaker)
 			return 1
@@ -381,7 +405,7 @@
 			src.beaker =  attacking_item
 			user.drop_from_inventory(attacking_item,src)
 			update_icon()
-			src.updateUsrDialog()
+			SStgui.update_uis(src)
 			return 0
 
 	if(holdingitems && holdingitems.len >= limit)
@@ -412,7 +436,7 @@
 		else
 			to_chat(user, "You fill \the [src] from \the [attacking_item].")
 
-		src.updateUsrDialog()
+		SStgui.update_uis(src)
 		return 0
 
 	if(!sheet_reagents[attacking_item.type] && (!attacking_item.reagents || !attacking_item.reagents.total_volume))
@@ -422,18 +446,19 @@
 	user.remove_from_mob(attacking_item)
 	attacking_item.forceMove(src)
 	holdingitems += attacking_item
-	src.updateUsrDialog()
+	SStgui.update_uis(src)
 	return 0
 
-/obj/machinery/reagentgrinder/attack_ai(mob/user as mob)
+/obj/structure/machinery/reagentgrinder/attack_ai(mob/user as mob)
 	if(!ai_can_interact(user))
 		return
 	interact(user)
 
-/obj/machinery/reagentgrinder/attack_hand(mob/user as mob)
+/obj/structure/machinery/reagentgrinder/attack_hand(mob/user as mob)
+	. = ..()
 	interact(user)
 
-/obj/machinery/reagentgrinder/interact(mob/user as mob) // The microwave Menu
+/obj/structure/machinery/reagentgrinder/interact(mob/user as mob) // The microwave Menu
 	if(!operable())
 		return
 	user.set_machine(src)
@@ -480,7 +505,7 @@
 	grindr_win.set_content(dat)
 	grindr_win.open()
 
-/obj/machinery/reagentgrinder/Topic(href, href_list)
+/obj/structure/machinery/reagentgrinder/Topic(href, href_list)
 	if(..())
 		return 1
 
@@ -491,10 +516,10 @@
 			eject()
 		if ("detach")
 			detach(usr)
-	src.updateUsrDialog()
+	SStgui.update_uis(src)
 	return 1
 
-/obj/machinery/reagentgrinder/proc/detach(var/mob/user)
+/obj/structure/machinery/reagentgrinder/proc/detach(var/mob/user)
 	if(!beaker)
 		return
 
@@ -510,7 +535,7 @@
 	beaker = null
 	update_icon()
 
-/obj/machinery/reagentgrinder/proc/eject()
+/obj/structure/machinery/reagentgrinder/proc/eject()
 
 	if (usr.stat != 0)
 		return
@@ -522,7 +547,7 @@
 		holdingitems -= O
 	holdingitems.Cut()
 
-/obj/machinery/reagentgrinder/proc/grind(mob/user)
+/obj/structure/machinery/reagentgrinder/proc/grind(mob/user)
 
 	power_change()
 	if(stat & (NOPOWER|BROKEN))
@@ -539,8 +564,18 @@
 	intent_message(MACHINE_SOUND)
 	inuse = TRUE
 
+	var/pharm_skill = get_pharmacology_skill(user)
+	var/grind_delay = 60
+	var/yield_mult = 1
+	if(pharm_skill >= SKILL_LEVEL_PROFESSIONAL)
+		grind_delay = 40
+		yield_mult = 1.2
+	else if(pharm_skill == SKILL_LEVEL_TRAINED)
+		grind_delay = 50
+		yield_mult = 1.1
+
 	// Reset the machine.
-	addtimer(CALLBACK(src, PROC_REF(grind_reset)), 60)
+	addtimer(CALLBACK(src, PROC_REF(grind_reset)), grind_delay)
 
 	// Process.
 	for (var/obj/item/O in holdingitems)
@@ -561,25 +596,25 @@
 					if(islist(sheet_components))
 						amount_to_take = (amount_to_take/(sheet_components.len))
 						for(var/i in sheet_components)
-							beaker.reagents.add_reagent(i, (amount_to_take*REAGENTS_PER_SHEET))
+							beaker.reagents.add_reagent(i, (amount_to_take * REAGENTS_PER_SHEET * yield_mult))
 					else
-						beaker.reagents.add_reagent(sheet_components, (amount_to_take*REAGENTS_PER_SHEET))
+						beaker.reagents.add_reagent(sheet_components, (amount_to_take * REAGENTS_PER_SHEET * yield_mult))
 					continue
 
 		if(O.reagents)
-			O.reagents.trans_to(beaker, min(O.reagents.total_volume, remaining_volume))
+			O.reagents.trans_to(beaker, min(O.reagents.total_volume, remaining_volume), yield_mult)
 			if(O.reagents.total_volume == 0)
 				holdingitems -= O
 				qdel(O)
 			if (beaker.reagents.total_volume >= beaker.reagents.maximum_volume)
 				break
 
-/obj/machinery/reagentgrinder/proc/grind_reset()
+/obj/structure/machinery/reagentgrinder/proc/grind_reset()
 	inuse = FALSE
-	updateUsrDialog()
+	SStgui.update_uis(src)
 
 
-/obj/machinery/reagentgrinder/mouse_drop_receive(atom/dropped, mob/user, params)
+/obj/structure/machinery/reagentgrinder/mouse_drop_receive(atom/dropped, mob/user, params)
 	var/mob/living/carbon/human/target = dropped
 	if (!istype(target) || target.buckled_to || get_dist(user, src) > 1 || get_dist(user, target) > 1 || user.stat || istype(user, /mob/living/silicon/ai))
 		return
@@ -624,7 +659,7 @@
 			user.visible_message(SPAN_WARNING("[user] stops the [src] and leaves [target] resting as they are."),
 									SPAN_WARNING("You turn the [src] off and let go of [target]."))
 
-/obj/machinery/reagentgrinder/verb/Eject()
+/obj/structure/machinery/reagentgrinder/verb/Eject()
 	set src in oview(1)
 	set category = "Object"
 	set name = "Eject contents"

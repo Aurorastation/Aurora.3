@@ -1,5 +1,5 @@
 /obj/item/frame_holder
-	matter = list(DEFAULT_WALL_MATERIAL = 65000, MATERIAL_PLASTIC = 10000, MATERIAL_OSMIUM = 10000)
+	matter = list(MATERIAL_STEEL = 65000, MATERIAL_PLASTIC = 10000, MATERIAL_OSMIUM = 10000)
 
 /obj/item/frame_holder/Initialize(mapload, var/newloc)
 	..()
@@ -66,13 +66,13 @@
 		return
 	switch(href_list["info"])
 		if("manipulators")
-			to_chat(usr, SPAN_NOTICE("Manipulators, the arms of the exosuit, can be created at a mechatronic fabricator."))
+			to_chat(usr, SPAN_NOTICE("Manipulators, the arms of the exosuit, can be created at a synthetic fabricator."))
 		if("propulsion")
-			to_chat(usr, SPAN_NOTICE("Propulsion, the legs of the exosuit, can be created at a mechatronic fabricator."))
+			to_chat(usr, SPAN_NOTICE("Propulsion, the legs of the exosuit, can be created at a synthetic fabricator."))
 		if("sensors")
-			to_chat(usr, SPAN_NOTICE("Sensors, the head of the exosuit, can be created at a mechatronic fabricator."))
+			to_chat(usr, SPAN_NOTICE("Sensors, the head of the exosuit, can be created at a synthetic fabricator."))
 		if("chassis")
-			to_chat(usr, SPAN_NOTICE("A chassis, the body of the exosuit, can be created at a mechatronic fabricator."))
+			to_chat(usr, SPAN_NOTICE("A chassis, the body of the exosuit, can be created at a synthetic fabricator."))
 		if("wire")
 			if(!is_wired)
 				to_chat(usr, SPAN_NOTICE("The frame requires wiring between its components. This can be added with cable coil."))
@@ -111,7 +111,7 @@
 /obj/structure/heavy_vehicle_frame/attackby(obj/item/attacking_item, mob/user)
 
 	// Removing components.
-	if(attacking_item.iscrowbar())
+	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
 		if(is_reinforced == FRAME_REINFORCED)
 			user.visible_message(SPAN_NOTICE("\The [user] crowbars the reinforcement off \the [src]."))
 			new /obj/item/stack/material/steel(loc, 15)
@@ -138,7 +138,7 @@
 		return
 
 	// Final construction step.
-	else if(attacking_item.isscrewdriver())
+	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 
 		// Check for basic components.
 		if(!(arms && legs && head && body))
@@ -168,7 +168,7 @@
 
 		// We're all done. Finalize the mech and pass the frame to the new system.
 		var/mob/living/heavy_vehicle/M = new(get_turf(src), src)
-		visible_message("\The [user] finishes off \the [M].")
+		visible_message("\The [user] finishes off \the [M].", visible_message_flags = LOCAL_MESSAGE)
 		playsound(user.loc, 'sound/items/Screwdriver.ogg', 100, 1)
 
 		arms = null
@@ -180,7 +180,7 @@
 		return
 
 	// Installing wiring.
-	else if(attacking_item.iscoil())
+	else if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
 
 		if(is_wired)
 			to_chat(user, SPAN_WARNING("\The [src] has already been wired."))
@@ -204,43 +204,43 @@
 		playsound(user.loc, 'sound/items/Deconstruct.ogg', 50, 1)
 		is_wired = FRAME_WIRED
 	// Securing wiring.
-	else if(attacking_item.iswirecutter())
+	else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 		if(!is_wired)
 			to_chat(user, "There is no wiring in \the [src] to neaten.")
 			return
 
-		visible_message("\The [user] [(is_wired == FRAME_WIRED_ADJUSTED) ? "snips some of" : "neatens"] the wiring in \the [src].")
+		visible_message("\The [user] [(is_wired == FRAME_WIRED_ADJUSTED) ? "snips some of" : "neatens"] the wiring in \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		attacking_item.play_tool_sound(get_turf(src), 100)
 		is_wired = (is_wired == FRAME_WIRED_ADJUSTED) ? FRAME_WIRED : FRAME_WIRED_ADJUSTED
 	// Installing metal.
 	else if(istype(attacking_item, /obj/item/stack/material))
 		var/obj/item/stack/material/M = attacking_item
-		if(M.material?.name == MATERIAL_STEEL)
+		if(M.material?.type == MATERIAL_STEEL)
 			if(is_reinforced)
 				to_chat(user, SPAN_WARNING("There is already metal reinforcement installed in \the [src]."))
 				return
 			if(M.amount < 15)
 				to_chat(user, SPAN_WARNING("You need at least fifteen sheets of steel to reinforce \the [src]."))
 				return
-			visible_message("\The [user] reinforces \the [src] with \the [M].")
+			visible_message("\The [user] reinforces \the [src] with \the [M].", visible_message_flags = LOCAL_MESSAGE)
 			playsound(user.loc, 'sound/items/Deconstruct.ogg', 50, 1)
 			is_reinforced = FRAME_REINFORCED
 			M.use(15)
 		else
 			return ..()
 	// Securing metal.
-	else if(attacking_item.iswrench())
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		if(!is_reinforced)
 			to_chat(user, SPAN_WARNING("There is no metal to secure inside \the [src]."))
 			return
 		if(is_reinforced == FRAME_REINFORCED_WELDED)
 			to_chat(user, SPAN_WARNING("\The [src]'s internal reinforcement has been welded in."))
 			return
-		visible_message("\The [user] [(is_reinforced == 2) ? "unsecures" : "secures"] the metal reinforcement in \the [src].")
+		visible_message("\The [user] [(is_reinforced == 2) ? "unsecures" : "secures"] the metal reinforcement in \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		attacking_item.play_tool_sound(get_turf(src), 100)
 		is_reinforced = (is_reinforced == FRAME_REINFORCED_SECURE) ? FRAME_REINFORCED : FRAME_REINFORCED_SECURE
 	// Welding metal.
-	else if(attacking_item.iswelder())
+	else if(attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/WT = attacking_item
 		if(!is_reinforced)
 			to_chat(user, SPAN_WARNING("There is no metal to secure inside \the [src]."))
@@ -252,7 +252,7 @@
 			to_chat(user, SPAN_WARNING("Turn \the [WT] on, first."))
 			return
 		if(WT.use(1, user))
-			visible_message("\The [user] [(is_reinforced == 3) ? "unwelds the reinforcement from" : "welds the reinforcement into"] \the [src].")
+			visible_message("\The [user] [(is_reinforced == 3) ? "unwelds the reinforcement from" : "welds the reinforcement into"] \the [src].", visible_message_flags = LOCAL_MESSAGE)
 			is_reinforced = (is_reinforced == FRAME_REINFORCED_WELDED) ? FRAME_REINFORCED_SECURE : FRAME_REINFORCED_WELDED
 			attacking_item.play_tool_sound(get_turf(src), 50)
 		else
@@ -306,7 +306,7 @@
 		return 0
 	user.unEquip(thing)
 	thing.forceMove(src)
-	visible_message("\The [user] installs \the [thing] into \the [src].")
+	visible_message("\The [user] installs \the [thing] into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	playsound(user.loc, 'sound/machines/click.ogg', 50, 1)
 	return 1
 

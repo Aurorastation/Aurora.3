@@ -1,5 +1,5 @@
+import { Box, Button, Icon, Section, Table, Tooltip } from 'tgui-core/components';
 import { useBackend } from '../backend';
-import { Button, Section, Box, Table } from '../components';
 import { Window } from '../layouts';
 
 export type OreListData = {
@@ -10,6 +10,7 @@ export type OreListData = {
 };
 
 export type MiningProcessorData = {
+  carryoverMax: number;
   hasId: boolean;
   enabled: boolean;
   showAllOres: boolean;
@@ -18,11 +19,11 @@ export type MiningProcessorData = {
   oreList: OreListData[];
 };
 
-export const MiningProcessor = (props, context) => {
-  const { act, data } = useBackend<MiningProcessorData>(context);
+export const MiningProcessor = (props) => {
+  const { act, data } = useBackend<MiningProcessorData>();
 
   return (
-    <Window resizable theme="hephaestus">
+    <Window theme="hephaestus">
       <Window.Content scrollable>
         <Section title="Mining Points">
           <Box pb={1}>Current unclaimed points: {data.points}</Box>
@@ -41,6 +42,14 @@ export const MiningProcessor = (props, context) => {
                 icon="print"
                 onClick={() => act('choice', { choice: 'print_report' })}
               />
+              <Tooltip
+                content={`This is a persistence mechanic. Up to ${data.carryoverMax.toLocaleString()} unspent claimed mining points carry over between rounds for your character, with no time-based expiry. Points left unclaimed in this console do not carry over.`}
+              >
+                <Box inline mx={1} color="label">
+                  <Icon name="infinity" mr={0.5} />
+                  No expiry
+                </Box>
+              </Tooltip>
             </Box>
           ) : (
             <Box>

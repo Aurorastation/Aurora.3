@@ -15,16 +15,18 @@
 	response_help  = "pets"
 	response_disarm = "shoves"
 	response_harm   = "harmlessly punches"
-	maxHealth = 350
+	maxhealth = 350
 	health = 350
 	harm_intent_damage = 5
 	melee_damage_lower = 30
 	melee_damage_upper = 30
 	armor_penetration = 15
-	resist_mod = 3
+	mob_weight = MOB_WEIGHT_HEAVY
+	mob_strength = MOB_STRENGTH_STRONG
 	mob_size = 15
 	environment_smash = 2
-	attacktext = "mangled"
+	attacktext = "mangles"
+	attack_vis_effect = ATTACK_EFFECT_CLAW
 	attack_emote = "charges toward"
 	attack_sound = 'sound/effects/creatures/vannatusk_attack.ogg'
 	emote_sounds = list('sound/effects/creatures/vannatusk_sound.ogg', 'sound/effects/creatures/vannatusk_sound_2.ogg')
@@ -79,7 +81,7 @@
 
 		visible_message(SPAN_NOTICE("[user] recovers a bluespace crystal from [src]'s remains!"))
 		var/obj/item/bluespace_crystal/C = new(get_turf(src))
-		user.put_in_any_hand_if_possible(C)
+		user.put_in_hands(C)
 		crystal_harvested = TRUE
 		return
 

@@ -51,13 +51,14 @@
 	return ..()
 
 /obj/structure/flora/pottedplant/attack_hand(mob/user)
+	. = ..()
 	user.visible_message("[user] begins digging around inside of \the [src].", "You begin digging around in \the [src], searching it.")
 	playsound(loc, 'sound/effects/plantshake.ogg', 50, 1)
 	if(do_after(user, 40, src))
 		if(!stored_item)
 			to_chat(user,SPAN_NOTICE("There is nothing hidden in [src]."))
 		else
-			if(istype(stored_item, /obj/item/device/paicard))
+			if(istype(stored_item, /obj/item/paicard))
 				stored_item.forceMove(src.loc)
 				to_chat(user,SPAN_NOTICE("You reveal \the [stored_item] from [src]."))
 			else
@@ -312,3 +313,15 @@
 		and is said to have the unpleasant taste of bleached cotton. \
 		It is sometimes used in the textile industry due to it's vibrant colors."
 	icon_state = "plant-tc-03"
+
+/obj/structure/flora/pottedplant/luce_vine
+	name = "potted luce vine"
+	desc = "The namesake plant for Luceism, the light-centric religion of Assunzione, the Luce Vine is a fruiting vine noted for its astounding resilience to cold following the Dimming. \
+			The plant and its bioluminscent fruit, called 'luce bulbs', are considered evidence of miracle to devout Assunzioni."
+	icon_state = "plant-luce-vine"
+	light_system = MOVABLE_LIGHT
+
+/obj/structure/flora/pottedplant/luce_vine/Initialize()
+	. = ..()
+	set_light(l_range = 2.2, l_power = 3, l_color = LIGHT_COLOR_PURPLE)
+	return INITIALIZE_HINT_NORMAL

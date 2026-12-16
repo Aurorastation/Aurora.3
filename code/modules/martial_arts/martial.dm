@@ -52,10 +52,10 @@
 			if(D.canmove && D!=A && prob(20))
 				block = 1
 
-	if (D.grabbed_by.len)
+	if (LAZYLEN(D.grabbed_by))
 		rand_damage = max(1, rand_damage - 2)
 
-	if(D.grabbed_by.len || D.buckled_to || !D.canmove || D==A)
+	if(LAZYLEN(D.grabbed_by) || D.buckled_to || !D.canmove || D==A)
 		accurate = 1
 		rand_damage = 5
 
@@ -63,7 +63,7 @@
 	var/attack_message
 	if(!accurate)
 		if(prob(80))
-			hit_zone = ran_zone(hit_zone)
+			hit_zone = ran_zone(D, hit_zone)
 		if(prob(15) && hit_zone != BP_CHEST) // Missed!
 			if(!D.lying)
 				attack_message = "[A] attempted to strike [D], but missed!"
@@ -166,7 +166,7 @@
 /datum/martial_art/proc/simple_animal_basic_disarm(var/mob/living/carbon/human/A, var/mob/living/simple_animal/D)
 	if(A.a_intent == I_DISARM)
 		A.visible_message("[SPAN_BOLD("\The [A]")] [D.response_disarm] \the [D]")
-		A.do_attack_animation(D)
+		A.do_attack_animation(D, ATTACK_EFFECT_DISARM)
 		D.poke(1)
 		D.handle_attack_by(A)
 

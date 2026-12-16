@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/cavern_geist
-	name = "cavern geist"
-	desc = "A near-mythical adhomian predator, known to haunt the caverns. Its eyes sparkle with a mixture of intelligence and malice."
+	name = "rrak'narrr"
+	desc = "A Cave Geist, a near-mythical adhomian predator, known to haunt the caverns. Its eyes sparkle with a mixture of intelligence and malice."
 	speak_emote = list("gibbers")
 	icon = 'icons/mob/npc/cavern_geist.dmi'
 	icon_state = "geist"
@@ -21,16 +21,17 @@
 	response_disarm = "shoves"
 	response_harm   = "harmlessly punches"
 	blood_amount = 600
-	maxHealth = 500
+	maxhealth = 500
 	health = 500
 	harm_intent_damage = 0
 	melee_damage_lower = 40
 	melee_damage_upper = 40
 	armor_penetration = 20
-	resist_mod = 15
+	// todo: find a way to represent this being effectively ungrabbable
 	mob_size = 25
 	environment_smash = 2
-	attacktext = "mangled"
+	attacktext = "mangles"
+	attack_vis_effect = ATTACK_EFFECT_SLASH
 	attack_sound = 'sound/weapons/bloodyslice.ogg'
 
 	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
@@ -99,12 +100,12 @@
 	return
 
 /mob/living/simple_animal/hostile/cavern_geist/augmented
-	name = "cybernetic cavern geist"
+	name = "cybernetic rrak'narrr"
 	desc = "A cavern geist augmented with Hadiist technology. A Tajara-made horror beyond one's comprehension."
 	icon_state = "cybergeist"
 	icon_living = "cybergeist"
 	icon_dead = "cybergeist_dead"
-	maxHealth = 700
+	maxhealth = 700
 	health = 700
 	speed = -2
 

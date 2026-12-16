@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/yacht_civ
+	starting_education = /singleton/education/offship/crew
 	short_name = "yacht_civ_crew"
 	name = "Civilian Yacht Crew"
 	desc = "An affluent owner of a private civilian yacht, shared with three other people. Be rich, seek adventure, see sights, explore stars."
@@ -26,5 +27,5 @@
 
 	uniform = list(/obj/item/clothing/under/pj/red, /obj/item/clothing/under/pj/blue)
 	wrist = list(/obj/item/clothing/wrists/watch/silver, /obj/item/clothing/wrists/watch/gold)
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 	l_pocket = /obj/item/storage/wallet/rich

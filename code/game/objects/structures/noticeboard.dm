@@ -9,6 +9,10 @@
 	var/notice_limit = 20
 	var/base_icon = "nboard"
 
+/obj/structure/noticeboard/get_persistence_hint()
+	var/obj/item/paper/paper_type = /obj/item/paper
+	return persistence_hint("Written paper pinned here remains available between rounds aboard the SCCV Horizon. Blank paper is not saved. Removing a notice cancels its persistence.", initial(paper_type.persistent_objects_expiration_time_days))
+
 /obj/structure/noticeboard/Initialize(mapload)
 	if (mapload)
 		add_papers_from_turf()
@@ -28,24 +32,29 @@
 
 //attaching papers!!
 /obj/structure/noticeboard/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/paper))
-		if(notice_limit > notices)
-			attacking_item.add_fingerprint(user)
-			add_fingerprint(user)
-			user.drop_from_inventory(attacking_item,src)
-			notices++
-			update_icon()
-			SSpersistence.register_track(attacking_item, ckey(usr.key)) // Add paper to persistent tracker
-			to_chat(user, SPAN_NOTICE("You pin the paper to the noticeboard."))
-		else
-			to_chat(user, SPAN_NOTICE("You reach to pin your paper to the board but hesitate. You are certain your paper will not be seen among the many others already attached."))
+	if(!istype(attacking_item, /obj/item/paper) || istype(attacking_item, /obj/item/paper/stickynotes)) //Stickynotes on a noticeboard are redundant and have overlapping persistence.
+		return
+	if(notice_limit > notices)
+		attacking_item.add_fingerprint(user)
+		add_fingerprint(user)
+		user.drop_from_inventory(attacking_item, src)
+		notices++
+		update_icon()
+		var/obj/item/paper/paper = attacking_item
+		if(!paper.is_blank())
+			SSpersistence.objectsRegisterTrack(paper, ckey(user.key)) // Add non-blank paper to persistent tracker
+		to_chat(user, SPAN_NOTICE("You pin the paper to the noticeboard."))
+	else
+		to_chat(user, SPAN_NOTICE("\The [src] is already full of papers and can not fit another."))
 
 /obj/structure/noticeboard/attack_hand(var/mob/user)
+	. = ..()
 	examine(user)
 
 // Since Topic() never seems to interact with usr on more than a superficial
 // level, it should be fine to let anyone mess with the board other than ghosts.
 /obj/structure/noticeboard/examine(mob/user, distance, is_adjacent, infix, suffix, show_extended)
+	. = ..()
 	if(is_adjacent)
 		user.face_atom(src)
 		var/dat = "<B>Noticeboard</B><BR>"
@@ -54,8 +63,6 @@
 		user << browse("<HEAD><TITLE>Notices</TITLE></HEAD>[dat]","window=noticeboard")
 		onclose(user, "noticeboard")
 		return TRUE
-	else
-		. = ..()
 
 /obj/structure/noticeboard/Topic(href, href_list)
 	..()
@@ -70,27 +77,23 @@
 			add_fingerprint(usr)
 			notices--
 			update_icon()
-			SSpersistence.deregister_track(P) // Remove paper from persistent tracker
+			SSpersistence.objectsDeregisterTrack(P) // Remove paper from persistent tracker
 	if(href_list["write"])
 		if((usr.stat || usr.restrained())) //For when a player is handcuffed while they have the notice window open
 			return
 		var/obj/item/P = locate(href_list["write"])
 		if((P && P.loc == src)) //ifthe paper's on the board
-			var/obj/item/R = usr.r_hand
-			var/obj/item/L = usr.l_hand
-			if(R.ispen())
-				P.attackby(R, usr)
-			else if(L.ispen())
-				P.attackby(L, usr)
-			else
+			var/obj/item/writing_tool = usr.get_held_tool(TOOL_PEN)
+			if(!writing_tool)
 				to_chat(usr, SPAN_NOTICE("You'll need something to write with!"))
 				return
+
+			P.attackby(writing_tool, usr)
 			add_fingerprint(usr)
 	if(href_list["read"])
 		var/obj/item/paper/P = locate(href_list["read"])
 		if((P && P.loc == src))
-			usr << browse("<HTML><HEAD><TITLE>[P.name]</TITLE></HEAD><BODY><TT>[P.info]</TT></BODY></HTML>", "window=[P.name]")
-			onclose(usr, "[P.name]")
+			P.show_content(usr)
 	return
 
 /obj/structure/noticeboard/command
@@ -98,7 +101,7 @@
 	desc = "A board for command to pin actually important information on. As if. Can be locked and unlocked with an appropiate ID."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "comboard0"
-	req_one_access = list(ACCESS_CAPTAIN, ACCESS_CMO, ACCESS_HOS, ACCESS_QM, ACCESS_HOS, ACCESS_CE)
+	req_one_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/cmo::id, /datum/access/horizon/hos::id, /datum/access/horizon/qm::id, /datum/access/horizon/hop::id, /datum/access/horizon/ce::id)
 	base_icon = "comboard"
 	notice_limit = 6
 	var/open
@@ -121,6 +124,7 @@
 		AddOverlays("glass")
 
 /obj/structure/noticeboard/command/attack_hand(var/mob/user)
+	. = ..()
 	if(!unlocked)
 		to_chat(user, SPAN_NOTICE("\The [src] is locked."))
 		return

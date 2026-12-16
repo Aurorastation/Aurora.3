@@ -37,8 +37,7 @@ There are several things that need to be remembered:
 		update_inv_shoes()
 		update_inv_w_uniform()
 		update_inv_glasses()
-		update_inv_l_hand()
-		update_inv_r_hand()
+		update_inv_hands()
 		update_inv_belt()
 		update_inv_wear_id()
 		update_inv_l_ear()
@@ -67,13 +66,11 @@ There are several things that need to be remembered:
 	it manually:
 		e.g.
 		update_inv_head(0)
-		update_inv_l_hand(0)
-		update_inv_r_hand()		//<---calls update_icon()
+		update_inv_hands() <--- calls update_icon
 
 	or equivalently:
 		update_inv_head(0)
-		update_inv_l_hand(0)
-		update_inv_r_hand(0)
+		update_inv_hands(0)
 		update_icon()
 
 >	If you need to update all overlays you can use regenerate_icons(). it works exactly like update_clothing used to.
@@ -100,34 +97,43 @@ There are several things that need to be remembered:
 		ret.layer = layer
 	return ret
 
-/mob/living/carbon/human
-	var/list/overlays_raw[TOTAL_LAYERS] // Our set of "raw" overlays that can be modified, but cannot be directly applied to the mob without preprocessing.
-	var/previous_damage_appearance // store what the body last looked like, so we only have to update it if something changed
-
-#define UPDATE_ICON_IGNORE_DIRECTION_UPDATE -1
-
 // Updates overlays from overlays_raw.
-/mob/living/carbon/human/update_icon(var/forceDirUpdate = FALSE)
+/mob/living/carbon/human/update_icon()
 	if (QDELETED(src))
 		return	// No point.
 
+	var/update_lying = (lying_prev != lying) || size_multiplier != 1
+	var/draw_specific_icon = (!lying || species.prone_icon)
+
+	if(update_lying && draw_specific_icon)
+		update_inv_hands(FALSE)
+
 	update_hud()		//TODO: remove the need for this
-	ClearOverlays()
 
 	if(cloaked)
 		icon = 'icons/mob/human.dmi'
 		icon_state = "body_cloaked"
-		AddOverlays(list(overlays_raw[L_HAND_LAYER], overlays_raw[R_HAND_LAYER]))
-
-	else if (icon_update)
+		var/list/hand_overlays = list()
+		hand_overlays += overlays_raw[L_HAND_LAYER] || list()
+		hand_overlays += overlays_raw[R_HAND_LAYER] || list()
+		SetOverlays(hand_overlays)
+	else
+		var/list/ovr = list()
 		if (icon != stand_icon)
 			icon = stand_icon
 
-		var/list/ovr = list()
 		// We manually add each element instead of just using Copy() so that lists are appended instead of inserted.
-		for (var/item in overlays_raw)
+		for(var/overlay_index in 1 to length(overlays_raw))
+			var/item = overlays_raw[overlay_index]
 			if (item)
-				ovr += item
+				// Emissives use a separate plane, so give their blockers and glow
+				// the same clothing order as the visible sprites.
+				var/emissive_layer = MOB_SHADOW_UPPER_LAYER + overlay_index * 0.001
+				if(islist(item))
+					for(var/part in item)
+						ovr += layer_worn_emissives(part, emissive_layer)
+				else
+					ovr += layer_worn_emissives(item, emissive_layer)
 
 		if(species.has_floating_eyes)
 			ovr += species.get_eyes(src)
@@ -137,68 +143,25 @@ There are several things that need to be remembered:
 			var/icon/aura_overlay = icon(A.icon, icon_state = A.icon_state)
 			ovr += aura_overlay
 
-		AddOverlays(ovr)
+		SetOverlays(ovr)
 
-	if (((lying_prev != lying) || forceDirUpdate || size_multiplier != 1) && forceDirUpdate != UPDATE_ICON_IGNORE_DIRECTION_UPDATE)
-		if(lying && !species.prone_icon) //Only rotate them if we're not drawing a specific icon for being prone.
-			var/matrix/M = matrix()
-
+	if(update_lying) //Only rotate them if we're not drawing a specific icon for being prone.
+		var/matrix/M = matrix()
+		M.Scale(size_multiplier)
+		if(draw_specific_icon)
+			M.Translate(0, 16*(size_multiplier-1))
+			animate(src, transform = M, time = ANIM_LYING_TIME)
+		else
 			switch(src.dir)
 				if(SOUTH,EAST)
 					M.Turn(90)
 				else
 					M.Turn(-90)
-			M.Scale(size_multiplier)
 			M.Translate(1,-6)
-			animate(src, transform = M, time = (forceDirUpdate ? 0 : ANIM_LYING_TIME))
-
-			if(istype(src.l_hand, /obj/item/gun) && lying)
-				HeldObjectDirTransform(slot_l_hand, src.dir)
-			if(istype(src.r_hand, /obj/item/gun) && lying)
-				HeldObjectDirTransform(slot_r_hand, src.dir)
-
-		else
-			update_inv_l_hand(FALSE)
-			update_inv_r_hand(FALSE)
-			update_icon(UPDATE_ICON_IGNORE_DIRECTION_UPDATE)
-			var/matrix/M = matrix()
-			M.Scale(size_multiplier)
-			M.Translate(0, 16*(size_multiplier-1))
 			animate(src, transform = M, time = ANIM_LYING_TIME)
 
 	UpdateOverlays()
 	lying_prev = lying
-
-/mob/living/carbon/human/proc/HeldObjectDirTransform(var/hand = slot_l_hand, var/direction)
-	var/layer = null
-	if(hand == slot_r_hand)
-		update_inv_r_hand(FALSE)
-		layer = R_HAND_LAYER
-	else
-		update_inv_l_hand(FALSE)
-		layer = L_HAND_LAYER
-
-	switch(direction)
-		if(EAST)
-			TransformLayerIcon(layer, -90)
-		if(WEST)
-			TransformLayerIcon(layer, 90)
-		if(NORTH)
-			TransformLayerIcon(layer, 0)
-		if(SOUTH)
-			TransformLayerIcon(layer, 180)
-
-
-/mob/living/carbon/human/proc/TransformLayerIcon(var/layer, var/rotation = 0)
-	var/image/item_image = overlays_raw[layer]
-	var/matrix/item_transform = matrix()
-	item_transform.Turn(rotation)
-
-	animate(item_image, transform = item_transform)
-	overlays_raw[layer] = item_image
-	update_icon(UPDATE_ICON_IGNORE_DIRECTION_UPDATE)
-
-#undef UPDATE_ICON_IGNORE_DIRECTION_UPDATE
 
 //DAMAGE OVERLAYS
 //constructs damage icon for each organ from mask * damage field and saves it in our overlays_raw list (as a list of icons).
@@ -277,9 +240,11 @@ There are several things that need to be remembered:
 	if(update_icons)
 		update_icon()
 
-//Overlays for the worn overlay so you can overlay while you overlay
-//eg: ammo counters, primed grenade flashing, etc.
-//"icon_file" is used automatically for inhands etc. to make sure it gets the correct inhand file
+/**
+ * Overlays for the worn overlay so you can overlay while you overlay
+ * eg: ammo counters, primed grenade flashing, etc.
+ * "icon_file" is used automatically for inhands etc. to make sure it gets the correct inhand file
+ */
 /obj/item/proc/worn_overlays(icon_file)
 	. = list()
 	var/mutable_appearance/M = null
@@ -294,9 +259,9 @@ There are several things that need to be remembered:
 	switch(slot_str)
 		if(slot_back_str)
 			return WORN_BACK
-		if(slot_l_hand_str)
+		if(BP_L_HAND)
 			return WORN_LHAND
-		if(slot_r_hand_str)
+		if(BP_R_HAND)
 			return WORN_RHAND
 		if(slot_wear_id_str)
 			return WORN_ID
@@ -326,7 +291,7 @@ There are several things that need to be remembered:
 			return WORN_GLOVES
 	return ""
 
-//BASE MOB SPRITE
+/// BASE MOB SPRITE
 /mob/living/carbon/human/proc/update_body(var/update_icons=1, var/force_base_icon = FALSE)
 	if (QDELETED(src))
 		return
@@ -357,7 +322,7 @@ There are several things that need to be remembered:
 	var/icon_key = "[species.race_key][g][s_tone][r_skin][g_skin][b_skin][lipstick_color || "nolips"][!!husk][!!fat][!!skeleton][is_frenzied]"
 	var/obj/item/organ/internal/eyes/eyes = get_eyes()
 	if(eyes)
-		icon_key += "[rgb(eyes.eye_colour[1], eyes.eye_colour[2], eyes.eye_colour[3])]"
+		icon_key += "[rgb(eyes.eye_colour[1], eyes.eye_colour[2], eyes.eye_colour[3])][eyes.eyes_closed ? "closed" : "open"]"
 	else
 		icon_key += "#000000"
 
@@ -415,6 +380,7 @@ There are several things that need to be remembered:
 		part.cut_additional_images(src)
 		var/list/add_images = part.get_additional_images(src)
 		if(add_images)
+			part.additional_images = add_images.Copy()
 			AddOverlays(add_images, ATOM_ICON_CACHE_PROTECTED)
 	UpdateOverlays()
 
@@ -442,8 +408,10 @@ There are several things that need to be remembered:
 	if(update_icons)
 		update_icon()
 
-// This proc generates & returns an icon representing a human's hair, using a cached icon from SSicon_cache if possible.
-// If `hair_is_visible` is FALSE, only facial hair will be drawn.
+/**
+ * This proc generates & returns an icon representing a human's hair, using a cached icon from SSicon_cache if possible.
+ * If `hair_is_visible` is FALSE, only facial hair will be drawn.
+ */
 /mob/living/carbon/human/proc/generate_hair_icon(hair_is_visible = TRUE)
 	var/cache_key = "[f_style ? "[f_style][r_facial][g_facial][b_facial]" : "nofacial"]_[(h_style && hair_is_visible) ? "[h_style][r_hair][g_hair][b_hair]" : "nohair"]_[(g_style && g_style != "None" && hair_is_visible) ? "[g_style][r_grad][g_grad][b_grad]" : "nograd"]"
 
@@ -487,7 +455,7 @@ There are several things that need to be remembered:
 
 	return face_standing
 
-//HAIR OVERLAY
+/// HAIR OVERLAY
 /mob/living/carbon/human/proc/update_hair(var/update_icons=1)
 	if (QDELETED(src))
 		return
@@ -508,7 +476,7 @@ There are several things that need to be remembered:
 		if(update_icons)   update_icon()
 		return
 
-	var/has_visible_hair = h_style && !(head && (head.flags_inv & BLOCKHEADHAIR)) && !(l_ear && (l_ear.flags_inv & BLOCKHEADHAIR)) && !(r_ear && (r_ear.flags_inv & BLOCKHEADHAIR)) && !(wear_suit && (wear_suit.flags_inv & BLOCKHEADHAIR))
+	var/has_visible_hair = h_style && !(head && (head.flags_inv & BLOCKHEADHAIR)) && !(l_ear && (l_ear.flags_inv & BLOCKHEADHAIR)) && !(r_ear && (r_ear.flags_inv & BLOCKHEADHAIR)) && !(wear_suit && (wear_suit.flags_inv & BLOCKHEADHAIR)) && !isMonkey() && !isgolem()
 
 	var/icon/hair_icon = generate_hair_icon(has_visible_hair)
 
@@ -523,7 +491,9 @@ There are several things that need to be remembered:
 			set_light(0)
 
 	var/hair_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT : HAIR_LAYER
-	overlays_raw[hair_layer] = hair_icon
+	var/image/hair_overlay = image(hair_icon)
+	hair_overlay.appearance_flags = PIXEL_SCALE
+	overlays_raw[hair_layer] = hair_overlay
 
 	if(has_visible_hair)
 		var/datum/sprite_accessory/hair_style = GLOB.hair_styles_list[h_style]
@@ -566,7 +536,7 @@ There are several things that need to be remembered:
 		update_icon()
 
 /* --------------------------------------- */
-//For legacy support.
+/// For legacy support.
 /mob/living/carbon/human/regenerate_icons()
 	..()
 
@@ -593,8 +563,7 @@ There are several things that need to be remembered:
 	update_inv_belt(FALSE)
 	update_inv_back(FALSE)
 	update_inv_wear_suit(FALSE)
-	update_inv_r_hand(FALSE)
-	update_inv_l_hand(FALSE)
+	update_inv_hands(FALSE)
 	update_inv_handcuffed(FALSE)
 	update_inv_legcuffed(FALSE)
 	update_inv_pockets(FALSE)
@@ -805,7 +774,7 @@ There are several things that need to be remembered:
 
 			var/layer = L_EAR_LAYER
 			var/layer_alt = L_EAR_LAYER_ALT
-			var/obj/item/device/radio/headset/wrist/W = l_ear
+			var/obj/item/radio/headset/wrist/W = l_ear
 			if(istype(W) && W.mob_wear_layer == ABOVE_SUIT_LAYER_WR)
 				layer = L_EAR_LAYER_ALT
 				layer_alt = L_EAR_LAYER
@@ -846,7 +815,7 @@ There are several things that need to be remembered:
 
 			var/layer = R_EAR_LAYER
 			var/layer_alt = R_EAR_LAYER_ALT
-			var/obj/item/device/radio/headset/wrist/W = r_ear
+			var/obj/item/radio/headset/wrist/W = r_ear
 			if(istype(W) && W.mob_wear_layer == ABOVE_SUIT_LAYER_WR)
 				layer = R_EAR_LAYER_ALT
 				layer_alt = R_EAR_LAYER
@@ -946,6 +915,7 @@ There are several things that need to be remembered:
 		return
 
 	overlays_raw[HEAD_LAYER] = null
+	overlays_raw[HEAD_LAYER_ALT] = null
 	if(head)
 		var/mob_icon = INV_HEAD_DEF_ICON
 		var/mob_state = head.icon_state
@@ -969,7 +939,12 @@ There are several things that need to be remembered:
 		else
 			mob_icon = INV_HEAD_DEF_ICON
 
-		overlays_raw[HEAD_LAYER] = head.get_mob_overlay(src, mob_icon, mob_state, slot_head_str)
+		var/overlay_layer = HEAD_LAYER
+		if (istype(head, /obj/item/clothing/head))
+			var/obj/item/clothing/head/clothing = head
+			if (clothing.use_alt_layer)
+				overlay_layer = HEAD_LAYER_ALT
+		overlays_raw[overlay_layer] = head.get_mob_overlay(src, mob_icon, mob_state, slot_head_str)
 
 	if (recurse)
 		update_hair(FALSE)
@@ -1069,6 +1044,7 @@ There are several things that need to be remembered:
 		return
 
 	overlays_raw[FACEMASK_LAYER] = null
+	overlays_raw[FACEMASK_LAYER_ALT] = null
 	if(check_draw_mask())
 		var/mob_icon
 		var/mob_state
@@ -1093,7 +1069,7 @@ There are several things that need to be remembered:
 			mob_icon = 'icons/mob/mask.dmi'
 			mob_state = wear_mask.icon_state
 
-		overlays_raw[FACEMASK_LAYER] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
+		overlays_raw[wear_mask.mob_wear_layer] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
 
 	if (recurse)
 		update_inv_head(FALSE, FALSE)
@@ -1143,6 +1119,7 @@ There are several things that need to be remembered:
 
 
 /mob/living/carbon/human/update_hud()	//TODO: do away with this if possible
+	hud_used?.update_gun_actions()
 	if(client)
 		client.screen |= contents
 		if(hud_used)
@@ -1151,19 +1128,16 @@ There are several things that need to be remembered:
 
 //update whether handcuffs appears on our hud.
 /mob/living/carbon/proc/update_hud_hands()
-	if(hud_used?.l_hand_hud_object)
-		hud_used.l_hand_hud_object.update_icon()
-	if(hud_used?.r_hand_hud_object)
-		hud_used.r_hand_hud_object.update_icon()
+	if(hud_used)
+		for(var/atom/movable/screen/bp in hud_used.hand_hud_objects)
+			bp.update_icon()
 
 /mob/living/carbon/human/update_inv_handcuffed(var/update_icons=1)
 	if (QDELETED(src))
 		return
 
 	if(handcuffed)
-		drop_r_hand()
-		drop_l_hand()
-		stop_pulling()	//TODO: should be handled elsewhere
+		drop_held_items()
 
 		var/image/standing
 		if(handcuffed.icon_override)
@@ -1207,84 +1181,60 @@ There are several things that need to be remembered:
 	if(update_icons)
 		update_icon()
 
-/mob/living/carbon/human/update_inv_l_hand(update_icons = TRUE)
+/mob/living/carbon/human/update_inv_hands(update_icons = TRUE)
+	hud_used?.update_gun_actions()
 	if (QDELETED(src))
 		return
+	..()
 
+	held_item_overlays = list()
+	// Clear each side once; empty or additional slots must not erase other hands.
+	overlays_raw[L_HAND_LAYER] = list()
+	overlays_raw[R_HAND_LAYER] = list()
+	for(var/bp in held_item_slots)
+		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
+		var/obj/item/held = inv_slot?.holding
+		var/mode = get_held_item_slot_side(bp)
+		var/sprite_slot = inv_slot?.overlay_slot || mode
+		var/wornflag = mode == BP_L_HAND ? WORN_LHAND : WORN_RHAND
+		var/layer = mode == BP_L_HAND ? L_HAND_LAYER : R_HAND_LAYER
 
-	if(l_hand)
-		var/mob_icon
-		var/mob_state = l_hand.item_state || l_hand.icon_state
+		if(istype(held))
+			var/mob_icon
+			var/mob_state = held.item_state || held.icon_state
 
-		if(l_hand.contained_sprite)
-			if(l_hand.icon_override)
-				mob_icon = l_hand.icon_override
-			else if(l_hand.sprite_sheets && l_hand.sprite_sheets[GET_BODY_TYPE])
-				mob_icon = l_hand.sprite_sheets[GET_BODY_TYPE]
+			var/custom_state = LAZYACCESS(held.item_state_slots, sprite_slot) || LAZYACCESS(held.item_state_slots, mode)
+			if(held.contained_sprite)
+				if(held.icon_override)
+					mob_icon = held.icon_override
+				else if(held.sprite_sheets && held.sprite_sheets[GET_BODY_TYPE])
+					mob_icon = held.sprite_sheets[GET_BODY_TYPE]
+				else
+					mob_icon = held.icon
+				held.auto_adapt_species(src)
+				if(custom_state)
+					mob_state = "[custom_state][wornflag]"
+				else
+					mob_state = "[UNDERSCORE_OR_NULL(held.icon_species_in_hand ? held.icon_species_tag : null)][held.item_state][wornflag]"
 			else
-				mob_icon = l_hand.icon
-			l_hand.auto_adapt_species(src)
-			if(l_hand.item_state_slots && l_hand.item_state_slots[slot_l_hand_str])
-				mob_state = "[l_hand.item_state_slots[slot_l_hand_str]][WORN_LHAND]"
-			else
-				mob_state = "[UNDERSCORE_OR_NULL(l_hand.icon_species_in_hand ? l_hand.icon_species_tag : null)][l_hand.item_state][WORN_LHAND]"
-		else
-			if(l_hand.item_state_slots && l_hand.item_state_slots[slot_l_hand_str])
-				mob_state = l_hand.item_state_slots[slot_l_hand_str]
+				if(custom_state)
+					mob_state = custom_state
 
-			if(l_hand.item_icons && (slot_l_hand_str in l_hand.item_icons))
-				mob_icon = l_hand.item_icons[slot_l_hand_str]
-			else if(l_hand.icon_override)
-				mob_icon = l_hand.icon_override
-				mob_state += WORN_LHAND
-			else
-				mob_icon = INV_L_HAND_DEF_ICON
+				if(LAZYACCESS(held.item_icons, sprite_slot) || LAZYACCESS(held.item_icons, mode))
+					mob_icon = LAZYACCESS(held.item_icons, sprite_slot) || held.item_icons[mode]
+				else if(held.icon_override)
+					mob_icon = held.icon_override
+					mob_state += wornflag
+				else
+					mob_icon = mode == BP_L_HAND ? INV_L_HAND_DEF_ICON : INV_R_HAND_DEF_ICON
 
-		overlays_raw[L_HAND_LAYER] = l_hand.get_mob_overlay(src, mob_icon, mob_state, slot_l_hand_str)
-	else
-		overlays_raw[L_HAND_LAYER] = null
+			var/hand_overlay = held.get_mob_overlay(src, mob_icon, mob_state, mode)
+			if(hand_overlay)
+				held_item_overlays[bp] = hand_overlay
+				overlays_raw[layer] += hand_overlay
 
 	if(update_icons)
-		update_icon(forceDirUpdate = TRUE)
-
-/mob/living/carbon/human/update_inv_r_hand(update_icons = TRUE)
-	if (QDELETED(src))
-		return
-
-	if(r_hand)
-		var/mob_icon
-		var/mob_state = r_hand.item_state || r_hand.icon_state
-
-		if(r_hand.contained_sprite)
-			if(r_hand.icon_override)
-				mob_icon = r_hand.icon_override
-			else if(r_hand.sprite_sheets && r_hand.sprite_sheets[GET_BODY_TYPE])
-				mob_icon = r_hand.sprite_sheets[GET_BODY_TYPE]
-			else
-				mob_icon = r_hand.icon
-			r_hand.auto_adapt_species(src)
-			if(r_hand.item_state_slots && r_hand.item_state_slots[slot_r_hand_str])
-				mob_state = "[r_hand.item_state_slots[slot_r_hand_str]][WORN_RHAND]"
-			else
-				mob_state = "[UNDERSCORE_OR_NULL(r_hand.icon_species_in_hand ? r_hand.icon_species_tag : null)][r_hand.item_state][WORN_RHAND]"
-		else
-			if(r_hand.item_state_slots && r_hand.item_state_slots[slot_r_hand_str])
-				mob_state = r_hand.item_state_slots[slot_r_hand_str]
-
-			if(r_hand.item_icons && (slot_r_hand_str in r_hand.item_icons))
-				mob_icon = r_hand.item_icons[slot_r_hand_str]
-			else if(r_hand.icon_override)
-				mob_icon = r_hand.icon_override
-				mob_state += WORN_RHAND
-			else
-				mob_icon = INV_R_HAND_DEF_ICON
-
-		overlays_raw[R_HAND_LAYER] = r_hand.get_mob_overlay(src, mob_icon, mob_state, slot_r_hand_str)
-	else
-		overlays_raw[R_HAND_LAYER] = null
-
-	if(update_icons)
-		update_icon(forceDirUpdate = TRUE)
+		update_icon(TRUE)
 
 /mob/living/carbon/human/update_inv_wrists(var/update_icons=1)
 	if (QDELETED(src))
@@ -1322,7 +1272,7 @@ There are several things that need to be remembered:
 		var/image/wrists_overlay = wrists.get_mob_overlay(src, mob_icon, mob_state, slot_wrists_str)
 
 		var/wrist_layer = ABOVE_SUIT_LAYER_WR
-		if(istype(wrists, /obj/item/clothing/wrists) || istype(wrists, /obj/item/device/radio/headset/wrist))
+		if(istype(wrists, /obj/item/clothing/wrists) || istype(wrists, /obj/item/radio/headset/wrist))
 			var/obj/item/clothing/wrists/W = wrists
 			wrist_layer = W.mob_wear_layer
 
@@ -1384,12 +1334,14 @@ There are several things that need to be remembered:
 	overlays_raw[TAIL_NORTH_LAYER] = null
 	overlays_raw[TAIL_SOUTH_LAYER] = null
 
-	var/tail_layer = GET_TAIL_LAYER
-
 	if(species.tail && !(mutations & HUSK) && !(mutations & SKELETON) && !(wear_suit && wear_suit.flags_inv & HIDETAIL))
 		var/icon/tail_s = get_tail_icon()
-		overlays_raw[tail_layer] = image(tail_s, icon_state = "[tail_style]_s")
-		animate_tail_reset()
+		// Keep both ordering slots populated. The _n states contain pixels only in
+		// their north-facing frame, so the renderer naturally selects the correct
+		// layer when this appearance is copied and given a new direction.
+		overlays_raw[TAIL_SOUTH_LAYER] = image(tail_s, icon_state = "[tail_style]_s")
+		overlays_raw[TAIL_NORTH_LAYER] = image(tail_s, icon_state = "[tail_style]_s_n")
+		animate_tail_reset(FALSE)
 		update_tail_accessory(FALSE)
 
 	if(update_icons)
@@ -1414,22 +1366,23 @@ There are several things that need to be remembered:
 
 	return tail_icon
 
-/mob/living/carbon/human/proc/set_tail_state(var/mob_state)
+/mob/living/carbon/human/proc/set_tail_state(var/mob_state, var/update = TRUE)
 	if(!tail_style)
 		return
 
-	var/tail_layer = GET_TAIL_LAYER
-	var/image/tail_overlay = overlays_raw[tail_layer]
+	var/image/tail_overlay = overlays_raw[TAIL_SOUTH_LAYER]
+	var/image/north_tail_overlay = overlays_raw[TAIL_NORTH_LAYER]
 
 	var/obj/item/clothing/tail_accessory/TA = get_tail_accessory()
 	if(TA && !(tail_style in TA.compatible_animated_tail))
 		mob_state = "[tail_style]_static"
 
 	if(tail_overlay && species.tail_animation)
-		if(tail_overlay.icon_state != mob_state)
+		if(tail_overlay.icon_state != mob_state || (north_tail_overlay && north_tail_overlay.icon_state != "[mob_state]_n"))
 			tail_overlay.icon_state = mob_state
-			update_tail_accessory()
-			update_icon()
+			if(north_tail_overlay)
+				north_tail_overlay.icon_state = "[mob_state]_n"
+			update_tail_accessory(update)
 		return tail_overlay
 	return null
 
@@ -1438,20 +1391,17 @@ There are several things that need to be remembered:
 /mob/living/carbon/human/proc/animate_tail_once()
 	var/mob_state = "[tail_style]_once"
 
-	var/tail_layer = GET_TAIL_LAYER
-
-	var/image/tail_overlay = overlays_raw[tail_layer]
+	var/image/tail_overlay = overlays_raw[TAIL_SOUTH_LAYER]
 	if(tail_overlay && tail_overlay.icon_state == mob_state)
 		return //let the existing animation finish
 
 	tail_overlay = set_tail_state(mob_state)
 	if(tail_overlay)
-		addtimer(CALLBACK(src, PROC_REF(end_animate_tail_once), tail_overlay), 20, TIMER_CLIENT_TIME)
+		addtimer(CALLBACK(src, PROC_REF(end_animate_tail_once), tail_overlay), 20, TIMER_CLIENT_TIME|TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /mob/living/carbon/human/proc/end_animate_tail_once(image/tail_overlay)
 	//check that the animation hasn't changed in the meantime
-	var/tail_layer = GET_TAIL_LAYER
-	if(overlays_raw[tail_layer] == tail_overlay && tail_overlay.icon_state == "[tail_style]_once")
+	if(overlays_raw[TAIL_SOUTH_LAYER] == tail_overlay && tail_overlay.icon_state == "[tail_style]_once")
 		animate_tail_stop()
 		update_tail_accessory()
 
@@ -1461,11 +1411,11 @@ There are several things that need to be remembered:
 /mob/living/carbon/human/proc/animate_tail_fast()
 	set_tail_state("[tail_style]_loop")
 
-/mob/living/carbon/human/proc/animate_tail_reset()
+/mob/living/carbon/human/proc/animate_tail_reset(var/update = TRUE)
 	if(stat != DEAD && !lying)
-		set_tail_state("[tail_style]_idle")
+		set_tail_state("[tail_style]_idle", update)
 	else
-		set_tail_state("[tail_style]_static")
+		set_tail_state("[tail_style]_static", update)
 
 /mob/living/carbon/human/proc/animate_tail_stop(var/update_icons=1)
 	set_tail_state("[tail_style]_static")
@@ -1478,11 +1428,12 @@ There are several things that need to be remembered:
 	if(!TA)
 		return
 
-	var/image/tail_overlay = overlays_raw[GET_TAIL_LAYER]
+	var/image/tail_overlay = overlays_raw[TAIL_SOUTH_LAYER]
 	if(!tail_overlay)
 		return
 
-	overlays_raw[GET_TAIL_ACC_LAYER] = TA.get_mob_overlay(src, TA.icon, "[tail_overlay.icon_state]_to", slot_tail_str)
+	overlays_raw[TAIL_SOUTH_ACC_LAYER] = TA.get_mob_overlay(src, TA.icon, "[tail_overlay.icon_state]_to", slot_tail_str)
+	overlays_raw[TAIL_NORTH_ACC_LAYER] = TA.get_mob_overlay(src, TA.icon, "[tail_overlay.icon_state]_to_n", slot_tail_str)
 
 	if(update_icons)
 		update_icon()
@@ -1513,8 +1464,10 @@ There are several things that need to be remembered:
 
 	if(!on_fire)
 		set_light_on(FALSE)
+		clear_alert(ALERT_FIRE)
 	else
 		set_light_on(TRUE)
+		throw_alert(ALERT_FIRE, /atom/movable/screen/alert/fire)
 
 	var/image/fire_image_lower = on_fire ? image(species.onfire_overlay, "lower", layer = FIRE_LAYER_LOWER) : null
 	var/image/fire_image_upper = on_fire ? image(species.onfire_overlay, "upper", layer = FIRE_LAYER_UPPER) : null

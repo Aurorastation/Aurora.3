@@ -122,6 +122,23 @@
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
 
+	if(isnull(default_pixel_x))
+		default_pixel_x = pixel_x
+	else
+		pixel_x = default_pixel_x
+	if(isnull(default_pixel_y))
+		default_pixel_y = pixel_y
+	else
+		pixel_y = default_pixel_y
+	if(isnull(default_pixel_z))
+		default_pixel_z = pixel_z
+	else
+		pixel_z = default_pixel_z
+	if(isnull(default_pixel_w))
+		default_pixel_w = pixel_w
+	else
+		pixel_w = default_pixel_w
+
 	if(LAZYLEN(reagents_to_add))
 		if(!reagents)
 			create_reagents(0)
@@ -148,6 +165,9 @@
 		var/datum/space_level/L = SSmapping.get_level(z)
 		stack_trace("Atom [src] ([type]) \[ X:[x] Y:[y] Z:[z] (Space level: [L ? L.name : "NOT FOUND"]) \] is abstract, but is trying to initialize!")
 		return INITIALIZE_HINT_QDEL
+
+	// Does nothing outside of tests
+	validate_atom_icon(src)
 
 	return INITIALIZE_HINT_NORMAL
 

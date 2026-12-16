@@ -4,15 +4,11 @@
 		eyes.update_colour()
 		regenerate_icons()
 
-/mob/living/carbon/var/list/internal_organs = list()
-/mob/living/carbon/var/shock_stage = 0
-/mob/living/carbon/human/var/list/organs = list()
-
 /mob/living/carbon/human/proc/recheck_bad_external_organs()
 	var/damage_this_tick = getToxLoss()
 	var/arterial_check = 0
 	for(var/obj/item/organ/external/O in organs)
-		damage_this_tick += O.burn_dam + O.brute_dam
+		damage_this_tick += LIMB_GET_BURN_DAMAGE(O) + LIMB_GET_BRUTE_DAMAGE(O)
 		if(O.status & ORGAN_ARTERY_CUT)
 			arterial_check = 1
 
@@ -30,15 +26,6 @@
 		for(var/obj/item/organ/external/Ex in organs)
 			bad_external_organs |= Ex
 
-	//processing internal organs is pretty cheap, do that first.
-	for(var/obj/item/organ/I in internal_organs)
-		if (QDELETED(I))
-			LOG_DEBUG("Organ [DEBUG_REF(src)] was not properly removed from its parent!")
-			internal_organs -= I
-			continue
-
-		I.process(seconds_per_tick)
-
 	handle_stance()
 	handle_grasp()
 
@@ -52,7 +39,6 @@
 			bad_external_organs -= E
 			continue
 		else
-			E.process()
 			number_wounds += E.number_wounds
 
 			if (!lying && !buckled_to && world.time - l_move_time < 15)
@@ -63,13 +49,9 @@
 					I.take_damage(rand(3,5))
 
 				//Moving makes open wounds get infected much faster
-				if (E.wounds.len)
-					for(var/datum/wound/W in E.wounds)
-						if (W.infection_check())
-							W.germ_level += 1
-
-/mob/living/carbon/human
-	var/next_stance_collapse = 0
+				for(var/datum/wound/W as anything in E.wounds)
+					if (W.infection_check())
+						W.germ_level += 1
 
 /mob/living/carbon/human/proc/handle_stance()
 	// Don't need to process any of this if they aren't standing anyways
@@ -85,6 +67,12 @@
 	// buckled_to to a bed/chair. Stance damage is forced to 0 since they're sitting on something solid
 	if (istype(buckled_to, /obj/structure/bed))
 		return
+
+	// A mech cockpit supports its pilot in the same way a seat does.
+	if(istype(loc, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = loc
+		if(src in mech.pilots)
+			return
 
 	stance_damage = species.handle_stance_damage(src)
 
@@ -102,75 +90,54 @@
 			Weaken(6) //No legs or feet means you should be really fucked.
 
 /mob/living/carbon/human/proc/handle_grasp()
-	if(!l_hand && !r_hand)
+	for(var/bp in held_item_slots)
+		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
+		var/holding = inv_slot?.holding
+		if(holding)
+			var/obj/item/organ/external/E = organs_by_name[bp]
+			if(!E || !E.is_usable() || ORGAN_IS_DISLOCATED(E))
+				grasp_damage_disarm(inv_slot)
+
+/mob/living/carbon/human/proc/grasp_damage_disarm(var/obj/item/organ/external/affected)
+	var/list/drop_held_item_slots
+	if(istype(affected))
+		for(var/obj/item/organ/external/limb in affected.get_external_organs_recursive())
+			var/datum/inventory_slot/inv_slot = LAZYACCESS(held_item_slots, limb.limb_name)
+			if(inv_slot?.holding)
+				LAZYDISTINCTADD(drop_held_item_slots, inv_slot)
+	else if(istype(affected, /datum/inventory_slot))
+		drop_held_item_slots = list(affected)
+
+	if(!LAZYLEN(drop_held_item_slots))
 		return
 
-	// You should not be able to pick anything up, but stranger things have happened.
-	if(l_hand)
-		for(var/limb_tag in list(BP_L_HAND,BP_L_ARM))
-			var/obj/item/organ/external/E = get_organ(limb_tag)
-			if(!E)
-				visible_message(SPAN_DANGER("Lacking a functioning left hand, \the [src] drops \the [l_hand]."))
-				drop_from_inventory(l_hand)
-				break
-
-	if(r_hand)
-		for(var/limb_tag in list(BP_R_HAND,BP_R_ARM))
-			var/obj/item/organ/external/E = get_organ(limb_tag)
-			if(!E)
-				visible_message(SPAN_DANGER("Lacking a functioning right hand, \the [src] drops \the [r_hand]."))
-				drop_from_inventory(r_hand)
-				break
-
-	// Check again...
-	if(!l_hand && !r_hand)
-		return
-
-	for (var/obj/item/organ/external/E in organs)
-		if(!E || !(E.limb_flags & ORGAN_CAN_GRASP) || (E.status & ORGAN_SPLINTED))
+	for(var/datum/inventory_slot/inv_slot in drop_held_item_slots)
+		if(!unEquip(inv_slot.holding))
+			continue
+		var/obj/item/organ/external/E = organs_by_name[inv_slot.slot_id]
+		if(!E)
+			continue
+		if(BP_IS_ROBOTIC(E))
+			visible_message("<B>\The [src]</B> drops what they were holding, [get_pronoun("his")] [E.name] malfunctioning!")
+			spark(5)
 			continue
 
-		if(E.is_broken() || ORGAN_IS_DISLOCATED(E))
-			switch(E.body_part)
-				if(HAND_LEFT, ARM_LEFT)
-					if(!l_hand)
-						continue
-					drop_from_inventory(l_hand)
-				if(HAND_RIGHT, ARM_RIGHT)
-					if(!r_hand)
-						continue
-					drop_from_inventory(r_hand)
+		var/grasp_name = E.name
+		if((E.body_part in list(ARM_LEFT, ARM_RIGHT)) && length(E.children))
+			var/obj/item/organ/external/hand = pick(E.children)
+			grasp_name = hand.name
 
-			var/emote_scream = pick(species.pain_item_drop_cry)
-			visible_message("<b>[src]</b> [(species.flags & NO_PAIN) ? "" : emote_scream ]drops what they were holding in their [E.name]!")
-
-		else if(!(E.status & ORGAN_ROBOT) && (CE_DROPITEM in chem_effects) && prob(chem_effects[CE_DROPITEM]))
-			to_chat(src, SPAN_WARNING("Your [E.name] goes limp and unresponsive for a moment, dropping what it was holding!"))
-			visible_message("<b>[src]</b> drops what they were holding in their [E.name]!")
-			switch(E.body_part)
-				if(HAND_LEFT, ARM_LEFT)
-					if(!l_hand)
-						continue
-					drop_from_inventory(l_hand)
-				if(HAND_RIGHT, ARM_RIGHT)
-					if(!r_hand)
-						continue
-					drop_from_inventory(r_hand)
-
-		else if(E.is_malfunctioning())
-			switch(E.body_part)
-				if(HAND_LEFT, ARM_LEFT)
-					if(!l_hand)
-						continue
-					drop_from_inventory(l_hand)
-				if(HAND_RIGHT, ARM_RIGHT)
-					if(!r_hand)
-						continue
-					drop_from_inventory(r_hand)
-
-			visible_message("<b>[src]</b> drops what they were holding, their [E.name] malfunctioning!")
-
-			spark(src, 5)
+		if(ORGAN_CAN_FEEL_PAIN(E))
+			var/emote_scream = pick("screams in pain", "lets out a sharp cry", "cries out")
+			var/emote_scream_alt = pick("scream in pain", "let out a sharp cry", "cry out")
+			visible_message(
+				"<B>\The [src]</B> [emote_scream] and drops what they were holding in their [grasp_name]!",
+				null,
+				"You hear someone [emote_scream_alt]!"
+			)
+			custom_pain("The sharp pain in your [E.name] forces you to drop what you were holding in your [grasp_name]!", 30)
+		else
+			visible_message("<B>\The [src]</B> drops what they were holding in their [grasp_name]!")
 
 /// Handles chem traces
 /mob/living/carbon/human/proc/handle_trace_chems()
@@ -193,10 +160,13 @@
 
 /mob/living/carbon/human/is_asystole()
 	if(isSynthetic())
-		var/obj/item/organ/internal/cell/C = internal_organs_by_name[BP_CELL]
+		var/obj/item/organ/internal/machine/power_core/C = internal_organs_by_name[BP_CELL]
 		if(istype(C) && C.is_usable() && C.percent())
-			return FALSE
+			var/obj/item/organ/internal/machine/posibrain/posi = internal_organs_by_name[BP_BRAIN]
+			if(istype(posi) && !posi.self_preservation_activated)
+				return FALSE
 		return TRUE
+
 	else if(should_have_organ(BP_HEART))
 		var/obj/item/organ/internal/heart/heart = internal_organs_by_name[BP_HEART]
 		if(!istype(heart) || !heart.is_working())
@@ -210,7 +180,7 @@
 		if(!brain || stat == DEAD || (status_flags & FAKEDEATH))
 			brain_result = 0
 		else if(stat != DEAD)
-			brain_result = round(max(0,(1 - brain.damage/brain.max_damage)*100))
+			brain_result = round(max(0,(1 - brain.get_damage()/brain.max_damage)*100))
 	else
 		brain_result = -1
 	return brain_result

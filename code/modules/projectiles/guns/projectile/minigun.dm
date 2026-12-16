@@ -76,7 +76,7 @@
 
 /obj/item/minigunpack/equipped(mob/user, slot)
 	..()
-	if(slot != slot_back)
+	if(slot != slot_back_str)
 		remove_gun()
 		user.update_inv_back()
 
@@ -118,6 +118,7 @@
 	icon = 'icons/obj/minigun.dmi'
 	icon_state = "minigun"
 	item_state = "minigun"
+	persistent_chamber = FALSE // The magazine belongs to the backpack feed.
 	contained_sprite = 1
 	caliber = "a762"
 	magazine_type = null
@@ -149,8 +150,11 @@
 /obj/item/gun/projectile/automatic/rifle/minigun/load_ammo(var/obj/item/A, mob/user)
 	return
 
-/obj/item/gun/projectile/automatic/rifle/minigun/unload_ammo(mob/user, var/allow_dump=1)
+/obj/item/gun/projectile/automatic/rifle/minigun/unload_ammo(mob/user, allow_dump = TRUE, drop_mag = FALSE)
 	return
+
+/obj/item/gun/projectile/automatic/rifle/minigun/has_eject_action()
+	return FALSE
 
 /obj/item/gun/projectile/automatic/rifle/minigun/dropped(mob/user)
 	..()

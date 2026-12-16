@@ -148,14 +148,70 @@
 	var/a = arccos(x / sqrt(x*x + y*y))
 	return y >= 0 ? a : -a
 
+// Floating Point Hyperbolic Functions
+/**
+ * Returns the Hyperbolic Sine of a given value.
+ * See: https://en.wikipedia.org/wiki/Hyperbolic_functions
+ */
+/proc/fsinh(x)
+	if (x == 0)
+		return 0
+
+	return ((NUM_E ** x) - (NUM_E ** -x)) / 2
+
+/**
+ * Returns the Hyperbolic Cosecant of a given value.
+ * Will return +INFINITY if x = 0
+ * See: https://en.wikipedia.org/wiki/Hyperbolic_functions
+ */
+/proc/fcsch(x)
+	if (x == 0)
+		return INFINITY
+
+	return 1 / fsinh(x)
+
+/**
+ * Returns the Hyperbolic Cosine of a given value.
+ * See: https://en.wikipedia.org/wiki/Hyperbolic_functions
+ */
+/proc/fcosh(x)
+	return ((NUM_E ** x) + (NUM_E ** -x)) / 2
+
+/**
+ * Returns the Hyperbolic Secant of a given value.
+ * See: https://en.wikipedia.org/wiki/Hyperbolic_functions
+ */
+/proc/fsech(x)
+	return 1 / fcosh(x)
+
+/**
+ * Returns the Hyperbolic Tangent of a given value.
+ * See: https://en.wikipedia.org/wiki/Hyperbolic_functions
+ */
+/proc/ftanh(x)
+	if (x == 0)
+		return 0
+
+	var/exTwoP = NUM_E ** (2 * x)
+	return (exTwoP - 1) / (exTwoP + 1)
+
+/**
+ * Returns the Hyperbolic Cotangent of a given value.
+ * Will return +INFINITY if x = 0
+ * See: https://en.wikipedia.org/wiki/Hyperbolic_functions
+ */
+/proc/fcoth(x)
+	if (x == 0)
+		return INFINITY
+
+	var/exTwoP = NUM_E ** (2 * x)
+	return (exTwoP + 1) / (exTwoP - 1)
+
 /// Value or the next integer in a positive direction: Ceil(-1.5) = -1 , Ceil(1.5) = 2
 #define Ceil(value) ( -round(-(value)) )
 
 /proc/Ceiling(x, y=1)
 	return -round(-x / y) * y
-
-/proc/Percent(current_value, max_value, rounding = 1)
-	return round((current_value / max_value) * 100, rounding)
 
 // Greatest Common Divisor: Euclid's algorithm.
 /proc/Gcd(a, b)
@@ -305,3 +361,35 @@
 #define BEARING_RELATIVE(observer_x, observer_y, target_x, target_y) (90 - Atan2(target_x - observer_x, target_y - observer_y))
 
 #define ISINTEGER(x) (round(x) == x)
+
+#define MODULATE_LIST(L, M) for(var/_idx in 1 to length(L)) { L[_idx] *= M; }
+
+/**
+ * Takes either a list of, or one, decimal number(s).
+ * If giving a list, all numbers need to be the same value.
+ * Rounds them up or down such that the "slope" of the values roughly matches the decimal value passed in.
+ * If given a single value, will round it up X% of the time, where X is the fractional component of the decimal value.
+ */
+/proc/error_correct_round(list/decimal)
+	if(!islist(decimal))
+		if(isnum(decimal))
+			decimal = list(decimal)
+		else
+			return 0
+
+	var/error = 0
+	for(var/i in 1 to length(decimal))
+		var/scaled = decimal[i]
+		var/base = floor(scaled)
+		var/frac = scaled - base
+		error += frac
+
+		if(error >= 1)
+			error--
+			base++
+		decimal[i] = base
+
+	if(length(decimal) == 1) // if we only have one value, we error correct on probability, and return the number rather than a 1-length list
+		return prob(error * 100) ? (decimal[1] + 1) : decimal[1]
+
+	return decimal

@@ -14,6 +14,7 @@
 
 /datum/build_mode/Destroy()
 	host = null
+	user = null
 	. = ..()
 
 /datum/build_mode/proc/OnClick(var/atom/A, var/list/parameters)
@@ -44,7 +45,7 @@
 			matches += path
 
 	if(!matches.len)
-		alert("No results found. Sorry.")
+		tgui_alert(usr, "No results found. Sorry.")
 		return
 
 	if(matches.len==1)

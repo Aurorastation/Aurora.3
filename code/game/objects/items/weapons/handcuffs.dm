@@ -14,7 +14,7 @@
 	throw_speed = 2
 	throw_range = 5
 	origin_tech = list(TECH_MATERIAL = 1)
-	matter = list(DEFAULT_WALL_MATERIAL = 500)
+	matter = list(MATERIAL_STEEL = 500)
 	recyclable = TRUE
 	var/legcuff = FALSE
 	var/elastic = FALSE
@@ -22,8 +22,8 @@
 	var/breakouttime = 2 MINUTES
 	var/cuff_sound = 'sound/weapons/handcuffs.ogg'
 	var/cuff_type = "handcuffs"
-	drop_sound = 'sound/items/drop/accessory.ogg'
-	pickup_sound = 'sound/items/pickup/accessory.ogg'
+	drop_sound = 'sound/items/drop/handcuffs.ogg'
+	pickup_sound = 'sound/items/pickup/handcuffs.ogg'
 
 /obj/item/handcuffs/attack(mob/living/target_mob, mob/living/user, target_zone)
 	var/mob/living/carbon/C = target_mob
@@ -47,8 +47,8 @@
 		if(istype(user, /mob/living/silicon/robot))
 			can_place = TRUE
 		else
-			for (var/obj/item/grab/G in C.grabbed_by)
-				if (G.state >= GRAB_AGGRESSIVE)
+			for (var/obj/item/grab/G as anything in C.grabbed_by)
+				if (G.has_grab_flags(GRAB_FORCE_HARM))
 					can_place = TRUE
 					break
 
@@ -64,7 +64,7 @@
 	if(!istype(H))
 		return FALSE
 
-	if((!legcuff && !H.has_organ_for_slot(slot_handcuffed)) || (legcuff && !H.has_organ_for_slot(slot_legcuffed)))
+	if((!legcuff && !H.has_organ_for_slot(slot_handcuffed_str)) || (legcuff && !H.has_organ_for_slot(slot_legcuffed_str)))
 		if(user)
 			to_chat(user, SPAN_DANGER("\The [H] needs at least two [legcuff ? "ankles" : "wrists"] before you can cuff them together!"))
 		return FALSE
@@ -98,8 +98,7 @@
 		user.visible_message(SPAN_DANGER("\The [user] has put [cuff_type] on \the [H]!"))
 
 	if(!legcuff)
-		target.drop_r_hand()
-		target.drop_l_hand()
+		target.drop_held_items()
 
 	// Apply cuffs.
 	var/obj/item/handcuffs/cuffs = src
@@ -112,10 +111,10 @@
 
 	if(!legcuff)
 		target.handcuffed = cuffs
-		target.update_inv_handcuffed()
+		target.handcuff_update()
 	else
 		target.legcuffed = cuffs
-		target.update_inv_legcuffed()
+		target.legcuff_update()
 	return TRUE
 
 /mob/living/carbon/human/RestrainedClickOn(var/atom/A)
@@ -131,7 +130,7 @@
 	if (H.wear_mask) return
 	if (istype(H.wear_suit, /obj/item/clothing/suit/straight_jacket)) return
 
-	var/obj/item/organ/external/O = H.organs_by_name[H.hand?BP_L_HAND:BP_R_HAND]
+	var/obj/item/organ/external/O = H.get_active_hand_organ()
 	if (!O) return
 
 	var/s = SPAN_WARNING("[H] chews on [H.get_pronoun("his")] [O.name]!")
@@ -220,7 +219,7 @@
 			to_chat(user, SPAN_NOTICE("You wrap \the [src] around the top of the rod."))
 			qdel(src)
 			update_icon(user)
-	else if(can_be_cut && attacking_item.iswirecutter())
+	else if(can_be_cut && attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 		user.visible_message("[user] cuts the [src].", SPAN_NOTICE("You cut the [src]."))
 		playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
 		new/obj/item/stack/cable_coil(get_turf(src), 15, color)

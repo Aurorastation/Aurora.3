@@ -7,10 +7,10 @@
 	slot_flags = SLOT_BELT
 	w_class = WEIGHT_CLASS_HUGE
 	obj_flags = OBJ_FLAG_CONDUCTABLE
-	fire_sound_text = "a loud whoosh of moving air"
 	fire_delay = 50
 	fire_sound = 'sound/weapons/tablehit1.ogg'
 	needspin = FALSE
+	has_unique_gun_action = TRUE
 
 	var/fire_pressure                                   // Used in fire checks/pressure checks.
 	var/max_w_class = WEIGHT_CLASS_NORMAL                                 // Hopper intake size.
@@ -30,7 +30,7 @@
 		return
 	. += "The valve is dialed to <b>[pressure_setting]%</b>."
 	if(tank)
-		. += "The tank dial reads <b>[tank.air_contents.return_pressure()] kPa</b>."
+		. += "The tank dial reads <b>[XGM_PRESSURE(tank.air_contents)] kPa</b>."
 	else
 		. += "Nothing is attached to the tank valve!"
 
@@ -71,7 +71,7 @@
 		to_chat(user, "There is nothing to remove in \the [src].")
 
 /obj/item/gun/launcher/pneumatic/attack_hand(mob/user as mob)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		unload_hopper(user)
 	else
 		return ..()
@@ -101,9 +101,9 @@
 	if(T)
 		var/datum/gas_mixture/environment = T.return_air()
 		if(environment)
-			environment_pressure = environment.return_pressure()
+			environment_pressure = XGM_PRESSURE(environment)
 
-	fire_pressure = (tank.air_contents.return_pressure() - environment_pressure)*pressure_setting/100
+	fire_pressure = (XGM_PRESSURE(tank.air_contents) - environment_pressure)*pressure_setting/100
 	if(fire_pressure < 10)
 		to_chat(user, "There isn't enough gas in the tank to fire [src].")
 		return null
@@ -119,7 +119,7 @@
 	else
 		release_force = 0
 
-/obj/item/gun/launcher/pneumatic/handle_post_fire()
+/obj/item/gun/launcher/pneumatic/post_fire()
 	if(tank)
 		var/lost_gas_amount = tank.air_contents.total_moles*(pressure_setting/100)
 		var/datum/gas_mixture/removed = tank.air_contents.remove(lost_gas_amount)
@@ -138,8 +138,7 @@
 
 	if (ismob(src.loc))
 		var/mob/M = src.loc
-		M.update_inv_r_hand()
-		M.update_inv_l_hand()
+		M.update_inv_hands()
 
 //Constructable pneumatic cannon.
 
@@ -178,9 +177,13 @@
 			buildstate++
 			update_icon()
 			return
-	else if(istype(attacking_item, /obj/item/stack/material) && attacking_item.get_material_name() == DEFAULT_WALL_MATERIAL)
+	else if(istype(attacking_item, /obj/item/stack/material))
+		var/obj/item/stack/material/material_stack = attacking_item
+		var/singleton/material/stack_material = material_stack.get_material()
+		if(stack_material?.type != MATERIAL_STEEL)
+			return ..()
 		if(buildstate == 2)
-			var/obj/item/stack/material/M = attacking_item
+			var/obj/item/stack/material/M = material_stack
 			if(M.use(5))
 				to_chat(user, SPAN_NOTICE("You assemble a chassis around the cannon frame."))
 				buildstate++
@@ -188,14 +191,14 @@
 			else
 				to_chat(user, SPAN_NOTICE("You need at least five metal sheets to complete this task."))
 			return
-	else if(istype(attacking_item,/obj/item/device/transfer_valve))
+	else if(istype(attacking_item,/obj/item/transfer_valve))
 		if(buildstate == 4)
 			qdel(attacking_item)
 			to_chat(user, SPAN_NOTICE("You install the transfer valve and connect it to the piping."))
 			buildstate++
 			update_icon()
 			return
-	else if(attacking_item.iswelder())
+	else if(attacking_item.tool_behaviour == TOOL_WELDER)
 		if(buildstate == 1)
 			var/obj/item/weldingtool/T = attacking_item
 			if(T.use(0,user))

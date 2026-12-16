@@ -1,3 +1,6 @@
+/datum/wires/landmine
+	associated_skill = ARCHAOLOGY_SKILL_COMPONENT
+
 /datum/wires/landmine/New()
 	wires = list(
 		WIRE_EXPLODE

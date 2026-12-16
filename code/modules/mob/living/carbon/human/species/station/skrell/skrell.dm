@@ -37,7 +37,6 @@
 	rarity_value = 3
 
 	grab_mod = 2
-	resist_mod = 0.5 // LIKE BABBY
 
 	spawn_flags = CAN_JOIN | IS_WHITELISTED
 	appearance_flags = HAS_HAIR_COLOR | HAS_LIPS | HAS_UNDERWEAR | HAS_SKIN_COLOR | HAS_SOCKS
@@ -104,13 +103,15 @@
 	)
 
 	zombie_type = SPECIES_ZOMBIE_SKRELL
-	bodyfall_sound = /singleton/sound_category/bodyfall_skrell_sound
-	footsound = /singleton/sound_category/footstep_skrell_sound
+	bodyfall_sound = SFX_BODYFALL_SKRELL
+	footsound = SFX_FOOTSTEP_SKRELL
 
 	alterable_internal_organs = list(BP_HEART, BP_EYES, BP_LUNGS, BP_LIVER, BP_KIDNEYS, BP_STOMACH)
 
 	has_psionics = PSI_RANK_SENSITIVE
 	character_creation_psi_points = 2
+	mass_modifier = REFERENCE_MASS_SKRELL / REFERENCE_MASS_HUMAN
+	mob_strength = 1.8 // Offset for very low mass.
 
 /datum/species/skrell/handle_trail(var/mob/living/carbon/human/H, var/turf/T)
 	var/list/trail_info = ..()
@@ -125,21 +126,24 @@
 /datum/species/skrell/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
 	switch(action)
 		if("headtail")
-			if(!H.organs_by_name[BP_HEAD] || istype(H.organs_by_name[BP_HEAD], /obj/item/organ/external/stump))
+			if(!H.can_strip(user) || H.species != src)
+				return
+			var/obj/item/organ/external/head = H.organs_by_name[BP_HEAD]
+			if(!head || istype(head, /obj/item/organ/external/stump))
 				to_chat(user, SPAN_WARNING("\The [H] doesn't have a head!"))
 				return
-			user.visible_message(SPAN_WARNING("\The [user] is trying to remove something from \the [H]'s headtails!"))
-			if(do_after(user, HUMAN_STRIP_DELAY, do_flags = DO_EQUIP))
-				var/obj/item/storage/internal/skrell/S = locate() in H.organs_by_name[BP_HEAD]
-				var/obj/item/I = locate() in S
-				if(!I)
-					to_chat(user, SPAN_WARNING("\The [H] had nothing in their headtail storage."))
+			var/obj/item/storage/internal/skrell/S = locate() in head
+			if(!S)
+				return
+			user.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s headtails!"))
+			if(do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
+				if(!H.can_strip(user) || H.species != src || QDELETED(S) || H.organs_by_name[BP_HEAD] != head || S.loc != head)
 					return
-				S.remove_from_storage(I, get_turf(H))
+				H.strip_menu?.open_storage(user, S)
 				return
 
-/datum/species/skrell/get_strip_info(var/reference)
-	return "<BR><A href='byond://?src=[reference];species=headtail'>Empty Headtail Storage</A>"
+/datum/species/skrell/get_strip_actions(var/mob/living/carbon/human/H)
+	return list("headtail" = "Search headtail storage")
 
 /datum/species/skrell/can_breathe_water()
 	return TRUE

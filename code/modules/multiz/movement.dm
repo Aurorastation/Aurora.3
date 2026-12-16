@@ -1,7 +1,3 @@
-/atom/movable
-	/** Used to check wether or not an atom is being handled by SSfalling. */
-	var/tmp/multiz_falling = 0
-
 /**
  * Verb for the mob to move up a z-level if possible.
  */
@@ -31,8 +27,9 @@
  *			FALSE otherwise.
  */
 /mob/proc/zMove(direction)
-	// In the case of an active eyeobj, move that instead.
-	if (eyeobj)
+	// If the calling mob has an active eyeobj reference, we move it instead.
+	// This is important because zMove is called from the actual mob and not the eyeobj they're controlling.
+	if(eyeobj)
 		return eyeobj.zMove(direction)
 
 	// Check if we can actually travel a Z-level.
@@ -79,26 +76,50 @@
 		if(car.flying)
 			buckled_to.Move(destination)
 			return TRUE
-	// Actually move.
-	Move(destination)
-	return TRUE
+
+	// Preflight every directly held load; Moved() performs the actual following once.
+	var/list/loads = list()
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		if(!QDELETED(G.grabbed) && G.grabbed != src && G.grabbed.buckled_to != src)
+			loads |= G.grabbed
+	for(var/atom/movable/load as anything in loads)
+		if(!isturf(load.loc) || load.z != start.z || get_dist(src, load) > 1 || load.anchored || load.buckled_to)
+			to_chat(src, SPAN_WARNING("You cannot bring \the [load] with you."))
+			return FALSE
+		var/turf/load_start = get_turf(load)
+		var/turf/load_destination = direction == UP ? GET_TURF_ABOVE(load_start) : GET_TURF_BELOW(load_start)
+		if(!load_destination || load_destination.z != destination.z || !load_start.CanZPass(load, direction) || !load_destination.CanZPass(load, direction))
+			to_chat(src, SPAN_WARNING("There is no clear passage for \the [load]."))
+			return FALSE
+		for(var/atom/blocker in load_destination)
+			if(!blocker.CanMoveOnto(load, load_start, 1.5, direction))
+				to_chat(src, SPAN_WARNING("\The [blocker] blocks \the [load]."))
+				return FALSE
+	return Move(destination, direction)
 
 /mob/living/carbon/human/zMove(direction)
 	if(istype(loc, /mob/living/heavy_vehicle))
 		var/mob/living/heavy_vehicle/mech = loc
-		mech.zMove(direction)
-		return
-	. = ..()
-	if(.)
-		for(var/obj/item/grab/G in list(l_hand, r_hand))
-			if(G.state >= GRAB_NECK) //strong grip
-				if(G.affecting && !(G.affecting.buckled_to))
-					G.affecting.Move(get_turf(src))
-					visible_message(SPAN_WARNING("[src] pulls [G.affecting] [direction & UP ? "upwards" : "downwards"]!"))
+		if(!(src in mech.pilots) || incapacitated())
+			return FALSE
+		return mech.zMove(direction)
+	return ..()
+
+/mob/living/heavy_vehicle/zMove(direction)
+	if(direction != UP && direction != DOWN)
+		return FALSE
+	if(!isturf(loc))
+		return FALSE
+	var/turf/start = get_turf(src)
+	var/turf/destination = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	// Phasing and thrusters cannot connect otherwise separate Z-levels.
+	if(!destination || !can_ztravel(direction) || !can_move(null, 0))
+		return FALSE
+	return ..()
 
 /mob/living/zMove(direction)
 	if (is_ventcrawling)
-		var/obj/machinery/atmospherics/pipe/zpipe/P = loc
+		var/obj/structure/machinery/atmospherics/pipe/zpipe/P = loc
 		if (istype(P) && P.can_z_crawl(src, direction))
 			return P.handle_z_crawl(src, direction)
 
@@ -117,9 +138,14 @@
 	var/turf/T = get_turf(src)
 	var/turf/destination = (direction == UP) ? GET_TURF_ABOVE(T) : GET_TURF_BELOW(T)
 	if(destination)
+		if(check_holy(destination))
+			to_chat(src, SPAN_WARNING("You cannot get past holy grounds while you are in this plane of existence!"))
+			return FALSE
 		forceMove(destination)
+		return TRUE
 	else
 		to_chat(src, SPAN_NOTICE("There is nothing of interest in this direction."))
+	return FALSE
 
 /**
  * An initial check for Z-level travel. Called relatively early in mob/proc/zMove.
@@ -152,6 +178,27 @@
 			if(Check_Shoegrip(FALSE))
 				return TRUE
 
+/// Check the vertical passage beside a wall separately from the landing above/below it.
+/mob/living/carbon/human/proc/can_climb_to(direction, turf/source)
+	if(!isturf(loc) || !source || source.z != z || get_dist(src, source) > 1 || (direction != UP && direction != DOWN))
+		return FALSE
+	var/turf/start = direction == UP ? get_turf(src) : source
+	var/turf/passage = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
+	var/turf/destination = direction == UP ? GET_TURF_ABOVE(source) : passage
+	if(!passage || !destination || destination.density)
+		return FALSE
+	if(!start.CanZPass(src, direction, climbing = TRUE) || !passage.CanZPass(src, direction, climbing = TRUE))
+		return FALSE
+	for(var/obj/O in destination)
+		if(!O.density)
+			continue
+		// Climbable borders are part of the edge being scaled, rather than a solid obstruction.
+		var/obj/structure/S = O
+		if(istype(S) && S.climbable && (S.atom_flags & ATOM_FLAG_CHECKS_BORDER))
+			continue
+		return FALSE
+	return TRUE
+
 /mob/living/carbon/human/proc/climb(var/direction, var/turf/source, var/climb_bonus)
 	var/turf/destination
 	if(direction == UP)
@@ -165,14 +212,9 @@
 	if(stat || paralysis || stunned || weakened || lying || restrained() || buckled_to)
 		return
 
-	if(destination.density)
+	if(!can_climb_to(direction, source))
 		to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
 		return
-
-	for(var/obj/O in destination)
-		if(O.density)
-			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
-			return
 
 	visible_message(SPAN_NOTICE("The [src] begins to climb [(direction == UP) ? "upwards" : "downwards"]."),
 		SPAN_NOTICE("You begin to climb [(direction == UP) ? "upwards" : "downwards"]."))
@@ -199,11 +241,15 @@
 
 	if(species && species.climb_coeff)
 		climb_speed = round(max(1, (species.climb_coeff * climb_speed) - speed_bonus), 1)
+	climb_speed = get_conditioning_action_delay(climb_speed)
 
 	if(prob(climb_chance))
 		will_succeed = TRUE
 
 	if(do_after(src, climb_speed))
+		if(!can_climb_to(direction, source))
+			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
+			return
 		if(will_succeed)
 			visible_message(SPAN_NOTICE("\The [src] climbs [(direction == UP) ? "upwards" : "downwards"]."),
 				SPAN_NOTICE("You climb [(direction == UP) ? "upwards" : "downwards"]."))
@@ -229,7 +275,7 @@
 	return 1
 
 /mob/living/silicon/robot/can_ztravel(var/direction)
-	if(incapacitated() || is_dead())
+	if(incapacitated() || (stat == DEAD))
 		return FALSE
 
 	if(Allow_Spacemove()) //Checks for active jetpack
@@ -303,6 +349,9 @@
 	if(anchored)
 		return FALSE
 
+	if(is_supported_by_holder(dest))
+		return FALSE
+
 	// Lattices, ladders, and stairs stop things from falling.
 	if(locate(/obj/structure/lattice, dest) || locate(/obj/structure/stairs, dest))
 		return FALSE
@@ -314,13 +363,47 @@
 	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
 		return FALSE
 
+	// A load can reach the lower step first when falling processes it before its holder.
+	var/mob/living/holder = astype(src)
+	var/descending_stairs = locate(/obj/structure/stairs, below)
 	// See if something prevents us from falling.
 	for (var/atom/A in below)
 		if(!A.CanPass(src, dest))
+			var/atom/movable/load = astype(A)
+			if(descending_stairs && holder && load && !load.anchored && !load.buckled_to && load.has_push_grip(holder))
+				continue
 			return FALSE
 
 	// True otherwise.
 	return TRUE
+
+/// Prevent circular pulls or grabs from providing their own fall support.
+/atom/movable/var/tmp/checking_holder_support = FALSE
+
+/atom/movable/proc/is_supported_by_holder(turf/dest = src.loc)
+	if(checking_holder_support || !isturf(dest))
+		return FALSE
+	var/list/holders = list()
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(QDELETED(G) || G.grabbed != src || QDELETED(G.grabber) || G.loc != G.grabber)
+			continue
+		var/mob/living/holder = astype(G.grabber)
+		if(holder && (!holder.has_had_gripper || holder.is_holding(G)))
+			holders |= holder
+	checking_holder_support = TRUE
+	var/supported = FALSE
+	for(var/mob/holder in holders)
+		if(holder == src || QDELETED(holder) || !isturf(holder.loc) || holder.z != dest.z || get_dist(holder, dest) > 1 || holder.incapacitated())
+			continue
+		var/turf/holder_turf = get_turf(holder)
+		var/turf/holder_below = GET_TURF_BELOW(holder_turf)
+		if(!holder.has_gravity() || !holder_below || !holder.can_fall(holder_below, holder_turf))
+			supported = TRUE
+			break
+		// The holder may have left fall processing while its stabilizers were working.
+		ADD_FALLING_ATOM(holder)
+	checking_holder_support = FALSE
+	return supported
 
 /obj/effect/can_fall()
 	return FALSE
@@ -331,7 +414,7 @@
 /obj/item/pipe/can_fall(turf/below, turf/simulated/open/dest = src.loc)
 	. = ..()
 
-	if((locate(/obj/structure/disposalpipe/up) in below) || (locate(/obj/machinery/atmospherics/pipe/zpipe/up) in below))
+	if((locate(/obj/structure/disposalpipe/up) in below) || (locate(/obj/structure/machinery/atmospherics/pipe/zpipe/up) in below))
 		return FALSE
 
 /mob/can_fall()
@@ -340,12 +423,8 @@
 	return ..()
 
 /mob/living/heavy_vehicle/can_ztravel(var/direction)
-	if(legs)
-		if(legs.hover && legs.motivator.is_functional())
-			if(get_cell().charge < ((legs.power_use * CELLRATE) / 2))
-				return FALSE
-			return TRUE
-	return FALSE
+	var/obj/item/cell/cell = get_cell()
+	return legs?.hover && legs.motivator?.is_functional() && cell?.check_charge((legs.power_use * CELLRATE) / 2)
 
 /mob/living/heavy_vehicle/CanAvoidGravity()
 	if(can_ztravel())
@@ -386,10 +465,6 @@
 			!lying && thrust.allow_thrust(0.01, src))
 			return FALSE
 
-	for(var/grab in grabbed_by)
-		var/obj/item/grab/G = grab
-		if(G.state >= GRAB_AGGRESSIVE)
-			return FALSE
 	return ..()
 
 /mob/abstract/eye/can_fall()
@@ -410,7 +485,7 @@
  */
 /atom/movable/proc/fall_through()
 	visible_message("\The [src] falls from the level above through \the [loc]!",
-		"You hear a whoosh of displaced air.")
+		blind_message = "You hear a whoosh of displaced air.", visible_message_flags = LOCAL_MESSAGE)
 
 /mob/fall_through()
 	visible_message("\The [src] falls from the level above through \the [loc]!",
@@ -446,7 +521,7 @@
 	if (istype(loc, /turf/space) || (area && !area.has_gravity()))
 		return FALSE
 
-	visible_message("\The [src] falls and lands on \the [loc]!", "You hear a thud!")
+	visible_message("\The [src] falls and lands on \the [loc]!", blind_message = "You hear a thud!", visible_message_flags = LOCAL_MESSAGE)
 
 	return TRUE
 
@@ -459,7 +534,7 @@
 
 	if(status_flags & GODMODE) // Godmode
 		visible_message(SPAN_NOTICE("\The [src] lands flawlessly on their legs, bending their knee to the floor. They promptly stand up."))
-		playsound(src.loc, /singleton/sound_category/swing_hit_sound, 50, 1)
+		playsound(src.loc, SFX_SWING_HIT, 50, 1)
 		return FALSE
 
 	visible_message("\The [src] falls and lands on \the [loc]!",
@@ -482,7 +557,7 @@
 			if(51 to INFINITY)
 				playsound(src.loc, 'sound/weapons/heavysmash.ogg', 100, 1)
 			else
-				playsound(src.loc, /singleton/sound_category/swing_hit_sound, 75, 1)
+				playsound(src.loc, SFX_SWING_HIT, 75, 1)
 	else
 		playsound(src.loc, 'sound/weapons/smash.ogg', 75, 1)
 
@@ -503,7 +578,7 @@
 
 	if(status_flags & GODMODE) // Godmode
 		visible_message(SPAN_NOTICE("\The [src] lands flawlessly on their legs, bending their knee to the floor. They promptly stand up."))
-		playsound(src.loc, /singleton/sound_category/swing_hit_sound, 50, 1)
+		playsound(src.loc, SFX_SWING_HIT, 50, 1)
 		return FALSE
 
 	var/combat_roll = 1
@@ -549,20 +624,20 @@
 			var/obj/item/organ/external/l_foot = get_organ(BP_L_FOOT)
 			var/obj/item/organ/external/r_foot = get_organ(BP_R_FOOT)
 
-			if(prob(50) && l_foot && l_foot.dislocated != -1)
+			if(prob(50) && l_foot && LIMB_GET_DISLOCATED(l_foot) != -1)
 				fall_message("left ankle", "bends unnaturally")
 				l_foot.dislocate(TRUE)
-			else if(r_foot && r_foot.dislocated != -1)
+			else if(r_foot && LIMB_GET_DISLOCATED(r_foot) != -1)
 				fall_message("right ankle", "bends unnaturally")
 				r_foot.dislocate(TRUE)
 		else if(prob(15))
 			var/obj/item/organ/external/l_leg = get_organ(BP_L_LEG)
 			var/obj/item/organ/external/r_leg = get_organ(BP_R_LEG)
 
-			if(prob(50) && l_leg && l_leg.dislocated != -1)
+			if(prob(50) && l_leg && LIMB_GET_DISLOCATED(l_leg) != -1)
 				fall_message("left knee", "caves in")
 				l_leg.dislocate(TRUE)
-			else if(r_leg && r_leg.dislocated != -1)
+			else if(r_leg && LIMB_GET_DISLOCATED(r_leg) != -1)
 				fall_message("right knee", "caves in")
 				l_leg.dislocate(TRUE)
 
@@ -592,20 +667,20 @@
 			var/obj/item/organ/external/l_hand = get_organ(BP_L_HAND)
 			var/obj/item/organ/external/r_hand = get_organ(BP_R_HAND)
 
-			if(prob(50) && l_hand && l_hand.dislocated != -1)
+			if(prob(50) && l_hand && LIMB_GET_DISLOCATED(l_hand) != -1)
 				fall_message("left wrist", "bends unnaturally")
 				l_hand.dislocate(TRUE)
-			else if(r_hand && r_hand.dislocated != -1)
+			else if(r_hand && LIMB_GET_DISLOCATED(r_hand) != -1)
 				fall_message("right wrist", "bends unnaturally")
 				r_hand.dislocate(TRUE)
 		else if(prob(15))
 			var/obj/item/organ/external/l_arm = get_organ(BP_L_ARM)
 			var/obj/item/organ/external/r_arm = get_organ(BP_R_ARM)
 
-			if(prob(50) && l_arm && l_arm.dislocated != -1)
+			if(prob(50) && l_arm && LIMB_GET_DISLOCATED(l_arm) != -1)
 				fall_message("left elbow", "caves in")
 				l_arm.dislocate(TRUE)
-			else if(r_arm && r_arm.dislocated != -1)
+			else if(r_arm && LIMB_GET_DISLOCATED(r_arm) != -1)
 				fall_message("right elbow", "caves in")
 				r_arm.dislocate(TRUE)
 
@@ -615,7 +690,7 @@
 			SPAN_DANGER("With a loud thud, you land on your head. Hard."), "You hear a thud!")
 
 		var/obj/item/organ/external/head = get_organ(BP_HEAD)
-		if(prob(20) && head && head.dislocated != -1)
+		if(prob(20) && head && LIMB_GET_DISLOCATED(head) != -1)
 			fall_message("jaw", "cracks loose")
 			head.dislocate(TRUE)
 
@@ -638,11 +713,11 @@
 			if(-INFINITY to 10)
 				playsound(src.loc, 'sound/weapons/bladeslice.ogg', 50, 1)
 			if(11 to 50)
-				playsound(src.loc, /singleton/sound_category/punch_sound, 75, 1)
+				playsound(src.loc, SFX_PUNCH, 75, 1)
 			if(51 to INFINITY)
 				playsound(src.loc, 'sound/weapons/heavysmash.ogg', 100, 1)
 			else
-				playsound(src.loc, /singleton/sound_category/swing_hit_sound, 75, 1)
+				playsound(src.loc, SFX_SWING_HIT, 75, 1)
 	else
 		playsound(src.loc, 'sound/weapons/smash.ogg', 75, 1)
 
@@ -781,9 +856,6 @@
 /mob/fall_get_specs(levels_fallen)
 	return list(mob_size, throw_range)
 
-/mob/living
-	var/atom/movable/z_observer/z_eye
-
 /atom/movable/z_observer
 	name = ""
 	simulated = FALSE
@@ -798,34 +870,45 @@
 	. = ..()
 	owner = user
 	target_turf = given_turf
-	follow()
+	if(!owner || !target_turf)
+		return INITIALIZE_HINT_QDEL
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(follow))
+	if(!update_position())
+		return INITIALIZE_HINT_QDEL
 
 /atom/movable/z_observer/proc/follow()
+	if(!update_position())
+		qdel(src)
 
-/atom/movable/z_observer/z_up/follow()
-	forceMove(get_step(owner, UP))
-	if(isturf(src.loc))
-		var/turf/T = src.loc
-		if(T && TURF_IS_MIMICING(T))
-			return
-	owner.reset_view(null)
-	owner.z_eye = null
-	qdel(src)
+/atom/movable/z_observer/proc/update_position()
+	return FALSE
 
-/atom/movable/z_observer/z_down/follow()
-	var/turf/down_step = get_step(target_turf, DOWN)
-	/// If we move down more than 1 step, don't move down again.
-	if((GET_Z(owner) - down_step.z) < 2)
-		forceMove(down_step)
-	if(owner.Adjacent(target_turf) && (get_dir(owner, target_turf) & owner.dir))
-		return
-	owner.reset_view(null)
-	owner.z_eye = null
-	qdel(src)
+/atom/movable/z_observer/z_up/update_position()
+	var/turf/current_turf = get_turf(owner)
+	var/turf/above = GET_TURF_ABOVE(current_turf)
+	if(!TURF_IS_MIMICING(above))
+		return FALSE
+	// Follow with the same animation and speed as the mob instead of snapping between tiles.
+	animate_movement = owner.animate_movement
+	set_glide_size(owner.glide_size)
+	forceMove(above)
+	return TRUE
+
+/atom/movable/z_observer/z_down/update_position()
+	var/turf/down_step = GET_TURF_BELOW(target_turf)
+	if(down_step && TURF_IS_MIMICING(target_turf))
+		if(get_turf(owner) == target_turf || (owner.Adjacent(target_turf) && (get_dir(owner, target_turf) & owner.dir)))
+			forceMove(down_step)
+			return TRUE
+	return FALSE
 
 /atom/movable/z_observer/Destroy()
-	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	if(owner)
+		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+		if(owner.z_eye == src)
+			owner.z_eye = null
+			if(owner.client?.eye == src)
+				owner.reset_view(null)
 	owner = null
 	target_turf = null
 	. = ..()

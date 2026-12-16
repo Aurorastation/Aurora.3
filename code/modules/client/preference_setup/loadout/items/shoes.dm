@@ -2,8 +2,7 @@
 /datum/gear/shoes
 	display_name = "boots, circuitry (empty)"
 	path = /obj/item/clothing/shoes/circuitry
-	slot = slot_shoes
-	sort_category = "Shoes and Footwear"
+	slot = slot_shoes_str
 
 /datum/gear/shoes/New()
 	..()
@@ -79,7 +78,6 @@
 	var/list/sandals = list()
 	sandals["sandals"] = /obj/item/clothing/shoes/sandals
 	sandals["rubber clogs"] = /obj/item/clothing/shoes/sandals/clogs
-	sandals["flip flops"] = /obj/item/clothing/shoes/sandals/flipflop
 	sandals["geta"] = /obj/item/clothing/shoes/sandals/geta
 	gear_tweaks += new /datum/gear_tweak/path(sandals)
 
@@ -153,6 +151,12 @@
 	slippers["worn bunny slippers"] = /obj/item/clothing/shoes/slippers/worn
 	gear_tweaks += new /datum/gear_tweak/path(slippers)
 
+/datum/gear/shoes/recolourable_slippers
+	display_name = "slippers (colourable)"
+	description = "Slippers, in a selection of colours."
+	path = /obj/item/clothing/shoes/slippers/recolourable_slippers
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+
 /datum/gear/shoes/recolourable_shoes
 	display_name = "shoe selection (colourable)"
 	description = "Shoes, in a selection of colors."
@@ -174,7 +178,7 @@
 /datum/gear/shoes/recolourable_boots
 	display_name = "boot selection (colourable)"
 	description = "Boots, in a selection of colours."
-	path = /obj/item/clothing/shoes/heeledboots
+	path = /obj/item/clothing/shoes/thighboots
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/shoes/recolourable_boots/New()

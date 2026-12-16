@@ -11,7 +11,7 @@
 	id = /obj/item/card/id/ert
 	back = /obj/item/rig/ert/security
 
-	l_ear = /obj/item/device/radio/headset/ert
+	l_ear = /obj/item/radio/headset/ert
 
 	belt_contents = list(
 		/obj/item/handcuffs = 2,
@@ -36,7 +36,7 @@
 
 	belt = /obj/item/storage/belt/medical/paramedic/combat
 	back = /obj/item/rig/ert/medical
-	r_hand = /obj/item/storage/firstaid/combat
+	hands = list(/obj/item/storage/firstaid/combat)
 
 	belt_contents = list(
 		/obj/item/reagent_containers/hypospray/combat/empty = 1,

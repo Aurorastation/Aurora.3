@@ -1,6 +1,8 @@
 /obj/item/clothing/shoes/cyborg
 	name = "cyborg boots"
 	desc = "Shoes for a cyborg costume"
+	icon = 'icons/obj/item/clothing/shoes/boots.dmi'
+	contained_sprite = TRUE
 	icon_state = "jackboots"
 	item_state = "jackboots"
 
@@ -12,7 +14,7 @@
 	icon_state = "flippers"
 	item_state = "flippers"
 	item_flags = ITEM_FLAG_NO_SLIP
-	slowdown = 1
+	slowdown = 0.5
 
 /obj/item/clothing/shoes/footwraps
 	name = "cloth footwraps"
@@ -25,8 +27,8 @@
 	species_restricted = null
 	icon_auto_adapt = TRUE
 	silent = 1
-	drop_sound = 'sound/items/drop/cloth.ogg'
-	pickup_sound = 'sound/items/pickup/cloth.ogg'
+	drop_sound = SFX_CLOTH_DROP
+	pickup_sound = SFX_CLOTH_PICKUP
 	move_trail = null
 	sprite_sheets = list(
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/shoes.dmi' //depreceated, only used for bulwarks due to their size
@@ -49,7 +51,7 @@
 
 	if(!istype(M) || user.a_intent == "help")
 		return ..()
-	if((target_zone != BP_EYES && target_zone != BP_HEAD) || M.eyes_protected(src, FALSE))
+	if(target_zone != BP_EYES || M.eyes_protected(src, FALSE))
 		return ..()
 	if((user.is_clumsy()) && prob(50))
 		M = user
@@ -62,9 +64,10 @@
 	contained_sprite = TRUE
 	icon_state = "galoshes"
 	item_state = "galoshes"
+	default_material = MATERIAL_RUBBER
 	permeability_coefficient = 0.05
 	item_flags = ITEM_FLAG_NO_SLIP
-	slowdown = 1
+	slowdown = 0.5
 	species_restricted = null
 	icon_auto_adapt = TRUE
 	icon_supported_species_tags = list("taj")
@@ -104,7 +107,7 @@
 		LASER = ARMOR_LASER_SMALL
 	)
 	drop_sound = 'sound/items/drop/sword.ogg'
-	pickup_sound = /singleton/sound_category/sword_pickup_sound
+	pickup_sound = SFX_PICKUP_SWORD
 	matter = list(MATERIAL_BRONZE = 1000)
 
 /obj/item/clothing/shoes/ancient_unathi/mador

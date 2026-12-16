@@ -4,19 +4,16 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	light_system = MOVABLE_LIGHT
 	blocks_emissive = EMISSIVE_BLOCK_GENERIC
+	/// Generic hit sound
+	hitsound = SFX_SWING_HIT
 
 	/// This saves our blood splatter overlay, which will be processed not to go over the edges of the sprite
 	var/image/blood_overlay
 
 	var/randpixel = 6
-	var/abstract = 0
 	var/r_speed = 1.0
-	var/health
 	var/burn_point
 	var/burning
-
-	/// Generic hit sound
-	var/hitsound = /singleton/sound_category/swing_hit_sound
 
 	var/storage_cost
 
@@ -71,6 +68,9 @@
 	 */
 	var/min_cold_protection_temperature = null
 
+	/// Boolean, if the item had cold protection which has since been removed, see [/obj/item/proc/remove_thermal_insulation]
+	var/thermal_insulation_removed = FALSE
+
 	//Set this variable if the item protects its wearer against high pressures below an upper bound. Keep at null to disable protection
 	var/max_pressure_protection
 
@@ -121,9 +121,13 @@
 	var/slowdown = 0
 	/// Updated on accessory add/remove. This is how much the current accessories slow you down.
 	var/slowdown_accessory = 0
+	/// If TRUE, carrying or equipping this item adds slowdown based on its effective mass and the holder's lift capacity.
+	var/mass_based_slowdown = FALSE
 
 	/// Boolean, mostly for Ninja code at this point but basically will not allow the item to be removed if set to `FALSE`
 	var/canremove = TRUE
+	/// Allow dropping a non-removable deployed tool to run its dropped() retraction.
+	var/can_drop_to_retract = FALSE
 
 	/// If `FALSE`, this item/weapon cannot become embedded in people when you hit them with it
 	var/can_embed = TRUE
@@ -132,12 +136,14 @@
 	var/list/allowed = null
 
 	/// All items can have an uplink hidden inside, just remember to add the triggers.
-	var/obj/item/device/uplink/hidden/hidden_uplink
+	var/obj/item/uplink/hidden/hidden_uplink
 
 	/// Name used for message when binoculars/scope is used
 	var/zoomdevicename
 	/// Boolean, `TRUE` if item is actively being used to zoom. For scoped guns and binoculars.
 	var/zoom = FALSE
+	/// The message used when stopping looking through a pair of binoculars/scope
+	var/zoom_out_message
 
 	/// Boolean, if item_state, lefthand, righthand, and worn sprite are all in one dmi
 	var/contained_sprite = FALSE
@@ -147,13 +153,14 @@
 	/// Sound used when equipping the item into a valid slot
 	var/equip_sound = null
 	/// Sound uses when picking the item up (into your hands)
-	var/pickup_sound = /singleton/sound_category/generic_pickup_sound
+	var/pickup_sound = SFX_PICKUP
 	/// Sound uses when dropping the item, or when its thrown.
-	var/drop_sound = /singleton/sound_category/generic_drop_sound
-
-	var/list/armor
-	/// How fast armor will degrade, multiplier to blocked damage to get armor damage value.
-	var/armor_degradation_speed
+	var/drop_sound = SFX_DROP
+	/// Sound played on movement. This is a list. If the list has ONE item, then it's treated as ONE sound. If the list has more than one item, then it's treated as a list where
+	/// the system will randomly play one of these sounds.
+	var/list/movement_sounds = null
+	/// The volume we want movement sounds to happen at for this object. Remember that on run intent, it's raised by 30.
+	var/movement_sound_volume = 40
 
 	//Item_state definition moved to /obj
 	//var/item_state = null // Used to specify the item state for the on-mob overlays.
@@ -182,7 +189,6 @@
 	 *
 	 * Used to specify the icon file to be used when the item is worn. If not set the default icon for that slot will be used.
 	 * If icon_override or sprite_sheets are set they will take precendence over this, assuming they apply to the slot in question.
-	 * Only slot_l_hand/slot_r_hand are implemented at the moment. Others to be implemented as needed.
 	 */
 	var/list/item_icons
 
@@ -211,6 +217,13 @@
 	/// Used to override hardcoded clothing dmis in human clothing pr
 	var/icon_override
 
+	/// Angle of the icon, used for piercing and slashing attack animations, clockwise from *east-facing* sprites
+	var/icon_angle = 0
+	///icon file for an alternate attack icon
+	var/attack_icon
+	///icon state for an alternate attack icon
+	var/attack_icon_state
+
 	var/charge_failure_message = " cannot be recharged."
 	var/held_maptext
 
@@ -235,32 +248,47 @@
 	/// Holder var for the item outline filter, null when no outline filter on the item.
 	var/outline_filter
 
-	// Persistency
-	// Set this to true if you want the item to become persistent trash
-	// Requires the usual implementation requirements for new persistent types but provides a single implementation for trash logic
+	/// Persistency
+	/// Set this to true if you want the item to become persistent trash
+	/// Requires the usual implementation requirements for new persistent types but provides a single implementation for trash logic
 	var/persistency_considered_trash = FALSE
+
+	/**
+	 * How a tool acts when you use it on something, such as wirecutters cutting wires while multitools measure power.
+	 * This merely sets the initial starting tool quality for a given tool.
+	 * If a tool wants to have more than one quality, it can do so via SET_TOOL_QUALITIES() in its own Initialize() call
+	 *
+	 * Do note that this is merely just an expedience for /obj/item. Any /atom/ is allowed to have tool qualities.
+	 */
+	var/tool_behaviour = null
+	/// Determines the starting tool level for a tool's basic use if any. tool_behavior must be set for this to apply.
+	var/tool_quality = STANDARD_TOOL_LEVEL
 
 /obj/item/Initialize(mapload, ...)
 	. = ..()
-	if(islist(armor))
-		for(var/type in armor)
-			if(armor[type])
-				AddComponent(/datum/component/armor, armor)
-				break
 	if(item_flags & ITEM_FLAG_HELD_MAP_TEXT)
 		set_initial_maptext()
 		check_maptext()
 
+	if (tool_behaviour)
+		LOAD_TOOL_QUALITIES(src, alist(tool_behavior = tool_quality), toolComp)
+
 /obj/item/Destroy()
 	if(ismob(loc))
 		var/mob/m = loc
-		m.drop_from_inventory(src)
-		m.update_inv_r_hand()
-		m.update_inv_l_hand()
-		src.loc = null
+		m.drop_from_inventory(src, null)
+		m.update_inv_hands()
 
-	if(!QDELETED(action))
+	if(islist(action))
+		var/list/action_list = action
+		for(var/i in 1 to action_list.len)
+			var/datum/action/A = action_list[i]
+			if(!QDELETED(A))
+				QDEL_NULL(A)
+		action_list.Cut()
+	else if(!QDELETED(action))
 		QDEL_NULL(action) // /mob/living/proc/handle_actions() creates it, for ungodly reasons
+
 	action = null
 
 	if(!QDELETED(hidden_uplink))
@@ -279,6 +307,20 @@
 	if(has_accents)
 		AddOverlays(overlay_image(icon, "[icon_state]_acc", accent_color, accent_flags))
 
+/obj/item/update_health()
+	. = ..()
+	if(in_inventory && ismob(loc) && isnum(health))
+		update_destroyed_icon(is_destroyed())
+
+/obj/item/proc/is_destroyed()
+	return isnum(health) && health <= 0
+
+/obj/item/proc/update_destroyed_icon(show_icon)
+	var/static/image/destroyed_icon = overlay_image('icons/effects/item_damage.dmi', "destroyed_icon", flags = RESET_COLOR | RESET_ALPHA, layer = HUD_ITEM_LAYER + 0.1)
+	CutOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
+	if(show_icon)
+		AddOverlays(destroyed_icon, ATOM_ICON_CACHE_PROTECTED)
+
 /obj/item/device
 	pickup_sound = 'sound/items/pickup/device.ogg'
 	drop_sound = 'sound/items/drop/device.ogg'
@@ -288,14 +330,15 @@
 /atom/proc/get_cell()
 	return DEVICE_NO_CELL
 
+/// Portable analyzers override this; integrated analyzer components remain free.
+/atom/proc/consume_analyzer_power(mob/user)
+	return TRUE
+
 //Checks if the item is being held by a mob, and if so, updates the held icons
 /obj/item/proc/update_held_icon()
-	if(ismob(src.loc))
-		var/mob/M = src.loc
-		if(M.l_hand == src)
-			M.update_inv_l_hand()
-		if(M.r_hand == src)
-			M.update_inv_r_hand()
+	var/mob/M = src.loc
+	if(istype(M))
+		M.update_inv_hands()
 
 /obj/item/ex_act(severity)
 	switch(severity)
@@ -327,60 +370,106 @@
 
 	I.forceMove(T)
 
-/obj/item/get_examine_text(mob/user, distance, is_adjacent, infix, suffix, get_extended = FALSE)
-	var/size
-	switch(src.w_class)
-		if (WEIGHT_CLASS_HUGE to INFINITY)
-			size = "huge"
-		if (WEIGHT_CLASS_BULKY to WEIGHT_CLASS_HUGE)
-			size = "bulky"
-		if (WEIGHT_CLASS_NORMAL to WEIGHT_CLASS_BULKY)
-			size = "normal-sized"
-		if (WEIGHT_CLASS_SMALL to WEIGHT_CLASS_NORMAL)
-			size = "small"
-		if (0 to WEIGHT_CLASS_SMALL)
-			size = "tiny"
-	//Changed this switch to ranges instead of tiered values, to cope with granularity and also
-	//things outside its range ~Nanako
+/obj/item/examine_descriptor(mob/user)
+	return "item"
 
-	. = ..(user, distance, is_adjacent, "It is a [size] item.", get_extended = get_extended)
+/obj/item/examine_tags(mob/user)
+	var/list/parent_tags = ..()
+	parent_tags.Insert(1, weight_class_to_text(w_class)) // To make size display first, otherwise it looks goofy
+	. = parent_tags
+	.[weight_class_to_text(w_class)] = weight_class_to_tooltip(w_class)
+
+	if (siemens_coefficient == 0)
+		.["insulated"] = "It is made from a robust electrical insulator and will block any electricity passing through it!"
+	else if (siemens_coefficient <= 0.5)
+		.["partially insulated"] = "It is made from a poor insulator that will dampen (but not fully block) electric shocks passing through it."
+
+/obj/item/get_examine_text(mob/user, distance, is_adjacent, infix, suffix, get_extended = FALSE)
+	. = ..(user, distance, is_adjacent, get_extended = get_extended)
+	if(thermal_insulation_removed)
+		. += SPAN_NOTICE("It appears to have had its thermal insulation removed.")
 	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
-	if(armor_component)
-		. += FONT_SMALL(SPAN_NOTICE("\[?\] This item has armor values. <a href='byond://?src=[REF(src)];examine_armor=1'>\[Show Armor Values\]</a>"))
+	if((armor_component && !armor_component.hidden) || get_cold_protection_rating())
+		. += FONT_SMALL(SPAN_NOTICE("\[?\] This item has protection values. <a href='byond://?src=[REF(src)];examine_armor=1'>\[Show Protection Values\]</a>"))
+
+/// Removes the item's protection against the cold. Does nothing if it has none. Returns TRUE if the insulation was removed.
+/obj/item/proc/remove_thermal_insulation()
+	if(!cold_protection || isnull(min_cold_protection_temperature))
+		return FALSE
+	// null is what disables cold protection, 0 is not an acceptable value
+	min_cold_protection_temperature = null
+	thermal_insulation_removed = TRUE
+	return TRUE
+
+/obj/item/proc/get_cold_protection_rating()
+	if(!cold_protection || isnull(min_cold_protection_temperature))
+		return
+	if(min_cold_protection_temperature <= WINTER_MIN_COLD_PROTECTION_TEMPERATURE)
+		return "Heavy"
+	if(min_cold_protection_temperature <= MODERATE_MIN_COLD_PROTECTION_TEMPERATURE)
+		return "Moderate"
+	return "Light"
+
+/obj/item/proc/get_cold_protection_percentage()
+	if(!cold_protection || isnull(min_cold_protection_temperature))
+		return 0
+	if(min_cold_protection_temperature < WINTER_MIN_COLD_PROTECTION_TEMPERATURE)
+		return 100
+	return clamp(round((T0C - min_cold_protection_temperature) / (T0C - WINTER_MIN_COLD_PROTECTION_TEMPERATURE) * 80, 1), 0, 80)
+
+/// Returns the flash protection this item provides while equipped by the given human.
+/obj/item/proc/get_equipped_flash_protection(mob/living/carbon/human/wearer)
+	return FLASH_PROTECTION_NONE
 
 /obj/item/Topic(href, href_list)
 	if(href_list["examine_armor"])
 		var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
 		var/list/armor_details = list()
-		for(var/armor_type in armor_component.armor_values)
-			armor_details[armor_type] = armor_component.armor_values[armor_type]
-		var/datum/tgui_module/armor_values/AV = new /datum/tgui_module/armor_values(usr, capitalize_first_letters(name), armor_details)
+		if(armor_component && !armor_component.hidden)
+			for(var/armor_type in armor_component.armor_values)
+				armor_details[armor_type] = armor_component.armor_values[armor_type]
+		var/datum/tgui_module/armor_values/AV = new /datum/tgui_module/armor_values(usr, capitalize_first_letters(name), armor_details, get_cold_protection_rating(), get_cold_protection_percentage())
 		AV.ui_interact(usr)
 	return ..()
 
 /obj/item/attack_hand(mob/user)
-	if(!user)
+	. = ..()
+	return try_pickup(user)
+
+/// Shared pickup path, without item-specific activation or manipulation.
+/obj/item/proc/try_pickup(mob/user)
+	// Mounted items may still handle clicks, but must never enter a carrying slot.
+	if(!user || anchored)
 		return
 	if(ishuman(user))
 		if(iszombie(user))
 			to_chat(user, SPAN_WARNING("You uselessly claw at \the [src], your rotting brain incapable of picking it up or operating it."))
 			return
 		var/mob/living/carbon/human/H = user
-		var/obj/item/organ/external/temp = H.organs_by_name[BP_R_HAND]
-		if (user.hand)
-			temp = H.organs_by_name[BP_L_HAND]
+		if(H.get_active_hand())
+			return
+		var/obj/item/organ/external/temp = H.get_active_hand_organ()
 		if(temp && !temp.is_usable())
 			to_chat(user, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 			return
 		if(!temp)
 			to_chat(user, SPAN_NOTICE("You try to use your hand, but realize it is no longer attached!"))
 			return
-	if(!do_additional_pickup_checks(user))
+	if(!user.can_fine_manipulate() && !mob_can_equip(user, user.get_active_held_item_slot()))
+		return
+	// Additional checks may sleep; the item could be secured or deleted meanwhile.
+	if(!do_additional_pickup_checks(user) || QDELETED(src) || anchored)
 		return
 	var/obj/item/storage/S
 	var/storage_depth_matters = TRUE
 	if(istype(src.loc, /obj/item/storage))
 		S = src.loc
+		if(user.s_active == S)
+			if(!S.Adjacent(user))
+				S.close(user)
+				return
+			// Internal compartments can be deeper than ordinary item adjacency permits.
+			storage_depth_matters = FALSE
 		if(!S.care_about_storage_depth)
 			storage_depth_matters = FALSE
 	if(storage_depth_matters && !src.Adjacent(user))
@@ -403,6 +492,17 @@
 
 /obj/item/proc/do_additional_pickup_checks(var/mob/user)
 	return TRUE
+
+/**
+ * Performs a strength-scaled pickup delay without preventing the user from
+ * lifting the item. The delay is bounded to keep very heavy parts usable.
+ */
+/obj/item/proc/do_mass_based_pickup_delay(mob/user)
+	if(!user)
+		return FALSE
+	var/pickup_delay = clamp((get_effective_mass() / user.get_lift_capacity()) * 1 SECOND, 0.5 SECONDS, 5 SECONDS)
+	user.visible_message(SPAN_NOTICE("\The [user] starts lifting \the [src]..."), SPAN_NOTICE("You start lifting \the [src]..."))
+	return do_after(user, pickup_delay, src, DO_UNIQUE)
 
 /obj/item/attack_ai(mob/user as mob)
 	if (istype(src.loc, /obj/item/robot_module))
@@ -491,6 +591,11 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED, user)
 	in_inventory = FALSE
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
+
+	if(user)
+		SEND_SIGNAL(user, COMSIG_MOB_REMOVE_FOOTSTEP_SOUND, src, movement_sounds)
 
 	user?.update_equipment_speed_mods()
 	try_make_persistent_trash()
@@ -500,14 +605,19 @@
 	..()
 	try_make_persistent_trash() // Trash that gets thrown into disposal bins and ends up in the disposal areas shouldn't be persistent after all
 
+/obj/item/get_persistence_hint()
+	if(persistency_considered_trash)
+		return persistence_hint("Litter left aboard the SCCV Horizon can remain between rounds. Picking it up or putting it in storage removes it from persistence. Some areas, including disposal areas, do not preserve litter.", 3)
+	return ..()
+
 /obj/item/proc/try_make_persistent_trash()
 	SHOULD_NOT_OVERRIDE(TRUE)
 	PROTECTED_PROC(TRUE)
 	if(!persistency_considered_trash)
 		return
 
-	if(in_storage) // Items getting moved into storages (lunchboxes, backpacks) triggers the dropped handler and requires no persistency as a result
-		SSpersistence.deregister_track(src)
+	if(in_storage || in_inventory) // Items getting moved into storages (lunchboxes, backpacks) triggers the dropped handler and requires no persistency as a result
+		SSpersistence.objectsDeregisterTrack(src)
 		return
 
 	// Trash-like items should become only persistent when they are not dropped in an area flagged with AREA_FLAG_PREVENT_PERSISTENT_TRASH
@@ -515,12 +625,12 @@
 	if(T)
 		var/area/A = get_area(T)
 		if(A && !(A.area_flags & AREA_FLAG_PREVENT_PERSISTENT_TRASH))
-			persistance_expiration_time_days = 3 // Ensure expiration date is set to prevent long term trash
-			SSpersistence.register_track(src, usr == null ? null : ckey(usr.key))
+			persistent_objects_expiration_time_days = 3 // Ensure expiration date is set to prevent long term trash
+			SSpersistence.objectsRegisterTrack(src, usr == null ? null : ckey(usr.key))
 			return
 
 	// Fallback - No persistency
-	SSpersistence.deregister_track(src)
+	SSpersistence.objectsDeregisterTrack(src)
 
 /obj/item/proc/remove_item_verbs(mob/user)
 	if(ismech(user)) //very snowflake, but necessary due to how mechs work
@@ -544,6 +654,8 @@
 	if(zoom)
 		zoom(user)
 	SEND_SIGNAL(src, COMSIG_ITEM_REMOVE, src)
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 
 ///Called just as an item is picked up (loc is not yet changed)
 /obj/item/proc/pickup(mob/user)
@@ -554,6 +666,7 @@
 		addtimer(CALLBACK(src, PROC_REF(check_maptext)), 1) // invoke async does not work here
 	in_inventory = TRUE
 	do_pickup_animation(user)
+	try_make_persistent_trash()
 
 // called when this item is removed from a storage item, which is passed on as S. The loc variable is already set to the new destination before this is called.
 /obj/item/proc/on_exit_storage(obj/item/storage/S as obj)
@@ -564,6 +677,8 @@
 // called when this item is added into a storage item, which is passed on as S. The loc variable is already set to the storage item.
 /obj/item/proc/on_enter_storage(obj/item/storage/S as obj)
 	in_storage = TRUE
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 	return
 
 // called when "found" in pockets and storage items. Returns 1 if the search should end.
@@ -584,8 +699,8 @@
 	equipped(user, slot, initial)
 	if(SEND_SIGNAL(src, COMSIG_ITEM_POST_EQUIPPED, user, slot) && COMPONENT_EQUIPPED_FAILED)
 		return FALSE
+	SEND_SIGNAL(user, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, movement_sounds, movement_sound_volume)
 	return TRUE
-
 
 /**
  * Called by on_equipped. Don't call this directly, we want the ITEM_POST_EQUIPPED signal to be sent after everything else.
@@ -605,11 +720,13 @@
 	hud_layerise()
 	equip_slot = slot
 	if(user.client)	user.client.screen |= src
-	if(user.pulling == src) user.stop_pulling()
 	in_inventory = TRUE
+	if(is_destroyed())
+		update_destroyed_icon(TRUE)
 
 	if(!initial)
-		if(slot == slot_l_hand || slot == slot_r_hand)
+		var/mob/living/L = astype(user)
+		if(L && (slot in L.held_item_slots))
 			playsound(src, pickup_sound, PICKUP_SOUND_VOLUME)
 		else if(slot_flags && slot)
 			if(equip_sound)
@@ -624,13 +741,7 @@
 	else
 		remove_item_verbs(user)
 
-	//Ěent for observable
-	SEND_SIGNAL(src, COMSIG_ITEM_REMOVE, src)
-
 	user.update_equipment_speed_mods()
-
-	if(persistency_considered_trash || persistence_track_active) // The moment trash like items get picked up they are no longer persistent
-		SSpersistence.deregister_track(src)
 
 /obj/item/proc/check_equipped(var/mob/user, var/slot, var/assisted_equip = FALSE)
 	return TRUE
@@ -641,40 +752,52 @@
 
 ///Defines which slots correspond to which slot flags
 GLOBAL_LIST_INIT(slot_flags_enumeration, list(
-	"[slot_wear_mask]" = SLOT_MASK,
-	"[slot_back]" = SLOT_BACK,
-	"[slot_wear_suit]" = SLOT_OCLOTHING,
-	"[slot_gloves]" = SLOT_GLOVES,
-	"[slot_shoes]" = SLOT_FEET,
-	"[slot_belt]" = SLOT_BELT,
-	"[slot_glasses]" = SLOT_EYES,
-	"[slot_head]" = SLOT_HEAD,
-	"[slot_l_ear]" = SLOT_EARS|SLOT_TWOEARS,
-	"[slot_r_ear]" = SLOT_EARS|SLOT_TWOEARS,
-	"[slot_w_uniform]" = SLOT_ICLOTHING,
-	"[slot_wear_id]" = SLOT_ID,
-	"[slot_tie]" = SLOT_TIE,
-	"[slot_wrists]" = SLOT_WRISTS,
-	"[slot_pants]" = SLOT_PANTS
+	"[slot_wear_mask_str]" = SLOT_MASK,
+	"[slot_back_str]" = SLOT_BACK,
+	"[slot_wear_suit_str]" = SLOT_OCLOTHING,
+	"[slot_gloves_str]" = SLOT_GLOVES,
+	"[slot_shoes_str]" = SLOT_FEET,
+	"[slot_belt_str]" = SLOT_BELT,
+	"[slot_glasses_str]" = SLOT_EYES,
+	"[slot_head_str]" = SLOT_HEAD,
+	"[slot_l_ear_str]" = SLOT_EARS|SLOT_TWOEARS,
+	"[slot_r_ear_str]" = SLOT_EARS|SLOT_TWOEARS,
+	"[slot_w_uniform_str]" = SLOT_ICLOTHING,
+	"[slot_wear_id_str]" = SLOT_ID,
+	"[slot_tie_str]" = SLOT_TIE,
+	"[slot_wrists_str]" = SLOT_WRISTS,
+	"[slot_pants_str]" = SLOT_PANTS
 	))
 
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return 1 if it can do this and 0 if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to 1 if you wish it to not give you outputs.
 //Should probably move the bulk of this into mob code some time, as most of it is related to the definition of slots and not item-specific
-/obj/item/proc/mob_can_equip(M as mob, slot, disable_warning = FALSE, bypass_blocked_check = FALSE)
-	if(!slot) return 0
-	if(!M) return 0
+/obj/item/proc/mob_can_equip(M as mob, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
+	if(!slot || !M || !ishuman(M))
+		return FALSE
 
-	if(!ishuman(M)) return 0
+	var/can_hold = FALSE
+	if(isliving(M))
+		var/mob/living/L = M
+		can_hold = !!LAZYACCESS(L.held_item_slots, slot)
 
 	var/mob/living/carbon/human/H = M
+	if(can_hold && !H.can_fine_manipulate(slot))
+		if(w_class > WEIGHT_CLASS_SMALL || istype(src, /obj/item/grab) || istype(src, /obj/item/offhand))
+			if(!disable_warning)
+				to_chat(H, SPAN_WARNING("That grip can only carry pocket-sized items."))
+			return FALSE
 	var/list/mob_equip = list()
-	if(H.species.hud && H.species.hud.equip_slots)
-		mob_equip = H.species.hud.equip_slots
 
-	if(H.species && !(slot in mob_equip))
-		return 0
+	if(!can_hold)
+		if(H.species.hud && H.species.hud.equip_slots)
+			mob_equip = H.species.hud.equip_slots
+		if(H.species && !(slot in mob_equip))
+			return FALSE
+		var/associated_slot = GLOB.slot_flags_enumeration["[slot]"]
+		if(!isnull(associated_slot) && !(associated_slot & slot_flags))
+			return FALSE
 
 	//First check if the item can be equipped to the desired slot.
 	if("[slot]" in GLOB.slot_flags_enumeration)
@@ -682,101 +805,94 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 		if(!(req_flags & slot_flags))
 			return 0
 
-	//Next check that the slot is free
+	// Spawning may bypass clothing coverage, but must never overwrite an occupied slot.
 	if(H.get_equipped_item(slot))
-		return 0
+		return FALSE
 
-	//Next check if the slot is accessible.
-	var/mob/_user = disable_warning? null : H
-	if(!bypass_blocked_check && !H.slot_is_accessible(slot, src, _user))
-		return 0
+	if(!bypass_blocked_check)
+		//Next check if the slot is accessible.
+		var/mob/_user = disable_warning? null : H
+		if(!H.slot_is_accessible(slot, src, _user))
+			return FALSE
 
 	//Lastly, check special rules for the desired slot.
 	switch(slot)
-		if(slot_l_ear, slot_r_ear)
-			var/slot_other_ear = (slot == slot_l_ear)? slot_r_ear : slot_l_ear
+		if(slot_l_ear_str, slot_r_ear_str)
+			var/slot_other_ear = (slot == slot_l_ear_str) ? slot_r_ear_str : slot_l_ear_str
 			if( (w_class > 1) && !(slot_flags & SLOT_EARS) )
-				return 0
+				return FALSE
 			if( (slot_flags & SLOT_TWOEARS) && H.get_equipped_item(slot_other_ear) )
-				return 0
-		if(slot_wear_id)
-			return 1
-		if(slot_l_hand)
-			var/obj/item/organ/external/O
-			O = H.organs_by_name[BP_L_HAND]
-			if(!O || !O.is_usable() || O.is_malfunctioning())
 				return FALSE
-		if(slot_r_hand)
-			var/obj/item/organ/external/O
-			O = H.organs_by_name[BP_R_HAND]
-			if(!O || !O.is_usable() || O.is_malfunctioning())
-				return FALSE
-		if(slot_l_store, slot_r_store)
-			if(!H.w_uniform && (slot_w_uniform in mob_equip))
+		if(slot_wear_id_str)
+			return TRUE
+		if(slot_l_store_str, slot_r_store_str)
+			if(!H.w_uniform && !H.pants && (slot_w_uniform_str in H.species.hud?.equip_slots))
 				if(!disable_warning)
-					to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-				return 0
+					to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
+				return FALSE
 			if( w_class > 2 && !(slot_flags & SLOT_POCKET) )
-				return 0
-		if(slot_s_store)
+				return FALSE
+		if(slot_s_store_str)
 			var/can_hold_s_store = (slot_flags & SLOT_S_STORE)
 			if(!can_hold_s_store && H.species.can_hold_s_store(src))
 				can_hold_s_store = TRUE
 			if(can_hold_s_store)
 				return TRUE
-			if(!H.wear_suit && (slot_wear_suit in mob_equip))
+			if(!H.wear_suit && (slot_wear_suit_str in H.species.hud?.equip_slots))
 				if(!disable_warning)
 					to_chat(H, SPAN_WARNING("You need a suit before you can attach this [name]."))
-				return 0
+				return FALSE
 			if(H.wear_suit && !length(H.wear_suit.allowed))
 				if(!disable_warning)
 					to_chat(usr, SPAN_WARNING("You somehow have a suit with no defined allowed items for suit storage, stop that."))
-				return 0
-			if(!istype(src, /obj/item/modular_computer) && !ispen() && !is_type_in_list(src, H.wear_suit.allowed))
-				return 0
-		if(slot_handcuffed)
+				return FALSE
+			if(!istype(src, /obj/item/modular_computer) && tool_behaviour != TOOL_PEN && !is_type_in_list(src, H.wear_suit.allowed))
+				return FALSE
+		if(slot_handcuffed_str)
 			if(!istype(src, /obj/item/handcuffs))
-				return 0
-		if(slot_legcuffed)
+				return FALSE
+		if(slot_legcuffed_str)
 			if(!istype(src, /obj/item/handcuffs))
-				return 0
-		if(slot_in_backpack) //used entirely for equipping spawned mobs or at round start
-			var/allow = 0
+				return FALSE
+		if(slot_in_backpack_str) //used entirely for equipping spawned mobs or at round start
+			var/allow = FALSE
 			if(H.back && istype(H.back, /obj/item/storage/backpack))
 				var/obj/item/storage/backpack/B = H.back
 				if(B.can_be_inserted(src,1))
-					allow = 1
+					allow = TRUE
 			if(!allow)
-				return 0
-		if(slot_in_belt)
-			var/allow = 0
+				return FALSE
+		if(slot_in_belt_str)
+			var/allow = FALSE
 			if(istype(H.belt, /obj/item/storage/belt))
 				var/obj/item/storage/belt/B = H.belt
 				if(B.can_be_inserted(src,1))
-					allow = 1
+					allow = TRUE
 			if(!allow)
-				return 0
-		if(slot_tie)
-			if(!H.w_uniform && (slot_w_uniform in mob_equip))
+				return FALSE
+		if(slot_tie_str)
+			if(!H.w_uniform && !H.pants && (slot_w_uniform_str in H.species.hud?.equip_slots))
 				if(!disable_warning)
-					to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-				return 0
+					to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
+				return FALSE
 			var/obj/item/clothing/under/uniform = H.w_uniform
-			if(LAZYLEN(uniform.accessories) && !uniform.can_attach_accessory(src))
+			if(istype(src, /obj/item/radio/headset/wrist/clip))
+				if(!uniform)
+					if(!disable_warning)
+						to_chat(H, SPAN_WARNING("You need a jumpsuit or pants before you can put \the [src] in your pocket."))
+					return 0
+				if(!uniform.can_attach_radio(src))
+					if(!disable_warning)
+						to_chat(H, SPAN_WARNING("You cannot attach another clip-on radio to your [uniform]."))
+					return 0
+			else if(LAZYLEN(uniform.accessories) && !uniform.can_attach_accessory(src))
 				if (!disable_warning)
 					to_chat(H, SPAN_WARNING("You already have an accessory of this type attached to your [uniform]."))
-				return 0
-	return 1
+				return FALSE
+	return TRUE
 
-/obj/item/proc/mob_can_unequip(mob/M, slot, disable_warning = 0)
-	if(!slot) return 0
-	if(!M) return 0
-
-	if(!canremove)
-		return 0
-	if(!M.slot_is_accessible(slot, src, disable_warning? null : M))
-		return 0
-	return 1
+/obj/item/proc/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
+	return slot && M && (canremove || (dropping && can_drop_to_retract)) && M.slot_is_accessible(slot, src, disable_warning ? null : M)
 
 // override for give shenanigans
 /obj/item/proc/on_give(var/mob/giver, var/mob/receiver)
@@ -787,6 +903,8 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 //The default action is attack_self().
 //Checks before we get to here are: mob is alive, mob is not restrained, paralyzed, asleep, resting, laying, item is on the mob.
 /obj/item/proc/ui_action_click()
+	if(!usr.can_use_held_item(src))
+		return
 	attack_self(usr)
 
 /**
@@ -827,17 +945,17 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 
 		if(H != user)
 			M.visible_message(
-				SPAN_DANGER("[user] stabs [M] in the [eyes.singular_name] with [src]!"),
-				SPAN_DANGER("[user] stabs you in the [eyes.singular_name] with [src]!")
+				SPAN_DANGER("[user] stabs \the [M] in the [eyes.singular_name] with \the [src]!"),
+				SPAN_DANGER("[user] stabs you in the [eyes.singular_name] with \the [src]!")
 			)
 		else
 			user.visible_message( \
-				SPAN_DANGER("[user] stabs themself in the [eyes.singular_name] with [src]!"), \
-				SPAN_DANGER("You stab yourself in the [eyes.singular_name] with [src]!") \
+				SPAN_DANGER("[user] stabs themself in the [eyes.singular_name] with \the [src]!"), \
+				SPAN_DANGER("You stab yourself in the [eyes.singular_name] with \the [src]!")
 			)
 
 		eyes.take_damage(rand(3,4))
-		if(eyes.damage >= eyes.min_bruised_damage)
+		if(eyes.get_damage() >= eyes.min_bruised_damage)
 			if(H.stat != DEAD)
 				if(eyes.robotic <= 1) //robot eyes bleeding might be a bit silly
 					to_chat(H, SPAN_DANGER("Your eyes start to bleed profusely!"))
@@ -848,7 +966,7 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 				H.eye_blurry += 10
 				H.Paralyse(1)
 				H.Weaken(4)
-			if (eyes.damage >= eyes.min_broken_damage)
+			if (eyes.get_damage() >= eyes.min_broken_damage)
 				if(H.stat != DEAD)
 					to_chat(H, SPAN_WARNING("You go blind!"))
 		var/obj/item/organ/external/affecting = H.get_organ(BP_HEAD)
@@ -924,18 +1042,16 @@ GLOBAL_LIST_INIT(slot_flags_enumeration, list(
 
 /obj/item/proc/showoff(mob/user)
 	var/list/viewers = get_hearers_in_view(world.view, src)
-	user.langchat_speech("holds up [src].", viewers, GLOB.all_languages, skip_language_check = TRUE, animation_style = LANGCHAT_FAST_POP, additional_styles = list("langchat_small", "emote"))
+	user.langchat_speech("holds up [src].", viewers, animation_style = LANGCHAT_FAST_POP, additional_styles = list("langchat_small", "emote"))
 	for (var/mob/M in viewers)
 		if(!user.is_invisible_to(M))
-			M.show_message("<b>[user]</b> holds up [icon2html(src, viewers)] [src]. <a href='byond://?src=[REF(M)];lookitem=[REF(src)]'>Take a closer look.</a>",1)
+			M.show_message("<b>[user]</b> holds up [icon2html(src, M)] [src]. <a href='byond://?src=[REF(M)];lookitem=[REF(src)]'>Take a closer look.</a>",1)
 
 /mob/living/carbon/verb/showoff()
 	set name = "Show Held Item"
 	set category = "Object.Held"
 
-	var/obj/item/I = get_active_hand()
-	if(I && !I.abstract)
-		I.showoff(src)
+	astype(get_active_hand(), /obj/item)?.showoff(src)
 
 /*
 For zooming with scope or binoculars. This is called from
@@ -1007,9 +1123,11 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 		M.client.pixel_x = 0
 		M.client.pixel_y = 0
 
-		if(!cannotzoom)
-			if(show_zoom_message)
+		if(!cannotzoom && show_zoom_message)
+			if(!zoom_out_message)
 				M.visible_message("[zoomdevicename ? "<b>[M]</b> looks up from \the [src.name]" : "<b>[M]</b> lowers \the [src.name]"].")
+			else
+				M.visible_message("[zoomdevicename ? "<b>[M]</b>[zoom_out_message] \the [src.name]." : "<b>[M]</b>[zoom_out_message]"]")
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -1022,42 +1140,45 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 		return
 
 	var/mob/M = loc
+
+	if(src in M.get_held_items())
+		update_held_icon()
+		return
+
 	switch (equip_slot)
-		if (slot_back)
+		if (slot_back_str)
 			M.update_inv_back()
-		if (slot_wear_mask)
+		if (slot_wear_mask_str)
 			M.update_inv_wear_mask()
-		if (slot_l_hand)
-			M.update_inv_l_hand()
-		if (slot_r_hand)
-			M.update_inv_r_hand()
-		if (slot_belt)
+		if (slot_belt_str)
 			M.update_inv_belt()
-		if (slot_wear_id)
+		if (slot_wear_id_str)
 			M.update_inv_wear_id()
-		if (slot_l_ear)
+		if (slot_l_ear_str)
 			M.update_inv_l_ear()
-		if (slot_r_ear)
+		if (slot_r_ear_str)
 			M.update_inv_r_ear()
-		if (slot_glasses)
+		if (slot_glasses_str)
 			M.update_inv_glasses()
-		if (slot_gloves)
+		if (slot_gloves_str)
 			M.update_inv_gloves()
-		if (slot_head)
+		if (slot_head_str)
 			M.update_inv_head()
-		if (slot_shoes)
+		if (slot_shoes_str)
 			M.update_inv_shoes()
-		if (slot_wear_suit)
+		if (slot_wear_suit_str)
 			M.update_inv_wear_suit()
-		if (slot_w_uniform)
+		if (slot_w_uniform_str)
 			M.update_inv_w_uniform()
-		if (slot_l_store)
+		if (slot_pants_str)
+			M.update_inv_pants()
+		if (slot_l_store_str)
 			M.update_inv_pockets()
-		if (slot_r_store)
+		if (slot_r_store_str)
 			M.update_inv_pockets()
-		if (slot_s_store)
+		if (slot_s_store_str)
 			M.update_inv_s_store()
-		if (slot_wrists)
+		if (slot_wrists_str)
 			M.update_inv_wrists()
 
 // Attacks mobs that are adjacent to the target and user.
@@ -1134,22 +1255,13 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	set category = "Object"
 	set src in view(1)
 
-	if(use_check_and_message(usr))
-		return
-	if(!iscarbon(usr) || istype(usr, /mob/living/carbon/brain))
-		to_chat(usr, SPAN_WARNING("You can't pick things up!"))
+	if(use_check_and_message(usr) || !ishuman(usr) || !isturf(loc) || !simulated)
 		return
 	if(anchored)
-		to_chat(usr, SPAN_WARNING("You can't pick that up!"))
+		to_chat(usr, SPAN_WARNING("\The [src] won't budge."))
 		return
-	if(!usr.hand && usr.r_hand)
-		to_chat(usr, SPAN_WARNING("Your right hand is full."))
-		return
-	if(usr.hand && usr.l_hand)
-		to_chat(usr, SPAN_WARNING("Your left hand is full."))
-		return
-	if(!isturf(loc))
-		to_chat(usr, SPAN_WARNING("You can't pick that up!"))
+	if(!usr.get_empty_hand_slot())
+		to_chat(usr, SPAN_WARNING("Your hands are full."))
 		return
 	usr.UnarmedAttack(src)
 
@@ -1249,7 +1361,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	return
 
 // this gets called when the item gets chucked by the vending machine
-/obj/item/proc/vendor_action(var/obj/machinery/vending/V)
+/obj/item/proc/vendor_action(var/obj/structure/machinery/vending/V)
 	return
 
 /obj/item/proc/set_initial_maptext()
@@ -1266,6 +1378,8 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 /obj/item/throw_at()
 	..()
 	in_inventory = FALSE
+	if(is_destroyed())
+		update_destroyed_icon(FALSE)
 	if(item_flags & ITEM_FLAG_HELD_MAP_TEXT)
 		check_maptext()
 
@@ -1300,7 +1414,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	return FALSE
 
 /obj/item/proc/get_belt_overlay() //Returns the icon used for overlaying the object on a belt
-	return mutable_appearance('icons/obj/clothing/belt_overlays.dmi', icon_state)
+	return mutable_appearance('icons/obj/item/clothing/belts/belt_overlays.dmi', icon_state)
 
 /obj/item/proc/get_ear_examine_text(var/mob/user, var/ear_text = "left")
 	return "on [user.get_pronoun("his")] [ear_text] ear"
@@ -1330,10 +1444,10 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	. = ..()
 	if(in_inventory || in_storage)
 		var/mob/user = usr
-		if(!(user.client.prefs.toggles_secondary & HIDE_ITEM_TOOLTIPS))
-			tip_timer = addtimer(CALLBACK(src, PROC_REF(openTip), location, control, params, user), 8, TIMER_STOPPABLE)
 		if(QDELETED(src))
 			return
+		if(!(user.client.prefs.toggles_secondary & HIDE_ITEM_TOOLTIPS))
+			tip_timer = addtimer(CALLBACK(src, PROC_REF(openTip), location, control, params, user), 8, TIMER_STOPPABLE)
 		if(!(user.client.prefs.toggles_secondary & SEE_ITEM_OUTLINES))
 			return
 		var/mob/living/L = user

@@ -45,7 +45,9 @@
 
 /obj/item/card/id/syndicate/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
-	unset_registered_user(registered_user)
+	if(registered_user)
+		UnregisterSignal(registered_user, COMSIG_QDELETING)
+		registered_user = null
 	return ..()
 
 /obj/item/card/id/syndicate/process()
@@ -75,7 +77,7 @@
 	if(!registered_user && register_user(user))
 		to_chat(user, SPAN_NOTICE("The microscanner marks you as its owner, preventing others from accessing its internals."))
 	if(registered_user == user)
-		switch(alert("Would you like edit the ID, or show it?","Show or Edit?", "Edit","Show"))
+		switch(tgui_alert(usr, "Would you like edit the ID, or show it?", "Show or Edit?", list("Edit", "Show")))
 			if("Edit")
 				ui_interact(user)
 			if("Show")
@@ -177,8 +179,11 @@
 			if(!isnull(newName))
 				if(newName == "")
 					newName = initial(name)
+					registered_name = initial(registered_name)
 				else
 					name = newName
+					registered_name = newName
+					update_name()
 				to_chat(user, SPAN_NOTICE("Name has been set to '[name]'."))
 		if("setAge")
 			var/newAge = params["age"]

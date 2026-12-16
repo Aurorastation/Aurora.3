@@ -27,7 +27,7 @@
 				return
 
 			if(!ROUND_IS_STARTED)
-				alert("The game hasn't started yet!")
+				tgui_alert(usr, "The game hasn't started yet!")
 				return
 
 			var/mob/M = locate(params["traitor_panel"])
@@ -58,7 +58,7 @@
 
 /datum/tgui_module/moderator/shared/check_antagonists/ui_interact(mob/user, datum/tgui/ui)
 	if (!SSticker || SSticker.current_state < GAME_STATE_PLAYING)
-		alert(user, "The game hasn't started yet!")
+		tgui_alert(user, "The game hasn't started yet!")
 		return
 
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -139,7 +139,7 @@
 /datum/tgui_module/moderator/shared/player_panel/ui_interact(mob/user, var/datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "PlayerPanel", "Player Panel", 800, 600)
+		ui = new(user, src, "PlayerPanel", "Player Panel", 1080, 720)
 		ui.open()
 
 /datum/tgui_module/moderator/shared/player_panel/ui_data(mob/user)

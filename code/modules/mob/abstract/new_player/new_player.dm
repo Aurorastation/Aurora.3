@@ -35,7 +35,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 			stack_trace("The map is supposedly loaded, but GLOB.lobby_mobs_location is not set, unable to move the lobby mob!")
 			return
 
-		addtimer(CALLBACK(src, PROC_REF(attempt_moving_new_player_on_marker_turf)), 5 SECONDS)
+		addtimer(CALLBACK(src, PROC_REF(attempt_moving_new_player_on_marker_turf)), 5 SECONDS, TIMER_STOPPABLE | TIMER_DELETE_ME)
 
 /mob/abstract/new_player/Destroy()
 	QDEL_NULL(late_choices_ui)
@@ -101,10 +101,10 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		if(SSticker.current_state <= GAME_STATE_PREGAME) // Make sure we don't ready up after the round has started
 			// Cannot join without a saved character, if we're on SQL saves.
 			if (GLOB.config.sql_saves && !client.prefs.current_character)
-				alert(src, "You have not saved your character yet. Please do so before readying up.")
+				tgui_alert(src, "You have not saved your character yet. Please do so before readying up.")
 				return
 			if(client.unacked_warning_count > 0)
-				alert(src, "You can not ready up, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
+				tgui_alert(src, "You can not ready up, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
 				return
 
 			var/new_ready_state = text2num(href_list["ready"])
@@ -129,7 +129,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 
 		// Cannot join without a saved character, if we're on SQL saves.
 		if (GLOB.config.sql_saves && !client.prefs.current_character)
-			alert(src, "You have not saved your character yet. Please do so before attempting to join.")
+			tgui_alert(src, "You have not saved your character yet. Please do so before attempting to join.")
 			return
 
 		if(!check_rights(R_ADMIN, 0))
@@ -163,7 +163,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 			return
 
 		if(client.unacked_warning_count > 0)
-			alert(usr, "You can not join the game, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
+			tgui_alert(usr, "You can not join the game, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
 			return
 
 		var/datum/species/S = GLOB.all_species[client.prefs.species]
@@ -242,36 +242,33 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 
 /mob/abstract/new_player/proc/IsJobAvailable(rank)
 	var/datum/job/job = SSjobs.GetJob(rank)
-	if (!job)
-		return FALSE
-	if (!job.is_position_available())
-		return FALSE
-	if (jobban_isbanned(src,rank))
+		// Check if the job is open in-round.
+	if (!job || !job.is_position_available() \
+			/* check for job bans */\
+		|| jobban_isbanned(src,rank) \
+			/* check for species blacklists */\
+		|| (job.blacklisted_species && (GLOB.all_species[client.prefs.species].name in job.blacklisted_species)) \
+			/* check for citizenship restrictions */\
+		|| job.blacklisted_citizenship && (astype(SSrecords.citizenships[client.prefs.citizenship], /datum/citizenship).name in job.blacklisted_citizenship))
 		return FALSE
 
-	if(job.blacklisted_species) // check for restricted species
-		var/datum/species/S = GLOB.all_species[client.prefs.species]
-		if(S.name in job.blacklisted_species)
-			return FALSE
-
-	if(job.blacklisted_citizenship)
-		var/datum/citizenship/C = SSrecords.citizenships[client.prefs.citizenship]
-		if(C.name in job.blacklisted_citizenship)
-			return FALSE
-
+	// Checks for faction requirements.
 	var/datum/faction/faction = SSjobs.name_factions[client.prefs.faction] || SSjobs.default_faction
 	var/list/faction_allowed_roles = unpacklist(faction.allowed_role_types)
-	if (!(job.type in faction_allowed_roles))
+	if (!(job.type in faction_allowed_roles) \
+		|| !faction.can_select(client.prefs,src) \
+		|| !(client.prefs.GetPlayerAltTitle(job) in client.prefs.GetValidTitles(job)))
 		return FALSE
 
-	if(!faction.can_select(client.prefs,src))
+	if(job.get_disability_restriction(client.prefs))
 		return FALSE
 
-	if(!(client.prefs.GetPlayerAltTitle(job) in client.prefs.GetValidTitles(job))) // does age/species check for us!
-		return FALSE
+	// Checks for skill requirements.
+	for (var/key,value in job.skill_requirements)
+		if (key && client.prefs.skills[key] < value)
+			return FALSE
 
 	return TRUE
-
 
 /mob/abstract/new_player/proc/AttemptLateSpawn(rank,var/spawning_at)
 	if(src != usr)
@@ -283,7 +280,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		to_chat(usr, SPAN_NOTICE("There is an administrative lock on entering the game!"))
 		return 0
 	if(GLOB.config.sql_saves && !client.prefs.current_character)
-		alert(usr, "You have not saved your character yet. Please do so before attempting to join.")
+		tgui_alert(usr, "You have not saved your character yet. Please do so before attempting to join.")
 		return 0
 	if(!IsJobAvailable(rank))
 		to_chat(usr, SPAN_NOTICE("[rank] is not available. Please try another."))
@@ -292,10 +289,9 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		to_chat(usr, SPAN_NOTICE("Spawn location [spawning_at] invalid for [SSatlas.current_map]. Defaulting to [SSatlas.current_map.default_spawn]."))
 		spawning_at = SSatlas.current_map.default_spawn
 
-	spawning = 1
-	close_spawn_windows()
-
-	SSjobs.AssignRole(src, rank, 1)
+	if(!SSjobs.AssignRole(src, rank, TRUE))
+		to_chat(src, SPAN_NOTICE("[rank] is not available. Please try another."))
+		return FALSE
 
 	var/mob/living/character = create_character()	//creates the human and transfers vars and mind
 
@@ -303,6 +299,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 	SSjobs.EquipAugments(character, character.client.prefs)
 	character = SSjobs.EquipRank(character, rank, TRUE, spawning_at)					//equips the human
 	equip_custom_items(character, body_only = FALSE) // Equips all other custom items.
+	character.client.prefs.apply_quirks(character)
 
 	// AIs don't need a spawnpoint, they must spawn at an empty core
 	if(character.mind.assigned_role == "AI")
@@ -411,13 +408,6 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 	new_character.dna.b_type = client.prefs.b_type
 	new_character.sync_organ_dna()
 	new_character.fixblood() // now that dna is set
-	if(client.prefs.disabilities & NEARSIGHTED)
-		// Set defer to 1 if you add more crap here so it only recalculates struc_enzymes once. - N3X
-		new_character.dna.SetSEState(GLASSESBLOCK,1,0)
-
-	// And uncomment this, too.
-	//new_character.dna.UpdateSE()
-
 	// Do the initial caching of the player's body icons.
 	new_character.force_update_limbs()
 	new_character.update_eyes()
@@ -436,6 +426,9 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 
 /mob/abstract/new_player/Move()
 	return TRUE
+
+/mob/abstract/new_player/hear_message(datum/say_message/msg)
+	return FALSE
 
 /mob/abstract/new_player/proc/close_spawn_windows()
 	src << browse(null, "window=playersetup") //closes the player setup window
@@ -471,14 +464,8 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 /mob/abstract/new_player/is_ready()
 	return ready && ..()
 
-/mob/abstract/new_player/hear_say(var/message, var/verb = "says", var/datum/language/language = null, var/alt_name = "",var/italics = 0, var/mob/speaker = null)
-	return
-
-/mob/abstract/new_player/hear_radio(var/message, var/verb="says", var/datum/language/language=null, var/part_a, var/part_b, var/part_c, var/mob/speaker = null, var/hard_to_hear = 0)
-	return
-
 /mob/abstract/new_player/MayRespawn()
 	return 1
 
-/mob/abstract/new_player/show_message(msg, type, alt, alt_type)
+/mob/abstract/new_player/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	return

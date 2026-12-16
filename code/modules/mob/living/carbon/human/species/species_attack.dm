@@ -7,6 +7,7 @@
 	edge = TRUE
 	damage = 5
 	attack_name = "sharp bite"
+	attack_effect = ATTACK_EFFECT_BITE
 
 /datum/unarmed_attack/diona
 	attack_verb = list("lashed", "bludgeoned")
@@ -28,6 +29,7 @@
 	edge = TRUE
 	damage = 5
 	attack_name = "claws"
+	attack_effect = ATTACK_EFFECT_CLAW
 
 /datum/unarmed_attack/claws/show_attack(var/mob/living/carbon/human/user, var/mob/living/carbon/human/target, var/zone, var/attack_damage)
 	var/obj/item/organ/external/affecting = target.get_organ(zone)
@@ -72,6 +74,12 @@
 	shredding = TRUE
 	attack_name = "strong claws"
 
+/datum/unarmed_attack/claws/strongunathi
+	attack_verb = list("slashed")
+	damage = 10
+	attack_name = "unathi claws"
+	sparring_variant_type = /datum/unarmed_attack/pain_strike/heavy // unathi have heavier pain hits in this mode
+
 /datum/unarmed_attack/claws/strong/zombie
 	attack_verb = list("mauled", "slashed", "gored", "stabbed")
 	desc = "These claws are armor-piercing and do a good amount of damage, but do not infect! Use these if you need to take someone with heavy armor down."
@@ -82,6 +90,11 @@
 	attack_verb = list("mauled")
 	damage = 10
 	shredding = TRUE
+	attack_name = "strong bite"
+
+/datum/unarmed_attack/bite/strongunathi
+	attack_verb = list("mauled")
+	damage = 10
 	attack_name = "strong bite"
 
 /datum/unarmed_attack/slime_glomp
@@ -107,39 +120,41 @@
 	playsound(user.loc, attack_sound, 25, 1, -1)
 
 /datum/unarmed_attack/punch/ipc
-	damage = 3
+	damage = 7
 
 /datum/unarmed_attack/kick/ipc
-	damage = 3
+	damage = 7
 
 /datum/unarmed_attack/stomp/ipc
-	damage = 3
+	damage = 7
 
 /datum/unarmed_attack/industrial
 	attack_verb = list("pulverized", "crushed", "pounded")
 	attack_noun = list("heavy fist")
 	desc = "Beat your opponent to death like you're a trash compactor and they're a piece of discarded Go-Go Gwok packaging! Murder has never been so efficient!"
-	damage = 7
+	damage = 13
 	attack_sound = 'sound/weapons/smash.ogg'
 	attack_name = "heavy fist"
 	shredding = TRUE
 	sparring_variant_type = /datum/unarmed_attack/pain_strike/heavy
+	attack_effect = ATTACK_EFFECT_SMASH
 
 /datum/unarmed_attack/industrial/heavy
-	damage = 9
+	damage = 15
 
 /datum/unarmed_attack/industrial/xion
-	damage = 5
+	damage = 10
 	shredding = 0
 
 /datum/unarmed_attack/terminator
 	attack_verb = list("pulverized", "crushed", "pounded")
 	attack_noun = list("power fist")
 	desc = "Hunt down your foes and shove your arm straight through their torso with your highly advanced power fist! You are built to kill, show the world!"
-	damage = 12
+	damage = 20
 	attack_sound = 'sound/weapons/beartrap_shut.ogg'
 	attack_name = "power fist"
 	shredding = TRUE
+	attack_effect = ATTACK_EFFECT_SMASH
 
 /datum/unarmed_attack/terminator/apply_effects(var/mob/living/carbon/human/user,var/mob/living/carbon/human/target,var/armor,var/attack_damage,var/zone)
 	..()
@@ -225,6 +240,7 @@
 	attack_sound = 'sound/weapons/heavysmash.ogg'
 	attack_name = "crushing fist"
 	shredding = TRUE
+	attack_effect = ATTACK_EFFECT_SMASH
 
 /datum/unarmed_attack/shocking
 	attack_verb = list("prodded", "touched")
@@ -265,6 +281,7 @@
 	attack_door = 20
 	crowbar_door = TRUE
 	sparring_variant_type = /datum/unarmed_attack/pain_strike/heavy
+	attack_effect = ATTACK_EFFECT_SMASH
 
 /datum/unarmed_attack/vaurca_bulwark/apply_effects(var/mob/living/carbon/human/user,var/mob/living/carbon/human/target,var/armor,var/zone)
 	..()
@@ -290,6 +307,7 @@
 	attack_sound = 'sound/weapons/beartrap_shut.ogg'
 	attack_name = "industrial claw"
 	shredding = TRUE
+	attack_effect = ATTACK_EFFECT_SMASH
 
 /datum/unarmed_attack/tesla_body/apply_effects(var/mob/living/carbon/human/user,var/mob/living/carbon/human/target,var/armor,var/attack_damage,var/zone)
 	..()

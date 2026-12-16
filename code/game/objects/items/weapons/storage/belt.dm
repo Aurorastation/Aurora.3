@@ -1,9 +1,9 @@
 /obj/item/storage/belt
 	name = "belt"
 	desc = "Can hold various things."
-	icon = 'icons/obj/clothing/belts.dmi'
+	icon = 'icons/obj/item/clothing/belts/belt.dmi'
 	icon_state = "utilitybelt"
-	item_state = "utility"
+	item_state = "utilitybelt"
 	force = 2
 	storage_slots = 7
 	max_w_class = WEIGHT_CLASS_NORMAL
@@ -12,6 +12,7 @@
 	attack_verb = list("whipped", "lashed", "disciplined")
 	drop_sound = 'sound/items/drop/toolbelt.ogg'
 	pickup_sound = 'sound/items/pickup/toolbelt.ogg'
+	contained_sprite = TRUE
 	var/flipped = FALSE
 	var/show_above_suit = FALSE
 	var/content_overlays = FALSE //If this is true, the belt will gain overlays based on what it's holding
@@ -88,7 +89,7 @@
 	name = "tool belt"
 	desc = "A sturdy belt for holding various tools and equipment."
 	icon_state = "utilitybelt"
-	item_state = "utility"
+	item_state = "utilitybelt"
 	equip_sound = 'sound/items/equip/toolbelt.ogg'
 	can_hold = list(
 		/obj/item/crowbar,
@@ -97,38 +98,39 @@
 		/obj/item/wirecutters,
 		/obj/item/wrench,
 		/obj/item/hammer,
-		/obj/item/device/multitool,
-		/obj/item/device/flashlight,
+		/obj/item/multitool,
+		/obj/item/flashlight,
 		/obj/item/stack/cable_coil,
-		/obj/item/device/t_scanner,
-		/obj/item/device/analyzer,
+		/obj/item/t_scanner,
+		/obj/item/analyzer,
 		/obj/item/taperoll/engineering,
-		/obj/item/device/robotanalyzer,
+		/obj/item/robotanalyzer,
 		/obj/item/material/minihoe,
 		/obj/item/material/hatchet,
-		/obj/item/device/analyzer/plant_analyzer,
+		/obj/item/analyzer/plant_analyzer,
 		/obj/item/extinguisher/mini,
 		/obj/item/pipewrench,
 		/obj/item/powerdrill,
-		/obj/item/device/radio,
-		/obj/item/device/debugger,
-		/obj/item/device/eftpos,
+		/obj/item/radio,
+		/obj/item/debugger,
+		/obj/item/eftpos,
 		/obj/item/tape_roll,
-		/obj/item/device/geiger,
+		/obj/item/geiger,
 		/obj/item/clothing/gloves/yellow,
 		/obj/item/clothing/gloves/yellow/specialu,
 		/obj/item/clothing/gloves/yellow/specialt,
 		/obj/item/export_scanner,
-		/obj/item/device/price_scanner,
-		/obj/item/device/cratescanner,
-		/obj/item/device/destTagger,
-		/obj/item/device/quikpay
+		/obj/item/price_scanner,
+		/obj/item/cratescanner,
+		/obj/item/destTagger,
+		/obj/item/quikpay,
+		/obj/item/paint_sprayer
 	)
 	content_overlays = TRUE
 
 /obj/item/storage/belt/utility/ce
 	icon_state = "utilitybelt_ce"
-	item_state = "utility_ce"
+	item_state = "utilitybelt_ce"
 
 	starts_with = list(
 		/obj/item/weldingtool/largetank = 1, // industrial welding tool
@@ -157,8 +159,8 @@
 		/obj/item/crowbar = 1,
 		/obj/item/wirecutters/toolbelt = 1,
 		/obj/item/stack/cable_coil/random = 1,
-		/obj/item/device/multitool = 1,
-		/obj/item/device/radio = 1
+		/obj/item/multitool = 1,
+		/obj/item/radio = 1
 	)
 
 
@@ -169,22 +171,22 @@
 		/obj/item/weldingtool = 1,
 		/obj/item/crowbar = 1,
 		/obj/item/wirecutters = 1,
-		/obj/item/device/t_scanner = 1
+		/obj/item/t_scanner = 1
 	)
 
 /obj/item/storage/belt/utility/alt
 	desc = "A sturdy belt for holding various tools. This one eschews pouches for tight loops to hold your tools."
 	icon_state = "utilitybelt_alt"
-	item_state = "utility_alt"
+	item_state = "utilitybelt_alt"
 
 /obj/item/storage/belt/medical
 	name = "medical belt"
 	desc = "Can hold various medical equipment."
 	icon_state = "medicalbelt"
-	item_state = "medical"
+	item_state = "medicalbelt"
 	can_hold = list(
-		/obj/item/device/breath_analyzer,
-		/obj/item/device/healthanalyzer,
+		/obj/item/breath_analyzer,
+		/obj/item/healthanalyzer,
 		/obj/item/dnainjector,
 		/obj/item/reagent_containers/dropper,
 		/obj/item/reagent_containers/glass/beaker,
@@ -198,16 +200,16 @@
 		/obj/item/storage/box/fancy/cigarettes,
 		/obj/item/storage/pill_bottle,
 		/obj/item/stack/medical,
-		/obj/item/device/flashlight/pen,
+		/obj/item/flashlight/pen,
 		/obj/item/clothing/mask/surgical,
 		/obj/item/clothing/head/surgery,
 		/obj/item/clothing/gloves/latex,
 		/obj/item/reagent_containers/hypospray,
 		/obj/item/clothing/glasses/hud/health,
 		/obj/item/crowbar,
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/extinguisher/mini,
-		/obj/item/device/radio,
+		/obj/item/radio,
 		/obj/item/taperoll/medical,
 		/obj/item/storage/box/fancy/med_pouch
 		)
@@ -221,17 +223,17 @@
 		/obj/item/reagent_containers/glass/bottle/butazoline = 1,
 		/obj/item/reagent_containers/glass/bottle/dermaline = 1,
 		/obj/item/reagent_containers/glass/bottle/perconol = 1,
-		/obj/item/device/flashlight/pen = 1,
+		/obj/item/flashlight/pen = 1,
 		/obj/item/storage/box/fancy/med_pouch/trauma = 1,
 	)
 
 /obj/item/storage/belt/medical/full/inaprov
 	starts_with = list(
-		/obj/item/device/healthanalyzer = 1,
+		/obj/item/healthanalyzer = 1,
 		/obj/item/reagent_containers/hypospray/autoinjector/inaprovaline = 2,
 		/obj/item/storage/pill_bottle/inaprovaline = 1,
 		/obj/item/clothing/gloves/latex = 1,
-		/obj/item/device/flashlight/pen = 1,
+		/obj/item/flashlight/pen = 1,
 		/obj/item/storage/box/fancy/med_pouch/trauma = 1,
 	)
 
@@ -258,8 +260,8 @@
 	storage_slots = 9
 	max_storage_space = DEFAULT_BACKPACK_STORAGE
 	can_hold = list(
-		/obj/item/device/breath_analyzer,
-		/obj/item/device/healthanalyzer,
+		/obj/item/breath_analyzer,
+		/obj/item/healthanalyzer,
 		/obj/item/dnainjector,
 		/obj/item/reagent_containers/dropper,
 		/obj/item/reagent_containers/glass/beaker,
@@ -273,23 +275,23 @@
 		/obj/item/storage/box/fancy/cigarettes,
 		/obj/item/storage/pill_bottle,
 		/obj/item/stack/medical,
-		/obj/item/device/flashlight/pen,
+		/obj/item/flashlight/pen,
 		/obj/item/clothing/mask/surgical,
 		/obj/item/clothing/head/surgery,
 		/obj/item/clothing/gloves/latex,
 		/obj/item/reagent_containers/hypospray,
 		/obj/item/clothing/glasses/hud/health,
 		/obj/item/crowbar,
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/extinguisher/mini,
-		/obj/item/device/radio,
+		/obj/item/radio,
 		/obj/item/taperoll/medical,
 		/obj/item/handcuffs,
 		/obj/item/ammo_casing/shotgun,
 		/obj/item/ammo_magazine,
-		/obj/item/device/flash,
-		/obj/item/device/flashlight/maglight,
-		/obj/item/device/flashlight/flare,
+		/obj/item/flash,
+		/obj/item/flashlight/maglight,
+		/obj/item/flashlight/flare,
 		/obj/item/material/knife,
 		/obj/item/stack/telecrystal,
 		/obj/item/melee/baton,
@@ -314,12 +316,12 @@
 	name = "security belt"
 	desc = "Can hold security gear like handcuffs and flashes."
 	icon_state = "securitybelt"
-	item_state = "security"
+	item_state = "securitybelt"
 	can_hold = list(
 		/obj/item/grenade,
 		/obj/item/reagent_containers/spray/pepper,
 		/obj/item/handcuffs,
-		/obj/item/device/flash,
+		/obj/item/flash,
 		/obj/item/clothing/glasses,
 		/obj/item/ammo_casing/shotgun,
 		/obj/item/ammo_magazine,
@@ -328,29 +330,28 @@
 		/obj/item/gun/energy/taser,
 		/obj/item/flame/lighter,
 		/obj/item/clothing/glasses/hud/security,
-		/obj/item/device/flashlight/maglight,
-		/obj/item/device/flashlight/flare,
+		/obj/item/flashlight/maglight,
+		/obj/item/flashlight/flare,
 		/obj/item/modular_computer/handheld,
-		/obj/item/device/radio/headset,
-		/obj/item/device/hailer,
-		/obj/item/device/megaphone,
+		/obj/item/radio/headset,
+		/obj/item/hailer,
+		/obj/item/megaphone,
 		/obj/item/melee,
 		/obj/item/crowbar,
 		/obj/item/gun/projectile/sec,
 		/obj/item/gun/energy/repeater/pistol,
-		/obj/item/gun/energy/disruptorpistol,
 		/obj/item/taperoll/police,
 		/obj/item/material/knife/trench,
 		/obj/item/shield/energy,
 		/obj/item/shield/riot/tact,
-		/obj/item/device/holowarrant,
-		/obj/item/device/taperecorder,
-		/obj/item/device/radio,
-		/obj/item/device/laser_pointer,
-		/obj/item/device/camera,
+		/obj/item/holowarrant,
+		/obj/item/taperecorder,
+		/obj/item/radio,
+		/obj/item/laser_pointer,
+		/obj/item/camera,
 		/obj/item/clipboard,
 		/obj/item/journal/notepad,
-		/obj/item/device/breath_analyzer
+		/obj/item/breath_analyzer
 		)
 	content_overlays = TRUE
 
@@ -359,8 +360,8 @@
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/reagent_containers/spray/pepper = 1,
 		/obj/item/handcuffs = 2,
-		/obj/item/device/flash = 1,
-		/obj/item/device/holowarrant = 1
+		/obj/item/flash = 1,
+		/obj/item/holowarrant = 1
 	)
 
 /obj/item/storage/belt/security/full/alt
@@ -368,18 +369,8 @@
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/reagent_containers/spray/pepper = 1,
 		/obj/item/handcuffs = 2,
-		/obj/item/device/flash = 1,
+		/obj/item/flash = 1,
 		/obj/item/gun/energy/taser = 1,
-	)
-
-/obj/item/storage/belt/security/full/disruptor
-	starts_with = list(
-		/obj/item/melee/baton/loaded = 1,
-		/obj/item/reagent_containers/spray/pepper = 1,
-		/obj/item/handcuffs = 2,
-		/obj/item/device/flash = 1,
-		/obj/item/gun/energy/disruptorpistol = 1,
-		/obj/item/device/flashlight/flare = 1,
 	)
 
 /obj/item/storage/belt/security/full/pistol45
@@ -387,7 +378,7 @@
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/reagent_containers/spray/pepper = 1,
 		/obj/item/handcuffs = 1,
-		/obj/item/device/flash = 1,
+		/obj/item/flash = 1,
 		/obj/item/gun/projectile/sec = 1,
 		/obj/item/ammo_magazine/c45m/rubber = 2,
 	)
@@ -395,9 +386,9 @@
 /obj/item/storage/belt/security/full/investigator
 	starts_with = list(
 		/obj/item/taperoll/police = 1,
-		/obj/item/device/flash = 1,
-		/obj/item/device/camera/detective = 1,
-		/obj/item/device/taperecorder = 1
+		/obj/item/flash = 1,
+		/obj/item/camera/digital/investigator = 1,
+		/obj/item/taperecorder = 1
 	)
 
 /obj/item/storage/belt/security/vestbelt
@@ -415,17 +406,17 @@
 	item_state = "soulstonebelt"
 	storage_slots = 6
 	can_hold = list(
-		/obj/item/device/soulstone
+		/obj/item/soulstone
 		)
 
 /obj/item/storage/belt/soulstone/full
-	starts_with = list(/obj/item/device/soulstone = 6)
+	starts_with = list(/obj/item/soulstone = 6)
 
 /obj/item/storage/belt/champion
 	name = "championship belt"
 	desc = "Proves to the world that you are the strongest!"
 	icon_state = "championbelt"
-	item_state = "champion"
+	item_state = "championbelt"
 	storage_slots = 1
 	can_hold = list(
 		/obj/item/clothing/mask/luchador
@@ -451,14 +442,14 @@
 	can_hold = list(
 		/obj/item/grenade,
 		/obj/item/handcuffs,
-		/obj/item/device/flash,
+		/obj/item/flash,
 		/obj/item/clothing/glasses,
 		/obj/item/ammo_casing/shotgun,
 		/obj/item/ammo_magazine,
 		/obj/item/melee/baton,
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/modular_computer/handheld,
-		/obj/item/device/radio/headset,
+		/obj/item/radio/headset,
 		/obj/item/melee,
 		/obj/item/shield/energy,
 		/obj/item/pinpointer,
@@ -468,12 +459,12 @@
 		/obj/item/gun/energy/crossbow,
 		/obj/item/material/knife/trench,
 		/obj/item/ammo_casing/a145,
-		/obj/item/device/radio/uplink,
+		/obj/item/radio/uplink,
 		/obj/item/card/emag,
-		/obj/item/device/multitool/hacktool,
+		/obj/item/multitool/hacktool,
 		/obj/item/reagent_containers/hypospray/combat,
 		/obj/item/stack/telecrystal,
-		/obj/item/device/radio,
+		/obj/item/radio,
 		/obj/item/shield/riot/tact,
 		/obj/item/material/knife/tacknife,
 		/obj/item/cell/hydrogen
@@ -497,27 +488,27 @@
 		/obj/item/crowbar,
 		/obj/item/screwdriver,
 		/obj/item/wrench,
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/extinguisher/mini,
-		/obj/item/device/radio,
+		/obj/item/radio,
 		/obj/item/clothing/gloves,
 		/obj/item/clothing/glasses,
 		/obj/item/reagent_containers/spray,
 		/obj/item/grenade/chem_grenade,
-		/obj/item/device/lightreplacer,
+		/obj/item/lightreplacer,
 		/obj/item/soap,
 		/obj/item/storage/bag/trash,
 		/obj/item/reagent_containers/glass/rag,
 		/obj/item/gun/energy/mousegun,
-		/obj/item/device/gps,
+		/obj/item/gps,
 		/obj/item/taperoll/custodial
 	)
 
 /obj/item/storage/belt/mining
 	name = "explorer's belt"
 	desc = "A versatile chest rig, cherished by miners and hunters alike."
-	icon_state = "explorer"
-	item_state = "explorer"
+	icon_state = "explorervestbelt"
+	item_state = "explorervestbelt"
 	storage_slots = 9
 	w_class = WEIGHT_CLASS_BULKY
 	max_w_class = WEIGHT_CLASS_BULKY //Pickaxes are big.
@@ -534,13 +525,13 @@
 		/obj/item/plastique/seismic,
 		/obj/item/extraction_pack,
 		/obj/item/ore_radar,
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/stack/cable_coil,
 		/obj/item/stack/flag,
-		/obj/item/device/wormhole_jaunter,
-		/obj/item/device/analyzer,
+		/obj/item/wormhole_jaunter,
+		/obj/item/analyzer,
 		/obj/item/extinguisher/mini,
-		/obj/item/device/radio,
+		/obj/item/radio,
 		/obj/item/clothing/gloves,
 		/obj/item/clothing/glasses/material,
 		/obj/item/pickaxe,
@@ -551,7 +542,7 @@
 		/obj/item/reagent_containers/food/drinks/bottle,
 		/obj/item/stack/medical,
 		/obj/item/reagent_containers/hypospray,
-		/obj/item/device/gps,
+		/obj/item/gps,
 		/obj/item/storage/bag/ore,
 		/obj/item/reagent_containers/pill,
 		/obj/item/storage/pill_bottle,
@@ -562,9 +553,9 @@
 		/obj/item/extraction_pack,
 		/obj/item/rfd/mining,
 		/obj/item/gun/custom_ka,
-		/obj/item/device/orbital_dropper,
+		/obj/item/orbital_dropper,
 		/obj/item/ore_detector,
-		/obj/item/device/spaceflare,
+		/obj/item/spaceflare,
 		/obj/item/cell
 		)
 
@@ -573,7 +564,7 @@
 		/obj/item/crowbar = 1,
 		/obj/item/pickaxe = 1,
 		/obj/item/shovel = 1,
-		/obj/item/device/analyzer = 1,
+		/obj/item/analyzer = 1,
 		/obj/item/stack/flag/red = 1,
 		/obj/item/ore_radar = 1,
 		/obj/item/storage/bag/ore = 1,
@@ -600,12 +591,12 @@
 		/obj/item/material/hatchet,
 		/obj/item/wirecutters,
 		/obj/item/reagent_containers/spray, //includes if you ever wish to get a spraybottle full of other chemicals, Like water
-		/obj/item/device/analyzer/plant_analyzer,
+		/obj/item/analyzer/plant_analyzer,
 		/obj/item/clothing/gloves/botanic_leather,
-		/obj/item/device/radio,
+		/obj/item/radio,
 		/obj/item/crowbar,
-		/obj/item/device/analyzer,
-		/obj/item/device/t_scanner,
+		/obj/item/analyzer,
+		/obj/item/t_scanner,
 	)
 
 /obj/item/storage/belt/hydro/full
@@ -613,7 +604,7 @@
 		/obj/item/material/minihoe = 1,
 		/obj/item/material/hatchet = 1,
 		/obj/item/wirecutters/clippers = 1,
-		/obj/item/device/analyzer/plant_analyzer = 1,
+		/obj/item/analyzer/plant_analyzer = 1,
 		/obj/item/storage/bag/plants = 1
 	)
 
@@ -622,7 +613,7 @@
 	name = "advanced combat belt"
 	desc = "A very robust belt that can hold various specialized gear such as swords, grenades, shurikens, and food rations."
 	icon_state = "securitybelt"
-	item_state = "security"
+	item_state = "securitybelt"
 	storage_slots = 9
 	max_w_class = WEIGHT_CLASS_BULKY
 	max_storage_space = DEFAULT_BACKPACK_STORAGE
@@ -630,15 +621,15 @@
 	can_hold = list(
 		/obj/item/grenade,
 		/obj/item/handcuffs,
-		/obj/item/device/flash,
-		/obj/item/device/paicard,
+		/obj/item/flash,
+		/obj/item/paicard,
 		/obj/item/clothing/glasses,
 		/obj/item/ammo_casing/shotgun,
 		/obj/item/ammo_magazine,
 		/obj/item/melee/baton,
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/modular_computer/handheld,
-		/obj/item/device/radio/headset,
+		/obj/item/radio/headset,
 		/obj/item/melee,
 		/obj/item/crowbar,
 		/obj/item/screwdriver,
@@ -648,14 +639,14 @@
 		/obj/item/gun/projectile/pistol,
 		/obj/item/gun/energy/crossbow,
 		/obj/item/ammo_casing/a145,
-		/obj/item/device/radio/uplink,
+		/obj/item/radio/uplink,
 		/obj/item/card/emag,
-		/obj/item/device/multitool/hacktool,
+		/obj/item/multitool/hacktool,
 		/obj/item/reagent_containers,
 		/obj/item/stack/telecrystal,
 		/obj/item/material/sword,
 		/obj/item/material/star,
-		/obj/item/device/radio
+		/obj/item/radio
 	)
 
 /obj/item/storage/belt/fannypack

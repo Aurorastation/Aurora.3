@@ -3,6 +3,8 @@
 	var/wet_type = 0
 	var/wet_amount = 0
 	var/image/wet_overlay = null
+	/// The armor of this object, turned into an armor component.
+	var/list/armor
 
 	var/thermite = 0
 	initial_gas = list("oxygen" = MOLES_O2STANDARD, "nitrogen" = MOLES_N2STANDARD)
@@ -23,6 +25,23 @@
 	levelupdate(mapload)
 	if (!mapload)
 		updateVisibility(src)
+
+	if(maxhealth)
+		if(!health)
+			// Allows you to set dynamic health states on initialize.
+			health = maxhealth
+	if(islist(armor))
+		for(var/type in armor)
+			if(armor[type])
+				AddComponent(/datum/component/armor, armor)
+				break
+	else if(should_use_health)
+		AddComponent(/datum/component/armor, GLOB.default_object_armor, TRUE)
+
+/turf/simulated/condition_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(health < maxhealth)
+		. += get_damage_condition_hints(user, distance, is_adjacent)
 
 /turf/simulated/proc/update_dirt()
 	dirt = min(dirt+1, 101)
@@ -133,6 +152,7 @@
 	//WET_TYPE_WATER = water
 	//WET_TYPE_LUBE = lube
 	//WET_TYPE_ICE = ice
+	var/previous_wet_type = wet_type
 
 	if(!wet_type)
 		wet_type = apply_type
@@ -145,8 +165,16 @@
 	if(wet_amount <= 0)
 		wet_amount = 0 //Just in case
 
+	if(wet_overlay && previous_wet_type != wet_type)
+		CutOverlays(wet_overlay, ATOM_ICON_CACHE_PROTECTED)
+		wet_overlay = null
+
 	if(!wet_overlay)
-		wet_overlay = image('icons/effects/water.dmi',src,"wet_floor")
+		var/wet_icon_state = wet_type == WET_TYPE_LUBE ? "lubed_floor" : "wet_floor"
+		wet_overlay = image('icons/effects/water.dmi', src, wet_icon_state)
+		if(wet_type == WET_TYPE_LUBE)
+			var/singleton/reagent/lube/lube_reagent = GET_SINGLETON(/singleton/reagent/lube)
+			wet_overlay.color = lube_reagent.color
 		AddOverlays(wet_overlay, ATOM_ICON_CACHE_PROTECTED)
 
 	wet_amount += amount

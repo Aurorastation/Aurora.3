@@ -94,6 +94,10 @@
 	/// Used for mob icon generation for non-32x32 species.
 	var/icon/icon_template
 	var/mob_size	= MOB_MEDIUM
+	/// The weight of the mob. Affects if the mob can be easily lifted or not. Separate from size, as some mobs may be big but not particularly heavy.
+	var/mob_weight = MOB_WEIGHT_MEDIUM
+	/// The strength of the mob. A bonus to the checks on lifting/throwing other mobs.
+	var/mob_strength = MOB_STRENGTH_NORMAL
 	var/show_ssd = "in a deep slumber"
 	var/short_sighted
 	var/bald = 0
@@ -122,6 +126,10 @@
 	// Combat vars.
 	/// Point at which the mob will enter crit.
 	var/total_health = 200
+	/// Ratio at which the mob will stop autohealing a wound. For brute damage.
+	var/autoheal_brute_ratio = 0.5
+	/// Ratio at which the mob will stop autohealing a wound. For burn damage.
+	var/autoheal_burn_ratio = 0.5
 	/// Possible unarmed attacks that the mob will use in combat,
 	var/list/unarmed_types = list(
 		/datum/unarmed_attack,
@@ -130,7 +138,10 @@
 	/// For empty hand harm-intent attack
 	var/list/unarmed_attacks = null
 	var/standing_jump_range = 2
-	var/list/maneuvers = list(/singleton/maneuver/leap)
+	var/list/maneuvers = list(
+		/singleton/maneuver/leap,
+		/singleton/maneuver/kick
+	)
 
 	/// Pain multiplier
 	var/pain_mod =      1
@@ -148,10 +159,8 @@
 	var/flash_mod =     1
 	/// Fall damage modifier, further modified by brute damage modifier
 	var/fall_mod =      1
-	/// How easy it is to grab the species. Higher is harder to grab.
+	/// How easily this species is grabbed. Multiplied against grab upgrade cooldown.
 	var/grab_mod =      1
-	/// How easy it is for the species to resist out of a grab.
-	var/resist_mod =    1
 	/// Reagent metabolism modifier
 	var/metabolism_mod = 1
 	/// How fast this species bleeds.
@@ -174,6 +183,9 @@
 	/// The coefficient to the climbing speed of the individual = 60 SECONDS * climb_coeff
 	var/climb_coeff = 1.25
 
+	/// The species' default grab type.
+	var/grab_type = /singleton/grab/normal/passive
+
 	// Death vars.
 	var/respawn_type = CREW
 	var/meat_type = /obj/item/reagent_containers/food/snacks/meat/human
@@ -194,12 +206,12 @@
 
 	// External Organ Pain Damage
 	var/organ_low_pain_message = "<b>Your %PARTNAME% hurts.</b>"
-	var/organ_med_pain_message = "<b><font size=3>Your %PARTNAME% hurts badly!</font></b>"
-	var/organ_high_pain_message = "<b><font size=3>Your %PARTNAME% is screaming out in pain!</font></b>"
+	var/organ_med_pain_message = "<b><font size=4>Your %PARTNAME% hurts badly!</font></b>"
+	var/organ_high_pain_message = "<b><font size=5>Your %PARTNAME% is screaming out in pain!</font></b>"
 
 	var/organ_low_burn_message = SPAN_DANGER("Your %PARTNAME% burns.")
-	var/organ_med_burn_message = SPAN_DANGER("<font size=3>Your %PARTNAME% burns horribly!</font>")
-	var/organ_high_burn_message = SPAN_DANGER("<font size=4>Your %PARTNAME% feels like it's on fire!</font>")
+	var/organ_med_burn_message = SPAN_DANGER("<font size=4>Your %PARTNAME% burns horribly!</font>")
+	var/organ_high_burn_message = SPAN_DANGER("<font size=5>Your %PARTNAME% feels like it's on fire!</font>")
 
 	var/list/stutter_verbs = list("stammers", "stutters")
 
@@ -230,7 +242,7 @@
 	var/heat_level_2 = 400
 	/// Heat damage level 3 above this point
 	var/heat_level_3 = 1000
-	/// Species will gain this much temperature every second
+	/// Species will gain this much temperature (in degrees kelvin per second)
 	var/passive_temp_gain = 0
 	/// Dangerously high pressure
 	var/hazard_high_pressure = HAZARD_HIGH_PRESSURE
@@ -292,8 +304,6 @@
 	var/has_fine_manipulation = 1
 	/// The lower, the thicker the skin and better the insulation.
 	var/siemens_coefficient = 1
-	/// Native darksight distance.
-	var/darksight = 2
 	/// Various specific features.
 	var/flags = 0
 	/// Appearance/display related features.
@@ -371,6 +381,7 @@
 	/// If set, this organ is required to breathe. Defaults to BP_LUNGS if the species has them.
 	var/breathing_organ
 
+	/// Mapping of limbs/external organs to their actual path.
 	var/list/has_limbs = list(
 		BP_CHEST =  list("path" = /obj/item/organ/external/chest),
 		BP_GROIN =  list("path" = /obj/item/organ/external/groin),
@@ -384,6 +395,23 @@
 		BP_L_FOOT = list("path" = /obj/item/organ/external/foot),
 		BP_R_FOOT = list("path" = /obj/item/organ/external/foot/right)
 		)
+
+	var/natural_armor_type = /datum/component/armor/natural
+	/// An associative list of target zones (ex. BP_CHEST, BP_MOUTH) mapped to all possible keys associated. Used for non-standard organs like extra arms.
+	var/list/limb_mapping = list(
+		BP_L_ARM = list(BP_L_ARM),
+		BP_R_ARM = list(BP_R_ARM),
+		BP_L_HAND = list(BP_L_HAND),
+		BP_R_HAND = list(BP_R_HAND),
+	)
+
+	var/list/reverse_limb_mapping
+	/// Carry-only grippers: pocket-sized items, no tools, attacks, or supporting grips.
+	var/list/restricted_grasp_slots
+	/// Explicit swap pairs of slot IDs. The first pair is primary and is the fallback for unpaired grips.
+	var/list/held_item_slot_pairs = list(list(BP_L_HAND, BP_R_HAND))
+	/// The tail grip is supported by the existing lower-body organ.
+	var/has_tail_grip = FALSE
 
 	var/list/natural_armor
 
@@ -411,10 +439,9 @@
 	/// What zombie species they become
 	var/zombie_type
 	/// Default, can be used for species specific falling sounds
-	var/bodyfall_sound = /singleton/sound_category/bodyfall_sound
+	var/bodyfall_sound = SFX_BODYFALL
 	/// Same as above but for footsteps without shoes
-	var/footsound = /singleton/sound_category/blank_footsteps
-
+	var/footsound = SFX_FOOTSTEP_BLANK
 	/// Sets the base "tint" of the species' sprite, which is then adjusted by the skin tone
 	var/list/character_color_presets
 
@@ -441,6 +468,13 @@
 	/// Which species-unique robolimb types can this species take?
 	var/list/valid_prosthetics
 
+	/// Modifiers for the available skill points for this species. Assoc list of SKILL_CATEGORY to number.
+	var/list/skill_points_modifiers = list(
+		SKILL_CATEGORY_EVERYDAY = 1,
+		SKILL_CATEGORY_OCCUPATIONAL = 1,
+		SKILL_CATEGORY_COMBAT = 1
+	)
+
 	//Sleeping stuff
 	/// Does this species sleep standing up?
 	var/sleeps_upright = FALSE
@@ -453,10 +487,39 @@
 	/// The default lighting alpha of this species. Override to set innate NVGs.
 	var/default_lighting_alpha = LIGHTING_PLANE_ALPHA_VISIBLE
 
+	/// Controls whether this species spawns with a Morale Component.
+	var/has_morale = TRUE
+
+	/// A list of species components that should only EVER apply to this species. This is because some components must be removed if the species changes (imagine changing from IPC to human as a merc).
+	var/list/species_components
+
+	var/list/default_emotes = list()
+
+	// Vars used for Autohiss
+	var/has_autohiss = FALSE
+	var/list/autohiss_basic_map = null
+	var/list/autohiss_extra_map = null
+	var/list/autohiss_exempt = null
+	var/list/autohiss_basic_extend = null
+	var/list/autohiss_extra_extend = null
+	var/autohiss_extender = "..."
+	var/ignore_subsequent = FALSE
+
+	/**
+	 * The "Mass Modifier" used to set the starting mass of a player character for a given species.
+	 * This should always be written as REFERENCE_MASS_SPECIES / REFERENCE_MASS_HUMAN
+	 * This division by REFERENCE_MASS_HUMAN will be algebraically cancelled out,
+	 * when multiplied by the humanoid character's standard mass (which happens to be REFERENCE_MASS_HUMAN)
+	 *
+	 * This is a pure number ratio (kg / kg), it has no SI Units.
+	 */
+	var/mass_modifier = REFERENCE_MASS_HUMAN / REFERENCE_MASS_HUMAN
+
 /datum/species/proc/get_eyes(var/mob/living/carbon/human/H)
 	return
 
 /datum/species/New()
+	ENFORCE_POSITIVE_SPECIES_MASS(mass_modifier)
 	if(hud_type)
 		hud = new hud_type()
 	else
@@ -473,6 +536,13 @@
 	unarmed_attacks = list()
 	for(var/u_type in unarmed_types)
 		unarmed_attacks += new u_type()
+
+	reverse_limb_mapping = list()
+	for(var/limb_name in limb_mapping)
+		for(var/mapped_limb in limb_mapping[limb_name])
+			if(!reverse_limb_mapping[mapped_limb])
+				reverse_limb_mapping[mapped_limb] = list()
+			reverse_limb_mapping[mapped_limb] |= limb_name
 
 /datum/species/proc/get_station_variant()
 	return name
@@ -492,7 +562,7 @@
 
 	var/covered = 0 // Basic coverage can help.
 	for(var/obj/item/clothing/clothes in H)
-		if(H.l_hand == clothes|| H.r_hand == clothes)
+		if(H.is_holding(clothes))
 			continue
 		if((clothes.body_parts_covered & UPPER_TORSO) && (clothes.body_parts_covered & LOWER_TORSO) && !clothes.no_overheat)
 			covered = 1
@@ -532,6 +602,7 @@
 /datum/species/proc/create_organs(var/mob/living/carbon/human/H) //Handles creation of mob organs.
 	for(var/obj/item/organ/organ in H.contents)
 		if((organ in H.organs) || (organ in H.internal_organs))
+			H.drop_from_inventory(organ, null, FALSE, TRUE)
 			qdel(organ)
 
 	if(H.organs)                  H.organs.Cut()
@@ -541,7 +612,7 @@
 	if(H.bad_external_organs)     H.bad_external_organs.Cut()
 	if(H.bad_internal_organs)     H.bad_internal_organs.Cut()
 
-	var/datum/component/armor/armor_component = H.GetComponent(/datum/component/armor)
+	var/datum/component/armor/armor_component = H.GetComponent(natural_armor_type)
 	if(armor_component)
 		qdel(armor_component)
 
@@ -555,6 +626,16 @@
 		var/limb_path = organ_data["path"]
 		var/obj/item/organ/O = new limb_path(H)
 		organ_data["descriptor"] = O.name
+
+	if(has_tail_grip && tail)
+		var/obj/item/organ/external/groin/lower_body = H.organs_by_name[BP_GROIN]
+		lower_body?.register_tail_grip()
+
+	// Select after registration so limb creation order cannot leave an extra grip active.
+	var/list/starting_slots = list(BP_L_HAND) | H.get_primary_held_item_slots()
+	for(var/slot in starting_slots)
+		if(H.select_held_item_slot(slot))
+			break
 
 	for(var/organ_tag in has_organ)
 		var/organ_type = has_organ[organ_tag]
@@ -580,7 +661,10 @@
 			I.status |= ORGAN_ADV_ROBOT
 
 	if(natural_armor)
-		H.AddComponent(/datum/component/armor, natural_armor)
+		H.AddComponent(natural_armor_type, natural_armor)
+
+	if(has_morale)
+		H.LoadComponent(MORALE_COMPONENT)
 
 /datum/species/proc/tap(var/mob/living/carbon/human/H,var/mob/living/target)
 	if(H.on_fire)
@@ -603,7 +687,11 @@
 			for(var/spell/spell in H.spell_list)
 				if(istype(spell, spell_path))
 					H.remove_spell(spell)
-	return
+
+	if(length(species_components))
+		for(var/comp_type in species_components)
+			for(var/datum/component/comp in H.GetComponents(comp_type))
+				qdel(comp)
 
 /datum/species/proc/add_inherent_verbs(var/mob/living/carbon/human/H)
 	if(inherent_verbs)
@@ -616,13 +704,16 @@
 
 	return
 
-/datum/species/proc/handle_post_spawn(var/mob/living/carbon/human/H,var/kpg = 0) //Handles anything not already covered by basic species assignment. Keepgene value should only be used by genetics.
+/// Handles anything not already covered by basic species assignment. Keepgene (kpg) value should only be used by genetics.
+/datum/species/proc/handle_post_spawn(mob/living/carbon/human/H, kpg = 0)
 	add_inherent_verbs(H)
 	H.mob_bump_flag = bump_flag
 	H.mob_swap_flags = swap_flags
 	H.mob_push_flags = push_flags
 	H.pass_flags = pass_flags
 	H.mob_size = mob_size
+	H.mob_weight = mob_weight
+	H.mob_strength = mob_strength
 	H.eat_types = allowed_eat_types
 	if(!kpg)
 		if(islesserform(H))
@@ -634,6 +725,10 @@
 		H.pronouns = H.gender
 	if(has_psionics)
 		H.set_psi_rank(has_psionics)
+
+	if(length(species_components))
+		for(var/comp_type in species_components)
+			H.AddComponent(comp_type)
 
 /datum/species/proc/handle_death(var/mob/living/carbon/human/H, var/gibbed = 0) //Handles any species-specific death events (such as dionaea nymph spawns).
 	return
@@ -714,7 +809,7 @@
 	if(!H.client)//no client, no screen to update
 		return 1
 
-	H.set_fullscreen(H.eye_blind, "blind", /atom/movable/screen/fullscreen/blind)
+	H.set_fullscreen(H.eye_blind || H.eyes_are_closed(), "blind", /atom/movable/screen/fullscreen/blind)
 	H.set_fullscreen(H.stat == UNCONSCIOUS, "blackout", /atom/movable/screen/fullscreen/blackout)
 
 	if(GLOB.config.welder_vision)
@@ -915,8 +1010,8 @@
 /datum/species/proc/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
 	return
 
-/datum/species/proc/get_strip_info(var/reference)
-	return ""
+/datum/species/proc/get_strip_actions(var/mob/living/carbon/human/H)
+	return list()
 
 /datum/species/proc/get_pain_emote(var/mob/living/carbon/human/H, var/pain_power)
 	if(flags & NO_PAIN)
@@ -984,7 +1079,9 @@
 /datum/species/proc/handle_stance_damage(var/mob/living/carbon/human/H, var/damage_only = FALSE)
 	var/static/support_limbs = list(
 		BP_L_LEG = BP_R_LEG,
-		BP_L_FOOT = BP_R_FOOT
+		BP_L_FOOT = BP_R_FOOT,
+		BP_R_LEG = BP_L_LEG,
+		BP_R_FOOT = BP_L_FOOT
 	)
 
 	var/has_opposite_limb = FALSE
@@ -1013,7 +1110,7 @@
 	// One cane mitigates a broken leg+foot, or a missing foot.
 	// No double caning allowed, sorry. Canes also don't work if you're missing a functioning pair of feet or legs.
 	if(has_opposite_limb)
-		var/obj/item/cane/C = H.get_type_in_hands(/obj/item/cane)
+		var/obj/item/cane/C = H.get_held_type(/obj/item/cane)
 		if(C?.can_support)
 			stance_damage -=2
 
@@ -1029,6 +1126,7 @@
 	return human.stamina > (human.max_stamina / 10)
 
 /datum/species/proc/drain_stamina(var/mob/living/carbon/human/human, var/stamina_cost)
+	SEND_SIGNAL(human, COMSIG_STAMINA_DRAIN_MODIFIERS, &stamina_cost)
 	human.stamina -= stamina_cost
 	human.hud_used.move_intent.update_move_icon(human)
 
@@ -1053,3 +1151,34 @@
  */
 /datum/species/proc/sleep_examine_msg(var/mob/M)
 	return SPAN_NOTICE("[M.get_pronoun("He")] appears to be fast asleep.\n")
+
+/**
+ * This proc is used to override speech checks for human mobs.
+ * If it returns FALSE, the mob will not be able to speak.
+ * Make sure to give the user the relevant error message in the override.
+ */
+/datum/species/proc/can_speak(mob/living/carbon/human/speaker, datum/language/speaking, message)
+	return TRUE
+
+/**
+ * This proc handles the species temperature regulation. By default, it just adds `passive_temp_gain` to the human's bodytemperature.
+ * Can be overridden for more complex calculations.
+ */
+
+/datum/species/proc/handle_temperature_regulation(mob/living/carbon/human/human, seconds_per_tick)
+	human.bodytemperature += passive_temp_gain * seconds_per_tick
+
+/**
+ * Gets a modifier for a skill category based on the character age or other species things.
+ * Must return a list with all three skill categories to a modifier (example: list(SKILL_CATEGORY_EVERYDAY = 1.5) )
+ */
+/datum/species/proc/modify_skill_points(singleton/skill_category/skill_category, age)
+	var/list/skill_age_modifiers = list(
+		SKILL_CATEGORY_EVERYDAY = 1,
+		SKILL_CATEGORY_OCCUPATIONAL = 1,
+		SKILL_CATEGORY_COMBAT = 1
+	)
+	return skill_age_modifiers
+
+/datum/species/proc/get_limb_from_zone(var/limb)
+	. = length(LAZYACCESS(limb_mapping, limb)) ? pick(limb_mapping[limb]) : limb

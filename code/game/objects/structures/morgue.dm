@@ -75,6 +75,7 @@
 	return
 
 /obj/structure/morgue/attack_hand(mob/user)
+	. = ..()
 	if(connected && !locked)
 		for(var/atom/movable/A in connected.loc)
 			if(!A.anchored)
@@ -93,7 +94,7 @@
 	else return ..()
 
 /obj/structure/morgue/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.ispen())
+	if(attacking_item.tool_behaviour == TOOL_PEN)
 		var/t = tgui_input_text(user, "What would you like the label to be?", "Morgue", "", MAX_NAME_LEN)
 		if(user.get_active_hand() != attacking_item)
 			return
@@ -155,6 +156,7 @@
 	return ..()
 
 /obj/structure/m_tray/attack_hand(mob/user)
+	. = ..()
 	if(connected)
 		for(var/atom/movable/A in src.loc)
 			if(!A.anchored)
@@ -176,7 +178,7 @@
 		return
 	O.forceMove(src.loc)
 	if(user != O)
-		user.visible_message(SPAN_DANGER("<b>[user]</b> stuffs \the [O] into \the [src]!"), SPAN_NOTICE("You stuff \the [O] into \the [src]."), range = 3)
+		user.visible_message(SPAN_DANGER("<b>[user]</b> stuffs \the [O] into \the [src]!"), SPAN_NOTICE("You stuff \the [O] into \the [src]."), vision_distance = 3)
 	add_fingerprint(user)
 	return
 /*
@@ -211,7 +213,7 @@
 		icon_state = "crema_active"
 		set_light(3, 1, LIGHT_COLOR_FIRE)
 		return
-	for(var/obj/machinery/button/switch/crematorium/C in range(3, src))
+	for(var/obj/structure/machinery/button/switch/crematorium/C in range(3, src))
 		C.active = FALSE
 		C.update_icon()
 	if(connected)
@@ -236,7 +238,7 @@
 	locked = TRUE
 
 	if(contents.len <= 0)
-		src.audible_message(SPAN_WARNING("You hear a hollow crackle."), 1)
+		src.audible_message(SPAN_WARNING("You hear a hollow crackle."), deaf_message = 1, audible_message_flags = LOCAL_MESSAGE)
 		flick("crema_empty", src)
 		set_light(3, 1, LIGHT_COLOR_FIRE)
 		sleep(4)
@@ -251,7 +253,7 @@
 			locked = initial(locked)
 			update_icon()
 			return
-		src.audible_message(SPAN_WARNING("You hear a roar as \the [src] activates."), 1)
+		src.audible_message(SPAN_WARNING("You hear a roar as \the [src] activates."), deaf_message = 1, audible_message_flags = LOCAL_MESSAGE)
 		flick("crema_start", src)
 		update_icon()
 		var/desperation = 0
@@ -342,14 +344,14 @@
  * Crematorium switch
  */
 
-/obj/machinery/button/switch/crematorium
+/obj/structure/machinery/button/switch/crematorium
 	name = "crematorium igniter"
 	desc = "Burn baby burn!"
-	req_access = list(ACCESS_CREMATORIUM)
+	req_access = list(/datum/access/horizon/crematorium::id)
 	id = 1
 	var/cremate_dir // something for mappers, setting will make a crematorium in one step in this direction toggle
 
-/obj/machinery/button/switch/crematorium/attack_hand(mob/user)
+/obj/structure/machinery/button/switch/crematorium/attack_hand(mob/user)
 	..()
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied."))

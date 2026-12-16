@@ -9,7 +9,7 @@
 	contained_sprite = 1
 	obj_flags =  OBJ_FLAG_CONDUCTABLE
 	slot_flags = SLOT_BELT
-	matter = list(DEFAULT_WALL_MATERIAL = 2000)
+	matter = list(MATERIAL_STEEL = 2000)
 	w_class = WEIGHT_CLASS_NORMAL
 	origin_tech = list(TECH_MATERIAL = 2,TECH_ENGINEERING = 2)
 
@@ -18,7 +18,6 @@
 	burst_delay = 2	//delay between shots, if firing in bursts
 	move_delay = 1
 	fire_sound = 'sound/weapons/kinetic_accel.ogg'
-	fire_sound_text = "blast"
 	recoil = 0
 	suppressed = FALSE
 	muzzle_flash = 3
@@ -34,6 +33,7 @@
 
 	sel_mode = 1 //index of the currently selected mode
 	firemodes = list()
+	has_unique_gun_action = TRUE
 
 	//wielding information
 	fire_delay_wielded = 0
@@ -97,6 +97,17 @@
 	if(installed_cell)
 		. += "It has <b>[get_ammo()]</b> shots remaining."
 
+/obj/item/gun/custom_ka/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	if(istype(installed_cell, /obj/item/custom_ka_upgrade/cells/loader))
+		. += installed_cell.mechanics_hints(user, distance, is_adjacent)
+	if(installed_cell && installed_barrel)
+		. += "Each shot requires [cost_increase] charge. The installed cell holds up to [cell_increase] charge."
+		if(cost_increase > cell_increase)
+			. += "The installed cell cannot store enough charge to power this converter."
+		if(capacity_increase < 0)
+			. += "The installed components exceed this frame's capacity. Use a frame with more component capacity or less demanding components."
+
 /obj/item/gun/custom_ka/get_ammo()
 	if(!installed_cell || !installed_cell.stored_charge)
 		return 0
@@ -113,13 +124,16 @@
 	is_emped = TRUE
 	return TRUE
 
-/obj/item/gun/custom_ka/Fire(atom/target, mob/living/user, clickparams, pointblank=0, reflex=0)
+/obj/item/gun/custom_ka/pre_fire(atom/target, mob/living/user, clickparams, pointblank=0, reflex=0, atom/controller)
+
+	if(!user)
+		return ..()
 
 	if(require_wield && !wielded)
 		to_chat(user,SPAN_WARNING("\The [src] is too heavy to fire with one hand!"))
 		return
 
-	if(!fire_checks(target,user,clickparams,pointblank,reflex))
+	if(!..())
 		return
 
 	//Custom fire checks
@@ -191,34 +205,15 @@
 				explosion(get_turf(src.loc), 0, 1, 2, 4)
 				qdel(src)
 
-	//actually attempt to shoot
-	var/turf/targloc = get_turf(target) //cache this in case target gets deleted during shooting, e.g. if it was a securitron that got destroyed.
-	for(var/i in 1 to burst)
-		var/obj/projectile = consume_next_projectile(user)
-		if(!projectile)
-			handle_click_empty(user)
-			break
+	return !QDELETED(src)
 
-		var/acc = burst_accuracy[min(i, burst_accuracy.len)]
-		var/disp = dispersion[min(i, dispersion.len)]
-		process_accuracy(projectile, user, target, acc, disp)
+// Keep the accelerator's existing single-gun handling while sharing the shot loop.
+/obj/item/gun/custom_ka/process_fire(atom/target, mob/living/user, clickparams, pointblank=0, reflex=0, accuracy_decrease=0, is_offhand=FALSE, atom/controller)
+	return ..(target, user, clickparams, pointblank, reflex, 0, TRUE, controller)
 
-		if(pointblank)
-			process_point_blank(projectile, user, target)
-
-		if(process_projectile(projectile, user, target, user.zone_sel.selecting, clickparams))
-			handle_post_fire(user, target, pointblank, reflex, i == burst)
-			update_icon()
-
-		if(i < burst)
-			sleep(burst_delay)
-
-		if(!(target && target.loc))
-			target = targloc
-			pointblank = 0
-
-	update_held_icon()
-	//update timing
+/obj/item/gun/custom_ka/finish_fire(mob/living/user)
+	if(!user)
+		return ..()
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
 	user.setMoveCooldown(move_delay)
 	next_fire_time = world.time + fire_delay
@@ -241,7 +236,7 @@
 
 	if(T)
 		var/datum/gas_mixture/environment = T.return_air()
-		var/pressure = (environment)? environment.return_pressure() : 0
+		var/pressure = SAFE_XGM_PRESSURE(environment)
 		if(ispath(installed_barrel.projectile_type, /obj/projectile/kinetic))
 			var/obj/projectile/kinetic/shot_projectile = new installed_barrel.projectile_type(get_turf(src))
 			shot_projectile.damage = damage_increase
@@ -277,8 +272,8 @@
 	queue_icon_update()
 
 /obj/item/gun/custom_ka/Destroy()
-	. = ..()
 	STOP_PROCESSING(SSprocessing, src)
+	return ..()
 
 /obj/item/gun/custom_ka/process()
 	if(installed_cell)
@@ -408,7 +403,7 @@
 		to_chat(user,"You label \the [name] as \"[custom_name]\"")
 		update_icon()
 		return TRUE
-	else if(attacking_item.iswrench())
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		if(installed_upgrade_chip)
 			attacking_item.play_tool_sound(get_turf(src), 50)
 			to_chat(user,"You remove \the [installed_upgrade_chip].")
@@ -567,14 +562,14 @@
 	origin_tech = list(TECH_POWER = 4,TECH_MAGNET = 4, TECH_DATA = 4)
 
 
-/obj/item/device/kinetic_analyzer
+/obj/item/kinetic_analyzer
 	name = "kinetic analyzer"
 	desc = "Analyzes the kinetic accelerator and prints useful information on it's statistics."
-	icon = 'icons/obj/item/device/kinetic_analyzer.dmi'
+	icon = 'icons/obj/item/kinetic_analyzer.dmi'
 	icon_state = "kinetic_analyzer"
 
 
-/obj/item/device/kinetic_analyzer/afterattack(var/atom/target, var/mob/living/user, proximity, params)
+/obj/item/kinetic_analyzer/afterattack(var/atom/target, var/mob/living/user, proximity, params)
 
 	user.visible_message(
 		SPAN_WARNING("\The [user] scans \the [target] with \the [src]."),

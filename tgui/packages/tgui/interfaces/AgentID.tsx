@@ -1,6 +1,12 @@
-import { BooleanLike } from '../../common/react';
+import {
+  Button,
+  Input,
+  LabeledList,
+  NumberInput,
+  Section,
+} from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
-import { Button, LabeledList, NumberInput, Input, Section } from '../components';
 import { Window } from '../layouts';
 
 export type CardData = {
@@ -16,8 +22,8 @@ export type CardData = {
   electronic_warfare: BooleanLike;
 };
 
-export const AgentID = (props, context) => {
-  const { act, data } = useBackend<CardData>(context);
+export const AgentID = (props) => {
+  const { act, data } = useBackend<CardData>();
   const {
     name,
     age,
@@ -41,8 +47,7 @@ export const AgentID = (props, context) => {
                 value={data.name}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) => act('setName', { name: value })}
+                onBlur={(value) => act('setName', { name: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Age">
@@ -52,7 +57,7 @@ export const AgentID = (props, context) => {
                 minValue={1}
                 color="white"
                 unit="years"
-                onChange={(e, value) => act('setAge', { age: value })}
+                onChange={(value) => act('setAge', { age: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Sex">
@@ -60,8 +65,7 @@ export const AgentID = (props, context) => {
                 value={data.sex}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) => act('setSex', { sex: value })}
+                onBlur={(value) => act('setSex', { sex: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Photo">
@@ -79,10 +83,7 @@ export const AgentID = (props, context) => {
                 value={data.blood_type}
                 placeholder="Input the desired value, then press enter."
                 width="20%"
-                strict
-                onChange={(e, value) =>
-                  act('setBloodType', { bloodtype: value })
-                }
+                onBlur={(value) => act('setBloodType', { bloodtype: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="DNA Hash">
@@ -90,8 +91,7 @@ export const AgentID = (props, context) => {
                 value={data.dna_hash}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) => act('setDNAHash', { dnahash: value })}
+                onBlur={(value) => act('setDNAHash', { dnahash: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Fingerprint Hash">
@@ -99,8 +99,7 @@ export const AgentID = (props, context) => {
                 value={data.fingerprint_hash}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) =>
+                onBlur={(value) =>
                   act('setFingerprintHash', { fingerprinthash: value })
                 }
               />
@@ -114,8 +113,7 @@ export const AgentID = (props, context) => {
                 value={data.employer_faction}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) => act('setEmployer', { employer: value })}
+                onBlur={(value) => act('setEmployer', { employer: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Assignment">
@@ -123,8 +121,7 @@ export const AgentID = (props, context) => {
                 value={data.assignment}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) =>
+                onBlur={(value) =>
                   act('setAssignment', { assignment: value })
                 }
               />
@@ -134,8 +131,7 @@ export const AgentID = (props, context) => {
                 value={data.citizenship}
                 placeholder="Input the desired value, then press enter."
                 width="100%"
-                strict
-                onChange={(e, value) =>
+                onBlur={(value) =>
                   act('setCitizenship', { citizenship: value })
                 }
               />

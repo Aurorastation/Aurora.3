@@ -1,10 +1,3 @@
-/mob/living
-	///The obj to overlay on the aim target
-	var/obj/aiming_overlay/aiming
-
-	///A list of mobs the target is being aimed at by
-	var/list/aimed_at_by
-
 /mob/verb/toggle_gun_mode()
 	set name = "Toggle Gun Mode"
 	set desc = "Begin or stop aiming."
@@ -21,7 +14,7 @@
 
 /mob/living/proc/stop_aiming(obj/item/thing, no_message = FALSE)
 	if(!aiming)
-		aiming = new(src)
+		return
 	if(thing && aiming.aiming_with != thing)
 		return
 	aiming.cancel_aiming(no_message)

@@ -6,22 +6,27 @@
 	var/list/source
 	var/label_text = ""
 
-/obj/item/sample/Initialize(var/newloc, var/atom/supplied)
+/obj/item/sample/Initialize(var/newloc, var/atom/supplied, var/preserve_evidence = FALSE, var/reconstruct_prints = FALSE, var/botch_sample = FALSE)
 	. = ..(newloc)
 	if(supplied)
-		copy_evidence(supplied)
+		copy_evidence(supplied, preserve_evidence, reconstruct_prints, botch_sample)
 		name = "[initial(name)] ([supplied.get_swab_name()])"
 		LAZYADD(source, supplied.get_swab_name())
 
-/obj/item/sample/print/Initialize(var/newloc, var/atom/supplied)
-	. = ..(newloc, supplied)
+/obj/item/sample/print/Initialize(var/newloc, var/atom/supplied, var/preserve_evidence = FALSE, var/reconstruct_prints = FALSE, var/botch_sample = FALSE)
+	. = ..(newloc, supplied, preserve_evidence, reconstruct_prints, botch_sample)
 	if(LAZYLEN(evidence))
 		icon_state = "fingerprint1"
 
-/obj/item/sample/proc/copy_evidence(var/atom/supplied)
+/obj/item/sample/proc/copy_evidence(var/atom/supplied, var/preserve_evidence = FALSE, var/reconstruct_prints = FALSE, var/botch_sample = FALSE)
 	if(supplied.suit_fibers && supplied.suit_fibers.len)
-		LAZYADD(evidence, supplied.suit_fibers.Copy())
-		supplied.suit_fibers.Cut()
+		var/list/copied_fibers = supplied.suit_fibers.Copy()
+		if(botch_sample && length(copied_fibers))
+			copied_fibers -= pick(copied_fibers)
+		if(length(copied_fibers))
+			LAZYADD(evidence, copied_fibers)
+		if(!preserve_evidence)
+			supplied.suit_fibers.Cut()
 
 /obj/item/sample/proc/merge_evidence(var/obj/item/sample/supplied, var/mob/user)
 	if(!supplied.evidence || !supplied.evidence.len)
@@ -51,7 +56,7 @@
 		if(merge_evidence(attacking_item, user))
 			qdel(attacking_item)
 		return TRUE
-	else if (attacking_item.ispen())
+	else if (attacking_item.tool_behaviour == TOOL_PEN)
 		var/tmp_label = sanitizeSafe( tgui_input_text(user, "Enter a label for [name]", "Label", label_text, MAX_NAME_LEN), MAX_NAME_LEN )
 		if(length(tmp_label) > MAX_NAME_LEN)
 			to_chat(user, SPAN_WARNING("The label can be at most [MAX_NAME_LEN] characters long."))
@@ -72,7 +77,7 @@
 /atom/proc/get_swab_name()
 	return "\the [initial(name)]"
 
-/obj/machinery/door/get_swab_name()
+/obj/structure/machinery/door/get_swab_name()
 	if(name != initial(name))
 		return "\the [initial(name)]: [name]"
 	return ..()
@@ -157,11 +162,32 @@
 		return 1
 	return 0
 
-/obj/item/sample/print/copy_evidence(var/atom/supplied)
+/obj/item/sample/print/copy_evidence(var/atom/supplied, var/preserve_evidence = FALSE, var/reconstruct_prints = FALSE, var/botch_sample = FALSE)
 	if(supplied.fingerprints && supplied.fingerprints.len)
 		for(var/print in supplied.fingerprints)
-			LAZYSET(evidence, print, supplied.fingerprints[print])
-		supplied.fingerprints.Cut()
+			var/partial = supplied.fingerprints[print]
+			if(botch_sample)
+				partial = stars(partial, rand(40, 80))
+			else if(reconstruct_prints)
+				partial = reconstruct_partial_print(print, partial, 4)
+			LAZYSET(evidence, print, partial)
+		if(!preserve_evidence)
+			supplied.fingerprints.Cut()
+
+/obj/item/sample/print/proc/reconstruct_partial_print(full_print, partial_print, max_restore = 4)
+	if(!full_print || !partial_print || full_print == partial_print)
+		return partial_print
+	var/len = min(length(full_print), length(partial_print))
+	var/restored = 0
+	var/result = ""
+	for(var/i = 1 to len)
+		var/ch = copytext(partial_print, i, i + 1)
+		if(ch == "*" && restored < max_restore)
+			result += copytext(full_print, i, i + 1)
+			restored++
+		else
+			result += ch
+	return result
 
 /obj/item/forensics/sample_kit
 	name = "fiber collection kit"
@@ -175,20 +201,43 @@
 /obj/item/forensics/sample_kit/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Click drag it onto an object to collect fiber evidence. Alternatively, click on an object with non-Help intent."
+	. += "Click an evidence bag to collect evidence from the object within it. Alternatively, using harm intent checks the evidence bag."
 
 /obj/item/forensics/sample_kit/proc/can_take_sample(var/mob/user, var/atom/supplied)
 	return (supplied.suit_fibers && supplied.suit_fibers.len)
 
-/obj/item/forensics/sample_kit/proc/take_sample(var/mob/user, var/atom/supplied)
-	var/obj/item/sample/S = new evidence_path(get_turf(user), supplied)
+/obj/item/forensics/sample_kit/proc/take_sample(var/mob/user, var/atom/supplied, var/preserve_evidence = FALSE, var/reconstruct_prints = FALSE, var/botch_sample = FALSE)
+	if(botch_sample)
+		to_chat(user, SPAN_WARNING("Your clumsy handling smudges or scatters some of the [evidence_type]s on \the [supplied]!"))
+	var/obj/item/sample/S = new evidence_path(get_turf(user), supplied, preserve_evidence, reconstruct_prints, botch_sample)
+	if(!LAZYLEN(S.evidence))
+		to_chat(user, SPAN_WARNING("You fail to recover any usable [evidence_type]s from \the [supplied]."))
+		qdel(S)
+		return
 	to_chat(user, SPAN_NOTICE("You transfer [S.evidence.len] [evidence_type]\s to \the [S]."))
 
 /obj/item/forensics/sample_kit/afterattack(var/atom/A, var/mob/user, var/proximity)
 	if(!proximity)
 		return
 	add_fingerprint(user)
+
+	// We can sample items from within an evidence bag
+	if(user.a_intent != I_HURT && istype(A, /obj/item/evidencebag))
+		var/obj/item/evidencebag/bag = A
+		if(bag.stored_item)
+			A = bag.stored_item
+
 	if(can_take_sample(user, A))
-		take_sample(user,A)
+		var/delay = 1.5 SECONDS
+		var/preserve_evidence = TRUE
+		var/reconstruct_prints = FALSE
+		var/botch_sample = FALSE
+		SEND_SIGNAL(user, COMSIG_FORENSICS_COLLECT_SAMPLE, A, &delay, &preserve_evidence, &reconstruct_prints, &botch_sample)
+		if(delay > 0 && !do_after(user, delay, A))
+			return 0
+		if(!can_take_sample(user, A))
+			return 0
+		take_sample(user, A, preserve_evidence, reconstruct_prints, botch_sample)
 		return 1
 	else
 		to_chat(user, SPAN_WARNING("You are unable to locate any [evidence_type]s on \the [A]."))
@@ -201,7 +250,7 @@
 
 /obj/item/forensics/sample_kit/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	var/mob/M = loc
-	if(ismob(M) && (M.get_active_hand() == src || M.get_inactive_hand() == src))
+	if(ismob(M) && M.is_holding(src))
 		afterattack(over, user, TRUE)
 
 /obj/item/forensics/sample_kit/powder

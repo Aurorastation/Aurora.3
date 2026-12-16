@@ -2,8 +2,7 @@
 /datum/gear/mask
 	display_name = "dust mask"
 	path = /obj/item/clothing/mask/dust
-	slot = slot_wear_mask
-	sort_category = "Masks"
+	slot = slot_wear_mask_str
 
 /datum/gear/mask/surgical
 	display_name = "surgical mask selection"
@@ -31,3 +30,9 @@
 	path = /obj/item/clothing/mask/breath/gadpathur
 	flags = GEAR_HAS_DESC_SELECTION
 	origin_restriction = list(/singleton/origin_item/origin/gadpathur)
+
+/datum/gear/mask/reade_breath_mask
+	display_name = "readic personalised oxygen mask"
+	path = /obj/item/clothing/mask/breath/reade
+	flags = GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+	origin_restriction = list(/singleton/origin_item/origin/reade)

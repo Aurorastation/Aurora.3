@@ -18,6 +18,7 @@
 	update_icon()
 
 /obj/structure/toilet/attack_hand(mob/living/user as mob)
+	. = ..()
 	if(swirlie)
 		usr.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		usr.visible_message(SPAN_DANGER("[user] slams the toilet seat onto [swirlie.name]'s head!"), SPAN_NOTICE("You slam the toilet seat onto [swirlie.name]'s head!"), "You hear reverberating porcelain.")
@@ -44,8 +45,37 @@
 /obj/structure/toilet/update_icon()
 	icon_state = "toilet[open][cistern]"
 
+/obj/structure/toilet/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/grabbed = G.grabbed
+	if(!istype(grabbed))
+		return FALSE
+
+	if(grabbed.loc != get_turf(src))
+		to_chat(user, SPAN_NOTICE("[grabbed] needs to be on the toilet."))
+		return FALSE
+
+	if(!G.has_grab_flags(GRAB_FORCE_HARM))
+		to_chat(user, "You need a stronger grip on [grabbed]!")
+		return FALSE
+
+	if(open && !swirlie)
+		user.visible_message(SPAN_DANGER("[user] starts to give [grabbed.name] a swirlie!"), SPAN_NOTICE("You start to give [grabbed.name] a swirlie!"))
+		swirlie = grabbed
+		if(do_after(user, 3 SECONDS, grabbed, do_flags = DO_UNIQUE))
+			user.visible_message(SPAN_DANGER("[user] gives [grabbed.name] a swirlie!"), SPAN_NOTICE("You give [grabbed.name] a swirlie!"), "You hear a toilet flushing.")
+			if(!grabbed.internal)
+				grabbed.adjustOxyLoss(5)
+			SSstatistics.IncrementSimpleStat("swirlies")
+			return TRUE
+		swirlie = null
+	else
+		user.visible_message(SPAN_DANGER("[user] slams [grabbed.name] into \the [src]!"), SPAN_NOTICE("You slam [grabbed.name] into \the [src]!"))
+		grabbed.adjustBruteLoss(8)
+		return TRUE
+	return FALSE
+
 /obj/structure/toilet/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.iscrowbar())
+	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
 		to_chat(user, SPAN_NOTICE("You start to [cistern ? "replace the lid on the cistern" : "lift the lid off the cistern"]."))
 		playsound(loc, 'sound/effects/stonedoor_openclose.ogg', 50, 1)
 		if(attacking_item.use_tool(src, user, 30, volume = 0))
@@ -53,32 +83,6 @@
 			cistern = !cistern
 			update_icon()
 			return
-
-	if(istype(attacking_item, /obj/item/grab))
-		usr.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-		var/obj/item/grab/G = attacking_item
-
-		if(isliving(G.affecting))
-			var/mob/living/GM = G.affecting
-
-			if(G.state>1)
-				if(!GM.loc == get_turf(src))
-					to_chat(user, SPAN_NOTICE("[GM.name] needs to be on the toilet."))
-					return
-				if(open && !swirlie)
-					user.visible_message(SPAN_DANGER("[user] starts to give [GM.name] a swirlie!"), SPAN_NOTICE("You start to give [GM.name] a swirlie!"))
-					swirlie = GM
-					if(do_after(user, 30, GM, do_flags = DO_UNIQUE))
-						user.visible_message(SPAN_DANGER("[user] gives [GM.name] a swirlie!"), SPAN_NOTICE("You give [GM.name] a swirlie!"), "You hear a toilet flushing.")
-						if(!GM.internal)
-							GM.adjustOxyLoss(5)
-						SSstatistics.IncrementSimpleStat("swirlies")
-					swirlie = null
-				else
-					user.visible_message(SPAN_DANGER("[user] slams [GM.name] into the [src]!"), SPAN_NOTICE("You slam [GM.name] into the [src]!"))
-					GM.adjustBruteLoss(8)
-			else
-				to_chat(user, SPAN_NOTICE("You need a tighter grip."))
 
 	if(cistern && !istype(user,/mob/living/silicon/robot)) //STOP PUTTING YOUR MODULES IN THE TOILET.
 		if(attacking_item.w_class > 3)
@@ -109,24 +113,25 @@
 	density = 0
 	anchored = 1
 
-/obj/structure/urinal/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/G = attacking_item
-		if(isliving(G.affecting))
-			var/mob/living/GM = G.affecting
-			if(G.state>1)
-				if(!GM.loc == get_turf(src))
-					to_chat(user, SPAN_NOTICE("[GM.name] needs to be on the urinal."))
-					return
-				user.visible_message(SPAN_DANGER("[user] slams [GM.name] into the [src]!"), SPAN_NOTICE("You slam [GM.name] into the [src]!"))
-				GM.apply_damage(8, def_zone = BP_HEAD, used_weapon = "blunt force")
-				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN * 1.5)
-			else
-				to_chat(user, SPAN_NOTICE("You need a tighter grip."))
+/obj/structure/urinal/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/grabbed = G.grabbed
+	if(!istype(grabbed))
+		return FALSE
 
+	if(!G.has_grab_flags(GRAB_FORCE_HARM))
+		to_chat(user, SPAN_NOTICE("You need a tighter grip on [user]!"))
+		return FALSE
 
+	if(grabbed.loc != get_turf(src))
+		to_chat(user, SPAN_NOTICE("[grabbed] needs to be on the urinal to do that!"))
+		return FALSE
 
-/obj/machinery/shower
+	user.visible_message(SPAN_DANGER("[user] slams [grabbed] into \the [src]!"), SPAN_NOTICE("You slam [grabbed] into \the [src]!"))
+	grabbed.apply_damage(8, def_zone = BP_HEAD, used_weapon = "blunt force")
+	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN * 1.5)
+	return TRUE
+
+/obj/structure/machinery/shower
 	name = "shower"
 	desc = "The HS-451. Installed in the 2450s by the Hygiene Division."
 	icon = 'icons/obj/watercloset.dmi'
@@ -143,13 +148,17 @@
 	var/is_washing = 0
 	var/list/temperature_settings = list("normal" = 310, "boiling" = T0C+100, "freezing" = T0C)
 	var/datum/looping_sound/showering/soundloop
+	/// The amount of time a shower will stay on before shutting itself off.
+	var/leave_on_time = 5 MINUTES
+	/// The REALTIMEOFDAY at which a shower will turn itself off.
+	VAR_PRIVATE/shut_off_time = 0
 
 /obj/structure/shower/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Left-click \the [src] to toggle it on and off."
 	. += "Use a wrench on \the [src] to adjust the temperature."
 
-/obj/machinery/shower/Initialize()
+/obj/structure/machinery/shower/Initialize()
 	. = ..()
 	create_reagents(2)
 	soundloop = new(src, FALSE)
@@ -161,7 +170,7 @@
 
 	AddElement(/datum/element/connect_loc, loc_connections)
 
-/obj/machinery/shower/Destroy()
+/obj/structure/machinery/shower/Destroy()
 	QDEL_NULL(soundloop)
 	return ..()
 
@@ -175,20 +184,23 @@
 	anchored = 1
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
-/obj/machinery/shower/attack_hand(mob/M as mob)
+/obj/structure/machinery/shower/attack_hand(mob/M as mob)
+	. = ..()
 	on = !on
 	update_icon()
 	if(on)
+		shut_off_time = leave_on_time + REALTIMEOFDAY
+		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 		if (M.loc == loc)
 			wash(M)
 			process_heat(M)
 		for (var/atom/movable/G in src.loc)
 			G.clean_blood()
 
-/obj/machinery/shower/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.type == /obj/item/device/analyzer)
+/obj/structure/machinery/shower/attackby(obj/item/attacking_item, mob/user)
+	if(attacking_item.type == /obj/item/analyzer)
 		to_chat(user, SPAN_NOTICE("The water temperature seems to be [watertemp]."))
-	if(attacking_item.iswrench())
+	if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		var/newtemp = input(user, "What setting would you like to set the temperature valve to?", "Water Temperature Valve") in temperature_settings
 		to_chat(user, SPAN_NOTICE("You begin to adjust the temperature valve with \the [attacking_item]."))
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
@@ -196,7 +208,7 @@
 			user.visible_message(SPAN_NOTICE("[user] adjusts the shower with \the [attacking_item]."), SPAN_NOTICE("You adjust the shower with \the [attacking_item]."))
 			add_fingerprint(user)
 
-/obj/machinery/shower/update_icon()	//this is terribly unreadable, but basically it makes the shower mist up
+/obj/structure/machinery/shower/update_icon()	//this is terribly unreadable, but basically it makes the shower mist up
 	ClearOverlays()					//once it's been on for a while, in addition to handling the water overlay.
 	if(mymist)
 		qdel(mymist)
@@ -221,12 +233,12 @@
 			mymist = new /obj/effect/mist(loc)
 			addtimer(CALLBACK(src, PROC_REF(clear_mist)), 250, TIMER_OVERRIDE|TIMER_UNIQUE)
 
-/obj/machinery/shower/proc/clear_mist()
+/obj/structure/machinery/shower/proc/clear_mist()
 	if (!on)
 		QDEL_NULL(mymist)
 		ismist = FALSE
 
-/obj/machinery/shower/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+/obj/structure/machinery/shower/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
 
 	if(QDELETED(arrived))
@@ -237,7 +249,7 @@
 		mobpresent += 1
 		process_heat(arrived)
 
-/obj/machinery/shower/proc/on_exit(atom/movable/gone, direction)
+/obj/structure/machinery/shower/proc/on_exit(atom/movable/gone, direction)
 	SIGNAL_HANDLER
 
 	if(QDELETED(gone))
@@ -247,7 +259,7 @@
 		mobpresent -= 1
 
 //Yes, showers are super powerful as far as washing goes.
-/obj/machinery/shower/proc/wash(atom/movable/O)
+/obj/structure/machinery/shower/proc/wash(atom/movable/O)
 	if(!on)
 		return
 
@@ -269,9 +281,12 @@
 		tile.clean_blood()
 		tile.remove_cleanables()
 
-/obj/machinery/shower/process()
+/obj/structure/machinery/shower/process()
 	if(!on)
-		return
+		return PROCESS_KILL
+	if (REALTIMEOFDAY > shut_off_time)
+		on = FALSE
+		return PROCESS_KILL
 	wash_floor()
 	if(!mobpresent)
 		return
@@ -279,7 +294,7 @@
 		wash(L) // Why was it not here before?
 		process_heat(L)
 
-/obj/machinery/shower/proc/wash_floor()
+/obj/structure/machinery/shower/proc/wash_floor()
 	if(!ismist && is_washing)
 		return
 	is_washing = 1
@@ -289,7 +304,7 @@
 	spawn(100)
 		is_washing = 0
 
-/obj/machinery/shower/proc/process_heat(mob/living/M)
+/obj/structure/machinery/shower/proc/process_heat(mob/living/M)
 	if(!on || !istype(M))
 		return
 
@@ -335,11 +350,10 @@
 		amount_per_transfer_from_this = N
 
 /obj/structure/sink/attack_hand(mob/user as mob)
+	. = ..()
 	if (ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/obj/item/organ/external/temp = H.organs_by_name[BP_R_HAND]
-		if (user.hand)
-			temp = H.organs_by_name[BP_L_HAND]
+		var/obj/item/organ/external/temp = H.get_active_hand_organ()
 		if(temp && !temp.is_usable())
 			to_chat(user, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 			return
@@ -418,7 +432,7 @@
 			var/empty_amount = RG.reagents.trans_to(src, RG.amount_per_transfer_from_this)
 			var/max_reagents = RG.reagents.maximum_volume
 			user.visible_message("<b>[user]</b> empties [empty_amount == max_reagents ? "all of \the [RG]" : "some of \the [RG]"] into \a [src].")
-			playsound(src.loc, /singleton/sound_category/generic_pour_sound, 10, 1)
+			playsound(src.loc, SFX_POUR, 10, 1)
 		return
 
 	// Filling/empying Syringes

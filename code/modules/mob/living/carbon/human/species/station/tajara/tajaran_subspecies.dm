@@ -3,28 +3,30 @@
 	name_plural = "Zhan-Khazan Tajara"
 	blurb = "The Zhan-Khazan are a race of Tajara known for their dark fur and large bulky figures. \
 	They were at one point a race of cave-and-mountain dwelling Tajara that traditionally were \
-	entrusted with physical work like mining, farming, ranching, and logging. Zhan-Khazan make \
-	up a significant amount of Tajara employed in resource gathering, construction, civil jobs \
-	such as law enforcement and even culinary work such as butchering. They experience a lot of racism \
-	from their fellow Tajara who cite their lackluster test scores, even among Tajara, and their higher \
-	crime rates."
+	entrusted with physical work like mining, farming, ranching, and logging. Zhan-Khazan today make \
+	up a significant amount of Tajara employed in blue-collar work like resource gathering, \
+	construction, and even culinary work such as butchering. Despite being no less intelligent \
+	than other Tajara, the pressure from the caste system to enter unskilled labor rarely afforded Zhan \
+	an easy path to education. Zhan-Khazan are in a transformative state in modern Tajaran society, \
+	but still deal with the many barriers from centuries of the caste system."
 	species_height = HEIGHT_CLASS_TALL
+	height_min = 160 // taj default: 145
+	height_max = 195 // taj default: 180
 
 	secondary_langs = list(LANGUAGE_SIIK_TAJR, LANGUAGE_DELVAHII)
 
-	slowdown = -0.8 //As opposed to -1 for Base tajara
-	sprint_speed_factor = 0.55 // As opposed to 0.65
+	slowdown = -0.2
+	sprint_speed_factor = 0.55
 	standing_jump_range = 2
 	stamina = 100 // As opposed to 90
-	brute_mod = 1.1 // Less Brute Damage
+	brute_mod = 1.05 // Less Brute Damage
 	ethanol_resistance = 1 // Default value
 	climb_coeff = 1.1
 
 	maneuvers = list(
-		/singleton/maneuver/leap
+		/singleton/maneuver/leap,
+		/singleton/maneuver/kick
 	)
-
-	resist_mod = 1.5 // ZHAN POWERRRRRR
 
 	cold_level_1 = 160 //RaceDefault 200 Default 260
 	cold_level_2 = 100 //RaceDefault 140 Default 200
@@ -47,25 +49,32 @@
 		/singleton/origin_item/culture/offworld_tajara/zhan
 	)
 
+	mass_modifier = REFERENCE_MASS_TAJARA_ZHAN / REFERENCE_MASS_HUMAN
+
 /datum/species/tajaran/m_sai
 	name = SPECIES_TAJARA_MSAI
 	name_plural = "M'sai Tajara"
 	blurb = "The M'sai are a race of Tajara with slender lithe bodies and \
 	lightly covered fur which blends in with the snowy environments of Adhomai. \
 	They aren't as well-insulated against Adhomai's cold as their brethren. \
-	However, this gives them the benefit of being more agile. Hitorically, they often \
-	worked as hunters, later becoming warriors and soldiers as civilization developed."
+	However, this gives them the benefit of being more agile. Historically, they often \
+	worked as hunters, later becoming ranchers, warriors and soldiers as civilization developed. \
+	When these roles were shrunken down however, the M'sai commonly found themselves taking \
+	similar work to the Zhan-Khazan. As a result, the two races share much in common with their culture."
 	species_height = HEIGHT_CLASS_AVERAGE
+	height_min = 155 // taj default: 145
+	height_max = 175 // taj default: 180
 
-	slowdown = -1.2 //As opposed to -1 for Base tajara
-	sprint_speed_factor = 0.75 // As opposed to 0.65
+	slowdown = -0.6
+	sprint_speed_factor = 0.75
 	standing_jump_range = 3
 	stamina = 80 // As opposed to 90
-	brute_mod = 1.3 // More Brute Damage
+	brute_mod = 1.15 // More Brute Damage
 	ethanol_resistance = 0.7 // Species Default 0.9
 
 	maneuvers = list(
-		/singleton/maneuver/leap/tajara/msai
+		/singleton/maneuver/leap/tajara/msai,
+		/singleton/maneuver/kick
 	)
 
 	cold_level_1 = 220 //RaceDefault 200 Default 260
@@ -93,6 +102,8 @@
 		/singleton/origin_item/culture/offworld_tajara/msai
 	)
 
+	mass_modifier = REFERENCE_MASS_TAJARA_MSAI / REFERENCE_MASS_HUMAN
+
 /datum/species/tajaran/tesla_body
 	name = SPECIES_TAJARA_TESLA_BODY
 	name_plural = "Tesla Rejuvenation Suit Tajara"
@@ -117,7 +128,6 @@
 	fall_mod = 1.2
 
 	grab_mod = 3
-	resist_mod = 10
 	break_cuffs = TRUE
 	mob_size = 25
 
@@ -133,6 +143,8 @@
 	canvas_icon = 'icons/mob/base_48.dmi'
 	bandages_icon = null
 	tail = null
+	has_tail_grip = FALSE
+	restricted_grasp_slots = null
 	tail_animation = null
 
 	unarmed_types = list(
@@ -142,7 +154,8 @@
 	)
 
 	maneuvers = list(
-		/singleton/maneuver/leap/tesla_body
+		/singleton/maneuver/leap/tesla_body,
+		/singleton/maneuver/kick
 	)
 
 	damage_overlays = 'icons/mob/human_races/masks/dam_mask_tesla_body.dmi'
@@ -157,7 +170,7 @@
 
 	injection_mod = 2
 
-	bodyfall_sound = /singleton/sound_category/bodyfall_machine_sound
+	bodyfall_sound = SFX_BODYFALL_MACHINE
 
 	has_organ = list(
 		BP_BRAIN =    /obj/item/organ/internal/brain/tajara,
@@ -192,14 +205,15 @@
 	push_flags = (~HEAVY) ^ ROBOT
 	possible_external_organs_modifications = list("Normal", "Amputated") //We don't have any alternate limbs for Tesla suits
 	valid_prosthetics = null
+	mass_modifier = REFERENCE_MASS_TAJARA_TESLA / REFERENCE_MASS_HUMAN
 
 /datum/species/tajaran/tesla_body/New()
 	..()
 	equip_adjust = list(
 		slot_head_str    = list(                                     "[EAST]" = list("x" = 16, "y" = 0),  "[SOUTH]" = list("x" = 9, "y" = 0), "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_glasses_str = list(                                     "[EAST]" = list("x" = 15, "y" = 0),  "[SOUTH]" = list("x" = 9, "y" = 0), "[WEST]" = list("x" = 1, "y" = 0)),
-		slot_l_hand_str  = list("[NORTH]" = list("x" = 6, "y" = 0),  "[EAST]" = list("x" = 9, "y" = 2),  "[SOUTH]" = list("x" = 12, "y" = 0), "[WEST]" = list("x" = 4, "y" = 0)),
-		slot_r_hand_str  = list("[NORTH]" = list("x" = 12, "y" = 0), "[EAST]" = list("x" = 12, "y" = 0), "[SOUTH]" = list("x" = 6, "y" = 0),  "[WEST]" = list("x" = 7, "y" = 2)),
+		BP_L_HAND  = list("[NORTH]" = list("x" = 6, "y" = 0),  "[EAST]" = list("x" = 9, "y" = 2),  "[SOUTH]" = list("x" = 12, "y" = 0), "[WEST]" = list("x" = 4, "y" = 0)),
+		BP_R_HAND  = list("[NORTH]" = list("x" = 12, "y" = 0), "[EAST]" = list("x" = 12, "y" = 0), "[SOUTH]" = list("x" = 6, "y" = 0),  "[WEST]" = list("x" = 7, "y" = 2)),
 		slot_l_ear_str   = list(                                     "[EAST]" = list("x" = 0, "y" = 0),  "[SOUTH]" = list("x" = 9, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_r_ear_str   = list(                                     "[EAST]" = list("x" = 16, "y" = 0), "[SOUTH]" = list("x" = 9, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_belt_str    = list("[NORTH]" = list("x" = 9, "y" = 2),  "[EAST]" = list("x" = 10, "y" = 1), "[SOUTH]" = list("x" = 9, "y" = 2),  "[WEST]" = list("x" = 6, "y" = 1)),

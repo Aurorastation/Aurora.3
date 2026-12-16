@@ -15,7 +15,7 @@
 	response_harm = "hits"
 	blood_overlay_icon = null
 	speed = -1
-	maxHealth = 250
+	maxhealth = 250
 	health = 250
 
 	pixel_x = -16
@@ -23,7 +23,8 @@
 	harm_intent_damage = 5
 	melee_damage_lower = 8
 	melee_damage_upper = 12
-	attacktext = "bitten"
+	attacktext = "bites"
+	attack_vis_effect = ATTACK_EFFECT_BITE //what how
 	attack_sound = 'sound/weapons/bite.ogg'
 
 	//Space carp aren't affected by atmos.
@@ -40,6 +41,10 @@
 	faction = "carp"
 
 	psi_pingable = FALSE
+
+/mob/living/simple_animal/hostile/tree/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_PLANT, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/tree/FindTarget()
 	. = ..()

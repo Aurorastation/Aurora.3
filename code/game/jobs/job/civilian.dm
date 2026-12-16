@@ -15,11 +15,17 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_GALLEY)
-	minimal_access = list(ACCESS_BAR)
+	job_access = list(/datum/access/horizon/bar::id)
+	skeleton_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/galley::id, /datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Barista")
 	outfit = /obj/outfit/job/bartender
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/bartender
 	name = "Bartender"
@@ -34,11 +40,11 @@
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/bartender
 	tablet = /obj/item/modular_computer/handheld/preset/civilian/bartender
 
-	headset = /obj/item/device/radio/headset/headset_service
-	bowman = /obj/item/device/radio/headset/headset_service/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/service
-	wrist_radio = /obj/item/device/radio/headset/wrist/service
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/service
+	headset = /obj/item/radio/headset/headset_service
+	bowman = /obj/item/radio/headset/headset_service/alt
+	double_headset = /obj/item/radio/headset/alt/double/service
+	wrist_radio = /obj/item/radio/headset/wrist/service
+	clipon_radio = /obj/item/radio/headset/wrist/clip/service
 
 	backpack_faction = /obj/item/storage/backpack/nt
 	satchel_faction = /obj/item/storage/backpack/satchel/nt
@@ -62,11 +68,17 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_GALLEY)
-	minimal_access = list(ACCESS_GALLEY)
+	job_access = list(/datum/access/horizon/galley::id)
+	skeleton_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/bar::id, /datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Cook")
 	outfit = /obj/outfit/job/chef
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/chef
 	name = "Chef"
@@ -77,15 +89,15 @@
 	head = /obj/item/clothing/head/chefhat/nt
 	shoes = /obj/item/clothing/shoes/sneakers/black
 
-	tab_pda = /obj/item/modular_computer/handheld/pda/civilian
-	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian
-	tablet = /obj/item/modular_computer/handheld/preset/civilian
+	tab_pda = /obj/item/modular_computer/handheld/pda/civilian/chef
+	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/chef
+	tablet = /obj/item/modular_computer/handheld/preset/civilian/chef
 
-	headset = /obj/item/device/radio/headset/headset_service
-	bowman = /obj/item/device/radio/headset/headset_service/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/service
-	wrist_radio = /obj/item/device/radio/headset/wrist/service
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/service
+	headset = /obj/item/radio/headset/headset_service
+	bowman = /obj/item/radio/headset/headset_service/alt
+	double_headset = /obj/item/radio/headset/alt/double/service
+	wrist_radio = /obj/item/radio/headset/wrist/service
+	clipon_radio = /obj/item/radio/headset/wrist/clip/service
 
 	backpack_faction = /obj/item/storage/backpack/nt
 	satchel_faction = /obj/item/storage/backpack/satchel/nt
@@ -113,10 +125,17 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_GALLEY)
-	minimal_access = list(ACCESS_HYDROPONICS)
+	job_access = list(/datum/access/horizon/hydroponics::id)
+	skeleton_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/hydro
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 	alt_titles = list("Hydroponicist")
 
 /obj/outfit/job/hydro
@@ -132,11 +151,11 @@
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian
 	tablet = /obj/item/modular_computer/handheld/preset/civilian
 
-	headset = /obj/item/device/radio/headset/headset_service
-	bowman = /obj/item/device/radio/headset/headset_service/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/service
-	wrist_radio = /obj/item/device/radio/headset/wrist/service
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/service
+	headset = /obj/item/radio/headset/headset_service
+	bowman = /obj/item/radio/headset/headset_service/alt
+	double_headset = /obj/item/radio/headset/alt/double/service
+	wrist_radio = /obj/item/radio/headset/wrist/service
+	clipon_radio = /obj/item/radio/headset/wrist/clip/service
 
 	backpack = /obj/item/storage/backpack/hydroponics
 	backpack_faction = /obj/item/storage/backpack/nt
@@ -150,11 +169,11 @@
 /obj/outfit/job/hydro/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(istajara(H))
-		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/tajara(H), slot_gloves)
+		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/tajara(H), slot_gloves_str)
 	else if(isunathi(H))
-		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/unathi(H), slot_gloves)
+		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather/unathi(H), slot_gloves_str)
 	else
-		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather(H), slot_gloves)
+		H.equip_or_collect(new /obj/item/clothing/gloves/botanic_leather(H), slot_gloves_str)
 
 /datum/job/janitor
 	title = "Janitor"
@@ -166,10 +185,15 @@
 	spawn_positions = 2
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
-	access = list(ACCESS_JANITOR, ACCESS_MAINT_TUNNELS, ACCESS_ENGINE, ACCESS_RESEARCH, ACCESS_SEC_DOORS, ACCESS_MEDICAL)
-	minimal_access = list(ACCESS_JANITOR, ACCESS_MAINT_TUNNELS, ACCESS_ENGINE, ACCESS_RESEARCH, ACCESS_SEC_DOORS, ACCESS_MEDICAL)
+	job_access = list(/datum/access/horizon/janitor::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/engine::id, /datum/access/horizon/research::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/medical::id)
 	outfit = /obj/outfit/job/janitor
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 
 /obj/outfit/job/janitor
@@ -184,11 +208,11 @@
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/janitor
 	tablet = /obj/item/modular_computer/handheld/preset/civilian/janitor
 
-	headset = /obj/item/device/radio/headset/headset_service
-	bowman = /obj/item/device/radio/headset/headset_service/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/service
-	wrist_radio = /obj/item/device/radio/headset/wrist/service
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/service
+	headset = /obj/item/radio/headset/headset_service
+	bowman = /obj/item/radio/headset/headset_service/alt
+	double_headset = /obj/item/radio/headset/alt/double/service
+	wrist_radio = /obj/item/radio/headset/wrist/service
+	clipon_radio = /obj/item/radio/headset/wrist/clip/service
 
 	backpack_faction = /obj/item/storage/backpack/nt
 	satchel_faction = /obj/item/storage/backpack/satchel/nt
@@ -205,14 +229,20 @@
 	spawn_positions = 1
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
-	access = list(ACCESS_LIBRARY, ACCESS_MAINT_TUNNELS)
-	minimal_access = list(ACCESS_LIBRARY)
+	job_access = list(/datum/access/horizon/library::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Curator", "Tech Support")
 	alt_outfits = list("Curator" = /obj/outfit/job/librarian/curator, "Tech Support" = /obj/outfit/job/librarian/tech_support)
-	title_accesses = list("Tech Support" = list(ACCESS_IT, ACCESS_TECH_STORAGE))
+	title_accesses = list("Tech Support" = list(/datum/access/horizon/tech_support::id, /datum/access/horizon/tech_storage::id))
 	outfit = /obj/outfit/job/librarian
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/librarian
 	name = "Librarian"
@@ -221,17 +251,17 @@
 	uniform = /obj/item/clothing/under/librarian
 	shoes = /obj/item/clothing/shoes/sneakers/black
 	r_pocket = /obj/item/barcodescanner
-	l_hand = /obj/item/storage/bag/books
+	hands = list(/obj/item/storage/bag/books)
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/civilian/librarian
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/librarian
 	tablet = /obj/item/modular_computer/handheld/preset/civilian/librarian
 
-	headset = /obj/item/device/radio/headset/headset_service
-	bowman = /obj/item/device/radio/headset/headset_service/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/service
-	wrist_radio = /obj/item/device/radio/headset/wrist/service
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/service
+	headset = /obj/item/radio/headset/headset_service
+	bowman = /obj/item/radio/headset/headset_service/alt
+	double_headset = /obj/item/radio/headset/alt/double/service
+	wrist_radio = /obj/item/radio/headset/wrist/service
+	clipon_radio = /obj/item/radio/headset/wrist/clip/service
 
 	backpack_faction = /obj/item/storage/backpack/nt
 	satchel_faction = /obj/item/storage/backpack/satchel/nt
@@ -243,8 +273,8 @@
 	jobtype = /datum/job/librarian
 
 	uniform = /obj/item/clothing/under/suit_jacket
-	r_pocket = /obj/item/device/price_scanner
-	l_hand = null
+	r_pocket = /obj/item/price_scanner
+	hands = null
 
 /obj/outfit/job/librarian/tech_support
 	name = "Tech Support"
@@ -253,16 +283,8 @@
 	uniform = /obj/item/clothing/under/suit_jacket/charcoal
 	l_pocket = /obj/item/modular_computer/handheld/preset/generic
 	r_pocket = /obj/item/card/tech_support
-	r_hand = /obj/item/storage/bag/circuits/basic
-	l_hand = /obj/item/device/debugger
+	hands = list(/obj/item/storage/bag/circuits/basic, /obj/item/debugger)
 	wrist = /obj/item/modular_computer/handheld/wristbound/preset/advanced/civilian
-
-/obj/outfit/job/librarian/tech_support/equip(mob/living/carbon/human/H, visualsOnly = FALSE)
-	if(visualsOnly)
-		r_hand = null
-	else
-		r_hand = initial(r_hand)
-	return ..()
 
 /datum/job/chaplain
 	title = "Chaplain"
@@ -274,12 +296,18 @@
 	spawn_positions = 1
 	supervisors = "the executive officer"
 	selection_color = "#90524b"
-	access = list(ACCESS_CHAPEL_OFFICE, ACCESS_MAINT_TUNNELS)
-	minimal_access = list(ACCESS_CHAPEL_OFFICE)
+	job_access = list(/datum/access/horizon/chapel_office::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	alt_titles = list("Presbyter", "Rabbi", "Imam", "Priest", "Priestess", "Shaman", "Counselor", "Keeper", "Shaper", "Sleepwalker")
 	outfit = /obj/outfit/job/chaplain
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_BLIND
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_IMPAIRED
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/chaplain
 	name = "Chaplain"
@@ -287,11 +315,11 @@
 	uniform = /obj/item/clothing/under/rank/chaplain
 	shoes = /obj/item/clothing/shoes/sneakers/black
 
-	headset = /obj/item/device/radio/headset/headset_service
-	bowman = /obj/item/device/radio/headset/headset_service/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/service
-	wrist_radio = /obj/item/device/radio/headset/wrist/service
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/service
+	headset = /obj/item/radio/headset/headset_service
+	bowman = /obj/item/radio/headset/headset_service/alt
+	double_headset = /obj/item/radio/headset/alt/double/service
+	wrist_radio = /obj/item/radio/headset/wrist/service
+	clipon_radio = /obj/item/radio/headset/wrist/clip/service
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/civilian/chaplain
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/civilian/chaplain
@@ -311,7 +339,7 @@
 	var/datum/religion/religion = SSrecords.religions[H.religion]
 	if (religion)
 		if(religion.unique_book_path)
-			var/obj/item/device/versebook/U = new religion.unique_book_path(get_turf(H))
+			var/obj/item/versebook/U = new religion.unique_book_path(get_turf(H))
 			var/obj/item/storage/S = locate() in H.contents
 			if(S && istype(S))
 				U.forceMove(S)
@@ -353,14 +381,23 @@
 		SPECIES_SKRELL_AXIORI = 70
 	)
 
-	access = list(ACCESS_MAINT_TUNNELS, ACCESS_MAILSORTING, ACCESS_CARGO, ACCESS_CARGO_BOT, ACCESS_SHIP_WEAPONS, ACCESS_QM, ACCESS_MINING, ACCESS_MINING_STATION, ACCESS_KEYCARD_AUTH, ACCESS_RC_ANNOUNCE, ACCESS_HEADS,
-						ACCESS_SEC_DOORS, ACCESS_RESEARCH, ACCESS_MEDICAL, ACCESS_ROBOTICS, ACCESS_ENGINE, ACCESS_TELEPORTER, ACCESS_EVA, ACCESS_INTREPID)
-	minimal_access = list(ACCESS_MAILSORTING, ACCESS_CARGO, ACCESS_CARGO_BOT, ACCESS_QM, ACCESS_MINING, ACCESS_SHIP_WEAPONS, ACCESS_MINING_STATION, ACCESS_KEYCARD_AUTH, ACCESS_RC_ANNOUNCE, ACCESS_HEADS,
-						ACCESS_SEC_DOORS, ACCESS_RESEARCH, ACCESS_MEDICAL, ACCESS_ROBOTICS, ACCESS_ENGINE, ACCESS_TELEPORTER, ACCESS_EVA, ACCESS_INTREPID)
+	job_access = list(/datum/access/horizon/mailsorting::id, /datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/qm::id, /datum/access/horizon/mining::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/heads::id,
+						/datum/access/horizon/sec_doors::id, /datum/access/horizon/research::id, /datum/access/horizon/medical::id, /datum/access/horizon/robotics::id, /datum/access/horizon/engine::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/eva::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	outfit = /obj/outfit/job/operations_manager
 
-	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
+	skill_requirements = alist(
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
+	)
 
 /obj/outfit/job/operations_manager
 	name = "Operations Manager"
@@ -375,11 +412,11 @@
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/om
 	tablet = /obj/item/modular_computer/handheld/preset/supply/om
 
-	headset = /obj/item/device/radio/headset/operations_manager
-	bowman = /obj/item/device/radio/headset/operations_manager/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/operations_manager
-	wrist_radio = /obj/item/device/radio/headset/wrist/cargo/operations_manager
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/cargo/operations_manager
+	headset = /obj/item/radio/headset/operations_manager
+	bowman = /obj/item/radio/headset/operations_manager/alt
+	double_headset = /obj/item/radio/headset/alt/double/operations_manager
+	wrist_radio = /obj/item/radio/headset/wrist/cargo/operations_manager
+	clipon_radio = /obj/item/radio/headset/wrist/clip/cargo/operations_manager
 
 	backpack = /obj/item/storage/backpack/om
 	satchel = /obj/item/storage/backpack/satchel/om
@@ -404,15 +441,23 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	access = list(
-		ACCESS_MAINT_TUNNELS, ACCESS_MAILSORTING, ACCESS_CARGO, ACCESS_SHIP_WEAPONS, ACCESS_CARGO_BOT, ACCESS_MINING, ACCESS_MINING_STATION
+	job_access = list(
+		/datum/access/horizon/cargo::id, /datum/access/horizon/cargo_bot::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/eva::id
 	)
-	minimal_access = list(
-		ACCESS_CARGO, ACCESS_CARGO_BOT, ACCESS_SHIP_WEAPONS, ACCESS_MAILSORTING
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/mining::id,
+		/datum/access/horizon/mining_station::id,
 	)
 	outfit = /obj/outfit/job/hangar_tech
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MUTE
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/hangar_tech
 	name = "Hangar Technician"
@@ -420,17 +465,24 @@
 
 	uniform = /obj/item/clothing/under/rank/hangar_technician
 	id = /obj/item/card/id/silver
-	shoes = /obj/item/clothing/shoes/sneakers/brown
+	shoes = /obj/item/clothing/shoes/workboots
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/supply
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/supply
 	tablet = /obj/item/modular_computer/handheld/preset/supply
 
-	headset = /obj/item/device/radio/headset/headset_cargo
-	bowman = /obj/item/device/radio/headset/headset_cargo/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/cargo
-	wrist_radio = /obj/item/device/radio/headset/wrist/cargo
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/cargo
+	headset = /obj/item/radio/headset/headset_cargo
+	bowman = /obj/item/radio/headset/headset_cargo/alt
+	double_headset = /obj/item/radio/headset/alt/double/cargo
+	wrist_radio = /obj/item/radio/headset/wrist/cargo
+	clipon_radio = /obj/item/radio/headset/wrist/clip/cargo
+
+/obj/outfit/job/hangar_tech/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(istajara(H))
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/tajara(H), slot_shoes_str)
+	else if(isunathi(H))
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
 
 /datum/job/mining
 	title = "Shaft Miner"
@@ -450,15 +502,27 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	access = list(
-		ACCESS_MAINT_TUNNELS, ACCESS_MAILSORTING, ACCESS_CARGO, ACCESS_CARGO_BOT, ACCESS_MINING, ACCESS_MINING_STATION, ACCESS_SPARK
+	job_access = list(
+		/datum/access/horizon/mining::id, /datum/access/horizon/mining_station::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/spark::id
 	)
-	minimal_access = list(
-		ACCESS_MINING, ACCESS_MINING_STATION, ACCESS_MAILSORTING, ACCESS_SPARK
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/cargo::id,
+		/datum/access/horizon/cargo_bot::id,
 	)
 	outfit = /obj/outfit/job/mining
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_HEAVY_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
+	skill_requirements = alist(
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
+	)
 
 /obj/outfit/job/mining
 	name = "Shaft Miner"
@@ -467,17 +531,17 @@
 	uniform = /obj/item/clothing/under/rank/miner
 	id = /obj/item/card/id/silver
 	shoes = /obj/item/clothing/shoes/sneakers/black
-	l_hand = /obj/item/coin/mining
+	hands = list(/obj/item/coin/mining)
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/supply/miner
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/miner
-	tablet = /obj/item/modular_computer/handheld/preset/civilian
+	tablet = /obj/item/modular_computer/handheld/preset/supply/miner
 
-	headset = /obj/item/device/radio/headset/headset_mining
-	bowman = /obj/item/device/radio/headset/headset_mining/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/mining
-	wrist_radio = /obj/item/device/radio/headset/wrist/cargo/mining
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/cargo/mining
+	headset = /obj/item/radio/headset/headset_mining
+	bowman = /obj/item/radio/headset/headset_mining/alt
+	double_headset = /obj/item/radio/headset/alt/double/mining
+	wrist_radio = /obj/item/radio/headset/wrist/cargo/mining
+	clipon_radio = /obj/item/radio/headset/wrist/clip/cargo/mining
 
 	backpack_contents = list(
 		/obj/item/storage/bag/ore = 1
@@ -507,18 +571,26 @@
 		SPECIES_SKRELL_AXIORI = 55
 	)
 
-	access = list(
-		ACCESS_ROBOTICS, ACCESS_TECH_STORAGE, ACCESS_MAILSORTING
+	job_access = list(
+		/datum/access/horizon/robotics::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/mailsorting::id
 	)
-	minimal_access = list(
-		ACCESS_ROBOTICS, ACCESS_TECH_STORAGE, ACCESS_MAILSORTING
-	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 7
 
 	outfit = /obj/outfit/job/machinist
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
+	skill_requirements = alist(
+		/singleton/skill/robotics = SKILL_LEVEL_TRAINED
+	)
 
 /obj/outfit/job/machinist
 	name = "Machinist"
@@ -534,11 +606,11 @@
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/supply/machinist
 	tablet = /obj/item/modular_computer/handheld/preset/supply/machinist
 
-	headset = /obj/item/device/radio/headset/headset_cargo
-	bowman = /obj/item/device/radio/headset/headset_cargo/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/cargo
-	wrist_radio = /obj/item/device/radio/headset/wrist/cargo
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/cargo
+	headset = /obj/item/radio/headset/headset_cargo
+	bowman = /obj/item/radio/headset/headset_cargo/alt
+	double_headset = /obj/item/radio/headset/alt/double/cargo
+	wrist_radio = /obj/item/radio/headset/wrist/cargo
+	clipon_radio = /obj/item/radio/headset/wrist/clip/cargo
 
 	belt_contents = list(
 		/obj/item/screwdriver = 1,

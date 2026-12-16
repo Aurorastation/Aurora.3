@@ -555,6 +555,20 @@ world
 	else return BlendRGB(tone, "#ffffff", (gray-tone_gray)/((255-tone_gray) || 1))
 
 
+/// Build an explicitly oriented overlay without leaving SOUTH ambiguous to
+/// getFlatIcon. Cache the selected sprite so frequently rebuilt tracks and
+/// pipe underlays do not repeatedly extract icons. Direction zero still inherits.
+/proc/fixed_direction_image(icon_file, icon_state, direction)
+	if(!direction)
+		return image(icon_file, icon_state, dir = direction)
+	var/static/list/directional_icons = list()
+	var/cache_key = "[icon_file]|[icon_state]|[direction]"
+	var/icon/directional_icon = directional_icons[cache_key]
+	if(!directional_icon)
+		directional_icon = icon(icon_file, icon_state, direction)
+		directional_icons[cache_key] = directional_icon
+	return image(directional_icon, dir = direction)
+
 /// Create a single [/icon] from a given [/atom] or [/image].
 ///
 /// Very low-performance. Should usually only be used for HTML, where BYOND's
@@ -683,12 +697,7 @@ world
 			addY1 = min(flatY1, layer_image.pixel_y + 1)
 			addY2 = max(flatY2, layer_image.pixel_y + add.Height())
 
-			if (
-				addX1 != flatX1 \
-				&& addX2 != flatX2 \
-				&& addY1 != flatY1 \
-				&& addY2 != flatY2 \
-			)
+			if(addX1 != flatX1 || addX2 != flatX2 || addY1 != flatY1 || addY2 != flatY2)
 				// Resize the flattened icon so the new icon fits
 				flat.Crop(
 					addX1 - flatX1 + 1,
@@ -698,8 +707,8 @@ world
 				)
 
 				flatX1 = addX1
-				flatX2 = addY1
-				flatY1 = addX2
+				flatX2 = addX2
+				flatY1 = addY1
 				flatY2 = addY2
 
 			// Blend the overlay into the flattened icon
@@ -887,12 +896,24 @@ lighting determines lighting capturing (optional), suppress_errors suppreses err
 
 	//Lines below actually render all collected data
 	atoms = sort_atoms_by_layer(atoms)
-	var/icon/cap = icon('icons/effects/96x96.dmi', "")
+	var/icon/cap = icon('icons/blanks/32x32.dmi', "nothing", SOUTH, 1)
 	cap.Scale(range*32, range*32)
 	cap.Blend("#000", ICON_OVERLAY)
 	for(var/atom/A in atoms)
 		if(A)
-			var/icon/img = getFlatIcon(A)
+			var/icon/img
+			var/turf/T = A
+			if(istype(T) && length(T.decals))
+				var/image/turf_without_decals = image(T)
+				turf_without_decals.overlays -= T.decals
+				img = getFlatIcon(turf_without_decals, no_anim = TRUE)
+				for(var/image/decal as anything in T.decals)
+					var/icon/decal_icon = getFlatIcon(decal, no_anim = TRUE)
+					img.Blend(decal_icon, blendMode2iconMode(decal.blend_mode), decal.pixel_x + 1, decal.pixel_y + 1)
+			else
+				// Photographs are still images. Flatten animated atoms to one frame so
+				// blending them cannot turn the capture into a sprite sheet.
+				img = getFlatIcon(A, no_anim = TRUE)
 			if(istype(img, /icon))
 				if(istype(A, /mob/living))
 					var/mob/living/L = A

@@ -133,7 +133,7 @@
 
 
 		if(hologram_message)
-			visible_message(SPAN_NOTICE("[hologram_message]"))
+			visible_message(SPAN_NOTICE("[hologram_message]"), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/storage/box/fancy/vkrexi_swollen_organ
 	name = "V'krexi swollen organ"
@@ -147,7 +147,7 @@
 	drop_sound = 'sound/items/drop/gloves.ogg'
 	pickup_sound = 'sound/items/pickup/gloves.ogg'
 	use_sound = 'sound/items/storage/wrapper.ogg'
-	open_sound = /singleton/sound_category/rip_sound
+	open_sound = SFX_RIP
 	open_message = "You tear open the bag, breaking the vacuum seal."
 	make_exact_fit = TRUE
 

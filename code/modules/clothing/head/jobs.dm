@@ -27,6 +27,7 @@
 /obj/item/clothing/head/hairnet
 	name = "hairnet"
 	desc = "A hairnet used to keep the hair out of the way and out of the food."
+	maxhealth = 75
 	icon_state = "hairnet"
 	item_state = "hairnet"
 	flags_inv = BLOCKHEADHAIR
@@ -34,15 +35,9 @@
 		"Tajara" = 'icons/mob/species/tajaran/helmet.dmi'
 		)
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand.dmi',
 		)
-
-//HOP
-/obj/item/clothing/head/caphat/hop
-	name = "crew resource's hat"
-	desc = "A stylish hat that both protects you from enraged former-crewmembers and gives you a false sense of authority."
-	icon_state = "hopcap"
 
 /obj/item/clothing/head/caphat/xo
 	name = "executive officer cap"
@@ -73,6 +68,8 @@
 	desc = "It's hood that covers the head. It keeps you warm during the space winters."
 	icon_state = "chaplain_hood"
 	flags_inv = BLOCKHAIR
+	cold_protection = HEAD
+	min_cold_protection_temperature = LIGHT_MIN_COLD_PROTECTION_TEMPERATURE
 
 //Chaplain
 /obj/item/clothing/head/nun_hood

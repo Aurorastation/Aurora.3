@@ -8,13 +8,6 @@
 #define TECHNOMANCER_INSTABILITY_PRECISION			0.1 	// Instability is rounded to this.
 #define TECHNOMANCER_INSTABILITY_MIN_GLOW			10		// When above this number, the entity starts glowing, affecting others.
 
-
-/mob/living
-	atom_flags = CRITICAL_ATOM
-	var/instability = 0
-	var/last_instability = 0 // Used to calculate instability delta.
-	var/last_instability_event = null // most recent world.time that something bad happened due to instability.
-
 // Proc: adjust_instability()
 // Parameters: 0
 // Description: Does nothing, because inheritance.
@@ -115,7 +108,7 @@
 				L.buckled_to.unbuckle()
 		spark(AM, 5, 2)
 		AM.forceMove(destination)
-		AM.visible_message(SPAN_NOTICE("\The [AM] vanishes!"))
+		AM.visible_message(SPAN_NOTICE("\The [AM] vanishes!"), visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
 		to_chat(AM, SPAN_NOTICE("You suddenly appear somewhere else!"))
 	return
 

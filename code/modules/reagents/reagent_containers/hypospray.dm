@@ -21,7 +21,7 @@
 	var/armorcheck = 1
 	var/time = 3 SECONDS
 	var/image/filling //holds a reference to the current filling overlay
-	matter = list(MATERIAL_GLASS = 400, DEFAULT_WALL_MATERIAL = 200)
+	matter = list(MATERIAL_GLASS = 400, MATERIAL_STEEL = 200)
 
 /obj/item/reagent_containers/hypospray/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -57,6 +57,14 @@
 	if(isliving(target_mob))
 		var/mob/living/L = target_mob
 		var/inj_time = time
+		if(inj_time > 0)
+			switch(get_medical_injection_skill(user))
+				if(SKILL_LEVEL_UNFAMILIAR)
+					inj_time = round(inj_time * 1.33)
+				if(SKILL_LEVEL_TRAINED)
+					inj_time = round(inj_time * 0.75)
+				if(SKILL_LEVEL_PROFESSIONAL)
+					inj_time = round(inj_time * 0.5)
 		var/mod_time = L.can_inject(user, TRUE, target_zone, armorcheck)
 		if(!mod_time)
 			return
@@ -181,7 +189,7 @@
 	return ..()
 
 /obj/item/reagent_containers/hypospray/autoinjector/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.isscrewdriver() && !is_open_container())
+	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER && !is_open_container())
 		to_chat(user, SPAN_NOTICE("Using \the [attacking_item], you unsecure the autoinjector's lid.")) // it locks shut after being secured
 		atom_flags |= ATOM_FLAG_OPEN_CONTAINER
 		update_icon()

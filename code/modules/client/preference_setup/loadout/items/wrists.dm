@@ -2,8 +2,7 @@
 	display_name = "bracelet"
 	path = /obj/item/clothing/wrists/bracelet
 	cost = 1
-	slot = slot_wrists
-	sort_category = "Wristwear"
+	slot = slot_wrists_str
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/wrists/New()
@@ -17,6 +16,12 @@
 /datum/gear/wrists/slap
 	display_name = "slap bracelet"
 	path = /obj/item/clothing/wrists/slap
+
+/datum/gear/wrists/newgibson_uraniumglass_bracelet
+	display_name = "new gibsonite uranium glass bracelet"
+	path = /obj/item/clothing/wrists/newgibson_uraniumglass_bracelet
+	flags = GEAR_HAS_DESC_SELECTION
+	origin_restriction = list(/singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel, /singleton/origin_item/origin/ipc_tau_ceti)
 
 /datum/gear/wrists/watch
 	display_name = "watch selection"

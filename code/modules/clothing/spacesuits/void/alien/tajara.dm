@@ -1,5 +1,5 @@
 /obj/item/clothing/suit/space/void/pra
-	name = "kosmostrelki voidsuit"
+	name = "\improper Kosmostrelki voidsuit"
 	desc = "A tajaran voidsuit used by the crew of the Republican Orbital Fleet."
 	desc_extended = "The People's Republic of Adhomai enjoys having the only militarized spaceships of all the factions on Adhomai. Initially they relied on contracting outside \
 	protection from NanoTrasen and the Sol Alliance in order to defend their orbit from raiders. However, the Republican Navy has striven to become independent. With the help of \
@@ -17,9 +17,9 @@
 		RAD = ARMOR_RAD_SMALL
 	)
 	allowed = list(
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/tank,
-		/obj/item/device/suit_cooling_unit,
+		/obj/item/suit_cooling_unit,
 		/obj/item/gun,
 		/obj/item/ammo_magazine,
 		/obj/item/ammo_casing,
@@ -30,8 +30,10 @@
 	species_restricted = list(BODYTYPE_TAJARA)
 	refittable = FALSE
 
+	movement_sounds = SFX_ARMOURED_VOIDSUIT_FOOTSTEPS
+
 /obj/item/clothing/head/helmet/space/void/pra
-	name = "kosmostrelki voidsuit helmet"
+	name = "\improper Kosmostrelki voidsuit helmet"
 	desc = "A tajaran helmet used by the crew of the Republican Orbital Fleet."
 	desc_extended = "The People's Republic of Adhomai enjoys having the only militarized spaceships of all the factions on Adhomai. Initially they relied on contracting outside \
 	protection from NanoTrasen and the Sol Alliance in order to defend their orbit from raiders. However, the Republican Navy has striven to become independent. With the help of \
@@ -54,7 +56,7 @@
 //okon suits
 
 /obj/item/clothing/suit/space/void/okon
-	name = "okon voidsuit"
+	name = "\improper Okon voidsuit"
 	desc = "A colorful tajaran voidsuit used by the crew of Okon 001."
 	desc_extended = "The first observation post built on the moon, originally constructed by the Nralakk Federation and named Site B2134. Its original purpose was to observe the Tajara people, \
 	but after their rapid ascension to space age technology, the observation post was abandoned and sold to the PRA for a suspiciously low price. It was subsequently renamed to Okon 001, \
@@ -64,9 +66,9 @@
 	item_state = "okonsuit-red"
 	contained_sprite = TRUE
 	allowed = list(
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/tank,
-		/obj/item/device/suit_cooling_unit,
+		/obj/item/suit_cooling_unit,
 		/obj/item/gun,
 		/obj/item/ammo_magazine,
 		/obj/item/ammo_casing,
@@ -78,7 +80,7 @@
 	refittable = FALSE
 
 /obj/item/clothing/head/helmet/space/void/okon
-	name = "okon voidsuit helmet"
+	name = "\improper Okon voidsuit helmet"
 	desc = "A colorful tajaran helmet used by the crew of Okon 001."
 	desc_extended = "The first observation post built on the moon, originally constructed by the Nralakk Federation and named Site B2134. Its original purpose was to observe the Tajara people, \
 	but after their rapid ascension to space age technology, the observation post was abandoned and sold to the PRA for a suspiciously low price. It was subsequently renamed to Okon 001, \
@@ -123,7 +125,7 @@
 	item_state = "okonhelmet-yellow"
 
 /obj/item/clothing/suit/space/void/nka
-	name = "new kingdom mercantile voidsuit"
+	name = "\improper New Kingdom mercantile voidsuit"
 	desc = "An amalgamation of old civilian voidsuits and diving suits. This bulky space suit is used by the crew of the New Kingdom's mercantile navy."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "nkavoid"
@@ -139,9 +141,9 @@
 		RAD = ARMOR_RAD_SMALL
 	)
 	allowed = list(
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/tank,
-		/obj/item/device/suit_cooling_unit,
+		/obj/item/suit_cooling_unit,
 		/obj/item/gun,
 		/obj/item/ammo_magazine,
 		/obj/item/ammo_casing,
@@ -152,8 +154,10 @@
 	species_restricted = list(BODYTYPE_TAJARA)
 	refittable = FALSE
 
+	movement_sounds = SFX_ARMOURED_VOIDSUIT_FOOTSTEPS
+
 /obj/item/clothing/head/helmet/space/void/nka
-	name = "new kingdom mercantile voidsuit helmet"
+	name = "\improper New Kingdom mercantile voidsuit helmet"
 	desc = "An amalgamation of old civilian voidsuits and diving suits. This bulky space suit is used by the crew of the New Kingdom's mercantile navy."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "nkavoidhelm"
@@ -172,7 +176,7 @@
 	refittable = FALSE
 
 /obj/item/clothing/suit/space/void/dpra
-	name = "people's volunteer spacer militia voidsuit"
+	name = "\improper People's Volunteer Spacer Militia voidsuit"
 	desc = "A refitted, sturdy voidsuit created from Hegemony models acquired during the liberation of Gakal'zaal. These armored models are issued to the People's Volunteer Spacer Militia."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "DPRA_voidsuit"
@@ -188,9 +192,9 @@
 		RAD = ARMOR_RAD_SMALL
 	)
 	allowed = list(
-		/obj/item/device/flashlight,
+		/obj/item/flashlight,
 		/obj/item/tank,
-		/obj/item/device/suit_cooling_unit,
+		/obj/item/suit_cooling_unit,
 		/obj/item/gun,
 		/obj/item/ammo_magazine,
 		/obj/item/ammo_casing,
@@ -201,8 +205,10 @@
 	species_restricted = list(BODYTYPE_TAJARA)
 	refittable = FALSE
 
+	movement_sounds = SFX_ARMOURED_VOIDSUIT_FOOTSTEPS
+
 /obj/item/clothing/head/helmet/space/void/dpra
-	name = "people's volunteer spacer militia voidsuit helmet"
+	name = "\improper People's Volunteer Spacer Militia Voidsuit helmet"
 	desc = "A refitted, sturdy voidsuit created from Hegemony models acquired during the liberation of Gakal'zaal. These armored models are issued to the People's Volunteer Spacer Militia."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "DPRA_voidsuit_helmet"

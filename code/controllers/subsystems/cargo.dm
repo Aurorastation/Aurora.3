@@ -24,10 +24,10 @@ SUBSYSTEM_DEF(cargo)
 	var/list/all_orders = list() // All orders.
 
 	// Fee Variables
-	var/credits_per_crate = 30 // "Cost / Payment" per crate shipped from or to centcomm.
+	var/credits_per_crate = 15 // "Cost / Payment" per crate shipped from or to centcomm.
 	var/credits_per_platinum = 140 // Per sheet.
 	var/credits_per_phoron = 100 // Per sheet.
-	var/cargo_handlingfee = 20 // The handling fee cargo takes per crate.
+	var/cargo_handlingfee = 5 // The handling fee cargo takes per crate, as a percentage of the order's value.
 	var/cargo_handlingfee_min = 0 // The minimum handling fee.
 	var/cargo_handlingfee_max = 500 // The maximum handling fee.
 	var/cargo_handlingfee_change = 1 // If the handling fee can be changed -> for a random event.
@@ -214,6 +214,10 @@ SUBSYSTEM_DEF(cargo)
 
 	for(var/singleton/cargo_item/ci as anything in C.items)
 
+		var/list/access_descs = list()
+		for(var/access_id in ci.access)
+			access_descs += get_access_desc(access_id)
+
 		item_list += list(list(
 			"name" = ci.name,
 			"description" = ci.description,
@@ -222,7 +226,7 @@ SUBSYSTEM_DEF(cargo)
 			"price_adjusted" = ci.adjusted_price,
 			"supplier" = ci.supplier,
 			"supplier_data" = get_supplier_data(ci.supplier),
-			"access" = ci.access != 0 ? get_access_desc(ci.access) : "none",
+			"access" = length(access_descs) ? access_descs.Join(" / ") : "none",
 		))
 
 	return item_list
@@ -285,13 +289,15 @@ SUBSYSTEM_DEF(cargo)
 	Submitting, Approving, Rejecting and Shipping Orders
 */
 // Gets the orders based on their status (submitted, approved, shipped).
-/datum/controller/subsystem/cargo/proc/get_orders_by_status(var/status, var/data_list=0)
+/datum/controller/subsystem/cargo/proc/get_orders_by_status(status, data_list = FALSE, list/avoid)
 	if(!status)
 		log_subsystem_cargo("get_orders_by_status has been called with a invalid status")
 		return list()
 	var/list/orders = list()
 	for (var/datum/cargo_order/co in all_orders)
-		if(co.status == status)
+		if(co.status == status || co.get_payment_status() == status)
+			if(avoid && (avoid.Find(co.status) || avoid.Find(co.get_payment_status())))
+				continue
 			if(data_list)
 				orders.Add(list(co.get_list()))
 			else
@@ -356,6 +362,11 @@ SUBSYSTEM_DEF(cargo)
 // Gets the current handlingfee.
 /datum/controller/subsystem/cargo/proc/get_handlingfee()
 	return cargo_handlingfee
+
+/datum/controller/subsystem/cargo/proc/get_handlingfee_cost(shipment_cost)
+	if(shipment_cost)
+		return (cargo_handlingfee / 100) * shipment_cost
+	return 0
 
 // Sets the handling fee and returns a status message.
 /datum/controller/subsystem/cargo/proc/set_handlingfee(var/fee)
@@ -432,7 +443,7 @@ SUBSYSTEM_DEF(cargo)
 				new_shipment()
 
 			// Set the elevator movement time.
-			current_shipment.shuttle_time = get_pending_shipment_time()
+			current_shipment.shuttle_time = get_pending_shipment_time() + min_movetime
 			current_shipment.shuttle_fee = shipment_cost
 
 			if(current_shipment.shuttle_time < min_movetime)
@@ -446,7 +457,7 @@ SUBSYSTEM_DEF(cargo)
 			movetime = current_shipment.shuttle_time
 			//Launch it
 			shuttle.launch(src)
-			. = "The cargo elevator has been called and will arrive in approximately [round(SScargo.movetime/600, 2)] minutes."
+			. = "The cargo elevator has been called and will arrive in approximately [shuttle.launch_estimate(TRUE)] seconds."
 			current_shipment.shuttle_called_by = requester_name
 
 // Cancels the elevator. Can return a status message.
@@ -471,9 +482,9 @@ SUBSYSTEM_DEF(cargo)
 			return 1
 	if(istype(A, /obj/item/disk/nuclear))
 		return 1
-	if(istype(A, /obj/machinery/nuclearbomb))
+	if(istype(A, /obj/structure/machinery/nuclearbomb))
 		return 1
-	if(istype(A, /obj/item/device/radio/beacon))
+	if(istype(A, /obj/item/radio/beacon))
 		return 1
 
 	for(var/i=1, i<=A.contents.len, i++)
@@ -597,8 +608,10 @@ SUBSYSTEM_DEF(cargo)
 		crate.verbs += /atom/proc/remove_label
 
 		// Set the access requirement.
-		if(co.required_access.len > 0)
+		if(length(co.required_access))
 			crate.req_access = co.required_access.Copy()
+		if(length(co.required_one_access))
+			crate.req_one_access = co.required_one_access.Copy()
 
 		// Loop through the items and spawn them.
 		for(var/datum/cargo_order_item/coi in co.items)

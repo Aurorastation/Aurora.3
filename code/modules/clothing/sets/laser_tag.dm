@@ -1,6 +1,9 @@
 /*
 	Armor
 */
+
+ABSTRACT_TYPE(/obj/item/clothing/suit/armor/riot)
+
 /obj/item/clothing/suit/armor/riot/laser_tag
 	name = "laser tag armor"
 	desc = "A set of laser tag armor. Very swanky."
@@ -44,12 +47,12 @@
 			if(ID)
 				user_name = ID.registered_name
 		var/list/num_to_word = list("one", "two", "three", "four", "five")
-		visible_message("<b>[capitalize_first_letters(name)]</b> says, \"[SPAN_NOTICE("[user_name] armor health set to [num_to_word[set_health]].")]\".")
+		visible_message("<b>[capitalize_first_letters(name)]</b> says, \"[SPAN_NOTICE("[user_name] armor health set to [num_to_word[set_health]].")]\".", visible_message_flags = LOCAL_MESSAGE)
 		return
 	return ..()
 
 /obj/item/clothing/suit/armor/riot/laser_tag/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.ismultitool())
+	if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
 		var/chosen_color = tgui_input_list(user, "Which color do you wish your vest to be?", "Color Selection", list("blue", "red"))
 		if(!chosen_color)
 			return
@@ -72,6 +75,7 @@
 /obj/item/clothing/head/helmet/riot/laser_tag
 	name = "laser tag helmet"
 	desc = "A helmet in the form of a riot helm, made for high-impact laser tag gameplay."
+	maxhealth = 200
 	icon = 'icons/obj/item/clothing/head/laser_tag.dmi'
 	icon_state = "helmet"
 	item_state = "helmet"
@@ -89,7 +93,7 @@
 	get_tag_color(laser_tag_color)
 
 /obj/item/clothing/head/helmet/riot/laser_tag/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.ismultitool())
+	if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
 		var/chosen_color = tgui_input_list(user, "Which color do you wish your helmet to be?", "Color Selection", list("blue", "red"))
 		if(!chosen_color)
 			return
@@ -130,7 +134,7 @@
 	var/gun_path = /obj/item/gun/energy/lasertag/red
 
 /obj/structure/closet/lasertag/fill()
-	new /obj/item/device/multitool(src)
+	new /obj/item/multitool(src)
 	for(var/i = 1 to 3)
 		new helmet_path(src)
 		new armor_path(src)

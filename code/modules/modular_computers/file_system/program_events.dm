@@ -5,8 +5,6 @@
 // When implementing new program based device, use this to run the program.
 /datum/computer_file/program/proc/run_program(var/mob/user)
 	if(can_run(user, 1) || !requires_access_to_run)
-		if(nanomodule_path)
-			NM = new nanomodule_path(src, new /datum/topic_manager/program(src), src)
 		if(requires_ntnet && network_destination)
 			generate_network_log("Connection opened to [network_destination].")
 		program_state = PROGRAM_STATE_ACTIVE
@@ -18,9 +16,6 @@
 	program_state = PROGRAM_STATE_KILLED
 	if(network_destination)
 		generate_network_log("Connection to [network_destination] closed.")
-	if(NM)
-		qdel(NM)
-		NM = null
 	return TRUE
 
 // Is called when program service is being activated
@@ -56,6 +51,10 @@
 // Called when an ID is unregistered from the device.
 /datum/computer_file/program/proc/event_registered()
 	return
+
+/// Called when the computer is used on an atom. Return TRUE to consume the interaction.
+/datum/computer_file/program/proc/event_afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	return FALSE
 
 // Called when the computer fails due to power loss. Override when program wants to specifically react to power loss.
 /datum/computer_file/program/proc/event_powerfailure(var/background)

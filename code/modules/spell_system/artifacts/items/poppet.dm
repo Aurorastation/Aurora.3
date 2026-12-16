@@ -58,18 +58,18 @@
 
 		if(target_zone == BP_L_HAND || target_zone == BP_L_ARM)
 			to_chat(user, SPAN_NOTICE("You twist \the [src]'s left arm."))
-			H.drop_l_hand()
+			H.drop_from_hand(BP_L_HAND)
 
 		if(target_zone == BP_R_HAND || target_zone == BP_R_ARM)
 			to_chat(user, SPAN_NOTICE("You twist \the [src]'s right arm.."))
-			H.drop_r_hand()
+			H.drop_from_hand(BP_R_HAND)
 
 		if(target_zone == BP_HEAD)
 			to_chat(user, SPAN_NOTICE("You smack \the [src]'s head with your hand."))
 			H.confused += 10
 			H.stuttering += 5
 			to_chat(H, SPAN_DANGER("You suddenly feel as if your head was hit by something!"))
-			playsound(get_turf(H), /singleton/sound_category/punch_sound, 50, 1, -1)
+			playsound(get_turf(H), SFX_PUNCH, 50, 1, -1)
 
 		cooldown = world.time + cooldown_time
 
@@ -88,13 +88,13 @@
 			playsound(get_turf(H), 'sound/weapons/Egloves.ogg', 50, 1, -1)
 			return TRUE
 
-		if(istype(attacking_item, /obj/item/device/flashlight))
+		if(istype(attacking_item, /obj/item/flashlight))
 			to_chat(H, SPAN_WARNING("You direct \the [attacking_item] towards \the [src]'s eyes!"))
 			playsound(get_turf(H), 'sound/items/flashlight.ogg', 50, 1, -1)
 			H.flash_act()
 			return TRUE
 
-		if(attacking_item.iscoil())
+		if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
 			to_chat(H, SPAN_WARNING("You strangle \the [src] with \the [attacking_item]!"))
 			H.silent += 10
 			playsound(get_turf(H), 'sound/effects/noosed.ogg', 50, 1, -1)

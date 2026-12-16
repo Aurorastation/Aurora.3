@@ -23,22 +23,16 @@
 	update_icon()
 
 /obj/item/clipboard/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
-	if(ishuman(user))
-		var/mob/M = user
-		if(!(istype(over, /atom/movable/screen) ))
-			return ..()
+	var/mob/living/carbon/human/H = user
+	var/atom/movable/screen/inventory/hand = over
+	if(!istype(H) || !istype(over))
+		return ..()
 
-		if(!M.restrained() && !M.stat)
-			switch(over.name)
-				if("right hand")
-					M.u_equip(src)
-					M.equip_to_slot_if_possible(src, slot_r_hand)
-				if("left hand")
-					M.u_equip(src)
-					M.equip_to_slot_if_possible(src, slot_l_hand)
+	if(!H.restrained() && !H.stat)
+		H.u_equip(src)
+		H.equip_to_slot_if_possible(src, hand.slot_id)
 
-			add_fingerprint(M)
-			return
+		add_fingerprint(H)
 
 /obj/item/clipboard/update_icon()
 	ClearOverlays()
@@ -62,10 +56,10 @@
 		r_contents = reverselist(contents)
 		to_chat(user, SPAN_NOTICE("You clip the [attacking_item] onto \the [src]."))
 
-	else if(istype(toppaper) && attacking_item.ispen())
+	else if(istype(toppaper) && attacking_item.tool_behaviour == TOOL_PEN)
 		toppaper.attackby(attacking_item, user)
 
-	else if(attacking_item.ispen())
+	else if(attacking_item.tool_behaviour == TOOL_PEN)
 		add_pen(user)
 
 	if(ui_open)
@@ -106,7 +100,7 @@
 /obj/item/clipboard/proc/add_pen(mob/user)
 	if(!haspen)
 		var/obj/item/pen/W = user.get_active_hand()
-		if(W.ispen())
+		if(W.tool_behaviour == TOOL_PEN)
 			user.drop_from_inventory(W,src)
 			haspen = W
 			to_chat(user, SPAN_NOTICE("You slot the pen into \the [src]."))
@@ -136,7 +130,7 @@
 
 				var/obj/item/I = usr.get_active_hand()
 
-				if(I.ispen())
+				if(I.tool_behaviour == TOOL_PEN)
 					P.attackby(I, usr)
 				else if (haspen)
 					P.attackby(haspen, usr)

@@ -13,11 +13,11 @@
 	var/datum/gas_mixture/environment = loc.return_air()
 	//Handle temperature/pressure differences between body and environment
 	if(environment)
-		handle_environment(environment)
+		handle_environment(environment, seconds_per_tick)
 
 	blinded = 0 // Placing this here just show how out of place it is.
 
-	if(handle_regular_status_updates())
+	if(handle_regular_status_updates(seconds_per_tick))
 		handle_status_effects()
 
 	if(stat != DEAD)
@@ -25,15 +25,12 @@
 			aura_check(AURA_TYPE_LIFE)
 		if(!InStasis())
 			//Mutations and radiation
-			handle_mutations_and_radiation()
+			handle_mutations_and_radiation(seconds_per_tick)
 
 	//Check if we're on fire
 	handle_fire(seconds_per_tick, environment)
 
-	update_pulling()
-
-	for(var/obj/item/grab/G in src)
-		INVOKE_ASYNC(G, TYPE_PROC_REF(/datum, process))
+	process_grabs()
 
 	handle_actions()
 
@@ -52,22 +49,17 @@
 /mob/living/proc/handle_breathing()
 	return
 
-/mob/living/proc/handle_mutations_and_radiation()
+/mob/living/proc/handle_chemicals_in_body()
 	return
 
-/mob/living/proc/handle_chemicals_in_body()
+/mob/living/proc/handle_mutations_and_radiation(seconds_per_tick)
 	return
 
 /mob/living/proc/handle_random_events()
 	return
 
-/mob/living/proc/update_pulling()
-	if(pulling)
-		if(incapacitated())
-			stop_pulling()
-
 //This updates the health and status of the mob (conscious, unconscious, dead)
-/mob/living/proc/handle_regular_status_updates()
+/mob/living/proc/handle_regular_status_updates(seconds_per_tick)
 	updatehealth()
 	if(stat != DEAD)
 		if(paralysis)
@@ -150,7 +142,7 @@
 		eyeobj.apply_visual(src)
 		if(eyeobj.owner != src)
 			reset_view(null)
-	else if(!client.adminobs)
+	else if(!client.adminobs && !is_viewing_z_eye())
 		reset_view(null)
 
 /mob/living/proc/handle_hearing()
@@ -172,7 +164,7 @@
 
 	var/list/vision = get_accumulated_vision_handlers()
 	set_sight(sight | vision[1])
-	set_see_invisible(max(vision[2], see_invisible))
+	set_see_invisible(max(vision[2], get_base_see_invisible()))
 	sync_lighting_plane_alpha()
 
 /mob/living/proc/update_living_sight()
@@ -183,7 +175,7 @@
 		set_sight_flags &= ~BLIND
 
 	set_sight(set_sight_flags)
-	set_see_invisible(see_invisible)
+	set_see_invisible(get_base_see_invisible())
 
 /mob/living/proc/update_dead_sight()
 	set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)
@@ -195,9 +187,6 @@
 
 /mob/living/proc/handle_hud_icons_health()
 	return
-
-/mob/living
-	var/datum/weakref/last_weather
 
 /mob/living/proc/is_outside()
 	var/turf/T = loc
@@ -213,14 +202,15 @@
 	if(!.) // If we're under or inside shelter, use the z-level rain (for ambience)
 		. = SSweather.weather_by_z["[my_turf.z]"]
 
-/mob/living/proc/handle_environment(var/datum/gas_mixture/environment)
+/mob/living/proc/handle_environment(var/datum/gas_mixture/environment, seconds_per_tick)
 
 	SHOULD_CALL_PARENT(TRUE)
 
 	// Handle physical effects of weather.
 	var/singleton/state/weather/weather_state
 	var/obj/abstract/weather_system/weather = get_affecting_weather()
-	if(weather)
+	if(weather_cooldown_time <= world.time && weather)
+		weather_cooldown_time = world.time + WEATHER_COOLDOWN_TIME
 		weather_state = weather.weather_system.current_state
 		if(istype(weather_state))
 			weather_state.handle_exposure(src, get_weather_exposure(weather), weather)

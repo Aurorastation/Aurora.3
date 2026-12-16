@@ -22,8 +22,10 @@
 
 	var/tmp/list/climbers
 
-// An override of turf/Enter() to make it so that magboots allow you to stop
-// falling off the damned rock.
+/**
+ * An override of turf/Enter() to make it so that magboots allow you to stop
+ * falling off the damned rock.
+ */
 /turf/simulated/open/Enter(mob/living/carbon/human/mover, atom/oldloc)
 	if (istype(mover) && isturf(oldloc))
 		if (mover.Check_Shoegrip(FALSE) && mover.can_fall(below, src))
@@ -32,7 +34,7 @@
 
 	return ..()
 
-/turf/proc/CanZPass(atom/A, direction)
+/turf/proc/CanZPass(atom/A, direction, climbing = FALSE)
 	if(z == A.z) //moving FROM this turf
 		return direction == UP //can't go below
 	else
@@ -44,8 +46,9 @@
 /turf/proc/GetZPassBlocker()
 	return src
 
-/turf/simulated/open/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/simulated/open/CanZPass(atom/A, direction, climbing = FALSE)
+	// Climbers can pull themselves over a catwalk's edge; falling and flight still treat it as a floor.
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return FALSE
@@ -59,8 +62,8 @@
 		return catwalk
 	return src
 
-/turf/space/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/space/CanZPass(atom/A, direction, climbing = FALSE)
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return 0
@@ -74,10 +77,11 @@
 		return catwalk
 	return src
 
-
-// Add a falling atom by default. Even if it's not an atom that can actually fall.
-// SSfalling will check this on its own and remove if necessary. This is saner, as it
-// centralizes control to SSfalling.
+/**
+ * Add a falling atom by default. Even if it's not an atom that can actually fall.
+ * SSfalling will check this on its own and remove if necessary. This is saner, as it
+ * centralizes control to SSfalling.
+ */
 /turf/simulated/open/Entered(atom/movable/mover)
 	..()
 	if (is_hole)
@@ -178,6 +182,26 @@
 	ADD_TRAIT(src, TURF_Z_TRANSPARENT_TRAIT, TRAIT_SOURCE_INHERENT)
 	update(mapload)
 
+	// atmos override, similar to how it's done in exoplanet type turfs
+	if(SSatlas.current_map.use_overmap)
+		var/datum/site = GLOB.map_sectors["[z]"]
+		var/datum/template = GLOB.map_templates["[z]"]
+
+		// we don't use open turfs in auto generated exoplanets as of the date of this commit, but incase that changes in future, this will save you from a minor headache!
+		if(istype(site, /obj/effect/overmap/visitable/sector/exoplanet))
+			var/obj/effect/overmap/visitable/sector/exoplanet/exoplanet = site
+			if(exoplanet.atmosphere)
+				initial_gas = exoplanet.atmosphere.gas.Copy()
+				temperature = exoplanet.atmosphere.temperature
+
+		// for away sites, only applied if we're in an outside area
+		else if(istype(template, /datum/map_template/ruin/away_site))
+			var/datum/map_template/ruin/away_site/away_site = template
+			var/area/A = get_area(src)
+			if(away_site.exoplanet_atmosphere && A.is_outside)
+				initial_gas = away_site.exoplanet_atmosphere.gas.Copy()
+				temperature = away_site.exoplanet_atmosphere.temperature
+
 
 /**
  * Updates the turf with open turf's variables and basically resets it properly.
@@ -234,6 +258,12 @@
 	update_mimic(!mapload)
 
 /turf/simulated/open/attackby(obj/item/attacking_item, mob/user)
+	var/obj/item/stack/material/glass/sheets = attacking_item
+	if(istype(sheets))
+		var/singleton/flooring/pane = sheets.get_build_flooring()
+		if(pane?.covers_open_space)
+			return pane.try_build(src, sheets, user)
+
 	if (istype(attacking_item, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
 		if(L)
@@ -260,13 +290,14 @@
 			to_chat(user, SPAN_WARNING("The plating is going to need some support."))
 
 	//To lay cable.
-	if(attacking_item.iscoil())
+	if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
 		var/obj/item/stack/cable_coil/coil = attacking_item
 		coil.turf_place(src, user)
 		return
 	return
 
 /turf/simulated/open/attack_hand(var/mob/user)
+	. = ..()
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/H = user
 		var/turf/T = get_turf(H)

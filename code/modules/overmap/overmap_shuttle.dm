@@ -36,7 +36,7 @@
 		return FALSE
 	if(moving_status == SHUTTLE_INTRANSIT)
 		return FALSE //already going somewhere, current_location may be an intransit location instead of in a sector
-	return get_dist(waypoint_sector(current_location), waypoint_sector(next_location)) <= range
+	return get_dist(get_map_sector(current_location), get_map_sector(next_location)) <= range
 
 /datum/shuttle/autodock/overmap/can_launch()
 	return ..() && can_go()
@@ -45,7 +45,7 @@
 	return ..() && can_go()
 
 /datum/shuttle/autodock/overmap/get_travel_time()
-	var/distance_mod = get_dist(waypoint_sector(current_location),waypoint_sector(next_location))
+	var/distance_mod = get_dist(get_map_sector(current_location),get_map_sector(next_location))
 	return move_time * (1 + distance_mod)
 
 /datum/shuttle/autodock/overmap/proc/set_destination(var/obj/effect/shuttle_landmark/A)
@@ -54,7 +54,7 @@
 
 /datum/shuttle/autodock/overmap/proc/get_possible_destinations()
 	var/list/res = list()
-	for (var/obj/effect/overmap/visitable/S in range(get_turf(waypoint_sector(current_location)), range))
+	for (var/obj/effect/overmap/visitable/S in range(get_turf(get_map_sector(current_location)), range))
 		var/list/waypoints = S.get_waypoints(name)
 		for(var/obj/effect/shuttle_landmark/LZ in waypoints)
 			if(LZ.is_valid(src))
@@ -64,12 +64,12 @@
 /datum/shuttle/autodock/overmap/get_location_name()
 	if(moving_status == SHUTTLE_INTRANSIT)
 		return "In transit"
-	return "[waypoint_sector(current_location)] - [current_location]"
+	return "[get_map_sector(current_location)] - [current_location]"
 
 /datum/shuttle/autodock/overmap/get_destination_name()
 	if(!next_location)
 		return "None"
-	return "[waypoint_sector(next_location)] - [next_location]"
+	return "[get_map_sector(next_location)] - [next_location]"
 
 /datum/shuttle/autodock/overmap/proc/try_consume_fuel(var/check_only = FALSE) //returns 1 if sucessful, returns 0 if error (like insufficient fuel)
 	if(!fuel_consumption)
@@ -105,7 +105,7 @@
 
 /datum/shuttle/autodock/overmap/on_move_interim()
 	..()
-	for(var/obj/machinery/computer/shuttle_control/explore/E in shuttle_computers)
+	for(var/obj/structure/machinery/computer/shuttle_control/explore/E in shuttle_computers)
 		var/obj/effect/overmap/visitable/ship/S = E.connected
 		if(S)
 			S.halt()
@@ -168,6 +168,7 @@
 	return ..()
 
 /obj/structure/fuel_port/attack_hand(mob/user)
+	. = ..()
 	if(state == FUEL_PORT_UNSECURED)
 		to_chat(user, SPAN_NOTICE("You remove \the [src] from its position."))
 		var/obj/item/fuel_port/P = new port_item_path(user.loc)
@@ -191,7 +192,7 @@
 		icon_state = icon_closed
 
 /obj/structure/fuel_port/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.iscrowbar())
+	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
 		if(state != FUEL_PORT_WELDED)
 			to_chat(user, SPAN_WARNING("\The [src] must be bolted and welded in place before it can be opened!"))
 			return
@@ -212,7 +213,7 @@
 			return
 		if(contents.len == 0)
 			user.unEquip(attacking_item, TRUE, src)
-	else if(attacking_item.iswrench())
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		switch(state)
 			if(FUEL_PORT_WELDED)
 				to_chat(user, SPAN_WARNING("\The [src] is welded in place!"))
@@ -229,7 +230,7 @@
 					SPAN_NOTICE("You secure \the [src]'s external reinforcing bolts."), \
 					SPAN_WARNING("You hear a ratcheting noise."))
 				state = FUEL_PORT_BOLTED
-	else if(attacking_item.iswelder())
+	else if(attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/WT = attacking_item
 		switch(state)
 			if(FUEL_PORT_UNSECURED)
@@ -325,4 +326,3 @@
 #undef FUEL_PORT_UNSECURED
 #undef FUEL_PORT_BOLTED
 #undef FUEL_PORT_WELDED
-#undef waypoint_sector

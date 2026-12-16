@@ -24,7 +24,7 @@
 
 	extra_languages = list(LANGUAGE_UNATHI, LANGUAGE_AZAZIBA)
 	outfit = /obj/outfit/admin/moghes_kung_fu
-	possible_species = list(SPECIES_UNATHI)
+	possible_species = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
 
 	assigned_role = "Kis-Khan Master"
@@ -40,7 +40,7 @@
 	gloves = /obj/item/clothing/gloves/unathi
 	l_ear = null
 	id = null
-	r_hand = /obj/item/martial_manual/unathi
+	hands = list(/obj/item/martial_manual/unathi)
 
 /obj/outfit/admin/moghes_kung_fu/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!H)

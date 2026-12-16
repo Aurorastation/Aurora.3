@@ -17,8 +17,6 @@
 	bleed_mod = 1.5
 	burn_mod = 1.0
 	grab_mod = 1.25
-	resist_mod = 2.5 //Most are weaker then a Unathi, but have an evolutionary disposition towards close-combat.
-
 	mob_size = 10 //fairly lighter than the worker type.
 	taste_sensitivity = TASTE_DULL
 	blurb = "Type BA, a sub-type of the generic Type B Warriors, are the second most prominent type of Vaurca society, taking the form of hive security and military grunts. \
@@ -66,6 +64,8 @@
 		"C'thur: Unbound Xetl" = "#370078"
 	)
 
+	mass_modifier = REFERENCE_MASS_VAURCA_ZA / REFERENCE_MASS_HUMAN
+
 /datum/species/bug/type_b/type_bb
 	name = SPECIES_VAURCA_ATTENDANT
 	name_plural = "Type BB"
@@ -73,7 +73,7 @@
 	icobase = 'icons/mob/human_races/vaurca/r_vaurcabb.dmi'
 	eyes = "vaurca_attendant_eyes"
 
-	slowdown = -0.8
+	slowdown = -0.6
 	brute_mod = 0.9
 	oxy_mod = 1
 	radiation_mod = 0.5
@@ -82,7 +82,6 @@
 	sprint_speed_factor = 0.6
 	sprint_cost_factor = 0.40
 	grab_mod = 1.1
-	resist_mod = 4
 	standing_jump_range = 3
 	pain_mod = 1.5
 
@@ -108,12 +107,8 @@
 	..()
 	default_emotes += /singleton/emote/audible/rattle // Appends an emote unique to Attendants.
 
-/datum/species/bug/type_b/type_bb/can_hold_s_store(obj/item/I)
-	if(I.w_class <= WEIGHT_CLASS_NORMAL)
-		return TRUE
-	return FALSE
-
 /datum/species/bug/type_c
+	restricted_grasp_slots = null // Gynes retain full manipulation with all four hands.
 	name = SPECIES_VAURCA_BREEDER
 	short_name = "vab"
 	name_plural = "Type CB"
@@ -151,10 +146,6 @@
 	default_genders = list(FEMALE)
 	economic_modifier = 12
 
-	speech_sounds = list('sound/voice/hiss1.ogg','sound/voice/hiss2.ogg','sound/voice/hiss3.ogg','sound/voice/hiss4.ogg')
-	speech_chance = 100
-
-	death_sound = 'sound/voice/hiss6.ogg'
 	damage_overlays = 'icons/mob/human_races/masks/dam_breeder.dmi'
 	damage_mask = 'icons/mob/human_races/masks/dam_mask_breeder.dmi'
 	blood_mask = 'icons/mob/human_races/masks/blood_breeder.dmi'
@@ -166,6 +157,7 @@
 	stamina_recovery = 3
 
 	flags =  NO_SLIP | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
 
 	possible_cultures = list(
 		/singleton/origin_item/culture/zora_breeder,
@@ -224,13 +216,15 @@
 		"C'thur: Mouv" = "#7D75FF"
 	)
 
+	mass_modifier = REFERENCE_MASS_VAURCA_TA / REFERENCE_MASS_HUMAN
+
 /datum/species/bug/type_c/New()
 	..()
 	equip_adjust = list(
 		slot_l_ear_str   = list("[EAST]" = list("x" = 8, "y" = 10),  "[SOUTH]" = list("x" = 9, "y" = 10),  "[WEST]" = list("x" = -8, "y" = 10)),
 		slot_r_ear_str   = list("[EAST]" = list("x" = 24, "y" = 10), "[SOUTH]" = list("x" = 7, "y" = 10),  "[WEST]" = list("x" = -8, "y" = 10)),
-		slot_l_hand_str = list("[EAST]" = list("x" = 15, "y" = 5), "[SOUTH]" = list("x" = 10, "y" = 8), "[WEST]" = list("x" = -9, "y" = 4)),
-		slot_r_hand_str = list("[EAST]" = list("x" = 25, "y" = 4), "[SOUTH]" = list("x" = 4, "y" = 8),  "[WEST]" = list("x" = 1, "y" = 5))
+		BP_L_HAND = list("[EAST]" = list("x" = 15, "y" = 5), "[SOUTH]" = list("x" = 10, "y" = 8), "[WEST]" = list("x" = -9, "y" = 4)),
+		BP_R_HAND = list("[EAST]" = list("x" = 25, "y" = 4), "[SOUTH]" = list("x" = 4, "y" = 8),  "[WEST]" = list("x" = 1, "y" = 5))
 	)
 
 /datum/species/bug/type_c/handle_post_spawn(var/mob/living/carbon/human/H)
@@ -264,11 +258,9 @@
 	total_health = 200
 	break_cuffs = TRUE
 	mob_size = 30
+	mob_weight = MOB_WEIGHT_SUPERHEAVY
+	mob_strength = MOB_STRENGTH_VERY_STRONG
 
-	speech_sounds = list('sound/voice/hiss1.ogg','sound/voice/hiss2.ogg','sound/voice/hiss3.ogg','sound/voice/hiss4.ogg')
-	speech_chance = 100
-
-	death_sound = 'sound/voice/hiss6.ogg'
 	damage_overlays = 'icons/mob/human_races/masks/dam_mask_warform.dmi'
 	damage_mask = 'icons/mob/human_races/masks/dam_mask_warform.dmi'
 	blood_mask = 'icons/mob/human_races/masks/dam_mask_warform.dmi'
@@ -287,6 +279,7 @@
 
 	spawn_flags = IS_RESTRICTED
 	flags = NO_SCAN | NO_SLIP | NO_PAIN | NO_BREATHE | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
 
 	inherent_verbs = list(
 		/mob/living/carbon/human/proc/rebel_yell,
@@ -314,10 +307,14 @@
 	default_h_style = "Bald"
 	possible_external_organs_modifications = list("Normal", "Amputated") //We don't have any limb modfications for this species
 	valid_prosthetics = null
+	mass_modifier = REFERENCE_MASS_VAURCA_BA / REFERENCE_MASS_HUMAN
 
 /datum/species/bug/type_big/handle_post_spawn(var/mob/living/carbon/human/H)
 	H.mutations |= HULK
 	return ..()
+
+/datum/species/bug/type_big/New()
+	..()
 
 /datum/species/bug/type_e
 	name = SPECIES_VAURCA_BULWARK
@@ -354,7 +351,8 @@
 
 	unarmed_types = list(/datum/unarmed_attack/vaurca_bulwark)
 	maneuvers = list(
-		/singleton/maneuver/leap/bulwark
+		/singleton/maneuver/leap/bulwark,
+		/singleton/maneuver/kick
 	)
 
 	natural_armor = list(
@@ -369,9 +367,10 @@
 	toxins_mod = 3
 
 	grab_mod = 0.5 //very big, very easy to grab
-	resist_mod = 14 //also very strong
 
 	mob_size = 28
+	mob_weight = MOB_WEIGHT_SUPERHEAVY
+	mob_strength = MOB_STRENGTH_STRONG
 	taste_sensitivity = TASTE_DULL
 	blurb = {"Type E Vaurca, otherwise known as the Bulwarks, are a new bodyform derived from the worker caste in a collaboration by the C'thur and Nralakk scientists. Originally only the C'thur had access to these behemoths, but after a short amount of time, the bodyform started appearing in the ranks of the Zo'ra and K'lax as well, causing an even more strained relationship between the Hives.<br>
 Similar to Workers, Bulwarks are generally passive, and prefer to flee a fight rather than resist. Though due to their speed, they may still choose to defend themselves should they be unable to properly escape a battle. The main exception to this is when another Vaurca is in danger. When this occurs, they tend to put themselves in between the attacker and the Vaurca, acting as a shield of sorts. They won't go out of their way to take down the attacker, but will ensure the others get away safely.<br>
@@ -384,10 +383,10 @@ Bulwarks are much larger and have significantly thicker carapaces than most Vaur
 
 	sprint_speed_factor = 1.0
 	stamina = 50
-	possible_external_organs_modifications = list("Normal", "Amputated") //We don't have any limb modfications for this species, yet
-	valid_prosthetics = null
+	valid_prosthetics = list(PROSTHETIC_VAURCA_BULWARK)
 
 	flags = NO_SLIP | NO_CHUBBY | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN | NO_EQUIP_SPEEDMODS
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
 
 	character_color_presets = list(
 		"Zo'ra: Unbound Vaur" = "#3D000F", "Zo'ra: Bound Vaur" = "#37000F",
@@ -408,13 +407,15 @@ Bulwarks are much larger and have significantly thicker carapaces than most Vaur
 		"C'thur: Unbound Xetl" = "#3F0876", "C'thur: Bound Xetl" = "#330563"
 	)
 
+	mass_modifier = REFERENCE_MASS_VAURCA_RA / REFERENCE_MASS_HUMAN
+
 /datum/species/bug/type_e/New()
 	..()
 	equip_adjust = list(
 		slot_head_str    = list(                                     "[EAST]" = list("x" = 15, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_glasses_str = list(                                     "[EAST]" = list("x" = 14, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
-		slot_l_hand_str  = list("[NORTH]" = list("x" = 5, "y" = 0),  "[EAST]" = list("x" = 8, "y" = 2),  "[SOUTH]" = list("x" = 11, "y" = 0), "[WEST]" = list("x" = 3, "y" = 0)),
-		slot_r_hand_str  = list("[NORTH]" = list("x" = 11, "y" = 0), "[EAST]" = list("x" = 11, "y" = 0), "[SOUTH]" = list("x" = 5, "y" = 0),  "[WEST]" = list("x" = 6, "y" = 2)),
+		BP_L_HAND  = list("[NORTH]" = list("x" = 5, "y" = 0),  "[EAST]" = list("x" = 8, "y" = 2),  "[SOUTH]" = list("x" = 11, "y" = 0), "[WEST]" = list("x" = 3, "y" = 0)),
+		BP_R_HAND  = list("[NORTH]" = list("x" = 11, "y" = 0), "[EAST]" = list("x" = 11, "y" = 0), "[SOUTH]" = list("x" = 5, "y" = 0),  "[WEST]" = list("x" = 6, "y" = 2)),
 		slot_l_ear_str   = list(                                     "[EAST]" = list("x" = 0, "y" = 0),  "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_r_ear_str   = list(                                     "[EAST]" = list("x" = 15, "y" = 0), "[SOUTH]" = list("x" = 8, "y" = 0),  "[WEST]" = list("x" = 0, "y" = 0)),
 		slot_belt_str    = list("[NORTH]" = list("x" = 8, "y" = 2),  "[EAST]" = list("x" = 9, "y" = 1),  "[SOUTH]" = list("x" = 8, "y" = 2),  "[WEST]" = list("x" = 5, "y" = 1)),

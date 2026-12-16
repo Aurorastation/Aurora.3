@@ -2,7 +2,7 @@
 "af" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/carpet/purple,
@@ -10,7 +10,7 @@
 "ah" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled,
@@ -28,7 +28,7 @@
 	dir = 9
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
@@ -65,7 +65,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/shield/riot,
@@ -101,7 +101,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/effect/floor_decal/corner_wide/paleblue{
@@ -115,7 +115,7 @@
 /area/template_noop)
 "cf" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
@@ -126,7 +126,7 @@
 /obj/random/loot,
 /obj/random/junk,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -152,30 +152,30 @@
 /obj/structure/bed/stool/chair{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/maple,
 /area/template_noop)
 "do" = (
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "dw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "dy" = (
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
-/obj/machinery/recharger,
+/obj/structure/machinery/recharger,
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/dark,
@@ -184,7 +184,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -198,7 +198,7 @@
 "dY" = (
 /obj/structure/table/steel,
 /obj/random/mre,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -212,7 +212,7 @@
 "em" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/lightblue,
@@ -230,7 +230,7 @@
 /obj/random/gift{
 	pixel_x = 7
 	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/slate,
@@ -241,7 +241,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
@@ -251,7 +251,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/clothing/suit/armor/carrier/ballistic,
@@ -286,42 +286,41 @@
 "fh" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "fr" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "fw" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
 /obj/item/gun/projectile/automatic/tommygun,
 /obj/item/gun/projectile/automatic/tommygun,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "fI" = (
 /obj/random/pottedplant,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/wood/walnut,
 /area/template_noop)
 "fU" = (
 /obj/structure/table/steel,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
@@ -331,7 +330,7 @@
 /obj/structure/closet,
 /obj/random/mre,
 /obj/random/mre,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -343,36 +342,34 @@
 /obj/outfit/admin/generic,
 /obj/item/gamehelm/pink,
 /obj/random/gift,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "gy" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/automatic/x9,
 /obj/item/gun/projectile/automatic/x9,
 /obj/item/gun/projectile/automatic/x9,
 /obj/item/gun/projectile/automatic/x9,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "gz" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
 /obj/item/gun/projectile/automatic/rifle/sts35,
 /obj/item/gun/projectile/automatic/rifle/sts35,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "gB" = (
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
@@ -386,7 +383,7 @@
 /area/template_noop)
 "gU" = (
 /obj/random/junk,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled,
@@ -401,19 +398,18 @@
 "hr" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/orange,
 /area/template_noop)
 "hx" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
-/obj/item/gun/energy/sniperrifle,
+/obj/item/gun/energy/rifle/laser/sniper,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "hC" = (
@@ -438,9 +434,9 @@
 /turf/simulated/floor/tiled/slate,
 /area/template_noop)
 "hU" = (
-/obj/machinery/light,
+/obj/structure/machinery/light,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
@@ -453,7 +449,7 @@
 	dir = 1
 	},
 /obj/structure/table/rack,
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/clothing/suit/armor/carrier/generic,
@@ -485,10 +481,10 @@
 "ie" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "ip" = (
@@ -534,7 +530,7 @@
 "ki" = (
 /obj/random/pottedplant,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/lino/diamond,
@@ -544,16 +540,16 @@
 /obj/item/bedsheet/dorms,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/purple,
 /area/template_noop)
 "kO" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/lino/diamond,
 /area/template_noop)
 "kV" = (
@@ -565,23 +561,23 @@
 /area/template_noop)
 "ld" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "lC" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/walnut,
 /area/template_noop)
 "lE" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/structure/bed/padded,
@@ -617,24 +613,22 @@
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "mS" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
-/obj/machinery/button/remote/airlock{
+/obj/structure/machinery/button/remote/airlock{
 	dir = 8;
 	id = "bunker_lower_armoury";
 	pixel_x = -24;
 	specialfunctions = 4;
-	req_one_access = list(247);
 	name = "Armoury Bolts"
 	},
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
 /obj/item/gun/energy/gun,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "mX" = (
@@ -655,7 +649,7 @@
 /area/template_noop)
 "nh" = (
 /obj/structure/bed/stool/chair,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
@@ -687,10 +681,10 @@
 /obj/random/desktoy{
 	pixel_y = 9
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/wood/walnut,
@@ -703,7 +697,7 @@
 	dir = 1
 	},
 /obj/structure/table/rack,
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/clothing/head/helmet/security/generic,
@@ -726,7 +720,7 @@
 	dir = 1
 	},
 /obj/structure/table/rack,
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/clothing/head/helmet/merc,
@@ -737,7 +731,7 @@
 /area/template_noop)
 "ou" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/wood/mahogany,
@@ -753,20 +747,19 @@
 /turf/simulated/floor/tiled/slate,
 /area/template_noop)
 "pa" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/shotgun/pump/rifle,
 /obj/item/gun/projectile/shotgun/pump/rifle,
 /obj/item/gun/projectile/shotgun/pump/rifle,
 /obj/item/gun/projectile/shotgun/pump/rifle,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "pf" = (
 /obj/structure/table/steel,
 /obj/random/junk,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -775,10 +768,10 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -811,7 +804,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/wood/walnut,
@@ -823,10 +816,10 @@
 /area/template_noop)
 "pO" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "pT" = (
@@ -838,7 +831,7 @@
 /obj/random/hoodie{
 	pixel_y = -6
 	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/slate,
@@ -863,15 +856,13 @@
 	},
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "qB" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
@@ -879,14 +870,14 @@
 /obj/item/gun/projectile/pistol,
 /obj/item/gun/projectile/pistol,
 /obj/item/gun/projectile/pistol,
-/obj/machinery/button/remote/airlock{
+/obj/structure/machinery/button/remote/airlock{
 	dir = 8;
 	id = "bunker_lower_armoury";
 	pixel_x = -24;
 	specialfunctions = 4;
-	req_one_access = list(247);
 	name = "Armoury Bolts"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "qI" = (
@@ -895,7 +886,7 @@
 	pixel_x = 3;
 	pixel_y = 2
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/wood/walnut,
@@ -904,7 +895,7 @@
 /obj/structure/bed/stool/bar,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/lino/diamond,
@@ -917,11 +908,11 @@
 /area/template_noop)
 "rf" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -930,7 +921,7 @@
 /obj/structure/table/steel,
 /obj/random/plushie,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/red,
@@ -1010,7 +1001,7 @@
 	},
 /obj/structure/table/rack/folding_table,
 /obj/random/dirt_75,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/lino/diamond,
@@ -1046,47 +1037,44 @@
 /obj/outfit/admin/generic,
 /obj/random/junk,
 /obj/random/gift,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "sB" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/automatic/rifle/carbine,
 /obj/item/gun/projectile/automatic/rifle/carbine,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "sM" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/revolver/detective,
 /obj/item/gun/projectile/revolver/detective,
 /obj/item/gun/projectile/revolver/detective,
 /obj/item/gun/projectile/revolver/detective,
-/obj/machinery/button/remote/airlock{
+/obj/structure/machinery/button/remote/airlock{
 	dir = 8;
 	id = "bunker_lower_armoury";
 	pixel_x = -24;
 	specialfunctions = 4;
-	req_one_access = list(247);
 	name = "Armoury Bolts"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "sS" = (
 /obj/random/junk,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "ti" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
 /turf/template_noop,
@@ -1111,7 +1099,7 @@
 	pixel_x = 5;
 	pixel_y = 9
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/slate,
@@ -1124,12 +1112,12 @@
 "uf" = (
 /obj/structure/table/steel,
 /obj/random/mre,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -1138,18 +1126,18 @@
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/alarm/south,
+/obj/structure/machinery/alarm/south,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "uu" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/orange,
 /area/template_noop)
 "uv" = (
 /obj/structure/table/steel,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -1170,12 +1158,12 @@
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "uZ" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -1183,16 +1171,16 @@
 "vg" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/walnut,
 /area/template_noop)
 "vj" = (
 /obj/random/junk,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/wood/walnut,
@@ -1203,10 +1191,10 @@
 /area/template_noop)
 "vE" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -1250,7 +1238,7 @@
 /turf/simulated/floor/tiled/slate,
 /area/template_noop)
 "wj" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
@@ -1264,7 +1252,7 @@
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "wy" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/tiled/slate/full,
@@ -1274,7 +1262,7 @@
 /obj/random/desktoy{
 	pixel_y = 9
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -1300,7 +1288,7 @@
 /obj/effect/decal/cleanable/draftingchalk/red,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/tiled,
@@ -1309,17 +1297,17 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "xl" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
 /obj/item/gamehelm/brown,
@@ -1333,14 +1321,13 @@
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "xC" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
 /obj/item/gun/energy/rifle,
 /obj/item/gun/energy/rifle,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "xE" = (
@@ -1357,24 +1344,22 @@
 /obj/random/desktoy{
 	pixel_y = 9
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/wood/walnut,
 /area/template_noop)
 "xL" = (
-/obj/machinery/light,
+/obj/structure/machinery/light,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "yo" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
@@ -1382,6 +1367,7 @@
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
 /obj/item/gun/projectile/shotgun/pump/rifle/scope,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "zr" = (
@@ -1390,7 +1376,7 @@
 "zz" = (
 /obj/structure/table/steel,
 /obj/random/mre,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/orange,
@@ -1399,17 +1385,17 @@
 /obj/random/junk,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/lino/diamond,
 /area/template_noop)
 "zE" = (
 /obj/structure/bed/stool/chair/office/dark,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/slate,
@@ -1418,7 +1404,7 @@
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -1428,10 +1414,10 @@
 /obj/random/loot,
 /obj/random/loot,
 /obj/random/gift,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/lightblue,
@@ -1453,27 +1439,27 @@
 "zZ" = (
 /obj/effect/decal/cleanable/draftingchalk/red,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Aa" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled/slate/full,
 /area/template_noop)
 "Ag" = (
-/obj/machinery/vending/security{
+/obj/structure/machinery/vending/security{
 	req_access = list(247)
 	},
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
@@ -1488,15 +1474,14 @@
 /turf/simulated/floor/exoplanet/carpet/lightblue,
 /area/template_noop)
 "AW" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/energy/laser/shotgun,
 /obj/item/gun/energy/laser/shotgun,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "AZ" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/lino/diamond,
@@ -1511,7 +1496,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/lino/diamond,
@@ -1528,30 +1513,30 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/lino/diamond,
 /area/template_noop)
 "BF" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "BK" = (
 /obj/structure/bed/stool/chair/office/dark,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/slate,
 /area/template_noop)
 "BZ" = (
 /obj/structure/table/steel,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -1559,7 +1544,7 @@
 "Ck" = (
 /obj/structure/closet,
 /obj/outfit/admin/generic,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/orange,
@@ -1568,20 +1553,19 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/vending/security{
+/obj/structure/machinery/vending/security{
 	req_access = list(247)
 	},
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "CG" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/automatic/mini_uzi,
 /obj/item/gun/projectile/automatic/mini_uzi,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "CH" = (
@@ -1589,7 +1573,7 @@
 /obj/random/loot,
 /obj/outfit/admin/generic,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -1629,7 +1613,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Dx" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/tiled,
@@ -1660,10 +1644,10 @@
 "Dz" = (
 /obj/random/junk,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "DF" = (
@@ -1684,7 +1668,7 @@
 /area/template_noop)
 "DZ" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
 /turf/simulated/floor/tiled,
@@ -1695,19 +1679,17 @@
 	pixel_x = -4;
 	pixel_y = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/purple,
 /area/template_noop)
 "Eh" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
@@ -1715,18 +1697,18 @@
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
 /obj/item/gun/projectile/revolver,
-/obj/machinery/button/remote/airlock{
+/obj/structure/machinery/button/remote/airlock{
 	dir = 8;
 	id = "bunker_lower_armoury";
 	pixel_x = -24;
 	specialfunctions = 4;
-	req_one_access = list(247);
 	name = "Armoury Bolts"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ei" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled,
@@ -1768,13 +1750,12 @@
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "ES" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 6
 	},
 /obj/item/gun/projectile/automatic/rifle/adhomian,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Fk" = (
@@ -1811,7 +1792,7 @@
 "FB" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/wood/mahogany,
@@ -1828,7 +1809,7 @@
 "FZ" = (
 /obj/random/pottedplant,
 /obj/random/junk,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -1838,27 +1819,26 @@
 /obj/outfit/admin/generic,
 /obj/random/loot,
 /obj/random/gift,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Gv" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/energy/rifle/icelance,
 /obj/item/gun/energy/rifle/icelance,
 /obj/item/gun/energy/rifle/icelance,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "GK" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/tiled,
@@ -1875,7 +1855,7 @@
 /obj/outfit/admin/generic,
 /obj/random/loot,
 /obj/item/gamehelm,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -1887,10 +1867,10 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/lino/diamond,
@@ -1898,13 +1878,13 @@
 "Hi" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ht" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -1913,15 +1893,13 @@
 /obj/random/pottedplant,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/red,
 /area/template_noop)
 "HH" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
@@ -1929,21 +1907,21 @@
 /obj/item/gun/projectile/pistol/adhomai,
 /obj/item/gun/projectile/pistol/adhomai,
 /obj/item/gun/projectile/deagle/adhomai,
-/obj/machinery/button/remote/airlock{
+/obj/structure/machinery/button/remote/airlock{
 	dir = 8;
 	id = "bunker_lower_armoury";
 	pixel_x = -24;
 	specialfunctions = 4;
-	req_one_access = list(247);
 	name = "Armoury Bolts"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "HI" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/wood/maple,
@@ -1988,21 +1966,21 @@
 "HX" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Id" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/orange,
@@ -2011,7 +1989,7 @@
 /obj/structure/bed/stool/chair{
 	dir = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/wood/mahogany,
@@ -2030,10 +2008,9 @@
 /turf/simulated/floor/exoplanet/carpet/red,
 /area/template_noop)
 "IW" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/dragunov,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "IZ" = (
@@ -2041,43 +2018,43 @@
 /obj/outfit/admin/generic,
 /obj/random/loot,
 /obj/random/gift,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Jm" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "Jo" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/maple,
 /area/template_noop)
 "Js" = (
 /obj/structure/bed/stool/chair,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/red,
 /area/template_noop)
 "Jv" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "Jy" = (
@@ -2085,7 +2062,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/effect/floor_decal/corner_wide/paleblue{
@@ -2100,15 +2077,13 @@
 "JH" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/lightblue,
 /area/template_noop)
 "Ko" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/sec/wood,
 /obj/item/gun/projectile/sec/wood,
 /obj/item/gun/projectile/sec/wood,
@@ -2116,14 +2091,14 @@
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 9
 	},
-/obj/machinery/button/remote/airlock{
+/obj/structure/machinery/button/remote/airlock{
 	dir = 8;
 	id = "bunker_lower_armoury";
 	pixel_x = -24;
 	specialfunctions = 4;
-	req_one_access = list(247);
 	name = "Armoury Bolts"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "KG" = (
@@ -2138,10 +2113,10 @@
 /area/template_noop)
 "Ls" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/slate/full,
 /area/template_noop)
 "LG" = (
@@ -2156,7 +2131,7 @@
 /obj/random/loot,
 /obj/random/loot,
 /obj/random/gift,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -2167,27 +2142,27 @@
 "LN" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/wood/maple,
 /area/template_noop)
 "Mk" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/orange,
 /area/template_noop)
 "Ml" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/wood/maple,
@@ -2212,14 +2187,14 @@
 /obj/item/bedsheet/dorms,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "MA" = (
 /obj/random/pottedplant,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/wood/mahogany,
@@ -2241,7 +2216,7 @@
 /area/template_noop)
 "ME" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/wood/mahogany,
@@ -2257,7 +2232,7 @@
 /obj/random/desktoy{
 	pixel_y = -1
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/slate,
@@ -2270,14 +2245,14 @@
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ns" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled,
@@ -2297,7 +2272,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/clothing/suit/armor/carrier/heavy,
@@ -2317,10 +2292,10 @@
 /area/template_noop)
 "NL" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/lino/diamond,
 /area/template_noop)
 "Oe" = (
@@ -2329,10 +2304,10 @@
 /turf/simulated/floor/wood/maple,
 /area/template_noop)
 "Oj" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Ok" = (
@@ -2352,7 +2327,7 @@
 "OJ" = (
 /obj/structure/table/steel,
 /obj/random/mre,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
@@ -2368,7 +2343,7 @@
 /obj/structure/closet/cabinet,
 /obj/outfit/admin/generic,
 /obj/random/junk,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -2379,17 +2354,16 @@
 /obj/random/loot,
 /obj/random/loot,
 /obj/random/gift,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/lightblue,
 /area/template_noop)
 "OZ" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
-/obj/item/gun/energy/blaster/tcaf,
-/obj/item/gun/energy/blaster/tcaf,
+/obj/structure/weapons_rack,
+/obj/item/gun/energy/blaster/guardian,
+/obj/item/gun/energy/blaster/guardian,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ps" = (
@@ -2405,7 +2379,7 @@
 "PU" = (
 /obj/structure/closet/cabinet,
 /obj/outfit/admin/generic,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/wood/maple,
@@ -2415,10 +2389,10 @@
 	dir = 9
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/vending/security{
+/obj/structure/machinery/vending/security{
 	req_access = list(247)
 	},
 /turf/simulated/floor/tiled/dark,
@@ -2427,7 +2401,7 @@
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/carpet/purple,
@@ -2435,10 +2409,10 @@
 "Qn" = (
 /obj/effect/decal/cleanable/draftingchalk/red,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Qx" = (
@@ -2470,7 +2444,7 @@
 /obj/structure/table/steel,
 /obj/random/junk,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/red,
@@ -2484,10 +2458,10 @@
 /area/template_noop)
 "QZ" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/slate/full,
 /area/template_noop)
 "Rm" = (
@@ -2497,7 +2471,7 @@
 	},
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
@@ -2514,7 +2488,7 @@
 "Rr" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/wood/walnut,
@@ -2532,14 +2506,14 @@
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
 /obj/random/plushie,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Sl" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/tiled,
@@ -2547,18 +2521,17 @@
 "Sm" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "SH" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/shotgun/pump/combat,
 /obj/item/gun/projectile/shotgun/pump/combat,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Ti" = (
@@ -2566,7 +2539,7 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /obj/random/dirt_75,
@@ -2578,7 +2551,7 @@
 	pixel_x = -4;
 	pixel_y = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
@@ -2589,7 +2562,7 @@
 	dir = 4
 	},
 /obj/random/junk,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled,
@@ -2599,7 +2572,7 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
@@ -2607,7 +2580,7 @@
 "TW" = (
 /obj/structure/bed/padded,
 /obj/item/bedsheet/dorms,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/wood/maple,
@@ -2616,10 +2589,10 @@
 /obj/structure/bed/stool/chair{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "UI" = (
@@ -2627,14 +2600,14 @@
 /obj/item/bedsheet/dorms,
 /obj/random/plushie,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "UX" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/wood/maple,
@@ -2642,14 +2615,14 @@
 "UY" = (
 /obj/effect/decal/cleanable/draftingchalk/red,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Vc" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp/off{
+/obj/item/flashlight/lamp/off{
 	pixel_y = 4
 	},
 /obj/random/dirt_75,
@@ -2658,7 +2631,7 @@
 "Vl" = (
 /obj/random/pottedplant,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -2666,14 +2639,14 @@
 "VD" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /turf/simulated/floor/wood/walnut,
 /area/template_noop)
 "VN" = (
 /obj/random/keg,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -2723,7 +2696,7 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/dirt_75,
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
 /turf/simulated/floor/tiled/dark,
@@ -2756,7 +2729,7 @@
 	dir = 1
 	},
 /obj/structure/table/rack,
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/item/clothing/suit/armor/carrier/ablative,
@@ -2770,7 +2743,7 @@
 /obj/random/pottedplant_small{
 	pixel_x = 2
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -2795,7 +2768,7 @@
 	pixel_y = 6
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_pump/on{
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/wood/maple,
@@ -2805,12 +2778,11 @@
 /turf/simulated/floor/lino/diamond,
 /area/template_noop)
 "Xn" = (
-/obj/structure/weapons_rack{
-	req_one_access = list(247)
-	},
+/obj/structure/weapons_rack,
 /obj/item/gun/projectile/tanto,
 /obj/item/gun/projectile/tanto,
 /obj/item/gun/projectile/tanto,
+/obj/effect/map_effect/marker/access/req_one/away/nuclear_missile_silo_access,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "Xx" = (
@@ -2827,7 +2799,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window{
+/obj/structure/machinery/door/window{
 	dir = 8
 	},
 /obj/effect/floor_decal/corner_wide/paleblue{
@@ -2841,11 +2813,11 @@
 /area/template_noop)
 "Yb" = (
 /obj/random/junk,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -2858,22 +2830,22 @@
 "Yq" = (
 /obj/effect/floor_decal/industrial/outline/security,
 /obj/random/dirt_75,
-/obj/machinery/alarm/south,
+/obj/structure/machinery/alarm/south,
 /turf/simulated/floor/tiled/dark,
 /area/template_noop)
 "YJ" = (
 /obj/random/dirt_75,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/mahogany,
 /area/template_noop)
 "YN" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/template_noop)
 "Zg" = (

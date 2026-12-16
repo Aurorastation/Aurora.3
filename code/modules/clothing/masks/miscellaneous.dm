@@ -30,6 +30,7 @@
 /obj/item/clothing/mask/surgical
 	name = "surgical mask"
 	desc = "A surgical mask designed to help prevent the spread of diseases."
+	maxhealth = 75
 	icon_state = "surgical"
 	item_state = "surgical"
 	w_class = WEIGHT_CLASS_SMALL
@@ -101,6 +102,10 @@
 /obj/item/clothing/mask/trinary_mask
 	name = "trinary perfection mask"
 	desc = "A simple lace mask worn by IPCs and organics alike while within the churches of the Trinary Perfection."
+	desc_extended = "Thought to help dissolve the divisions between organic and synthetic followers, it has been \
+		traditional for a mask to be worn within a holy space among Trinarists since the earliest days of the religion. \
+		Supposedly, masks were mandated among the early followers of Patricia Corkfell as they developed and maintained \
+		Temple, the artificial intelligence doomed to a young death, hence beginning a tradition that lasts to this day."
 	icon_state = "trinary_mask"
 	item_state = "trinary_mask"
 	w_class = WEIGHT_CLASS_SMALL
@@ -114,6 +119,7 @@
 	desc = "A rubber pig mask."
 	icon_state = "pig"
 	item_state = "pig"
+	default_material = MATERIAL_RUBBER
 	flags_inv = HIDEFACE|BLOCKHAIR
 	w_class = WEIGHT_CLASS_SMALL
 	siemens_coefficient = 0.9
@@ -152,7 +158,7 @@
 /obj/item/clothing/mask/ai/attack_self(mob/user)
 	if(user.incapacitated())
 		return
-	if(user.get_equipped_item(slot_wear_mask) != src)
+	if(user.get_equipped_item(slot_wear_mask_str) != src)
 		to_chat(user, SPAN_WARNING("You must be wearing \the [src] to activate it!"))
 		return
 	var/datum/component/eye/freelook/CN = GetComponent(/datum/component/eye/freelook)
@@ -188,6 +194,7 @@
 
 /obj/item/clothing/mask/snood
 	name = "snood"
+	mob_wear_layer = FACEMASK_LAYER_ALT
 	desc = "A warm, cozy snood, for keeping your face and neck warm."
 	icon = 'icons/obj/item/clothing/mask/snood.dmi'
 	icon_state = "snood"

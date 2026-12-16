@@ -42,9 +42,9 @@
 	toggle_paddles()
 
 /obj/item/defibrillator/Destroy()
-	. = ..()
 	QDEL_NULL(paddles)
 	QDEL_NULL(bcell)
+	return ..()
 
 /obj/item/defibrillator/loaded //starts with regular power cell for R&D to replace later in the round.
 	bcell = /obj/item/cell
@@ -94,8 +94,9 @@
 	if(!slot_check() && slot_flags)
 		to_chat(user, SPAN_WARNING("You need to equip [src] before taking out [paddles]."))
 	else
-		if(!usr.put_in_any_hand_if_possible(paddles)) //Detach the paddles into the user's hands
+		if(!usr.put_in_hands(paddles)) //Detach the paddles into the user's hands
 			to_chat(user, SPAN_WARNING("You need a free hand to hold the paddles!"))
+			reattach_paddles()
 		update_icon() //success
 
 /obj/item/defibrillator/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -129,7 +130,7 @@
 			to_chat(user, SPAN_NOTICE("You install a cell in \the [src]."))
 			update_icon()
 
-	else if(attacking_item.isscrewdriver())
+	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		if(bcell)
 			bcell.update_icon()
 			bcell.dropInto(loc)
@@ -150,9 +151,9 @@
 		var/mob/M = loc
 		if(!istype(M))
 			return FALSE //not equipped
-		if((slot_flags & SLOT_BACK) && M.get_equipped_item(slot_back) == src)
+		if((slot_flags & SLOT_BACK) && M.get_equipped_item(slot_back_str) == src)
 			return TRUE
-		if((slot_flags & SLOT_BELT) && M.get_equipped_item(slot_belt) == src)
+		if((slot_flags & SLOT_BELT) && M.get_equipped_item(slot_belt_str) == src)
 			return TRUE
 	return FALSE
 
@@ -252,37 +253,27 @@
 
 /obj/item/shockpaddles/proc/wield()
 	var/mob/living/carbon/human/M = loc
-	if(istype(M))
-		var/obj/A = M.get_inactive_hand()
-		if(A)
-			to_chat(M, SPAN_WARNING("Your other hand is occupied!"))
-			return
-		if(!wielded)
-			wielded = TRUE
-			name = "[initial(name)] (wielded)"
-			var/obj/item/offhand/O = new(M)
-			O.name = "[initial(name)] - offhand"
-			O.desc = "The second set of paddles."
-			M.put_in_inactive_hand(O)
-			update_icon()
+	if(!istype(M) || wielded)
+		return
+	if(!reserve_support_hand(M))
+		to_chat(M, SPAN_WARNING("You need a free hand for this!"))
+		return
+	wielded = TRUE
+	name = "[initial(name)] (wielded)"
+	update_icon()
 
 /obj/item/shockpaddles/proc/unwield()
+	release_support_hand()
 	wielded = FALSE
-	if(ismob(loc))
-		var/mob/living/M = loc
-		var/obj/item/offhand/O = M.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
 	name = initial(name)
 	update_icon()
 
+/obj/item/shockpaddles/on_support_lost()
+	unwield()
+
 /obj/item/shockpaddles/dropped(mob/user)
 	..()
-	if(user)
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-		return unwield()
+	unwield()
 
 /obj/item/shockpaddles/can_swap_hands(var/mob/user)
 	if(wielded)
@@ -420,7 +411,7 @@
 	make_announcement("pings, \"Resuscitation successful.\"", "notice")
 	playsound(get_turf(src), 'sound/machines/defib_success.ogg', 50, 0)
 	H.resuscitate()
-	var/obj/item/organ/internal/cell/potato = H.internal_organs_by_name[BP_CELL]
+	var/obj/item/organ/internal/machine/power_core/potato = H.internal_organs_by_name[BP_CELL]
 	if(istype(potato) && potato.cell)
 		var/obj/item/cell/C = potato.cell
 		C.give(chargecost)
@@ -456,7 +447,7 @@
 
 
 	playsound(get_turf(src), 'sound/machines/defib_charge.ogg', 50, 0)
-	audible_message(SPAN_WARNING("\The [src] lets out a steadily rising hum..."))
+	audible_message(SPAN_WARNING("\The [src] lets out a steadily rising hum..."), audible_message_flags = LOCAL_MESSAGE)
 
 	if(!do_after(user, chargetime, H))
 		return
@@ -472,7 +463,7 @@
 	playsound(loc, 'sound/weapons/Egloves.ogg', 100, 1, -1)
 	set_cooldown(cooldowntime)
 
-	H.stun_effect_act(2, 120, target_zone)
+	H.stun_effect_act(2, 120, DAMAGE_PAIN, target_zone, check_armor = ENERGY)
 	var/burn_damage = H.electrocute_act(burn_damage_amt*2, src, def_zone = target_zone)
 	if(burn_damage > 15 && H.can_feel_pain())
 		H.emote("scream")
@@ -510,7 +501,7 @@
 	H.setBrainLoss(brain_damage)
 
 /obj/item/shockpaddles/proc/make_announcement(message, msg_class)
-	audible_message("<b>\The [src]</b> [message]", "\The [src] vibrates slightly.")
+	audible_message("<b>\The [src]</b> [message]", deaf_message = "\The [src] vibrates slightly.", audible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/shockpaddles/emag_act(uses, mob/user, obj/item/defibrillator/base)
 	if(istype(src, /obj/item/shockpaddles/linked))
@@ -640,7 +631,7 @@
 	return (base_unit.bcell && base_unit.bcell.checked_use(charge_amt))
 
 /obj/item/shockpaddles/linked/make_announcement(message, msg_class)
-	base_unit.audible_message("<b>\The [base_unit]</b> [message]", "\The [base_unit] vibrates slightly.")
+	base_unit.audible_message("<b>\The [base_unit]</b> [message]", deaf_message = "\The [base_unit] vibrates slightly.", audible_message_flags = LOCAL_MESSAGE)
 
 /*
 	Standalone Shockpaddles
@@ -651,9 +642,9 @@
 	var/fail_counter = 0
 
 /obj/item/shockpaddles/standalone/Destroy()
-	. = ..()
 	if(fail_counter)
 		STOP_PROCESSING(SSprocessing, src)
+	return ..()
 
 /obj/item/shockpaddles/standalone/check_charge(charge_amt)
 	return TRUE
@@ -678,7 +669,7 @@
 
 		if(EMP_HEAVY)
 			new_fail = max(fail_counter, 20)
-			visible_message("\The [src]'s reactor overloads!")
+			visible_message("\The [src]'s reactor overloads!", visible_message_flags = LOCAL_MESSAGE)
 
 		if(EMP_LIGHT)
 			new_fail = max(fail_counter, 8)

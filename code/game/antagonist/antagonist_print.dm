@@ -94,7 +94,7 @@
 	var/bluecrystal_uses = 0
 	var/uplink_true = 0
 	var/purchases = ""
-	for(var/obj/item/device/uplink/H in GLOB.world_uplinks)
+	for(var/obj/item/uplink/H in GLOB.world_uplinks)
 		if(H && H.uplink_owner && H.uplink_owner == ply)
 			telecrystal_uses += H.used_telecrystals
 			bluecrystal_uses += H.used_bluecrystals
@@ -109,7 +109,7 @@
 
 /proc/print_ownerless_uplinks()
 	var/has_printed = 0
-	for(var/obj/item/device/uplink/H in GLOB.world_uplinks)
+	for(var/obj/item/uplink/H in GLOB.world_uplinks)
 		if(isnull(H.uplink_owner) && (H.used_telecrystals || H.used_bluecrystals))
 			if(!has_printed)
 				has_printed = 1
@@ -117,19 +117,19 @@
 			to_world("[H.loc] (used [H.used_telecrystals] TC and [H.used_bluecrystals] BC)")
 			to_world(get_uplink_purchases(H))
 
-/proc/get_uplink_purchases(var/obj/item/device/uplink/H)
+/proc/get_uplink_purchases(var/obj/item/uplink/H)
 	var/list/refined_log = new()
 	for(var/datum/uplink_item/UI in H.purchase_log)
 		refined_log.Add("[H.purchase_log[UI]]x[UI.log_icon()][UI.name]")
 	. = english_list(refined_log, nothing_text = "")
 
 /datum/antagonist/proc/print_player_summary_discord()
-	if (current_antagonists.len)
+	if (!length(current_antagonists))
 		return ""
 
 	var/text = "[current_antagonists.len > 1 ? "The [lowertext(role_text_plural)] were:\n" : "The [lowertext(role_text)] was:\n"]"
 	for (var/datum/mind/ply in current_antagonists)
-		var/role = ply.assigned_role ? "\improper[ply.assigned_role]" : "\improper[ply.special_role]: "
+		var/role = ply.assigned_role ? "\improper[ply.assigned_role]" : "\improper[ply.special_role]"
 		text += "**[ply.name]** as \a **[role]** ("
 		if(ply.current)
 			if(ply.current.stat == DEAD)

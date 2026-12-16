@@ -15,12 +15,16 @@
 	attack_verb = list("attacked", "slapped", "whacked")
 	toxin_type = CE_NEUROTOXIC
 
-	damage_reduction = 0
+	damage_reduction = 0.5
 	relative_size = 85
 
 	var/mob/living/carbon/brain/brainmob = null
 	var/prepared = FALSE
 	var/can_prepare = TRUE
+	/// Maximum fraction of the brain's health that one traumatic internal hit can deal.
+	var/traumatic_damage_per_hit_cap = 0.1
+	/// Maximum fraction of the brain's health that traumatic internal hits can damage in total.
+	var/traumatic_damage_cap = 0.5
 
 	var/const/damage_threshold_count = 10
 	var/damage_threshold_value
@@ -124,8 +128,7 @@
 		addtimer(CALLBACK(src, PROC_REF(clear_screen)), 5)
 
 /obj/item/organ/internal/brain/Destroy()
-	if(brainmob)
-		QDEL_NULL(brainmob)
+	QDEL_NULL(brainmob)
 	return ..()
 
 /obj/item/organ/internal/brain/removed(var/mob/living/user)
@@ -164,6 +167,12 @@
 
 /obj/item/organ/internal/brain/proc/past_damage_threshold(var/threshold)
 	return (get_current_damage_threshold() > threshold)
+
+/// Limits trauma transferred to the brain through the head. Direct damage such as hypoxia bypasses this.
+/obj/item/organ/internal/brain/proc/get_traumatic_damage(var/amount)
+	var/per_hit_cap = max_damage * traumatic_damage_per_hit_cap
+	var/remaining_damage = max((max_damage * traumatic_damage_cap) - get_damage(), 0)
+	return max(min(amount, per_hit_cap, remaining_damage), 0)
 
 /obj/item/organ/internal/brain/set_max_damage(var/ndamage)
 	..()
@@ -242,17 +251,17 @@
 /obj/item/organ/internal/brain/proc/handle_severe_brain_damage()
 	set waitfor = FALSE
 	healed_threshold = 0
-	to_chat(owner, "<span class = 'notice'><font size=4><B>Where am I...?</B></font></span>")
+	to_chat(owner, SPAN_NOTICE(FONT_LARGE("<b>Where am I...?</b>")))
 	owner.Paralyse(20)
 	sleep(5 SECONDS)
 	if(!owner)
 		return
-	to_chat(owner, "<span class = 'notice'><font size=4><B>What's going on...?</B></font></span>")
+	to_chat(owner, SPAN_NOTICE(FONT_LARGE("<b>What is going on...?</b>")))
 	sleep(10 SECONDS)
 	if(!owner)
 		return
-	to_chat(owner, "<span class = 'notice'><font size=4><B>What happened...?</B></font></span>")
-	alert(owner.find_mob_consciousness(), "You have taken massive brain damage! You will not be able to remember the events leading up to your injury.", "Brain Damaged")
+	to_chat(owner, SPAN_NOTICE(FONT_LARGE("<b>What happened...?</b>")))
+	to_chat(owner, EXAMINE_BLOCK_RED(SPAN_NOTICE(FONT_LARGE("You have taken massive brain damage. You will not be able to remember the events leading up to your injury."))))
 
 /obj/item/organ/internal/brain/proc/handle_damage_effects()
 	if(owner.stat)

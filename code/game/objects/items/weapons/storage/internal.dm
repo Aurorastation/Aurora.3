@@ -16,20 +16,25 @@
 	return ..()
 
 /obj/item/storage/internal/attack_hand()
-	return		//make sure this is never picked up
+	SHOULD_CALL_PARENT(FALSE)		//make sure this is never picked up
 
-/obj/item/storage/internal/mob_can_equip(M, slot, disable_warning = FALSE)
+/obj/item/storage/internal/mob_can_equip(M, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
 	return 0	//make sure this is never picked up
 
-//Helper procs to cleanly implement internal storages - storage items that provide inventory slots for other items.
-//These procs are completely optional, it is up to the master item to decide when it's storage get's opened by calling open()
-//However they are helpful for allowing the master item to pretend it is a storage item itself.
-//If you are using these you will probably want to override attackby() as well.
-//See /obj/item/clothing/suit/storage for an example.
-
-//items that use internal storage have the option of calling this to emulate default storage MouseDrop behaviour.
-//returns 1 if the master item's parent's MouseDrop() should be called, 0 otherwise. It's strange, but no other way of
-//doing it without the ability to call another proc's parent, really.
+/**
+ * Helper procs to cleanly implement internal storages - storage items that provide inventory slots for other items.
+ * These procs are completely optional, it is up to the master item to decide when it's storage get's opened by calling open()
+ *
+ * However they are helpful for allowing the master item to pretend it is a storage item itself.
+ *
+ * If you are using these you will probably want to override attackby() as well.
+ * See /obj/item/clothing/suit/storage for an example.
+ *
+ * items that use internal storage have the option of calling this to emulate default storage MouseDrop behaviour.
+ *
+ * Returns 1 if the master item's parent's MouseDrop() should be called, 0 otherwise.
+ * It's strange, but no other way of doing it without the ability to call another proc's parent, really.
+ */
 /obj/item/storage/internal/proc/handle_mousedrop(mob/user as mob, obj/over_object as obj)
 	if (ishuman(user) || issmall(user)) //so monkeys can take off their backpacks -- Urist
 
@@ -37,7 +42,9 @@
 			src.open(user)
 			return 0
 
-		if (!( istype(over_object, /atom/movable/screen) ))
+		var/atom/movable/screen/inventory/ui_element = over_object
+
+		if (!( istype(ui_element) ))
 			return 1
 
 		var/obj/item/real_master_item = special_master_item_handling ? get_master_item() : master_item
@@ -47,21 +54,23 @@
 		if (!(real_master_item.loc == user) || (real_master_item.loc && real_master_item.loc.loc == user))
 			return 0
 
+		var/target_slot = ui_element.slot_id
+		if(!(target_slot in user.get_empty_hand_slots()))
+			return 0
+		if(user.get_equipped_item(target_slot))
+			return 0
+
 		if (!( user.restrained() ) && !( user.stat ))
-			switch(over_object.name)
-				if("right hand")
-					user.u_equip(real_master_item)
-					user.equip_to_slot_if_possible(real_master_item, slot_r_hand)
-				if("left hand")
-					user.u_equip(real_master_item)
-					user.equip_to_slot_if_possible(real_master_item, slot_l_hand)
-			real_master_item.add_fingerprint(user)
+			if(user.transfer_to_slot(real_master_item, target_slot))
+				real_master_item.add_fingerprint(user)
 			return 0
 	return 0
 
-//items that use internal storage have the option of calling this to emulate default storage attack_hand behaviour.
-//returns 1 if the master item's parent's attack_hand() should be called, 0 otherwise.
-//It's strange, but no other way of doing it without the ability to call another proc's parent, really.
+/**
+ * items that use internal storage have the option of calling this to emulate default storage attack_hand behaviour.
+ * returns 1 if the master item's parent's attack_hand() should be called, 0 otherwise.
+ * It's strange, but no other way of doing it without the ability to call another proc's parent, really.
+ */
 /obj/item/storage/internal/proc/handle_attack_hand(mob/user as mob)
 	var/obj/item/real_master_item = special_master_item_handling ? get_master_item() : master_item
 
@@ -87,6 +96,9 @@
 	return 1
 
 /obj/item/storage/internal/Adjacent(atom/neighbor, atom/target, atom/movable/mover)
+	// Preserve special access such as storage opened through another mob's strip menu.
+	if(..())
+		return TRUE
 	var/obj/item/real_master_item = special_master_item_handling ? get_master_item() : master_item
 	return real_master_item.Adjacent(neighbor)
 
@@ -105,7 +117,7 @@
 
 /obj/item/storage/internal/skrell
 	name = "headtail storage"
-	icon = 'icons/obj/action_buttons/organs.dmi'
+	icon = 'icons/hud/action_buttons/organs.dmi'
 	icon_state = "skrell_headpocket"
 	storage_slots = 1
 	max_storage_space = 2
@@ -132,7 +144,8 @@
 		/obj/item/storage/box/fancy/cigarettes/dyn = HELMET_GARB_PASS_ICON,
 		/obj/item/storage/box/fancy/cigarettes/wulu = HELMET_GARB_PASS_ICON,
 		/obj/item/clothing/head/hachimaki = HELMET_GARB_PASS_ICON,
-		/obj/item/clothing/head/leader_headband = HELMET_GARB_PASS_ICON
+		/obj/item/clothing/head/leader_headband = HELMET_GARB_PASS_ICON,
+		/obj/item/electronic_assembly/default = HELMET_GARB_PASS_ICON
 	)
 	can_hold_strict = TRUE
 

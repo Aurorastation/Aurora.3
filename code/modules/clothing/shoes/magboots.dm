@@ -27,9 +27,9 @@
 	. += "Its mag-pulse traction system appears to be [state]."
 
 /obj/item/clothing/shoes/magboots/Destroy()
-	. = ..()
 	src.shoes = null
 	src.wearer = null
+	return ..()
 
 /obj/item/clothing/shoes/magboots/proc/set_slowdown(mob/user)
 	slowdown = shoes? max(0, shoes.slowdown): 0	//So you can't put on magboots to make you walk faster.
@@ -43,7 +43,7 @@
 
 	var/mob/living/carbon/human/H = wearer
 	if(shoes && istype(H))
-		if(!H.equip_to_slot_if_possible(shoes, slot_shoes))
+		if(!H.equip_to_slot_if_possible(shoes, slot_shoes_str))
 			shoes.forceMove(get_turf(src))
 		src.shoes = null
 	wearer.update_floating()
@@ -79,8 +79,8 @@
 	else
 		return 0
 
-/obj/item/clothing/shoes/magboots/mob_can_equip(mob/user, slot, disable_warning = FALSE)
-	if(slot != slot_shoes)
+/obj/item/clothing/shoes/magboots/mob_can_equip(mob/user, slot, disable_warning = FALSE, is_overlay_check = FALSE)
+	if(slot != slot_shoes_str)
 		return ..()
 
 	var/mob/living/carbon/human/H = user
@@ -94,7 +94,7 @@
 
 	if(!..())
 		if(shoes) 	//Put the old shoes back on if the check fails.
-			if(H.equip_to_slot_if_possible(shoes, slot_shoes))
+			if(H.equip_to_slot_if_possible(shoes, slot_shoes_str))
 				src.shoes = null
 		return 0
 
@@ -108,7 +108,7 @@
 	..()
 	INVOKE_ASYNC(src, PROC_REF(update_wearer))
 
-/obj/item/clothing/shoes/magboots/mob_can_unequip()
+/obj/item/clothing/shoes/magboots/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
 	. = ..()
 	if (.)
 		INVOKE_ASYNC(src, PROC_REF(update_wearer))

@@ -1,6 +1,6 @@
 /mob/living/simple_animal/ice_tunneler
-	name = "ice tunneler"
-	desc = "An egg producing beast from Adhomai. It is known for burrowing in ice and snow."
+	name = "sfahn'nfran"
+	desc = "An egg producing beast from Adhomai. It is known for burrowing in ice and snow. Its name translates to \"Ice Tunneler\"."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "tunneler_f"
 	icon_living = "tunneler_f"
@@ -16,7 +16,7 @@
 	canbrush = TRUE
 	faction = "Adhomai"
 	gender = FEMALE
-	maxHealth = 50
+	maxhealth = 50
 	health = 50
 	mob_size = 5
 	var/eggsleft = 0
@@ -59,18 +59,18 @@
 	gender = MALE
 
 /mob/living/simple_animal/ice_tunneler/baby
-	name = "ice tunneler chick"
+	name = "sfahn'nfran chick"
 	icon_state = "tunneler_baby"
 	icon_living = "tunneler_baby"
 	icon_dead = "tunneler_baby_dead"
-	maxHealth = 10
+	maxhealth = 10
 	health = 10
 	mob_size = 2
 	meat_amount = 1
 
 /mob/living/simple_animal/fatshouter
-	name = "fatshouter"
-	desc = "An adhomian animal known for its production of milk and wool."
+	name = "n'hanzafu"
+	desc = "An adhomian animal known for its production of milk and wool. Known as a \"Fatshouter\" in Ceti Basic."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "fatshouter_f"
 	icon_living = "fatshouter_f"
@@ -85,9 +85,9 @@
 	response_help  = "pets"
 	response_disarm = "gently pushes aside"
 	response_harm   = "kicks"
-	attacktext = "kicked"
+	attacktext = "kicks"
 	health = 200
-	maxHealth = 200
+	maxhealth = 200
 	mob_size = 15
 
 	canbrush = TRUE
@@ -108,8 +108,8 @@
 	can_be_milked = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/rafama
-	name = "steed of Mata'ke"
-	desc = "An animal native to Adhomai, known for its agressive behavior and mighty tusks."
+	name = "\improper Mata'ke rafama"
+	desc = "Called a \"Steed of Mata'ke\" in Basic, it is an animal native to Adhomai known for its agressive behavior and mighty tusks."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "rafama_f"
 	icon_living = "rafama_f"
@@ -124,13 +124,13 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	organ_names = list("head", "chest", "right fore leg", "left fore leg", "right rear leg", "left rear leg")
 
-	maxHealth = 150
+	maxhealth = 150
 	health = 150
 
 	melee_damage_lower = 15
 	melee_damage_upper = 15
 	armor_penetration = 20
-	attacktext = "gored"
+	attacktext = "gores"
 	attack_sound = 'sound/weapons/bite.ogg'
 
 	hostile_nameable = TRUE
@@ -151,7 +151,7 @@
 	icon_living = "rafama_baby"
 	icon_dead = "rafama_baby_dead"
 	gender = MALE
-	maxHealth = 30
+	maxhealth = 30
 	health = 30
 	mob_size = 5
 	melee_damage_lower = 5
@@ -159,8 +159,8 @@
 	meat_amount = 2
 
 /mob/living/simple_animal/scavenger
-	name = "scavenger"
-	desc = "Segmented, keratinous creatures that feed on the Hma'trra Zivr carcasses found on the pole's surface."
+	name = "mukorshik"
+	desc = "A segmented, keratinous creature that feeds on the Hma'trra Zivr carcasses found on the pole's surface. Its name translates to \"Scavenger\"."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "scavenger"
 	icon_living = "scavenger"
@@ -169,7 +169,7 @@
 	meat_amount = 1
 	organ_names = list("thorax", "legs", "head")
 	faction = "Adhomai"
-	maxHealth = 20
+	maxhealth = 20
 	health = 20
 	mob_size = 3
 
@@ -180,8 +180,8 @@
 	blood_type = "#281C2D"
 
 /mob/living/simple_animal/ice_catcher
-	name = "ice catcher"
-	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles."
+	name = "sfahn'zamhir"
+	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles. Also known as an \"Ice Catcher\"."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "catcher"
 	icon_living = "catcher"
@@ -192,7 +192,7 @@
 	organ_names = list("shell", "tentacles")
 	faction = "Adhomai"
 
-	maxHealth = 50
+	maxhealth = 50
 	health = 50
 	mob_size = 3
 	pixel_x = -8
@@ -228,8 +228,8 @@
 	icon_state = "[chosen_icon]"
 	icon_living = "[chosen_icon]"
 	anchored = FALSE
-	name = "ice catcher"
-	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles."
+	name = "sfahn'zamhir"
+	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles. Also known as an \"Ice Catcher\"."
 	visible_message(SPAN_NOTICE("\The [src] emerges from the ground!"))
 
 /mob/living/simple_animal/ice_catcher/attack_hand(mob/living/carbon/human/M as mob)
@@ -256,8 +256,8 @@
 		unburrow()
 
 /mob/living/simple_animal/climber
-	name = "climber"
-	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai."
+	name = "zhsram "
+	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai. Its name translates to \"Climber\"."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "climber"
 	icon_living = "climber"
@@ -272,13 +272,13 @@
 	response_help  = "pets"
 	response_disarm = "gently pushes aside"
 	response_harm   = "kicks"
-	attacktext = "kicked"
+	attacktext = "kicks"
 
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 
 	faction = "Adhomai"
 
-	maxHealth = 100
+	maxhealth = 100
 	health = 100
 	mob_size = 12
 	pixel_x = -8
@@ -300,8 +300,8 @@
 	icon_dead = "climber_s_dead"
 
 /mob/living/simple_animal/snow_strider
-	name = "snow strider"
-	desc = "An animal hunted and farmed by the Tajara for its meat and fur."
+	name = "nav'twir"
+	desc = "Also known as a \"Snow Strider\", it is an animal hunted and farmed by the Tajara for its meat and fur."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "snow_strider"
 	icon_living = "snow_strider"
@@ -318,7 +318,7 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	organ_names = list("head", "chest", "right fore leg", "left fore leg", "right rear leg", "left rear leg")
 
-	maxHealth = 150
+	maxhealth = 150
 	health = 150
 
 	butchering_products = list(/obj/item/stack/material/animalhide = 10)
@@ -327,8 +327,8 @@
 	pixel_x = -8
 
 /mob/living/simple_animal/nosehorn
-	name = "nose-horn"
-	desc = "A domesticated beast of burden used for hitching and dragging. "
+	name = "khur'miurr raharr"
+	desc = "A domesticated beast of burden used for hitching and dragging. Its name translates roughly to \"Nose-Horn\"."
 	icon = 'icons/mob/npc/adhomai_96.dmi'
 	icon_state = "nosehorn"
 	icon_living = "nosehorn"
@@ -343,9 +343,9 @@
 	response_help  = "pets"
 	response_disarm = "gently pushes aside"
 	response_harm   = "kicks"
-	attacktext = "kicked"
+	attacktext = "kicks"
 	health = 450
-	maxHealth = 452
+	maxhealth = 452
 	mob_size = 30
 
 	pixel_x = -32

@@ -9,13 +9,13 @@
 	w_class = WEIGHT_CLASS_SMALL
 	throw_speed = 4
 	throw_range = 20
-	matter = list(DEFAULT_WALL_MATERIAL = 500)
+	matter = list(MATERIAL_STEEL = 500)
 	var/obj/item/disk/nuclear/the_disk = null
 	var/active = 0
 
 /obj/item/pinpointer/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	for(var/obj/machinery/nuclearbomb/bomb in SSmachinery.machinery)
+	for(var/obj/structure/machinery/nuclearbomb/bomb in SSmachinery.machinery)
 		if(bomb.timing)
 			. += "Extreme danger. Arming signal detected. Time remaining: [bomb.timeleft]"
 
@@ -158,7 +158,7 @@
 	target = null
 	location = null
 
-	switch(alert("Please select the mode you want to put the pinpointer in.", "Pinpointer Mode Select", "Location", "Disk Recovery", "Other Signature"))
+	switch(tgui_alert(usr, "Please select the mode you want to put the pinpointer in.", "Pinpointer Mode Select", list("Location", "Disk Recovery", "Other Signature")))
 		if("Location")
 			mode = 1
 
@@ -184,7 +184,7 @@
 
 		if("Other Signature")
 			mode = 2
-			switch(alert("Search for item signature or DNA fragment?" , "Signature Mode Select" , "" , "Item" , "DNA"))
+			switch(tgui_alert(usr, "Search for item signature or DNA fragment?", "Signature Mode Select", list("", "Item", "DNA")))
 				if("Item")
 					var/datum/objective/steal/itemlist
 					itemlist = itemlist // To supress a 'variable defined but not used' error.
@@ -217,7 +217,7 @@
 
 /obj/item/pinpointer/nukeop
 	var/mode = 0	//Mode 0 locates disk, mode 1 locates the shuttle
-	var/obj/machinery/computer/shuttle_control/multi/antag/syndicate/home = null
+	var/obj/structure/machinery/computer/shuttle_control/multi/antag/syndicate/home = null
 
 /obj/item/pinpointer/nukeop/attack_self(mob/user as mob)
 	if(!active)
@@ -250,7 +250,7 @@
 		mode = 1	//Ensures worklocation() continues to work
 		worklocation()
 		playsound(loc, 'sound/machines/twobeep.ogg', 50, 1)	//Plays a beep
-		visible_message("Shuttle Locator active.")			//Lets the mob holding it know that the mode has changed
+		visible_message("Shuttle Locator active.", visible_message_flags = LOCAL_MESSAGE)			//Lets the mob holding it know that the mode has changed
 		return		//Get outta here
 	if(!the_disk)
 		the_disk = locate()
@@ -280,7 +280,7 @@
 		mode = 0
 		workdisk()
 		playsound(loc, 'sound/machines/twobeep.ogg', 50, 1)
-		visible_message(SPAN_NOTICE("Authentication Disk Locator active."))
+		visible_message(SPAN_NOTICE("Authentication Disk Locator active."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	if(!home)
 		home = locate()

@@ -4,7 +4,7 @@
 /obj/structure/closet/walllocker
 	name = "wall locker"
 	desc = "A wall mounted storage locker."
-	icon = 'icons/obj/walllocker.dmi'
+	icon = 'icons/obj/containers/walllocker.dmi'
 	icon_state = "walllocker" //...man, how OLD is this $#!?
 	door_anim_angle = 132
 	door_anim_squish = 0.38
@@ -64,7 +64,7 @@
 	new /obj/item/clothing/head/hardhat/firefighter(src)
 	new /obj/item/clothing/suit/fire(src)
 	new /obj/item/clothing/mask/gas/alt(src)
-	new /obj/item/device/flashlight(src)
+	new /obj/item/flashlight(src)
 	new /obj/item/crowbar/rescue_axe/red(src)
 	new /obj/item/tank/oxygen/red(src)
 	new /obj/item/extinguisher(src)
@@ -79,7 +79,7 @@
 	new /obj/item/clothing/head/hardhat/firefighter(src)
 	new /obj/item/clothing/suit/fire(src)
 	new /obj/item/clothing/mask/gas/alt(src)
-	new /obj/item/device/flashlight(src)
+	new /obj/item/flashlight(src)
 	new /obj/item/tank/oxygen/red(src)
 	new /obj/item/extinguisher(src)
 	new /obj/item/ladder_mobile(src)
@@ -103,7 +103,7 @@
 	icon_door_override = TRUE
 	locked = TRUE
 	secure = TRUE
-	req_access = list(ACCESS_MEDICAL_EQUIP)
+	req_access = list(/datum/access/horizon/medical_equip::id)
 
 /obj/structure/closet/walllocker/medical/secure/donor_blood
 	name = "O- Blood Locker"
@@ -111,3 +111,17 @@
 /obj/structure/closet/walllocker/medical/secure/donor_blood/fill()
 	for(var/i = 0 to 3)
 		new /obj/item/reagent_containers/blood/OMinus(src)
+
+/obj/structure/closet/walllocker/warning
+	icon_state = "wiper"
+
+/obj/structure/closet/walllocker/warning/memorywiper
+	desc = "A wall-mounted equipment locker with a fitted compartment for a portable IPC memory wiper. A prominent warning label is affixed to the door.\
+		<br><span class='danger'>WARNING: Command authorization required for use.\
+		<br>Improper use may constitute automacide or sabotage charges.</span>"
+	locked = TRUE
+	secure = TRUE
+	req_access = list(/datum/access/horizon/robotics::id)
+
+/obj/structure/closet/walllocker/warning/memorywiper/fill()
+	new /obj/item/memorywiper(src)

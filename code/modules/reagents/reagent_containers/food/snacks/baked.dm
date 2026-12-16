@@ -99,7 +99,7 @@
 				SPAN_ITALIC("\The [feeder] tears open \a [src], destroying the self-heating packaging."),
 				SPAN_ITALIC("You tear open \the [src], destroying the self-heating packaging."),
 				SPAN_ITALIC("You hear plastic packaging crinkling."),
-				range = 3
+				vision_distance = 3
 			)
 		can_self_heat = FALSE
 	..()
@@ -146,7 +146,7 @@
 		return
 	is_hot = FALSE
 	name = initial(name)
-	visible_message(SPAN_ITALIC("\The [src] cools down."), range = 1)
+	visible_message(SPAN_ITALIC("\The [src] cools down."), vision_distance = 1, visible_message_flags = LOCAL_MESSAGE)
 	for (var/reagent in hot_reagents)
 		reagents.del_reagent(reagent)
 
@@ -207,7 +207,7 @@
 	slice_path = /obj/item/reagent_containers/food/snacks/lasagna_meat_slice
 	slices_num = 6
 	trash = /obj/item/trash/grease
-	drop_sound = /singleton/sound_category/tray_hit_sound
+	drop_sound = SFX_TRAY_HIT
 	center_of_mass = list("x"=16, "y"=17)
 	filling_color = "#e08b2a"
 	reagents_to_add = list(/singleton/reagent/nutriment = 24, /singleton/reagent/nutriment/protein = 24, /singleton/reagent/nutriment/protein/cheese = 12)
@@ -240,7 +240,7 @@
 	slice_path = /obj/item/reagent_containers/food/snacks/lasagna_veggie_slice
 	slices_num = 6
 	trash = /obj/item/trash/grease
-	drop_sound = /singleton/sound_category/tray_hit_sound
+	drop_sound = SFX_TRAY_HIT
 	center_of_mass = list("x"=16, "y"=17)
 	filling_color = "#e08b2a"
 	reagents_to_add = list(/singleton/reagent/nutriment = 48, /singleton/reagent/nutriment/protein/cheese = 12)

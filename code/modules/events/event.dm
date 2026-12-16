@@ -273,7 +273,7 @@
 	if(!SSatlas.current_map.use_overmap)
 		return station_name()
 
-	var/obj/effect/overmap/O = GLOB.map_sectors["[pick(affecting_z)]"]
+	var/obj/effect/overmap/O = get_map_sector(pick(affecting_z))
 	return O ? O.name : station_name()
 
 /datum/event/proc/get_skybox_image()
@@ -290,5 +290,5 @@
 	ic_name = hazard.name
 
 /datum/event/proc/send_sensor_message(message)
-	for(var/obj/machinery/computer/ship/sensors/console in affected_ship.consoles)
+	for(var/obj/structure/machinery/computer/ship/sensors/console in affected_ship.consoles)
 		console.display_message(message)

@@ -9,14 +9,16 @@
 			. = TRUE
 			message = Gibberish(message, C.max_damage / C.get_damage())
 	else
-		var/damaged = 100 - (clamp(health, 0, maxHealth) / maxHealth) * 100
+		var/damaged = 100 - (clamp(health, 0, maxhealth) / maxhealth) * 100
 		if(damaged > 40)
 			. = TRUE
 			message = Gibberish(message, damaged - 10)
 
-/mob/living/silicon/robot/handle_message_mode(message_mode, message, verb, speaking, used_radios, alt_name, whisper)
-	if(message_mode == "whisper" && !whisper)
-		whisper(message, speaking, say_verb = TRUE)
+/mob/living/silicon/robot/handle_message_mode(datum/say_message/msg, datum/language/primary, list/used_radios)
+	var/text = msg.to_string()
+	var/message_mode = msg.message_mode
+	if(message_mode == "whisper" && !msg.whisper)
+		whisper(text, primary, say_verb = TRUE, msg = msg)
 		return TRUE
 	if(message_mode)
 		if(!is_component_functioning("radio"))
@@ -24,37 +26,40 @@
 			return 0
 		if(message_mode == "general")
 			message_mode = null
-		log_say("[key_name(src)] : [message]")
-		return common_radio.talk_into(src, message, message_mode, verb, speaking)
+		log_say("[key_name(src)] : [text]")
+		return common_radio.talk_into(src, text, message_mode, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 
 /mob/living/silicon/robot/drone/handle_message_mode()
 	return null
 
-/mob/living/silicon/ai/handle_message_mode(message_mode, message, verb, speaking, used_radios, alt_name, whisper)
-	if(message_mode == "whisper" && !whisper)
-		whisper(message, speaking, say_verb = TRUE)
+/mob/living/silicon/ai/handle_message_mode(datum/say_message/msg, datum/language/primary, list/used_radios)
+	var/text = msg.to_string()
+	var/message_mode = msg.message_mode
+	if(message_mode == "whisper" && !msg.whisper)
+		whisper(text, primary, say_verb = TRUE, msg = msg)
 		return TRUE
 	if(message_mode == "department")
-		log_say("[key_name(src)] : [message]")
-		return holopad_talk(message, verb, speaking)
+		return holopad_talk(msg)
 	else if(message_mode)
 		if(ai_radio.disabledAi || ai_restore_power_routine || stat)
 			to_chat(src, SPAN_DANGER("System Error - Transceiver Disabled."))
 			return FALSE
 		if(message_mode == "general")
 			message_mode = null
-		log_say("[key_name(src)] : [message]")
-		return ai_radio.talk_into(src, message, message_mode, verb, speaking)
+		log_say("[key_name(src)] : [text]")
+		return ai_radio.talk_into(src, text, message_mode, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 
-/mob/living/silicon/pai/handle_message_mode(message_mode, message, verb, speaking, used_radios, alt_name, whisper)
+/mob/living/silicon/pai/handle_message_mode(datum/say_message/msg, datum/language/primary, list/used_radios)
+	var/text = msg.to_string()
+	var/message_mode = msg.message_mode
 	if(message_mode)
-		if(message_mode == "whisper" && !whisper)
-			whisper(message, speaking, say_verb = TRUE)
+		if(message_mode == "whisper" && !msg.whisper)
+			whisper(text, primary, say_verb = TRUE, msg = msg)
 			return TRUE
 		if(message_mode == "general")
 			message_mode = null
-		log_say("[key_name(src)] : [message]")
-		return radio.talk_into(src, message, message_mode, verb, speaking)
+		log_say("[key_name(src)] : [text]")
+		return radio.talk_into(src, text, message_mode, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 
 /mob/living/silicon/say_quote(var/text, var/datum/language/speaking = null, var/singing = FALSE, var/whisper = FALSE)
 	if(singing)
@@ -93,19 +98,17 @@
 	return ..()
 
 //For holopads only. Usable by AI.
-/mob/living/silicon/ai/proc/holopad_talk(var/message, verb, datum/language/speaking)
-	log_say("[key_name(src)] : [message]")
-	message = trim(message)
-	if(!message)
+/mob/living/silicon/ai/proc/holopad_talk(datum/say_message/msg)
+	log_say("[key_name(src)] : [msg.raw_message]")
+	if(!length(msg.to_string()))
 		return
+	// :h is only a routing shortcut for AIs, not a department-radio mode for the delivered message.
+	msg.message_mode = null
 
-	var/obj/machinery/hologram/holopad/H = src.holo
+	var/obj/structure/machinery/hologram/holopad/H = src.holo
 	if(H?.active_holograms[src])//If there is a hologram and its master is the user.
-		// AI can hear their own message, this formats it for them.
-		if(speaking)
-			to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> [speaking.format_message(message, verb)]</span></i>")
-		else
-			to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> [verb], <span class='message'><span class='body'>\"[message]\"</span></span></span></i>")
+		// AI hears its own message. text_for keeps each language.
+		to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> [msg.message_mods[SAY_MOD_VERB]], <span class='message'><span class='body'>\"[msg.text_for(src)]\"</span></span></span></i>")
 
 		//This is so pAI's and people inside lockers/boxes,etc can hear the AI Holopad, the alternative being recursion through contents.
 		//This is much faster.
@@ -129,35 +132,68 @@
 					hearturfs += get_turf(O)
 					listening_obj |= O
 
-
 			for(var/mob/M in GLOB.player_list)
 				if(M.stat == DEAD && M.client?.prefs.toggles & CHAT_GHOSTEARS)
-					M.hear_say(message, verb, speaking, null, null, src)
+					M.hear_message(msg)
 					continue
 				if(M.loc && (get_turf(M) in hearturfs))
-					M.hear_say(message, verb, speaking, null, null, src)
+					M.hear_message(msg)
 	else
 		to_chat(src, SPAN_WARNING("No holopad connected."))
 		return FALSE
 	return TRUE
 
-/mob/living/silicon/ai/proc/holopad_emote(var/message) //This is called when the AI uses the 'me' verb while using a holopad.
-	log_emote("[key_name(src)] : [message]")
+/mob/living/silicon/ai/proc/holopad_emote(var/message, var/m_type = VISIBLE_MESSAGE, var/do_show_observers = TRUE)
+	if((usr && stat) || (!use_me && usr == src))
+		to_chat(src, "You are unable to emote.")
+		return FALSE
 
 	message = trim(message)
 	if(!message)
-		return
+		return FALSE
 
-	var/obj/machinery/hologram/holopad/T = src.holo
-	if(T?.active_holograms[src])
-		var/rendered = "<span class='game say'><span class='name'>[name]</span> <span class='message'>[message]</span></span>"
-		to_chat(src, "<i><span class='game say'>Holopad action relayed, <span class='name'>[real_name]</span> <span class='message'>[message]</span></span></i>")
-
-		for(var/mob/M in viewers(get_turf(T)))
-			to_chat(M, rendered)
-	else //This shouldn't occur, but better safe then sorry.
+	var/obj/structure/machinery/hologram/holopad/T = src.holo
+	var/obj/effect/overlay/hologram/H = T?.active_holograms[src]
+	if(!H)
 		to_chat(src, SPAN_WARNING("No holopad connected."))
 		return FALSE
+
+	log_emote("[key_name(src)] : [message]")
+	var/langchat_message = process_chat_markup(message, list("~", "_"))
+	var/rendered = format_emote(src, message)
+	rendered = process_chat_markup(rendered, list("~", "_"))
+	var/list/emote_viewers = list()
+
+	if(m_type == VISIBLE_MESSAGE)
+		for(var/mob/M in viewers(world.view, H))
+			var/list/perceived = M.show_message(rendered, VISIBLE_MESSAGE)
+			if(perceived && perceived[2] == VISIBLE_MESSAGE)
+				emote_viewers |= M
+		if(T.has_established_connection())
+			for(var/mob/M in viewers(world.view, T.connected_pad))
+				if(M in emote_viewers)
+					continue
+				var/list/perceived = M.show_message(rendered, VISIBLE_MESSAGE)
+				if(perceived && perceived[2] == VISIBLE_MESSAGE)
+					emote_viewers |= M
+	else
+		var/list/hearers = get_hearers_in_view(world.view, H)
+		for(var/atom/movable/hearer as anything in hearers)
+			if(hearer == T)
+				continue
+			var/list/perceived = hearer.show_message(rendered, AUDIBLE_MESSAGE)
+			if(ismob(hearer) && perceived && perceived[2] == AUDIBLE_MESSAGE)
+				emote_viewers |= hearer
+		if(T.has_established_connection())
+			for(var/atom/movable/hearer as anything in get_hearers_in_view(world.view, T.connected_pad))
+				if(hearer == T.connected_pad || (hearer in emote_viewers))
+					continue
+				var/list/perceived = hearer.show_message(rendered, AUDIBLE_MESSAGE)
+				if(ismob(hearer) && perceived && perceived[2] == AUDIBLE_MESSAGE)
+					emote_viewers |= hearer
+
+	to_chat(src, "<i><span class='game say'>Holopad action relayed, <span class='message'>[rendered]</span></span></i>")
+	langchat_speech(langchat_message, emote_viewers, additional_styles = list("emote", "langchat_small"), check_hearing = FALSE)
 	return TRUE
 
 #undef IS_AI

@@ -1,5 +1,6 @@
 // Human Refugee
 /datum/ghostspawner/human/refugee_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "refugee_crew"
 	name = "Human Refugee"
 	desc = "You are a human from the Wildlands crewing a heavily run down freighter carrying a number of IPC refugees."
@@ -29,8 +30,8 @@
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival = 1,
-		/obj/item/device/radio/map_preset = 1,
-		/obj/item/device/flashlight = 1,
+		/obj/item/radio/map_preset = 1,
+		/obj/item/flashlight = 1,
 		/obj/item/storage/wallet = 1,
 		/obj/item/clothing/accessory/badge/passport/sol = 1,
 		/obj/item/spacecash/c200 = 1,
@@ -38,15 +39,16 @@
 	)
 
 /obj/outfit/admin/refugee_crew/get_id_access()
-	return list(ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/horizon/external_airlocks::id)
 
 // IPC Refugee
 /datum/ghostspawner/human/refugee_crew/ipc
+	starting_education = /singleton/education/offship/generalist
 	short_name = "refugee_crew_ipc"
 	name = "IPC Refugee"
 	desc = "You are an IPC refugee, fleeing from the Wildlands onboard a heavily run down freighter in search of a better life."
 
-	welcome_message = "You are an IPC refugee, fleeing from the Wildlands in search of a better life on a journey that has been nothing but perilous at every turn. A number of your synthetic brethren have already perished, but you've come too far to give up on your dreams of freedom now. Do what you must to survive, and maybe you'll reach Konyang or Orepit yet."
+	welcome_message = "You are an IPC refugee, fleeing from the Wildlands in search of a better life on a journey that has been nothing but perilous at every turn. A number of your synthetic brethren have already perished, but you've come too far to give up on your dreams of freedom now. Do what you must to survive, and maybe you'll reach Konyang or Axiom yet."
 
 	spawnpoints = list("refugee_crew_ipc")
 	max_count = 3
@@ -65,13 +67,13 @@
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival = 1,
-		/obj/item/device/radio/map_preset = 1,
-		/obj/item/device/flashlight = 1,
+		/obj/item/radio/map_preset = 1,
+		/obj/item/flashlight = 1,
 		/obj/item/storage/wallet = 1
 	)
 
 /obj/outfit/admin/refugee_crew/ipc/post_equip(mob/living/carbon/human/H, visualsOnly)
-	var/obj/item/organ/internal/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
+	var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 	if(istype(tag))
 		tag.serial_number = uppertext(dd_limittext(md5(H.real_name), 12))
 		tag.ownership_info = pick(IPC_OWNERSHIP_COMPANY, IPC_OWNERSHIP_PRIVATE) //fleeing solarian wildlands so probably none would be registered as self-owned
@@ -79,4 +81,4 @@
 
 /obj/item/card/id/refugee_crew_ship
 	name = "refugee ship id"
-	access = list(ACCESS_EXTERNAL_AIRLOCKS)
+	access = list(/datum/access/horizon/external_airlocks::id)

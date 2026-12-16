@@ -1,7 +1,7 @@
 /obj/item/clothing/head/beret
 	name = "beret"
 	desc = "A baguette munching, cheese eating, wine drinking artist's favorite headwear. Hon hon!"
-	icon = 'icons/obj/clothing/hats/berets.dmi'
+	icon = 'icons/obj/item/clothing/hats/berets.dmi'
 	icon_state = "beret"
 	item_state = "beret"
 	item_flags = ITEM_FLAG_SHOW_FLAVOR_TEXT
@@ -184,37 +184,37 @@
 
 // TCAF
 
-/obj/item/clothing/head/beret/legion
-	name = "\improper TCFL dress beret"
-	desc = "A pale blue dress beret with a rubber insignia of a torch, surrounded by red stars and the letters \"TCFL\". A common good luck charm among former legionaires."
-	icon_state = "tcfl_dress"
-	item_state = "tcfl_dress"
-
-/obj/item/clothing/head/beret/legion/field
-	name = "TCFL field beret"
-	desc = "A hardy, stark red field beret with a rubber insignia of a torch, surrounded by red stars and the letters \"TCFL\"."
-	icon_state = "tcfl_field"
-	item_state = "tcfl_field"
-
-/obj/item/clothing/head/beret/legion/sentinel
-	name = "TCFL sentinel beret"
-	desc = "A hardy, stark purple sentinel beret with a rubber insignia of a torch, surrounded by red stars and the letters \"TCFL\"."
-	icon_state = "tcfl_sentinel"
-	item_state = "tcfl_sentinel"
-
-/obj/item/clothing/head/beret/legion/tcaf
+/obj/item/clothing/head/beret/tcaf
 	name = "\improper TCAF dress beret"
-	desc = "A blue dress beret bearing the flag of the Republic of Biesel. Often only seen worn by in-service members of the Tau Ceti Armed Forces."
+	desc = "A blue dress beret bearing the flag of the Republic of Biesel. Worn by service members of the Tau Ceti Armed Forces."
 	icon = 'icons/obj/item/clothing/head/tcaf_hats.dmi'
 	contained_sprite = TRUE
 	icon_state = "tcaf_dress_beret"
 	item_state = "tcaf_dress_beret"
 
-/obj/item/clothing/head/beret/legion/tcaf/tcaf_field
+/obj/item/clothing/head/beret/tcaf/field
 	name = "\improper TCAF field beret"
-	desc = "A red beret bearing a golden torch in semblance of the Republic of Biesel. Often only seen worn by in-service members of the Tau Ceti Armed Forces."
+	desc = "A red beret bearing a golden badge of one of the TCAF's main legions. Worn by service members of the Tau Ceti Armed Forces."
 	icon_state = "tcaf_field_beret"
 	item_state = "tcaf_field_beret"
+
+/obj/item/clothing/head/beret/tcaf/foreign_legion
+	name = "\improper TCAF foreign legions dress beret"
+	desc = "A bright blue, red-rimmed dress beret with a rubber insignia of a torch, surrounded by red stars. Worn by those of the Foreign Legions of one of the TCAF's service branches."
+	icon_state = "tcaf_fl_dress_beret"
+	item_state = "tcaf_fl_dress_beret"
+
+/obj/item/clothing/head/beret/tcaf/foreign_legion/field
+	name = "TCAF foreign legions field beret"
+	desc = "A bright blue, red-rimmed field beret with the bronze badge of one of the TCAF's foreign legions."
+	icon_state = "tcaf_fl_field_beret"
+	item_state = "tcaf_fl_field_beret"
+
+/obj/item/clothing/head/beret/tcaf/elite_espatier // ONLY FOR TORVALD'S STRONGEST WARRIORS
+	name = "TCAF elite espatier beret"
+	desc = "A tyrian purple beret with the platinum badge of one of the Republic Espatier's elite espatier centuries. You must really love the Republic!"
+	icon_state = "tcaf_elite_espatier"
+	item_state = "tcaf_elite_espatier"
 
 //centcom
 
@@ -254,11 +254,18 @@
 /obj/item/clothing/head/beret/sol
 	name = "sol marine beret"
 	desc = "A green beret with an attached cap badge bearing the insignia of a Solarian Marine Corps regiment."
-	icon_state = "sol"
-	item_state = "sol"
+	icon_state = "heph"
+	item_state = "heph"
 
 /obj/item/clothing/head/beret/sol/grey
 	name = "sol marine beret"
 	desc = "A grey beret with an attached cap badge bearing the insignia of a Solarian Marine Corps regiment."
-	icon_state = "solgrey"
-	item_state = "solgrey"
+	icon_state = "beret"
+	item_state = "beret"
+
+/obj/item/clothing/head/beret/lancer
+	name = "\improper Ceres Lance beret"
+	desc = "A white beret with the attached badge of Ceres Lance - the infamous synthetic-hunting mercenary group."
+	icon_state = "lancer"
+	item_state = "lancer"
+

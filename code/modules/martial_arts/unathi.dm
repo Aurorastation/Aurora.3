@@ -27,11 +27,7 @@
 	add_to_streak("G",D)
 	if(check_streak(A,D))
 		return 1
-	D.grabbedby(A,1)
-	var/obj/item/grab/G = A.get_active_hand()
-	if(G && prob(50))
-		G.state = GRAB_AGGRESSIVE
-		D.visible_message(SPAN_DANGER("[A] gets a strong grip on [D]!"))
+	A.make_grab(D, prob(50) ? /singleton/grab/normal/aggressive : null, FALSE)
 	return 1
 
 /datum/martial_art/kis_khan/harm_act(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
@@ -54,8 +50,8 @@
 /datum/martial_art/kis_khan/simple_animal_basic_disarm(var/mob/living/carbon/human/A, var/mob/living/simple_animal/D)
 	if(!D.paralysis)
 		A.visible_message("[SPAN_BOLD("[A]")] delivers a blow to \the [SPAN_BOLD("[D]")]'s head, making [D.get_pronoun("him")] fall unconscious!")
-		A.do_attack_animation(D)
-		playsound(D.loc, /singleton/sound_category/punch_sound, 25, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE+4)
+		A.do_attack_animation(D, ATTACK_EFFECT_DISARM)
+		playsound(D.loc, SFX_PUNCH, 25, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE+4)
 		D.AdjustParalysis(5)
 	else
 		to_chat(A, SPAN_WARNING("\The [SPAN_BOLD("[D]")] is already unconscious!"))
@@ -68,33 +64,26 @@
 		return 0
 	TornadoAnimate(A)
 	A.visible_message(SPAN_WARNING("[A] sweeps [D] with their tail!"))
-	playsound(get_turf(A), /singleton/sound_category/swing_hit_sound, 50, 1, -1)
+	playsound(get_turf(A), SFX_SWING_HIT, 50, 1, -1)
 	D.apply_damage(5, DAMAGE_BRUTE)
 	D.Weaken(2)
 	return 1
 
 /datum/martial_art/kis_khan/proc/swift_disarm(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
-	A.do_attack_animation(D)
-	if(prob(80))
-		if(D.hand)
-			if(istype(D.l_hand, /obj/item))
-				var/obj/item/I = D.l_hand
-				D.drop_item()
-				A.put_in_hands(I)
-		else
-			if(istype(D.r_hand, /obj/item))
-				var/obj/item/I = D.r_hand
-				D.drop_item()
-				A.put_in_hands(I)
+	A.do_attack_animation(D, ATTACK_EFFECT_DISARM)
+	var/obj/item/I = D.get_active_hand()
+	if(I && prob(80))
+		D.drop_from_hand(D.get_active_held_item_slot(), get_turf(D))
+		A.put_in_hands(I)
 		D.visible_message(SPAN_DANGER("[A] has disarmed [D]!"))
 		playsound(D, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 	else
 		D.visible_message(SPAN_DANGER("[A] attempted to disarm [D]!"))
-		playsound(D, /singleton/sound_category/punchmiss_sound, 25, 1, -1)
+		playsound(D, SFX_PUNCH_MISS, 25, 1, -1)
 	return 1
 
 /datum/martial_art/kis_khan/proc/hammering_strike(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
-	A.do_attack_animation(D)
+	A.do_attack_animation(D, ATTACK_EFFECT_SMASH)
 	A.visible_message(SPAN_DANGER("[A] slams [D] away!"))
 	playsound(D.loc, "punch", 50, 1, -1)
 	D.apply_effect(2, WEAKEN)
@@ -118,7 +107,7 @@
 	icon_state = "scroll"
 	item_state = "scroll"
 	martial_art = /datum/martial_art/kis_khan
-	species_restriction = list(SPECIES_UNATHI)
+	species_restriction = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 
 #undef TAIL_SWEEP
 #undef SWIFT_DISARM

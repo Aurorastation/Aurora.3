@@ -1,7 +1,7 @@
-/obj/item/clothing/mask/chewable
+ABSTRACT_TYPE(/obj/item/clothing/mask/chewable)
 	name = "chewable item master"
 	desc = "If you are seeing this, ahelp it."
-	icon = 'icons/obj/clothing/masks.dmi'
+	icon = 'icons/obj/item/clothing/masks.dmi'
 	drop_sound = 'sound/items/drop/food.ogg'
 	pickup_sound = 'sound/items/pickup/food.ogg'
 	body_parts_covered = 0
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/mask/chewable/equipped(var/mob/living/user, var/slot)
 	..()
-	if(slot == slot_wear_mask)
+	if(slot == slot_wear_mask_str)
 		var/mob/living/carbon/human/C = user
 		if(C.check_has_mouth())
 			START_PROCESSING(SSprocessing, src)
@@ -51,8 +51,8 @@
 	..()
 
 /obj/item/clothing/mask/chewable/Destroy()
-	. = ..()
 	STOP_PROCESSING(SSprocessing, src)
+	return ..()
 
 /obj/item/clothing/mask/chewable/proc/chew()
 	chewtime--
@@ -95,7 +95,7 @@
 /obj/item/trash/spitwad
 	name = "spit wad"
 	desc = "A disgusting spitwad."
-	icon = 'icons/obj/clothing/masks.dmi'
+	icon = 'icons/obj/item/clothing/masks.dmi'
 	icon_state = "spit-chew"
 	drop_sound = 'sound/items/drop/flesh.ogg'
 	pickup_sound = 'sound/items/pickup/flesh.ogg'
@@ -116,9 +116,8 @@
 			if(M.wear_mask)
 				M.remove_from_mob(src) //un-equip it so the overlays can update
 				M.update_inv_wear_mask(0)
-				if(!M.equip_to_slot_if_possible(butt, slot_wear_mask))
-					M.update_inv_l_hand(0)
-					M.update_inv_r_hand(1)
+				if(!M.equip_to_slot_if_possible(butt, slot_wear_mask_str))
+					M.update_inv_hands()
 					M.put_in_hands(butt)
 	STOP_PROCESSING(SSprocessing, src)
 	qdel(src)
@@ -200,7 +199,7 @@
 /obj/item/trash/spitgum
 	name = "old gum"
 	desc = "A disgusting chewed up wad of gum."
-	icon = 'icons/obj/clothing/masks.dmi'
+	icon = 'icons/obj/item/clothing/masks.dmi'
 	icon_state = "spit-gum"
 	drop_sound = 'sound/items/drop/flesh.ogg'
 	pickup_sound = 'sound/items/pickup/flesh.ogg'
@@ -239,7 +238,7 @@
 /obj/item/trash/lollibutt
 	name = "lollipop stick"
 	desc = "A lollipop stick devoid of pop."
-	icon = 'icons/obj/clothing/masks.dmi'
+	icon = 'icons/obj/item/clothing/masks.dmi'
 	icon_state = "lollipop_stick"
 	slot_flags = SLOT_EARS | SLOT_MASK
 
@@ -291,3 +290,22 @@
 	reagents.add_reagent(payload, 15)
 	color = reagents.get_color()
 	desc = "[desc] This one is labeled '[initial(payload.name)]'."
+
+/obj/item/clothing/mask/chewable/solar_salve
+	name = "solar salve"
+	desc = "A paste made of various Adhomian herbs, chewed to help ward off feelings of hunger, thirst and the cold."
+	desc_extended = "A herbal mixture originating from Southern Harr'masir, Solar Salve is used to ward off the feelings of hunger, thirst and cold. Nowadays it commonly sees use in the docks of the city of Crevus."
+	gender = PLURAL
+	color = "#5f8c37"
+	icon_state = "wad"
+	type_butt = /obj/item/trash/spitwad/solar_salve
+	chem_volume = 50
+	chewtime = 300
+	reagents_to_add = list(/singleton/reagent/drugs/solar_salve = 10)
+
+/obj/item/trash/spitwad/solar_salve
+	name = "chewed plant paste"
+	desc = "A chewed up lump of plant matter. Disgusting."
+	gender = PLURAL
+	color = "#5f8c37"
+	icon_state = "spit-gum"

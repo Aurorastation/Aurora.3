@@ -1,6 +1,6 @@
-/obj/item/gun/energy/lawgiver
-	name = "advanced combi-pistol mk2"
-	icon = 'icons/obj/guns/lawgiver.dmi'
+/obj/item/gun/energy/acp
+	name = "\improper ACP-2"
+	icon = 'icons/obj/guns/faction/stellar_corporate_conglomerate/combipistol.dmi'
 	icon_state = "lawgiver"
 	item_state = "lawgiver"
 	has_item_ratio = FALSE
@@ -16,6 +16,7 @@
 	var/message_enabled = 0 //If playing the message should be enabled
 	var/message_disable = 0 //If the loop should be stopped
 	var/default_desc = "A highly advanced firearm that is capable of several different and highly lethal firing modes, the SCC's ACP-2 is a weapon to be feared."
+	has_unique_gun_action = TRUE
 
 	firemodes = list(
 		list(
@@ -86,26 +87,26 @@
 		)
 	)
 
-/obj/item/gun/energy/lawgiver/Initialize()
+/obj/item/gun/energy/acp/Initialize()
 	. = ..()
 	become_hearing_sensitive()
 	power_supply = new /obj/item/cell/device/variable(src, 2000)
 	var/datum/firemode/new_mode = firemodes[sel_mode]
 	new_mode.apply_to(src)
 
-/obj/item/gun/energy/lawgiver/Destroy()
+/obj/item/gun/energy/acp/Destroy()
 	return ..()
 
-/obj/item/gun/energy/lawgiver/proc/play_message()
+/obj/item/gun/energy/acp/proc/play_message()
 	while (message_enabled && !message_disable) //Shut down command issued. Inform user that boardcasting has been stopped
-		usr.audible_message(SPAN_WARNING("[usr]'s [src.name] broadcasts: [message]"),"")
+		usr.audible_message(SPAN_WARNING("[usr]'s [src.name] broadcasts: [message]"),deaf_message = "")
 		playsound(get_turf(src), 'sound/voice/halt.ogg', 100, 1, vary = 0)
 		sleep(message_delay)
 	to_chat(usr, SPAN_WARNING("Broadcasting Message disabled"))
 	message_enabled = 0
 	message_disable = 0
 
-/obj/item/gun/energy/lawgiver/unique_action(mob/living/carbon/user) //can probably remove this in favor of the DNA locked firing pins. not touching that now though. edit: lol nevermind snowflake code of the year
+/obj/item/gun/energy/acp/unique_action(mob/living/carbon/user) //can probably remove this in favor of the DNA locked firing pins. not touching that now though. edit: lol nevermind snowflake code of the year
 	if(dna != null)
 		return
 	else
@@ -115,39 +116,36 @@
 		desc += "<br>Linked to: [user.real_name]"
 		return
 
-/obj/item/gun/energy/lawgiver/Fire(atom/target as mob|obj|turf|area, mob/living/user as mob|obj, params, pointblank=0, reflex = 0)
+/obj/item/gun/energy/acp/pre_fire(atom/target, mob/living/user, params, pointblank=0, reflex = 0, atom/controller)
+	if(!user)
+		return ..()
 	if(src.dna != user.dna.unique_enzymes && !emagged)
 		if(istype(user, /mob/living/carbon/human))
 			//Save the users active hand
 			var/mob/living/carbon/human/H = user
-			var/obj/item/organ/external/LA = H.get_organ(BP_L_ARM)
-			var/obj/item/organ/external/RA = H.get_organ(BP_R_ARM)
-			var/active_hand = H.hand
+			var/obj/item/organ/external/arm = H.get_active_hand_organ()
 			playsound(user, 'sound/weapons/lawgiver_idfail.ogg', 40, 1)
 			to_chat(user, SPAN_DANGER("You hear a soft beep from the gun and 'ID FAIL' flashes across the screen."))
 			to_chat(user, SPAN_DANGER("You feel a tiny prick in your hand!"))
 			user.drop_item()
 			//Blow up Unauthorized Users Hand//todo, delet this, as it's duplicate behaviour from Firing pins.
-			sleep(60)
-			if(active_hand)
-				LA.droplimb(0,DROPLIMB_BLUNT)
-			else
-				RA.droplimb(0,DROPLIMB_BLUNT)
+			spawn(6 SECONDS)
+				arm?.droplimb(0,DROPLIMB_BLUNT)
 		return 0
-	..()
+	return ..()
 
-/obj/item/gun/energy/lawgiver/proc/Emag(mob/user as mob)
+/obj/item/gun/energy/acp/proc/Emag(mob/user as mob)
 	to_chat(usr, SPAN_WARNING("You short out [src]'s id check"))
 	emagged = 1
 	return 1
 
-/obj/item/gun/energy/lawgiver/attackby(obj/item/attacking_item, mob/user)
+/obj/item/gun/energy/acp/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item/card/emag) && !emagged)
 		Emag(user)
 	else
 		..()
 
-/obj/item/gun/energy/lawgiver/hear_talk(mob/living/M in range(0,src), msg)
+/obj/item/gun/energy/acp/hear_talk(atom/movable/M, msg, verb, datum/language/speaking, datum/say_message/say_message = null)
 	var/mob/living/carbon/human/H = M
 	if (!H || !istype(H))
 		return
@@ -155,7 +153,7 @@
 		hear(msg)
 	return
 
-/obj/item/gun/energy/lawgiver/proc/hear(var/msg)
+/obj/item/gun/energy/acp/proc/hear(var/msg)
 	var/datum/firemode/old_mode = firemodes[sel_mode]
 
 	var/list/replacechars = list("'" = "","\"" = "",">" = "","<" = "","(" = "",")" = ""," " = "")

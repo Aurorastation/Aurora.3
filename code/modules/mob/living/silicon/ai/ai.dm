@@ -65,13 +65,13 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	// Equipment
 	/// What camera network the AI can view
 	var/list/network = list("Station")
-	var/obj/machinery/camera/camera
+	var/obj/structure/machinery/camera/camera
 	/// For storing what is shown to the cameras
 	var/list/cameraRecords = list()
-	var/obj/item/device/multitool/ai_multi
-	var/obj/item/device/radio/headset/heads/ai_integrated/ai_radio
+	var/obj/item/multitool/ai_multi
+	var/obj/item/radio/headset/heads/ai_integrated/ai_radio
 	var/datum/announcement/priority/announcement
-	var/obj/machinery/ai_powersupply/psupply
+	var/obj/structure/machinery/ai_powersupply/psupply
 
 	/// Borgs linked to AI
 	var/list/connected_robots = list()
@@ -103,7 +103,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	/// Malfunction research datum.
 	var/datum/malf_research/research
 	/// APC that is currently being hacked.
-	var/obj/machinery/power/apc/hack
+	var/obj/structure/machinery/power/apc/hack
 	/// List of all hacked APCs
 	var/list/hacked_apcs = list()
 	/// If set to TRUE AI runs on APU power
@@ -145,7 +145,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	remove_verb(src, GLOB.ai_verbs_default)
 	remove_verb(src, silicon_subsystems)
 
-/mob/living/silicon/ai/Initialize(mapload, datum/ai_laws/L, obj/item/device/mmi/B, safety = 0)
+/mob/living/silicon/ai/Initialize(mapload, datum/ai_laws/L, obj/item/mmi/B, safety = 0)
 	shouldnt_see = typecacheof(/obj/effect/rune)
 	announcement = new()
 	announcement.title = "A.I. Announcement"
@@ -180,7 +180,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	ai_radio.myAi = src
 	additional_law_channels["Holopad"] = ":h"
 
-	ai_camera = new/obj/item/device/camera/siliconcam/ai_camera(src)
+	ai_camera = new/obj/item/camera/siliconcam/ai_camera(src)
 
 	if(istype(loc, /turf))
 		add_ai_verbs(src)
@@ -237,6 +237,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	return ..()
 
 /mob/living/silicon/ai/Destroy()
+	exit_vr()
 	GLOB.cameranet.remove_source(src)
 
 	QDEL_NULL(ai_multi)
@@ -283,7 +284,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 /mob/living/silicon/ai/adjustOxyLoss(var/amount)
 	if(status_flags & GODMODE)
 		return
-	oxyloss = max(0, oxyloss + min(amount, maxHealth - oxyloss))
+	oxyloss = max(0, oxyloss + min(amount, maxhealth - oxyloss))
 
 /mob/living/silicon/ai/setFireLoss(var/amount)
 	if(status_flags & GODMODE)
@@ -299,11 +300,11 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 
 /mob/living/silicon/ai/updatehealth()
 	if(status_flags & GODMODE)
-		health = maxHealth
+		health = maxhealth
 		set_stat(CONSCIOUS)
 		setOxyLoss(0)
 	else
-		health = maxHealth - getFireLoss() - getBruteLoss() // Oxyloss is not part of health as it represents AIs backup power. AI is immune against ToxLoss as it is machine.
+		health = maxhealth - getFireLoss() - getBruteLoss() // Oxyloss is not part of health as it represents AIs backup power. AI is immune against ToxLoss as it is machine.
 
 /mob/living/silicon/ai/proc/setup_icon()
 	var/datum/custom_synth/sprite = null
@@ -335,7 +336,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		id_card.registered_name = pickedName
 		id_card.assignment = "AI"
 		id_card.access = get_all_station_access()
-		id_card.access += ACCESS_EQUIPMENT
+		id_card.access += /datum/access/away/equipment::id
 		id_card.update_name()
 
 	if(client)
@@ -346,7 +347,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 * The AI Power supply is a dummy object used for powering the AI since only machinery should be using power.
 * The alternative was to rewrite a bunch of AI code instead here we are.
 */
-/obj/machinery/ai_powersupply
+/obj/structure/machinery/ai_powersupply
 	name = "power supply"
 	active_power_usage = 50000 // Station AIs use significant amounts of power. This, when combined with charged SMES should mean AI lasts for 1hr without external power.
 	use_power = POWER_USE_ACTIVE
@@ -354,7 +355,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/mob/living/silicon/ai/powered_ai
 	invisibility = 100
 
-/obj/machinery/ai_powersupply/New(var/mob/living/silicon/ai/ai)
+/obj/structure/machinery/ai_powersupply/New(var/mob/living/silicon/ai/ai)
 	powered_ai = ai
 	powered_ai.psupply = src
 	forceMove(powered_ai.loc)
@@ -362,11 +363,11 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	..()
 	use_power_oneoff(1) // Just incase we need to wake up the power system.
 
-/obj/machinery/ai_powersupply/Destroy()
-	. = ..()
+/obj/structure/machinery/ai_powersupply/Destroy()
 	powered_ai = null
+	return ..()
 
-/obj/machinery/ai_powersupply/process()
+/obj/structure/machinery/ai_powersupply/process()
 	if(!powered_ai || powered_ai.stat == DEAD)
 		qdel(src)
 		return
@@ -479,7 +480,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	var/confirm = alert("Are you sure you want to call the evacuation?", "Confirm Evacuation", "Yes", "No")
+	var/confirm = tgui_alert(usr, "Are you sure you want to call the evacuation?", "Confirm Evacuation", list("Yes", "No"))
 
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
@@ -497,7 +498,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	var/confirm = alert("Are you sure you want to cancel the evacuation?", "Confirm Cancel", "Yes", "No")
+	var/confirm = tgui_alert(usr, "Are you sure you want to cancel the evacuation?", "Confirm Cancel", list("Yes", "No"))
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
@@ -521,7 +522,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if((world.time - last_emergency_message_time) < AI_EMERGENCY_MESSAGE_COOLDOWN)
 		to_chat(src, SPAN_WARNING("Arrays are recycling. You need to wait <b>[DisplayTimeText(AI_EMERGENCY_MESSAGE_COOLDOWN - (world.time - last_emergency_message_time))]</b> before you can send another message."))
 		return FALSE
-	var/input = sanitize(input(usr, "Please choose a message to transmit to [SSatlas.current_map.boss_short] via quantum entanglement.  Please be aware that this process is very expensive, and abuse will lead to... termination.  Transmission does not guarantee a response. There is a 30 second delay before you may send another message, be clear, full and concise.", "To abort, send an empty message.", ""))
+	var/input = sanitize(input(usr, "Please choose a message to transmit to [SSatlas.current_map.boss_short] via bluespace.  Please be aware that this process is very expensive, and abuse will lead to... termination.  Transmission does not guarantee a response. There is a 30 second delay before you may send another message, be clear, full and concise.", "To abort, send an empty message.", ""))
 	if(!input)
 		return FALSE
 
@@ -565,7 +566,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		switchCamera(locate(href_list["switchcamera"])) in GLOB.cameranet.cameras
 	//Carn: holopad requests
 	if (href_list["jumptoholopad"])
-		var/obj/machinery/hologram/holopad/H = locate(href_list["jumptoholopad"])
+		var/obj/structure/machinery/hologram/holopad/H = locate(href_list["jumptoholopad"])
 		if(stat == CONSCIOUS)
 			if(H)
 				H.attack_ai(src) //may as well recycle
@@ -606,15 +607,15 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 /mob/living/silicon/ai/reset_view(atom/A)
 	if(camera)
 		camera.set_light(0)
-	if(istype(A,/obj/machinery/camera))
+	if(istype(A,/obj/structure/machinery/camera))
 		camera = A
 	..()
-	if(istype(A,/obj/machinery/camera))
+	if(istype(A,/obj/structure/machinery/camera))
 		if(camera_light_on)	A.set_light(AI_CAMERA_LUMINOSITY)
 		else				A.set_light(0)
 
 
-/mob/living/silicon/ai/proc/switchCamera(var/obj/machinery/camera/C)
+/mob/living/silicon/ai/proc/switchCamera(var/obj/structure/machinery/camera/C)
 	if (!C || stat == DEAD) //C.can_use())
 		return 0
 
@@ -643,7 +644,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	var/list/cameralist = new()
-	for (var/obj/machinery/camera/C in GLOB.cameranet.cameras)
+	for (var/obj/structure/machinery/camera/C in GLOB.cameranet.cameras)
 		if(!C.can_use())
 			continue
 		var/list/tempnetwork = difflist(C.network, GLOB.restricted_camera_networks, 1)
@@ -667,7 +668,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 
 	src.network = network
 
-	for(var/obj/machinery/camera/C in GLOB.cameranet.cameras)
+	for(var/obj/structure/machinery/camera/C in GLOB.cameranet.cameras)
 		if(!C.can_use())
 			continue
 		if(network in C.network)
@@ -696,7 +697,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	var/input
-	if(alert(usr, "Would you like to select a hologram based on a humanoids within camera view or switch to a unique avatar?",,"Humanoids","Unique") == "Humanoids")
+	if(tgui_alert(usr, "Would you like to select a hologram based on a humanoids within camera view or switch to a unique avatar?", , list("Humanoids", "Unique")) == "Humanoids")
 		var/list/selectable_humans = list()
 		for(var/mob/living/carbon/human/H in view(usr.client))
 			if(H.near_camera())
@@ -706,7 +707,13 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 			if(!chosen_human)
 				return
 			var/mob/living/carbon/human/H = selectable_humans[chosen_human]
-			holo_icon.appearance = H.appearance
+			var/original_direction = H.dir
+			var/icon/copied_hologram = new /icon()
+			for(var/direction in GLOB.cardinals)
+				H.set_dir(direction)
+				copied_hologram.Insert(getFlatIcon(H, direction, no_anim = TRUE), "", direction, 1, 0)
+			H.set_dir(original_direction)
+			set_hologram_unique(copied_hologram)
 		else
 			to_chat(usr, SPAN_WARNING("There are no humanoids within camera view to base your hologram on."))
 	else
@@ -722,10 +729,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 						to_chat(src, SPAN_WARNING("You do not have a custom sprite!"))
 				if("loadout character")
 					var/client/client = usr.client
-					client.prefs.update_mannequin()
-
-					var/mob/living/carbon/human/loadout_mob = SSmobs.get_mannequin(usr.client.ckey)
-					holo_icon.appearance = loadout_mob.appearance
+					var/mob/living/carbon/human/loadout_mob = client.prefs.update_mannequin(FALSE)
+					loadout_mob.UpdateOverlays()
+					var/icon/loadout_hologram = new /icon()
+					for(var/direction in GLOB.cardinals)
+						loadout_mob.set_dir(direction)
+						loadout_hologram.Insert(getFlatIcon(loadout_mob, direction, no_anim = TRUE), "", direction, 1, 0)
+					set_hologram_unique(loadout_hologram)
+					loadout_mob.ClearOverlays()
 				else
 					set_hologram_unique(icon('icons/mob/AI.dmi', input))
 
@@ -759,7 +770,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 /mob/living/silicon/ai/proc/lightNearbyCamera()
 	if(camera_light_on && camera_light_on < world.timeofday)
 		if(src.camera)
-			var/obj/machinery/camera/camera = near_range_camera(src.eyeobj)
+			var/obj/structure/machinery/camera/camera = near_range_camera(src.eyeobj)
 			if(camera && src.camera != camera)
 				src.camera.set_light(0)
 				if(!camera.light_disabled)
@@ -771,7 +782,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 				src.camera.set_light(0)
 				src.camera = null
 		else
-			var/obj/machinery/camera/camera = near_range_camera(src.eyeobj)
+			var/obj/structure/machinery/camera/camera = near_range_camera(src.eyeobj)
 			if(camera && !camera.light_disabled)
 				src.camera = camera
 				src.camera.set_light(AI_CAMERA_LUMINOSITY)
@@ -786,7 +797,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		var/obj/item/aicard/card = attacking_item
 		card.grab_ai(src, user)
 
-	else if(attacking_item.iswrench())
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		if(anchored)
 			user.visible_message(SPAN_NOTICE("\The [user] starts to unbolt \the [src] from the plating..."))
 			if(!attacking_item.use_tool(src, user, 40, volume = 50))
@@ -842,13 +853,17 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Augment visual feed with internal sensor overlays"
 	toggle_sensor_mode()
 
+/// Check remote control availability without exposing this file's local flags.
+/mob/living/silicon/ai/proc/can_remote_control()
+	return !check_unable(AI_CHECK_WIRELESS)
+
 /// Retrieves all mobs assigned to REMOTE_AI_ROBOT or REMOTE_AI_MECH and allows the user to select one to control using SSvirtualreality
 /mob/living/silicon/ai/proc/remote_control()
 	set name = "Remote Control"
 	set category = "AI Commands"
 	set desc = "Remotely control any active shells or mechs on your AI network."
 
-	if(check_unable(AI_CHECK_WIRELESS))
+	if(!can_remote_control())
 		return
 
 	// Grab from relevant networks
@@ -863,11 +878,21 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!choice)
 		return
 
-	// Transfer
+	// Recheck availability after the prompt, including location and network membership.
+	if(QDELETED(src) || !client || vr_mob || !can_remote_control())
+		return
+	var/list/available_shells = SSvirtualreality.bound_choices(src, REMOTE_AI_ROBOT)
+	var/list/available_mechs = SSvirtualreality.mech_choices(src, REMOTE_AI_MECH)
 	if(choice in remote_mech)
 		var/mob/living/heavy_vehicle/chosen_mech = remote_mech[choice]
+		if(QDELETED(chosen_mech) || available_mechs[choice] != chosen_mech)
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, chosen_mech.pilots[1]) // the first pilot
 	else
+		if(!(choice in available_shells))
+			to_chat(src, SPAN_WARNING("That remote unit is no longer available."))
+			return
 		SSvirtualreality.mind_transfer(src, choice)
 
 /// AI verb to toggle `hologram_follow`

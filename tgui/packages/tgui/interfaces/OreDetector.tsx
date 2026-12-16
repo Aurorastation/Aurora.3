@@ -1,16 +1,23 @@
+import {
+  Button,
+  LabeledList,
+  ProgressBar,
+  Section,
+} from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
-import { Button, Section, LabeledList } from '../components';
 import { Window } from '../layouts';
-import { BooleanLike } from '../../common/react';
 
 export type ScannerData = {
   enabled: BooleanLike;
   search_ores: string[];
   ore_names: string[];
+  has_cell: BooleanLike;
+  charge: number;
 };
 
-export const OreDetector = (props, context) => {
-  const { act, data } = useBackend<ScannerData>(context);
+export const OreDetector = (props) => {
+  const { act, data } = useBackend<ScannerData>();
 
   const ore_enabled = (ore_name) => {
     if (!data.search_ores) {
@@ -31,7 +38,7 @@ export const OreDetector = (props, context) => {
   };
 
   return (
-    <Window resizable>
+    <Window>
       <Window.Content scrollable>
         <Section title="Ore Detector">
           <LabeledList>
@@ -40,11 +47,21 @@ export const OreDetector = (props, context) => {
               buttons={
                 <Button
                   icon="power-off"
-                  disabled={!data.search_ores.length}
+                  disabled={!data.search_ores.length || !data.has_cell}
                   onClick={() => act('toggle')}
                 />
-              }>
+              }
+            >
               {get_status()}
+            </LabeledList.Item>
+            <LabeledList.Item label="Battery">
+              {data.has_cell ? (
+                <ProgressBar value={data.charge / 100}>
+                  {Math.round(data.charge)}%
+                </ProgressBar>
+              ) : (
+                'No cell installed'
+              )}
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -58,7 +75,8 @@ export const OreDetector = (props, context) => {
                   <Button onClick={() => act('select_ore', { ore_name: ore })}>
                     Toggle
                   </Button>
-                }>
+                }
+              >
                 {ore_enabled(ore) ? 'ENABLED' : 'DISABLED'}
               </LabeledList.Item>
             ))}

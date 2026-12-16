@@ -30,4 +30,6 @@
 
 /obj/effect/visual/Destroy()
 	STOP_VISUAL(src)
+	// Calling animate with only its target stops all animation on that target.
+	animate(src)
 	return ..()

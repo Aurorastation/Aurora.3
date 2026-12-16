@@ -1,5 +1,4 @@
-/mob/proc/say(var/message, var/datum/language/speaking = null, var/verb="says", var/alt_name="", var/ghost_hearing = GHOSTS_ALL_HEAR, var/whisper = FALSE)
-	return
+//Speech verbs
 
 ///what clients use to speak. when you type a message into the chat bar in say mode, this is the first thing that goes off serverside.
 /mob/verb/say_verb(message as text)
@@ -18,7 +17,7 @@
 	//queue this message because verbs are scheduled to process after SendMaps in the tick and speech is pretty expensive when it happens.
 	//by queuing this for next tick the mc can compensate for its cost instead of having speech delay the start of the next tick
 	if(message)
-		QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(src, PROC_REF(say), message), SSspeech_controller)
+		QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(src, TYPE_PROC_REF(/atom/movable, say), message), SSspeech_controller)
 
 /mob/verb/me_verb(message as text)
 	set name = "Me"
@@ -56,7 +55,7 @@
 
 	say_dead_direct("[pick("complains","moans","whines","laments","blubbers")], <span class='message linkify'>\"[message]\"</span>", src)
 
-/mob/proc/say_understands(var/mob/other, var/datum/language/speaking = null)
+/mob/proc/say_understands(atom/movable/other, var/datum/language/speaking = null)
 	if(src.stat == DEAD)
 		return TRUE
 
@@ -68,7 +67,7 @@
 	if (!speaking)
 		if(!other)
 			return TRUE
-		if(other.universal_speak)
+		if(ismob(other) && astype(other, /mob).universal_speak)
 			return TRUE
 		if(isAI(src) && ispAI(other))
 			return TRUE
@@ -88,28 +87,34 @@
 
 /*
 	***Deprecated***
-	let this be handled at the hear_say or hear_radio proc
+	let this be handled at the hear_message proc
 	This is left in for robot speaking when humans gain binary channel access until I get around to rewriting
 	robot_talk() proc.
 	There is no language handling build into it however there is at the /mob level so we accept the call
 	for it but just ignore it.
 */
 
-/mob/proc/say_quote(var/message, var/datum/language/speaking = null, var/singing = FALSE, var/whisper = FALSE)
-	. = "says"
+/atom/movable/proc/say_quote(var/message, var/datum/language/speaking = null, var/singing = FALSE, var/whisper = FALSE)
+	. = verb_say
 	if(singing)
-		return "sings"
+		return verb_sing
 	if(whisper)
-		return "whispers"
+		return verb_whisper
 	var/ending = copytext(message, length(message))
 	var/pre_ending = copytext(message, length(message) - 1, length(message))
 	if(ending == "!")
 		if(pre_ending == "!" || pre_ending == "?")
-			. = pick("shouts", "yells")
+			. = verb_yell
 		else
-			. = "exclaims"
+			. = verb_exclaim
 	else if(ending == "?")
-		. ="asks"
+		. = verb_ask
+
+/// Preserve the existing generic mob attribution for emphatic punctuation.
+/mob/say_quote(message, datum/language/speaking = null, singing = FALSE, whisper = FALSE)
+	if(!singing && !whisper && copytext(message, -1) == "!" && (copytext(message, -2, -1) in list("!", "?")))
+		return pick("shouts", "yells")
+	return ..()
 
 
 /mob/proc/whisper(var/message, var/datum/language/speaking, var/is_singing = FALSE)
@@ -187,3 +192,24 @@
 			return L
 		else
 			return null
+
+/// Returns the language for a prefix key if we can speak it, otherwise null.
+/mob/resolve_language_key(key)
+	RETURN_TYPE(/datum/language)
+	if(!key)
+		return null
+	var/datum/language/found = GLOB.language_keys[lowertext(key)]
+	return (istype(found) && can_speak(found)) ? found : null
+
+/// Drops empty segments and merges adjacent ones sharing a language.
+/proc/clean_segments(list/datum/say_segment/segments)
+	var/list/datum/say_segment/cleaned = list()
+	for(var/datum/say_segment/segment as anything in segments)
+		if(!length(segment.text))
+			continue
+		var/datum/say_segment/last = cleaned.len ? cleaned[cleaned.len] : null
+		if(last && last.language == segment.language)
+			last.text += segment.text
+		else
+			cleaned += segment
+	return cleaned

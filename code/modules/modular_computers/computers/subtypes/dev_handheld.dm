@@ -2,7 +2,7 @@
 	name = "tablet computer"
 	lexical_name = "tablet"
 	desc = "A portable device for your needs on the go."
-	icon = 'icons/obj/modular_tablet.dmi'
+	icon = 'icons/obj/modular_computers/modular_tablet.dmi'
 	icon_state = "tablet"
 	icon_state_unpowered = "tablet"
 	icon_state_menu = "menu"
@@ -13,6 +13,9 @@
 	max_hardware_size = 1
 	w_class = WEIGHT_CLASS_SMALL
 	looping_sound = FALSE
+	var/default_hard_drive_type = /obj/item/computer_hardware/hard_drive/small
+
+	light_system = MOVABLE_LIGHT
 
 /obj/item/modular_computer/handheld/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -23,8 +26,7 @@
 	set_icon()
 
 /obj/item/modular_computer/handheld/Destroy()
-	. = ..()
-	GC_TEMPORARY_HARDDEL
+	return ..()
 
 /obj/item/modular_computer/handheld/proc/set_icon()
 	icon_state_unpowered = icon_state

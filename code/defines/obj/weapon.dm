@@ -54,7 +54,7 @@
 	force = 15
 	throwforce = 7.0
 	w_class = WEIGHT_CLASS_BULKY
-	matter = list(DEFAULT_WALL_MATERIAL = 50)
+	matter = list(MATERIAL_STEEL = 50)
 	attack_verb = list("bludgeoned", "whacked", "disciplined", "thrashed")
 	var/can_support = TRUE
 
@@ -108,17 +108,10 @@
 				if (do_mob(user,target_mob,chargedelay,display_progress=0))
 					if(!wasblocked && damageamount)
 						var/chancemod = (100 - armorpercent)*0.05*damageamount // Lower chance if lower damage + high armor. Base chance is 50% at 10 damage.
-						if(target_zone == BP_L_HAND || target_zone == BP_L_ARM)
-							if (prob(chancemod) && target_mob.l_hand && target_mob.l_hand != src)
-								shoulddisarm = 1
-						else if(target_zone == BP_R_HAND || target_zone == BP_R_ARM)
-							if (prob(chancemod) && target_mob.r_hand && target_mob.r_hand != src)
-								shoulddisarm = 2
+						if(target_zone in list(BP_L_HAND, BP_R_HAND, BP_L_ARM, BP_R_ARM))
+							shoulddisarm = prob(chancemod) && LAZYLEN(target_mob.get_held_items()) ? TRUE : FALSE
 						else
-							if (prob(chancemod*0.5) && target_mob.l_hand && target_mob.l_hand != src)
-								shoulddisarm = 1
-							if (prob(chancemod*0.5) && target_mob.r_hand && target_mob.r_hand != src)
-								shoulddisarm += 2
+							shoulddisarm = prob(chancemod*0.5) && LAZYLEN(target_mob.get_held_items()) ? TRUE : FALSE
 				else
 					user.visible_message("<span class='[class]'>[user] flips [user.get_pronoun("his")] [name] back to its original position.</span>", "<span class='[class]'>You flip [src] back to its original position.</span>")
 					return 0
@@ -130,7 +123,7 @@
 				user.visible_message("<span class='[class]'>[user] flips [user.get_pronoun("his")] [name]...</span>", "<span class='[class]'>You flip [src], preparing a grab...</span>")
 				if (do_mob(user,target_mob,chargedelay,display_progress=0))
 					if(!wasblocked && damageamount)
-						user.start_pulling(target_mob)
+						user.make_grab(target_mob, defer_hand = TRUE)
 					else
 						verbtouse = pick("awkwardly tries to hook","fails to grab")
 				else
@@ -175,47 +168,32 @@
 			else
 				noun = "[target_mob]'s grip"
 				selfnoun = noun
-		if (targetIsHuman && shoulddisarm != 3) // Query: Can non-humans hold objects in hands?
-			var/mob/living/carbon/human/targethuman = target_mob
-			var/obj/item/organ/external/O = targethuman.get_organ(target_zone)
-			if (O.is_stump())
-				if(wasselfattack)
-					selfnoun = "your missing [O.name]"
-					noun = "[target_mob.get_pronoun("his")] missing [O.name]"
-				else
-					noun = "[target_mob]'s missing [O.name]"
-					selfnoun = noun
-			else
-				if(wasselfattack)
-					selfnoun = "your [O.name]"
-					noun = "[target_mob.get_pronoun("his")] [O.name]"
-				else
-					noun = "[target_mob]'s [O.name]"
-					selfnoun = noun
 
-		switch(shoulddisarm)
-			if(1)
-				endmessage1st = "You [verbtouse] the [target_mob.l_hand.name] out of [selfnoun]"
-				endmessage3rd = "[user] [verbtouse] the [target_mob.l_hand.name] out of [noun]"
-				target_mob.drop_l_hand()
-			if(2)
-				endmessage1st = "You [verbtouse] the [target_mob.r_hand.name] out of [selfnoun]"
-				endmessage3rd = "[user] [verbtouse] the [target_mob.r_hand.name] out of [noun]"
-				target_mob.drop_r_hand()
-			if(3)
-				endmessage1st = "You [verbtouse] both the [target_mob.r_hand.name] and the [target_mob.l_hand.name] out of [selfnoun]"
-				endmessage3rd = "[user] [verbtouse] both the [target_mob.r_hand.name] and the [target_mob.l_hand.name] out of [noun]"
-				target_mob.drop_l_hand()
-				target_mob.drop_r_hand()
+		if (targetIsHuman && shoulddisarm) // Query: Can non-humans hold objects in hands?
+			var/mob/living/carbon/human/targethuman = target_mob
+			var/obj/item/organ/external/O = targethuman.get_organ(check_zone(target_zone, target_mob))
+			var/missing_str = O.is_stump() ? "missing" : ""
+			if(wasselfattack)
+				selfnoun = "your [missing_str] [O.name]"
+				noun = "[target_mob.get_pronoun("his")] [missing_str] [O.name]"
 			else
-				endmessage1st = "You [verbtouse] [selfnoun] with the [name]"
-				endmessage3rd = "[user] [verbtouse] [noun] with the [name]"
+				noun = "[target_mob]'s [missing_str] [O.name]"
+				selfnoun = noun
+
+		if (shoulddisarm)
+			var/atom/held = target_mob.get_active_hand()
+			endmessage1st = "You [verbtouse] \the [held] out of [selfnoun]"
+			endmessage3rd = "[user] [verbtouse] \the [held] out of [noun]"
+			target_mob.drop_from_inventory(held, get_turf(target_mob))
+		else
+			endmessage1st = "You [verbtouse] [selfnoun] with \the [name]"
+			endmessage3rd = "[user] [verbtouse] [noun] with \the [name]"
 
 	if(damageamount > 0) // Poking will no longer do damage until there is some fix that makes it so that 0.0001 HALLOS doesn't cause bleed.
 		target_mob.standard_weapon_hit_effects(src, user, damageamount, armorpercent, target_zone)
 
 	user.visible_message("<span class='[class]'>[endmessage3rd][punct]</span>", "<span class='[class]'>[endmessage1st][punct]</span>")
-	user.do_attack_animation(target_mob)
+	user.do_attack_animation(target_mob, used_item = src)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 
 	if(soundname)
@@ -240,8 +218,7 @@
 		user.drop_from_inventory(src)
 		user.put_in_hands(concealed_blade)
 		user.put_in_hands(src)
-		user.update_inv_l_hand(0)
-		user.update_inv_r_hand()
+		user.update_inv_hands()
 		concealed_blade = null
 		update_icon()
 	else
@@ -282,12 +259,12 @@
 	icon_state = "forearm_crutch"
 	item_state = "forearm_crutch"
 
-/obj/item/cane/shillelagh
-	name = "adhomian shillelagh"
-	desc = "A sturdy walking stick made from adhomian wood."
+/obj/item/cane/maikahar
+	name = "adhomian maikahar"
+	desc = "A sturdy walking stick made from Adhomian wood. The name translates roughly to 'Stick of earth walk'."
 	icon = 'icons/obj/tajara_items.dmi'
-	icon_state = "shillelagh"
-	item_state = "shillelagh"
+	icon_state = "maikahar"
+	item_state = "maikahar"
 	contained_sprite = TRUE
 
 /obj/item/cane/telecane
@@ -339,8 +316,8 @@
 	desc = "A white cane, used by the visually impaired."
 	icon = 'icons/obj/item/whitecane.dmi'
 	icon_state = "whitecane"
-	drop_sound =  /singleton/sound_category/generic_drop_sound
-	pickup_sound =  /singleton/sound_category/generic_pickup_sound
+	drop_sound = SFX_DROP
+	pickup_sound = SFX_PICKUP
 	extended_icon_state = "whitecane_extended"
 	extended_item_state = "whitecane"
 	retracted_icon_state = "whitecane"
@@ -350,8 +327,8 @@
 	name = "disk"
 	icon = 'icons/obj/items.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_card.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_card.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_card.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_card.dmi',
 		)
 	drop_sound = 'sound/items/drop/disk.ogg'
 	pickup_sound =  'sound/items/pickup/disk.ogg'
@@ -382,7 +359,7 @@
 	var/uses = 4.0
 	var/selfdestruct = 0.0
 	var/traitor_frequency = 0.0
-	var/obj/item/device/radio/origradio = null
+	var/obj/item/radio/origradio = null
 	obj_flags = OBJ_FLAG_CONDUCTABLE
 	slot_flags = SLOT_BELT
 	throwforce = 5
@@ -447,10 +424,10 @@
 	name = "power control module"
 	icon_state = "power_mod"
 	desc = "Heavy-duty switching circuits for power control."
-	matter = list(DEFAULT_WALL_MATERIAL = 50, MATERIAL_GLASS = 50)
+	matter = list(MATERIAL_STEEL = 50, MATERIAL_GLASS = 50)
 
 /obj/item/module/power_control/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.ismultitool())
+	if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
 		var/obj/item/circuitboard/ghettosmes/new_circuit = new /obj/item/circuitboard/ghettosmes(get_turf(src))
 		to_chat(user, SPAN_NOTICE("You modify \the [src] into a makeshift PSU circuitboard."))
 		qdel(src)
@@ -472,9 +449,9 @@
 	icon_state = "power_mod"
 	desc = "Charging circuits for power cells."
 
-/obj/item/device/camera_bug
+/obj/item/camera_bug
 	name = "camera bug"
-	icon = 'icons/obj/item/device/flash.dmi'
+	icon = 'icons/obj/item/flash.dmi'
 	icon_state = "flash"
 	item_state = "flash"
 	w_class = WEIGHT_CLASS_TINY
@@ -483,7 +460,7 @@
 
 /obj/item/camera_bug/attack_self(mob/user as mob)
 	var/list/cameras = new/list()
-	for (var/obj/machinery/camera/C in GLOB.cameranet.cameras)
+	for (var/obj/structure/machinery/camera/C in GLOB.cameranet.cameras)
 		if (C.bugged && C.status)
 			cameras.Add(C)
 	if (length(cameras) == 0)
@@ -492,13 +469,13 @@
 
 	var/list/friendly_cameras = new/list()
 
-	for (var/obj/machinery/camera/C in cameras)
+	for (var/obj/structure/machinery/camera/C in cameras)
 		friendly_cameras.Add(C.c_tag)
 
 	var/target = tgui_input_list(user, "Select the camera to observe", "Camera Bug", friendly_cameras)
 	if (!target)
 		return
-	for (var/obj/machinery/camera/C in cameras)
+	for (var/obj/structure/machinery/camera/C in cameras)
 		if (C.c_tag == target)
 			target = C
 			break
@@ -512,7 +489,7 @@
 	icon = 'icons/obj/power.dmi'
 	icon_state = "wire1"
 
-	var/obj/machinery/machine
+	var/obj/structure/machinery/machine
 
 /obj/item/neuralbroke
 	name = "fried neural socket"
@@ -521,8 +498,8 @@
 	icon_state = "neuralbroke"
 
 /obj/item/neuralbroke/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.isscrewdriver())
-		new /obj/item/device/encryptionkey/hivenet(user.loc)
+	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
+		new /obj/item/encryptionkey/hivenet(user.loc)
 		attacking_item.play_tool_sound(get_turf(src), 50)
 		to_chat(user, "You bypass the fried security chip and extract the encryption key.")
 		to_chat(user, "The fried neural socket crumbles away like dust.")
@@ -546,6 +523,20 @@
 	display_contents_with_number = TRUE
 	max_w_class = WEIGHT_CLASS_NORMAL
 	max_storage_space = 100
+
+/obj/item/storage/part_replacer/full
+	starts_with = list(
+		/obj/item/stock_parts/capacitor/adv = 5,
+		/obj/item/stock_parts/capacitor/super = 5,
+		/obj/item/stock_parts/manipulator/nano = 5,
+		/obj/item/stock_parts/manipulator/pico = 5,
+		/obj/item/stock_parts/scanning_module/adv = 5,
+		/obj/item/stock_parts/scanning_module/phasic = 5,
+		/obj/item/stock_parts/matter_bin/adv = 5,
+		/obj/item/stock_parts/matter_bin/super = 5,
+		/obj/item/stock_parts/micro_laser/high = 5,
+		/obj/item/stock_parts/micro_laser/ultra = 5,
+	)
 
 /obj/item/ectoplasm
 	name = "ectoplasm"

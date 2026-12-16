@@ -79,6 +79,16 @@
 	path = /obj/item/ammo_magazine/boltaction
 	desc = "Contains five rounds of 7.62mm bullets."
 
+/datum/uplink_item/item/ammo/adhomai_mag
+	name = "R33 Tamparii magazine"
+	path = /obj/item/ammo_magazine/a68
+	desc = "Contains 25 rounds of 6.8mm bullets for Adhomian rifles."
+
+/datum/uplink_item/item/ammo/adhomai_mag/boltaction
+	name = "R33 Tamparii clip"
+	path = /obj/item/ammo_magazine/boltaction/adhomai
+	desc = "Contains 5 rounds of 6.8mm bullets for Adhomian rifles."
+
 /datum/uplink_item/item/ammo/carbine_mag
 	name = "5.56 carbine magazine"
 	telecrystal_cost = 1
@@ -90,6 +100,12 @@
 	telecrystal_cost = 5
 	path = /obj/item/ammo_magazine/a762
 	desc = "Contains 50 rounds of 7.62."
+
+/datum/uplink_item/item/ammo/lmg_drum
+	name = "12.5mm HMG drum"
+	telecrystal_cost = 5
+	path = /obj/item/ammo_magazine/heavy_machinegun
+	desc = "Contains 100 rounds of 12.5mm."
 
 /datum/uplink_item/item/ammo/peac
 	name = "Anti-materiel Cannon Cartridge"
@@ -113,11 +129,11 @@
 	path = /obj/item/ammo_magazine/super_heavy
 	desc = "A spare magazine, for the super heavy K2557 pistol."
 
-/datum/uplink_item/item/ammo/shotgun_slug
-	name = "Shotgun Slug"
-	telecrystal_cost = 1
-	path = /obj/item/ammo_casing/shotgun
-	desc = "A shotgun slug."
+/datum/uplink_item/item/ammo/shotgun_slugs
+	name = "Box of Slug Shells"
+	telecrystal_cost = 2
+	path = /obj/item/storage/box/shells/slugs
+	desc = "Contains eight shotgun slug shells."
 
 /datum/uplink_item/item/ammo/tungsten_ammo_box
 	name = "Tungsten Ammo Box"
@@ -127,13 +143,13 @@
 
 /datum/uplink_item/item/ammo/slug_magazine
 	name = "Slug Magazine"
-	telecrystal_cost = 8
+	telecrystal_cost = 2
 	path = /obj/item/ammo_magazine/assault_shotgun
 	desc = "A magazine for an assault shotgun, loaded with slug shells."
 
 /datum/uplink_item/item/ammo/buckshot_magazine
 	name = "Buckshot Magazine"
-	telecrystal_cost = 4
+	telecrystal_cost = 1
 	path = /obj/item/ammo_magazine/assault_shotgun/shells
 	desc = "A magazine for an assault shotgun, loaded with buckshot shells."
 

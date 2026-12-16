@@ -65,7 +65,7 @@
 	var/list/speech_buffer = list()
 	var/list/available_channels = list()
 
-	var/obj/item/device/radio/headset/ears = null
+	var/obj/item/radio/headset/ears = null
 
 	//The thing the parrot is currently interested in. This gets used for items the parrot wants to pick up, mobs it wants to steal from,
 	//mobs it wants to attack or mobs that have attacked it
@@ -75,12 +75,12 @@
 	//These vars store their preffered perch and if they dont have one, what they can use as a perch
 	var/obj/parrot_perch = null
 	var/obj/desired_perches = list(/obj/structure/computerframe, 		/obj/structure/displaycase, \
-									/obj/structure/filingcabinet,		/obj/machinery/teleport, \
-									/obj/machinery/computer,			/obj/machinery/clonepod, \
-									/obj/machinery/dna_scannernew,		/obj/machinery/telecomms, \
-									/obj/machinery/nuclearbomb,			/obj/machinery/particle_accelerator, \
-									/obj/machinery/recharge_station,	/obj/machinery/smartfridge, \
-									/obj/machinery/suit_storage_unit)
+									/obj/structure/filingcabinet,		/obj/structure/machinery/teleport, \
+									/obj/structure/machinery/computer,			/obj/structure/machinery/clonepod, \
+									/obj/structure/machinery/dna_scannernew,		/obj/structure/machinery/telecomms, \
+									/obj/structure/machinery/nuclearbomb,			/obj/structure/machinery/particle_accelerator, \
+									/obj/structure/machinery/recharge_station,	/obj/structure/machinery/smartfridge, \
+									/obj/structure/machinery/suit_storage_unit)
 
 	//Parrots are kleptomaniacs. This variable ... stores the item a parrot is holding.
 	var/obj/item/held_item = null
@@ -90,11 +90,11 @@
 /mob/living/simple_animal/parrot/Initialize()
 	. = ..()
 	if(!ears)
-		var/headset = pick(/obj/item/device/radio/headset/headset_sec, \
-						/obj/item/device/radio/headset/headset_eng, \
-						/obj/item/device/radio/headset/headset_med, \
-						/obj/item/device/radio/headset/headset_sci, \
-						/obj/item/device/radio/headset/headset_cargo)
+		var/headset = pick(/obj/item/radio/headset/headset_sec, \
+						/obj/item/radio/headset/headset_eng, \
+						/obj/item/radio/headset/headset_med, \
+						/obj/item/radio/headset/headset_sci, \
+						/obj/item/radio/headset/headset_cargo)
 		ears = new headset(src)
 
 	parrot_sleep_dur = parrot_sleep_max //In case someone decides to change the max without changing the duration var
@@ -184,11 +184,11 @@
 						if(!item_to_add)
 							return
 
-						if( !istype(item_to_add,  /obj/item/device/radio/headset) )
+						if( !istype(item_to_add,  /obj/item/radio/headset) )
 							to_chat(usr, SPAN_WARNING("This object won't fit."))
 							return
 
-						var/obj/item/device/radio/headset/headset_to_add = item_to_add
+						var/obj/item/radio/headset/headset_to_add = item_to_add
 
 						usr.drop_from_inventory(headset_to_add,src)
 						src.ears = headset_to_add
@@ -276,7 +276,7 @@
 /mob/living/simple_animal/parrot/think()
 	..()
 	//Sprite and AI update for when a parrot gets pulled
-	if(pulledby && stat == CONSCIOUS)
+	if(!LAZYLEN(grabbed_by) && stat == CONSCIOUS)
 		icon_state = "parrot_fly"
 		if(!client)
 			parrot_state = PARROT_WANDER
@@ -483,7 +483,7 @@
 
 			if(ishuman(parrot_interest))
 				var/mob/living/carbon/human/H = parrot_interest
-				var/obj/item/organ/external/affecting = H.get_organ(ran_zone(pick(parrot_dam_zone)))
+				var/obj/item/organ/external/affecting = H.get_organ(ran_zone(H, pick(parrot_dam_zone)))
 
 				H.apply_damage(damage, DAMAGE_BRUTE, affecting, damage_flags = DAMAGE_FLAG_SHARP)
 				visible_emote(pick("pecks [H]'s [affecting].", "cuts [H]'s [affecting] with its talons."))
@@ -521,15 +521,15 @@
 		if(parrot_perch && AM.loc == parrot_perch.loc || AM.loc == src)
 			continue
 
-		if(istype(AM, /obj/item))
-			var/obj/item/I = AM
-			if(I.w_class < 2)
-				return I
+		var/obj/item/I = astype(AM)
+		if(I && I.w_class <= WEIGHT_CLASS_SMALL)
+			return I
 
-		if(iscarbon(AM))
-			var/mob/living/carbon/C = AM
-			if((C.l_hand && C.l_hand.w_class <= 2) || (C.r_hand && C.r_hand.w_class <= 2))
-				return C
+		var/mob/M = astype(AM)
+		for(var/obj/item/held in M.get_held_items())
+			if(held.w_class <= WEIGHT_CLASS_SMALL)
+				return held
+
 	return null
 
 /mob/living/simple_animal/parrot/proc/search_for_perch()
@@ -550,15 +550,14 @@
 		if(parrot_perch && AM.loc == parrot_perch.loc || AM.loc == src)
 			continue
 
-		if(istype(AM, /obj/item))
-			var/obj/item/I = AM
-			if(I.w_class <= 2)
-				return I
+		var/obj/item/I = astype(AM)
+		if(I && I.w_class <= WEIGHT_CLASS_SMALL)
+			return I
 
-		if(iscarbon(AM))
-			var/mob/living/carbon/C = AM
-			if(C.l_hand && C.l_hand.w_class <= 2 || C.r_hand && C.r_hand.w_class <= 2)
-				return C
+		var/mob/M = astype(AM)
+		for(var/obj/item/held in M.get_held_items())
+			if(held.w_class <= WEIGHT_CLASS_SMALL)
+				return held
 	return null
 
 
@@ -607,18 +606,17 @@
 
 	var/obj/item/stolen_item = null
 
-	for(var/mob/living/carbon/C in view(1,src))
-		if(C.l_hand && C.l_hand.w_class <= 2)
-			stolen_item = C.l_hand
-
-		if(C.r_hand && C.r_hand.w_class <= 2)
-			stolen_item = C.r_hand
+	for(var/mob/M in view(1,src))
+		for(var/obj/item/held in M.get_held_items())
+			if(held.w_class <= WEIGHT_CLASS_SMALL)
+				stolen_item = held
+				break
 
 		if(stolen_item)
-			C.remove_from_mob(stolen_item)
+			M.remove_from_mob(stolen_item)
 			held_item = stolen_item
 			stolen_item.forceMove(src)
-			visible_message("[src] grabs the [held_item] out of [C]'s hand!", SPAN_NOTICE("You snag the [held_item] out of [C]'s hand!"), "You hear the sounds of wings flapping furiously.")
+			visible_message("[src] grabs the [held_item] out of [M]'s hand!", SPAN_NOTICE("You snag the [held_item] out of [M]'s hand!"), "You hear the sounds of wings flapping furiously.")
 			return held_item
 
 	to_chat(src, SPAN_WARNING("There is nothing of interest to take."))
@@ -681,50 +679,46 @@
 	to_chat(src, SPAN_WARNING("There is no perch nearby to sit on."))
 	return
 
-/mob/living/simple_animal/parrot/say(var/message, var/datum/language/speaking = null, var/verb="says", var/alt_name="", var/ghost_hearing = GHOSTS_ALL_HEAR, var/whisper = FALSE, var/skip_edit = FALSE)
+/mob/living/simple_animal/parrot/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
+	message_mods = message_mods ? message_mods.Copy() : list()
 
 	if(stat)
 		return
 
 	if(speak_emote.len)
-		verb = pick(speak_emote)
+		message_mods[SAY_MOD_VERB] = pick(speak_emote)
 
 
 	var/message_mode=""
-	if(copytext(message,1,2) == ";")
+	if(copytext(text,1,2) == ";")
 		message_mode = "headset"
-		message = copytext(message,2)
+		text = copytext(text,2)
 
-	if(length(message) >= 2)
-		var/channel_prefix = copytext(message, 1 ,3)
+	if(length(text) >= 2)
+		var/channel_prefix = copytext(text, 1 ,3)
 		message_mode = department_radio_keys[channel_prefix]
 
-	if(copytext(message,1,2) == ":")
+	if(copytext(text,1,2) == ":")
 		var/positioncut = 3
-		message = trim(copytext(message,positioncut))
+		text = trim(copytext(text,positioncut))
 
-	message = capitalize(trim_left(message))
+	text = capitalize(trim_left(text))
 
 	if(message_mode)
 		if(message_mode in radiochannels)
-			if(ears && istype(ears,/obj/item/device/radio))
-				ears.talk_into(src,sanitize(message), message_mode, verb, null)
+			if(ears && istype(ears,/obj/item/radio))
+				ears.talk_into(src,sanitize(text), message_mode, message_mods[SAY_MOD_VERB], null)
 
 
-	..(message)
+	return ..(text, speaking, message_mods, ghost_hearing, whisper, skip_edit, message_range, spans, sanitize)
 
 
-/mob/living/simple_animal/parrot/hear_say(var/message, var/verb = "says", var/datum/language/language = null, var/alt_name = "",var/italics = 0, var/mob/speaker = null)
+/mob/living/simple_animal/parrot/react_to_message(datum/say_message/msg)
 	if(prob(50))
-		parrot_hear(message)
-	..(message,verb,language,alt_name,italics,speaker)
-
-
-
-/mob/living/simple_animal/parrot/hear_radio(var/message, var/verb="says", var/datum/language/language=null, var/part_a, var/part_b, var/part_c, var/mob/speaker = null, var/hard_to_hear = 0)
-	if(prob(50))
-		parrot_hear("[pick(available_channels)] [message]")
-	..(message,verb,language,part_a,part_b,speaker,hard_to_hear)
+		if(msg.say_mode == SAYMODE_RADIO)
+			parrot_hear("[pick(available_channels)] [msg.to_string()]")
+		else
+			parrot_hear(msg.to_string())
 
 
 /mob/living/simple_animal/parrot/proc/parrot_hear(var/message="")

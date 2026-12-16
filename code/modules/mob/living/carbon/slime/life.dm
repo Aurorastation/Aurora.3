@@ -27,8 +27,8 @@
 		//environment_heat_capacity = loc:heat_capacity
 		var/turf/heat_turf = get_turf(src)
 		loc_temp = heat_turf.temperature
-	else if(istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
-		var/obj/machinery/atmospherics/unary/cryo_cell/C = loc
+	else if(istype(loc, /obj/structure/machinery/atmospherics/unary/cryo_cell))
+		var/obj/structure/machinery/atmospherics/unary/cryo_cell/C = loc
 		loc_temp = C.air_contents?.temperature
 	else
 		loc_temp = environment.temperature
@@ -90,11 +90,11 @@
 
 	return //TODO: DEFERRED
 
-/mob/living/carbon/slime/handle_regular_status_updates()
+/mob/living/carbon/slime/handle_regular_status_updates(seconds_per_tick)
 
 	src.blinded = null
 
-	health = maxHealth - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
+	health = maxhealth - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
 
 	if(health < 0 && stat != DEAD)
 		death()
@@ -263,19 +263,19 @@
 		if(leader)
 			if(holding_still)
 				holding_still = max(holding_still - 1, 0)
-			else if(canmove && !pulledby && !length(grabbed_by) && isturf(loc))
+			else if(canmove && !LAZYLEN(grabbed_by) && isturf(loc))
 				step_to(src, leader)
 
 		else if(hungry)
 			if(holding_still)
 				holding_still = max(holding_still - 1 - hungry, 0)
-			else if(canmove && !pulledby && !length(grabbed_by) && isturf(loc) && prob(50))
+			else if(canmove && !LAZYLEN(grabbed_by) && isturf(loc) && prob(50))
 				step(src, pick(GLOB.cardinals))
 
 		else
 			if(holding_still)
 				holding_still = max(holding_still - 1, 0)
-			else if(canmove && !pulledby && !length(grabbed_by) && isturf(loc) && prob(33))
+			else if(canmove && !LAZYLEN(grabbed_by) && isturf(loc) && prob(33))
 				step(src, pick(GLOB.cardinals))
 
 /mob/living/carbon/slime/proc/handle_AI() // the master AI process
@@ -314,14 +314,14 @@
 					set_intent(I_HURT)
 					UnarmedAttack(target)
 					Atkcool = TRUE
-					addtimer(CALLBACK(src, PROC_REF(disable_attack_cooldown)), 4.5 SECONDS)
+					addtimer(CALLBACK(src, PROC_REF(disable_attack_cooldown)), 4.5 SECONDS, TIMER_DELETE_ME)
 				AIproc = FALSE
 				return
 
 			if(target.client && !target.lying && prob(60 + powerlevel * 4)) // Try to take down the target first
 				if(!Atkcool)
 					Atkcool = TRUE
-					addtimer(CALLBACK(src, PROC_REF(disable_attack_cooldown)), 4.5 SECONDS)
+					addtimer(CALLBACK(src, PROC_REF(disable_attack_cooldown)), 4.5 SECONDS, TIMER_DELETE_ME)
 
 					set_intent(I_DISARM)
 					UnarmedAttack(target)
@@ -334,7 +334,7 @@
 		else if(target in view(7, src))
 			var/blue_grabbed = FALSE
 			for(var/obj/item/grab/G as anything in grabbed_by)
-				if(G.state >= GRAB_AGGRESSIVE)
+				if(G.has_grab_flags(GRAB_FORCE_HARM))
 					blue_grabbed = TRUE
 					break
 			if(!blue_grabbed)

@@ -210,14 +210,13 @@ Turf and target are seperate in case you want to teleport some distance from a t
 /proc/DirBlocked(turf/loc,var/dir)
 	for(var/obj/structure/window/D in loc)
 		if(!D.density)			continue
-		if(D.dir == SOUTHWEST)	return 1
+		if(D.is_full_window())	return 1
 		if(D.dir == dir)		return 1
 
-	for(var/obj/machinery/door/D in loc)
+	for(var/obj/structure/machinery/door/D in loc)
 		if(!D.density)			continue
-		if(istype(D, /obj/machinery/door/window))
-			if((dir & SOUTH) && (D.dir & (EAST|WEST)))		return 1
-			if((dir & EAST ) && (D.dir & (NORTH|SOUTH)))	return 1
+		if(istype(D, /obj/structure/machinery/door/window))
+			if(dir & D.dir)	return 1
 		else return 1	// it's a real, air blocking door
 	return 0
 
@@ -458,29 +457,28 @@ Turf and target are seperate in case you want to teleport some distance from a t
 //		mob_list.Add(M)
 	return moblist
 
-/**
- * Returns the turf located at the map edge in the specified direction relative to A
- * used for mass driver
- */
-/proc/get_edge_target_turf(var/atom/A, var/direction)
-
-	var/turf/target = locate(A.x, A.y, A.z)
-	if(!A || !target)
+/// Returns the turf located at the map edge in the specified direction relative to target_atom used for mass driver
+/proc/get_edge_target_turf(atom/target_atom, direction)
+	var/turf/target = locate(target_atom.x, target_atom.y, target_atom.z)
+	if(!target_atom || !target)
 		return 0
-		//since NORTHEAST == NORTH & EAST, etc, doing it this way allows for diagonal mass drivers in the future
+		//since NORTHEAST == NORTH|EAST, etc, doing it this way allows for diagonal mass drivers in the future
 		//and isn't really any more complicated
 
-		// Note diagonal directions won't usually be accurate
+	var/x = target_atom.x
+	var/y = target_atom.y
 	if(direction & NORTH)
-		target = locate(target.x, world.maxy, target.z)
-	if(direction & SOUTH)
-		target = locate(target.x, 1, target.z)
+		y = world.maxy
+	else if(direction & SOUTH) //you should not have both NORTH and SOUTH in the provided direction
+		y = 1
 	if(direction & EAST)
-		target = locate(world.maxx, target.y, target.z)
-	if(direction & WEST)
-		target = locate(1, target.y, target.z)
-
-	return target
+		x = world.maxx
+	else if(direction & WEST)
+		x = 1
+	if(ISDIAGONALDIR(direction)) //let's make sure it's accurately-placed for diagonals
+		var/lowest_distance_to_map_edge = min(abs(x - target_atom.x), abs(y - target_atom.y))
+		return get_ranged_target_turf(target_atom, direction, lowest_distance_to_map_edge)
+	return locate(x,y,target_atom.z)
 
 /**
  * returns turf relative to A in given direction at set range
@@ -488,20 +486,20 @@ Turf and target are seperate in case you want to teleport some distance from a t
  * note range is non-pythagorean
  * used for disposal system
  */
-/proc/get_ranged_target_turf(var/atom/A, var/direction, var/range)
+/proc/get_ranged_target_turf(atom/target_atom, direction, range)
 
-	var/x = A.x
-	var/y = A.y
+	var/x = target_atom.x
+	var/y = target_atom.y
 	if(direction & NORTH)
 		y = min(world.maxy, y + range)
-	if(direction & SOUTH)
+	else if(direction & SOUTH)
 		y = max(1, y - range)
 	if(direction & EAST)
 		x = min(world.maxx, x + range)
-	if(direction & WEST)
+	else if(direction & WEST) //if you have both EAST and WEST in the provided direction, then you're gonna have issues
 		x = max(1, x - range)
 
-	return locate(x,y,A.z)
+	return locate(x,y,target_atom.z)
 
 
 /// Returns turf relative to A offset in dx and dy tiles. Bound to map limits.
@@ -509,10 +507,6 @@ Turf and target are seperate in case you want to teleport some distance from a t
 	var/x = min(world.maxx, max(1, A.x + dx))
 	var/y = min(world.maxy, max(1, A.y + dy))
 	return locate(x,y,A.z)
-
-/// Makes sure MIDDLE is between LOW and HIGH. If not, it adjusts it. Returns the adjusted value.
-/proc/between(var/low, var/middle, var/high)
-	return max(min(middle, high), low)
 
 /// Returns random gauss number
 /proc/GaussRand(var/sigma)
@@ -589,8 +583,9 @@ Turf and target are seperate in case you want to teleport some distance from a t
  * * display_progress - Boolean, if the progress bar is shown
  * * extra_checks - A `/datum/callback` that is invoked to perform extra checks and validate that the action can continue to be performed,
  * if it returns `FALSE` or an algebraic equivalent the action is aborted
+ * * progressbar_type - The progress bar theme to display
  */
-/proc/do_mob(mob/user, mob/target, delay = 30, needhand = TRUE, display_progress = TRUE, datum/callback/extra_checks) //This is quite an ugly solution but i refuse to use the old request system.
+/proc/do_mob(mob/user, mob/target, delay = 30, needhand = TRUE, display_progress = TRUE, datum/callback/extra_checks, progressbar_type = /datum/progressbar/default) //This is quite an ugly solution but i refuse to use the old request system.
 	if(!user || !target)
 		stack_trace("do_mob called without either an user or a target!")
 		return FALSE
@@ -600,11 +595,11 @@ Turf and target are seperate in case you want to teleport some distance from a t
 	var/holding = user.get_active_hand()
 
 	var/datum/progressbar/progbar
-	if (display_progress && user.client && (user.client.prefs.toggles_secondary & PROGRESS_BARS))
+	if (display_progress && delay > 0 && user.client && (user.client.prefs.toggles_secondary & PROGRESS_BARS)) //Only show a progress bar if it is enabled, has a delay, and there is a client with them turned on to see it.
 		var/atom/loc_check = target
 		for(var/i = 0; !isturf(loc_check.loc) && i < 5; i++)
 			loc_check = target.loc
-		progbar = new(user, delay, loc_check)
+		progbar = new progressbar_type(user, delay, loc_check)
 
 	var/endtime = world.time + delay
 	var/starttime = world.time
@@ -625,12 +620,7 @@ Turf and target are seperate in case you want to teleport some distance from a t
 			break
 
 	if (progbar)
-		qdel(progbar)
-
-/// Integer. Unique sequential ID from the `do_after` proc used to validate `DO_USER_UNIQUE_ACT` flag checks.
-/mob/var/do_unique_user_handle = 0
-/// The mob currently interacting with the atom during a `do_after` timer. Used to validate `DO_TARGET_UNIQUE_ACT` flag checks.
-/atom/var/mob/do_unique_target_user
+		progbar.end_progress()
 
 /**
  * Timed actions involving one mob user and (optionally) one target.
@@ -644,17 +634,20 @@ Turf and target are seperate in case you want to teleport some distance from a t
  * * do_flags: Flags that determine what the user and target can and cannot do, defined in [mobs.dm]. Defaults to DO_DEFAULT.
  * * incapacitation_flags: Incapacitation flags that determines if the user can be incapacitated. Defaults to INCAPACITATION_DEFAULT.
  * * extra_checks: Optional extra checks, that uses a callback. See [datum/callback].
+ * * progressbar_type: The progress bar theme to display.
+ * * looping_sound_type: Optional `/datum/looping_sound` type to play for the duration of the action.
+ * * looping_sound_source: Atom for the looping sound to originate from. Required to play a looping sound.
  *
  */
-/proc/do_after(mob/user, delay, atom/target, do_flags = DO_DEFAULT, incapacitation_flags = INCAPACITATION_DEFAULT, datum/callback/extra_checks)
-	return !do_after_detailed(user, delay, target, do_flags, incapacitation_flags, extra_checks)
+/proc/do_after(mob/user, delay, atom/target, do_flags = DO_DEFAULT, incapacitation_flags = INCAPACITATION_DEFAULT, datum/callback/extra_checks, progressbar_type = /datum/progressbar/default, looping_sound_type, atom/looping_sound_source)
+	return !do_after_detailed(user, delay, target, do_flags, incapacitation_flags, extra_checks, progressbar_type, looping_sound_type, looping_sound_source)
 
 /**
  * See [/proc/do_after]
  * Returns the exact error, defined in [mobs.dm] for custom error messages.
  * Overlaps with do_flags, with some extra error messages available.
  */
-/proc/do_after_detailed(mob/user, delay, atom/target, do_flags = DO_DEFAULT, incapacitation_flags = INCAPACITATION_DEFAULT, datum/callback/extra_checks)
+/proc/do_after_detailed(mob/user, delay, atom/target, do_flags = DO_DEFAULT, incapacitation_flags = INCAPACITATION_DEFAULT, datum/callback/extra_checks, progressbar_type = /datum/progressbar/default, looping_sound_type, atom/looping_sound_source)
 	if(!delay)
 		return FALSE
 
@@ -678,7 +671,7 @@ Turf and target are seperate in case you want to teleport some distance from a t
 
 	var/atom/user_loc = (do_flags & DO_USER_CAN_MOVE) ? null : user.loc
 	var/user_dir = (do_flags & DO_USER_CAN_TURN) ? null : user.dir
-	var/user_hand = (do_flags & DO_USER_SAME_HAND) ? user.hand : null
+	var/user_hand = (do_flags & DO_USER_SAME_HAND) ? user.get_active_held_item_slot() : null
 
 	var/atom/target_loc = (do_flags & DO_TARGET_CAN_MOVE) ? null : target?.loc
 	var/target_dir = (do_flags & DO_TARGET_CAN_TURN) ? null : target?.dir
@@ -694,7 +687,12 @@ Turf and target are seperate in case you want to teleport some distance from a t
 
 	var/datum/progressbar/progbar
 	if ((do_flags & DO_SHOW_PROGRESS) && user.client && (user.client.prefs.toggles_secondary & PROGRESS_BARS))
-		progbar = new(user, delay, target || user)
+		var/progbar_pos = (do_flags & DO_PLACE_PROGRESSBAR_ON_USER) ? user : (target || user)
+		progbar = new progressbar_type(user, delay, progbar_pos)
+
+	var/datum/looping_sound/action_sound
+	if(ispath(looping_sound_type, /datum/looping_sound) && looping_sound_source)
+		action_sound = new looping_sound_type(looping_sound_source, TRUE)
 
 	SEND_SIGNAL(user, COMSIG_DO_AFTER_BEGAN)
 
@@ -728,7 +726,7 @@ Turf and target are seperate in case you want to teleport some distance from a t
 		if (target_dir && target_dir != target.dir)
 			. = DO_TARGET_CAN_TURN
 			break
-		if ((do_flags & DO_USER_SAME_HAND) && user_hand != user.hand)
+		if ((do_flags & DO_USER_SAME_HAND) && user_hand != user.get_active_held_item_slot())
 			. = DO_USER_SAME_HAND
 			break
 		if (initial_handle && initial_handle != user.do_unique_user_handle)
@@ -764,6 +762,7 @@ Turf and target are seperate in case you want to teleport some distance from a t
 
 	if(!QDELETED(progbar))
 		progbar.end_progress()
+	QDEL_NULL(action_sound)
 	if ((do_flags & DO_USER_UNIQUE_ACT) && user.do_unique_user_handle == initial_handle)
 		user.do_unique_user_handle = 0
 	if ((do_flags & DO_TARGET_UNIQUE_ACT) && target)
@@ -785,24 +784,6 @@ Turf and target are seperate in case you want to teleport some distance from a t
 /proc/hasvar(var/datum/A, var/varname)
 	if(A.vars.Find(lowertext(varname))) return 1
 	else return 0
-
-/proc/DuplicateObject(obj/original, var/perfectcopy = 0 , var/sameloc = 0)
-	if(!original)
-		return null
-
-	var/obj/O = null
-
-	if(sameloc)
-		O=new original.type(original.loc)
-	else
-		O=new original.type(locate(0,0,0))
-
-	if(perfectcopy)
-		if((O) && (original))
-			for(var/V in original.vars)
-				if(!(V in list("type","loc","locs","vars", "parent", "parent_type","verbs","ckey","key")))
-					O.vars[V] = original.vars[V]
-	return O
 
 /proc/get_cardinal_dir(atom/A, atom/B)
 	var/dx = abs(B.x - A.x)
@@ -862,37 +843,6 @@ Turf and target are seperate in case you want to teleport some distance from a t
 			mobs += M
 	return mobs
 
-
-/proc/parse_zone(zone)
-	if(zone == BP_R_HAND) return "right hand"
-	else if (zone == BP_L_HAND) return "left hand"
-	else if (zone == BP_L_ARM) return "left arm"
-	else if (zone == BP_R_ARM) return "right arm"
-	else if (zone == BP_L_LEG) return "left leg"
-	else if (zone == BP_R_LEG) return "right leg"
-	else if (zone == BP_L_FOOT) return "left foot"
-	else if (zone == BP_R_FOOT) return "right foot"
-	else if (zone == BP_L_HAND) return "left hand"
-	else if (zone == BP_R_HAND) return "right hand"
-	else if (zone == BP_L_FOOT) return "left foot"
-	else if (zone == BP_R_FOOT) return "right foot"
-	else return zone
-
-/proc/reverse_parse_zone(zone)
-	if(zone == "right hand") return BP_R_HAND
-	else if (zone == "left hand") return BP_L_HAND
-	else if (zone == "left arm") return BP_L_ARM
-	else if (zone == "right arm") return BP_R_ARM
-	else if (zone == "left leg") return BP_L_LEG
-	else if (zone == "right leg") return BP_R_LEG
-	else if (zone == "left foot") return BP_L_FOOT
-	else if (zone == "right foot") return BP_R_FOOT
-	else if (zone == "left hand") return BP_L_HAND
-	else if (zone == "right hand") return BP_R_HAND
-	else if (zone == "left foot") return BP_L_FOOT
-	else if (zone == "right foot") return BP_R_FOOT
-	else return zone
-
 /proc/get(atom/loc, type)
 	while(loc)
 		if(istype(loc, type))
@@ -914,7 +864,7 @@ GLOBAL_LIST_INIT(common_tools, list(
 	/obj/item/wirecutters,
 	/obj/item/powerdrill,
 	/obj/item/combitool,
-	/obj/item/device/multitool,
+	/obj/item/multitool,
 	/obj/item/crowbar))
 
 /proc/istool(O)
@@ -978,51 +928,48 @@ GLOBAL_LIST_INIT(common_tools, list(
 /proc/is_borg_item(obj/item/W)
 	return W && W.loc && isrobot(W.loc)
 
-/// Check if mob is lying down on something we can operate him on.
-/proc/can_operate(mob/living/carbon/M) //If it's 2, commence surgery, if it's 1, fail surgery, if it's 0, attack
-	var/surgery_attempt = SURGERY_IGNORE
-	var/located = FALSE
-	if(locate(/obj/machinery/optable, M.loc))
-		located = TRUE
-		surgery_attempt = SURGERY_SUCCESS
-	else if(locate(/obj/structure/bed/roller, M.loc))
-		located = TRUE
-		if(prob(80))
-			surgery_attempt = SURGERY_SUCCESS
-		else
-			surgery_attempt = SURGERY_FAIL
-	else if(locate(/obj/structure/table, M.loc))
-		located = TRUE
-		if(prob(66))
-			surgery_attempt = SURGERY_SUCCESS
-		else
-			surgery_attempt = SURGERY_FAIL
-	if(!M.lying && surgery_attempt != SURGERY_SUCCESS && located)
-		surgery_attempt = SURGERY_IGNORE //hit yourself if you're not lying
-	return surgery_attempt
+/// Returns the best valid surgical surface structure at the mob's location, or null if none is found.
+/proc/get_surgery_surface(mob/living/carbon/M)
+	if(!istype(M) || !isturf(M.loc))
+		return null
+
+	var/obj/structure/best_surface
+	for(var/obj/structure/S in M.loc)
+		if(!S.surgery_surface)
+			continue
+		if(S.occupant_must_be_lying && !M.lying)
+			continue
+		if(!best_surface || S.surgery_odds_modifier > best_surface.surgery_odds_modifier)
+			best_surface = S
+
+	return best_surface
+
+/// Check if mob is on something we can operate on them with.
+/proc/can_operate(mob/living/carbon/M)
+	return !isnull(get_surgery_surface(M))
 
 /// Checks if that loc and dir has a item on the wall
 GLOBAL_LIST_INIT(wall_items, typecacheof(list(
-	/obj/machinery/power/apc,
-	/obj/machinery/alarm,
-	/obj/item/device/radio/intercom,
+	/obj/structure/machinery/power/apc,
+	/obj/structure/machinery/alarm,
+	/obj/item/radio/intercom,
 	/obj/structure/extinguisher_cabinet,
 	/obj/structure/reagent_dispensers/peppertank,
-	/obj/machinery/status_display,
-	/obj/machinery/requests_console,
-	/obj/machinery/light_switch,
-	/obj/machinery/newscaster,
-	/obj/machinery/firealarm,
+	/obj/structure/machinery/status_display,
+	/obj/structure/machinery/requests_console,
+	/obj/structure/machinery/light_switch,
+	/obj/structure/machinery/newscaster,
+	/obj/structure/machinery/firealarm,
 	/obj/structure/noticeboard,
-	/obj/machinery/computer/security/telescreen,
-	/obj/machinery/embedded_controller/radio/airlock,
+	/obj/structure/machinery/computer/security/telescreen,
+	/obj/structure/machinery/embedded_controller/radio/airlock,
 	/obj/item/storage/secure/safe,
-	/obj/machinery/door_timer,
-	/obj/machinery/flasher,
-	/obj/machinery/keycard_auth,
+	/obj/structure/machinery/door_timer,
+	/obj/structure/machinery/flasher,
+	/obj/structure/machinery/keycard_auth,
 	/obj/structure/mirror,
 	/obj/structure/fireaxecabinet,
-	/obj/machinery/computer/security/telescreen/entertainment,
+	/obj/structure/machinery/computer/security/telescreen/entertainment,
 	/obj/structure/sign
 )))
 
@@ -1250,3 +1197,18 @@ GLOBAL_LIST_INIT(wall_items, typecacheof(list(
 
 	if(final_x || final_y)
 		return locate(final_x, final_y, T.z)
+
+/**
+ * Basically just transforms the ROLL_RESULT defines into text.
+ */
+/proc/roll_result_text(roll)
+	switch(roll)
+		if(ROLL_RESULT_CRITICAL_SUCCESS)
+			return "critical success"
+		if(ROLL_RESULT_SUCCESS)
+			return "success"
+		if(ROLL_RESULT_FAILURE)
+			return "failure"
+		if(ROLL_RESULT_CRITICAL_FAILURE)
+			return "critical failure"
+	crash_with("Roll result given invalid roll: [roll]")

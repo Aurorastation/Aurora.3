@@ -12,7 +12,7 @@
 	icon_state = "hivebotbeacon_active"
 	icon_living = "hivebotbeacon_active"
 	health = 300
-	maxHealth = 300
+	maxhealth = 300
 	blood_type = COLOR_OIL
 	projectilesound = 'sound/weapons/taser2.ogg'
 	projectiletype = /obj/projectile/beam/hivebot
@@ -69,7 +69,7 @@
 	var/maximum_linked_and_alive_hivebots_to_playing_players_scaling_factor = 1
 
 	///A list of `/mob/living/simple_animal/hostile` hivebots that are linked to this beacon
-	var/list/mob/living/simple_animal/hostile/hivebot/linked_bots = list()
+	var/list/mob/living/simple_animal/hostile/linked_bots = list()
 
 	///Amount of hivebots spawned and alive linked to this beacon, guardian type
 	var/guard_amt = 0
@@ -97,6 +97,8 @@
 	 * -1 -> beacon is disabled and should not be activated (usually for mapping purposes)
 	 */
 	var/activated = 0
+	/// Only the next animation stage is queued; Destroy cancels it immediately.
+	var/activation_timer
 
 	///Boolean, if the maximum number of bots has been reached, internal use only
 	VAR_PRIVATE/maximum_linked_and_alive_hivebots_reached
@@ -113,7 +115,7 @@
 		total_hivebots_to_spawn = total_hivebots_to_spawn + (length(GLOB.player_list) * total_hivebots_to_spawn_to_playing_players_scaling_factor)
 		maximum_linked_and_alive_hivebots = maximum_linked_and_alive_hivebots + (length(GLOB.player_list) * maximum_linked_and_alive_hivebots_to_playing_players_scaling_factor)
 
-	if(!mapload)
+	if(!mapload && !GLOB.running_create_and_destroy)
 		var/datum/effect/effect/system/smoke_spread/S = new /datum/effect/effect/system/smoke_spread()
 		S.set_up(5, 0, src.loc)
 		S.start()
@@ -127,22 +129,21 @@
 	set_light(6,0.5,LIGHT_COLOR_GREEN)
 
 /mob/living/simple_animal/hostile/hivebotbeacon/Destroy()
-	//Remove the reference from all linked bots to us
-	for(var/mob/living/simple_animal/hostile/hivebot/latest_child in linked_bots)
-		latest_child.linked_parent = null
+	if(activation_timer)
+		deltimer(activation_timer)
+		activation_timer = null
 	linked_bots.Cut()
+	destinations.Cut()
+	close_destinations.Cut()
+	latest_area = null
 
-	//Smoke effect, we disappear in a smoke
-	var/datum/effect/effect/system/smoke_spread/S = new /datum/effect/effect/system/smoke_spread()
-	S.set_up(5, 0, src.loc)
-	S.start()
-
-	. = ..()
+	return ..()
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/generate_warp_destinations()
 
 	destinations.Cut()
-	for(var/turf/simulated/floor/T in circle_range(src,10))
+	// Only candidate turfs are needed; do not collect nearby mobs and effects.
+	for(var/turf/simulated/floor/T in circle_range_turfs(src,10))
 		if(turf_clear(T))
 			destinations += T
 	var/area/A = get_area(src)
@@ -170,7 +171,12 @@
 	var/T = get_turf(src)
 	new /obj/effect/gibspawner/robot(T)
 	spark(T, 3, GLOB.alldirs)
-	qdel(src)
+	//Smoke effect, we disappear in a smoke
+	var/datum/effect/effect/system/smoke_spread/S = new /datum/effect/effect/system/smoke_spread()
+	S.set_up(5, 0, get_turf(src))
+	S.attach(get_turf(src))
+	S.start()
+	QDEL_IN(src, 0)
 	return
 
 /mob/living/simple_animal/hostile/hivebotbeacon/think()
@@ -183,9 +189,7 @@
 /mob/living/simple_animal/hostile/hivebotbeacon/MoveToTarget()
 	if(!stop_automated_movement)
 		stop_automated_movement = 1
-	if(QDELETED(last_found_target) || SA_attackable(last_found_target))
-		LoseTarget()
-	if(!see_target(last_found_target))
+	if(last_found_target && (QDELETED(last_found_target) || SA_attackable(last_found_target) || !see_target(last_found_target)))
 		LoseTarget()
 	if(last_found_target in targets)
 		if(get_dist(src, last_found_target) <= 6)
@@ -193,17 +197,22 @@
 			OpenFire(last_found_target)
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/activate_beacon()
-	if(activated != 1)
-		if(activated == -1)
-			return
-		else
-			visible_message(SPAN_WARNING("[src] suddenly activates!"))
-			icon_state = "hivebotbeacon_raising"
-			sleep(16)
-			icon_state = "hivebotbeacon_active"
-			sleep(4)
-			activated = 1
-			warpbots()
+	if(QDELETED(src) || stat != CONSCIOUS || activated != 0 || activation_timer)
+		return
+	visible_message(SPAN_WARNING("[src] suddenly activates!"))
+	icon_state = "hivebotbeacon_raising"
+	activation_timer = addtimer(CALLBACK(src, PROC_REF(advance_activation), FALSE), 16, TIMER_STOPPABLE | TIMER_DELETE_ME)
+
+/mob/living/simple_animal/hostile/hivebotbeacon/proc/advance_activation(finish)
+	activation_timer = null
+	if(QDELETED(src) || stat != CONSCIOUS || activated != 0)
+		return
+	if(!finish)
+		icon_state = "hivebotbeacon_active"
+		activation_timer = addtimer(CALLBACK(src, PROC_REF(advance_activation), TRUE), 4, TIMER_STOPPABLE | TIMER_DELETE_ME)
+		return
+	activated = 1
+	warpbots()
 
 /mob/living/simple_animal/hostile/hivebotbeacon/AirflowCanMove(n)
 	return 0
@@ -236,19 +245,27 @@
 		do_teleport(src, random_turf)
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/wakeup()
+	if(QDELETED(src))
+		return
+
 	change_stance(HOSTILE_STANCE_IDLE)
 	activated = 0
 	activate_beacon()
 
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/warpbots()
+	if(QDELETED(src) || stat == DEAD || activated != 1)
+		return
+	if(stat != CONSCIOUS)
+		// Keep the reinforcement chain alive while temporarily incapacitated.
+		calc_spawn_delay()
+		addtimer(CALLBACK(src, PROC_REF(warpbots)), spawn_delay, TIMER_STOPPABLE | TIMER_DELETE_ME)
+		return
+
 	if(!total_hivebots_to_spawn)
 		visible_message(SPAN_DANGER("[src] disappears in a cloud of smoke!"))
 		playsound(src.loc, 'sound/effects/teleport.ogg', 25, 1)
 		new /obj/effect/decal/cleanable/greenglow(src.loc)
-		qdel(src)
-		return
-
-	if(activated == -1)
+		QDEL_IN(src, 0)
 		return
 
 	if(linked_bots.len < maximum_linked_and_alive_hivebots)

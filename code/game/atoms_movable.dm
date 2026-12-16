@@ -1,8 +1,8 @@
 /atom/movable
 	layer = OBJ_LAYER
-	glide_size = 6
+	glide_size = 8
 	animate_movement = SLIDE_STEPS
-	appearance_flags = DEFAULT_APPEARANCE_FLAGS | TILE_BOUND
+	appearance_flags = DEFAULT_APPEARANCE_FLAGS | TILE_BOUND | LONG_GLIDE
 
 	var/last_move = null
 	/// A list containing arguments for Moved().
@@ -24,8 +24,22 @@
 	var/datum/thrownthing/throwing = null
 	var/throw_speed = 2
 	var/throw_range = 7
+	/// Whether this movable can be thrown while its holder is on harm intent.
+	var/can_throw_on_harm = TRUE
+	/// The alert shown when attempting to throw this movable on harm intent while can_throw_on_harm is FALSE.
+	var/throw_on_harm_alert = "can't throw this on harm intent!"
 	var/moved_recently = 0
-	var/atom/movable/pulledby = null
+	var/list/grabbed_by
+
+	/// Default speech attribution; punctuation and language may override it.
+	var/verb_say = "says"
+	var/verb_ask = "asks"
+	var/verb_exclaim = "exclaims"
+	var/verb_whisper = "whispers"
+	var/verb_sing = "sings"
+	var/verb_yell = "yells"
+	/// Default language for non-mob speech. Override for configured devices.
+	var/speech_language = LANGUAGE_TCB
 
 	///Base name of the image used for when the item is in someone's hand. Suffixes are added to this. Doubles as legacy overlay_state.
 	var/item_state = null
@@ -83,13 +97,76 @@
 
 	/// Holds a reference to the emissive blocker overlay
 	var/emissive_overlay
+	/// Generic blocker kept separate from machinery's emissive light overlays.
+	var/mutable_appearance/generic_emissive_blocker
 
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
 
+	/* START BUCKLING VARS */
+	var/list/can_buckle
+	var/buckle_movable = 0
+	var/buckle_dir = 0
+	var/buckle_lying = -1 //bed-like behavior, forces mob.lying = buckle_lying if != -1
+	var/buckle_require_restraints = 0 //require people to be handcuffed before being able to buckle. eg: pipes
+	var/atom/movable/buckled = null
+	/**
+	* Stores the original layer of a buckled atom.
+	*
+	* Set in `/atom/movable/proc/buckle` when the atom's layer is adjusted.
+	*
+	* Used in `/unbuckle()` to restore the original layer.
+	*/
+	var/buckled_original_layer = null
+	var/buckle_delay = 0 //How much extra time to buckle someone to this object.
+	/* END BUCKLING VARS */
+
+	var/tmp/turf/airflow_dest
+	var/tmp/airflow_speed = 0
+	var/tmp/airflow_time = 0
+	var/tmp/last_airflow = 0
+
+	var/can_be_unanchored = 0
+	var/obj/buckled_to
+	var/can_be_buckled = FALSE
+
+	/** Used to check wether or not an atom is being handled by SSfalling. */
+	var/tmp/multiz_falling = 0
+
+	var/tmp/airflow_xo
+	var/tmp/airflow_yo
+	var/tmp/airflow_od
+	var/tmp/airflow_process_delay
+	var/tmp/airflow_skip_speedcheck
+
+	/// The mimic (if any) that's *directly* copying us.
+	var/tmp/atom/movable/openspace/mimic/bound_overlay
+	/// If TRUE, this atom is ignored by Z-Mimic.
+	var/z_flags
+
+	var/atmos_canpass = CANPASS_ALWAYS
+
+	/**
+	 * Mass of an object in Kilograms (Kg) to be used for physics systems and kinematics.
+	 * EG: Linear Impulse (m/s) = Momentum (kg m/s) / Mass (kg)
+	 * Acceleration (m/s^2) = Force (kg m/s^2) / Mass (kg)
+	 *
+	 * This is ASSERTED to ALWAYS be a POSITIVE, NONZERO number. It is therefore always safe to divide by.
+	 *
+	 * For the love of god don't spam #define for each and every single object.
+	 * It's perfectly reasonable to set crowbar/mass = 5.0 and voidsuit/mass = 68.0
+	 * And leave it at that. It's a float. You're going to go insane if you make 10 million defines for it.
+	 **/
+	var/mass = 1.0 //kg
+
 /atom/movable/Initialize(mapload, ...)
 	. = ..()
+	ENFORCE_POSITIVE_MASS(mass)
 	update_emissive_blocker()
+
+	// Spawning directly on a turf doesn't call Entered() like movement does.
+	if(!mapload && isturf(loc) && !(z_flags & ZMM_IGNORE))
+		loc.update_above()
 
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
@@ -99,10 +176,10 @@
 		AddComponent(/datum/component/overlay_lighting, is_directional = TRUE)
 
 /atom/movable/Destroy(force)
-	if(orbiting)
-		stop_orbit()
-
+	orbiting?.end_orbit(src)
 	QDEL_NULL(emissive_overlay)
+	generic_emissive_blocker = null
+	particles = null
 
 	if(move_packet)
 		if(!QDELETED(move_packet))
@@ -114,14 +191,11 @@
 
 	QDEL_LAZYLIST(contained_mobs)
 
-	. = ..()
-
 	for(var/movable_content in contents)
 		qdel(movable_content)
 
 	//Pretend this is moveToNullspace()
 	moveToNullspace()
-	loc = null
 
 	//This absolutely must be after moveToNullspace()
 	//We rely on Entered and Exited to manage this list, and the copy of this list that is on any /atom/movable "Containers"
@@ -136,20 +210,14 @@
 		vis_contents.Cut()
 
 	screen_loc = null
-	if(ismob(pulledby))
-		var/mob/M = pulledby
-		if(M.pulling == src)
-			M.pulling = null
-		pulledby = null
 
-	if (bound_overlay)
-		QDEL_NULL(bound_overlay)
-
-	if(em_block)
-		QDEL_NULL(em_block)
-
-	QDEL_NULL(light)
-	QDEL_NULL(static_light)
+	QDEL_NULL(bound_overlay)
+	QDEL_NULL(em_block)
+	airflow_dest = null
+	loc = null
+	buckled_to?.buckled = null
+	buckled_to = null
+	return ..()
 
 /atom/movable/proc/moveToNullspace()
 	. = TRUE
@@ -244,6 +312,172 @@
 		airflow_speed = 0
 		airflow_time = 0
 
+/atom/movable/attack_hand(mob/user)
+	. = ..()
+	if(!.)
+		if(buckled)
+			user_unbuckle(user)
+			return TRUE
+
+/atom/movable/mouse_drop_receive(atom/dropped, mob/user, params)
+	. = ..()
+	if(is_type_in_list(dropped, can_buckle))
+		user_buckle(dropped, user)
+
+/**
+ * Buckles an `/atom/movable` to this atom/movable, performed by a `/mob`
+ *
+ * Returns `TRUE` if the buckling was successful, `FALSE` otherwise
+ *
+ * * buckling_atom - The `/atom/movable` to buckle
+ * * user - The `/mob` that performs the buclking action
+ */
+/atom/movable/proc/can_buckle_target(atom/movable/buckling_atom)
+	return is_type_in_list(buckling_atom, can_buckle)
+
+/atom/movable/proc/buckle(atom/movable/buckling_atom, mob/user)
+
+	if(!buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
+		return FALSE
+
+	if(!can_buckle_target(buckling_atom))
+		return FALSE
+
+	if(buckling_atom.loc != loc)
+		step_towards(buckling_atom, src)
+
+		if(buckling_atom.loc != loc)
+			return FALSE
+
+	if(buckling_atom != user && isliving(buckling_atom))
+		var/mob/living/buckling_mob = buckling_atom
+
+		//If the mob is not lying, check if there's an user that is performing the action, if there is add 3 seconds to perform the action,
+		//otherwise just continue as do_mob requires an user and a target
+		if(!buckling_mob.lying && !isnull(user) && !do_mob(user, buckling_mob, 3 SECONDS))
+			return FALSE
+
+	if(isliving(buckling_atom))
+		var/mob/living/buckling_mob = buckling_atom
+		if(length(buckling_mob.pinned) || (buckle_require_restraints && !buckling_mob.restrained()))
+			return FALSE
+	buckling_atom.buckled_to = src
+	buckled = buckling_atom
+
+	if(istype(buckling_atom, /mob/living))
+		var/mob/living/buckling_mob = buckling_atom
+
+		buckling_mob.set_dir(buckle_dir ? buckle_dir : dir)
+		buckling_mob.facing_dir = null
+		buckling_mob.update_canmove()
+
+	else
+		buckling_atom.anchored = TRUE
+
+	post_buckle(buckling_atom)
+	buckled_original_layer = buckling_atom.layer
+	buckling_atom.layer = layer + 0.1
+	if(isliving(buckling_atom) && buckling_atom.buckled_to == src)
+		SEND_SIGNAL(buckling_atom, COMSIG_LIVING_SET_BUCKLED, src)
+	return TRUE
+
+/atom/movable/proc/unbuckle()
+	var/atom/movable/MA = buckled
+	if(MA && MA.buckled_to == src)
+		. = MA
+		MA.buckled_to = null
+		if(buckled_original_layer)
+			MA.layer = buckled_original_layer
+			buckled_original_layer = null
+		MA.anchored = initial(MA.anchored)
+		buckled = null
+		if(istype(MA, /mob/living))
+			var/mob/living/M = MA
+			M.update_canmove()
+		post_buckle(.)
+		if(isliving(MA) && !MA.buckled_to)
+			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
+
+/atom/movable/proc/post_buckle(atom/movable/MA)
+	return
+
+/atom/movable/proc/user_buckle(atom/movable/MA, mob/user)
+	if(!ROUND_IS_STARTED)
+		to_chat(user, SPAN_WARNING("You can't buckle anything in before the game starts."))
+	if(!user.Adjacent(MA) || user.restrained() || user.stat || istype(user, /mob/living/silicon/pai))
+		return
+	if(!MA.can_be_buckled)
+		to_chat(user, SPAN_WARNING("\The [MA] can't be buckled_to!"))
+		return
+	if(MA == buckled)
+		return
+	if(istype(MA, /mob/living/carbon/slime))
+		to_chat(user, SPAN_WARNING("\The [MA] is too squishy to buckle in."))
+		return
+	if(buckled)
+		to_chat(user, SPAN_WARNING("\The [buckled.name] is already there, unbuckle [istype(buckled, /mob/living) ? "them" : "it"] first!."))
+		return
+
+	add_fingerprint(user)
+	unbuckle()//this is now just for safety, buckling someone into an occupied chair will fail, instead of removing the occupant
+	if(buckle_delay)
+		if(MA == user)
+			MA.visible_message(\
+				"<b>[MA.name]</b> starts buckling themselves to [src].",\
+				SPAN_NOTICE("You start buckling yourself to [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(MA))
+			MA.visible_message(\
+				SPAN_DANGER("[MA.name] is starting to be buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("You are starting to be buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else
+			MA.visible_message(\
+				SPAN_DANGER("\The [MA] is starting to be buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+
+		if(!do_after(user, buckle_delay, src))
+			return
+	if(buckle(MA, user))
+		if(MA == user)
+			MA.visible_message(\
+				"<b>[MA.name]</b> buckles themselves to [src].",\
+				SPAN_NOTICE("You buckle yourself to [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(MA))
+			MA.visible_message(\
+				SPAN_DANGER("[MA.name] is buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("You are buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else
+			MA.visible_message(\
+				SPAN_DANGER("\The [MA] is buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+
+/atom/movable/proc/user_unbuckle(mob/user)
+	var/atom/movable/MA = unbuckle()
+	if(MA)
+		if(MA == user)
+			MA.visible_message(\
+				"<b>[MA.name]</b> unbuckles themselves.",\
+				SPAN_NOTICE("You unbuckle yourself from [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(MA))
+			MA.visible_message(\
+				"<b>[user.name]</b> unbuckles [MA.name].", \
+				SPAN_NOTICE("You were unbuckled from [src] by [user.name]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(user) && isobj(MA))
+			user.visible_message(\
+				"<b>[user]</b> unbuckles \the [MA] from [src].",\
+				SPAN_NOTICE("You unbuckle \the [MA] from [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else
+			MA.visible_message(\
+				"<b>[MA.name]</b> unbuckles themselves.",\
+				SPAN_NOTICE("You hear metal clanking."))
+		add_fingerprint(user)
+	return MA
 
 /atom/movable/proc/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	var/hitpush = TRUE
@@ -256,6 +490,15 @@
 	if(SEND_SIGNAL(hit_atom, COMSIG_ATOM_PREHITBY, src, throwingdatum) & COMSIG_HIT_PREVENTED)
 		return
 	SEND_SIGNAL(src, COMSIG_MOVABLE_IMPACT, hit_atom, throwingdatum)
+	if(isliving(src) && isobj(hit_atom))
+		var/obj/obstacle = hit_atom
+		if(obstacle.density && obstacle.anchored)
+			var/mob/living/thrown_mob = src
+			var/impact_speed = throwingdatum ? throwingdatum.speed : THROWFORCE_SPEED_DIVISOR
+			if(istype(obstacle, /obj/structure/window))
+				thrown_mob.turf_collision(obstacle, impact_speed, SFX_GLASS_CRACK)
+			else
+				thrown_mob.turf_collision(obstacle, impact_speed)
 	return hit_atom.hitby(src, throwingdatum=throwingdatum, hitpush=hitpush)
 
 //decided whether a movable atom being thrown can pass through the turf it is in.
@@ -297,9 +540,6 @@
 
 	if(SEND_SIGNAL(src, COMSIG_MOVABLE_PRE_THROW, args) & COMPONENT_CANCEL_THROW)
 		return
-
-	// if (pulledby)
-	// 	pulledby.stop_pulling()
 
 	//They are moving! Wouldn't it be cool if we calculated their momentum and added it to the throw?
 	if (thrower && thrower.last_move && thrower.client && thrower.client.move_delay >= world.time + world.tick_lag*2)
@@ -357,8 +597,6 @@
 	thrown_thing.diagonal_error = dist_x/2 - dist_y
 	thrown_thing.start_time = world.time
 
-	// if(pulledby)
-	// 	pulledby.stop_pulling()
 	if (quickstart && (throwing || SSthrowing.state == SS_RUNNING)) //Avoid stack overflow edgecases.
 		quickstart = FALSE
 	throwing = thrown_thing
@@ -382,23 +620,29 @@
 	src.throw_at(pick(turfs), maxrange, speed)
 
 /atom/movable/proc/update_emissive_blocker()
+	if(generic_emissive_blocker)
+		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+		generic_emissive_blocker = null
 	if(emissive_overlay)
 		CutOverlays(emissive_overlay)
 
 	switch(blocks_emissive)
 		if(EMISSIVE_BLOCK_GENERIC)
-			var/mutable_appearance/gen_emissive_blocker = mutable_appearance(icon, icon_state, plane = EMISSIVE_PLANE, alpha = src.alpha)
-			gen_emissive_blocker.color = GLOB.em_block_color
-			gen_emissive_blocker.dir = dir
-			gen_emissive_blocker.appearance_flags |= appearance_flags
-			emissive_overlay = gen_emissive_blocker
-			AddOverlays(emissive_overlay)
+			generic_emissive_blocker = get_generic_emissive_blocker()
+			emissive_overlay = generic_emissive_blocker
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
 
 		if(EMISSIVE_BLOCK_UNIQUE)
 			render_target = REF(src)
 			em_block = new(src, render_target)
 			emissive_overlay = em_block
 			AddOverlays(emissive_overlay)
+
+/atom/movable/proc/get_generic_emissive_blocker()
+	var/mutable_appearance/blocker = emissive_blocker(icon, icon_state, alpha = alpha)
+	blocker.dir = dir
+	blocker.appearance_flags |= appearance_flags
+	return blocker
 
 /atom/movable/update_icon()
 	..()
@@ -428,6 +672,7 @@
 	return
 
 /atom/movable/overlay/attack_hand(a, b, c)
+	. = ..()
 	if (src.master)
 		return src.master.attack_hand(a, b, c)
 	return
@@ -519,21 +764,15 @@
 		loc.Exited(src, destination)
 	var/oldloc = loc
 
-	SET_ACTIVE_MOVEMENT(oldloc, NONE, TRUE, null)
+	SET_ACTIVE_MOVEMENT(oldloc, get_dir(oldloc, destination), TRUE, null)
 
 	loc = destination
 	loc.Entered(src, oldloc)
-	Moved(oldloc, get_dir(oldloc, destination), TRUE)
+	// Resolve the packet here so the final cleanup cannot notify listeners twice.
+	RESOLVE_ACTIVE_MOVEMENT
 
-	//Zmimic
 	if(bound_overlay)
-		// The overlay will handle cleaning itself up on non-openspace turfs.
-		if (isturf(destination))
-			bound_overlay.forceMove(get_step(src, UP))
-			if (dir != bound_overlay.dir)
-				bound_overlay.set_dir(dir)
-		else	// Not a turf, so we need to destroy immediately instead of waiting for the destruction timer to proc.
-			qdel(bound_overlay)
+		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
@@ -553,35 +792,49 @@
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
 
+	// Container entry ends incoming grips; holders must never follow a load inside.
+	if(!isturf(loc) && length(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by.Copy())
+			if(!QDELETED(G))
+				qdel(G)
+
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
 	/* START Spatial grid stuffs */
-	if(!HAS_SPATIAL_GRID_CONTENTS(src) || !SSspatial_grid.initialized)
-		return
+	if(HAS_SPATIAL_GRID_CONTENTS(src) && SSspatial_grid.initialized)
+		var/turf/old_turf = get_turf(old_loc)
+		var/turf/new_turf = get_turf(src)
 
-	var/turf/old_turf = get_turf(old_loc)
-	var/turf/new_turf = get_turf(src)
+		if(old_turf && new_turf && (old_turf.z != new_turf.z \
+			|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
+			|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
 
-	if(old_turf && new_turf && (old_turf.z != new_turf.z \
-		|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
-		|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
+			SSspatial_grid.exit_cell(src, old_turf)
+			SSspatial_grid.enter_cell(src, new_turf)
 
-		SSspatial_grid.exit_cell(src, old_turf)
-		SSspatial_grid.enter_cell(src, new_turf)
+		else if(old_turf && !new_turf)
+			SSspatial_grid.exit_cell(src, old_turf)
 
-	else if(old_turf && !new_turf)
-		SSspatial_grid.exit_cell(src, old_turf)
-
-	else if(new_turf && !old_turf)
-		SSspatial_grid.enter_cell(src, new_turf)
+		else if(new_turf && !old_turf)
+			SSspatial_grid.enter_cell(src, new_turf)
 	/* END Spatial grid stuffs */
 
 	for(var/datum/dynamic_light_source/light as anything in hybrid_light_sources)
+		if(!light) // datum was deleted but list entry not yet pruned
+			LAZYREMOVE(hybrid_light_sources, light)
+			continue
+		if(!light.source_atom)
+			continue
 		light.source_atom.update_light()
+		if(QDELETED(light))
+			continue
 		if(!isturf(loc))
 			light.find_containing_atom()
 	for(var/datum/static_light_source/L as anything in static_light_sources) // Cycle through the light sources on this atom and tell them to update.
-		L.source_atom.static_update_light()
+		if(!L) // datum was deleted but list entry not yet pruned
+			LAZYREMOVE(static_light_sources, L)
+			continue
+		L.source_atom?.static_update_light()
 
 /atom/movable/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -658,6 +911,8 @@
 	SSspatial_grid.remove_grid_membership(src, our_turf, SPATIAL_GRID_CONTENTS_TYPE_HEARING)
 
 	for(var/atom/movable/location as anything in get_nested_locs(src) + src)
+		if (!location)
+			continue
 		var/list/recursive_contents = location.important_recursive_contents // blue hedgehog velocity
 		recursive_contents[RECURSIVE_CONTENTS_HEARING_SENSITIVE] -= src
 		if(!length(recursive_contents[RECURSIVE_CONTENTS_HEARING_SENSITIVE]))
@@ -817,6 +1072,192 @@
 	// This is instant on byond's end, but to our clients this looks like a quick drop
 	animate(src, alpha = old_alpha, pixel_x = old_x, pixel_y = old_y, transform = old_transform, time = 3, easing = CUBIC_EASING)
 
+/atom/movable/proc/do_item_attack_animation(atom/attacked_atom, visual_effect_icon, obj/item/used_item, animation_type)
+	if (!visual_effect_icon)
+		if (used_item)
+			used_item.animate_attack(src, attacked_atom, animation_type)
+		return
+
+	var/image/attack_image = image(icon = 'icons/effects/effects.dmi', icon_state = visual_effect_icon)
+	attack_image.plane = attacked_atom.plane + 1
+	// Scale the icon.
+	attack_image.transform *= 0.4
+	// The icon should not rotate.
+	attack_image.appearance_flags = APPEARANCE_UI
+	var/atom/movable/flick_visual/attack = attacked_atom.flick_overlay_view(attack_image, 1 SECONDS)
+	var/matrix/copy_transform = new(transform)
+	animate(attack, alpha = 175, transform = copy_transform.Scale(0.75), time = 0.3 SECONDS)
+	animate(time = 0.1 SECONDS)
+	animate(alpha = 0, time = 0.3 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
+
+/obj/item/proc/animate_attack(atom/movable/attacker, atom/attacked_atom, animation_type)
+	var/list/image_override = list()
+	var/list/animation_override = list()
+	var/used_icon_angle = icon_angle
+	var/list/angle_override = list()
+	SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_ANIMATION, attacker, attacked_atom, animation_type, image_override, animation_override, angle_override)
+	var/image/attack_image = null
+	if (!length(image_override))
+		attack_image = isnull(attack_icon) ? image(icon = src) : image(icon = attack_icon, icon_state = attack_icon_state)
+	else
+		attack_image = image_override[1]
+
+	if (length(animation_override))
+		animation_type = animation_override[1]
+	else if (!animation_type)
+		var/damage_flags = damage_flags()
+		if(damage_flags & DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)
+			animation_type = pick(ATTACK_ANIMATION_SLASH, ATTACK_ANIMATION_PIERCE)
+		else if(damage_flags & DAMAGE_FLAG_SHARP)
+			animation_type = ATTACK_ANIMATION_SLASH
+		else if (damage_flags & DAMAGE_FLAG_EDGE)
+			animation_type = ATTACK_ANIMATION_PIERCE
+		else
+			animation_type = ATTACK_ANIMATION_BLUNT
+
+	if (length(angle_override))
+		used_icon_angle = angle_override[1]
+
+	attack_image.plane = attacked_atom.plane + 1
+	attack_image.pixel_w = attacker.get_standard_pixel_x() + attacker.pixel_w - attacked_atom.get_standard_pixel_x() - attacked_atom.pixel_w
+	attack_image.pixel_z = attacker.get_standard_pixel_y() + attacker.pixel_z - attacked_atom.get_standard_pixel_y() - attacked_atom.pixel_z
+	// Scale the icon.
+	attack_image.transform *= 0.5
+	// The icon should not rotate.
+	attack_image.appearance_flags = APPEARANCE_UI
+
+	var/atom/movable/flick_visual/attack = attacked_atom.flick_overlay_view(attack_image, 1 SECONDS)
+	var/matrix/copy_transform = new(attacker.transform)
+	var/x_sign = 0
+	var/y_sign = 0
+	var/direction = get_dir(attacker, attacked_atom)
+	if (direction & NORTH)
+		y_sign = -1
+	else if (direction & SOUTH)
+		y_sign = 1
+
+	if (direction & EAST)
+		x_sign = -1
+	else if (direction & WEST)
+		x_sign = 1
+
+	// Attacking self, or something on the same turf as us
+	if (!direction)
+		y_sign = 1
+		// Not a fan of this, but its the "cleanest" way to animate this
+		x_sign = 0.25 * (prob(50) ? 1 : -1)
+		// For piercing attacks
+		direction = SOUTH
+
+	// And animate the attack!
+	switch (animation_type)
+		if (ATTACK_ANIMATION_BLUNT)
+			attack.pixel_x = 14 * x_sign
+			attack.pixel_y = 12 * y_sign
+			animate(attack, alpha = 175, transform = copy_transform.Scale(0.75), pixel_x = 4 * x_sign, pixel_y = 3 * y_sign, time = 0.2 SECONDS)
+			animate(time = 0.1 SECONDS)
+			animate(alpha = 0, time = 0.1 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
+
+		if (ATTACK_ANIMATION_PIERCE)
+			var/attack_angle = dir2angle(direction) + rand(-7, 7)
+			// Deducting 90 because we're assuming that icon_angle of 0 means an east-facing sprite
+			var/anim_angle = attack_angle - 90 - used_icon_angle
+			var/angle_mult = 1
+			if (x_sign && y_sign)
+				angle_mult = 1.4
+			attack.pixel_x = 22 * x_sign * angle_mult
+			attack.pixel_y = 18 * y_sign * angle_mult
+			attack.transform = attack.transform.Turn(anim_angle)
+			copy_transform = copy_transform.Turn(anim_angle)
+			animate(
+				attack,
+				pixel_x = (22 * x_sign - 12 * sin(attack_angle)) * angle_mult,
+				pixel_y = (18 * y_sign - 8 * cos(attack_angle)) * angle_mult,
+				time = 0.1 SECONDS,
+				easing = CUBIC_EASING|EASE_IN,
+			)
+			animate(
+				attack,
+				alpha = 175,
+				transform = copy_transform.Scale(0.75),
+				pixel_x = (22 * x_sign + 26 * sin(attack_angle)) * angle_mult,
+				pixel_y = (18 * y_sign + 22 * cos(attack_angle)) * angle_mult,
+				time = 0.3 SECONDS,
+				easing = CUBIC_EASING|EASE_OUT,
+			)
+			animate(
+				alpha = 0,
+				pixel_x = -3 * -(x_sign + sin(attack_angle)),
+				pixel_y = -2 * -(y_sign + cos(attack_angle)),
+				time = 0.1 SECONDS,
+				easing = CIRCULAR_EASING|EASE_OUT
+			)
+
+		if (ATTACK_ANIMATION_SLASH)
+			attack.pixel_x = 18 * x_sign
+			attack.pixel_y = 14 * y_sign
+			var/x_rot_sign = 0
+			var/y_rot_sign = 0
+			var/attack_dir = (prob(50) ? 1 : -1)
+			var/anim_angle = dir2angle(direction) - 90 - used_icon_angle
+
+			if (x_sign)
+				y_rot_sign = attack_dir
+			if (y_sign)
+				x_rot_sign = attack_dir
+
+			// Animations are flipped, so flip us too!
+			if (x_sign > 0 || y_sign < 0)
+				attack_dir *= -1
+
+			// We're swinging diagonally, use separate logic
+			var/anim_dir = attack_dir
+			if (x_sign && y_sign)
+				if (attack_dir < 0)
+					x_rot_sign = -x_sign * 1.4
+					y_rot_sign = 0
+				else
+					x_rot_sign = 0
+					y_rot_sign = -y_sign * 1.4
+
+				// Flip us if we've been flipped *unless* we're flipped due to both axis
+				if ((x_sign < 0 && y_sign > 0) || (x_sign > 0 && y_sign < 0))
+					anim_dir *= -1
+
+			attack.pixel_x += 10 * x_rot_sign
+			attack.pixel_y += 8 * y_rot_sign
+			attack.transform = attack.transform.Turn(anim_angle - 45 * anim_dir)
+			copy_transform = copy_transform.Scale(0.75)
+			animate(attack, alpha = 175, time = 0.3 SECONDS, flags = ANIMATION_PARALLEL)
+			animate(time = 0.1 SECONDS)
+			animate(alpha = 0, time = 0.1 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
+
+			animate(attack, transform = copy_transform.Turn(anim_angle + 45 * anim_dir), time = 0.3 SECONDS, flags = ANIMATION_PARALLEL)
+
+			var/x_return = 10 * -x_rot_sign
+			var/y_return = 8 * -y_rot_sign
+
+			if (!x_rot_sign)
+				x_return = 18 * x_sign
+			if (!y_rot_sign)
+				y_return = 14 * y_sign
+
+			var/angle_mult = 1
+			if (x_sign && y_sign)
+				angle_mult = 1.4
+				if (attack_dir > 0)
+					x_return = 8 * x_sign
+					y_return = 14 * y_sign
+				else
+					x_return = 18 * x_sign
+					y_return = 6 * y_sign
+
+			animate(attack, pixel_x = 4 * x_sign * angle_mult, time = 0.2 SECONDS, easing = CIRCULAR_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+			animate(pixel_x = x_return, time = 0.2 SECONDS, easing = CIRCULAR_EASING | EASE_OUT)
+
+			animate(attack, pixel_y = 3 * y_sign * angle_mult, time = 0.2 SECONDS, easing = CIRCULAR_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = y_return, time = 0.2 SECONDS, easing = CIRCULAR_EASING | EASE_OUT)
+
 /atom/movable/proc/get_floating_chat_x_offset()
 	return 0
 
@@ -832,7 +1273,7 @@
 /atom/movable/proc/begin_falling(var/lastloc, var/below)
 	return
 
-/atom/movable/proc/show_message(msg, type, alt, alt_type) //Message, type of message (1 or 2), alternative message, alt message type (1 or 2)
+/atom/movable/proc/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	return
 
 /**
@@ -852,9 +1293,6 @@
 		return TRUE
 
 	if(SEND_SIGNAL(src, COMSIG_MOVABLE_SPACEMOVE, movement_dir, continuous_move) & COMSIG_MOVABLE_STOP_SPACEMOVE)
-		return TRUE
-
-	if(pulledby && (pulledby.pulledby != src)) //Different from TG
 		return TRUE
 
 	if(throwing)
@@ -942,21 +1380,11 @@
 	if(oldarea != newarea)
 		newarea.Entered(src, oldarea)
 
-	// Openturf.
 	if(bound_overlay)
-		// The overlay will handle cleaning itself up on non-openspace turfs.
-		bound_overlay.forceMove(get_step(src, UP))
-		if(bound_overlay.dir != dir)
-			bound_overlay.set_dir(dir)
+		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
-
-	//Mimics
-	if(bound_overlay)
-		bound_overlay.forceMove(get_step(src, UP))
-		if(bound_overlay.dir != dir)
-			bound_overlay.set_dir(dir)
 
 	src.move_speed = world.time - src.l_move_time
 	src.l_move_time = world.time
@@ -974,6 +1402,9 @@
 
 	if(!loc || !newloc)
 		return FALSE
+
+	if(glide_size_override)
+		set_glide_size(glide_size_override)
 
 	if(loc != newloc)
 		if (!(direct & (direct - 1))) //Cardinal move
@@ -1065,8 +1496,36 @@
 	set_light_color(color)
 
 /**
- * Called when a movable is moved by a shuttle. Eventually, God willing, replace this with the TG shuttle version.
+ * Called when a movable is moved by a shuttle.
  */
-/atom/movable/proc/afterShuttleMove(obj/effect/shuttle_landmark/destination)
+/atom/movable/proc/afterShuttleMove(obj/effect/shuttle_landmark/destination, rotation = 0)
+	if(rotation && isturf(loc))
+		shuttleRotate(rotation)
 	if(light)
 		update_light()
+
+/atom/movable/proc/set_glide_size(target = 8)
+	if (HAS_TRAIT(src, TRAIT_NO_GLIDE))
+		return
+	SEND_SIGNAL(src, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, target)
+	glide_size = target
+
+
+/atom/movable/proc/get_object_size()
+	return WEIGHT_CLASS_NORMAL
+
+/**
+ * Returns the "effective mass" of a kinematic (movable) object with signal modifiers.
+ * Which is useful for "Strength" calculations, or for representing an object as being "Unwieldy".
+ *
+ * This will ALWAYS return a POSITIVE, NONZERO number. Meaning it is safe to divide by.
+ */
+/atom/movable/proc/get_effective_mass()
+	ENFORCE_POSITIVE_MASS(mass)
+
+	var/effective_mass = mass
+	SEND_SIGNAL(src, COMSIG_GET_EFFECTIVE_MASS, &effective_mass)
+	if (effective_mass <= 0)
+		stack_trace("[caller.name] requested an Effective Mass and got a non-positive number")
+		return 1.0
+	return effective_mass

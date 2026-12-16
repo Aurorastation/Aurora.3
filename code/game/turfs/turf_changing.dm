@@ -25,11 +25,11 @@
 
 	if (SSatlas.current_map.use_overmap)
 		// exoplanet
-		var/obj/effect/overmap/visitable/sector/exoplanet/exoplanet = GLOB.map_sectors["[z]"]
+		var/obj/effect/overmap/visitable/sector/exoplanet/exoplanet = get_map_sector(z)
 		if (istype(exoplanet) && istype(exoplanet.theme))
 			exoplanet.theme.on_turf_generation(src, exoplanet.planetary_area, exoplanet)
 		// away site
-		var/datum/map_template/ruin/away_site/away_site = GLOB.map_templates["[z]"]
+		var/datum/map_template/ruin/away_site/away_site = get_map_template(z)
 		if (istype(away_site) && istype(away_site.exoplanet_theme_base))
 			away_site.exoplanet_theme_base.on_turf_generation(src, null, away_site)
 
@@ -46,7 +46,8 @@
 	if(ispath(path, /turf/space) && GET_TURF_BELOW(src) && !ignore_override)
 		path = openspace_override_type || /turf/simulated/open/airless
 
-	var/obj/fire/old_fire = fire
+	var/old_hotspot = hotspot
+	var/old_turf_fire = turf_fire
 	var/old_baseturf = baseturf
 	var/old_above = above
 	var/list/old_blueprints = blueprints
@@ -54,8 +55,8 @@
 	var/old_outside = is_outside
 	var/old_is_open = is_open()
 	var/list/old_resources = resources ? resources.Copy() : null
-
-	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path)
+	var/list/post_change_callbacks = list()
+	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, null, NONE, post_change_callbacks)
 
 	//static lighting
 	var/old_lighting_object = static_lighting_object
@@ -69,6 +70,11 @@
 
 	changing_turf = TRUE
 
+	if(isspaceturf(path) || isopenspace(path))
+		QDEL_NULL(turf_fire)
+	else
+		old_turf_fire = turf_fire
+
 	if(connections)
 		connections.erase_all()
 
@@ -81,6 +87,11 @@
 
 	var/turf/new_turf = new path(src)
 
+	if(!density)
+		turf_fire = old_turf_fire
+	else if (old_turf_fire)
+		QDEL_NULL(old_turf_fire)
+
 	// If the area requires starlight, we need to fill it back in with starlight after the change.
 	// Particularly necessary so shuttles don't leave dark patches after undocking with starlit turfs.
 	update_starlight()
@@ -92,6 +103,9 @@
 		LAZYOR(new_turf._listen_lookup, old_listen_lookup)
 	if(old_signal_procs)
 		LAZYOR(new_turf._signal_procs, old_signal_procs)
+
+	for(var/datum/callback/callback as anything in post_change_callbacks)
+		callback.InvokeAsync(new_turf)
 
 	new_turf.hybrid_lights_affecting = old_hybrid_lights_affecting
 	new_turf.dynamic_lumcount = dynamic_lumcount
@@ -129,12 +143,12 @@
 	new_turf.above = old_above
 
 	if(ispath(path, /turf/simulated))
-		if(old_fire)
-			fire = old_fire
+		if(old_hotspot)
+			hotspot = old_hotspot
 		if (istype(new_turf, /turf/simulated/floor))
 			new_turf.RemoveLattice()
-	else if(old_fire)
-		old_fire.RemoveFire()
+	else if(hotspot)
+		qdel(hotspot)
 
 	if(tell_universe)
 		GLOB.universe.OnTurfChange(new_turf)
@@ -196,6 +210,14 @@
 		other.zone.remove(other)
 	return 1
 
+/turf/simulated/floor/transport_properties_from(turf/simulated/floor/other)
+	. = ..()
+	if(.)
+		flooring_open_base = other.flooring_open_base
+		if(flooring != other.flooring)
+			change_flooring(other.flooring)
+			update_icon(TRUE)
+
 // Copies this turf to other, overwriting it.
 // Returns a ref to the other turf post-change.
 /turf/proc/copy_turf(turf/other)
@@ -211,15 +233,12 @@
 	other.icon_state = icon_state
 	other.name = name
 	other.layer = layer
-	other.decals = decals
+	other.decals = decals?.Copy()
 	other.roof_flags = roof_flags
 	other.roof_type = roof_type
 
-	if (atom_overlay_cache)
-		other.atom_overlay_cache = atom_overlay_cache
-
-	if (atom_protected_overlay_cache)
-		other.atom_protected_overlay_cache = atom_protected_overlay_cache
+	other.atom_overlay_cache = atom_overlay_cache?.Copy()
+	other.atom_protected_overlay_cache = atom_protected_overlay_cache?.Copy()
 
 	other.overlays = overlays.Copy()
 
@@ -227,6 +246,7 @@
 	. = ..()
 
 	if (ignore_air || !zone || !istype(other))
+		other.update_icon()
 		return
 
 	if (!other.air)
@@ -240,11 +260,18 @@
 
 /turf/simulated/wall/copy_turf(turf/simulated/wall/other, ignore_air = FALSE)
 	.=..()
-	other.damage = damage
+	other.health = health
 
 /turf/simulated/floor/copy_turf(turf/simulated/floor/other, ignore_air = FALSE)
 	.=..()
-	other.flooring = flooring
+	var/flooring_changed = other.flooring != flooring
+	other.change_flooring(flooring)
+	other.flooring_open_base = flooring_open_base
+	other.floor_rusted = floor_rusted
+	other.floor_rust_severity = floor_rust_severity
+	other.floor_rust_pattern = floor_rust_pattern
+	other.floor_rust_color = floor_rust_color
+	other.update_icon(flooring_changed)
 
 /turf/simulated/wall/shuttle/dark/corner/underlay/copy_turf(turf/simulated/wall/shuttle/dark/corner/underlay/other, ignore_air = FALSE)
 	.=..()

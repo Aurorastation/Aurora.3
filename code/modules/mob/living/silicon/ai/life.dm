@@ -68,9 +68,9 @@
 	handle_regular_hud_updates()
 	switch(src.sensor_mode)
 		if (SEC_HUD)
-			process_sec_hud(src,0,src.eyeobj)
+			process_sec_hud(src, TRUE, src.eyeobj)
 		if (MED_HUD)
-			process_med_hud(src,0,src.eyeobj)
+			process_med_hud(src, TRUE, src.eyeobj)
 
 	return TRUE
 
@@ -107,11 +107,11 @@
 			return
 		to_chat(src, "Connection verified. Searching for APC in power network.")
 		sleep(50)
-		var/obj/machinery/power/apc/theAPC = null
+		var/obj/structure/machinery/power/apc/theAPC = null
 
 		var/PRP
 		for (PRP=1, PRP<=4, PRP++)
-			for (var/obj/machinery/power/apc/APC in current_area)
+			for (var/obj/structure/machinery/power/apc/APC in current_area)
 				if (!(APC.stat & BROKEN))
 					theAPC = APC
 					break

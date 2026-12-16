@@ -13,7 +13,7 @@
 		return 1
 	if(feedback)
 		if(status[1] == HUMAN_EATING_NO_MOUTH)
-			to_chat(src, "Where do you intend to put \the [food]? You don't have a mouth!")
+			to_chat(src, SPAN_NOTICE("Where do you intend to put \the [food]? You don't have a mouth!"))
 		else if(status[1] == HUMAN_EATING_BLOCKED_MOUTH)
 			to_chat(src, SPAN_WARNING("\The [status[2]] is in the way!"))
 	return 0
@@ -48,6 +48,7 @@
 	..()
 
 /mob/living/carbon/human/proc/update_equipment_vision(var/machine_grants_equipment_vision = FALSE)
+	lighting_alpha = default_lighting_alpha
 	flash_protection = 0
 	equipment_tint_total = 0
 	equipment_see_invis	= 0
@@ -72,6 +73,8 @@
 		if(istype(back,/obj/item/rig))
 			process_rig(back)
 
+	SEND_SIGNAL(src, COMSIG_MOB_UPDATE_VISION)
+
 /mob/living/carbon/human/proc/process_glasses(var/obj/item/clothing/glasses/G)
 	if(G && G.active)
 		equipment_darkness_modifier += G.darkness_view
@@ -79,7 +82,7 @@
 		equipment_prescription = equipment_prescription || G.prescription
 		if(G.overlay)
 			equipment_overlays |= G.overlay
-		if(G.lighting_alpha != lighting_alpha)
+		if(lighting_alpha > G.lighting_alpha) //only change the lighting alpha if what we have is worse
 			lighting_alpha = G.lighting_alpha
 		if(G.see_invisible)
 			if(equipment_see_invis)
@@ -91,10 +94,17 @@
 		G.process_hud(src)
 
 /mob/living/carbon/human/proc/process_rig(var/obj/item/rig/O)
-	if(O.visor && O.visor.active && O.visor.vision && O.visor.vision.glasses && (!O.helmet || (head && O.helmet == head)))
-		process_glasses(O.visor.vision.glasses)
+	if(O.visor && O.visor.active && O.visor.vision_mode && O.visor.vision_mode.glasses && (!O.helmet || (head && O.helmet == head)))
+		process_glasses(O.visor.vision_mode.glasses)
 
-// Applies organ/markings prefs to this mob.
+/// Returns the flash protection physically covering the human's eyes.
+/// Unlike the equipment vision cache, this must continue to apply while looking through cameras or zoom optics.
+/mob/living/carbon/human/proc/get_equipment_flash_protection()
+	. = FLASH_PROTECTION_NONE
+	for(var/obj/item/equipment as anything in get_equipped_items())
+		. += equipment.get_equipped_flash_protection(src)
+
+/// Applies organ/markings prefs to this mob.
 /mob/living/carbon/human/proc/sync_organ_prefs_to_mob(datum/preferences/prefs, apply_prosthetics = TRUE, apply_markings = TRUE)
 	if (apply_prosthetics)
 		var/list/rlimb_data = prefs.rlimb_data
@@ -133,16 +143,24 @@
 			else
 				var/obj/item/organ/I = internal_organs_by_name[name]
 				if(I)
-					switch (status)
-						if (ORGAN_PREF_ASSISTED)
-							I.mechassist()
-						if (ORGAN_PREF_MECHANICAL)
-							if (rlimb_data[name])
-								I.robotize(rlimb_data[name])
-							else
-								I.robotize()
-						if (ORGAN_PREF_REMOVED)
-							qdel(I)
+					if(istype(I, /obj/item/organ/internal/machine))
+						var/obj/item/organ/internal/machine/machine_organ = I
+						if(length(machine_organ.possible_modifications))
+							machine_organ.get_preset_from_pref(status)
+						// If you add any more presets here, make sure to update the presets on the organ as well.
+						// Remember also that the default pref, but "default pref" is actually "the absence of any pref".
+						// We check for unique prefs and if we don't find a unique organ pref, then we default to the base type.
+					else
+						switch (status)
+							if (ORGAN_PREF_ASSISTED)
+								I.mechassist()
+							if (ORGAN_PREF_MECHANICAL)
+								if (rlimb_data[name])
+									I.robotize(rlimb_data[name])
+								else
+									I.robotize()
+							if (ORGAN_PREF_REMOVED)
+								qdel(I)
 
 	if (apply_markings)
 		for(var/N in organs_by_name)
@@ -174,24 +192,28 @@
 						LAZYINITLIST(O.temporary_markings)
 						O.temporary_markings[M] = attr
 
-/mob/living/carbon/human/proc/sync_trait_prefs_to_mob(datum/preferences/prefs)
-	var/list/traits = prefs.disabilities
-	for(var/M in traits)
-		var/datum/character_disabilities/trait = GLOB.chargen_disabilities_list[M]
-		trait.apply_self(src)
-
-// Helper proc that grabs whatever organ this humantype uses to see.
-// Usually eyes, but can be something else.
-// If `no_synthetic` is TRUE, returns null for mobs that are mechanical, or for mechanical eyes.
+/**
+ * Helper proc that grabs whatever organ this humantype uses to see.
+ * Usually eyes, but can be something else.
+ * If `no_synthetic` is TRUE, returns null for mobs that are mechanical, or for mechanical eyes.
+ */
 /mob/living/carbon/human/proc/get_eyes(no_synthetic = FALSE)
 	if (!species.vision_organ || !species.has_organ[species.vision_organ] || (no_synthetic && (species.flags & IS_MECHANICAL)))
 		return null
 
-	var/obj/item/organ/O = internal_organs_by_name[species.vision_organ]
-	if (!istype(O, /obj/item/organ/internal/eyes) || (no_synthetic && (O.status & ORGAN_ROBOT)))
+	var/obj/item/organ/eyes = internal_organs_by_name[species.vision_organ]
+	if (!istype(eyes, /obj/item/organ/internal/eyes) || (no_synthetic && (eyes.status & ORGAN_ROBOT)))
 		return null
 
-	return O
+	return eyes
+
+/// Returns TRUE when this mob's vision organ has been voluntarily closed.
+/mob/living/carbon/human/proc/eyes_are_closed()
+	var/obj/item/organ/internal/eyes/eyes = get_eyes()
+	return eyes?.eyes_closed
+
+/mob/living/carbon/human/is_blind()
+	return ..() || eyes_are_closed()
 
 /mob/living/carbon/human/proc/awaken_psi_basic(var/source)
 	var/static/list/psi_operancy_messages = list(
@@ -207,12 +229,12 @@
 	seizure()
 	custom_pain(SPAN_DANGER(FONT_LARGE("[pick(psi_operancy_messages)]")), 25)
 	sleep(30)
-	addtimer(CALLBACK(psi, TYPE_PROC_REF(/datum/psi_complexus, check_psionic_trigger), 100, source, TRUE), 4.5 SECONDS)
+	addtimer(CALLBACK(psi, TYPE_PROC_REF(/datum/psi_complexus, check_psionic_trigger), 100, source, TRUE), 4.5 SECONDS, TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /mob/living/carbon/human/get_resist_power()
-	return species.resist_mod
+	return species.mob_strength + species.mob_weight
 
-// Handle cases where the mob's awareness may reside in another mob, but still cares about how its brain is doing
+/// Handle cases where the mob's awareness may reside in another mob, but still cares about how its brain is doing
 /mob/living/carbon/human/proc/find_mob_consciousness()
 	if(istype(bg) && bg.client)
 		return bg
@@ -220,7 +242,7 @@
 	return src
 
 /mob/living/carbon/human/proc/has_hearing_aid()
-	if(istype(l_ear, /obj/item/device/hearing_aid) || istype(r_ear, /obj/item/device/hearing_aid))
+	if(istype(l_ear, /obj/item/hearing_aid) || istype(r_ear, /obj/item/hearing_aid))
 		return TRUE
 	if(has_functioning_augment(BP_AUG_COCHLEAR))
 		return TRUE
@@ -263,8 +285,8 @@
 	else
 		. = 80 * (1 - bodytemperature / species.cold_level_3)
 		. = max(20, .) //stasis factor range: 20 to 80 after rounding. irl cryonics ''achieves full stasis'' in bodies at 80K.
-	if(istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
-		var/obj/machinery/atmospherics/unary/cryo_cell/cryo = loc
+	if(istype(loc, /obj/structure/machinery/atmospherics/unary/cryo_cell))
+		var/obj/structure/machinery/atmospherics/unary/cryo_cell/cryo = loc
 		if(cryo.current_stasis_mult)
 			var/gcf_stasis_mult = cryo.current_stasis_mult
 			. = . * gcf_stasis_mult
@@ -363,7 +385,7 @@
 	return FALSE
 
 /mob/living/carbon/human/get_cell()
-	var/obj/item/organ/internal/cell/C = internal_organs_by_name[BP_CELL]
+	var/obj/item/organ/internal/machine/power_core/C = internal_organs_by_name[BP_CELL]
 	if(C)
 		return C.cell
 
@@ -389,12 +411,6 @@
 	if(src in GLOB.intent_listener)
 		return TRUE
 	return FALSE
-
-/mob/living/carbon/human/get_organ_name_from_zone(var/def_zone)
-	var/obj/item/organ/external/E = organs_by_name[parse_zone(def_zone)]
-	if(E)
-		return E.name
-	return ..()
 
 /mob/living/carbon/human/is_anti_materiel_vulnerable()
 	if(isSynthetic())
@@ -442,10 +458,9 @@
 	indicator.pixel_y = species.typing_indicator_y_offset
 
 /mob/living/carbon/human/proc/wash()
-	if(r_hand)
-		r_hand.clean_blood()
-	if(l_hand)
-		l_hand.clean_blood()
+	for(var/obj/item/held in get_held_items())
+		held.clean_blood()
+	update_inv_hands(FALSE)
 	if(back)
 		if(back.clean_blood())
 			update_inv_back(0)

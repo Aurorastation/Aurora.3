@@ -1,4 +1,4 @@
-GLOBAL_LIST_EMPTY_TYPED(allfaxes, /obj/machinery/photocopier/faxmachine)
+GLOBAL_LIST_EMPTY_TYPED(allfaxes, /obj/structure/machinery/photocopier/faxmachine)
 
 ///cache for faxes that have been sent to the admins
 GLOBAL_LIST_EMPTY_TYPED(arrived_faxes, /obj/item)
@@ -9,16 +9,18 @@ GLOBAL_LIST_EMPTY_TYPED(sent_faxes, /obj/item)
 GLOBAL_LIST_EMPTY(alldepartments)
 GLOBAL_LIST_EMPTY(admin_departments)
 
-/obj/machinery/photocopier/faxmachine
+/obj/structure/machinery/photocopier/faxmachine
 	name = "fax machine"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "fax"
 	insert_anim = "faxsend"
-	req_one_access = list(ACCESS_LAWYER, ACCESS_HEADS)
+	req_one_access = list(/datum/access/horizon/lawyer::id, /datum/access/horizon/heads::id)
 	density = 0
 	idle_power_usage = 30
 	active_power_usage = 200
 	print_animation = "faxreceive"
+	pda_linkable = TRUE
+	persistent_toner = FALSE
 
 	var/static/const/adminfax_cooldown = 1800
 	var/static/const/normalfax_cooldown = 300
@@ -38,20 +40,20 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	/// A list of PDAs to alert upon arrival of the fax.
 	var/list/obj/item/modular_computer/alert_pdas = list()
 
-/obj/machinery/photocopier/faxmachine/Initialize()
+/obj/structure/machinery/photocopier/faxmachine/Initialize()
 	. = ..()
 	GLOB.allfaxes += src
 	if( !(("[department]" in GLOB.alldepartments) || ("[department]" in GLOB.admin_departments)) )
 		GLOB.alldepartments |= department
 	destination = SSatlas.current_map.boss_name
 
-/obj/machinery/photocopier/faxmachine/Destroy()
+/obj/structure/machinery/photocopier/faxmachine/Destroy()
 	GLOB.allfaxes -= src
 	QDEL_NULL(identification)
 
 	. = ..()
 
-/obj/machinery/photocopier/faxmachine/ui_data(mob/user)
+/obj/structure/machinery/photocopier/faxmachine/ui_data(mob/user)
 	var/list/data = list()
 	data["destination"] = destination
 	data["bossname"] = SSatlas.current_map.boss_name
@@ -75,17 +77,17 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	return data
 
-/obj/machinery/photocopier/faxmachine/ui_interact(mob/user, var/datum/tgui/ui)
+/obj/structure/machinery/photocopier/faxmachine/ui_interact(mob/user, var/datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if (!ui)
 		ui = new(user, src, "Fax", "Fax Machine", 400, 500)
 		ui.open()
 
-/obj/machinery/photocopier/faxmachine/attackby(obj/item/attacking_item, mob/user)
+/obj/structure/machinery/photocopier/faxmachine/attackby(obj/item/attacking_item, mob/user)
 	. = ..()
 	SStgui.update_uis(src)
 
-/obj/machinery/photocopier/faxmachine/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+/obj/structure/machinery/photocopier/faxmachine/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
 		return
@@ -143,11 +145,11 @@ GLOBAL_LIST_EMPTY(admin_departments)
 			else if (pda in alert_pdas)
 				to_chat(usr, SPAN_NOTICE("\The [pda] appears to be already linked."))
 				//Update the name real quick.
-				alert_pdas[pda] = pda.name
+				alert_pdas[pda] = get_pda_link_name(pda, usr)
 				return TRUE
 			else
 				alert_pdas += pda
-				alert_pdas[pda] = pda.name
+				alert_pdas[pda] = get_pda_link_name(pda, usr)
 				to_chat(usr, SPAN_NOTICE("You link \the [pda] to \the [src]. It will now ping upon the arrival of a fax to this machine."))
 				return TRUE
 
@@ -165,7 +167,17 @@ GLOBAL_LIST_EMPTY(admin_departments)
 			destination = params["select_destination"]
 			return TRUE
 
-/obj/machinery/photocopier/faxmachine/process()
+/obj/structure/machinery/photocopier/faxmachine/toggle_pda_link(obj/item/modular_computer/pda, mob/user)
+	if(pda in alert_pdas)
+		to_chat(user, SPAN_NOTICE("You unlink [alert_pdas[pda]] from \the [src]. It will no longer be notified of new faxes."))
+		alert_pdas -= pda
+	else
+		alert_pdas += pda
+		alert_pdas[pda] = get_pda_link_name(pda, user)
+		to_chat(user, SPAN_NOTICE("You link \the [pda] to \the [src]. It will now ping upon the arrival of a fax to this machine."))
+	return TRUE
+
+/obj/structure/machinery/photocopier/faxmachine/process()
 	.=..()
 	var/static/ui_update_delay = 0
 
@@ -175,14 +187,14 @@ GLOBAL_LIST_EMPTY(admin_departments)
 /*
  * Check if current id in machine is autenthicated
  */
-/obj/machinery/photocopier/faxmachine/proc/is_authenticated()
+/obj/structure/machinery/photocopier/faxmachine/proc/is_authenticated()
 	return identification ? check_access(identification) : FALSE
 
 /*
  * Set the send cooldown
  * 		cooldown: duration in ~1/10s
  */
-/obj/machinery/photocopier/faxmachine/proc/set_cooldown(var/cooldown)
+/obj/structure/machinery/photocopier/faxmachine/proc/set_cooldown(var/cooldown)
 	// Reset send time
 	sendtime = world.time
 
@@ -192,7 +204,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 /*
  * Get remaining cooldown duration in ~1/10s
  */
-/obj/machinery/photocopier/faxmachine/proc/get_remaining_cooldown()
+/obj/structure/machinery/photocopier/faxmachine/proc/get_remaining_cooldown()
 	var/remaining_time = (sendtime + sendcooldown) - world.time
 	if ((remaining_time < 0) || (sendcooldown == 0))
 		// Time is up, but Process() hasn't caught up, yet
@@ -205,14 +217,14 @@ GLOBAL_LIST_EMPTY(admin_departments)
  * 		destination: 		(string) from /allfaxes
  * 		display_message: 	(bool) 1=display info text, 0="silent mode"
  */
-/obj/machinery/photocopier/faxmachine/proc/sendfax(var/destination, var/display_message = 1)
+/obj/structure/machinery/photocopier/faxmachine/proc/sendfax(var/destination, var/display_message = 1)
 	if(stat & (BROKEN|NOPOWER))
 		return 0
 
 	use_power_oneoff(200)
 
 	var/success = 0
-	for(var/obj/machinery/photocopier/faxmachine/F in GLOB.allfaxes)
+	for(var/obj/structure/machinery/photocopier/faxmachine/F in GLOB.allfaxes)
 		if( F.department == destination )
 			success = F.receivefax(copy_item)
 
@@ -222,12 +234,12 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	if (display_message)
 		// Normal fax
 		if (success)
-			visible_message("[src] beeps, \"Message transmitted successfully.\"")
+			visible_message("[src] beeps, \"Message transmitted successfully.\"", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("[src] beeps, \"Error transmitting message.\"")
+			visible_message("[src] beeps, \"Error transmitting message.\"", visible_message_flags = LOCAL_MESSAGE)
 	return success
 
-/obj/machinery/photocopier/faxmachine/proc/receivefax(var/obj/item/incoming)
+/obj/structure/machinery/photocopier/faxmachine/proc/receivefax(var/obj/item/incoming)
 	if(stat & (BROKEN|NOPOWER))
 		return 0
 
@@ -237,7 +249,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	if (!istype(incoming, /obj/item/paper) && !istype(incoming, /obj/item/photo) && !istype(incoming, /obj/item/paper_bundle))
 		return 0
 
-	playsound(loc, 'sound/bureaucracy/print.ogg', 75, 1)
+	playsound(loc, 'sound/items/bureaucracy/print.ogg', 75, 1)
 
 	// give the sprite some time to flick
 	spawn(20)
@@ -252,7 +264,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	return 1
 
-/obj/machinery/photocopier/faxmachine/proc/send_broadcast_fax()
+/obj/structure/machinery/photocopier/faxmachine/proc/send_broadcast_fax()
 	var success = 1
 	for (var/dest in (GLOB.alldepartments - department))
 		// Send to everyone except this department
@@ -262,13 +274,13 @@ GLOBAL_LIST_EMPTY(admin_departments)
 		if(!success)// Stop on first error
 			break
 	if (success)
-		visible_message("[src] beeps, \"Messages transmitted successfully.\"")
+		visible_message("[src] beeps, \"Messages transmitted successfully.\"", visible_message_flags = LOCAL_MESSAGE)
 		set_cooldown(broadcastfax_cooldown)
 	else
-		visible_message("[src] beeps, \"Error transmitting messages.\"")
+		visible_message("[src] beeps, \"Error transmitting messages.\"", visible_message_flags = LOCAL_MESSAGE)
 		set_cooldown(normalfax_cooldown)
 
-/obj/machinery/photocopier/faxmachine/proc/send_admin_fax(var/mob/sender, var/destination)
+/obj/structure/machinery/photocopier/faxmachine/proc/send_admin_fax(var/mob/sender, var/destination)
 	if(stat & (BROKEN|NOPOWER))
 		return
 
@@ -276,7 +288,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	if(SSatlas.current_sector.ccia_link == FALSE)
 		if(destination in GLOB.admin_departments)
-			visible_message("[src] beeps, \"Unable to connect to route to [SSatlas.current_map.boss_name].\"")
+			visible_message("[src] beeps, \"Unable to connect to route to [SSatlas.current_map.boss_name].\"", visible_message_flags = LOCAL_MESSAGE)
 			return
 
 	var/obj/item/rcvdcopy
@@ -287,7 +299,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	else if (istype(copy_item, /obj/item/paper_bundle))
 		rcvdcopy = bundlecopy(src, copy_item, FALSE, toner = toner)
 	else
-		visible_message("[src] beeps, \"Error transmitting message.\"")
+		visible_message("[src] beeps, \"Error transmitting message.\"", visible_message_flags = LOCAL_MESSAGE)
 		return
 
 	rcvdcopy.forceMove(null)  //hopefully this shouldn't cause trouble
@@ -301,10 +313,10 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	set_cooldown(adminfax_cooldown)
 	spawn(50)
-		visible_message("[src] beeps, \"Message transmitted successfully.\"")
+		visible_message("[src] beeps, \"Message transmitted successfully.\"", visible_message_flags = LOCAL_MESSAGE)
 
 
-/obj/machinery/photocopier/faxmachine/proc/message_admins(var/mob/sender, var/faxname, var/obj/item/sent, var/reply_type, font_colour="#006100")
+/obj/structure/machinery/photocopier/faxmachine/proc/message_admins(var/mob/sender, var/faxname, var/obj/item/sent, var/reply_type, font_colour="#006100")
 	var/msg = SPAN_NOTICE(" <b><font color='[font_colour]'>[faxname]: </font>[key_name(sender, 1)] (<A href='byond://?_src_=holder;adminplayeropts=[REF(sender)]'>PP</A>) (<A href='byond://?_src_=vars;Vars=[REF(sender)]'>VV</A>) (<A href='byond://?_src_=holder;subtlemessage=[REF(sender)]'>SM</A>) (<A href='byond://?_src_=holder;adminplayerobservejump=[REF(sender)]'>JMP</A>) (<A href='byond://?_src_=holder;secretsadmin=check_antagonist'>CA</A>) (<a href='byond://?_src_=holder;[reply_type]=[REF(src)];faxMachine=[REF(src)]'>REPLY</a>)</b>: Receiving '[sent.name]' via secure connection ... <a href='byond://?_src_=holder;AdminFaxView=[REF(sent)]'>view message</a>")
 
 	var/cciaa_present = 0
@@ -332,7 +344,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	SSdiscord.send_to_cciaa(discord_msg)
 
-/obj/machinery/photocopier/faxmachine/proc/do_pda_alerts()
+/obj/structure/machinery/photocopier/faxmachine/proc/do_pda_alerts()
 	for(var/obj/item/modular_computer/pda in alert_pdas)
 		var/message = "New message has arrived!"
 		pda.get_notification(message, 1, "[department] [name]")

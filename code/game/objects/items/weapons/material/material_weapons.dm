@@ -20,8 +20,8 @@
 	var/max_force = 40	 //any damage above this is added to armor penetration value
 	var/max_pen = 100 //any penetration above this value is ignored
 	var/thrown_force_divisor = 0.5
-	var/default_material = DEFAULT_WALL_MATERIAL
-	var/material/material
+	var/default_material = MATERIAL_STEEL
+	var/singleton/material/material
 	var/drops_debris = TRUE
 
 	/// Multiplies the amount this item is worth with the following calculation: material.value * worth_multiplier
@@ -35,12 +35,6 @@
 	if(!material)
 		qdel(src)
 		return
-
-	matter = material.get_matter()
-	if(matter.len)
-		for(var/material_type in matter)
-			if(!isnull(matter[material_type]))
-				matter[material_type] *= force_divisor // May require a new var instead.
 
 /obj/item/material/should_equip()
 	return TRUE
@@ -65,14 +59,14 @@
 	throwforce = round(material.get_blunt_damage()*thrown_force_divisor)
 
 /obj/item/material/proc/set_material(var/new_material)
-	material = SSmaterials.get_material_by_name(new_material)
+	material = SSmaterials.get_material_by_id(new_material)
 	if(!material)
 		qdel(src)
 	else
 		if(use_material_name)
 			name = "[material.display_name] [initial(name)]"
 		if(use_material_sound)
-			if(sharp && !material.weapon_hitsound == 'sound/weapons/metalhit.ogg' || !sharp)
+			if(!sharp || material.weapon_hitsound == 'sound/weapons/metalhit.ogg')
 				// wooden swords don't sound like metal swords.
 				// metalhit check is so swords when metal use their regular slice sfx.
 				hitsound = material.weapon_hitsound
@@ -84,6 +78,11 @@
 		if(material.products_need_process())
 			START_PROCESSING(SSprocessing, src)
 		update_force()
+
+		matter = material.get_matter()
+		for(var/material_type in matter)
+			if(!isnull(matter[material_type]))
+				matter[material_type] *= force_divisor // May require a new var instead.
 
 /obj/item/material/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
@@ -105,7 +104,7 @@
 /obj/item/material/proc/shatter(var/consumed)
 	var/turf/T = get_turf(src)
 	if(use_material_shatter)
-		T.visible_message(SPAN_DANGER("\The [src] [material.destruction_desc]!"))
+		T.visible_message(SPAN_DANGER("\The [src] [material.destruction_desc]!"), visible_message_flags = LOCAL_MESSAGE)
 	if(istype(loc, /mob/living))
 		var/mob/living/M = loc
 		M.drop_from_inventory(src)

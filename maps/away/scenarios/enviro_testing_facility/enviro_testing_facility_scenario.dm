@@ -4,7 +4,7 @@
 			SCCV Horizon, the closest ship in this sector, was dispatched to investigate."
 	scenario_site_id = "enviro_testing_facility"
 
-	possible_scenario_types = list(SCENARIO_TYPE_NONCANON, SCENARIO_TYPE_CANON)
+	possible_scenario_canonicity_types = list(/singleton/canonicity/odyssey, /singleton/canonicity/limited)
 
 	min_player_amount = 0
 	min_actor_amount = 0
@@ -23,10 +23,10 @@
 	)
 	default_outfit = /obj/outfit/admin/generic
 	actor_accesses = list(
-		/datum/access/enviro_testing_facility_access_control,
-		/datum/access/enviro_testing_facility_access_engops,
-		/datum/access/enviro_testing_facility_access_medres,
-		/datum/access/enviro_testing_facility_access_sec,
+		/datum/access/away/enviro_testing_facility_access_control,
+		/datum/access/away/enviro_testing_facility_access_engops,
+		/datum/access/away/enviro_testing_facility_access_medres,
+		/datum/access/away/enviro_testing_facility_access_sec,
 	)
 	radio_frequency_name = "Env-Test Facility Zoya"
 

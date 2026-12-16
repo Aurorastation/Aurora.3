@@ -4,6 +4,7 @@
 
 // If you modify this file you ALSO need to modify tgui/packages/tgui-panel/styles/tgchat/chat-light.scss and chat-dark.scss
 // BUT you have to use PX font sizes with are on a x8 scale of these font sizes
+// For radio channel colors, ensure you update the 'say' window colors in 'tgui/packages/tgui-say/styles/colors.scss' as well.
 // Sample font-size: DM: 8 CSS: 64px
 
 /client/script = {"<style>
@@ -24,7 +25,6 @@ em						{font-style: normal;font-weight: bold;}
 
 /* OOC */
 .ooc					{font-weight: bold;}
-.ooc img.text_tag		{width: 32px; height: 10px; vertical-align: middle;}
 
 .ooc .everyone			{color: #002eb8;}
 .ooc .looc				{color: #6699CC;}
@@ -52,6 +52,7 @@ em						{font-style: normal;font-weight: bold;}
 .radio					{color: #008000;}
 .deptradio				{color: #ff00ff;}	/* when all other department colors fail */
 .newscaster				{color: #750000;}
+.lore-radio				{color: #666666; font-size: 90%;}
 
 /* Radio Channels */
 .comradio				{color: #193A7A;}
@@ -70,7 +71,7 @@ em						{font-style: normal;font-weight: bold;}
 .engradio				{color: #A66300;}
 .medradio				{color: #0a5c47;}
 .sciradio				{color: #993399;}
-.supradio				{color: #5F4519;}
+.opsradio				{color: #5F4519;}
 .srvradio				{color: #6eaa2c;}
 
 /* Miscellaneous */
@@ -79,28 +80,25 @@ em						{font-style: normal;font-weight: bold;}
 .alert					{color: #ff0000;}
 h1.alert, h2.alert		{color: #000000;}
 
-.emote					{font-style: italic;}
+.emote					{}
 
 .psychic				{color: #56d277;}
 
 /* Game Messages */
 
-.attack					{color: #ff0000;}
 .moderate				{color: #CC0000;}
-.disarm					{color: #990000;}
-.passive				{color: #660000;}
 
 .danger					{color: #ff0000; font-weight: bold;}
 .warning				{color: #ff0000; font-style: italic;}
+.boldwarning			{color: #ff0000; font-weight: bold; font-style: italic;}
 .rose					{color: #ff5050;}
 .info					{color: #0000CC;}
 .notice					{color: #000099;}
+.boldnotice				{color: #000099; font-weight: bold;}
 .hear					{color: #000099; font-style: italic;}
 .subtle					{color: #000099; font-size: 75%; font-style: italic;}
 .alium					{color: #00ff00;}
 .cult					{color: #800080; font-weight: bold; font-style: italic;}
-
-.reflex_shoot			{color: #000099; font-style: italic;}
 
 /* Languages */
 

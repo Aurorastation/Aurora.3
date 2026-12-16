@@ -16,7 +16,7 @@
 	artery_name = "internal thoracic artery"
 	dislocated = -1
 	gendered_icon = 1
-	limb_flags = ORGAN_CAN_BREAK
+	limb_flags = ORGAN_CAN_BREAK | ORGAN_HEALS_OVERKILL
 	parent_organ = null
 	encased = "ribcage"
 	augment_limit = 3
@@ -50,12 +50,26 @@
 	if(owner.species.tail)
 		tail_storage = new /obj/item/storage/internal/tail(src)
 
+/obj/item/organ/external/groin/proc/register_tail_grip()
+	if(owner?.species.has_tail_grip && owner.species.tail)
+		owner.add_held_item_slot(limb_name, ui_tail, BP_R_HAND, "T")
+		var/datum/inventory_slot/slot = owner.held_item_slots[limb_name]
+		slot.display_name = "tail"
+		owner.hud_used?.rebuild_hands(list(limb_name), FALSE)
+
+/obj/item/organ/external/groin/replaced(mob/living/carbon/human/target)
+	. = ..()
+	register_tail_grip()
+
 /obj/item/organ/external/groin/Destroy()
+	if(owner && !QDELETED(owner))
+		owner.remove_held_item_slot(limb_name)
 	if(owner?.species.tail)
 		QDEL_NULL(tail_storage)
 	return ..()
 
 /obj/item/organ/external/groin/removed()
+	owner?.remove_held_item_slot(limb_name)
 	. = ..()
 	if(owner?.species.tail)
 		for(var/thing in tail_storage)
@@ -77,7 +91,7 @@
 	body_part = ARM_LEFT
 	parent_organ = BP_CHEST
 	joint = "left elbow"
-	limb_flags = ORGAN_CAN_AMPUTATE | ORGAN_CAN_BREAK | ORGAN_CAN_MAIM | ORGAN_HAS_TENDON | ORGAN_CAN_GRASP
+	limb_flags = ORGAN_CAN_AMPUTATE | ORGAN_CAN_BREAK | ORGAN_CAN_MAIM | ORGAN_HAS_TENDON
 	tendon_name = "palmaris longus tendon"
 	artery_name = "basilic vein"
 	arterial_bleed_severity = 0.5
@@ -183,8 +197,24 @@
 	tendon_name = "carpal ligament"
 	amputation_point = "left wrist"
 	arterial_bleed_severity = 0.5
-	limb_flags = ORGAN_CAN_AMPUTATE | ORGAN_CAN_BREAK | ORGAN_CAN_MAIM | ORGAN_CAN_GRASP | ORGAN_HAS_TENDON
+	limb_flags = ORGAN_CAN_AMPUTATE | ORGAN_CAN_BREAK | ORGAN_CAN_MAIM | ORGAN_HAS_TENDON
 	augment_limit = 1
+	var/gripper_ui_label = "L"
+	var/gripper_ui_loc = ui_lhand
+	var/overlay_slot_id = BP_L_HAND
+
+/obj/item/organ/external/hand/Initialize(mapload)
+	. = ..()
+	owner?.add_held_item_slot(limb_name, gripper_ui_loc, overlay_slot_id, gripper_ui_label)
+
+/obj/item/organ/external/hand/replaced(mob/living/carbon/human/target)
+	. = ..()
+	owner?.add_held_item_slot(limb_name, gripper_ui_loc, overlay_slot_id, gripper_ui_label)
+
+/obj/item/organ/external/hand/Destroy()
+	if(owner && !QDELETED(owner))
+		owner.remove_held_item_slot(limb_name)
+	return ..()
 
 /obj/item/organ/external/hand/body_part_class()
 	return ARMS
@@ -192,19 +222,25 @@
 /obj/item/organ/external/hand/covered_bleed_report(var/blood_type)
 	return "[owner.get_pronoun("has")] [blood_type] running down [owner.get_pronoun("his")] sleeves!"
 
+/obj/item/organ/external/hand/is_malfunctioning()
+	. = ..()
+	if(!. && owner?.is_mechanical())
+		var/actuator_type = limb_name == BP_L_HAND ? BP_ACTUATORS_LEFT : BP_ACTUATORS_RIGHT
+		var/obj/item/organ/internal/machine/actuators/actuator = owner.internal_organs_by_name[actuator_type]
+		if(!actuator || (actuator.status & ORGAN_DEAD))
+			return TRUE
+
 /obj/item/organ/external/hand/take_damage(brute, burn, damage_flags, used_weapon, list/forbidden_limbs, silent)
 	. = ..()
 	if(owner)
 		owner.update_hud_hands()
 
 /obj/item/organ/external/hand/removed()
-	owner.drop_from_inventory(owner.gloves)
-	owner.update_hud_hands()
-	if(body_part == HAND_LEFT)
-		owner.drop_l_hand()
-	else
-		owner.drop_r_hand()
-	..()
+	if(owner)
+		owner.remove_held_item_slot(limb_name)
+		owner.drop_from_inventory(owner.gloves)
+		owner.update_hud_hands()
+	return ..()
 
 /obj/item/organ/external/hand/right
 	limb_name = BP_R_HAND
@@ -214,6 +250,9 @@
 	parent_organ = BP_R_ARM
 	joint = "right wrist"
 	amputation_point = "right wrist"
+	gripper_ui_label = "R"
+	gripper_ui_loc = ui_rhand
+	overlay_slot_id = BP_R_HAND
 
 /obj/item/organ/external/head
 	limb_name = BP_HEAD
@@ -231,6 +270,7 @@
 	gendered_icon = 1
 	encased = "skull"
 	augment_limit = 3
+	limb_flags = ORGAN_CAN_AMPUTATE | ORGAN_CAN_BREAK | ORGAN_CAN_MAIM | ORGAN_HEALS_OVERKILL
 	var/can_intake_reagents = 1
 
 /obj/item/organ/external/head/body_part_class()

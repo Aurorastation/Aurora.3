@@ -7,11 +7,11 @@
 	sound_takeoff = 'sound/effects/lift_heavy_start.ogg'
 	sound_landing = 'sound/effects/lift_heavy_stop.ogg'
 	category = /datum/shuttle/autodock/ferry/lift
-	var/obj/machinery/computer/shuttle_control/assigned_controller
+	var/obj/structure/machinery/computer/shuttle_control/assigned_controller
 
 /datum/shuttle/autodock/ferry/lift/New(_name, var/obj/effect/shuttle_landmark/initial_location)
 	..()
-	for(var/obj/machinery/computer/shuttle_control/lift/controller in shuttle_area[1])
+	for(var/obj/structure/machinery/computer/shuttle_control/lift/controller in shuttle_area[1])
 		assigned_controller = controller
 		break
 
@@ -23,15 +23,16 @@
 	var/obj/effect/shuttle_landmark/start_location = current_location
 	if(!obstruction_check(start_location, destination))
 		if(assigned_controller)
-			assigned_controller.audible_message("\The [assigned_controller] buzzes loudly: <i>Obstruction detected!</i>")
+			assigned_controller.audible_message("\The [assigned_controller] buzzes loudly: <i>Obstruction detected!</i>", audible_message_flags = LOCAL_MESSAGE)
 			playsound(assigned_controller.loc, 'sound/machines/buzz-two.ogg', 50, 1)
 		return FALSE
 	..()
 
 /datum/shuttle/autodock/ferry/lift/proc/obstruction_check(var/obj/effect/shuttle_landmark/start, var/obj/effect/shuttle_landmark/destination)
 	var/list/translation = list()
+	var/rotation = get_rotation(destination)
 	for(var/area/A in shuttle_area)
-		translation += get_turf_translation(get_turf(current_location), get_turf(destination), A.contents)
+		translation += get_turf_translation(get_turf(current_location), get_turf(destination), A.contents, rotation)
 
 	for(var/turf/src_turf in translation)
 		var/turf/dst_turf = translation[src_turf]
@@ -56,7 +57,7 @@
 
 	return TRUE
 
-/obj/machinery/computer/shuttle_control/lift
+/obj/structure/machinery/computer/shuttle_control/lift
 	name = "lift controller"
 	ui_template = "ShuttleControlConsoleLift"
 	icon = 'icons/obj/computer.dmi'
@@ -64,5 +65,5 @@
 	icon_screen = null
 	density = FALSE
 
-/obj/machinery/computer/shuttle_control/lift/wall
+/obj/structure/machinery/computer/shuttle_control/lift/wall
 	icon_state = "lift_wall"

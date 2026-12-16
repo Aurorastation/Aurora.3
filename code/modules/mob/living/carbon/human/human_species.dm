@@ -80,19 +80,27 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 /mob/living/carbon/human/type_a/cargo/Initialize(mapload)
 	. = ..()
 	// Equip mask to allow the drone to breathe
-	equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(src), slot_wear_mask)
+	equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(src), slot_wear_mask_str)
 	// Set internals
 	var/obj/item/organ/internal/vaurca/preserve/P = internal_organs_by_name[BP_PHORON_RESERVE]
 	internal = P
 	// Set colour, default is grey, no biggie
 	var/list/hive = splittext(name, " ")
+	src.name = src.species.get_random_name(src.gender, hive[2], TRUE) // TRUE ensures it's Viax, gender is for argument complications,
+	src.real_name = src.name
 	switch(hive[length(hive)])
 		if("K'lax")
 			change_skin_color(20, 170, 20) // Vedhra does bioresearch.
+			src.set_origin(GET_SINGLETON(/singleton/origin_item/origin/vedhra))
+			src.set_culture(GET_SINGLETON(/singleton/origin_item/culture/klax))
 		if("C'thur")
 			change_skin_color(10, 35, 55) // Vytel tolerates the SCC the most.
+			src.set_origin(GET_SINGLETON(/singleton/origin_item/origin/cthur))
+			src.set_culture(GET_SINGLETON(/singleton/origin_item/culture/cthur))
 		if("Zo'ra")
 			change_skin_color(71 ,11, 51) // Scay does bioresearch.
+			src.set_origin(GET_SINGLETON(/singleton/origin_item/origin/scay))
+			src.set_culture(GET_SINGLETON(/singleton/origin_item/culture/zora))
 
 /mob/living/carbon/human/type_b/Initialize(mapload)
 	h_style = "Classic Antennae"
@@ -110,6 +118,11 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 	. = ..(mapload, SPECIES_VAURCA_WARFORM)
 	src.gender = NEUTER
 	src.mutations |= HULK
+	src.name = src.species.get_random_name(src.gender, "Zo'ra")
+	src.real_name = src.name
+	change_skin_color(121, 0, 21) // Only Zo'ra have a lot of biped warforms on standby w/ Zoleth using them for TCAF
+	src.set_origin(GET_SINGLETON(/singleton/origin_item/origin/zoleth))
+	src.set_culture(GET_SINGLETON(/singleton/origin_item/culture/zora))
 
 /mob/living/carbon/human/type_big
 	layer = 5
@@ -183,9 +196,9 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 		mind.name = real_name
 	status_flags |= NO_ANTAG
 
-	equip_to_slot_or_del(new /obj/item/clothing/suit/armor/vest(src), slot_wear_suit)
-	equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(src), slot_shoes)
-	equip_to_slot_or_del(new /obj/item/device/radio/headset/headset_com(src), slot_l_ear)
+	equip_to_slot_or_del(new /obj/item/clothing/suit/armor/vest(src), slot_wear_suit_str)
+	equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(src), slot_shoes_str)
+	equip_to_slot_or_del(new /obj/item/radio/headset/headset_com(src), slot_l_ear_str)
 
 	remote_network = REMOTE_BUNKER_ROBOT
 	SSvirtualreality.add_robot(src, remote_network)
@@ -200,7 +213,7 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 		mind.name = real_name
 	status_flags |= NO_ANTAG
 
-	equip_to_slot_or_del(new /obj/item/device/radio/headset/headset_penal(src), slot_l_ear)
+	equip_to_slot_or_del(new /obj/item/radio/headset/headset_penal(src), slot_l_ear_str)
 
 	remote_network = REMOTE_PRISON_ROBOT
 	SSvirtualreality.add_robot(src, remote_network)
@@ -218,11 +231,11 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 	var/obj/item/card/id/ID = new /obj/item/card/id(get_turf(src))
 	ID.assignment = "Overseer"
 	src.set_id_info(ID)
-	ID.access = list(ACCESS_ARMORY)
-	equip_to_slot_or_del(ID, slot_wear_id)
-	equip_to_slot_or_del(new /obj/item/clothing/under/rank/warden/remote(src), slot_w_uniform)
-	equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(src), slot_shoes)
-	equip_to_slot_or_del(new /obj/item/device/radio/headset/headset_warden(src), slot_l_ear)
+	ID.access = list(/datum/access/horizon/armory::id)
+	equip_to_slot_or_del(ID, slot_wear_id_str)
+	equip_to_slot_or_del(new /obj/item/clothing/under/rank/warden/remote(src), slot_w_uniform_str)
+	equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(src), slot_shoes_str)
+	equip_to_slot_or_del(new /obj/item/radio/headset/headset_warden(src), slot_l_ear_str)
 
 	remote_network = REMOTE_WARDEN_ROBOT
 	SSvirtualreality.add_robot(src, remote_network)
@@ -259,9 +272,9 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 		mind.name = real_name
 	status_flags |= NO_ANTAG
 
-	equip_to_slot_or_del(new /obj/item/clothing/suit/armor/vest(src), slot_wear_suit)
-	equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(src), slot_shoes)
-	equip_to_slot_or_del(new /obj/item/device/radio/headset/headset_com(src), slot_l_ear)
+	equip_to_slot_or_del(new /obj/item/clothing/suit/armor/vest(src), slot_wear_suit_str)
+	equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(src), slot_shoes_str)
+	equip_to_slot_or_del(new /obj/item/radio/headset/headset_com(src), slot_l_ear_str)
 
 	remote_network = REMOTE_BUNKER_ROBOT
 	SSvirtualreality.add_robot(src, remote_network)
@@ -277,10 +290,10 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 	add_language(LANGUAGE_GUTTER, 1)
 	add_language(LANGUAGE_EAL, 1)
 	accent = ACCENT_TTS
-	src.equip_to_slot_or_del(new /obj/item/gun/energy/scythe(src),slot_l_hand)
-	src.equip_to_slot_or_del(new /obj/item/clothing/under/gearharness, slot_w_uniform)
-	src.equip_to_slot_or_del(new /obj/item/grenade/frag(src), slot_l_store)
-	src.equip_to_slot_or_del(new /obj/item/melee/energy/sword(src), slot_r_store)
+	src.equip_to_slot_or_del(new /obj/item/gun/energy/scythe(src), BP_L_HAND)
+	src.equip_to_slot_or_del(new /obj/item/clothing/under/gearharness, slot_w_uniform_str)
+	src.equip_to_slot_or_del(new /obj/item/grenade/frag(src), slot_l_store_str)
+	src.equip_to_slot_or_del(new /obj/item/melee/energy/sword(src), slot_r_store_str)
 
 	var/obj/item/storage/belt/security/tactical/commando_belt = new(src)
 	commando_belt.contents += new /obj/item/melee/baton/loaded
@@ -288,7 +301,7 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy/mannequin)
 	commando_belt.contents += new /obj/item/handcuffs
 	commando_belt.contents += new /obj/item/handcuffs
 	commando_belt.contents += new /obj/item/plastique
-	src.equip_to_slot_or_del(commando_belt, slot_belt)
+	src.equip_to_slot_or_del(commando_belt, slot_belt_str)
 	src.gender = NEUTER
 
 /mob/living/carbon/human/hunter_killer

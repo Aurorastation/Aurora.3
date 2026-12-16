@@ -1,7 +1,7 @@
 /obj/structure/undies_wardrobe
 	name = "underwear wardrobe"
 	desc = "Holds item of clothing you shouldn't be showing off in the hallways."
-	icon = 'icons/obj/closet.dmi'
+	icon = 'icons/obj/containers/closet.dmi'
 	icon_state = "cabinet"
 	density = 1
 
@@ -11,6 +11,7 @@
 	AddOverlays("cabinet_door_alt")
 
 /obj/structure/undies_wardrobe/attack_hand(var/mob/user)
+	. = ..()
 	if(!human_who_can_use_underwear(user))
 		to_chat(user, SPAN_WARNING("Sadly there's nothing in here for you to wear."))
 		return

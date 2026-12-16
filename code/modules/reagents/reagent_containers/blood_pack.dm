@@ -85,7 +85,7 @@
 				LAZYADD(src.other_DNA, target_mob.dna.unique_enzymes)
 				src.other_DNA_type = "saliva"
 
-			while (do_after(user, 25, 5))
+			while (do_after(user, 25, src))
 				var/blood_taken = 0
 				blood_taken = min(5, REAGENT_VOLUME(reagents, /singleton/reagent/blood)/4)
 
@@ -112,7 +112,7 @@
 	if(attached_mob)
 		remove_iv_mob()
 	else if(ishuman(over))
-		visible_message(SPAN_WARNING("\The [user] starts hooking \the [over] up to \the [src]."))
+		visible_message(SPAN_WARNING("\The [user] starts hooking \the [over] up to \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		if(do_after(user, 30))
 			to_chat(user, SPAN_NOTICE("You hook \the [over] up to \the [src]."))
 			attached_mob = WEAKREF(over)
@@ -136,7 +136,7 @@
 		return
 
 	var/mob/M = loc
-	if(M.l_hand != src && M.r_hand != src)
+	if(!M.is_holding(src))
 		remove_iv_mob()
 		return
 
@@ -152,7 +152,7 @@
 		var/mob/living/carbon/human/attached = attached_mob.resolve()
 		if(attached)
 			if(safe)
-				visible_message(SPAN_NOTICE("\The [attached] is taken off \the [src]."))
+				visible_message(SPAN_NOTICE("\The [attached] is taken off \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			else
 				var/obj/item/organ/external/affecting = attached.get_organ(pick(BP_R_ARM, BP_L_ARM))
 				attached.visible_message(SPAN_WARNING("The needle is ripped out of [attached]'s [affecting.limb_name == BP_R_ARM ? "right arm" : "left arm"]."), SPAN_DANGER("The needle <b>painfully</b> rips out of your [affecting.limb_name == BP_R_ARM ? "right arm" : "left arm"]."))
@@ -162,7 +162,7 @@
 
 /obj/item/reagent_containers/blood/attackby(obj/item/attacking_item, mob/user)
 	..()
-	if (attacking_item.ispen())
+	if (attacking_item.tool_behaviour == TOOL_PEN)
 		if (REAGENT_VOLUME(reagents, /singleton/reagent/blood) && name != "empty IV bag") //Stops people mucking with bloodpacks that are filled
 			to_chat(user, SPAN_NOTICE("You can't relabel [name] until it is empty!"))
 			return
@@ -173,7 +173,7 @@
 			return
 
 		var/obj/item/i = user.get_active_hand()
-		if(!i.ispen() || !in_range(user, src)) //Checks to see if pen is still held or bloodpack is in range
+		if(!i.tool_behaviour == TOOL_PEN || !in_range(user, src)) //Checks to see if pen is still held or bloodpack is in range
 			return
 
 		if(blood_name == "Clear")
@@ -236,7 +236,7 @@
 									var/mob/living/carbon/human/K = A
 									K.bloody_body()
 									break spray_loop
-								if ((!istype(A, /obj/) && A.density) || istype(A, /obj/structure/window/) || istype(A, /obj/machinery/door/airlock/))
+								if ((!istype(A, /obj/) && A.density) || istype(A, /obj/structure/window/) || istype(A, /obj/structure/machinery/door/airlock/))
 									break spray_loop
 							blood_splatter(target, null, 1)
 			blood_splatter(src.loc, null, 1)

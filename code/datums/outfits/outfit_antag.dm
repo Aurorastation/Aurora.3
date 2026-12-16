@@ -14,15 +14,15 @@
 	belt = /obj/item/storage/belt/utility/full
 	gloves = /obj/item/clothing/gloves/combat
 	shoes = /obj/item/clothing/shoes/combat
-	l_ear = /obj/item/device/radio/headset/syndicate/alt
+	l_ear = /obj/item/radio/headset/syndicate/alt
 	id = /obj/item/card/id/syndicate
-	r_pocket = /obj/item/device/radio/uplink
+	r_pocket = /obj/item/radio/uplink
 	backpack_contents = list(
 		/obj/item/storage/box/survival/engineer = 1,
-		/obj/item/device/flashlight = 1,
+		/obj/item/flashlight = 1,
 		/obj/item/card/emag = 1,
 		/obj/item/reagent_containers/food/snacks/donkpocket/sinpocket = 1,
-		/obj/item/device/multitool = 1
+		/obj/item/multitool = 1
 	)
 
 	id_iff = IFF_SYNDICATE
@@ -35,14 +35,14 @@
 	if(visualsOnly)
 		return
 
-	var/obj/item/device/radio/uplink/U = H.r_store
+	var/obj/item/radio/uplink/U = H.r_store
 	if(istype(U))
 		U.hidden_uplink.uplink_owner = H.mind
 		U.hidden_uplink.telecrystals = uplink_uses
 		U.hidden_uplink.bluecrystals = round(uplink_uses / 2)
-		U.hidden_uplink.tgui_menu = 1
+		U.hidden_uplink.tgui_menu = 0
 	if(isipc(H))
-		var/obj/item/organ/internal/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
+		var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 		if(istype(tag))
 			tag.modify_tag_data(TRUE)
 
@@ -57,11 +57,11 @@
 	belt = /obj/item/storage/belt/military/syndicate
 	head = /obj/item/clothing/head/helmet/space/void/merc
 	mask = /obj/item/clothing/mask/gas/syndicate
-	l_ear = /obj/item/device/radio/headset/syndicate
+	l_ear = /obj/item/radio/headset/syndicate
 	glasses = /obj/item/clothing/glasses/night
 	shoes = /obj/item/clothing/shoes/magboots/syndie
 	l_pocket = /obj/item/pinpointer/nukeop
-	l_hand = /obj/item/tank/jetpack/void
+	hands = list(/obj/item/tank/jetpack/void)
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival/engineer = 1,
@@ -71,7 +71,7 @@
 		/obj/item/crowbar/red = 1,
 		/obj/item/plastique = 1,
 		/obj/item/reagent_containers/food/snacks/donkpocket/sinpocket = 1,
-		/obj/item/device/flashlight = 1,
+		/obj/item/flashlight = 1,
 		/obj/item/clothing/shoes/combat = 1
 )
 
@@ -81,13 +81,13 @@
 	head = /obj/item/clothing/head/beret/red
 	mask = /obj/item/clothing/mask/smokable/cigarette/cigar/havana
 	belt = /obj/item/gun/projectile/deagle
-	l_ear = /obj/item/device/radio/headset/syndicate
+	l_ear = /obj/item/radio/headset/syndicate
 	l_pocket = /obj/item/pinpointer/advpinpointer
 	r_pocket = null // stop them getting a radio uplink, they get an implant instead
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival/engineer = 1,
-		/obj/item/device/flashlight = 1,
+		/obj/item/flashlight = 1,
 		/obj/item/reagent_containers/pill/cyanide = 1,
 		/obj/item/reagent_containers/food/snacks/donkpocket/sinpocket = 1,
 		/obj/item/ammo_magazine/a50 = 2,
@@ -117,13 +117,13 @@
 	allow_backbag_choice = FALSE
 
 	uniform = /obj/item/clothing/under/syndicate/ninja
-	l_hand = /obj/item/hardsuit_token
+	hands = list(/obj/item/hardsuit_token)
 	back = null
 	belt = /obj/item/storage/belt/ninja
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/ring/ninja
 	mask = /obj/item/clothing/mask/balaclava
-	l_ear = /obj/item/device/radio/headset/ninja
+	l_ear = /obj/item/radio/headset/ninja
 	glasses = /obj/item/clothing/glasses/sunglasses/sechud/tactical
 	id = /obj/item/card/id/syndicate
 	l_pocket = null
@@ -133,10 +133,10 @@
 	backpack_contents = list()
 
 	belt_contents = list(
-		/obj/item/device/flashlight/maglight = 1,
+		/obj/item/flashlight/maglight = 1,
 		/obj/item/crowbar = 1,
 		/obj/item/screwdriver = 1,
-		/obj/item/device/paicard = 1
+		/obj/item/paicard = 1
 	)
 
 	id_access = "Syndicate Agent"
@@ -146,7 +146,7 @@
 	if(visualsOnly)
 		return
 
-	H.equip_to_slot_or_del(new /obj/item/device/special_uplink/ninja(H, H.mind), slot_l_store)
+	H.equip_to_slot_or_del(new /obj/item/special_uplink/ninja(H, H.mind), slot_l_store_str)
 
 /obj/outfit/admin/syndicate/mercenary
 	name = "Mercenary"
@@ -156,7 +156,7 @@
 	gloves = /obj/item/clothing/gloves/swat
 	shoes = /obj/item/clothing/shoes/jackboots
 	pda = /obj/item/modular_computer/handheld/pda/syndicate
-	r_pocket = /obj/item/device/special_uplink/mercenary
+	r_pocket = /obj/item/special_uplink/mercenary
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival/engineer = 1,
@@ -171,18 +171,18 @@
 		return
 
 	if(!H.shoes)
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots/toeless(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots/toeless(H), slot_shoes_str)
 
 /obj/outfit/admin/syndicate/mercenary/loner
 	name = "Loner"
 
-	l_ear = /obj/item/device/radio/headset/syndicate
-	r_pocket = /obj/item/device/special_uplink/burglar
+	l_ear = /obj/item/radio/headset/syndicate
+	r_pocket = /obj/item/special_uplink/burglar
 
 	backpack_contents = list(
 		/obj/item/storage/box/syndie_kit/space = 1,
 		/obj/item/gun/projectile/shotgun/foldable = 1,
-		/obj/item/device/multitool/hacktool = 1
+		/obj/item/multitool/hacktool = 1
 	)
 
 	id_iff = IFF_LONER
@@ -198,12 +198,11 @@
 		/obj/item/clothing/under/color/brown,
 		/obj/item/clothing/under/syndicate/tracksuit,
 		/obj/item/clothing/under/captainformal,
-		/obj/item/clothing/under/dominia,
+		/obj/item/clothing/under/dominia/imperial_suit,
 		/obj/item/clothing/under/dominia/lyodsuit/hoodie,
 		/obj/item/clothing/under/elyra_holo/masc,
 		/obj/item/clothing/under/kilt,
 		/obj/item/clothing/under/lance,
-		/obj/item/clothing/under/legion/pilot,
 		/obj/item/clothing/under/offworlder,
 		/obj/item/clothing/under/rank/bartender,
 		/obj/item/clothing/under/rank/hangar_technician/heph,
@@ -240,7 +239,6 @@
 		/obj/item/clothing/suit/storage/hooded/wintercoat/red,
 		/obj/item/clothing/suit/storage/hooded/wintercoat/miner,
 		/obj/item/clothing/suit/storage/leathercoat,
-		/obj/item/clothing/suit/storage/vest/ft,
 		/obj/item/clothing/suit/storage/toggle/dominia/bomber,
 		/obj/item/clothing/suit/storage/dominia/gold,
 		/obj/item/clothing/suit/storage/toggle/flannel,
@@ -283,7 +281,6 @@
 		/obj/item/clothing/head/pirate,
 		/obj/item/clothing/head/bandana/pirate,
 		/obj/item/clothing/head/bandana/red,
-		/obj/item/clothing/head/hgpiratecap,
 		/obj/item/clothing/head/beanie/random,
 		/obj/item/clothing/head/beaverhat,
 		/obj/item/clothing/head/cowboy,
@@ -320,8 +317,8 @@
 			/obj/item/clothing/glasses/sunglasses/big,
 			/obj/item/clothing/glasses/sunglasses/visor
 			)
-	l_ear = /obj/item/device/radio/headset/raider
-	l_pocket = /obj/item/device/special_uplink/raider
+	l_ear = /obj/item/radio/headset/raider
+	l_pocket = /obj/item/special_uplink/raider
 	r_pocket = list(
 			/obj/item/clothing/glasses/eyepatch/hud/thermal,
 			/obj/item/clothing/glasses/thermal,
@@ -361,12 +358,12 @@
 			qdel(G)
 
 	if(accessory_contents.len)
-		accessory = pick(typesof(/obj/item/clothing/accessory/holster) - typesof(/obj/item/clothing/accessory/holster/thigh/fluff))
+		accessory = pick(typesof(/obj/item/clothing/accessory/holster) - typesof(/obj/item/clothing/accessory/holster/utility/fluff))
 
 	if(!back)
-		H.equip_to_slot_or_del(bag, slot_back)
+		H.equip_to_slot_or_del(bag, slot_back_str)
 	else
-		H.put_in_any_hand_if_possible(bag)
+		H.put_in_hands_or_del(bag)
 
 	return ..()
 
@@ -377,7 +374,7 @@
 
 	if(!H.shoes)
 		var/fallback_type = pick(/obj/item/clothing/shoes/sandals, /obj/item/clothing/shoes/jackboots/toeless, /obj/item/clothing/shoes/laceup/brown, /obj/item/clothing/shoes/laceup)
-		H.equip_to_slot_or_del(new fallback_type(H), slot_shoes)
+		H.equip_to_slot_or_del(new fallback_type(H), slot_shoes_str)
 
 	var/obj/item/storage/wallet/W = H.wear_id
 	var/obj/item/card/id/syndicate/raider/passport = new(H.loc)
@@ -420,12 +417,12 @@
 		/obj/item/clothing/wrists/watch/spy
 	)
 
-	l_ear = /obj/item/device/radio/headset/burglar
+	l_ear = /obj/item/radio/headset/burglar
 	l_pocket = /obj/item/syndie/teleporter
-	r_pocket = /obj/item/device/special_uplink/burglar
+	r_pocket = /obj/item/special_uplink/burglar
 	id = /obj/item/storage/wallet
 
-	r_hand = /obj/item/storage/briefcase/black
+	hands = list(/obj/item/storage/briefcase/black)
 
 	backpack_contents = list()
 
@@ -456,11 +453,11 @@
 		holster.holstered = primary
 		primary.forceMove(holster)
 	else if(!H.belt && (primary.slot_flags & SLOT_BELT))
-		H.equip_to_slot_or_del(primary, slot_belt)
+		H.equip_to_slot_or_del(primary, slot_belt_str)
 	else if(!H.back && (primary.slot_flags & SLOT_BACK))
-		H.equip_to_slot_or_del(primary, slot_back)
+		H.equip_to_slot_or_del(primary, slot_back_str)
 	else
-		H.put_in_any_hand_if_possible(primary)
+		H.put_in_hands_or_del(primary)
 
 	if(istype(primary, /obj/item/gun/projectile))
 		var/obj/item/gun/projectile/bullet_thrower = primary
@@ -479,7 +476,7 @@
 		if(istype(uniform) && uniform.can_attach_accessory(holster))
 			uniform.attackby(holster, H)
 		else
-			H.put_in_any_hand_if_possible(holster)
+			H.put_in_hands_or_del(holster)
 
 	var/obj/item/storage/wallet/W = H.wear_id
 	var/obj/item/card/id/syndicate/raider/passport = new(H.loc)
@@ -515,12 +512,12 @@
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival/engineer = 1,
-		/obj/item/device/flashlight = 1,
+		/obj/item/flashlight = 1,
 		/obj/item/card/emag = 1
 	)
 
-	l_ear = /obj/item/device/radio/headset/jockey
-	r_pocket = /obj/item/device/special_uplink/jockey
+	l_ear = /obj/item/radio/headset/jockey
+	r_pocket = /obj/item/special_uplink/jockey
 	id = /obj/item/storage/wallet
 
 	id_iff = IFF_JOCKEY
@@ -533,7 +530,7 @@
 	var/turf/T = get_turf(H)
 	var/obj/item/gun/projectile/primary = new /obj/item/gun/projectile/silenced(T)
 	var/obj/item/magazine = new primary.magazine_type(T)
-	H.equip_to_slot_or_del(magazine, slot_l_store)
+	H.equip_to_slot_or_del(magazine, slot_l_store_str)
 	var/obj/item/clothing/accessory/holster/armpit/holster = new /obj/item/clothing/accessory/holster/armpit(T)
 	holster.holstered = primary
 	primary.forceMove(holster)
@@ -555,8 +552,8 @@
 	uniform = /obj/item/clothing/under/kilt
 	head = /obj/item/clothing/head/beret/red
 	shoes = /obj/item/clothing/shoes/combat
-	l_ear = /obj/item/device/radio/headset/heads/captain
-	l_hand = /obj/item/material/sword
+	l_ear = /obj/item/radio/headset/heads/captain
+	hands = list(/obj/item/material/sword)
 	l_pocket = /obj/item/pinpointer
 
 	id = /obj/item/card/id/highlander
@@ -588,7 +585,7 @@
 	r_pocket = null
 	backpack_contents = null
 
-	r_hand = /obj/item/melee/cultblade
+	hands = list(/obj/item/melee/cultblade)
 
 	id_iff = IFF_CULTIST
 
@@ -614,7 +611,7 @@
 
 	belt = /obj/item/storage/belt/fannypack/component
 	gloves = null
-	l_ear = /obj/item/device/radio/headset/bluespace
+	l_ear = /obj/item/radio/headset/bluespace
 	l_pocket = /obj/item/technomancer_catalog/apprentice
 	r_pocket = null
 	id = /obj/item/storage/wallet/random
@@ -673,7 +670,7 @@
 
 	if(!H.shoes)
 		var/fallback_type = pick(/obj/item/clothing/shoes/sandals, /obj/item/clothing/shoes/jackboots/toeless, /obj/item/clothing/shoes/laceup/brown, /obj/item/clothing/shoes/laceup)
-		H.equip_to_slot_or_del(new fallback_type(H), slot_shoes)
+		H.equip_to_slot_or_del(new fallback_type(H), slot_shoes_str)
 
 	var/obj/item/storage/wallet/W = H.wear_id
 	var/obj/item/card/id/syndicate/raider/passport = new(H.loc)
@@ -693,25 +690,25 @@
 	name = "Bluespace Golem"
 	allow_backbag_choice = FALSE
 
-	l_ear = /obj/item/device/radio/headset/bluespace
+	l_ear = /obj/item/radio/headset/bluespace
 	id_iff = IFF_BLUESPACE
 
 /obj/outfit/admin/techomancer
 	name = "Technomancer"
 	allow_backbag_choice = FALSE
 
-	head = /obj/item/clothing/head/chameleon/technomancer
-	l_ear = /obj/item/device/radio/headset/bluespace
+	head = /obj/item/clothing/head/helmet/chameleon
+	l_ear = /obj/item/radio/headset/syndicate/alt
 	uniform = /obj/item/clothing/under/chameleon/technomancer
-	suit = /obj/item/clothing/suit/chameleon/technomancer
-	belt = /obj/item/device/flashlight
+	suit = /obj/item/clothing/suit/armor/chameleon
+	belt = /obj/item/flashlight
 	back = /obj/item/technomancer_core
 	shoes = /obj/item/clothing/shoes/chameleon/technomancer
 
 	r_pocket = /obj/item/disposable_teleporter/free
 	l_pocket = /obj/item/technomancer_catalog
 
-	id = /obj/item/card/id/bluespace
+	id = /obj/item/card/id/syndicate
 	id_iff = IFF_BLUESPACE
 
 	var/id_assignment = "Technomagus"
@@ -737,9 +734,9 @@
 /obj/outfit/admin/techomancer/apprentice
 	name = "Technomancer Apprentice"
 
-	head = /obj/item/clothing/head/chameleon/technomancer
+	head = /obj/item/clothing/head/helmet/chameleon
 	uniform = /obj/item/clothing/under/chameleon/technomancer
-	suit = /obj/item/clothing/suit/chameleon/technomancer
+	suit = /obj/item/clothing/suit/armor/chameleon
 	shoes = /obj/item/clothing/shoes/chameleon/technomancer
 
 	l_pocket = /obj/item/technomancer_catalog/apprentice
@@ -760,7 +757,7 @@
 	name = "Technomancer Golem"
 
 	head = null
-	l_ear = /obj/item/device/radio/headset/bluespace
+	l_ear = /obj/item/radio/headset/bluespace
 	uniform = null
 	suit = null
 	belt = null

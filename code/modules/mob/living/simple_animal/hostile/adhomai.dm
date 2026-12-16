@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/wind_devil
 	name = "sham'tyr"
-	desc = "A flying adhomian creature, known for their loud wails that can be heard far below the clouds they soar above."
+	desc = "A flying adhomian creature, known for their loud wails that can be heard far below the clouds they soar above. Known as a \"Wind Devil\" in Basic."
 	icon_state = "devil"
 	icon_living = "devil"
 	icon_dead = "devil_dead"
@@ -11,8 +11,8 @@
 	response_help = "pets the"
 	response_disarm = "gently pushes aside the"
 	response_harm = "hits the"
-	speed = -2
-	maxHealth = 80
+	speed = 2
+	maxhealth = 80
 	health = 80
 	mob_size = 10
 
@@ -20,7 +20,8 @@
 
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	attacktext = "bitten"
+	attacktext = "bites"
+	attack_vis_effect = ATTACK_EFFECT_BITE
 	attack_sound = 'sound/weapons/bite.ogg'
 
 	environment_smash = 1
@@ -33,7 +34,7 @@
 
 /mob/living/simple_animal/hostile/harron
 	name = "ha'rron"
-	desc = "A carnivorous adhomian animal. Some domesticated breeds make excellent hunting companions."
+	desc = "A carnivorous adhomian animal, known as a \"Tundra Hound\" in Basic. Some domesticated breeds make excellent hunting companions."
 
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "harron"
@@ -48,15 +49,16 @@
 	response_disarm = "gently pushes aside the"
 	response_harm = "hits the"
 
-	speed = -1
-	maxHealth = 75
+	speed = 1
+	maxhealth = 75
 	health = 75
 
 	mob_size = 5
 
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	attacktext = "bitten"
+	attacktext = "bites"
+	attack_vis_effect = ATTACK_EFFECT_BITE
 	attack_sound = 'sound/weapons/bite.ogg'
 
 	faction = "Adhomai"
@@ -66,8 +68,8 @@
 	meat_amount = 5
 
 /mob/living/simple_animal/hostile/wriggler
-	name = "wriggler"
-	desc = "A large arctic predator.Its body is a white flesh sphere from which several tentacles emerge."
+	name = "yaf'in"
+	desc = "Also known as a \"Wriggler\", it is a large arctic predator.Its body is a white flesh sphere from which several tentacles emerge."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "wriggler"
 	icon_living = "wriggler"
@@ -76,7 +78,7 @@
 	meat_amount = 5
 	organ_names = list("body", "tentacles")
 	faction = "Adhomai"
-	maxHealth = 100
+	maxhealth = 100
 	health = 100
 
 	speak_emote = list("gurgles")
@@ -93,7 +95,7 @@
 	mob_swap_flags = HUMAN|SIMPLE_ANIMAL|SLIME|MONKEY
 	mob_push_flags = ALLMOBS
 
-	attacktext = "strangled"
+	attacktext = "strangles"
 	attack_sound = 'sound/effects/noosed.ogg'
 
 	speed = 1
@@ -119,12 +121,12 @@
 	emote_hear = list("hums")
 	emote_see = list("hums ominously", "crackles with energy", "floats around")
 
-	maxHealth = 50
+	maxhealth = 50
 	health = 50
 
 	melee_damage_lower = 5
 	melee_damage_upper = 5
-	attacktext = "shocked"
+	attacktext = "shocks"
 	attack_sound = 'sound/magic/LightningShock.ogg'
 
 	speed = 1
@@ -147,6 +149,7 @@
 	blood_overlay_icon = null
 
 /mob/living/simple_animal/hostile/plasmageist/attack_hand(mob/living/carbon/human/M as mob)
+	. = ..()
 	M.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	visible_message(SPAN_WARNING("\The [M] tries to touch \the [src]!"))
 	tesla_zap(M, 5, 5000)
@@ -168,7 +171,13 @@
 /mob/living/simple_animal/hostile/plasmageist/ex_act(severity)
 	return
 
+/mob/living/simple_animal/hostile/plasmageise/IgniteMob(fire_stacks_to_add)
+	return // Plasmageists can't catch fire
+
+/mob/living/simple_animal/hostile/plasmageist/ExtinguishMob(fire_stacks_to_remove)
+	return // Plasmageists can't catch fire
+
 /obj/projectile/beam/tesla/plasmageist/on_hit(atom/target, blocked, def_zone)
 	. = ..()
 	if(isliving(target))
-		explosion(target, -1, 0, 2)
+		explosion(get_turf(target), -1, 0, 2)

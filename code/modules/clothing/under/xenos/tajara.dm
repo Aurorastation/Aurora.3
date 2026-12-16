@@ -29,24 +29,37 @@
 	icon_state = "male_taj_fancy_alt2"
 	item_state = "male_taj_fancy_alt2"
 
+/obj/item/clothing/under/tajaran/fancy/colorable
+	icon_state = "male_taj_fancy_colorable"
+	item_state = "male_taj_fancy_colorable"
+	contained_sprite = TRUE
+	build_from_parts = TRUE
+	has_accents = TRUE
+	worn_overlay = "base"
+
+/obj/item/clothing/under/tajaran/fancy/colorable/silver
+	worn_overlay = "base_silver"
+
 /obj/item/clothing/under/tajaran/nt
-	name = "NanoTrasen overalls"
+	name = "\improper NanoTrasen overalls"
 	desc = "Overalls meant for NanoTrasen employees of xeno descent, modified to prevent overheating."
 	icon_state = "ntoveralls"
 	item_state = "ntoveralls"
+	gender = PLURAL
 
 /obj/item/clothing/under/tajaran/matake
-	name = "Mata'ke priest garments"
+	name = "\improper Mata'ke priest garments"
 	desc = "Simple linen garments worn by Mata'ke priests."
 	icon_state = "matakeuniform"
 	item_state = "matakeuniform"
+	gender = PLURAL
 	desc_extended = "The priesthood of Mata'ke is comprised of only men and strangely enough, hunters. Like their patron, all priests of Mata'ke must prove themselves capable, \
 	practical, strong and masters of Adhomai wilderness. Every clan and temple of Mata'ke has a different way of testing its applicants and these tests are always kept as a strict \
 	secret, the only thing known is that the majority of applicants never return. After they're accepted, priests of Mata'ke dress in furs and carry silver \
 	weapons, usually daggers for ease of transport and to simulate Mata'ke's sword. There is a remarkably low amount of Njarir'Akhran in the Mata'ke priesthood."
 
 /obj/item/clothing/under/tajaran/cosmonaut
-	name = "kosmostrelki uniform"
+	name = "\improper Kosmostrelki uniform"
 	desc = "A military uniform used by the forces of the People's Republic of Adhomai orbital fleet."
 	icon_state = "cosmonaut"
 	item_state = "cosmonaut"
@@ -61,7 +74,7 @@
 		BULLET = ARMOR_BALLISTIC_MINOR)
 
 /obj/item/clothing/under/tajaran/cosmonaut/commissar
-	name = "kosmostrelki commissar uniform"
+	name = "\improper Kosmostrelki commissar uniform"
 	desc = "A military uniform used by Party Commissars attached to kosmostrelki units."
 	icon_state = "space_commissar"
 	item_state = "space_commissar"
@@ -71,25 +84,25 @@
 	starting_accessories = (/obj/item/clothing/accessory/holster/hip)
 
 /obj/item/clothing/under/tajaran/cosmonaut/captain
-	name = "orbital fleet captain uniform"
+	name = "\improper Orbital Fleet captain uniform"
 	desc = "A military uniform used by a captain of the People's Republic of Adhomai orbital fleet."
 	icon_state = "orbital_captain"
 	item_state = "orbital_captain"
 
 /obj/item/clothing/under/tajaran/database_freighter
-	name = "orbital fleet surveyor uniform"
+	name = "\improper Orbital Fleet surveyor uniform"
 	desc = "A pratical uniform used by the crew of the orbital fleet's database freighters."
 	icon_state = "database_freighter"
 	item_state = "database_freighter"
 
 /obj/item/clothing/under/tajaran/database_freighter/captain
-	name = "orbital fleet head surveyor uniform"
+	name = "\improper Orbital Fleet head surveyor uniform"
 	desc = "A pratical uniform used by the captains of the orbital fleet's database freighters."
 	icon_state = "database_freighter_captain"
 	item_state = "database_freighter_captain"
 
 /obj/item/clothing/under/tajaran/summer
-	name = "adhomian summerwear"
+	name = "\improper Adhomian summerwear"
 	desc = "A simple piece of adhomian summerwear made with linen."
 	icon_state = "summerwear"
 	item_state = "summerwear"
@@ -116,7 +129,7 @@
 		insignia."
 
 /obj/item/clothing/under/dress/tajaran
-	name = "fancy adhomian dress"
+	name = "fancy Adhomian dress"
 	desc = "Created for the rich and party-loving circles of Adhomai, this dress is fashioned from smooth silk and is see through at parts. This one is white."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "taj_dress_white"
@@ -148,7 +161,7 @@
 	item_state = "taj_dress_red"
 
 /obj/item/clothing/under/dress/tajaran/fancy
-	name = "noble adhomian dress"
+	name = "noble Adhomian dress"
 	desc = "The classical dress of the Adhomian royalty, only to be worn during the special occassions. This one is crimson red."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "taj_dress_fancy"
@@ -160,7 +173,7 @@
 	item_state = "taj_dress_fancy_dark"
 
 /obj/item/clothing/under/dress/tajaran/long
-	name = "adhomian dress"
+	name = "\improper Adhomian dress"
 	desc = "A prim and proper dress, covers from neck to ankle."
 	icon_state = "longdress"
 	item_state = "longdress"
@@ -193,28 +206,44 @@
 	icon_state = "female_taj_fancy_alt2"
 	item_state = "female_taj_fancy_alt2"
 
-/obj/item/clothing/under/dress/tajaran/summer
-	name = "adhomian summer dress"
-	desc = "An Adhomian dress usually worn during the summer."
-	icon_state = "summer-dress"
-	item_state = "summer-dress"
-	body_parts_covered = LOWER_TORSO
-	starting_accessories = list(/obj/item/clothing/accessory/tajaran/summershirt)
+/obj/item/clothing/under/dress/tajaran/formal/colorable
+	icon_state = "female_taj_fancy_colorable"
+	item_state = "female_taj_fancy_colorable"
+	contained_sprite = TRUE
+	build_from_parts = TRUE
+	has_accents = TRUE
+	worn_overlay = "base"
+
+/obj/item/clothing/under/dress/tajaran/formal/colorable/silver
+	worn_overlay = "base_silver"
 
 /obj/item/clothing/pants/tajaran
-	name = "adhomian summer pants"
+	name = "\improper Adhomian summer pants"
 	desc = "A pair of adhomian pants usually worn during the summer."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "summer-pants"
 	item_state = "summer-pants"
 	contained_sprite = TRUE
-	starting_accessories = list(/obj/item/clothing/accessory/tajaran/summershirt)
 	desc_extended = "Having direct and friendly contact with humanity, The People's Republic of Adhomai has been the most influenced by the spacer fashion. The most known \
 	being the \"assistant jumpsuits\" which directly inspired the design of factory overalls, the plight and low pay of the assistants being close to the hearts of Tajara Hadiist \
 	workers and their Republic."
 
+/obj/item/clothing/pants/skirt/tajaran
+	name = "\improper Adhomian summer skirt"
+	desc = "An Adhomian skirt usually worn during the summer."
+	icon = 'icons/obj/tajara_items.dmi'
+	icon_state = "summer-dress"
+	item_state = "summer-dress"
+
+/obj/item/clothing/under/dressshirt/tajaran
+	name = "\improper Adhomian summer shirt"
+	desc = "A simple piece of Adhomian summerwear made with linen."
+	icon = 'icons/obj/tajara_items.dmi'
+	icon_state = "summer-shirt"
+	item_state = "summer-shirt"
+
 /obj/item/clothing/under/tajaran/pra_uniform
-	name = "republican army uniform"
+	name = "\improper Grand People's Army uniform"
 	desc = "A military uniform used by the forces of Grand People's Army."
 	icon_state = "prauniform"
 	item_state = "prauniform"
@@ -225,54 +254,71 @@
 		BULLET = ARMOR_BALLISTIC_MINOR)
 
 /obj/item/clothing/under/tajaran/nka_uniform
-	name = "imperial adhomian army uniform"
+	name = "\improper Imperial Adhomian Army uniform"
 	desc = "A military uniform used by the forces of the New Kingdom of Adhomai's army."
 	icon_state = "nka_uniform"
 	item_state = "nka_uniform"
 	starting_accessories = list(/obj/item/clothing/accessory/storage/bayonet)
 	armor = list(MELEE = ARMOR_MELEE_SMALL)
 
+/obj/item/clothing/under/tajaran/nka_uniform/nosheath
+	starting_accessories = null
+
 /obj/item/clothing/under/tajaran/nka_uniform/commander
-	name = "imperial adhomian army officer uniform"
+	name = "\improper Imperial Adhomian Army officer uniform"
 	desc = "A military uniform used by the officers of the New Kingdom of Adhomai's army."
 	icon_state = "nka_commander"
 	item_state = "nka_commander"
 	starting_accessories = null
 
 /obj/item/clothing/under/tajaran/nka_uniform/sailor
-	name = "royal navy sailor uniform"
+	name = "\improper Royal Navy sailor uniform"
 	desc = "A military uniform used by the sailor of the New Kingdom of Adhomai's navy."
 	icon_state = "nka_sailor"
 	item_state = "nka_sailor"
 
 /obj/item/clothing/under/tajaran/consular
-	name = "people's republic consular uniform"
+	name = "\improper People's Republic consular uniform"
 	desc = "An olive uniform used by the diplomatic service of the People's Republic of Adhomai."
 	icon_state = "pra_consular"
 	item_state = "pra_consular"
+	desc_extended = "The People's Republic of Adhomai has enjoyed recognition across the Spur for longer than any other nation on Adhomai. \
+	Given the ambitions of the Republic, its Diplomatic Service remains an important part of Hadiist foreign affairs, being seen everywhere \
+	from Tau Ceti to the Coalition. The Service's mission is twofold. While ensuring cooperation and cordial affairs with potential trade \
+	partners, Consulars are typically expected to assist in intelligence gathering."
 
 /obj/item/clothing/under/tajaran/consular/female
-	icon_state = "pra_con_f"
-	item_state = "pra_con_f"
+	icon_state = "pra_consular_f"
+	item_state = "pra_consular_f"
 
 /obj/item/clothing/under/tajaran/consular/dpra
-	name = "democratic people's republic consular uniform"
+	name = "\improper Democratic People's Republic consular uniform"
 	desc = "A grey uniform used by the diplomatic service of the Democratic People's Republic of Adhomai."
 	icon_state = "dpra_consular"
 	item_state = "dpra_consular"
+	desc_extended = "The Democratic People's Republic of Adhomai continues a stance of restrained diplomatic relations. Few nations enjoy a communicative \
+	let alone cordial relationship with the rebel nation. However, to achieve its mission in freeing the Tajaran people, off-world or otherwise, the Democratic \
+	Republic maintains a small diplomatic service focused entirely on Tajaran communities and little else."
 
 /obj/item/clothing/under/tajaran/consular/dpra/female
-	icon_state = "dpra_con_f"
-	item_state = "dpra_con_f"
+	icon_state = "dpra_consular_f"
+	item_state = "dpra_consular_f"
 
 /obj/item/clothing/under/tajaran/consular/nka
-	name = "new kingdom consular uniform"
-	desc = "A blue uniform used by the diplomatic service of the New Kingdom of Adhomai."
+	name = "\improper New Kingdom consular uniform"
+	desc = "A blue and white uniform used by the diplomatic service of the New Kingdom of Adhomai."
 	icon_state = "nka_consular"
 	item_state = "nka_consular"
+	desc_extended = "The New Kingdom of Adhomai has seen a rise in its international relations since it revolted in 2450. Having few working relationships, \
+	such as the Empire of Dominia, the New Kingdom's approach remains tied to its continued efforts to bring in Megacorporations. While the focus is improving \
+	relations for economic benefit, the Diplomatic Service does have an additional duty of aiding the Royalist communities across the Spur."
+
+/obj/item/clothing/under/tajaran/consular/nka/female
+	icon_state = "nka_consular_f"
+	item_state = "nka_consular_f"
 
 /obj/item/clothing/under/tajaran/dpra
-	name = "al'mariist laborer clothes"
+	name = "\improper Al'mariist laborer clothes"
 	desc = "Clothes commonly used by Das'nrra's workers. Due to their ubiquitousness, they became a symbol of the common Al'mariist people."
 	icon_state = "dpra_worker"
 	item_state = "dpra_worker"
@@ -282,7 +328,7 @@
 	item_state = "dpra_worker_alt"
 
 /obj/item/clothing/under/tajaran/nka_noble
-	name = "noble adhomian clothes"
+	name = "noble Adhomian clothes"
 	desc = "Clothes frequently worn by the New Kingdom's nobles. Likely a hand-me-down."
 	icon_state = "nka_noble_uniform"
 	item_state = "nka_noble_uniform"
@@ -302,7 +348,7 @@
 	return I
 
 /obj/item/clothing/under/tajaran/nka_merchant_navy
-	name = "her majesty's mercantile flotilla crew uniform"
+	name = "\improper Her Majesty's Mercantile Flotilla crew uniform"
 	desc = "An uniform used by the crew of the New Kingdom's merchant space ships. It is clearly inspired by the ones used back on Adhomai."
 	icon_state = "nka_merchant_navy"
 	item_state = "nka_merchant_navy"
@@ -312,13 +358,13 @@
 	item_state = "nka_merchant_navy_alt"
 
 /obj/item/clothing/under/tajaran/nka_merchant_navy/captain
-	name = "her majesty's mercantile flotilla captain uniform"
+	name = "\improper Her Majesty's Mercantile Flotilla captain uniform"
 	desc = "An uniform used by the captain of the New Kingdom's merchant space ships. Not as fancy as the ones used in the Royal Navy."
 	icon_state = "nka_merchant_captain"
 	item_state = "nka_merchant_captain"
 
 /obj/item/clothing/under/tajaran/pvsm
-	name = "people's volunteer spacer militia uniform"
+	name = "\improper People's Volunteer Spacer Militia uniform"
 	desc = "A military uniform used by the forces of the People's Volunteer Spacer Militia."
 	icon_state = "pvsm_crewman"
 	item_state = "pvsm_crewman"
@@ -332,13 +378,13 @@
 		BULLET = ARMOR_BALLISTIC_MINOR)
 
 /obj/item/clothing/under/tajaran/pvsm/captain
-	name = "people's volunteer spacer militia captain uniform"
+	name = "\improper People's Volunteer Spacer Militia captain uniform"
 	desc = "A military uniform used by the captains of the People's Volunteer Spacer Militia."
 	icon_state = "pvsm_captain"
 	item_state = "pvsm_captain"
 
 /obj/item/clothing/under/tajaran/ala
-	name = "adhomai liberation army uniform"
+	name = "\improper Adhomai Liberation Army uniform"
 	desc = "A military uniform issued to soldiers of the adhomai liberation army."
 	icon_state = "ala-soldier-civ"
 	item_state = "ala-soldier-civ"
@@ -357,18 +403,23 @@
 	item_state = "ala-soldat"
 
 /obj/item/clothing/under/tajaran/ala/black/dress
-	name = "adhomai liberation army dress uniform"
+	name = "\improper Adhomai Liberation Army dress uniform"
 	icon_state = "ala-soldatdress"
 	item_state = "ala-soldatdress"
 
+/obj/item/clothing/under/tajaran/ala/black/dress/ajic
+	name = "\improper Protective Services Group of the Adhomai Joint Intelligence Committee uniform"
+	desc = "A surplus Adhomai Liberation Army dress uniform. The ALA symbols have been replaced with the symbol of the Adhomai Joint Intelligence Committee."
+	starting_accessories = null
+
 /obj/item/clothing/under/tajaran/ala/black/officer
-	name = "adhomai liberation army officer uniform"
+	name = "\improper Adhomai Liberation Army officer uniform"
 	desc = "A military uniform issued to officers of the adhomai liberation army."
 	icon_state = "ala-officer"
 	item_state = "ala-officer"
 
 /obj/item/clothing/under/tajaran/tesla_body
-	name = "tesla rejuvenation suit worker uniform"
+	name = "\improper Tesla Rejuvenation Suit worker uniform"
 	desc = "A massive jumpsuit issued to Tajara grafted in Tesla Rejuvenation Suits."
 	icon_state = "tesla_body_jumpsuit"
 	item_state = "tesla_body_jumpsuit"
@@ -382,7 +433,7 @@
 	item_state = "explorer_uniform"
 
 /obj/item/clothing/under/tajaran/army_commissar
-	name = "army commissar uniform"
+	name = "\improper Grand People's Army commissar uniform"
 	desc = "A military uniform used by Party Commissars attached to military units."
 	desc_extended = "Party Commissars are high ranking members of the Party of the Free Tajara under the Leadership of Hadii attached to army units, who ensures that soldiers and \
 	their commanders follow the principles of Hadiism. Their duties are not only limited to enforcing the republican ideals among the troops and reporting possible subversive elements, \
@@ -392,7 +443,7 @@
 	starting_accessories = (/obj/item/clothing/accessory/holster/hip)
 
 /obj/item/clothing/under/tajaran/psis
-	name = "people's strategic intelligence service uniform"
+	name = "\improper People's Strategic Intelligence Service uniform"
 	desc = "An uniform used by the agents of the People's Strategic Intelligence Service. The sight of this uniform is feared by most Tajara."
 	desc_extended = "The People's Strategic Intelligence service is the main intelligence agency of the People's Republic. In the wake of the revolution that had won the species their independence, \
 	the budding government recognized the need for covert operations. Several agents and informants are employed by the PSIS, both in domestic and foreign theaters. The agency makes use of \
@@ -404,7 +455,7 @@
 	starting_accessories = (/obj/item/clothing/accessory/holster/hip)
 
 /obj/item/clothing/under/tajaran/pra_cop
-	name = "PRA NPD uniform"
+	name = "\improper PRA NPD uniform"
 	desc = "A dark uniform bearing the markings of the PRA national police department. It is most commonly found within the cities of the PRA."
 	desc_extended = "The National Police Department is the largest and best equipped police force on Adhomai. \
 	Responsible for law enforcement in the People's Republic, the olive drab uniforms and polished badges have maintained peace and order, \
@@ -468,7 +519,7 @@
 
 // Adhomian Evening Suit
 /obj/item/clothing/under/tajaran/fancy/evening_suit
-	name = "adhomian evening suit"
+	name = "\improper Adhomian evening suit"
 	desc = "A rich purple evening suit meant for lounging or other luxury."
 	icon = 'icons/obj/item/clothing/under/tajaran/fancy/evening_suit.dmi'
 	icon_state = "evening_suit"

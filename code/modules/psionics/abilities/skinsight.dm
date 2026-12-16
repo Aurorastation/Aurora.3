@@ -11,11 +11,16 @@
 	name = "skinsight"
 	desc = "A health analyzer, but cooler."
 	icon_state = "blink"
+	item_icons = null
 	cast_methods = CAST_MELEE|CAST_USE
 	aspect = ASPECT_PSIONIC
 	cooldown = 10
 	psi_cost = 10
 	var/body_scan_mode = FALSE
+
+/obj/item/spell/skinsight/Initialize()
+	. = ..()
+	src.LoadComponent(/datum/component/health_analyzer)
 
 /obj/item/spell/skinsight/on_use_cast(mob/user)
 	. = ..()
@@ -42,6 +47,10 @@
 	if(target.stat == DEAD)
 		to_chat(user, SPAN_WARNING("The total lack of psionic energy flowing through this person can only mean one thing: they are dead."))
 		return
+	var/psi_blocked = target.is_psi_blocked(user, FALSE)
+	if(psi_blocked)
+		to_chat(user, psi_blocked)
+		return
 
 	. = ..()
 	if(!.)
@@ -49,7 +58,10 @@
 
 	if(!body_scan_mode)
 		user.visible_message(SPAN_NOTICE("[user] passes [user.get_pronoun("his")] hand over [target]."), SPAN_NOTICE("You pass your hand over [target]."))
-		health_scan_mob(target, user, TRUE, TRUE)
+		var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
+		if(!h_analyzer)
+			return
+		h_analyzer.health_scan_mob(target, user, TRUE, FALSE)
 	else
 		user.visible_message(SPAN_NOTICE("[user] slowly passes [user.get_pronoun("his")] hand over [target]..."),
 							SPAN_NOTICE("You slowly pass your hand over [target]..."))
@@ -59,7 +71,7 @@
 					to_chat(user, SPAN_WARNING("You notice some irregularity in the psionic flow through their [I]."))
 				if(I.is_broken())
 					to_chat(user, SPAN_WARNING("Your psionic flow through their [I] is <b>highly irregular</b>."))
-				if(I.damage)
+				if(I.get_damage())
 					to_chat(user, SPAN_WARNING("You are sure there is some damage in their [I]."))
 			var/pulse = target.get_pulse()
 			to_chat(user, SPAN_NOTICE("Their pulse is [pulse]."))

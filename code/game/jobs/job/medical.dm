@@ -17,17 +17,11 @@
 		SPECIES_SKRELL_AXIORI = 80
 	)
 
-	access = list(
-		ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_GENETICS, ACCESS_HEADS,
-		ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_CMO, ACCESS_SURGERY, ACCESS_RC_ANNOUNCE, ACCESS_ENGINE, ACCESS_SHIP_WEAPONS, ACCESS_CONSTRUCTION,
-		ACCESS_KEYCARD_AUTH, ACCESS_SEC_DOORS, ACCESS_PSYCHIATRIST, ACCESS_EVA, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_RESEARCH, ACCESS_MINING, ACCESS_MAILSORTING,
-		ACCESS_PARAMEDIC, ACCESS_MAINT_TUNNELS, ACCESS_INTREPID, ACCESS_SPARK, ACCESS_QUARK, ACCESS_CANARY, ACCESS_TELEPORTER
-	)
-	minimal_access = list(
-		ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_GENETICS, ACCESS_HEADS,
-		ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_CMO, ACCESS_SURGERY, ACCESS_RC_ANNOUNCE, ACCESS_ENGINE, ACCESS_SHIP_WEAPONS, ACCESS_CONSTRUCTION,
-		ACCESS_KEYCARD_AUTH, ACCESS_SEC_DOORS, ACCESS_PSYCHIATRIST, ACCESS_EVA, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_RESEARCH, ACCESS_MINING, ACCESS_MAILSORTING,
-		ACCESS_PARAMEDIC, ACCESS_MAINT_TUNNELS, ACCESS_INTREPID, ACCESS_SPARK, ACCESS_QUARK, ACCESS_CANARY, ACCESS_TELEPORTER
+	job_access = list(
+		/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/genetics::id, /datum/access/horizon/heads::id,
+		/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/cmo::id, /datum/access/horizon/surgery::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/engine::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/construction::id,
+		/datum/access/horizon/keycard_auth::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/psychiatrist::id, /datum/access/horizon/eva::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/research::id, /datum/access/horizon/mining::id, /datum/access/horizon/mailsorting::id,
+		/datum/access/horizon/paramedic::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id, /datum/access/horizon/teleporter::id
 	)
 
 	minimal_player_age = 10
@@ -35,22 +29,28 @@
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 /obj/outfit/job/cmo
 	name = "Chief Medical Officer"
 	jobtype = /datum/job/cmo
 
 	uniform = /obj/item/clothing/under/rank/chief_medical_officer
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat/cmo
-	suit_store = /obj/item/device/flashlight/pen
+	suit_store = /obj/item/flashlight/pen
 	shoes = /obj/item/clothing/shoes/sneakers/brown
 	id = /obj/item/card/id/scc/silver
-	l_hand = /obj/item/storage/firstaid/adv
+	hands = list(/obj/item/storage/firstaid/adv)
 
-	headset = /obj/item/device/radio/headset/heads/cmo
-	bowman = /obj/item/device/radio/headset/heads/cmo/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/cmo
-	wrist_radio = /obj/item/device/radio/headset/wrist/cmo
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/cmo
+	headset = /obj/item/radio/headset/heads/cmo
+	bowman = /obj/item/radio/headset/heads/cmo/alt
+	double_headset = /obj/item/radio/headset/alt/double/cmo
+	wrist_radio = /obj/item/radio/headset/wrist/cmo
+	clipon_radio = /obj/item/radio/headset/wrist/clip/cmo
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/medical/cmo
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/medical/cmo
@@ -79,10 +79,20 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_GENETICS, ACCESS_EVA)
-	minimal_access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_GENETICS, ACCESS_EVA)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/genetics::id, /datum/access/horizon/eva::id)
+	skeleton_access = list(/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/doctor
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
+	skill_requirements = alist(
+		/singleton/skill/surgery = SKILL_LEVEL_TRAINED
+	)
 
 /datum/job/surgeon
 	title = "Surgeon"
@@ -103,10 +113,20 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_GENETICS, ACCESS_EVA)
-	minimal_access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_GENETICS, ACCESS_EVA)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/genetics::id, /datum/access/horizon/eva::id)
+	skeleton_access = list(/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/doctor/surgeon
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
+	skill_requirements = alist(
+		/singleton/skill/surgery = SKILL_LEVEL_PROFESSIONAL
+	)
 
 /obj/outfit/job/doctor
 	name = "Physician"
@@ -117,13 +137,13 @@
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat/nt
 	shoes = /obj/item/clothing/shoes/sneakers/medsci
 	id = /obj/item/card/id/white
-	suit_store = /obj/item/device/flashlight/pen
+	suit_store = /obj/item/flashlight/pen
 
-	headset = /obj/item/device/radio/headset/headset_med
-	bowman = /obj/item/device/radio/headset/headset_med/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/med
-	wrist_radio = /obj/item/device/radio/headset/wrist/med
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/med
+	headset = /obj/item/radio/headset/headset_med
+	bowman = /obj/item/radio/headset/headset_med/alt
+	double_headset = /obj/item/radio/headset/alt/double/med
+	wrist_radio = /obj/item/radio/headset/wrist/med
+	clipon_radio = /obj/item/radio/headset/wrist/clip/med
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/medical
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/medical
@@ -148,7 +168,7 @@
 
 /obj/outfit/job/doctor/surgeon/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!isskrell(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head)
+		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head_str)
 
 /datum/job/pharmacist
 	title = "Pharmacist"
@@ -168,10 +188,21 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_GENETICS)
-	minimal_access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_PHARMACY, ACCESS_VIROLOGY)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/morgue::id,
+		/datum/access/horizon/surgery::id,
+		/datum/access/horizon/genetics::id,
+	)
 	outfit = /obj/outfit/job/pharmacist
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/pharmacist
 	name = "Pharmacist"
@@ -182,11 +213,11 @@
 	shoes = /obj/item/clothing/shoes/sneakers/medsci
 	id = /obj/item/card/id/white
 
-	headset = /obj/item/device/radio/headset/headset_med
-	bowman = /obj/item/device/radio/headset/headset_med/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/med
-	wrist_radio = /obj/item/device/radio/headset/wrist/med
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/med
+	headset = /obj/item/radio/headset/headset_med
+	bowman = /obj/item/radio/headset/headset_med/alt
+	double_headset = /obj/item/radio/headset/alt/double/med
+	wrist_radio = /obj/item/radio/headset/wrist/med
+	clipon_radio = /obj/item/radio/headset/wrist/clip/med
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/medical
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/medical
@@ -209,6 +240,8 @@
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
+	supervisors = "the chief medical officer"
+	selection_color = "#15903a"
 	economic_modifier = 5
 
 	minimum_character_age = list(
@@ -217,14 +250,25 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	supervisors = "the chief medical officer"
-	selection_color = "#15903a"
-	access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_GENETICS, ACCESS_PSYCHIATRIST)
-	minimal_access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_PSYCHIATRIST)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/psychiatrist::id)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/morgue::id,
+		/datum/access/horizon/surgery::id,
+		/datum/access/horizon/pharmacy::id,
+		/datum/access/horizon/virology::id,
+		/datum/access/horizon/genetics::id,
+	)
 	alt_titles = list("Psychologist")
 	outfit = /obj/outfit/job/psychiatrist
 	alt_outfits = list("Psychologist" = /obj/outfit/job/psychiatrist/psycho)
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/psychiatrist
 	name = "Psychiatrist"
@@ -236,11 +280,11 @@
 	shoes = /obj/item/clothing/shoes/sneakers/medsci
 	id = /obj/item/card/id/white
 
-	headset = /obj/item/device/radio/headset/headset_med
-	bowman = /obj/item/device/radio/headset/headset_med/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/med
-	wrist_radio = /obj/item/device/radio/headset/wrist/med
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/med
+	headset = /obj/item/radio/headset/headset_med
+	bowman = /obj/item/radio/headset/headset_med/alt
+	double_headset = /obj/item/radio/headset/alt/double/med
+	wrist_radio = /obj/item/radio/headset/wrist/med
+	clipon_radio = /obj/item/radio/headset/wrist/clip/med
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/medical/psych
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/medical/psych
@@ -277,11 +321,25 @@
 		SPECIES_SKRELL_AXIORI = 55
 	)
 
-	access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_PHARMACY, ACCESS_VIROLOGY, ACCESS_EVA, ACCESS_MAINT_TUNNELS, ACCESS_ENGINE, ACCESS_RESEARCH, ACCESS_SEC_DOORS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_PSYCHIATRIST, ACCESS_PARAMEDIC)
-	minimal_access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP, ACCESS_MORGUE, ACCESS_SURGERY, ACCESS_EVA, ACCESS_MAINT_TUNNELS, ACCESS_ENGINE, ACCESS_RESEARCH, ACCESS_SEC_DOORS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_PARAMEDIC)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/eva::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/engine::id, /datum/access/horizon/research::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/paramedic::id)
+	skeleton_access = list(
+		/datum/access/horizon/pharmacy::id,
+		/datum/access/horizon/virology::id,
+		/datum/access/horizon/psychiatrist::id,
+	)
 	outfit = /obj/outfit/job/med_tech
 
 	blacklisted_species = list(SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_IPC_G2, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
+	skill_requirements = alist(
+		/singleton/skill/surgery = SKILL_LEVEL_FAMILIAR
+	)
 
 /obj/outfit/job/med_tech
 	name = "Paramedic"
@@ -294,11 +352,11 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	id = /obj/item/card/id/white
 
-	headset = /obj/item/device/radio/headset/headset_med
-	bowman = /obj/item/device/radio/headset/headset_med/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/med
-	wrist_radio = /obj/item/device/radio/headset/wrist/med
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/med
+	headset = /obj/item/radio/headset/headset_med
+	bowman = /obj/item/radio/headset/headset_med/alt
+	double_headset = /obj/item/radio/headset/alt/double/med
+	wrist_radio = /obj/item/radio/headset/wrist/med
+	clipon_radio = /obj/item/radio/headset/wrist/clip/med
 
 	tab_pda = /obj/item/modular_computer/handheld/pda/medical
 	wristbound = /obj/item/modular_computer/handheld/wristbound/preset/pda/medical
@@ -324,6 +382,13 @@
 	department_flag = MEDSCI
 	faction = "Station"
 	alt_titles = list("Paramedic Trainee", "Pharmacy Intern", "Resident Physician", "Resident Surgeon", "Resident Psychiatrist")
+	skeleton_parent_job = /datum/job/doctor
+	skeleton_parent_jobs_by_title = list(
+		"Paramedic Trainee" = /datum/job/med_tech,
+		"Pharmacy Intern" = /datum/job/pharmacist,
+		"Resident Surgeon" = /datum/job/surgeon,
+		"Resident Psychiatrist" = /datum/job/psychiatrist,
+	)
 	alt_outfits = list("Paramedic Trainee" = /obj/outfit/job/intern_med/medtech, "Pharmacy Intern" = /obj/outfit/job/intern_med/pharmacist, "Resident Surgeon" = /obj/outfit/job/intern_med/surgeon, "Resident Psychiatrist" = /obj/outfit/job/intern_med/psychiatrist)
 	alt_ages = list("Pharmacy Intern" = list(
 		SPECIES_HUMAN = 25,
@@ -349,15 +414,47 @@
 	spawn_positions = 2
 	supervisors = "the Chief Medical Officer"
 	selection_color = "#15903a"
-	access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP)
-	minimal_access = list(ACCESS_MEDICAL, ACCESS_MEDICAL_EQUIP)
+
 	minimum_character_age = list(
 		SPECIES_HUMAN = 18,
 		SPECIES_SKRELL = 50,
 		SPECIES_SKRELL_AXIORI = 50
 	)
+
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_med
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+	alt_disability_limits = list(
+		"Paramedic Trainee" = list(
+			"mobility" = JOB_MOBILITY_UNIMPAIRED,
+			"speech" = JOB_SPEECH_MINIMAL_IMPEDIMENT,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Pharmacy Intern" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Resident Physician" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Resident Surgeon" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Resident Psychiatrist" = list("speech" = JOB_SPEECH_MINIMAL_IMPEDIMENT),
+	)
+
+	skill_requirements = alist(
+		/singleton/skill/surgery = SKILL_LEVEL_FAMILIAR
+	)
 
 /obj/outfit/job/intern_med
 	name = "Medical Intern"
@@ -365,11 +462,11 @@
 
 	uniform = /obj/item/clothing/under/rank/medical/intern
 	shoes = /obj/item/clothing/shoes/sneakers/medsci
-	headset = /obj/item/device/radio/headset/headset_med
-	bowman = /obj/item/device/radio/headset/headset_med/alt
-	double_headset = /obj/item/device/radio/headset/alt/double/med
-	wrist_radio = /obj/item/device/radio/headset/wrist/med
-	clipon_radio = /obj/item/device/radio/headset/wrist/clip/med
+	headset = /obj/item/radio/headset/headset_med
+	bowman = /obj/item/radio/headset/headset_med/alt
+	double_headset = /obj/item/radio/headset/alt/double/med
+	wrist_radio = /obj/item/radio/headset/wrist/med
+	clipon_radio = /obj/item/radio/headset/wrist/clip/med
 
 	backpack = /obj/item/storage/backpack/medic
 	backpack_faction = /obj/item/storage/backpack/nt
@@ -416,7 +513,7 @@
 
 /obj/outfit/job/intern_med/surgeon/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!isskrell(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head)
+		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head_str)
 
 /obj/outfit/job/intern_med/psychiatrist
 	name = "Resident Psychiatrist"

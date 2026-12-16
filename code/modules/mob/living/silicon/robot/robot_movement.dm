@@ -3,6 +3,9 @@
 		return FALSE
 	..(prob_slip)
 
+/mob/living/silicon/robot/can_make_footfall()
+	return FALSE
+
 /mob/living/silicon/robot/Allow_Spacemove()
 	if(module)
 		for(var/obj/item/tank/jetpack/J in module.modules)
@@ -38,7 +41,8 @@
 				for(var/A in tile)
 					if(istype(A, /obj/effect))
 						if(istype(A, /obj/effect/decal/cleanable))
-							qdel(A)
+							var/obj/effect/decal/cleanable/cleanable = A
+							cleanable.clean_with_basic_cleaner()
 						if(istype(A, /obj/effect/overlay))
 							var/obj/effect/overlay/O = A
 							if(O.no_clean)
@@ -73,13 +77,5 @@
 
 /mob/living/silicon/robot/movement_delay()
 	. = speed
-	. += get_pulling_movement_delay()
-
-/mob/living/silicon/robot/get_pulling_movement_delay()
-	. = ..()
-
-	if(ishuman(pulling))
-		var/mob/living/carbon/human/H = pulling
-		if(H.species.slowdown > speed)
-			. += H.species.slowdown - speed
-		// . += H.ClothesSlowdown()
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		. += G.grab_slowdown()

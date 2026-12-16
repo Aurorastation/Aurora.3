@@ -38,29 +38,27 @@
 	if(.)
 		for(var/turf/T in view(1, src) - oldlocs)
 			for(var/atom/movable/AM in T)
-				if(!istype(AM, /obj/effect/smoke/chem))
-					reagents.splash(AM, splash_amount, copy = 1)
+				splash_target(AM)
 		if(loc == destination)
 			bound_width = 96
 			bound_height = 96
 
 /obj/effect/smoke/chem/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	..()
+	splash_target(arrived)
 
-	if(!istype(arrived, /obj/effect/smoke/chem))
-		if(istype(arrived, /obj/item/reagent_containers) && !arrived.is_open_container())
-			return
-		else
-			reagents.splash(arrived, splash_amount, copy = 1)
+/// Applies the smoke's reagents to a target.
+/obj/effect/smoke/chem/proc/splash_target(atom/movable/target)
+	if(istype(target, /obj/effect/smoke/chem))
+		return
+	if(istype(target, /obj/item/reagent_containers) && !target.is_open_container())
+		return
+	reagents.splash(target, splash_amount, copy = 1)
 
 /obj/effect/smoke/chem/proc/initial_splash()
 	for(var/turf/T in view(1, src))
 		for(var/atom/movable/AM in T)
-			if(!istype(AM, /obj/effect/smoke/chem))
-				if(istype(AM, /obj/item/reagent_containers) && !AM.is_open_container())
-					return
-				else
-					reagents.splash(AM, splash_amount, copy = 1)
+			splash_target(AM)
 
 /////////////////////////////////////////////
 // Chem Smoke Effect System
@@ -153,13 +151,11 @@
 		var/mobnames = ""
 		if (touched_mobs.len > 1)
 			mobnames += "Affected players: "
-			var/i = 1
-			do
+			var/num_players = length(touched_mobs)
+			for (var/i = 1, i <= num_players, i++)
 				mobnames += "<A href='byond://?_src_=holder;adminmoreinfo=[REF(touched_mobs[i])]'>?</a>"
-				if (touched_mobs[i+1])
+				if (i < num_players)
 					mobnames += ", "
-				i++
-			while (touched_mobs[i])
 			mobnames += "."
 		else mobnames += "Affected player: [touched_mobs[1]]."
 		var/containing = ""
@@ -200,7 +196,7 @@
 
 	var/pressure = 0
 	var/datum/gas_mixture/environment = location.return_air()
-	if(environment) pressure = environment.return_pressure()
+	pressure = SAFE_XGM_PRESSURE(environment)
 	duration = between(5, (duration*pressure)/(ONE_ATMOSPHERE), duration*2)
 
 	var/const/arcLength = 2.3559 //distance between each smoke cloud
@@ -237,13 +233,13 @@
 		for(var/turf/T in targetTurfs)
 			var/bad_turf = 0
 			for(var/obj/O in T)
-				if(O.density || istype(O, /obj/machinery/portable_atmospherics/hydroponics))
+				if(O.density || istype(O, /obj/structure/machinery/portable_atmospherics/hydroponics))
 					bad_turf = 1
 					break
 			if(bad_turf)
 				continue
 			if(prob(min(GET_SEED_TRAIT(seed, TRAIT_POTENCY), 50)))
-				new /obj/machinery/portable_atmospherics/hydroponics/soil/invisible(T,seed)
+				new /obj/structure/machinery/portable_atmospherics/hydroponics/soil/invisible(T,seed)
 				sporecount++
 			if(sporecount < max(1, round(GET_SEED_TRAIT(seed, TRAIT_POTENCY) / 20), 1))
 				break

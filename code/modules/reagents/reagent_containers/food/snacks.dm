@@ -110,7 +110,7 @@
 
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
-			if (H.species && H.species.bypass_food_fullness())
+			if (H.species && H.species.bypass_food_fullness(H))
 				is_full = FALSE
 
 		if(user == target)
@@ -153,6 +153,7 @@
 			msg_admin_attack("[key_name_admin(user)] fed [key_name_admin(target)] with [name] Reagents: [contained] (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)",ckey=key_name(user),ckey_target=key_name(target))
 			reagents.trans_to_mob(target, min(reagents.total_volume,bitesize), CHEM_INGEST)
 
+	on_eaten(target, user)
 	feed_sound(target)
 	bitecount++
 	on_consume(user, target)
@@ -187,7 +188,7 @@
 		var/obj/item/material/kitchen/utensil/U = attacking_item
 		if(istype(attacking_item, /obj/item/material/kitchen/utensil/fork) && (is_liquid))
 			to_chat(user, SPAN_NOTICE("You uselessly pass \the [U] through \the [src]."))
-			playsound(user.loc, /singleton/sound_category/generic_pour_sound, 10, 1)
+			playsound(user.loc, SFX_POUR, 10, 1)
 			return
 		else
 			if(U.scoop_food)
@@ -210,12 +211,15 @@
 				reagents.trans_to_obj(U, min(reagents.total_volume,U.transfer_amt))
 				if(is_liquid)
 					U.is_liquid = TRUE
+				qdel(U.GetComponent(/datum/component/food_moodlet_provider))
+				var/datum/component/food_moodlet_provider/moodlet_provider = GetComponent(/datum/component/food_moodlet_provider)
+				moodlet_provider?.copy_to(U)
 				on_consume(user, user)
 				return
 
 	if(is_sliceable())
 		//these are used to allow hiding edge items in food that is not on a table/tray
-		var/can_slice_here = isturf(src.loc) && ((locate(/obj/structure/table) in src.loc) || (locate(/obj/machinery/optable) in src.loc) || (locate(/obj/item/tray) in src.loc))
+		var/can_slice_here = isturf(src.loc) && ((locate(/obj/structure/table) in src.loc) || (locate(/obj/structure/machinery/optable) in src.loc) || (locate(/obj/item/tray) in src.loc))
 		var/hide_item = !has_edge(attacking_item) || !can_slice_here
 
 		if(hide_item && user.a_intent == I_HURT)
@@ -242,13 +246,25 @@
 				user.visible_message(SPAN_NOTICE("\The [user] slices \the [src]!"), SPAN_NOTICE("You slice \the [src]!"))
 
 			var/reagents_per_slice = reagents.total_volume/slices_num
+			var/datum/component/food_moodlet_provider/moodlet_provider = GetComponent(/datum/component/food_moodlet_provider)
 			for(var/i=1 to (slices_num-slices_lost))
 				var/obj/item/reagent_containers/food/slice = new slice_path (src.loc)
 				reagents.trans_to_obj(slice, reagents_per_slice)
 				slice.filling_color = filling_color
 				slice.update_icon()
+				moodlet_provider?.copy_to(slice) // Slices of a skillfully prepared dish are just as good.
 			qdel(src)
 			return
+
+/**
+ * Called whenever a mob takes a bite of this food, before on_consume() potentially deletes it.
+ * Utensils copy the food's moodlet provider and raise COMSIG_FOOD_EATEN when their bite is eaten instead.
+ *
+ * * eater - The mob actually eating the food.
+ * * feeder - The mob feeding the food to the eater. This is the same as the eater when self-feeding.
+ */
+/obj/item/reagent_containers/food/snacks/proc/on_eaten(mob/eater, mob/feeder)
+	SEND_SIGNAL(src, COMSIG_FOOD_EATEN, eater, feeder)
 
 /obj/item/reagent_containers/food/snacks/proc/is_sliceable()
 	return (slices_num && slice_path && slices_num > 0)

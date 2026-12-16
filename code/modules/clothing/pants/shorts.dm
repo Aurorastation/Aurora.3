@@ -3,7 +3,7 @@
 //
 
 // Shorts Parent Item
-/obj/item/clothing/pants/shorts
+ABSTRACT_TYPE(/obj/item/clothing/pants/shorts)
 	name = "shorts parent item"
 	desc = DESC_PARENT
 	body_parts_covered = LOWER_TORSO
@@ -24,6 +24,12 @@
 	icon_state = "shorts_s_colourable"
 	item_state = "shorts_s_colourable"
 
+/obj/item/clothing/pants/shorts/colourable/cargo
+	name = "cargo shorts"
+	desc = "A pair of cargo shorts."
+	icon_state = "shorts_cargo"
+	item_state = "shorts_cargo"
+
 /obj/item/clothing/pants/shorts/black
 	name = "black shorts"
 	desc = "For that island getaway. It's five o'clock somewhere, right?"
@@ -35,16 +41,6 @@
 	icon_state = "shorts_s_black"
 	item_state = "shorts_s_black"
 
-/obj/item/clothing/pants/shorts/khaki
-	name = "khaki shorts"
-	desc = "For that island getaway. It's five o'clock somewhere, right?"
-	icon_state = "shorts_khaki"
-	item_state = "shorts_khaki"
-
-/obj/item/clothing/pants/shorts/khaki/short
-	name = "khaki short shorts"
-	icon_state = "shorts_s_khaki"
-	item_state = "shorts_s_khaki"
 /********** Shorts End **********/
 
 /********** Jeans Shorts Start **********/
@@ -90,20 +86,11 @@
 	icon_state = "shorts_s_jeans_black"
 	item_state = "shorts_s_jeans_black"
 
-/obj/item/clothing/pants/shorts/jeans/grey
-	name = "grey jeans shorts"
-	icon_state = "shorts_jeans_grey"
-	item_state = "shorts_jeans_grey"
-
-/obj/item/clothing/pants/shorts/jeans/grey/short
-	name = "grey jeans short shorts"
-	icon_state = "shorts_s_jeans_grey"
-	item_state = "shorts_s_jeans_grey"
 /********** Jeans Shorts End **********/
 
 /********** Athletic Shorts Start **********/
 // Athletic Shorts
-/obj/item/clothing/pants/shorts/athletic
+ABSTRACT_TYPE(/obj/item/clothing/pants/shorts/athletic)
 	name = "athletic shorts parent item"
 	desc = DESC_PARENT
 

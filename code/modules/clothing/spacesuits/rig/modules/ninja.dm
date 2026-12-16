@@ -14,7 +14,7 @@
 	desc = "A robust hardsuit-integrated stealth module."
 	icon_state = "cloak"
 
-	toggleable = TRUE
+	module_type = MODULETYPE_TOGGLE
 	disruptable = TRUE
 	disruptive = FALSE
 	attackdisrupts = TRUE
@@ -69,9 +69,8 @@
 	desc = "A complex, sleek-looking, hardsuit-integrated teleportation module that exploits bluespace energy to phase from one location to another instantaneously."
 	icon_state = "teleporter"
 	use_power_cost = 40
-	redundant = 1
-	usable = TRUE
-	selectable = 1
+	redundant = TRUE
+	module_type = MODULETYPE_USABLE_ACTIVE
 	var/lastteleport
 	var/phase_in_visual = /obj/effect/temp_visual/phase
 	var/phase_out_visual = /obj/effect/temp_visual/phase/out
@@ -96,7 +95,7 @@
 	if(!M || !T)
 		return
 
-	playsound(T, /singleton/sound_category/spark_sound, 50, 1)
+	playsound(T, SFX_SPARKS, 50, 1)
 	new phase_out_visual(T, M.dir)
 
 /obj/item/rig_module/teleporter/engage(atom/target, mob/user, var/notify_ai)
@@ -142,11 +141,11 @@
 	if(T != get_turf(H))
 		to_chat(user, SPAN_WARNING("Something interferes with your [src]!"))
 
-	for(var/obj/item/grab/G in H.contents)
-		if(G.affecting)
-			phase_out(G.affecting,get_turf(G.affecting))
-			do_teleport(G.affecting,locate(T.x+rand(-1,1),T.y+rand(-1,1),T.z))
-			phase_in(G.affecting,get_turf(G.affecting))
+	for(var/obj/item/grab/G as anything in H.get_active_grabs())
+		if(G.grabbed)
+			phase_out(G.grabbed, get_turf(G.grabbed))
+			do_teleport(G.grabbed, locate(T.x+rand(-1,1),T.y+rand(-1,1),T.z))
+			phase_in(G.grabbed, get_turf(G.grabbed))
 
 	lastteleport = world.time
 	return TRUE
@@ -186,8 +185,7 @@
 	name = "self-destruct module"
 	desc = "Oh my God, Captain. A bomb."
 	icon_state = "deadman"
-	usable = TRUE
-	active = TRUE
+	module_type = MODULETYPE_USABLE
 	permanent = TRUE
 
 	engage_string = "Detonate"
@@ -195,6 +193,7 @@
 	interface_name = "dead man's switch"
 	interface_desc = "An integrated self-destruct module. When the wearer dies, so does the surrounding area. Do not press this button."
 	var/list/explosion_values = list(3, 4, 5, 6)
+	var/detonating = FALSE
 
 	category = MODULE_SPECIAL
 
@@ -207,30 +206,62 @@
 /obj/item/rig_module/self_destruct/deactivate()
 	return
 
+/obj/item/rig_module/self_destruct/installed(obj/item/rig/new_holder)
+	..()
+	holder.verbs |= /obj/item/rig/proc/trigger_self_destruct
+	START_PROCESSING(SSprocessing, src)
+
+/obj/item/rig_module/self_destruct/removed()
+	holder.verbs -= /obj/item/rig/proc/trigger_self_destruct
+	STOP_PROCESSING(SSprocessing, src)
+	return ..()
+
+/obj/item/rig_module/self_destruct/Destroy()
+	if(holder)
+		holder.verbs -= /obj/item/rig/proc/trigger_self_destruct
+	STOP_PROCESSING(SSprocessing, src)
+	return ..()
+
 /obj/item/rig_module/self_destruct/process()
 	// Not being worn, leave it alone.
-	if(!holder || !holder.wearer || !holder.wearer.wear_suit == holder)
+	if(detonating || !holder || !holder.wearer || holder.wearer.back != holder)
 		return FALSE
 
 	//OH SHIT.
 	if(holder.wearer.stat == DEAD)
-		do_engage(1)
+		// Let the suit finish processing before destroying it.
+		addtimer(CALLBACK(src, PROC_REF(detonate)), 0, TIMER_UNIQUE)
 
-/obj/item/rig_module/self_destruct/engage(var/skip_check)
-	if(!skip_check && usr && alert(usr, "Are you sure you want to push that button?", "Self-destruct", "No", "Yes") == "No")
+/obj/item/rig_module/self_destruct/engage(atom/target, mob/user)
+	if(!holder || !holder.wearer || user != holder.wearer || user.back != holder || user.stat == DEAD)
+		return FALSE
+	if(tgui_alert(user, "Are you sure you want to push that button?", "Self-destruct", list("No", "Yes")) != "Yes")
+		return FALSE
+	if(QDELETED(src) || !holder || holder.wearer != user || user.back != holder)
+		return FALSE
+	detonate()
+	return FALSE // Detonation cleanup may delete the module and its holder.
+
+/obj/item/rig_module/self_destruct/proc/detonate()
+	if(detonating || QDELETED(src))
 		return
-	explosion(get_turf(src), explosion_values[1], explosion_values[2], explosion_values[3], explosion_values[4])
-	if(holder && holder.wearer)
-		holder.wearer.gib()
-		holder.wearer.drop_from_inventory(src)
-		qdel(holder)
-	qdel(src)
+	detonating = TRUE
+	var/obj/item/rig/suit = holder
+	var/mob/living/carbon/human/wearer = suit?.wearer
+	explosion(get_turf(src), explosion_values[1], explosion_values[2], explosion_values[3], explosion_values[4], completion_callback = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(finish_hardsuit_self_destruct), suit, wearer, src))
+
+// Use a global callback so cleanup survives the blast destroying the module.
+/proc/finish_hardsuit_self_destruct(obj/item/rig/suit, mob/living/carbon/human/wearer, obj/item/rig_module/self_destruct/module)
+	if(!QDELETED(wearer) && !wearer.transforming)
+		wearer.gib()
+	QDEL_NULL(suit)
+	qdel(module)
 
 /obj/item/rig_module/anti_theft
 	name = "anti-theft system"
 	desc = "An advanced anti-theft system that tracks the user's lifesigns."
 	icon_state = "deadman"
-	usable = FALSE
+	module_type = MODULETYPE_PASSIVE
 	active = FALSE
 	permanent = FALSE
 
@@ -249,8 +280,7 @@
 	name = "EMP dissipation module"
 	desc = "A bewilderingly complex bundle of fiber optics and chips. Seems like it uses a good deal of power."
 	active_power_cost = 10
-	toggleable = TRUE
-	usable = FALSE
+	module_type = MODULETYPE_TOGGLE
 	use_power_cost = 70
 	module_cooldown = 30
 
@@ -279,8 +309,7 @@
 	name = "emergency power generator"
 	desc = "A high yield power generating device that takes a long time to recharge."
 	active_power_cost = 0
-	toggleable = FALSE
-	usable = TRUE
+	module_type = MODULETYPE_USABLE
 	confined_use = TRUE
 	var/cooldown = 0
 
@@ -337,10 +366,7 @@
 	desc = "An advanced door hacking tool that sports a low power cost and incredibly quick door hacking time. The device also supports hacking several signals at once remotely, and the last 10 doors hacked can be instantly accessed."
 	use_power_cost = 10
 	module_cooldown = 5
-
-	usable = FALSE
-	selectable = 0
-	toggleable = TRUE
+	module_type = MODULETYPE_TOGGLE
 
 	interface_name = "advanced door hacking tool"
 	interface_desc = "An advanced door hacking tool that sports a low power cost and incredibly quick door hacking time. The device also supports hacking several signals at once remotely, and the last 10 doors hacked can be instantly accessed."
@@ -348,19 +374,21 @@
 	category = MODULE_SPECIAL
 
 /obj/item/rig_module/device/door_hack/process()
-	if(holder && holder.wearer)
-		if(!(locate(/obj/item/device/multitool/hacktool/rig) in holder.wearer))
-			deactivate()
-			return FALSE
+	if(active) //Don't need to run locate every tick if the suit isn't in use.
+		if(holder && holder.wearer)
+			if(!(locate(/obj/item/multitool/hacktool/rig) in holder.wearer))
+				deactivate()
+				return FALSE
 
 	return ..()
 
 /obj/item/rig_module/device/door_hack/activate(mob/user)
-	..()
+	if(!..())
+		return
 
 	var/mob/living/M = holder.wearer
 
-	if(M.l_hand && M.r_hand)
+	if(!M || !M.can_fine_manipulate() || !M.get_empty_hand_slot(active_pair_only = TRUE))
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
@@ -368,9 +396,11 @@
 		deactivate()
 		return
 
-	var/obj/item/device/multitool/hacktool/rig/hacktool = new(M)
+	var/obj/item/multitool/hacktool/rig/hacktool = new(M)
 	hacktool.creator = M
-	M.put_in_hands(hacktool)
+	if(!M.put_in_hands(hacktool))
+		qdel(hacktool)
+		deactivate()
 
 /obj/item/rig_module/device/door_hack/deactivate()
 	..()
@@ -380,5 +410,5 @@
 	if(!M)
 		return
 
-	for(var/obj/item/device/multitool/hacktool/rig/hacktool in M.contents)
+	for(var/obj/item/multitool/hacktool/rig/hacktool in M.contents)
 		qdel(hacktool)

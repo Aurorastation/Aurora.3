@@ -84,6 +84,8 @@
 
 	/// Camera networks that will show up on the console.
 	var/list/station_networks = list()
+	/// Z-levels with local, always-on NTNet and camera connectivity, independent of station relays.
+	var/list/always_available_network_levels = list()
 
 	/// map of string ids to /datum/holodeck_program instances
 	var/list/holodeck_programs = list()
@@ -110,6 +112,8 @@
 
 	/// If overmap should be used (including overmap space travel override)
 	var/use_overmap = FALSE
+	/// Allows supply pod endpoints to connect without sector or z-level range checks. Intended for test maps only.
+	var/allow_local_supply_transfers = FALSE
 	/// Dimensions of overmap zlevel if overmap is used.
 	var/overmap_size = 20
 	/// If 0 will generate overmap zlevel on init. Otherwise will populate the zlevel provided.
@@ -188,6 +192,9 @@
 // Override to set custom access requirements for camera networks.
 /datum/map/proc/get_network_access(var/network)
 	return 0
+
+/datum/map/proc/is_always_available_network_level(var/z_level)
+	return z_level && (z_level in always_available_network_levels)
 
 // By default transition randomly to another zlevel
 /datum/map/proc/get_transit_zlevel(var/current_z_level)
@@ -283,7 +290,7 @@
 
 	return list(spawn_cost, player_cost, ship_cost)
 
-/datum/map/proc/send_welcome()
+/datum/map/proc/post_gamemode_setup()
 	return
 
 /datum/map/proc/load_holodeck_programs()
@@ -296,6 +303,9 @@
 #else
 	if(!GLOB.config.awaysites["enable_loading"])
 		log_admin("Not loading away sites because the config specifies not to")
+		return
+	if(SSatlas.current_sector && !SSatlas.current_sector.away_sites_enabled)
+		log_admin("Not loading away sites because the current sector disables them")
 		return
 
 	log_admin("Loading away sites...")

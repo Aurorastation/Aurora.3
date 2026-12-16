@@ -180,7 +180,7 @@ GLOBAL_PROTECT(jobban_keylist)
  */
 /proc/jobban_loaddatabase()
 	// No database. Weee.
-	if (!establish_db_connection(GLOB.dbcon))
+	if (!SSdbcore.Connect())
 		log_world("ERROR: Database connection failed. Reverting to the legacy ban system.")
 		log_misc("Database connection failed. Reverting to the legacy ban system.")
 		GLOB.config.ban_legacy_system = 1
@@ -188,7 +188,7 @@ GLOBAL_PROTECT(jobban_keylist)
 		return
 
 	// All jobbans in one query. Because we don't actually care.
-	var/DBQuery/query = GLOB.dbcon.NewQuery("SELECT id, ckey, job, reason FROM ss13_ban WHERE isnull(unbanned) AND ((bantype = 'JOB_PERMABAN') OR (bantype = 'JOB_TEMPBAN' AND expiration_time > Now()))")
+	var/datum/db_query/query = SSdbcore.NewQuery("SELECT id, ckey, job, reason FROM ss13_ban WHERE isnull(unbanned) AND ((bantype = 'JOB_PERMABAN') OR (bantype = 'JOB_TEMPBAN' AND expiration_time > Now()))")
 	query.Execute()
 
 	while (query.NextRow())
@@ -207,6 +207,7 @@ GLOBAL_PROTECT(jobban_keylist)
 		else
 			// Woups. What happened here...?
 			log_and_message_admins("JOBBANS: Duplicate jobban entry in MySQL for [ckey]. Ban ID: #[query.item[1]]")
+	qdel(query)
 
 /**
  * Saves the current bans into the data/job_full.ban file.
@@ -624,7 +625,7 @@ GLOBAL_PROTECT(jobban_keylist)
 		if (ckey != usr.ckey)										//we can jobban ourselves
 			var/datum/admins/other_holder = admin_datums[ckey]
 			if(other_holder && (other_holder.rights & R_BAN))		//they can ban too. So we can't ban them
-				alert("You cannot perform this action. You must be of a higher administrative rank!")
+				tgui_alert(usr, "You cannot perform this action. You must be of a higher administrative rank!")
 				return 0
 
 	//get jobs for department if specified, otherwise just returnt he one job in a list.
@@ -722,7 +723,7 @@ GLOBAL_PROTECT(jobban_keylist)
 
 	//Banning comes first
 	if (notbannedlist.len) //at least 1 unbanned job exists in joblist so we have stuff to ban.
-		switch (alert("Temporary Ban?",,"Yes","No", "Cancel"))
+		switch (tgui_alert(usr, "Temporary Ban?", , list("Yes", "No", "Cancel")))
 			if ("Yes")
 				if (!check_rights(R_MOD,0) && !check_rights(R_BAN, 0))
 					to_chat(usr, SPAN_WARNING("You Cannot issue temporary job-bans!"))
@@ -808,7 +809,7 @@ GLOBAL_PROTECT(jobban_keylist)
 			var/reason = jobban_isbanned(ckey, R)
 			if (!reason)
 				continue //skip if it isn't jobbanned anyway
-			switch (alert("Job: '[R]' Reason: '[reason]' Un-jobban?","Please Confirm","Yes","No"))
+			switch (tgui_alert(usr, "Job: '[R]' Reason: '[reason]' Un-jobban?", "Please Confirm", list("Yes", "No")))
 				if ("Yes")
 					ban_unban_log_save("[key_name(usr)] unjobbanned [ckey] from [R]")
 					log_admin("[key_name(usr)] unbanned [ckey] from [R]")

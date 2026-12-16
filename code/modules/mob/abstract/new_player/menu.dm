@@ -8,7 +8,7 @@
 	inventory_shown = FALSE
 	hotkey_ui_hidden = FALSE
 
-/datum/hud/proc/new_player_hud(var/ui_style='icons/mob/screen/white.dmi', var/ui_color = "#fffffe", var/ui_alpha = 255)
+/datum/hud/proc/new_player_hud(var/ui_style='icons/hud/mob/white.dmi', var/ui_color = "#fffffe", var/ui_alpha = 255)
 	SHOULD_NOT_SLEEP(TRUE)
 
 	adding = list()
@@ -138,9 +138,11 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player)
 			icon_state = pick(SSatlas.current_map.lobby_screens)
 		return
 
-	if(length(SSatlas.current_map.lobby_screens) >= 2)
+	var/num_lobby_screens = length(SSatlas.current_map.lobby_screens)
+
+	if(num_lobby_screens >= 2)
 		//Advance to the next icon
-		lobby_screen_index = max(++lobby_screen_index % length(SSatlas.current_map.lobby_screens), 1)
+		lobby_screen_index = (lobby_screen_index % num_lobby_screens) + 1
 
 		animate(src, alpha = 0, time = 1 SECOND)
 
@@ -204,7 +206,16 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 		animate(src, color = null, transform = null, time = 3, easing = CUBIC_EASING)
 	return ..()
 
-/atom/movable/screen/new_player/selection/Click()
+/atom/movable/screen/new_player/selection/Click(location, control, params)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	// The lobby map also forwards right-button input for the cursor.
+	var/list/modifiers = params2list(params)
+	if(modifiers[RIGHT_CLICK])
+		return
+	return on_select()
+
+/// Runs the action associated with this lobby button.
+/atom/movable/screen/new_player/selection/proc/on_select()
 	var/mob/abstract/new_player/player = hud.mymob
 	if(player && click_sound)
 		sound_to(player, click_sound)
@@ -223,7 +234,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	. = ..()
 	update_icon()
 
-/atom/movable/screen/new_player/selection/join_game/Click(location, control, params)
+/atom/movable/screen/new_player/selection/join_game/on_select()
 	var/mob/abstract/new_player/player = hud.mymob
 	if(SSticker.prevent_unready && player.ready)
 		tgui_alert(player, "You may not unready during Odyssey setup!", "Odyssey")
@@ -285,7 +296,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	screen_loc = "LEFT+0.1,CENTER-3"
 	icon_state = "manifest"
 
-/atom/movable/screen/new_player/selection/manifest/Click()
+/atom/movable/screen/new_player/selection/manifest/on_select()
 	. = ..()
 	var/mob/abstract/new_player/player = hud.mymob
 	if(SSticker.current_state < GAME_STATE_PLAYING)
@@ -304,7 +315,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	screen_loc = "LEFT+0.1,CENTER-4"
 	icon_state = "observe"
 
-/atom/movable/screen/new_player/selection/observe/Click()
+/atom/movable/screen/new_player/selection/observe/on_select()
 	var/mob/abstract/new_player/player = usr
 	sound_to(player, click_sound)
 	player.new_player_observe()
@@ -313,7 +324,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	if(!SSATOMS_IS_PROBABLY_DONE)
 		// Don't allow players to observe until initialization is more or less complete.
 		// Letting them join too early breaks things, they can wait.
-		alert(src, "Please wait, the map is not initialized yet.")
+		tgui_alert(src, "Please wait, the map is not initialized yet.")
 		return 0
 
 	if(!client)
@@ -321,7 +332,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	// Only display the warning if it's a /new/ new player,
 	// if they've died and gone back to menu they probably already know their respawn time (and it won't be reset anymore)
 	if(!get_death_time(CREW))
-		if(alert(src, "Are you sure you wish to observe? You will have to wait [GLOB.config.respawn_delay] minutes before being able to respawn.", "Player Setup", "Yes", "No") != "Yes")
+		if(tgui_alert(src, "Are you sure you wish to observe? You will have to wait [GLOB.config.respawn_delay] minutes before being able to respawn.", "Player Setup", list("Yes", "No")) != "Yes")
 			return FALSE
 
 	var/mob/abstract/ghost/observer/observer = new /mob/abstract/ghost/observer(null, src)
@@ -368,7 +379,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	icon_state = "setup"
 	screen_loc = "LEFT+0.1,CENTER-2"
 
-/atom/movable/screen/new_player/selection/settings/Click()
+/atom/movable/screen/new_player/selection/settings/on_select()
 	. = ..()
 	var/mob/abstract/new_player/player = hud.mymob
 	player.setupcharacter()
@@ -386,7 +397,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	icon_state = "changelog"
 	screen_loc = "LEFT+0.1,CENTER-5"
 
-/atom/movable/screen/new_player/selection/changelog/Click()
+/atom/movable/screen/new_player/selection/changelog/on_select()
 	. = ..()
 	var/mob/abstract/new_player/player = hud.mymob
 	player.client.changes()
@@ -401,21 +412,8 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	name = "Polls"
 	icon_state = "polls"
 	screen_loc = "LEFT+0.1,CENTER-6"
-	var/new_polls = FALSE
 
-/atom/movable/screen/new_player/selection/polls/Initialize()
-	. = ..()
-	if(establish_db_connection(GLOB.dbcon))
-		var/mob/M = hud.mymob
-		var/isadmin = M && M.client && M.client.holder
-		var/DBQuery/query = GLOB.dbcon.NewQuery("SELECT id FROM ss13_poll_question WHERE [(isadmin ? "" : "adminonly = false AND")] Now() BETWEEN starttime AND endtime AND id NOT IN (SELECT pollid FROM ss13_poll_vote WHERE ckey = \"[M.ckey]\") AND id NOT IN (SELECT pollid FROM ss13_poll_textreply WHERE ckey = \"[M.ckey]\")")
-		query.Execute()
-		var/newpoll = query.NextRow()
-
-		if(newpoll)
-			new_polls = TRUE
-
-/atom/movable/screen/new_player/selection/polls/Click()
+/atom/movable/screen/new_player/selection/polls/on_select()
 	var/mob/abstract/new_player/player = usr
 	sound_to(player, click_sound)
 	player.handle_player_polling()
@@ -431,15 +429,16 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	icon_state = "lore_summary"
 	screen_loc = "LEFT+0.1,CENTER-7"
 
-/atom/movable/screen/new_player/selection/lore_summary/Click()
+/atom/movable/screen/new_player/selection/lore_summary/on_select()
 	var/mob/abstract/new_player/player = usr
 	sound_to(player, click_sound)
 	player.show_lore_summary()
 
 /mob/abstract/new_player/proc/show_lore_summary()
-	if(GLOB.config.lore_summary)
+	var/lore = SSregistry.getValue(REGISTRY_LORE_SUMMARY, GLOB.config.lore_summary)
+	if(lore)
 		var/output = "<div align='center'><hr1><B>Welcome to the [station_name()]!</B></hr1><br>"
-		output += "<i>[GLOB.config.lore_summary]</i><hr>"
+		output += "<i>[lore]</i><hr>"
 		to_chat(src, output)
 
 /**
@@ -452,7 +451,7 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player/selection)
 	screen_loc = "LEFT+0.5,CENTER+42"
 	hud_arrow = null
 
-/atom/movable/screen/new_player/selection/server_logo/Click()
+/atom/movable/screen/new_player/selection/server_logo/on_select()
 	var/mob/abstract/new_player/player = usr
 	sound_to(player, click_sound)
 	if (GLOB.config.mainsiteurl)

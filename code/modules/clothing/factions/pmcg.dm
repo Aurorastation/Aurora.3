@@ -103,6 +103,8 @@
 	icon_state = "phalanx_med"
 	item_state = "phalanx_med"
 
+ABSTRACT_TYPE(/obj/item/clothing/under/rank/pmc)
+
 /obj/item/clothing/under/rank/pmc/vekatak_phalanx
 	name = "\improper Ve'katak Phalanx representative uniform"
 	desc = "A uniform used by the forces of the Ve'katak Phalanx, a Vaurca-run private military company. This one has ice blue shoulder stripes, identifying it as belonging to a Phalanx member that is representing the direct interests of the Phalanx and their immediate employers."
@@ -120,7 +122,7 @@
 
 /obj/item/clothing/under/rank/security/pmc/grupo_amapola
 	name = "Grupo Amapola uniform"
-	desc = "A uniform used by the forces of the Grupo Amapola, a private military company originating out of Mictlan. It is based off the old uniforms of the Mictlan Defense Force, a once-Solarian planetary guard, with red poppy patches on the back and right arm."
+	desc = "A uniform used by the forces of the Grupo Amapola, a private military company originating out of Mictlan. It is based off the old uniforms of the Mictlan Defense Force, a once-Solarian planetary guard, with red poppy patches on the back and arm."
 	desc_extended = "The Grupo Amapola's light green camo is taken from old uniforms of the Mictlan Defense Force, the same uniforms used by the insurgents known as the Samaritans. Many MDF service personnel defected to the Samaritans, and after the fighting between the Tau Ceti Armed Forces and Samaritans ended, the less scrupulous among their number now work for Grupo Amapola."
 	icon = 'icons/obj/item/clothing/department_uniforms/security.dmi'
 	icon_state = "amapola_ftg"
@@ -156,6 +158,10 @@
 	contained_sprite = TRUE
 	no_overheat = TRUE
 
+/obj/item/clothing/under/rank/security/pmc/kog/uniform/alt
+	icon_state = "kog_security_alt"
+	item_state = "kog_security_alt"
+
 /obj/item/clothing/under/rank/medical/pmc/kog/medical
 	name = "Kazarrhaldiye Operations Group medical uniform"
 	desc= "A uniform used by employees of Kazarrhaldiye Operations Group, a Tajaran mercenary company originating from Little Adhomai. The green accents identifies the wearer as a member of the KOG's medical corp, also known as Messa's Men."
@@ -164,7 +170,16 @@
 	item_state = "kog_medical"
 	contained_sprite = TRUE
 
-/obj/item/clothing/suit/storage/toggle/armor/kog/
+/obj/item/clothing/under/rank/medical/pmc/grupo_amapola
+	name = "Grupo Amapola uniform"
+	desc = "A uniform used by the forces of the Grupo Amapola, a private military company originating out of Mictlan. It is based off the old uniforms of the Mictlan Defense Force, a once-Solarian planetary guard, with red poppy patches on the back and arm."
+	desc_extended = "The Grupo Amapola's light green camo is taken from old uniforms of the Mictlan Defense Force, the same uniforms used by the insurgents known as the Samaritans. Many MDF service personnel defected to the Samaritans, and after the fighting between the Tau Ceti Armed Forces and Samaritans ended, the less scrupulous among their number now work for Grupo Amapola."
+	icon = 'icons/obj/item/clothing/department_uniforms/medical.dmi'
+	icon_state = "amapola_ftg"
+	item_state = "amapola_ftg"
+	contained_sprite = TRUE
+
+ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/armor/kog)
 	icon = 'icons/obj/item/clothing/department_uniforms/security.dmi'
 	contained_sprite = TRUE
 	opened = FALSE

@@ -23,7 +23,7 @@
 		user.bombing_core = 0
 		return
 
-	var/choice = alert("Really destroy core?", "Core self-destruct", "YES", "NO")
+	var/choice = tgui_alert(usr, "Really destroy core?", "Core self-destruct", list("YES", "NO"))
 	if(choice != "YES")
 		return
 
@@ -73,7 +73,7 @@
 		to_chat(user, SPAN_WARNING("You are dead!"))
 		return
 
-	var/obj/item/device/radio/radio = new/obj/item/device/radio()
+	var/obj/item/radio/radio = new/obj/item/radio()
 	var/datum/weakref/nuke
 	//Time control for the self destruct
 	//It works in 3 stages:
@@ -98,14 +98,14 @@
 		user.bombing_station = 0
 		return
 
-	var/choice = alert("Really destroy \the [SSatlas.current_map.station_name]?", "[SSatlas.current_map.station_short] self-destruct", "YES", "NO")
+	var/choice = tgui_alert(usr, "Really destroy \the [SSatlas.current_map.station_name]?", "[SSatlas.current_map.station_short] self-destruct", list("YES", "NO"))
 	if(choice != "YES")
 		return
 	if(!ability_prechecks(user, 0, 0))
 		return
 
 	//Lets find the first self destruct terminal
-	for(var/obj/machinery/nuclearbomb/station/N in SSmachinery.machinery)
+	for(var/obj/structure/machinery/nuclearbomb/station/N in SSmachinery.machinery)
 		nuke = WEAKREF(N)
 		continue
 
@@ -131,7 +131,7 @@
 
 	while(timer)
 		sleep(10)
-		var/obj/machinery/nuclearbomb/station/N = nuke.resolve()
+		var/obj/structure/machinery/nuclearbomb/station/N = nuke.resolve()
 		if(!user || !user.bombing_station || user.stat == DEAD || !N)
 			if(timer < stage2)
 				radio.autosay("Self-destruct sequence has been cancelled.", "[SSatlas.current_map.station_short] Authentication Control")

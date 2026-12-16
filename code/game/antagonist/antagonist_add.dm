@@ -1,6 +1,17 @@
 /datum/antagonist/proc/add_antagonist(var/datum/mind/player, var/ignore_role, var/do_not_equip, var/move_to_spawn, var/do_not_announce, var/preserve_appearance)
 	SHOULD_NOT_SLEEP(TRUE)
 
+	var/mob/player_mob = player?.get_player_mob()
+	if((flags & ANTAG_OVERRIDE_JOB) && isobserver(player_mob))
+		if(!can_become_antag(player, ignore_role))
+			return 0
+
+		player.assigned_role = null
+		player.role_alt_title = null
+		player.special_role = null
+		create_default(player_mob)
+		return TRUE
+
 	if(!add_antagonist_mind(player, ignore_role))
 		return 0
 
@@ -45,7 +56,7 @@
 	// Handle only adding a mind and not bothering with gear etc.
 	if(nonstandard_role_type)
 		faction_members |= player
-		to_chat(player.current, SPAN_DANGER("<font size=3>You are \a [nonstandard_role_type]!</font>"))
+		to_chat(player.current, SPAN_DANGER("<font size=5>You are \a [nonstandard_role_type]!</font>"))
 		player.special_role = nonstandard_role_type
 		if(nonstandard_role_msg)
 			to_chat(player.current, SPAN_NOTICE("[nonstandard_role_msg]"))
@@ -61,6 +72,8 @@
 	return 1
 
 /datum/antagonist/proc/remove_antagonist(var/datum/mind/player, var/show_message = TRUE, var/implanted)
+	SHOULD_CALL_PARENT(TRUE)
+
 	if(!istype(player))
 		return 0
 
@@ -112,7 +125,7 @@
 	new_log.SetSuccessCallback(CALLBACK(src, .proc/set_db_log_id))
 	new_log.SetFailCallback(CALLBACK(GLOBAL_PROC, /proc/qdel))
 
-	new_log.ExecuteNoSleep()
+	new_log.ExecuteNoSleep(TRUE) //Allow to execute before roundstarts for roundstart antags
 	return
 
 /datum/antagonist/proc/set_db_log_id(var/datum/db_query/new_log)
@@ -137,4 +150,4 @@
 		)
 	update_query.SetSuccessCallback(CALLBACK(src, .proc/set_db_log_id))
 	update_query.SetFailCallback(CALLBACK(GLOBAL_PROC, /proc/qdel))
-	update_query.ExecuteNoSleep()
+	update_query.ExecuteNoSleep(TRUE) //Shouldnt happen but still, in case it happens we want it to run before roundstart

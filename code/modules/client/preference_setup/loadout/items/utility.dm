@@ -1,7 +1,7 @@
 /datum/gear/utility
 	display_name = "clipboard"
 	path = /obj/item/clipboard
-	sort_category = "Utility"
+	misc_tags = list("Utility")
 
 /datum/gear/utility/briefcase
 	display_name = "briefcase selection"
@@ -25,7 +25,7 @@
 /datum/gear/utility/purse
 	display_name = "purse"
 	description = "A small, fashionable bag typically worn over the shoulder."
-	slot = slot_back
+	slot = slot_back_str
 	path = /obj/item/storage/backpack/satchel/pocketbook/purse
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
@@ -43,6 +43,12 @@
 	folders["yellow folder"] = /obj/item/folder/yellow
 	gear_tweaks += new /datum/gear_tweak/path(folders)
 
+/datum/gear/utility/colorable_folder
+	display_name = "colorable folder"
+	description = "Holds loose sheets of paper and is a bureaucrat's best friend."
+	path = /obj/item/folder/colorable
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
 /datum/gear/utility/journal
 	display_name = "journal"
 	description = "A journal, kind of like a folder, but bigger! And personal."
@@ -54,6 +60,12 @@
 	description = "A notepad for jotting down notes in meetings or interrogations."
 	path = /obj/item/journal/notepad/filled
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+
+/datum/gear/utility/stickynote
+	display_name = "sticky note pad"
+	description = "A pad full of sticky notes, to stick notes to places with."
+	path = /obj/item/stickynote_pad
+	flags = GEAR_HAS_COLOR_SELECTION
 
 /datum/gear/utility/fountainpen
 	display_name = "fountain pen selection"
@@ -72,7 +84,7 @@
 
 /datum/gear/utility/paicard
 	display_name = "personal AI device"
-	path = /obj/item/device/paicard
+	path = /obj/item/paicard
 
 /datum/gear/utility/classicwallet
 	display_name = "wallet"
@@ -96,19 +108,35 @@
 	path = 	/obj/item/storage/wallet/lanyard
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
+/datum/gear/utility/press_lanyard
+	display_name = "press lanyard"
+	path = /obj/item/storage/wallet/lanyard/press
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
+	allowed_roles = list("Corporate Reporter")
+
 /datum/gear/utility/recorder
 	display_name = "universal recorder"
-	path = /obj/item/device/taperecorder
+	path = /obj/item/taperecorder
 
 /datum/gear/utility/camera
 	display_name = "camera"
-	path = /obj/item/device/camera
+	path = /obj/item/camera
+
+/datum/gear/utility/digital_camera
+	display_name = "digital camera"
+	path = /obj/item/camera/digital
 
 /datum/gear/utility/himeo_kit
 	display_name = "himean voidsuit kit"
 	path = /obj/item/voidsuit_modkit/himeo
-	allowed_roles = list("Shaft Miner", "Operations Manager", "Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel", "Operations Personnel")
+	allowed_roles = list("Shaft Miner", "Operations Manager", "Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel", "Operations Personnel")
 	origin_restriction = list(/singleton/origin_item/origin/himeo, /singleton/origin_item/origin/ipc_himeo, /singleton/origin_item/origin/free_council)
+
+/datum/gear/utility/newgibson_voidsuit_kit
+	display_name = "new gibsonite voidsuit kit"
+	path = /obj/item/voidsuit_modkit/newgibson
+	allowed_roles = list("Shaft Miner", "Operations Manager", "Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel", "Operations Personnel")
+	origin_restriction = list(/singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel) //A New Gibsonite tajara origin will also need to be added here if/when one is made.
 
 // See the IPC-exclusive tab for the human variant.
 /datum/gear/utility/assunzione_kit
@@ -125,9 +153,11 @@
 
 /datum/gear/utility/business_card_holder
 	display_name = "business card holder"
-	description = "Comes in different materials."
+	description = "Comes in different materials, and with five customizable business cards."
 	path = /obj/item/storage/business_card_holder
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION
+	var/datum/gear_tweak/path/business_card/card_path_tweak
+	var/list/datum/gear_tweak/card_tweaks
 
 /datum/gear/utility/business_card_holder/New()
 	..()
@@ -138,14 +168,6 @@
 	holders["business card holder, plastic"] = /obj/item/storage/business_card_holder/plastic
 	gear_tweaks += new /datum/gear_tweak/path(holders)
 
-/datum/gear/utility/business_card
-	display_name = "business card"
-	description = "A selection of business cards." // I'm not smart enough to make it spawn inside the holders and carry over the text so we'll have to live with this
-	path = /obj/item/paper/business_card
-	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
-
-/datum/gear/utility/business_card/New()
-	..()
 	var/list/cards = list()
 	cards["paper business card, divided"] = /obj/item/paper/business_card
 	cards["paper business card, plain"] = /obj/item/paper/business_card/alt
@@ -155,8 +177,100 @@
 	cards["glass business card, grey flair"] = /obj/item/paper/business_card/glass/g
 	cards["glass business card, silver flair"] = /obj/item/paper/business_card/glass/s
 	cards["glass business card, white flair"] = /obj/item/paper/business_card/glass/w
-	gear_tweaks += new /datum/gear_tweak/path(cards)
-	gear_tweaks += new /datum/gear_tweak/paper_data()
+	card_path_tweak = new(cards)
+	var/datum/gear_tweak/color/business_card/card_color_tweak = new()
+	card_tweaks = list(
+		card_path_tweak,
+		card_color_tweak,
+		new /datum/gear_tweak/custom_name/business_card(),
+		new /datum/gear_tweak/custom_desc/business_card(),
+		new /datum/gear_tweak/paper_data/business_card(card_color_tweak)
+	)
+	gear_tweaks += card_tweaks
+
+/datum/gear/utility/business_card_holder/spawn_item(var/location, var/metadata, var/mob/living/carbon/human/H)
+	var/obj/item/storage/business_card_holder/holder = ..()
+	if(!istype(holder))
+		return holder
+
+	var/card_path_metadata = metadata["[card_path_tweak]"]
+	if(!card_path_metadata)
+		card_path_metadata = card_path_tweak.get_default()
+	var/card_path = card_path_tweak.get_card_path(card_path_metadata)
+	if(!card_path)
+		return holder
+
+	for(var/i = 1 to holder.storage_slots)
+		var/obj/item/paper/business_card/card = new card_path(holder)
+		for(var/datum/gear_tweak/card_tweak in card_tweaks)
+			if(card_tweak == card_path_tweak)
+				continue
+			var/card_metadata = metadata["[card_tweak]"]
+			if(!card_metadata)
+				card_metadata = card_tweak.get_default()
+			card_tweak.tweak_item(card, card_metadata, H)
+		card.update_icon()
+
+	holder.update_icon()
+	return holder
+
+/datum/gear_tweak/path/business_card
+
+/datum/gear_tweak/path/business_card/get_contents(var/metadata)
+	return "Card Type: [metadata]"
+
+/datum/gear_tweak/path/business_card/tweak_gear_data(var/metadata, var/datum/gear_data/gear_data)
+	return
+
+/datum/gear_tweak/path/business_card/proc/get_card_path(var/metadata)
+	if(metadata in valid_paths)
+		return valid_paths[metadata]
+	for(var/card_name in valid_paths)
+		if(valid_paths[card_name] == metadata)
+			return metadata
+
+/datum/gear_tweak/color/business_card/get_contents(var/metadata)
+	return "Card Color: [metadata]"
+
+/datum/gear_tweak/color/business_card/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
+	if(istype(I, /obj/item/paper/business_card))
+		return ..()
+
+/datum/gear_tweak/custom_name/business_card/get_contents(var/metadata)
+	return "Card Name: [metadata]"
+
+/datum/gear_tweak/custom_name/business_card/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
+	if(istype(I, /obj/item/paper/business_card))
+		return ..()
+
+/datum/gear_tweak/custom_desc/business_card/get_contents(var/metadata)
+	return "Card Description: [metadata]"
+
+/datum/gear_tweak/custom_desc/business_card/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
+	if(istype(I, /obj/item/paper/business_card))
+		return ..()
+
+/datum/gear_tweak/paper_data/business_card
+	var/datum/gear_tweak/color/business_card/card_color_tweak
+
+/datum/gear_tweak/paper_data/business_card/New(var/datum/gear_tweak/color/business_card/card_color_tweak)
+	..()
+	src.card_color_tweak = card_color_tweak
+
+/datum/gear_tweak/paper_data/business_card/get_preview_background_color(var/gear_path, var/list/all_metadata)
+	if(all_metadata && card_color_tweak)
+		var/background_color = all_metadata["[card_color_tweak]"]
+		if(background_color)
+			return background_color
+		return card_color_tweak.get_default()
+	return ..()
+
+/datum/gear_tweak/paper_data/business_card/get_contents(var/metadata)
+	return "Card [..()]"
+
+/datum/gear_tweak/paper_data/business_card/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
+	if(istype(I, /obj/item/paper/business_card))
+		return ..()
 
 /datum/gear/utility/paper
 	display_name = "colorable paper"
@@ -209,5 +323,6 @@
 	music_cartridges["Spacer Classics Vol. 1"] = /obj/item/music_cartridge/ss13
 	music_cartridges["Indulgence EP (X-Rock)"] = /obj/item/music_cartridge/xanu_rock
 	music_cartridges["Electro-Swing of Adhomai"] = /obj/item/music_cartridge/adhomai_swing
+	music_cartridges["Adhomai Vibes"] = /obj/item/music_cartridge/adhomai_vibes
 	music_cartridges["Europa: Best of the 50s"] = /obj/item/music_cartridge/europa_various
 	gear_tweaks += new /datum/gear_tweak/path(music_cartridges)

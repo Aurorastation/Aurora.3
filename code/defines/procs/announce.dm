@@ -17,17 +17,17 @@
 	newscast = do_newscast
 	print = do_print
 
-/datum/announcement/priority/New(var/do_log = TRUE, var/new_sound = 'sound/misc/announcements/notice.ogg', var/do_newscast = TRUE, var/do_print = FALSE)
+/datum/announcement/priority/New(var/do_log = TRUE, var/new_sound = 'sound/ai/announcements/notice.ogg', var/do_newscast = TRUE, var/do_print = FALSE)
 	..(do_log, new_sound, do_newscast, do_print)
 	title = "Priority Announcement"
 	announcement_type = "Priority Announcement"
 
-/datum/announcement/priority/command/New(var/do_log = TRUE, var/new_sound = 'sound/misc/announcements/notice.ogg', var/do_newscast = FALSE, var/do_print = FALSE)
+/datum/announcement/priority/command/New(var/do_log = TRUE, var/new_sound = 'sound/ai/announcements/notice.ogg', var/do_newscast = FALSE, var/do_print = FALSE)
 	..(do_log, new_sound, do_newscast, do_print)
 	title = "[SSatlas.current_map.boss_name] Update"
 	announcement_type = "[SSatlas.current_map.boss_name] Update"
 
-/datum/announcement/priority/security/New(var/do_log = TRUE, var/new_sound = 'sound/misc/announcements/notice.ogg', var/do_newscast = TRUE, var/do_print = FALSE)
+/datum/announcement/priority/security/New(var/do_log = TRUE, var/new_sound = 'sound/ai/announcements/notice.ogg', var/do_newscast = TRUE, var/do_print = FALSE)
 	..(do_log, new_sound, do_newscast, do_print)
 	title = "Security Announcement"
 	announcement_type = "Security Announcement"
@@ -37,6 +37,11 @@
 		return
 	var/message_title = length(new_title) ? new_title : title
 	var/message_sound = new_sound ? new_sound : sound
+	if(message_sound)
+		var/sound/queued_sound = sound(message_sound)
+		queued_sound.channel = CHANNEL_ANNOUNCEMENTS
+		queued_sound.wait = TRUE
+		message_sound = queued_sound
 
 	if(!msg_sanitized)
 		message = sanitize(message, extra = 0)
@@ -55,32 +60,36 @@
 				if(message_sound && !isdeaf(M) && (M.client?.prefs.sfx_toggles & ASFX_VOX))
 					sound_to(M, message_sound)
 
-	if(do_newscast && zlevels == SSatlas.current_map.contact_levels)
+	// Connected deck lists are built separately, so check coverage rather than list identity.
+	if(do_newscast && length(zlevels & SSatlas.current_map.contact_levels))
 		NewsCast(message, message_title)
 	if(do_print && zlevels == SSatlas.current_map.contact_levels)
 		post_comm_message(message_title, message)
 	Log(message, message_title)
 
 /datum/announcement/proc/FormMessage(var/message, var/message_title)
-	. = "<h2 class='alert'>[message_title]</h2>"
+	. = FONT_HUGE(SPAN_BOLD("[message_title]"))
 	. += "<br><span class='alert'>[message]</span>"
 	if (announcer)
 		. += "<br><span class='alert'> -[html_encode(announcer)]</span>"
+	. = EXAMINE_BLOCK_GREY(.)
 
 /datum/announcement/minor/FormMessage(var/message, var/message_title)
 	. = "<b>[message]</b>"
 
 /datum/announcement/priority/command/FormMessage(var/message, var/message_title)
-	. = "<h2 class='alert'>[SSatlas.current_map.boss_name] Update</h2>"
+	. = FONT_HUGE(SPAN_BOLD("[SSatlas.current_map.boss_name] Update<br>"))
 	if (message_title)
-		. += "<h3 class='alert'>[message_title]</h3>"
+		. += FONT_LARGE(SPAN_RED(SPAN_BOLD("[message_title]")))
 
 	. += "<br><span class='alert'>[message]</span><br>"
 	. += "<br>"
+	. = EXAMINE_BLOCK_BLUE(.)
 
 /datum/announcement/priority/security/FormMessage(var/message, var/message_title)
-	. = "<font size=4 color='red'>[message_title]</font>"
+	. = FONT_HUGE(SPAN_RED(SPAN_BOLD("[message_title]")))
 	. += "<br><span class='warning'>[message]</span>"
+	. = EXAMINE_BLOCK_RED(.)
 
 /datum/announcement/proc/NewsCast(message as text, message_title as text)
 	if(!newscast)
@@ -123,5 +132,5 @@
 			rank = character.mind.role_alt_title
 		AnnounceArrivalSimple(character.real_name, rank, join_message)
 
-/proc/AnnounceArrivalSimple(var/name, var/rank = "visitor", var/join_message = "has arrived on the [SSatlas.current_map.station_type]", var/new_sound = 'sound/misc/announcements/notice.ogg')
+/proc/AnnounceArrivalSimple(var/name, var/rank = "visitor", var/join_message = "has arrived on the [SSatlas.current_map.station_type]", var/new_sound = 'sound/ai/announcements/notice.ogg')
 	GLOB.global_announcer.autosay("[name], [rank], [join_message].", "Arrivals Announcer")

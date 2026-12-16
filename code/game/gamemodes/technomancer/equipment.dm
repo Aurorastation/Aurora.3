@@ -205,26 +205,24 @@
 	attack_verb = list("beaten", "smashed", "struck", "whacked")
 
 /obj/item/scepter/attack_self(mob/living/carbon/human/user)
-	var/obj/item/item_to_test = user.get_other_hand(src)
-	if(istype(item_to_test, /obj/item/spell))
-		var/obj/item/spell/S = item_to_test
+	var/obj/item/spell/S = user.get_held_type(/obj/item/spell)
+	if(S)
 		S.on_scepter_use_cast(user)
 
 /obj/item/scepter/afterattack(atom/target, mob/living/carbon/human/user, proximity_flag, click_parameters)
 	if(proximity_flag)
 		return ..()
-	var/obj/item/item_to_test = user.get_other_hand(src)
-	if(istype(item_to_test, /obj/item/spell))
-		var/obj/item/spell/S = item_to_test
+	var/obj/item/spell/S = user.get_held_type(/obj/item/spell)
+	if(S)
 		S.on_scepter_ranged_cast(target, user)
 
 /datum/technomancer/equipment/spyglass
 	name = "Spyglass"
 	desc = "A mundane spyglass, it may prove useful to those who wish to scout ahead, or fight from an extreme range."
 	cost = 100
-	obj_path = /obj/item/device/binoculars/spyglass
+	obj_path = /obj/item/binoculars/spyglass
 
-/obj/item/device/binoculars/spyglass
+/obj/item/binoculars/spyglass
 	name = "spyglass"
 	desc = "It's a hand-held telescope, useful for star-gazing, peeping, and recon."
 	icon_state = "spyglass"

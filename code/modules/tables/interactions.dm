@@ -1,6 +1,8 @@
 /obj/structure/table/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group || (height==0))
 		return TRUE
+	if(can_walk_onto_surface(mover))
+		return TRUE
 
 	if(mover?.movement_type & PHASING)
 		return TRUE
@@ -14,11 +16,21 @@
 			return 1
 	if(istype(mover, /obj/structure/closet/crate))
 		return TRUE
-	if(istype(mover) && mover.pass_flags & PASSTABLE)
-		return 1
-	if(locate(/obj/structure/table) in get_turf(mover))
-		return 1
-	return 0
+	if(mover?.throwing)
+		return TRUE
+
+	var/mob/living/carbon/human/human_mover = ishuman(mover) ? mover : null
+	if(mover?.pass_flags & PASSTABLE)
+		if(human_mover?.attempting_table_crawl && !can_crawl_under())
+			return FALSE
+		return TRUE
+
+	if(mover && locate(/obj/structure/table) in mover.loc)
+		if(human_mover && (human_mover.crawling_under_table || human_mover.attempting_table_crawl))
+			return can_crawl_under()
+		return TRUE
+
+	return FALSE
 
 //checks if projectile 'P' from turf 'from' can hit whatever is behind the table. Returns 1 if it can, 0 if bullet stops.
 /obj/structure/table/proc/check_cover(obj/projectile/P, turf/from)
@@ -45,10 +57,10 @@
 		if(prob(chance))
 			health -= P.damage/2
 			if (health > 0)
-				visible_message(SPAN_WARNING("[P] hits \the [src]!"))
+				visible_message(SPAN_WARNING("[P] hits \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 				return 0
 			else
-				visible_message(SPAN_WARNING("[src] breaks down!"))
+				visible_message(SPAN_WARNING("[src] breaks down!"), visible_message_flags = LOCAL_MESSAGE)
 				break_to_parts()
 				return 1
 	return 1
@@ -66,14 +78,64 @@
 /obj/structure/table/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
 
+	if(isliving(arrived))
+		var/mob/living/L = arrived
+		if(L.buckled_to)
+			return
+
 	if(ishuman(arrived))
 		var/mob/living/carbon/human/H = arrived
+		if((H.crawling_under_table || H.attempting_table_crawl) && can_crawl_under())
+			return
 		if(H.a_intent != I_HELP || H.m_intent == M_RUN)
 			INVOKE_ASYNC(src, PROC_REF(throw_things), H)
 		else if(H.is_diona() || H.species.get_bodytype() == BODYTYPE_IPC_INDUSTRIAL)
 			INVOKE_ASYNC(src, PROC_REF(throw_things), H)
 	else if((isliving(arrived) && !issmall(arrived)) || isslime(arrived))
 		INVOKE_ASYNC(src, PROC_REF(throw_things), arrived)
+
+/obj/structure/table/proc/rustle_from_crawler()
+	visible_message(SPAN_NOTICE("\The [src] rustles slightly."), blind_message = SPAN_NOTICE("You hear a faint rustling."), visible_message_flags = LOCAL_MESSAGE)
+	playsound(src, SFX_RUSTLE, 15, TRUE, -5)
+	var/list/rustling_atoms = list(src)
+	for(var/obj/item/item in get_turf(src))
+		if(!item.anchored && item.layer > BELOW_TABLE_LAYER)
+			rustling_atoms += item
+	for(var/atom/rustling_atom in rustling_atoms)
+		var/original_pixel_x = rustling_atom.pixel_x
+		// A slight side-to-side rustle, without changing the vertical offset.
+		animate(rustling_atom, pixel_x = original_pixel_x + 1, time = 0.1 SECOND, flags = ANIMATION_PARALLEL)
+		animate(pixel_x = original_pixel_x - 1, time = 0.1 SECOND)
+		animate(pixel_x = original_pixel_x, time = 0.1 SECOND)
+
+/obj/structure/table/proc/pull_crawler_out(mob/living/carbon/human/user, mob/living/carbon/human/target)
+	if(!istype(user) || !istype(target) || !target.crawling_under_table || get_turf(target) != get_turf(src))
+		return FALSE
+	if(!user.Adjacent(src))
+		return FALSE
+	if(locate(/obj/structure/table) in get_turf(user))
+		to_chat(user, SPAN_WARNING("You cannot pull someone out from under a table while standing on one yourself!"))
+		return TRUE
+	if(user.get_active_hand())
+		to_chat(user, SPAN_WARNING("You need an empty active hand to grab [target]."))
+		return TRUE
+	if(target.anchored || target.buckled_to)
+		to_chat(user, SPAN_WARNING("You cannot drag [target] out while [target.get_pronoun("he")] [target.get_pronoun("is")] secured in place."))
+		return TRUE
+	if(user.is_pacified())
+		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
+		return TRUE
+	if(!user.can_grab(target, user.get_target_zone()) || !target.can_be_grabbed(user, user.get_target_zone()))
+		return TRUE
+	var/obj/item/grab/grab = user.make_grab(target, /singleton/grab/normal/aggressive)
+	if(QDELETED(grab))
+		return TRUE
+	user.visible_message(
+		SPAN_WARNING("[user] reaches beneath \the [src] and pulls [target] out from under it!"),
+		SPAN_WARNING("You reach beneath \the [src] and pull [target] out from under it!")
+	)
+	target.forceMove(get_turf(user))
+	return TRUE
 
 /obj/structure/table/proc/throw_things(var/mob/living/user)
 	var/list/targets = list(get_step(src,dir),get_step(src,turn(dir, 45)),get_step(src,turn(dir, -45)))
@@ -97,40 +159,16 @@
 	throw_things()
 
 
-/obj/structure/table/do_climb(var/mob/living/user)
-	if (!can_climb(user))
-		return
+/obj/structure/table/get_surface_height()
+	return flipped == 1 ? 0 : ..()
 
-	user.visible_message(
-	SPAN_WARNING("[user] starts climbing onto \the [src]!"),
-	SPAN_WARNING("You start climbing onto \the [src]!")
-	)
-	LAZYADD(climbers, user)
-
-	if(!do_after(user, 2.5 SECONDS))
-		LAZYREMOVE(climbers, user)
-		return
-
-	if (!can_climb(user, post_climb_check=1))
-		LAZYREMOVE(climbers, user)
-		return
-
-	user.forceMove(get_turf(src))
-
-	if (get_turf(user) == get_turf(src))
-		user.visible_message(
-		SPAN_WARNING("[user] climbs onto \the [src]!"),
-		SPAN_WARNING("You climb onto \the [src]!")
-		)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(H.a_intent != I_HELP || H.m_intent == M_RUN)
-				throw_things(H)
-			else if(H.is_diona() || H.species.get_bodytype() == BODYTYPE_IPC_INDUSTRIAL)
-				throw_things(H)
-		else if(!issmall(user) || isslime(user))
-			throw_things(user)
-	LAZYREMOVE(climbers, user)
+/obj/structure/table/on_climbed(mob/living/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/human = user
+		if(human.a_intent != I_HELP || human.m_intent == M_RUN || human.is_diona() || human.species.get_bodytype() == BODYTYPE_IPC_INDUSTRIAL)
+			throw_things(human)
+	else if(!issmall(user) || isslime(user))
+		throw_things(user)
 
 /obj/structure/table/mouse_drop_receive(atom/dropped, mob/user, params)
 	var/obj/item/stack/material/what = dropped
@@ -167,6 +205,10 @@
 	if(ishuman(user))
 		if(!use_check_and_message(user))
 			var/mob/living/carbon/human/H = user
+			if(H.a_intent == I_GRAB)
+				for(var/mob/living/carbon/human/hidden in get_turf(src))
+					if(hidden.crawling_under_table && pull_crawler_out(H, hidden))
+						return TRUE
 			if((H.zone_sel.selecting in list(BP_R_HAND, BP_L_HAND)))
 				if(H.last_special + 1 SECOND < world.time)
 					H.last_special = world.time
@@ -196,50 +238,12 @@
 	if (!attacking_item)
 		return
 
-	// Handle harm intent grabbing/tabling.
-	if(istype(attacking_item, /obj/item/grab) && get_dist(src,user)<2)
-		var/obj/item/grab/G = attacking_item
-		if(istype(G.affecting, /mob/living))
-			var/mob/living/M = G.affecting
-			var/obj/occupied = turf_is_crowded()
-			if(occupied)
-				to_chat(user, SPAN_DANGER("There's \a [occupied] in the way."))
-				return
-			if(!user.Adjacent(M))
-				return
-			if(G.state > GRAB_AGGRESSIVE && world.time >= G.last_action + UPGRADE_COOLDOWN)
-				if(user.a_intent == I_HURT)
-					var/blocked = M.get_blocked_ratio(BP_HEAD, DAMAGE_BRUTE, damage = 8)
-					if (prob(30 * (1 - blocked)))
-						M.Weaken(5)
-					M.apply_damage(8, DAMAGE_BRUTE, BP_HEAD)
-					visible_message(SPAN_DANGER("[G.assailant] slams [G.affecting]'s face against \the [src]!"))
-					if(material)
-						playsound(loc, material.tableslam_noise, 50, 1)
-					else
-						playsound(loc, 'sound/weapons/tablehit1.ogg', 50, 1)
-					// Shards. Extra damage, plus potentially the fact YOU LITERALLY HAVE A PIECE OF GLASS/METAL/WHATEVER IN YOUR FACE
-					var/sanity_counter = 0
-					for(var/obj/item/material/shard/S in get_turf(src))
-						if(prob(50))
-							M.visible_message(SPAN_DANGER("\The [S] slices [M]'s face messily!"),
-												SPAN_DANGER("\The [S] slices your face messily!"))
-							M.apply_damage(10, DAMAGE_BRUTE, BP_HEAD)
-							sanity_counter++
-						if(sanity_counter >= 3)
-							break
-					G.last_action = world.time
-				else
-					G.affecting.forceMove(src.loc)
-					G.affecting.Weaken(rand(2,4))
-					visible_message(SPAN_DANGER("[G.assailant] puts [G.affecting] on \the [src]."))
-					qdel(attacking_item)
-				return
-			else
-				to_chat(user, SPAN_WARNING("You need a better grip to do that!"))
-				return
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return
 
-	if(reinforced && attacking_item.isscrewdriver())
+	if(reinforced && attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		remove_reinforced(attacking_item, user)
 		if(!reinforced)
 			update_desc()
@@ -247,7 +251,7 @@
 			update_material()
 		return 1
 
-	if(carpeted && attacking_item.iscrowbar())
+	if(carpeted && attacking_item.tool_behaviour == TOOL_CROWBAR)
 		user.visible_message(SPAN_NOTICE("\The [user] removes the carpet from \the [src]."),
 								SPAN_NOTICE("You remove the carpet from \the [src]."))
 		new /obj/item/stack/tile/carpet(loc)
@@ -266,7 +270,7 @@
 		else
 			to_chat(user, SPAN_WARNING("You don't have enough carpet!"))
 
-	if(!reinforced && !carpeted && material && (attacking_item.iswrench() || istype(attacking_item, /obj/item/gun/energy/plasmacutter)))
+	if(!reinforced && !carpeted && material && (attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/gun/energy/plasmacutter)))
 		remove_material(attacking_item, user)
 		if(!material)
 			update_connections(1)
@@ -277,11 +281,11 @@
 			update_material()
 		return 1
 
-	if(!carpeted && !reinforced && !material && (attacking_item.iswrench() || istype(attacking_item, /obj/item/gun/energy/plasmacutter)))
+	if(!carpeted && !reinforced && !material && (attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/gun/energy/plasmacutter)))
 		dismantle(attacking_item, user)
 		return 1
 
-	if(health < maxhealth && attacking_item.iswelder())
+	if(health < maxhealth && attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/F = attacking_item
 		if(F.welding)
 			to_chat(user, SPAN_NOTICE("You begin reparing damage to \the [src]."))
@@ -311,7 +315,7 @@
 		var/obj/item/melee/energy/blade/blade = attacking_item
 		blade.spark_system.queue()
 		playsound(src.loc, 'sound/weapons/blade.ogg', 50, 1)
-		playsound(src.loc, /singleton/sound_category/spark_sound, 50, 1)
+		playsound(src.loc, SFX_SPARKS, 50, 1)
 		user.visible_message(SPAN_DANGER("\The [src] was sliced apart by [user]!"))
 		break_to_parts()
 		return
@@ -321,30 +325,40 @@
 		return
 
 
-	if(attacking_item.ishammer() && user.a_intent != I_HURT)
-		var/obj/item/I = usr.get_inactive_hand()
-		if(I && istype(I, /obj/item/stack))
-			var/obj/item/stack/D = I
-			if(D.get_material_name() != material.name)
-				return ..()
-			if(health < maxhealth)
-				if(D.get_amount() < 1)
-					to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
-					return
-				user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
-				if(do_after(user, 2 SECONDS) && health < maxhealth)
-					if(D.use(1))
-						health = maxhealth
-						visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."))
+	if(attacking_item.tool_behaviour == TOOL_HAMMER && user.a_intent != I_HURT)
+		for(var/obj/item/I in user.get_inactive_held_items())
+			if(I && istype(I, /obj/item/stack))
+				var/obj/item/stack/D = I
+				if(D.get_material() != material)
+					return ..()
+				if(health < maxhealth)
+					if(D.get_amount() < 1)
+						to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
+						return
+					user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
+					if(do_after(user, 2 SECONDS) && health < maxhealth)
+						if(D.use(1))
+							health = maxhealth
+							visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+				return
 
-	if(!attacking_item.dropsafety())
-		return
+	place_item(attacking_item, user, params)
 
-	// Placing stuff on tables
-	if(user.unEquip(attacking_item, 0, loc)) //Loc is intentional here so we don't forceMove() items into oblivion
-		user.make_item_drop_sound(attacking_item)
-		auto_align(attacking_item, params)
-		return
+/// Shared placement for ordinary hands and carry-only grips, without tool interactions.
+/obj/structure/table/proc/place_item(obj/item/item, mob/user, params)
+	if(QDELETED(item) || !user || user.get_active_hand() != item || !user.Adjacent(src))
+		return FALSE
+	if(can_plate && !material)
+		to_chat(user, SPAN_WARNING("There's nothing to put \the [item] on! Try adding plating to \the [src] first."))
+		return FALSE
+	if(!item.dropsafety())
+		return FALSE
+	user.face_atom(src, TRUE)
+	if(user.unEquip(item, 0, loc)) // Items belong on the surface's turf, not inside the table.
+		user.make_item_drop_sound(item)
+		auto_align(item, params)
+		return TRUE
+	return FALSE
 
 /// Amount of cells per row/column in grid
 #define CELLS 8
@@ -370,32 +384,41 @@ Note: This proc can be overwritten to allow for different types of auto-alignmen
 
 	if(!W.center_of_mass)
 		W.randpixel_xy()
-		W.layer = initial(W.layer) + ((32 - W.pixel_y) / 1000)
-		return TRUE
+	else if(!W.align_to_grid(click_parameters, animate))
+		return FALSE
+	W.layer = initial(W.layer) + ((32 - W.pixel_y) / 1000)
+	return TRUE
 
+/// Position this item's center of mass on the same grid used for table placement.
+/obj/item/proc/align_to_grid(click_parameters, animate = FALSE)
 	if(!click_parameters)
 		return FALSE
 
 	var/list/mouse_control = mouse_safe_xy(click_parameters)
-	var/mouse_x = mouse_control["icon-x"]
-	var/mouse_y = mouse_control["icon-y"]
+	var/mouse_x = mouse_control[ICON_X]
+	var/mouse_y = mouse_control[ICON_Y]
+	if(!isnum(mouse_x) || !isnum(mouse_y))
+		return FALSE
 
-	if(isnum(mouse_x) && isnum(mouse_y))
-		var/cell_x = max(0, min(CELLS-1, round(mouse_x/CELLSIZE)))
-		var/cell_y = max(0, min(CELLS-1, round(mouse_y/CELLSIZE)))
-
-		var/target_x = (CELLSIZE * (cell_x + 0.5)) - W.center_of_mass["x"]
-		var/target_y = (CELLSIZE * (cell_y + 0.5)) - W.center_of_mass["y"]
-		if(animate)
-			var/dist_x = abs(W.pixel_x - target_x)
-			var/dist_y = abs(W.pixel_y - target_y)
-			var/dist = sqrt((dist_x*dist_x)+(dist_y*dist_y))
-			animate(W, pixel_x=target_x, pixel_y=target_y,time=dist*0.5)
-		else
-			W.pixel_x = target_x
-			W.pixel_y = target_y
-		W.layer = initial(W.layer) + ((32 - W.pixel_y) / 1000)
-		return TRUE
+	var/center_x = LAZYACCESS(center_of_mass, "x")
+	var/center_y = LAZYACCESS(center_of_mass, "y")
+	if(!isnum(center_x))
+		center_x = ICON_SIZE_X / 2
+	if(!isnum(center_y))
+		center_y = ICON_SIZE_Y / 2
+	var/cell_x = clamp(round(mouse_x / CELLSIZE), 0, CELLS - 1)
+	var/cell_y = clamp(round(mouse_y / CELLSIZE), 0, CELLS - 1)
+	var/target_x = (CELLSIZE * (cell_x + 0.5)) - center_x
+	var/target_y = (CELLSIZE * (cell_y + 0.5)) - center_y
+	if(animate)
+		var/dist_x = abs(pixel_x - target_x)
+		var/dist_y = abs(pixel_y - target_y)
+		var/dist = sqrt((dist_x * dist_x) + (dist_y * dist_y))
+		animate(src, pixel_x = target_x, pixel_y = target_y, time = dist * 0.5)
+	else
+		pixel_x = target_x
+		pixel_y = target_y
+	return TRUE
 
 #undef CELLS
 #undef CELLSIZE

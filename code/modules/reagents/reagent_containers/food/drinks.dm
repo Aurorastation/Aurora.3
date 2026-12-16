@@ -278,10 +278,10 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 		var/cap_chance = is_psi_apex_or_higher ? 50 : 10
 		if(prob(upright_chance)) // landed upright in some way
 			if(prob(cap_chance)) // landed upright on ITS CAP (1% chance)
-				src.visible_message(SPAN_NOTICE("\The [src] lands upright on its cap!"))
+				src.visible_message(SPAN_NOTICE("\The [src] lands upright on its cap!"), visible_message_flags = LOCAL_MESSAGE)
 				animate(src, transform = matrix(prob(50)? 180 : -180, MATRIX_ROTATE), time = 3, loop = 0)
 			else
-				src.visible_message(SPAN_NOTICE("\The [src] lands upright!"))
+				src.visible_message(SPAN_NOTICE("\The [src] lands upright!"), visible_message_flags = LOCAL_MESSAGE)
 		else // landed on it's side
 			animate(src, transform = matrix(prob(50)? 90 : -90, MATRIX_ROTATE), time = 3, loop = 0)
 
@@ -335,8 +335,12 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	. += "Order: [details["Order"]]"
 	. += "For: [details["Customer"]]"
 
+/obj/item/reagent_containers/food/drinks/takeaway_cup_idris/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Characters with high bartending skill can click on a drink with a spoon to stir it, improving the quality of the drink and the morale boost it provides."
+
 /obj/item/reagent_containers/food/drinks/takeaway_cup_idris/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.ispen() && !use_check_and_message(user))
+	if(attacking_item.tool_behaviour == TOOL_PEN && !use_check_and_message(user))
 		var/choice = tgui_input_list(user, "Which detail do you want to edit?", "Detail Editor", list("Customer", "Order"))
 		switch(choice)
 			if("Customer")
@@ -344,6 +348,14 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 			if("Order")
 				details["Order"] = tgui_input_text(user, "What is the ordered drink?", "Enter Ordered Drink")
 		return
+	if(istype(attacking_item, /obj/item/material/kitchen/utensil/spoon))
+		var/datum/component/skill/bartending/bar_skill = user.GetComponent(BARTENDING_SKILL_COMPONENT)
+		if (bar_skill)
+			var/drink_moodlet_value = 5 * bar_skill.skill_level
+			var/drink_quality = rand(1, 20) + 3 * bar_skill.skill_level
+			if (!isnull(drink_moodlet_value))
+				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
+				src.LoadComponent(/datum/component/drink_moodlet_provider, drink_moodlet_value, FALSE, drink_quality)
 	return ..()
 
 //////////////////////////drinkingglass and shaker//
@@ -368,6 +380,9 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	var/twisted = FALSE
 	var/obj/item/shaker_top/top
 	var/obj/item/reagent_containers/food/drinks/shaker_cup/cap
+	var/drink_quality = null
+	var/drink_moodlet_value = null
+	var/moodlet_value_per_bartending_rank = 5
 
 /obj/item/reagent_containers/food/drinks/shaker/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -414,11 +429,14 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 /obj/item/reagent_containers/food/drinks/shaker/attack_self(mob/user)
 	if(!twisted)
 		if(cap)
+			if(!user.get_empty_hand_slot())
+				to_chat(user, SPAN_NOTICE("You need a free hand to take off \the [src]'s [cap]!"))
+				return
 			to_chat(user, SPAN_NOTICE("You remove \the [src]'s [cap]."))
-			user.put_in_hands(cap)
+			user.put_in_inactive_hand(cap)
 			atom_flags |= ATOM_FLAG_OPEN_CONTAINER
 			cap = null
-			playsound(src.loc, /singleton/sound_category/shaker_lid_off, 50, 1)
+			playsound(src.loc, SFX_SHAKER_LID_OFF, 50, 1)
 			update_icon()
 			return
 		if(top)
@@ -428,7 +446,17 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 		return
 	if(last_shake <= world.time - 10) //Spam limiter.
 		last_shake = world.time
-		playsound(src.loc, /singleton/sound_category/shaker_shaking, 50, 1)
+		playsound(src.loc, SFX_SHAKER_SHAKING, 50, 1)
+
+		/**
+					------------	Bartender Skill Handling	------------
+		 */
+		var/datum/component/skill/bartending/bar_skill = user.GetComponent(BARTENDING_SKILL_COMPONENT)
+		if (bar_skill)
+			drink_moodlet_value = moodlet_value_per_bartending_rank * bar_skill.skill_level
+			if (isnull(drink_quality))
+				drink_quality = rand(1, 20) + 3 * bar_skill.skill_level
+
 	src.add_fingerprint(user)
 	return
 
@@ -448,7 +476,7 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 		user.drop_from_inventory(attacking_item, src)
 		atom_flags ^= ATOM_FLAG_OPEN_CONTAINER
 		cap = attacking_item
-		playsound(src.loc, /singleton/sound_category/shaker_lid_off, 50, 1)
+		playsound(src.loc, SFX_SHAKER_LID_OFF, 50, 1)
 		update_icon()
 		return TRUE
 	if(istype(attacking_item, /obj/item/shaker_top))
@@ -459,12 +487,20 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 		amount_per_transfer_from_this = 10
 		user.drop_from_inventory(attacking_item, src)
 		top = attacking_item
-		playsound(src.loc, /singleton/sound_category/shaker_lid_off, 50, 1)
+		playsound(src.loc, SFX_SHAKER_LID_OFF, 50, 1)
 		update_icon()
 		return TRUE
 	return ..()
 
-/obj/item/reagent_containers/food/drinks/shaker/on_pour()
+/obj/item/reagent_containers/food/drinks/shaker/on_pour(atom/target)
+	if (!isnull(drink_moodlet_value))
+		target.LoadComponent(/datum/component/drink_moodlet_provider, drink_moodlet_value, FALSE, drink_quality)
+
+	// Bartender has finished pouring a drink, prepare the shaker to make the next one.
+	if (!reagents.total_volume)
+		drink_quality = null
+		drink_moodlet_value = null
+
 	if(!top)
 		playsound(src, 'sound/effects/pour_big.ogg', 50, 1)
 		return
@@ -497,7 +533,7 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	amount_per_transfer_from_this = 120
 	usr.put_in_hands(top)
 	top = null
-	playsound(src.loc, /singleton/sound_category/shaker_lid_off, 50, 1)
+	playsound(src.loc, SFX_SHAKER_LID_OFF, 50, 1)
 	update_icon()
 
 /obj/item/shaker_top

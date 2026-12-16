@@ -1,4 +1,4 @@
-/obj/item/gun/projectile/shotgun
+ABSTRACT_TYPE(/obj/item/gun/projectile/shotgun)
 	name = "strange shotgun"
 	desc = DESC_PARENT
 	accuracy = -1
@@ -6,6 +6,8 @@
 	var/can_sawoff = FALSE
 	var/sawnoff_workmsg
 	var/sawing_in_progress = FALSE
+	drop_sound = 'sound/items/drop/shotgun.ogg'
+	pickup_sound = 'sound/items/pickup/shotgun.ogg'
 
 /obj/item/gun/projectile/shotgun/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -25,7 +27,7 @@
 		to_chat(user, SPAN_NOTICE("You begin to [sawnoff_workmsg] of \the [src]."))
 		if(loaded.len)
 			for(var/i in 1 to max_shells)
-				Fire(user, user)	//will this work? //it will. we call it twice, for twice the FUN
+				fire_gun(user, user)	//will this work? //it will. we call it twice, for twice the FUN
 			user.visible_message(SPAN_DANGER("\The [src] goes off!"),
 									SPAN_DANGER("\The [src] goes off in your face!"))
 
@@ -48,7 +50,7 @@
 /obj/item/gun/projectile/shotgun/pump
 	name = "pump shotgun"
 	desc = "An ubiquitous unbranded shotgun. Useful for sweeping alleys."
-	icon = 'icons/obj/guns/shotgun.dmi'
+	icon = 'icons/obj/guns/faction/frontier/shotgun.dmi'
 	icon_state = "shotgun"
 	item_state = "shotgun"
 	max_shells = 7 // max of 8
@@ -63,10 +65,11 @@
 	handle_casings = HOLD_CASINGS
 	fire_sound = 'sound/weapons/gunshot/gunshot_shotgun2.ogg'
 	is_wieldable = TRUE
-	var/rack_sound = /singleton/sound_category/shotgun_pump
-	var/rack_verb = "pump"
+	var/rack_sound = SFX_PUMP_SHOTGUN
+	var/cycle_cue = "*pump*"
 	///Whether the item icon has a cycling animation
 	var/cycle_anim = TRUE
+	has_unique_gun_action = TRUE
 
 /obj/item/gun/projectile/shotgun/pump/handle_maptext()
 	var/ammo = length(loaded)
@@ -75,7 +78,7 @@
 	else
 		maptext_x = 16
 	var/ammo_display = "[ammo]+[chambered?.BB ? "1" : "0"]"
-	maptext = "<span style=\"font-family: 'Small Fonts'; -dm-text-outline: 1 black; font-size: 7px;\">[ammo_display]</span>"
+	maptext = MAPTEXT_TINY_UNICODE("[ammo_display]")
 
 /obj/item/gun/projectile/shotgun/pump/consume_next_projectile()
 	if(chambered)
@@ -84,21 +87,42 @@
 
 /obj/item/gun/projectile/shotgun/pump/unique_action(mob/living/user)
 	if(jam_num)
-		to_chat(user, SPAN_WARNING("\The [src] is jammed!"))
+		balloon_alert(user, "jammed!")
 		return
 	pump(user)
 
+/obj/item/gun/projectile/shotgun/pump/eject(mob/user)
+	if(ammo_magazine)
+		return ..()
+	if(!get_turf(src))
+		return
+
+	var/obj/item/ammo_casing/ejected_round = chambered
+	if(ejected_round)
+		chambered = null
+		loaded -= ejected_round
+	else if(length(loaded))
+		ejected_round = loaded[loaded.len]
+		loaded.len--
+	else
+		balloon_alert(user, "already empty!")
+		return
+
+	user.put_in_hands(ejected_round)
+	balloon_alert_to_viewers("casing ejected!")
+	update_maptext()
+	update_icon()
+
 /obj/item/gun/projectile/shotgun/pump/proc/pump(mob/M)
+	var/turf/drop_turf = get_turf(src)
+	if(!drop_turf)
+		return
 	playsound(M, rack_sound, 60, FALSE)
-	to_chat(M, SPAN_NOTICE("You [rack_verb] \the [src]!"))
+	balloon_alert_to_viewers(cycle_cue)
 	if(cycle_anim)
 		flick("[icon_state]-cycling", src)
 
-	if(chambered)//We have a shell in the chamber
-		chambered.forceMove(get_turf(src)) //Eject casing
-		playsound(src.loc, chambered.drop_sound, DROP_SOUND_VOLUME, FALSE, required_asfx_toggles = ASFX_DROPSOUND)
-		chambered = null
-
+	eject_chambered_casing(M, drop_turf)
 	handle_pump_loading()
 
 	update_maptext()
@@ -114,9 +138,9 @@
 	ammo_type = null
 
 /obj/item/gun/projectile/shotgun/pump/combat
-	name = "combat shotgun"
+	name = "\improper KS-40 combat shotgun"
 	desc = "Built for close quarters combat, the Hephaestus Industries KS-40 is widely regarded as a weapon of choice for repelling boarders."
-	icon = 'icons/obj/guns/cshotgun.dmi'
+	icon = 'icons/obj/guns/faction/hephaestus_industries/cshotgun.dmi'
 	icon_state = "cshotgun"
 	item_state = "cshotgun"
 	origin_tech = list(TECH_COMBAT = 5, TECH_MATERIAL = 2)
@@ -127,9 +151,9 @@
 	cycle_anim = FALSE
 
 /obj/item/gun/projectile/shotgun/pump/combat/sol
-	name = "solarian combat shotgun"
+	name = "\improper M63 combat shotgun"
 	desc = "A compact combat shotgun manufactured by Zavodskoi Interstellar for the Solarian Armed Forces, the M63 is most frequently employed by assaulters fighting in close-quarters environments, though it is also uncommonly used as a defensive weapon by Navy crewmen. Chambered in 12 gauge."
-	icon = 'icons/obj/guns/sol_shotgun.dmi'
+	icon = 'icons/obj/guns/faction/sol_alliance/sol_shotgun.dmi'
 	icon_state = "malella"
 	item_state = "malella"
 	origin_tech = list(TECH_COMBAT = 6, TECH_MATERIAL = 3, TECH_ILLEGAL = 2)
@@ -158,6 +182,7 @@
 	ammo_type = /obj/item/ammo_casing/shotgun/beanbag
 	fire_sound = 'sound/weapons/gunshot/gunshot_shotgun2.ogg'
 	fire_delay = ROF_INTERMEDIATE
+	has_unique_gun_action = TRUE
 
 	burst_delay = 0
 	firemodes = list(
@@ -167,9 +192,6 @@
 
 	can_sawoff = TRUE
 	sawnoff_workmsg = "shorten the barrel"
-
-/obj/item/gun/projectile/shotgun/doublebarrel/unique_action(mob/user)
-	unload_ammo(user, TRUE)
 
 /obj/item/gun/projectile/shotgun/doublebarrel/AltClick(mob/user)
 	if(Adjacent(user))
@@ -185,7 +207,7 @@
 	desc = "A double-barreled shotgun meant to fire signal flash shells."
 	ammo_type = /obj/item/ammo_casing/shotgun/flash
 
-/obj/item/gun/projectile/shotgun/doublebarrel/unload_ammo(user, allow_dump)
+/obj/item/gun/projectile/shotgun/doublebarrel/unload_ammo(mob/user, allow_dump = TRUE, drop_mag = FALSE)
 	..(user, allow_dump=1)
 
 /obj/item/gun/projectile/shotgun/doublebarrel/saw_off(mob/user, obj/item/tool)
@@ -216,11 +238,11 @@
 	force = 11
 
 /obj/item/gun/projectile/shotgun/doublebarrel/nitro
-	name = "gauss express rifle"
+	name = "\improper Pattern Nine gauss express rifle"
 	desc = "A Galatean nitro express rifle. Loaded with tungsten slugs."
 	desc_extended = "While Galatea almost universally uses lasers for their weapons, gauss weapons see some use in the hands of expeditionary forces and military specialist units. The Pattern Nine is a single-barrel, double-shot \
 	rifle designed for intermediate range anti-infantry specialists just as much as it is for Tsukuyomian game wardens."
-	icon = 'icons/obj/guns/galatea_nitro.dmi'
+	icon = 'icons/obj/guns/faction/galatean_technocracy/galatea_nitro.dmi'
 	icon_state = "nitrorifle"
 	item_state = "nitrorifle"
 	//SPEEDLOADER because rapid unloading.
@@ -237,7 +259,7 @@
 	caliber = "gauss"
 	origin_tech = list(TECH_COMBAT = 3, TECH_MATERIAL = 1)
 	ammo_type = /obj/item/ammo_casing/gauss
-	fire_sound = /singleton/sound_category/gauss_fire_sound
+	fire_sound = SFX_SHOOT_GAUSS
 	fire_delay = ROF_INTERMEDIATE
 
 	can_sawoff = FALSE
@@ -245,7 +267,7 @@
 /obj/item/gun/projectile/shotgun/foldable
 	name = "foldable shotgun"
 	desc = "A single-shot shotgun that can be folded for easy concealment."
-	icon = 'icons/obj/guns/overunder.dmi'
+	icon = 'icons/obj/guns/faction/frontier/overunder.dmi'
 	icon_state = "overunder"
 	item_state = "overunder"
 	accuracy = 0
@@ -258,6 +280,7 @@
 	fire_sound = 'sound/weapons/gunshot/gunshot_shotgun2.ogg'
 	origin_tech = list(TECH_COMBAT = 3, TECH_MATERIAL = 2, TECH_ILLEGAL = 2)
 	var/folded = TRUE
+	has_unique_gun_action = TRUE
 
 /obj/item/gun/projectile/shotgun/foldable/update_icon()
 	if(folded)
@@ -295,6 +318,7 @@
 	desc = "A polaroid camera"
 	icon = 'icons/obj/guns/cameragun.dmi'
 	icon_state = "cameragun"
+	persistent_chamber = FALSE // The action button deploys the disguised gun.
 	item_state = "cameragun"
 	slot_flags = SLOT_BELT
 	w_class = WEIGHT_CLASS_NORMAL
@@ -316,7 +340,7 @@
 	name = "wall gun"
 	desc = "A small yet powerful shotgun of Unathi make."
 	desc_extended = "The Moghesian wall gun, a classic Hegemonic weapon that saw plenty of service before and during the Contact War. This small-sized, break-action shotgun manages to pack a serious punch despite being barely larger than a pistol, however, it comes at the cost of extremely limited capacity. The wall gun is still produced and distributed nowadays, generally given to vehicle and ship crews and law enforcers."
-	icon = 'icons/obj/guns/unathi_ballistics.dmi'
+	icon = 'icons/obj/guns/faction/izweski_hegemony/unathi_ballistics.dmi'
 	icon_state = "wallgun"
 	item_state = "wallgun"
 	accuracy = 0
@@ -333,6 +357,7 @@
 	handle_casings = HOLD_CASINGS
 	///Whether the shotgun's chamber is open
 	var/open = FALSE
+	has_unique_gun_action = TRUE
 
 /obj/item/gun/projectile/shotgun/wallgun/update_icon()
 	if(open)
@@ -349,7 +374,7 @@
 		open = FALSE
 		update_icon()
 
-/obj/item/gun/projectile/shotgun/wallgun/unload_ammo(user, allow_dump)
+/obj/item/gun/projectile/shotgun/wallgun/unload_ammo(mob/user, allow_dump = TRUE, drop_mag = FALSE)
 	if(open)
 		..(user, allow_dump=1)
 
@@ -359,7 +384,7 @@
 		return
 	..()
 
-/obj/item/gun/projectile/shotgun/wallgun/handle_post_fire(mob/user)
+/obj/item/gun/projectile/shotgun/wallgun/post_fire(mob/user)
 	..()
 	if(wielded)
 		return
@@ -371,10 +396,5 @@
 				H.drop_item(src)
 				src.throw_at(get_edge_target_turf(src, REVERSE_DIR(H.dir)), 4, 4)
 
-				var/obj/item/organ/external/LH = H.get_organ(BP_L_HAND)
-				var/obj/item/organ/external/RH = H.get_organ(BP_R_HAND)
-
-				if(H.hand)
-					LH.take_damage(30)
-				else
-					RH.take_damage(30)
+				var/obj/item/organ/external/hand = H.get_active_hand_organ()
+				hand.take_damage(30)

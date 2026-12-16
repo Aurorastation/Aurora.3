@@ -36,7 +36,7 @@
 				new /obj/item/ore/diamond(src)
 		if(21 to 25)
 			for(var/i = 0, i < 3, i++)
-				new /obj/machinery/portable_atmospherics/hydroponics(src)
+				new /obj/structure/machinery/portable_atmospherics/hydroponics(src)
 		if(26 to 30)
 			for(var/i = 0, i < 3, i++)
 				new /obj/item/reagent_containers/glass/beaker/noreact(src)
@@ -50,7 +50,7 @@
 		if(46 to 50)
 			new /obj/item/clothing/under/chameleon(src)
 			for(var/i = 0, i < 7, i++)
-				new /obj/item/clothing/accessory/horrible(src)
+				new /obj/item/clothing/accessory/tie/horrible(src)
 		if(51 to 52) // Uncommon, 2% each
 			new /obj/item/melee/classic_baton(src)
 		if(53 to 54)
@@ -149,7 +149,7 @@
 		locked = FALSE
 		update_icon()
 	else
-		visible_message(SPAN_WARNING("A red light on \the [src]'s control panel flashes briefly."))
+		visible_message(SPAN_WARNING("A red light on \the [src]'s control panel flashes briefly."), visible_message_flags = LOCAL_MESSAGE)
 		attempts--
 		if(!attempts)
 			to_chat(user, SPAN_DANGER("The crate's anti-tamper system activates!"))
@@ -176,7 +176,7 @@
 
 /obj/structure/closet/crate/secure/loot/attackby(obj/item/attacking_item, mob/user)
 	if(locked)
-		if(attacking_item.ismultitool()) // Greetings Urist McProfessor, how about a nice game of cows and bulls?
+		if(attacking_item.tool_behaviour == TOOL_MULTITOOL) // Greetings Urist McProfessor, how about a nice game of cows and bulls?
 			to_chat(user, SPAN_NOTICE("DECA-CODE LOCK ANALYSIS:"))
 			if(attempts == 1)
 				to_chat(user, SPAN_WARNING("* Anti-Tamper system will activate on the next failed access attempt."))

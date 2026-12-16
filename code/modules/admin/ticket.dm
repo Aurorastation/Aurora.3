@@ -52,7 +52,7 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 	if(status == TICKET_CLOSED)
 		return FALSE
 
-	if(status == TICKET_ASSIGNED && !((closed_by.ckey in assigned_admins) || owner == closed_by.ckey) && alert(closed_by, "You are not assigned to this ticket. Are you sure you want to close it?",  "Close ticket?" , "Yes" , "No") != "Yes")
+	if(status == TICKET_ASSIGNED && !((closed_by.ckey in assigned_admins) || owner == closed_by.ckey) && tgui_alert(closed_by, "You are not assigned to this ticket. Are you sure you want to close it?", "Close ticket?", list("Yes", "No")) != "Yes")
 		return FALSE
 
 	if(status == TICKET_ASSIGNED && !closed_by.holder) // non-admins can only close a ticket if no admin has taken it
@@ -93,7 +93,7 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 	if(assigned_admin.ckey == owner)
 		return
 
-	if(status == TICKET_ASSIGNED && ((assigned_admin.ckey in assigned_admins) || alert(assigned_admin, "This ticket is already assigned. Do you want to add yourself to the ticket?",  "Join ticket?" , "Yes" , "No") != "Yes"))
+	if(status == TICKET_ASSIGNED && ((assigned_admin.ckey in assigned_admins) || tgui_alert(assigned_admin, "This ticket is already assigned. Do you want to add yourself to the ticket?", "Join ticket?", list("Yes", "No")) != "Yes"))
 		return
 
 	assigned_admins |= assigned_admin.ckey
@@ -162,25 +162,28 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 	if (status != TICKET_CLOSED)
 		return
 
-	if (!establish_db_connection(GLOB.dbcon))
+	if (!SSdbcore.Connect())
 		return
 
-	var/DBQuery/Q = GLOB.dbcon.NewQuery({"INSERT INTO ss13_tickets
+	var/datum/db_query/query = SSdbcore.NewQuery({"INSERT INTO ss13_tickets
 		(game_id, message_count, admin_count, admin_list, opened_by, taken_by, closed_by, response_delay, opened_at, closed_at)
-	VALUES
-		(:g_id:, :m_count:, :a_count:, :a_list:, :opened_by:, :taken_by:, :closed_by:, :delay:, :opened_at:, :closed_at:)"})
-	Q.Execute(list(
-		"g_id" = GLOB.round_id,
-		"m_count" = length(msgs),
-		"a_count" = length(assigned_admins),
-		"a_list" = json_encode(assigned_admins),
-		"opened_by" = owner,
-		"taken_by" = length(assigned_admins) ? assigned_admins[1] : null,
-		"closed_by" = closed_by,
-		"delay" = response_time || -1,
-		"opened_at" = SQLtime(opened_rt),
-		"closed_at" = SQLtime(closed_rt)
-	))
+		VALUES (:g_id, :m_count, :a_count, :a_list, :opened_by, :taken_by, :closed_by, :delay, :opened_at, :closed_at)"},
+		list(
+			"g_id" = GLOB.round_id,
+			"m_count" = length(msgs),
+			"a_count" = length(assigned_admins),
+			"a_list" = json_encode(assigned_admins),
+			"opened_by" = owner,
+			"taken_by" = length(assigned_admins) ? assigned_admins[1] : null,
+			"closed_by" = closed_by,
+			"delay" = response_time || -1,
+			"opened_at" = SQLtime(opened_rt),
+			"closed_at" = SQLtime(closed_rt)
+		),
+		TRUE
+	)
+	query.SetSuccessCallback(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(qdel)))
+	query.Execute()
 
 /datum/ticket/proc/append_message(m_from, m_to, msg)
 	msgs += new /datum/ticket_msg(m_from, m_to, msg)
@@ -297,19 +300,19 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 		if("close")
 			ticket.close(usr.client)
 		if("pm")
-			if(check_rights(R_MOD|R_ADMIN) && ticket.owner != usr.ckey)
+			if(ticket.owner != usr.ckey && check_rights(R_MOD|R_ADMIN))
 				usr.client.cmd_admin_pm(client_by_ckey(ticket.owner), ticket = ticket)
 			else if(ticket.status == TICKET_ASSIGNED)
 				// manually check that the target client exists here as to not spam the usr for each logged out admin on the ticket
-				var/admin_found = 0
+				var/admin_found = FALSE
 				for(var/admin in ticket.assigned_admins)
 					var/client/admin_client = client_by_ckey(admin)
-					if(admin_client)
-						admin_found = 1
+					if(admin_client?.holder && ((R_ADMIN|R_MOD) & admin_client.holder.rights))
+						admin_found = TRUE
 						usr.client.cmd_admin_pm(admin_client, ticket = ticket)
 						break
 				if(!admin_found)
-					to_chat(usr, SPAN_WARNING("Error: Private-Message: Client not found. They may have lost connection, so please be patient!"))
+					usr.client.adminhelp(input(usr,"", "adminhelp \"text\"") as text)
 			else
 				usr.client.adminhelp(input(usr,"", "adminhelp \"text\"") as text)
 

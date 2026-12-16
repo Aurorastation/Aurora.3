@@ -19,6 +19,8 @@
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	canremove = FALSE
 	var/mob/living/creator
+	tool_behaviour = TOOL_CROWBAR
+	tool_quality = STANDARD_TOOL_LEVEL + 1
 
 /obj/item/melee/arm_blade/New()
 	..()
@@ -31,12 +33,12 @@
 /obj/item/melee/arm_blade/dropped(mob/user)
 	. = ..()
 	visible_message(SPAN_DANGER("With a sickening crunch, [user] reforms their arm blade into an arm!"),
-	SPAN_WARNING("You hear organic matter ripping and tearing!"))
+	blind_message = SPAN_WARNING("You hear organic matter ripping and tearing!"), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/blobattack.ogg', 30, 1)
 	QDEL_IN(src, 1)
 
 /obj/item/melee/arm_blade/process()
-	if(!creator || loc != creator || (creator.l_hand != src && creator.r_hand != src))
+	if(!creator || loc != creator || (src in creator.get_held_items()))
 		// Tidy up a bit.
 		if(istype(loc,/mob/living))
 			var/mob/living/carbon/human/host = loc
@@ -49,11 +51,6 @@
 			host.embedded -= src
 			host.drop_from_inventory(src)
 		QDEL_IN(src, 1)
-
-/obj/item/melee/arm_blade/iscrowbar()
-	if(creator.a_intent == I_HELP)
-		return TRUE
-	return FALSE
 
 /obj/item/melee/arm_blade/resolve_attackby(atom/A, mob/living/user, var/click_parameters)
 	if(istype(A,/turf/simulated/floor) && user.a_intent != I_HELP)
@@ -89,12 +86,12 @@
 /obj/item/shield/riot/changeling/dropped(mob/user)
 	. = ..()
 	visible_message(SPAN_DANGER("With a sickening crunch, [user] reforms their shield into an arm!"),
-	SPAN_WARNING("You hear organic matter ripping and tearing!"))
+	blind_message = SPAN_WARNING("You hear organic matter ripping and tearing!"), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/blobattack.ogg', 30, 1)
 	QDEL_IN(src, 1)
 
 /obj/item/shield/riot/changeling/process()
-	if(!creator || loc != creator || (creator.l_hand != src && creator.r_hand != src))
+	if(!creator || loc != creator || (src in creator.get_held_items()))
 		// Tidy up a bit.
 		if(istype(loc,/mob/living))
 			var/mob/living/carbon/human/host = loc
@@ -154,16 +151,16 @@
 		return
 
 	//Airlocks require an ugly block of code, but we don't want to just call emag_act(), since we don't want to break airlocks forever.
-	if(istype(target, /obj/machinery/door))
-		var/obj/machinery/door/door = target
+	if(istype(target, /obj/structure/machinery/door))
+		var/obj/structure/machinery/door/door = target
 		to_chat(user, SPAN_NOTICE("We send an electrical pulse up our finger, and into \the [target], attempting to open it."))
 
 		if(door.density && door.operable())
 			door.do_animate("spark")
 			if(do_after(user, 1 SECOND))
 				//More typechecks, because windoors can't be locked.  Fun.
-				if(istype(target,/obj/machinery/door/airlock))
-					var/obj/machinery/door/airlock/airlock = target
+				if(istype(target,/obj/structure/machinery/door/airlock))
+					var/obj/structure/machinery/door/airlock/airlock = target
 
 					if(airlock.locked) //Check if we're bolted.
 						airlock.unlock()

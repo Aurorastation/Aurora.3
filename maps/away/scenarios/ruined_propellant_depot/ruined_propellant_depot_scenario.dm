@@ -5,7 +5,7 @@
 		SCCV Horizon, the closest ship in this sector, was sent by CC to investigate. \
 		"
 
-	possible_scenario_types = list(SCENARIO_TYPE_NONCANON, SCENARIO_TYPE_CANON)
+	possible_scenario_canonicity_types = list(/singleton/canonicity/odyssey, /singleton/canonicity/limited)
 
 	scenario_site_id = "ruined_propellant_depot"
 
@@ -24,7 +24,7 @@
 		/singleton/role/generic_business,
 	)
 	default_outfit = /obj/outfit/admin/generic
-	actor_accesses = list(/datum/access/ruined_propellant_depot_access)
+	actor_accesses = list(/datum/access/away/ruined_propellant_depot_access)
 	radio_frequency_name = "Propellant Depot AG5"
 
 	base_area = /area/ruined_propellant_depot

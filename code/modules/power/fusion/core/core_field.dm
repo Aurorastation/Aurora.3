@@ -3,7 +3,7 @@
 #define FUSION_REACTANT_CAP				10000
 #define FUSION_WARNING_DELAY 			20
 #define FUSION_BLACKBODY_MULTIPLIER		350
-#define FUSION_INTEGRITY_RATE_LIMIT		0.11
+#define FUSION_INTEGRITY_RATE_LIMIT		0.07
 #define FUSION_TICK_MAX_TEMP_CHANGE		0.3
 
 /obj/effect/fusion_em_field
@@ -53,7 +53,7 @@
 	var/percent_unstable = 0
 	var/percent_unstable_archive = 0
 
-	var/obj/machinery/power/fusion_core/owned_core
+	var/obj/structure/machinery/power/fusion_core/owned_core
 	var/list/reactants = list()
 	var/list/particle_catchers = list()
 
@@ -61,9 +61,11 @@
 		/obj/projectile,
 		/obj/effect,
 		/obj/structure/cable,
-		/obj/machinery/atmospherics,
-		/obj/machinery/air_sensor,
-		/obj/machinery/camera
+		/obj/structure/machinery/atmospherics,
+		/obj/structure/machinery/air_sensor,
+		/obj/structure/machinery/camera,
+		/obj/item/tape,
+		/obj/structure/machinery/shield
 		)
 
 	var/light_min_range = 2
@@ -80,7 +82,7 @@
 
 	var/animating_ripple = FALSE
 
-	var/obj/item/device/radio/radio
+	var/obj/item/radio/radio
 	var/safe_alert = "NOTICE: INDRA reactor stabilizing."
 	var/safe_warned = FALSE
 	var/public_alert = FALSE
@@ -104,8 +106,8 @@
 	var/pause_rupture = FALSE
 
 	var/power_log_base = 1.35
-	var/power_multiplier = 3.5
-	var/power_power = 2.9
+	var/power_multiplier = 3.7
+	var/power_power = 3.05
 
 /obj/effect/fusion_em_field/proc/UpdateVisuals()
 	//Take the particle system and edit it
@@ -125,7 +127,7 @@
 	particles.drift = generator("circle", (0.2 + radiationfactor), NORMAL_RAND)
 	particles.spawning = last_reactants * 0.9 + Interpolate(0, 200, clamp(plasma_temperature / 70000, 0, 1))
 
-/obj/effect/fusion_em_field/New(loc, obj/machinery/power/fusion_core/new_owned_core)
+/obj/effect/fusion_em_field/New(loc, obj/structure/machinery/power/fusion_core/new_owned_core)
 	..()
 
 	filters = list(filter(type = "ripple", size = 4, "radius" = 1, "falloff" = 1)
@@ -177,7 +179,7 @@
 /obj/effect/fusion_em_field/Initialize()
 	. = ..()
 	addtimer(CALLBACK(src, PROC_REF(update_light_colors)), 10 SECONDS, TIMER_LOOP)
-	radio = new /obj/item/device/radio{channels=list("Engineering")}(src)
+	radio = new /obj/item/radio{channels=list("Engineering")}(src)
 
 /**
  * What are we doing every tick? A lot.
@@ -214,14 +216,17 @@
 
 	field_strength_power_multiplier = max((owned_core.field_strength ** 1.2) / 100, 1)
 	// Dump power to our powernet.
-	power_output = ((log(power_log_base, plasma_temperature) * power_multiplier) ** power_power) * field_strength_power_multiplier
+	if(plasma_temperature > 0)
+		power_output = ((log(power_log_base, plasma_temperature) * power_multiplier) ** power_power) * field_strength_power_multiplier
+	else
+		power_output = 0
 	output_archive_5 = output_archive_4
 	output_archive_4 = output_archive_3
 	output_archive_3 = output_archive_2
 	output_archive_2 = output_archive_1
 	output_archive_1 = power_output
 	output_avg = ((output_archive_1 + output_archive_2 + output_archive_3 + output_archive_4 + output_archive_5 ) / 5)
-	owned_core.add_avail(power_output)
+	ADD_TO_POWERNET(owned_core, power_output)
 
 	// Roundstart update
 	if(field_strength < 20)
@@ -292,23 +297,23 @@
 			var/ripple_radius = ((size-1) / 2) + WORLD_ICON_SIZE
 			var/wave_size = 4
 			if(plasma_temperature < FUSION_RUPTURE_THRESHOLD)
-				visible_message(SPAN_DANGER("\The [src] ripples uneasily, like a disturbed pond."))
+				visible_message(SPAN_DANGER("\The [src] ripples uneasily, like a disturbed pond."), visible_message_flags = LOCAL_MESSAGE)
 			else
 				var/flare
 				var/fuel_loss
 				var/rupture
 				// Why the fuck are these less thans???
 				if(percent_unstable < 0.7)
-					visible_message(SPAN_DANGER("\The [src] ripples uneasily, like a disturbed pond."))
+					visible_message(SPAN_DANGER("\The [src] ripples uneasily, like a disturbed pond."), visible_message_flags = LOCAL_MESSAGE)
 					fuel_loss = prob(5)
 				else if(percent_unstable < 0.9)
-					visible_message(SPAN_DANGER("\The [src] undulates violently, shedding plumes of plasma!"))
+					visible_message(SPAN_DANGER("\The [src] undulates violently, shedding plumes of plasma!"), visible_message_flags = LOCAL_MESSAGE)
 					flare = prob(50)
 					fuel_loss = prob(20)
 					rupture = prob(5)
 					wave_size += 2
 				else
-					visible_message(SPAN_DANGER("\The [src] is wracked by a series of horrendous distortions, buckling and twisting like a living thing!"))
+					visible_message(SPAN_DANGER("\The [src] is wracked by a series of horrendous distortions, buckling and twisting like a living thing!"), visible_message_flags = LOCAL_MESSAGE)
 					flare = 1
 					fuel_loss = prob(50)
 					rupture = prob(25)
@@ -401,15 +406,15 @@
 /obj/effect/fusion_em_field/proc/Rupture()
 	if(pause_rupture)
 		return
-	visible_message(SPAN_DANGER("\The [src] convulses violently as gouts of plasma spill forth!"))
+	visible_message(SPAN_DANGER("\The [src] convulses violently as gouts of plasma spill forth!"), visible_message_flags = LOCAL_MESSAGE)
 	set_light(1, 0.1, "#ccccff", 15, 2)
 	empulse(get_turf(src), Ceil(plasma_temperature/1000000), Ceil(plasma_temperature/300000))
 	RadiateAll()
 	addtimer(CALLBACK(src, PROC_REF(RuptureExplosion)), 45 SECONDS)
 
 /obj/effect/fusion_em_field/proc/RuptureExplosion()
-	visible_message(SPAN_DANGER("\The [src] shudders like a dying animal before flaring to eye-searing brightness and rupturing!"))
-	explosion(get_turf(owned_core), 6, 8)
+	visible_message(SPAN_DANGER("\The [src] shudders like a dying animal before flaring to eye-searing brightness and rupturing!"), visible_message_flags = LOCAL_MESSAGE)
+	explosion(get_turf(owned_core), 6, 8, spreading = TRUE)
 
 /**
  * Sets field strength in Tesla, and corresponding field size.
@@ -436,6 +441,10 @@
 	change_size(calc_size)
 
 /obj/effect/fusion_em_field/proc/AddEnergy(a_energy, a_plasma_temperature)
+	// If there are no reactants, there's nothing to heat. Ignore.
+	if(!length(reactants))
+		return
+
 	// Boost gyro effects at low temperatures for faster startup
 	if(plasma_temperature <= 5000)
 		a_energy = a_energy * 32
@@ -517,7 +526,7 @@
 			if(skip_obstacle)
 				continue
 
-			AM.visible_message(SPAN_DANGER("The field buckles visibly around \the [AM]!"))
+			AM.visible_message(SPAN_DANGER("The field buckles visibly around \the [AM]!"), visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
 			tick_instability += rand(10,25)
 			AM.emp_act(EMP_LIGHT)
 

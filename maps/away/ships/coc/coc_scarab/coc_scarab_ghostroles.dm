@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/coc_scarab
+	starting_education = /singleton/education/offship/generalist
 	short_name = "coc_scarab"
 	name = "Scarab Salvager"
 	desc = "Crew a salvage ship sent to gather resources for the Scarab Fleet - mine precious minerals, salvage derelict ships, siphon valuable gasses from exoplanets, and care for your crew as your family. Remember, the fleet is always in need of more resources, and you need to make your expedition worth it. (OOC Note: Characters must have names and backgrounds consistent with the Scarab Fleet. This is enforceable by admin action.)"
@@ -28,7 +29,7 @@
 	back = /obj/item/storage/backpack/industrial
 	l_pocket = /obj/item/clothing/accessory/badge/passcard/scarab/gold
 	r_pocket = /obj/item/wrench
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 	belt = /obj/item/storage/belt/utility/full
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/storage/pill_bottle/rmt = 1, /obj/item/clothing/accessory/offworlder/drab = 1, /obj/item/clothing/accessory/offworlder/bracer/drab = 1, /obj/item/clothing/accessory/offworlder/bracer/neckbrace/drab = 1, )
 
@@ -37,9 +38,10 @@
 	accessory = /obj/item/clothing/accessory/sash/purple
 
 /obj/outfit/admin/scarab/get_id_access()
-	return list(ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/coc_scarab/captain
+	starting_education = /singleton/education/offship/captain
 	name = "Scarab Salvager Captain"
 	short_name = "coc_scarab_captain"
 	max_count = 1

@@ -1,7 +1,7 @@
-/obj/item/device/orbital_dropper
+/obj/item/orbital_dropper
 	name = "laser targeting dropper"
 	desc = "A device used to paint a target, which will then promptly orbitally drop the requested items."
-	icon = 'icons/obj/item/device/binoculars.dmi'
+	icon = 'icons/obj/item/binoculars.dmi'
 	icon_state = "binoculars"
 	item_state = "binoculars"
 	slot_flags = SLOT_BELT
@@ -25,18 +25,18 @@
 
 	var/datum/map_template/map
 
-/obj/item/device/orbital_dropper/attack_self(mob/user)
+/obj/item/orbital_dropper/attack_self(mob/user)
 	zoom(user, tileoffset, viewsize)
 
-/obj/item/device/orbital_dropper/attack(mob/living/target_mob, mob/living/user, target_zone)
+/obj/item/orbital_dropper/attack(mob/living/target_mob, mob/living/user, target_zone)
 	laser_act(target_mob, user)
 
-/obj/item/device/orbital_dropper/afterattack(var/atom/target, var/mob/living/user, flag, params)
+/obj/item/orbital_dropper/afterattack(var/atom/target, var/mob/living/user, flag, params)
 	if(flag)	//we're placing the targetter on a table or in backpack
 		return
 	laser_act(target, user)
 
-/obj/item/device/orbital_dropper/proc/laser_act(var/atom/target, var/mob/living/user)
+/obj/item/orbital_dropper/proc/laser_act(var/atom/target, var/mob/living/user)
 	if(has_dropped >= drop_amount)
 		to_chat(user, SPAN_WARNING("You can't use this device again!"))
 		return
@@ -72,18 +72,13 @@
 
 	var/datum/language/language = GLOB.all_languages[drop_message_language]
 
-	if(!istype(GLOB.global_announcer.announcer))
-		GLOB.global_announcer.announcer = new()
-	GLOB.global_announcer.announcer.PrepareBroadcast(announcer_name, language, announcer_name)
-
 	var/turf/current_turf = get_turf(src)
-	var/datum/signal/subspace/vocal/signal = new(src, emagged ? PUB_FREQ : announcer_frequency, WEAKREF(GLOB.global_announcer.announcer), language, emagged ? drop_message_emagged : drop_message, "says")
+	var/datum/signal/subspace/vocal/signal = new(src, emagged ? PUB_FREQ : announcer_frequency, WEAKREF(src), language, emagged ? drop_message_emagged : drop_message, "says")
+	signal.data["name"] = announcer_name
 	signal.data["compression"] = 0
 	signal.transmission_method = TRANSMISSION_SUBSPACE
 	signal.levels = GetConnectedZlevels(current_turf.z)
 	signal.broadcast()
-
-	GLOB.global_announcer.announcer.ResetAfterBroadcast()
 
 	has_dropped++
 	if(does_explosion)
@@ -93,14 +88,14 @@
 	flick_overlay(I, showto, 20) //2 seconds of the red dot appearing
 	icon_state = "binoculars"
 
-/obj/item/device/orbital_dropper/proc/orbital_drop(var/turf/target, var/user)
+/obj/item/orbital_dropper/proc/orbital_drop(var/turf/target, var/user)
 	if(!map)
 		return
 	log_and_message_admins("[key_name_admin(user)] has used a [src] at <A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[target.x];Y=[target.y];Z=[target.z]'>JMP</a>.")
 	map.load(target, TRUE) //Target must be the center!
 
 
-/obj/item/device/orbital_dropper/emag_act(var/remaining_charges, var/mob/user)
+/obj/item/orbital_dropper/emag_act(var/remaining_charges, var/mob/user)
 	if(!emagged)
 		emagged = TRUE
 		to_chat(user, SPAN_DANGER("You override \the [src]'s area safety checks!"))

@@ -16,8 +16,8 @@
 	can_embed = 0
 	var/parry_chance = 40
 	drop_sound = 'sound/items/drop/sword.ogg'
-	pickup_sound = /singleton/sound_category/sword_pickup_sound
-	equip_sound = /singleton/sound_category/sword_equip_sound
+	pickup_sound = SFX_PICKUP_SWORD
+	equip_sound = SFX_EQUIP_SWORD
 	worth_multiplier = 30
 
 /obj/item/material/sword/antagonist_hints(mob/user, distance, is_adjacent)
@@ -55,10 +55,7 @@
 
 	if(target_zone == BP_R_ARM || target_zone == BP_L_ARM || target_zone == BP_R_HAND || target_zone == BP_L_HAND)
 		if(prob(80 - armor_reduction))
-			if(target_zone == BP_R_ARM || target_zone == BP_R_HAND)
-				target.drop_r_hand()
-			else
-				target.drop_l_hand()
+			target.drop_held_items()
 			return TRUE
 
 	if(target_zone == BP_R_FOOT || target_zone == BP_R_FOOT || target_zone == BP_R_LEG || target_zone == BP_L_LEG)
@@ -148,7 +145,7 @@
 	slot_flags = SLOT_BELT
 
 /obj/item/material/sword/amohdan_sword
-	name = "amohdan blade"
+	name = "\improper Amohdan blade"
 	desc = "A tajaran sword, commonly used by the swordsmen of the island of Amohda."
 	icon_state = "amohdan_sword"
 	item_state = "amohdan_sword"
@@ -196,7 +193,7 @@
 /obj/item/material/sword_hilt/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/material/sword_blade))
 		var/obj/item/material/sword_blade/blade = attacking_item
-		var/obj/item/material/sword/improvised_sword/new_sword = new(src.loc, blade.material.name)
+		var/obj/item/material/sword/improvised_sword/new_sword = new(src.loc, blade.material.type)
 		new_sword.hilt = src
 		user.drop_from_inventory(src,new_sword)
 		user.drop_from_inventory(blade,new_sword)
@@ -219,7 +216,7 @@
 /obj/item/material/sword_blade/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/material/sword_hilt))
 		var/obj/item/material/sword_hilt/hilt = attacking_item
-		var/obj/item/material/sword/improvised_sword/new_sword = new(src.loc, src.material.name)
+		var/obj/item/material/sword/improvised_sword/new_sword = new(src.loc, src.material.type)
 		new_sword.hilt = hilt.material
 		new_sword.assignDescription()
 		user.drop_from_inventory(src,new_sword)

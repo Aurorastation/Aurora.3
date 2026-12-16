@@ -1,4 +1,5 @@
 /datum/antagonist/proc/create_antagonist(var/datum/mind/target, var/move, var/gag_announcement, var/preserve_appearance)
+	SHOULD_CALL_PARENT(TRUE)
 
 	if(!target)
 		return
@@ -18,6 +19,9 @@
 	if(!gag_announcement)
 		announce_antagonist_spawn()
 	LAZYDISTINCTADD(SSticker.mode.antag_templates, src)
+	if(ishuman(target.current))
+		var/mob/living/carbon/human/H = target.current
+		H.offer_skills_menu(bonus_skill_points, choose_education = TRUE)
 
 /datum/antagonist/proc/create_default(var/mob/source)
 	var/mob/living/M
@@ -38,29 +42,31 @@
 	W.access |= default_access
 	W.assignment = "[assignment]"
 	player.set_id_info(W)
-	if(equip) player.equip_to_slot_or_del(W, slot_wear_id)
+	if(equip) player.equip_to_slot_or_del(W, slot_wear_id_str)
 	return W
 
 /datum/antagonist/proc/create_radio(var/freq, var/mob/living/carbon/human/player)
-	var/obj/item/device/radio/R
+	var/obj/item/radio/R
 
 	switch(freq)
 		if(NINJ_FREQ)
-			R = new /obj/item/device/radio/headset/ninja(player)
+			R = new /obj/item/radio/headset/ninja(player)
 		if(BLSP_FREQ)
-			R = new /obj/item/device/radio/headset/bluespace(player)
+			R = new /obj/item/radio/headset/bluespace(player)
 		if(BURG_FREQ)
-			R = new /obj/item/device/radio/headset/burglar(player)
+			R = new /obj/item/radio/headset/burglar(player)
+		if(JOCK_FREQ)
+			R = new /obj/item/radio/headset/jockey(player)
 		if(SYND_FREQ)
-			R = new /obj/item/device/radio/headset/syndicate(player)
+			R = new /obj/item/radio/headset/syndicate(player)
 		if(RAID_FREQ)
-			R = new /obj/item/device/radio/headset/raider(player)
+			R = new /obj/item/radio/headset/raider(player)
 		else
-			R = new /obj/item/device/radio/headset(player)
+			R = new /obj/item/radio/headset(player)
 			R.set_frequency(freq)
 
 	R.set_frequency(freq)
-	player.equip_to_slot_or_del(R, slot_l_ear)
+	player.equip_to_slot_or_del(R, slot_l_ear_str)
 	return R
 
 /datum/antagonist/proc/create_nuke(var/atom/paper_spawn_loc, var/datum/mind/code_owner)
@@ -70,7 +76,7 @@
 
 	var/code
 	if(nuke_spawn)
-		var/obj/machinery/nuclearbomb/nuke = new(get_turf(nuke_spawn))
+		var/obj/structure/machinery/nuclearbomb/nuke = new(get_turf(nuke_spawn))
 		code = "[rand(10000, 99999)]"
 		nuke.r_code = code
 
@@ -86,7 +92,7 @@
 			var/obj/item/paper/P = new(paper_spawn_loc)
 			P.set_content_unsafe("nuclear bomb code", "The nuclear authorization code is: <b>[code]</b>")
 			if(leader && leader.current)
-				if(get_turf(P) == get_turf(leader.current) && !(leader.current.l_hand && leader.current.r_hand))
+				if(get_turf(P) == get_turf(leader.current))
 					leader.current.put_in_hands(P)
 
 		if(!code_owner && leader)
@@ -104,7 +110,7 @@
 /datum/antagonist/proc/greet(var/datum/mind/player)
 
 	// Basic intro text.
-	to_chat(player.current, SPAN_DANGER("<font size=3>You are a [role_text]!</font>"))
+	to_chat(player.current, SPAN_DANGER("<font size=5>You are a [role_text]!</font>"))
 	if(leader_welcome_text && player == leader)
 		to_chat(player.current, SPAN_NOTICE("[leader_welcome_text]"))
 	else

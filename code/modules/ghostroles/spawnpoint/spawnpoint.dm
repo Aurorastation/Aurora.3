@@ -56,6 +56,7 @@
 	ui_interact(user)
 
 /obj/effect/ghostspawpoint/attack_hand(mob/user)
+	. = ..()
 	if(!ROUND_IS_STARTED)
 		to_chat(usr, SPAN_DANGER("The round hasn't started yet!"))
 		return
@@ -132,7 +133,7 @@
 /obj/effect/ghostspawpoint/repeat
 	name = "invisible ghost spawner - repeat"
 	desc = "A Invisible ghost spawner"
-	icon = 'icons/mob/screen/generic.dmi'
+	icon = 'icons/hud/mob/generic.dmi'
 	icon_state = "x3"
 
 	icon_unavailable = "x3" //Icon to use when unavailable
@@ -190,5 +191,5 @@
 	..()
 	if(use_message && !message_used)
 		message_used = TRUE
-		visible_message(SPAN_NOTICE(use_message))
+		visible_message(SPAN_NOTICE(use_message), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/machines/chime.ogg', 25, 1)

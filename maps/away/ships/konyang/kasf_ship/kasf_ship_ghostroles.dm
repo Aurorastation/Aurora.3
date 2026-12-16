@@ -1,5 +1,6 @@
 // kasf crewman
 /datum/ghostspawner/human/kasf_crewman
+	starting_education = /singleton/education/offship/soldier
 	short_name = "kasf_crewman"
 	name = "KASF Crewman"
 	desc = "Crew the Konyang Aerospace Forces corvette, and assist in any ship operations as needed. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -27,25 +28,26 @@
 
 	id = /obj/item/card/id/kasf_corvette
 
-	l_ear = /obj/item/device/radio/headset/ship/coalition_navy
+	l_ear = /obj/item/radio/headset/ship/coalition_navy
 
 	backpack_contents = list(/obj/item/storage/box/survival = 1)
 
 /obj/outfit/admin/kasf_crewman/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(isoffworlder(H))
-		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack)
-	var/obj/item/organ/internal/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
+		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack_str)
+	var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 	if(istype(tag))
 		tag.serial_number = uppertext(dd_limittext(md5(H.real_name), 12))
 		tag.ownership_info = IPC_OWNERSHIP_SELF
 		tag.citizenship_info = CITIZENSHIP_COALITION
 
 /obj/outfit/admin/kasf_crewman/get_id_access()
-	return list(ACCESS_KONYANG_POLICE, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/portofcall_police::id, /datum/access/horizon/external_airlocks::id)
 
 // kasf engineer
 /datum/ghostspawner/human/kasf_crewman/engineer
+	starting_education = /singleton/education/offship/engineer
 	short_name = "kasf_engineer"
 	name = "KASF Engineer"
 	desc = "Crew the Konyang Aerospace Forces corvette, and maintain the ship. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -65,6 +67,7 @@
 
 // kasf corpsman
 /datum/ghostspawner/human/kasf_crewman/corpsman
+	starting_education = /singleton/education/offship/medic
 	short_name = "kasf_corpsman"
 	name = "KASF Corpsman"
 	desc = "Crew the Konyang Aerospace Forces corvette, and man the ship's medbay. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -84,6 +87,7 @@
 
 // kasf officer
 /datum/ghostspawner/human/kasf_crewman/officer
+	starting_education = /singleton/education/offship/officer
 	short_name = "kasf_crewman_officer"
 	name = "KASF Officer"
 	desc = "Command the Konyang Aerospace Forces corvette. Protect the Haneunim System from pirates and police the influx of refugees from the Human Wildlands in accordance to Konyang's strict immigration laws."
@@ -106,4 +110,4 @@
 
 /obj/item/card/id/kasf_corvette
 	name = "kasf corvette id"
-	access = list(ACCESS_KONYANG_POLICE, ACCESS_EXTERNAL_AIRLOCKS)
+	access = list(/datum/access/away/portofcall_police::id, /datum/access/horizon/external_airlocks::id)

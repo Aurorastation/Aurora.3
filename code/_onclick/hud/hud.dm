@@ -5,11 +5,6 @@
 GLOBAL_DATUM_INIT(global_hud, /datum/global_hud, new)
 GLOBAL_LIST(global_huds)
 
-/datum/hud/var/atom/movable/screen/grab_intent
-/datum/hud/var/atom/movable/screen/hurt_intent
-/datum/hud/var/atom/movable/screen/disarm_intent
-/datum/hud/var/atom/movable/screen/help_intent
-
 /datum/global_hud
 	var/atom/movable/screen/vr_control
 	var/atom/movable/screen/druggy
@@ -51,7 +46,7 @@ GLOBAL_LIST(global_huds)
 	blurry.alpha = 100
 
 	vr_control = new /atom/movable/screen()
-	vr_control.icon = 'icons/mob/screen/full.dmi'
+	vr_control.icon = 'icons/hud/mob/full.dmi'
 	vr_control.icon_state = "vr_control"
 	vr_control.screen_loc = "1,1"
 	vr_control.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -111,12 +106,11 @@ GLOBAL_LIST(global_huds)
 		O.layer = IMPAIRED_LAYER
 		O.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
-/*
-	The hud datum
-	Used to show and hide huds for all the different mob types,
-	including inventories and item quick actions.
-*/
-
+/**
+ *	The hud datum
+ *	Used to show and hide huds for all the different mob types,
+ *	including inventories and item quick actions.
+ */
 /datum/hud
 	///The mob that possesses the HUD
 	var/mob/mymob
@@ -136,12 +130,20 @@ GLOBAL_LIST(global_huds)
 	///Boolean, if the action buttons are hidden
 	var/action_buttons_hidden = FALSE
 
+	/*
+		STOP ADDING SNOWFLAKE HUD ELEMENTS LIKE /datum/hud/var/atom/movable/screen/help_intent
+		IN DIFFERENT FILES ENTIRELY. IF YOU ARE ADDING A NEW HUD ELEMENT TO THIS, PUT IT IN THIS FILE UNDER THIS LIST,
+		AND INCLUDE A QDEL_NULL() FOR IT IN THE DESTROY PROC.
+																														*/
 	var/atom/movable/screen/blobpwrdisplay
 	var/atom/movable/screen/blobhealthdisplay
-	var/atom/movable/screen/r_hand_hud_object
-	var/atom/movable/screen/l_hand_hud_object
 	var/atom/movable/screen/action_intent
 	var/atom/movable/screen/movement_intent/move_intent
+	var/list/hand_hud_objects
+	var/atom/movable/screen/grab_intent
+	var/atom/movable/screen/hurt_intent
+	var/atom/movable/screen/disarm_intent
+	var/atom/movable/screen/help_intent
 
 	var/list/adding
 	var/list/other
@@ -153,6 +155,7 @@ GLOBAL_LIST(global_huds)
 	var/list/atom/movable/plane_master_controller/plane_master_controllers = list()
 
 	var/atom/movable/screen/movable/action_button/hide_toggle/hide_actions_toggle
+	var/list/atom/movable/screen/gun_action/gun_actions = list()
 
 /datum/hud/New(mob/owner)
 	mymob = owner
@@ -177,26 +180,31 @@ GLOBAL_LIST(global_huds)
 	..()
 
 /datum/hud/Destroy()
-	grab_intent = null
-	hurt_intent = null
-	disarm_intent = null
-	help_intent = null
-	blobpwrdisplay = null
-	blobhealthdisplay = null
-	r_hand_hud_object = null
-	l_hand_hud_object = null
-	action_intent = null
-	move_intent = null
-	adding = null
-	other = null
-	hotkeybuttons = null
-//	item_action_list = null // ?
+	if(mymob?.client)
+		mymob.client.screen -= gun_actions
+	QDEL_LIST(gun_actions)
+	if(mymob?.client)
+		mymob.client.screen -= hand_hud_objects
+	QDEL_NULL_LIST(hand_hud_objects)
 	mymob = null
+	QDEL_NULL(blobpwrdisplay)
+	QDEL_NULL(blobhealthdisplay)
+	QDEL_NULL(action_intent)
+	QDEL_NULL(move_intent)
+	QDEL_NULL(grab_intent)
+	QDEL_NULL(hurt_intent)
+	QDEL_NULL(disarm_intent)
+	QDEL_NULL(help_intent)
+
+	adding?.Cut()
+	other?.Cut()
+	QDEL_LIST(hotkeybuttons)
 
 	QDEL_LIST_ASSOC_VAL(plane_masters)
 	QDEL_LIST_ASSOC_VAL(plane_master_controllers)
+	QDEL_NULL(hide_actions_toggle)
 
-	. = ..()
+	return ..()
 
 /datum/hud/proc/hidden_inventory_update()
 	if(!mymob)
@@ -208,72 +216,72 @@ GLOBAL_LIST(global_huds)
 			var/list/hud_data = H.species.hud.gear[gear_slot]
 			if(inventory_shown && hud_shown)
 				switch(hud_data["slot"])
-					if(slot_head)
+					if(slot_head_str)
 						if(H.head)
 							H.head.screen_loc =	hud_data["loc"]
-					if(slot_shoes)
+					if(slot_shoes_str)
 						if(H.shoes)
 							H.shoes.screen_loc = hud_data["loc"]
-					if(slot_l_ear)
+					if(slot_l_ear_str)
 						if(H.l_ear)
 							H.l_ear.screen_loc = hud_data["loc"]
-					if(slot_r_ear)
+					if(slot_r_ear_str)
 						if(H.r_ear)
 							H.r_ear.screen_loc = hud_data["loc"]
-					if(slot_gloves)
+					if(slot_gloves_str)
 						if(H.gloves)
 							H.gloves.screen_loc = hud_data["loc"]
-					if(slot_glasses)
+					if(slot_glasses_str)
 						if(H.glasses)
 							H.glasses.screen_loc = hud_data["loc"]
-					if(slot_w_uniform)
+					if(slot_w_uniform_str)
 						if(H.w_uniform)
 							H.w_uniform.screen_loc = hud_data["loc"]
-					if(slot_wear_suit)
+					if(slot_wear_suit_str)
 						if(H.wear_suit)
 							H.wear_suit.screen_loc = hud_data["loc"]
-					if(slot_wear_mask)
+					if(slot_wear_mask_str)
 						if(H.wear_mask)
 							H.wear_mask.screen_loc = hud_data["loc"]
-					if(slot_wrists)
+					if(slot_wrists_str)
 						if(H.wrists)
 							H.wrists.screen_loc = hud_data["loc"]
-					if(slot_pants)
+					if(slot_pants_str)
 						if(H.pants)
 							H.pants.screen_loc = hud_data["loc"]
 			else
 				switch(hud_data["slot"])
-					if(slot_head)
+					if(slot_head_str)
 						if(H.head)
 							H.head.screen_loc =	null
-					if(slot_shoes)
+					if(slot_shoes_str)
 						if(H.shoes)
 							H.shoes.screen_loc = null
-					if(slot_l_ear)
+					if(slot_l_ear_str)
 						if(H.l_ear)
 							H.l_ear.screen_loc = null
-					if(slot_r_ear)
+					if(slot_r_ear_str)
 						if(H.r_ear)
 							H.r_ear.screen_loc = null
-					if(slot_gloves)
+					if(slot_gloves_str)
 						if(H.gloves)
 							H.gloves.screen_loc = null
-					if(slot_glasses)
+					if(slot_glasses_str)
 						if(H.glasses)
 							H.glasses.screen_loc = null
-					if(slot_w_uniform)
+					if(slot_w_uniform_str)
 						if(H.w_uniform)
 							H.w_uniform.screen_loc = null
-					if(slot_wear_suit)
+					if(slot_wear_suit_str)
 						if(H.wear_suit)
 							H.wear_suit.screen_loc = null
-					if(slot_wear_mask)
+					if(slot_wear_mask_str)
 						if(H.wear_mask)
 							H.wear_mask.screen_loc = null
-					if(slot_wrists)
+					if(slot_wrists_str)
 						if(H.wrists)
 							H.wrists.screen_loc = null
-					if(slot_pants)
+					if(slot_pants_str)
 						if(H.pants)
 							H.pants.screen_loc = null
 
@@ -288,42 +296,42 @@ GLOBAL_LIST(global_huds)
 			var/list/hud_data = H.species.hud.gear[gear_slot]
 			if(hud_shown)
 				switch(hud_data["slot"])
-					if(slot_s_store)
+					if(slot_s_store_str)
 						if(H.s_store)
 							H.s_store.screen_loc = hud_data["loc"]
-					if(slot_wear_id)
+					if(slot_wear_id_str)
 						if(H.wear_id)
 							H.wear_id.screen_loc = hud_data["loc"]
-					if(slot_belt)
+					if(slot_belt_str)
 						if(H.belt)
 							H.belt.screen_loc = hud_data["loc"]
-					if(slot_back)
+					if(slot_back_str)
 						if(H.back)
 							H.back.screen_loc = hud_data["loc"]
-					if(slot_l_store)
+					if(slot_l_store_str)
 						if(H.l_store)
 							H.l_store.screen_loc = hud_data["loc"]
-					if(slot_r_store)
+					if(slot_r_store_str)
 						if(H.r_store)
 							H.r_store.screen_loc = hud_data["loc"]
 			else
 				switch(hud_data["slot"])
-					if(slot_s_store)
+					if(slot_s_store_str)
 						if(H.s_store)
 							H.s_store.screen_loc = null
-					if(slot_wear_id)
+					if(slot_wear_id_str)
 						if(H.wear_id)
 							H.wear_id.screen_loc = null
-					if(slot_belt)
+					if(slot_belt_str)
 						if(H.belt)
 							H.belt.screen_loc =    null
-					if(slot_back)
+					if(slot_back_str)
 						if(H.back)
 							H.back.screen_loc =    null
-					if(slot_l_store)
+					if(slot_l_store_str)
 						if(H.l_store)
 							H.l_store.screen_loc = null
-					if(slot_r_store)
+					if(slot_r_store_str)
 						if(H.r_store)
 							H.r_store.screen_loc = null
 
@@ -356,6 +364,60 @@ GLOBAL_LIST(global_huds)
 		var/atom/movable/screen/plane_master/PM = plane_masters[thing]
 		PM.backdrop(mymob)
 		mymob.client.add_to_screen(PM)
+
+/datum/hud/proc/rebuild_hands(list/adding, list/removing, skip_client_update = FALSE)
+	if(isnull(removing))
+		if(!skip_client_update)
+			mymob?.client?.screen -= hand_hud_objects
+		QDEL_NULL_LIST(hand_hud_objects)
+	else
+		for(var/bp in removing)
+			for(var/atom/movable/screen/inventory/hand/inv_box in hand_hud_objects)
+				if(inv_box.slot_id == bp)
+					if(mymob.client)
+						mymob.client.screen -= inv_box
+					hand_hud_objects -= inv_box
+					qdel(inv_box)
+
+	var/mob/living/target = mymob
+	if(!istype(target))
+		return
+
+	if(isnull(adding))
+		adding = target.held_item_slots
+
+	var/ui_style = ui_style2icon(mymob.client?.prefs.UI_style)
+	var/ui_color = mymob.client?.prefs?.UI_style_color
+	var/ui_alpha = mymob.client?.prefs?.UI_style_alpha || 255
+	for(var/bp in adding)
+		var/datum/inventory_slot/inv_slot = target.held_item_slots[bp]
+		if(!inv_slot)
+			continue
+		var/atom/movable/screen/inventory/hand/inv_box
+		for(var/atom/movable/screen/inventory/hand/existing_box in hand_hud_objects)
+			if(existing_box.slot_id == bp)
+				inv_box = existing_box
+				break
+		if(!inv_box)
+			inv_box = new /atom/movable/screen/inventory/hand()
+			inv_box.hud = src
+
+		inv_box.name = inv_slot.display_name || parse_zone(bp)
+		inv_box.desc = target.can_fine_manipulate(bp) ? "" : "Can carry pocket-sized items and press buttons, but cannot use held items or perform fine manipulation."
+		inv_box.icon = ui_style
+		inv_box.icon_state = "hand_base"
+
+		inv_box.screen_loc = target.get_held_item_screen_loc(bp)
+		inv_box.slot_id = bp
+		inv_box.color = ui_color
+		inv_box.alpha = ui_alpha
+		inv_box.update_icon()
+		inv_box.appearance_flags |= KEEP_TOGETHER
+
+		LAZYDISTINCTADD(hand_hud_objects, inv_box)
+		if(!skip_client_update)
+			mymob.client?.screen |= inv_box
+	target.update_held_item_screen_locs()
 
 /mob/proc/instantiate_hud(datum/hud/HUD, ui_style, ui_color, ui_alpha)
 	SHOULD_NOT_SLEEP(TRUE)
@@ -394,8 +456,7 @@ GLOBAL_LIST(global_huds)
 		//Due to some poor coding some things need special treatment:
 		//These ones are a part of 'adding', 'other' or 'hotkeybuttons' but we want them to stay
 		if(!full)
-			src.client.screen += src.hud_used.l_hand_hud_object	//we want the hands to be visible
-			src.client.screen += src.hud_used.r_hand_hud_object	//we want the hands to be visible
+			src.client.screen += src.hud_used.hand_hud_objects	//we want the hands to be visible
 			src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
 			src.hud_used.action_intent.screen_loc = ui_acti_alt	//move this to the alternative position, where zone_select usually is.
 		else
@@ -426,6 +487,7 @@ GLOBAL_LIST(global_huds)
 
 	hud_used.hidden_inventory_update()
 	hud_used.persistant_inventory_update()
+	hud_used.reorganize_alerts()
 	update_action_buttons()
 
 //Similar to button_pressed_F12() but keeps zone_sel, gun_setting_icon, and healths.

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/nka_merchant_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "nka_merchant_crew"
 	name = "New Kingdom Merchant Navy Crew"
 	desc = "Crew a Her Majesty's Mercantile Flotilla ship."
@@ -25,15 +26,16 @@
 
 	uniform = /obj/item/clothing/under/tajaran/nka_merchant_navy
 	head = /obj/item/clothing/head/tajaran/nka_merchant_navy
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 	back = /obj/item/storage/backpack/satchel/leather
 
 	r_pocket = /obj/item/storage/wallet/random
 
 /obj/outfit/admin/nka_merchant_crew/get_id_access()
-	return list(ACCESS_NKA, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/nka::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/nka_merchant_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "nka_merchant_captain"
 	name = "New Kingdom Merchant Navy Captain"
 	desc = "Command a Her Majesty's Mercantile Flotilla ship."
@@ -62,6 +64,7 @@
 	accessory_contents = list(/obj/item/gun/projectile/revolver/adhomian = 1)
 
 /datum/ghostspawner/human/nka_merchant_crew/guard
+	starting_education = /singleton/education/offship/soldier
 	short_name = "nka_merchant_guard"
 	name = "New Kingdom Merchant Navy PMCG Guard"
 	desc = "Protect a Her Majesty's Mercantile Flotilla ship."

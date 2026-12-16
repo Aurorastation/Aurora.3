@@ -1,10 +1,10 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ae" = (
 /obj/structure/plasticflaps/airtight,
-/obj/machinery/door/airlock/highsecurity{
-	req_access = list(218);
+/obj/structure/machinery/door/airlock/highsecurity{
 	name = "Telecommunications"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "an" = (
@@ -50,7 +50,7 @@
 /obj/structure/closet/crate/bin,
 /obj/item/trash/ramen,
 /obj/item/trash/seaweed,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
@@ -62,16 +62,16 @@
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "dc" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/wood,
 /area/konyang_telecomms_outpost)
 "de" = (
-/obj/machinery/door/airlock/highsecurity{
-	req_access = list(218);
+/obj/structure/machinery/door/airlock/highsecurity{
 	name = "Armory"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "dt" = (
@@ -79,7 +79,7 @@
 /area/konyang_telecomms_outpost)
 "dM" = (
 /obj/effect/decal/road_marking/thin,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/asphalt,
@@ -89,7 +89,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/asphalt,
@@ -127,7 +127,7 @@
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "fn" = (
-/obj/machinery/door/window/eastright,
+/obj/structure/machinery/door/window/eastright,
 /turf/simulated/floor/bluegrid/cooled,
 /area/konyang_telecomms_outpost)
 "fp" = (
@@ -156,10 +156,10 @@
 /turf/simulated/floor/exoplanet/wood,
 /area/konyang_telecomms_outpost)
 "hq" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	req_access = list(218);
+/obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "Monitoring Station"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "if" = (
@@ -170,7 +170,7 @@
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "iJ" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/tiled,
@@ -181,7 +181,7 @@
 	icon = 'icons/obj/machinery/telecomms.dmi';
 	name = "input processor"
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/bluegrid/cooled,
@@ -214,7 +214,7 @@
 /turf/simulated/floor/exoplanet/wood,
 /area/konyang_telecomms_outpost)
 "lh" = (
-/obj/machinery/door/blast/shutters{
+/obj/structure/machinery/door/blast/shutters{
 	dir = 2;
 	id = "konyang_garage";
 	name = "Garage"
@@ -222,7 +222,7 @@
 /turf/simulated/floor/exoplanet/asphalt,
 /area/konyang_telecomms_outpost)
 "ln" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/tiled,
@@ -232,7 +232,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/asphalt,
@@ -241,7 +241,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/obj/machinery/mech_recharger,
+/obj/structure/machinery/mech_recharger,
 /mob/living/heavy_vehicle/premade/firefighter,
 /turf/simulated/floor/exoplanet/asphalt,
 /area/konyang_telecomms_outpost)
@@ -249,16 +249,16 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/obj/machinery/mech_recharger,
+/obj/structure/machinery/mech_recharger,
 /turf/simulated/floor/exoplanet/asphalt,
 /area/konyang_telecomms_outpost)
 "mX" = (
-/obj/machinery/door/blast/shutters{
+/obj/structure/machinery/door/blast/shutters{
 	dir = 2;
 	id = "konyang_telecomm_front";
 	name = "Main Gate"
 	},
-/obj/machinery/door/blast/shutters{
+/obj/structure/machinery/door/blast/shutters{
 	dir = 2;
 	id = "konyang_telecomm_front";
 	name = "Main Gate"
@@ -278,25 +278,24 @@
 /turf/simulated/floor/exoplanet/lino/diamond,
 /area/konyang_telecomms_outpost)
 "ok" = (
-/obj/machinery/button/remote/blast_door{
+/obj/structure/machinery/button/remote/blast_door{
 	dir = 1;
 	id = "konyang_telecomm_front";
 	name = "Outer Shutters";
 	pixel_y = 28;
-	req_access = list(218);
 	pixel_x = -6
 	},
 /obj/structure/bed/stool/chair/office/dark{
 	dir = 8
 	},
-/obj/machinery/button/remote/blast_door{
+/obj/structure/machinery/button/remote/blast_door{
 	dir = 1;
 	id = "konyang_telecomm_back";
 	name = "Inner Shutters";
 	pixel_y = 28;
-	req_access = list(218);
 	pixel_x = 6
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "oX" = (
@@ -305,7 +304,7 @@
 /area/konyang_telecomms_outpost)
 "pw" = (
 /obj/effect/decal/road_marking/thin,
-/obj/machinery/mech_recharger/automobile,
+/obj/structure/machinery/mech_recharger/automobile,
 /obj/vehicle/bike/speeder{
 	dir = 8
 	},
@@ -332,7 +331,7 @@
 /obj/structure/mirror{
 	pixel_y = 31
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/tiled/white,
@@ -344,18 +343,18 @@
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "qQ" = (
-/obj/machinery/button/remote/blast_door{
+/obj/structure/machinery/button/remote/blast_door{
 	dir = 1;
 	id = "konyang_garage";
 	name = "Garage";
-	pixel_y = 28;
-	req_access = list(218)
+	pixel_y = 28
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/konyang,
 /area/konyang_telecomms_outpost)
 "rs" = (
 /obj/structure/table/stone/marble,
-/obj/machinery/chemical_dispenser/coffeemaster/full{
+/obj/structure/machinery/chemical_dispenser/coffeemaster/full{
 	pixel_y = 18;
 	pixel_x = 1
 	},
@@ -384,7 +383,7 @@
 	icon = 'icons/obj/machinery/telecomms.dmi';
 	name = "input processor"
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	icon_state = "tube_empty"
 	},
 /turf/simulated/floor/bluegrid/cooled,
@@ -421,11 +420,11 @@
 /area/konyang_telecomms_outpost)
 "wj" = (
 /obj/effect/decal/road_marking/thin,
-/obj/machinery/mech_recharger/automobile,
+/obj/structure/machinery/mech_recharger/automobile,
 /turf/simulated/floor/exoplanet/asphalt,
 /area/konyang_telecomms_outpost)
 "wz" = (
-/obj/machinery/photocopier,
+/obj/structure/machinery/photocopier,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "wG" = (
@@ -442,8 +441,8 @@
 /turf/simulated/floor/exoplanet/konyang,
 /area/konyang_telecomms_outpost)
 "wS" = (
-/obj/machinery/appliance/cooker/oven,
-/obj/machinery/light{
+/obj/structure/machinery/appliance/cooker/oven,
+/obj/structure/machinery/light{
 	dir = 8;
 	icon_state = "tube_empty"
 	},
@@ -468,14 +467,14 @@
 /obj/structure/table/stone/marble,
 /obj/item/reagent_containers/cooking_container/board,
 /obj/item/material/hatchet/butch,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8;
 	icon_state = "tube_empty"
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
 /area/konyang_telecomms_outpost)
 "ze" = (
-/obj/machinery/door/blast/shutters{
+/obj/structure/machinery/door/blast/shutters{
 	dir = 2;
 	id = "konyang_telecomm_front";
 	name = "Main Gate"
@@ -483,13 +482,13 @@
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "zh" = (
-/obj/machinery/computer/ship/sensors{
+/obj/structure/machinery/computer/ship/sensors{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "zH" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	icon_state = "tube_empty"
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
@@ -518,7 +517,7 @@
 	pixel_x = 6;
 	pixel_y = 6
 	},
-/obj/item/device/radio/phone{
+/obj/item/radio/phone{
 	pixel_y = 10;
 	pixel_x = -10
 	},
@@ -535,12 +534,12 @@
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "Ak" = (
-/obj/machinery/door/window/westleft,
+/obj/structure/machinery/door/window/westleft,
 /turf/simulated/floor/bluegrid/cooled,
 /area/konyang_telecomms_outpost)
 "Ay" = (
 /obj/structure/table/steel,
-/obj/machinery/photocopier/faxmachine{
+/obj/structure/machinery/photocopier/faxmachine{
 	department = "Konyang Telecomms Relay"
 	},
 /turf/simulated/floor/exoplanet/tiled,
@@ -566,16 +565,16 @@
 	req_access = list(218);
 	name = "Equipment Cabinet"
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	icon_state = "tube_empty";
 	dir = 4
 	},
 /obj/item/storage/box/large/flares,
 /obj/item/storage/box/large/flares,
-/obj/item/device/gps,
-/obj/item/device/gps,
-/obj/item/device/flashlight/maglight,
-/obj/item/device/flashlight/maglight,
+/obj/item/gps,
+/obj/item/gps,
+/obj/item/flashlight/maglight,
+/obj/item/flashlight/maglight,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "DG" = (
@@ -585,7 +584,7 @@
 	pixel_y = 8
 	},
 /obj/item/material/kitchen/utensil/fork/chopsticks,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	icon_state = "tube_empty"
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
@@ -604,7 +603,7 @@
 /obj/item/clothing/head/welding,
 /obj/item/storage/toolbox/electrical,
 /obj/item/clothing/gloves/yellow,
-/obj/machinery/recharger/wallcharger{
+/obj/structure/machinery/recharger/wallcharger{
 	pixel_y = 24;
 	pixel_x = 4
 	},
@@ -635,11 +634,11 @@
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "EU" = (
-/obj/machinery/recharge_station,
+/obj/structure/machinery/recharge_station,
 /turf/simulated/floor/exoplanet/lino/diamond,
 /area/konyang_telecomms_outpost)
 "Fh" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/asphalt,
@@ -657,7 +656,7 @@
 /turf/simulated/floor/bluegrid/cooled,
 /area/konyang_telecomms_outpost)
 "Hi" = (
-/obj/machinery/appliance/cooker/stove,
+/obj/structure/machinery/appliance/cooker/stove,
 /turf/simulated/floor/exoplanet/lino/diamond,
 /area/konyang_telecomms_outpost)
 "Hj" = (
@@ -673,7 +672,7 @@
 	pixel_x = 10;
 	pixel_y = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/tiled,
@@ -695,7 +694,7 @@
 /obj/structure/bed/stool/chair/sofa/corner/concave/brown{
 	dir = 8
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
@@ -707,7 +706,7 @@
 /turf/simulated/floor/exoplanet/tiled/white,
 /area/konyang_telecomms_outpost)
 "Mo" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
@@ -727,10 +726,10 @@
 /turf/simulated/floor/exoplanet/water/shallow/konyang,
 /area/konyang_telecomms_outpost)
 "Nr" = (
-/obj/machinery/door/airlock/command{
-	req_access = list(218);
+/obj/structure/machinery/door/airlock/command{
 	name = "Gate Checkpoint"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "Nv" = (
@@ -751,14 +750,14 @@
 /obj/item/storage/box/fancy/mre/random,
 /obj/item/storage/box/fancy/mre/random,
 /obj/item/storage/box/fancy/mre/random,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/lino/diamond,
 /area/konyang_telecomms_outpost)
 "NW" = (
 /obj/effect/decal/road_marking/thin,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/asphalt,
@@ -783,14 +782,14 @@
 /obj/structure/table/steel,
 /obj/item/paper_bin,
 /obj/item/pen/black,
-/obj/item/device/radio/phone{
+/obj/item/radio/phone{
 	pixel_y = 10;
 	pixel_x = 10
 	},
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "PY" = (
-/obj/machinery/hologram/holopad/long_range,
+/obj/structure/machinery/hologram/holopad/long_range,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "Qe" = (
@@ -803,7 +802,7 @@
 /area/konyang_telecomms_outpost)
 "Qg" = (
 /obj/structure/table/wood,
-/obj/item/device/flashlight/lamp/green{
+/obj/item/flashlight/lamp/green{
 	pixel_x = -2;
 	pixel_y = 6
 	},
@@ -835,11 +834,11 @@
 /area/konyang_telecomms_outpost)
 "QT" = (
 /obj/structure/curtain/open/shower,
-/obj/machinery/shower,
+/obj/structure/machinery/shower,
 /turf/simulated/floor/exoplanet/tiled/white,
 /area/konyang_telecomms_outpost)
 "RJ" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/exoplanet/asphalt,
@@ -871,7 +870,7 @@
 	pixel_x = -9;
 	pixel_y = 1
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/tiled,
@@ -894,13 +893,13 @@
 /area/konyang_telecomms_outpost)
 "UK" = (
 /obj/structure/table/steel,
-/obj/machinery/door/window{
-	dir = 8;
-	req_access = list(218)
+/obj/structure/machinery/door/window{
+	dir = 8
 	},
 /obj/item/paper_bin,
 /obj/item/pen/black,
 /obj/item/stamp,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "UW" = (
@@ -915,14 +914,14 @@
 /area/konyang_telecomms_outpost)
 "Vi" = (
 /obj/effect/decal/road_marking/thin,
-/obj/machinery/mech_recharger/automobile,
+/obj/structure/machinery/mech_recharger/automobile,
 /obj/vehicle/bike/speeder{
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/asphalt,
 /area/konyang_telecomms_outpost)
 "VM" = (
-/obj/machinery/door/urban,
+/obj/structure/machinery/door/urban,
 /turf/simulated/floor/exoplanet/wood,
 /area/konyang_telecomms_outpost)
 "VX" = (
@@ -932,7 +931,7 @@
 /area/konyang_telecomms_outpost)
 "VY" = (
 /obj/structure/filingcabinet/chestdrawer,
-/obj/machinery/recharger/wallcharger{
+/obj/structure/machinery/recharger/wallcharger{
 	pixel_y = 24;
 	pixel_x = 4
 	},
@@ -952,7 +951,7 @@
 /turf/simulated/floor/exoplanet/lino/diamond,
 /area/konyang_telecomms_outpost)
 "Xc" = (
-/obj/machinery/door/blast/shutters/open{
+/obj/structure/machinery/door/blast/shutters/open{
 	dir = 2;
 	id = "konyang_telecomm_back";
 	name = "Main Gate"
@@ -968,24 +967,24 @@
 /turf/simulated/floor/exoplanet/konyang,
 /area/konyang_telecomms_outpost)
 "XU" = (
-/obj/machinery/button/remote/blast_door{
+/obj/structure/machinery/button/remote/blast_door{
 	dir = 8;
 	id = "konyang_telecomm_front";
 	name = "Outer Shutters";
-	req_access = list(218);
 	pixel_x = -23;
 	pixel_y = 16
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "Yd" = (
-/obj/machinery/button/remote/blast_door{
+/obj/structure/machinery/button/remote/blast_door{
 	dir = 8;
 	id = "konyang_telecomm_back";
 	name = "Inner Shutters";
-	req_access = list(218);
 	pixel_x = -23
 	},
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "Yh" = (
@@ -1014,7 +1013,7 @@
 	req_access = list(218);
 	name = "Equipment Cabinet"
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	icon_state = "tube_empty";
 	dir = 8
 	},
@@ -1040,7 +1039,7 @@
 /area/konyang_telecomms_outpost)
 "ZM" = (
 /obj/effect/floor_decal/industrial/warning,
-/obj/machinery/light,
+/obj/structure/machinery/light,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 

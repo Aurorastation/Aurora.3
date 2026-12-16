@@ -17,6 +17,11 @@
 	/// So that stage cannot be advanced too quickly.
 	var/last_stage_advancement = 0
 
+/obj/structure/crystal_madness/feedback_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	if(GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) >= SKILL_LEVEL_PROFESSIONAL)
+		. += SPAN_WARNING("Psionic resonance stage: <b>[stage]/9</b>.")
+
 /obj/structure/crystal_madness/proc/advance_stage()
 	// immediate effects
 	if(prob(50))
@@ -30,7 +35,7 @@
 	// get mobs
 	var/list/affected_mobs = list()
 	for(var/mob/living/carbon/human/mob_in_range in get_hearers_in_LOS(world.view, src))
-		if((!mob_in_range.is_psi_blocked(src)) && ((mob_in_range.check_psi_sensitivity() > 0) || mob_in_range.has_zona_bovinae()))
+		if((!mob_in_range.is_psi_blocked(src, TRUE)) && ((mob_in_range.check_psi_sensitivity() > 0) || mob_in_range.has_zona_bovinae()))
 			affected_mobs += mob_in_range
 
 	// set up timer for delayed effects
@@ -133,6 +138,7 @@
 				SPAN_WARNING("\The [src] appears to bounce off \the [hitting_projectile]."),
 				SPAN_WARNING("\The [src] appears to bounce off \the [hitting_projectile]. It has little effect."),
 			),
+			visible_message_flags = LOCAL_MESSAGE,
 		)
 	else if(istype(hitting_projectile, /obj/projectile/energy))
 		src.visible_message(
@@ -143,6 +149,7 @@
 				SPAN_WARNING("\The [src] appears to absorb \the [hitting_projectile]. It has little effect."),
 				SPAN_WARNING("\The [src] appears to consume \the [hitting_projectile]. It has little effect."),
 			),
+			visible_message_flags = LOCAL_MESSAGE,
 		)
 	else if(istype(hitting_projectile, /obj/projectile/beam))
 		var/damage = hitting_projectile.get_structure_damage()
@@ -155,6 +162,7 @@
 				SPAN_WARNING("\The [src] appears to absorb \the [hitting_projectile]. It has little effect."),
 				SPAN_WARNING("\The [src] appears to consume \the [hitting_projectile]. It has little effect."),
 				),
+				visible_message_flags = LOCAL_MESSAGE,
 			)
 		else
 			if(world.time - last_stage_advancement > 30 SECONDS)
@@ -172,9 +180,11 @@
 					SPAN_WARNING("\The [src] appears to absorb \the [hitting_projectile]. You can hear it vibrate."),
 					SPAN_WARNING("\The [src] appears to absorb \the [hitting_projectile]. You can see it glow stronger for a few seconds."),
 				),
+				visible_message_flags = LOCAL_MESSAGE,
 			)
 
 /obj/structure/crystal_madness/attack_hand(mob/user as mob)
+	. = ..()
 	if(stage < 1)
 		user.visible_message(
 			SPAN_WARNING("\The [user] reaches out and touches \the [src]."),

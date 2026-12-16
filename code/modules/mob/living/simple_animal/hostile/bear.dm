@@ -22,12 +22,13 @@
 	response_disarm = "gently pushes aside"
 	response_harm   = "hits"
 	stop_automated_movement_when_pulled = 0
-	maxHealth = 80
+	maxhealth = 80
 	melee_damage_lower = 10
 	melee_damage_upper = 18
 	armor_penetration = 30 //Standard armor probably doesn't help against a bear, does it?
 	attack_flags = DAMAGE_FLAG_EDGE|DAMAGE_FLAG_SHARP
-	resist_mod = 4
+	mob_weight = MOB_WEIGHT_HEAVY
+	mob_strength = MOB_STRENGTH_STRONG
 	break_stuff_probability = 80
 	mob_size = 17
 	butchering_products = list(/obj/item/clothing/head/bearpelt = 1)
@@ -35,6 +36,7 @@
 	var/turns_since_hit = 0//If the bear chases someone too long without hitting them, it will try to change to another nearby target instead
 
 	attacktext = null//This allows custom attacking emotes
+	attack_vis_effect = ATTACK_EFFECT_CLAW
 
 	var/quiet_sounds = list('sound/effects/creatures/bear_quiet_1.ogg',
 	'sound/effects/creatures/bear_quiet_2.ogg',
@@ -85,6 +87,7 @@
 	. = ..()
 	emote_sounds = quiet_sounds
 	update_bearmode()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/bear/proc/set_stance(var/input)
 	var/previous = stance
@@ -211,8 +214,8 @@
 						nearest_downed_dist = dist
 
 
-		if(istype(A, /obj/machinery/bot))
-			var/obj/machinery/bot/B = A
+		if(istype(A, /obj/structure/machinery/bot))
+			var/obj/structure/machinery/bot/B = A
 			if (B.health > 0)
 				if (dist < nearest_dist)
 					nearest_target = B
@@ -235,8 +238,8 @@
 		var/mob/living/L = target_mob
 		if((L.stat != DEAD))
 			return (0)
-	if (istype(target_mob,/obj/machinery/bot))
-		var/obj/machinery/bot/B = target_mob
+	if (istype(target_mob,/obj/structure/machinery/bot))
+		var/obj/structure/machinery/bot/B = target_mob
 		if(B.health > 0)
 			return (0)
 	return 1
@@ -347,25 +350,25 @@
 		if(istype(loc,/turf))
 			var/turf/T = loc
 			var/datum/gas_mixture/environment = T.return_air()
-			if (environment.return_pressure() <= 80)
+			if (XGM_PRESSURE(environment) <= 80)
 				bearmode = BEARMODE_SPACE
 
 	if (bearmode != former)
 		var/healthpercent
 		if (bearmode == BEARMODE_SPACE)
 			custom_emote(VISIBLE_MESSAGE, "looks bright, energised and aggressive!" )
-			healthpercent = health / maxHealth
-			maxHealth = initial(maxHealth) * 1.5
-			health = maxHealth * healthpercent
+			healthpercent = health / maxhealth
+			maxhealth = initial(maxhealth) * 1.5
+			health = maxhealth * healthpercent
 			melee_damage_lower = initial(melee_damage_lower)*1.2
 			melee_damage_upper = initial(melee_damage_upper)*1.2
 			turns_per_move -= 2
 			growl_loud()
 		else
 			custom_emote(VISIBLE_MESSAGE, "looks darker and more subdued." )
-			healthpercent = health / maxHealth
-			maxHealth = initial(maxHealth)
-			health = maxHealth * healthpercent
+			healthpercent = health / maxhealth
+			maxhealth = initial(maxhealth)
+			health = maxhealth * healthpercent
 			melee_damage_lower = initial(melee_damage_lower)
 			melee_damage_upper = initial(melee_damage_upper)
 			growl_soft()
@@ -408,7 +411,7 @@
 /mob/living/simple_animal/hostile/bear/spatial
 	name = "bluespace bear"
 	desc = "*bzzt*..Rawr!!"
-	maxHealth = 130
+	maxhealth = 130
 	turns_per_move = 7
 	break_stuff_probability = 100//Constantly smashing everything nearby
 	speak_chance = 15

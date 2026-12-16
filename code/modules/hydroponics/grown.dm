@@ -168,7 +168,6 @@
 				if(H.shoes && H.shoes.item_flags & ITEM_FLAG_NO_SLIP)
 					return
 
-			M.stop_pulling()
 			to_chat(M, SPAN_NOTICE("You slipped on the [name]!"))
 			playsound(src.loc, 'sound/misc/slip.ogg', 50, 1, -3)
 			M.Stun(8)
@@ -193,20 +192,20 @@
 			reagents.trans_to_holder(R.reagents, R.chem_volume)
 			user.visible_message(SPAN_NOTICE("[user] rolls a cigarette in their hands with \the [attacking_item] and [src]."),
 								SPAN_NOTICE("You roll a cigarette in your hands with \the [attacking_item] and [src]."))
-			playsound(src, 'sound/bureaucracy/paperfold.ogg', 25, 1)
+			playsound(src, 'sound/items/bureaucracy/paperfold.ogg', 25, 1)
 			user.put_in_active_hand(R)
 			qdel(attacking_item)
 			qdel(src)
 			return
 
 	if(seed)
-		if(GET_SEED_TRAIT(seed, TRAIT_PRODUCES_POWER) && attacking_item.iscoil())
+		if(GET_SEED_TRAIT(seed, TRAIT_PRODUCES_POWER) && attacking_item.tool_behaviour == TOOL_CABLECOIL)
 			var/obj/item/stack/cable_coil/C = attacking_item
 			if(C.use(5))
 				//TODO: generalize this.
 				to_chat(user, SPAN_NOTICE("You add some cable to the [src.name] and slide it inside the battery casing."))
 				var/obj/item/cell/potato/pocell = new /obj/item/cell/potato(get_turf(user))
-				if(src.loc == user && !(user.l_hand && user.r_hand) && istype(user,/mob/living/carbon/human))
+				if(src.loc == user && istype(user,/mob/living/carbon/human))
 					user.put_in_hands(pocell)
 				pocell.maxcharge = src.potency * 10
 				pocell.charge = pocell.maxcharge
@@ -321,7 +320,7 @@
 
 	if(GET_SEED_TRAIT(seed, TRAIT_SPREAD) > 0)
 		to_chat(user, SPAN_NOTICE("You plant the [src.name]."))
-		new /obj/machinery/portable_atmospherics/hydroponics/soil/invisible(get_turf(user),src.seed)
+		new /obj/structure/machinery/portable_atmospherics/hydroponics/soil/invisible(get_turf(user),src.seed)
 		qdel(src)
 		return
 
@@ -342,6 +341,19 @@
 				return
 	*/
 
+/obj/item/reagent_containers/food/snacks/grown/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+	if(seed && GET_SKILL_LEVEL(user, XENOBOTANY_SKILL_COMPONENT) >= SKILL_LEVEL_FAMILIAR)
+		. += SPAN_NOTICE("Potency: <b>[potency]</b>.")
+		if(GET_SKILL_LEVEL(user, XENOBOTANY_SKILL_COMPONENT) >= SKILL_LEVEL_PROFESSIONAL && LAZYLEN(reagents?.reagent_volumes))
+			var/list/reagent_summary = list()
+			for(var/_R in reagents.reagent_volumes)
+				var/singleton/reagent/R = GET_SINGLETON(_R)
+				if(R)
+					reagent_summary += "[R.name] ([round(REAGENT_VOLUME(reagents, _R), 0.1)]u)"
+			if(length(reagent_summary))
+				. += SPAN_NOTICE("Your expert xenobotanical sense identifies its chemical contents: <b>[english_list(reagent_summary)]</b>.")
+
 /obj/item/reagent_containers/food/snacks/grown/pickup(mob/user)
 	..()
 	if(!seed)
@@ -349,6 +361,11 @@
 	if(GET_SEED_TRAIT(seed, TRAIT_STINGS))
 		var/mob/living/carbon/human/H = user
 		if(istype(H) && H.gloves)
+			return
+		var/hazard_avoid_chance = 0
+		SEND_SIGNAL(user, COMSIG_BOTANY_FLORA_HANDLING, seed, &hazard_avoid_chance, null)
+		if(hazard_avoid_chance > 0 && prob(hazard_avoid_chance))
+			to_chat(user, SPAN_NOTICE("You deftly grasp \the [src] by its stem, avoiding its stinging spines."))
 			return
 		if(!reagents || reagents.total_volume <= 0)
 			return

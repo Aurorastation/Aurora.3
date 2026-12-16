@@ -5,13 +5,15 @@
 	category_name = "Tajara"
 	bodytype = BODYTYPE_TAJARA
 	species_height = HEIGHT_CLASS_SHORT
-	height_min = 150
-	height_max = 190
+	height_min = 145 // human default: 145
+	height_max = 180 // human default: 203
 	icobase = 'icons/mob/human_races/tajara/r_tajaran.dmi'
 	deform = 'icons/mob/human_races/tajara/r_def_tajaran.dmi'
 	preview_icon = 'icons/mob/human_races/tajara/tajaran_preview.dmi'
 	bandages_icon = 'icons/mob/bandage.dmi'
 	tail = "Tail"
+	has_tail_grip = TRUE
+	restricted_grasp_slots = list(BP_GROIN)
 	tail_animation = 'icons/mob/species/tajaran/tail.dmi'
 	selectable_tails = list("Tail", "Hakh'jar Tail")
 	unarmed_types = list(
@@ -22,12 +24,12 @@
 		/datum/unarmed_attack/bite/sharp
 	)
 	maneuvers = list(
-		/singleton/maneuver/leap/tajara
+		/singleton/maneuver/leap/tajara,
+		/singleton/maneuver/kick
 	)
-	darksight = 8
-	slowdown = -1
+	slowdown = -0.4
 
-	brute_mod = 1.2
+	brute_mod = 1.1
 	fall_mod = 0.5
 
 	grab_mod = 1.25 // Fur easy to cling onto
@@ -131,9 +133,11 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	valid_prosthetics = list(PROSTHETIC_TESLA)
 
+	mass_modifier = REFERENCE_MASS_TAJARA / REFERENCE_MASS_HUMAN
+
 /datum/species/tajaran/after_equip(var/mob/living/carbon/human/H)
 	. = ..()
 	if(H.shoes)
 		return
-	var/obj/item/clothing/shoes/sandals/S = new /obj/item/clothing/shoes/sandals(H)
-	H.equip_to_slot_or_del(S,slot_shoes)
+	var/obj/item/clothing/shoes/tajara/footwraps/S = new /obj/item/clothing/shoes/tajara/footwraps(H)
+	H.equip_to_slot_or_del(S,slot_shoes_str)

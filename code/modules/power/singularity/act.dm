@@ -17,7 +17,7 @@
 /mob/living/carbon/human/singularity_act()
 	var/gain = 20
 	if(mind)
-		if((mind.assigned_role == "Engineer") || (mind.assigned_role == "Chief Engineer"))
+		if((mind.assigned_role == "Ship Engineer") || (mind.assigned_role == "Chief Engineer"))
 			gain = 100
 		if(mind.assigned_role == "Assistant")
 			gain = rand(0, 300)
@@ -27,8 +27,7 @@
 
 /mob/living/carbon/human/singularity_pull(S, current_size)
 	if(current_size >= STAGE_THREE)
-		var/list/handlist = list(l_hand, r_hand)
-		for(var/obj/item/hand in handlist)
+		for(var/obj/item/hand in get_held_items())
 			if(prob(current_size*5) && hand.w_class >= ((11-current_size)/2) && u_equip(hand))
 				step_towards(hand, src)
 				to_chat(src, "<span class = 'warning'>The [S] pulls \the [hand] from your grip!</span>")
@@ -69,15 +68,15 @@
 			step_towards(src,S)
 		else ..()
 
-/obj/machinery/atmospherics/pipe/singularity_pull()
+/obj/structure/machinery/atmospherics/pipe/singularity_pull()
 	return
 
-/obj/machinery/power/supermatter/shard/singularity_act()
+/obj/structure/machinery/power/supermatter/shard/singularity_act()
 	src.loc = null
 	qdel(src)
 	return 5000
 
-/obj/machinery/power/supermatter/singularity_act()
+/obj/structure/machinery/power/supermatter/singularity_act()
 	if(!src.loc)
 		return
 
@@ -97,7 +96,7 @@
 
 /obj/item/storage/backpack/holding/singularity_act(S, current_size)
 	var/dist = max((current_size - 2), 1)
-	explosion(src.loc,(dist),(dist*2),(dist*4))
+	explosion(src.loc, dist, dist * 2, dist * 4, spreading = TRUE)
 	return 1000
 
 /turf/singularity_act(S, current_size, var/go_down = 1, var/go_up = 1)

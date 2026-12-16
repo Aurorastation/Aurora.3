@@ -3,13 +3,13 @@
 
 /obj/outfit/admin/generic/cryo_outpost_crew
 	name = "Desert Oasis Planet Outpost Crew Uniform"
-	l_ear = /obj/item/device/radio/headset/ship
-	id = /obj/item/device/radio/headset/syndicate
-	l_pocket = /obj/item/device/radio/hailing
+	l_ear = /obj/item/radio/headset/ship
+	id = /obj/item/radio/headset/syndicate
+	l_pocket = /obj/item/radio/hailing
 
 /obj/outfit/admin/generic/cryo_outpost_crew/get_id_access()
 	return list(
-		ACCESS_EXTERNAL_AIRLOCKS, ACCESS_CRYO_OUTPOST,
+		/datum/access/horizon/external_airlocks::id, /datum/access/away/cryo_outpost_access::id,
 	)
 
 // ------------------ merc
@@ -22,15 +22,14 @@
 	gloves = /obj/item/clothing/gloves/swat/ert
 	belt = /obj/item/storage/belt/military
 	back = /obj/item/storage/backpack/satchel
-	l_hand = /obj/item/clothing/suit/space/void/freelancer
-	r_hand = /obj/item/clothing/head/helmet/space/void/freelancer
+	hands = list(/obj/item/clothing/suit/space/void/freelancer, /obj/item/clothing/head/helmet/space/void/freelancer)
 	accessory = /obj/item/clothing/accessory/holster/thigh
 	accessory_contents = list(/obj/item/gun/projectile/colt)
 	id = /obj/item/card/id/syndicate
 	glasses = /obj/item/clothing/glasses/sunglasses/aviator
 	l_pocket = /obj/item/tank/emergency_oxygen/double
 
-	l_ear = /obj/item/device/radio/headset/distress
+	l_ear = /obj/item/radio/headset/distress
 
 	backpack_contents = list(
 		/obj/item/storage/box/survival = 1,
@@ -64,7 +63,7 @@
 		/obj/item/ammo_magazine/c45m = 1,
 		/obj/item/storage/firstaid/combat = 1,
 		/obj/item/storage/firstaid/adv = 1,
-		/obj/item/device/healthanalyzer = 1,
+		/obj/item/healthanalyzer = 1,
 		/obj/item/reagent_containers/hypospray/autoinjector/coagzolug = 1
 	)
 
@@ -109,7 +108,7 @@
 		/obj/item/ammo_magazine/c45m = 2,
 		/obj/item/handcuffs/ziptie = 1,
 		/obj/item/shield/energy = 1,
-		/obj/item/device/flashlight/flare = 1,
+		/obj/item/flashlight/flare = 1,
 	)
 
 // ------------------ merc leader
@@ -117,8 +116,7 @@
 /obj/outfit/admin/generic/cryo_outpost_crew/mercenary/leader
 	name = "Clone Facility Mercenary Leader"
 
-	l_hand = /obj/item/gun/projectile/automatic/rifle/shorty
-	r_hand = null
+	hands = list(/obj/item/gun/projectile/automatic/rifle/shorty)
 	back = /obj/item/rig/merc/distress
 	suit_store = null
 	suit = null
@@ -226,6 +224,8 @@
 	)
 	species_gloves = list(
 		SPECIES_UNATHI = /obj/item/clothing/gloves/yellow/specialu,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/gloves/yellow/specialu,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/gloves/yellow/specialu,
 		SPECIES_TAJARA = /obj/item/clothing/gloves/yellow/specialt,
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/gloves/yellow/specialt,
 		SPECIES_TAJARA_ZHAN = /obj/item/clothing/gloves/yellow/specialt,

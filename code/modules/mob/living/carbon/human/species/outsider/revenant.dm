@@ -25,7 +25,6 @@
 	default_language = LANGUAGE_REVENANT
 
 	unarmed_types = list(/datum/unarmed_attack/claws/shredding)
-	darksight = 8
 	siemens_coefficient = 0
 	rarity_value = 10
 
@@ -124,6 +123,7 @@
 	H.gender = NEUTER
 	H.universal_understand = TRUE
 	H.add_language(LANGUAGE_REVENANT_RIFTSPEAK)
+	ADD_TRAIT(H, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 	var/datum/martial_art/revenant/R = new /datum/martial_art/revenant()
 	R.teach(H)
 
@@ -166,6 +166,7 @@
 	icon_state = "revenant_eyes"
 	eye_emote = null
 	vision_color = null
+	action_button_name = list("Activate Low Light Vision")
 	default_action_type = /datum/action/item_action/organ/night_eyes/rev
 
 /obj/item/organ/internal/eyes/night/revenant/flash_act()

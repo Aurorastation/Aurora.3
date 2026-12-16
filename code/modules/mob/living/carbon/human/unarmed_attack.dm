@@ -7,8 +7,10 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	var/desc = "A simple unarmed attack."
 	var/damage = 0						// Extra empty hand attack damage.
 	var/armor_penetration = 0
-	var/attack_sound = /singleton/sound_category/punch_sound
-	var/miss_sound = /singleton/sound_category/punchmiss_sound
+	var/attack_sound = SFX_PUNCH
+	var/miss_sound = SFX_PUNCH_MISS
+	/// The attack effect played with this attack.
+	var/attack_effect = ATTACK_EFFECT_PUNCH
 	var/shredding = 0 // Calls the old attack_alien() behavior on objects/mobs when on harm intent.
 	var/attack_door = 0 // Whether the attack can damage airlocks and how much damage it does
 	var/crowbar_door = FALSE
@@ -77,17 +79,14 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 											SPAN_DANGER("You see stars."))
 
 				target.apply_effect(attack_damage*2, EYE_BLUR, armor)
-			if(BP_L_ARM, BP_L_HAND)
-				if (target.l_hand)
+			if(BP_L_ARM, BP_L_HAND, BP_R_ARM, BP_R_HAND)
+				var/obj/item/organ/external/limb = target.species.get_limb_from_zone(zone)
+				var/datum/inventory_slot/inv_slot = target.held_item_slots[limb.limb_name]
+				if(inv_slot?.holding)
 					// Disarm left hand
 					//Urist McAssistant dropped the macguffin with a scream just sounds odd. Plus it doesn't work with NO_PAIN
-					target.visible_message(SPAN_DANGER("\The [target.l_hand] was knocked right out of [target]'s grasp!"))
-					target.drop_l_hand()
-			if(BP_R_ARM, BP_R_HAND)
-				if (target.r_hand)
-					// Disarm right hand
-					target.visible_message(SPAN_DANGER("\The [target.r_hand] was knocked right out of [target]'s grasp!"))
-					target.drop_r_hand()
+					target.visible_message(SPAN_DANGER("\The [inv_slot.holding] was knocked right out of [target]'s grasp!"))
+					target.drop_from_inventory(inv_slot.holding)
 			if(BP_CHEST)
 				if(!target.lying)
 					var/turf/T = get_step(get_turf(target), get_dir(get_turf(user), get_turf(target)))
@@ -166,6 +165,7 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	sharp = 0
 	edge = FALSE
 	attack_name = "bite"
+	attack_effect = ATTACK_EFFECT_BITE
 
 /datum/unarmed_attack/bite/is_usable(var/mob/living/carbon/human/user, var/mob/living/carbon/human/target, var/zone)
 	if(user.incapacitated())
@@ -239,21 +239,22 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	attack_name = "palm"
 
 /datum/unarmed_attack/palm/unathi // only one more damage, pretty much just for show
-	attack_sound = /singleton/sound_category/punch_bassy_sound
+	attack_sound = SFX_PUNCH_BASSY
 	desc = "Striking your opponent with your palm. A method of dishing out damage without risking your claws or shredding your opponent to ribbons. This method of attack showcases some more restraint, the damage output is more stable, too."
 	damage = 3
 
 /datum/unarmed_attack/palm/industrial
 	desc = "Striking your opponent with your palm. Certainly a method to do damage to flesh beneath the skin without risking your knuckles. This method of attack showcases some more restraint, but you're still going to lay on the hurt."
-	damage = 5
+	damage = 7
 
 /datum/unarmed_attack/kick
 	attack_verb = list("kicked", "kicked", "kicked", "kneed")
 	attack_noun = list("kick", "kick", "kick", "knee strike")
-	attack_sound = /singleton/sound_category/swing_hit_sound
+	attack_sound = SFX_SWING_HIT
 	desc = "A high risk, pretty low reward move. It could be useful if your shoes has a knife sticking out the front, or if you're a trained martial arts master. Make sure to target the lower parts of the body, or else you won't be able to reach!"
 	damage = 0
 	attack_name = "kick"
+	attack_effect = ATTACK_EFFECT_KICK
 
 /datum/unarmed_attack/kick/is_usable(var/mob/living/carbon/human/user, var/mob/living/carbon/human/target, var/zone)
 	if(user.legcuffed || user.incapacitated())
@@ -294,9 +295,9 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 		if(5)		user.visible_message(SPAN_DANGER("[user] landed a strong [pick(attack_noun)] against [target]'s [organ]!"))
 
 /datum/unarmed_attack/stomp
-	attack_verb = null
+	attack_verb = list("stomped")
 	attack_noun = list("stomp")
-	attack_sound = /singleton/sound_category/swing_hit_sound
+	attack_sound = SFX_SWING_HIT
 	desc = "An incredible tactic for turning a downed opponent into tenderized meat! Stomping is a safe and sound method of dispatching downed enemies, but it only works if they're already lying down."
 	damage = 0
 	attack_name = "stomp"
@@ -357,4 +358,4 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	desc = "Sparring: A heavy strike to your opponent. With poise and precision, no evidence will be left behind! They WILL ABSOLUTELY feel this, but will suffer no dangerous side effect, unless you punch them into cardiac arrest! Show off your might!"
 	damage = 4
 	attack_name = "heavy hit"
-	attack_sound = /singleton/sound_category/punch_bassy_sound
+	attack_sound = SFX_PUNCH_BASSY

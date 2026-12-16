@@ -48,7 +48,23 @@ const defTag = [
 // Advanced HTML tags that we can trust admins (but not players) with
 const advTag = ['img'];
 
-const defAttr = ['class', 'style'];
+// Background is here because it accepts image urls
+const defAttr = ['class', 'style', 'background'];
+
+// Attributes emitted by pencode2html. Record text is HTML-encoded before
+// papercode is expanded, so these cannot be supplied as raw HTML by players.
+const paperTag = defTag.concat('img');
+const paperAttr = [
+  'border',
+  'cellpadding',
+  'cellspacing',
+  'class',
+  'color',
+  'face',
+  'size',
+  'src',
+  'style',
+];
 
 /**
  * Feed it a string and it should spit out a sanitized version.
@@ -59,23 +75,32 @@ const defAttr = ['class', 'style'];
  * @param forbidAttr - List of forbidden HTML attributes
  * @param advTags - List of advanced HTML tags allowed for trusted sources
  */
-export const sanitizeText = (
+export function sanitizeText(
   input: string,
   advHtml = false,
   tags = defTag,
   forbidAttr = defAttr,
-  advTags = advTag
-) => {
+  advTags = advTag,
+) {
   // This is VERY important to think first if you NEED
-  // the tag you put in here.  We are pushing all this
+  // the tag you put in here. We are pushing all this
   // though dangerouslySetInnerHTML and even though
   // the default DOMPurify kills javascript, it doesn't
   // kill href links or such
   if (advHtml) {
     tags = tags.concat(advTags);
+    forbidAttr = [];
   }
   return DOMPurify.sanitize(input, {
     ALLOWED_TAGS: tags,
     FORBID_ATTR: forbidAttr,
   });
-};
+}
+
+/** Sanitizes the constrained HTML generated from player-authored papercode. */
+export function sanitizePaperText(input: string) {
+  return DOMPurify.sanitize(input, {
+    ALLOWED_TAGS: paperTag,
+    ALLOWED_ATTR: paperAttr,
+  });
+}

@@ -1,12 +1,16 @@
 /obj/structure/closet
 	name = "closet"
 	desc = "It's a basic storage unit."
-	icon = 'icons/obj/closet.dmi'
+	mass = 60
+	icon = 'icons/obj/containers/closet.dmi'
 	icon_state = "generic"
+	hitsound = 'sound/effects/metalhit.ogg'
 	density = TRUE
 	build_amt = 2
-	slowdown = 5
+	slowdown = 2.5
 	pass_flags_self = PASSSTRUCTURE | LETPASSCLICKS | PASSTRACE
+	maxhealth = OBJECT_HEALTH_MEDIUM
+	armor = list(MELEE = ARMOR_MELEE_RESISTANT, BULLET = ARMOR_BALLISTIC_PISTOL, LASER = ARMOR_LASER_KEVLAR)
 
 	var/icon_door = null
 	/// Override to have open overlay use icon different to its base's
@@ -34,7 +38,6 @@
 
 	/// Never solid (You can always pass over it)
 	var/wall_mounted = FALSE
-	var/health = 100
 	/// If someone is currently breaking out. mutex
 	var/breakout = 0
 
@@ -79,6 +82,39 @@
 	/// Used by body bags and air bubbles.
 	var/contains_body = FALSE
 
+	/// If its a plain grey closet or crate, you can use the paint sprayer on it ONCE to change its appearance.
+	var/can_label = FALSE
+	/// Combined effective mass of the movable contents.
+	var/mass_contents = 0
+	/// Set when contents change outside the usual open and close operations.
+	var/content_mass_changed = TRUE
+
+/**
+ * Closed storage is moved as a single load, so its effective mass includes
+ * everything packed inside it. Nested containers naturally include their own
+ * contents through get_effective_mass().
+ */
+/obj/structure/closet/get_effective_mass()
+	. = ..()
+	if(content_mass_changed)
+		update_content_mass()
+	. += mass_contents
+
+/obj/structure/closet/proc/update_content_mass()
+	mass_contents = 0
+	for(var/atom/movable/stored_thing in contents)
+		if(!stored_thing.anchored)
+			mass_contents += stored_thing.get_effective_mass()
+	content_mass_changed = FALSE
+
+/obj/structure/closet/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	content_mass_changed = TRUE
+
+/obj/structure/closet/Exited(atom/movable/gone, direction)
+	. = ..()
+	content_mass_changed = TRUE
+
 /obj/structure/closet/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "When closed, a <b>welder</b> could be used to weld the closet shut."
@@ -98,10 +134,7 @@
 		. += "It contains: [counting_english_list(contents)]"
 
 	if(distance <= 1 && !src.opened)
-		var/content_size = 0
-		for(var/obj/item/I in contents)
-			if(!I.anchored)
-				content_size += Ceiling(I.w_class/2)
+		var/content_size = stored_volume()
 		if(!content_size)
 			. += "\The [src] is empty."
 		else if(storage_capacity > content_size*4)
@@ -124,6 +157,10 @@
 		fill()
 	if(secure)
 		verbs += /obj/structure/closet/proc/verb_togglelock
+
+	// Only plain grey crates and closets can be repainted. Handle label-ability here so we don't have to deal with a ton of bespoke definition adjustments.
+	if(icon_state == "crate" || icon_state == "generic")
+		can_label = TRUE
 	return mapload ? INITIALIZE_HINT_LATELOAD : INITIALIZE_HINT_NORMAL
 
 /obj/structure/closet/LateInitialize()
@@ -137,9 +174,7 @@
 			continue
 		I.forceMove(src)
 	// adjust locker size to hold all items with 5 units of free store room
-	var/content_size = 0
-	for(I in contents)
-		content_size += Ceiling(I.w_class/2)
+	var/content_size = stored_volume()
 	if(content_size > storage_capacity-5)
 		storage_capacity = content_size + 5
 
@@ -150,16 +185,30 @@
 
 	. = ..()
 
+/obj/structure/closet/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
+	dump_contents()
+	. = ..()
+
 /// Fill lockers with this.
 /obj/structure/closet/proc/fill()
 	return
 
-/obj/structure/closet/proc/stored_weight()
+/obj/structure/closet/proc/stored_volume()
 	var/content_size = 0
-	for(var/obj/item/I in contents)
-		if(!I.anchored)
-			content_size += Ceiling(I.w_class/2)
+	for(var/atom/movable/AM as anything in contents)
+		if(!AM.anchored)
+			var/obj/O = astype(AM)
+			if(O)
+				content_size += ROUND_UP(O.w_class/2)
+				continue
+			var/mob/M = astype(AM)
+			if(M)
+				content_size += M.mob_size
 	return content_size
+
+/// TODO: we should be using mob_weight once objects have defined weight (material or whatever) and they make sense with each other
+/obj/structure/closet/get_object_size()
+	return w_class + stored_volume()
 
 /obj/structure/closet/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group || (height==0 || wall_mounted))
@@ -203,7 +252,9 @@
 	if(climbable)
 		structure_shaken()
 	opened = TRUE
+	update_surface_height()
 	dump_contents()
+	update_content_mass()
 	animate_door(FALSE)
 	if(double_doors)
 		animate_door_alt(FALSE)
@@ -230,6 +281,7 @@
 	if(store_structure)
 		stored_units += store_structure(stored_units)
 	opened = FALSE
+	update_surface_height()
 	animate_door(TRUE)
 	if(double_doors)
 		animate_door_alt(TRUE)
@@ -245,6 +297,7 @@
 
 	playsound(get_turf(src), close_sound, close_sound_volume, 0, -3)
 	density = initial(density)
+	update_content_mass()
 	return TRUE
 
 //Chem Projector Exception
@@ -311,11 +364,11 @@
 /obj/structure/closet/ex_act(severity)
 	switch(severity)
 		if(1)
-			health -= rand(120, 240)
+			add_damage(rand(120, 240))
 		if(2)
-			health -= rand(60, 120)
+			add_damage(rand(60, 120))
 		if(3)
-			health -= rand(30, 60)
+			add_damage(rand(30, 60))
 
 	if(health <= 0)
 		for (var/atom/movable/A as mob|obj in src)
@@ -344,7 +397,22 @@
 		for(var/mob/living/L in contents)
 			hitting_projectile.Impact(L)
 
-	damage(proj_damage)
+
+/obj/structure/closet/grab_attack(obj/item/grab/G, mob/user)
+	if(G.grabbed == src)
+		if(G.grabber != user || !user.Adjacent(src) || !user.can_use_held_item(G))
+			return TRUE
+		add_fingerprint(user)
+		if(locked)
+			togglelock(user)
+		else
+			toggle(user)
+		return TRUE
+	if(opened)
+		mouse_drop_receive(G.grabbed, user)
+		return TRUE
+	// An unrelated grip must not fall through to ordinary locker opening.
+	return TRUE
 
 /obj/structure/closet/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/closet_teleporter))
@@ -352,28 +420,24 @@
 			to_chat(user, SPAN_WARNING("\The [src] already has a linked teleporter!"))
 			return
 		var/obj/item/closet_teleporter/CT = attacking_item
-		user.visible_message(SPAN_NOTICE("\The [user] starts attaching \the [CT] to \the [src]..."), SPAN_NOTICE("You begin attaching \the [CT] to \the [src]..."), range = 3)
+		user.visible_message(SPAN_NOTICE("\The [user] starts attaching \the [CT] to \the [src]..."), SPAN_NOTICE("You begin attaching \the [CT] to \the [src]..."), vision_distance = 3)
 		if(do_after(user, 30, src, DO_REPAIR_CONSTRUCT))
-			user.visible_message(SPAN_NOTICE("\The [user] attaches \the [CT] to \the [src]."), SPAN_NOTICE("You attach \the [CT] to \the [src]."), range = 3)
+			user.visible_message(SPAN_NOTICE("\The [user] attaches \the [CT] to \the [src]."), SPAN_NOTICE("You attach \the [CT] to \the [src]."), vision_distance = 3)
 			linked_teleporter = CT
 			CT.attached_closet = src
 			user.drop_from_inventory(CT, src)
 		return
 	if(opened)
-		if(istype(attacking_item, /obj/item/grab))
-			var/obj/item/grab/G = attacking_item
-			mouse_drop_receive(G.affecting, user) //act like they were dragged onto the closet
-			return 0
-		if(attacking_item.isscrewdriver()) // Moved here so you can only detach linked teleporters when the door is open. So you can like unscrew and bolt the locker normally in most circumstances.
+		if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER) // Moved here so you can only detach linked teleporters when the door is open. So you can like unscrew and bolt the locker normally in most circumstances.
 			if(linked_teleporter)
-				user.visible_message(SPAN_NOTICE("\The [user] starts detaching \the [linked_teleporter] from \the [src]..."), SPAN_NOTICE("You begin detaching \the [linked_teleporter] from \the [src]..."), range = 3)
+				user.visible_message(SPAN_NOTICE("\The [user] starts detaching \the [linked_teleporter] from \the [src]..."), SPAN_NOTICE("You begin detaching \the [linked_teleporter] from \the [src]..."), vision_distance = 3)
 				if(do_after(user, 30, src, DO_REPAIR_CONSTRUCT))
-					user.visible_message(SPAN_NOTICE("\The [user] detaches \the [linked_teleporter] from \the [src]."), SPAN_NOTICE("You detach \the [linked_teleporter] from \the [src]."), range = 3)
+					user.visible_message(SPAN_NOTICE("\The [user] detaches \the [linked_teleporter] from \the [src]."), SPAN_NOTICE("You detach \the [linked_teleporter] from \the [src]."), vision_distance = 3)
 					linked_teleporter.attached_closet = null
 					user.put_in_hands(linked_teleporter)
 					linked_teleporter = null
 				return
-		if(attacking_item.iswelder())
+		if(attacking_item.tool_behaviour == TOOL_WELDER)
 			var/obj/item/weldingtool/WT = attacking_item
 			if(WT.isOn())
 				user.visible_message(
@@ -414,8 +478,8 @@
 			user.drop_from_inventory(attacking_item,loc)
 		else
 			user.drop_item()
-	else if(istype(attacking_item, /obj/item/device/cratescanner))
-		var/obj/item/device/cratescanner/Cscanner = attacking_item
+	else if(istype(attacking_item, /obj/item/cratescanner))
+		var/obj/item/cratescanner/Cscanner = attacking_item
 		if(locked)
 			to_chat(user, SPAN_WARNING("[attacking_item] refuses to scan \the [src]. Unlock it first!"))
 			return
@@ -430,7 +494,7 @@
 		return
 	else if(istype(attacking_item, /obj/item/ducttape))
 		return
-	else if(attacking_item.iswelder())
+	else if(attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/WT = attacking_item
 		if(WT.isOn())
 			user.visible_message(
@@ -452,7 +516,7 @@
 			)
 		else
 			attack_hand(user)
-	else if(attacking_item.isscrewdriver() && canbemoved)
+	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER && canbemoved)
 		if(screwed)
 			to_chat(user,  SPAN_NOTICE("You start to unscrew \the [src] from the floor..."))
 			attacking_item.play_tool_sound(get_turf(src), 50)
@@ -467,7 +531,7 @@
 				to_chat(user,  SPAN_NOTICE("You screw \the [src]!"))
 				attacking_item.play_tool_sound(get_turf(src), 50)
 				screwed = TRUE
-	else if(attacking_item.iswrench() && canbemoved)
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH && canbemoved)
 		if(wrenched && !screwed)
 			to_chat(user,  SPAN_NOTICE("You start to unfasten the bolts holding \the [src] in place..."))
 			attacking_item.play_tool_sound(get_turf(src), 50)
@@ -484,16 +548,18 @@
 				attacking_item.play_tool_sound(get_turf(src), 50)
 				wrenched = TRUE
 				anchored = TRUE
-	else if(istype(attacking_item, /obj/item/device/hand_labeler))
-		var/obj/item/device/hand_labeler/HL = attacking_item
+	else if(istype(attacking_item, /obj/item/hand_labeler))
+		var/obj/item/hand_labeler/HL = attacking_item
 		if(HL.mode == 1)
 			return
 		else
 			attack_hand(user)
 	else if(istype(attacking_item,/obj/item/card/id) && secure)
 		togglelock(user)
+	else if(istype(attacking_item, /obj/item/paint_sprayer))
+		return
 
-// Secure locker cutting open stuff.
+	// Secure locker cutting open stuff.
 	else if(!opened && secure)
 		if(!broken && istype(attacking_item,/obj/item/material/twohanded/chainsaw))
 			var/obj/item/material/twohanded/chainsaw/ChainSawVar = attacking_item
@@ -516,9 +582,13 @@
 				playsound(loc, 'sound/weapons/blade.ogg', 50, 1)
 			else
 				attack_hand(user)
+		else
+			return ..()
 	else
-		attack_hand(user)
-	return
+		if(attacking_item.force < 10 && user.a_intent != I_HURT)
+			attack_hand(user)
+		else
+			return ..()
 
 // helper procs for callbacks
 /obj/structure/closet/proc/is_closed()
@@ -553,7 +623,7 @@
 		var/turf/T = get_turf(src)
 		if(ismob(O))
 			if(large)
-				user.visible_message(SPAN_DANGER("<b>[user]</b> stuffs \the [O] into \the [src]!"), SPAN_NOTICE("You stuff \the [O] into \the [src]."), range = 3)
+				user.visible_message(SPAN_DANGER("<b>[user]</b> stuffs \the [O] into \the [src]!"), SPAN_NOTICE("You stuff \the [O] into \the [src]."), vision_distance = 3)
 				O.forceMove(T)
 				close()
 			else
@@ -570,13 +640,15 @@
 /obj/structure/closet/relaymove(mob/living/user, direction)
 	. = ..()
 
-	if(user.stat || !isturf(loc))
+	if(user.stat || !isturf(loc) || user.loc != src || open())
 		return
 
-	if(!open())
-		to_chat(user, SPAN_NOTICE("It won't budge!"))
+	to_chat(user, SPAN_NOTICE("It won't budge!"))
 
 /obj/structure/closet/attack_hand(mob/user as mob)
+	. = ..()
+	if(.)
+		return
 	add_fingerprint(user)
 	if(locked)
 		togglelock(user)
@@ -625,7 +697,21 @@
 		if(secure && secure_lights)
 			update_secure_overlays()
 
+	update_emissive_blocker()
+
+/obj/structure/closet/get_generic_emissive_blocker()
+	var/mutable_appearance/blocker = ..()
+	if(!is_animating_door)
+		if(opened)
+			blocker.overlays += emissive_blocker(icon, "[icon_door_override ? icon_door : icon_state]_open")
+		else
+			blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door")
+			if(double_doors)
+				blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door_alt")
+	return blocker
+
 /obj/structure/closet/proc/update_secure_overlays()
+	AddOverlays("[icon_door_overlay]securitypanel")
 	if(broken)
 		AddOverlays("[icon_door_overlay]emag")
 	else
@@ -721,17 +807,20 @@
 	door_matrix.Translate(matrix_door_hinge, 0)
 	return door_matrix
 
-/obj/structure/closet/hear_talk(mob/M as mob, text, verb, datum/language/speaking)
+/obj/structure/closet/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
 	for (var/atom/A in src)
 		if(istype(A,/obj/))
 			var/obj/O = A
-			O.hear_talk(M, text, verb, speaking)
+			if(say_message)
+				O.Hear(say_message)
+			else
+				O.hear_talk(M, text, verb, speaking)
 
 /obj/structure/closet/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(!damage || !environment_smash)
 		return
 	user.do_attack_animation(src)
-	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"))
+	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	damage(damage)
 	return TRUE
 
@@ -766,7 +855,7 @@
 	escapee.next_move = world.time + 100
 	escapee.last_special = world.time + 100
 	to_chat(escapee, SPAN_WARNING("You lean on the back of \the [src] and start pushing the door open. (This will take about [breakout_time] minutes.)"))
-	visible_message(SPAN_DANGER("\The [src] begins to shake violently!"), SPAN_DANGER("You hear the sound of metal thrashing around nearby."), intent_message = THUNK_SOUND)
+	visible_message(SPAN_DANGER("\The [src] begins to shake violently!"), blind_message = SPAN_DANGER("You hear the sound of metal thrashing around nearby."), intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 
 	var/time = 6 * breakout_time * 2
 
@@ -834,22 +923,39 @@
 	new /obj/item/stack/material/steel(get_turf(src))
 	qdel(src)
 
+/obj/structure/closet/proc/paint_container(paint_color)
+	// Fucking engineering container sprites. Closets and crates handle their main sprite/door naming differently.
+	var/eng_prefix = findtext(paint_color,"eng_")
+	if(eng_prefix)
+		if(istype(src,/obj/structure/closet/crate))
+			icon_state = paint_color
+			icon_door = "eng"
+			icon_door_override = TRUE
+		else
+			icon_state = "eng"
+			icon_door = paint_color
+	// And back to sanity.
+	else
+		icon_state = paint_color
+	can_label = FALSE
+	update_icon()
 /*
 ==========================
 	Contents Scanner
 ==========================
 */
-/obj/item/device/cratescanner
+/obj/item/cratescanner
 	name = "crate contents scanner"
 	desc = "A  handheld device used to scan and print a manifest of a container's contents. Does not work on locked crates, for privacy reasons."
-	icon = 'icons/obj/item/device/cratescanner.dmi'
-	icon_state = "cratescanner"
-	matter = list(DEFAULT_WALL_MATERIAL = 250, MATERIAL_GLASS = 140)
+	icon = 'icons/obj/item/scanner.dmi'
+	icon_state = "crate_scanner"
+	item_state = "crate_scanner"
+	matter = list(MATERIAL_STEEL = 250, MATERIAL_GLASS = 140)
 	w_class = WEIGHT_CLASS_SMALL
 	obj_flags = OBJ_FLAG_CONDUCTABLE
 	slot_flags = SLOT_BELT
 
-/obj/item/device/cratescanner/proc/print_contents(targetname, targetcontents, targetloc)
+/obj/item/cratescanner/proc/print_contents(targetname, targetcontents, targetloc)
 	var/output = list()
 	var/list/outputstring
 	for(var/atom/item in targetcontents)
@@ -862,3 +968,4 @@
 	var/obj/item/paper/printout = new /obj/item/paper(targetloc)
 	printout.info = "contents of [targetname]<br>"
 	printout.info += "[outputstring]"
+	printout.name = "[targetname] manifest"

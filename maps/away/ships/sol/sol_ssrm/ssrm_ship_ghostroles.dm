@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/ssrm_navy_crewman
+	starting_education = /singleton/education/offship/soldier
 	short_name = "ssrm_navy_crewman"
 	name = "Sol Navy Recon Crewman"
 	desc = "Crew a Solarian naval recon corvette, under the command of Fleet Admiral Klaudia Szalai's Southern Solarian Reconstruction Mandate. Closely monitor and investigate pirate (especially SFA remnant) activity within the region, while serving the interests of the Solarian government, and the SSRM. (OOC Note: Because the bulk of the SSRM's forces are people from the planet Visegrad or the rest of the Southern Solarian Reconstruction Mandate, it is recommended that your character use the Visegradi or general Solarian accent.)"
@@ -27,14 +28,15 @@
 
 	id = /obj/item/card/id/ssrm_ship
 
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/sol = 1)
 
 /obj/outfit/admin/ssrm_navy_crewman/get_id_access()
-	return list(ACCESS_SOL_SHIPS, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/ssrm_navy_officer
+	starting_education = /singleton/education/offship/officer
 	short_name = "ssrm_navy_officer"
 	name = "Sol Navy Recon Officer"
 	desc = "Command a Solarian naval recon corvette, under the command of Fleet Admiral Klaudia Szalai's Southern Solarian Reconstruction Mandate. Closely monitor and investigate pirate (especially SFA remnant) activity within the region, while serving the interests of the Solarian government, and the SSRM. (OOC Note: Because the bulk of the SSRM's forces are people from the planet Visegrad or the rest of the Southern Solarian Reconstruction Mandate, it is recommended that your character use the Visegradi or general Solarian accent.)"
@@ -64,14 +66,15 @@
 
 	id = /obj/item/card/id/ssrm_ship
 
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/sol = 1)
 
 /obj/outfit/admin/ssrm_navy_officer/get_id_access()
-	return list(ACCESS_SOL_SHIPS, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/ssrm_navy_chief_petty_officer
+	starting_education = /singleton/education/offship/officer
 	short_name = "ssrm_navy_chief_petty_officer"
 	name = "Sol Navy Recon Chief Petty Officer"
 	desc = "Serve as the second-in-command of a Solarian naval recon corvette, under the command of Fleet Admiral Klaudia Szalai's Southern Solarian Reconstruction Mandate. Closely monitor and investigate pirate (especially SFA remnant) activity within the region, while serving the interests of the Solarian government, and the SSRM. (OOC Note: Because the bulk of the SSRM's forces are people from the planet Visegrad or the rest of the Southern Solarian Reconstruction Mandate, it is recommended that your character use the Visegradi or general Solarian accent.)"
@@ -80,6 +83,10 @@
 	spawnpoints = list("ssrm_navy_chief_petty_officer")
 	max_count = 1
 
+	outfit = /obj/outfit/admin/ssrm_navy_chief_petty_officer
+	possible_species = list(SPECIES_HUMAN)
+	allow_appearance_change = APPEARANCE_PLASTICSURGERY
+
 	assigned_role = "Sol Navy Recon Chief Petty Officer"
 	special_role = "Sol Navy Recon Chief Petty Officer"
 
@@ -87,11 +94,17 @@
 	name = "Sol Navy Recon Chief Petty Officer"
 
 	uniform = /obj/item/clothing/under/rank/sol/dress/pettyofficer
-	shoes = /obj/item/clothing/shoes/laceup
-	back = /obj/item/storage/backpack/satchel/leather
-	head = /obj/item/clothing/head/sol/dress
+	shoes = /obj/item/clothing/shoes/jackboots
+	back = /obj/item/storage/backpack/satchel
+	head = /obj/item/clothing/head/sol
+
+	id = /obj/item/card/id/ssrm_ship
+
+/obj/outfit/admin/ssrm_navy_chief_petty_officer/get_id_access()
+	return list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/ssrm_marine_pilot
+	starting_education = /singleton/education/offship/mech_pilot
 	short_name = "ssrm_marine_pilot"
 	name = "Sol Marine Recon Exosuit Pilot"
 	desc = "Protect a Solarian naval recon corvette under the commander of the Fleet Admiral Klaudia Szalai's Southern Solarian Reconstruction Mandate, and pilot the gremlin recon exosuit. Closely monitor and investigate pirate (OOC Note: Because the bulk of the SSRM's forces are people from the planet Visegrad or the rest of the Southern Solarian Reconstruction Mandate, it is recommended that your character use the Visegradi or general Solarian accent.)"
@@ -121,14 +134,15 @@
 
 	id = /obj/item/card/id/ssrm_ship
 
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/sol = 1)
 
 /obj/outfit/admin/ssrm_marine_pilot/get_id_access()
-	return list(ACCESS_SOL_SHIPS, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/ssrm_ipc
+	starting_education = /singleton/education/offship/robotics
 	short_name = "ssrm_ipc"
 	name = "Sol Military Recon Synthetic"
 	desc = "Assist the crew of a Solarian naval recon corvette under the command of Fleet Admiral Klaudia Szalai's Southern Solarian Reconstruction Mandate in whatever capacity necessary. Use your superior reflexes and skills to expertly pilot the ship and assist in reconnaissance operations. Remember that you are not a free, enlisted soldier: you are the military's non-combatant property, programmed to rigidly serve the interests of the Solarian government and the SSRM above all else."
@@ -157,22 +171,22 @@
 
 	id = /obj/item/card/id/ssrm_ship
 
-	l_ear = /obj/item/device/radio/headset/ship
+	l_ear = /obj/item/radio/headset/ship
 
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/sol = 1)
 
 /obj/outfit/admin/ssrm_ipc/post_equip(mob/living/carbon/human/H, visualsOnly)
-	var/obj/item/organ/internal/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
+	var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 	if(istype(tag))
 		tag.serial_number = uppertext(dd_limittext(md5(H.real_name), 12))
 		tag.ownership_info = IPC_OWNERSHIP_PRIVATE
 		tag.citizenship_info = CITIZENSHIP_NONE
 
 /obj/outfit/admin/ssrm_ipc/get_id_access()
-	return list(ACCESS_SOL_SHIPS, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)
 
 //items
 
 /obj/item/card/id/ssrm_ship
 	name = "\improper Sol Navy Recon identification card"
-	access = list(ACCESS_SOL_SHIPS, ACCESS_EXTERNAL_AIRLOCKS)
+	access = list(/datum/access/away/sol_ships::id, /datum/access/horizon/external_airlocks::id)

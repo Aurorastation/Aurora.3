@@ -10,14 +10,16 @@
 /obj/projectile/ion/on_hit(atom/target, blocked, def_zone)
 	. = ..()
 
+	apply_emp_effect(target)
+
+/// Applies this projectile's single EMP effect. Subtypes should override this instead of on_hit().
+/obj/projectile/ion/proc/apply_emp_effect(atom/target)
 	empulse(target, pulse_range, pulse_range)
 
-/obj/projectile/ion/stun/on_hit(atom/target, blocked, def_zone)
-	. = ..()
-
+/obj/projectile/ion/stun/apply_emp_effect(atom/target)
 	if(isipc(target))
 		var/mob/living/carbon/human/H = target
-		var/obj/item/organ/internal/surge/s = H.internal_organs_by_name["surge"]
+		var/obj/item/organ/internal/machine/surge/s = H.internal_organs_by_name[BP_SURGE_PROTECTOR]
 		if(!isnull(s))
 			if(s.surge_left >= 0.5)
 				playsound(src.loc, 'sound/magic/LightningShock.ogg', 25, 1)
@@ -76,7 +78,7 @@
 	edge = TRUE
 
 /obj/projectile/bullet/gyro/on_hit(atom/target, blocked, def_zone)
-	explosion(target, -1, 0, 2)
+	explosion(get_turf(target), -1, 0, 2, spreading = TRUE)
 	. = ..()
 
 /obj/projectile/bullet/gyro/law
@@ -87,7 +89,7 @@
 /obj/projectile/bullet/gyro/law/on_hit(atom/target, blocked, def_zone)
 	. = ..()
 
-	explosion(target, -1, 0, 2)
+	explosion(get_turf(target), -1, 0, 2, spreading = TRUE)
 	var/obj/T = target
 	var/throwdir = get_dir(firer,target)
 	T.throw_at(get_edge_target_turf(target, throwdir),3,3)
@@ -141,7 +143,7 @@
 	icon_state = "energy"
 	damage = 0
 	damage_type = DAMAGE_TOXIN
-	check_armor = ENERGY
+	check_armor = RAD
 
 /obj/projectile/energy/floramut/gene
 	name = "gamma somatoray"
@@ -172,7 +174,8 @@
 				M.adjustFireLoss(rand(5,15))
 				M.show_message(SPAN_WARNING("The radiation beam singes you!"))
 	else if(iscarbon(target))
-		M.show_message(SPAN_NOTICE("The radiation beam dissipates harmlessly through your body."))
+		if(damage <= 5)
+			M.show_message(SPAN_NOTICE("The radiation beam mostly dissipates harmlessly through your body."))
 	else
 		return 1
 
@@ -181,7 +184,7 @@
 	icon_state = "energy2"
 	damage = 0
 	damage_type = DAMAGE_TOXIN
-	check_armor = ENERGY
+	check_armor = RAD
 
 /obj/projectile/energy/florayield/on_hit(atom/target, blocked, def_zone)
 	. = ..()
@@ -191,10 +194,10 @@
 		if((H.species.flags & IS_PLANT) && (M.nutrition < 500))
 			M.adjustNutritionLoss(-30)
 	else if (istype(target, /mob/living/carbon/))
-		M.show_message(SPAN_NOTICE("The radiation beam dissipates harmlessly through your body."))
+		if(damage <= 5)
+			M.show_message(SPAN_NOTICE("The radiation beam mostly dissipates harmlessly through your body."))
 	else
 		return 1
-
 
 /obj/projectile/beam/mindflayer
 	name = "flayer ray"
@@ -215,7 +218,7 @@
 	edge = TRUE
 
 /obj/projectile/bullet/trod/on_hit(atom/target, blocked, def_zone)
-	explosion(target, 0, 0, 4)
+	explosion(get_turf(target), 0, 0, 4, spreading = TRUE)
 	. = ..()
 
 /obj/projectile/chameleon
@@ -235,7 +238,7 @@
 	penetrating = 1
 
 /obj/projectile/bullet/cannon/on_hit(atom/target, blocked, def_zone)
-	explosion(target, 1, 2, 3, 3)
+	explosion(get_turf(target), 1, 2, 3, 3, spreading = TRUE)
 	. = ..()
 
 //magic
@@ -254,9 +257,11 @@
 	icon_state = "fireball"
 	damage = 20
 	damage_type = DAMAGE_BURN
+	damage_flags = DAMAGE_FLAG_FIRE
+	check_armor = FIRE
 
 /obj/projectile/magic/fireball/on_hit(atom/target, blocked, def_zone)
-	explosion(target, 0, 0, 4)
+	explosion(get_turf(target), 0, 0, 4, spreading = TRUE)
 	. = ..()
 
 /obj/projectile/magic/teleport //literaly bluespace crystal code, because i am lazy and it seems to work
@@ -268,7 +273,7 @@
 /obj/projectile/magic/teleport/on_hit(atom/target, blocked, def_zone)
 	var/turf/T = get_turf(target)
 	single_spark(T)
-	playsound(src.loc, /singleton/sound_category/spark_sound, 50, 1)
+	playsound(src.loc, SFX_SPARKS, 50, 1)
 	if(isliving(target))
 		blink_mob(target)
 	return ..()
@@ -283,7 +288,7 @@
 	damage_type = DAMAGE_BRUTE
 	damage_flags = DAMAGE_FLAG_LASER
 	check_armor = ENERGY
-	incinerate = 10
+	incinerate = 2
 	armor_penetration = 60
 	penetrating = 1
 
@@ -291,7 +296,7 @@
 	name = "plasma bolt"
 	damage = 15
 	armor_penetration = 60
-	incinerate = 8
+	incinerate = 1
 
 /obj/item/missile
 	icon = 'icons/obj/grenade.dmi'
@@ -301,7 +306,7 @@
 
 /obj/item/missile/throw_impact(atom/hit_atom)
 	if(primed)
-		explosion(hit_atom, 0, 1, 2, 4)
+		explosion(get_turf(hit_atom), 0, 1, 2, 4, spreading = TRUE)
 		qdel(src)
 	else
 		..()

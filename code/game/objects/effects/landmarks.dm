@@ -1,6 +1,6 @@
 /obj/effect/landmark
 	name = "landmark"
-	icon = 'icons/mob/screen/generic.dmi'
+	icon = 'icons/hud/mob/generic.dmi'
 	icon_state = "x2"
 	anchored = TRUE
 	unacidable = TRUE
@@ -92,7 +92,7 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
  */
 /obj/effect/landmark/start
 	name = "start (rename me to match the job title)" //This is checked in the maplint `tools\maplint\lints\startmarker_unset.yml` file, if you change the name here, do there too
-	icon = 'icons/mob/screen/generic.dmi'
+	icon = 'icons/hud/mob/generic.dmi'
 	icon_state = "x"
 
 /obj/effect/landmark/start/Initialize(mapload)
@@ -260,7 +260,7 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark/lobby_mobs_location)
 	return QDEL_HINT_LETMELIVE
 
 /obj/effect/landmark/entry_point/proc/get_candidate()
-	var/obj/effect/overmap/visitable/sector = GLOB.map_sectors["[z]"]
+	var/obj/effect/overmap/visitable/sector = get_map_sector(src)
 	if(!sector)
 		return
 	return attempt_hook_up_recursive(sector)

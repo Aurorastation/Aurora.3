@@ -10,6 +10,7 @@
 	name = "spasm"
 	desc = "Made you drop your gun."
 	icon_state = "control"
+	item_icons = null
 	cast_methods = CAST_RANGED
 	aspect = ASPECT_PSIONIC
 	cooldown = 100
@@ -24,7 +25,10 @@
 	if(!.)
 		return
 	var/mob/living/carbon/human/H = hit_atom
-	H.drop_l_hand()
-	H.drop_r_hand()
+	var/psi_blocked = H.is_psi_blocked(user, FALSE)
+	if(psi_blocked)
+		to_chat(user, psi_blocked)
+		return
+	H.drop_held_items()
 	to_chat(H, SPAN_DANGER("Your mind is filled by an acute pain making you drop what you're holding!"))
 	H.flash_pain(50)

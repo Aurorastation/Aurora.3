@@ -4,11 +4,11 @@
 	uniform = /obj/item/clothing/under/syndicate
 	belt = /obj/item/storage/belt/military/syndicate
 	mask = /obj/item/clothing/mask/gas/syndicate
-	l_ear = /obj/item/device/radio/headset/syndicate
+	l_ear = /obj/item/radio/headset/syndicate
 	glasses = /obj/item/clothing/glasses/thermal
 	id = /obj/item/card/id/syndicate/ert
 	l_pocket = /obj/item/ammo_magazine/c45m
-	l_hand = /obj/item/gun/projectile/automatic/rifle/sts35
+	hands = list(/obj/item/gun/projectile/automatic/rifle/sts35)
 
 	belt_contents = list(
 		/obj/item/ammo_magazine/c762 = 3,

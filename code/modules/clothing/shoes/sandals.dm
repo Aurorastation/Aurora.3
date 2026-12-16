@@ -7,8 +7,11 @@
 	species_restricted = list("exclude",BODYTYPE_VAURCA_BREEDER,BODYTYPE_VAURCA_WARFORM,BODYTYPE_TESLA_BODY)
 	body_parts_covered = FALSE
 	contained_sprite = TRUE
+	default_material = MATERIAL_WOOD
+	health_material_multiplier = 0.75
 	icon_auto_adapt = TRUE
 	icon_supported_species_tags = list("taj")
+	color = WOOD_COLOR_GENERIC
 
 /obj/item/clothing/shoes/sandals/geta
 	name = "geta"
@@ -16,17 +19,13 @@
 	icon_state = "geta"
 	item_state = "geta"
 
-/obj/item/clothing/shoes/sandals/flipflop
-	name = "flip flops"
-	desc = "A pair of foam flip flops. For those not afraid to show a little ankle."
-	icon_state = "thongsandal"
-	item_state = "thongsandal"
-
 /obj/item/clothing/shoes/sandals/clogs
 	name = "rubber clogs"
 	desc = "A favorite of barbecue loving fathers, beachgoers, and people with no fashion sense. Don't wear these with socks."
 	icon_state = "clogs"
 	item_state = "clogs"
+	default_material = MATERIAL_RUBBER
+	health_material_multiplier = 1
 
 /obj/item/clothing/shoes/sandals/caligae
 	name = "caligae"
@@ -42,6 +41,8 @@
 	Although made for the Unathi anatomy, they have picked up popularity among other species."
 	icon_state = "caligae"
 	item_state = "caligae"
+	default_material = MATERIAL_LEATHER
+	health_material_multiplier = 1
 	force = 11
 	armor = list(
 			MELEE = ARMOR_MELEE_KNIVES

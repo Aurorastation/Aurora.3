@@ -108,7 +108,7 @@
 	if(H.mind)
 		H.mind.transfer_to(ling)
 	else
-		ling.key = H.key
+		H.client.transfer_key_to_mob(ling)
 	ling.occupant = H
 	var/atom/movable/overlay/effect = new /atom/movable/overlay(get_turf(H))
 	effect.density = FALSE
@@ -216,7 +216,7 @@
 		return
 
 	var/mob/living/carbon/C = src
-	if(!C.stat && alert("Are we sure we wish to fake our death?", , "Yes", "No") == "No") //Confirmation for living changelings if they want to fake their death
+	if(!C.stat && tgui_alert(usr, "Are we sure we wish to fake our death?", , list("Yes", "No")) == "No") //Confirmation for living changelings if they want to fake their death
 		return
 	to_chat(C, SPAN_NOTICE("We will attempt to regenerate our form."))
 
@@ -462,7 +462,7 @@
 
 	var/mob/living/carbon/M = src
 
-	if(M.l_hand && M.r_hand)
+	if(!M.get_empty_hand_slot())
 		to_chat(M, SPAN_DANGER("Your hands are full."))
 		return
 
@@ -500,7 +500,7 @@
 
 	var/mob/living/carbon/M = src
 
-	if(M.l_hand && M.r_hand)
+	if(!M.get_empty_hand_slot())
 		to_chat(M, SPAN_DANGER("Your hands are full."))
 		return
 
@@ -540,7 +540,7 @@
 
 	var/mob/living/carbon/human/M = src
 
-	if(alert("Are we sure we wish to reveal ourselves and assume our ultimate form? This is irreversible, and we will not be able to revert to our disguised form.", , "Yes", "No") == "No") //Changelings have to confirm whether they want to go full horrorform
+	if(tgui_alert(usr, "Are we sure we wish to reveal ourselves and assume our ultimate form? This is irreversible, and we will not be able to revert to our disguised form.", , list("Yes", "No")) == "No") //Changelings have to confirm whether they want to go full horrorform
 		return
 
 	changeling.use_charges(50)
@@ -629,13 +629,13 @@
 	for(var/obj/structure/window/W in view(7))
 		W.shatter()
 
-	for(var/obj/machinery/door/window/WD in view(7))
+	for(var/obj/structure/machinery/door/window/WD in view(7))
 		if(get_dist(src, WD) > 5) //Windoors are strong, may only take damage instead of break if far away.
-			WD.take_damage(rand(12, 16) * 10)
+			WD.add_damage(rand(12, 16) * 10)
 		else
-			WD.shatter()
+			WD.on_death()
 
-	for(var/obj/machinery/light/L in view(7))
+	for(var/obj/structure/machinery/light/L in view(7))
 		L.broken()
 		CHECK_TICK
 

@@ -10,14 +10,14 @@
 		/obj/structure/lattice,
 		/obj/projectile,
 		/obj/effect,
-		/obj/machinery/light,
+		/obj/structure/machinery/light,
 		/obj/structure/railing,
 		/obj/structure/stairs_railing,
 		/obj/structure/platform,
 		/obj/structure/platform_deco,
 		/obj/structure/extinguisher_cabinet,
 		/obj/structure/sign,
-		/obj/machinery/atmospherics/pipe
+		/obj/structure/machinery/atmospherics/pipe
 		))
 
 /turf/simulated/abyss/Initialize()
@@ -30,7 +30,7 @@
 
 	else if(istype(AM, /mob/living))
 		var/mob/living/L = AM
-		if(locate(/obj/structure/lattice, src))	// Should be safe to walk upon.
+		if(has_lattice())	// Should be safe to walk upon.
 			return TRUE
 		if(!L.CanAvoidGravity())
 			L.visible_message(SPAN_DANGER("\The [L] falls into \the [src]."), SPAN_DANGER("You plummet down into \the [src]!"))
@@ -42,11 +42,11 @@
 			return TRUE
 
 
-	else if(istype(AM, /obj/item) || istype(AM, /obj/structure) || istype(AM, /obj/machinery))
-		if(locate(/obj/structure/lattice, src))	// Should be safe to be placed upon.
+	else if(istype(AM, /obj/item) || istype(AM, /obj/structure))
+		if(has_lattice())	// Should be safe to be placed upon.
 			return TRUE
 		var/obj/O = AM
-		O.visible_message(SPAN_DANGER("\The [O] falls into \the [src]."))
+		O.visible_message(SPAN_DANGER("\The [O] falls into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(O)
 
 	else

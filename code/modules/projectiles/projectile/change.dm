@@ -17,7 +17,7 @@
 			return //Borer stuff - RR
 
 		if(istype(M, /mob/living/carbon/human/apparition))
-			visible_message("<span class='caution'>\The [src] doesn't seem to affect [M] in any way.</span>")
+			visible_message("<span class='caution'>\The [src] doesn't seem to affect [M] in any way.</span>", visible_message_flags = LOCAL_MESSAGE)
 			return
 
 		if(istype(M, /mob/living/silicon/robot))
@@ -53,7 +53,7 @@
 				new_mob.set_invisibility(0)
 				new_mob.job = "Cyborg"
 				var/mob/living/silicon/robot/Robot = new_mob
-				Robot.mmi = new /obj/item/device/mmi(new_mob)
+				Robot.mmi = new /obj/item/mmi(new_mob)
 				Robot.mmi.transfer_identity(M)	//Does not transfer key/client.
 			if("slime")
 				new_mob = new /mob/living/carbon/slime(M.loc)

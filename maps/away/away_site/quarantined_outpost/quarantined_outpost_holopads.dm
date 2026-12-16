@@ -122,9 +122,13 @@
 			sleep(loop_sleep_time)
 			continue
 
-		hologram.langchat_speech("[I]", get_hearers_in_view(7, src), skip_language_check = TRUE)
+		hologram.langchat_speech("[I]", get_hearers_in_view(7, src))
+		var/datum/say_message/msg = new
+		msg.speaker = holo_icon
+		msg.message_mods[SAY_MOD_VERB] = things_to_say[I]
+		msg.collapse_to(GLOB.all_languages[language], "[I]")
 		for(var/mob/living/L in get_hearers_in_view(7, src))
-			L.hear_say("[I]", "[things_to_say[I]]", GLOB.all_languages[language], speaker = holo_icon)
+			L.hear_message(msg)
 		if(soundblock)
 			playsound(get_turf(src), text2path(soundblock), 60, FALSE)
 		sleep(loop_sleep_time)
@@ -134,6 +138,7 @@
 	activated = FALSE
 
 /obj/structure/environmental_storytelling_holopad/attack_hand(mob/user)
+	. = ..()
 	if(activated)
 		to_chat(user, SPAN_WARNING("\The [src] is already active!"))
 		return
@@ -160,7 +165,7 @@
 	holo_accent_tag = ACCENT_SOL
 	holo_color = COLOR_PURPLE_GRAY
 	loop_sleep_time = 12 SECONDS
-	soundblock = "/singleton/sound_category/robot_talk"
+	soundblock = SFX_ROBOT_TALK
 	things_to_say = list()
 
 /obj/structure/environmental_storytelling_holopad/quarantined_outpost/greet

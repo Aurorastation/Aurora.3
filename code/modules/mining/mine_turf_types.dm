@@ -26,7 +26,7 @@
 /turf/simulated/lava/Entered(atom/movable/AM, atom/oldloc)
 	if(istype(AM, /mob/living))
 		var/mob/living/L = AM
-		if(locate(/obj/structure/lattice/catwalk, src))	//should be safe to walk upon
+		if(has_lattice())	// Should be safe to walk upon.
 			return TRUE
 		if(!istype(oldloc,/turf/simulated/lava))
 			to_chat(L, SPAN_WARNING("You are covered by fire and heat from entering \the [src]!"))
@@ -70,7 +70,7 @@
 	..()
 
 /turf/simulated/lava/Exited(atom/movable/AM, atom/newloc)
-	if(locate(/obj/structure/lattice/catwalk, src))	//should prevent people in lava from seeing messages about exiting lava
+	if(has_lattice())	// Should prevent people above lava from seeing messages about exiting it.
 		return TRUE
 
 	if(istype(AM, /mob/living))
@@ -96,7 +96,7 @@
 	canSmoothWith = null
 	openspace_override_type = /turf/simulated/open/chasm/airless
 
-	footstep_sound = /singleton/sound_category/asteroid_footstep
+	footstep_sound = SFX_FOOTSTEP_ASTEROID
 
 /turf/simulated/floor/exoplanet/basalt/airless
 	initial_gas = null
@@ -129,7 +129,7 @@
 	canSmoothWith = null
 	openspace_override_type = /turf/simulated/open/chasm/airless
 
-	footstep_sound = /singleton/sound_category/asteroid_footstep
+	footstep_sound = SFX_FOOTSTEP_ASTEROID
 
 /turf/simulated/floor/exoplanet/asteroid/basalt/get_smooth_underlay_icon(mutable_appearance/underlay_appearance, turf/asking_turf, adjacency_dir)
 	underlay_appearance.icon = icon
@@ -160,12 +160,13 @@
 
 /turf/simulated/floor/exoplanet/asteroid/ash
 	name = "ash"
+	icon = 'icons/turf/smooth/ash.dmi'
 	icon_state = "ash"
 	desc = "A fine grey ash. Looks pretty tightly packed."
 	smoothing_flags = SMOOTH_MORE | SMOOTH_BORDER | SMOOTH_NO_CLEAR_ICON
 	base_icon = 'icons/turf/smooth/ash.dmi'
 	base_icon_state = "ash"
-	footstep_sound = /singleton/sound_category/sand_footstep
+	footstep_sound = SFX_FOOTSTEP_SAND
 	does_footprint = TRUE
 	footprint_color = COLOR_ASH
 	track_distance = 6
@@ -177,6 +178,7 @@
 
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky
 	name = "rocky ash"
+	icon = 'icons/turf/smooth/rocky_ash.dmi'
 	icon_state = "rockyash"
 	base_icon_state = "rockyash"
 	base_icon = 'icons/turf/smooth/rocky_ash.dmi'

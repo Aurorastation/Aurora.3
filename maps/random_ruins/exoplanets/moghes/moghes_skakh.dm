@@ -33,7 +33,7 @@
 
 	extra_languages = list(LANGUAGE_UNATHI, LANGUAGE_AZAZIBA)
 	outfit = /obj/outfit/admin/moghes_skakh
-	possible_species = list(SPECIES_UNATHI)
+	possible_species = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	allow_appearance_change = APPEARANCE_PLASTICSURGERY
 	uses_species_whitelist = FALSE
 
@@ -64,7 +64,7 @@
 	welcome_message = "You are a faithful Unathi follower of the Sk'akh faith, visiting a nearby temple to hear the priest's words."
 
 	max_count = 3
-	possible_species = list(SPECIES_UNATHI)
+	possible_species = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	spawnpoints = list("moghes_skakh_faithful")
 	outfit = /obj/outfit/admin/moghes_bar_patron
 	uses_species_whitelist = FALSE
@@ -76,7 +76,7 @@
 /obj/outfit/admin/moghes_skakh
 	name = "Sk'akh Acolyte"
 	uniform = /obj/item/clothing/under/unathi/skakh
-	shoes = /obj/item/clothing/shoes/sandal
+	shoes = /obj/item/clothing/shoes/sandals
 	id = null
 	l_ear = null
 	back = /obj/item/storage/backpack/satchel/leather

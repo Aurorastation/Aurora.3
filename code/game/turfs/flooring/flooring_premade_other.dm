@@ -1,4 +1,6 @@
 
+#define LAVA_EXPOSURE_TEMPERATURE 5000
+
 /turf/simulated/floor/airless/lava
 	name = "lava"
 	icon = 'icons/turf/flooring/lava.dmi'
@@ -8,7 +10,7 @@
 /turf/simulated/floor/airless/lava/Entered(atom/movable/AM, atom/oldloc)
 	if(istype(AM, /mob/living))
 		var/mob/living/L = AM
-		if(locate(/obj/structure/lattice/catwalk, src))	//should be safe to walk upon
+		if(has_lattice())	// Should be safe to walk upon.
 			return TRUE
 		if(!istype(oldloc,/turf/simulated/floor/airless/lava))
 			to_chat(L, SPAN_WARNING("You are covered by fire and heat from entering \the [src]!"))
@@ -26,7 +28,10 @@
 				target_zone = pick(BP_L_FOOT, BP_R_FOOT, BP_L_LEG, BP_R_LEG)
 
 	//Try to apply the damage
-			var/success = L.apply_damage(50, DAMAGE_BURN, target_zone, used_weapon = src, armor_pen = 50)
+			if(ishuman(L))
+				var/mob/living/carbon/human/wearer = L
+				wearer.apply_worn_fire_exposure(LAVA_EXPOSURE_TEMPERATURE, 1, L.lying ? NONE : (LEGS | FEET))
+			var/success = L.apply_damage(50, DAMAGE_BURN, target_zone, used_weapon = src, damage_flags = DAMAGE_FLAG_FIRE, armor_pen = 50)
 	//Apply weakness, so the victim doesn't walk into more lava
 			L.Weaken(10)
 			L.IgniteMob(3)
@@ -49,10 +54,14 @@
 										SPAN_WARNING(FONT_LARGE(SPAN_DANGER("You step on \the [src], feel instant pain, and the skin on your [organ.name] begins to burn away!"))),
 										SPAN_WARNING("<b>You instant pain, and the skin on your [organ.name] begins to burn away!</b>"))
 		return TRUE
-	..()
+	. = ..()
+	if(!QDELETED(AM) && AM.loc == src && isitem(AM) && !has_lattice())
+		AM.fire_act(LAVA_EXPOSURE_TEMPERATURE)
+
+#undef LAVA_EXPOSURE_TEMPERATURE
 
 /turf/simulated/floor/airless/lava/Exited(atom/movable/AM, atom/newloc)
-	if(locate(/obj/structure/lattice/catwalk, src))	//should prevent people in lava from seeing messages about exiting lava
+	if(has_lattice())	// Should prevent people above lava from seeing messages about exiting it.
 		return TRUE
 
 	if(istype(AM, /mob/living))
@@ -92,7 +101,7 @@
 /turf/simulated/floor/plating/snow
 	icon = 'icons/turf/flooring/snow.dmi'
 	icon_state = "snowplating"
-	footstep_sound = /singleton/sound_category/snow_footstep
+	footstep_sound = SFX_FOOTSTEP_SNOW
 
 /turf/simulated/floor/vaurca
 	name = "alien floor"
@@ -101,10 +110,11 @@
 
 /turf/simulated/floor/foamedmetal
 	name = "foamed metal"
-	icon = 'icons/effects/effects.dmi'
+	icon = 'icons/turf/flooring/metalfoam.dmi'
 	icon_state = "metalfoam"
 
 /turf/simulated/floor/foamedmetal/attack_hand(var/mob/user)
+	. = ..()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(ishuman(user))
 		ChangeTurf(/turf/space)
@@ -115,16 +125,21 @@
 	icon = 'icons/turf/flooring/grass.dmi'
 	icon_state = "grass0"
 	initial_flooring = /singleton/flooring/grass
-	footstep_sound = /singleton/sound_category/grass_footstep
+	footstep_sound = SFX_FOOTSTEP_GRASS
 
 /turf/simulated/floor/grass/no_edge
+	has_edge_icon = FALSE
+
+/turf/simulated/floor/grass1/no_edge
+	icon = 'icons/turf/flooring/grass2.dmi'
+	icon_state = "grass10"
 	has_edge_icon = FALSE
 
 /turf/simulated/floor/diona
 	name = "biomass flooring"
 	icon = 'icons/turf/flooring/diona.dmi'
 	icon_state = "diona0"
-	footstep_sound = /singleton/sound_category/grass_footstep
+	footstep_sound = SFX_FOOTSTEP_GRASS
 	initial_flooring = /singleton/flooring/diona
 
 /turf/simulated/floor/diona/airless

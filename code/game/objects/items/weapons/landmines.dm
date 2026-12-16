@@ -81,7 +81,7 @@
 	spark(src, 3, GLOB.alldirs)
 	if(ishuman(triggerer))
 		triggerer.Weaken(2)
-	explosion(loc, 0, 2, 2, 3)
+	explosion(loc, 0, 2, 2, 3, spreading = TRUE)
 	qdel(src)
 
 /obj/item/landmine/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
@@ -97,12 +97,15 @@
 			if(L.pass_flags & PASSTABLE)
 				return
 			if(L.mob_size >= 5)
+				if(try_xenoarch_trap_evasion(L, src))
+					return
 				L.visible_message(
 					SPAN_DANGER("[L] steps on \the [src]."),
 					SPAN_DANGER("You step on \the [src]!"),
 					SPAN_DANGER("You hear a mechanical click!")
 					)
-				trigger(L)
+				ASYNC // Caller requires no-sleep
+					trigger(L)
 
 /obj/item/landmine/attack_hand(mob/user as mob)
 	if(deployed && !use_check(user, USE_DISALLOW_SILICONS))
@@ -162,10 +165,15 @@
 			return
 	else if(deployed && istype(attacking_item, /obj/item/wirecutters))
 		var/obj/item/wirecutters/W = attacking_item
+		var/defusal_time = 15 SECONDS
+		var/defusal_chance = W.bomb_defusal_chance
+		SEND_SIGNAL(user, COMSIG_GET_TRAP_DISARM_MODIFIERS, src, &defusal_chance, &defusal_time)
+		defusal_time = max(1 SECOND, round(defusal_time))
+		defusal_chance = clamp(defusal_chance, 0, 100)
 		user.visible_message(SPAN_WARNING("\The [user] starts snipping some wires in \the [src] with \the [W]..."), \
 							SPAN_NOTICE("You start snipping some wires in \the [src] with \the [W]..."))
-		if(attacking_item.use_tool(src, user, 150, volume = 50))
-			if(prob(W.bomb_defusal_chance))
+		if(attacking_item.use_tool(src, user, defusal_time, volume = 50))
+			if(prob(defusal_chance))
 				to_chat(user, SPAN_NOTICE("You successfully defuse \the [src], though it's missing some essential wiring now."))
 				deactivate(user)
 				anchored = FALSE
@@ -225,7 +233,7 @@
 	fragment_damage = 10
 
 	///The airlock that we are observing for when it opens, to explode
-	var/obj/machinery/door/airlock/door_rigged
+	var/obj/structure/machinery/door/airlock/door_rigged
 
 //Prevent this mine to be used like a normal one
 /obj/item/landmine/frag/door_rigging/attack_self(mob/user)
@@ -235,7 +243,7 @@
 /obj/item/landmine/frag/door_rigging/resolve_attackby(atom/A, mob/user, click_parameters)
 	. = ..()
 
-	if(istype(A, /obj/machinery/door/airlock))
+	if(istype(A, /obj/structure/machinery/door/airlock))
 
 		door_rigged = A
 		var/turf/turf_under_door = get_turf(door_rigged)
@@ -426,7 +434,7 @@
 		for(var/mob/living/person_in_range in get_hearers_in_LOS(world.view, src))
 			to_chat(person_in_range, SPAN_HIGHDANGER("[victim] does a sudden move, releasing the feet from the trigger..."))
 
-		explosion(loc, 2, 3, 5, world.view)
+		explosion(loc, 2, 3, 5, world.view, spreading = TRUE)
 		qdel(src)
 
 /obj/item/landmine/standstill/deactivate(mob/user)
@@ -435,7 +443,11 @@
 
 /obj/item/landmine/standstill/attackby(obj/item/attacking_item, mob/user)
 	if(engaged_by && (user == locate(engaged_by)))
-		to_chat(user, SPAN_ALERT("You are unable to reach the mine without moving your foot, and you feel like doing so would not end well..."))
+		if(GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) >= SKILL_LEVEL_TRAINED)
+			to_chat(user, SPAN_NOTICE("Keeping your weight carefully balanced on the pressure plate, you reach down to work on \the [src]..."))
+			..()
+		else
+			to_chat(user, SPAN_ALERT("You are unable to reach the mine without moving your foot, and you feel like doing so would not end well..."))
 	else
 		..()
 
@@ -458,7 +470,7 @@
 	icon = 'icons/obj/item/landmine/claymore.dmi'
 	icon_state = "m20"
 	var/datum/wires/landmine/claymore/trigger_wire
-	var/obj/item/device/assembly/signaler/signaler
+	var/obj/item/assembly/signaler/signaler
 
 /obj/item/landmine/claymore/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -478,7 +490,7 @@
 	icon_state = (src.deployed) ? "[initial(icon_state)]_active" : initial(icon_state)
 
 /obj/item/landmine/claymore/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/device/assembly/signaler))
+	if(istype(attacking_item, /obj/item/assembly/signaler))
 		if(!isnull(signaler))
 			to_chat(user, SPAN_NOTICE("There is already a signaler inserted in \the [src]."))
 			return

@@ -30,18 +30,18 @@
 					say(temp)
 				winset(client, "input", "text=[null]")
 
-/mob/living/carbon/human/say_understands(var/mob/other, var/datum/language/speaking = null)
+/mob/living/carbon/human/say_understands(atom/movable/other, var/datum/language/speaking = null)
 
 	if(has_brain_worms()) //Brain worms translate everything. Even rat and alien speak.
 		return TRUE
 
-	if(species.can_understand(other))
+	if(ismob(other) && species.can_understand(other))
 		return TRUE
 
 	//These only pertain to common. Languages are handled by mob/say_understands()
 	if(!speaking)
 		if(istype(other, /mob/living/carbon/alien/diona))
-			if(other.languages.len >= 2) //They've sucked down some blood and can speak common now.
+			if(astype(other, /mob).languages.len >= 2) //They've sucked down some blood and can speak common now.
 				return TRUE
 		if(istype(other, /mob/living/silicon))
 			return TRUE
@@ -65,6 +65,12 @@
 
 	return ..()
 
+/mob/living/carbon/human/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
+	// Messaging the user is handled by the species proc.
+	if(!species.can_speak(src, speaking, text))
+		return FALSE
+	. = ..()
+
 /mob/living/carbon/human/GetVoice()
 	var/voice_sub
 	if(istype(back,/obj/item/rig))
@@ -81,6 +87,9 @@
 				voice_sub = changer.voice
 	if(voice_sub)
 		return voice_sub
+	if(istype(wear_suit, /obj/item/clothing/suit/vaurca/shaper)) //Check for Preimminent Shaper robes which obscures Hive affiliation
+		var/list/hiveless_name = splittext(real_name, " ") // then remove Hive surname when speaking
+		return hiveless_name[1]
 	var/obj/item/organ/external/head/face = organs_by_name[BP_HEAD]
 	if(face?.disfigured) // if your face is ruined, your ability to vocalize is also ruined
 		return "Unknown" // above ling voice mimicing so they don't get caught out immediately
@@ -107,7 +116,7 @@
 
 /*
 	***Deprecated***
-	let this be handled at the hear_say or hear_radio proc
+	let this be handled at the hear_message proc
 	This is left in for robot speaking when humans gain binary channel access until I get around to rewriting
 	robot_talk() proc.
 	There is no language handling build into it however there is at the /mob level so we accept the call
@@ -173,12 +182,18 @@
 
 /mob/living/carbon/human/get_radio()
 	var/list/headsets = list()
-	if(istype(l_ear, /obj/item/device/radio))
+	var/obj/item/clothing/under/uniform = w_uniform
+	var/obj/item/clothing/suit/outerwear = wear_suit
+	if(istype(l_ear, /obj/item/radio))
 		headsets["Left Ear"] = l_ear
-	if(istype(r_ear, /obj/item/device/radio))
+	if(istype(r_ear, /obj/item/radio))
 		headsets["Right Ear"] = r_ear
-	if(istype(wrists, /obj/item/device/radio))
+	if(istype(wrists, /obj/item/radio))
 		headsets["Wrist"] = wrists
+	if(uniform?.attached_radio)
+		headsets["Uniform"] = uniform.attached_radio
+	if(outerwear?.attached_radio)
+		headsets["Outerwear"] = outerwear.attached_radio
 
 	if(length(headsets))
 		if(client && (client.prefs.primary_radio_slot in headsets))
@@ -186,66 +201,47 @@
 		return headsets[headsets[1]]
 	return null
 
-/mob/living/carbon/human/handle_message_mode(message_mode, message, verb, speaking, used_radios, alt_name, whisper, var/is_singing = FALSE)
-	if(!whisper && (paralysis || InStasis()))
-		whisper(message, speaking)
+/mob/living/carbon/human/handle_message_mode(datum/say_message/msg, datum/language/primary, list/used_radios)
+	var/text = msg.to_string()
+	var/message_mode = msg.message_mode
+	if(!msg.whisper && (paralysis || InStasis()))
+		whisper(text, primary, say_verb = TRUE, msg = msg)
 		return TRUE
 	switch(message_mode)
 		if("intercom")
-			for(var/obj/item/device/radio/intercom/I in view(1))
+			for(var/obj/item/radio/intercom/I in view(1))
 				I.add_fingerprint(src)
 				used_radios += I
-				I.talk_into(src, message, null, verb, speaking)
+				I.talk_into(src, text, null, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 		if("headset")
-			var/obj/item/device/radio/R = get_radio()
+			var/obj/item/radio/R = get_radio()
 			if(R)
 				used_radios += R
-				R.talk_into(src, message, null, verb, speaking)
+				R.talk_into(src, text, null, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 		if("right ear")
-			var/obj/item/device/radio/R
-			var/has_radio = FALSE
-			if(istype(r_ear,/obj/item/device/radio))
-				R = r_ear
-				has_radio = TRUE
-			if(istype(r_hand, /obj/item/device/radio))
-				R = r_hand
-				has_radio = TRUE
-			if(has_radio)
+			var/obj/item/radio/R = astype(r_ear) || astype(get_equipped_item(BP_R_HAND))
+			if(R)
 				used_radios += R
-				R.talk_into(src,message,null,verb,speaking)
+				R.talk_into(src, text, null, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 		if("left ear")
-			var/obj/item/device/radio/R
-			var/has_radio = FALSE
-			if(istype(l_ear, /obj/item/device/radio))
-				R = l_ear
-				has_radio = TRUE
-			if(istype(l_hand, /obj/item/device/radio))
-				R = l_hand
-				has_radio = TRUE
-			if(has_radio)
+			var/obj/item/radio/R = astype(l_ear) || astype(get_equipped_item(BP_L_HAND))
+			if(R)
 				used_radios += R
-				R.talk_into(src,message,null,verb,speaking)
+				R.talk_into(src, text, null, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 		if("wrist")
-			var/obj/item/device/radio/R
-			var/has_radio = FALSE
-			if(istype(wrists,/obj/item/device/radio))
-				R = wrists
-				has_radio = TRUE
-			if(istype(r_hand, /obj/item/device/radio))
-				R = wrists
-				has_radio = TRUE
-			if(has_radio)
+			var/obj/item/radio/R = astype(wrists) || astype(get_held_type(/obj/item/radio))
+			if(R)
 				used_radios += R
-				R.talk_into(src,message,null,verb,speaking)
+				R.talk_into(src, text, null, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 		if("whisper")
-			whisper(message, speaking, is_singing, say_verb = TRUE)
+			whisper(text, primary, msg.singing, say_verb = TRUE, msg = msg)
 			return TRUE
 		else
 			if(message_mode)
-				var/obj/item/device/radio/R = get_radio()
+				var/obj/item/radio/R = get_radio()
 				if(R)
 					used_radios += R
-					R.talk_into(src, message, message_mode, verb, speaking)
+					R.talk_into(src, text, message_mode, msg.message_mods[SAY_MOD_VERB], primary, say_message = msg)
 
 /mob/living/carbon/human/handle_speech_sound()
 	var/list/returns = ..()
@@ -253,7 +249,7 @@
 	return returns
 
 /mob/living/carbon/human/binarycheck()
-	for(var/obj/item/device/radio/headset/dongle in list(l_ear, r_ear))
+	for(var/obj/item/radio/headset/dongle in list(l_ear, r_ear))
 		if(dongle.translate_binary)
 			return TRUE
 	return FALSE

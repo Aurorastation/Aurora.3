@@ -11,6 +11,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 	slot_flags = SLOT_PANTS
 	contained_sprite = TRUE
 	body_parts_covered = LOWER_TORSO | LEGS
+	tearable = TRUE
 	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_PA
 	gender = PLURAL // some pants vs. a skirt
 	valid_accessory_slots = list(ACCESSORY_SLOT_PANTS)
@@ -21,7 +22,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 
 /obj/item/clothing/pants/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
-	if(slot == slot_l_hand_str || slot == slot_r_hand_str)
+	if(slot in H.held_item_slots)
 		for(var/obj/item/clothing/accessory/A in accessories)
 			A.accessory_mob_overlay.ClearOverlays()
 	else
@@ -29,10 +30,10 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 			var/image/accessory_image = A.get_accessory_mob_overlay(H, FALSE, src)
 			I.AddOverlays(accessory_image)
 
-	if(blood_DNA && slot != slot_l_hand_str && slot != slot_r_hand_str)
-		var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "pantsblood")
-		bloodsies.color = blood_color
-		I.AddOverlays(bloodsies)
+		if(blood_DNA)
+			var/image/bloodsies = image(icon = H.species.blood_mask, icon_state = "pantsblood")
+			bloodsies.color = blood_color
+			I.AddOverlays(bloodsies)
 	return I
 
 /obj/item/clothing/pants/update_clothing_icon()
@@ -40,49 +41,34 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 		var/mob/M = src.loc
 		M.update_inv_pants()
 
+/obj/item/clothing/pants/AltClick(mob/user)
+	if(use_check_and_message(user))
+		return
+
+	handle_change_layer(user)
+
 /obj/item/clothing/pants/verb/change_layer()
 	set category = "Object.Equipped"
 	set name = "Change Pants Layer"
 	set src in usr
 
+	handle_change_layer(usr)
+
+/obj/item/clothing/pants/proc/handle_change_layer(mob/user)
 	var/list/options = list("Under Uniform" = UNDER_UNIFORM_LAYER_PA, "Over Uniform" = ABOVE_UNIFORM_LAYER_PA, "Over Suit" = ABOVE_SUIT_LAYER_PA)
-	var/new_layer = tgui_input_list(usr, "Position Pants", "Pants Layer", options)
+	var/new_layer = tgui_input_list(user, "Position Pants", "Pants Layer", options)
 	if(new_layer)
 		mob_wear_layer = options[new_layer]
-		to_chat(usr, SPAN_NOTICE("\The [src] will now layer [new_layer]."))
+		to_chat(user, SPAN_NOTICE("\The [src] will now layer [new_layer]."))
 		update_clothing_icon()
 
 /********** Pants Start **********/
 // Pants
-/obj/item/clothing/pants/white
-	name = "white pants"
-	desc = "Plain boring white pants."
-	icon_state = "whitepants"
-	item_state = "whitepants"
-
 /obj/item/clothing/pants/black
 	name = "black pants"
 	desc = "A pair of plain black pants."
 	icon_state = "blackpants"
 	item_state = "blackpants"
-
-/obj/item/clothing/pants/red
-	name = "red pants"
-	desc = "Bright red pants."
-	icon_state = "redpants"
-	item_state = "redpants"
-
-/obj/item/clothing/pants/tan
-	name = "tan pants"
-	desc = "Some tan pants. You look like a white collar worker with these on."
-	icon_state = "tanpants"
-	item_state = "tanpants"
-
-/obj/item/clothing/pants/khaki
-	name = "tan pants"
-	desc = "A pair of dust beige khaki pants."
-	icon_state = "khaki"
-	item_state = "khaki"
 
 /obj/item/clothing/pants/camo
 	name = "camouflage pants"
@@ -99,8 +85,14 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/dress/belt
 	name = "dress pants"
 	desc = "A pair of suit trousers. Comes with a belt, to secure your burdens."
-	icon_state = "dresspants_belt"
-	item_state = "dresspants_belt"
+	build_from_parts = TRUE
+	worn_overlay = "belt"
+
+/obj/item/clothing/pants/cargo
+	name = "cargo pants"
+	desc = "A pair of pants with large pockets."
+	icon_state = "cargopants"
+	item_state = "cargopants"
 
 /obj/item/clothing/pants/striped
 	name = "striped pants"
@@ -111,6 +103,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/tacticool
 	name = "tacticool pants"
 	desc = "A pair of rugged camo pants. Pairs well with canned rations and an SKS."
+	maxhealth = 220
 	icon_state = "tacticoolpants"
 	item_state = "tacticoolpants"
 
@@ -127,6 +120,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 /obj/item/clothing/pants/jeans
 	name = "jeans"
 	desc = "A nondescript pair of tough blue jeans."
+	maxhealth = 220
 	icon_state = "jeans"
 	item_state = "jeans"
 

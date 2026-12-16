@@ -1,4 +1,4 @@
-//generic procs copied from obj/effect/alien
+///generic procs copied from obj/effect/alien
 /obj/effect/spider
 	name = "web"
 	desc = "It's stringy and sticky, eugh. Probably came from one of those greimorians..."
@@ -6,7 +6,12 @@
 	anchored = TRUE
 	density = FALSE
 	mouse_opacity = MOUSE_OPACITY_ICON
-	var/health = 15
+	should_use_health = TRUE
+	maxhealth = OBJECT_HEALTH_VERY_LOW
+	armor = list(
+		MELEE = ARMOR_MELEE_MINOR,
+		BULLET = ARMOR_BALLISTIC_MINOR
+	)
 
 //similar to weeds, but only barfed out by nurses manually
 /obj/effect/spider/ex_act(severity)
@@ -21,40 +26,18 @@
 				qdel(src)
 	return
 
-/obj/effect/spider/attackby(obj/item/attacking_item, mob/user)
-	visible_message(SPAN_WARNING("\The [src] has been [LAZYPICK(attacking_item.attack_verb, "attacked")] with [attacking_item][(user ? " by [user]." : ".")]"))
-	var/damage = attacking_item.force / 4.0
-	if(attacking_item.iswelder())
-		var/obj/item/weldingtool/WT = attacking_item
-		if(WT.use(0, user))
-			damage = 15
-			playsound(loc, 'sound/items/Welder.ogg', 100, 1)
-		return TRUE
-	else
-		user.do_attack_animation(src)
-		playsound(loc, attacking_item.hitsound, 50, 1, -1)
-
-	health -= damage
-	healthcheck()
-
 /obj/effect/spider/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
 	. = ..()
 	if(. != BULLET_ACT_HIT)
 		return .
 
-	health -= hitting_projectile.get_structure_damage()
-	healthcheck()
-
-/obj/effect/spider/proc/healthcheck()
-	if(health <= 0)
-		qdel(src)
+	add_damage(hitting_projectile.get_structure_damage())
 
 /obj/effect/spider/fire_act(exposed_temperature, exposed_volume)
 	. = ..()
 
 	if(exposed_temperature > 300 + T0C)
-		health -= 5
-		healthcheck()
+		add_damage(5)
 
 /obj/effect/spider/stickyweb
 	icon_state = "stickyweb1"
@@ -76,6 +59,10 @@
 		return TRUE
 	if(istype(mover, /mob/living/simple_animal/hostile/giant_spider))
 		return TRUE
+	else if(mover.grabbed_by)
+		for(var/obj/item/grab/G as anything in mover.grabbed_by)
+			if(istype(G.grabber, /mob/living/simple_animal/hostile/giant_spider))
+				return TRUE
 	else if(istype(mover, /mob/living))
 		if(prob(50))
 			to_chat(mover, SPAN_WARNING("You get stuck in \the [src] for a moment."))
@@ -89,7 +76,7 @@
 	name = "egg cluster"
 	desc = "They seem to pulse slightly with an inner life."
 	icon_state = "eggs"
-	health = 10
+	maxhealth = OBJECT_HEALTH_FRAGILE
 	var/amount_grown = 0
 
 /obj/effect/spider/eggcluster/Initialize(var/mapload, var/atom/parent)
@@ -119,11 +106,6 @@
 			new /obj/effect/spider/spiderling(src.loc, src, 0.75)
 		qdel(src)
 
-/obj/effect/spider/eggcluster/proc/take_damage(var/damage)
-	health -= damage
-	if(health <= 0)
-		qdel(src)
-
 /obj/effect/spider/spiderling
 	name = "greimorian larva"
 	desc = "A small, agile alien creature. It oozes some disgusting slime."
@@ -133,7 +115,7 @@
 	icon_state = "spiderling"
 	anchored = FALSE
 	layer = OPEN_DOOR_LAYER // 2.7
-	health = 3
+	maxhealth = 3
 	var/last_itch = 0
 	/// % chance that the spiderling will eventually turn into a fully-grown greimorian.
 	var/can_mature_chance = 50
@@ -142,8 +124,10 @@
 	var/growth_rate = 1
 	/// Their current growth, from 0-100.
 	var/growth_level = 0
-	var/obj/machinery/atmospherics/unary/vent_pump/entry_vent
-	var/travelling_in_vent = 0
+	var/obj/structure/machinery/atmospherics/unary/vent_pump/entry_vent
+	var/travelling_in_vent = FALSE
+	/// Incremented to invalidate delayed vent travel when the larva is contained.
+	var/vent_travel_generation = 0
 	/// Possible creatures the larva can mature into.
 	var/list/possible_offspring = list(
 		/mob/living/simple_animal/hostile/giant_spider,
@@ -181,44 +165,51 @@
 		..()
 
 /obj/effect/spider/spiderling/proc/die()
-	visible_message(SPAN_WARNING("\The [src] dies!"))
+	visible_message(SPAN_WARNING("\The [src] dies!"), visible_message_flags = LOCAL_MESSAGE)
 	new /obj/effect/decal/cleanable/spiderling_remains(loc)
 	qdel(src)
 
-/obj/effect/spider/spiderling/healthcheck()
-	if(health <= 0)
-		die()
+/obj/effect/spider/spiderling/proc/stop_automated_movement()
+	GLOB.move_manager.stop_looping(src)
+	entry_vent = null
+	travelling_in_vent = FALSE
+	vent_travel_generation++
 
 /obj/effect/spider/spiderling/process()
 	if(travelling_in_vent)
 		if(istype(src.loc, /turf))
-			travelling_in_vent = 0
+			travelling_in_vent = FALSE
 			entry_vent = null
 	else if(entry_vent)
 		if(get_dist(src, entry_vent) <= 1)
 			if(entry_vent.network && entry_vent.network.normal_members.len)
 				var/list/vents = list()
-				for(var/obj/machinery/atmospherics/unary/vent_pump/temp_vent in entry_vent.network.normal_members)
+				for(var/obj/structure/machinery/atmospherics/unary/vent_pump/temp_vent in entry_vent.network.normal_members)
 					vents.Add(temp_vent)
 				if(!vents.len)
 					entry_vent = null
 					return
-				var/obj/machinery/atmospherics/unary/vent_pump/exit_vent = pick(vents)
+				var/obj/structure/machinery/atmospherics/unary/vent_pump/exit_vent = pick(vents)
+				var/current_vent_travel_generation = vent_travel_generation
 
 				spawn(rand(20,60))
-					if(!QDELETED(src))
-						loc = exit_vent
+					if(!QDELETED(src) && current_vent_travel_generation == vent_travel_generation)
 						var/travel_time = round(get_dist(loc, exit_vent.loc) / 2)
+						travelling_in_vent = TRUE
+						loc = exit_vent
 						spawn(travel_time)
-							if(!QDELETED(src))
+							if(!QDELETED(src) && current_vent_travel_generation == vent_travel_generation)
 								if(!exit_vent || exit_vent.welded)
 									loc = entry_vent
 									entry_vent = null
 									return
 
 								if(prob(50))
-									visible_message(SPAN_NOTICE("You hear something squeezing through the ventilation ducts."), range = 2)
+									visible_message(SPAN_NOTICE("You hear something squeezing through the ventilation ducts."), vision_distance = 2, visible_message_flags = LOCAL_MESSAGE)
 								sleep(travel_time)
+								// It's possible for the grem to get qdel'd during the sleep above this line.
+								if(QDELETED(src))
+									return
 
 								if(!exit_vent || exit_vent.welded)
 									loc = entry_vent
@@ -237,10 +228,10 @@
 			var/target_atom = pick(nearby)
 			GLOB.move_manager.move_to(src, target_atom, 0, 5)
 			if(prob(25))
-				src.visible_message(SPAN_NOTICE("\The [src] skitters[pick(" away"," around","")]."))
+				src.visible_message(SPAN_NOTICE("\The [src] skitters[pick(" away"," around","")]."), visible_message_flags = LOCAL_MESSAGE)
 	else if(prob(5))
 		//vent crawl!
-		for(var/obj/machinery/atmospherics/unary/vent_pump/v in view(7,src))
+		for(var/obj/structure/machinery/atmospherics/unary/vent_pump/v in view(7,src))
 			if(!v.welded)
 				entry_vent = v
 				GLOB.move_manager.move_to(src, entry_vent, 0, 5)
@@ -252,7 +243,7 @@
 		qdel(src)
 
 	else if(prob(1))
-		src.visible_message(SPAN_NOTICE("\The [src] skitters."))
+		src.visible_message(SPAN_NOTICE("\The [src] skitters."), visible_message_flags = LOCAL_MESSAGE)
 
 	if(can_mature)
 		growth_level += (rand(0, 1) * growth_rate)
@@ -261,21 +252,22 @@
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	user.do_attack_animation(src)
 	if(prob(20))
-		visible_message(SPAN_WARNING("\The [user] tries to stomp on \the [src], but misses!"))
+		visible_message(SPAN_WARNING("\The [user] tries to stomp on \the [src], but misses!"), visible_message_flags = LOCAL_MESSAGE)
 		var/list/nearby = oview(2, src)
 		if(length(nearby))
 			GLOB.move_manager.move_to(src, pick(nearby), 0, 2)
 			return
-	visible_message(SPAN_WARNING("\The [user] stomps \the [src] dead!"))
+	visible_message(SPAN_WARNING("\The [user] stomps \the [src] dead!"), visible_message_flags = LOCAL_MESSAGE)
 	die()
 
 /obj/effect/spider/spiderling/attackby(obj/item/attacking_item, mob/user)
-	. = ..()
 	if(istype(attacking_item, /obj/item/newspaper))
 		var/obj/item/newspaper/N = attacking_item
 		if(N.rolled)
 			die()
 			return TRUE
+
+	. = ..()
 
 /obj/effect/decal/cleanable/spiderling_remains
 	name = "greimorian larva remains"
@@ -287,15 +279,13 @@
 	name = "cocoon"
 	desc = "Something wrapped in silky greimorian web"
 	icon_state = "cocoon1"
-	health = 60
 
 /obj/effect/spider/cocoon/Initialize()
 	. = ..()
-
 	icon_state = pick("cocoon1","cocoon2","cocoon3")
 
 /obj/effect/spider/cocoon/Destroy()
-	src.visible_message(SPAN_WARNING("\The [src] splits open."))
+	src.visible_message(SPAN_WARNING("\The [src] splits open."), visible_message_flags = LOCAL_MESSAGE)
 	for(var/atom/movable/A in contents)
 		A.forceMove(src.loc)
 	return ..()
