@@ -24,6 +24,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/effect/map_effect/marker/airlock/external/listening_post,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1351;
 	id_tag = "listening_post_sensor";
 	pixel_y = -25
@@ -100,6 +101,7 @@
 /obj/effect/map_effect/marker/airlock/external/listening_post,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -128,10 +130,12 @@
 /obj/effect/map_effect/marker/airlock/external/listening_post,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	pixel_y = 24;
 	pixel_x = 37
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = 25
 	},
@@ -149,6 +153,7 @@
 /obj/effect/map_effect/marker/airlock/external/listening_post,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = 25
 	},
@@ -247,6 +252,7 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/effect/map_effect/marker/airlock/external/listening_post,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	frequency = 1351;
 	id_tag = "listening_post_airlock";
 	pixel_y = 25;

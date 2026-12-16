@@ -1,0 +1,4 @@
+author: TheGreyWolf
+delete-after: true
+changes:
+  - bugfix: "DNA injectors no longer get stuck in pockets."

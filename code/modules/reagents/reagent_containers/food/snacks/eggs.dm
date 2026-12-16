@@ -113,8 +113,8 @@
 	fertile = TRUE
 
 /obj/item/reagent_containers/food/snacks/egg/ice_tunnelers
-	name = "ice tunneler egg"
-	desc = "An egg laid by an Adhomian animal."
+	name = "sfahn'nfran egg"
+	desc = "An egg laid by an Adhomian ice tunneler."
 	icon_state = "tunneler_egg"
 	filling_color = "#eff5e9"
 	hatchling = /mob/living/simple_animal/ice_tunneler/baby

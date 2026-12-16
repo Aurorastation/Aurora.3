@@ -55,6 +55,7 @@
 /obj/item/clothing/mask/gas/swat
 	name = "\improper SWAT mask"
 	desc = "A close-fitting tactical mask that can be connected to an air supply."
+	maxhealth = 250
 	icon_state = "swat"
 	item_state = "swat"
 	siemens_coefficient = 0.7
@@ -95,6 +96,7 @@
 /obj/item/clothing/mask/gas/tactical
 	name = "tactical mask"
 	desc = "A compact carbon-fiber respirator covering the mouth and nose to protect against the inhalation of smoke and other harmful gasses."
+	maxhealth = 250
 	icon_state = "fullgas"
 	item_state = "fullgas"
 	w_class = WEIGHT_CLASS_SMALL

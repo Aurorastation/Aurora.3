@@ -34,6 +34,10 @@
 #define BASE_SKILL_POINTS_OCCUPATIONAL				8
 #define BASE_SKILL_POINTS_EVERYDAY					8
 
+/// Skill domain flags indicating whether a skill is mental, physical, or both.
+#define SKILL_FLAG_MENTAL	(1<<0)
+#define SKILL_FLAG_PHYSICAL	(1<<1)
+
 /// How much morale each rank of the Cooking skill adds to the moodlet provided by food that character prepares.
 #define COOKING_MOODLET_VALUE_PER_RANK 5
 

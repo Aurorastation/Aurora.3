@@ -7,7 +7,7 @@
 	species_height = HEIGHT_CLASS_SHORT
 	height_min = 120
 	height_max = 250
-	age_min = 1
+	age_min = 0 //to allow for "fresh off the line" IPCs.
 	age_max = 60
 	economic_modifier = 6
 	default_genders = list(NEUTER)
@@ -48,7 +48,6 @@
 	burn_mod = 1.2
 
 	grab_mod = 1.1 // Smooth, no real edges to grab onto
-	resist_mod = 2 // Robotic strength
 
 	show_ssd = "flashing a 'system offline' glyph on their monitor"
 

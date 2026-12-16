@@ -193,7 +193,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/armory)
 "bw" = (
@@ -322,7 +322,7 @@
 	name = "Cargo Hold";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/oldhangar)
 "cs" = (
@@ -393,7 +393,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/reinforced,
 /area/tarwa_ship/engineering1)
 "cL" = (
@@ -643,12 +643,12 @@
 /area/tarwa_ship/gun)
 "fF" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
@@ -681,7 +681,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/eva)
 "fP" = (
@@ -885,6 +885,7 @@
 /area/tarwa_ship/armory)
 "hR" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -990,6 +991,7 @@
 "iI" = (
 /obj/structure/machinery/door/airlock/diona/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -1149,7 +1151,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/diona,
 /area/tarwa_ship/bridge)
 "kj" = (
@@ -1184,7 +1186,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/captain)
 "kx" = (
@@ -1247,7 +1249,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/bridge)
 "kU" = (
@@ -1397,7 +1399,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/shuttle/tarwa)
 "mC" = (
@@ -1492,7 +1494,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/plating,
 /area/tarwa_ship/engineering2)
 "nK" = (
@@ -1681,7 +1683,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/plating,
 /area/tarwa_ship/engineering1)
 "pV" = (
@@ -2014,7 +2016,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -2083,6 +2085,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/external{
@@ -2252,7 +2255,6 @@
 "wI" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -2799,7 +2801,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/diona)
 "Bi" = (
@@ -2852,7 +2854,6 @@
 "BH" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -23;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -2919,7 +2920,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/crew)
 "BY" = (
@@ -3121,7 +3122,7 @@
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
 	frequency = 1380;
 	id_tag = "tarwa_shuttle_dock";
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /turf/simulated/floor/plating,
@@ -3340,7 +3341,7 @@
 	id = "tarwa_cic"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/cic)
 "Fo" = (
@@ -3354,7 +3355,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/shuttle/tarwa)
 "Ft" = (
@@ -3408,12 +3409,12 @@
 "FT" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = -6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -3618,7 +3619,7 @@
 	id = "tarwa_lockdown"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship)
 "HR" = (
@@ -3627,7 +3628,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/hangar)
 "HV" = (
@@ -4126,7 +4127,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/hangar)
 "Mn" = (
@@ -4147,7 +4148,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/gun)
 "Mp" = (
@@ -4185,7 +4186,7 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -4231,7 +4232,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled/white,
 /area/tarwa_ship/medical)
 "MP" = (
@@ -4310,7 +4311,7 @@
 	},
 /obj/item/clothing/ears/earmuffs,
 /obj/item/binoculars/spyglass,
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/diona,
 /area/tarwa_ship/gun)
 "Nw" = (
@@ -4378,7 +4379,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/diona,
 /area/tarwa_ship/gun)
 "NU" = (
@@ -4668,7 +4669,7 @@
 	name = "Telecommunications"
 	},
 /obj/structure/plasticflaps/airtight,
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/plating,
 /area/tarwa_ship/engineering1)
 "QN" = (
@@ -4746,7 +4747,6 @@
 "QW" = (
 /obj/structure/bed/handrail,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
 	pixel_y = -31;
 	pixel_x = -24
 	},
@@ -4823,7 +4823,7 @@
 /obj/item/reagent_containers/syringe/drugs,
 /obj/item/reagent_containers/syringe/drugs,
 /obj/item/reagent_containers/syringe/drugs,
-/obj/effect/map_effect/marker/access/req_one/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_one/away/unathi_pirate,
 /turf/simulated/floor/diona,
 /area/tarwa_ship/oldhangar)
 "Rz" = (
@@ -4834,7 +4834,7 @@
 /obj/structure/machinery/computer/ship/targeting/terminal{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/plating,
 /area/tarwa_ship/oldhangar)
 "RC" = (
@@ -5242,6 +5242,7 @@
 "Wx" = (
 /obj/structure/machinery/door/airlock/diona/external,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	frequency = 1411;
 	id_tag = "tarwa_shuttle_sensor_interior";
 	master_tag = "tarwa_shuttle";
@@ -5249,7 +5250,6 @@
 	pixel_y = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 40;
 	pixel_y = 9
 	},
@@ -5284,7 +5284,7 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/effect/map_effect/marker/access/req_all/unathi_pirate,
+/obj/effect/map_effect/marker/access/req_all/away/unathi_pirate,
 /turf/simulated/floor/tiled,
 /area/tarwa_ship/canteen)
 "Xf" = (

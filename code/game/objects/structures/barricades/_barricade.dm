@@ -142,6 +142,7 @@
 	return attack_hand(user)
 
 /obj/structure/barricade/attack_hand(var/mob/user)
+	. = ..()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
@@ -188,6 +189,7 @@
 				can_wire = FALSE
 				is_wired = TRUE
 				climbable = FALSE
+				RemoveElement(/datum/element/climbable)
 				update_icon()
 		return
 
@@ -206,6 +208,7 @@
 				can_wire = TRUE
 				is_wired = FALSE
 				climbable = TRUE
+				AddElement(/datum/element/climbable)
 				update_icon()
 				new /obj/item/stack/barbed_wire(loc)
 		return

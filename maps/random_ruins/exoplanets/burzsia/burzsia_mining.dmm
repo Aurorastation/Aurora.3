@@ -261,6 +261,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -9
 	},
@@ -315,7 +316,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/burzsia_mining/foreman)
 "jk" = (
@@ -390,7 +391,7 @@
 	dir = 8
 	},
 /obj/structure/curtain/open/shower,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer,
 /area/burzsia_mining)
 "kd" = (
@@ -450,7 +451,7 @@
 	req_one_access = list(202)
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor,
 /area/burzsia_mining/engineering)
 "lO" = (
@@ -472,7 +473,7 @@
 	},
 /obj/structure/curtain/open/shower,
 /obj/item/soap/brown_soap,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer,
 /area/burzsia_mining)
 "mc" = (
@@ -593,7 +594,7 @@
 /obj/item/clothing/head/helmet/space/void/mining,
 /obj/item/suit_cooling_unit,
 /obj/item/gps/mining,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/steel,
 /area/burzsia_mining/mining)
 "oN" = (
@@ -684,7 +685,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating,
 /area/burzsia_mining/engineering)
 "pY" = (
@@ -868,7 +869,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/burzsia_mining)
 "vh" = (
@@ -890,7 +891,7 @@
 	dir = 4
 	},
 /obj/structure/curtain/open/shower,
-/obj/effect/map_effect/marker/access/req_all/pra,
+/obj/effect/map_effect/marker/access/req_all/away/pra,
 /turf/simulated/floor/tiled/freezer,
 /area/burzsia_mining)
 "vt" = (
@@ -898,6 +899,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 22;
 	pixel_x = 28
 	},
@@ -1420,7 +1422,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/burzsia_mining/mess_hall)
 "Ht" = (
@@ -1443,7 +1445,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/generic_away_site,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/burzsia_mining/dormitories)
 "Hv" = (
@@ -1650,11 +1652,11 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -22;
-	dir = 4;
+	dir = 8;
 	pixel_y = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22;
 	pixel_y = -6
 	},
@@ -1777,7 +1779,7 @@
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor{
 	spawn_grille = 1
 	},
-/obj/effect/map_effect/marker/access/req_one/generic_away_site,
+/obj/effect/map_effect/marker/access/req_one/away/generic_away_site,
 /turf/simulated/floor/plating,
 /area/burzsia_mining/foreman)
 "OA" = (
@@ -1978,7 +1980,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/external/burzsia_mining,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 28
 	},

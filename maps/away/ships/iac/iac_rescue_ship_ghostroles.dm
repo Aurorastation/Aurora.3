@@ -1,6 +1,7 @@
 //iac volunteers
 
 /datum/ghostspawner/human/iac_volunteer
+	starting_education = /singleton/education/offship/medical_support
 	short_name = "iac_volunteer"
 	name = "IAC Volunteer"
 	desc = "Crew the IAC Rescue Ship. Act as either a physician, surgeon, first responder (not all three), or as a fresh-faced trainee! Help those in need and respond to medical emergencies or distress calls. Try to raise funds and donations while staying out of trouble. Remember, you're a strictly neutral aid worker sworn to offer assistance to anyone who needs it! Don't get involved in interstellar politics."
@@ -46,14 +47,14 @@
 /obj/outfit/admin/iac_volunteer/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(isvaurca(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask)
+		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask_str)
 		var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 		H.internal = preserve
 		H.internals.icon_state = "internal1"
-		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack_str)
 		H.update_body()
 	if(isoffworlder(H))
-		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack_str)
 	if(isipc(H))
 		var/obj/item/organ/internal/machine/ipc_tag/tag = H.internal_organs_by_name[BP_IPCTAG]
 		if(istype(tag))
@@ -63,6 +64,7 @@
 	return list(/datum/access/away/iac_rescue_shit::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/iac_volunteer/technician
+	starting_education = /singleton/education/offship/technical_support
 	short_name = "iac_technician"
 	name = "IAC Technician"
 	desc = "Crew the IAC Rescue Ship. Act as the ship's Engineering or Pharmacy personnel (not both). Carry out ship maintenance and service damaged IPCs, or produce medications and drugs for the medical staff. Help those in need and respond to medical emergencies or distress calls. Try to raise funds and donations while staying out of trouble. Remember, you're a strictly neutral aid worker sworn to offer assistance to anyone who needs it! Don't get involved in interstellar politics."
@@ -94,6 +96,7 @@
 	)
 
 /datum/ghostspawner/human/iac_volunteer/coordinator
+	starting_education = /singleton/education/offship/doctor
 	short_name = "iac_coordinator"
 	name = "IAC Coordinator"
 	desc = "Command the IAC Rescue Ship. Act as the ship's chief doctor. Train your volunteers. Help those in need and respond to medical emergencies or distress calls. Try to raise funds and donations while staying out of trouble. Remember, you're a strictly neutral aid worker sworn to offer assistance to anyone who needs it! Don't get involved in interstellar politics."

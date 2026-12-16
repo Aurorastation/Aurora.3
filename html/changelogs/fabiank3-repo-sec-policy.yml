@@ -1,0 +1,6 @@
+author: FabianK3
+
+delete-after: True
+
+changes:
+  - server: "Added a security policy on how to report security vulnerabilities to the GitHub repo, see https://github.com/Aurorastation/Aurora.3/security/policy."

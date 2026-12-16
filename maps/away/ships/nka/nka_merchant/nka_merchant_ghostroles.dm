@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/nka_merchant_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "nka_merchant_crew"
 	name = "New Kingdom Merchant Navy Crew"
 	desc = "Crew a Her Majesty's Mercantile Flotilla ship."
@@ -34,6 +35,7 @@
 	return list(/datum/access/away/nka::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/nka_merchant_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "nka_merchant_captain"
 	name = "New Kingdom Merchant Navy Captain"
 	desc = "Command a Her Majesty's Mercantile Flotilla ship."
@@ -62,6 +64,7 @@
 	accessory_contents = list(/obj/item/gun/projectile/revolver/adhomian = 1)
 
 /datum/ghostspawner/human/nka_merchant_crew/guard
+	starting_education = /singleton/education/offship/soldier
 	short_name = "nka_merchant_guard"
 	name = "New Kingdom Merchant Navy PMCG Guard"
 	desc = "Protect a Her Majesty's Mercantile Flotilla ship."
