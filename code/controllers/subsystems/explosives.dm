@@ -172,12 +172,12 @@ SUBSYSTEM_DEF(explosives)
 									if (hearing_sensitivity == HEARING_VERY_SENSITIVE)
 										extendeddist *= 2
 									else
-										extendeddist = round(closedist *= 1.5, 1)
+										extendeddist = round(closedist * 1.5, 1)
 								else
 									if (hearing_sensitivity == HEARING_VERY_SENSITIVE)
 										extendeddist *= 1.5
 									else
-										extendeddist = round(closedist *= 1.2, 1)
+										extendeddist = round(closedist * 1.2, 1)
 
 						// If inside the blast radius + world.view - 2
 						if (dist <= closedist)

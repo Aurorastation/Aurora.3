@@ -627,9 +627,9 @@
 		if(T.get_hearing_protection() >= EAR_PROTECTION_MAJOR)
 			continue
 		if (T.get_hearing_sensitivity() == HEARING_VERY_SENSITIVE)
-			earpain(2, TRUE, 1)
+			T.earpain(2, TRUE, 1)
 		else if (T in range(src, 2))
-			earpain(1, TRUE, 1)
+			T.earpain(1, TRUE, 1)
 
 	for(var/obj/structure/machinery/light/L in range(7))
 		L.broken()
@@ -822,9 +822,9 @@
 		if(T.get_hearing_protection() >= EAR_PROTECTION_MAJOR)
 			continue
 		if (T.get_hearing_sensitivity() == HEARING_VERY_SENSITIVE)
-			earpain(3, TRUE, 1)
+			T.earpain(3, TRUE, 1)
 		else if (T in range(src, 2))
-			earpain(2, TRUE, 2)
+			T.earpain(2, TRUE, 2)
 
 	for (var/mob/living/carbon/human/T in hearers(2, src) - src)
 		if(T.get_hearing_protection() >= EAR_PROTECTION_MAJOR)
@@ -1367,6 +1367,8 @@
 	last_special = world.time + 20
 
 /mob/living/carbon/human/proc/start_listening()
+	if (!get_hearing_sensitivity())
+		return
 	if (!is_listening())
 		visible_message("<b>[src]</b> begins to listen intently.")
 		GLOB.intent_listener |= src

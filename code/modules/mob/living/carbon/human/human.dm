@@ -37,8 +37,6 @@
 		name = real_name
 		if(mind)
 			mind.name = real_name
-		if(get_hearing_sensitivity())
-			add_verb(src, /mob/living/carbon/human/proc/listening_close)
 		if(!height)
 			height = species.species_height
 
@@ -324,7 +322,7 @@
 			b_loss = 60
 			f_loss = 60
 
-			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+			if (get_hearing_protection() < EAR_PROTECTION_MAJOR)
 				adjustEarDamage(30, 120)
 
 			if (prob(70))
@@ -332,7 +330,7 @@
 
 		if(3.0)
 			b_loss = 30
-			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+			if (get_hearing_protection() < EAR_PROTECTION_MAJOR)
 				adjustEarDamage(15, 60)
 			if (prob(50))
 				Paralyse(10)
@@ -1495,6 +1493,11 @@
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(get_hearing_sensitivity())
+		add_verb(src, /mob/living/carbon/human/proc/listening_close)
+	else
+		stop_listening()
+		remove_verb(src, /mob/living/carbon/human/proc/listening_close)
 
 	if(species.language)
 		add_language(species.language)
@@ -2237,14 +2240,15 @@
 // Sensitive_only: If yes, only those with sensitive hearing are affected
 // Listening_pain: Increases the intensity by the listed amount if the person is listening in
 /mob/living/carbon/human/proc/earpain(var/intensity, var/sensitive_only = FALSE, var/listening_pain = 0)
-	if (ear_deaf)
+	if (ear_deaf || get_hearing_protection() >= EAR_PROTECTION_MAJOR)
 		return
 	if (sensitive_only && !get_hearing_sensitivity())
 		return
 	if (listening_pain && is_listening())
 		intensity += listening_pain
-	else if (sensitive_only)
+	if (intensity <= 0)
 		return
+	intensity = min(intensity, 5)
 
 	var/obj/item/organ/external/E = organs_by_name[BP_HEAD]
 	switch (intensity)

@@ -237,9 +237,10 @@
 /atom/proc/intent_message(message, range = DEFAULT_MESSAGE_RANGE, list/hearers = list())
 	SHOULD_NOT_SLEEP(TRUE)
 	if(air_sound(src))
-		if(!length(hearers))
-			hearers = get_hearers_in_view(range, src)
+		// Only exclude recipients of an ordinary message supplied by the caller.
+		var/turf/source_turf = get_turf(src)
 		for(var/mob/living/carbon/human/H as anything in GLOB.intent_listener)
 			if(!(H in hearers))
-				if(src.z == H.z && get_dist(src, H) <= range)
+				var/turf/listener_turf = get_turf(H)
+				if(listener_turf && source_turf.z == listener_turf.z && get_dist(source_turf, listener_turf) <= range)
 					H.intent_listen(src, message)
