@@ -9,8 +9,8 @@
 /datum/event/infestation
 	startWhen = 1
 	announceWhen = 40
-	endWhen = 11
-	no_fake = 1
+	endWhen = 41
+	no_fake = TRUE
 	/// We always populate this w/ two areas, although we may only want to use one.
 	var/list/area/chosen_areas = list()
 	/// Populated at the same time as chosen_areas
@@ -55,7 +55,7 @@
 	else if(player_count >= 6)
 		possible_mobs = list(
 			INFESTATION_SPIDERLINGS = 1,
-			INFESTATION_SLIMES = 1
+			INFESTATION_SPACE_BATS = 1
 		)
 
 	else
@@ -77,10 +77,10 @@
 
 /// We always select two areas, but we may only use one of these if we don't want a double spawn.
 /datum/event/infestation/proc/choose_areas()
-	for(var/i = 1, i < 2, i++)
+	for(var/i = 1, i < 3, i++)
 		var/area/chosen_area = random_station_area(TRUE)
 		location_names.Add(get_area_display_name(chosen_area))
-		chosen_areas.Add(random_station_area(TRUE))
+		chosen_areas.Add(chosen_area)
 
 /// If we're using both spawnpoints, for every mob we spawn in the first of the two areas,
 /// we spawn another in the second. This means twice the usual number of mobs spawn, as to
@@ -90,28 +90,6 @@
 		new spawned_mob(chosen_areas[1].random_space())
 		if(two_spawnpoints)
 			new spawned_mob(chosen_areas[2].random_space())
-
-/// Feel free to bolt more onto this if necessary.
-/datum/event/infestation/proc/determine_number_of_areas()
-	if(prob(50))
-		two_spawnpoints = TRUE
-
-/// Sends out a message to all IPCs on the ship warning them that hivebots are present.
-/// This should provide a much earlier warning than the actual announcement!
-/datum/event/infestation/proc/hivebot_message()
-	for(var/mob/living/carbon/human/H in GLOB.player_list)
-		if(isipc(H) && (H.z in affecting_z))
-			to_chat(H, SPAN_MACHINE_VISION("Suddenly, an anomalous pinging makes itself known in your internals. It rises to a shrill high, setting your mind on edge, and then disappears just as abruptly..."))
-
-/datum/event/infestation/announce()
-	if(two_spawnpoints)
-		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
-			[location_names[2]]. Clear them out before this starts to affect productivity.", event_name, new_sound = \
-			'sound/AI/vermin.ogg', zlevels = affecting_z)
-	else
-		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]]. \
-			Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', \
-			zlevels = affecting_z)
 
 /datum/event/infestation/proc/choose_mobs()
 	chosen_mob = pickweight(possible_mobs)
@@ -187,6 +165,27 @@
 				chosen_mob_types += /obj/effect/spider/spiderling
 			for(var/i = 1, i < rand(2,3), i++)
 				chosen_mob_types += /obj/effect/spider/eggcluster
+
+/// Feel free to bolt more onto this if necessary.
+/datum/event/infestation/proc/determine_number_of_areas()
+	two_spawnpoints = TRUE
+
+/// Sends out a message to all IPCs on the ship warning them that hivebots are present.
+/// This should provide a much earlier warning than the actual announcement!
+/datum/event/infestation/proc/hivebot_message()
+	for(var/mob/living/carbon/human/H in GLOB.player_list)
+		if(isipc(H) && (H.z in affecting_z))
+			to_chat(H, SPAN_MACHINE_VISION("Suddenly, an anomalous pinging makes itself known in your internals. It rises to a shrill high, setting your mind on edge, and then disappears just as abruptly..."))
+
+/datum/event/infestation/announce()
+	if(two_spawnpoints)
+		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
+			[location_names[2]]. Clear them out before this starts to affect productivity.", event_name, new_sound = \
+			'sound/AI/vermin.ogg', zlevels = affecting_z)
+	else
+		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]]. \
+			Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', \
+			zlevels = affecting_z)
 
 #undef INFESTATION_RATS
 #undef INFESTATION_LIZARDS
