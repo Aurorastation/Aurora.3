@@ -6666,19 +6666,6 @@
 /obj/structure/bed/stool/chair/sofa/left/red,
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/mess_hall)
-"aRu" = (
-/obj/effect/floor_decal/corner/dark_green{
-	dir = 5
-	},
-/obj/effect/floor_decal/spline/plain/lime{
-	dir = 1
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/dark,
-/area/horizon/service/chapel/main)
 "aRw" = (
 /obj/effect/floor_decal/spline/plain/purple{
 	dir = 4
@@ -8577,10 +8564,7 @@
 /area/horizon/service/kitchen)
 "bfh" = (
 /obj/structure/bookcase/libraryspawn/religion,
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/lino/diamond,
 /area/horizon/service/chapel/main)
 "bfl" = (
 /obj/structure/machinery/camera/motion{
@@ -19730,10 +19714,6 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/tiled,
 /area/horizon/command/bridge/controlroom)
-"czU" = (
-/obj/structure/bookcase/libraryspawn/religion,
-/turf/simulated/floor/tiled/dark/full,
-/area/horizon/service/chapel/main)
 "czX" = (
 /obj/effect/shuttle_landmark/escape_pod/start/pod2,
 /turf/simulated/floor/shuttle/dark_blue,
@@ -26501,7 +26481,7 @@
 "dpI" = (
 /obj/structure/extinguisher_cabinet/west,
 /obj/structure/platform_stairs,
-/turf/simulated/floor/lino,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/chapel/main)
 "dpJ" = (
 /obj/effect/floor_decal/spline/plain,
@@ -34698,13 +34678,16 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 9
+	},
+/obj/effect/floor_decal/spline/plain/lime{
+	dir = 8
+	},
 /obj/effect/floor_decal/industrial/outline_straight/service{
 	dir = 1
 	},
-/obj/structure/platform{
-	dir = 4
-	},
-/turf/simulated/floor/lino,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/service/chapel/main)
 "epC" = (
 /obj/structure/disposalpipe/segment,
@@ -35691,9 +35674,8 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/kitchen)
 "ewX" = (
-/obj/effect/floor_decal/industrial/outline/service,
 /obj/structure/bed/stool/chair/padded/beige,
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/lino/diamond,
 /area/horizon/service/chapel/main)
 "ewZ" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/siphon/on/atmos{
@@ -37190,6 +37172,10 @@
 	dir = 1;
 	pixel_x = 9;
 	pixel_y = 8
+	},
+/obj/structure/machinery/power/outlet{
+	pixel_y = -1;
+	pixel_x = 9
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
@@ -70456,13 +70442,16 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 1
+	},
+/obj/effect/floor_decal/spline/plain/corner/lime{
+	dir = 4
+	},
 /obj/effect/floor_decal/industrial/outline_straight/service{
 	dir = 4
 	},
-/obj/structure/platform{
-	dir = 4
-	},
-/turf/simulated/floor/lino,
+/turf/simulated/floor/tiled/dark,
 /area/horizon/service/chapel/main)
 "iZi" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -107961,10 +107950,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/platform_deco{
-	dir = 4
-	},
-/turf/simulated/floor/lino,
+/obj/structure/platform_stairs,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/chapel/main)
 "nMz" = (
 /turf/simulated/wall/r_wall,
@@ -131576,12 +131563,15 @@
 /turf/unsimulated/floor/rubber_carpet,
 /area/centcom/specops)
 "qNe" = (
-/obj/effect/floor_decal/corner/dark_green{
-	dir = 5
-	},
 /obj/item/radio/intercom/north,
 /obj/structure/machinery/light/small{
 	dir = 8
+	},
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 6
+	},
+/obj/effect/floor_decal/spline/plain/lime{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/service/chapel/main)
@@ -136523,14 +136513,21 @@
 /turf/simulated/floor,
 /area/horizon/maintenance/deck_3/auxatmos)
 "rtX" = (
-/obj/effect/floor_decal/corner/dark_green/full{
-	dir = 1
-	},
-/obj/effect/floor_decal/spline/plain/lime{
-	dir = 4
-	},
 /obj/structure/machinery/alarm/north,
-/turf/simulated/floor/tiled/dark,
+/obj/structure/table/wood,
+/obj/structure/machinery/power/outlet{
+	pixel_x = -6;
+	pixel_y = 8
+	},
+/obj/item/flame/candle{
+	pixel_x = 8;
+	pixel_y = 14
+	},
+/obj/item/flame/candle{
+	pixel_x = 4;
+	pixel_y = 14
+	},
+/turf/simulated/floor/lino/diamond,
 /area/horizon/service/chapel/main)
 "ruc" = (
 /obj/structure/machinery/door/window/eastleft,
@@ -176586,13 +176583,13 @@
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/port)
 "wuo" = (
+/obj/structure/railing/mapped,
 /obj/effect/floor_decal/corner/dark_green{
-	dir = 4
+	dir = 5
 	},
-/obj/effect/floor_decal/spline/plain/corner/lime{
+/obj/effect/floor_decal/spline/plain/lime{
 	dir = 1
 	},
-/obj/structure/railing/mapped,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/service/chapel/main)
 "wup" = (
@@ -190794,7 +190791,13 @@
 	network = list("Service");
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/full,
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/plain/corner/lime{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark,
 /area/horizon/service/chapel/main)
 "ykw" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -292431,7 +292434,7 @@ dRo
 vQp
 gLf
 dRo
-czU
+bfh
 nkj
 dfF
 auv
@@ -292689,7 +292692,7 @@ usn
 hjg
 dRo
 bfh
-aRu
+nkj
 dfF
 ula
 iKs
