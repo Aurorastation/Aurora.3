@@ -225,11 +225,13 @@
 	return (!density || !height || air_group)
 
 /// Whether a dense object above this atom covers it on the same turf.
-/atom/proc/IsObscured()
+/atom/proc/IsObscured(ignore_window_cover = FALSE)
 	if(!isturf(loc))
 		return FALSE
 	var/turf/target_turf = loc
 	for(var/atom/movable/cover as anything in target_turf.contents)
+		if(ignore_window_cover && istype(cover, /obj/structure/window))
+			continue
 		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW) && cover.layer > layer)
 			return TRUE
 	return FALSE
