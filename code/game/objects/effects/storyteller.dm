@@ -9,3 +9,8 @@
 		return INITIALIZE_HINT_NORMAL
 	else
 		return INITIALIZE_HINT_QDEL
+
+/obj/effect/landmark/normal_round_storyteller/Destroy()
+	if(SSodyssey.non_odyssey_storyteller_landmark == src)
+		SSodyssey.non_odyssey_storyteller_landmark = null
+	return ..()
