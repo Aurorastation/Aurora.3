@@ -479,6 +479,9 @@
 		for(var/obj/structure/machinery/door/door in problem_turf)
 			if(!door.density)
 				continue
+			// Blast doors, firedoors, and shutters require their own controls or forced entry.
+			if(istype(door, /obj/structure/machinery/door/blast) || istype(door, /obj/structure/machinery/door/firedoor))
+				continue
 			if(door.operating)
 				return AI_ATTACK_ON_COOLDOWN
 			if(door.allowed(src) && door.operable())
