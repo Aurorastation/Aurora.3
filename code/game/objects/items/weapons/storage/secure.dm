@@ -94,8 +94,13 @@ ABSTRACT_TYPE(/obj/item/storage/secure)
 
 	user << browse(HTML_SKELETON(dat), "window=caselock;size=300x280")
 
+/obj/item/storage/secure/CanUseTopic(mob/user, datum/ui_state/state)
+	// Held briefcases need inventory access rather than world visibility checks.
+	return ..(user, loc == user ? GLOB.inventory_state : state)
+
 /obj/item/storage/secure/Topic(href, href_list)
-	..()
+	if(..())
+		return
 	if ((usr.stat || usr.restrained()) || (get_dist(src, usr) > 1))
 		return
 	if (href_list["type"])
@@ -205,6 +210,13 @@ ABSTRACT_TYPE(/obj/item/storage/secure)
 /obj/item/storage/secure/safe/id_lock
 	name = "ID-locked safe"
 	desc = "A secure safe with an ID card scanner instead of a combination lock."
+
+/obj/item/storage/secure/safe/id_lock/Topic(href, href_list)
+	SHOULD_CALL_PARENT(FALSE)
+	// This safe has no keypad; never pass keypad requests to the passcode handler.
+	if(href_list["type"])
+		return TRUE
+	return ..()
 
 /obj/item/storage/secure/safe/id_lock/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/card/id))
