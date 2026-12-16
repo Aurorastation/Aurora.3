@@ -1333,7 +1333,10 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "agy" = (
 /obj/effect/floor_decal/corner/paleblue{
@@ -4847,7 +4850,8 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/corner_wide/seafoam/diagonal,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "aFJ" = (
 /obj/effect/floor_decal/corner/brown{
@@ -5691,8 +5695,9 @@
 /area/horizon/command/bridge/controlroom)
 "aKx" = (
 /obj/structure/machinery/iv_drip,
+/obj/effect/floor_decal/corner_wide/seafoam/diagonal,
 /obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "aKC" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -7876,6 +7881,7 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 5
 	},
+/obj/structure/extinguisher_cabinet/north,
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/starboard)
 "bah" = (
@@ -12471,7 +12477,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam/full{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "bDh" = (
 /obj/effect/floor_decal/industrial/warning/corner{
@@ -12558,7 +12564,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "bDQ" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -22209,20 +22215,6 @@
 /obj/structure/closet/cabinet,
 /turf/simulated/floor/wood,
 /area/shuttle/skipjack)
-"cPK" = (
-/obj/structure/grille,
-/obj/structure/window/shuttle/scc_space_ship,
-/obj/structure/machinery/door/firedoor{
-	dir = 4
-	},
-/obj/structure/machinery/door/blast/shutters/open{
-	name = "Bar Shutter";
-	id = "bar_window_shutter";
-	dir = 4
-	},
-/obj/item/music_cartridge/konyang_retrowave,
-/turf/simulated/floor/plating,
-/area/horizon/service/bar)
 "cPO" = (
 /obj/item/flashlight/lamp/holodeck,
 /turf/simulated/floor/holofloor/snow,
@@ -23959,11 +23951,8 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/obj/structure/machinery/computer/security/terminal/public{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/full,
+/obj/effect/floor_decal/spline/fancy/wood/cee,
+/turf/simulated/floor/wood,
 /area/horizon/hallway/primary/deck_2/central)
 "daq" = (
 /obj/structure/cable/green{
@@ -27188,7 +27177,10 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "duf" = (
 /turf/simulated/floor/tiled/dark/full,
@@ -29747,7 +29739,10 @@
 /obj/effect/floor_decal/corner_wide/seafoam/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "dJC" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -34702,6 +34697,9 @@
 	},
 /obj/effect/floor_decal/industrial/outline_straight/service{
 	dir = 1
+	},
+/obj/structure/platform{
+	dir = 4
 	},
 /turf/simulated/floor/lino,
 /area/horizon/service/chapel/main)
@@ -53285,7 +53283,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "gOl" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -64488,7 +64486,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "ilD" = (
 /obj/structure/machinery/optable,
@@ -64897,7 +64895,8 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/corner_wide/seafoam/diagonal,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "ioD" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -69097,7 +69096,7 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "iQg" = (
 /obj/effect/floor_decal/corner/brown{
@@ -70455,6 +70454,9 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/outline_straight/service{
+	dir = 4
+	},
+/obj/structure/platform{
 	dir = 4
 	},
 /turf/simulated/floor/lino,
@@ -81768,16 +81770,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/crew/fitness/gym)
-"kwE" = (
-/obj/effect/floor_decal/corner/dark_green{
-	dir = 5
-	},
-/obj/structure/machinery/light{
-	dir = 1
-	},
-/obj/structure/extinguisher_cabinet/north,
-/turf/simulated/floor/tiled,
-/area/horizon/hallway/primary/deck_2/starboard)
 "kwH" = (
 /obj/structure/machinery/keycard_auth{
 	dir = 4;
@@ -82484,7 +82476,10 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "kAx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -99178,7 +99173,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam/full{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "mFK" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -99897,7 +99892,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
-/turf/simulated/floor,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_3/aft/port/far)
 "mKG" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -103740,6 +103735,9 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/railing/mapped{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "nkI" = (
@@ -105911,7 +105909,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "nAD" = (
 /obj/structure/railing/mapped,
@@ -107951,7 +107949,9 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/platform_stairs,
+/obj/structure/platform_deco{
+	dir = 4
+	},
 /turf/simulated/floor/lino,
 /area/horizon/service/chapel/main)
 "nMz" = (
@@ -110401,7 +110401,8 @@
 /turf/unsimulated/floor/plating,
 /area/shuttle/legion)
 "ode" = (
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/corner_wide/seafoam/diagonal,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "odf" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -117792,7 +117793,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "paz" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -124284,7 +124285,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "pTc" = (
 /obj/structure/machinery/light/floor{
@@ -124868,7 +124869,7 @@
 	id = "recovery_ward";
 	specialfunctions = 4
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "pXb" = (
 /obj/structure/machinery/newscaster/east{
@@ -134406,7 +134407,7 @@
 /obj/effect/floor_decal/corner_wide/seafoam{
 	dir = 6
 	},
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "rgk" = (
 /obj/effect/floor_decal/corner/dark_blue/full,
@@ -139283,6 +139284,10 @@
 	dir = 4
 	},
 /obj/structure/machinery/light/small/floor,
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped,
 /turf/simulated/floor/wood,
 /area/horizon/service/bar)
 "rLY" = (
@@ -161135,7 +161140,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/seafoam/full,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/tiled/slate,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "uzl" = (
 /obj/effect/decal/cleanable/dirt,
@@ -161463,7 +161468,10 @@
 /obj/effect/floor_decal/corner_wide/seafoam/full{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "uBs" = (
 /obj/structure/machinery/door/firedoor,
@@ -166344,7 +166352,8 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/slate,
+/obj/effect/floor_decal/corner_wide/seafoam/diagonal,
+/turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward)
 "veK" = (
 /obj/structure/machinery/door/airlock/external,
@@ -174872,7 +174881,9 @@
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/obj/effect/floor_decal/spline/fancy/wood/cee,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 8
+	},
 /turf/simulated/floor/wood,
 /area/horizon/hallway/primary/deck_2/central)
 "wkW" = (
@@ -176572,9 +176583,6 @@
 	},
 /obj/effect/floor_decal/spline/plain/corner/lime{
 	dir = 1
-	},
-/obj/structure/railing/mapped{
-	dir = 8
 	},
 /obj/structure/railing/mapped,
 /turf/simulated/floor/tiled/dark,
@@ -181230,9 +181238,6 @@
 	icon_state = "pipe-c"
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/structure/railing/mapped{
-	dir = 8
-	},
 /turf/simulated/floor/plating,
 /area/horizon/service/bar)
 "wWZ" = (
@@ -182462,9 +182467,6 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/structure/railing/mapped{
-	dir = 8
-	},
 /turf/simulated/floor/plating,
 /area/horizon/service/bar)
 "xff" = (
@@ -190779,15 +190781,12 @@
 	},
 /area/centcom/evac)
 "yku" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/machinery/camera{
 	c_tag = "Service - Chapel 1";
 	network = list("Service");
 	dir = 4
 	},
-/turf/simulated/floor/wood,
+/turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/chapel/main)
 "ykw" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -284741,7 +284740,7 @@ mml
 ecp
 rft
 rft
-kwE
+pEy
 ydR
 uTm
 nTL
@@ -285542,7 +285541,7 @@ hJy
 pyI
 pyI
 pyI
-cPK
+eJT
 eJT
 sPG
 sPG
@@ -287054,7 +287053,7 @@ fTt
 oLK
 oDx
 irH
-pEy
+gEF
 pPR
 dgo
 qch
@@ -287311,7 +287310,7 @@ rpH
 rQa
 pUc
 pUc
-gEF
+pEy
 tID
 lZh
 qch
