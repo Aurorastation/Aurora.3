@@ -935,13 +935,15 @@ SUBSYSTEM_DEF(ticker)
 
 	if(announce)
 		var/announcement = SPAN_NOTICE("The round canonicity has been set to [SPAN_DANGER(round_canon.name)].<br> For more information, press the [round_canon.name] button in your Status panel. \
-			[round_canon.should_spawn_storyteller ? [SPAN_DANGER("A storyteller will be present this round.")] : [SPAN_DANGER("A storyteller will not be present this round.")]]")
+			[round_canon.should_spawn_storyteller ? SPAN_DANGER("A storyteller will be present this round.") : SPAN_DANGER("A storyteller will not be present this round.")]")
 		to_world(EXAMINE_BLOCK_ODYSSEY(FONT_LARGE(announcement)))
 
 	if(round_canon.should_spawn_storyteller && SSodyssey.non_odyssey_storyteller_landmark)
 		var/turf/T = get_turf(SSodyssey.non_odyssey_storyteller_landmark)
 		if(istype(T))
-			var/mob/abstract/ghost/storyteller/ST = new /mob/abstract/ghost/storyteller(T)
+			new /mob/abstract/ghost/storyteller(T)
+		else
+			message_admins(SPAN_WARNING("Normal-round storyteller not spawned due to missing landmark turf."))
 
 #undef SETUP_OK
 #undef SETUP_REVOTE
