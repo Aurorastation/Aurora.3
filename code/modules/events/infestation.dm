@@ -92,6 +92,11 @@
 		if(two_spawnpoints)
 			new spawned_mob(chosen_areas[2].random_space())
 
+	if(two_spawnpoints)
+		log_and_message_admins("Major infestation spawned [chosen_mob] at [location_names[1]] and [location_names[2]].")
+	else
+		log_and_message_admins("Major infestation spawned [chosen_mob] at [location_names[1]].")
+
 /datum/event/infestation/proc/choose_mobs()
 	chosen_mob = pickweight(possible_mobs)
 
@@ -184,12 +189,10 @@
 		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
 			[pick("one other location", "[location_names[2]]"). Clear them out before this starts to affect productivity.", event_name, new_sound = \
 			'sound/AI/vermin.ogg', zlevels11 = affecting_z)
-			log_and_message_admins("Major infestation spawned [chosen_mob] at [location_names[1]] and [location_names[2]].")
 	else
 		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]]. \
 			Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', \
 			zlevels = affecting_z)
-			log_and_message_admins("Major infestation spawned [chosen_mob] at [location_names[1]].")
 
 #undef INFESTATION_RATS
 #undef INFESTATION_LIZARDS
