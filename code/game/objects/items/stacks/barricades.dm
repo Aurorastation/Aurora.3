@@ -26,7 +26,7 @@
 
 	SEND_SIGNAL(user, COMSIG_GET_CRAFTING_MODIFIERS, &delay)
 	balloon_alert_to_viewers("assembling barricade...")
-	if(!do_after(user, delay, T, DO_REPAIR_CONSTRUCT) || QDELETED(src) || user.loc != T || user.get_active_hand() != src || !can_place_barricade(T, direction))
+	if(!do_after(user, delay, T, DO_REPAIR_CONSTRUCT) || QDELETED(src) || user.loc != T || user.get_active_hand() != src || !user.can_use_held_item(src) || !can_place_barricade(T, direction))
 		return FALSE
 	if(ispath(barricade_path, /obj/structure/barricade/snow) && !T.is_fortification_snow())
 		return FALSE
@@ -210,7 +210,7 @@ ABSTRACT_TYPE(/obj/item/stack/fortification_bag)
 /obj/item/stack/sandbags/attack_self(mob/living/user)
 	if(user.a_intent != I_HURT)
 		return ..()
-	if(do_after(user, 0.5 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src && use(1))
+	if(do_after(user, 0.5 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src && user.can_use_held_item(src) && use(1))
 		var/obj/item/stack/sandbags_empty/bag = new(get_turf(user), 1)
 		bag.add_to_stacks(user)
 	return TRUE

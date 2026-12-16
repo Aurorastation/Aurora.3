@@ -67,7 +67,7 @@
 /obj/structure/barricade/deployable/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	if(over != user)
 		return ..()
-	if(!ishuman(user) || use_check(user) || !Adjacent(user) || busy)
+	if(!ishuman(user) || !user.can_fine_manipulate() || use_check(user) || !Adjacent(user) || busy)
 		return FALSE
 	if(!can_fold(user))
 		return TRUE
@@ -75,7 +75,7 @@
 	balloon_alert_to_viewers("folding...")
 	var/success = do_after(user, 3 SECONDS, src, DO_REPAIR_CONSTRUCT)
 	busy = FALSE
-	if(success && !QDELETED(src) && Adjacent(user))
+	if(success && !QDELETED(src) && Adjacent(user) && user.can_fine_manipulate())
 		collapse(user)
 	return TRUE
 

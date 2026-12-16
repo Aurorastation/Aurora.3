@@ -84,7 +84,7 @@
 			cade.update_icon()
 
 /obj/structure/barricade/plasteel/attack_hand(mob/user)
-	if(!Adjacent(user) || use_check_and_message(user))
+	if(!Adjacent(user) || !user.can_fine_manipulate() || use_check_and_message(user))
 		return FALSE
 	. = ..()
 	if(. || QDELETED(src))

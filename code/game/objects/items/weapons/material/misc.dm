@@ -39,7 +39,7 @@
 		balloon_alert(user, "already compacted")
 		return TRUE
 	balloon_alert_to_viewers("compacting snow...")
-	if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src)
+	if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src && user.can_use_held_item(src))
 		var/obj/item/material/snowball/reinforced/ball = new(get_turf(user))
 		transfer_fingerprints_to(ball)
 		qdel(src)

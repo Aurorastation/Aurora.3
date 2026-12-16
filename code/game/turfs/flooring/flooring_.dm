@@ -129,7 +129,7 @@
 	if(build_time)
 		if(!do_after(user, build_time, target, DO_REPAIR_CONSTRUCT))
 			return TRUE
-		if(QDELETED(user) || QDELETED(material_stack) || QDELETED(target) || user.get_active_hand() != material_stack || !can_build_on(target))
+		if(QDELETED(user) || QDELETED(material_stack) || QDELETED(target) || user.get_active_hand() != material_stack || !user.can_use_held_item(material_stack) || !can_build_on(target))
 			return TRUE
 	var/obj/item/stack/tile/floor/bitile/bitile = material_stack
 	var/placement_dir = istype(bitile) ? bitile.turf_dir : null

@@ -252,7 +252,7 @@
 
 	if(best_interceptor)
 		best_interceptor.OnHandInterception(user)
-	else if(!user.pulling && is_fortification_snow() && isliving(user) && user.can_use_hands() && user.can_use_hand() && (user.get_active_held_item_slot() in user.get_empty_hand_slots(active_pair_only = TRUE)) && Adjacent(user))
+	else if(!user.pulling && is_fortification_snow() && isliving(user) && user.can_use_hands() && user.can_use_hand() && user.can_fine_manipulate() && (user.get_active_held_item_slot() in user.get_empty_hand_slots(active_pair_only = TRUE)) && Adjacent(user))
 		gather_snow_by_hand(user)
 
 	return TRUE
@@ -823,7 +823,7 @@
 		balloon_alert(user, "no loose snow left")
 		return FALSE
 	balloon_alert_to_viewers("scooping snow...")
-	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !Adjacent(user) || user.pulling || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || !(user.get_active_held_item_slot() in user.get_empty_hand_slots(active_pair_only = TRUE)) || !is_fortification_snow())
+	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !Adjacent(user) || user.pulling || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || !user.can_fine_manipulate() || !(user.get_active_held_item_slot() in user.get_empty_hand_slots(active_pair_only = TRUE)) || !is_fortification_snow())
 		return FALSE
 	if(fortification_snow_remaining <= 0)
 		balloon_alert(user, "no loose snow left")

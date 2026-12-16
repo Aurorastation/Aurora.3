@@ -195,7 +195,7 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 	if(!is_wired || !density || !isliving(attacker) || !Adjacent(attacker))
 		return
 	visible_message(SPAN_DANGER("The barbed wire on [src] slices into [attacker]!"), visible_message_flags = LOCAL_MESSAGE)
-	attacker.apply_damage(5, DAMAGE_BRUTE, pick(BP_R_HAND, BP_L_HAND), "barbed wire", DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE, 25)
+	attacker.apply_damage(5, DAMAGE_BRUTE, attacker.get_active_held_item_slot(), "barbed wire", DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE, 25)
 
 /obj/structure/barricade/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	. = ..()
@@ -206,7 +206,7 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 		if(!can_wire || is_wired)
 			return ITEM_INTERACT_BLOCKING
 		balloon_alert_to_viewers("adding wire...")
-		if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && !QDELETED(wire) && !is_wired && wire.use(1))
+		if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && !QDELETED(wire) && user.get_active_hand() == wire && user.can_use_held_item(wire) && !is_wired && wire.use(1))
 			playsound(src, 'sound/effects/barbed_wire_movement.ogg', 25, TRUE)
 			is_wired = TRUE
 			climbable = FALSE
@@ -234,7 +234,7 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 		balloon_alert(user, "already repaired")
 		return ITEM_INTERACT_SUCCESS
 	balloon_alert_to_viewers("repairing...")
-	if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && !QDELETED(stack) && health < maxhealth && stack.use(1))
+	if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && !QDELETED(stack) && user.get_active_hand() == stack && user.can_use_held_item(stack) && health < maxhealth && stack.use(1))
 		add_health(repair_amount)
 		balloon_alert_to_viewers("repaired")
 	return ITEM_INTERACT_SUCCESS

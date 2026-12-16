@@ -60,7 +60,7 @@ ABSTRACT_TYPE(/obj/structure/barricade/bag)
 		return repair_with_stack(user, stack, stage_health[build_stage] - stage_health[build_stage - 1])
 	balloon_alert_to_viewers("stacking bags...")
 	while(build_stage < length(stage_health) && stack.get_amount() > 0)
-		if(!do_after(user, bag_build_time, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(stack) || build_stage >= length(stage_health))
+		if(!do_after(user, bag_build_time, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(stack) || user.get_active_hand() != stack || !user.can_use_held_item(stack) || build_stage >= length(stage_health))
 			break
 		if(!stack.use(1))
 			break
