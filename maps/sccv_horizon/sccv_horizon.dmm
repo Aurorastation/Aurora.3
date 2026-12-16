@@ -23952,6 +23952,9 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/spline/fancy/wood/cee,
+/obj/structure/bed/stool/chair/padded/black{
+	dir = 8
+	},
 /turf/simulated/floor/wood,
 /area/horizon/hallway/primary/deck_2/central)
 "daq" = (
