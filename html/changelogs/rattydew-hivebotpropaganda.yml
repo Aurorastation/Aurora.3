@@ -55,7 +55,8 @@ delete-after: True
 # Also, this gets changed to [] after reading.  Just remove the brackets when you add new shit.
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
-  - balance: "Implemented the possibility for two hivebot beacons to spawn in the same invasion."
+  - balance: "Two hivebot beacons can now spawn in the same invasion."
   - balance: "Increased the number of greimorians and space bats in severe infestations."
   - balance: "Hivebot and gremorian invasions are both more likely to occur in severe infestations, and severe infestations generally occur more frequently."
   - balance: "Blobs may now appear on-ship with only one engineer on-shift."
+  - balance: "Space vines appear more infrequently."

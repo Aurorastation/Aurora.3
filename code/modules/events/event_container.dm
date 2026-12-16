@@ -371,7 +371,7 @@ GLOBAL_LIST_INIT(severity_to_string, alist(EVENT_LEVEL_MUNDANE = "Mundane", EVEN
 			pop_needed = 4),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Spider Infestation", /datum/event/spider_infestation,
-			25, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 5), TRUE),
+			25, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 10), TRUE),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Major Infestation", /datum/event/infestation/major,
 			40, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 10, ASSIGNMENT_ENGINEER = 10)),
