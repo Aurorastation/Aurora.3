@@ -3,18 +3,11 @@
 /datum/ai_holder/simple_animal/ranged/kiting/threatening/icarus_drone/attune_to_holder()
 	. = ..()
 	var/mob/living/simple_animal/hostile/icarus_drone/drone = holder
-	hostile = !drone.malfunctioning || drone.hostile_drone
+	hostile = drone.hostile_drone
 
 /datum/ai_holder/simple_animal/ranged/kiting/threatening/icarus_drone/handle_special_strategical()
 	var/mob/living/simple_animal/hostile/icarus_drone/drone = holder
-	if(drone.malfunctioning && !drone.disabled && prob(1))
-		drone.hostile_drone = !drone.hostile_drone
-		if(drone.hostile_drone)
-			drone.visible_message(SPAN_ALERT("\The [drone] suddenly lights up, and additional targetting vanes slide into place."))
-		else
-			drone.visible_message(SPAN_NOTICE("\The [drone] retracts several targetting vanes, and dulls its running lights."))
-			remove_target(FALSE)
-	hostile = !drone.malfunctioning || drone.hostile_drone
+	hostile = drone.hostile_drone
 	if(!drone.exploding && !drone.disabled && prob(drone.explode_chance))
 		drone.AIStartExplosionCountdown()
 
@@ -50,7 +43,7 @@
 	belongs_to_station = TRUE
 
 	//the drone randomly switches between these states when it's malfunctioning
-	var/hostile_drone = FALSE
+	var/hostile_drone = TRUE
 	// FALSE - retaliate, only attack enemies that attack it
 	// TRUE - hostile, attack everything that comes near
 
