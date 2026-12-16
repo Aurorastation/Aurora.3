@@ -299,14 +299,6 @@
 
 	return TRUE
 
-/obj/structure/stairs/proc/move_on_stairs(atom/movable/mover, turf/target)
-	if(!mover.forceMove(target))
-		return FALSE
-	if(ishuman(mover))
-		playsound(src, 'sound/effects/stairs_step.ogg', 50)
-		playsound(target, 'sound/effects/stairs_step.ogg', 50)
-	return TRUE
-
 /obj/structure/stairs/proc/upperStep(var/turf/T)
 	return (T == loc)
 

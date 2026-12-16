@@ -17,7 +17,7 @@ The two communicate through the `AI*` procs in `ai_interfaces.dm`.
   visibility/alpha checks, corpse handling, last-seen pursuit, and blind fire;
 - melee, ranged, and special-attack hooks, firing-lane checks, kiting,
   evasiveness, breakthrough, door use, demolition, and A* pathing;
-- destinations, guarding/home return, wandering, timed following, ladders,
+- same-deck destinations via the pathfinder subsystem, guarding/home return, wandering, timed following,
   faction help calls, and threat sharing;
 - health-, matchup-, cloak-, and profile-based fleeing;
 - warning/escalation/stand-down speech, contextual speech profiles, idle

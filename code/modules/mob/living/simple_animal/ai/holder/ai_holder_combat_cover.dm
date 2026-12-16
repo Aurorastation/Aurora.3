@@ -9,6 +9,7 @@
 	return holder.AICanMove() && holder.AICheckRangedAttack(attacker)
 
 /datum/ai_holder/proc/seek_combat_cover(obj/projectile/shot)
+	set waitfor = FALSE
 	if(QDELETED(shot) || QDELETED(holder))
 		return
 	if(combat_cover && holder.loc == combat_cover && shot.firer == target)
@@ -26,18 +27,26 @@
 		if(tank.reagents?.total_volume > 50)
 			tanks += tank
 
+	var/atom/attacker = shot.firer
+	var/pierce_flags = shot.projectile_phasing
+	if(shot.penetrating > shot.pierces)
+		pierce_flags |= shot.projectile_piercing
+	var/projectile_pass_flags = shot.pass_flags
 	var/list/cover_scores = list()
-	select_combat_cover(shot, tanks, cover_scores)
+	select_combat_cover(attacker, shot_origin, pierce_flags, projectile_pass_flags, tanks, cover_scores)
+	if(QDELETED(src) || QDELETED(holder) || QDELETED(attacker))
+		return
 	for(var/mob/living/ally in range(2, origin))
-		if(ally != holder && holder.AIIsAlly(ally) && ally.ai_holder?.can_seek_combat_cover(shot.firer))
-			ally.ai_holder.select_combat_cover(shot, tanks, cover_scores)
+		if(!QDELETED(holder) && ally != holder && holder.AIIsAlly(ally) && ally.ai_holder?.can_seek_combat_cover(attacker))
+			ally.ai_holder.select_combat_cover(attacker, shot_origin, pierce_flags, projectile_pass_flags, tanks, cover_scores)
 
-/datum/ai_holder/proc/select_combat_cover(obj/projectile/shot, list/tanks, list/cover_scores)
+/datum/ai_holder/proc/select_combat_cover(atom/attacker, turf/shot_origin, pierce_flags, projectile_pass_flags, list/tanks, list/cover_scores)
 	next_cover_search = world.time + 10 SECONDS
 	var/turf/origin = holder.loc
+	var/turf/previous_destination = destination
 	if(!istype(origin) || should_flee())
 		return
-	var/best_score = combat_cover_score(origin, shot, tanks, cover_scores)
+	var/best_score = combat_cover_score(origin, shot_origin, pierce_flags, projectile_pass_flags, tanks, cover_scores)
 	var/turf/best_tile
 	var/list/best_path
 	for(var/turf/candidate in range(4, origin))
@@ -45,10 +54,12 @@
 			continue
 		if(locate(/mob/living) in candidate)
 			continue
-		var/score = combat_cover_score(candidate, shot, tanks, cover_scores)
+		var/score = combat_cover_score(candidate, shot_origin, pierce_flags, projectile_pass_flags, tanks, cover_scores)
 		if(score - get_dist(origin, candidate) <= best_score)
 			continue
 		var/list/route = get_path(candidate, 0, 6)
+		if(QDELETED(src) || QDELETED(holder) || QDELETED(attacker) || holder.loc != origin || target != attacker || destination != previous_destination || commanding_spell || stand_ground || combat_cover || cover_fire_order || (holder.client && !autopilot) || !holder.AICanMove() || !holder.AICheckRangedAttack(attacker) || should_flee())
+			return
 		if(!length(route) || score - length(route) <= best_score)
 			continue
 		for(var/turf/step_turf as anything in route)
@@ -69,17 +80,14 @@
 		cover_scores[best_tile] = -INFINITY
 		request_covering_fire()
 
-/datum/ai_holder/proc/combat_cover_score(turf/candidate, obj/projectile/shot, list/tanks, list/cover_scores)
+/datum/ai_holder/proc/combat_cover_score(turf/candidate, turf/shot_origin, pierce_flags, projectile_pass_flags, list/tanks, list/cover_scores)
 	if(candidate in cover_scores)
 		return cover_scores[candidate]
 
 	// Projectile collision procs can damage scenery. Estimate interception without firing a test shot.
 	var/protection = 0
 	var/turf/previous
-	var/pierce_flags = shot.projectile_phasing
-	if(shot.penetrating > shot.pierces)
-		pierce_flags |= shot.projectile_piercing
-	for(var/turf/tile as anything in get_line(shot.starting, candidate))
+	for(var/turf/tile as anything in get_line(shot_origin, candidate))
 		if(!previous)
 			previous = tile
 			continue
@@ -89,14 +97,14 @@
 		for(var/obj/structure/obstacle in tile)
 			if(pierce_flags & obstacle.pass_flags_self)
 				continue
-			if(istype(obstacle, /obj/structure/barricade) && get_dist(shot.starting, tile) > 1)
+			if(istype(obstacle, /obj/structure/barricade) && get_dist(shot_origin, tile) > 1)
 				var/obj/structure/barricade/barricade = obstacle
 				protection = max(protection, barricade.get_coverage() / 2)
 			else if(istype(obstacle, /obj/structure/table))
 				var/obj/structure/table/table = obstacle
-				protection = max(protection, table.projectile_cover_chance(shot.starting, previous, candidate))
+				protection = max(protection, table.projectile_cover_chance(shot_origin, previous, candidate))
 			else if(istype(obstacle, /obj/structure/machinery/door) && !istype(obstacle, /obj/structure/machinery/door/window) && obstacle.density)
-				if(obstacle.opacity || !(shot.pass_flags & PASSGLASS))
+				if(obstacle.opacity || !(projectile_pass_flags & PASSGLASS))
 					protection = 90
 			else if(istype(obstacle, /obj/structure/reagent_dispensers/fueltank) && obstacle.density)
 				protection = max(protection, 60)
