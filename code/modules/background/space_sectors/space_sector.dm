@@ -217,7 +217,7 @@
 
 		random_radio_transmissions = list(
 			RADIO_BROADCASTS = radio_transmissions,
-			RADIO_NEXT_BROADCAST = 5000 // give the round a little time before starting
+			RADIO_NEXT_BROADCAST = 2500 // give the round a little time before starting
 		)
 
 	if(sector_broadcasts)
@@ -266,7 +266,7 @@
 		available_transmissions -= transmission // remove transmissions once they are used, to avoid duplicate traffic control instructions/similar
 
 		if(length(available_transmissions))
-			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(4, 10) MINUTES) // don't want to spam Hailing
+			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(5, 15) MINUTES) // don't want to spam Hailing
 		else // clean up, once all available transmissions have been removed from the list
 			QDEL_LIST(available_transmissions)
 			random_radio_transmissions = null
