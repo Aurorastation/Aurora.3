@@ -13,7 +13,7 @@
 	var/away_site_canon
 	/// If offships are canon or not. It's a bit more complex than just that; see the relevant defines.
 	var/offship_canon
-	/// If this canonicity should spawn a storyteller.
+	/// If this canonicity should spawn a storyteller. Remember that on Odyssey rounds the storyteller is automatically spawned in as a mob in the map.
 	var/should_spawn_storyteller = FALSE
 
 /**
