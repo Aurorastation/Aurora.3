@@ -127,6 +127,8 @@
 		/obj/effect/meteor/supermatter=1\
 		)
 
+	random_radio_transmissions = 'texts/random_radio_transmissions/megacorp/romanovich_cloud.txt'
+
 /datum/space_sector/corp_zone
 	name = SECTOR_CORP_ZONE
 	description = "Formerly Solarian space, the Corporate Reconstruction Zone is the name for all systems occupied by the Republic of Biesel that are not within Tau Ceti's gravity well. \
