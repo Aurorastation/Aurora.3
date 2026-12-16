@@ -87,8 +87,11 @@
 			switch(choice)
 				if("Add")
 					var/new_title = tgui_input_text(user, "Enter the title of the entry", "Entry Title")
+					if(!new_title) // no info, no entries
+						return
+
 					var/new_body = tgui_input_text(user, "Enter the body of the entry", "Entry Body", multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, TRUE, MAX_PAPER_MESSAGE_LEN))
-					if(!new_title || !new_body) // no info, no entries
+					if(!new_body) // no info, no entries
 						return
 
 					var/sanitized_body = pencode2html(sanitize(new_body, max_length = MAX_BOOK_MESSAGE_LEN, encode = 0, trim = 0, extra = 0))
@@ -107,9 +110,13 @@
 						return
 
 					var/datum/lore_console_entry/edit_datum = entry_titles[edit_choice]
-					edit_datum.title = tgui_input_text(user, "Enter the title of the entry", "Entry Title", default = edit_datum.title)
+
+					var/edited_title = tgui_input_text(user, "Enter the title of the entry", "Entry Title", default = edit_datum.title)
+					if(!isnull(edited_title))
+						edit_datum.title = edited_title
+
 					var/raw_edited_body = tgui_input_text(user, "Enter the body of the entry", "Entry Body", default = html2pencode(edit_datum.body), multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, TRUE, MAX_PAPER_MESSAGE_LEN))
-					if(!isnull(raw_edited_body ))
+					if(!isnull(raw_edited_body))
 						edit_datum.body = pencode2html(sanitize(raw_edited_body, max_length = MAX_BOOK_MESSAGE_LEN, encode = 0, trim = 0, extra = 0))
 
 					to_chat(user, SPAN_NOTICE("An entry has been edited."))
