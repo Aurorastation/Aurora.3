@@ -38,6 +38,11 @@
 			linked_sector = null
 	return ..()
 
+/obj/structure/machinery/asteroid_tether_beacon/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(tether_state == ASTEROID_TETHER_ACTIVE && linked_sector && !is_operational())
+		linked_sector.disconnect_tether("tether beacon moved outside its sector")
+
 /obj/structure/machinery/asteroid_tether_beacon/update_icon()
 	. = ..()
 	switch(tether_state)
@@ -67,6 +72,10 @@
 	if(QDELETED(src) || !anchored)
 		return FALSE
 	if(stat & BROKEN)
+		return FALSE
+	if(!isturf(loc) || (get_area(src) in SSshuttle.shuttle_areas))
+		return FALSE
+	if(linked_sector && (QDELETED(linked_sector) || !linked_sector.check_ownership(src)))
 		return FALSE
 	return TRUE
 
@@ -103,7 +112,7 @@
 /// Resolve the local sector without reserving it until activation succeeds.
 /obj/structure/machinery/asteroid_tether_beacon/proc/find_local_sector()
 	var/obj/effect/overmap/visitable/sector/my_sector = GLOB.map_sectors["[GET_Z(src)]"]
-	if(!istype(my_sector) || !my_sector.tractorable)
+	if(!istype(my_sector) || !my_sector.tractorable || !my_sector.check_ownership(src))
 		src.visible_message("\The [src] beeps as it is not in a sector that can be tethered.")
 		return FALSE
 
@@ -246,12 +255,25 @@
 
 /// Chebyshev distance on the wrapping overmap, whose playable coordinates are 1 through size - 1.
 /obj/effect/overmap/visitable/sector/proc/get_tether_distance(atom/target)
-	if(!target || QDELETED(target) || !isturf(loc) || !isturf(target.loc) || z != target.z)
+	var/turf/target_turf = isturf(target) ? target : target?.loc
+	if(!target || QDELETED(target) || !isturf(loc) || !istype(target_turf) || z != target_turf.z)
 		return INFINITY
 	var/map_span = SSatlas.current_map.overmap_size - 1
-	var/delta_x = abs(x - target.x)
-	var/delta_y = abs(y - target.y)
+	var/delta_x = abs(x - target_turf.x)
+	var/delta_y = abs(y - target_turf.y)
 	return max(min(delta_x, map_span - delta_x), min(delta_y, map_span - delta_y))
+
+/obj/effect/overmap/visitable/sector/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!tethered_to)
+		return
+	if(!tether_beacon || QDELETED(tether_beacon) || !tether_beacon.is_operational())
+		disconnect_tether("tether beacon no longer operational")
+		return
+	if(get_tether_distance(tethered_to) > tether_beacon.anchor_range)
+		disconnect_tether("tethered sector moved outside towing range")
+		return
+	update_tether_beam()
 
 /obj/effect/overmap/visitable/sector/proc/connect_tether(obj/effect/overmap/visitable/ship/sccv_horizon/horizon, obj/structure/machinery/asteroid_tether_beacon/beacon)
 	if(!tractorable || !horizon || QDELETED(horizon) || !beacon || QDELETED(beacon))
@@ -314,15 +336,30 @@
 		disconnect_tether("tether beacon no longer operational")
 		return
 
+	// Horizon has already moved; check the separation before its step, then after towing.
+	if(get_tether_distance(old_location) > tether_beacon.anchor_range)
+		disconnect_tether("tethered sector moved outside towing range")
+		return
+
 	var/movement_direction = get_tether_movement_direction(old_location, source.loc)
 
 	if(!movement_direction)
 		disconnect_tether("Horizon moved outside towing range")
 		return
 
+	// Leave slack in the tether until Horizon moves beyond its range.
+	if(get_tether_distance(source) <= tether_beacon.anchor_range)
+		update_tether_beam()
+		return
+
 	var/turf/destination = get_tether_destination(movement_direction)
 	if(!destination || !Move(destination))
 		disconnect_tether("tethered sector could not follow the Horizon")
+		return
+	if(tethered_to != source)
+		return
+	if(get_tether_distance(source) > tether_beacon.anchor_range)
+		disconnect_tether("tethered sector moved outside towing range")
 		return
 	update_tether_beam()
 
