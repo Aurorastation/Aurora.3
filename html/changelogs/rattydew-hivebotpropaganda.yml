@@ -58,3 +58,4 @@ changes:
   - balance: "Implemented the possibility for two hivebot beacons to spawn in the same invasion."
   - balance: "Increased the number of greimorians and space bats in severe infestations."
   - balance: "Hivebot and gremorian invasions are both more likely to occur in severe infestations, and severe infestations generally occur more frequently."
+  - balance: "Blobs may now appear on-ship with only one engineer on-shift."

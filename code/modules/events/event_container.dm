@@ -360,7 +360,7 @@ GLOBAL_LIST_INIT(severity_to_string, alist(EVENT_LEVEL_MUNDANE = "Mundane", EVEN
 			135),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Blob", /datum/event/blob,
-			5, list(ASSIGNMENT_ENGINEER = 20), TRUE, minimum_job_requirement_list = list(ASSIGNMENT_ENGINEER = 1),
+			25, list(ASSIGNMENT_ENGINEER = 20), TRUE, minimum_job_requirement_list = list(ASSIGNMENT_ENGINEER = 1),
 			pop_needed = 10),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Electrical Storm", /datum/event/electrical_storm,
@@ -374,7 +374,7 @@ GLOBAL_LIST_INIT(severity_to_string, alist(EVENT_LEVEL_MUNDANE = "Mundane", EVEN
 			25, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 5), TRUE),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Major Infestation", /datum/event/infestation/major,
-			25, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 10, ASSIGNMENT_ENGINEER = 10)),
+			40, list(ASSIGNMENT_SECURITY = 10, ASSIGNMENT_MEDICAL = 10, ASSIGNMENT_ENGINEER = 10)),
 
 		new /datum/event_meta(EVENT_LEVEL_MAJOR, "Drone Revolution", /datum/event/rogue_maint_drones,
 			0, list(ASSIGNMENT_ENGINEER = 10, ASSIGNMENT_MEDICAL = 5, ASSIGNMENT_SECURITY = 5),

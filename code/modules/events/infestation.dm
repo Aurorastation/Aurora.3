@@ -40,7 +40,7 @@
 				armory_access = TRUE
 	if((player_count >= 10) && armory_access)
 		possible_mobs = list(
-			INFESTATION_HIVEBOTS = 2,
+			INFESTATION_HIVEBOTS = 1,
 			INFESTATION_SPIDERLINGS = 1
 		)
 	else if(player_count >= 6)
