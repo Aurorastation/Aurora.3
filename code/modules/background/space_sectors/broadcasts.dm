@@ -83,6 +83,13 @@
 			if(speaker)
 				message = trim_left(copytext(message, 1, name_tag_start) + copytext(message, name_tag_end + 1))
 
+	if(findtext(message, "\[SPEAKER_RANDOM\]"))
+		message = replacetext(message, "\[SPEAKER_RANDOM\]", " ")
+		while(findtext(message, "  "))
+			message = replacetext(message, "  ", " ")
+		message = trim(message)
+		speaker = "[pick(GLOB.first_names)+pick(GLOB.last_names)]"
+
 	var/frequency
 	var/static/frequency_tag = "\[FREQUENCY="
 	var/frequency_tag_start = findtext(message, frequency_tag)
@@ -125,12 +132,6 @@
 
 	if(findtext(message, "\[EXONAME_RANDOM\]"))
 		message = replacetext(message, "\[EXONAME_RANDOM\]", "[pick(GLOB.last_names)+pick(GLOB.greek_letters)]")
-		while(findtext(message, "  "))
-			message = replacetext(message, "  ", " ")
-		message = trim(message)
-
-	if(findtext(message, "\[SPEAKER_RANDOM\]"))
-		message = replacetext(message, "\[SPEAKER_RANDOM\]", "[pick(GLOB.first_names)+pick(GLOB.last_names)]")
 		while(findtext(message, "  "))
 			message = replacetext(message, "  ", " ")
 		message = trim(message)

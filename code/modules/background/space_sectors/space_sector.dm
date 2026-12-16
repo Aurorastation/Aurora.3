@@ -35,7 +35,8 @@
 
 	/// Similar to lore_radio_stations but for random/scripted radio transmissions.
 	/// Set this to a .txt in '.../texts/random_radio_transmissions/'. It will be converted into a formatted list after init, as: list(RADIO_BROADCASTS = list(/datum/random_radio_broadcast), RADIO_NEXT_BROADCAST = world.time
-	/// Usable tags: [LANGUAGE=Language Name], [FREQUENCY=Frequency Name], [VERB=Verb], [SPEAKER=Speaker]. See: '/texts/random_radio_transmissions/megacorp/tau_ceti.txt' for a comprehensive example.
+	/// Tags that require an input: [LANGUAGE=Language Name], [FREQUENCY=Frequency Name], [VERB=Verb], [SPEAKER=Speaker] See: '/texts/random_radio_transmissions/megacorp/tau_ceti.txt' for a comprehensive example.
+	/// Tags that replace text: [RANDOMNOTE] (inserts a musical note), [VESSELNAME] (picks from list of ship names), [EXONAME_RANDOM] (generates an exoplanet name), [SPEAKER_RANDOM] (generates a name for the speaker - overwrites [SPEAKER=Speaker])
 	/// As transmissions are played, they are removed from the list. When the list is empty, it is nulled.
 	var/list/random_radio_transmissions = null
 
