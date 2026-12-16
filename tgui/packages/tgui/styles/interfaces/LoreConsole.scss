@@ -1,17 +1,376 @@
-@use '../base.scss';
+@use "../base.scss";
 
-$background-color: rgba(0, 0, 0, 0.33) !default;
+$amber-bg-deep: #0e0500;
+$amber-bg-screen: #160900;
+$amber-bg-panel: #1f0d01;
+$amber-primary: #e07600;
+$amber-bright: #ffb347;
+$amber-soft: #c96814;
+$amber-dim: rgba(224, 118, 0, 0.45);
+$amber-border: rgba(224, 118, 0, 0.55);
+$amber-glow: 0 0 6px rgba(255, 145, 0, 0.28);
+
+.LoreConsole {
+  background-color: $amber-bg-deep;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.LoreConsole__bezel {
+  background-color: $amber-bg-panel;
+  border: 2px solid $amber-border;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(224, 118, 0, 0.12);
+  padding: 10px;
+  gap: 8px;
+}
+
+.LoreConsole__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid $amber-border;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: $amber-glow;
+}
+
+.LoreConsole__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $amber-bright;
+  font-weight: bold;
+}
+
+.LoreConsole__led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: $amber-bright;
+  box-shadow: 0 0 8px $amber-bright;
+}
+
+.LoreConsole__counter {
+  color: $amber-primary;
+  font-weight: bold;
+}
+
+.LoreConsole__directory {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.LoreConsole__tab {
+  flex: 0 0 auto;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid $amber-dim !important;
+  outline: none !important;
+  color: $amber-primary !important;
+  padding: 4px 10px !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: rgba(224, 118, 0, 0.16) !important;
+    border-color: $amber-primary !important;
+    color: $amber-bright !important;
+  }
+
+  &--active {
+    background-color: rgba(224, 118, 0, 0.28) !important;
+    border: 1px solid $amber-bright !important;
+    color: $amber-bright !important;
+    font-weight: bold;
+    text-shadow: $amber-glow;
+  }
+}
+
+.LoreConsole__tabIndex {
+  opacity: 0.8;
+}
+
+.LoreConsole__screenFrame {
+  position: relative;
+  min-height: 0;
+  border: 2px solid $amber-border;
+  background: radial-gradient(
+    ellipse at center,
+    #1c0c01 0%,
+    $amber-bg-screen 65%,
+    $amber-bg-deep 100%
+  );
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.85),
+    inset 0 0 6px rgba(224, 118, 0, 0.14);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.18) 0px,
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+}
+
+.LoreConsole__screen {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.LoreConsole__titleBar {
+  border-bottom: 2px solid $amber-border;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.LoreConsole__titleMeta {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: $amber-soft;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
 
 .LoreConsole__titleText {
-  font-size: 300%;
+  font-size: 1.75rem !important;
+  line-height: 1.25;
   font-weight: bold;
-  margin: 0;
-  padding: 4px;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: $amber-bright !important;
+  text-shadow: $amber-glow;
+  word-break: break-word;
 }
 
 .LoreConsole__entryText {
-  color: chocolate;
-  font-size: 150%;
-  font-family: 'Courier New', Courier, monospace;
-  padding: 32px;
+  color: $amber-primary;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  text-shadow: 0 0 4px rgba(224, 118, 0, 0.2);
+  word-break: break-word;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: $amber-bright;
+    padding: 0;
+    margin: 1em 0 0.45em;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    text-shadow: $amber-glow;
+  }
+
+  h1 {
+    font-size: 1.55em;
+    border-bottom: 1px solid $amber-dim;
+    padding-bottom: 4px;
+  }
+
+  h2 {
+    font-size: 1.3em;
+  }
+
+  h3 {
+    font-size: 1.12em;
+  }
+
+  p {
+    margin: 0 0 0.8em;
+  }
+
+  b,
+  strong {
+    color: $amber-bright;
+    font-weight: bold;
+  }
+
+  i,
+  em {
+    color: #ef8f2c;
+    font-style: italic;
+  }
+
+  u {
+    text-decoration-color: $amber-primary;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed $amber-border;
+    margin: 14px 0;
+  }
+
+  ul,
+  ol {
+    margin: 0.5em 0 0.9em;
+    padding-left: 1.5em;
+  }
+
+  li {
+    margin-bottom: 0.25em;
+  }
+
+  blockquote {
+    margin: 0.8em 0;
+    padding: 6px 12px;
+    border-left: 3px solid $amber-primary;
+    background-color: rgba(224, 118, 0, 0.08);
+  }
+
+  code,
+  pre {
+    background-color: rgba(0, 0, 0, 0.45);
+    border: 1px solid $amber-dim;
+    color: $amber-bright;
+  }
+
+  pre {
+    padding: 8px 10px;
+    overflow-x: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 0.8em 0;
+    border-color: $amber-border !important;
+  }
+
+  th,
+  td {
+    border: 1px solid $amber-dim !important;
+    padding: 4px 8px;
+  }
+
+  th {
+    background-color: rgba(224, 118, 0, 0.16);
+    color: $amber-bright;
+  }
+
+  .redacted {
+    background-color: $amber-primary;
+    color: $amber-bg-deep;
+    padding: 0 2px;
+  }
+
+  .paper_field {
+    display: inline-block;
+    min-width: 80px;
+    border-bottom: 1px solid $amber-primary;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+.LoreConsole__empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  color: $amber-primary;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-shadow: $amber-glow;
+}
+
+.LoreConsole__emptySub {
+  color: $amber-soft;
+  font-size: 0.9rem;
+}
+
+.LoreConsole__cursor {
+  animation: LoreConsoleBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes LoreConsoleBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.LoreConsole__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid $amber-border;
+  padding: 6px 10px;
+}
+
+.LoreConsole__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: $amber-soft;
+  text-transform: uppercase;
+}
+
+.LoreConsole__statusSep {
+  opacity: 0.6;
+}
+
+.LoreConsole__deck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.LoreConsole__deckReadout {
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: $amber-bright;
+  min-width: 52px;
+  text-align: center;
+}
+
+.LoreConsole__navButton {
+  background-color: rgba(224, 118, 0, 0.12) !important;
+  border: 1px solid $amber-border !important;
+  outline: none !important;
+  color: $amber-bright !important;
+  padding: 4px 12px !important;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+
+  &:hover:not(.Button--disabled) {
+    background-color: rgba(224, 118, 0, 0.28) !important;
+    border-color: $amber-bright !important;
+  }
+
+  &.Button--disabled {
+    opacity: 0.4;
+    border-color: $amber-dim !important;
+  }
 }
