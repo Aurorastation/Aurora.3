@@ -54,7 +54,7 @@ export const LoreConsole = () => {
             <div className="LoreConsole__header">
               <div className="LoreConsole__brand">
                 <span className="LoreConsole__led" />
-                <span>SYS // ARCHIVE TERMINAL</span>
+                <span>{'SYS // ARCHIVE TERMINAL'}</span>
               </div>
               <div className="LoreConsole__counter">
                 {entries.length > 0
@@ -95,14 +95,13 @@ export const LoreConsole = () => {
                   {entry.title && (
                     <div className="LoreConsole__titleBar">
                       <div className="LoreConsole__titleMeta">
-                        &gt; FILE_ID // {formatIndex(safePage + 1)}
+                        {`> FILE_ID // ${formatIndex(safePage + 1)}`}
                       </div>
                       <h1 className="LoreConsole__titleText">{entry.title}</h1>
                     </div>
                   )}
                   <Box
                     className="LoreConsole__entryText"
-                    /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
                     dangerouslySetInnerHTML={{
                       __html: sanitizePaperText(entry.body),
                     }}
