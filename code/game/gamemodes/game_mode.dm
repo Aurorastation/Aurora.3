@@ -496,7 +496,7 @@ GLOBAL_LIST_EMPTY(additional_antag_types)
  */
 /datum/game_mode/proc/pre_game_setup()
 	if(!SSticker.round_canon_admin_forced)
-		SSticker.set_round_canon(canon_type, TRUE)
+		SSticker.set_round_canon(canon_type, TRUE, TRUE)
 	return TRUE
 
 //////////////////////////
