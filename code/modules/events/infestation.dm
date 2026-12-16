@@ -168,7 +168,8 @@
 
 /// Feel free to bolt more onto this if necessary.
 /datum/event/infestation/proc/determine_number_of_areas()
-	two_spawnpoints = TRUE
+	if(prob(50))
+		two_spawnpoints = TRUE
 
 /// Sends out a message to all IPCs on the ship warning them that hivebots are present.
 /// This should provide a much earlier warning than the actual announcement!
