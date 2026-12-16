@@ -22215,15 +22215,6 @@
 /obj/structure/closet/cabinet,
 /turf/simulated/floor/wood,
 /area/shuttle/skipjack)
-"cPK" = (
-/obj/effect/floor_decal/industrial/warning/corner{
-	dir = 4
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/exterior/no_shields)
 "cPO" = (
 /obj/item/flashlight/lamp/holodeck,
 /turf/simulated/floor/holofloor/snow,
@@ -81782,6 +81773,15 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/crew/fitness/gym)
+"kwE" = (
+/obj/effect/floor_decal/industrial/warning/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/exterior/no_shields)
 "kwH" = (
 /obj/structure/machinery/keycard_auth{
 	dir = 4;
@@ -120583,10 +120583,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_2/wing/starboard/near)
-"pvl" = (
-/obj/structure/railing/mapped,
-/turf/simulated/open/airless,
-/area/template_noop)
 "pvo" = (
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/dark/full,
@@ -364115,7 +364111,7 @@ eSV
 eSV
 eSV
 eSV
-pvl
+bcZ
 xVO
 lpj
 lpj
@@ -364372,13 +364368,13 @@ eSV
 eSV
 eSV
 eSV
-pvl
+bcZ
 uDA
 hOo
 hOo
 ijb
 jXG
-cPK
+kwE
 lpj
 ryE
 vfC
