@@ -60,3 +60,4 @@ changes:
   - balance: "Hivebot and gremorian invasions are both more likely to occur in severe infestations, and severe infestations generally occur more frequently."
   - balance: "Blobs may now appear on-ship with only one engineer on-shift."
   - balance: "Space vines appear more infrequently."
+  - balance: "Severe infestations now take longer to be announced to the crew."
