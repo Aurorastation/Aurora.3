@@ -1,5 +1,5 @@
 /datum/ai_holder/simple_animal/passive/pet_follower
-	use_astar = TRUE
+	use_pathfinding = TRUE
 
 /datum/ai_holder/simple_animal/passive/pet_follower/handle_special_strategical()
 	var/mob/living/simple_animal/carp/fluff/pet = holder

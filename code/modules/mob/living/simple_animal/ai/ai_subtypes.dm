@@ -148,8 +148,8 @@
 	wander = FALSE
 	violent_breakthrough = FALSE
 
-/datum/ai_holder/simple_animal/inert/astar
-	use_astar = TRUE
+/datum/ai_holder/simple_animal/inert/pathfinding
+	use_pathfinding = TRUE
 
 /datum/ai_holder/simple_animal/ranged
 
@@ -237,7 +237,7 @@
 	cooperative = TRUE
 	returns_home = TRUE
 	home_low_priority = TRUE
-	use_astar = TRUE
+	use_pathfinding = TRUE
 
 /datum/ai_holder/simple_animal/humanoid/hostile
 	var/run_if_this_close = 4

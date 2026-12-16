@@ -1,9 +1,6 @@
 // Combat decisions, attack hooks, and obstacle handling.
 
 /datum/ai_holder/proc/engage_target()
-	if(target && holder.z != target.z && holder.AICanPathAcrossZ() && !stand_ground && can_attack(target, FALSE))
-		set_stance(AI_STANCE_APPROACH)
-		return
 	if(!target || !can_attack(target))
 		lose_target()
 		return
@@ -73,16 +70,6 @@
 	return holder.AIRangedRange(the_target)
 
 /datum/ai_holder/proc/walk_to_target()
-	if(target && holder.z != target.z && holder.AICanPathAcrossZ() && !stand_ground && can_attack(target, FALSE))
-		if(walk_path(target, closest_distance(target)) == AI_MOVEMENT_FAILED && !length(path))
-			lose_target()
-		return
-	if(target && !stand_ground && z_path_goal?.z == holder.z && can_attack(target, FALSE) && !can_see_target(target))
-		// Finish the planned approach before looking for the target on this deck.
-		if(length(path) && walk_path(z_path_goal, closest_distance(target)) != AI_MOVEMENT_FAILED)
-			return
-		remove_target()
-		return
 	if(!target || !can_attack(target))
 		lose_target()
 		return
@@ -158,13 +145,18 @@
 
 /// Finite-ammo profiles get a short chance to recover equipment before falling back to melee.
 /datum/ai_holder/proc/find_weapon_supply()
+	set waitfor = FALSE
 	if(QDELETED(holder) || !target || commanding_spell || stand_ground || cover_fire_order || combat_cover || weapon_supply || world.time < next_weapon_supply_search)
 		return
 	if((stance != AI_STANCE_APPROACH && stance != AI_STANCE_FIGHT) || !holder.AICanMove() || !holder.AINeedsWeaponSupplies() || should_flee())
 		return
 
 	next_weapon_supply_search = world.time + 3 SECONDS
+	var/turf/origin = get_turf(holder)
+	var/atom/search_target = target
+	var/turf/previous_destination = destination
 	var/obj/item/best_supply
+	var/turf/best_supply_turf
 	var/best_priority = 0
 	var/best_steps = INFINITY
 	var/list/best_path
@@ -178,6 +170,10 @@
 		var/list/route
 		if(!holder.Adjacent(supply))
 			route = get_path(supply_turf, 1, 7)
+			if(QDELETED(src) || QDELETED(holder) || get_turf(holder) != origin || target != search_target || destination != previous_destination || commanding_spell || cover_fire_order || combat_cover || weapon_supply || !holder.AINeedsWeaponSupplies() || should_flee())
+				return
+			if(QDELETED(supply) || supply.loc != supply_turf || !holder.AIWeaponSupplyPriority(supply))
+				continue
 			if(!length(route))
 				continue
 			for(var/turf/step_turf as anything in route)
@@ -189,16 +185,17 @@
 		if(priority == best_priority && length(route) >= best_steps)
 			continue
 		best_supply = supply
+		best_supply_turf = supply_turf
 		best_priority = priority
 		best_steps = length(route)
 		best_path = route
 
-	if(!best_supply)
+	if(QDELETED(best_supply) || best_supply.loc != best_supply_turf || !holder.AIWeaponSupplyPriority(best_supply))
 		return
 	if(holder.Adjacent(best_supply))
 		holder.AIRecoverWeaponSupply(best_supply)
 		return
-	if(give_destination(get_turf(best_supply), 1, TRUE))
+	if(give_destination(best_supply_turf, 1, TRUE))
 		weapon_supply = WEAKREF(best_supply)
 		weapon_supply_timeout = world.time + 6 SECONDS
 		path = best_path

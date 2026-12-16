@@ -1,6 +1,6 @@
 // Adapted from Nebula's passive hunter controller.
 /datum/ai_holder/simple_animal/passive/hunter
-	use_astar = TRUE
+	use_pathfinding = TRUE
 	can_breakthrough = FALSE
 	flee_when_outmatched = TRUE
 	/// Mob types this predator considers prey.

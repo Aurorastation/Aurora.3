@@ -113,18 +113,17 @@
 	var/base_wander_delay = 2
 	/// Earliest world time for the next movement that checks the holder's movement cooldown.
 	var/next_movement = 0
-	/// Allows A* in combat stances even when [use_astar] is off.
-	var/combat_use_astar = TRUE
-	/// Allows A* for directed movement in any stance, including ordinary destinations and following.
-	var/use_astar = FALSE
-	/// Remaining A* path. The first entry is the next turf to enter.
+	/// Allows pathfinding in combat stances even when [use_pathfinding] is off.
+	var/combat_use_pathfinding = TRUE
+	/// Allows pathfinding for directed movement in any stance, including ordinary destinations and following.
+	var/use_pathfinding = FALSE
+	/// Remaining path. The first entry is the next turf to enter.
 	var/list/path = list()
-	/// Destination used to plan the current cross-deck path.
-	var/turf/z_path_goal
-	/// Failed landing to avoid on the next cross-deck search.
-	var/turf/z_path_avoid
-	/// Turfs to exclude when calculating an A* path.
-	var/list/obstacles = list()
+	/// Invalidates queued same-deck routes when movement orders change.
+	var/path_request_revision = 0
+	var/turf/path_request_goal
+	var/path_request_range
+	var/path_retry_at = 0
 	/// Failed movement steps since the last success or reset. Three failures clear the cached path.
 	var/failed_steps = 0
 
@@ -349,7 +348,7 @@
 			else if(should_wander())
 				handle_wander_movement()
 		if(AI_STANCE_APPROACH)
-			if(target && target.z == holder.z && uses_astar() && (!z_path_goal || can_see_target(target)))
+			if(target && target.z == holder.z && uses_pathfinding())
 				calculate_path(target, closest_distance(target))
 		if(AI_STANCE_MOVE)
 			if(hostile)
@@ -357,7 +356,7 @@
 		if(AI_STANCE_FOLLOW)
 			if(hostile && find_target())
 				return
-			if(leader && leader.z == holder.z && use_astar)
+			if(leader && leader.z == holder.z && use_pathfinding)
 				calculate_path(leader, follow_distance)
 
 /// Extension points retained from Polaris for profiles with extra decisions.

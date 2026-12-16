@@ -28,7 +28,7 @@
 	return holder.z != leader.z || get_dist(holder, leader) > follow_distance
 
 /datum/ai_holder/proc/walk_to_leader()
-	if(QDELETED(leader) || (holder.z != leader.z && !holder.AICanPathAcrossZ()))
+	if(QDELETED(leader) || holder.z != leader.z)
 		lose_follow()
 		return
 	if(follow_until_time && world.time > follow_until_time)

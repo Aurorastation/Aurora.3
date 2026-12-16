@@ -15,10 +15,6 @@
 		set_stance(stance == AI_STANCE_REPOSITION ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
 		return
 	if(holder.z == destination.z && get_dist(holder, destination) <= min_distance_to_destination)
-		if(!z_path_goal)
-			check_use_ladder()
-		if(QDELETED(holder))
-			return
 		destination = null
 		forget_path()
 		set_stance(stance == AI_STANCE_REPOSITION ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
@@ -33,36 +29,30 @@
 		return AI_MOVEMENT_ON_COOLDOWN
 
 	var/turf/goal_turf = get_turf(goal)
-	if(!goal_turf)
+	if(!goal_turf || goal_turf.z != holder.z)
 		return AI_MOVEMENT_FAILED
-	var/cross_deck = holder.z != goal_turf.z
-	if(cross_deck && !holder.AICanPathAcrossZ())
-		return AI_MOVEMENT_FAILED
-	if((cross_deck && z_path_goal?.z != goal_turf.z) || (!cross_deck && z_path_goal && z_path_goal != goal_turf))
-		forget_path()
-
 	var/turf/next_step
-	if(uses_astar() || cross_deck || z_path_goal)
+	if(uses_pathfinding())
 		if(!length(path))
 			calculate_path(goal, get_to)
 		if(length(path))
 			next_step = path[1]
-		else if(cross_deck)
-			next_movement = world.time + strategic_interval
-			return AI_MOVEMENT_FAILED
+		else if(path_request_goal)
+			return AI_MOVEMENT_ON_COOLDOWN
 	if(!next_step)
-		next_step = get_step_to(holder, goal, get_to)
+		if(get_dist(holder, goal_turf) <= get_to)
+			return AI_MOVEMENT_FAILED
+		next_step = get_step_towards(holder, goal_turf)
 
 	if(!next_step)
-		if(!can_breakthrough || holder.z != goal_turf.z || get_dist(holder, goal_turf) <= get_to)
+		if(!can_breakthrough || get_dist(holder, goal_turf) <= get_to)
 			return AI_MOVEMENT_FAILED
 		// A blocked route can leave get_step_to without even a first step.
 		next_step = get_step(holder, get_dir(holder, goal_turf))
 		if(!next_step)
 			return AI_MOVEMENT_FAILED
 
-	var/vertical_step = holder.z != next_step.z
-	var/result = vertical_step ? move_between_decks(next_step) : holder.AIMove(next_step)
+	var/result = holder.AIMove(next_step)
 	if(QDELETED(holder))
 		return AI_MOVEMENT_FAILED
 	if(result == AI_MOVEMENT_SUCCESS)
@@ -74,11 +64,6 @@
 		return result
 
 	if(result == AI_MOVEMENT_FAILED)
-		if(vertical_step)
-			forget_path()
-			z_path_avoid = next_step
-			next_movement = world.time + strategic_interval
-			return AI_MOVEMENT_ON_COOLDOWN
 		if(can_breakthrough)
 			var/breakthrough_result = breakthrough(next_step)
 			if(QDELETED(holder))
@@ -98,20 +83,6 @@
 			forget_path()
 			failed_steps = 0
 	return result
-
-/datum/ai_holder/proc/move_between_decks(turf/landing)
-	var/turf/origin = holder.loc
-	if(!istype(origin) || !landing.AIPathSafe(holder))
-		return AI_MOVEMENT_FAILED
-	var/obj/structure/ladder/ladder = origin.AIPathLadderTo(landing)
-	if(ladder && holder.may_climb_ladders(ladder))
-		var/obj/structure/ladder/other = landing.z > origin.z ? ladder.target_up : ladder.target_down
-		ladder.climbLadder(holder, other)
-	else
-		var/obj/structure/stairs/stairs = origin.AIPathStairsTo(landing)
-		if(stairs && landing.Enter(holder, origin))
-			stairs.move_on_stairs(holder, landing)
-	return holder?.loc == landing ? AI_MOVEMENT_SUCCESS : AI_MOVEMENT_FAILED
 
 /datum/ai_holder/proc/should_go_home()
 	if(commanding_spell || !returns_home || !home_turf || stance != AI_STANCE_IDLE)
@@ -143,21 +114,3 @@
 	var/turf/chosen_step = pick(candidates)
 	holder.face_atom(chosen_step)
 	holder.AIMove(chosen_step)
-
-/datum/ai_holder/proc/check_use_ladder()
-	if(QDELETED(holder) || !holder.AICanMove() || !target || can_see_target(target) || get_intelligence_level() < AI_INTELLIGENCE_SMART)
-		return FALSE
-	var/obj/structure/ladder/ladder = locate() in get_turf(holder)
-	if(!ladder || !holder.may_climb_ladders(ladder))
-		return FALSE
-	var/obj/structure/ladder/target_ladder
-	if(target.z > holder.z)
-		target_ladder = ladder.target_up
-	else if(target.z < holder.z)
-		target_ladder = ladder.target_down
-	else
-		target_ladder = pick(ladder.target_up, ladder.target_down)
-	if(!target_ladder)
-		return FALSE
-	ladder.climbLadder(holder, target_ladder)
-	return TRUE
