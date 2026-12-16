@@ -77,7 +77,7 @@
 			+ " - You staying still for 1 second after entering a tile with a gun in your active hand stabilizes it for two penalty-free shots.<br>" \
 			+ " - You can fire <b>five normal shots</b> before becoming unsteadied for <b>2.5 seconds</b>, where non-stabilized shots all have penalties.<br>" \
 			+ " - You have a <b>15% chance</b> of fumbling to find and switch the safety, toggle firing mode, or use a scope.<br>" \
-			+ " - You're warmed up for <b>15 minutes</b> after firing 18 shots, gaining a <b>55% chance</b> of firing penalty-free and +3 morale points. This can stack a second time for a <b>65% chance</b>, double the duration, and <b>+5</b> morale points.<br>",
+			+ " - You're warmed up for <b>15 minutes</b> after firing 18 shots, gaining a <b>55% chance</b> of firing penalty-free and +3 morale points. This can stack a second time for no fumbling, a <b>65% chance</b>, double the duration, and <b>+5</b> morale points.<br>",
 		SKILL_LEVEL_TRAINED = "You have both training and actual experience with firearms. Equivalent to a few years of experience in roles such as military, police, or armed security.<br>" \
 			+ " - You suffer no skill penalties to firearms use and cannot get unsteadied.<br>" \
 			+ " - You're warmed up for <b>20 minutes</b> after firing 18 shots, gaining +3 morale points. This can stack a second time for double the duration and <b>+6</b> morale points.",
