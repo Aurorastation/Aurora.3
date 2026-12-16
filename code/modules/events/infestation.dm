@@ -179,7 +179,7 @@
 
 /datum/event/infestation/announce()
 	if(two_spawnpoints)
-		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
+		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[pick(1, 2)]] and \
 			one other location. Clear them out before this starts to affect productivity.", event_name, new_sound = \
 			'sound/AI/vermin.ogg', zlevels = affecting_z)
 	else

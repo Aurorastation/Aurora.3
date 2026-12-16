@@ -57,7 +57,8 @@ delete-after: True
 changes:
   - balance: "All severe infestations have a 50% chance of spawning the same number of mobs in two locations, including hivebot invasions."
   - balance: "Increased the number of greimorians and space bats in severe infestations."
-  - balance: "Hivebot and gremorian invasions are both more likely to occur in severe infestations, and severe infestations generally occur more frequently."
+  - balance: "Hivebot and gremorian invasions are both more likely to occur in severe infestations, whereas slimes will only appear to a small crew."
   - balance: "Blobs may now appear on-ship with only one engineer on-shift, rather than the previous two."
+  - balance: "Increased the probabilities of several major events, including severe infestations, blobs, and greimorian egg burrows. Space vines are now less probable than before."
   - balance: "Space vines now appear more infrequently."
   - balance: "Severe infestations now take longer to be announced to the crew."
