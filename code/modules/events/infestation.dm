@@ -13,7 +13,8 @@
 	no_fake = TRUE
 	/// We always populate this w/ two areas, although we may only want to use one.
 	var/list/area/chosen_areas = list()
-	/// Populated at the same time as chosen_areas
+	/// Populated at the same time as chosen_areas.
+	/// There will always be two of these, similarly to chosen_areas!
 	var/list/location_names = list()
 	var/event_name = "Slime Leak"
 	/// What kind of mob are we spawning?
