@@ -122,7 +122,6 @@
 		area.lightswitch = TRUE
 
 /obj/structure/machinery/light_switch/idris/attack_hand(mob/user)
-	. = ..()
 	if(stat & NOPOWER)
 		to_chat(user, SPAN_WARNING("\The [src] is not responding."))
 		return
