@@ -16,10 +16,10 @@
 	station_name = "Phoenix Park Botanical Garden"
 	station_short = "Botanical Garden"
 	dock_name = "conglomerate spaceport"
-	boss_name = "Nanotrasen Incorporated"
-	boss_short = "Nanotrasen"
-	company_name = "Nanotrasen Incorporated"
-	company_short = "Nanotrasen"
+	boss_name = "NanoTrasen Incorporated"
+	boss_short = "NanoTrasen"
+	company_name = "NanoTrasen Incorporated"
+	company_short = "NanoTrasen"
 
 	shuttle_call_restarts = TRUE
 

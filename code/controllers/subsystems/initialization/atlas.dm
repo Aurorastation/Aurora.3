@@ -266,14 +266,14 @@ SUBSYSTEM_DEF(atlas)
 /datum/controller/subsystem/atlas/proc/get_selected_map()
 	if (GLOB.config.override_map)
 		if (known_maps[GLOB.config.override_map])
-			. = GLOB.config.override_map
+			. = "event/botanical_garden"
 			log_subsystem_atlas("Using configured map.")
 		else
 			log_config("-- WARNING: CONFIGURED MAP DOES NOT EXIST, IGNORING! --")
 			log_subsystem_atlas("-- WARNING: CONFIGURED MAP DOES NOT EXIST, IGNORING! --")
-			. = "sccv_horizon"
+			. = "event/botanical_garden"
 	else
-		. = "sccv_horizon"
+		. = "event/botanical_garden"
 
 /datum/controller/subsystem/atlas/proc/load_map_meta()
 	SHOULD_NOT_SLEEP(TRUE)
