@@ -747,6 +747,10 @@
 	desc = "Great for speeding on."
 	icon_base = "sidewalk-tile"
 
+// Sidewalk turfs pick their own icon_state (variants, random picks), so keep whatever the turf has.
+/singleton/flooring/urban/sidewalk/get_base_icon_state(turf/simulated/floor/floor)
+	return floor.icon_state
+
 /singleton/flooring/urban/sidewalk/detail
 	icon_base = "sidewalk-tile-detail"
 
@@ -757,3 +761,22 @@
 /singleton/flooring/urban/sidewalk/flat
 	name = "flat paved tiles"
 	icon_base = "flat"
+
+/singleton/flooring/urban/sidewalk/blocks
+	name = "blocked sidewalk tiles"
+	icon_base = "blocks"
+
+/singleton/flooring/urban/sidewalk/assunzione
+	icon = 'icons/turf/flooring/urban_turfs_assun.dmi'
+
+/singleton/flooring/urban/sidewalk/assunzione/paved
+	name = "paved tiles"
+	icon_base = "brick-paver"
+
+/singleton/flooring/urban/sidewalk/assunzione/flat
+	name = "flat paved tiles"
+	icon_base = "flat"
+
+/singleton/flooring/urban/sidewalk/assunzione/blocks
+	name = "blocked sidewalk tiles"
+	icon_base = "blocks"

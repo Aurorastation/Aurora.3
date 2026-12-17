@@ -36,7 +36,7 @@
 /area/botanical_garden/building/ice_rink
 	name = "Botanical Garden - Ice Rink"
 	icon_state = "dk_yellow"
-	music = list('sound/music/lobby/konyang/konyang-2.ogg', 'sound/music/regional/venus/artificially_sweetened.ogg', 'sound/music/regional/venus/billy_ocean.ogg', 'sound/music/audioconsole/Amsterdam.ogg', 'sound/music/title3mk2.ogg', )
+	music = list('sound/music/lobby/konyang/konyang-2.ogg', 'sound/music/ingame/venus/artificially_sweetened.ogg', 'sound/music/ingame/venus/billy_ocean.ogg', 'sound/music/ingame/scc/Amsterdam.ogg', 'sound/music/ingame/ss13/title3mk2.ogg', )
 	needs_starlight = FALSE
 
 /area/botanical_garden/building/basement

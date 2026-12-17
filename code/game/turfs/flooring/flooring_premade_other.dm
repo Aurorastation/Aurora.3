@@ -86,7 +86,7 @@
 	icon_state = "snow0"
 	does_footprint = FALSE
 	footprint_color = COLOR_SNOW
-	footstep_sound = /singleton/sound_category/snow_footstep
+	footstep_sound = SFX_FOOTSTEP_SNOW
 
 /turf/simulated/floor/snow/Initialize()
 	. = ..()

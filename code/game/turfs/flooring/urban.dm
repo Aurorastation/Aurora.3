@@ -17,6 +17,20 @@
 	icon = 'icons/turf/flooring/urban_turfs.dmi'
 	icon_state = "colorable-sidewalk"
 	color = "#7f7574"
+	layer = TURF_LAYER
+	initial_flooring = /singleton/flooring/urban/sidewalk
+
+/turf/simulated/floor/sidewalk/Initialize(mapload, floortype)
+	// Remember the icon_state this type was defined with, as installing the flooring can reset it.
+	var/defined_icon_state = icon_state
+	. = ..()
+	icon_state = defined_icon_state
+
+/// Sidewalk tints come from the turf definition, so keep them instead of the flooring's default color.
+/turf/simulated/floor/sidewalk/get_flooring_color()
+	if(!isnull(floor_paint_color))
+		return floor_paint_color
+	return initial(color)
 
 /turf/simulated/floor/sidewalk/detail
 	icon_state = "preview-colorable-sidewalk-detail"
@@ -25,6 +39,10 @@
 /turf/simulated/floor/sidewalk/detail/Initialize()
 	. = ..()
 	icon_state = "colorable-sidewalk"
+
+/turf/simulated/floor/sidewalk/detail/update_icon(update_neighbors)
+	. = ..()
+	// update_icon() clears overlays, so the detail has to be re-applied afterwards.
 	var/image/detail = new(icon, "colorable-sidewalk-detail-center")
 	detail.appearance_flags |= RESET_COLOR
 	detail.color = detail_color
@@ -33,6 +51,7 @@
 /turf/simulated/floor/sidewalk/paved
 	name = "paved tiles"
 	icon_state = "colorable-brick-paver"
+	initial_flooring = /singleton/flooring/urban/sidewalk/paved
 
 /turf/simulated/floor/sidewalk/flat
 	name = "flat paved tiles"
@@ -46,6 +65,7 @@
 /turf/simulated/floor/sidewalk/blocks
 	name = "blocked sidewalk tiles"
 	icon_state = "blocks"
+	initial_flooring = /singleton/flooring/urban/sidewalk/blocks
 
 /turf/simulated/floor/sidewalk/blocks/Initialize(mapload)
 	. = ..()
@@ -197,6 +217,7 @@
 	desc = "Great for speeding on."
 	icon = 'icons/turf/flooring/urban_turfs_assun.dmi'
 	icon_state = "sidewalk-tile"
+	initial_flooring = /singleton/flooring/urban/sidewalk/assunzione
 
 /turf/simulated/floor/sidewalk/assunzione/detail
 	icon_state = "sidewalk-tile-detail"
@@ -204,10 +225,12 @@
 /turf/simulated/floor/sidewalk/assunzione/paved
 	name = "paved tiles"
 	icon_state = "brick-paver"
+	initial_flooring = /singleton/flooring/urban/sidewalk/assunzione/paved
 
 /turf/simulated/floor/sidewalk/assunzione/flat
 	name = "flat paved tiles"
 	icon_state = "flat"
+	initial_flooring = /singleton/flooring/urban/sidewalk/assunzione/flat
 
 /turf/simulated/floor/sidewalk/assunzione/flat/Initialize(mapload)
 	. = ..()
@@ -216,6 +239,7 @@
 /turf/simulated/floor/sidewalk/assunzione/blocks
 	name = "blocked sidewalk tiles"
 	icon_state = "blocks"
+	initial_flooring = /singleton/flooring/urban/sidewalk/assunzione/blocks
 
 /turf/simulated/floor/sidewalk/assunzione/blocks/Initialize(mapload)
 	. = ..()

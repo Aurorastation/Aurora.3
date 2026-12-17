@@ -1,11 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"ac" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/snow/cold,
-/area/botanical_garden/building/ice_rink)
 "ae" = (
 /obj/effect/decal/road_marking,
 /obj/effect/decal/road_marking/center,
@@ -16,25 +9,18 @@
 /area/botanical_garden)
 "ah" = (
 /obj/structure/table/reinforced/wood,
-/obj/machinery/power/outlet,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/ice_rink)
-"ai" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "aj" = (
 /obj/random/dirt_75,
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
+/obj/structure/machinery/disposal/small/west,
+/obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "ak" = (
@@ -45,7 +31,7 @@
 /area/botanical_garden/building/basement)
 "am" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
+/obj/structure/machinery/light/small{
 	dir = 1
 	},
 /turf/simulated/floor/plating,
@@ -59,7 +45,7 @@
 	},
 /area/botanical_garden/city)
 "ao" = (
-/obj/machinery/vending/snack,
+/obj/structure/machinery/vending/frontiervend,
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "aq" = (
@@ -86,20 +72,20 @@
 /area/botanical_garden/city)
 "au" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/vending/hydronutrients,
-/obj/machinery/light,
+/obj/structure/machinery/vending/hydronutrients/hydroponics,
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "ax" = (
-/obj/machinery/light{
-	dir = 1
-	},
 /obj/structure/closet/firecloset,
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "ay" = (
-/obj/machinery/vending/cola,
+/obj/structure/machinery/vending/coffee,
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "az" = (
@@ -118,10 +104,8 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "aC" = (
-/obj/machinery/door/window/southright{
-	name = "Bar Access";
-	req_access = list(25)
-	},
+/obj/structure/machinery/door/window,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/ice_rink)
 "aD" = (
@@ -141,19 +125,6 @@
 	},
 /turf/simulated/floor/sidewalk/detail,
 /area/botanical_garden/city)
-"aH" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/floor/snow/cold,
-/area/botanical_garden/building/ice_rink)
 "aJ" = (
 /obj/structure/railing/mapped{
 	dir = 1
@@ -171,13 +142,15 @@
 /turf/simulated/open,
 /area/botanical_garden/building)
 "aR" = (
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/obj/machinery/vending/cola,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/botanical_garden/building/basement)
 "aS" = (
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building/basement)
@@ -186,12 +159,12 @@
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "aU" = (
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 8;
 	icon_state = "pipe-c"
+	},
+/obj/structure/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
@@ -262,20 +235,15 @@
 /obj/structure/bed/stool/bar/padded/red{
 	dir = 8
 	},
-/obj/machinery/light/floor{
-	dir = 8
-	},
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
 	},
+/obj/structure/machinery/light/small/floor,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building/ice_rink)
 "bq" = (
 /obj/structure/bed/stool/chair/sofa/left/brown{
 	dir = 8
-	},
-/obj/machinery/light{
-	dir = 4
 	},
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building/basement)
@@ -313,7 +281,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/alarm/north,
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "bA" = (
@@ -387,18 +357,18 @@
 /turf/simulated/floor/exoplanet/dirt_konyang/sand,
 /area/botanical_garden)
 "bN" = (
-/obj/machinery/appliance/cooker/stove,
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
+/obj/structure/machinery/appliance/cooker/oven,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
 "bO" = (
-/obj/machinery/door/airlock/hatch{
-	name = "Exhibit Access"
-	},
 /obj/effect/map_effect/door_helper/lock,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Penguin Exhibit"
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "bP" = (
@@ -412,19 +382,15 @@
 /turf/simulated/floor/asphalt,
 /area/botanical_garden)
 "bQ" = (
-/obj/machinery/light/floor{
-	dir = 8
-	},
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden/building/ice_rink)
 "bR" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(35,25,26,28);
-	dir = 4
-	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 8
+	},
+/obj/structure/machinery/door/airlock/maintenance{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -469,9 +435,8 @@
 "cd" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
-	dir = 4;
-	must_start_working = 1
+/obj/structure/machinery/light/small{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -500,23 +465,23 @@
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden)
 "ck" = (
-/obj/structure/sign/christmas/lights{
-	dir = 8
-	},
-/obj/machinery/light/floor{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
+/obj/structure/machinery/vending/cola,
+/turf/simulated/floor/sidewalk,
+/area/botanical_garden)
 "cl" = (
 /obj/structure/table/stone/marble,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
-/obj/machinery/door/blast/shutters{
-	dir = 4;
-	name = "Kitchen Shutters";
-	id = "garden_kitchen"
+/obj/structure/machinery/door/blast/shutters{
+	id = "garden_cafe";
+	dir = 8
+	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -529,15 +494,6 @@
 	},
 /turf/simulated/floor/asphalt,
 /area/botanical_garden)
-"cn" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 4
-	},
-/obj/machinery/light/floor/decayed{
-	dir = 8
-	},
-/turf/simulated/floor/wood,
-/area/botanical_garden/building)
 "co" = (
 /obj/structure/flora/rock/ice,
 /turf/simulated/floor/snow/cold,
@@ -585,10 +541,6 @@
 	color = "#65823e"
 	},
 /area/botanical_garden)
-"ct" = (
-/obj/machinery/media/jukebox,
-/turf/simulated/floor/roofing_tiles,
-/area/botanical_garden)
 "cw" = (
 /obj/structure/table/rack/retail_shelf,
 /obj/random/medical,
@@ -615,9 +567,8 @@
 /area/botanical_garden/city)
 "cA" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
-	dir = 8;
-	must_start_working = 1
+/obj/structure/machinery/light/small{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -628,24 +579,15 @@
 	},
 /turf/simulated/floor/exoplanet/water/shallow/konyang,
 /area/botanical_garden)
-"cC" = (
-/obj/machinery/vending/frontiervend,
-/turf/simulated/floor/sidewalk/detail,
-/area/botanical_garden/city)
 "cD" = (
 /turf/simulated/open,
 /area/botanical_garden)
-"cE" = (
-/obj/structure/table/wood,
-/obj/item/device/flashlight/lamp/box,
-/turf/simulated/floor/exoplanet/grass,
-/area/botanical_garden)
 "cF" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
-/obj/machinery/disposal/small/east,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "cG" = (
@@ -656,14 +598,14 @@
 	},
 /area/botanical_garden/city)
 "cI" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cold Room Entrance";
-	dir = 4
-	},
 /obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
 /obj/structure/plasticflaps/airtight/air_curtain{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink";
 	dir = 4
 	},
 /turf/simulated/floor/sidewalk,
@@ -804,8 +746,8 @@
 	},
 /area/botanical_garden/city)
 "dk" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "do" = (
@@ -819,10 +761,12 @@
 	},
 /area/botanical_garden/city)
 "dp" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/machinery/recharge_station,
+/obj/structure/toilet{
+	dir = 8
+	},
 /turf/simulated/floor/lino,
 /area/botanical_garden/building)
 "dq" = (
@@ -864,8 +808,10 @@
 	},
 /area/botanical_garden/building/basement)
 "du" = (
-/obj/machinery/vending/coffee,
-/turf/simulated/floor/sidewalk,
+/obj/structure/machinery/door/airlock/generic{
+	name = "Restroom"
+	},
+/turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden)
 "dx" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -893,19 +839,18 @@
 /obj/effect/floor_decal/corner_wide/green/full{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/stasis_bed,
 /obj/effect/floor_decal/industrial/outline/red,
+/obj/structure/machinery/vending/medical,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "dD" = (
-/obj/machinery/smartfridge/foodheater,
-/obj/machinery/door/blast/shutters{
-	dir = 4;
-	name = "Kitchen Shutters";
-	id = "garden_kitchen"
+/obj/structure/machinery/smartfridge/foodheater,
+/obj/structure/machinery/door/blast/shutters{
+	id = "garden_cafe";
+	dir = 8
+	},
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -914,7 +859,6 @@
 	dir = 8;
 	icon_state = "pipe-c"
 	},
-/obj/machinery/alarm/east,
 /turf/simulated/floor/concrete/square,
 /area/botanical_garden/building)
 "dF" = (
@@ -934,6 +878,9 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "dN" = (
@@ -947,15 +894,14 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "dQ" = (
-/obj/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/light{
+/obj/structure/machinery/biogenerator,
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "dR" = (
-/obj/machinery/lapvend,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
@@ -981,10 +927,10 @@
 /area/botanical_garden)
 "dX" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "dY" = (
@@ -995,15 +941,11 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "dZ" = (
-/obj/machinery/light/colored/decayed{
+/obj/structure/machinery/vending/dinnerware,
+/obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/machinery/media/jukebox,
 /turf/simulated/floor/wood/mahogany,
-/area/botanical_garden/building)
-"ea" = (
-/obj/machinery/vending/wardrobe/medi_wardrobe,
-/turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "eb" = (
 /obj/structure/platform/ledge{
@@ -1024,19 +966,13 @@
 /obj/effect/floor_decal/spline/fancy/wood/corner,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
-"ed" = (
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(35,25,26,28)
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "ee" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/effect/floor_decal/spline/fancy{
 	dir = 1
 	},
-/obj/machinery/light,
 /obj/item/towel/random,
+/obj/structure/machinery/light,
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/basement)
 "ef" = (
@@ -1124,11 +1060,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/obj/machinery/disposal/small/west,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building)
-"ey" = (
-/obj/machinery/light/floor,
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
 "ez" = (
@@ -1184,11 +1116,6 @@
 /obj/structure/railing/mapped,
 /turf/simulated/floor/concrete/square,
 /area/botanical_garden/city)
-"eK" = (
-/obj/structure/table/reinforced/steel,
-/obj/machinery/light,
-/turf/simulated/floor/tiled/white,
-/area/botanical_garden/building)
 "eN" = (
 /obj/structure/platform/ledge,
 /turf/simulated/floor/exoplanet/grass{
@@ -1211,10 +1138,6 @@
 /area/botanical_garden/building)
 "eS" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/reagentgrinder{
-	pixel_x = 4;
-	pixel_y = 16
-	},
 /obj/item/reagent_containers/glass/beaker/large{
 	pixel_x = -6;
 	pixel_y = 15
@@ -1249,15 +1172,6 @@
 	temperature = 193.15
 	},
 /area/botanical_garden/city)
-"eY" = (
-/obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/frontiervend,
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "fa" = (
 /obj/structure/sign/christmas/lights{
 	dir = 1;
@@ -1267,11 +1181,10 @@
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "fb" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/light/colored/red{
+/obj/structure/machinery/light/colored/red{
 	dir = 4
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "fc" = (
 /obj/structure/railing/fence{
@@ -1280,9 +1193,6 @@
 	},
 /obj/structure/table/wood,
 /obj/structure/lattice/catwalk/indoor/planks,
-/obj/machinery/power/outlet{
-	pixel_y = 3
-	},
 /turf/simulated/open,
 /area/botanical_garden)
 "fe" = (
@@ -1332,9 +1242,6 @@
 /area/botanical_garden/city)
 "fo" = (
 /obj/structure/table/glass,
-/obj/machinery/power/outlet{
-	pixel_y = 16
-	},
 /obj/item/lore_radio{
 	pixel_y = 4
 	},
@@ -1358,17 +1265,19 @@
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/basement)
 "fs" = (
-/obj/machinery/disposal/small/east,
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/east,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "fv" = (
-/obj/machinery/telecomms/server/presets/unused,
-/obj/machinery/light{
-	dir = 1
+/obj/structure/machinery/light{
+	dir = 8
 	},
 /turf/simulated/floor/bluegrid/cooled,
 /area/botanical_garden/building/basement)
@@ -1473,14 +1382,13 @@
 /turf/simulated/floor/exoplanet/grass/stalk,
 /area/botanical_garden)
 "fX" = (
-/obj/machinery/door/airlock/glass_medical{
-	dir = 4;
-	name = "Clinic Storage";
-	req_one_access = list(35,25,28)
-	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_medical{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "fY" = (
@@ -1514,23 +1422,23 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "gf" = (
-/obj/structure/platform/ledge{
+/obj/effect/floor_decal/industrial/outline/custodial,
+/obj/structure/cart/storage/janitorialcart/full{
+	dir = 4
+	},
+/obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/structure/railing/mapped,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/open,
-/area/botanical_garden/building/ice_rink)
+/turf/simulated/floor/tiled/dark,
+/area/botanical_garden/building/basement)
 "gg" = (
 /obj/structure/undies_wardrobe,
-/obj/machinery/light{
-	dir = 8
-	},
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
+	},
+/obj/structure/machinery/light{
+	dir = 8
 	},
 /turf/simulated/floor/carpet/red,
 /area/botanical_garden/building)
@@ -1538,32 +1446,23 @@
 /obj/structure/sign/christmas/lights,
 /turf/simulated/floor/exoplanet/ice/cold/slippery,
 /area/botanical_garden/building/ice_rink)
-"gk" = (
-/obj/structure/bed/roller,
-/obj/effect/floor_decal/corner_wide/green{
-	dir = 9
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/white,
-/area/botanical_garden/building/basement)
 "gm" = (
 /obj/effect/map_effect/perma_light/starlight/wide,
 /turf/simulated/floor/exoplanet/ice/cold/slippery,
 /area/botanical_garden/building/ice_rink)
 "gn" = (
-/obj/machinery/vending/snack,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
+/obj/structure/machinery/vending/quick_e_meals,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "gp" = (
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/recharge_station,
+/obj/structure/sign/christmas/wreath{
+	pixel_y = 24
+	},
+/obj/structure/machinery/vending/coffee,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "gq" = (
@@ -1573,12 +1472,14 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
 "gr" = (
-/obj/machinery/atm{
+/obj/structure/machinery/button/remote/blast_door{
+	name = "Kitchen Counter Shutter";
 	dir = 1;
-	pixel_y = 28
+	id = "garden_cafe";
+	pixel_y = -6
 	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
+/turf/simulated/wall/wood,
+/area/botanical_garden/building)
 "gs" = (
 /obj/structure/flora/bush/jungle/random,
 /obj/structure/railing/mapped,
@@ -1595,10 +1496,6 @@
 /area/botanical_garden/building)
 "gw" = (
 /obj/structure/table/reinforced/wood,
-/obj/machinery/chemical_dispenser/coffeemaster/full{
-	dir = 0;
-	pixel_y = 12
-	},
 /obj/structure/window/reinforced{
 	dir = 1
 	},
@@ -1636,7 +1533,6 @@
 	dir = 5
 	},
 /obj/structure/sign/christmas/lights,
-/obj/machinery/vending/lavatory,
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/basement)
 "gG" = (
@@ -1690,7 +1586,7 @@
 	dir = 5
 	},
 /obj/structure/disposalpipe/trunk,
-/obj/machinery/disposal/small/south,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "gT" = (
@@ -1698,6 +1594,7 @@
 /obj/effect/floor_decal/spline/fancy/wood/corner{
 	dir = 4
 	},
+/obj/structure/machinery/light/floor,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "gV" = (
@@ -1737,10 +1634,10 @@
 /area/botanical_garden/building/basement)
 "hb" = (
 /obj/effect/floor_decal/corner/black/diagonal,
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "hc" = (
@@ -1766,9 +1663,9 @@
 /turf/simulated/floor/carpet/red,
 /area/botanical_garden/building)
 "hj" = (
-/obj/machinery/alarm/west,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
+/obj/effect/map_effect/perma_light/brighter,
+/turf/simulated/floor/snow/cold,
+/area/botanical_garden/building/ice_rink)
 "hl" = (
 /obj/structure/disposalpipe/up,
 /obj/structure/sign/christmas/lights{
@@ -1777,20 +1674,9 @@
 	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
-"ho" = (
-/obj/structure/bed/padded,
-/obj/item/bedsheet/medical,
-/obj/effect/floor_decal/corner_wide/green{
-	dir = 6
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white,
-/area/botanical_garden/building/basement)
 "hp" = (
-/obj/machinery/light,
 /obj/structure/table/standard,
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "hq" = (
@@ -1827,6 +1713,7 @@
 /obj/effect/landmark/minimap_poi{
 	name = "[Staff Only]"
 	},
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "hB" = (
@@ -1861,19 +1748,17 @@
 /turf/simulated/floor/snow/extreme_cold,
 /area/botanical_garden/building/ice_rink)
 "hH" = (
-/obj/structure/railing/mapped{
+/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/machinery/light/floor{
-	dir = 8
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/building/ice_rink)
+/turf/simulated/floor/tiled,
+/area/botanical_garden/building)
 "hI" = (
-/obj/machinery/door/airlock/glass{
-	name = "Side Exit"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Side Entrance"
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "hJ" = (
@@ -1958,9 +1843,6 @@
 	pixel_x = 3;
 	pixel_y = 2
 	},
-/obj/machinery/vending/wallmed1{
-	pixel_x = -24
-	},
 /obj/item/reagent_containers/spray/cleaner{
 	pixel_x = -4;
 	pixel_y = 2
@@ -1976,10 +1858,13 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "il" = (
-/obj/structure/lattice/catwalk/indoor/urban,
-/obj/machinery/light,
-/turf/simulated/open,
-/area/botanical_garden/building)
+/obj/structure/disposalpipe/segment,
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/light/small{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/botanical_garden/building/basement)
 "im" = (
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/structure/disposalpipe/junction/yjunction,
@@ -2033,13 +1918,13 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "iy" = (
-/obj/machinery/cryopod/living_quarters{
-	pixel_y = 8;
-	name = "metro lift";
-	desc = "A lift heading to the lower metro levels."
-	},
 /obj/effect/landmark/minimap_poi{
 	name = "Metro Station"
+	},
+/obj/structure/machinery/cryopod/living_quarters{
+	pixel_y = 8;
+	name = "metro elevator";
+	desc = "A lift heading to the metro station down below."
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
@@ -2065,13 +1950,10 @@
 /area/botanical_garden/building/ice_rink)
 "iG" = (
 /obj/structure/table/standard,
-/obj/machinery/power/outlet{
-	pixel_y = 3
-	},
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building/basement)
 "iH" = (
-/obj/machinery/vending/cigarette,
+/obj/structure/machinery/vending/snack,
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "iJ" = (
@@ -2100,13 +1982,10 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden/building/ice_rink)
 "iO" = (
-/obj/machinery/vending/boozeomat,
-/obj/machinery/light{
-	dir = 8
-	},
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/structure/machinery/vending/boozeomat/bar,
 /turf/simulated/floor/tiled/dark/cooled,
 /area/botanical_garden/building/ice_rink)
 "iR" = (
@@ -2150,19 +2029,13 @@
 	},
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
-"jb" = (
-/obj/machinery/light/floor{
-	dir = 1
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building)
 "jc" = (
 /obj/structure/ledge,
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden/city)
 "jd" = (
-/obj/machinery/door/airlock{
-	name = "Restroom"
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink"
 	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden)
@@ -2177,21 +2050,6 @@
 "jj" = (
 /mob/living/simple_animal/penguin,
 /turf/simulated/floor/snow/extreme_cold,
-/area/botanical_garden)
-"jm" = (
-/obj/machinery/atm{
-	dir = 4;
-	pixel_x = 16
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
-"jo" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/railing/mapped{
-	dir = 1
-	},
-/obj/machinery/light/small,
-/turf/simulated/floor/plating,
 /area/botanical_garden)
 "jp" = (
 /obj/structure/stairs/north,
@@ -2244,6 +2102,9 @@
 /obj/item/reagent_containers/food/snacks/sliceable/cheesewheel{
 	pixel_y = 9
 	},
+/obj/structure/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -2256,9 +2117,10 @@
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden/city)
 "jG" = (
-/obj/machinery/door/window/northright{
-	req_access = list(25)
+/obj/structure/machinery/door/window{
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/ice_rink)
 "jI" = (
@@ -2279,19 +2141,22 @@
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden/building)
 "jK" = (
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(35,25,26,28);
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/maintenance{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "jM" = (
-/obj/machinery/light/floor,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/building/ice_rink)
+/obj/structure/machinery/door/airlock/generic{
+	name = "Stall 1";
+	dir = 4
+	},
+/turf/simulated/floor/lino,
+/area/botanical_garden/building)
 "jO" = (
 /obj/structure/railing/mapped,
 /obj/structure/disposalpipe/segment{
@@ -2327,9 +2192,8 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "jS" = (
-/obj/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/light,
+/obj/structure/machinery/seed_extractor,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "jV" = (
@@ -2354,9 +2218,9 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "jZ" = (
-/obj/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/sign/christmas/lights,
+/obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "kb" = (
@@ -2366,10 +2230,6 @@
 /obj/structure/sign/christmas/lights,
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building)
-"kc" = (
-/obj/structure/disposalpipe/segment,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "kd" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
 /obj/effect/konyang_waterfall{
@@ -2384,16 +2244,11 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "kg" = (
-/obj/machinery/chemical_dispenser/ert,
 /obj/effect/floor_decal/industrial/outline/red,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "ki" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/chemical_dispenser/bar_soft/full{
-	dir = 4;
-	pixel_y = -7
-	},
 /obj/item/reagent_containers/food/drinks/shaker{
 	pixel_y = 22;
 	pixel_x = -6
@@ -2405,6 +2260,10 @@
 /obj/structure/sign/christmas/lights{
 	dir = 8;
 	pixel_x = -9
+	},
+/obj/structure/machinery/chemical_dispenser/bar_alc/full{
+	dir = 4;
+	pixel_x = -4
 	},
 /turf/simulated/floor/tiled/dark/cooled,
 /area/botanical_garden/building/ice_rink)
@@ -2481,7 +2340,6 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "kA" = (
-/obj/machinery/light,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -2546,7 +2404,7 @@
 	},
 /area/botanical_garden)
 "kR" = (
-/obj/machinery/vending/coffee,
+/obj/structure/machinery/vending/idris_delights,
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "kS" = (
@@ -2562,21 +2420,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "kV" = (
-/obj/machinery/light,
 /obj/structure/sign/christmas/lights,
-/turf/simulated/floor/exoplanet/marble,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/recharge_station,
+/turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
-"kY" = (
-/obj/structure/disposalpipe/segment{
-	icon_state = "pipe-c"
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
-	dir = 4;
-	must_start_working = 1
-	},
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "la" = (
 /obj/structure/platform_stairs/full/east_west_cap/half{
 	dir = 1
@@ -2614,16 +2462,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
-"li" = (
-/obj/structure/disposalpipe/segment{
-	icon_state = "pipe-c"
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "lk" = (
 /obj/structure/lattice/catwalk/indoor/planks/deep,
 /obj/structure/railing/fence{
@@ -2649,6 +2487,10 @@
 "lr" = (
 /obj/structure/table/reinforced/wood,
 /obj/item/glass_jar,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/effect/map_effect/perma_light/brighter,
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/ice_rink)
 "lt" = (
@@ -2660,17 +2502,6 @@
 "lu" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/flora/ausbushes/genericbush,
-/turf/simulated/floor/exoplanet/grass,
-/area/botanical_garden)
-"lv" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white,
-/area/botanical_garden/building/basement)
-"lA" = (
-/obj/structure/flora/ausbushes/fernybush,
-/obj/machinery/alarm/east,
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "lB" = (
@@ -2699,13 +2530,14 @@
 /turf/simulated/floor/exoplanet/water/shallow/konyang,
 /area/botanical_garden)
 "lG" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4;
-	name = "Server Room"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Telecommunications";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "lH" = (
@@ -2717,10 +2549,13 @@
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "lJ" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small,
-/turf/simulated/floor/plating,
-/area/botanical_garden)
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/botanical_garden/building/basement)
 "lK" = (
 /obj/structure/railing/mapped,
 /obj/structure/railing/mapped{
@@ -2769,16 +2604,8 @@
 /obj/structure/lattice/catwalk/indoor/urban,
 /turf/simulated/open,
 /area/botanical_garden)
-"lY" = (
-/obj/machinery/alarm/north,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "md" = (
-/obj/machinery/conveyor{
-	id = "garden_disposals";
-	reversed = 1;
-	dir = 6
-	},
+/obj/structure/closet/crate/bin/urban/dumpster,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "me" = (
@@ -2865,12 +2692,6 @@
 /obj/structure/sign/christmas/lights,
 /turf/simulated/open,
 /area/botanical_garden/building/ice_rink)
-"mt" = (
-/obj/machinery/light/floor{
-	dir = 1
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/building/ice_rink)
 "mu" = (
 /obj/structure/stairs_lower{
 	dir = 4;
@@ -2918,9 +2739,6 @@
 "mF" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/reagent_dispensers/watertank,
-/obj/machinery/light{
-	dir = 1
-	},
 /obj/item/reagent_containers/glass/bucket,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
@@ -2934,7 +2752,9 @@
 	},
 /area/botanical_garden/city)
 "mH" = (
-/obj/machinery/light,
+/obj/structure/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "mI" = (
@@ -2992,7 +2812,7 @@
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "mU" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -3006,11 +2826,11 @@
 /turf/simulated/floor/ice,
 /area/botanical_garden)
 "mX" = (
-/obj/machinery/door/airlock{
-	dir = 4;
-	name = "Restroom"
-	},
 /obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/generic{
+	name = "Restroom";
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/marble,
@@ -3025,6 +2845,9 @@
 /area/botanical_garden/building/ice_rink)
 "na" = (
 /obj/structure/undies_wardrobe,
+/obj/structure/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/carpet/red,
 /area/botanical_garden/building/basement)
 "nb" = (
@@ -3064,16 +2887,16 @@
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "ne" = (
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "nf" = (
-/obj/machinery/door/airlock/glass_service{
-	name = "Cleaning";
-	req_one_access = list(35,25,26,28)
-	},
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Custodial Closet"
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "ng" = (
@@ -3100,14 +2923,9 @@
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden/city)
 "nm" = (
-/obj/structure/bed/stool/chair/padded/brown{
-	dir = 1
-	},
-/obj/machinery/light/floor{
-	dir = 8
-	},
+/obj/effect/map_effect/perma_light/brighter,
 /turf/simulated/floor/sidewalk,
-/area/botanical_garden/building)
+/area/botanical_garden/building/ice_rink)
 "nn" = (
 /obj/effect/floor_decal/industrial/outline_door/engineering,
 /turf/simulated/floor/asphalt{
@@ -3173,9 +2991,6 @@
 	dir = 8
 	},
 /obj/structure/railing/mapped,
-/obj/machinery/light/floor{
-	dir = 8
-	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
 "nC" = (
@@ -3197,9 +3012,12 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "nI" = (
-/obj/machinery/vending/dinnerware/metal,
-/turf/simulated/floor/roofing_tiles,
-/area/botanical_garden)
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/botanical_garden/building/basement)
 "nL" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/structure/sign/christmas/lights{
@@ -3228,10 +3046,9 @@
 	},
 /area/botanical_garden/city)
 "nW" = (
-/obj/structure/bookcase/libraryspawn/fiction,
-/obj/machinery/light/colored/decayed,
-/turf/simulated/floor/wood,
-/area/botanical_garden/building)
+/obj/structure/machinery/vending/idris_delights,
+/turf/simulated/floor/sidewalk,
+/area/botanical_garden)
 "nX" = (
 /obj/structure/closet/secure_closet/medical_para,
 /obj/effect/floor_decal/industrial/outline/medical,
@@ -3297,13 +3114,15 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
 "ok" = (
-/obj/machinery/light,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
@@ -3332,7 +3151,8 @@
 /turf/simulated/floor/lino,
 /area/botanical_garden/building/ice_rink)
 "or" = (
-/obj/machinery/door/airlock/glass_service{
+/obj/effect/map_effect/marker/access/req_one/galley,
+/obj/structure/machinery/door/airlock/glass_service{
 	name = "Nursery"
 	},
 /turf/simulated/floor/tiled,
@@ -3365,8 +3185,9 @@
 	},
 /area/botanical_garden/city)
 "oy" = (
-/obj/machinery/door/airlock/maintenance,
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "oz" = (
@@ -3377,10 +3198,6 @@
 /obj/structure/lattice/catwalk/indoor/urban,
 /turf/simulated/open,
 /area/botanical_garden/building)
-"oD" = (
-/obj/item/device/megaphone/stagemicrophone,
-/turf/simulated/floor/wood,
-/area/botanical_garden)
 "oF" = (
 /obj/structure/table/reinforced/steel,
 /turf/simulated/floor/tiled/white,
@@ -3394,10 +3211,10 @@
 /turf/simulated/open,
 /area/botanical_garden/building)
 "oP" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "oQ" = (
@@ -3412,7 +3229,6 @@
 /turf/simulated/floor/tiled/full,
 /area/botanical_garden/building/basement)
 "oU" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
@@ -3420,6 +3236,7 @@
 	pixel_y = 24
 	},
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/wood/mahogany,
 /area/botanical_garden/building)
 "oV" = (
@@ -3427,11 +3244,11 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "oW" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cold Room Entrance";
+/obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
-/obj/structure/plasticflaps/airtight/air_curtain{
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink";
 	dir = 4
 	},
 /turf/simulated/floor/sidewalk,
@@ -3459,7 +3276,6 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "oZ" = (
-/obj/machinery/vending/engivend,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
@@ -3472,8 +3288,8 @@
 /area/botanical_garden/building/basement)
 "pc" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/door/airlock/maintenance,
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/maintenance,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "pd" = (
@@ -3545,11 +3361,10 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "po" = (
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(35,25,26,28)
-	},
 /obj/effect/map_effect/door_helper/unres,
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "pp" = (
@@ -3561,7 +3376,7 @@
 /area/botanical_garden/building/basement)
 "pr" = (
 /obj/structure/table/wood,
-/obj/machinery/power/outlet{
+/obj/structure/machinery/power/outlet{
 	pixel_y = 3
 	},
 /turf/simulated/floor/sidewalk,
@@ -3580,12 +3395,20 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "pw" = (
-/obj/machinery/vending/cola,
-/turf/simulated/floor/sidewalk/detail,
-/area/botanical_garden/city)
+/obj/structure/closet/secure_closet/personal,
+/obj/effect/floor_decal/spline/fancy,
+/obj/item/towel/random,
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/lino/diamond,
+/area/botanical_garden/building)
 "px" = (
 /obj/structure/lattice/catwalk/indoor/planks/deep,
 /obj/structure/table/wood,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
 /turf/simulated/open,
 /area/botanical_garden)
 "py" = (
@@ -3603,13 +3426,13 @@
 /turf/simulated/floor/exoplanet/dirt_konyang/sand,
 /area/botanical_garden)
 "pE" = (
-/obj/machinery/light/small{
-	dir = 4;
-	must_start_working = 1
+/obj/structure/sign/christmas/lights{
+	dir = 1;
+	pixel_y = 20
 	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
+/obj/structure/machinery/vending/snack,
+/turf/simulated/floor/sidewalk,
+/area/botanical_garden)
 "pF" = (
 /obj/structure/closet,
 /obj/item/beach_ball/holoball,
@@ -3627,13 +3450,6 @@
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
-	},
-/obj/machinery/conveyor_switch/oneway{
-	pixel_x = 8;
-	id = "garden_disposals"
-	},
-/obj/machinery/light{
-	dir = 1
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
@@ -3665,12 +3481,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "pO" = (
-/obj/structure/reagent_dispensers/watertank,
-/obj/effect/floor_decal/industrial/outline/security,
-/obj/machinery/light{
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark,
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "pR" = (
 /obj/structure/closet/crate/trashcart,
@@ -3678,30 +3496,30 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "pT" = (
-/obj/machinery/appliance/cooker/fryer,
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
+/obj/structure/machinery/vending/dinnerware,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
 "pV" = (
 /turf/simulated/floor/wood,
 /area/botanical_garden)
 "pY" = (
-/obj/machinery/vending/cola,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
+/obj/structure/machinery/vending/cola,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "pZ" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/open,
-/area/botanical_garden/building/ice_rink)
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/light,
+/turf/simulated/floor/tiled/dark/full,
+/area/botanical_garden/building/basement)
 "qa" = (
 /obj/effect/decal/curb{
 	dir = 4
@@ -3747,24 +3565,30 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden/building/ice_rink)
 "qi" = (
-/obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/hydro,
-/obj/item/device/vending_refill/seeds,
-/turf/simulated/floor/tiled,
+/obj/structure/closet/secure_closet/personal,
+/obj/effect/floor_decal/spline/fancy{
+	dir = 9
+	},
+/obj/structure/sign/christmas/lights,
+/obj/item/towel/random,
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/basement)
 "qj" = (
 /obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/coffee,
-/obj/item/device/vending_refill/coffee,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "qk" = (
-/obj/machinery/door/airlock/glass_mining{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Garbage Room";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "qm" = (
@@ -3777,9 +3601,6 @@
 /area/botanical_garden/building)
 "qs" = (
 /obj/structure/closet/secure_closet/freezer/meat,
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/effect/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
@@ -3883,13 +3704,6 @@
 	temperature = 250
 	},
 /area/botanical_garden/city)
-"qV" = (
-/obj/structure/flora/ausbushes/pointybush,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/floor/snow/cold,
-/area/botanical_garden/building/ice_rink)
 "qW" = (
 /obj/structure/flora/bush/jungle/random,
 /obj/structure/flora/bush/grove,
@@ -3994,11 +3808,6 @@
 /obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
-"rB" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/obj/machinery/light,
-/turf/simulated/floor/snow/cold,
-/area/botanical_garden/building/ice_rink)
 "rD" = (
 /obj/structure/lattice/catwalk/indoor/urban,
 /obj/structure/railing/mapped{
@@ -4015,17 +3824,14 @@
 "rF" = (
 /obj/structure/closet/secure_closet/freezer/chicken_and_fish,
 /obj/effect/floor_decal/industrial/outline/grey,
-/obj/machinery/light{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
 	},
 /area/botanical_garden/building/basement)
 "rG" = (
-/obj/machinery/vending/mredispenser,
-/obj/machinery/light{
+/obj/structure/machinery/vending/coffee,
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
@@ -4053,12 +3859,6 @@
 /obj/structure/bed/stool/chair/padded/brown,
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden)
-"rS" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building)
 "rU" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/sign/christmas/lights,
@@ -4075,14 +3875,14 @@
 "rY" = (
 /obj/structure/bed/stool/chair,
 /obj/effect/floor_decal/spline/fancy,
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/basement)
 "sa" = (
-/obj/machinery/disposal/small/east,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "sc" = (
@@ -4104,15 +3904,8 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/obj/machinery/light/floor{
-	dir = 8
-	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
-"si" = (
-/obj/machinery/vending/cola,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "sk" = (
 /obj/structure/extinguisher_cabinet/west,
 /obj/structure/disposalpipe/segment{
@@ -4148,9 +3941,6 @@
 /obj/structure/bed/stool/padded/red{
 	dir = 4
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
 /turf/simulated/floor/carpet/red,
 /area/botanical_garden/building/basement)
 "sv" = (
@@ -4177,9 +3967,6 @@
 /obj/item/reagent_containers/food/condiment/vanilla,
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/item/reagent_containers/food/condiment/peanut_butter,
-/obj/machinery/light{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -4195,8 +3982,8 @@
 	},
 /area/botanical_garden/city)
 "sE" = (
-/obj/machinery/light{
-	dir = 4
+/obj/effect/floor_decal/industrial/loading/custodial{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
@@ -4224,10 +4011,13 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "sK" = (
-/obj/machinery/iv_drip,
 /obj/effect/floor_decal/corner_wide/green/full{
 	dir = 8
 	},
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/structure/machinery/iv_drip,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "sL" = (
@@ -4239,11 +4029,11 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "sM" = (
-/obj/machinery/light{
-	dir = 8
+/obj/structure/machinery/light{
+	dir = 4
 	},
-/turf/simulated/floor/tiled/full,
-/area/botanical_garden/building/basement)
+/turf/simulated/open,
+/area/botanical_garden/building)
 "sO" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
@@ -4270,13 +4060,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden)
 "sV" = (
-/obj/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Nursery"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Nursery";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "sX" = (
@@ -4286,10 +4077,11 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "ta" = (
-/obj/machinery/door/airlock{
-	name = "Freezer"
-	},
 /obj/structure/plasticflaps/airtight,
+/obj/effect/map_effect/marker/access/req_one/galley,
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Kitchen"
+	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "tb" = (
@@ -4364,9 +4156,6 @@
 	pixel_y = 2;
 	pixel_x = -6
 	},
-/obj/machinery/light{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -4395,10 +4184,9 @@
 /obj/item/lore_radio{
 	pixel_y = 4
 	},
-/obj/machinery/door/blast/shutters{
-	dir = 4;
-	name = "Kitchen Shutters";
-	id = "garden_kitchen"
+/obj/structure/machinery/door/blast/shutters{
+	id = "garden_cafe";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -4410,10 +4198,10 @@
 /turf/simulated/floor/exoplanet/water/shallow/konyang,
 /area/botanical_garden)
 "tv" = (
-/obj/machinery/cryopod/living_quarters{
+/obj/structure/machinery/cryopod/living_quarters{
 	pixel_y = 8;
-	name = "metro lift";
-	desc = "A lift heading to the lower metro levels."
+	name = "metro elevator";
+	desc = "A lift heading to the metro station down below."
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
@@ -4500,13 +4288,10 @@
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/basement)
 "tN" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
+/obj/effect/map_effect/perma_light/brighter,
+/turf/simulated/open,
+/area/botanical_garden/building/ice_rink)
 "tP" = (
-/obj/machinery/chem_master,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
@@ -4536,14 +4321,6 @@
 	temperature = 250
 	},
 /area/botanical_garden/city)
-"uc" = (
-/obj/machinery/portable_atmospherics/hydroponics,
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/botanical_garden/building/basement)
 "ud" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/effect/floor_decal/spline/fancy{
@@ -4571,26 +4348,16 @@
 /obj/structure/stairs/north,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
-"ui" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "uj" = (
-/obj/machinery/smartfridge/secure/medbay,
+/obj/structure/machinery/smartfridge/secure/medbay/horizon,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "uk" = (
-/obj/machinery/door/airlock/glass{
-	name = "Lounge";
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/disposalpipe/segment{
+/obj/structure/machinery/door/airlock/glass{
+	name = "Lounge";
 	dir = 4
 	},
 /turf/simulated/floor/wood,
@@ -4650,10 +4417,6 @@
 /obj/effect/floor_decal/spline/fancy/wood,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building/ice_rink)
-"uy" = (
-/obj/machinery/vending/snack,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "uC" = (
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
@@ -4677,16 +4440,12 @@
 	},
 /area/botanical_garden/building)
 "uF" = (
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(35,25,28)
-	},
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "uJ" = (
-/obj/machinery/telecomms/allinone{
-	freq_listening = list(1459,1461,1349)
-	},
 /turf/simulated/floor/bluegrid/cooled,
 /area/botanical_garden/building/basement)
 "uM" = (
@@ -4721,14 +4480,6 @@
 	},
 /turf/simulated/floor/exoplanet/grass/stalk,
 /area/botanical_garden)
-"uR" = (
-/obj/machinery/vending/coffee,
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "uS" = (
 /obj/structure/platform_stairs/full/east_west_cap{
 	dir = 8
@@ -4755,18 +4506,19 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "uV" = (
-/obj/machinery/door/airlock/glass_medical{
+/obj/structure/machinery/door/airlock/glass_medical{
 	dir = 4;
-	name = "Chemistry"
+	name = "Pharmacy"
 	},
+/obj/effect/map_effect/marker/access/req_all/medical,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
 "uW" = (
-/obj/machinery/door/airlock/glass_service{
-	name = "Breakroom";
-	req_one_access = list(35,25,26,28)
-	},
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Staffroom"
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "uX" = (
@@ -4779,11 +4531,10 @@
 	},
 /area/botanical_garden/city)
 "uY" = (
-/obj/machinery/iv_drip,
 /obj/effect/floor_decal/corner_wide/green/full{
 	dir = 1
 	},
-/obj/machinery/alarm/north,
+/obj/structure/machinery/iv_drip,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "vd" = (
@@ -4815,7 +4566,6 @@
 	},
 /area/botanical_garden/city)
 "vi" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
@@ -4823,6 +4573,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building)
 "vj" = (
@@ -4861,10 +4612,10 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
 "vt" = (
-/obj/machinery/door/airlock/glass_mining{
-	name = "Storage Room";
-	req_one_access = list(35,25,26,28)
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Storage"
 	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "vu" = (
@@ -4888,25 +4639,12 @@
 /obj/effect/decal/exterior_stairs/center,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/city)
-"vB" = (
-/obj/machinery/light/small/floor,
-/turf/simulated/floor/sidewalk/flat,
-/area/botanical_garden)
 "vC" = (
 /obj/structure/railing/mapped{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
-"vD" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/machinery/light/floor{
-	dir = 4
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/building/ice_rink)
 "vH" = (
 /obj/structure/table/wood,
 /obj/effect/landmark/minimap_poi{
@@ -4925,7 +4663,7 @@
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
-/obj/machinery/vending/dinnerware/metal,
+/obj/structure/machinery/media/jukebox/anchored,
 /turf/simulated/floor/wood/mahogany,
 /area/botanical_garden/building)
 "vL" = (
@@ -4946,17 +4684,16 @@
 "vO" = (
 /obj/structure/table/rack/retail_shelf,
 /obj/random/loot,
-/obj/machinery/light,
 /obj/random/loot,
 /obj/random/loot,
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "vP" = (
 /obj/structure/table/stone/marble,
-/obj/machinery/door/blast/shutters{
-	dir = 4;
-	name = "Kitchen Shutters";
-	id = "garden_kitchen"
+/obj/structure/machinery/door/blast/shutters{
+	id = "garden_cafe";
+	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -5011,10 +4748,10 @@
 /turf/simulated/floor/exoplanet/water/shallow/konyang/no_smooth,
 /area/botanical_garden)
 "wi" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "wl" = (
@@ -5024,10 +4761,14 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/city)
 "wn" = (
-/obj/random/dirt_75,
-/obj/machinery/light,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
+/obj/structure/ledge{
+	dir = 1
+	},
+/obj/structure/machinery/vending/snack,
+/turf/simulated/floor/concrete{
+	temperature = 193.15
+	},
+/area/botanical_garden/city)
 "wo" = (
 /obj/structure/konyang_cliff{
 	icon_state = "innercorner6"
@@ -5072,32 +4813,16 @@
 /obj/structure/extinguisher_cabinet/north,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
-"wx" = (
-/obj/structure/closet/secure_closet/custodial,
-/obj/effect/floor_decal/industrial/outline/custodial,
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark,
-/area/botanical_garden/building/basement)
-"wy" = (
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
-	},
-/obj/machinery/vending/coffee,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "wB" = (
 /obj/structure/platform_stairs/full/east_west_cap,
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/botanical_garden)
 "wD" = (
-/obj/machinery/atm{
-	dir = 8;
-	pixel_x = -16
+/obj/structure/table/wood,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
 	},
-/turf/simulated/floor/sidewalk,
+/turf/simulated/floor/tiled/dark,
 /area/botanical_garden)
 "wF" = (
 /obj/effect/decal/road_marking{
@@ -5116,8 +4841,8 @@
 	dir = 8;
 	pixel_x = -9
 	},
-/obj/machinery/disposal/small/east,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "wN" = (
@@ -5138,7 +4863,7 @@
 	},
 /area/botanical_garden/city)
 "wR" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/carpet/darkblue,
@@ -5185,10 +4910,10 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "xe" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cold Room Entrance"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink"
+	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
 "xf" = (
@@ -5217,10 +4942,11 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "xm" = (
-/obj/structure/disposalpipe/trunk,
-/obj/effect/floor_decal/industrial/warning/full,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
+/obj/structure/machinery/door/airlock/generic{
+	name = "Stall 1"
+	},
+/turf/simulated/floor/exoplanet/marble,
+/area/botanical_garden/building)
 "xn" = (
 /obj/structure/platform_stairs/full/east_west_cap,
 /obj/structure/platform/cutout{
@@ -5277,6 +5003,9 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
+/obj/structure/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "xv" = (
@@ -5357,10 +5086,6 @@
 /area/botanical_garden/city)
 "xN" = (
 /obj/structure/disposalpipe/up,
-/obj/machinery/light/small{
-	dir = 8;
-	must_start_working = 1
-	},
 /turf/simulated/floor/plating,
 /area/botanical_garden)
 "xO" = (
@@ -5372,9 +5097,11 @@
 	},
 /area/botanical_garden/city)
 "xS" = (
-/obj/machinery/light,
-/turf/simulated/open,
-/area/botanical_garden/building/ice_rink)
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/carpet/darkblue,
+/area/botanical_garden/building/basement)
 "xT" = (
 /obj/structure/flora/log_bench,
 /turf/simulated/floor/exoplanet/dirt_konyang/sand,
@@ -5382,6 +5109,10 @@
 "xU" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/reagent_dispensers/watertank,
+/obj/item/reagent_containers/glass/bucket,
+/obj/structure/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "xV" = (
@@ -5443,10 +5174,6 @@
 	pixel_y = 4;
 	pixel_x = 5
 	},
-/obj/machinery/recharger{
-	pixel_y = 3;
-	pixel_x = -6
-	},
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building)
 "yf" = (
@@ -5464,12 +5191,6 @@
 /obj/structure/flora/ausbushes/pointybush,
 /turf/simulated/floor/snow/extreme_cold,
 /area/botanical_garden/building/ice_rink)
-"yl" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/snow/cold,
-/area/botanical_garden/building/ice_rink)
 "ym" = (
 /obj/structure/flora/bush/jungle/large/random,
 /turf/simulated/floor/exoplanet/dirt_konyang/sand,
@@ -5477,14 +5198,8 @@
 "yn" = (
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
-"yq" = (
-/obj/machinery/disposal/small/south,
-/turf/simulated/floor/sidewalk/detail,
-/area/botanical_garden/city)
 "yr" = (
-/obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/booze,
-/obj/item/device/vending_refill/booze,
+/obj/structure/machinery/vending/vendors,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "yu" = (
@@ -5530,13 +5245,16 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 6
 	},
-/obj/machinery/light/colored/decayed,
+/obj/structure/machinery/light/spot,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "yA" = (
 /obj/structure/disposaloutlet,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
+	},
+/obj/structure/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -5550,9 +5268,6 @@
 "yD" = (
 /obj/structure/window/reinforced{
 	dir = 8
-	},
-/obj/machinery/light/floor{
-	dir = 4
 	},
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden/building)
@@ -5578,6 +5293,8 @@
 /area/botanical_garden)
 "yL" = (
 /obj/structure/table/reinforced/wood,
+/obj/structure/window/reinforced,
+/obj/effect/map_effect/perma_light/brighter,
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/ice_rink)
 "yN" = (
@@ -5608,12 +5325,8 @@
 	},
 /area/botanical_garden)
 "yS" = (
-/obj/machinery/cryopod/living_quarters{
-	pixel_y = 8;
-	name = "metro lift";
-	desc = "A lift heading to the lower metro levels."
-	},
 /obj/effect/floor_decal/industrial/hatch/service,
+/obj/structure/machinery/cryopod/living_quarters,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
 "yT" = (
@@ -5646,11 +5359,11 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "zb" = (
-/obj/machinery/door/airlock/glass_service{
-	dir = 4;
+/obj/structure/machinery/door/airlock/glass_service{
 	name = "Kitchen";
-	req_one_access = list(35,25,26,28)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/botanical_garden/building)
 "zc" = (
@@ -5693,9 +5406,10 @@
 	},
 /area/botanical_garden)
 "zj" = (
-/obj/machinery/light/colored/decayed,
-/turf/simulated/floor/tiled/bitile,
-/area/botanical_garden/building)
+/obj/structure/flora/tree/dead,
+/obj/effect/map_effect/perma_light/brighter,
+/turf/simulated/floor/snow/cold,
+/area/botanical_garden/building/ice_rink)
 "zm" = (
 /obj/effect/decal/curb,
 /obj/effect/decal/road_marking/no_pass,
@@ -5721,7 +5435,7 @@
 /turf/simulated/floor/exoplanet/water/shallow/konyang/beach,
 /area/botanical_garden)
 "zt" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/roofing_tiles,
@@ -5786,20 +5500,14 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "zK" = (
-/obj/machinery/door/airlock/maintenance,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
-"zL" = (
-/obj/machinery/light,
-/turf/simulated/floor/tiled/dark/cooled,
-/area/botanical_garden/building/basement)
 "zN" = (
-/obj/structure/ledge{
-	dir = 1
-	},
-/obj/machinery/vending/snack,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/city)
+/obj/structure/machinery/light,
+/turf/simulated/floor/tiled,
+/area/botanical_garden/building/basement)
 "zO" = (
 /obj/structure/disposalpipe/junction{
 	dir = 8
@@ -5822,12 +5530,11 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "zV" = (
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(35,25,26,28);
-	dir = 4
-	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 8
+	},
+/obj/structure/machinery/door/airlock/maintenance{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -5856,30 +5563,21 @@
 	},
 /area/botanical_garden/city)
 "Ac" = (
-/obj/machinery/vending/dinnerware/metal,
-/obj/machinery/light,
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "Ad" = (
-/obj/machinery/light/colored/decayed{
-	dir = 1
-	},
 /obj/structure/table/wood,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "Ae" = (
 /obj/structure/table/steel,
 /obj/item/storage/toolbox/mechanical,
-/obj/machinery/light{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "Af" = (
-/obj/machinery/conveyor{
-	id = "garden_disposals";
-	reversed = 1;
-	dir = 1
+/obj/structure/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -5913,10 +5611,10 @@
 /turf/simulated/floor/exoplanet/dirt_konyang/sand,
 /area/botanical_garden)
 "Ap" = (
-/obj/machinery/shower{
+/obj/structure/urban_grate,
+/obj/structure/machinery/shower{
 	pixel_y = 24
 	},
-/obj/structure/urban_grate,
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden)
 "Aq" = (
@@ -5932,9 +5630,6 @@
 /obj/structure/sign/christmas/lights,
 /obj/structure/platform{
 	dir = 4
-	},
-/obj/machinery/light/colored/decayed{
-	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building)
@@ -5997,12 +5692,14 @@
 	},
 /area/botanical_garden/city)
 "AE" = (
-/obj/machinery/door/airlock/glass_service{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Staff Rest Areas";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "AG" = (
@@ -6055,11 +5752,12 @@
 "AQ" = (
 /obj/structure/table/steel,
 /obj/item/modular_computer/handheld/preset/civilian/janitor,
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "AR" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/lino,
 /area/botanical_garden/building/ice_rink)
 "AS" = (
@@ -6069,13 +5767,6 @@
 	},
 /turf/simulated/floor/snow/cold,
 /area/botanical_garden/building/ice_rink)
-"AT" = (
-/obj/machinery/light/floor{
-	dir = 1
-	},
-/obj/effect/floor_decal/corner_wide/green/diagonal,
-/turf/simulated/floor/exoplanet/marble,
-/area/botanical_garden/building)
 "AU" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /mob/living/simple_animal/capybara,
@@ -6137,12 +5828,6 @@
 	},
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
-"Bg" = (
-/obj/machinery/light/floor{
-	dir = 4
-	},
-/turf/simulated/floor/roofing_tiles,
-/area/botanical_garden/building/ice_rink)
 "Bh" = (
 /obj/structure/flora/ausbushes/ywflowers,
 /turf/simulated/floor/exoplanet/konyang/pink,
@@ -6177,7 +5862,7 @@
 /area/botanical_garden/building)
 "Bm" = (
 /obj/structure/table/wood,
-/obj/machinery/power/outlet{
+/obj/structure/machinery/power/outlet{
 	pixel_y = 3
 	},
 /turf/simulated/floor/wood/mahogany,
@@ -6221,12 +5906,12 @@
 	},
 /area/botanical_garden/city)
 "By" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "Bz" = (
@@ -6265,10 +5950,6 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
-"BG" = (
-/obj/machinery/vending/ramen,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "BI" = (
 /obj/structure/rod_railing{
 	dir = 1
@@ -6433,14 +6114,12 @@
 /area/botanical_garden/building/ice_rink)
 "CH" = (
 /obj/structure/sign/christmas/lights,
-/obj/machinery/vending/lavatory,
-/turf/simulated/floor/exoplanet/marble,
-/area/botanical_garden/building)
-"CK" = (
-/obj/machinery/light/floor{
+/obj/structure/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/sidewalk,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/recharge_station,
+/turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "CM" = (
 /turf/simulated/floor/exoplanet/carpet/darkblue,
@@ -6452,21 +6131,11 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/obj/machinery/light/floor{
-	dir = 4
-	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
 "CP" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/structure/sign/christmas/lights,
-/obj/machinery/reagentgrinder{
-	pixel_x = 1;
-	pixel_y = 8
-	},
 /obj/item/reagent_containers/glass/beaker{
 	pixel_x = -9;
 	pixel_y = 10
@@ -6534,11 +6203,6 @@
 	},
 /turf/simulated/floor/asphalt,
 /area/botanical_garden)
-"Dd" = (
-/obj/machinery/light,
-/obj/structure/sign/christmas/lights,
-/turf/simulated/floor/carpet/darkblue,
-/area/botanical_garden/building)
 "Dg" = (
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/flora/ausbushes/brflowers,
@@ -6549,11 +6213,11 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "Di" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cold Room Entrance";
+/obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
-/obj/structure/plasticflaps/airtight/air_curtain{
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink";
 	dir = 4
 	},
 /turf/simulated/floor/sidewalk,
@@ -6577,6 +6241,9 @@
 /area/botanical_garden/building/basement)
 "Do" = (
 /obj/structure/table/wood,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building)
 "Dq" = (
@@ -6593,6 +6260,9 @@
 /area/botanical_garden)
 "Dx" = (
 /obj/structure/stairs/north,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "Dy" = (
@@ -6668,11 +6338,11 @@
 /area/botanical_garden/city)
 "DL" = (
 /obj/structure/table/wood,
-/obj/machinery/power/outlet{
-	pixel_y = 3
-	},
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
+	},
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
 	},
 /turf/simulated/floor/wood/mahogany,
 /area/botanical_garden/building)
@@ -6692,13 +6362,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
-"DU" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/structure/sign/christmas/lights,
-/turf/simulated/floor/carpet/darkblue,
-/area/botanical_garden/building)
 "DV" = (
 /obj/effect/floor_decal/spline/fancy/wood/corner{
 	dir = 4
@@ -6723,7 +6386,9 @@
 /obj/item/reagent_containers/food/snacks/fish/fishfillet,
 /obj/item/reagent_containers/food/snacks/fish/fishfillet,
 /obj/item/reagent_containers/food/snacks/fish/fishfillet,
-/obj/machinery/light,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
 "DX" = (
@@ -6765,10 +6430,10 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "Ef" = (
-/obj/machinery/disposal/small/east,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Eg" = (
@@ -6785,8 +6450,8 @@
 /turf/simulated/floor/snow/extreme_cold,
 /area/botanical_garden/city)
 "Ei" = (
-/obj/machinery/appliance/cooker/oven,
-/obj/machinery/light{
+/obj/structure/machinery/appliance/cooker/fryer,
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gridded,
@@ -6802,8 +6467,8 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "Ek" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	dir = 1;
 	name = "Cafe"
 	},
 /turf/simulated/floor/tiled,
@@ -6839,20 +6504,20 @@
 	},
 /area/botanical_garden/city)
 "Er" = (
-/obj/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Kitchen";
-	req_one_access = list(35,25,26,28)
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Kitchen";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
 "Es" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/appliance/mixer/candy{
-	pixel_y = 8
+/obj/structure/machinery/appliance/mixer/cereal{
+	pixel_y = 7
 	},
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
@@ -6878,11 +6543,10 @@
 /obj/structure/roller_rack{
 	pixel_y = 9
 	},
-/obj/machinery/light{
+/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
+/obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
-/obj/item/device/healthanalyzer,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "Ez" = (
@@ -6903,14 +6567,14 @@
 /turf/simulated/open,
 /area/botanical_garden/building/ice_rink)
 "EB" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 8
+	},
+/obj/structure/machinery/door/airlock/maintenance{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -6939,15 +6603,8 @@
 /area/botanical_garden/city)
 "EK" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/seed_storage/garden,
+/obj/structure/machinery/seed_storage/garden/hydroponics,
 /turf/simulated/floor/tiled/dark/full,
-/area/botanical_garden/building/basement)
-"EM" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
-/turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "EO" = (
 /obj/effect/landmark/minimap_poi{
@@ -6956,11 +6613,11 @@
 /turf/simulated/floor/exoplanet/water,
 /area/botanical_garden)
 "EP" = (
-/obj/machinery/vending/snack,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
+/obj/structure/machinery/vending/cola,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "ER" = (
@@ -6979,12 +6636,12 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "EV" = (
-/obj/machinery/cryopod/living_quarters{
-	pixel_y = 8;
-	name = "rooftop lift";
-	desc = "A lift heading to the rooftop, where a VTOL pad awaits."
-	},
 /obj/effect/floor_decal/corner_wide/green/diagonal,
+/obj/structure/machinery/cryopod/living_quarters{
+	pixel_y = 8;
+	name = "helipad elevator";
+	desc = "A lift heading to a helipad high above."
+	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "EW" = (
@@ -7008,6 +6665,9 @@
 /obj/item/storage/box/large/produce{
 	pixel_y = -8
 	},
+/obj/structure/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "Fa" = (
@@ -7016,10 +6676,6 @@
 "Fb" = (
 /obj/structure/table/stone/marble,
 /obj/item/reagent_containers/cooking_container/board/bowl,
-/obj/machinery/reagentgrinder{
-	pixel_x = 4;
-	pixel_y = 16
-	},
 /obj/item/reagent_containers/glass/beaker/large{
 	pixel_x = -9;
 	pixel_y = 15
@@ -7027,6 +6683,10 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
+	},
+/obj/structure/machinery/reagentgrinder{
+	pixel_x = 6;
+	pixel_y = 16
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -7069,9 +6729,6 @@
 	dir = 4
 	},
 /obj/structure/railing/mapped,
-/obj/machinery/light/floor{
-	dir = 4
-	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
 "Fo" = (
@@ -7098,13 +6755,10 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Ft" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building/basement)
 "Fu" = (
@@ -7126,13 +6780,13 @@
 	},
 /area/botanical_garden/city)
 "Fy" = (
-/obj/machinery/disposal/small/south,
 /obj/effect/floor_decal/corner_wide/mauve/full{
 	dir = 8
 	},
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Fz" = (
@@ -7146,9 +6800,6 @@
 "FA" = (
 /obj/structure/sign/christmas/lights,
 /obj/structure/table/wood,
-/obj/machinery/power/outlet{
-	pixel_y = 16
-	},
 /obj/item/paper_bin{
 	pixel_y = 5
 	},
@@ -7165,21 +6816,12 @@
 	temperature = 193.15
 	},
 /area/botanical_garden/city)
-"FC" = (
-/obj/machinery/ntnet_relay,
-/turf/simulated/floor/bluegrid/cooled,
-/area/botanical_garden/building/basement)
 "FE" = (
 /obj/structure/sign/christmas/lights{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
-"FF" = (
-/obj/structure/lattice/catwalk/indoor/urban,
-/obj/machinery/light,
-/turf/simulated/open,
-/area/botanical_garden)
 "FI" = (
 /obj/structure/railing/mapped{
 	dir = 1
@@ -7207,9 +6849,6 @@
 	},
 /obj/structure/platform_deco/ledge{
 	dir = 5
-	},
-/obj/machinery/light/colored/decayed{
-	dir = 8
 	},
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building)
@@ -7294,18 +6933,20 @@
 /turf/simulated/floor/exoplanet/water,
 /area/botanical_garden)
 "Gk" = (
-/obj/machinery/door/airlock/glass_service,
 /obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	name = "Hydroponics"
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "Gl" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/open,
-/area/botanical_garden/building)
+/obj/random/dirt_75,
+/obj/structure/machinery/light/small,
+/turf/simulated/floor/plating,
+/area/botanical_garden/building/basement)
 "Gn" = (
 /obj/structure/stairs/south,
 /obj/structure/railing/mapped{
@@ -7395,10 +7036,14 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden)
 "GC" = (
-/obj/machinery/vending/medical,
-/obj/machinery/light,
-/turf/simulated/floor/tiled/dark/full,
-/area/botanical_garden/building)
+/obj/structure/ledge{
+	dir = 1
+	},
+/obj/structure/machinery/vending/coffee,
+/turf/simulated/floor/concrete{
+	temperature = 193.15
+	},
+/area/botanical_garden/city)
 "GD" = (
 /obj/structure/rod_railing{
 	dir = 10
@@ -7417,9 +7062,6 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "GG" = (
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/structure/railing/mapped{
 	dir = 1
 	},
@@ -7458,12 +7100,12 @@
 "GO" = (
 /obj/structure/table/reinforced/steel,
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/reagentgrinder{
+	pixel_x = 5;
+	pixel_y = 10
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
-"GQ" = (
-/obj/machinery/door/airlock/maintenance,
-/turf/simulated/floor/tiled,
-/area/botanical_garden)
 "GS" = (
 /obj/structure/bed/stool/chair/sofa/pew/left{
 	name = "bench"
@@ -7476,31 +7118,21 @@
 	},
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
-"GU" = (
-/obj/structure/lattice/catwalk/indoor/urban,
-/obj/machinery/atm{
-	dir = 8;
-	pixel_x = -16;
-	pixel_y = 5
-	},
-/turf/simulated/open,
-/area/botanical_garden/building/ice_rink)
 "GV" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
 	},
-/obj/machinery/vending/battlemonsters,
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "GZ" = (
-/obj/machinery/door/airlock/glass{
-	name = "Side Exit";
+/obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
-/obj/structure/plasticflaps/airtight/air_curtain{
+/obj/structure/machinery/door/airlock/glass{
+	name = "Side Entrance";
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -7539,14 +7171,11 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "Hg" = (
-/obj/machinery/atm{
-	dir = 8;
-	pixel_x = -16;
-	pixel_y = 5
+/obj/effect/floor_decal/corner/black/diagonal,
+/obj/structure/machinery/light{
+	dir = 4
 	},
-/turf/simulated/floor/tiled/bitile{
-	dir = 8
-	},
+/turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "Hh" = (
 /obj/structure/disposalpipe/segment,
@@ -7589,11 +7218,7 @@
 	},
 /area/botanical_garden/city)
 "Hv" = (
-/obj/machinery/chemical_dispenser/full,
 /obj/effect/floor_decal/industrial/outline/medical,
-/obj/machinery/light{
-	dir = 1
-	},
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "Hw" = (
@@ -7604,10 +7229,6 @@
 	},
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden/city)
-"Hx" = (
-/obj/machinery/media/jukebox,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/building/ice_rink)
 "Hy" = (
 /turf/simulated/floor/lino,
 /area/botanical_garden/building/ice_rink)
@@ -7618,10 +7239,10 @@
 /obj/effect/floor_decal/spline/fancy/wood/corner{
 	dir = 8
 	},
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "HB" = (
@@ -7655,13 +7276,6 @@
 	},
 /turf/simulated/floor/asphalt,
 /area/botanical_garden)
-"HF" = (
-/obj/structure/lattice/catwalk/indoor/urban,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/open,
-/area/botanical_garden)
 "HG" = (
 /obj/structure/sign/christmas/lights,
 /turf/simulated/floor/snow/cold,
@@ -7683,15 +7297,14 @@
 /turf/simulated/open,
 /area/botanical_garden/building/ice_rink)
 "HL" = (
-/obj/machinery/light{
-	dir = 4
+/obj/structure/ledge{
+	dir = 1
 	},
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
+/obj/structure/machinery/vending/cola,
+/turf/simulated/floor/concrete{
+	temperature = 193.15
 	},
-/turf/simulated/floor/carpet/darkblue,
-/area/botanical_garden/building)
+/area/botanical_garden/city)
 "HM" = (
 /obj/structure/bed/stool/chair,
 /obj/effect/floor_decal/spline/fancy{
@@ -7755,18 +7368,18 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "HT" = (
-/obj/machinery/vending/cigarette,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
+/obj/structure/machinery/vending/snack,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "HU" = (
-/obj/machinery/disposal/small/north,
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
+/obj/structure/machinery/disposal/small/north,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "HV" = (
@@ -7790,16 +7403,6 @@
 	color = "#566e37"
 	},
 /area/botanical_garden)
-"Ib" = (
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "Id" = (
 /obj/structure/disposalpipe/up,
 /turf/simulated/floor/sidewalk,
@@ -7843,17 +7446,17 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "In" = (
-/obj/machinery/door/airlock{
+/obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/generic{
 	name = "Restroom"
 	},
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "Io" = (
-/obj/machinery/disposal/small/east,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -7885,9 +7488,6 @@
 /area/botanical_garden/building/ice_rink)
 "Iy" = (
 /obj/structure/railing/mapped,
-/obj/machinery/light{
-	dir = 8
-	},
 /obj/item/storage/bag/trash{
 	pixel_x = 11;
 	pixel_y = 3
@@ -7909,16 +7509,16 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "IC" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cold Room Entrance"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink"
+	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "IE" = (
 /obj/structure/table/wood,
-/obj/machinery/librarycomp/public{
-	pixel_y = 7
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
 	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
@@ -7960,10 +7560,9 @@
 /turf/simulated/floor/plating,
 /area/botanical_garden)
 "IM" = (
-/obj/machinery/vending/cigarette,
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
+/obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Side Entrance"
 	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
@@ -7984,10 +7583,6 @@
 /obj/random/loot,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
-"IT" = (
-/obj/machinery/vending/vendors,
-/turf/simulated/floor/tiled/dark,
-/area/botanical_garden/building/basement)
 "IU" = (
 /obj/effect/decal/road_marking/center,
 /obj/effect/decal/road_marking/reflector,
@@ -7995,18 +7590,6 @@
 	temperature = 250
 	},
 /area/botanical_garden/city)
-"IV" = (
-/obj/structure/mirror{
-	pixel_y = 26
-	},
-/obj/structure/sink{
-	pixel_y = 16
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/exoplanet/marble,
-/area/botanical_garden/building)
 "IW" = (
 /obj/structure/bed/stool/chair/sofa/red,
 /obj/structure/sign/christmas/tinsel/red{
@@ -8049,10 +7632,10 @@
 /obj/effect/floor_decal/corner_wide/green{
 	dir = 6
 	},
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "Jc" = (
@@ -8082,9 +7665,6 @@
 /area/botanical_garden/building)
 "Jh" = (
 /obj/structure/stairs/north,
-/obj/machinery/light{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/full,
 /area/botanical_garden/building/basement)
 "Jl" = (
@@ -8094,14 +7674,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
-"Jo" = (
-/obj/structure/lattice/catwalk/indoor/urban,
-/obj/structure/window/reinforced,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/open,
-/area/botanical_garden/building)
 "Jp" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
@@ -8110,9 +7682,8 @@
 	},
 /area/botanical_garden/city)
 "Js" = (
-/obj/machinery/light/small{
-	dir = 8;
-	must_start_working = 1
+/obj/structure/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
@@ -8163,20 +7734,17 @@
 "JH" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/random/dirt_75,
-/obj/machinery/light{
-	dir = 8
-	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "JK" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 5
 	},
-/obj/machinery/light/colored/decayed{
-	dir = 1
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
@@ -8222,17 +7790,11 @@
 /turf/simulated/floor/lino,
 /area/botanical_garden/building)
 "JU" = (
-/obj/machinery/door/airlock/hatch{
-	name = "ERT Access";
-	req_access = list(67)
+/obj/structure/machinery/door/airlock/medical{
+	name = "Medical Aid Station"
 	},
+/obj/effect/map_effect/marker/access/req_all/medical,
 /turf/simulated/floor/tiled/white,
-/area/botanical_garden/building)
-"JW" = (
-/obj/machinery/light/floor/decayed{
-	dir = 4
-	},
-/turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "JY" = (
 /obj/structure/lattice/catwalk/indoor/urban,
@@ -8264,12 +7826,12 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "Kj" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
 	},
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "Kk" = (
@@ -8280,18 +7842,20 @@
 /area/botanical_garden/building/ice_rink)
 "Kl" = (
 /obj/structure/table/reinforced/wood,
-/obj/machinery/power/outlet,
 /obj/item/material/ashtray/bronze{
 	pixel_y = 9
+	},
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
 	},
 /turf/simulated/floor/lino/diamond,
 /area/botanical_garden/building/ice_rink)
 "Km" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Staff Only";
-	req_one_access = list(35,25,26,28)
-	},
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/effect/map_effect/marker/access/req_one/galley,
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Staff Only"
+	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "Kn" = (
@@ -8336,16 +7900,6 @@
 	},
 /turf/simulated/open,
 /area/botanical_garden)
-"KC" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "KH" = (
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
@@ -8365,7 +7919,7 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "KK" = (
-/obj/machinery/appliance/cooker/oven,
+/obj/structure/machinery/appliance/cooker/oven,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "KM" = (
@@ -8398,9 +7952,6 @@
 	pixel_x = -11;
 	pixel_y = -1
 	},
-/obj/machinery/light{
-	dir = 1
-	},
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "KN" = (
@@ -8424,11 +7975,11 @@
 	},
 /area/botanical_garden/city)
 "KQ" = (
-/obj/machinery/door/airlock{
-	dir = 4;
-	name = "Restroom"
-	},
 /obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/generic{
+	name = "Restroom";
 	dir = 4
 	},
 /turf/simulated/floor/exoplanet/marble,
@@ -8468,7 +8019,7 @@
 	pixel_x = 6;
 	pixel_y = 8
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/cooled,
@@ -8503,7 +8054,7 @@
 /turf/simulated/open,
 /area/botanical_garden/building/ice_rink)
 "Ll" = (
-/obj/machinery/door/airlock{
+/obj/structure/machinery/door/airlock/generic{
 	name = "Restroom"
 	},
 /turf/simulated/floor/tiled/white,
@@ -8532,8 +8083,8 @@
 	},
 /area/botanical_garden/city)
 "Lp" = (
-/obj/machinery/door/airlock{
-	name = "Stall"
+/obj/structure/machinery/door/airlock/generic{
+	name = "Stall 2"
 	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
@@ -8573,15 +8124,20 @@
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "LD" = (
-/obj/machinery/appliance/cooker/oven,
-/turf/simulated/floor/tiled/gridded,
+/obj/effect/floor_decal/corner_wide/brown/diagonal,
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "LF" = (
 /obj/structure/flora/rock/random,
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden/city)
 "LG" = (
-/obj/machinery/telecomms/message_server/preset,
+/obj/structure/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/bluegrid/cooled,
 /area/botanical_garden/building/basement)
 "LH" = (
@@ -8589,7 +8145,6 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
-/obj/machinery/light,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "LI" = (
@@ -8614,14 +8169,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
-"LL" = (
-/obj/machinery/light/colored/decayed{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/bitile{
-	dir = 1
-	},
-/area/botanical_garden/building)
 "LM" = (
 /obj/random/pottedplant,
 /turf/simulated/floor/wood,
@@ -8652,14 +8199,6 @@
 	temperature = 193.15
 	},
 /area/botanical_garden/city)
-"LV" = (
-/obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/snack,
-/obj/item/device/vending_refill/snack,
-/obj/item/device/vending_refill/snack,
-/obj/machinery/light,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "LW" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/effect/floor_decal/spline/fancy{
@@ -8677,14 +8216,6 @@
 	temperature = 250
 	},
 /area/botanical_garden/city)
-"LY" = (
-/obj/machinery/vending/zora,
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "LZ" = (
 /obj/structure/sign/christmas/snowflakes,
 /turf/simulated/floor/exoplanet/ice/cold/slippery,
@@ -8771,15 +8302,6 @@
 /obj/effect/floor_decal/industrial/outline,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
-"Ms" = (
-/obj/machinery/conveyor{
-	id = "garden_disposals";
-	reversed = 1;
-	dir = 4
-	},
-/obj/structure/plasticflaps,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "Mw" = (
 /obj/random/dirt_75,
 /turf/simulated/floor/asphalt{
@@ -8846,18 +8368,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
-"MS" = (
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
-	},
-/obj/machinery/vending/snack,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "MT" = (
-/obj/machinery/door/airlock{
-	name = "Stall";
-	dir = 8
+/obj/structure/machinery/door/airlock/generic{
+	name = "Stall 2";
+	dir = 4
 	},
 /turf/simulated/floor/lino,
 /area/botanical_garden/building)
@@ -8898,10 +8412,7 @@
 /area/botanical_garden)
 "Nh" = (
 /obj/structure/table/wood,
-/obj/machinery/power/outlet{
-	pixel_y = 16
-	},
-/obj/machinery/recharger{
+/obj/structure/machinery/power/outlet{
 	pixel_y = 3
 	},
 /turf/simulated/floor/exoplanet/carpet/red,
@@ -8925,11 +8436,11 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "Nk" = (
-/obj/machinery/sleeper{
-	dir = 4
-	},
 /obj/effect/floor_decal/corner/yellow{
 	dir = 10
+	},
+/obj/structure/machinery/sleeper{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
@@ -8953,11 +8464,11 @@
 /turf/simulated/floor/exoplanet/water/shallow/konyang/beach,
 /area/botanical_garden)
 "Np" = (
-/obj/machinery/body_scanconsole{
-	dir = 8
-	},
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 1
+	},
+/obj/structure/machinery/body_scanconsole{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
@@ -8985,21 +8496,11 @@
 	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
-"Nv" = (
-/obj/machinery/disposal/deliveryChute{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/warning/full,
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "Ny" = (
-/obj/machinery/light,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/light,
 /turf/simulated/floor/concrete/square,
 /area/botanical_garden/building)
 "NA" = (
@@ -9028,14 +8529,13 @@
 /area/botanical_garden/building/ice_rink)
 "NJ" = (
 /obj/structure/bed/stool/chair/sofa/brown,
-/obj/machinery/light{
+/obj/random/plushie,
+/obj/structure/machinery/light{
 	dir = 1
 	},
-/obj/random/plushie,
 /turf/simulated/floor/exoplanet/carpet/darkblue,
 /area/botanical_garden/building/basement)
 "NL" = (
-/obj/machinery/smartfridge/drinks,
 /obj/structure/disposalpipe/segment,
 /obj/structure/window/reinforced,
 /turf/simulated/floor/lino/diamond,
@@ -9078,21 +8578,21 @@
 /turf/simulated/floor/exoplanet/dirt_konyang/cave,
 /area/botanical_garden)
 "NW" = (
-/obj/structure/disposalpipe/junction{
-	dir = 8;
-	icon_state = "pipe-j2"
+/obj/effect/floor_decal/corner/black/diagonal,
+/obj/structure/machinery/light{
+	dir = 8
 	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
+/turf/simulated/floor/exoplanet/marble,
+/area/botanical_garden/building)
 "NY" = (
 /obj/effect/map_effect/window_spawner/full/reinforced,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/ice_rink)
 "Ob" = (
-/obj/machinery/door/airlock/glass{
-	name = "Penguin Enclosure"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Penguin Exhibit"
+	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "Oc" = (
@@ -9102,20 +8602,16 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
 	},
-/obj/machinery/light/colored/decayed{
-	dir = 8
-	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "Od" = (
-/obj/machinery/computer/cryopod/living_quarters{
-	pixel_y = 24;
-	name = "item recovery console"
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/computer/cryopod/living_quarters{
+	pixel_y = 32
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building)
 "Of" = (
@@ -9134,7 +8630,6 @@
 	dir = 6
 	},
 /obj/structure/extinguisher_cabinet/east,
-/obj/item/device/healthanalyzer,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "Oj" = (
@@ -9153,8 +8648,8 @@
 	},
 /area/botanical_garden/city)
 "On" = (
-/obj/machinery/door/airlock/glass_security{
-	name = "Metro Station"
+/obj/structure/machinery/door/airlock/glass{
+	name = "Metro Entrance"
 	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
@@ -9183,11 +8678,11 @@
 	},
 /area/botanical_garden/city)
 "Ov" = (
-/obj/machinery/door/airlock/hatch{
+/obj/structure/machinery/door/airlock/medical{
 	dir = 4;
-	name = "Airlift Access";
-	req_access = list(67)
+	name = "Medical Helipad"
 	},
+/obj/effect/map_effect/marker/access/req_all/medical,
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "Ow" = (
@@ -9197,8 +8692,9 @@
 	},
 /area/botanical_garden/building/basement)
 "Ox" = (
-/obj/machinery/honey_extractor{
-	density = 1
+/mob/living/bot/farmbot,
+/obj/structure/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
@@ -9237,10 +8733,6 @@
 "OG" = (
 /obj/structure/closet/firecloset,
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/item/device/flashlight,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "OH" = (
@@ -9254,13 +8746,9 @@
 	},
 /area/botanical_garden/city)
 "OI" = (
-/obj/effect/floor_decal/industrial/outline/yellow,
-/mob/living/bot/farmbot,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/botanical_garden/building/basement)
+/obj/structure/machinery/vending/snack,
+/turf/simulated/floor/sidewalk,
+/area/botanical_garden)
 "OJ" = (
 /obj/structure/lattice/catwalk/indoor/planks/deep,
 /obj/structure/bed/stool/chair/wood{
@@ -9286,13 +8774,6 @@
 	},
 /turf/simulated/open,
 /area/botanical_garden)
-"OR" = (
-/obj/structure/bed/stool/chair/padded/brown,
-/obj/machinery/light/floor{
-	dir = 8
-	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/building)
 "OV" = (
 /obj/structure/flora/ausbushes/fernybush,
 /turf/simulated/floor/exoplanet/grass,
@@ -9305,10 +8786,13 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "OY" = (
-/obj/machinery/iv_drip,
 /obj/effect/floor_decal/corner_wide/green{
 	dir = 6
 	},
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/machinery/iv_drip,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "OZ" = (
@@ -9375,15 +8859,17 @@
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
 "Pj" = (
-/obj/machinery/door/airlock/maintenance,
 /obj/effect/map_effect/door_helper/lock,
+/obj/structure/machinery/door/airlock/maintenance,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Pl" = (
-/obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/cola,
-/obj/item/device/vending_refill/cola,
-/turf/simulated/floor/tiled,
+/obj/structure/closet/secure_closet/custodial,
+/obj/effect/floor_decal/industrial/outline/custodial,
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "Pm" = (
 /obj/structure/road_sign/pedestrian{
@@ -9397,7 +8883,7 @@
 /obj/structure/toilet{
 	dir = 8
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/lino,
@@ -9427,10 +8913,10 @@
 	},
 /area/botanical_garden/city)
 "Pu" = (
-/obj/machinery/media/jukebox/audioconsole/wall{
-	pixel_x = -32
+/obj/structure/machinery/vending/dinnerware/bar,
+/obj/structure/machinery/light{
+	dir = 8
 	},
-/obj/machinery/vending/dinnerware/bar,
 /turf/simulated/floor/tiled/dark/cooled,
 /area/botanical_garden/building/ice_rink)
 "Pv" = (
@@ -9499,9 +8985,10 @@
 	},
 /area/botanical_garden/city)
 "PL" = (
-/obj/machinery/chem_master/condimaster{
-	pixel_y = 1
+/obj/structure/machinery/light{
+	dir = 8
 	},
+/obj/structure/machinery/vending/dinnerware,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "PM" = (
@@ -9514,13 +9001,6 @@
 /obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
 /obj/item/reagent_containers/blood/OMinus,
 /obj/item/reagent_containers/blood/sbs,
-/turf/simulated/floor/tiled/white,
-/area/botanical_garden/building/basement)
-"PO" = (
-/obj/effect/floor_decal/corner/grey/diagonal,
-/obj/machinery/light/floor{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "PQ" = (
@@ -9536,14 +9016,14 @@
 /area/botanical_garden/building/ice_rink)
 "PT" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
 /obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 8
+	},
+/obj/structure/machinery/door/airlock/maintenance{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
@@ -9576,8 +9056,6 @@
 /area/botanical_garden/building/ice_rink)
 "PX" = (
 /obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/zora,
-/obj/item/device/vending_refill/zora,
 /obj/structure/sign/christmas/lights{
 	dir = 1;
 	pixel_y = 20
@@ -9585,12 +9063,12 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "PY" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Staff Only";
-	req_one_access = list(35,25,26,28)
-	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/engineering{
+	name = "Staff Only"
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building)
 "Qb" = (
@@ -9605,13 +9083,13 @@
 /obj/item/reagent_containers/hypospray{
 	pixel_y = -6
 	},
-/obj/machinery/light{
-	dir = 1
-	},
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "Qc" = (
 /obj/structure/table/wood,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden/building/ice_rink)
 "Qe" = (
@@ -9653,15 +9131,15 @@
 	},
 /area/botanical_garden)
 "Qn" = (
-/obj/machinery/light,
+/obj/structure/machinery/light/small,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "Qo" = (
-/obj/machinery/door/airlock/glass_mining{
-	name = "Storage Room";
-	req_one_access = list(35,25,26,28)
-	},
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Storage"
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Qp" = (
@@ -9680,8 +9158,9 @@
 	pixel_y = 14
 	},
 /obj/effect/floor_decal/corner/grey/diagonal,
-/obj/machinery/light{
-	dir = 1
+/obj/structure/machinery/fabricator/microlathe/preloaded{
+	pixel_x = 8;
+	pixel_y = 2
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -9700,16 +9179,13 @@
 /turf/simulated/floor/snow/cold,
 /area/botanical_garden/building/ice_rink)
 "Qy" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/carpet/darkblue,
+/obj/structure/machinery/recharge_station,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "Qz" = (
-/obj/machinery/atm{
-	dir = 8;
-	pixel_x = -16;
-	pixel_y = 5
+/obj/structure/machinery/light{
+	dir = 8
 	},
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building)
@@ -9727,9 +9203,8 @@
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "QB" = (
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk,
-/obj/machinery/alarm/east,
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "QD" = (
@@ -9742,16 +9217,6 @@
 /obj/structure/railing/mapped,
 /turf/simulated/open,
 /area/botanical_garden)
-"QE" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "QF" = (
 /obj/structure/extinguisher_cabinet/north,
 /turf/simulated/floor/sidewalk,
@@ -9786,9 +9251,6 @@
 /obj/structure/bed/stool/chair/padded/brown{
 	dir = 8
 	},
-/obj/machinery/light/colored/decayed{
-	dir = 4
-	},
 /turf/simulated/floor/exoplanet/carpet/red,
 /area/botanical_garden/building)
 "QL" = (
@@ -9804,15 +9266,15 @@
 	pixel_x = -5;
 	pixel_y = -9
 	},
-/turf/simulated/floor/tiled/dark,
-/area/botanical_garden/building/basement)
-"QM" = (
-/obj/structure/bed/stool/chair/padded/brown{
+/obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/machinery/light/colored/decayed,
-/turf/simulated/floor/exoplanet/carpet/red,
-/area/botanical_garden/building)
+/obj/structure/machinery/appliance/cooker/microwave{
+	pixel_y = 8;
+	pixel_x = -1
+	},
+/turf/simulated/floor/tiled/dark,
+/area/botanical_garden/building/basement)
 "QO" = (
 /obj/effect/floor_decal/corner/dark_green/diagonal,
 /obj/structure/disposalpipe/segment{
@@ -9853,14 +9315,6 @@
 /obj/structure/sign/christmas/lights,
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building)
-"QW" = (
-/obj/machinery/vending/tool{
-	random_itemcount = 0
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/machinery/light,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "QX" = (
 /obj/effect/floor_decal/corner_wide/green/full,
 /obj/structure/disposalpipe/segment,
@@ -9874,8 +9328,8 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden/city)
 "Ra" = (
-/obj/machinery/door/airlock/glass_security{
-	name = "Metro Station";
+/obj/structure/machinery/door/airlock/glass{
+	name = "Metro Entrance";
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -9884,6 +9338,7 @@
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 4
 	},
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "Rd" = (
@@ -9965,10 +9420,13 @@
 /turf/simulated/floor/snow/extreme_cold,
 /area/botanical_garden/building/ice_rink)
 "Rs" = (
-/obj/machinery/disposal/small/west,
 /obj/effect/floor_decal/corner_wide/brown/diagonal,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
+	},
+/obj/structure/machinery/disposal/small/west,
+/obj/structure/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
@@ -9988,8 +9446,9 @@
 /turf/simulated/wall,
 /area/botanical_garden/building/basement)
 "Ry" = (
-/obj/machinery/door/airlock/maintenance,
 /obj/structure/disposalpipe/segment,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "RA" = (
@@ -10037,6 +9496,9 @@
 	icon_state = "pipe-j2"
 	},
 /obj/effect/floor_decal/spline/fancy/wood/corner,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "RF" = (
@@ -10044,8 +9506,8 @@
 /obj/item/storage/firstaid/large/adv{
 	pixel_y = 5
 	},
-/obj/machinery/light,
 /obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
+/obj/structure/machinery/light,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "RH" = (
@@ -10089,10 +9551,10 @@
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden/city)
 "RR" = (
-/obj/machinery/door/airlock/service{
+/obj/effect/map_effect/door_helper/lock,
+/obj/structure/machinery/door/airlock/maintenance{
 	dir = 4
 	},
-/obj/effect/map_effect/door_helper/lock,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "RT" = (
@@ -10198,8 +9660,8 @@
 	},
 /area/botanical_garden)
 "Sv" = (
-/obj/machinery/appliance/cooker/stove,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/appliance/cooker/stove,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "Sy" = (
@@ -10226,7 +9688,7 @@
 /obj/structure/toilet{
 	pixel_y = 16
 	},
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/exoplanet/marble,
@@ -10246,9 +9708,6 @@
 /area/botanical_garden)
 "SH" = (
 /obj/structure/bed/stool/chair/sofa/corner/concave/red,
-/obj/machinery/light/colored/decayed{
-	dir = 1
-	},
 /obj/structure/sign/christmas/lights{
 	dir = 4;
 	pixel_x = 9
@@ -10265,9 +9724,6 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "SK" = (
-/obj/machinery/light/floor{
-	dir = 1
-	},
 /obj/structure/extinguisher_cabinet/north,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/building/ice_rink)
@@ -10351,10 +9807,6 @@
 /obj/structure/flora/tree/konyang/fall,
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
-"SX" = (
-/obj/machinery/alarm/west,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
 "SY" = (
 /obj/structure/bed/stool/chair/folding{
 	dir = 8
@@ -10362,16 +9814,17 @@
 /turf/simulated/floor/exoplanet/dirt_konyang/sand,
 /area/botanical_garden)
 "Ta" = (
-/obj/machinery/door/airlock/glass_service{
-	dir = 4;
-	name = "Nursery"
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /obj/structure/plasticflaps/airtight/air_curtain{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Nursery";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Tb" = (
@@ -10386,10 +9839,6 @@
 /area/botanical_garden)
 "Te" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/reagentgrinder{
-	pixel_y = 18;
-	pixel_x = -7
-	},
 /obj/item/storage/bag/chemistry,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -10401,13 +9850,18 @@
 /area/botanical_garden/building)
 "Ti" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/chemical_dispenser/bar_alc/full{
-	dir = 4;
-	pixel_y = -3
-	},
 /obj/structure/sign/christmas/lights{
 	dir = 8;
 	pixel_x = -9
+	},
+/obj/structure/machinery/chemical_dispenser/bar_soft/full{
+	dir = 4;
+	pixel_y = 3;
+	pixel_x = -4
+	},
+/obj/item/reagent_containers/glass/rag/advanced{
+	pixel_x = 11;
+	pixel_y = 3
 	},
 /turf/simulated/floor/tiled/dark/cooled,
 /area/botanical_garden/building/ice_rink)
@@ -10431,7 +9885,8 @@
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "Tt" = (
-/obj/machinery/door/airlock/maintenance,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "Tw" = (
@@ -10476,9 +9931,8 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden/city)
 "TC" = (
-/obj/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/machinery/light,
+/obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building)
 "TD" = (
@@ -10490,7 +9944,6 @@
 /obj/structure/railing/mapped{
 	dir = 4
 	},
-/obj/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
@@ -10535,6 +9988,9 @@
 "TV" = (
 /obj/random/pottedplant,
 /obj/effect/floor_decal/spline/fancy/wood/cee,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "TW" = (
@@ -10589,21 +10045,12 @@
 	dir = 1
 	},
 /obj/structure/table/wood,
-/obj/machinery/media/jukebox/audioconsole{
-	anchored = 1;
-	pixel_y = 15
-	},
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "Ud" = (
-/obj/machinery/smartfridge/secure,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
-"Uf" = (
-/obj/machinery/vending/cigarette,
-/turf/simulated/floor/sidewalk/detail,
-/area/botanical_garden/city)
 "Ug" = (
 /obj/effect/decal/road_marking{
 	dir = 4
@@ -10616,10 +10063,8 @@
 	},
 /area/botanical_garden/city)
 "Uj" = (
-/obj/machinery/vending/medical{
-	req_access = list(35,25,28)
-	},
 /obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
+/obj/structure/machinery/iv_drip,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "Ul" = (
@@ -10648,9 +10093,12 @@
 	},
 /area/botanical_garden/city)
 "Up" = (
-/obj/machinery/light,
-/turf/simulated/open,
-/area/botanical_garden/building)
+/obj/structure/table/steel,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
+/turf/simulated/floor/roofing_tiles,
+/area/botanical_garden)
 "Uq" = (
 /obj/structure/bed/stool/chair/sofa/pew/left{
 	name = "bench"
@@ -10658,10 +10106,10 @@
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden)
 "Ur" = (
-/obj/machinery/disposal/small/east,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
+/obj/structure/machinery/disposal/small/east,
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building/basement)
 "Ut" = (
@@ -10669,7 +10117,7 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
 	},
-/obj/machinery/light/colored/decayed,
+/obj/structure/machinery/light/spot,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building)
 "Uv" = (
@@ -10685,8 +10133,8 @@
 	},
 /area/botanical_garden/city)
 "Ux" = (
-/obj/machinery/disposal/small/west,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
 "Uz" = (
@@ -10700,7 +10148,7 @@
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden/building/ice_rink)
 "UC" = (
-/obj/machinery/appliance/cooker/fryer,
+/obj/structure/machinery/appliance/cooker/oven,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "UD" = (
@@ -10722,9 +10170,6 @@
 /turf/simulated/floor/tiled/full,
 /area/botanical_garden/building/basement)
 "UK" = (
-/obj/machinery/shower{
-	pixel_y = 12
-	},
 /obj/structure/curtain/open/shower,
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
@@ -10786,14 +10231,14 @@
 /turf/simulated/open,
 /area/botanical_garden/building/ice_rink)
 "UW" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cold Room Entrance";
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /obj/structure/plasticflaps/airtight/air_curtain{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass{
+	name = "Ice Rink";
 	dir = 4
 	},
 /turf/simulated/floor/sidewalk,
@@ -10824,8 +10269,8 @@
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "Vf" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "Vg" = (
@@ -10863,19 +10308,12 @@
 	},
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden/city)
-"Vo" = (
-/obj/structure/closet/secure_closet/medical3,
-/obj/machinery/light,
-/turf/simulated/floor/tiled/dark/full,
-/area/botanical_garden/building)
 "Vq" = (
-/obj/machinery/vending/cola,
-/obj/structure/sign/christmas/lights{
-	dir = 1;
-	pixel_y = 20
+/obj/structure/machinery/light{
+	dir = 8
 	},
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
+/turf/simulated/open,
+/area/botanical_garden/building)
 "Vu" = (
 /obj/structure/flora/log_bench{
 	dir = 4
@@ -10904,16 +10342,18 @@
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "Vx" = (
-/obj/machinery/door/airlock/glass{
-	name = "Penguin Enclosure"
-	},
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Penguin Exhibit"
+	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "VA" = (
-/obj/machinery/alarm/north,
-/turf/simulated/floor/tiled,
-/area/botanical_garden)
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/door/airlock/maintenance,
+/obj/effect/map_effect/marker/access/req_one/galley,
+/turf/simulated/floor/plating,
+/area/botanical_garden/building/basement)
 "VB" = (
 /obj/structure/sign/christmas/lights{
 	dir = 1;
@@ -10925,10 +10365,10 @@
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "VC" = (
-/obj/machinery/disposal/small/west,
-/obj/structure/disposalpipe/trunk,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden)
+/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
+/obj/structure/machinery/light,
+/turf/simulated/floor/exoplanet/marble,
+/area/botanical_garden/building/basement)
 "VD" = (
 /obj/structure/platform/ledge{
 	dir = 1
@@ -10945,7 +10385,7 @@
 /turf/simulated/floor/snow/extreme_cold,
 /area/botanical_garden/building/ice_rink)
 "VG" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/tiled,
@@ -10978,18 +10418,20 @@
 /turf/simulated/floor/wood,
 /area/botanical_garden)
 "VP" = (
-/obj/machinery/door/airlock/glass,
 /obj/structure/plasticflaps/airtight/air_curtain,
+/obj/structure/machinery/door/airlock/glass{
+	name = "Main Entrance"
+	},
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "VU" = (
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
 	},
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/wood,
 /area/botanical_garden/building/ice_rink)
 "VW" = (
@@ -11016,12 +10458,10 @@
 /turf/simulated/floor/roofing_tiles,
 /area/botanical_garden/building)
 "Wb" = (
-/obj/effect/floor_decal/corner_wide/dark_blue/diagonal,
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/exoplanet/marble,
-/area/botanical_garden/building/basement)
+/obj/structure/flora/ausbushes/lavendergrass,
+/obj/effect/map_effect/perma_light/brighter,
+/turf/simulated/floor/snow/cold,
+/area/botanical_garden/building/ice_rink)
 "Wc" = (
 /obj/effect/konyang_waterfall/mist{
 	pixel_y = -16
@@ -11094,7 +10534,7 @@
 /turf/simulated/floor/sidewalk/detail,
 /area/botanical_garden/city)
 "Ws" = (
-/obj/machinery/appliance/mixer/cereal,
+/obj/structure/machinery/chem_master/condimaster,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "Wt" = (
@@ -11107,13 +10547,6 @@
 	},
 /turf/simulated/floor/exoplanet/water/shallow/konyang,
 /area/botanical_garden)
-"Wy" = (
-/obj/machinery/disposal/small/west,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
-/turf/simulated/floor/carpet/darkblue,
-/area/botanical_garden/building/basement)
 "WC" = (
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
@@ -11131,33 +10564,32 @@
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "WG" = (
-/obj/structure/ledge{
-	dir = 1
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
+/obj/structure/machinery/light{
+	dir = 4
 	},
-/obj/machinery/vending/cola,
-/turf/simulated/floor/sidewalk,
-/area/botanical_garden/city)
+/turf/simulated/floor/tiled/dark/full,
+/area/botanical_garden/building/basement)
 "WJ" = (
-/obj/machinery/door/airlock/glass_medical{
-	dir = 4;
-	name = "Clinic"
-	},
 /obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/machinery/door/airlock/glass_medical{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
+/obj/effect/map_effect/door_helper/unres{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "WL" = (
-/obj/machinery/door/airlock/maintenance{
+/obj/structure/machinery/door/airlock/maintenance{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/botanical_garden)
-"WO" = (
-/obj/machinery/light/small,
-/obj/structure/lattice/catwalk/indoor/grate,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "WP" = (
 /obj/effect/landmark/minimap_poi{
 	name = "Restroom"
@@ -11165,25 +10597,16 @@
 /turf/simulated/wall,
 /area/botanical_garden/building)
 "WR" = (
-/obj/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "WW" = (
 /obj/effect/floor_decal/corner/grey/diagonal,
-/obj/machinery/disposal/small/west,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
 /obj/structure/disposalpipe/trunk,
-/obj/machinery/button/remote/blast_door{
-	dir = 4;
-	id = "garden_kitchen";
-	name = "Kitchen Shutters";
-	pixel_x = 25;
-	pixel_y = 4;
-	req_one_access = list(35,25,26,28)
-	},
+/obj/structure/machinery/disposal/small/west,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
 "WX" = (
@@ -11241,7 +10664,7 @@
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/obj/machinery/vending/dinnerware/metal,
+/obj/structure/machinery/icecream_vat,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "Xl" = (
@@ -11283,12 +10706,6 @@
 "Xu" = (
 /obj/structure/railing/mapped,
 /turf/simulated/floor/sidewalk,
-/area/botanical_garden/building/ice_rink)
-"Xx" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/open,
 /area/botanical_garden/building/ice_rink)
 "Xy" = (
 /obj/structure/sign/christmas/lights,
@@ -11356,31 +10773,15 @@
 /turf/simulated/floor/exoplanet/konyang/pink,
 /area/botanical_garden)
 "XL" = (
-/obj/machinery/light{
+/obj/structure/machinery/light{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/darkblue,
 /area/botanical_garden/building/basement)
-"XM" = (
-/obj/machinery/light/floor{
-	dir = 8
-	},
-/obj/structure/sign/christmas/lights{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
-"XP" = (
-/obj/structure/table/rack/retail_shelf,
-/obj/item/device/vending_refill/cutlery,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
-"XR" = (
-/obj/machinery/light,
-/turf/simulated/floor/tiled,
-/area/botanical_garden/building/basement)
 "XT" = (
-/obj/machinery/icecream_vat,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/freezer{
 	name = "cooled tiles";
 	temperature = 253.15
@@ -11392,16 +10793,17 @@
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
 "XW" = (
-/obj/machinery/door/airlock{
-	name = "Freezer";
-	dir = 4
-	},
 /obj/structure/plasticflaps/airtight{
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/machinery/door/airlock/glass_service{
+	name = "Kitchen";
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building/basement)
 "XX" = (
@@ -11422,13 +10824,13 @@
 /turf/simulated/floor/exoplanet/carpet/red,
 /area/botanical_garden/building)
 "Yb" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4;
-	req_one_access = list(35,25,26,28)
-	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 8
 	},
+/obj/structure/machinery/door/airlock/maintenance{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/access/req_one/galley,
 /turf/simulated/floor/plating,
 /area/botanical_garden/building/basement)
 "Ye" = (
@@ -11453,8 +10855,8 @@
 /turf/simulated/floor/sidewalk,
 /area/botanical_garden)
 "Yk" = (
-/obj/machinery/recharge_station,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "Yl" = (
@@ -11462,18 +10864,15 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "Ym" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/disposalpipe/segment{
+/obj/structure/machinery/door/airlock/generic{
+	name = "Charging Station";
 	dir = 4
 	},
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
+/turf/simulated/floor/lino,
+/area/botanical_garden/building)
 "Yn" = (
-/obj/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/portable_atmospherics/hydroponics,
 /turf/simulated/floor/tiled/dark/full,
 /area/botanical_garden/building/basement)
 "Yr" = (
@@ -11488,7 +10887,7 @@
 /turf/simulated/open,
 /area/botanical_garden)
 "Yt" = (
-/obj/machinery/vending/zora,
+/obj/structure/machinery/vending/cola,
 /turf/simulated/floor/sidewalk/flat,
 /area/botanical_garden)
 "Yw" = (
@@ -11551,18 +10950,11 @@
 "YH" = (
 /turf/simulated/floor/sidewalk/blocks,
 /area/botanical_garden)
-"YK" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/lattice/catwalk/indoor/grate,
-/turf/simulated/floor/plating,
-/area/botanical_garden/building/basement)
 "YM" = (
 /obj/structure/railing/mapped{
 	dir = 8
 	},
-/obj/machinery/vending/dinnerware,
+/obj/structure/machinery/smartfridge/foodheater,
 /turf/simulated/floor/tiled/gridded,
 /area/botanical_garden/building/basement)
 "YN" = (
@@ -11592,10 +10984,7 @@
 /turf/simulated/floor/snow/cold,
 /area/botanical_garden/building/ice_rink)
 "YS" = (
-/obj/machinery/biogenerator,
-/obj/machinery/light{
-	dir = 1
-	},
+/mob/living/bot/farmbot,
 /turf/simulated/floor/tiled,
 /area/botanical_garden/building/basement)
 "YU" = (
@@ -11649,13 +11038,13 @@
 	},
 /area/botanical_garden/city)
 "Zj" = (
-/obj/machinery/appliance/cooker/oven,
 /obj/effect/floor_decal/corner/grey/diagonal,
-/obj/machinery/light{
-	dir = 1
-	},
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
+	},
+/obj/structure/machinery/appliance/cooker/stove,
+/obj/structure/machinery/light{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
 /area/botanical_garden/building)
@@ -11783,33 +11172,27 @@
 	dir = 4
 	},
 /obj/random/pottedplant,
-/obj/machinery/light/colored/decayed{
-	dir = 1
-	},
 /turf/simulated/open,
 /area/botanical_garden)
 "ZK" = (
 /obj/random/pottedplant,
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/exoplanet/marble,
 /area/botanical_garden/building)
 "ZL" = (
-/obj/structure/mirror{
-	pixel_y = 26
+/obj/structure/machinery/light{
+	dir = 8
 	},
-/obj/structure/sink{
-	pixel_y = 16
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/exoplanet/marble,
-/area/botanical_garden/building)
+/turf/simulated/floor/tiled,
+/area/botanical_garden/building/basement)
 "ZN" = (
 /obj/structure/sign/christmas/tinsel/red{
 	pixel_y = 20
 	},
-/obj/machinery/disposal/small/south,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/machinery/disposal/small/south,
 /turf/simulated/floor/exoplanet/carpet/red,
 /area/botanical_garden/building)
 "ZQ" = (
@@ -11823,14 +11206,11 @@
 /turf/simulated/floor/exoplanet/grass,
 /area/botanical_garden)
 "ZT" = (
-/obj/machinery/bodyscanner{
-	dir = 4
-	},
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
 	},
-/obj/machinery/light{
-	dir = 8
+/obj/structure/machinery/bodyscanner{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/botanical_garden/building/basement)
@@ -11842,9 +11222,6 @@
 /area/botanical_garden)
 "ZV" = (
 /obj/structure/table/reinforced/steel,
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/item/storage/box/gloves{
 	pixel_x = 5;
 	pixel_y = -2
@@ -12479,7 +11856,7 @@ Fq
 Fq
 Fq
 Fq
-yq
+yN
 Tk
 Tk
 Tk
@@ -12723,7 +12100,7 @@ Fq
 Fq
 Fq
 Fq
-pw
+yN
 Tk
 Tk
 Tk
@@ -12845,7 +12222,7 @@ Fq
 Fq
 Fq
 Fq
-cC
+yN
 Tk
 Tk
 Tk
@@ -12967,7 +12344,7 @@ Fq
 Fq
 Fq
 Fq
-Uf
+yN
 Tk
 Tk
 Tk
@@ -16203,7 +15580,7 @@ Fq
 Fq
 Fq
 Rw
-OI
+Hr
 YU
 te
 te
@@ -16328,7 +15705,7 @@ Rw
 Yn
 YU
 Yn
-Yn
+pZ
 Rw
 pb
 qs
@@ -16447,10 +15824,10 @@ Fq
 Fq
 Fq
 Rw
-Yn
+lJ
 YU
 Yn
-jS
+Yn
 Rw
 Rw
 Rw
@@ -16578,7 +15955,7 @@ EK
 Rw
 Rw
 Dx
-lv
+np
 iE
 PL
 Kq
@@ -16944,7 +16321,7 @@ te
 Ud
 Uz
 iE
-PO
+Uz
 cf
 cF
 Es
@@ -17062,7 +16439,7 @@ YU
 Yn
 Yn
 dY
-jS
+Yn
 Rw
 mR
 LC
@@ -17425,15 +16802,15 @@ Fq
 Rw
 xU
 Dk
-uc
 Yn
+WG
 dY
 Yn
 Kq
 EZ
 ZV
 UC
-LD
+UC
 Ei
 Ws
 Rw
@@ -17671,8 +17048,8 @@ Fq
 Fq
 Fq
 Rw
-li
-ph
+JF
+il
 ph
 kB
 Rw
@@ -17796,7 +17173,7 @@ Rw
 Rw
 Rw
 Rw
-QE
+rX
 Kq
 Kn
 Hp
@@ -18162,7 +17539,7 @@ Fq
 Fq
 Fq
 Rw
-rX
+aR
 Kq
 Kn
 Hp
@@ -18284,7 +17661,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 Kq
 Kn
 Hp
@@ -18772,7 +18149,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 nj
 JH
 Rw
@@ -19016,7 +18393,7 @@ Fq
 Fq
 Fq
 Rw
-rX
+aR
 uM
 uM
 nj
@@ -19138,10 +18515,10 @@ Fq
 Fq
 Fq
 Rw
-kY
+JF
 ph
 kB
-nj
+Gl
 Rw
 Rw
 Kn
@@ -19262,9 +18639,9 @@ Fq
 Rw
 Rw
 Rw
-QE
+rX
 uM
-wn
+nj
 LR
 Kn
 Hp
@@ -19750,7 +19127,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 nj
 uM
 Rw
@@ -20117,7 +19494,7 @@ Fq
 Fq
 Rw
 dM
-kc
+ph
 aj
 nj
 Kq
@@ -20238,7 +19615,7 @@ Fq
 Fq
 Fq
 Rw
-KC
+rX
 uM
 Rw
 Rw
@@ -20361,7 +19738,7 @@ Fq
 Fq
 Rw
 rX
-wn
+nj
 Rw
 lL
 Ju
@@ -20371,7 +19748,7 @@ Oy
 Oy
 Vj
 ji
-am
+dx
 AC
 Fq
 Fq
@@ -20726,7 +20103,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 Rw
 lL
 Je
@@ -20737,7 +20114,7 @@ mm
 Oy
 Vj
 ji
-am
+dx
 AC
 Fq
 Fq
@@ -20970,7 +20347,7 @@ Fq
 Fq
 Fq
 Rw
-rX
+aR
 yy
 nw
 DC
@@ -21214,7 +20591,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 xB
 CZ
 DC
@@ -21347,7 +20724,7 @@ Oy
 Oy
 Oy
 Vj
-jo
+Ss
 AC
 Fq
 Fq
@@ -21702,7 +21079,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 Rw
 Fq
 gJ
@@ -21824,7 +21201,7 @@ Fq
 Fq
 Fq
 Rw
-rX
+aR
 Rw
 Fq
 Fq
@@ -21957,7 +21334,7 @@ mm
 Vj
 Kc
 Zf
-lJ
+IK
 Rw
 Rw
 Rw
@@ -22081,19 +21458,19 @@ NV
 Zf
 IK
 pc
-cA
-dx
-dx
-dx
-cA
-dx
 dx
 dx
 cA
 dx
 dx
 dx
+dx
+dx
+dx
 cA
+dx
+dx
+dx
 dx
 dx
 dx
@@ -22190,7 +21567,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 Rw
 Fq
 Fq
@@ -22567,7 +21944,7 @@ Oy
 Oy
 Oy
 Vj
-jo
+Ss
 Rw
 gG
 Rw
@@ -22678,7 +22055,7 @@ Fq
 Fq
 Fq
 Rw
-rX
+aR
 Rw
 Fq
 Kn
@@ -22703,7 +22080,7 @@ kn
 kn
 kn
 kn
-VA
+WC
 WC
 WC
 WC
@@ -22922,7 +22299,7 @@ Fq
 Fq
 Fq
 Rw
-QE
+rX
 Rw
 Rw
 Rw
@@ -23046,29 +22423,29 @@ Fq
 Rw
 JF
 ph
-cd
-ph
-ph
 ph
 cd
+ph
+ph
+ph
 ph
 ph
 ph
 cd
 kB
 Tt
-cA
-dx
-dx
 dx
 cA
 dx
 dx
 dx
+dx
+dx
 cA
 dx
 dx
-GQ
+VA
+WC
 WC
 WC
 WC
@@ -23177,7 +22554,7 @@ Rw
 Rw
 Rw
 Rw
-ai
+rX
 Rw
 Rw
 Rw
@@ -23421,7 +22798,7 @@ Fq
 Fq
 Fq
 Rw
-ui
+sH
 Rw
 Fq
 Fq
@@ -23543,7 +22920,7 @@ Fq
 Fq
 Fq
 Rw
-sH
+pO
 Rw
 Fq
 Fq
@@ -23909,7 +23286,7 @@ Fq
 Fq
 Fq
 Rw
-ui
+sH
 Rw
 Rw
 Rw
@@ -24034,13 +23411,13 @@ Rw
 sH
 Rw
 te
-te
+ZL
 te
 Rw
 zD
 yS
-Uv
-rS
+hH
+yn
 zD
 fv
 Jc
@@ -24164,7 +23541,7 @@ yS
 Uv
 yn
 zD
-FC
+uJ
 aF
 kn
 rm
@@ -24275,7 +23652,7 @@ Fq
 Fq
 Fq
 Rw
-sH
+pO
 Rw
 te
 te
@@ -24397,9 +23774,9 @@ Fq
 Fq
 Fq
 Rw
-ui
+sH
 Rw
-te
+mU
 te
 te
 Rw
@@ -24409,7 +23786,7 @@ lf
 ex
 zD
 LG
-zL
+aF
 kn
 rm
 rm
@@ -24642,7 +24019,7 @@ Fq
 Rw
 UG
 Sh
-tN
+te
 FE
 te
 FE
@@ -24651,19 +24028,19 @@ FE
 FE
 Sh
 FE
-hj
-tN
+te
+te
 te
 uO
 FE
-ck
+FE
 FE
 FE
 Sh
 te
 FE
 FE
-XM
+FE
 FE
 Rw
 Rw
@@ -24787,7 +24164,7 @@ dx
 dx
 dx
 UG
-ed
+zK
 dx
 Rw
 Fq
@@ -24902,7 +24279,7 @@ kH
 te
 xx
 te
-mU
+te
 TQ
 TQ
 TQ
@@ -24910,7 +24287,7 @@ kH
 mU
 te
 Rw
-YK
+dx
 Rw
 Fq
 Fq
@@ -25023,7 +24400,7 @@ Rw
 Rw
 Rw
 jB
-te
+zN
 Rw
 Rw
 Rw
@@ -25137,18 +24514,18 @@ pR
 rX
 FO
 Rw
-eY
-rI
-qi
+PX
+nI
+qj
 qj
 fs
-XP
+qj
 Rw
 jB
 te
 Rw
+Pl
 zP
-wx
 It
 It
 Ae
@@ -25262,12 +24639,12 @@ Rw
 PX
 rI
 yr
-Pl
+yr
 nt
-LV
+qj
 Rw
 jB
-XR
+te
 Rw
 Fy
 Yi
@@ -25377,7 +24754,7 @@ Fq
 Fq
 Rw
 yA
-Af
+uM
 Af
 md
 Rw
@@ -25398,7 +24775,7 @@ UG
 UG
 AQ
 Rw
-YK
+dx
 Rw
 Rw
 Rw
@@ -25501,7 +24878,7 @@ Rw
 Rw
 Rw
 Rw
-Ms
+Rw
 Rw
 km
 rI
@@ -25523,7 +24900,7 @@ Rw
 dx
 dx
 dx
-WO
+dx
 Rw
 Fq
 Fq
@@ -25621,9 +24998,9 @@ Fq
 Fq
 Rw
 Rw
-xm
+te
 fb
-Nv
+te
 Rw
 Ml
 rI
@@ -25635,12 +25012,12 @@ Rw
 by
 te
 Rw
-Lx
+gf
 sE
 Lx
 kU
-pO
-IT
+kU
+VJ
 Rw
 ji
 ji
@@ -25877,10 +25254,10 @@ nt
 xk
 Rw
 ww
-XR
+te
 Rw
 HT
-sM
+UG
 Ef
 uO
 nd
@@ -26011,7 +25388,7 @@ Rw
 Rw
 Rw
 Rw
-YK
+dx
 Rw
 Fq
 Fq
@@ -26240,7 +25617,7 @@ rI
 xk
 ke
 nt
-QW
+oZ
 Rw
 iT
 te
@@ -26253,7 +25630,7 @@ VJ
 VJ
 Ll
 tk
-tk
+VC
 Rw
 dx
 Rw
@@ -26358,7 +25735,7 @@ Ne
 Lh
 Rw
 mK
-rI
+LD
 xk
 Wn
 Rs
@@ -26374,7 +25751,7 @@ te
 pN
 mC
 Rw
-Wb
+tk
 pp
 Rw
 dx
@@ -26499,7 +25876,7 @@ Rw
 Rw
 Rw
 Rw
-WO
+dx
 Rw
 Fq
 Fq
@@ -26606,10 +25983,10 @@ vd
 Rw
 xu
 Zm
-EM
+ry
 ry
 sH
-XR
+te
 Rw
 AY
 iG
@@ -26731,7 +26108,7 @@ te
 ry
 ry
 xx
-te
+zN
 Rw
 NJ
 pd
@@ -26848,7 +26225,7 @@ BW
 Rw
 am
 zK
-Ib
+Ij
 Ij
 ry
 ry
@@ -26987,7 +26364,7 @@ Rw
 ji
 ji
 ji
-WO
+dx
 Rw
 Fq
 Fq
@@ -27093,7 +26470,7 @@ oy
 dx
 Rw
 sK
-gk
+em
 em
 em
 py
@@ -27334,7 +26711,7 @@ Ne
 Lh
 tW
 Rw
-am
+dx
 Rw
 kp
 JD
@@ -27348,11 +26725,11 @@ uF
 lH
 dx
 dx
-pE
 dx
 dx
 dx
-pE
+dx
+dx
 dx
 Rw
 Fq
@@ -27456,7 +26833,7 @@ Ne
 Lh
 tW
 Rw
-dx
+am
 Rw
 gS
 eB
@@ -27467,7 +26844,7 @@ ez
 np
 HV
 Rw
-Ym
+sH
 Rw
 Rw
 Rw
@@ -27581,7 +26958,7 @@ Rw
 dx
 Rw
 uY
-ho
+CV
 OY
 CV
 Og
@@ -27823,11 +27200,11 @@ Lh
 BW
 Rw
 Sq
-Qy
+xS
 fq
 it
-Qy
-me
+aS
+qi
 Rw
 SS
 Zk
@@ -27955,7 +27332,7 @@ Ew
 Zk
 QA
 Rw
-Ym
+sH
 Rw
 Fq
 Fq
@@ -28434,7 +27811,7 @@ BW
 Rw
 rY
 aS
-Qy
+xS
 Ur
 aS
 aS
@@ -28443,7 +27820,7 @@ Qy
 Yk
 Rw
 Rw
-Ym
+sH
 Rw
 Fq
 Fq
@@ -29286,11 +28663,11 @@ Ne
 Rw
 Ft
 aS
-aS
-aS
 XL
 aS
-Wy
+aS
+aS
+Ft
 aS
 XL
 aS
@@ -45536,7 +44913,7 @@ eV
 eV
 eV
 GD
-zN
+xr
 rd
 rd
 rd
@@ -45658,7 +45035,7 @@ az
 az
 az
 Qi
-WG
+xr
 rd
 rd
 rd
@@ -47078,8 +46455,8 @@ Fb
 BE
 BE
 BE
+Vq
 lP
-Up
 zv
 rE
 my
@@ -47195,7 +46572,7 @@ rm
 bd
 rm
 fT
-zv
+gr
 Qr
 BE
 BE
@@ -47690,8 +47067,8 @@ aX
 Lu
 Fc
 fJ
-fJ
 Bm
+fJ
 vH
 rx
 eO
@@ -47798,8 +47175,8 @@ LN
 Az
 zD
 SF
-Lp
-jr
+xm
+NW
 zD
 zD
 aA
@@ -47833,7 +47210,7 @@ rm
 bd
 rm
 rm
-cE
+gX
 gX
 oz
 rm
@@ -47937,7 +47314,7 @@ GE
 GE
 GE
 gT
-rx
+zv
 eO
 cD
 cD
@@ -48055,10 +47432,10 @@ ZH
 ln
 Ut
 zv
-LL
+AX
 Zg
 AX
-zj
+Zg
 zv
 eO
 cD
@@ -48176,7 +47553,7 @@ DL
 ZH
 Zu
 ET
-Hg
+uE
 rM
 OJ
 rM
@@ -48285,7 +47662,7 @@ LN
 LN
 Az
 zD
-IV
+rw
 jr
 jr
 pu
@@ -48529,8 +47906,8 @@ LN
 LN
 Az
 zD
-ZL
-jr
+rw
+Hg
 hb
 mH
 zD
@@ -49418,7 +48795,7 @@ rm
 rm
 bd
 rm
-cE
+gX
 gX
 rm
 ot
@@ -49514,7 +48891,7 @@ hV
 rm
 rm
 rm
-VC
+QB
 zq
 aA
 CB
@@ -50248,7 +49625,7 @@ CB
 CB
 CB
 xb
-BG
+aA
 aA
 oV
 CB
@@ -50370,7 +49747,7 @@ za
 hK
 hK
 sI
-uy
+aA
 aA
 oV
 xs
@@ -50492,7 +49869,7 @@ hK
 hK
 zS
 Ko
-si
+aA
 aA
 oV
 qO
@@ -50614,7 +49991,7 @@ zS
 CB
 zS
 ks
-du
+aA
 aA
 oV
 xs
@@ -52834,7 +52211,7 @@ rN
 tU
 Ir
 CB
-lA
+OV
 zS
 za
 ot
@@ -53323,7 +52700,7 @@ yu
 bS
 PY
 dE
-Gl
+lP
 lP
 ot
 az
@@ -53568,7 +52945,7 @@ sX
 Zl
 Zl
 aA
-wD
+aA
 kn
 kn
 kn
@@ -53655,7 +53032,7 @@ az
 az
 az
 az
-VP
+IM
 aA
 aA
 aA
@@ -53684,7 +53061,7 @@ NY
 NY
 NY
 ak
-ru
+gp
 ul
 jO
 CB
@@ -53806,7 +53183,7 @@ CD
 CD
 XB
 ak
-yv
+EP
 ul
 jO
 CB
@@ -53913,22 +53290,22 @@ zx
 YR
 RN
 aD
-mt
+uC
 YR
-yl
+YR
 EX
 CD
 nA
 CD
-yl
+YR
 mx
-jM
+uC
 fN
 YR
 YR
 HG
 NY
-yv
+pE
 ul
 jO
 CB
@@ -54032,21 +53409,21 @@ aA
 CC
 NY
 xY
-YR
+hj
 YR
 uC
 uC
 YR
-FZ
+Wb
 YR
 YR
 YR
-tL
+zj
 vz
 YR
 uC
 RN
-YR
+hj
 fN
 HG
 NY
@@ -54410,7 +53787,7 @@ uC
 uC
 uC
 uC
-jM
+uC
 pj
 YR
 vz
@@ -54509,10 +53886,10 @@ az
 Az
 Az
 ot
-jb
+yn
 Fa
 Fa
-ey
+yn
 ot
 rm
 xZ
@@ -54523,16 +53900,16 @@ uC
 uC
 uC
 uC
-uC
+nm
 uC
 vs
-vD
-uC
-uC
-vD
 vs
 uC
 uC
+vs
+vs
+uC
+nm
 uC
 uC
 uC
@@ -54764,7 +54141,7 @@ cr
 aA
 ak
 ak
-aH
+FZ
 YR
 uC
 Xu
@@ -54779,7 +54156,7 @@ gj
 Rl
 uC
 RN
-rB
+vz
 ak
 ak
 RK
@@ -54808,7 +54185,7 @@ HW
 ot
 mG
 Zq
-zN
+xr
 Qp
 rd
 rd
@@ -54930,7 +54307,7 @@ HW
 kn
 Ch
 Qi
-WG
+xr
 Qp
 rd
 rd
@@ -54997,10 +54374,10 @@ az
 Az
 Az
 ot
-jb
+yn
 Fa
 Fa
-ey
+yn
 ot
 kI
 CB
@@ -55256,7 +54633,7 @@ uC
 uC
 uC
 Xu
-Hx
+uC
 gm
 Ga
 Ga
@@ -55277,14 +54654,14 @@ QY
 lX
 lX
 lX
-vB
+QY
 lX
 lX
 lX
 lX
 lX
 lX
-vB
+QY
 lX
 lX
 lX
@@ -55485,10 +54862,10 @@ az
 Az
 Az
 ot
-jb
+yn
 Fa
 Fa
-ey
+yn
 ot
 kI
 CB
@@ -55735,12 +55112,12 @@ Fa
 yn
 On
 aA
-VC
+QB
 Ea
 aA
 ak
 ak
-qV
+mx
 YR
 zd
 Xu
@@ -55755,7 +55132,7 @@ gj
 Rl
 uC
 FZ
-rB
+vz
 ak
 ak
 oe
@@ -55973,10 +55350,10 @@ az
 Az
 Az
 ot
-jb
+yn
 Fa
 Fa
-ey
+yn
 ot
 CB
 WE
@@ -55987,16 +55364,16 @@ uC
 uC
 uC
 uC
-uC
+nm
 uC
 sP
-hH
-uC
-uC
-hH
 sP
 uC
 uC
+sP
+sP
+uC
+nm
 uC
 uC
 uC
@@ -56118,7 +55495,7 @@ uC
 uC
 uC
 uC
-jM
+uC
 vz
 YR
 YR
@@ -56246,7 +55623,7 @@ nZ
 pj
 Xq
 NY
-IM
+yv
 ul
 jO
 CB
@@ -56368,7 +55745,7 @@ YR
 tL
 HG
 NY
-uR
+yv
 ul
 jO
 CB
@@ -56490,7 +55867,7 @@ YR
 aD
 HG
 NY
-LY
+yv
 ul
 jO
 CB
@@ -56597,22 +55974,22 @@ zx
 YR
 RN
 FZ
-mt
+uC
 YR
-ac
+vz
 AS
 UF
 AS
 AS
-ac
+vz
 aD
-jM
+uC
 YR
 RN
 YR
 DY
 NY
-Vq
+yv
 ul
 jO
 CB
@@ -56734,7 +56111,7 @@ YR
 mx
 HG
 ak
-EP
+yv
 ul
 jO
 CB
@@ -56827,7 +56204,7 @@ az
 az
 az
 az
-VP
+IM
 aA
 aA
 aA
@@ -56950,7 +56327,7 @@ LN
 LN
 az
 kn
-lY
+aA
 aA
 aA
 aA
@@ -56970,7 +56347,7 @@ aA
 aA
 aA
 aA
-SX
+aA
 Zt
 aA
 Zt
@@ -56984,7 +56361,7 @@ sX
 mp
 mp
 aA
-jm
+aA
 kn
 kn
 kn
@@ -57227,7 +56604,7 @@ Pq
 aA
 Km
 Sm
-Gl
+lP
 lP
 kn
 az
@@ -57266,7 +56643,7 @@ VK
 rd
 DE
 zD
-AT
+MX
 MX
 zD
 Fq
@@ -57369,7 +56746,7 @@ DE
 Az
 az
 az
-Qi
+Eg
 xr
 Qp
 AD
@@ -57388,7 +56765,7 @@ VK
 rd
 DE
 zD
-EV
+MX
 MX
 zD
 Fq
@@ -57471,7 +56848,7 @@ mj
 ZK
 Rd
 Rd
-Rd
+pu
 CH
 kn
 az
@@ -57490,9 +56867,9 @@ DE
 DE
 Az
 az
-az
 Qi
-xr
+wn
+Qp
 Qp
 Fp
 xM
@@ -57587,7 +56964,7 @@ ng
 ng
 ng
 sX
-jd
+du
 pu
 Nu
 jr
@@ -57612,9 +56989,9 @@ DE
 DE
 Az
 az
-az
 Qi
-xr
+HL
+Qp
 fI
 AD
 vh
@@ -57632,7 +57009,7 @@ VK
 rd
 DE
 zD
-AT
+EV
 MX
 zD
 Fq
@@ -57715,7 +57092,7 @@ aU
 pu
 pu
 pu
-pu
+mH
 To
 kn
 az
@@ -57734,9 +57111,9 @@ DE
 DE
 Az
 az
-az
 Qi
-xr
+GC
+Qp
 Qp
 AD
 wb
@@ -57834,11 +57211,11 @@ sX
 kn
 VB
 zD
-MT
+jM
 zD
 MT
 zD
-MT
+Ym
 kn
 az
 Az
@@ -57857,7 +57234,7 @@ DE
 Az
 az
 az
-Qi
+Zq
 xr
 Qp
 AD
@@ -58565,7 +57942,7 @@ ng
 sX
 kn
 vi
-yJ
+Qz
 yJ
 yJ
 yJ
@@ -58692,7 +58069,7 @@ Sa
 yJ
 Sa
 Sa
-Dd
+QV
 kn
 az
 Az
@@ -59174,13 +58551,13 @@ ng
 ng
 sX
 kn
-HL
-lP
+RM
+sM
 lP
 GG
 eU
-Zz
-DU
+pw
+QV
 kn
 az
 Az
@@ -59292,8 +58669,8 @@ jw
 ng
 ng
 VX
-ng
-ng
+ck
+aA
 sX
 kn
 kn
@@ -59414,8 +58791,8 @@ jw
 ng
 pD
 ng
-ng
-ng
+OI
+aA
 sX
 Zl
 Gn
@@ -59536,8 +58913,8 @@ zs
 ng
 ng
 ng
-ng
-ng
+nW
+aA
 sX
 QY
 QY
@@ -59885,7 +59262,7 @@ rm
 wZ
 rm
 qW
-VC
+QB
 Pq
 rm
 rm
@@ -60392,7 +59769,7 @@ jw
 jw
 ym
 ng
-NW
+sX
 QY
 HD
 HD
@@ -62450,7 +61827,7 @@ aA
 yc
 vr
 pV
-oD
+pV
 pV
 RA
 Ie
@@ -64662,7 +64039,7 @@ aA
 aA
 aA
 aA
-gp
+WR
 ot
 YH
 YH
@@ -66762,9 +66139,9 @@ Fq
 zD
 Qb
 Va
-ea
+MF
 Cq
-Vo
+Cq
 zD
 DE
 rd
@@ -67252,7 +66629,7 @@ KM
 HS
 wW
 MF
-GC
+MF
 zD
 DE
 rd
@@ -67617,7 +66994,7 @@ Fq
 zD
 Hv
 nh
-eK
+oF
 zD
 zD
 DE
@@ -77211,7 +76588,7 @@ TP
 Wq
 Iz
 Sr
-Sr
+wD
 Sr
 Ye
 eO
@@ -77330,7 +76707,7 @@ cD
 cD
 cD
 TP
-Sr
+wD
 Iz
 TU
 TU
@@ -77580,7 +76957,7 @@ Iz
 Iz
 Iz
 Iz
-Sr
+wD
 CA
 eO
 cD
@@ -77818,11 +77195,11 @@ cD
 cD
 cD
 TP
-Sr
+wD
 Iz
 tq
 Iz
-ct
+Iz
 Iz
 Iz
 Iz
@@ -77949,7 +77326,7 @@ zp
 Iz
 Iz
 Iz
-Sr
+wD
 CA
 eO
 cD
@@ -78066,7 +77443,7 @@ sU
 Iz
 Iz
 Yr
-Sr
+wD
 zp
 Iz
 tq
@@ -78306,7 +77683,7 @@ Iz
 cD
 cD
 TP
-Sr
+wD
 Iz
 Iz
 Yr
@@ -78692,8 +78069,8 @@ gH
 gH
 gH
 kn
-HF
-FF
+lX
+lX
 kn
 cD
 cD
@@ -78794,11 +78171,11 @@ Iz
 cD
 cD
 TP
-Sr
+wD
 Iz
 Iz
 Iz
-Sr
+wD
 CA
 eO
 cD
@@ -79038,7 +78415,7 @@ Iz
 cD
 cD
 TP
-nI
+Iz
 Iz
 tq
 Iz
@@ -79286,7 +78663,7 @@ KR
 pC
 Iz
 Iz
-Sr
+wD
 CA
 eO
 cD
@@ -80382,7 +79759,7 @@ cD
 cD
 cD
 kn
-HF
+lX
 lX
 Mb
 NB
@@ -80400,7 +79777,7 @@ NB
 NB
 NB
 kn
-HF
+lX
 lX
 Hc
 cD
@@ -82700,8 +82077,8 @@ cD
 cD
 cD
 kn
-HF
-FF
+lX
+lX
 kn
 cD
 cD
@@ -82718,8 +82095,8 @@ cD
 cD
 cD
 kn
-HF
-FF
+lX
+lX
 kn
 cD
 cD
@@ -84533,7 +83910,7 @@ to
 CC
 ot
 mY
-Lf
+fQ
 Lf
 Wi
 JY
@@ -84779,7 +84156,7 @@ ot
 Zp
 Lf
 ak
-gf
+Wi
 JY
 ux
 lr
@@ -85022,7 +84399,7 @@ aA
 IC
 JY
 JY
-GU
+JY
 JY
 JY
 JY
@@ -85147,14 +84524,14 @@ cS
 cS
 hP
 JY
-Bg
+bQ
 hv
 Qc
 UA
 hv
 Qc
 UA
-Bg
+bQ
 EA
 fE
 cS
@@ -85265,7 +84642,7 @@ to
 aA
 kn
 kn
-Xx
+Lf
 Lf
 Wi
 EA
@@ -85280,10 +84657,10 @@ fw
 EA
 UV
 Lf
-xS
+Lf
 kn
 kn
-gr
+aA
 fF
 eO
 cD
@@ -85892,7 +85269,7 @@ fE
 cS
 ms
 ot
-wy
+yv
 aA
 fF
 Zv
@@ -86014,7 +85391,7 @@ UV
 Lf
 iF
 ot
-aR
+yv
 aA
 fF
 eO
@@ -86136,7 +85513,7 @@ UV
 Lf
 iF
 ot
-MS
+yv
 aA
 fF
 eO
@@ -86241,7 +85618,7 @@ to
 aA
 kn
 kn
-Xx
+Lf
 Lf
 Wi
 EA
@@ -86256,7 +85633,7 @@ HK
 EA
 UV
 Lf
-xS
+Lf
 kn
 kn
 aA
@@ -86731,7 +86108,7 @@ ot
 Zp
 Lf
 ak
-gf
+Wi
 EA
 UV
 Lf
@@ -86743,7 +86120,7 @@ Lf
 Wi
 EA
 UV
-Lf
+tN
 Lf
 iF
 ot
@@ -86858,7 +86235,7 @@ EA
 UV
 Lf
 Lf
-Lf
+tN
 Lf
 Lf
 Lf
@@ -86973,7 +86350,7 @@ to
 CC
 ot
 mY
-Lf
+tN
 Lf
 Wi
 EA
@@ -87100,12 +86477,12 @@ Lf
 Wi
 EA
 UV
-pZ
+Lf
 cW
 cW
 cW
 cW
-pZ
+Lf
 Wi
 EA
 UV
@@ -88461,7 +87838,7 @@ ar
 Tf
 IE
 fe
-nW
+fe
 kn
 tV
 tV
@@ -88582,7 +87959,7 @@ lE
 ar
 Tf
 tf
-JW
+tf
 lB
 ot
 tV
@@ -88948,7 +88325,7 @@ lE
 ar
 eg
 aX
-cn
+aX
 fj
 ot
 tV
@@ -89071,7 +88448,7 @@ TF
 TR
 ar
 gu
-QM
+gu
 kn
 tV
 tV
@@ -89552,7 +88929,7 @@ cD
 TP
 lX
 lX
-wD
+aA
 Zt
 Zt
 wM
@@ -90143,8 +89520,8 @@ cD
 cD
 cD
 kn
-HF
-FF
+lX
+lX
 kn
 cD
 cD
@@ -90160,8 +89537,8 @@ cD
 cD
 cD
 kn
-HF
-FF
+lX
+lX
 kn
 cD
 cD
@@ -92238,13 +91615,13 @@ lX
 lX
 ot
 Sm
-OR
-Do
-kt
-CK
 We
 Do
-nm
+kt
+Sm
+We
+Do
+kt
 Sm
 kn
 tV
@@ -92492,7 +91869,7 @@ aQ
 aQ
 aQ
 aQ
-il
+oB
 kn
 tV
 tV
@@ -92725,7 +92102,7 @@ TP
 lX
 lX
 kn
-Jo
+Ak
 lP
 lP
 lP
@@ -92946,7 +92323,7 @@ cD
 cD
 cD
 TP
-kj
+Up
 kj
 Iz
 lX
@@ -93346,7 +92723,7 @@ lP
 lP
 lP
 oK
-il
+oB
 kn
 tV
 tV
@@ -93701,7 +93078,7 @@ TP
 lX
 lX
 kn
-Jo
+Ak
 lP
 lP
 lP
@@ -93800,7 +93177,7 @@ cD
 cD
 cD
 TP
-kj
+Up
 kj
 Iz
 lX
@@ -94322,7 +93699,7 @@ lP
 lP
 lP
 oK
-il
+oB
 kn
 tV
 tV
@@ -94677,7 +94054,7 @@ TP
 lX
 lX
 kn
-Jo
+Ak
 lP
 lP
 lP
@@ -94776,7 +94153,7 @@ cD
 cD
 cD
 TP
-kj
+Up
 kj
 Iz
 lX
@@ -95176,7 +94553,7 @@ xf
 yD
 xf
 xf
-il
+oB
 kn
 tV
 tV
