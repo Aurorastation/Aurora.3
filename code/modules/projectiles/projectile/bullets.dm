@@ -694,8 +694,9 @@
 	damage = 15
 	armor_penetration = 5
 	agony = 25
+	speed = 3.0 // lower velocity
 
-/obj/projectile/bullet/smart_smg/radioactive/on_hit(atom/target, blocked, def_zone)
+/obj/projectile/bullet/smart_pistol/radioactive/on_hit(atom/target, blocked, def_zone)
 	. = ..()
 	var/mob/living/M = target
 	if(ishuman(target))
@@ -711,9 +712,21 @@
 	homing_turn_speed = 60
 	speed = 2.5
 
+/obj/projectile/bullet/smart_carbine/fire(angle, atom/direct_target)
+	var/atom/target = direct_target || original
+	if(target)
+		set_homing_target(target)
+	return ..()
+
 /obj/projectile/bullet/smart_scout_rifle
 	name = "large micromissile"
-	damage = 45
-	armor_penetration = 15
+	damage = 35
+	armor_penetration = 30
 	homing_turn_speed = 60
 	speed = 3.0
+
+/obj/projectile/bullet/smart_scout_rifle/fire(angle, atom/direct_target)
+	var/atom/target = direct_target || original
+	if(target)
+		set_homing_target(target)
+	return ..()
