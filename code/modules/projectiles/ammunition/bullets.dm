@@ -591,8 +591,6 @@
 	caliber = "12mm missile"
 	projectile_type	= /obj/projectile/bullet/smartmicromissile
 
-/obj/item/ammo_casing/smartmicromissile/incendiary
-	projectile_type	= /obj/projectile/bullet/smartmicromissile/incendiary
+/obj/item/ammo_casing/smartmicromissile/radioactive
+	projectile_type	= /obj/projectile/bullet/smartmicromissile/radioactive
 
-/obj/item/ammo_casing/smartmicromissile/tracking
-	projectile_type	= /obj/projectile/bullet/smartmicromissile/tracking

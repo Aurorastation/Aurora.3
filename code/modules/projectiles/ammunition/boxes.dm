@@ -828,11 +828,8 @@ If nothing is chosen, reload sounds revert to the default, which is metal_slide_
 	ammo_type = /obj/item/ammo_casing/smartmicromissile
 	max_ammo = 20
 
-/obj/item/ammo_magazine/smart_smg/incendiary
-	name = "12mm micromissile magazine (incendiary)"
-	ammo_type = /obj/item/ammo_casing/smartmicromissile/incendiary
+/obj/item/ammo_magazine/smart_smg/radioactive
+	name = "12mm micromissile magazine (radioactive)"
+	ammo_type = /obj/item/ammo_casing/smartmicromissile/radioactive
 
-/obj/item/ammo_magazine/smart_smg/tracking
-	name = "12mm micromissile magazine (tracker)"
-	ammo_type = /obj/item/ammo_casing/smartmicromissile/tracking
 

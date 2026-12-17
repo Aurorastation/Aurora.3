@@ -677,7 +677,8 @@
 	name = "micromissile"
 	damage = 30
 	armor_penetration = 15
-	homing_turn_speed = 8
+	homing_turn_speed = 45
+	speed = 2.0 // higher is slower
 
 /obj/projectile/bullet/smartmicromissile/fire(angle, atom/direct_target)
 	var/atom/target = direct_target || original
@@ -685,22 +686,18 @@
 		set_homing_target(target)
 	return ..()
 
-/obj/projectile/bullet/smartmicromissile/incendiary
-	damage = 20
-	armor_penetration = 0
-	incinerate = 4
-
-/obj/projectile/bullet/smartmicromissile/tracking
+/obj/projectile/bullet/smartmicromissile/radioactive
 	damage = 15
 	armor_penetration = 15
-	embed_chance = 60
-	shrapnel_type = /obj/item/implant/tracking
 
-/obj/projectile/bullet/smartmicromissile/tracking/do_embed(obj/item/organ/external/organ, datum/wound/supplied_wound)
-	. = ..(organ, supplied_wound)
-	if(.)
-		var/obj/item/implant/tracking/T = .
-		T.implanted = TRUE
-		T.imp_in = organ.owner
-		T.part = organ
-		LAZYADD(organ.implants, T)
+/obj/projectile/bullet/smartmicromissile/radioactive/on_hit(atom/target, blocked, def_zone)
+	. = ..()
+	var/mob/living/M = target
+	if(ishuman(target))
+		var/mob/living/carbon/human/H = M
+		H.apply_damage(rand(50,80), DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED)
+	else
+		return 1
+/obj/projectile/bullet/smartmicromissile/flash
+	damage = 15
+	armor_penetration = 15
