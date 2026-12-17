@@ -218,7 +218,7 @@ GUEST_BAN
 # FORUMURL http://example.com
 
 ## HTTPS URL prefix allowed for character portrait images. Direct image URLs must be beneath this directory.
-CHARACTER_PORTRAIT_IMAGE_URL_PREFIX https://forums.aurorastation.org/uploads/
+# CHARACTER_PORTRAIT_IMAGE_URL_PREFIX http://example.com/uploads/
 
 ## The passphrase for the forums
 # FORUM_PASSPHRASE

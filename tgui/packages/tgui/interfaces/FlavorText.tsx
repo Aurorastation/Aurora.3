@@ -44,38 +44,42 @@ const FlavorTextBody = ({ text }: { text?: string }) =>
 
 export const FlavorText = (props) => {
   const { data } = useBackend<FlavorTextData>();
+  const hasPortrait = !!data.portrait_url?.trim();
+  const hasOocNotes = !!data.ooc_flavor_text?.trim();
 
   return (
     <Window>
       <Window.Content>
         <Stack fill>
-          <Stack.Item basis="320px" shrink={0}>
-            <Stack vertical fill>
-              <Stack.Item>
-                <Section title="Character Artwork">
-                  {data.portrait_url ? (
-                    <img
-                      alt="Character artwork"
-                      src={data.portrait_url}
-                      style={{
-                        display: 'block',
-                        margin: '0 auto',
-                        maxHeight: '300px',
-                        maxWidth: '100%',
-                      }}
-                    />
-                  ) : (
-                    <Box color="label">No artwork provided.</Box>
-                  )}
-                </Section>
-              </Stack.Item>
-              <Stack.Item grow>
-                <Section title="OOC Notes" fill scrollable>
-                  <FlavorTextBody text={data.ooc_flavor_text} />
-                </Section>
-              </Stack.Item>
-            </Stack>
-          </Stack.Item>
+          {(hasPortrait || hasOocNotes) && (
+            <Stack.Item basis="320px" shrink={0}>
+              <Stack vertical fill>
+                {hasPortrait && (
+                  <Stack.Item>
+                    <Section title="Character Artwork">
+                      <img
+                        alt="Character artwork"
+                        src={data.portrait_url}
+                        style={{
+                          display: 'block',
+                          margin: '0 auto',
+                          maxHeight: '300px',
+                          maxWidth: '100%',
+                        }}
+                      />
+                    </Section>
+                  </Stack.Item>
+                )}
+                {hasOocNotes && (
+                  <Stack.Item grow>
+                    <Section title="OOC Notes" fill scrollable>
+                      <FlavorTextBody text={data.ooc_flavor_text} />
+                    </Section>
+                  </Stack.Item>
+                )}
+              </Stack>
+            </Stack.Item>
+          )}
           <Stack.Item grow>
             <Section title="Flavor Text" fill scrollable>
               <FlavorTextBody text={data.flavor_text} />
