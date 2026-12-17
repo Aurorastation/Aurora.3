@@ -252,6 +252,7 @@
 	if(climbable)
 		structure_shaken()
 	opened = TRUE
+	update_surface_height()
 	dump_contents()
 	update_content_mass()
 	animate_door(FALSE)
@@ -280,6 +281,7 @@
 	if(store_structure)
 		stored_units += store_structure(stored_units)
 	opened = FALSE
+	update_surface_height()
 	animate_door(TRUE)
 	if(double_doors)
 		animate_door_alt(TRUE)
@@ -694,6 +696,19 @@
 			AddOverlays("[icon_door_override ? icon_door : icon_state]_open")
 		if(secure && secure_lights)
 			update_secure_overlays()
+
+	update_emissive_blocker()
+
+/obj/structure/closet/get_generic_emissive_blocker()
+	var/mutable_appearance/blocker = ..()
+	if(!is_animating_door)
+		if(opened)
+			blocker.overlays += emissive_blocker(icon, "[icon_door_override ? icon_door : icon_state]_open")
+		else
+			blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door")
+			if(double_doors)
+				blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door_alt")
+	return blocker
 
 /obj/structure/closet/proc/update_secure_overlays()
 	AddOverlays("[icon_door_overlay]securitypanel")

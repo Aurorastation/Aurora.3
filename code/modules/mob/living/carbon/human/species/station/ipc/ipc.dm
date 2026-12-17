@@ -7,7 +7,7 @@
 	species_height = HEIGHT_CLASS_SHORT
 	height_min = 120
 	height_max = 250
-	age_min = 1
+	age_min = 0 //to allow for "fresh off the line" IPCs.
 	age_max = 60
 	economic_modifier = 6
 	default_genders = list(NEUTER)

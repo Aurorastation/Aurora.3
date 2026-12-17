@@ -14,7 +14,7 @@
 																																				*/
 /singleton/skill/unarmed_combat
 	name = "Unarmed Combat"
-	description = "Unarmed combat represents your training in hand-to-hand combat, or without a weapon. It also influences your ability to resist actions like disarms or martial arts. " \
+	description = "\[PHYSICAL SKILL\] Unarmed combat represents your training in hand-to-hand combat, or without a weapon. It also influences your ability to resist actions like disarms or martial arts. " \
 		+ "Higher ranks in Unarmed Combat provide bonuses when attacking with your fists, as well as bonuses to defending against others unarmed attacks and disarms."
 	maximum_level = SKILL_LEVEL_TRAINED
 	skill_level_descriptions = alist(
@@ -33,15 +33,17 @@
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_MELEE
 	required = TRUE
+	skill_flags = SKILL_FLAG_PHYSICAL // Unarmed combat experience is based on your form and physical capability in close quarters
 	component_type = UNARMED_COMBAT_SKILL_COMPONENT
 
 /// Currently just a simple percent modifier to melee weapon damage. -20% at rank 1, -10% at rank 2, 0% at rank 3, +10% at rank 4.
 /singleton/skill/armed_combat
 	name = "Armed Combat"
-	description = "Armed Combat influences your effectiveness when fighting with any melee weapon. Having low ranks in this skill slightly decreases damage dealt with melee weapons, while higher ranks can slightly increase it."
+	description = "\[PHYSICAL SKILL\] Armed Combat influences your effectiveness when fighting with any melee weapon. Having low ranks in this skill slightly decreases damage dealt with melee weapons, while higher ranks can slightly increase it."
 	maximum_level = SKILL_LEVEL_TRAINED
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_MELEE
+	skill_flags = SKILL_FLAG_PHYSICAL // Armed combat experience also based on form and physical capability
 	component_type = ARMED_COMBAT_SKILL_COMPONENT
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have no training or experience with armed combat.<br>" \
@@ -54,11 +56,12 @@
 
 /singleton/skill/firearms
 	name = "Firearms"
-	description = "Firearms represents your training in using all forms of ranged weapons. Having a high rank in in this skill provides bonuses to accuracy when shooting."
+	description = "\[PHYSICAL SKILL\] Firearms represents your training in using all forms of ranged weapons. Having a high rank in in this skill provides bonuses to accuracy when shooting."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_RANGED
 	required = TRUE
+	skill_flags = SKILL_FLAG_PHYSICAL // Steadiness and accuracy are mostly about your physical form handling a gun
 	component_type = FIREARMS_SKILL_COMPONENT
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have little-to-no knowledge of how firearms work at all, getting unsteadied and inaccurate quickly.<br>" \
@@ -74,7 +77,7 @@
 			+ " - You staying still for 1 second after entering a tile with a gun in your active hand stabilizes it for two penalty-free shots.<br>" \
 			+ " - You can fire <b>five normal shots</b> before becoming unsteadied for <b>2.5 seconds</b>, where non-stabilized shots all have penalties.<br>" \
 			+ " - You have a <b>15% chance</b> of fumbling to find and switch the safety, toggle firing mode, or use a scope.<br>" \
-			+ " - You're warmed up for <b>15 minutes</b> after firing 18 shots, gaining a <b>55% chance</b> of firing penalty-free and +3 morale points. This can stack a second time for a <b>65% chance</b>, double the duration, and <b>+5</b> morale points.<br>",
+			+ " - You're warmed up for <b>15 minutes</b> after firing 18 shots, gaining a <b>55% chance</b> of firing penalty-free and +3 morale points. This can stack a second time for no fumbling, a <b>65% chance</b>, double the duration, and <b>+5</b> morale points.<br>",
 		SKILL_LEVEL_TRAINED = "You have both training and actual experience with firearms. Equivalent to a few years of experience in roles such as military, police, or armed security.<br>" \
 			+ " - You suffer no skill penalties to firearms use and cannot get unsteadied.<br>" \
 			+ " - You're warmed up for <b>20 minutes</b> after firing 18 shots, gaining +3 morale points. This can stack a second time for double the duration and <b>+6</b> morale points.",
@@ -86,7 +89,7 @@
 
 /singleton/skill/leadership
 	name = "Leadership"
-	description = "Leadership represents a characters skill with inspiring others. Having ranks in this skill grants access to the \"Deliver Speech\" action. Which can be used to give a morale modifier either in an area, or to a single person. " \
+	description = "\[MENTAL SKILL\] Leadership represents a characters skill with inspiring others. Having ranks in this skill grants access to the \"Deliver Speech\" action. Which can be used to give a morale modifier either in an area, or to a single person. " \
 		+ "Additional ranks increase the morale modifier provided."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/combat
@@ -109,15 +112,16 @@
 	name = "Tenacity"
 	/// Alternate displayed name when configuring an IPC character.
 	var/ipc_name = "Fault-Tolerant Architecture"
-	description = "Tenacity represents a character's \"Will to Live\". It affects a character's ability to cling to life when in critical condition, effectively allowing them to live for a little bit longer before medics can reach them. " \
+	description = "\[PHYSICAL SKILL\] Tenacity represents a character's \"Will to Live\". It affects a character's ability to cling to life when in critical condition, effectively allowing them to live for a little bit longer before medics can reach them. " \
 		+ "It does not affect a character's overall toughness and difficulty to take down in a fight, only how much time they have to be saved when they do go down.<br>" \
 		+ "This skill does nothing for organic characters that do not have a heart."
 	/// Alternate general description displayed when configuring an IPC character.
-	var/ipc_description = "Fault-Tolerant Architecture represents a synthetic's fault-tolerance and redundancy protocols. It affects a chassis's ability to resist cascading internal failures when critically damaged, effectively allowing it to remain recoverable for a little bit longer before machinists can reach it. " \
+	var/ipc_description = "\[PHYSICAL SKILL\] Fault-Tolerant Architecture represents a synthetic's fault-tolerance and redundancy protocols. It affects a chassis's ability to resist cascading internal failures when critically damaged, effectively allowing it to remain recoverable for a little bit longer before machinists can reach it. " \
 		+ "It does not affect a character's external armor or difficulty to take down in a fight, only how resilient their internal components are to cascading failure."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_SUPPORT
+	skill_flags = SKILL_FLAG_PHYSICAL // Described as "will to live", but really is physical endurance
 	component_type = TENACITY_SKILL_COMPONENT
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have no modifiers from Tenacity.",
