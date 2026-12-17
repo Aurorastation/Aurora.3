@@ -1711,7 +1711,7 @@
 /area/botanical_garden/building/ice_rink)
 "hz" = (
 /obj/effect/landmark/minimap_poi{
-	name = "[Staff Only]"
+	name = "\[Staff Only]"
 	},
 /obj/structure/machinery/light,
 /turf/simulated/floor/tiled,
