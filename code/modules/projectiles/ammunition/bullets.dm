@@ -583,14 +583,32 @@
 	max_stack = 7
 
 // EE smart gun ammo
-/obj/item/ammo_casing/smartmicromissile
-	name = "micromissile sleeve"
+/obj/item/ammo_casing/smart_pistol
+	name = "small micromissile sleeve"
 	desc = "A 12mm micromissile sleeve."
 	icon = 'icons/obj/terminator.dmi' // placeholder
 	icon_state = "flechette_casing" // placeholder
 	caliber = "12mm missile"
-	projectile_type	= /obj/projectile/bullet/smartmicromissile
+	projectile_type	= /obj/projectile/bullet/smart_pistol
 
-/obj/item/ammo_casing/smartmicromissile/radioactive
-	projectile_type	= /obj/projectile/bullet/smartmicromissile/radioactive
+/obj/item/ammo_casing/smart_pistol/radioactive
+	projectile_type	= /obj/projectile/bullet/smart_pistol/radioactive
 
+/obj/item/ammo_casing/smart_pistol/ltl
+	projectile_type	= /obj/projectile/bullet/smart_pistol/ltl
+
+/obj/item/ammo_casing/smart_carbine
+	name = "micromissile sleeve"
+	desc = "A 18mm micromissile sleeve."
+	icon = 'icons/obj/terminator.dmi' // placeholder
+	icon_state = "flechette_casing" // placeholder
+	caliber = "18mm missile"
+	projectile_type	= /obj/projectile/bullet/smart_carbine
+
+/obj/item/ammo_casing/smart_scout_rifle
+	name = "large micromissile sleeve"
+	desc = "A 30mm micromissile sleeve."
+	icon = 'icons/obj/terminator.dmi' // placeholder
+	icon_state = "flechette_casing" // placeholder
+	caliber = "30mm missile"
+	projectile_type	= /obj/projectile/bullet/smart_scout_rifle

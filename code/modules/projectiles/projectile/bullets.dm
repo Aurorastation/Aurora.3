@@ -673,24 +673,29 @@
 		P.fire()
 
 // EE Smart Projectiles
-/obj/projectile/bullet/smartmicromissile
-	name = "micromissile"
+/obj/projectile/bullet/smart_pistol
+	name = "small micromissile"
 	damage = 30
 	armor_penetration = 15
-	homing_turn_speed = 45
+	homing_turn_speed = 60
 	speed = 2.0 // higher is slower
 
-/obj/projectile/bullet/smartmicromissile/fire(angle, atom/direct_target)
+/obj/projectile/bullet/smart_pistol/fire(angle, atom/direct_target)
 	var/atom/target = direct_target || original
 	if(target)
 		set_homing_target(target)
 	return ..()
 
-/obj/projectile/bullet/smartmicromissile/radioactive
+/obj/projectile/bullet/smart_pistol/radioactive
 	damage = 15
 	armor_penetration = 15
 
-/obj/projectile/bullet/smartmicromissile/radioactive/on_hit(atom/target, blocked, def_zone)
+/obj/projectile/bullet/smart_pistol/ltl
+	damage = 15
+	armor_penetration = 5
+	agony = 25
+
+/obj/projectile/bullet/smart_smg/radioactive/on_hit(atom/target, blocked, def_zone)
 	. = ..()
 	var/mob/living/M = target
 	if(ishuman(target))
@@ -698,6 +703,17 @@
 		H.apply_damage(rand(50,80), DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED)
 	else
 		return 1
-/obj/projectile/bullet/smartmicromissile/flash
-	damage = 15
+
+/obj/projectile/bullet/smart_carbine
+	name = "micromissile"
+	damage = 30
+	armor_penetration = 25
+	homing_turn_speed = 60
+	speed = 2.5
+
+/obj/projectile/bullet/smart_scout_rifle
+	name = "large micromissile"
+	damage = 45
 	armor_penetration = 15
+	homing_turn_speed = 60
+	speed = 3.0

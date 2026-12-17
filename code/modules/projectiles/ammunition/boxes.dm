@@ -819,17 +819,49 @@ If nothing is chosen, reload sounds revert to the default, which is metal_slide_
 	max_ammo = 20
 
 // EE Smart Gun Magazines
-/obj/item/ammo_magazine/smart_smg
-	name = "12mm micromissile magazine"
+/obj/item/ammo_magazine/smart_pistol
+	name = "12mm micromissile pistol magazine"
 	icon = 'icons/obj/terminator.dmi' //placeholder
 	icon_state = "flechette" //placeholder
 	caliber = "12mm missile"
 	mag_type = MAGAZINE
-	ammo_type = /obj/item/ammo_casing/smartmicromissile
-	max_ammo = 20
+	ammo_type = /obj/item/ammo_casing/smart_pistol
+	max_ammo = 12
+
+/obj/item/ammo_magazine/smart_pistol/ltl
+	ammo_type = /obj/item/ammo_casing/smart_pistol/ltl
+
+/obj/item/ammo_magazine/smart_smg
+	name = "12mm micromissile smg magazine"
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "12mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_pistol
+	max_ammo = 25
 
 /obj/item/ammo_magazine/smart_smg/radioactive
-	name = "12mm micromissile magazine (radioactive)"
-	ammo_type = /obj/item/ammo_casing/smartmicromissile/radioactive
+	name = "12mm micromissile smg magazine (radioactive)"
+	ammo_type = /obj/item/ammo_casing/smart_pistol/radioactive
 
+/obj/item/ammo_magazine/smart_smg/ltl
+	name = "12mm micromissile smg magazine (radioactive)"
+	ammo_type = /obj/item/ammo_casing/smart_pistol/ltl
 
+/obj/item/ammo_magazine/smart_carbine
+	name = "18mm micromissile magazine"
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "18mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_carbine
+	max_ammo = 18
+
+/obj/item/ammo_magazine/smart_scout_rifle
+	name = "30mm micromissile magazine"
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "30mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_scout_rifle
+	max_ammo = 8
