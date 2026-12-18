@@ -966,12 +966,6 @@ default behaviour is:
 	to_chat(src, SPAN_NOTICE("Remember to stay in character for a mob of this type!"))
 	return 1
 
-// This is complete shitcode, but unless you want to go reworking the human/carbon/living init order to make Initialize calls happen in order,
-// this is the cross we have to bear.
-/mob/living/New()
-	AddComponent(/datum/component/attributes, attributes)
-	return ..()
-
 /mob/living/Initialize()
 	. = ..()
 	add_to_target_grid()
