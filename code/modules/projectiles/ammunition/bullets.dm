@@ -581,3 +581,29 @@
 	caliber = "5.8mm"
 	projectile_type = /obj/projectile/bullet/rifle/a556
 	max_stack = 7
+
+// EE smart gun ammo
+/obj/item/ammo_casing/smart_pistol
+	name = "small micromissile sleeve"
+	desc = "A 12mm micromissile sleeve."
+	icon = 'icons/obj/terminator.dmi' // placeholder
+	icon_state = "flechette_casing" // placeholder
+	caliber = "12mm missile"
+	projectile_type	= /obj/projectile/bullet/smart_pistol
+
+/obj/item/ammo_casing/smart_pistol/radioactive
+	projectile_type	= /obj/projectile/bullet/smart_pistol/radioactive
+
+/obj/item/ammo_casing/smart_pistol/low_velocity
+	projectile_type	= /obj/projectile/bullet/smart_pistol/low_velocity
+
+/obj/item/ammo_casing/smart_carbine
+	name = "micromissile sleeve"
+	desc = "A 18mm micromissile sleeve."
+	icon = 'icons/obj/terminator.dmi' // placeholder
+	icon_state = "flechette_casing" // placeholder
+	caliber = "18mm missile"
+	projectile_type	= /obj/projectile/bullet/smart_carbine
+
+/obj/item/ammo_casing/smart_carbine/low_velocity
+	projectile_type = /obj/projectile/bullet/smart_carbine/low_velocity

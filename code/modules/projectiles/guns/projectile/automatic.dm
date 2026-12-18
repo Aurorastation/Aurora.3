@@ -1067,3 +1067,105 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 /obj/item/gun/projectile/automatic/tempestsmg/update_icon()
 	..()
 	icon_state = (ammo_magazine)? "tempestsmg" : "tempestsmg-empty"
+
+// EE Smart Guns
+// EE smart pistol
+/obj/item/gun/projectile/automatic/smart_pistol
+	name = "\improper EE-58 smart pistol"
+	desc = "A smart pistol designed by Einstein Engines, with inbuilt IFF and guidance systems which pilot micromissile projectiles."
+	desc_extended = "The EE-58, or Neutrino, smart gun is a miniaturised micromissile launcher in a pistol-style frame. It is the staple of Einstein Engines' firearms \
+	line, used by high-end corporate security and law enforcement around the Spur, where its guided micromissile munitions ensure accurate fire and \
+	minimal collateral. Its high-tech systems and ammunition make it a more expensive option though, and so it has carved out its own niche alongside \
+	Zavodskoi's more conventional armaments."
+
+	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
+	icon_state = "wt550" //placeholder
+	item_state = "wt550" //placeholder
+
+	w_class = WEIGHT_CLASS_NORMAL
+	caliber = "12mm missile"
+
+	origin_tech = list(TECH_COMBAT = 7, TECH_MATERIAL = 4, TECH_ILLEGAL = 1) // illegal because einstein engines -> incentivises 'reverse-engineering' them
+	slot_flags = SLOT_BELT
+
+	ammo_type = /obj/item/ammo_casing/smart_pistol
+	fire_sound = 'sound/weapons/gunshot/gunshot_pistol.ogg'
+	load_method = MAGAZINE
+
+	magazine_type = /obj/item/ammo_magazine/smart_pistol
+	allowed_magazines = list(/obj/item/ammo_magazine/smart_pistol)
+
+	can_suppress = FALSE
+
+	firemodes = list(
+		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_SMG),
+		list(mode_name="2-round bursts", can_autofire=0, burst=2, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
+		)
+
+/obj/item/gun/projectile/automatic/smart_smg
+	name = "\improper EE-64M smart submachine gun"
+	desc = "A smart SMG designed by Einstein Engines, with inbuilt IFF and guidance systems which pilot micromissile projectiles. It looks as much like a weapon as it does a science tool."
+	desc_extended = "The EE-64M, or Whirlwind, smart gun is a micromissile launcher in a submachinegun-style frame. It is the staple of Einstein Engines' firearms \
+	line, used by high-end corporate security and law enforcement around the Spur, where its guided micromissile munitions ensure accurate fire and \
+	minimal collateral. Its high-tech systems and ammunition make it a more expensive option though, and so it has carved out its own niche alongside \
+	Zavodskoi's more conventional armaments."
+
+	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
+	icon_state = "wt550" //placeholder
+	item_state = "wt550" //placeholder
+
+	w_class = WEIGHT_CLASS_NORMAL
+	caliber = "12mm missile"
+
+	origin_tech = list(TECH_COMBAT = 7, TECH_MATERIAL = 4, TECH_ILLEGAL = 1)
+	slot_flags = SLOT_BELT
+
+	ammo_type = /obj/item/ammo_casing/smart_pistol
+	fire_sound = 'sound/weapons/gunshot/gunshot_pistol.ogg'
+	load_method = MAGAZINE
+
+	magazine_type = /obj/item/ammo_magazine/smart_smg
+	allowed_magazines = list(/obj/item/ammo_magazine/smart_smg)
+
+	can_suppress = FALSE
+
+	firemodes = list(
+		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_SMG),
+		list(mode_name="2-round bursts", can_autofire=0, burst=2, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
+		list(mode_name="short bursts",   can_autofire=0, burst=4, burst_accuracy=list(1,0,,-1,-1), dispersion=list(5, 10, 15, 20))
+		)
+
+/obj/item/gun/projectile/automatic/smart_carbine
+	name = "\improper EE-66C smart carbine"
+	desc = "A smart rifle designed by Einstein Engines, with inbuilt IFF and guidance systems which pilot micromissile projectiles. It looks as much like a weapon as it does a science tool."
+	desc_extended = "The EE-66C, or Cascade, smart gun is a micromissile launcher in a carbine-style frame. It is employed by high-end \
+	heavy corporate security and police tactical units, where accurate fire and minimal collateral are paramount. \
+	Its advanced target acquisition systems and guided munitions make it incredibly costly - each shot sets a department down a thousand \
+	credits, and so every single one must count."
+
+	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
+	icon_state = "wt550" //placeholder
+	item_state = "wt550" //placeholder
+
+	w_class = WEIGHT_CLASS_BULKY
+	caliber = "18mm missile"
+
+	origin_tech = list(TECH_COMBAT = 7, TECH_MATERIAL = 4, TECH_ILLEGAL = 1)
+	slot_flags = SLOT_BACK
+
+	ammo_type = /obj/item/ammo_casing/smart_carbine
+	fire_sound = 'sound/weapons/gunshot/gunshot_pistol.ogg'
+	load_method = MAGAZINE
+
+	magazine_type = /obj/item/ammo_magazine/smart_carbine
+	allowed_magazines = list(/obj/item/ammo_magazine/smart_carbine)
+
+	is_wieldable = TRUE
+	can_suppress = FALSE
+	force = 15
+
+	firemodes = list(
+		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_HEAVY),
+		list(mode_name="2-round bursts", can_autofire=0, burst=2, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
+		list(mode_name="short bursts",   can_autofire=0, burst=4, burst_accuracy=list(1,0,,-1,-1), dispersion=list(5, 10, 15, 20))
+		)
