@@ -145,6 +145,32 @@
 	/// As above, but with req_one_access. Note that only one of these lists should ever be set.
 	var/list/req_one_access_by_level
 
+/obj/structure/machinery/door/airlock/proc/link_action(mob/user)
+	var/obj/item/multitool/MT = user.get_active_hand()
+	if(isrobot(user))
+		var/mob/living/silicon/robot/R = user
+		MT = R.return_multitool()
+
+	if(!MT)
+		to_chat(user, SPAN_WARNING("You need a multitool!"))
+		return
+
+	var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+	if(!istype(AC))
+		to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+		return
+
+	var/selection = tgui_alert(user, "Select the airlock group for this airlock.", "Airlock Group", list("Cancel", "Exterior", "Interior"))
+	if(!selection || selection == "Cancel")
+		return
+
+	balloon_alert(user, "airlock linked")
+	set_frequency(AC.frequency)
+	if(selection == "Interior")
+		id_tag = "[AC.id_tag]_door_interior"
+	else
+		id_tag = "[AC.id_tag]_door_exterior"
+
 /obj/structure/machinery/door/airlock/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Airlocks separate ship/station compartments safely by providing airtight seals between them."

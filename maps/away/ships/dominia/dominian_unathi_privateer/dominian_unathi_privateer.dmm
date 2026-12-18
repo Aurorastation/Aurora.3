@@ -490,6 +490,26 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/eva)
+"dN" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/obj/structure/machinery/door/airlock/external{
+	dir = 4
+	},
+/obj/structure/machinery/access_button{
+	dir = 8;
+	pixel_x = 12;
+	pixel_y = 28
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "dO" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -768,6 +788,14 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/gun)
+"fQ" = (
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "fY" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/red{
 	dir = 1
@@ -987,6 +1015,19 @@
 "hF" = (
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/porthall)
+"hJ" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden,
+/obj/structure/machinery/door/airlock/external{
+	dir = 4
+	},
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "hM" = (
 /obj/structure/cable/green{
 	d1 = 4;
@@ -1113,6 +1154,17 @@
 /obj/effect/floor_decal/corner/orange/diagonal,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi)
+"iJ" = (
+/obj/structure/machinery/light{
+	dir = 1
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "iK" = (
 /obj/structure/machinery/light{
 	dir = 1
@@ -3149,6 +3201,23 @@
 /obj/structure/lattice,
 /turf/template_noop,
 /area/space)
+"wo" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 4
+	},
+/obj/structure/machinery/access_button{
+	dir = 4;
+	pixel_x = -12;
+	pixel_y = 28
+	},
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "wp" = (
 /obj/effect/floor_decal/corner/orange{
 	dir = 9
@@ -3553,6 +3622,18 @@
 /obj/structure/machinery/door/window,
 /turf/simulated/floor/tiled/white,
 /area/ship/dominian_unathi/toilet)
+"zt" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 4
+	},
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "zA" = (
 /obj/structure/bed,
 /obj/structure/curtain/open/bed,
@@ -4737,6 +4818,17 @@
 "Ge" = (
 /turf/simulated/floor/carpet/orange,
 /area/ship/dominian_unathi/captain)
+"Gf" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
+/area/ship/dominian_unathi/starboardthrust)
 "Gk" = (
 /turf/simulated/wall/shuttle/space_ship,
 /area/ship/dominian_unathi/pods)
@@ -6201,8 +6293,25 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_unathi/bridgefoyer)
 "Rd" = (
-/obj/effect/map_effect/airlock/e_to_w/long/square,
-/turf/simulated/wall/shuttle/space_ship,
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 4
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 1;
+	pixel_x = 6;
+	pixel_y = 28
+	},
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
+	pixel_y = 28;
+	pixel_x = -6
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_kazhkz_5";
+	name = "airlock_kazhkz_5";
+	frequency = 2222
+	},
+/turf/simulated/floor/plating,
 /area/ship/dominian_unathi/starboardthrust)
 "Rf" = (
 /obj/effect/floor_decal/industrial/outline/grey,
@@ -7406,7 +7515,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	pixel_y = 12;
+	pixel_y = 12
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
@@ -7543,7 +7652,7 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -24;
-	pixel_y = -21;
+	pixel_y = -21
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	landmark_tag = "nav_dominian_unathi_dock";
@@ -18258,9 +18367,9 @@ Wf
 Wf
 wg
 vg
-GR
-GR
-Rd
+wo
+zt
+vg
 RY
 HU
 qq
@@ -18420,8 +18529,8 @@ Wf
 wg
 wg
 vg
-GR
-GR
+iJ
+fQ
 vg
 RY
 HU
@@ -18582,8 +18691,8 @@ Wf
 wg
 vg
 vg
-GR
-GR
+Rd
+Gf
 vg
 vg
 vg
@@ -18744,8 +18853,8 @@ Wf
 wg
 vg
 qG
-GR
-GR
+dN
+hJ
 qG
 nZ
 tw
