@@ -155,7 +155,8 @@
 
 	check_warmup_expiry(defender)
 	var/obj/item/parry_weapon = null
-	for(var/obj/item/held in list(defender.get_active_hand(), defender.get_inactive_hand()))
+	var/list/held_items = list(defender.get_active_hand()) + defender.get_inactive_held_items()
+	for(var/obj/item/held in held_items)
 		if(istype(held) && held.force > 0 && !istype(held, /obj/item/gun) && !istype(held, /obj/item/grab))
 			parry_weapon = held
 			break
@@ -204,7 +205,8 @@
 	if(skill_level >= skill_diff_reference && owner.a_intent == I_DISARM && ishuman(target) && target != owner)
 		if(istype(weapon) && weapon.force >= 5 && !istype(weapon, /obj/item/gun) && world.time >= next_disarm_strike)
 			var/mob/living/carbon/human/H = target
-			var/obj/item/target_held = H.get_active_hand() || H.get_inactive_hand()
+			var/list/inactive_held = H.get_inactive_held_items()
+			var/obj/item/target_held = H.get_active_hand() || (length(inactive_held) ? inactive_held[1] : null)
 			var/strike_chance = disarm_strike_base_chance + (skill_level - skill_diff_reference) * 15
 			if(target_held && !istype(target_held, /obj/item/grab) && prob(strike_chance))
 				next_disarm_strike = world.time + disarm_strike_cooldown
