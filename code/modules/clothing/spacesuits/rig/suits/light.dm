@@ -340,6 +340,7 @@
 
 /obj/item/rig/light/offworlder/advanced/idris
 	icon = 'icons/obj/item/clothing/rig/advanced_ess-idris.dmi'
+
 /obj/item/rig/light/offworlder/advanced/nt
 	icon = 'icons/obj/item/clothing/rig/advanced_ess-nt.dmi'
 
