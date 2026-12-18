@@ -232,3 +232,7 @@ ATTRIBUTIONS SECTOR END
 ATTRIBUTIONS SECTION START
 sound/effects/prosthetic_fingersnap.ogg - "Metal Ping1.aif" by timgormly, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ogg preview from https://freesound.org/people/timgormly/sounds/170964/
 ATTRIBUTIONS SECTION END
+
+ATTRIBUTIONS SECTOR START
+sound/effects/speech.ogg -- Typewriters noises by Sebiscuit3 -- https://freesound.org/s/720629/ -- License: Creative Commons 0
+ATTRIBUTIONS SECTOR END
