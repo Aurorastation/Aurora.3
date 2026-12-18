@@ -188766,12 +188766,6 @@
 /obj/effect/map_effect/marker/access/req_all/ai_upload,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/ai/upload)
-"xWA" = (
-/obj/structure/machinery/light{
-	dir = 1
-	},
-/turf/simulated/wall,
-/area/horizon/maintenance/deck_3/auxatmos)
 "xWE" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 1
@@ -363099,7 +363093,7 @@ jCj
 jCj
 jCj
 jCj
-xWA
+jCj
 jCj
 dlo
 pmE
