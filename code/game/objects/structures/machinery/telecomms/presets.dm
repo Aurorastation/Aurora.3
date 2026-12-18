@@ -242,7 +242,7 @@
 
 /obj/structure/machinery/telecomms/server/presets/common
 	id = "Common Server"
-	freq_listening = list(PUB_FREQ, AI_FREQ, ENT_FREQ, MED_I_FREQ, SEC_I_FREQ, HAIL_FREQ) // AI Private, Common, and Dept. Intercoms
+	freq_listening = list(PUB_FREQ, AI_FREQ, ENT_FREQ, HAIL_FREQ) // AI Private, Common, Entertainment, and Hailing.
 	autolinkers = list("common")
 
 // "Unused" channels, AKA all others.
@@ -253,7 +253,7 @@
 
 /obj/structure/machinery/telecomms/server/presets/unused/New()
 	for(var/i = PUBLIC_LOW_FREQ, i < PUBLIC_HIGH_FREQ, i += 2)
-		if(i == AI_FREQ || i == PUB_FREQ || i == ENT_FREQ || i == MED_I_FREQ || i == SEC_I_FREQ || i == HAIL_FREQ)
+		if(i == AI_FREQ || i == PUB_FREQ || i == ENT_FREQ || i == HAIL_FREQ)
 			continue
 		freq_listening |= i
 	..()
