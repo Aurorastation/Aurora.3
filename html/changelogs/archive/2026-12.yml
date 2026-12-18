@@ -638,6 +638,13 @@
   - qol: The full firearms refreshed warmup chat notification only appears once for
       the warmup, to avoid spam for high firing-rate guns.
 2026-12-18:
+  Fenodyree:
+  - bugfix: Fixes plate carriers getting their electrical resistance from the carrier,
+      not it's plates.
+  - bugfix: Fixes arm and leg guards not insulating against electric shocks.
+  - bugfix: Fixes harmbatons stunning in one hit. Now any clothes are enough to prevent
+      harmbatons instantly stunning you.
+  - bugfix: Fixes bullet casings getting contaminated by phoron and chlorine.
   GeneralCamo:
   - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
       fortification types.
@@ -651,3 +658,12 @@
   - refactor: Separated barricade sprites into individual icon files.
   - rscadd: You can now make and throw snowballs, and compact them into compacted
       snowballs.
+  TheGreyWolf:
+  - bugfix: The Horizon can no longer steal important lore moons.
+  - bugfix: IPC endoskeleton EMP damage is now applied once per pulse rather than
+      once per machine organ.
+  - balance: Standard and advanced IPC surge protectors now start with five charges
+      and regenerate one charge every five and two minutes respectively.
+  - rscadd: A full tube of regular nanopaste can recharge an installed IPC surge protector
+      with two or fewer charges to five charges.
+  - qol: IPC Internal Diagnostics now displays surge protection charges.
