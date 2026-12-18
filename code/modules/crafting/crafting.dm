@@ -34,8 +34,12 @@
 		var/datum/crafting_recipe/recipe = new recipe_type
 		register_recipe(recipe)
 
-	register_stack_recipes(GLOB.rod_recipes, /obj/item/stack/rods)
-	register_stack_recipes(GLOB.wax_recipes, /obj/item/stack/wax)
+	for(var/datum/crafting_recipe/recipe as anything in crafting_definitions(/datum/crafting_recipe))
+		register_recipe(recipe)
+	var/list/definitions = crafting_definitions()
+	for(var/ingredient in definitions)
+		if(ispath(ingredient, /obj/item/stack))
+			register_stack_recipes(definitions[ingredient], ingredient)
 	// Only materials that actually exist as sheets. Use the material, not the
 	// concrete stack type, so /ten, /full and synthesizers share the same recipes.
 	var/list/seen = list(MATERIAL_WET_LEATHER)
@@ -48,25 +52,14 @@
 		if(!material)
 			continue
 		register_stack_recipes(material.get_recipes(), material_type)
-		if(material.rod_product)
-			register_recipe(new /datum/crafting_recipe("Reinforced [material.display_name]", material.rod_product, list((material_type) = 1, /obj/item/stack/rods = 1)))
-		if(material.wire_product)
-			register_recipe(new /datum/crafting_recipe("Wired [material.display_name]", material.wire_product, list((material_type) = 1, /obj/item/stack/cable_coil = 5)))
 
 	build_descriptions()
 
 /datum/component/personal_crafting/proc/register_stack_recipes(list/recipes, ingredient)
-	for(var/entry in recipes)
-		if(istype(entry, /datum/stack_recipe_list))
-			var/datum/stack_recipe_list/sublist = entry
-			register_stack_recipes(sublist.recipes, ingredient)
-		else if(istype(entry, /datum/stack_recipe))
-			var/datum/stack_recipe/stack = entry
-			var/datum/crafting_recipe/recipe = new(stack.title, stack.result_type, list((ingredient) = stack.req_amount))
-			recipe.stack = stack
-			recipe.tool = stack.required_tool
-			recipe.time = stack.time
-			register_recipe(recipe)
+	for(var/datum/stack_recipe/stack as anything in recipes)
+		var/datum/crafting_recipe/recipe = new(stack.title, stack.result_type, list((ingredient) = stack.req_amount), stack.required_tool, stack.time)
+		recipe.stack = stack
+		register_recipe(recipe)
 
 /datum/component/personal_crafting/proc/register_recipe(datum/crafting_recipe/recipe)
 	var/id = "[length(catalog) + 1]"

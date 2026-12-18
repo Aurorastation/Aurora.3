@@ -1,4 +1,6 @@
 /obj/item/key
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
+	STACK_RECIPE(key, MATERIAL_STEEL, "key", 1, time = 10, on_floor = TRUE, required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "key"
 	desc = "Used to unlock things."
 	icon = 'icons/obj/items.dmi'

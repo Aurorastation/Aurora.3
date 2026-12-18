@@ -1,6 +1,7 @@
 // This is the base type that handles everything. Subtypes can be easily created by tweaking variables in this file to your liking.
 
 /obj/item/modular_computer
+	crafting_category = CRAFTING_CATEGORY_MACHINES_DEVICES
 	name = "Modular Computer"
 	desc = DESC_PARENT
 	maxhealth = OBJECT_HEALTH_MEDIUM

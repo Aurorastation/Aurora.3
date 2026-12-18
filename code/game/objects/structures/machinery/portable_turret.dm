@@ -863,6 +863,8 @@
 */
 
 /obj/structure/machinery/porta_turret_construct
+	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
+	STACK_RECIPE(light_turret_frame, MATERIAL_STEEL, "light turret frame", 5, time = 25, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "turret frame"
 	icon = 'icons/obj/turrets.dmi'
 	icon_state = "turret_frame_0_0"
@@ -875,6 +877,7 @@
 	var/obj/item/gun/energy/E = null
 
 /obj/structure/machinery/porta_turret_construct/dark
+	STACK_RECIPE(dark_turret_frame, MATERIAL_STEEL, "dark turret frame", 5, time = 25, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "turret_frame_0_1"
 	case_sprite_set = 1
 

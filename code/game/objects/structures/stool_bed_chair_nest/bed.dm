@@ -16,6 +16,8 @@
 #define CACHE_TYPE_SPECIAL "special" // Currently being used for shuttle chair special buckles.
 
 /obj/structure/bed
+	crafting_category = CRAFTING_CATEGORY_FURNITURE
+	STACK_RECIPE(bed, CRAFTING_STRUCTURAL, "bed", one_per_turf = TRUE, on_floor = TRUE, required_tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "bed"
 	desc = "This is used to lie in, sleep in or strap on."
 	icon = 'icons/obj/structure/beds.dmi'

@@ -133,6 +133,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 	body_parts_covered = HEAD|FACE|EYES
 
 /obj/item/clothing/head/cardborg
+	STACK_RECIPE(cardborg_helmet, MATERIAL_CARDBOARD, "cardborg helmet", required_tool = CRAFTING_TOOL_SHARP)
 	name = "cardborg helmet"
 	desc = "A helmet made out of a box."
 	default_material = MATERIAL_CARDBOARD
@@ -399,6 +400,28 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 	body_parts_covered = 0
 	drop_sound = 'sound/items/drop/herb.ogg'
 	pickup_sound = 'sound/items/pickup/herb.ogg'
+
+/datum/crafting_recipe/crown
+	result = /obj/item/clothing/head/lavender_crown
+	title = "Flower crown"
+	requirements = list(/obj/item/woodcirclet = 1, /obj/item/seeds = 1)
+
+/datum/crafting_recipe/crown/describe_requirements()
+	return "1 × wood circlet, 1 × flower seed packet"
+
+/datum/crafting_recipe/crown/matches(obj/item/item, key)
+	if(key == /obj/item/seeds)
+		var/obj/item/seeds/seeds = item
+		return istype(seeds) && istype(seeds.seed, /datum/seed/flower)
+	return ..()
+
+/datum/crafting_recipe/crown/make_item(mob/living/user, list/parts)
+	var/obj/item/seeds/seeds = parts[2]
+	if(istype(seeds.seed, /datum/seed/flower/poppy))
+		return new /obj/item/clothing/head/poppy_crown(user.loc)
+	if(istype(seeds.seed, /datum/seed/flower/sunflower))
+		return new /obj/item/clothing/head/sunflower_crown(user.loc)
+	return new result(user.loc)
 
 /obj/item/clothing/head/poppy_crown
 	name = "poppy crown"

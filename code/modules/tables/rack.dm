@@ -1,4 +1,6 @@
 /obj/structure/table/rack
+	crafting_category = CRAFTING_CATEGORY_STORAGE
+	STACK_RECIPE(plastic_rack, MATERIAL_PLASTIC, "plastic rack", time = 5, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH)
 	name = "rack"
 	desc = "Different from the Middle Ages version."
 	icon = 'icons/obj/structure/tables/table.dmi'
@@ -32,11 +34,13 @@
 	no_cargo = TRUE
 
 /obj/structure/table/rack/clothing
+	STACK_RECIPE(clothing_rack, MATERIAL_PLASTIC, "clothing rack", time = 5, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH)
 	name = "clothing rack"
 	desc = "A mighty rack, suitable for grabbing and pushing. It's quite mobile."
 	icon_state = "clothes_rack"
 
 /obj/structure/table/rack/retail_shelf
+	STACK_RECIPE(retail_shelf, MATERIAL_PLASTIC, "retail shelf", time = 5, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH)
 	name = "retail shelves"
 	desc = "A large, assorted shelf with many platforms for setting things upon."
 	icon_state = "shelf"

@@ -1,5 +1,6 @@
 /// Stacked resources. They use a material datum for a lot of inherited values.
 /obj/item/stack/material
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
 	force = 11
 	throwforce = 5
 	w_class = WEIGHT_CLASS_NORMAL
@@ -364,6 +365,7 @@
 	update_icon()
 
 /obj/item/stack/material/steel
+	CRAFTING_RECIPE(sheet, "Steel sheet", list(/obj/item/stack/rods = 2), tool = /obj/item/weldingtool)
 	name = "steel"
 	icon_state = "sheet-metal"
 	default_type = MATERIAL_STEEL

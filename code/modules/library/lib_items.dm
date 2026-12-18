@@ -12,6 +12,8 @@
  */
 
 /obj/structure/bookcase
+	crafting_category = CRAFTING_CATEGORY_STORAGE
+	STACK_RECIPE(book_shelf, MATERIAL_WOOD, "book shelf", time = 15, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_HAMMER)
 	name = "bookcase"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book-0"

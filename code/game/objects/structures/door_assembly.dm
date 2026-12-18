@@ -3,6 +3,7 @@
 #define STATE_ELECTRONICS_INSTALLED 2
 
 /obj/structure/door_assembly
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
 	name = "airlock assembly"
 	desc = "An airlock assembly."
 	icon = 'icons/obj/doors/basic/single/generic/door.dmi'
@@ -74,35 +75,42 @@
 	return ..()
 
 /obj/structure/door_assembly/door_assembly_generic
+	STACK_RECIPE(generic_airlock_assembly, MATERIAL_STEEL, "generic airlock assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	base_name = "airlock"
 	airlock_type = /obj/structure/machinery/door/airlock
 	glass_type = /obj/structure/machinery/door/airlock/glass
 
 /obj/structure/door_assembly/door_assembly_mai
+	STACK_RECIPE(maintenance_airlock_assembly, MATERIAL_STEEL, "maintenance airlock assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	base_name = "maintenance airlock"
 	airlock_type = /obj/structure/machinery/door/airlock/maintenance
 
 /obj/structure/door_assembly/door_assembly_ext
+	STACK_RECIPE(external_airlock_assembly, MATERIAL_STEEL, "external airlock assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	base_name = "external airlock"
 	icon = 'icons/obj/doors/basic/single/external/door.dmi'
 	airlock_type = /obj/structure/machinery/door/airlock/external
 
 /obj/structure/door_assembly/door_assembly_hatch
+	STACK_RECIPE(airtight_hatch_assembly, MATERIAL_STEEL, "airtight hatch assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	base_name = "airtight hatch"
 	icon = 'icons/obj/doors/basic/single/external/door.dmi'
 	airlock_type = /obj/structure/machinery/door/airlock/hatch
 
 /obj/structure/door_assembly/door_assembly_mhatch
+	STACK_RECIPE(maintenance_hatch_assembly, MATERIAL_STEEL, "maintenance hatch assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	base_name = "maintenance hatch"
 	icon = 'icons/obj/doors/basic/single/hatch/door.dmi'
 	airlock_type = /obj/structure/machinery/door/airlock/maintenance_hatch
 
 /obj/structure/door_assembly/door_assembly_highsecurity
+	STACK_RECIPE(high_security_airlock_assembly, MATERIAL_STEEL, "high security airlock assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	base_name = "high security airlock"
 	icon = 'icons/obj/doors/basic/single/secure/door.dmi'
 	airlock_type = /obj/structure/machinery/door/airlock/highsecurity
 
 /obj/structure/door_assembly/multi_tile
+	STACK_RECIPE(multi_tile_airlock_assembly, MATERIAL_STEEL, "multi-tile airlock assembly", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon = 'icons/obj/doors/basic/double/generic/door.dmi'
 	dir = EAST
 	pixel_x = -32

@@ -1,4 +1,5 @@
 /obj/item/clothing/shoes/sandals
+	STACK_RECIPE(wooden_sandals, MATERIAL_WOOD, "wooden sandals", 1, required_tool = CRAFTING_TOOL_BLADE)
 	desc = "A pair of rather plain wooden sandals."
 	name = "sandals"
 	icon = 'icons/obj/item/clothing/shoes/sandals.dmi'

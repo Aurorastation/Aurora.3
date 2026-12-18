@@ -1,4 +1,5 @@
 /obj/item/handcuffs
+	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
 	name = "handcuffs"
 	desc = "Use this to keep prisoners in line."
 	gender = PLURAL
@@ -158,6 +159,21 @@
 	contained_sprite = TRUE
 	build_from_parts = TRUE
 	worn_overlay = "end"
+
+/datum/crafting_recipe/restraints
+	result = /obj/item/handcuffs/cable
+	title = "Cable restraints"
+	requirements = list(/obj/item/stack/cable_coil = 15)
+	time = 15 SECONDS
+
+/datum/crafting_recipe/restraints/blocked(mob/living/user)
+	if(!ishuman(user))
+		return "Requires human hands"
+
+/datum/crafting_recipe/restraints/make_item(mob/living/user, list/parts)
+	var/obj/item/stack/cable_coil/coil = parts[1]
+	playsound(user.loc, 'sound/weapons/cablecuff.ogg', 30, TRUE, -2)
+	return new result(user.loc, coil.color)
 
 /obj/item/handcuffs/cable/Initialize(mapload, new_color)
 	. = ..()

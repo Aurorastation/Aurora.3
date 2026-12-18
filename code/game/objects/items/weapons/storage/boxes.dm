@@ -169,10 +169,12 @@
 	max_storage_space = DEFAULT_LARGEBOX_STORAGE
 
 /obj/item/storage/box/blank
+	STACK_RECIPE(box, MATERIAL_CARDBOARD, "box", 1)
 	label = null
 	illustration = null
 
 /obj/item/storage/box/large/blank
+	STACK_RECIPE(large_box, MATERIAL_CARDBOARD, "large box", 2)
 	label = null
 	illustration = null
 
@@ -1548,6 +1550,7 @@
 	starts_with = list(/obj/item/folder/sec = 5)
 
 /obj/item/storage/box/unique/papersack
+	STACK_RECIPE(papersack, MATERIAL_CARDBOARD, "papersack", 1)
 	name = "paper sack"
 	desc = "A sack neatly crafted out of paper."
 	icon = 'icons/obj/storage/paperbag.dmi'

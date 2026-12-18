@@ -1,4 +1,6 @@
 /obj/item/beehive_assembly
+	crafting_category = CRAFTING_CATEGORY_FARMING
+	STACK_RECIPE(beehive_assembly, MATERIAL_WOOD, "beehive assembly", 4, required_tool = TOOL_HAMMER)
 	name = "beehive assembly"
 	desc = "Contains everything you need to build a beehive."
 	icon = 'icons/obj/beekeeping.dmi'

@@ -1,4 +1,6 @@
 /obj/structure/simple_door
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
+	STACK_RECIPE(door, CRAFTING_STRUCTURAL, "door", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "door"
 	density = 1
 	anchored = 1

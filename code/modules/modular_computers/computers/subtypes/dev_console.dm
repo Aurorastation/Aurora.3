@@ -1,4 +1,5 @@
 /obj/item/modular_computer/console
+	STACK_RECIPE(modular_console_frame, MATERIAL_STEEL, "modular console frame", 20, time = 25, one_per_turf = TRUE, required_tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "console"
 	desc = "A stationary computer."
 	icon = 'icons/obj/modular_computers/modular_console.dmi'

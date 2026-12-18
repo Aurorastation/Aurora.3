@@ -1,4 +1,5 @@
 /obj/structure/railing
+	STACK_RECIPE(railing, CRAFTING_STRUCTURAL, "railing", time = 25, one_per_turf = FALSE, on_floor = TRUE, required_tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "railing"
 	desc = "A simple bar railing designed to protect against careless trespass."
 	icon = 'icons/obj/structure/blocker/railing_basic.dmi'

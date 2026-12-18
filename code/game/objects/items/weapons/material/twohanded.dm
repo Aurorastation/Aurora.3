@@ -17,6 +17,7 @@
  * Twohanded
  */
 /obj/item/material/twohanded
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	w_class = WEIGHT_CLASS_BULKY
 	var/wielded = 0
 	var/force_wielded = 0
@@ -212,6 +213,16 @@
 	var/obj/item/grenade/explosive = null
 	use_material_sound = FALSE
 	worth_multiplier = 7 //blade + stuff
+
+/datum/crafting_recipe/material_part/shard
+	title = "Spear (shard)"
+	requirements = list(/obj/item/material/shard = 1, /obj/item/material/wirerod = 1)
+	result = /obj/item/material/twohanded/spear
+
+/datum/crafting_recipe/material_part/spearhead
+	result = /obj/item/material/twohanded/spear
+	title = "Spear (spearhead)"
+	requirements = list(/obj/item/material/spearhead = 1, /obj/item/material/wirerod = 1)
 
 /obj/item/material/twohanded/spear/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -516,6 +527,11 @@
 	drop_sound = 'sound/items/drop/woodweapon.ogg'
 	pickup_sound = 'sound/items/pickup/woodweapon.ogg'
 	worth_multiplier = 20
+
+/datum/crafting_recipe/material_part/pike
+	title = "Pike"
+	requirements = list(/obj/item/material/spearhead = 1, /obj/item/material/shaft = 1)
+	result = /obj/item/material/twohanded/pike
 
 /obj/item/material/twohanded/pike/halberd
 	icon_state = "halberd0"

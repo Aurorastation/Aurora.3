@@ -22,7 +22,7 @@
 
 /obj/item/stack/material/glass/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	if(material?.rod_product)
+	if(material?.type == MATERIAL_GLASS || material?.type == MATERIAL_GLASS_PHORON)
 		. += "Use the crafting menu to reinforce this glass with a metal rod."
 	var/singleton/flooring/flooring = get_build_flooring()
 	if(flooring?.covers_open_space)
@@ -32,6 +32,7 @@
  * Reinforced glass sheets
  */
 /obj/item/stack/material/glass/reinforced
+	CRAFTING_RECIPE(reinforced, "Reinforced glass", list(MATERIAL_GLASS = 1, /obj/item/stack/rods = 1))
 	name = "reinforced glass"
 	singular_name = "reinforced glass sheet"
 	icon_state = "sheet-rglass"
@@ -41,6 +42,8 @@
  * Wired glass sheets
  */
 /obj/item/stack/material/glass/wired
+	crafting_category = CRAFTING_CATEGORY_FLOORING
+	CRAFTING_RECIPE(wired, "Wired glass", list(MATERIAL_GLASS = 1, /obj/item/stack/cable_coil = 5))
 	name = "wired glass tile"
 	singular_name = "wired glass floor tile"
 	desc = "A glass tile, which is wired, somehow."
@@ -74,6 +77,7 @@
  * Reinforced phoron glass sheets
  */
 /obj/item/stack/material/glass/phoronrglass
+	CRAFTING_RECIPE(phoronrglass, "Reinforced borosilicate glass", list(MATERIAL_GLASS_PHORON = 1, /obj/item/stack/rods = 1))
 	name = "reinforced phoron glass"
 	singular_name = "reinforced phoron glass sheet"
 	icon_state = "sheet-phoronrglass"

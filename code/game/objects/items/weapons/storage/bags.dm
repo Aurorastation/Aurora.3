@@ -102,6 +102,7 @@
 // -----------------------------
 
 /obj/item/storage/bag/plasticbag
+	STACK_RECIPE(plastic_bag, MATERIAL_PLASTIC, "plastic bag", 3, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHARP)
 	name = "plastic bag"
 	desc = "It's a very flimsy, very noisy alternative to a bag."
 	icon_state = "plasticbag"

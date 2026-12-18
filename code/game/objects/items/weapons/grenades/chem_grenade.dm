@@ -1,4 +1,5 @@
 /obj/item/grenade/chem_grenade
+	STACK_RECIPE(grenade_casing, MATERIAL_STEEL, "grenade casing", required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "grenade casing"
 	icon_state = "chemg"
 	item_state = "chemg"

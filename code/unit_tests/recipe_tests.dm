@@ -40,36 +40,36 @@
 
 /datum/unit_test/stack_recipe_cost
 	name = "RECIPES: Stack Recipes"
-	groups = list("generic")
+	groups = list("generic", "crafting")
 
 /datum/unit_test/stack_recipe_cost/start_test()
 	var/tested_count = 0
 	var/error_count = 0
-	var/list/materials = GET_SINGLETON_SUBTYPE_MAP(/singleton/material)
+	var/list/materials = GET_SINGLETON_SUBTYPE_LIST(/singleton/material)
 	for(var/singleton/material/D in materials)
-		var/list/datum/stack_recipe_list/recipe_lists = D.get_recipes()
+		var/list/recipes = D.get_recipes()
 		var/list/temp_matter = D.get_matter()
 		SSmaterials.normalize_material_amounts(temp_matter)
-		for(var/datum/stack_recipe_list/L in recipe_lists)
-			for(var/datum/stack_recipe/R in L.recipes)
-				if(!ispath(R.result_type, /obj/item))
-					continue
-				var/obj/item/I = R.Produce()
-				if(I.matter && I.recyclable) // non-recyclable items can't be exploited
-					tested_count++
-					var/list/product_matter = I.matter.Copy()
-					SSmaterials.normalize_material_amounts(product_matter)
-					for(var/mat in product_matter)
-						if(mat in temp_matter)
-							var/item_matter_value = product_matter[mat] * R.res_amount
-							var/consumed_matter_value = temp_matter[mat] * R.req_amount
-							if(item_matter_value > consumed_matter_value)
-								TEST_FAIL("Recipe '[R.title]' on material '[D.name]' consumes less material '[SSmaterials.material_display_name(mat)]' ([R.req_amount] × [temp_matter[mat]] = [consumed_matter_value]) than the product is worth ([R.res_amount] × [product_matter[mat]] = [item_matter_value]).")
-								error_count++
-						else
-							TEST_WARN("Recipe '[R.title]' on material '[D.name]' creates product with material '[SSmaterials.material_display_name(mat)]', but that material is not required by the recipe.")
-				qdel(I)
+		for(var/datum/stack_recipe/R in recipes)
+			if(!ispath(R.result_type, /obj/item))
+				continue
+			var/obj/item/I = R.Produce()
+			if(I.matter && I.recyclable) // non-recyclable items can't be exploited
+				tested_count++
+				var/list/product_matter = I.matter.Copy()
+				SSmaterials.normalize_material_amounts(product_matter)
+				for(var/mat in product_matter)
+					if(mat in temp_matter)
+						var/item_matter_value = product_matter[mat] * R.res_amount
+						var/consumed_matter_value = temp_matter[mat] * R.req_amount
+						if(item_matter_value > consumed_matter_value)
+							TEST_FAIL("Recipe '[R.title]' on material '[D.name]' consumes less material '[SSmaterials.material_display_name(mat)]' ([R.req_amount] × [temp_matter[mat]] = [consumed_matter_value]) than the product is worth ([R.res_amount] × [product_matter[mat]] = [item_matter_value]).")
+							error_count++
+					else
+						TEST_WARN("Recipe '[R.title]' on material '[D.name]' creates product with material '[SSmaterials.material_display_name(mat)]', but that material is not required by the recipe.")
+			qdel(I)
 
+	TEST_ASSERT(tested_count, "Expected to check recyclable products from material recipes.")
 	if(error_count)
 		TEST_FAIL("[error_count] stack recipe error(s) found. Every stack recipe should cost more than what its product is worth when recycled.")
 	else
@@ -98,6 +98,8 @@
 	var/list/data = menu.ui_data(user)
 	var/list/catalog_data = menu.ui_static_data(user)
 	var/list/listed = list()
+	var/sheet_recipes = 0
+	var/splint_recipes = 0
 	var/snowball_id
 	var/berm_id
 	var/wood_ring_id
@@ -122,6 +124,15 @@
 			var/datum/crafting_recipe/definition = menu.catalog[id]
 			TEST_ASSERT_EQUAL(definition.tool, first_recipe.tool, "Changing the material for [definition.title] must not change the tool.")
 			TEST_ASSERT(group["category"] && group["category"] != "Other", "Missing product category for [definition.title].")
+			if(ispath(definition.result, /obj/item/stack/material/steel))
+				sheet_recipes++
+				TEST_ASSERT_EQUAL(definition.result, /obj/item/stack/material/steel, "Partial and full stacks must not register their own steel recipes.")
+				TEST_ASSERT_EQUAL(definition.requirements[/obj/item/stack/rods], 2, "Steel sheets must cost two rods.")
+				TEST_ASSERT_EQUAL(definition.tool, /obj/item/weldingtool, "Steel sheets require a welder.")
+			if(definition.result == /obj/item/stack/medical/splint/makeshift)
+				splint_recipes++
+				TEST_ASSERT_EQUAL(group["category"], CRAFTING_CATEGORY_MEDICAL, "Makeshift splints inherit the medical stack category.")
+				TEST_ASSERT_EQUAL(definition.tool, /obj/item/tape_roll, "Makeshift splints require tape.")
 			if(definition.result == /obj/item/material/snowball)
 				snowball_id = id
 			if(definition.result == /obj/structure/barricade/snow)
@@ -143,6 +154,8 @@
 				TEST_ASSERT(entry["tool"], "Missing tool label for [definition.title].")
 			if(length(definition.stack?.required_skills_hard))
 				TEST_ASSERT(entry["skills"], "Missing skill requirements for [definition.title].")
+	TEST_ASSERT_EQUAL(sheet_recipes, 1, "Expected a single steel sheet recipe.")
+	TEST_ASSERT_EQUAL(splint_recipes, 1, "Expected a single makeshift splint recipe.")
 	TEST_ASSERT_EQUAL(length(listed), length(menu.catalog), "Grouping must preserve every recipe.")
 	TEST_ASSERT(wood_ring_id && (TOOL_HAMMER in ring_tools) && (CRAFTING_TOOL_BLADE in ring_tools) && (CRAFTING_TOOL_SHARP in ring_tools), "Rings should have separate recipes for hammer, cutting blade and sharp tool.")
 	TEST_ASSERT(snowball_id && berm_id, "Snowballs and snow berms should be listed in Crafting.")
@@ -152,9 +165,12 @@
 	if(!tile.is_fortification_snow())
 		world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = berm_id, "quantity" = 1)))
 		TEST_ASSERT_EQUAL(snow.get_amount(), 5, "A berm on bare flooring must not spend snow.")
+	data = menu.ui_data(user)
+	TEST_ASSERT(data["available"][snowball_id], "A pile of snow within reach should enable the snowball recipe.")
 	world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = snowball_id, "quantity" = 1)))
 	var/obj/item/material/snowball/ball = locate() in tile
-	TEST_ASSERT(ball && snow.get_amount() == 4, "Crafting a snowball should consume one pile of snow.")
+	TEST_ASSERT_EQUAL(snow.get_amount(), 4, "Crafting a snowball should consume one pile of snow.")
+	TEST_ASSERT(ball, "The snowball should appear on the crafting tile.")
 	qdel(ball)
 	qdel(snow)
 	var/rod_id

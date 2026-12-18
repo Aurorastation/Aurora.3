@@ -1,4 +1,5 @@
 /obj/structure/machinery/portable_atmospherics/canister
+	STACK_RECIPE(canister, MATERIAL_STEEL, "canister", 10, time = 15, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "canister"
 	desc = "Holds gas. Has a built-in valve to allow for filling portable tanks."
 	icon = 'icons/obj/atmos.dmi'

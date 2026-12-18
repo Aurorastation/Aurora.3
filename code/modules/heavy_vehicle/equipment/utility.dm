@@ -400,6 +400,8 @@
 				owner.use_cell_power(active_power_use * CELLRATE * 2) //bit more expensive to throw all
 
 /obj/item/material/drill_head
+	crafting_category = CRAFTING_CATEGORY_TOOLS
+	STACK_RECIPE(drill_head, CRAFTING_VERY_HARD, "drill head", 6, time = 20, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	var/durability = 0
 	name = "drill head"
 	desc = "A replaceable drill head usually used in exosuit drills."

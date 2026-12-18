@@ -303,14 +303,3 @@
 		for (var/obj/item/I in O)
 			qdel(I)
 	return O
-
-/*
- * Recipe list datum
- */
-/datum/stack_recipe_list
-	var/title = "ERROR"
-	var/list/recipes = null
-
-/datum/stack_recipe_list/New(new_title, new_recipes)
-	src.title = new_title
-	src.recipes = new_recipes

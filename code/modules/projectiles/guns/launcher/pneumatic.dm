@@ -143,6 +143,7 @@
 //Constructable pneumatic cannon.
 
 /obj/item/cannonframe
+	STACK_RECIPE(cannon_frame, MATERIAL_STEEL, "cannon frame", 10, time = 15, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "pneumatic cannon frame"
 	desc = "A half-finished pneumatic cannon."
 	icon_state = "pneumatic0"
@@ -150,6 +151,40 @@
 	icon = 'icons/obj/weapons.dmi'
 	parent_type = /obj/item/crafting_frame
 	stage_icon_prefix = "pneumatic"
+
+/datum/crafting_recipe/frame/cannonframe_1
+	title = "Pneumatic cannon 1/6 - Fit pipe"
+	stage = 0
+	requirements = list(/obj/item/cannonframe = 1, /obj/item/pipe = 1)
+
+/datum/crafting_recipe/frame/cannonframe_2
+	title = "Pneumatic cannon 2/6 - Weld pipe"
+	stage = 1
+	requirements = list(/obj/item/cannonframe = 1)
+	tool = /obj/item/weldingtool
+
+/datum/crafting_recipe/frame/cannonframe_3
+	title = "Pneumatic cannon 3/6 - Build chassis"
+	stage = 2
+	requirements = list(/obj/item/cannonframe = 1, MATERIAL_STEEL = 5)
+
+/datum/crafting_recipe/frame/cannonframe_4
+	title = "Pneumatic cannon 4/6 - Weld chassis"
+	stage = 3
+	requirements = list(/obj/item/cannonframe = 1)
+	tool = /obj/item/weldingtool
+
+/datum/crafting_recipe/frame/cannonframe_5
+	title = "Pneumatic cannon 5/6 - Fit empty transfer valve"
+	stage = 4
+	requirements = list(/obj/item/cannonframe = 1, /obj/item/transfer_valve = 1)
+
+/datum/crafting_recipe/frame/cannonframe_6
+	title = "Pneumatic cannon 6/6 - Weld valve"
+	stage = 5
+	requirements = list(/obj/item/cannonframe = 1)
+	tool = /obj/item/weldingtool
+	result = /obj/item/gun/launcher/pneumatic
 
 /obj/item/cannonframe/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()

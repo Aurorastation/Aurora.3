@@ -1,4 +1,6 @@
 /obj/item/flame/candle
+	crafting_category = CRAFTING_CATEGORY_LIGHTING
+	STACK_RECIPE(candle, /obj/item/stack/wax, "candle", 1)
 	name = "red candle"
 	desc = "A small pillar candle. Its specially-formulated fuel-oxidizer wax mixture allows continued combustion in airless environments."
 	icon = 'icons/obj/storage/fancy/candle.dmi'

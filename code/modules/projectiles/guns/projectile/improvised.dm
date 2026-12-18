@@ -83,12 +83,41 @@
 // shotgun construction
 
 /obj/item/stock
+	STACK_RECIPE(rifle_stock, MATERIAL_WOOD, "rifle stock", 10, time = 25, required_tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "rifle stock"
 	desc = "A classic rifle stock that doubles as a grip, roughly carved out of wood."
 	icon = 'icons/obj/improvised.dmi'
 	icon_state = "riflestock"
 	parent_type = /obj/item/crafting_frame
 	stage_icon_prefix = "ipistol"
+
+/datum/crafting_recipe/frame/stock_1
+	title = "Improvised handgun 1/4 - Carve grip"
+	stage = 0
+	requirements = list(/obj/item/stock = 1)
+	tool = /obj/item/material/hatchet
+
+/datum/crafting_recipe/frame/stock_2
+	title = "Improvised handgun 2/4 - Fit receiver"
+	stage = 1
+	requirements = list(/obj/item/stock = 1, /obj/item/receivergun = 1)
+
+/datum/crafting_recipe/frame/stock_3
+	title = "Improvised handgun 3/4 - Fit pipe"
+	stage = 2
+	requirements = list(/obj/item/stock = 1, /obj/item/pipe = 1)
+
+/datum/crafting_recipe/frame/stock_4
+	title = "Improvised handgun 4/4 - Shorten barrel"
+	stage = 3
+	requirements = list(/obj/item/stock = 1)
+	tool = /obj/item/weldingtool
+	result = /obj/item/gun/projectile/improvised_handgun
+
+/datum/crafting_recipe/frame/stock_4/make_item(mob/living/user, list/parts)
+	var/obj/item/gun/projectile/improvised_handgun/handgun = ..()
+	handgun.jam_chance = rand(1, 100)
+	return handgun
 
 /obj/item/stock/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -101,12 +130,34 @@
 			. += "It has a pipe installed."
 
 /obj/item/receivergun
+	STACK_RECIPE(firearm_receiver, MATERIAL_STEEL, "firearm receiver", 15, time = 25, required_tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "receiver"
 	desc = "A receiver and trigger assembly for a firearm."
 	icon = 'icons/obj/improvised.dmi'
 	icon_state = "receiver"
 	parent_type = /obj/item/crafting_frame
 	stage_icon_prefix = "ishotgun"
+
+/datum/crafting_recipe/frame/receivergun_1
+	title = "Pipegun 1/4 - Fit pipe"
+	stage = 0
+	requirements = list(/obj/item/receivergun = 1, /obj/item/pipe = 1)
+
+/datum/crafting_recipe/frame/receivergun_2
+	title = "Pipegun 2/4 - Fit stock"
+	stage = 1
+	requirements = list(/obj/item/receivergun = 1, /obj/item/stock = 1)
+
+/datum/crafting_recipe/frame/receivergun_3
+	title = "Pipegun 3/4 - Tape assembly"
+	stage = 2
+	requirements = list(/obj/item/receivergun = 1, /obj/item/tape_roll = 1)
+
+/datum/crafting_recipe/frame/receivergun_4
+	title = "Pipegun 4/4 - Attach sling"
+	stage = 3
+	requirements = list(/obj/item/receivergun = 1, /obj/item/stack/cable_coil = 10)
+	result = /obj/item/gun/projectile/shotgun/pump/rifle/magazine_fed/pipegun
 
 /obj/item/receivergun/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()

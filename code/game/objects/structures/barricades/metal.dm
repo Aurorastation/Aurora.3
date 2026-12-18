@@ -1,4 +1,5 @@
 /obj/structure/barricade/metal
+	STACK_RECIPE(steel_barricade, MATERIAL_STEEL, "steel barricade", time = 10 SECONDS, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	parent_type = /obj/structure/barricade/panel
 	name = "metal barricade"
 	desc = "A sturdy and easily assembled barricade made of metal plates, often used for quick fortifications."

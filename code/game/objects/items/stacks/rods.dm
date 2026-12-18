@@ -1,22 +1,6 @@
-GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
-	new /datum/stack_recipe("grille", /obj/structure/grille, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool),
-	new /datum/stack_recipe("floor-mounted catwalk", /obj/structure/lattice/catwalk/indoor, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
-	new /datum/stack_recipe("smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
-	new /datum/stack_recipe("light smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth/light, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
-	new /datum/stack_recipe("table frame", /obj/structure/table, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
-	new /datum/stack_recipe("crate shelf", /obj/structure/crate_shelf, req_amount = 10, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
-	new /datum/stack_recipe("mine track", /obj/structure/track, 3, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
-	new /datum/stack_recipe("cane", /obj/item/cane, 1, time = 6, required_tool = TOOL_HAMMER),
-	new /datum/stack_recipe("crowbar", /obj/item/crowbar, 1, time = 6, required_tool = TOOL_HAMMER),
-	new /datum/stack_recipe("screwdriver", /obj/item/screwdriver, 1, time = 12, required_tool = TOOL_HAMMER),
-	new /datum/stack_recipe("wrench", /obj/item/wrench, 1, time = 6, required_tool = TOOL_HAMMER),
-	new /datum/stack_recipe("spade", /obj/item/shovel/spade, 2, time = 12, required_tool = TOOL_HAMMER),
-	new /datum/stack_recipe("bolt", /obj/item/arrow, 1, time = 6, required_tool = TOOL_HAMMER),
-	new /datum/stack_recipe("small animal trap", /obj/item/trap/animal, 6, time = 10, required_tool = TOOL_WIRECUTTER),
-	new /datum/stack_recipe("medium animal trap", /obj/item/trap/animal/medium, 12, time = 20, required_tool = TOOL_WIRECUTTER)
-))
-
 /obj/item/stack/rods
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
+	STACK_RECIPE(metal_rod, MATERIAL_STEEL, "metal rod", 1, 2, 60, required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "metal rod"
 	desc = "Some rods. Can be used for building, or something."
 	singular_name = "metal rod"
@@ -64,6 +48,8 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	stacktype = /obj/item/stack/rods
 
 /obj/item/stack/barbed_wire
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
+	STACK_RECIPE(barbed_wire, MATERIAL_STEEL, "barbed wire", 1, 2, 20, required_tool = TOOL_WIRECUTTER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "barbed wire"
 	desc = "A spiky length of wire."
 	icon = 'icons/obj/structure/barricade/misc.dmi'
@@ -85,6 +71,8 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	amount = 50
 
 /obj/item/stack/chainlink_fence
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
+	STACK_RECIPE(rolled_chainlink_fencing, MATERIAL_STEEL, "rolled chainlink fencing", 2, 1, 10, time = 2 SECONDS, required_tool = TOOL_WIRECUTTER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "rolled chainlink fencing"
 	desc = "A rolled section of chainlink fencing, complete with lightweight support posts."
 	icon = 'icons/obj/item/stacks/chainlink.dmi'

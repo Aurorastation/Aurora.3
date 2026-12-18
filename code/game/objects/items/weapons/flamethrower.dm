@@ -1,4 +1,5 @@
 /obj/item/flamethrower
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "flamethrower"
 	desc = "A flamethrower created by modifying a welding tool to fit an external tank."
 	icon = 'icons/obj/item/flamethrower.dmi'
@@ -30,6 +31,28 @@
 	var/max_container = WEIGHT_CLASS_SMALL
 	/// Are we a military-grade flamethrower? If so, accept combat-grade fuels (like napalm) and don't check for a welding tool
 	var/is_military = FALSE
+
+/datum/crafting_recipe/flamethrower
+	result = /obj/item/flamethrower
+	title = "Flamethrower frame"
+	requirements = list(/obj/item/weldingtool = 1, /obj/item/stack/rods = 1)
+
+/datum/crafting_recipe/flamethrower/describe_requirements()
+	return "1 × unsecured welder, 1 × metal rod"
+
+/datum/crafting_recipe/flamethrower/matches(obj/item/item, key)
+	if(key == /obj/item/weldingtool)
+		var/obj/item/weldingtool/welder = item
+		return istype(welder) && !welder.status && !welder.isOn()
+	return ..()
+
+/datum/crafting_recipe/flamethrower/make_item(mob/living/user, list/parts)
+	var/obj/item/weldingtool/welder = parts[1]
+	parts[welder] = 0
+	if(welder.loc == user)
+		user.drop_from_inventory(welder)
+	welder.add_fingerprint(user)
+	return new result(user.loc, welder)
 
 /obj/item/flamethrower/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()

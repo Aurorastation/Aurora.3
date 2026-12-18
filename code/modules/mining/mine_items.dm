@@ -287,6 +287,7 @@
 /*****************************Shovel********************************/
 
 /obj/item/shovel
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "shovel"
 	desc = "A large tool for digging and moving dirt."
 	icon = 'icons/obj/tools.dmi'
@@ -339,6 +340,7 @@
 	return TRUE
 
 /obj/item/shovel/spade
+	STACK_RECIPE(spade, /obj/item/stack/rods, "spade", 2, time = 12, required_tool = TOOL_HAMMER)
 	name = "spade"
 	desc = "A small tool for digging and moving dirt."
 	item_icons = list(
@@ -467,6 +469,7 @@
 // RRF refactored into RFD-M, found in RFD.dm
 
 /obj/structure/track
+	STACK_RECIPE(mine_track, /obj/item/stack/rods, "mine track", 3, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH)
 	name = "mine track"
 	desc = "Just like your grandpappy used to lay 'em in 1862."
 	icon = 'icons/obj/smoothtrack.dmi'

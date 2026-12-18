@@ -106,10 +106,8 @@
 	/// If set, object matter var will be a list containing these values.
 	var/list/composite_material
 
-	/// Placeholder vars for the time being, todo properly integrate windows/light tiles/rods.
+	/// Window types and sheet costs available for this material.
 	var/created_window
-	var/rod_product
-	var/wire_product
 	var/list/window_options = list()
 
 	// Damage values.
@@ -545,11 +543,21 @@
 	destruction_desc = "shatters"
 	window_options = list("One Direction" = 1, "Full Window" = 4)
 	created_window = /obj/structure/window/basic
-	wire_product = /obj/item/stack/material/glass/wired
-	rod_product = /obj/item/stack/material/glass/reinforced
 	golem = SPECIES_GOLEM_GLASS
 	drop_sound = 'sound/items/drop/glass.ogg'
 	pickup_sound = 'sound/items/pickup/glass.ogg'
+
+// Glass uses the same recipe catalog but has special placement and constructor arguments.
+/singleton/material/glass/generate_recipes()
+	for(var/option in window_options)
+		var/path = option == "Windoor" ? /obj/structure/windoor_assembly : created_window
+		var/datum/stack_recipe/window/recipe = new(option == "One Direction" ? "Directional window" : option, path)
+		// Plain panes are placed loose. The windoor also needs its frame assembled.
+		if(path == /obj/structure/windoor_assembly)
+			recipe.required_tool = TOOL_SCREWDRIVER
+		recipe.req_amount = window_options[option]
+		recipe.full_tile = option == "Full Window"
+		recipes += recipe
 
 /singleton/material/glass/wired
 	name = "wired glass"
@@ -567,8 +575,6 @@
 	composite_material = list(MATERIAL_STEEL = 1875, MATERIAL_GLASS = 3750)
 	window_options = list()
 	created_window = null
-	wire_product = null
-	rod_product = null
 
 /singleton/material/glass/reinforced
 	name = "reinforced glass"
@@ -587,8 +593,6 @@
 	composite_material = list(MATERIAL_STEEL = 1875, MATERIAL_GLASS = 3750)
 	window_options = list("One Direction" = 1, "Full Window" = 4, "Windoor" = 5)
 	created_window = /obj/structure/window/reinforced
-	wire_product = null
-	rod_product = null
 
 /singleton/material/glass/phoron
 	name = "borosilicate glass"
@@ -600,8 +604,6 @@
 	icon_colour = "#FC2BC5"
 	stack_origin_tech = list(TECH_MATERIAL = 4)
 	created_window = /obj/structure/window/borosilicate
-	wire_product = null
-	rod_product = /obj/item/stack/material/glass/phoronrglass
 	golem = SPECIES_GOLEM_PHORON
 
 /singleton/material/glass/phoron/reinforced
@@ -614,7 +616,6 @@
 	hardness = 40
 	weight = 30
 	value = 40
-	rod_product = null
 
 /singleton/material/plastic
 	name = "plastic"
@@ -808,6 +809,10 @@
 	sheet_singular_name = "pice"
 	sheet_plural_name = "piles"
 
+/singleton/material/wood/log/generate_recipes()
+	// Unprocessed wood cannot be used as planks.
+	recipes += crafting_definitions(MATERIAL_WOOD_LOG)
+
 /singleton/material/wood/branch
 	name = "branch"
 	stack_type = /obj/item/stack/material/wood/branch
@@ -820,6 +825,10 @@
 	ignition_point = T0C+218
 	sheet_singular_name = "bundle"
 	sheet_plural_name = "bundle"
+
+/singleton/material/wood/branch/generate_recipes()
+	// Unprocessed wood cannot be used as planks.
+	recipes += crafting_definitions(MATERIAL_WOOD_BRANCH)
 
 /singleton/material/rust
 	name = "rust"

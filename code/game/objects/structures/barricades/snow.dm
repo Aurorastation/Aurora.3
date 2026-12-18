@@ -1,4 +1,5 @@
 /obj/structure/barricade/snow
+	STACK_RECIPE(snow_berm, MATERIAL_SNOW, "snow berm", 5, time = 3 SECONDS, on_floor = TRUE)
 	name = "snow berm"
 	desc = "A low mound of compacted snow shaped into a protective wall."
 	icon = 'icons/obj/structure/barricade/snow.dmi'

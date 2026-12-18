@@ -1,4 +1,5 @@
 /obj/item/trap
+	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
 	name = "mechanical trap"
 	desc = "A mechanically activated leg trap. Low-tech, but reliable. Looks like it could really hurt if you set it off."
 	throw_speed = 2
@@ -196,6 +197,11 @@
 	icon_state = "tripwire"
 	color = COLOR_RED
 	layer = UNDERDOOR // so you can't cover it with items
+
+/datum/crafting_recipe/colored_rod/tripwire
+	title = "Tripwire"
+	requirements = list(/obj/item/material/wirerod = 2)
+	result = /obj/item/trap/tripwire
 
 /obj/item/trap/tripwire/Initialize(mapload, var/new_cable_color)
 	. = ..()
@@ -460,6 +466,7 @@
  * Used to catch small animals like rats, lizards, and chicks
  */
 /obj/item/trap/animal
+	STACK_RECIPE(small_animal_trap, /obj/item/stack/rods, "small animal trap", 6, time = 10, required_tool = TOOL_WIRECUTTER)
 	name = "small trap"
 	desc = "A small mechanical trap that's used to catch small animals like rats, lizards, and chicks."
 	icon_state = "small"
@@ -921,6 +928,7 @@
  * Used to catch medium animals like cats, monkeys, nymphs, and wayward maintenance drones
  */
 /obj/item/trap/animal/medium
+	STACK_RECIPE(medium_animal_trap, /obj/item/stack/rods, "medium animal trap", 12, time = 20, required_tool = TOOL_WIRECUTTER)
 	name = "medium trap"
 	desc = "A medium mechanical trap that is used to catch moderately-sized animals like cats, monkeys, nymphs, and wayward maintenance drones."
 	icon_state = "medium"
@@ -1025,6 +1033,8 @@
 	return FALSE
 
 /obj/item/large_trap_foundation
+	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
+	STACK_RECIPE(large_trap_foundation, MATERIAL_STEEL, "large trap foundation", 4, time = 40, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "large trap foundation"
 	desc = "A metal foundation for large trap, it is missing metals rods to hold the prey."
 	icon = 'icons/obj/item/traps/traps.dmi'

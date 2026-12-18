@@ -13,6 +13,7 @@
 	layer = HUD_BASE_LAYER
 
 /obj/item/storage
+	crafting_category = CRAFTING_CATEGORY_STORAGE
 	name = "storage"
 	w_class = WEIGHT_CLASS_NORMAL
 

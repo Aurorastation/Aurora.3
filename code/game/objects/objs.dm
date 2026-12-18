@@ -1,4 +1,6 @@
 /obj
+	/// Crafting menu category inherited by products of this type.
+	var/crafting_category
 	layer = OBJ_LAYER
 	animate_movement = 2
 

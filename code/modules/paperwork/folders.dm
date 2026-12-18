@@ -1,4 +1,6 @@
 /obj/item/folder
+	crafting_category = CRAFTING_CATEGORY_STORAGE
+	STACK_RECIPE(grey_folder, MATERIAL_CARDBOARD, "grey folder", 1)
 	name = "folder"
 	desc = "Holds loose sheets of paper and is a bureaucrat's best friend."
 	icon = 'icons/obj/bureaucracy.dmi'
@@ -22,6 +24,7 @@
 	return ..()
 
 /obj/item/folder/blue
+	STACK_RECIPE(blue_folder, MATERIAL_CARDBOARD, "blue folder", 1)
 	desc = "A blue folder."
 	icon_state = "folder_blue"
 
@@ -30,14 +33,17 @@
 	icon_state = "folder_blue_gold"
 
 /obj/item/folder/red
+	STACK_RECIPE(red_folder, MATERIAL_CARDBOARD, "red folder", 1)
 	desc = "A red folder."
 	icon_state = "folder_red"
 
 /obj/item/folder/yellow
+	STACK_RECIPE(yellow_folder, MATERIAL_CARDBOARD, "yellow folder", 1)
 	desc = "A yellow folder."
 	icon_state = "folder_yellow"
 
 /obj/item/folder/white
+	STACK_RECIPE(white_folder, MATERIAL_CARDBOARD, "white folder", 1)
 	desc = "A white folder."
 	icon_state = "folder_white"
 

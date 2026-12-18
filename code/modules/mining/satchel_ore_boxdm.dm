@@ -2,6 +2,8 @@
 /**********************Ore box**************************/
 
 /obj/structure/ore_box
+	crafting_category = CRAFTING_CATEGORY_STORAGE
+	STACK_RECIPE(ore_box, MATERIAL_WOOD, "ore box", time = 15, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_HAMMER)
 	name = "ore box"
 	desc = "A heavy box used for storing ore."
 	icon = 'icons/obj/mining.dmi'

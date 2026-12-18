@@ -1,4 +1,5 @@
 /obj/item/material/sword
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "claymore"
 	desc = "What are you standing around staring at this for? Get to killing!"
 	icon = 'icons/obj/sword.dmi'
@@ -165,6 +166,18 @@
 	force_divisor = 0.3
 	slot_flags = SLOT_BELT
 
+/datum/crafting_recipe/material_part/sword
+	title = "Selfmade sword"
+	requirements = list(/obj/item/material/sword_blade = 1, /obj/item/material/sword_hilt = 1)
+	result = /obj/item/material/sword/improvised_sword
+
+/datum/crafting_recipe/material_part/sword/make_item(mob/living/user, list/parts)
+	var/obj/item/material/sword/improvised_sword/sword = ..()
+	var/obj/item/material/sword_hilt/hilt = parts[2]
+	sword.hilt = hilt.material
+	sword.assignDescription()
+	return sword
+
 /obj/item/material/sword/improvised_sword/apply_hit_effect()
 	. = ..()
 	if(!unbreakable)
@@ -182,6 +195,8 @@
 
 // the things needed to create the above
 /obj/item/material/sword_hilt
+	crafting_category = CRAFTING_CATEGORY_WEAPON_PARTS
+	STACK_RECIPE(sword_hilt, CRAFTING_SHAPED, "sword hilt", 10, time = 100, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "hilt"
 	desc = "A hilt without a blade, quite useless."
 	icon = 'icons/obj/weapons_build.dmi'
@@ -191,6 +206,8 @@
 	thrown_force_divisor = 0.2
 
 /obj/item/material/sword_blade
+	crafting_category = CRAFTING_CATEGORY_WEAPON_PARTS
+	STACK_RECIPE(sword_blade, CRAFTING_SHAPED, "sword blade", 15, time = 100, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "blade"
 	desc = "A blade without a hilt, don't cut yourself!"
 	icon = 'icons/obj/weapons_build.dmi'

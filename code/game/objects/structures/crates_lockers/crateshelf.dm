@@ -1,4 +1,6 @@
 /obj/structure/crate_shelf
+	crafting_category = CRAFTING_CATEGORY_STORAGE
+	STACK_RECIPE(crate_shelf, /obj/item/stack/rods, "crate shelf", 10, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH)
 	name = "crate shelf"
 	desc = "It's a shelf! For storing crates!"
 	icon = 'icons/obj/structure/crate_shelf.dmi'

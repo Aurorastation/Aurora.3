@@ -1,4 +1,5 @@
 /obj/structure/girder
+	STACK_RECIPE(wall_girders, MATERIAL_STEEL, "wall girders", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	desc = "The basic building block of all walls."
 	icon_state = "girder"
 	anchored = 1

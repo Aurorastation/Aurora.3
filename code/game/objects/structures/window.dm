@@ -1,4 +1,5 @@
 /obj/structure/window
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
 	name = "glass pane"
 	desc = "A glass pane."
 	icon = 'icons/obj/structure/window/window_panes.dmi'
@@ -33,6 +34,42 @@
 	var/datum/weakref/mob_breakthrough_mob
 
 	atmos_canpass = CANPASS_PROC
+
+/datum/stack_recipe/window
+	var/full_tile = FALSE
+
+/datum/stack_recipe/window/blocked(mob/living/user)
+	. = ..()
+	if(.)
+		return
+	if(result_type == /obj/structure/windoor_assembly)
+		for(var/obj/obstacle in user.loc)
+			if(istype(obstacle, /obj/structure/windoor_assembly) || istype(obstacle, /obj/structure/machinery/door/window))
+				return "Windoor already present"
+			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && obstacle.dir == user.dir)
+				return "Direction blocked"
+	else if(!build_direction(user.loc, user.dir))
+		return "No room here"
+
+/// Try the facing edge first, then rotate through unoccupied cardinal edges.
+/datum/stack_recipe/window/proc/build_direction(turf/tile, facing)
+	var/list/free = GLOB.cardinals.Copy()
+	for(var/obj/structure/window/window in tile)
+		if(full_tile || !(window.dir in GLOB.cardinals))
+			return
+		free -= window.dir
+	if(full_tile)
+		return SOUTHWEST
+	for(var/direction in list(facing, turn(facing, 90), turn(facing, 180), turn(facing, 270)))
+		if(direction in free)
+			return direction
+
+/datum/stack_recipe/window/Produce(amount, loc, dir, user, skill_diff)
+	if(result_type != /obj/structure/windoor_assembly)
+		dir = build_direction(loc, dir)
+	var/obj/product = new result_type(loc, dir, TRUE)
+	product.add_fingerprint(user)
+	return product
 
 /obj/structure/window/get_damage_condition_hints(mob/user, distance, is_adjacent)
 	if(health == maxhealth)
