@@ -17,6 +17,9 @@
 	HTML += "<a href='byond://?src=[REF(src)];flavor_change=general'>General:</a> "
 	HTML += TextPreview(flavor_texts["general"])
 	HTML += "<br>"
+	HTML += "<a href='byond://?src=[REF(src)];flavor_change=ooc'>OOC:</a> "
+	HTML += TextPreview(flavor_texts["ooc"])
+	HTML += "<br>"
 	HTML += "<a href='byond://?src=[REF(src)];flavor_change=head'>Head:</a> "
 	HTML += TextPreview(flavor_texts[BP_HEAD])
 	HTML += "<br>"

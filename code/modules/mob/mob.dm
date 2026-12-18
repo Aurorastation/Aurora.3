@@ -469,7 +469,7 @@
 	set src in usr
 	if(usr != src)
 		to_chat(usr, "No.")
-	var/msg = sanitize(input(usr,"Set the flavor text in your 'examine' verb. Can also be used for OOC notes about your character.","Flavor Text",html_decode(flavor_text)) as message|null, extra = 0)
+	var/msg = tgui_input_text(usr, "Set the flavor text in your 'examine' verb. Can also be used for OOC notes about your character.", "Flavor Text", html_decode(flavor_text), multiline = TRUE)
 
 	if(msg != null)
 		flavor_text = msg
@@ -479,13 +479,18 @@
 		to_chat(src, "<h2 class='alert'>OOC Warning:</h2>")
 		to_chat(src, SPAN_ALERT("Your flavor text is likely out of date! <a href='byond://?src=[REF(src)];flavor_change=1'>Change</a>"))
 
-/mob/proc/print_flavor_text()
-	if (flavor_text && flavor_text != "")
+/mob/proc/print_flavor_text(has_artwork = FALSE, has_ooc = FALSE)
+	if ((flavor_text && flavor_text != "") || has_artwork || has_ooc)
 		var/msg = replacetext(flavor_text, "\n", " ")
-		if(length(msg) <= 40)
+		if(length(msg) <= 40 && !has_artwork && !has_ooc)
 			return "<span class='message linkify'>[msg]</span>"
-		else
-			return "<span class='message linkify'>[copytext_preserve_html(msg, 1, 37)]...</span> <a href='byond://?src=[REF(src)];flavor_more=1'>More...</a>"
+		var/view_label = "view flavor text"
+		if(has_artwork)
+			view_label = (msg || has_ooc) ? "more... (flavor text + artwork)" : "view character artwork"
+		if(!msg)
+			return "<a href='byond://?src=[REF(src)];flavor_more=1'>[view_label]</a>"
+		var/preview = length(msg) > 40 ? "[copytext_preserve_html(msg, 1, 37)]..." : msg
+		return "<span class='message linkify'>[preview]</span> <a href='byond://?src=[REF(src)];flavor_more=1'>[view_label]</a>"
 
 /mob/verb/abandon_mob()
 	set name = "Respawn"
@@ -651,7 +656,13 @@
 		src << browse(null, t1)
 
 	if(href_list["flavor_more"])
-		var/datum/tgui_module/flavor_text/FT = new /datum/tgui_module/flavor_text(usr, capitalize_first_letters(name), flavor_text)
+		var/portrait_url
+		var/ooc_flavor_text
+		if(ishuman(src))
+			var/mob/living/carbon/human/human_mob = src
+			portrait_url = normalize_character_portrait_url(human_mob.flavor_texts["portrait"])
+			ooc_flavor_text = human_mob.flavor_texts["ooc"]
+		var/datum/tgui_module/flavor_text/FT = new /datum/tgui_module/flavor_text(usr, capitalize_first_letters(name), flavor_text, portrait_url, ooc_flavor_text)
 		FT.ui_interact(usr)
 
 	if(href_list["accent_tag"])
