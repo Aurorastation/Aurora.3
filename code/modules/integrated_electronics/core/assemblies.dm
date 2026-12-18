@@ -89,6 +89,9 @@
 /obj/item/electronic_assembly/implant/resolve_ui_host()
 	return implant
 
+/obj/item/electronic_assembly/implant/get_assembly_holder()
+	return implant
+
 /obj/item/electronic_assembly/proc/check_interactivity(mob/user)
 	if(!CanInteract(user, GLOB.physical_state))
 		return 0

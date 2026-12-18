@@ -4,7 +4,7 @@
 /datum/design/item/modularcomponent/pda_chassis
 	name = "Civilian PDA Chassis"
 	req_tech = list(TECH_DATA = 2, TECH_ENGINEERING = 2)
-	materials = list(MATERIAL_STEEL = 1000, MATERIAL_GLASS = 500, MATERIAL_PLASTIC = 500)
+	materials = list(MATERIAL_STEEL = 1000, MATERIAL_GLASS = 500)
 	build_path = /obj/item/modular_computer/handheld/pda/chassis/civilian
 
 /datum/design/item/modularcomponent/pda_chassis/engineering

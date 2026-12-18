@@ -39,6 +39,22 @@
 		return FALSE
 	if (!can_use(1, user))
 		return FALSE
+	if(application_in_progress)
+		to_chat(user, SPAN_WARNING("You are already applying \the [src]!"))
+		return FALSE
+	if(isipc(target_mob))
+		var/mob/living/carbon/human/H = target_mob
+		var/obj/item/organ/internal/machine/surge/surge = H.internal_organs_by_name[BP_SURGE_PROTECTOR]
+		if(surge && surge.surge_left <= 2 && can_use(initial(amount), user))
+			application_in_progress = TRUE
+			var/choice = tgui_alert(user, "Repair damage normally, or consume a full tube to refill the surge protector to five charges?", "Apply Nanopaste", list("Repair", "Recharge", "Cancel"))
+			if(choice == "Recharge")
+				var/recharged = recharge_surge(H, user, surge)
+				application_in_progress = FALSE
+				return recharged
+			application_in_progress = FALSE
+			if(choice != "Repair" || QDELETED(src) || QDELETED(H) || user.get_active_hand() != src || !user.Adjacent(H) || !can_use(1, user))
+				return FALSE
 	if(isrobot(target_mob) || isAI(target_mob))
 		if (isrobot(target_mob))	//Repairing cyborgs
 			var/mob/living/silicon/robot/R = target_mob
@@ -139,6 +155,30 @@
 			else
 				to_chat(user, SPAN_NOTICE("Nothing to fix in here."))
 
+/// Recharge an existing protector with two or fewer charges using one full tube. No surgical access is required.
+/obj/item/stack/nanopaste/proc/recharge_surge(mob/living/carbon/human/target, mob/living/user, obj/item/organ/internal/machine/surge/surge)
+	if(QDELETED(src) || QDELETED(target) || QDELETED(surge) || user.get_active_hand() != src || !user.Adjacent(target) || !can_use(initial(amount), user))
+		return FALSE
+	if(target.internal_organs_by_name[BP_SURGE_PROTECTOR] != surge || surge.surge_left > 2)
+		return FALSE
+	var/application_time = time_to_apply
+	if(target == user)
+		application_time *= application_multiplier
+	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+	user.visible_message(SPAN_NOTICE("\The [user] begins applying a full tube of nanopaste to recharge [target]'s surge protector."), SPAN_NOTICE("You begin applying a full tube of nanopaste to recharge [target]'s surge protector."))
+	if(!do_mob(user, target, application_time))
+		return FALSE
+	// The tube, organ, or charge count may have changed during the application.
+	if(QDELETED(src) || QDELETED(target) || QDELETED(surge) || !can_use(initial(amount), user))
+		return FALSE
+	if(target.internal_organs_by_name[BP_SURGE_PROTECTOR] != surge || surge.surge_left > 2)
+		to_chat(user, SPAN_WARNING("The surge protector has more than two charges or is no longer installed. No nanopaste was consumed."))
+		return FALSE
+	surge.recharge()
+	user.visible_message(SPAN_NOTICE("\The [user] uses a full tube of nanopaste to recharge [target]'s surge protector."), SPAN_NOTICE("You use a full tube of nanopaste to recharge [target]'s surge protector."))
+	to_chat(target, SPAN_NOTICE("Your surge prevention module has been recharged to [surge.surge_left] charges."))
+	use(initial(amount))
+	return TRUE
 
 // Antagonist-specific nanopaste. Functions similarly to usual nanopaste, except that it also applies a surge protection organ to the target.
 // This organ protects the target from a specific number of EMPs. Intended to provide antagonist IPCs counterplay to ions.
@@ -161,6 +201,9 @@
 	if(used)
 		to_chat(user, SPAN_WARNING("[src] has depleted it's nanites."))
 		return FALSE
+	if(application_in_progress)
+		to_chat(user, SPAN_WARNING("You are already applying \the [src]!"))
+		return FALSE
 
 	if (isipc(M))
 		var/obj/item/organ/internal/machine/surge/s = M.internal_organs_by_name[BP_SURGE_PROTECTOR]
@@ -170,12 +213,14 @@
 			SPAN_NOTICE("You start applying [src] to [(M == user) ? ("yourself") : (M)]!")
 			)
 
-			if (!do_mob(user, M, 2))
+			application_in_progress = TRUE
+			var/installed = do_mob(user, M, 2)
+			application_in_progress = FALSE
+			if(!installed || QDELETED(src) || QDELETED(M) || used || M.internal_organs_by_name[BP_SURGE_PROTECTOR])
 				return FALSE
 
-			s = new /obj/item/organ/internal/machine/surge()
-			M.internal_organs += s
-			M.internal_organs_by_name[BP_SURGE_PROTECTOR] = s
+			s = new /obj/item/organ/internal/machine/surge(M)
+			s.replaced(M, M.get_organ(BP_CHEST))
 			user.visible_message(
 			SPAN_NOTICE("[user] applies some nanite paste to [(M == user) ? ("itself") : (M)]!"),
 			SPAN_NOTICE("You apply [src] to [(M == user) ? ("youself") : (M)].")
@@ -185,18 +230,21 @@
 			used = TRUE
 			return TRUE
 		else
-			if(!s.surge_left)
+			if(s.surge_left <= 2)
 				user.visible_message(
 				SPAN_NOTICE("[user] is trying to apply [src] to [(M == user) ? ("itself") : (M)]!"),
 				SPAN_NOTICE("You start applying [src] to [(M == user) ? ("yourself") : (M)]!")
 				)
 
-				if (!do_mob(user, M, 2))
+				application_in_progress = TRUE
+				var/recharged = do_mob(user, M, 2)
+				application_in_progress = FALSE
+				if(!recharged || QDELETED(src) || QDELETED(M) || QDELETED(s) || used)
+					return FALSE
+				if(M.internal_organs_by_name[BP_SURGE_PROTECTOR] != s || s.surge_left > 2)
 					return FALSE
 
-				s.surge_left = rand(2, 5)
-				s.broken = 0
-				s.icon_state = "surge_ipc"
+				s.recharge()
 
 				user.visible_message(
 				SPAN_NOTICE("[user] applies some nanite paste to [(M == user) ? ("itself") : (M)]!"),
@@ -207,7 +255,7 @@
 				used = TRUE
 				return TRUE
 
-			to_chat(user, SPAN_WARNING("[(M == user) ? ("You already have") : ("[M] already has")] fully functional surge prevention module installed."))
+			to_chat(user, SPAN_WARNING("[(M == user) ? ("Your") : ("[M]'s")] surge prevention module has more than two charges remaining."))
 			return FALSE
 	else
 		to_chat(user, SPAN_WARNING("[src]'s nanites refuse to work on [(M == user) ? ("you") : (M)]."))

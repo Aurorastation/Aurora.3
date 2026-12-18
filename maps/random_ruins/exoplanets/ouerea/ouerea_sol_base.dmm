@@ -179,7 +179,7 @@
 	name = "Commander's Office";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/exoplanet/tiled,
 /area/ouerea_sol)
 "lg" = (
@@ -440,7 +440,7 @@
 /obj/structure/machinery/door/airlock/security{
 	name = "Checkpoint"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/exoplanet/wood{
 	temperature = 298.15
 	},
@@ -498,7 +498,7 @@
 	name = "Hangar Supplies";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/exoplanet/tiled,
 /area/ouerea_sol)
 "Du" = (
@@ -720,7 +720,7 @@
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Hangar Supplies"
 	},
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/exoplanet/tiled,
 /area/ouerea_sol)
 "JQ" = (
@@ -914,7 +914,7 @@
 /area/ouerea_sol)
 "Uw" = (
 /obj/structure/machinery/door/airlock/highsecurity,
-/obj/effect/map_effect/marker/access/req_all/sol_ships,
+/obj/effect/map_effect/marker/access/req_all/away/sol_ships,
 /turf/simulated/floor/exoplanet/tiled,
 /area/ouerea_sol)
 "US" = (

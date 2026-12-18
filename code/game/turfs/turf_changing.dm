@@ -55,8 +55,8 @@
 	var/old_outside = is_outside
 	var/old_is_open = is_open()
 	var/list/old_resources = resources ? resources.Copy() : null
-
-	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path)
+	var/list/post_change_callbacks = list()
+	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, null, NONE, post_change_callbacks)
 
 	//static lighting
 	var/old_lighting_object = static_lighting_object
@@ -103,6 +103,9 @@
 		LAZYOR(new_turf._listen_lookup, old_listen_lookup)
 	if(old_signal_procs)
 		LAZYOR(new_turf._signal_procs, old_signal_procs)
+
+	for(var/datum/callback/callback as anything in post_change_callbacks)
+		callback.InvokeAsync(new_turf)
 
 	new_turf.hybrid_lights_affecting = old_hybrid_lights_affecting
 	new_turf.dynamic_lumcount = dynamic_lumcount
@@ -207,6 +210,14 @@
 		other.zone.remove(other)
 	return 1
 
+/turf/simulated/floor/transport_properties_from(turf/simulated/floor/other)
+	. = ..()
+	if(.)
+		flooring_open_base = other.flooring_open_base
+		if(flooring != other.flooring)
+			change_flooring(other.flooring)
+			update_icon(TRUE)
+
 // Copies this turf to other, overwriting it.
 // Returns a ref to the other turf post-change.
 /turf/proc/copy_turf(turf/other)
@@ -253,8 +264,14 @@
 
 /turf/simulated/floor/copy_turf(turf/simulated/floor/other, ignore_air = FALSE)
 	.=..()
-	other.flooring = flooring
-	other.update_icon()
+	var/flooring_changed = other.flooring != flooring
+	other.change_flooring(flooring)
+	other.flooring_open_base = flooring_open_base
+	other.floor_rusted = floor_rusted
+	other.floor_rust_severity = floor_rust_severity
+	other.floor_rust_pattern = floor_rust_pattern
+	other.floor_rust_color = floor_rust_color
+	other.update_icon(flooring_changed)
 
 /turf/simulated/wall/shuttle/dark/corner/underlay/copy_turf(turf/simulated/wall/shuttle/dark/corner/underlay/other, ignore_air = FALSE)
 	.=..()

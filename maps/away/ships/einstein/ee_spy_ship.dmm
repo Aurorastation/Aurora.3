@@ -169,7 +169,7 @@
 /obj/structure/machinery/computer/ship/helm{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ee_spy_ship)
 "bkQ" = (
@@ -390,6 +390,7 @@
 /area/ship/ee_spy_ship)
 "fws" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_spy_ship_port";
 	pixel_y = 28;
@@ -418,7 +419,7 @@
 	name = "Head";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/white,
 /area/ship/ee_spy_ship)
 "fRD" = (
@@ -453,7 +454,7 @@
 	name = "Horizon Refuse Sorting";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ee_spy_ship)
 "gcq" = (
@@ -556,7 +557,7 @@
 	name = "Dock";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/yellow,
 /area/ship/ee_spy_ship)
 "iaK" = (
@@ -568,6 +569,7 @@
 /area/ship/ee_spy_ship)
 "iiZ" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_shuttle";
 	name = "Port docking controller";
@@ -649,7 +651,7 @@
 	name = "Research Officer's Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/ee_spy_ship)
 "kwe" = (
@@ -691,7 +693,7 @@
 	name = "Operations";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/ee_spy_ship)
 "liN" = (
@@ -745,6 +747,7 @@
 /area/ship/ee_spy_ship)
 "mEc" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "orion_express_shuttle_dock";
 	pixel_y = 24
@@ -912,6 +915,7 @@
 	id_tag = "ee_spy_ship_pump"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "ee_spy_ship_sensor";
 	pixel_y = 26
@@ -1003,6 +1007,7 @@
 "spX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "ee_spy_ship_port";
@@ -1037,7 +1042,7 @@
 	name = "Cockpit";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/ee_spy_ship)
 "sOb" = (
@@ -1086,6 +1091,7 @@
 /area/ship/ee_spy_ship)
 "uwT" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "ee_spy_ship_port";
@@ -1219,7 +1225,7 @@
 	name = "Crew Quarters";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/ee_spy_ship)
 "wrJ" = (
@@ -1275,7 +1281,7 @@
 /area/shuttle/ee_shuttle)
 "xPN" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/shuttle/black,
 /area/shuttle/ee_shuttle)
 "xQS" = (

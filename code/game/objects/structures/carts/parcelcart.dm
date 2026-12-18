@@ -40,16 +40,8 @@
 	return ..()
 
 /obj/structure/cart/storage/parcelcart/attackby(obj/item/attacking_item, mob/user)
-	if(is_type_in_typecache(attacking_item, allowed_types))
-		var/should_store = FALSE
-		var/storage_is_full = FALSE
-		if(my_parcels.len < parcel_capacity)
-			my_parcels += attacking_item
-			should_store = TRUE
-		else
-			storage_is_full = TRUE
-
-		handle_storing(attacking_item, user, should_store, storage_is_full)
+	if(can_store_item(attacking_item))
+		store_item(attacking_item, user)
 		return TRUE
 
 	else if (!has_items && (attacking_item.tool_behaviour == TOOL_WRENCH || attacking_item.tool_behaviour == TOOL_WELDER || istype(attacking_item, /obj/item/gun/energy/plasmacutter)))
@@ -89,31 +81,6 @@
 	else if(my_parcels.len >= 11)
 		slowdown = 1
 
-/obj/structure/cart/storage/parcelcart/attack_hand(mob/user)
-	if(!isliving(user))
-		return
-
-	if(LAZYLEN(storage_contents))
-		for(var/obj/object in storage_contents)
-			storage_contents[object] = image(object.icon, object.icon_state)
-
-		var/obj/item/chosen_item = show_radial_menu(user, src, storage_contents, require_near = TRUE, tooltips = TRUE)
-
-		if(isnull(chosen_item))
-			return
-		if(chosen_item in storage_contents)
-			switch(chosen_item.type)
-				if(/obj/item/smallDelivery)
-					if(my_parcels.len)
-						user.put_in_hands(chosen_item)
-						to_chat(user, SPAN_NOTICE("You take \the [my_parcels[chosen_item]] from [src]."))
-						my_parcels -= chosen_item
-
-			get_storage_contents_list()
-			update_slowdown()
-		else
-			to_chat(user, SPAN_WARNING("\The [chosen_item] is not in the cart anymore!"))
-
 /obj/structure/cart/storage/parcelcart/update_icon()
 	ClearOverlays()
 	has_items = FALSE
@@ -121,3 +88,25 @@
 		var/amount_to_show = min(length(my_parcels), parcel_capacity)
 		AddOverlays("pack_[amount_to_show]")
 		has_items = TRUE
+
+/obj/structure/cart/storage/parcelcart/can_store_item(obj/item/item)
+	return is_type_in_typecache(item, allowed_types)
+
+/obj/structure/cart/storage/parcelcart/remove_stored_reference(atom/movable/item)
+	my_parcels -= item
+
+/obj/structure/cart/storage/parcelcart/store_item(obj/item/attacking_item, mob/user)
+	if(!can_store_item(attacking_item))
+		return FALSE
+	if(!user.can_fine_manipulate() || !user.can_use_held_item(attacking_item) || !user.canUnEquip(attacking_item))
+		return FALSE
+	var/should_store = FALSE
+	var/storage_is_full = FALSE
+	if(my_parcels.len < parcel_capacity)
+		my_parcels += attacking_item
+		should_store = TRUE
+	else
+		storage_is_full = TRUE
+
+	handle_storing(attacking_item, user, should_store, storage_is_full)
+	return attacking_item.loc == src

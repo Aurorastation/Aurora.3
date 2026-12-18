@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/merchant_guild
+	starting_education = /singleton/education/offship/generalist
 	short_name = "merchant_guildman"
 	name = "Merchants' Guild Freighter Crew"
 	desc = "You are an apprentice of the Unathi Merchants' Guild, assigned to crew a cargo freighter. Act with honor, but seek profit for your ship and your guild."
@@ -39,6 +40,7 @@
 		H.wear_suit.color = "#2a2b2e"
 
 /datum/ghostspawner/human/merchant_guild/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "merchant_guildcap"
 	name = "Merchants' Guild Freighter Captain"
 	desc = "You are a guildsman of the Unathi Merchants' Guild, assigned to command a cargo freighter. Act with honor, but seek profit for your ship, yourself and your guild."
@@ -56,6 +58,7 @@
 	accessory_contents = list(/obj/item/gun/energy/pistol/hegemony = 1)
 
 /datum/ghostspawner/human/merchant_guild/guard
+	starting_education = /singleton/education/offship/soldier
 	short_name = "merchant_guildguard"
 	name = "Merchant Freighter Fighters' Lodge Guard"
 	desc = "You are a warrior of the Unathi Fighters' Lodge Guild, hired to protect a cargo freighter for the Merchants' Guild. Keep your ship, crew and cargo safe, and earn your paycheck in the process."
