@@ -296,6 +296,54 @@
 	state = STATE_IDLE
 	target_state = TARGET_INOPEN
 
+/datum/computer/file/embedded_program/airlock/docking/begin_dock_cycle()
+	if(!can_skip_dock_cycle())
+		..()
+
+/// This shortcut is only for redocking a sealed chamber with ordinary cabin air.
+/// Use live instruments because memory starts with nominal pressure and door states.
+/datum/computer/file/embedded_program/airlock/docking/proc/can_skip_dock_cycle()
+	if(!done_cycling() || memory["purge"] || memory["pump_status"] != "off" || !check_doors_secured())
+		return FALSE
+	var/obj/structure/machinery/embedded_controller/radio/controller = master
+	if(!controller || !controller.on || (controller.stat & (NOPOWER | BROKEN)))
+		return FALSE
+	if(!master_prog?.docking_doors_secured(tag_interior_door, tag_exterior_door, require_both = TRUE))
+		return FALSE
+
+	var/found_pump = FALSE
+	for(var/obj/structure/machinery/atmospherics/unary/vent_pump/pump in SSradio.get_devices(controller.frequency))
+		if(pump.id_tag == tag_airpump)
+			found_pump = TRUE
+		else if(!cycle_to_external_air || (pump.id_tag != tag_pump_out_internal && pump.id_tag != tag_pump_out_external))
+			continue
+		if(pump.use_power || (pump.stat & (NOPOWER | BROKEN)))
+			return FALSE
+	if(!found_pump)
+		return FALSE
+
+	var/found_sensor = FALSE
+	for(var/obj/structure/machinery/airlock_sensor/sensor in SSradio.get_devices(controller.frequency, RADIO_AIRLOCK))
+		if(sensor.id_tag != tag_chamber_sensor)
+			continue
+		if(!sensor.on || (sensor.stat & (NOPOWER | BROKEN)) || sensor.z != controller.z || get_dist(sensor, controller) > AIRLOCK_CONTROL_RANGE)
+			return FALSE
+		if(!is_cabin_air(sensor.return_air()))
+			return FALSE
+		found_sensor = TRUE
+	return found_sensor
+
+/datum/computer/file/embedded_program/airlock/docking/proc/is_cabin_air(datum/gas_mixture/sample)
+	if(!sample || abs(XGM_PRESSURE(sample) - memory["internal_sensor_pressure"]) > SENSOR_TOLERANCE)
+		return FALSE
+	// compare() tolerates trace gases for atmos processing. A dock must not
+	// treat a contaminated or recently cycled atmosphere as clean cabin air.
+	for(var/gas_id in sample.gas)
+		if(gas_id != GAS_OXYGEN && gas_id != GAS_NITROGEN)
+			return FALSE
+	var/static/datum/gas_mixture/earth_standard/cabin_air = new
+	return sample.compare(cabin_air)
+
 /datum/computer/file/embedded_program/airlock/proc/begin_cycle_out()
 	state = STATE_IDLE
 	target_state = TARGET_OUTOPEN
