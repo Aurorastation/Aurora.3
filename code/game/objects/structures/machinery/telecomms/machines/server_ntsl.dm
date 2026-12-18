@@ -27,9 +27,13 @@ GLOBAL_LIST_INIT(ntsl_languages, list(
 	if(!istext(source) || length(source) > NTSL_MAX_SOURCE)
 		return "Invalid NTSL script."
 	if(length(source))
-		var/list/result = call_ntsl("ntsl_compile_v3", source)
+		var/list/result
+		try
+			result = json_decode(bapi_ntsl_compile(source))
+		catch
+			return "The local BAPI library does not support NTSL."
 		if(!result?["ok"])
-			return result?["error"] || "The loaded rust-g library does not support NTSL."
+			return result?["error"] || "The local BAPI library does not support NTSL."
 	else
 		autoruncode = FALSE
 
@@ -38,14 +42,6 @@ GLOBAL_LIST_INIT(ntsl_languages, list(
 	ntsl_error = null
 	return null
 
-/obj/structure/machinery/telecomms/server/proc/call_ntsl(entry, source, request)
-	try
-		var/result = RUSTG_CALL(RUST_G, entry)(source, request)
-		if(istext(result) && length(result))
-			return json_decode(result)
-	catch
-		return null
-
 /obj/structure/machinery/telecomms/server/proc/evaluate_ntsl(datum/signal/subspace/vocal/signal, source = rawcode)
 	var/request = json_encode(list(
 		"signal" = ntsl_signal_data(signal),
@@ -53,7 +49,10 @@ GLOBAL_LIST_INIT(ntsl_languages, list(
 		"languages" = GLOB.ntsl_languages,
 		"memory" = ntsl_memory,
 	))
-	return call_ntsl("ntsl_run_v3", source, request)
+	try
+		return json_decode(bapi_ntsl_run(source, request))
+	catch
+		return null
 
 /obj/structure/machinery/telecomms/server/proc/ntsl_signal_data(datum/signal/subspace/vocal/signal)
 	return list(
