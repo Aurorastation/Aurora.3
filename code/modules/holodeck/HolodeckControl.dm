@@ -338,6 +338,10 @@ GLOBAL_LIST_EMPTY_TYPED(holodeck_controls, /obj/structure/machinery/computer/hol
 		qdel(decal)
 
 	holographic_objs = A.copy_contents_to(linkedholodeck , 1)
+	for(var/obj/structure/machinery/vending/vendor in holographic_objs)
+		vendor.holographic = TRUE
+		vendor.update_use_power(POWER_USE_OFF)
+		vendor.power_change()
 
 	if(HP.ambience)
 		linkedholodeck.music = HP.ambience

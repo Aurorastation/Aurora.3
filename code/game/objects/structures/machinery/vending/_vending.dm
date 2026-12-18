@@ -92,6 +92,10 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	var/vend_ready = TRUE
 	/// How long does it take to vend?
 	var/vend_delay = 10
+	/// Whether adjacent customers receive products directly in their hands.
+	var/vend_to_hands = TRUE
+	/// Set by the holodeck when this vendor is projected; its power is supplied by the console.
+	var/holographic = FALSE
 	var/vending = FALSE
 
 	/// Bitmask of categories we're currently showing. Defines in `machinery.dm`
@@ -468,7 +472,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 		var/items_to_drop = rand(1, 5)
 		while(items_to_drop-- > 0 && length(stocked_products))
 			var/datum/data/vending_product/product = pick(stocked_products)
-			new product.product_path(current_turf)
+			create_product(product.product_path, current_turf)
 			product.amount--
 			if(product.amount < 1)
 				stocked_products -= product
@@ -594,7 +598,10 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 			var/obj/item/vending_refill/VR = attacking_item
 			if(VR.charges)
 				if(VR.vend_id == vend_id)
-					VR.restock_inventory(src)
+					if(!VR.restock_inventory(src))
+						to_chat(user, SPAN_WARNING("Refill canisters cannot restock holographic vending machines."))
+						playsound(src.loc, 'sound/machines/buzz-two.ogg', 25, 1)
+						return TRUE
 					user.visible_message(SPAN_NOTICE("<b>[usr]</b> has restocked \the [src] with \the [VR]!"),
 						SPAN_NOTICE("You restock \the [src] with \the [VR]!"))
 					playsound(src.loc, 'sound/machines/hydraulic_long.ogg', 10, 1)
@@ -1003,9 +1010,9 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 		SStgui.update_uis(src)
 		addtimer(CALLBACK(src, PROC_REF(vend_product), R, user), 1 SECOND)
 		return
-	var/obj/vended = new R.product_path(output_turf)
+	var/obj/vended = create_product(R.product_path, output_turf)
 	vended_product_post(vended)
-	if(Adjacent(user))
+	if(vend_to_hands && Adjacent(user))
 		user.put_in_hands(vended)
 	src.status_message = ""
 	src.status_error = 0
@@ -1020,6 +1027,29 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 					use_power_oneoff(RC.reagents.set_temperature(cooling_temperature))
 				if(1)
 					use_power_oneoff(RC.reagents.set_temperature(heating_temperature))
+
+/**
+ * Creates a product and tracks it and its contents if this machine belongs to a holodeck program.
+ *
+ * * product_path - The /obj type to dispense.
+ * * output_location - Where the product is created.
+ *
+ * Returns the created product.
+ */
+/obj/structure/machinery/vending/proc/create_product(product_path, atom/output_location)
+	var/obj/product = new product_path(output_location)
+	if(QDELETED(product))
+		return product
+
+	for(var/obj/structure/machinery/computer/holodeck_control/controller in GLOB.holodeck_controls)
+		if(QDELETED(controller) || !(src in controller.holographic_objs))
+			continue
+
+		for(var/obj/projected_object in product.get_all_contents())
+			controller.holographic_objs |= projected_object
+		break
+
+	return product
 
 /// Finds the nearest supported, unobstructed tile surrounding the machine.
 /obj/structure/machinery/vending/proc/get_vending_turf()
@@ -1179,7 +1209,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	if(!output_turf)
 		return FALSE
 	product.amount--
-	var/obj/free_sample = new product.product_path(output_turf)
+	var/obj/free_sample = create_product(product.product_path, output_turf)
 	vended_product_post(free_sample)
 	intent_message(MACHINE_SOUND)
 	visible_message(SPAN_NOTICE("\The [src] dispenses \a [free_sample] as an unsolicited promotional sample!"))
@@ -1220,9 +1250,19 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 		O.show_message("<span class='game say'><span class='name'>\The [src]</span> beeps, \"[message]\"</span>",2)
 	return TRUE
 
+/obj/structure/machinery/vending/powered(chan = -1, area/check_area = null)
+	if(holographic)
+		return TRUE
+	return ..()
+
+/obj/structure/machinery/vending/use_power_oneoff(amount, chan = POWER_CHAN)
+	if(holographic)
+		return
+	return ..()
+
 /obj/structure/machinery/vending/power_change()
 	..()
-	if(!anchored)
+	if(!anchored && !holographic)
 		stat |= NOPOWER
 	if(stat & BROKEN)
 		icon_state = icon_broken
@@ -1247,7 +1287,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 			continue
 
 		while(R.amount>0)
-			new dump_path(get_random_turf_in_range(src, 1, 1, TRUE))
+			create_product(dump_path, get_random_turf_in_range(src, 1, 1, TRUE))
 			R.amount--
 			SStgui.update_uis(src)
 		break
@@ -1272,7 +1312,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 
 		R.amount--
 		SStgui.update_uis(src)
-		throw_item = new dump_path(src.loc)
+		throw_item = create_product(dump_path, src.loc)
 		break
 	if(!throw_item)
 		return FALSE
@@ -1319,6 +1359,10 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 
 /obj/item/vending_refill/proc/restock_inventory(var/obj/structure/machinery/vending/vendor)
 	if(vendor)
+		for(var/obj/structure/machinery/computer/holodeck_control/controller in GLOB.holodeck_controls)
+			if(!QDELETED(controller) && (vendor in controller.holographic_objs))
+				return FALSE
+
 		for(var/datum/data/vending_product/product in vendor.product_records)
 			if(product.amount < product.max_amount)
 				var/expense = product.max_amount - product.amount
@@ -1328,3 +1372,4 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 				charges -= expense
 				if(!charges)
 					break
+	return TRUE

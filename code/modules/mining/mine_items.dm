@@ -1384,6 +1384,8 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	/// Prevents a second repetition from starting while this dumbbell is already being lifted.
 	var/being_lifted = FALSE
 	var/held_lift_height = 0
+	/// Identifies the current animation so interrupted repetitions cannot move a later one.
+	var/lift_animation_id = 0
 
 /obj/item/gym_dumbbell/twenty
 	name = "20 kg dumbbell"
@@ -1476,11 +1478,13 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 
 	being_lifted = TRUE
 	user.visible_message(SPAN_NOTICE("\The [user] starts a repetition with \the [src]."), SPAN_NOTICE("You start lifting \the [src]."))
+	animate_lift(user, lift_height, half_rep_time)
 
 	if(!do_after(user, half_rep_time, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT) || !set_lift_height(user, lift_height))
 		finish_lift(user)
 		return
 
+	animate_lift(user, 0, half_rep_time)
 	if(!do_after(user, half_rep_time, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT))
 		finish_lift(user)
 		return
@@ -1514,8 +1518,25 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	return held_overlay
 
 /obj/item/gym_dumbbell/dropped(mob/user)
+	lift_animation_id++
 	held_lift_height = 0
 	return ..()
+
+/// Starts an eased movement of this item's held overlay over duration deciseconds.
+/obj/item/gym_dumbbell/proc/animate_lift(mob/living/carbon/human/user, height, duration)
+	lift_animation_id++
+	update_lift_animation(user, held_lift_height, height, world.time, duration, lift_animation_id)
+
+/// Redraws each tick because held images are copied into the mob's overlays.
+/obj/item/gym_dumbbell/proc/update_lift_animation(mob/living/carbon/human/user, start_height, target_height, start_time, duration, animation_id)
+	if(animation_id != lift_animation_id || QDELETED(user) || !user.is_holding(src))
+		return
+
+	var/progress = duration > 0 ? clamp((world.time - start_time) / duration, 0, 1) : 1
+	var/eased_progress = (1 - cos(180 * progress)) / 2
+	set_lift_height(user, start_height + (target_height - start_height) * eased_progress)
+	if(progress < 1)
+		addtimer(CALLBACK(src, PROC_REF(update_lift_animation), user, start_height, target_height, start_time, duration, animation_id), world.tick_lag)
 
 /// Moves this dumbbell without shifting other items on the same side.
 /obj/item/gym_dumbbell/proc/set_lift_height(mob/living/carbon/human/user, height)
@@ -1526,6 +1547,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	return TRUE
 
 /obj/item/gym_dumbbell/proc/finish_lift(mob/living/carbon/human/user)
+	lift_animation_id++
 	being_lifted = FALSE
 	held_lift_height = 0
 	if(!user || QDELETED(user))

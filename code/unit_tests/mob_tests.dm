@@ -1767,8 +1767,28 @@
 	first.finish_lift(user)
 	first_overlay = user.held_item_overlays[BP_L_HAND]
 	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y, "Finishing the lift retained its offset.")
+	first.animate_lift(user, 8, 2 SECONDS)
+	var/animation_id = first.lift_animation_id
+	TEST_ASSERT_EQUAL(first.held_lift_height, 0, "Starting an animation instantly raised the dumbbell.")
+	first.update_lift_animation(user, 0, 8, world.time - 1 SECOND, 2 SECONDS, animation_id)
+	TEST_ASSERT_EQUAL(round(first.held_lift_height), 4, "The dumbbell did not reach an intermediate lift height.")
+	user.update_inv_hands(FALSE)
+	second_overlay = user.held_item_overlays["test_hand_3"]
+	TEST_ASSERT_EQUAL(second_overlay.pixel_y, second_y, "Animating one dumbbell moved another hand's image.")
+	first.update_lift_animation(user, 0, 8, world.time - 2 SECONDS, 2 SECONDS, animation_id)
+	TEST_ASSERT_EQUAL(first.held_lift_height, 8, "The upward animation did not reach its target.")
+	first.animate_lift(user, 0, 2 SECONDS)
+	first.update_lift_animation(user, 8, 0, world.time - 1 SECOND, 2 SECONDS, first.lift_animation_id)
+	TEST_ASSERT_EQUAL(round(first.held_lift_height), 4, "The downward animation did not pass through an intermediate height.")
+	animation_id = first.lift_animation_id
+	first.finish_lift(user)
+	first.update_lift_animation(user, 8, 0, world.time - 1 SECOND, 2 SECONDS, animation_id)
+	TEST_ASSERT_EQUAL(first.held_lift_height, 0, "A cancelled animation moved the dumbbell after the lift ended.")
 	TEST_ASSERT(second.set_lift_height(user, 3), "Could not raise the additional-hand dumbbell.")
+	second.animate_lift(user, 8, 2 SECONDS)
+	animation_id = second.lift_animation_id
 	user.drop_from_inventory(second)
+	second.update_lift_animation(user, 3, 8, world.time - 2 SECONDS, 2 SECONDS, animation_id)
 	TEST_ASSERT_EQUAL(second.held_lift_height, 0, "Dropping a dumbbell retained its lift offset.")
 	TEST_ASSERT(!LAZYACCESS(user.held_item_overlays, "test_hand_3"), "Dropping a dumbbell retained its hand image.")
 	qdel(first)

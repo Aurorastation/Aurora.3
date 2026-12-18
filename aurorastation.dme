@@ -1646,6 +1646,7 @@
 #include "code\game\objects\structures\machinery\vending\cigarette.dm"
 #include "code\game\objects\structures\machinery\vending\clothing.dm"
 #include "code\game\objects\structures\machinery\vending\engitech.dm"
+#include "code\game\objects\structures\machinery\vending\fitness.dm"
 #include "code\game\objects\structures\machinery\vending\food.dm"
 #include "code\game\objects\structures\machinery\vending\games.dm"
 #include "code\game\objects\structures\machinery\vending\hotdrinks.dm"
