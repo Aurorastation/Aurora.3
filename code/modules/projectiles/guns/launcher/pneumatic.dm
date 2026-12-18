@@ -179,6 +179,11 @@
 	stage = 4
 	requirements = list(/obj/item/cannonframe = 1, /obj/item/transfer_valve = 1)
 
+/datum/crafting_recipe/frame/cannonframe_5/matches(obj/item/item, key)
+	if(!..())
+		return FALSE
+	return key != /obj/item/transfer_valve || !length(item.contents)
+
 /datum/crafting_recipe/frame/cannonframe_6
 	title = "Pneumatic cannon 6/6 - Weld valve"
 	stage = 5

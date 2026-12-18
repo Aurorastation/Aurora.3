@@ -155,6 +155,10 @@
 
 	tool_behaviour = TOOL_WIRECUTTER
 
+/singleton/crafting_tool/wirecutters
+	requirement = TOOL_WIRECUTTER
+	label = "wirecutters"
+
 /obj/item/wirecutters/Initialize()
 	. = ..()
 	if(build_from_parts)
@@ -263,6 +267,17 @@
 	var/produces_flash = TRUE
 
 	tool_behaviour = TOOL_WELDER
+
+/singleton/crafting_tool/welder
+	requirement = /obj/item/weldingtool
+	label = "lit welding tool"
+	frame_sound = 'sound/items/welder_pry.ogg'
+
+/singleton/crafting_tool/welder/matches(obj/item/weldingtool/welder, datum/crafting_recipe/recipe)
+	return istype(welder) && welder.isOn()
+
+/singleton/crafting_tool/welder/use_tool(obj/item/weldingtool/welder, mob/living/user)
+	return welder.use(0, user)
 
 /obj/item/weldingtool/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()

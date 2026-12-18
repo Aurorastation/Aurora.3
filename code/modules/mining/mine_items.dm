@@ -311,6 +311,12 @@
 	pickup_sound = 'sound/items/pickup/shovel.ogg'
 	usesound = SFX_SHOVEL
 
+/singleton/crafting_tool/shovel
+	requirement = TOOL_SHOVEL
+
+/singleton/crafting_tool/shovel/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return item.is_shovel()
+
 /obj/item/shovel/is_shovel()
 	return TRUE
 

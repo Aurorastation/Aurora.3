@@ -1,6 +1,8 @@
 /obj
 	/// Crafting menu category inherited by products of this type.
 	var/crafting_category
+	/// Construction and placement rules shared by this product and its subtypes.
+	var/stack_recipe_type = /datum/stack_recipe
 	layer = OBJ_LAYER
 	animate_movement = 2
 
@@ -473,3 +475,7 @@
 
 /obj/get_object_size()
 	return w_class
+
+/// Finalize a product made by stack construction after setting its direction and fingerprints.
+/obj/proc/on_stack_crafted(quantity, mob/user)
+	return

@@ -1,5 +1,6 @@
 /obj/structure/barricade/snow
 	CRAFTING_RECIPE(snow_berm, list(MATERIAL_SNOW = 5), time = 3 SECONDS, on_floor = TRUE)
+	stack_recipe_type = /datum/stack_recipe/barricade/snow
 	name = "snow berm"
 	desc = "A low mound of compacted snow shaped into a protective wall."
 	icon = 'icons/obj/structure/barricade/snow.dmi'
@@ -13,6 +14,18 @@
 	build_amt = 5
 	shovel_disassembly_time = 3 SECONDS
 	hitsound = 'sound/weapons/Genhit.ogg'
+
+/datum/stack_recipe/barricade/snow/check_placement(mob/living/user, direction)
+	. = ..()
+	if(.)
+		return
+	var/turf/site = user.loc
+	if(!site.is_fortification_snow())
+		return "Needs snow"
+
+/datum/stack_recipe/barricade/snow/create_product(loc, dir, mob/user)
+	. = ..()
+	playsound(., SFX_SHOVEL, 40)
 
 /obj/structure/barricade/snow/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()

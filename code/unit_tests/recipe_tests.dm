@@ -84,6 +84,8 @@
 /datum/unit_test/personal_crafting/start_test()
 	var/turf/tile = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
 	var/mob/living/carbon/human/user = new(tile)
+	// Keep the clientless crafter within the disconnect grace period during timed builds.
+	user.disconnect_time = world.realtime
 	ADD_TRAIT(user, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, type)
 	var/obj/item/stack/material/steel/full/steel = new(tile)
 	user.put_in_hands(steel)
@@ -102,6 +104,7 @@
 	var/splint_recipes = 0
 	var/snowball_id
 	var/berm_id
+	var/wooden_barricade_id
 	var/wood_ring_id
 	var/list/ring_tools = list()
 	var/list/variant_rows = list("Spear", "Reinforced Glass", "Directional Window", "Full Window", "Windoor")
@@ -142,6 +145,11 @@
 			if(definition.result == /obj/item/material/snowball)
 				snowball_id = id
 				TEST_ASSERT_EQUAL(group["title"], "Snowball", "Stack construction must respect explicit recipe titles.")
+			if(ispath(definition.result, /obj/structure/barricade))
+				TEST_ASSERT(definition.stack.lock_placement, "Barricade recipes must keep the original edge.")
+				TEST_ASSERT_EQUAL(definition.blocked(user, NORTHEAST), "Blocked edge", "Barricades cannot be placed diagonally.")
+			if(definition.result == /obj/structure/barricade/wooden)
+				wooden_barricade_id = id
 			if(definition.result == /obj/structure/barricade/snow)
 				berm_id = id
 			if(ispath(definition.result, /obj/structure/door_assembly))
@@ -184,7 +192,9 @@
 	TEST_ASSERT(snowball_id && berm_id, "Snowballs and snow berms should be listed in Crafting.")
 	var/obj/item/stack/snow/snow = new(tile, 5)
 	var/datum/crafting_recipe/berm = menu.catalog[berm_id]
-	TEST_ASSERT_EQUAL(berm.blocked(user, NORTHEAST), "Blocked edge", "Barricades require a cardinal edge.")
+	TEST_ASSERT(istype(berm.stack, /datum/stack_recipe/barricade/snow), "Berms require snow-specific placement checks.")
+	var/singleton/material/wet_leather = SSmaterials.get_material_by_id(MATERIAL_WET_LEATHER)
+	TEST_ASSERT(!length(wet_leather.get_recipes()), "Wet leather needs drying before it can supply sheet recipes.")
 	if(!tile.is_fortification_snow())
 		world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = berm_id, "quantity" = 1)))
 		TEST_ASSERT_EQUAL(snow.get_amount(), 5, "A berm on bare flooring must not spend snow.")
@@ -264,12 +274,40 @@
 	TEST_ASSERT(ring?.material.type == MATERIAL_WOOD && planks.get_amount() == planks.max_amount - 1 && steel.get_amount() == 48, "Choosing wood must consume wood and produce a wooden ring even when steel is available.")
 	qdel(ring)
 
+	var/build_edge
+	for(var/edge in GLOB.cardinals)
+		if(can_place_barricade(tile, edge))
+			build_edge = edge
+			break
+	TEST_ASSERT(wooden_barricade_id && build_edge, "Expected a wooden barricade recipe and a free edge.")
+	user.set_dir(build_edge)
+	TEST_ASSERT_EQUAL(user.dir, build_edge, "The crafter should face the selected edge.")
+	data = menu.ui_data(user)
+	TEST_ASSERT(data["available"][wooden_barricade_id], "Expected an available wooden barricade, got [data["blocked"][wooden_barricade_id]].")
+	var/planks_before = planks.get_amount()
+	world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = wooden_barricade_id, "quantity" = 1)))
+	var/obj/structure/barricade/wooden/wall = locate() in tile
+	TEST_ASSERT(wall, "Crafting should place a wooden barricade on the builder's tile.")
+	TEST_ASSERT_EQUAL(wall.dir, build_edge, "The barricade should occupy the selected edge.")
+	TEST_ASSERT_EQUAL(planks.get_amount(), planks_before - wall.build_amt, "Building a barricade should spend its material cost.")
+	data = menu.ui_data(user)
+	TEST_ASSERT_EQUAL(data["blocked"][wooden_barricade_id], "Blocked edge", "A second barricade cannot use the same edge.")
+	wall.barricade_deconstruct(TRUE)
+	var/obj/item/stack/material/wood/refund
+	for(var/obj/item/stack/material/wood/stack in tile)
+		if(stack != planks)
+			refund = stack
+			break
+	TEST_ASSERT(refund && planks.get_amount() + refund.get_amount() == planks_before, "Dismantling an intact barricade must return its planks.")
+	qdel(refund)
+
 	TEST_ASSERT(!QDELETED(hammer) && hammer.loc == tile, "A batch should reuse one hammer and leave it in place.")
 	qdel(hammer)
 	var/obj/item/stack/material/cardboard/cardboard = new(tile)
 	world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = box_id, "quantity" = 1)))
 	var/obj/item/storage/box/blank/box = locate() in tile
 	TEST_ASSERT(box && QDELETED(cardboard), "Folding a cardboard box should need no tool.")
+	TEST_ASSERT(!length(box.contents), "Crafted boxes must start empty.")
 	qdel(box)
 	var/obj/item/stack/material/wood/log/full/logs = new(tile)
 	var/obj/item/material/hatchet/butch/cleaver = new(tile)
@@ -314,13 +352,30 @@
 	data = menu.ui_data(user)
 	TEST_ASSERT(!data["available"][frame_id], "A frame cannot repeat its first step.")
 	qdel(full_rods)
+	var/datum/crafting_recipe/frame/cannonframe_5/valve_step = new
+	var/obj/item/transfer_valve/valve = new(tile)
+	TEST_ASSERT(valve_step.matches(valve, /obj/item/transfer_valve), "An empty valve fits the pneumatic cannon.")
+	var/obj/item/cell/attachment = new(valve)
+	TEST_ASSERT(!valve_step.matches(valve, /obj/item/transfer_valve), "A loaded valve must not be consumed.")
+	qdel(attachment)
+	qdel(valve)
+	qdel(valve_step)
+
 	var/obj/item/weldingtool/welder = new(tile)
+	var/datum/crafting_recipe/flamethrower/flamethrower = new
+	welder.status = FALSE
+	TEST_ASSERT(flamethrower.matches(welder, /obj/item/weldingtool), "An unlit, unsecured welder is a flamethrower part.")
 	data = menu.ui_data(user)
 	TEST_ASSERT_EQUAL(data["blocked"][weld_id], "Missing tool", "An unlit welder must be reported as a missing tool on a frame.")
 	TEST_ASSERT(!data["available"][cannon_id], "Steel construction must reject an unlit welder.")
 	world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = weld_id, "quantity" = 1)))
 	TEST_ASSERT_EQUAL(frame.buildstate, 1, "An unlit welder must not advance the frame.")
+	welder.status = TRUE
 	welder.attack_self(user)
+	welder.status = FALSE
+	TEST_ASSERT(!flamethrower.matches(welder, /obj/item/weldingtool), "A lit welder cannot be used as a flamethrower part.")
+	welder.status = TRUE
+	qdel(flamethrower)
 	data = menu.ui_data(user)
 	TEST_ASSERT(data["available"][cannon_id], "A lit welder should enable a steel cannon frame.")
 	TEST_ASSERT(data["available"][weld_id], "A lit welder should enable the welding step.")

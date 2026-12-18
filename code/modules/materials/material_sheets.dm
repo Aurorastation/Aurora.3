@@ -17,6 +17,9 @@
 	var/painted_colour
 	var/use_material_sound = TRUE
 
+/obj/item/stack/material/crafting_key()
+	return material.type
+
 /obj/item/stack/material/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	if(!length(material?.get_recipes()))

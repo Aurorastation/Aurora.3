@@ -42,7 +42,7 @@
 			register_stack_recipes(definitions[ingredient], ingredient)
 	// Only materials that actually exist as sheets. Use the material, not the
 	// concrete stack type, so /ten, /full and synthesizers share the same recipes.
-	var/list/seen = list(MATERIAL_WET_LEATHER)
+	var/list/seen = list()
 	for(var/obj/item/stack/material/sheet as anything in typesof(/obj/item/stack/material))
 		var/material_type = initial(sheet.default_type)
 		if(!material_type || (material_type in seen))
@@ -181,10 +181,7 @@
 	// Count each stack once, even when a material offers hundreds of recipes.
 	var/list/stack_counts = list()
 	for(var/obj/item/stack/source in items)
-		var/key = source.stacktype
-		if(istype(source, /obj/item/stack/material))
-			var/obj/item/stack/material/sheet = source
-			key = sheet.material.type
+		var/key = source.crafting_key()
 		var/amount = source.get_amount()
 		if(key && amount > 0)
 			stack_counts[key] += amount
@@ -240,9 +237,8 @@
 	if(!parts || recipe.blocked(user))
 		to_chat(user, SPAN_WARNING("You can no longer make [recipe.title] here."))
 		return FALSE
-	// Recheck the original edge if the builder turns during construction.
-	var/turf/barricade_turf = ispath(recipe.result, /obj/structure/barricade) ? get_turf(user) : null
-	var/build_dir = user.dir
+	var/turf/build_site = recipe.stack?.lock_placement ? get_turf(user) : null
+	var/build_dir = build_site ? user.dir : null
 	var/skill_diff = 0
 	var/delay = recipe.time
 	if(recipe.stack)
@@ -257,7 +253,7 @@
 		// Never substitute a different person's items after an interruption.
 		if(QDELETED(user) || ui_status(user) != UI_INTERACTIVE)
 			return FALSE
-		if((barricade_turf && user.loc != barricade_turf) || recipe.blocked(user, build_dir))
+		if((build_site && user.loc != build_site) || recipe.blocked(user, build_dir))
 			return FALSE
 		var/list/current = get_environment(user)
 		var/list/current_tools = get_tools(user, current)
@@ -272,7 +268,7 @@
 			if(verified[part] != parts[part])
 				return FALSE
 
-	if(!recipe.finish(user, parts, quantity, skill_diff, barricade_turf ? build_dir : user.dir))
+	if(!recipe.finish(user, parts, quantity, skill_diff, build_dir || user.dir))
 		return FALSE
 	to_chat(user, SPAN_NOTICE("You finish making [recipe.title]."))
 	return TRUE

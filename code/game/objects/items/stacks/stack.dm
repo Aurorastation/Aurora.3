@@ -28,6 +28,24 @@
 	icon = 'icons/obj/item/stacks/materials.dmi'
 	contained_sprite = TRUE
 
+/obj/item/stack/crafting_units()
+	return get_amount()
+
+/obj/item/stack/consume_for_crafting(mob/living/user, quantity)
+	use(quantity)
+
+/obj/item/stack/on_assembled(mob/living/user)
+	add_to_stacks(user)
+
+/obj/item/stack/on_stack_crafted(quantity, mob/user)
+	amount = quantity
+	update_icon()
+	if(user)
+		add_to_stacks(user)
+
+/obj/item/stack/proc/crafting_key()
+	return stacktype
+
 /obj/item/stack/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	if(is_adjacent)
@@ -243,6 +261,8 @@
 	var/time = 0
 	var/one_per_turf = 0
 	var/on_floor = 0
+	/// Preserve the original turf and direction across a timed build.
+	var/lock_placement = FALSE
 	var/use_material
 	/// Reusable tool checked by the crafting menu, independent of batch size.
 	var/required_tool
@@ -278,30 +298,16 @@
 	src.required_skills_soft = required_skills_soft
 	src.required_skills_hard = required_skills_hard
 
-/datum/stack_recipe/proc/Produce(var/amount = 1, var/loc = null, var/dir = NORTH, var/user = null, var/skill_diff = 0)
+/datum/stack_recipe/proc/create_product(loc, dir, mob/user)
+	if(use_material)
+		return new result_type(loc, use_material)
+	return new result_type(loc)
+
+/datum/stack_recipe/proc/Produce(amount = 1, loc = null, dir = NORTH, mob/user = null, skill_diff = 0)
 	if(amount < 1)
 		return null
-
-	var/atom/O
-	if(ispath(result_type, /obj/structure/barricade))
-		O = new result_type(loc, user, dir)
-		if(istype(O, /obj/structure/barricade/snow))
-			playsound(O, SFX_SHOVEL, 40)
-	else if(use_material)
-		O = new result_type(loc, use_material)
-	else
-		O = new result_type(loc)
-	O.set_dir(dir)
-	O.add_fingerprint(user)
-
-	if (istype(O, /obj/item/stack))
-		var/obj/item/stack/S = O
-		S.amount = amount
-		S.update_icon()
-		if(user)
-			S.add_to_stacks(user)
-
-	if (istype(O, /obj/item/storage)) //BubbleWrap - so newly formed boxes are empty
-		for (var/obj/item/I in O)
-			qdel(I)
-	return O
+	var/obj/product = create_product(loc, dir, user)
+	product.set_dir(dir)
+	product.add_fingerprint(user)
+	product.on_stack_crafted(amount, user)
+	return product

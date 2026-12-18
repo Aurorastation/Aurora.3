@@ -30,14 +30,13 @@ ABSTRACT_TYPE(/datum/crafting_recipe/frame)
 		var/obj/item/crafting_frame/frame = item
 		// The other stock or receiver must not be part of another build.
 		return frame.buildstate == (key == requirements[1] ? stage : 0)
-	if(istype(item, /obj/item/transfer_valve))
-		return !length(item.contents)
 	return TRUE
 
 /datum/crafting_recipe/frame/make_item(mob/living/user, list/parts)
 	var/obj/item/crafting_frame/frame = parts[1]
-	if(tool == /obj/item/weldingtool)
-		playsound(frame.loc, 'sound/items/welder_pry.ogg', 100, TRUE)
+	var/singleton/crafting_tool/rule = get_tool_rule()
+	if(rule?.frame_sound)
+		playsound(frame.loc, rule.frame_sound, 100, TRUE)
 	if(result)
 		return ..()
 	parts[frame] = 0

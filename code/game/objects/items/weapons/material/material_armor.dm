@@ -148,7 +148,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 /datum/crafting_recipe/helmet/matches(obj/item/item, key)
 	if(key == /obj/item/stack/material)
 		var/obj/item/stack/material/sheet = item
-		return istype(sheet) && sheet.material.type != MATERIAL_WET_LEATHER && sheet.get_amount() >= 2
+		return istype(sheet) && sheet.material.craftable && sheet.get_amount() >= 2
 	return ..()
 
 /datum/crafting_recipe/helmet/make_item(mob/living/user, list/parts)

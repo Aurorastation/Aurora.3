@@ -823,6 +823,11 @@
 				new t(src)
 	return
 
+/// Crafted containers start empty, even when the mapped variant comes stocked.
+/obj/item/storage/on_stack_crafted(quantity, mob/user)
+	for(var/obj/item/content in contents)
+		qdel(content)
+
 /obj/item/storage/Initialize(mapload, defer_shrinkwrap = FALSE)
 	. = ..()
 

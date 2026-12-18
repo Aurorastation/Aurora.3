@@ -15,7 +15,8 @@
 	var/list/definitions = crafting_definitions()
 	var/input = requirements[1]
 	if(!assembly && length(requirements) == 1 && (ispath(input, /obj/item/stack) || ispath(input, /singleton/material) || istext(input)))
-		var/datum/stack_recipe/stack = new(
+		var/recipe_type = initial(product.stack_recipe_type)
+		var/datum/stack_recipe/stack = new recipe_type(
 			title, product, requirements[input] || 1, res_amount, max_res_amount,
 			time, one_per_turf, on_floor, supplied_material, required_skills_soft, required_skills_hard, tool
 		)
@@ -89,13 +90,35 @@
 		labels += "[requirements[key]] × [label]"
 	return jointext(labels, ", ")
 
+/// Optional overrides for tool paths, behaviours and capabilities. Register by
+/// requirement so the same type can still be an ordinary consumed ingredient.
+ABSTRACT_TYPE(/singleton/crafting_tool)
+	var/requirement
+	var/label
+	var/frame_sound
+
+/singleton/crafting_tool/proc/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return item.tool_behaviour == requirement
+
+/singleton/crafting_tool/proc/use_tool(obj/item/item, mob/living/user)
+	return TRUE
+
+/datum/crafting_recipe/proc/get_tool_rule()
+	if(!tool)
+		return
+	var/static/list/rules
+	if(!rules)
+		rules = list()
+		for(var/singleton/crafting_tool/rule as anything in GET_SINGLETON_SUBTYPE_LIST(/singleton/crafting_tool))
+			rules[rule.requirement] = rule
+	return rules[tool]
+
 /datum/crafting_recipe/proc/describe_tool()
 	if(!tool)
 		return
-	if(tool == /obj/item/weldingtool)
-		return "lit welding tool"
-	if(tool == TOOL_WIRECUTTER)
-		return "wirecutters"
+	var/singleton/crafting_tool/rule = get_tool_rule()
+	if(rule?.label)
+		return rule.label
 	var/obj/item/tool_item = tool
 	return ispath(tool) ? initial(tool_item.name) : tool
 
@@ -131,26 +154,20 @@
 
 /datum/crafting_recipe/proc/matches(obj/item/item, key)
 	if(ispath(key, /singleton/material))
-		var/obj/item/stack/material/sheet = item
-		return istype(sheet) && sheet.material.type == key
-	if(key == /obj/item/weldingtool && key == tool)
-		var/obj/item/weldingtool/welder = item
-		return istype(welder) && welder.isOn()
-	if(ispath(key))
-		return istype(item, key)
-	if(key == CRAFTING_TOOL_SHARP)
-		return stack ? (item.sharp && !item.noslice) : is_sharp(item)
-	if(key == CRAFTING_TOOL_BLADE)
-		return item.sharp && item.edge && !item.noslice && item.tool_behaviour != TOOL_WIRECUTTER
-	if(key == CRAFTING_TOOL_WOODCUT)
-		return item.can_woodcut()
-	if(key == TOOL_SHOVEL)
-		return item.is_shovel()
-	return item.tool_behaviour == key
+		var/obj/item/stack/source = item
+		return istype(source) && source.crafting_key() == key
+	return istype(item, key)
 
 /datum/crafting_recipe/proc/find_tool(list/tools, list/parts)
+	var/singleton/crafting_tool/rule = get_tool_rule()
 	for(var/obj/item/item in tools)
-		if(!(item in parts) && matches(item, tool))
+		if(item in parts)
+			continue
+		if(rule)
+			if(rule.matches(item, src))
+				return item
+			continue
+		if(ispath(tool) ? istype(item, tool) : item.tool_behaviour == tool)
 			return item
 
 /// Parts map the exact objects to amounts. Zero preserves a tool or an in-progress assembly.
@@ -175,8 +192,7 @@
 		for(var/obj/item/item in items)
 			if((item in parts) || !matches(item, key))
 				continue
-			var/obj/item/stack/source = item
-			var/used = istype(source) ? min(remaining, source.get_amount()) : 1
+			var/used = min(remaining, item.crafting_units())
 			if(!used)
 				continue
 			parts[item] = used
@@ -202,12 +218,9 @@
 		var/level = astype(user.GetComponent(skill_type), SKILL_COMPONENT)?.skill_level
 		if(!isnull(level) && level < required_level)
 			return "Missing skill"
-	if(ispath(result_type, /obj/structure/barricade))
-		var/turf/site = get_turf(user)
-		if(user.loc != site || !can_place_barricade(site, direction || user.dir))
-			return "Blocked edge"
-		if(ispath(result_type, /obj/structure/barricade/snow) && !site.is_fortification_snow())
-			return "Needs snow"
+	return check_placement(user, direction || user.dir)
+
+/datum/stack_recipe/proc/check_placement(mob/living/user, direction)
 	if(one_per_turf && (locate(result_type) in user.loc))
 		return "Already built here"
 	if(on_floor && !isfloor(user.loc))
@@ -217,49 +230,26 @@
 	return do_after(user, delay, do_flags = DO_REPAIR_CONSTRUCT)
 
 /datum/crafting_recipe/proc/finish(mob/living/user, list/parts, quantity, skill_diff, direction)
-	if(tool == /obj/item/weldingtool)
-		var/obj/item/weldingtool/welder = parts[length(parts)]
-		if(!welder.use(0, user))
-			return FALSE
-	if(stack && tool)
+	if(tool)
 		var/obj/item/implement = parts[length(parts)]
-		implement.play_tool_sound(user.loc, 50)
+		var/singleton/crafting_tool/rule = get_tool_rule()
+		if(rule && !rule.use_tool(implement, user))
+			return FALSE
+		if(stack)
+			implement.play_tool_sound(user.loc, 50)
 	// Read materials, cable colours and other properties before consuming parts.
 	var/obj/item/product
 	if(!stack)
 		product = make_item(user, parts)
 	for(var/obj/item/item as anything in parts)
-		if(!parts[item])
-			continue
-		if(istype(item, /obj/item/stack))
-			var/obj/item/stack/source = item
-			source.use(parts[item])
-		else
-			if(item.loc == user)
-				user.drop_from_inventory(item)
-			qdel(item)
+		if(parts[item])
+			item.consume_for_crafting(user, parts[item])
 	if(stack)
 		stack.Produce(quantity * stack.res_amount, user.loc, direction, user, skill_diff)
 	else if(product)
 		product.add_fingerprint(user)
-		if(istype(product, /obj/item/stack))
-			var/obj/item/stack/output = product
-			output.add_to_stacks(user)
-		else
-			user.put_in_hands(product)
+		product.on_assembled(user)
 	return TRUE
 
 /datum/crafting_recipe/proc/make_item(mob/living/user, list/parts)
 	return new result(user.loc)
-
-ABSTRACT_TYPE(/datum/crafting_recipe/colored_rod)
-
-/datum/crafting_recipe/colored_rod/make_item(mob/living/user, list/parts)
-	var/obj/item/material/wirerod/rod = parts[1]
-	return new result(user.loc, rod.forward_cable_color)
-
-ABSTRACT_TYPE(/datum/crafting_recipe/material_part)
-
-/datum/crafting_recipe/material_part/make_item(mob/living/user, list/parts)
-	var/obj/item/material/tip = parts[1]
-	return new result(user.loc, tip.material.type)

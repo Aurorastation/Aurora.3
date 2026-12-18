@@ -44,7 +44,7 @@
 		return ..()
 	return full_tile ? "full_window" : "directional_window"
 
-/datum/stack_recipe/window/blocked(mob/living/user)
+/datum/stack_recipe/window/check_placement(mob/living/user, direction)
 	. = ..()
 	if(.)
 		return
@@ -52,9 +52,9 @@
 		for(var/obj/obstacle in user.loc)
 			if(istype(obstacle, /obj/structure/windoor_assembly) || istype(obstacle, /obj/structure/machinery/door/window))
 				return "Windoor already present"
-			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && obstacle.dir == user.dir)
+			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && obstacle.dir == direction)
 				return "Direction blocked"
-	else if(!build_direction(user.loc, user.dir))
+	else if(!build_direction(user.loc, direction))
 		return "No room here"
 
 /// Try the facing edge first, then rotate through unoccupied cardinal edges.

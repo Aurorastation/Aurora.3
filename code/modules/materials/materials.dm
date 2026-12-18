@@ -57,6 +57,11 @@
 	var/shard_can_repair = 1
 	/// Holder for all recipes usable with a sheet of this material.
 	var/list/recipes
+	/// Material-specific tools for recipes shared by multiple sheet types.
+	var/shaping_tool = TOOL_HAMMER
+	var/assembly_tool = TOOL_WRENCH
+	/// Can these sheets be used directly as a crafting material?
+	var/craftable = TRUE
 	/// Fancy string for barricades/tables/objects exploding.
 	var/destruction_desc = "breaks apart"
 
@@ -619,6 +624,7 @@
 
 /singleton/material/plastic
 	name = "plastic"
+	shaping_tool = CRAFTING_TOOL_SHARP
 	stack_type = /obj/item/stack/material/plastic
 	flags = MATERIAL_BRITTLE
 	icon_colour = "#CCCCCC"
@@ -727,6 +733,8 @@
 
 /singleton/material/wood
 	name = "wood"
+	shaping_tool = CRAFTING_TOOL_BLADE
+	assembly_tool = TOOL_HAMMER
 	stack_type = /obj/item/stack/material/wood // why wouldn't it have a stacktype seriously guys why
 	icon_colour = WOOD_COLOR_GENERIC
 	wall_colour = WOOD_COLOR_GENERIC
@@ -1106,6 +1114,7 @@
 
 /singleton/material/hide/wetleather
 	name = "wet leather"
+	craftable = FALSE
 	stack_type = /obj/item/stack/material/animalhide/wetleather
 
 /singleton/material/bone

@@ -65,6 +65,12 @@
 	var/obj/item/handcuffs/cable/cuffs = parts[1]
 	return new result(user.loc, MATERIAL_STEEL, cuffs.color)
 
+ABSTRACT_TYPE(/datum/crafting_recipe/colored_rod)
+
+/datum/crafting_recipe/colored_rod/make_item(mob/living/user, list/parts)
+	var/obj/item/material/wirerod/rod = parts[1]
+	return new result(user.loc, rod.forward_cable_color)
+
 /obj/item/material/wirerod/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Open the crafting menu to attach a tip, wirecutters or a second rod."

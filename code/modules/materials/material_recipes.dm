@@ -1,7 +1,8 @@
 /singleton/material/proc/get_recipes()
 	if(!recipes)
 		recipes = list()
-		generate_recipes()
+		if(craftable)
+			generate_recipes()
 	return recipes
 
 /singleton/material/proc/generate_recipes()
@@ -26,14 +27,10 @@
 		var/tool = template.required_tool
 		switch(tool)
 			if(CRAFTING_TOOL_SHAPING)
-				tool = TOOL_HAMMER
-				if(istype(src, /singleton/material/wood))
-					tool = CRAFTING_TOOL_BLADE
-				else if(istype(src, /singleton/material/plastic))
-					tool = CRAFTING_TOOL_SHARP
+				tool = shaping_tool
 			if(CRAFTING_TOOL_ASSEMBLY)
-				tool = istype(src, /singleton/material/wood) ? TOOL_HAMMER : TOOL_WRENCH
-		var/datum/stack_recipe/recipe = new(
+				tool = assembly_tool
+		var/datum/stack_recipe/recipe = new template.type(
 			"[display_name] [template.title]", template.result_type, template.req_amount,
 			template.res_amount, template.max_res_amount, template.time, template.one_per_turf,
 			template.on_floor, type, template.required_skills_soft, template.required_skills_hard, tool
