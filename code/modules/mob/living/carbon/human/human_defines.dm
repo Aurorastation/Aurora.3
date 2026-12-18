@@ -145,6 +145,12 @@
 	/// Used for cryo to free up a slot when a ghost cryos.
 	var/datum/weakref/ghost_spawner
 
+	/// Assoc list of skill singleton type -> skill level applied to this character.
+	var/list/skills
+
+	/// One-time skills configuration menu for antagonists and customizable ghostroles.
+	var/datum/tgui_module/skills_menu/pending_skills_menu
+
 	var/next_stance_collapse = 0
 
 	var/datum/dionastats/DS
@@ -161,6 +167,8 @@
 
 	/// Our set of "raw" overlays that can be modified, but cannot be directly applied to the mob without preprocessing.
 	var/list/overlays_raw[TOTAL_LAYERS]
+	/// Held-item images by inventory slot, for animations that affect one hand only.
+	var/list/held_item_overlays
 	/// store what the body last looked like, so we only have to update it if something changed
 	var/previous_damage_appearance
 

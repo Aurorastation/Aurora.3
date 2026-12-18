@@ -16,7 +16,7 @@
 
 /turf/simulated/floor/exoplanet/attackby(obj/item/attacking_item, mob/user)
 	if(diggable && istype(attacking_item, /obj/item/shovel))
-		visible_message(SPAN_NOTICE("\The [user] starts digging \the [src]"))
+		visible_message(SPAN_NOTICE("\The [user] starts digging \the [src]"), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			to_chat(user,SPAN_NOTICE("You dig a deep pit."))
 			new /obj/structure/pit(src)
@@ -29,7 +29,7 @@
 			playsound(src, 'sound/items/Deconstruct.ogg', 80, 1)
 			ChangeTurf(/turf/simulated/floor, FALSE, FALSE, FALSE, TRUE)
 	else if(diggable && istype(attacking_item,/obj/item/material/minihoe))
-		visible_message(SPAN_NOTICE("\The [user] starts clearing \the [src]"))
+		visible_message(SPAN_NOTICE("\The [user] starts clearing \the [src]"), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			to_chat(user, SPAN_NOTICE("You make a small clearing."))
 			new /obj/structure/clearing(src)
@@ -109,7 +109,7 @@
 		for(var/direction in GLOB.cardinals)
 			var/turf/turf_to_check = get_step(src,direction)
 			if(!istype(turf_to_check, type))
-				var/image/rock_side = image(icon, "edge[pick(0,1,2)]", dir = turn(direction, 180))
+				var/image/rock_side = fixed_direction_image(icon, "edge[pick(0,1,2)]", turn(direction, 180))
 				rock_side.layer = ABOVE_PLATING_LAYER
 				switch(direction)
 					if(NORTH)
@@ -215,6 +215,5 @@
 			AM.forceMove(T)
 			if(isliving(AM))
 				var/mob/living/L = bumped_atom
-				if(L.pulling)
-					var/atom/movable/pulling = L.pulling
-					pulling.forceMove(T)
+				for(var/obj/item/grab/G as anything in L.get_active_grabs())
+					G.grabbed.forceMove(T)

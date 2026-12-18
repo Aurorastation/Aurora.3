@@ -22,18 +22,70 @@ BREATH ANALYZER
 	throw_range = 10
 	matter = list(MATERIAL_ALUMINIUM = 200)
 	origin_tech = list(TECH_MAGNET = 1, TECH_BIO = 1)
+	var/uses_device_cell = TRUE
+	var/datum/device_power_supply/power_supply
+	var/scan_power_cost = 250 / 40
 
 /obj/item/healthanalyzer/Initialize(mapload, ...)
 	. = ..()
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
+		uses_device_cell = FALSE
+	if(uses_device_cell)
+		power_supply = new(src, /obj/item/cell/device, FALSE)
 	src.LoadComponent(/datum/component/health_analyzer)
 	flick("[icon_state]-scan", src)
+
+/obj/item/healthanalyzer/Destroy()
+	QDEL_NULL(power_supply)
+	return ..()
+
+/obj/item/healthanalyzer/emp_act(severity)
+	. = ..()
+	if(uses_device_cell)
+		power_supply.emp_act(severity)
 
 /obj/item/healthanalyzer/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Health analyzers are faster at scanning people, the higher grade it is and the higher the anatomy skill of the user is."
 	. += "Clicking it in hand will pull up the last scan, if it has not been cleared."
+	if(uses_device_cell)
+		. += "It uses one fortieth of a standard device cell per completed scan."
+
+/obj/item/healthanalyzer/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(uses_device_cell && distance <= 1)
+		if(power_supply?.cell)
+			. += "Its power cell has <b>[round(power_supply.cell.percent())]%</b> charge remaining."
+		else
+			. += SPAN_WARNING("It has no power cell installed.")
+
+/obj/item/healthanalyzer/consume_analyzer_power(mob/user)
+	if(!uses_device_cell)
+		return TRUE
+	if(!power_supply.use_per_use(scan_power_cost))
+		balloon_alert(user, "not enough charge!")
+		return FALSE
+	return TRUE
+
+/obj/item/healthanalyzer/get_cell()
+	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
+
+/obj/item/healthanalyzer/attack_hand(mob/user)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
+		power_supply.eject_cell(user)
+		return
+	return ..()
+
+/obj/item/healthanalyzer/attackby(obj/item/attacking_item, mob/user)
+	if(uses_device_cell && istype(attacking_item, /obj/item/cell))
+		power_supply.install_cell(attacking_item, user)
+		return
+	return ..()
 
 /obj/item/healthanalyzer/attack(mob/living/target_mob, mob/living/user, target_zone)
+	if(uses_device_cell && !power_supply?.has_charge(scan_power_cost))
+		balloon_alert(user, "not enough charge!")
+		return
 	var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
 	if(!h_analyzer)
 		return
@@ -117,6 +169,61 @@ BREATH ANALYZER
 	matter = list(MATERIAL_ALUMINIUM = 30, MATERIAL_GLASS = 20)
 
 	origin_tech = list(TECH_MAGNET = 1, TECH_ENGINEERING = 1)
+	var/uses_device_cell = TRUE
+	var/datum/device_power_supply/power_supply
+	var/scan_power_cost = 10
+
+/obj/item/analyzer/Initialize()
+	. = ..()
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
+		uses_device_cell = FALSE
+	if(uses_device_cell)
+		power_supply = new(src, /obj/item/cell/device, FALSE)
+
+/obj/item/analyzer/Destroy()
+	QDEL_NULL(power_supply)
+	return ..()
+
+/obj/item/analyzer/emp_act(severity)
+	. = ..()
+	if(uses_device_cell)
+		power_supply.emp_act(severity)
+
+/obj/item/analyzer/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(uses_device_cell && distance <= 1)
+		if(power_supply?.cell)
+			. += "Its power cell has <b>[round(power_supply.cell.percent())]%</b> charge remaining."
+		else
+			. += SPAN_WARNING("It has no power cell installed.")
+
+/obj/item/analyzer/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(uses_device_cell)
+		. += "It uses one twenty-fifth of a standard device cell per scan."
+
+/obj/item/analyzer/consume_analyzer_power(mob/user)
+	if(!uses_device_cell)
+		return TRUE
+	if(!power_supply.use_per_use(scan_power_cost))
+		balloon_alert(user, "not enough charge!")
+		return FALSE
+	return TRUE
+
+/obj/item/analyzer/get_cell()
+	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
+
+/obj/item/analyzer/attack_hand(mob/user)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
+		power_supply.eject_cell(user)
+		return
+	return ..()
+
+/obj/item/analyzer/attackby(obj/item/attacking_item, mob/user)
+	if(uses_device_cell && istype(attacking_item, /obj/item/cell))
+		power_supply.install_cell(attacking_item, user)
+		return
+	return ..()
 
 /obj/item/analyzer/atmosanalyze(var/mob/user)
 	if(!user) return
@@ -131,6 +238,8 @@ BREATH ANALYZER
 		return
 	if (!usr.IsAdvancedToolUser())
 		to_chat(usr, SPAN_WARNING("You don't have the dexterity to do this!"))
+		return
+	if(!consume_analyzer_power(user))
 		return
 
 	analyze_gases(src, user)
@@ -187,7 +296,8 @@ BREATH ANALYZER
 		if(!REAGENT_DATA(reagents, /singleton/reagent/blood))
 			to_chat(user, SPAN_WARNING("The sample was contaminated with non-blood reagents!"))
 			return
-		var/show_details = details
+		var/pharm_skill = get_pharmacology_skill(user)
+		var/show_details = details || (pharm_skill >= SKILL_LEVEL_PROFESSIONAL)
 		SEND_SIGNAL(user, COMSIG_FORENSICS_USE_SPECTROMETER, src, &show_details)
 		var/list/blood_traces = reagents.reagent_data[/singleton/reagent/blood]["trace_chem"]
 		var/list/output_text = list("Trace Chemicals Found:")
@@ -197,6 +307,8 @@ BREATH ANALYZER
 				continue
 			if(show_details)
 				output_text += "- [C] ([max(round(blood_traces[_C], 0.1), 0.1)] units)"
+			else if(pharm_skill == SKILL_LEVEL_TRAINED)
+				output_text += "- [C] (~[max(round(blood_traces[_C], 1), 1)] units)"
 			else
 				output_text += "- [C]"
 		if(length(output_text) == 1)
@@ -246,11 +358,25 @@ BREATH ANALYZER
 		to_chat(user, SPAN_WARNING("No active chemical agents found in [O]."))
 		return
 
+	var/pharm_skill = get_pharmacology_skill(user)
+	var/effective_details = details || (pharm_skill >= SKILL_LEVEL_PROFESSIONAL)
 	var/dat = ""
 	var/one_percent = O.reagents.total_volume / 100
+	var/hidden_count = 0
 	for (var/_R in O.reagents.reagent_volumes)
 		var/singleton/reagent/R = GET_SINGLETON(_R)
-		dat += "\n \t [R][details ? ": [O.reagents.reagent_volumes[_R] / one_percent]%" : ""]"
+		if(R.spectro_hidden && !effective_details)
+			hidden_count++
+			continue
+		var/vol = O.reagents.reagent_volumes[_R]
+		if(effective_details)
+			dat += "\n \t [R]: [round(vol / one_percent, 0.1)]% ([round(vol, 0.1)]u)"
+		else if(pharm_skill == SKILL_LEVEL_TRAINED)
+			dat += "\n \t [R]: ~[round(vol / one_percent, 5)]%"
+		else
+			dat += "\n \t [R]"
+	if(hidden_count)
+		dat += "\n \t [SPAN_WARNING("[hidden_count] masked/unidentified trace compound[(hidden_count > 1) ? "s" : ""]")]"
 	to_chat(user, SPAN_NOTICE("Chemicals found: [dat]"))
 
 /obj/item/reagent_scanner/adv
@@ -431,13 +557,23 @@ BREATH ANALYZER
 	to_chat(user,"<span class='normal'>Blood Alcohol Content: [round(bac,0.01)] <b>[additional_string]</b></span>")
 
 	if(H.breathing && H.breathing.total_volume)
+		var/pharm_skill = get_pharmacology_skill(user)
 		var/unknown = 0
+		var/has_overdose = FALSE
 		for(var/_R in H.breathing.reagent_volumes)
 			var/singleton/reagent/R = GET_SINGLETON(_R)
 			if(R.scannable)
-				to_chat(user,SPAN_NOTICE("[R.name] found in subject's respiratory system."))
+				var/od_warning = ""
+				if(R.is_overdosing(H, CHEM_BREATHE, H.breathing))
+					if(pharm_skill >= SKILL_LEVEL_TRAINED)
+						od_warning = " <b>\[OVERDOSING\]</b>"
+					else
+						has_overdose = TRUE
+				to_chat(user,SPAN_NOTICE("[R.name][od_warning] found in subject's respiratory system."))
 			else
 				++unknown
+		if(has_overdose)
+			to_chat(user,SPAN_WARNING("Warning: Abnormal reagent concentration detected in subject's respiratory system."))
 		if(unknown)
 			to_chat(user,SPAN_WARNING("Non-medical reagent[(unknown > 1)?"s":""] found in subject's respiratory system."))
 

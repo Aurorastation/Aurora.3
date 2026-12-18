@@ -3,8 +3,8 @@
 	desc = "This handy tool is useful for lots of things, such as prying floor tiles or opening unpowered doors."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	icon_state = "crowbar"
 	item_state = "crowbar"

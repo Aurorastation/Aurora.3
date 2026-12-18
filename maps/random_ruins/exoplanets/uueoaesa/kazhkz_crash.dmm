@@ -41,7 +41,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -89,7 +89,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -250,13 +249,13 @@
 "pk" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -483,11 +482,11 @@
 "Cg" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 21;
 	pixel_y = 6
 	},

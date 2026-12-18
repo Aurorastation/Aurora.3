@@ -56,6 +56,8 @@
 				return
 			M.visible_message(SPAN_NOTICE("\The [user] feeds some [loaded] to \the [M] with \the [src]."), SPAN_NOTICE("You feed some [loaded] to \the [M] with \the [src]."))
 		reagents.trans_to_mob(M, reagents.total_volume, CHEM_INGEST)
+		SEND_SIGNAL(src, COMSIG_FOOD_EATEN, M, user)
+		qdel(GetComponent(/datum/component/food_moodlet_provider))
 		if(is_liquid)
 			playsound(user.loc, 'sound/items/drink.ogg', rand(10, 50), 1)
 			is_liquid = FALSE
@@ -69,6 +71,7 @@
 
 /obj/item/material/kitchen/utensil/on_rag_wipe()
 	. = ..()
+	qdel(GetComponent(/datum/component/food_moodlet_provider))
 	if(reagents.total_volume > 0)
 		reagents.clear_reagents()
 		is_liquid = FALSE
@@ -107,6 +110,9 @@
 	use_material_name = TRUE
 	applies_material_colour = TRUE
 
+/obj/item/material/kitchen/utensil/fork/steel
+	default_material = MATERIAL_STEEL
+
 /obj/item/material/kitchen/utensil/spork
 	name = "spork"
 	desc = "It's a spork. It's much like a fork, but much blunter."
@@ -126,6 +132,9 @@
 	use_material_name = TRUE
 	applies_material_colour = TRUE
 
+/obj/item/material/kitchen/utensil/spork/steel
+	default_material = MATERIAL_STEEL
+
 /obj/item/material/kitchen/utensil/fork/chopsticks
 	name = "chopsticks"
 	desc = "A pair of chopsticks. An extension of one's fingers, one might say."
@@ -144,6 +153,9 @@
 	default_material = MATERIAL_PLASTIC
 	use_material_name = TRUE
 	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/fork/chopsticks/steel
+	default_material = MATERIAL_STEEL
 
 /obj/item/material/kitchen/utensil/spoon
 	name = "spoon"
@@ -169,6 +181,9 @@
 	default_material = MATERIAL_PLASTIC
 	use_material_name = TRUE
 	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/spoon/steel
+	default_material = MATERIAL_STEEL
 
 /*
  * Knives
@@ -213,6 +228,9 @@
 	default_material = MATERIAL_PLASTIC
 	use_material_name = TRUE
 	applies_material_colour = TRUE
+
+/obj/item/material/kitchen/utensil/knife/steel
+	default_material = MATERIAL_STEEL
 
 /*
  * Rolling Pins

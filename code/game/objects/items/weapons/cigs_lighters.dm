@@ -19,6 +19,11 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/flame/isFlameSource()
 	return lit
 
+/obj/item/flame/damage_flags()
+	. = ..()
+	if(lit && damtype == DAMAGE_BURN)
+		. |= DAMAGE_FLAG_FIRE
+
 ///////////
 //MATCHES//
 ///////////
@@ -29,8 +34,8 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	icon_state = "match_unlit"
 	item_state = "match_unlit"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_cigs_lighters.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_cigs_lighters.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_cigs_lighters.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_cigs_lighters.dmi',
 		)
 	var/smoketime = 10
 	var/type_burnt = /obj/item/trash/match
@@ -49,8 +54,8 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	icon_state = "match_burnt"
 	item_state = "match_burnt"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_cigs_lighters.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_cigs_lighters.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_cigs_lighters.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_cigs_lighters.dmi',
 		)
 	randpixel = 10
 	slot_flags = SLOT_EARS | SLOT_MASK
@@ -66,7 +71,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/trash/match/attack_self(mob/user)
 	var/turf/location = get_turf(src)
 	new /obj/effect/decal/cleanable/ash(location)
-	user.visible_message("<b>[user]</b> crushes \the [src] into a fine ash.", range = 3)
+	user.visible_message("<b>[user]</b> crushes \the [src] into a fine ash.", vision_distance = 3)
 	qdel(src)
 
 /obj/item/flame/match/process()
@@ -84,7 +89,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/flame/match/attack_self(mob/user as mob)
 	if(lit)
-		user.visible_message("<b>[user]</b> waves out \the [src], extinguishing it.", range = 3)
+		user.visible_message("<b>[user]</b> waves out \the [src], extinguishing it.", vision_distance = 3)
 		die(TRUE)
 	return ..()
 
@@ -92,7 +97,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	..()
 	if(attacking_item.isFlameSource() && !src.lit)
 		playsound(src, 'sound/items/cigs_lighters/cig_light.ogg', 75, 1, -1)
-		user.visible_message("In a feat of redundancy, <b>[user]</b> lights \the [src] using \the [attacking_item].", range = 3)
+		user.visible_message("In a feat of redundancy, <b>[user]</b> lights \the [src] using \the [attacking_item].", vision_distance = 3)
 		light()
 
 /obj/item/flame/match/dropped(mob/user)
@@ -112,8 +117,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(ismob(loc))
 		var/mob/living/M = loc
 		M.update_inv_wear_mask(0)
-		M.update_inv_l_hand(0)
-		M.update_inv_r_hand(1)
+		M.update_inv_hands()
 	set_light_range_power_color(2, 0.25, "#E38F46")
 	set_light_on(TRUE)
 	START_PROCESSING(SSprocessing, src)
@@ -131,11 +135,10 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 			if(M.wear_mask)
 				M.remove_from_mob(src) //un-equip it so the overlays can update
 				M.update_inv_wear_mask(0)
-				M.equip_to_slot_if_possible(burnt, slot_wear_mask)
+				M.equip_to_slot_if_possible(burnt, slot_wear_mask_str)
 			else
 				M.remove_from_mob(src) // if it dies in your hand.
-				M.update_inv_l_hand(0)
-				M.update_inv_r_hand(1)
+				M.update_inv_hands()
 				M.put_in_hands(burnt)
 		set_light_on(FALSE)
 		STOP_PROCESSING(SSprocessing, src)
@@ -231,10 +234,9 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 		if(ismob(loc))
 			var/mob/living/M = loc
 			M.update_inv_wear_mask(0)
-			M.update_inv_l_hand(0)
-			M.update_inv_r_hand(1)
+			M.update_inv_hands()
 		var/turf/T = get_turf(src)
-		T.visible_message(flavor_text)
+		T.visible_message(flavor_text, visible_message_flags = LOCAL_MESSAGE)
 		set_light_range_power_color(lit_light_radius, lit_light_power, lit_light_color)
 		set_light_on(TRUE)
 		START_PROCESSING(SSprocessing, src)
@@ -256,12 +258,11 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			else if(M.wear_mask == src)
 				M.remove_from_mob(src) //un-equip it so the overlays can update
 				M.update_inv_wear_mask(0)
-				if(!(M.equip_to_slot_if_possible(butt, slot_wear_mask, bypass_blocked_check = TRUE)))
+				if(!(M.equip_to_slot_if_possible(butt, slot_wear_mask_str, bypass_blocked_check = TRUE)))
 					M.put_in_hands(butt) // In case the above somehow fails, ensure it is placed somewhere
 			else
 				M.remove_from_mob(src) // if it dies in your hand.
-				M.update_inv_l_hand(0)
-				M.update_inv_r_hand(1)
+				M.update_inv_hands()
 				M.put_in_hands(butt)
 
 		STOP_PROCESSING(SSprocessing, src)
@@ -274,8 +275,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 				to_chat(M, SPAN_NOTICE("Your [name] goes out, and you empty the ash."))
 				playsound(src.loc, 'sound/items/cigs_lighters/cig_snuff.ogg', 50, 1)
 			M.update_inv_wear_mask(0)
-			M.update_inv_l_hand(0)
-			M.update_inv_r_hand(1)
+			M.update_inv_hands()
 		lit = FALSE
 		icon_state = icon_off
 		item_state = icon_off
@@ -570,8 +570,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 /obj/item/clothing/mask/smokable/cigarette/cigar/attackby(obj/item/attacking_item, mob/user)
 	..()
 	user.update_inv_wear_mask(0)
-	user.update_inv_l_hand(0)
-	user.update_inv_r_hand(1)
+	user.update_inv_hands()
 
 /obj/item/clothing/mask/smokable/cigarette/cigar/sausage
 	name = "sausage"
@@ -622,13 +621,12 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 		icon_state = icon_on
 		item_state = icon_on
 		var/turf/T = get_turf(src)
-		T.visible_message(flavor_text)
+		T.visible_message(flavor_text, visible_message_flags = LOCAL_MESSAGE)
 		START_PROCESSING(SSprocessing, src)
 		if(ismob(loc))
 			var/mob/living/M = loc
 			M.update_inv_wear_mask(0)
-			M.update_inv_l_hand(0)
-			M.update_inv_r_hand(1)
+			M.update_inv_hands()
 
 /obj/item/clothing/mask/smokable/pipe/attack_self(mob/user as mob)
 	if(lit == TRUE)
@@ -681,8 +679,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 		light(SPAN_NOTICE("[user] fiddles with [attacking_item], and manages to light their [name] with the power of science."))
 
 	user.update_inv_wear_mask(0)
-	user.update_inv_l_hand(0)
-	user.update_inv_r_hand(1)
+	user.update_inv_hands()
 
 /obj/item/clothing/mask/smokable/pipe/cobpipe
 	name = "corn cob pipe"
@@ -713,8 +710,8 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	icon_state = "lighter-g"
 	item_state = "lighter-g"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_cigs_lighters.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_cigs_lighters.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_cigs_lighters.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_cigs_lighters.dmi',
 		)
 	w_class = WEIGHT_CLASS_TINY
 	throwforce = 4
@@ -940,29 +937,26 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 /obj/item/flame/lighter/attack_self(mob/living/user)
 	if(!base_state)
 		base_state = icon_state
-	if(user.r_hand == src || user.l_hand == src)
+	if(user.is_holding(src))
 		if(!lit)
 			handle_lighting()
 			if(istype(src, /obj/item/flame/lighter/zippo))
 				if(last_open <= world.time - 20) //Spam limiter.
 					last_open = world.time
-					user.visible_message(SPAN_NOTICE("Without even breaking stride, <b>[user]</b> flips open and lights \the [src] in one smooth movement."), range = 3)
+					user.visible_message(SPAN_NOTICE("Without even breaking stride, <b>[user]</b> flips open and lights \the [src] in one smooth movement."), vision_distance = 3)
 			else // cheap lighter.
 				if(prob(95))
 					if(last_open <= world.time - 20) //Spam limiter.
 						last_open = world.time
-						user.visible_message(SPAN_NOTICE("After a few attempts, <b>[user]</b> manages to light \the [src]."), range = 3)
+						user.visible_message(SPAN_NOTICE("After a few attempts, <b>[user]</b> manages to light \the [src]."), vision_distance = 3)
 				else
 					to_chat(user, SPAN_DANGER("You burn yourself while lighting the lighter.")) // shouldn't be a problem - you got hurt, after all.
 					if(user.IgniteMob())
 						user.visible_message(SPAN_DANGER("<b>[user]</b> accidentally sets themselves on fire!"))
-					if(user.l_hand == src)
-						user.apply_damage(2, DAMAGE_BURN,BP_L_HAND)
-					else
-						user.apply_damage(2, DAMAGE_BURN,BP_R_HAND)
+					user.apply_damage(2, DAMAGE_BURN, user.get_bp_holding(src))
 					if(last_open <= world.time - 20) //Spam limiter.
 						last_open = world.time
-						user.visible_message(SPAN_DANGER("After a few attempts, <b>[user]</b> manages to light \the [src], they however burn their finger in the process."), range = 3)
+						user.visible_message(SPAN_DANGER("After a few attempts, <b>[user]</b> manages to light \the [src], they however burn their finger in the process."), vision_distance = 3)
 		else
 			lit = FALSE
 			update_icon()
@@ -970,9 +964,9 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			if(last_close <= world.time - 20) //Spam limiter.
 				last_close = world.time
 				if(istype(src, /obj/item/flame/lighter/zippo))
-					user.visible_message(SPAN_NOTICE("You hear a quiet click, as <b>[user]</b> shuts off \the [src] without even looking at what they're doing."), range = 3)
+					user.visible_message(SPAN_NOTICE("You hear a quiet click, as <b>[user]</b> shuts off \the [src] without even looking at what they're doing."), vision_distance = 3)
 				else
-					user.visible_message(SPAN_NOTICE("<b>[user]</b> quietly shuts off \the [src]."), range = 3)
+					user.visible_message(SPAN_NOTICE("<b>[user]</b> quietly shuts off \the [src]."), vision_distance = 3)
 
 			set_light_on(FALSE)
 			STOP_PROCESSING(SSprocessing, src)

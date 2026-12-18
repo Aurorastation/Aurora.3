@@ -108,7 +108,7 @@
 		if(!H.can_feel_pain())
 			return
 	if(prob(5))
-		M.visible_message(SPAN_WARNING("[M] [pick("twitches faintly...","quivers slightly...")]"), range = 2)
+		M.visible_message(SPAN_WARNING("[M] [pick("twitches faintly...","quivers slightly...")]"), vision_distance = 2)
 	else if(prob(5))
 		M.add_chemical_effect(CE_CARDIOTOXIC, 1)
 		M.custom_pain(SPAN_HIGHDANGER("You feel [pick("your innermost being rotting alive as it slides down a slope of sandpaper","death's crushing, scalding grip engulf you","your insides imploding into a horrific singularity","nothing at all but cold scorching agony","the end of everything, pouring into and suffusing you like a waterfall of needles")]!"), 120)
@@ -466,9 +466,9 @@
 		if(locate(/obj/effect/overlay/wallrot) in W)
 			for(var/obj/effect/overlay/wallrot/E in W)
 				qdel(E)
-			W.visible_message(SPAN_NOTICE("The fungi are completely dissolved by the solution!"))
+			W.visible_message(SPAN_NOTICE("The fungi are completely dissolved by the solution!"), visible_message_flags = LOCAL_MESSAGE)
 	if(istype(T, /turf/simulated/floor/diona))
-		T.visible_message(SPAN_WARNING("\The [T] squirms as it's hit by the solution, before dissolving."))
+		T.visible_message(SPAN_WARNING("\The [T] squirms as it's hit by the solution, before dissolving."), visible_message_flags = LOCAL_MESSAGE)
 		var/turf/simulated/floor/F = T
 		F.make_plating()
 		playsound(F, 'sound/species/diona/gestalt_grow.ogg', 30, TRUE)
@@ -858,8 +858,18 @@
 	unaffected_species = IS_DIONA | IS_MACHINE
 	var/berserked = FALSE
 
-/singleton/reagent/toxin/spectrocybin/affect_blood(var/mob/living/carbon/M, var/removed, var/datum/reagents/holder)
+/singleton/reagent/toxin/spectrocybin/affect_blood(mob/living/carbon/M, alien, removed, datum/reagents/holder)
 	M.add_chemical_effect(CE_HAUNTED, M.chem_doses[type])
+	if(ishuman(M) && removed > 0)
+		var/datum/component/timed_life/spectrocybin/trip = M.LoadComponent(/datum/component/timed_life/spectrocybin, 0)
+		trip.extend_lifetime(removed * 5 MINUTES)
+
+// Duration is based on actual units metabolized, without the usual route multipliers.
+/singleton/reagent/toxin/spectrocybin/affect_ingest(mob/living/carbon/M, alien, removed, datum/reagents/holder)
+	affect_blood(M, alien, removed, holder)
+
+/singleton/reagent/toxin/spectrocybin/affect_breathe(mob/living/carbon/M, alien, removed, datum/reagents/holder)
+	affect_blood(M, alien, removed, holder)
 
 /singleton/reagent/toxin/spectrocybin/overdose(var/mob/living/carbon/M, var/datum/reagents/holder)
 	var/mob/living/carbon/human/H = M

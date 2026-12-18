@@ -39,7 +39,7 @@
 	var/target_borgs = FALSE
 	/// Silicons cannot use this
 	var/ailock = 0
-	req_access = list(/datum/access/ai_upload::id)
+	req_access = list(/datum/access/horizon/ai_upload::id)
 
 /obj/structure/machinery/turretid/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -142,6 +142,7 @@
 	ui_interact(user)
 
 /obj/structure/machinery/turretid/attack_hand(mob/user as mob)
+	. = ..()
 	if(isLocked(user))
 		return
 

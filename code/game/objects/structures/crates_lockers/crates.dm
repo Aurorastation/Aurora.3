@@ -9,6 +9,8 @@
 	icon = 'icons/obj/containers/crate.dmi'
 	icon_state = "crate"
 	climbable = TRUE
+	climb_landing_stun = 0
+	surface_height = 14
 	build_amt = 10
 	slowdown = 0
 	open_sound = 'sound/machines/crate_open.ogg'
@@ -28,6 +30,13 @@
 	var/azimuth_angle_2 = 180 //in this context the azimuth angle for over 90 degree
 	var/radius_2 = 1.35
 	var/static/list/animation_math //assoc list with pre calculated values
+
+/obj/structure/closet/crate/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/climb_walkable)
+
+/obj/structure/closet/crate/get_climb_action_time()
+	return opened ? climb_action_time * 0.5 : climb_action_time
 
 /obj/structure/closet/crate/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -106,6 +115,8 @@
 ==========================
 */
 /obj/structure/closet/crate/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
+	if(can_walk_onto_surface(mover))
+		return TRUE
 	if(mover?.movement_type & PHASING)
 		return TRUE
 	if (istype(mover, /obj/structure/closet/crate))//Handle interaction with other crates
@@ -190,7 +201,7 @@
 	if(anchored)
 		to_chat(user, SPAN_WARNING("\The [src] is secured in place."))
 		return FALSE
-	if(user.get_active_hand() || user.get_inactive_hand())
+	if(length(user.get_empty_hand_slots()) < 2)
 		to_chat(user, SPAN_WARNING("You need both hands free to lift \the [src]."))
 		return FALSE
 
@@ -199,10 +210,11 @@
 		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to lift."))
 		return FALSE
 
+	user.face_atom(src, TRUE)
 	user.visible_message(SPAN_NOTICE("\The [user] braces and starts lifting \the [src]..."), SPAN_NOTICE("You brace and start lifting \the [src]..."))
 	if(!do_after(user, 1 SECOND, src, DO_UNIQUE))
 		return FALSE
-	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || user.get_active_hand() || user.get_inactive_hand())
+	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || length(user.get_empty_hand_slots()) < 2)
 		return FALSE
 	if(user.get_lift_capacity() < get_effective_mass())
 		to_chat(user, SPAN_WARNING("\The [src] is now too heavy for you to lift."))
@@ -304,13 +316,13 @@
 	// possible to hoist, but take proportionally longer.
 	var/timeneeded = clamp(2 SECONDS * max(1, get_effective_mass() / user.get_lift_capacity()), 2 SECONDS, 15 SECONDS)
 
+	user.face_atom(table, TRUE)
 	if (tablestatus == ABOVE_TABLE && Adjacent(table))
 		//Sliding along a tabletop we're already on. Instant and silent
 		timeneeded = 0
 		return TRUE
 	if (timeneeded > 0)
 		user.visible_message("[user] starts hoisting \the [src] onto \the [table].", "You start hoisting \the [src] onto \the [table]. This will take about [timeneeded * 0.1] seconds.")
-		user.face_atom(src)
 		if (!do_after(user, timeneeded, src))
 			return FALSE
 		else
@@ -319,7 +331,7 @@
 			var/loudness = "thunk."
 			if(timeneeded * 0.1 > 10)
 				loudness = "loud THUNK!"
-			visible_message("[user] puts \the [src] onto \the [table] with a [loudness]", "[user] puts \the [src] onto \the [table].", intent_message = THUNK_SOUND)
+			visible_message("[user] puts \the [src] onto \the [table] with a [loudness]", blind_message = "[user] puts \the [src] onto \the [table].", intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 			return TRUE
 
 /*
@@ -362,6 +374,9 @@
 	door_anim_time = 5
 	door_hinge_x = 5
 
+/obj/structure/closet/crate/coffin/get_surface_height()
+	return opened ? 0 : ..()
+
 /obj/structure/closet/crate/internals
 	name = "internals crate"
 	desc = "A internals crate."
@@ -382,12 +397,14 @@
 	desc = "A heavy, metal trashcart with wheels."
 	icon_state = "trashcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart
 	desc = "A mining cart. This one doesn't work on rails, but has to be dragged."
 	name = "mining cart"
 	icon_state = "miningcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart/ore/fill()
 	var/i_max = rand(3, 6)
@@ -544,6 +561,27 @@
 	icon_state = "drop_crate-grey"
 	door_hinge_x = 0.5
 
+/obj/structure/closet/crate/drop/grey/fabrication_materials
+	name = "fabrication materials crate"
+	desc = "A sturdy crate containing materials for fabrication."
+
+/obj/structure/closet/crate/drop/grey/fabrication_materials/fill()
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/plastic/full(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/uranium/ten(src)
+	new /obj/item/stack/material/lead/ten(src)
+
 /obj/structure/closet/crate/tool
 	name = "tool crate"
 	desc = "It's a crate for storing tools."
@@ -586,7 +624,7 @@
 	name = "AI modules crate"
 	desc = "A secure crate full of AI modules."
 	icon_state = "science_crate"
-	req_access = list(/datum/access/cent_specops::id)
+	req_access = list(/datum/access/centcomm/cent_specops::id)
 
 /obj/structure/closet/crate/secure/aimodules/fill()
 	for(var/moduletype in subtypesof(/obj/item/aiModule))
@@ -615,7 +653,7 @@
 	name = "tau ceti armed forces supply crate"
 	desc = "A secure supply crate, It carries the insignia of the Tau Ceti Armed Forces. It appears quite scuffed."
 	icon_state = "tcfl_crate"
-	req_access = list(/datum/access/tcaf::id)
+	req_access = list(/datum/access/centcomm/tcaf::id)
 
 /obj/structure/closet/crate/secure/phoron
 	name = "phoron crate"
@@ -633,7 +671,7 @@
 	name = "secure hydroponics crate"
 	desc = "A crate painted in the scheme of the station's botanists."
 	icon_state = "hydro_crate"
-	req_one_access = list(/datum/access/hydroponics::id, /datum/access/xenobotany::id)
+	req_one_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/xenobotany::id)
 
 /obj/structure/closet/crate/secure/bin
 	name = "secure bin"

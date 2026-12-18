@@ -13,7 +13,7 @@
 	var/produces_heat = TRUE
 	idle_power_usage = 800
 	var/delay = 10
-	req_access = list(/datum/access/rd::id) //Only the R&D can change server settings.
+	req_access = list(/datum/access/horizon/rd::id) //Only the R&D can change server settings.
 
 	var/list/linked_processors
 
@@ -297,6 +297,7 @@
 	return
 
 /obj/structure/machinery/computer/rdservercontrol/attack_hand(mob/user as mob)
+	. = ..()
 	if(stat & (BROKEN|NOPOWER))
 		return
 	user.set_machine(src)

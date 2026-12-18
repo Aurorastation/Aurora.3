@@ -70,13 +70,12 @@
 	if(!..() || !device)
 		return FALSE
 
-	if(!target.Adjacent(user))
-		return FALSE
-
 	var/obj/item/healthanalyzer/our_device = device
 	if(!target || user == target)
 		our_device.attack_self(user)
 		return TRUE
+	if(!target.Adjacent(user))
+		return FALSE
 
 	return handle_device_engage(target, user)
 
@@ -96,6 +95,11 @@
 
 	category = MODULE_UTILITY
 
+/obj/item/rig_module/device/drill/engage(atom/target, mob/user)
+	if(!target || !device || !target.Adjacent(user) || !..())
+		return FALSE
+	return handle_device_engage(target, user)
+
 /obj/item/rig_module/device/basicdrill
 	name = "hardsuit drill mount"
 	desc = "A very heavy basic drill."
@@ -109,6 +113,11 @@
 
 	category = MODULE_UTILITY
 
+/obj/item/rig_module/device/basicdrill/engage(atom/target, mob/user)
+	if(!target || !device || !target.Adjacent(user) || !..())
+		return FALSE
+	return handle_device_engage(target, user)
+
 /obj/item/rig_module/device/anomaly_scanner
 	name = "hardsuit anomaly scanner"
 	desc = "You think it's called an Elder Sarsparilla or something."
@@ -119,6 +128,12 @@
 	device_type = /obj/item/ano_scanner
 
 	category = MODULE_UTILITY
+
+/obj/item/rig_module/device/anomaly_scanner/engage(atom/target, mob/user)
+	if(!..() || !device)
+		return FALSE
+	device.attack_self(user)
+	return TRUE
 
 /obj/item/rig_module/device/orescanner
 	name = "ore scanner module"
@@ -639,11 +654,12 @@
 	desc = "A set of high-powered hydraulic actuators, for improved traversal of multilevelled areas."
 	interface_name = "combat leg actuators"
 	interface_desc = "Allows you to fall from heights and dash up to <b>7</b> tiles at once. To jump onto ledges, stand adjacent and facing a climbable wall (one with a walkable turf above it), \
-	then target your own turf to <b>instantly</b> leap to the turf above! These leg actuators also let you aggressively lunge and grap people by targeting them directly with your dash ability."
+	then target your own turf to <b>instantly</b> leap to the turf above! These leg actuators also let you aggressively lunge and grab people by targeting them directly with your dash ability. The actuators require <b>10 seconds</b> between leaps."
 	combatType = 1
 	leapDistance = 7
 
 	use_power_cost = 50
+	module_cooldown = 10 SECONDS // Longer than the three life ticks of knockdown from do_leap().
 
 	category = MODULE_LIGHT_COMBAT
 
@@ -661,7 +677,12 @@
 	if(!target)
 		return TRUE
 
-	var/mob/living/carbon/human/H = holder.wearer
+	var/mob/living/carbon/human/H = holder?.wearer
+	if(!H || !user || !user.canClick() || !H.canClick())
+		return FALSE
+	if(H.throwing || (H.status_flags & LEAPING))
+		to_chat(user, SPAN_WARNING("You are already leaping!"))
+		return FALSE
 
 	if (!isturf(H.loc))
 		to_chat(user, SPAN_WARNING("You cannot leap out of your current location!"))
@@ -694,10 +715,17 @@
 	if(!.)
 		return FALSE
 
-	// Handle leaping at targets with a combat capable version here.
-	if (combatType && dist && (ismob(target) || (locate(/mob/living) in T)))
-		H.do_leap(target, leapDistance, FALSE)
-		return TRUE
+	// Resolve turf clicks to the actual victim before calling the mob-only grapple.
+	if(combatType && dist)
+		var/mob/living/leap_target = istype(target, /mob/living) ? target : locate(/mob/living) in T
+		if(leap_target)
+			. = H.do_leap(leap_target, leapDistance, FALSE)
+			if(.)
+				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+			return .
+
+	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+	H.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 
 	// If dist -> horizontal leap. Otherwise, the user clicked the turf that they're
 	// currently on. Which means they want to do a vertical leap upwards!

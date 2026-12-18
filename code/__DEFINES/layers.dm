@@ -124,6 +124,7 @@
 	#define ABOVE_HUMAN_LAYER 4.15
 	#define PADDING_MATERIAL_LAYER 4.1501
 	#define ABOVE_ABOVE_HUMAN_LAYER 4.151
+	#define SHUTTER_ABOVE_PANE_LAYER 4.152
 	#define VEHICLE_LOAD_LAYER 4.16
 	#define CAMERA_LAYER 4.17
 	// BLOB
@@ -268,3 +269,15 @@
 /atom/proc/reset_plane_and_layer()
 	plane = initial(plane)
 	layer = initial(layer)
+
+/atom/proc/reset_offsets(anim_time = 2)
+	pixel_w = default_pixel_w
+	pixel_x = default_pixel_x
+	pixel_y = default_pixel_y
+	pixel_z = default_pixel_z
+
+/image/proc/reset_offsets()
+	pixel_w = 0
+	pixel_x = 0
+	pixel_y = 0
+	pixel_z = 0

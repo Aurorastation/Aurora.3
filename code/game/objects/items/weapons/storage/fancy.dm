@@ -267,7 +267,7 @@
 	if(istype(W) && !W.lit)
 		if(prob(25))
 			playsound(src.loc, 'sound/items/cigs_lighters/matchstick_lit.ogg', 25, 0, -1)
-			user.visible_message("<b>[user]</b> manages to light \the [W] by striking it on \the [src].", range = 3)
+			user.visible_message("<b>[user]</b> manages to light \the [W] by striking it on \the [src].", vision_distance = 3)
 			W.light()
 		else
 			playsound(src.loc, 'sound/items/cigs_lighters/matchstick_hit.ogg', 25, 0, -1)
@@ -296,8 +296,8 @@
 	icon_type = "cigarette"
 	storage_type = "packet"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_cigs_lighters.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_cigs_lighters.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_cigs_lighters.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_cigs_lighters.dmi',
 		)
 	contained_sprite = FALSE // makes cigarette packets actually visible in hand
 	drop_sound = 'sound/items/drop/gloves.ogg'
@@ -368,8 +368,8 @@
 				to_chat(target_mob, SPAN_WARNING("\The [user] moved too far away."))
 				return
 		remove_from_storage(cig, get_turf(target_mob))
-		target_mob.equip_to_slot_if_possible(cig, slot_wear_mask)
-		target_mob.visible_message(SPAN_NOTICE("<b>[target_mob]</b> casually pulls out a [icon_type] from \the [src] with [target_mob.get_pronoun("his")] mouth."), SPAN_NOTICE("You casually pull out a [icon_type] from \the [src] with your mouth."), range = 3)
+		target_mob.equip_to_slot_if_possible(cig, slot_wear_mask_str)
+		target_mob.visible_message(SPAN_NOTICE("<b>[target_mob]</b> casually pulls out a [icon_type] from \the [src] with [target_mob.get_pronoun("his")] mouth."), SPAN_NOTICE("You casually pull out a [icon_type] from \the [src] with your mouth."), vision_distance = 3)
 		update_icon()
 		return
 	if(target_mob == user && target_zone == BP_R_HAND || target_zone == BP_L_HAND) // Cig packing. Because obsessive smokers do it.
@@ -517,7 +517,7 @@
 	can_hold = list(/obj/item/reagent_containers/glass/beaker/vial)
 	make_exact_fit = TRUE
 	storage_slots = 6
-	req_access = list(/datum/access/virology::id)
+	req_access = list(/datum/access/horizon/virology::id)
 
 /obj/item/storage/lockbox/vials/Initialize()
 	. = ..()
@@ -543,7 +543,7 @@
 	icon_state = "vialbox6"
 	locked = FALSE
 	starts_with = list(/obj/item/reagent_containers/glass/beaker/vial = 6)
-	req_access = list(/datum/access/forensics_lockers::id)
+	req_access = list(/datum/access/horizon/forensics_lockers::id)
 
 /obj/item/storage/box/fancy/chocolate_box
 	name = "chocolate box"
@@ -646,7 +646,7 @@
 		return
 
 	if( boxes.len > 0 )
-		if( user.get_inactive_hand() != src )
+		if( !user.is_holding_offhand(src) )
 			..()
 			return
 

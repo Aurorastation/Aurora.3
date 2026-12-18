@@ -166,6 +166,8 @@
 	eject_item()
 
 /obj/item/modular_computer/attack(mob/living/target_mob, mob/living/user, target_zone)
+	if(active_program?.event_afterattack(target_mob, user, TRUE, null))
+		return
 	if(scan_mode == SCANNER_MEDICAL)
 		var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
 		if(!h_analyzer)
@@ -174,6 +176,8 @@
 
 /obj/item/modular_computer/afterattack(atom/A, mob/user, proximity_flag, click_parameters)
 	. = ..()
+	if(active_program?.event_afterattack(A, user, proximity_flag, click_parameters))
+		return
 	if(!proximity_flag)
 		return
 	if(scan_mode == SCANNER_REAGENT)
@@ -251,7 +255,7 @@
 			return TRUE
 		enrolled = DEVICE_UNSET
 		hard_drive.reset_drive()
-		audible_message("[icon2html(src, viewers(get_turf(src)))] <b>[src]</b> pings, <span class='notice'>\"Enrollment status reset! Have a NanoTrasen day.\"</span>")
+		audible_message("[icon2html(src, viewers(get_turf(src)))] <b>[src]</b> pings, <span class='notice'>\"Enrollment status reset! Have a NanoTrasen day.\"</span>", audible_message_flags = LOCAL_MESSAGE)
 		return TRUE
 	if(istype(attacking_item, /obj/item/card/id)) // ID Card, try to insert it.
 		var/obj/item/card/id/I = attacking_item
@@ -359,13 +363,13 @@
 			return
 
 		if(do_after(user, 1 SECONDS))
-			visible_message(SPAN_NOTICE("[user] slots \the [access_cable] into \the [src]."))
+			visible_message(SPAN_NOTICE("[user] slots \the [access_cable] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			universal_port.insert_cable(access_cable, user)
 
 	if(user?.a_intent == I_HURT && maxhealth)
 		user.do_attack_animation(src)
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-		visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"))
+		visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		add_damage(attacking_item.force, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 		playsound(user, 'sound/effects/metalhit.ogg', attacking_item.get_clamped_volume())
 		return TRUE
@@ -385,14 +389,13 @@
 	if(card_slot)
 		return card_slot.stored_card
 
-/obj/item/modular_computer/hear_talk(mob/M, text, verb, datum/language/speaking)
+/obj/item/modular_computer/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
 	if(Adjacent(M) && hard_drive)
 		var/datum/computer_file/program/chat_client/P = hard_drive.find_file_by_name("ntnrc_client")
 		if(!P || (P.program_state == PROGRAM_STATE_KILLED && P.service_state == PROGRAM_STATE_KILLED))
 			return
 		if(P.focused_conv)
 			P.focused_conv.cl_send(P, html_decode(text), M)
-	registered_message = text
 
 /obj/item/modular_computer/examine(mob/user, distance, is_adjacent, infix, suffix, show_extended)
 	. = ..()

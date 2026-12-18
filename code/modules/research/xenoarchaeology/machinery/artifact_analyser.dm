@@ -14,6 +14,37 @@
 	var/scan_duration = 120
 	var/obj/scanned_object
 	var/report_num = 0
+	var/last_operator_skill = SKILL_LEVEL_UNFAMILIAR
+
+/proc/get_exact_artifact_trigger_desc(trigger_type)
+	switch(trigger_type)
+		if(TRIGGER_TOUCH)
+			return "direct tactile contact"
+		if(TRIGGER_WATER)
+			return "exposure to water or hydrazine"
+		if(TRIGGER_ACID)
+			return "exposure to acidic reagents"
+		if(TRIGGER_VOLATILE)
+			return "exposure to volatile reagents (phoron or thermite)"
+		if(TRIGGER_TOXIN)
+			return "exposure to toxic compounds"
+		if(TRIGGER_FORCE)
+			return "kinetic impact or concussive force"
+		if(TRIGGER_ENERGY)
+			return "electrical or directed-energy discharge"
+		if(TRIGGER_HEAT)
+			return "elevated thermal conditions (>375K or open flame)"
+		if(TRIGGER_COLD)
+			return "cryogenic thermal conditions (<225K)"
+		if(TRIGGER_PHORON)
+			return "atmospheric phoron concentration"
+		if(TRIGGER_OXY)
+			return "atmospheric oxygen concentration"
+		if(TRIGGER_CO2)
+			return "atmospheric carbon dioxide concentration"
+		if(TRIGGER_NITRO)
+			return "atmospheric nitrogen concentration"
+	return "unknown stimulus"
 
 /obj/structure/machinery/artifact_analyser/Initialize()
 	. = ..()
@@ -26,6 +57,7 @@
 		owned_scanner = locate(/obj/structure/machinery/artifact_scanpad) in orange(1, src)
 
 /obj/structure/machinery/artifact_analyser/attack_hand(var/mob/user as mob)
+	. = ..()
 	src.add_fingerprint(user)
 	interact(user)
 
@@ -75,7 +107,7 @@
 		else
 			results = get_scan_info(scanned_object)
 
-		src.visible_message("<b>[name]</b> states, \"Scanning complete.\"")
+		src.visible_message("<b>[name]</b> states, \"Scanning complete.\"", visible_message_flags = LOCAL_MESSAGE)
 		var/obj/item/paper/P = new(src.loc)
 		var/pname = "[src] report #[++report_num]"
 		var/info = "<b>[src] analysis report #[report_num]</b><br>"
@@ -112,18 +144,24 @@
 						A.being_used = 1
 
 				if(artifact_in_use)
-					src.visible_message("<b>[name]</b> states, \"Cannot harvest. Too much interference.\"")
+					src.visible_message("<b>[name]</b> states, \"Cannot harvest. Too much interference.\"", visible_message_flags = LOCAL_MESSAGE)
 				else
 					scanned_object = O
 					scan_in_progress = 1
-					scan_completion_time = world.time + scan_duration
-					src.visible_message("<b>[name]</b> states, \"Scanning begun.\"")
+					last_operator_skill = GET_SKILL_LEVEL(usr, ARCHAOLOGY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR
+					var/duration_mult = 1
+					if(last_operator_skill >= SKILL_LEVEL_PROFESSIONAL)
+						duration_mult = 0.5
+					else if(last_operator_skill >= SKILL_LEVEL_TRAINED)
+						duration_mult = 0.75
+					scan_completion_time = world.time + scan_duration * duration_mult
+					src.visible_message("<b>[name]</b> states, \"Scanning begun.\"", visible_message_flags = LOCAL_MESSAGE)
 				break
 			if(!scanned_object)
-				src.visible_message("<b>[name]</b> states, \"Unable to isolate scan target.\"")
+				src.visible_message("<b>[name]</b> states, \"Unable to isolate scan target.\"", visible_message_flags = LOCAL_MESSAGE)
 	if(href_list["halt_scan"])
 		scan_in_progress = 0
-		src.visible_message("<b>[name]</b> states, \"Scanning halted.\"")
+		src.visible_message("<b>[name]</b> states, \"Scanning halted.\"", visible_message_flags = LOCAL_MESSAGE)
 
 	if(href_list["close"])
 		usr.unset_machine(src)
@@ -202,10 +240,14 @@
 				else
 					out += " Unable to determine any data about activation trigger."
 
+				if(last_operator_skill >= SKILL_LEVEL_PROFESSIONAL)
+					out += " High-resolution calibration narrows primary activation stimulus to <b>[get_exact_artifact_trigger_desc(A.my_effect.trigger)]</b>."
+
 			//secondary:
-			if(A.secondary_effect && A.secondary_effect.activated)
+			if(A.secondary_effect && (A.secondary_effect.activated || last_operator_skill >= SKILL_LEVEL_PROFESSIONAL))
 				//sciencey words go!
-				out += "<br><br>Warning, internal scans indicate ongoing [pick("subluminous","subcutaneous","superstructural")] activity operating \
+				var/activity_state = A.secondary_effect.activated ? "ongoing" : "dormant"
+				out += "<br><br>Warning, internal scans indicate [activity_state] [pick("subluminous","subcutaneous","superstructural")] activity operating \
 				independantly from primary systems. Auxiliary activity involves "
 
 				//what kind of effect the artifact has
@@ -247,6 +289,9 @@
 					anomalous interference with standard attempts at triggering."
 				else
 					out += " Unable to determine any data about activation trigger."
+
+				if(last_operator_skill >= SKILL_LEVEL_PROFESSIONAL)
+					out += " High-resolution calibration narrows auxiliary activation stimulus to <b>[get_exact_artifact_trigger_desc(A.secondary_effect.trigger)]</b>."
 			return out
 		else
 			//it was an ordinary item

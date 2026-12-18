@@ -7,7 +7,7 @@
 	species_height = HEIGHT_CLASS_SHORT
 	height_min = 120
 	height_max = 250
-	age_min = 1
+	age_min = 0 //to allow for "fresh off the line" IPCs.
 	age_max = 60
 	economic_modifier = 6
 	default_genders = list(NEUTER)
@@ -48,7 +48,6 @@
 	burn_mod = 1.2
 
 	grab_mod = 1.1 // Smooth, no real edges to grab onto
-	resist_mod = 2 // Robotic strength
 
 	show_ssd = "flashing a 'system offline' glyph on their monitor"
 
@@ -183,7 +182,10 @@
 	var/obj/item/organ/internal/machine/cooling_unit/cooling = human.internal_organs_by_name[BP_COOLING_UNIT]
 	if(!cooling || (cooling?.status & ORGAN_DEAD))
 		base_heat_gain *= 4 //uh oh
-	human.bodytemperature += base_heat_gain
+	// Internal heat generation should remain dangerous without increasing forever. External
+	// sources such as fire and hot atmospheres can still raise body temperature above this.
+	if(human.bodytemperature < heat_level_2)
+		human.bodytemperature = min(human.bodytemperature + base_heat_gain, heat_level_2)
 
 /datum/species/machine/handle_stance_damage(mob/living/carbon/human/H, damage_only)
 	var/stance_damage = 0
@@ -254,18 +256,15 @@
 /datum/species/machine/handle_emp_act(mob/living/carbon/human/hit_mob, severity)
 	var/obj/item/organ/internal/machine/surge/S = hit_mob.internal_organs_by_name[BP_SURGE_PROTECTOR]
 	if(!isnull(S))
-		if(S.surge_left >= 1)
+		if(S.try_absorb_emp())
 			playsound(hit_mob.loc, 'sound/magic/LightningShock.ogg', 25, 1)
-			S.surge_left -= 1
 			if(S.surge_left)
 				to_chat(hit_mob, SPAN_WARNING("Warning: EMP detected, integrated surge prevention module activated. There are [S.surge_left] preventions left."))
 			else
-				S.broken = TRUE
-				S.icon_state = "surge_ipc_broken"
-				to_chat(hit_mob, SPAN_DANGER("Warning: EMP detected, integrated surge prevention module activated. The surge prevention module is fried, replacement recommended."))
+				to_chat(hit_mob, SPAN_DANGER("Warning: EMP blocked. The surge prevention module is depleted and must recharge."))
 			return EMP_PROTECT_ALL
 		else
-			to_chat(src, SPAN_DANGER("Warning: EMP detected, integrated surge prevention module is fried and unable to protect from EMP. Replacement recommended."))
+			to_chat(hit_mob, SPAN_DANGER("Warning: EMP detected. The surge prevention module has insufficient charge to protect you."))
 	return NONE
 
 /datum/species/machine/handle_death(var/mob/living/carbon/human/H)

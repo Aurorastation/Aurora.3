@@ -94,6 +94,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	chamber_from_internal_feed = chamber_from_internal_feed && load_method != MAGAZINE
 	persistent_chamber = persistent_chamber && (load_method == MAGAZINE || chamber_from_internal_feed) && (handle_casings == EJECT_CASINGS || handle_casings == DELETE_CASINGS)
 	. = ..()
+	RegisterSignal(src, COMSIG_GUN_ALLOW_RELOAD_HANDS, PROC_REF(check_reload_hands))
 	if(persistent_chamber)
 		has_unique_gun_action = TRUE
 	if(ispath(ammo_type) && (load_method & (SINGLE_CASING|SPEEDLOADER)))
@@ -105,6 +106,18 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 		feed_chamber()
 		update_maptext()
 	update_icon()
+
+/obj/item/gun/projectile/proc/check_reload_hands(datum/source, mob/user, obj/item/proposed_item)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+	var/list/held_items = user.get_held_items()
+	if(proposed_item)
+		LAZYADD(held_items, proposed_item)
+	for(var/obj/item/held_item in held_items)
+		var/obj/item/ammo_magazine/magazine = held_item
+		if(!istype(magazine) || caliber != magazine.caliber || !(load_method & magazine.mag_type) || (allowed_magazines && !is_type_in_list(magazine, allowed_magazines)))
+			return NONE
+	return COMPONENT_ALLOW_RELOAD_HANDS
 
 /obj/item/gun/projectile/Destroy()
 	if(persistent_chamber)
@@ -386,7 +399,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 			balloon_alert(user, "already has a suppressor!")
 			return
 
-		if(user.l_hand != S && user.r_hand != S)
+		if(!user.is_holding(attacking_item))
 			balloon_alert(user, "not in hand!")
 			return
 
@@ -400,7 +413,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 		playsound(src.loc, 'sound/weapons/click.ogg', 50, TRUE)
 		jam_num--
 		if(!jam_num)
-			visible_message(SPAN_DANGER("\The [user] unjams \the [src]!"))
+			visible_message(SPAN_DANGER("\The [user] unjams \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			balloon_alert(user, SPAN_GREEN("CLEAR"))
 			playsound(src.loc, 'sound/weapons/unjam.ogg', 100, TRUE)
 			unjam_cooldown = world.time
@@ -414,8 +427,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 /obj/item/gun/projectile/unique_action(mob/user)
 	if(!persistent_chamber)
 		return
-
-	if(user.get_active_hand() != src || user.next_move > world.time || use_check_and_message(user, USE_FORCE_SRC_IN_USER))
+	if(!can_use_gun_action(user))
 		return
 	if(chamber_firing)
 		return
@@ -428,12 +440,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	var/turf/drop_turf = get_turf(src)
 	if(!drop_turf)
 		return
-	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
+	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
+	balloon_alert_to_viewers("*rack*")
 	eject_chambered_casing(user, drop_turf)
 	chamber_locked_open = FALSE
 	feed_chamber()
-	playsound(src, chamber_rack_sound, 50, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
-	balloon_alert_to_viewers("*rack*")
 	update_maptext()
 	update_icon()
 
@@ -474,7 +485,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 		playsound(extracted, extracted.drop_sound, 30, TRUE)
 
 /obj/item/gun/projectile/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		unload_ammo(user, allow_dump=0)
 	else
 		return ..()

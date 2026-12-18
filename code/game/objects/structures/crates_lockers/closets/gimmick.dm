@@ -12,10 +12,6 @@
 
 /obj/structure/closet/cabinet/attackby(obj/item/attacking_item, mob/user)
 	if(opened)
-		if(istype(attacking_item, /obj/item/grab))
-			var/obj/item/grab/G = attacking_item
-			mouse_drop_receive(G.affecting, user)      //act like they were dragged onto the closet
-			return 0
 		if(!attacking_item.dropsafety())
 			return
 		if(attacking_item)
@@ -184,7 +180,7 @@
 		arrow.throw_at(H, 10, 9, src) //same values as a full draw crossbow shot would have
 
 	else if(prob(33))
-		visible_message(SPAN_DANGER("Flames engulf \the [H]!"))
+		visible_message(SPAN_DANGER("Flames engulf \the [H]!"), visible_message_flags = LOCAL_MESSAGE)
 		H.apply_damage(30, DAMAGE_BURN)
 		H.IgniteMob(5)
 

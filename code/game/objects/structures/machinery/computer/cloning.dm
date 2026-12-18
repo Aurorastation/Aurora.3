@@ -5,7 +5,7 @@
 	icon_keyboard_emis = "teal_key_mask"
 	light_color = LIGHT_COLOR_BLUE
 	circuit = /obj/item/circuitboard/cloning
-	req_access = list(/datum/access/genetics::id)
+	req_access = list(/datum/access/horizon/genetics::id)
 	var/obj/structure/machinery/dna_scannernew/scanner = null //Linked scanner. For scanning.
 	var/list/pods = list() //Linked cloning pods.
 	var/temp = ""
@@ -105,6 +105,7 @@
 	return attack_hand(user)
 
 /obj/structure/machinery/computer/cloning/attack_hand(mob/user as mob)
+	. = ..()
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied."))
 		return

@@ -8,17 +8,16 @@
 
 /obj/structure/machinery/door/firedoor
 	name = "emergency shutter"
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW | ATOM_FLAG_ADJACENT_EXCEPTION
 	desc = "An airtight emergency shutter designed to seal off areas from hostile environments. It flashes a warning light if it detects an environmental hazard on any side."
 	icon = 'icons/obj/doors/basic/single/emergency/firedoor.dmi'
 	icon_state = "door_open"
-	req_one_access = list(/datum/access/atmospherics::id, /datum/access/engine_equip::id, /datum/access/paramedic::id)
+	req_one_access = list(/datum/access/horizon/atmospherics::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/paramedic::id)
 	opacity = 0
 	density = 0
 	layer = OPEN_DOOR_LAYER
-	/// Just below doors when open
 	open_layer = OPEN_DOOR_LAYER
-	/// Just above doors when closed
-	closed_layer = ABOVE_DOOR_LAYER
+	closed_layer = SHUTTER_ABOVE_PANE_LAYER
 
 	/*
 	 * These are frequently used with windows, so make sure zones can pass.
@@ -193,13 +192,13 @@
 	if(stat & (BROKEN|NOPOWER))
 		if(damage >= 10)
 			if(src.density)
-				visible_message(SPAN_DANGER("\The [user] forces \the [src] open!"))
+				visible_message(SPAN_DANGER("\The [user] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
 				open(1)
 			else
-				visible_message(SPAN_DANGER("\The [user] forces \the [src] closed!"))
+				visible_message(SPAN_DANGER("\The [user] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
 				close(1)
 		else
-			visible_message(SPAN_NOTICE("\The [user] strains fruitlessly to force \the [src] [density ? "open" : "closed"]."))
+			visible_message(SPAN_NOTICE("\The [user] strains fruitlessly to force \the [src] [density ? "open" : "closed"]."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	..()
 
@@ -213,7 +212,12 @@
 		return ..()
 	return 0
 
+/// Glass draws above open firedoors, which can still be selected independently from the pane.
+/obj/structure/machinery/door/firedoor/IsObscured(ignore_window_cover = FALSE)
+	return ..(ignore_window_cover = ignore_window_cover || !density)
+
 /obj/structure/machinery/door/firedoor/attack_hand(mob/user as mob)
+	. = ..()
 	add_fingerprint(user)
 	// Already doing something.
 	if(operating)
@@ -235,10 +239,10 @@
 		var/mob/living/carbon/human/H = user
 		if(H.species.can_shred(H) || H.default_attack?.crowbar_door)
 			if(src.density)
-				visible_message(SPAN_DANGER("\The [H] forces \the [src] open!"))
+				visible_message(SPAN_DANGER("\The [H] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
 				open(1)
 			else
-				visible_message(SPAN_DANGER("\The [H] forces \the [src] closed!"))
+				visible_message(SPAN_DANGER("\The [H] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
 				close(1)
 			return
 
@@ -462,7 +466,7 @@
 	ClearOverlays()
 	if(hatch_open)
 		hatch_open = 0
-		visible_message("The maintenance panel of \the [src] closes.")
+		visible_message("The maintenance panel of \the [src] closes.", visible_message_flags = LOCAL_MESSAGE)
 		update_icon()
 
 	if(!forced)

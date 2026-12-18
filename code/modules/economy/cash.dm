@@ -206,7 +206,7 @@
 	throw_range = 2
 	w_class = WEIGHT_CLASS_SMALL
 	var/access = list()
-	access = /datum/access/crate_cash::id
+	access = /datum/access/away/crate_cash::id
 	currency_definition = /singleton/currency/credits
 	drop_sound = 'sound/items/drop/card.ogg'
 	pickup_sound = 'sound/items/pickup/card.ogg'
@@ -306,11 +306,11 @@
 			bundle.worth = cents_out / 100.0
 			bundle.update_icon()
 			transfer_forensics_to(bundle)
-			user.put_in_any_hand_if_possible(bundle)
+			user.put_in_hands(bundle)
 		else
 			var/obj/item/currency/cash = new cashtype(user.loc)
 			transfer_forensics_to(cash)
-			user.put_in_any_hand_if_possible(cash)
+			user.put_in_hands(cash)
 
 	// coin denominations
 	else if(cents_out in list(25, 10, 5, 1))
@@ -320,11 +320,11 @@
 			bundle.worth = cents_out / 100.0
 			bundle.update_icon()
 			transfer_forensics_to(bundle)
-			user.put_in_any_hand_if_possible(bundle)
+			user.put_in_hands(bundle)
 		else
 			var/obj/item/currency/cash = new cashtype(user.loc)
 			transfer_forensics_to(cash)
-			user.put_in_any_hand_if_possible(cash)
+			user.put_in_hands(cash)
 
 	// fallback for weird edge cases
 	else
@@ -332,7 +332,7 @@
 		bundle.worth = cents_out / 100.0
 		bundle.update_icon()
 		transfer_forensics_to(bundle)
-		user.put_in_any_hand_if_possible(bundle)
+		user.put_in_hands(bundle)
 
 	if(!src.worth)
 		qdel(src)
@@ -520,7 +520,7 @@
 	update_icon()
 	var/obj/item/currency/split_currency = spawn_adhomian_knuckles(amount, user.loc)
 	transfer_forensics_to(split_currency)
-	user.put_in_any_hand_if_possible(split_currency)
+	user.put_in_hands(split_currency)
 	if(worth <= 0)
 		user.drop_from_inventory(src)
 		qdel(src)
@@ -647,6 +647,9 @@
 	icon_state = "efundcard_special"
 	var/initial_worth = 0 // Used for calculating how much cash was spend, needs to be set using VV after spawning it.
 	persistent_objects_expiration_time_days = 360
+
+/obj/item/spacecash/ewallet/persistent_charge_card/get_persistence_hint()
+	return persistence_hint("This specialized charge card retains its balance and owner between rounds aboard the SCCV Horizon. Cards left outside command or secure storage are returned to the executive officer's office.")
 
 /obj/item/spacecash/ewallet/persistent_charge_card/Initialize()
 	. = ..()

@@ -52,6 +52,10 @@
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING ("You can't look through the scope without stabilizing the rifle!"))
@@ -155,6 +159,10 @@
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))
@@ -198,8 +206,7 @@
 		icon_state = icon_retracted
 		item_state = icon_retracted
 		retracted_bolt = 1
-		user.update_inv_l_hand()
-		user.update_inv_r_hand()
+		user.update_inv_hands()
 		return 1
 
 	else if(retracted_bolt && loaded.len)
@@ -211,8 +218,7 @@
 	icon_state = initial(icon_state)
 	item_state = initial(item_state)
 
-	user.update_inv_l_hand()
-	user.update_inv_r_hand()
+	user.update_inv_hands()
 
 	retracted_bolt = 0
 

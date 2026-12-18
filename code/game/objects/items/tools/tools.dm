@@ -20,8 +20,8 @@
 	desc = "An adjustable tool used for gripping and turning nuts or bolts."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	icon_state = "wrench"
 	item_state = "wrench"
@@ -47,8 +47,8 @@
 	desc = "A tool with a flattened or cross-shaped tip that fits into the head of a screw to turn it."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	icon_state = "screwdriver"
 	item_state = "screwdriver"
@@ -122,8 +122,8 @@
 	desc = "A tool used to cut wires in electrical work."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	icon_state = "wirecutters"
 	item_state = "wirecutters"
@@ -335,9 +335,9 @@
 			var/burn_zone
 			if(ishuman(user))
 				switch(get_equip_slot())
-					if(slot_l_hand)
+					if(BP_L_HAND)
 						burn_zone = BP_L_HAND
-					if(slot_r_hand)
+					if(BP_R_HAND)
 						burn_zone = BP_R_HAND
 					else
 						burn_zone = pick(BP_L_HAND, BP_R_HAND)
@@ -374,8 +374,7 @@
 	update_torch()
 	var/mob/M = loc
 	if(istype(M))
-		M.update_inv_l_hand()
-		M.update_inv_r_hand()
+		M.update_inv_hands()
 
 /obj/item/weldingtool/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
@@ -417,13 +416,8 @@
 			setWelding(0)
 
 	// If we're running process(), we're currently running. Hotspot on the current tile.
-	var/turf/location = src.loc
-	if(istype(location, /mob/))
-		var/mob/M = location
-		if(M.l_hand == src || M.r_hand == src)
-			location = get_turf(M)
-	if (istype(location, /turf))
-		location.hotspot_expose(700, 5)
+	var/turf/location = get_turf(src)
+	location?.hotspot_expose(700, 5)
 
 /obj/item/weldingtool/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(ishuman(target_mob))
@@ -559,6 +553,10 @@
 		potential_viewers += user
 
 	for(var/mob/living/onlooker in potential_viewers)
+		if(ishuman(onlooker))
+			var/mob/living/carbon/human/human = onlooker
+			if(human.get_equipment_flash_protection() >= FLASH_PROTECTION_MAJOR)
+				continue
 		// Someone sharing the arc's turf cannot meaningfully look away from it.
 		if(get_turf(onlooker) == welding_turf || (onlooker.dir & get_dir(onlooker, welding_turf)))
 			onlooker.flash_act(FLASH_PROTECTION_MAJOR)
@@ -587,7 +585,7 @@
 			if(M)
 				to_chat(M, SPAN_NOTICE("You switch the [src] on."))
 			else if(T)
-				T.visible_message(SPAN_DANGER("\The [src] turns on."))
+				T.visible_message(SPAN_DANGER("\The [src] turns on."), visible_message_flags = LOCAL_MESSAGE)
 			playsound(loc, 'sound/items/welder_activate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 			force = 22
 			damtype = DAMAGE_BURN
@@ -606,7 +604,7 @@
 		if(M)
 			to_chat(M, SPAN_NOTICE("You switch \the [src] off."))
 		else if(T)
-			T.visible_message(SPAN_WARNING("\The [src] turns off."))
+			T.visible_message(SPAN_WARNING("\The [src] turns off."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/items/welder_deactivate.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE)
 		force = 3
 		damtype = DAMAGE_BRUTE
@@ -733,8 +731,8 @@
 	desc = "A big wrench that is made for working with pipes."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	icon_state = "pipewrench"
 	item_state = "pipewrench"
@@ -746,6 +744,9 @@
 	origin_tech = list(TECH_MATERIAL = 1, TECH_ENGINEERING = 2)
 	matter = list(MATERIAL_STEEL = 150)
 	attack_verb = list("bashed", "battered", "bludgeoned", "whacked")
+	usesound = 'sound/items/wrench.ogg'
+	drop_sound = 'sound/items/drop/wrench.ogg'
+	pickup_sound = 'sound/items/pickup/wrench.ogg'
 	tool_behaviour = TOOL_PIPEWRENCH
 
 /obj/item/pipewrench/Initialize()
@@ -759,8 +760,8 @@
 	icon_state = "combitool"
 	item_state = "combitool"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	force = 3
 	w_class = WEIGHT_CLASS_SMALL
@@ -860,7 +861,7 @@
 	update_tool()
 
 /obj/item/powerdrill/set_initial_maptext()
-	held_maptext = SMALL_FONTS(7, "S")
+	held_maptext = MAPTEXT_SPESSFONT("S")
 
 /obj/item/powerdrill/MouseEntered(location, control, params)
 	. = ..()
@@ -877,13 +878,13 @@
 	if(tool == TOOL_SCREWDRIVER)
 		usesound = 'sound/items/drill_use.ogg'
 		icon_state = "impact_wrench-screw"
-		check_maptext(SMALL_FONTS(7, "S"))
+		check_maptext(MAPTEXT_SPESSFONT("S"))
 		tool_behaviour = TOOL_SCREWDRIVER
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_SCREWDRIVER = powerdrill_level), toolComp)
 	else if(tool == TOOL_WRENCH)
 		usesound = 'sound/items/air_wrench.ogg'
 		icon_state = "impact_wrench-wrench"
-		check_maptext(SMALL_FONTS(7, "W"))
+		check_maptext(MAPTEXT_SPESSFONT("W"))
 		tool_behaviour = TOOL_WRENCH
 		LOAD_TOOL_QUALITIES(src, alist(TOOL_WRENCH = powerdrill_level), toolComp)
 
@@ -944,17 +945,14 @@
 		addtimer(CALLBACK(src, PROC_REF(endburn)), 120 SECONDS, TIMER_UNIQUE)
 
 /obj/item/steelwool/proc/endburn()
-	visible_message(SPAN_NOTICE("The steel wool burns out."))
+	visible_message(SPAN_NOTICE("The steel wool burns out."), visible_message_flags = LOCAL_MESSAGE)
 	if(ishuman(loc))
 		var/mob/living/carbon/human/user = loc
-		if(!user.gloves)
-			var/UserLoc = get_equip_slot()
-			if(UserLoc == slot_l_hand)
-				user.apply_damage(5, DAMAGE_BURN, BP_L_HAND)
-				to_chat(user, SPAN_DANGER("The steel wool burns your left hand!"))
-			else if(UserLoc == slot_r_hand)
-				user.apply_damage(5, DAMAGE_BURN, BP_R_HAND)
-				to_chat(user, SPAN_DANGER("The steel wool burns your right hand!"))
+		if(!user.gloves && user.is_holding(src))
+			var/obj/item/organ/external/hand = user.get_organ(user.get_bp_holding(src))
+			if(istype(hand))
+				user.apply_damage(5, DAMAGE_BURN, hand.limb_name)
+				to_chat(user, SPAN_DANGER("The steel wool burns your [hand]!"))
 
 	new /obj/effect/decal/cleanable/ash(get_turf(src))
 	qdel(src)
@@ -965,8 +963,8 @@
 	desc = "A tool with a weighted head used for striking."
 	icon = 'icons/obj/tools.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi',
 		)
 	icon_state = "hammer"
 	item_state = "hammer"
