@@ -328,6 +328,7 @@
 #include "code\_onclick\hud\fullscreen.dm"
 #include "code\_onclick\hud\gun_mode.dm"
 #include "code\_onclick\hud\hud.dm"
+#include "code\_onclick\hud\hud_sprite.dm"
 #include "code\_onclick\hud\human.dm"
 #include "code\_onclick\hud\human_toolbar.dm"
 #include "code\_onclick\hud\mob_sidebar.dm"

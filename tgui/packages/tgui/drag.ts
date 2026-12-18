@@ -168,10 +168,13 @@ export async function storeWindowGeometry(): Promise<void> {
   storage.set('geometries', geometries);
 }
 
+// Custom placement returns native DreamSeeker coordinates, like winget.
+export type InitialPosition = (size: Point) => Promise<Point | undefined>;
+
 type RecallOptions = Partial<{
   pos: Point;
   size: Point;
-  initialOffset: number;
+  initialPosition: InitialPosition;
   locked: BooleanLike;
   scale: BooleanLike;
 }>;
@@ -179,8 +182,9 @@ type RecallOptions = Partial<{
 // Recall window geometry from local storage and apply it
 export async function recallWindowGeometry(
   options: RecallOptions = {},
+  cancelled?: () => boolean,
 ): Promise<void> {
-  const geometry = await storage.get(windowKey);
+  const geometry = options.initialPosition ? undefined : await storage.get(windowKey);
   if (geometry) {
     logger.log('recalled geometry:', geometry);
   }
@@ -213,6 +217,15 @@ export async function recallWindowGeometry(
       Math.min(areaAvailable[0], size[0]),
       Math.min(areaAvailable[1], size[1]),
     ];
+    if (options.initialPosition) {
+      try {
+        const native = await options.initialPosition(size);
+        if (native) pos = vecSubtract(native, screenOffset);
+      } catch (error) {
+        logger.warn('Unable to place window', error);
+      }
+    }
+    if (cancelled?.()) return;
     setWindowSize(size);
   }
   // Set window position
@@ -229,12 +242,6 @@ export async function recallWindowGeometry(
       vecScale(size, -0.5),
       vecScale(screenOffset, -1.0),
     );
-    if (options.initialOffset) {
-      pos = constraintPosition(
-        [pos[0] + options.initialOffset, pos[1] + options.initialOffset],
-        size,
-      )[1];
-    }
     setWindowPosition(pos);
   }
 }

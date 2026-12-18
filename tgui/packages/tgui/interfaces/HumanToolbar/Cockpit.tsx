@@ -1,3 +1,4 @@
+import { HudSprite, type HudSpriteData } from './HudSprite';
 import { type ComponentProps, type ReactNode, useState } from 'react';
 import { Icon, ProgressBar } from 'tgui-core/components';
 import { useBackend } from '../../backend';
@@ -8,7 +9,7 @@ type Mount = {
   tag: string;
   name?: string;
   ref?: string;
-  sprite?: string;
+  sprite?: HudSpriteData;
   selected: boolean;
   info?: string;
   percent?: number;
@@ -122,13 +123,14 @@ export function Cockpit({ mech, children, alerts, active, intents, onIntent }: P
           <div className="Cockpit__mounts" data-busy={!!mech.busy}>
             {mech.mounts.map((mount) => (
               <button type="button" key={mount.tag} disabled={!mount.ref}
-                title={mount.name && mount.name + ' · Shift to examine, Alt or Ctrl for module actions'}
+                title={mount.name}
+                aria-description={mount.name && 'Shift to examine, Alt or Ctrl for module actions'}
                 aria-pressed={!!mount.selected}
                 onClick={(event) => command('mount', {
                   tag: mount.tag, module: mount.ref,
                   modifier: event.shiftKey ? 'shift' : event.altKey ? 'alt' : event.ctrlKey ? 'ctrl' : '',
                 })}>
-                {mount.sprite ? <img alt="" src={mount.sprite} /> : <Icon name="minus" />}
+                {mount.sprite ? <HudSprite sprite={mount.sprite} /> : <Icon name="minus" />}
                 <span>
                   <small>{mount.tag}</small>
                   {mount.name ? mount.name.charAt(0).toUpperCase() + mount.name.slice(1) : 'Empty'}
@@ -142,10 +144,11 @@ export function Cockpit({ mech, children, alerts, active, intents, onIntent }: P
             ))}
           </div>
           <div className="Cockpit__keys">
-            {control('lock', mech.locked ? 'lock' : 'lock-open', 'Gear lock', mech.locked)}
+            {control('lock', 'key', 'Gear lock', mech.locked)}
             {mech.mounts.filter((mount) => mount.selected).map((mount) => (
               <button type="button" key={mount.tag} disabled={!!mech.locked}
-                title={'Detach ' + mount.name}
+                title={mount.name}
+                aria-label={'Detach ' + mount.name}
                 onClick={() => command('mount', { tag: mount.tag, module: mount.ref, detach: true })}>
                 <Icon name="unlink" />Detach
               </button>

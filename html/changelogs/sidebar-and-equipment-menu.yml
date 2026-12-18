@@ -5,7 +5,7 @@ changes:
   - rscadd: "Added an Equipment menu for managing worn clothing, accessories and carried equipment."
   - rscadd: "Combined the health and targeting dolls. Click a body part to target it. Bleeding and fractured limbs are highlighted."
   - rscadd: "Added Quick Storage, providing easy access to worn containers, pockets, Skrell headtails and G1 chassis storage."
-  - rscadd: "Reworked storage inventories into windows that can be opened simultaneously, with a compact list view and storage capacity indicators."
+  - rscadd: "Reworked storage inventories into grids that show how much space each item takes up. You can open multiple storage windows at once."
   - rscadd: "Moved item actions, augments, abilities, spells and their associated resource meters into collapsible sidebar sections."
   - rscadd: "Added dedicated sidebar layouts for ghosts, simple animals, silicons and other non-human mobs."
   - qol: "Ghosts can now quickly follow nearby and recently followed mobs from their sidebar."

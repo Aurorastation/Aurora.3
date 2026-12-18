@@ -1,85 +1,154 @@
-@use './equipment-hud-theme' as *;
-@use '../flatus';
-
 .Layout__content.ItemStorage {
-  @include panel;
   gap: 4px;
   padding: 4px;
   overflow: hidden;
-}
 
-:where(.ItemStorage) {
-  @include controls;
+  &[data-can-store='true'] { cursor: pointer; }
 }
 
 .ItemStorage {
-  &__compactToggle {
+  &__titleIcon {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 24px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--tab-border-radius);
-    background: transparent;
-    color: $light;
-    cursor: pointer;
+    width: 28px;
+    margin: 0 4px;
+    pointer-events: none;
 
-    &:hover { background: $hover; }
-    &[aria-pressed='true'] { @include selected-tab; }
-    &:focus-visible { outline: 2px solid $light; outline-offset: -2px; }
-  }
+    :is(img, .HudSprite) {
+      width: 28px;
+      height: 28px;
+      image-rendering: pixelated;
+    }
 
-  &__header {
-    @include strip;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 2px 12px;
-    padding: 4px 8px;
-
-    strong {
-      margin-inline-start: auto;
-      color: $ink;
-      font-variant-numeric: tabular-nums;
-      text-transform: none;
+    + .TitleBar__title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+      text-wrap: balance;
+      line-height: 14px;
     }
   }
 
   &__contents {
-    @include flatus.scrollbar;
     flex: 1;
     min-height: 0;
     overflow: auto;
-
-    &[data-can-store='true'] {
-      cursor: pointer;
-    }
+    // Keep the scrollbar in the gutter without pushing the last cell out.
+    margin-right: -4px;
+    &::-webkit-scrollbar { width: 4px; }
   }
 
   &__list {
+    --cell: 42px;
+    --gap: 2px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: 4px;
+    grid-auto-columns: var(--cell);
+    grid-auto-rows: var(--cell);
+    gap: var(--gap);
     margin: 0;
-    padding: 4px;
+    padding: 0;
     list-style: none;
 
     > li {
       position: relative;
+      max-width: 100%;
       min-width: 0;
     }
+  }
+
+  &__vacant {
+    height: var(--cell);
+    background: var(--color-base);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  &__preview {
+    z-index: 1;
+    pointer-events: none;
+    border-radius: 4px;
+    background: var(--inventory-preview);
+    box-shadow: inset 0 0 0 1px var(--inventory-edge);
   }
 
   &__item {
     display: block;
     width: 100%;
-    padding: 2px;
-    background: $surface;
+    padding: 0;
+    border-radius: 4px;
+    background: var(--dividers, none), var(--inventory-fill);
+    box-shadow: inset 0 0 0 1px var(--inventory-edge);
 
-    &:hover {
-      background: $hover;
+    &[data-pickup='true']:hover {
+      background: var(--inventory-hover);
+      box-shadow: inset 0 0 0 1px var(--color-text);
+    }
+  }
+
+  &[data-unit='space'] &__list > li {
+    &[data-vertical='true'] { --divider-direction: to bottom; }
+
+    --dividers: repeating-linear-gradient(
+      var(--divider-direction, to right),
+      transparent 0 var(--cell),
+      var(--color-border-dark) var(--cell) calc(var(--cell) + var(--gap))
+    );
+  }
+
+  &[data-unit='slot'] {
+    .ItemStorage__vacant,
+    .ItemStorage__item,
+    .ItemStorage__preview {
+      border-radius: 2px 2px 9px 9px;
+    }
+
+    .ItemStorage__vacant,
+    .ItemStorage__item {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 5px 3px 3px;
+        border: 1px dashed var(--color-text-translucent);
+        border-top: 0;
+        border-radius: 0 0 7px 7px;
+        pointer-events: none;
+      }
+    }
+
+    .ItemStorage__item {
+      box-shadow: inset 0 2px var(--inventory-edge), inset 0 0 0 1px var(--inventory-edge);
+    }
+  }
+
+  .ItemStorage__list > li[data-stack='true']:hover {
+    .ItemStorage__item {
+      background: color-mix(in srgb, var(--color-green) 35%, var(--color-base));
+      box-shadow: inset 0 0 0 1px var(--color-green);
+    }
+
+    ~ .ItemStorage__preview { display: none; }
+  }
+
+  .ItemStorage__list > li[data-insert='true']:hover {
+    .ItemStorage__item {
+      background: color-mix(in srgb, var(--color-gold) 35%, var(--color-base));
+      box-shadow: inset 0 0 0 1px var(--color-gold);
+    }
+
+    ~ .ItemStorage__preview { display: none; }
+  }
+
+  &__list > .ItemStorage__preview[data-invalid='true'] {
+    background: color-mix(in srgb, var(--color-red) 35%, transparent);
+    box-shadow: inset 0 0 0 1px var(--color-red);
+  }
+
+  [data-vertical='true'] {
+    .ItemStorage__item,
+    .ItemStorage__well {
+      height: 100%;
     }
   }
 
@@ -87,29 +156,17 @@
     position: relative;
     display: grid;
     place-items: center;
-    height: 66px;
-    padding-block-start: 10px;
+    height: 42px;
   }
 
   &__sprite {
-    @include sprite-slot;
-    width: 52px;
-    height: 52px;
+    display: grid;
+    place-items: center;
+    color: var(--color-text-translucent-light);
+    width: 42px;
+    aspect-ratio: 1;
 
-    img { width: 100%; height: 100%; }
-  }
-
-  &__name {
-    display: block;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &__item > &__name {
-    padding: 3px 4px 2px;
-    font-size: 12px;
+    :is(img, .HudSprite) { width: 100%; height: 100%; }
   }
 
   &__quantities {
@@ -118,7 +175,7 @@
     left: 3px;
     display: flex;
     gap: 3px;
-    font-size: 10px;
+    font-size: 0.833rem;
     font-variant-numeric: tabular-nums;
 
     > span {
@@ -127,60 +184,26 @@
     }
   }
 
-  &__usage {
-    position: absolute;
-    inset-block-start: 7px;
-    inset-inline-start: 7px;
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    color: $muted;
-    font-size: 10px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  &__usageBox {
-    width: 5px;
-    height: 7px;
-    border: 1px solid currentColor;
-    border-radius: 1px;
-    background: color-mix(in srgb, currentColor 30%, transparent);
-  }
-
-  &__open, &__store {
-    @include action;
-    color: $light;
-  }
-
   &__open {
+    &:hover:enabled { background: var(--inventory-hover); }
+    color: var(--color-text);
     position: absolute;
-    top: 6px;
-    right: 6px;
+    right: 2px;
+    bottom: 2px;
     display: grid;
     place-items: center;
-    width: 25px;
-    height: 25px;
+    width: 21px;
+    height: 21px;
+    background: transparent;
     padding: 0;
   }
 
-  &__store {
-    @include flatus.bevel;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-align: left;
-
-    .ItemStorage__name { flex: 1; }
-  }
 
   &__storeWarning {
     flex: none;
-    margin: 0;
+    margin: 0 18px 0 0;
     padding: 4px 8px;
-    color: color-mix(in srgb, var(--color-red) 65%, white);
-    font-size: 12px;
+    color: color-mix(in srgb, var(--color-red) 65%, var(--color-white));
   }
 
   &__empty {
@@ -190,37 +213,6 @@
     justify-content: center;
     gap: 7px;
     margin: 0;
-    color: $muted;
-  }
-
-  &--compact {
-    .ItemStorage__list {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1px;
-    }
-
-    .ItemStorage__item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 2px 5px;
-      background: transparent;
-
-      &:hover { background: $hover; }
-    }
-
-    li[data-container='true'] .ItemStorage__item { padding-inline-end: 35px; }
-    .ItemStorage__well { display: contents; }
-    .ItemStorage__sprite { flex: none; width: 32px; height: 32px; }
-    .ItemStorage__item > .ItemStorage__name {
-      order: 1;
-      flex: 1;
-      padding: 0;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .ItemStorage__quantities { position: static; order: 2; }
-    .ItemStorage__usage { position: static; order: 3; flex: none; }
-    .ItemStorage__open { top: 50%; right: 3px; transform: translateY(-50%); }
+    color: var(--color-text-translucent-light);
   }
 }

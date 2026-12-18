@@ -13,7 +13,7 @@ const ghostCommands: Record<string, ObserverKey> = {
   'Toggle Ghost Vision': ['Observation', 'See ghosts', 'ghost'],
   'Toggle MedicHUD': ['Observation', 'Medical HUD', 'heart-pulse'],
   'Toggle AntagHUD': ['Observation', 'Antag HUD', 'user-secret'],
-  'Toggle Inquisitiveness': ['Observation', 'Click to examine', 'magnifying-glass'],
+  'Toggle Inquisitiveness': ['Observation', 'Click to examine', 'eye'],
   'Ghost Spawner': ['Ghost roles', 'Browse roles', 'people-group'],
   'Submit pAI personality': ['Ghost roles', 'Offer pAI', 'microchip'],
   'Revoke pAI personality': ['Ghost roles', 'Withdraw pAI', 'xmark'],

@@ -11,6 +11,7 @@ import './styles/themes/cardtable.scss';
 import './styles/themes/spookyconsole.scss';
 import './styles/themes/hackerman.scss';
 import './styles/themes/malfunction.scss';
+import './styles/themes/inventory.scss';
 import './styles/themes/neutral.scss';
 import './styles/themes/ntos.scss';
 import './styles/themes/ntos_cat.scss';

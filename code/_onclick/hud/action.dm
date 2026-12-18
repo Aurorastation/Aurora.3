@@ -139,9 +139,9 @@
 /datum/action/proc/is_item_action()
 	return isitem(target)
 
-/datum/action/proc/item_action_sprite()
+/datum/action/proc/item_action_sprite(mob/viewer)
 	if(action_type == AB_ITEM)
-		return icon2base64html(target, sourceonly = TRUE)
+		return hud_sprite(target, viewer)
 	if(!button_icon || !button_icon_state)
 		return
 	var/static/list/sprite_cache = list()

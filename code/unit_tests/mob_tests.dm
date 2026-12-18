@@ -774,15 +774,131 @@
 	var/obj/item/clothing/under/color/grey/uniform = new(wearer)
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(backpack, slot_back_str), "Could not equip the storage backpack.")
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(uniform, slot_w_uniform_str), "Could not equip the plain uniform.")
+	var/obj/item/price_scanner/scanner = new(get_turf(wearer))
+	var/obj/item/grab/grip = new(wearer, scanner, /singleton/grab/simple)
+	TEST_ASSERT(wearer.get_active_hand() == grip, "Could not grab the price scanner.")
+	var/list/pockets = wearer.pocket_slot_data()
+	var/list/pocket = pockets[1]
+	var/list/inventory = backpack.ui_data(wearer)
+	TEST_ASSERT(pocket["canStow"] && !pocket["tooLarge"], "A grabbed scanner must fit in an empty pocket.")
+	TEST_ASSERT(inventory["held"] == scanner.name && !inventory["blocked"] && !inventory["storeWarning"], "The backpack must measure the scanner.")
+	TEST_ASSERT(pocket["heldRef"] == REF(grip) && inventory["heldRef"] == REF(grip), "Stale actions must still check the grip.")
+	var/obj/item/storage/box/survival/survival_box = new(wearer)
+	var/list/survival_data = survival_box.ui_data(wearer)
+	TEST_ASSERT(survival_data["blocked"], "A survival box must not preview a scanner outside its allowlist.")
+	var/obj/item/stack/medical/bruise_pack/gauze = new(get_turf(wearer))
+	var/obj/item/third_supply = survival_box.contents[3]
+	var/supply_key = survival_box.storage_ui_group_key(third_supply)
+	survival_box.storage_ui_positions[supply_key] = list(5, 2, FALSE)
+	TEST_ASSERT(!survival_box.can_be_inserted(gauze, TRUE), "Separated gaps must not advertise nested insertion.")
+	TEST_ASSERT(!survival_box.handle_item_insertion(gauze, TRUE, null), "Direct insertion must not create a third row.")
+	survival_box.handle_item_insertion_deferred(gauze, null)
+	TEST_ASSERT(gauze.loc != survival_box, "Deferred pickup must respect fragmented cells.")
+	survival_box.storage_ui_positions[supply_key] = list(4, 2, FALSE)
+	TEST_ASSERT(survival_box.handle_item_insertion(gauze, TRUE, null), "Automatic insertion should use the last column.")
+	survival_data = survival_box.ui_data(wearer)
+	var/list/gauze_position = survival_data["cells"][REF(gauze)]
+	TEST_ASSERT(islist(gauze_position) && gauze_position["start"] == 6 && gauze_position["vertical"], "The gauze must occupy cells 6 and 13.")
+	gauze.use(1)
+	var/obj/item/stack/medical/bruise_pack/spare_gauze = new(get_turf(wearer), 2)
+	TEST_ASSERT_EQUAL(survival_box.storage_stack_amount(spare_gauze, gauze), 1, "Only one length should fit in a four-roll stack.")
+	TEST_ASSERT_EQUAL(survival_box.storage_stack_amount(scanner, gauze), 0, "Non-stacks must not offer a merge.")
+	TEST_ASSERT_EQUAL(spare_gauze.transfer_to(gauze), 1, "Stacking in a full box must consume no extra cells.")
+	TEST_ASSERT_EQUAL(spare_gauze.amount, 1, "Excess gauze must stay in the source.")
+	TEST_ASSERT_EQUAL(survival_box.storage_stack_amount(spare_gauze, gauze), 0, "Full stacks must not offer a merge.")
+	qdel(spare_gauze)
+	qdel(survival_box)
+
+	var/obj/item/storage/box/packed_box = new(wearer)
+	packed_box.max_storage_space = 10
+	for(var/k in 1 to 5)
+		new /obj/item/stack/medical/bruise_pack(packed_box)
+	var/list/packed_data = packed_box.ui_data(wearer)
+	TEST_ASSERT_EQUAL(packed_data["paddingCells"][1], 6, "The first row should end with padding.")
+	var/obj/item/last_pack = packed_box.contents[5]
+	packed_box.remove_from_storage(last_pack, get_turf(wearer))
+	packed_box.ui_data(wearer)
+	var/list/returned_run = packed_box.storage_ui_placement(last_pack, null)
+	TEST_ASSERT_EQUAL(returned_run[1], 9, "Removing the last pack should reopen adjacent cells 9 and 10.")
+	TEST_ASSERT(packed_box.handle_item_insertion(last_pack, TRUE, null), "The removed pack must fit back in the box.")
+	packed_data = packed_box.ui_data(wearer)
+	TEST_ASSERT_EQUAL(packed_data["cells"][REF(last_pack)], 9, "Reinsertion must restore the original position.")
+	qdel(packed_box)
+
+	var/list/stow = list("slot" = pocket["key"], "heldRef" = REF(grip), "pocketOwnerRef" = REF(uniform))
+	scanner.w_class = WEIGHT_CLASS_HUGE
+	pockets = wearer.pocket_slot_data()
+	inventory = backpack.ui_data(wearer)
+	TEST_ASSERT(pockets[1]["tooLarge"] && inventory["storeWarning"], "Oversized grabbed items must still be rejected.")
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "pocket", stow, menu))
+	TEST_ASSERT(wearer.get_active_hand() == grip, "A failed stow must preserve the grip.")
+	scanner.w_class = initial(scanner.w_class)
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "pocket", stow, menu))
+	TEST_ASSERT((wearer.l_store == scanner || wearer.r_store == scanner) && !wearer.get_active_hand(), "Pocketing must move the scanner and release the grip.")
+	qdel(scanner)
+
 	var/list/targets = wearer.sidebar_storage_targets()
 	TEST_ASSERT(length(targets) == 1 && targets[backpack] == "Back", "A plain uniform should not appear among the storage shortcuts.")
+
+	var/obj/item/storage/belt/medical/paramedic/belt = new(wearer)
+	TEST_ASSERT(wearer.put_in_active_hand(belt), "Could not hold the paramedic belt.")
+	var/list/data = wearer.hud_used.ui_data(wearer)
+	var/list/back_slot
+	var/list/belt_slot
+	for(var/list/entry in data["slots"])
+		if(entry["key"] == "back")
+			back_slot = entry
+	TEST_ASSERT(back_slot && back_slot["storage"], "The body map must open a worn backpack.")
+	for(var/list/row in data["slots"])
+		if(row["key"] == "belt")
+			belt_slot = row
+			break
+	TEST_ASSERT(belt_slot && belt_slot["equipLabel"] && !belt_slot["blocker"], "The belt slot must offer Equip.")
+	var/list/params = list("slot" = "belt", "heldRef" = REF(belt))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "equip", params, menu))
+	TEST_ASSERT(wearer.belt == belt && !wearer.get_active_hand(), "Clicking the belt slot must equip the held belt.")
+	params = list("slot" = "belt", "itemRef" = REF(belt))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "remove", params, menu))
+	TEST_ASSERT(!wearer.belt && wearer.get_active_hand() == belt, "The belt must return to the active hand.")
+	qdel(belt)
+
+	var/obj/item/auto_cpr/harness = new(wearer)
+	var/list/commands = harness.inventory_commands(wearer)
+	TEST_ASSERT(("Toggle CPR" in commands) && ("Toggle EPP" in commands), "The harness must expose both inventory actions.")
+	TEST_ASSERT(!("Pick Up" in commands), "Ground-only commands should not appear on held items.")
+	qdel(harness)
+
+	var/obj/item/storage/pill_bottle/bicaridine/bottle = new(wearer)
+	var/list/groups = bottle.storage_ui_groups()
+	TEST_ASSERT(length(groups) == 1 && length(groups[groups[1]]) == 7, "The seven stock pills should share one inventory row.")
+	var/obj/item/paper/note = new(bottle)
+	TEST_ASSERT(length(bottle.storage_ui_groups()) == 2, "A note in the bottle must remain separately accessible.")
+	TEST_ASSERT(!length(note.inventory_commands(wearer)), "An item inside a bottle must not expose direct inventory verbs.")
+	var/list/bottle_data = bottle.ui_data(wearer)
+	TEST_ASSERT(("Switch Gathering Method" in bottle_data["containerCommands"]), "Storage must offer the carried bottle's own verbs.")
+	var/list/bottle_cells = bottle_data["cells"]
+	var/note_cell = bottle_cells[REF(note)]
+	TEST_ASSERT(!isnull(note_cell), "The note must have a storage cell.")
+	bottle.tgui_shared_states = list("storageCells" = "{}")
+	bottle_data = bottle.ui_data(wearer)
+	TEST_ASSERT(bottle_data["cells"][REF(note)] == note_cell, "Client shared state must not rearrange storage.")
+	qdel(note)
+	qdel(bottle)
 
 	var/obj/item/clothing/accessory/storage/webbing/webbing = new()
 	TEST_ASSERT(uniform.can_attach_accessory(webbing), "The uniform must accept webbing.")
 	uniform.attach_accessory(null, webbing)
 	targets = wearer.sidebar_storage_targets()
 	TEST_ASSERT(targets[webbing.hold] == "Uniform", "Attached webbing must open its internal storage from the uniform slot.")
+	TEST_ASSERT(webbing.hold in uniform.equipment_storage_targets(), "Equipment must open attached webbing.")
+	var/obj/item/storage/internal/garment_pockets = new(uniform)
+	var/list/combined = uniform.equipment_storage_targets()
+	TEST_ASSERT(length(combined) == 2 && combined[1] == garment_pockets && combined[2] == webbing.hold, "Garment pockets and webbing must both be available, garment first.")
 	uniform.remove_accessory(null, webbing)
+	combined = uniform.equipment_storage_targets()
+	TEST_ASSERT(length(combined) == 1 && combined[1] == garment_pockets, "Removing webbing must leave garment storage intact.")
+	qdel(garment_pockets)
+	TEST_ASSERT(!length(uniform.equipment_storage_targets()), "An ordinary uniform must return to click-to-remove.")
 	targets = wearer.sidebar_storage_targets()
 	TEST_ASSERT(!targets[webbing.hold], "Detached webbing must no longer be a valid shortcut.")
 	qdel(webbing)
@@ -865,6 +981,43 @@
 	qdel(pilot)
 	qdel(mech)
 	return TEST_PASS("Cockpit controls follow the current pilot.")
+
+/datum/unit_test/sidebar_sprite
+	name = "MOB: Sidebar caches and invalidates layered thumbnails"
+	groups = list("mob")
+
+/datum/unit_test/sidebar_sprite/start_test()
+	var/obj/item/pen/item = new
+	var/list/plain = hud_sprite(item)
+	TEST_ASSERT(length(plain["layers"]) == 1, "Missing base item frame.")
+	TEST_ASSERT(hud_sprite(item) == plain, "An unchanged appearance rebuilt its thumbnail.")
+	var/image/under = image('icons/hud/mob/screen1_health.dmi', "hardcrit", pixel_x = -2)
+	var/image/over = image('icons/hud/mob/screen1_health.dmi', "softcrit", pixel_y = 3)
+	item.underlays += under
+	item.overlays += over
+	var/list/changed = hud_sprite(item)
+	var/list/layers = changed["layers"]
+	TEST_ASSERT(changed != plain && length(layers) == 3, "Overlay changes did not invalidate the cached thumbnail.")
+	TEST_ASSERT(layers[1]["x"] == -2 && layers[3]["y"] == 3, "Thumbnail layer order or offsets changed.")
+	TEST_ASSERT(layers[2]["src"] == plain["layers"][1]["src"], "The underlying frame was not reused.")
+	item.underlays.Cut()
+	item.overlays.Cut()
+	TEST_ASSERT(hud_sprite(item) == plain, "Removed overlays left a stale preview.")
+	qdel(item)
+
+	var/obj/item/modular_computer/handheld/pda/device = new
+	device.enabled = FALSE
+	device.update_icon()
+	var/list/off = hud_sprite(device)
+	TEST_ASSERT(length(off["layers"]) > 1, "The first PDA thumbnail must include its queued screen.")
+	device.enabled = TRUE
+	device.update_icon()
+	var/list/on = hud_sprite(device)
+	TEST_ASSERT(on != off && length(on["layers"]) > 1, "Switching the PDA on must replace the cached screen immediately.")
+	TEST_ASSERT(hud_sprite(device) == on, "An unchanged PDA must reuse its layered thumbnail.")
+	qdel(device)
+	TEST_PASS("Layered thumbnails follow appearance changes and reuse unchanged frames.")
+	return TRUE
 
 /datum/unit_test/human_toolbar
 	name = "MOB: TGUI toolbar hands off native HUD slots"

@@ -31,6 +31,9 @@
 		storage.remove_from_storage(thing, get_turf(src))
 
 /obj/item/organ/internal/machine/internal_storage/attack_self(mob/user)
+	access_storage(user)
+
+/obj/item/organ/internal/machine/internal_storage/proc/access_storage(mob/user, obj/item/insert)
 	if(is_broken())
 		to_chat(user, SPAN_WARNING("The hatch to the internal storage is completely destroyed!"))
 		return
@@ -40,7 +43,11 @@
 		if(!do_after(user, 1 SECOND, src, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 			return
 
-	storage.open(user)
+	if(insert)
+		if(owner == user && !QDELETED(insert) && insert == user.get_active_hand() && storage.storage_ui_accessible(user))
+			storage.store_from_hand(user, insert)
+	else
+		storage.open(user)
 
 /obj/item/organ/internal/machine/internal_storage/proc/toggle_lock(mob/user)
 	if(user != owner)

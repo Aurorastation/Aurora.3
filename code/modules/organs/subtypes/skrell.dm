@@ -59,7 +59,7 @@
 	if(!active_hand?.is_usable() || active_hand.is_malfunctioning())
 		return
 	if(!stored && held && !(held.item_flags & ITEM_FLAG_NO_MOVE))
-		ClickOn(storage, "left=1")
+		storage.store_from_hand(src, held)
 	else if(stored && !held && stored.canremove && !(stored.item_flags & ITEM_FLAG_NO_MOVE))
 		if(!stored.mob_can_equip(src, get_active_held_item_slot()))
 			return

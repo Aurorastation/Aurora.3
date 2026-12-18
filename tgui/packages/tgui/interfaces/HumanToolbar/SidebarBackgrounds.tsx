@@ -1,6 +1,7 @@
 import { storage } from 'common/storage';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from 'tgui-core/components';
+import { type Menu, useMenuOpacity } from '../menuOpacity';
 import { SidebarCutPaper } from './SidebarCutPaper';
 import { SidebarSurveyChart } from './SidebarSurveyChart';
 
@@ -89,6 +90,33 @@ export function SidebarBackground({
 }
 
 
+export function useSidebarPreferences(act: (action: string, params: { right: boolean } | { menu: Menu; opacity: number }) => void) {
+  const [right, setRight] = useState(false);
+  const [hidePockets, setHidePockets] = useState(false);
+  const edited = useRef(false);
+  useEffect(() => {
+    let mounted = true;
+    void storage.get('sidebar-preferences').then((saved) => {
+      if (!mounted || edited.current || !saved) return;
+      setRight(!!saved.right);
+      setHidePockets(!!(saved.hidePockets ?? saved.hideEmpty));
+      act('dockSide', { right: !!saved.right });
+    }).catch(() => {});
+    return () => { mounted = false; };
+  }, []);
+  function change(dockRight: boolean, hide: boolean) {
+    edited.current = true;
+    setRight(dockRight);
+    setHidePockets(hide);
+    act('dockSide', { right: dockRight });
+    void storage.set('sidebar-preferences', { right: dockRight, hidePockets: hide }).catch(() => {});
+  }
+  function preview(menu: Menu, opacity: number) {
+    act('menuOpacity', { menu, opacity });
+  }
+  return { right, hidePockets, change, preview };
+}
+
 export function useSidebarBackgrounds() {
   const [settings, setSettings] = useState(backgroundDefaults);
   const edited = useRef(new Set<BackgroundArea>());
@@ -125,10 +153,38 @@ export function useSidebarBackgrounds() {
   return { settings, light, save };
 }
 
+function OpacitySlider({ menu, preview }: {
+  menu: Menu;
+  preview: (menu: Menu, opacity: number) => void;
+}) {
+  const [opacity, save] = useMenuOpacity(menu);
+  const label = menu === 'EquipmentMenu' ? 'Equipment' : 'Storage';
+  return (
+    <label>
+      {label}
+      <input
+        type="range"
+        aria-label={label + ' opacity'}
+        min={20}
+        max={100}
+        step={5}
+        value={opacity}
+        onChange={(event) => {
+          const next = event.currentTarget.valueAsNumber;
+          save(next);
+          preview(menu, next);
+        }}
+      />
+      <output>{opacity}%</output>
+    </label>
+  );
+}
+
 export function BackgroundSettingsMenu({
+  preferences,
   settings: presets,
   save: saveArea,
-}: Pick<ReturnType<typeof useSidebarBackgrounds>, 'settings' | 'save'>) {
+}: Pick<ReturnType<typeof useSidebarBackgrounds>, 'settings' | 'save'> & { preferences: ReturnType<typeof useSidebarPreferences> }) {
   const [area, setArea] = useState<BackgroundArea>('idle');
   const settings = presets[area];
   function save(next: BackgroundSettings) {
@@ -137,10 +193,23 @@ export function BackgroundSettingsMenu({
 
   return (
     <details className="HumanToolbar__particleSettings">
-      <summary title="Background settings" aria-label="Background settings">
+      <summary title="Sidebar settings" aria-label="Sidebar settings">
         <Icon name="gear" aria-hidden="true" />
       </summary>
       <div className="HumanToolbar__particleSettingsPanel">
+        <label>
+          <input type="checkbox" checked={preferences.right}
+            onChange={(event) => preferences.change(event.currentTarget.checked, preferences.hidePockets)} />
+          Dock on right
+        </label>
+        <label>
+          <input type="checkbox" checked={preferences.hidePockets}
+            onChange={(event) => preferences.change(preferences.right, event.currentTarget.checked)} />
+          Hide Pockets
+        </label>
+        <strong>Window opacity</strong>
+        <OpacitySlider menu="EquipmentMenu" preview={preferences.preview} />
+        <OpacitySlider menu="ItemStorage" preview={preferences.preview} />
         <label>
           Background
           <select

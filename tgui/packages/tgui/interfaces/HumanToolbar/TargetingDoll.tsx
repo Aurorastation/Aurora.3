@@ -1,4 +1,5 @@
-import { type KeyboardEvent, type MouseEvent, useMemo } from 'react';
+import { HudSprite, type HudSpriteData } from './HudSprite';
+import { type KeyboardEvent, type MouseEvent, useEffect, useMemo, useState } from 'react';
 import { focusMap } from '../../focus';
 
 export type HealthPart = {
@@ -32,20 +33,37 @@ export function picturePoint(ev: MouseEvent<HTMLElement>) {
 }
 
 export function TargetingDoll({
-  zone, zoneMap, parts, sprite, fallbackSprite, target, bleedingZones, fractureZones,
+  zone: confirmedZone, zoneMap, parts, sprite, fallbackSprite, target, bleedingZones, fractureZones,
   selectTarget, label = 'Limb health and targeting',
 }: {
   zone: string;
   zoneMap: (string | null)[][];
   parts?: HealthPart[];
   sprite?: string;
-  fallbackSprite?: string;
+  fallbackSprite?: HudSpriteData;
   target: boolean;
   bleedingZones?: string[];
   fractureZones?: string[];
   selectTarget: (point: { x: number; y: number }) => void;
   label?: string;
 }) {
+  const [pending, setPending] = useState<string | null>(null);
+  const zone = pending ?? confirmedZone;
+  useEffect(() => {
+    if (!pending) return;
+    if (pending === confirmedZone) {
+      setPending(null);
+      return;
+    }
+    const timer = setTimeout(() => setPending(null), 800);
+    return () => clearTimeout(timer);
+  }, [confirmedZone, pending]);
+
+  function aim(point: { x: number; y: number }) {
+    setPending(zoneMap[point.y - 1]?.[point.x - 1] ?? null);
+    selectTarget(point);
+  }
+
   const { targetPoints, headBounds } = useMemo(() => {
     const points = new Map<string, { x: number; y: number }>();
     let left = Infinity;
@@ -74,7 +92,7 @@ export function TargetingDoll({
     const point = targetPoints.get(zones[next]);
     if (point) {
       event.preventDefault();
-      selectTarget(point);
+      aim(point);
     }
   }
 
@@ -144,7 +162,7 @@ export function TargetingDoll({
                 }}
                 onClick={(event) => {
                   const face = part.zone === 'head' && event.detail ? headTarget(event) : undefined;
-                  selectTarget(face ?? point);
+                  aim(face ?? point);
                   if (event.detail) focusMap();
                 }}
               >
@@ -175,17 +193,13 @@ export function TargetingDoll({
           onClick={(event) => {
             const point = event.detail ? picturePoint(event) : targetPoints.get(zone);
             if (point && zoneMap[point.y - 1]?.[point.x - 1]) {
-              selectTarget(point);
+              aim(point);
               if (event.detail) focusMap();
             }
           }}
         >
           <span className="HumanToolbar__picture">
-            <img
-              src={sprite || fallbackSprite}
-              alt=""
-              draggable={false}
-            />
+            {(sprite || fallbackSprite) && <HudSprite sprite={(sprite || fallbackSprite)!} />}
           </span>
         </button>
       )}

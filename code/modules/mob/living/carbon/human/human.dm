@@ -2300,33 +2300,45 @@
 
 	look_down_open_space(get_turf(src))
 
+/mob/living/proc/look_down_target(turf/origin)
+	if(!origin)
+		return null
+	if(TURF_IS_MIMICING(origin) && GET_TURF_BELOW(origin))
+		return origin
+	var/turf/ahead = get_step(origin, dir)
+	if(TURF_IS_MIMICING(ahead) && GET_TURF_BELOW(ahead))
+		return ahead
+	return null
+
+/mob/living/proc/can_look_down()
+	if(!client || MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
+		return FALSE
+	var/turf/current = get_turf(src)
+	var/turf/target = look_down_target(current)
+	// The z observer also requires an unobstructed path to the facing tile.
+	return target && (target == current || Adjacent(target))
+
 /mob/living/proc/look_down_open_space(var/turf/T)
 	if(client && !MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
 		var/was_looking_down = istype(z_eye, /atom/movable/z_observer/z_down) && is_viewing_z_eye()
 		clear_z_eye()
 		if(was_looking_down)
 			return
-		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
-			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
-			if(QDELETED(observer))
-				return
-			unset_machine()
-			z_eye = observer
-			visible_message(SPAN_NOTICE("[src] looks below."), SPAN_NOTICE("You look below."))
-			reset_view(z_eye)
+		var/turf/target = look_down_target(T)
+		if(!target)
+			var/turf/ahead = get_step(T, dir)
+			to_chat(src, SPAN_NOTICE("You can see \the [ahead ? ahead : "floor"]."))
 			return
+		var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(target, src, target)
+		if(QDELETED(observer))
+			return
+		unset_machine()
+		z_eye = observer
+		if(target == T)
+			visible_message(SPAN_NOTICE("[src] looks below."), SPAN_NOTICE("You look below."))
 		else
-			T = get_step(T, dir)
-			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
-				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
-				if(QDELETED(observer))
-					return
-				unset_machine()
-				z_eye = observer
-				visible_message(SPAN_NOTICE("[src] leans over to look below."), SPAN_NOTICE("You lean over to look below."))
-				reset_view(z_eye)
-				return
-		to_chat(src, SPAN_NOTICE("You can see \the [T ? T : "floor"]."))
+			visible_message(SPAN_NOTICE("[src] leans over to look below."), SPAN_NOTICE("You lean over to look below."))
+		reset_view(z_eye)
 	else
 		to_chat(src, SPAN_NOTICE("You can't look below right now."))
 

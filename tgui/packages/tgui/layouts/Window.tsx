@@ -4,6 +4,7 @@
  * @license MIT
  */
 
+import { showWindow } from '../focus';
 import {
   type ComponentProps,
   type PropsWithChildren,
@@ -20,6 +21,7 @@ import { decodeHtmlEntities } from 'tgui-core/string';
 import { useBackend } from '../backend';
 import {
   dragStartHandler,
+  type InitialPosition,
   recallWindowGeometry,
   resizeStartHandler,
   setWindowKey,
@@ -37,10 +39,12 @@ const DEFAULT_SIZE: [number, number] = [400, 600];
 type Props = Partial<{
   buttons: ReactNode;
   canClose: BooleanLike;
+  resizable: boolean;
   height: number;
-  initialOffset: number;
+  initialPosition: InitialPosition;
   theme: string;
   title: string;
+  titleIcon: ReactNode;
   width: number;
 }> &
   PropsWithChildren;
@@ -59,7 +63,7 @@ export function Window(props: Props) {
   const { config, suspended, debug } = useBackend();
 
   const [isReadyToRender, setIsReadyToRender] = useState(false);
-  const [initialOffset] = useState(props.initialOffset);
+  const [initialPosition] = useState(() => props.initialPosition);
 
   // We need to set the window to be invisible before we can set its geometry
   // Otherwise, we get a flicker effect when the window is first rendered
@@ -74,11 +78,12 @@ export function Window(props: Props) {
 
   useEffect(() => {
     if (!suspended && isReadyToRender) {
-      const updateGeometry = () => {
+      let cancelled = false;
+      const updateGeometry = async () => {
         const options = {
           ...config.window,
           size: config.window?.size ?? DEFAULT_SIZE,
-          initialOffset,
+          initialPosition,
         };
 
         if (width && height) {
@@ -87,10 +92,13 @@ export function Window(props: Props) {
         if (config.window?.key) {
           setWindowKey(config.window.key);
         }
-        recallWindowGeometry(options);
-        Byond.winset(Byond.windowId, {
-          'is-visible': true,
-        });
+        const geometry = recallWindowGeometry(options, () => cancelled);
+        if (initialPosition) {
+          await geometry;
+          if (cancelled) return;
+        }
+        showWindow(config?.interface?.name);
+        if (initialPosition) Byond.sendMessage('visible');
         logger.log('set to visible');
       };
 
@@ -99,11 +107,12 @@ export function Window(props: Props) {
       });
       logger.log('mounting');
       updateGeometry();
+      return () => {
+        cancelled = true;
+        logger.log('unmounting');
+      };
     }
-    return () => {
-      logger.log('unmounting');
-    };
-  }, [isReadyToRender, width, height, scale, initialOffset]);
+  }, [isReadyToRender, suspended, width, height, scale, initialPosition]);
 
   // Determine when to show dimmer
   const showDimmer =
@@ -116,6 +125,7 @@ export function Window(props: Props) {
     <Layout className="Window" theme={theme}>
       <TitleBar
         title={title || decodeHtmlEntities(config.title)}
+        titleIcon={props.titleIcon}
         status={config.status}
         onDragStart={dragStartHandler}
         onClose={suspendStart}
@@ -132,18 +142,22 @@ export function Window(props: Props) {
         {!suspended && children}
         {showDimmer && <div className="Window__dimmer" />}
       </div>
-      <div
-        className="Window__resizeHandle__e"
-        onMouseDown={resizeStartHandler(1, 0) as any}
-      />
-      <div
-        className="Window__resizeHandle__s"
-        onMouseDown={resizeStartHandler(0, 1) as any}
-      />
-      <div
-        className="Window__resizeHandle__se"
-        onMouseDown={resizeStartHandler(1, 1) as any}
-      />
+      {props.resizable !== false && (
+        <>
+          <div
+            className="Window__resizeHandle__e"
+            onMouseDown={resizeStartHandler(1, 0) as any}
+          />
+          <div
+            className="Window__resizeHandle__s"
+            onMouseDown={resizeStartHandler(0, 1) as any}
+          />
+          <div
+            className="Window__resizeHandle__se"
+            onMouseDown={resizeStartHandler(1, 1) as any}
+          />
+        </>
+      )}
     </Layout>
   );
 }

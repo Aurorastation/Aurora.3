@@ -12,6 +12,7 @@ export type ToolbarStatus = {
 
 type StatusBounds = {
   left: number;
+  right: boolean;
   top: number;
   width: number;
   height: number;
@@ -33,9 +34,9 @@ export function statusBounds(section: HTMLElement) {
 
 const temporaryStatuses = [
   { id: 'fire', label: 'On fire', icon: 'fire', tone: 'danger' },
-  { id: 'bleeding', label: 'Bleeding', icon: 'droplet', tone: 'danger' },
+  { id: 'bleeding', label: 'Bleeding', icon: 'hand-holding-droplet', tone: 'danger' },
   { id: 'stasis', label: 'In stasis', icon: 'snowflake', tone: 'info' },
-  { id: 'handcuffed', label: 'Handcuffed', icon: 'link', tone: 'warning' },
+  { id: 'handcuffed', label: 'Handcuffed', icon: 'handcuffs', tone: 'warning' },
   { id: 'legcuffed', label: 'Legcuffed', icon: 'link', tone: 'warning' },
   { id: 'buckled', label: 'Buckled', icon: 'chair', tone: 'info' },
   { id: 'drunk', label: 'Drunk', icon: 'wine-glass', tone: 'warning' },
@@ -89,7 +90,7 @@ export function HumanToolbarStatus() {
     bounds: StatusBounds;
   }>();
   const statuses = getActiveStatuses(data.statuses);
-  const { left, top, width, height } = data.bounds ?? {};
+  const { left, right, top, width, height } = data.bounds ?? {};
   const columns = statuses.length > 4 ? 2 : 1;
   const statusCount = statuses.length;
   const hasStatuses = statusCount > 0;
@@ -118,7 +119,7 @@ export function HumanToolbarStatus() {
     }
     const expandedWidth = Math.max(width, columns * 130 + (columns - 1) * 4 + 4);
     const contentHeight = Math.ceil(section.current?.getBoundingClientRect().height ?? height);
-    const pos = `${left},${top}`;
+    const pos = `${right ? left + width - expandedWidth : left},${top}`;
     const size = `${expandedWidth}x${contentHeight || height}`;
     const key = `${pos}:${size}`;
     if (visibleBounds.current === key) return;
@@ -128,7 +129,7 @@ export function HumanToolbarStatus() {
       size,
       'is-visible': true,
     });
-  }, [left, top, width, height, columns, open, hasStatuses, statusCount]);
+  }, [left, right, top, width, height, columns, open, hasStatuses, statusCount]);
 
   useEffect(() => {
     document.documentElement.dataset.sidebarTheme = data.light ? 'light' : 'dark';

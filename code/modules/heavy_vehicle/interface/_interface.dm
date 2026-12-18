@@ -27,11 +27,7 @@
 /mob/living/heavy_vehicle/handle_hud_icons()
 	refresh_hud()
 
-/mob/living/heavy_vehicle
-	var/list/cockpit_appearances = list()
-	var/list/cockpit_sprites = list()
-
-/mob/living/heavy_vehicle/proc/cockpit_data()
+/mob/living/heavy_vehicle/proc/cockpit_data(mob/viewer)
 	// All chassis use the same native HUD layers. Encode each only once.
 	var/static/list/health_sprites
 	if(!health_sprites)
@@ -60,10 +56,7 @@
 		if(module)
 			row["name"] = module.name
 			row["ref"] = REF(module)
-			if(cockpit_appearances[tag] != module.appearance)
-				cockpit_appearances[tag] = module.appearance
-				cockpit_sprites[tag] = icon2base64html(getFlatIcon(image(module.appearance), no_anim = TRUE), TRUE)
-			row["sprite"] = cockpit_sprites[tag]
+			row["sprite"] = hud_sprite(module, viewer)
 			if(powered)
 				var/info = module.get_hardpoint_maptext()
 				if(info)

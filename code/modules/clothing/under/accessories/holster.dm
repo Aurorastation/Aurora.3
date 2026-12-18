@@ -129,23 +129,27 @@
 	if(!ui.open())
 		qdel(ui)
 
+/obj/item/clothing/accessory/holster/ui_static_data(mob/user)
+	return storage_window_data(user, src)
+
 /obj/item/clothing/accessory/holster/ui_data(mob/user)
 	var/list/items = list()
 	if(holstered && holstered.loc == src)
 		items += list(list(
 			"ref" = REF(holstered),
 			"name" = holstered.name,
-			"sprite" = icon2base64html(holstered, sourceonly = TRUE),
+			"sprite" = hud_sprite(holstered, user),
 			"count" = 1,
 			"usage" = 1
 		))
 	var/obj/item/held = user.get_active_hand()
 	return list(
 		"items" = items,
-		"capacity" = "[length(items)] / 1 slot",
+		"capacity" = list("used" = length(items), "limit" = 1),
 		"usageUnit" = "slot",
 		"held" = !holstered ? held?.name : null,
 		"heldRef" = held ? REF(held) : null,
+		"containerCommands" = inventory_commands(user),
 		"itemAction" = "Draw"
 	)
 
@@ -156,12 +160,17 @@
 	if(params["heldRef"] != (held ? REF(held) : null))
 		return TRUE
 	switch(action)
+		if("containerCommand")
+			run_inventory_command(usr, params["command"])
 		if("store")
 			if(!holstered && held && !(held.item_flags & ITEM_FLAG_NO_MOVE) && usr.canUnEquip(held) && !use_check_and_message(usr, USE_ALLOW_NON_ADJACENT))
 				holster(held, usr)
 		if("item")
-			if(holstered?.loc == src && params["item"] == REF(holstered) && !(params["middle"] || params["right"] || params["shift"] || params["ctrl"] || params["alt"]))
-				unholster(usr)
+			if(holstered?.loc == src && params["item"] == REF(holstered))
+				if(params["shift"])
+					usr.ClickOn(holstered, "shift=1;left=1")
+				else if(!(params["middle"] || params["right"] || params["ctrl"] || params["alt"]))
+					unholster(usr)
 		else
 			return
 	return TRUE

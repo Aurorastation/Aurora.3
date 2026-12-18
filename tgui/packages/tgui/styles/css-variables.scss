@@ -5,6 +5,9 @@
  */
 
 :root {
+  /* Native DreamSeeker window opacity, from 0 to 1. */
+  --window-opacity: 1;
+
   /* TitleBar */
   --titlebar-background: var(--color-secondary);
   --titlebar-text: var(--color-text-translucent-light);

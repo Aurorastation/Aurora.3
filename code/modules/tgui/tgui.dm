@@ -131,7 +131,7 @@
 
 /// Select the client control that will host this interface.
 /datum/tgui/proc/get_window()
-	return SStgui.request_pooled_window(user, preferred_window_index)
+	return SStgui.request_pooled_window(user, preferred_window_index, interface == "EquipmentMenu" || interface == "ItemStorage")
 
 /datum/tgui/proc/send_assets()
 	var/flush_queue = window.send_asset(get_asset_datum(

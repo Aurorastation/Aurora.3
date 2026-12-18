@@ -1,222 +1,117 @@
-@use './sidebar-bevel';
-@use './equipment-hud-theme' as *;
-@use '../flatus';
-
-.Layout__content.EquipmentMenu {
-  @include panel;
-}
-
-:where(.EquipmentMenu) {
-  @include controls;
-  small, h3 { display: block; color: $muted; }
-  strong, h2, p, button { overflow-wrap: anywhere; }
-}
-
 .EquipmentMenu {
   button#{&}__handle {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 2px;
     flex: none;
-    padding: 7px 9px;
-    border-bottom: 2px solid $edge;
+    padding: 5px 4px;
+    border-bottom: 2px solid var(--inventory-edge);
     strong {
       flex: 1;
-      font-size: 16px;
     }
-    i { color: $muted; }
-    &:hover { background: $hover; }
+    i { color: var(--color-text-translucent-light); }
+    &:hover { background: var(--inventory-hover); }
   }
 
-  &__hands {
+  &__slots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    > :last-child:nth-child(odd), > .EquipmentMenu__equipHeld { grid-column: 1 / -1; }
-    flex: none;
-    gap: 4px;
-    padding: 5px;
-    border-bottom: 2px solid $edge;
+    grid-auto-rows: minmax(36px, 44px);
+    align-content: start;
+    gap: 2px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 3px;
+    user-select: none;
   }
 
-  button#{&}__back {
-    @include action;
-  }
-
-  button#{&}__hand {
-    flex: 1 1 0;
+  button#{&}__slot {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 6px;
     min-width: 0;
-    padding: 3px 5px;
-    &:hover { background: $hover; }
-    &[aria-pressed='true'] { @include selected-tab; }
-    &[aria-pressed='true'] small { color: $light; }
-    small { font-size: 12px; }
-    strong { font-weight: normal; }
-  }
-  &__handIcon {
-    @include sprite-slot;
-    width: 26px;
-    height: 26px;
-    flex: none;
-    img { width: 100%; height: 100%; }
-  }
-
-  &__handLabel {
-    min-width: 0;
-    strong {
-      display: block;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-  }
-  &__smallGrips {
-    grid-column: 1 / -1;
-    display: flex;
     justify-content: center;
-    gap: 4px;
+    padding: 0;
+    border-radius: 0;
+    touch-action: none;
 
-    button.EquipmentMenu__hand {
-      flex: 0 1 136px;
-      justify-content: center;
-      padding: 3px 6px;
-      gap: 5px;
-      font-size: 12px;
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 1px);
     }
-    .EquipmentMenu__handIcon { width: 20px; height: 20px; }
-    .EquipmentMenu__handLabel { display: flex; gap: 6px; }
-    small { flex: none; }
-  }
-
-  &__body { display: flex; flex: 1; min-height: 0; }
-  &__inventory { display: flex; flex-direction: column; flex: 1 1 53%; min-width: 0; }
-  &__toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    padding: 7px 6px 4px;
-    strong { font-size: 15px; }
-    label {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 1px;
-      color: $muted;
-      font-size: 12px;
-      cursor: pointer;
-      &:has(:checked), &:hover { color: $ink; }
+    > * { pointer-events: none; }
+    > :is(img, .HudSprite) {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
     }
-    input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    label:has(:focus-visible) { outline: 1px solid $light; }
-  }
-  &__list {
-    @include flatus.scrollbar;
-    overflow-y: auto;
-    padding: 0 4px 6px;
-    h3 {
-      @include strip;
-      margin: 8px 2px 3px;
-      padding: 2px 3px 4px;
+    > i:last-child {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      color: var(--color-text);
+      text-shadow: 0 1px 2px var(--color-black);
+      font-size: 0.833rem;
     }
-    section:first-child h3 { margin-top: 2px; }
-    p { padding: 0 4px; color: $muted; }
-  }
-  button#{&}__row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-    padding: 2px 5px;
-    &:hover { background: $hover; }
-    &[aria-pressed='true'] { @include selected-tab; }
-  }
-  &__thumbnail, &__stage {
-    @include sprite-slot;
-  }
-  &__thumbnail {
-    width: 32px;
-    height: 32px;
-    flex: none;
-    img { width: 32px; height: 32px; }
-  }
-  &__rowText {
-    min-width: 0;
-    strong { display: block; font-size: 13px; }
-    small { font-size: 12px; line-height: 1.25; }
-  }
-
-  &__detail {
-    @include flatus.scrollbar;
-    flex: 1 1 47%;
-    min-width: 0;
-    overflow-y: auto;
-    padding: 10px;
-    border-left: 2px solid $edge;
-    > small, .EquipmentMenu__layers small {
-      color: $muted;
-      font-size: 12px;
+    > i.fa-lock { color: var(--color-gold); }
+    &[data-filled='true'] { background: var(--inventory-tint); }
+    &:hover:enabled, &:focus-visible {
+      outline: none;
+      z-index: 1;
+      > .EquipmentMenu__symbol {
+        filter: drop-shadow(0 0 1px var(--inventory-edge))
+          drop-shadow(0 0 3px var(--inventory-accent));
+      }
     }
-    h2 {
-      font: inherit;
-      font-size: 18px;
-      font-weight: 700;
-      margin: 4px 0 8px;
-      &::first-letter { text-transform: uppercase; }
-    }
-    p { line-height: 1.4; margin: 6px 0; }
+    &[data-dragging] { cursor: grabbing; }
   }
-  &__stage {
-    width: 96px;
-    height: 96px;
-    max-width: 100%;
-    margin: 0 auto 10px;
-    font-size: 28px;
-    img { width: 100%; height: 100%; }
-  }
-  &__layers {
-    @include inset;
-    margin: 10px 0 0;
-    padding: 6px;
-    button, span { display: block; }
-    button { padding: 3px 0; color: $light; }
-    button:hover:enabled { text-decoration: underline; }
-  }
-  &__actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 3px; }
-  &__pockets {
-    margin: 8px 0;
-    h3 { @include strip; margin: 0; padding: 0 0 4px; }
-    span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  }
-  button#{&}__pocket {
-    display: block;
-    width: 100%;
-    padding: 4px 3px;
-    border-bottom: 1px solid $edge;
-
-    &:disabled { cursor: default; opacity: 1; }
-    &:hover:enabled { background: $hover; }
-    .EquipmentMenu__pocketWarning { color: #ff827b; }
-  }
-  button#{&}__equipHeld, &__actions button {
-    padding: 5px 8px;
-    @include sidebar-bevel.palette;
-    @include sidebar-bevel.button;
-  }
-  &__back { display: none; }
 }
 
-@media (max-width: 395px) {
-  .EquipmentMenu {
-    &__detail { display: none; border-left: 0; }
-    &__body[data-details='true'] &__detail { display: block; }
-    &__body[data-details='true'] &__inventory { display: none; }
-    button#{&}__back { display: block; margin-bottom: 6px; }
-    &__handIcon { width: 24px; height: 24px; }
-    &__stage { width: 64px; height: 64px; }
-    &__toolbar { flex-wrap: wrap; }
+.InventoryActions {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(125px, 100vw);
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: hidden auto;
+  padding: 2px;
+  background: Menu;
+  color: MenuText;
+  border: 1px solid ButtonShadow;
+  box-shadow: 2px 3px 5px rgb(0 0 0 / 35%);
+  font: 12px/16px 'Segoe UI', sans-serif;
+  user-select: none;
+
+  button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 3px 14px 3px 22px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: default;
+
+    &[data-divider='true'] {
+      margin-top: 2px;
+      border-top: 1px solid ButtonShadow;
+    }
+    &:hover, &:focus-visible {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+  @media (max-width: 140px) {
+    button { padding-inline: 5px; }
   }
 }

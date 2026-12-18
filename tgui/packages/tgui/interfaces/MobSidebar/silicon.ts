@@ -58,7 +58,7 @@ const robotControls: Record<string, Key> = {
 const robotCommands: Record<string, Key> = {
   'Toggle Lights': ['Controls', 'Lights', 'lightbulb'],
   'Self Diagnosis': ['Robot systems', 'Diagnostics', 'stethoscope'],
-  'Toggle Component': ['Robot systems', 'Components', 'microchip'],
+  'Toggle Component': ['Robot systems', 'Components', 'gears'],
   'Set Sensor Augmentation': ['Robot systems', 'Sensors', 'eye'],
   'Set Mail Tag': ['Field tools', 'Mail tag', 'tag'],
   'View Matrix Info': ['Drone matrix', 'Matrix status', 'network-wired'],

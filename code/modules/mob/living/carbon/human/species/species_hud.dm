@@ -33,19 +33,19 @@
 	var/has_robot_pain = FALSE
 	var/list/equip_slots = list() // Checked by mob_can_equip().
 
-	/// Wearable slots need only a name, slot and layer. Carried slots may also define a HUD shortcut.
+	/// Wearable slots need only a name and slot. Carried slots may also define a HUD shortcut.
 	var/list/gear = list(
-		"i_clothing" = list("name" = "uniform", "slot" = slot_w_uniform_str, "layer" = "Base layer"),
-		"pants" = list("name" = "pants", "slot" = slot_pants_str, "layer" = "Base layer"),
-		"mask" = list("name" = "mask", "slot" = slot_wear_mask_str, "layer" = "Personal gear"),
-		"gloves" = list("name" = "gloves", "slot" = slot_gloves_str, "layer" = "Personal gear"),
-		"eyes" = list("name" = "glasses", "slot" = slot_glasses_str, "layer" = "Personal gear"),
-		"l_ear" = list("name" = "left ear", "slot" = slot_l_ear_str, "layer" = "Personal gear"),
-		"r_ear" = list("name" = "right ear", "slot" = slot_r_ear_str, "layer" = "Personal gear"),
-		"shoes" = list("name" = "shoes", "slot" = slot_shoes_str, "layer" = "Personal gear"),
-		"wrists" = list("name" = "wrists", "slot" = slot_wrists_str, "layer" = "Personal gear"),
-		"o_clothing" = list("name" = "suit", "slot" = slot_wear_suit_str, "layer" = "Outer layer"),
-		"head" = list("name" = "hat", "slot" = slot_head_str, "layer" = "Outer layer"),
+		"i_clothing" = list("name" = "uniform", "slot" = slot_w_uniform_str),
+		"pants" = list("name" = "pants", "slot" = slot_pants_str),
+		"mask" = list("name" = "mask", "slot" = slot_wear_mask_str),
+		"gloves" = list("name" = "gloves", "slot" = slot_gloves_str),
+		"eyes" = list("name" = "glasses", "slot" = slot_glasses_str),
+		"l_ear" = list("name" = "left ear", "slot" = slot_l_ear_str),
+		"r_ear" = list("name" = "right ear", "slot" = slot_r_ear_str),
+		"shoes" = list("name" = "shoes", "slot" = slot_shoes_str),
+		"wrists" = list("name" = "wrists", "slot" = slot_wrists_str),
+		"o_clothing" = list("name" = "suit", "slot" = slot_wear_suit_str),
+		"head" = list("name" = "hat", "slot" = slot_head_str),
 		"suit storage" = list("loc" = ui_sstore1,   "name" = "suit storage", "slot" = slot_s_store_str,   "state" = "suitstore"),
 		"back" =         list("loc" = ui_back,      "name" = "back",         "slot" = slot_back_str,      "state" = "back", "slot_type" = /atom/movable/screen/inventory/back),
 		"id" =           list("loc" = ui_id,        "name" = "id",           "slot" = slot_wear_id_str,   "state" = "id"),
@@ -78,15 +78,15 @@
 	has_internals = FALSE
 	has_m_intent = TRUE
 	gear = list(
-		"i_clothing" = list("name" = "uniform", "slot" = slot_w_uniform_str, "layer" = "Base layer"),
-		"pants" = list("name" = "pants", "slot" = slot_pants_str, "layer" = "Base layer"),
-		"mask" = list("name" = "mask", "slot" = slot_wear_mask_str, "layer" = "Personal gear"),
-		"eyes" = list("name" = "glasses", "slot" = slot_glasses_str, "layer" = "Personal gear"),
-		"l_ear" = list("name" = "left ear", "slot" = slot_l_ear_str, "layer" = "Personal gear"),
-		"r_ear" = list("name" = "right ear", "slot" = slot_r_ear_str, "layer" = "Personal gear"),
-		"wrists" = list("name" = "wrists", "slot" = slot_wrists_str, "layer" = "Personal gear"),
-		"o_clothing" = list("name" = "suit", "slot" = slot_wear_suit_str, "layer" = "Outer layer"),
-		"head" = list("name" = "hat", "slot" = slot_head_str, "layer" = "Outer layer"),
+		"i_clothing" = list("name" = "uniform", "slot" = slot_w_uniform_str),
+		"pants" = list("name" = "pants", "slot" = slot_pants_str),
+		"mask" = list("name" = "mask", "slot" = slot_wear_mask_str),
+		"eyes" = list("name" = "glasses", "slot" = slot_glasses_str),
+		"l_ear" = list("name" = "left ear", "slot" = slot_l_ear_str),
+		"r_ear" = list("name" = "right ear", "slot" = slot_r_ear_str),
+		"wrists" = list("name" = "wrists", "slot" = slot_wrists_str),
+		"o_clothing" = list("name" = "suit", "slot" = slot_wear_suit_str),
+		"head" = list("name" = "hat", "slot" = slot_head_str),
 		"suit storage" = list("loc" = ui_sstore1,   "name" = "suit storage", "slot" = slot_s_store_str,   "state" = "suitstore"),
 		"back" =         list("loc" = ui_back,      "name" = "back",         "slot" = slot_back_str,      "state" = "back"),
 		"id" =           list("loc" = ui_id,        "name" = "id",           "slot" = slot_wear_id_str,   "state" = "id"),
@@ -97,9 +97,9 @@
 
 /datum/hud_data/monkey
 	gear = list(
-		"i_clothing" = list("name" = "uniform", "slot" = slot_w_uniform_str, "layer" = "Base layer"),
-		"mask" = list("name" = "mask", "slot" = slot_wear_mask_str, "layer" = "Personal gear"),
-		"head" = list("name" = "hat", "slot" = slot_head_str, "layer" = "Outer layer"),
+		"i_clothing" = list("name" = "uniform", "slot" = slot_w_uniform_str),
+		"mask" = list("name" = "mask", "slot" = slot_wear_mask_str),
+		"head" = list("name" = "hat", "slot" = slot_head_str),
 		"back" =         list("loc" = ui_back,      "name" = "back",         "slot" = slot_back_str,      "state" = "back"),
 		"id" =           list("loc" = ui_belt,      "name" = "id",           "slot" = slot_wear_id_str,   "state" = "id"),
 		"storage1" =     list("loc" = ui_storage1,  "name" = "left pocket",  "slot" = slot_l_store_str,   "state" = "pocket"),
@@ -122,7 +122,7 @@
 	has_nutrition = FALSE
 
 	gear = list(
-		"l_ear" = list("name" = "left ear", "slot" = slot_l_ear_str, "layer" = "Personal gear"),
+		"l_ear" = list("name" = "left ear", "slot" = slot_l_ear_str),
 		"back" =         list("loc" = ui_back,      "name" = "back",         "slot" = slot_back_str,      "state" = "back", "slot_type" = /atom/movable/screen/inventory/back),
 		"id" =           list("loc" = ui_id,        "name" = "id",           "slot" = slot_wear_id_str,   "state" = "id"),
 		"storage1" =     list("loc" = ui_storage1,  "name" = "left pocket",  "slot" = slot_l_store_str,   "state" = "pocket"),

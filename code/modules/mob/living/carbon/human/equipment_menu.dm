@@ -15,7 +15,7 @@
 /datum/hud/var/equipment_folding = FALSE
 
 /datum/tgui/equipment
-	var/control = "hud_equipment"
+	var/control
 
 /datum/tgui/equipment/get_window()
 	var/id = "mapwindow.[control]"
@@ -53,15 +53,9 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		equipment_folding = FALSE
-		ui = new /datum/tgui/equipment(user, src, "EquipmentMenu", "Equipment")
+		// Native opacity is only available on standalone windows, not map controls.
+		ui = new(user, src, "EquipmentMenu", "Equipment")
 		ui.open()
-
-/datum/asset/simple/namespaced/equipment_font
-	assets = list("Pixellari.ttf" = 'interface/fonts/Pixellari.ttf')
-	parents = list("equipment-font.css" = 'interface/fonts/equipment-font.css')
-
-/datum/hud/ui_assets(mob/user)
-	return list(get_asset_datum(/datum/asset/simple/namespaced/equipment_font))
 
 /datum/hud/proc/hud_sprites(mob/user, list/states)
 	var/mob/living/carbon/human/H = mymob
@@ -82,49 +76,118 @@
 		sprites[state] = icon2base64html(sprite, sourceonly = TRUE)
 	return sprites
 
+/// Only direct inventory contents qualify for verbs with "set src in usr".
+/// Nested items stay under their container's normal ClickOn handling.
+/obj/item/proc/inventory_commands(mob/user)
+	var/list/commands = list()
+	if(!user || loc != user || invisibility > user.see_invisible)
+		return commands
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		if(H.get_slot_covering(H.get_inventory_slot(src), src))
+			return commands
+	if(user.get_active_hand() == src && user.canUnEquip(src) && isturf(user.loc) && !isrobot(user))
+		commands += "Drop"
+	for(var/procpath/command as anything in verbs)
+		if(command.hidden || command.invisibility > user.see_invisible || !command.name || copytext(command.name, 1, 2) == ".")
+			continue
+		if(!command.category || findtext(command.category, "Object") != 1)
+			continue
+		// These require a ground target, even though they share the Object tab.
+		switch(command)
+			if(/obj/item/verb/verb_pickup, /obj/item/verb/move_to_top, /obj/item/flashlight/lamp/verb/toggle_light, /obj/item/landmine/verb/hide_under, /obj/item/assembly/mousetrap/verb/hide_under)
+				continue
+			if(/obj/item/trap/punji/verb/hide_under, /obj/item/trap/punji/verb/set_message, /obj/item/trap/animal/verb/deploy_trap, /obj/item/trap/animal/verb/release_animal)
+				continue
+		commands |= command.name
+	return commands
+
+/// Recheck the target and live verb list. Never call a path supplied by the UI.
+/obj/item/proc/run_inventory_command(mob/user, selection)
+	if(usr != user || !user?.client || !istext(selection) || QDELETED(src))
+		return
+	if(selection == "Examine")
+		user.ClickOn(src, "shift=1;left=1")
+		return
+	if(!(selection in inventory_commands(user)) || !user.canClick() || user.use_check_and_message(user, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR))
+		return
+	if(selection == "Drop")
+		user.client.drop_item()
+		return
+	for(var/procpath/command as anything in verbs)
+		if(command.name != selection || command.hidden || command.invisibility > user.see_invisible)
+			continue
+		// These argumentless inventory verbs must also work on identically named items.
+		switch(command)
+			if(/obj/item/storage/verb/quick_empty, /obj/item/storage/verb/toggle_gathering_mode, /obj/item/storage/backpack/proc/adjust_backpack_straps)
+				if(istype(src, /obj/item/storage))
+					call(src, command)()
+				return
+			if(/obj/item/clothing/suit/storage/toggle/verb/toggle, /obj/item/clothing/shoes/verb/toggle_layer)
+				call(src, command)()
+				return
+			if(/obj/item/auto_cpr/verb/toggle_cpr, /obj/item/auto_cpr/verb/toggle_epp, /obj/item/flashlight/verb/toggle_brightness)
+				call(src, command)()
+				return
+		// Keep native argument prompts and source restrictions for other verbs.
+		var/target = replacetext(name, " ", "-")
+		for(var/obj/item/other in user.contents)
+			if(other != src && lowertext(replacetext(other.name, " ", "-")) == lowertext(target))
+				to_chat(user, SPAN_WARNING("More than one item has that name. Use the Object tab to choose one."))
+				return
+		if(!length(target) || findtext(target, regex(@"[^a-zA-Z0-9_.,'()%-]")))
+			to_chat(user, SPAN_WARNING("Use the Object tab to choose this item by name."))
+			return
+		var/verb_name = replacetext(command.name, " ", "-")
+		winset(user.client, null, list("command" = "[verb_name] [target]"))
+		return
+
+/datum/hud/ui_static_data(mob/user)
+	// Use the framed slots from the default Midnight HUD.
+	var/static/list/placeholders
+	if(!placeholders)
+		placeholders = list()
+		for(var/state in list(
+			"hair", "glasses", "mask", "l_ear", "r_ear", "back", "suit", "center",
+			"suitstore", "id", "wrists", "pocket", "belt", "gloves", "pants", "shoes"
+		))
+			placeholders[state] = icon2base64html(icon('icons/hud/mob/midnight.dmi', state, SOUTH, 1), sourceonly = TRUE)
+	return list(
+		"placeholders" = placeholders,
+		"faction" = user.mind?.selected_faction?.title_suffix
+	)
+
 /datum/hud/ui_data(mob/user)
 	var/mob/living/carbon/human/H = mymob
 	if(user != H || !istype(H))
 		return list()
 	var/obj/item/held = H.get_active_hand()
 	var/list/slots = list()
-	var/obj/item/pocket_owner = H.w_uniform || H.pants
-	var/list/pockets = H.pocket_slot_data()
-	var/quick_equip_key
-	var/best_priority = length(GLOB.slot_equipment_priority) + 1
 	for(var/key in H.species.hud.gear)
 		var/list/gear = H.species.hud.gear[key]
 		var/slot = gear["slot"]
 		if(slot in list(slot_l_store_str, slot_r_store_str))
 			continue
 		var/obj/item/worn = H.get_equipped_item(slot)
-		var/list/row = equipment_slot_data(H, key, gear, worn, held)
-		if(pocket_owner && worn == pocket_owner)
-			row["pockets"] = pockets
-		slots += list(row)
-		if(row["equipLabel"] && row["available"] && !row["blocker"] && (held.slot_flags & GLOB.slot_flags_enumeration["[slot]"]))
-			var/priority = GLOB.slot_equipment_priority.Find(slot)
-			if(priority && priority < best_priority)
-				quick_equip_key = key
-				best_priority = priority
+		slots += list(equipment_slot_data(H, key, gear, worn, held))
+	var/list/pockets = H.pocket_slot_data()
+	for(var/list/pocket in pockets)
+		var/obj/item/stored = H.get_equipped_item(H.species.hud.gear[pocket["key"]]["slot"])
+		pocket["storage"] = length(stored?.equipment_storage_targets()) > 0
+		slots += list(pocket)
 	var/list/headtails = H.headtail_pocket_data()
 	if(headtails)
-		slots += list(list(
-			"key" = headtails["key"],
-			"label" = headtails["label"],
-			"group" = "Personal gear",
-			"item" = headtails["item"],
-			"sprite" = headtails["sprite"],
-			"storagePocket" = headtails,
-			"available" = TRUE
-		))
+		slots += list(headtails)
+	var/list/storage_windows = list()
+	for(var/datum/tgui/inventory as anything in user.tgui_open_uis)
+		if(inventory.interface == "ItemStorage" && !inventory.closing && inventory.window)
+			storage_windows += inventory.window.id
 	return list(
-		"innatePockets" = pocket_owner ? list() : pockets,
+		"storageWindows" = storage_windows,
+		"dockRight" = H.client?.toolbar_right,
 		"viewTiles" = getviewsize(H.client ? H.client.view : world.view),
 		"folding" = equipment_folding,
 		"slots" = slots,
-		"quickEquipSlot" = quick_equip_key,
-		"hands" = H.sidebar_hands(),
 		"heldRef" = held ? REF(held) : null
 	)
 
@@ -137,8 +200,9 @@
 	var/obj/item/held = get_active_hand()
 	var/obj/item/organ/external/active_hand = get_active_hand_organ()
 	var/can_access = active_hand?.is_usable() && !active_hand.is_malfunctioning()
-	var/held_too_large = held && !held.fits_in_pocket()
-	var/can_stow_held = can_access && held && !(held.item_flags & ITEM_FLAG_NO_MOVE) && !held_too_large
+	var/obj/item/candidate = storage_candidate(held)
+	var/held_too_large = candidate && !candidate.fits_in_pocket()
+	var/can_stow_held = can_access && candidate && !(candidate.item_flags & ITEM_FLAG_NO_MOVE) && !held_too_large
 	for(var/key in species.hud.gear)
 		var/slot = species.hud.gear[key]["slot"]
 		if(!(slot in list(slot_l_store_str, slot_r_store_str)))
@@ -148,8 +212,9 @@
 			"key" = key,
 			"label" = slot == slot_l_store_str ? "Left pocket" : "Right pocket",
 			"item" = stored?.name,
-			"sprite" = icon2base64html(stored, sourceonly = TRUE),
+			"sprite" = hud_sprite(stored, src),
 			"itemRef" = stored ? REF(stored) : null,
+			"commands" = stored?.inventory_commands(src),
 			"heldRef" = held ? REF(held) : null,
 			"pocketOwnerRef" = owner ? REF(owner) : null,
 			"canStow" = !stored && can_stow_held && has_organ_for_slot(slot),
@@ -166,16 +231,17 @@
 	var/obj/item/held = get_active_hand()
 	var/obj/item/organ/external/active_hand = get_active_hand_organ()
 	var/can_access = active_hand?.is_usable() && !active_hand.is_malfunctioning()
-	var/too_large = !stored && held && (headtails.item_exceeds_size_limit(held) || held.get_storage_cost() > headtails.max_storage_space)
+	var/obj/item/candidate = storage_candidate(held)
+	var/too_large = !stored && candidate && (headtails.item_exceeds_size_limit(candidate) || candidate.get_storage_cost() > headtails.max_storage_space)
 	return list(
 		"key" = "headtails",
 		"label" = "Headtail storage",
 		"item" = stored?.name,
-		"sprite" = icon2base64html(stored || headtails, sourceonly = TRUE),
+		"sprite" = hud_sprite(stored || headtails, src),
 		"itemRef" = stored ? REF(stored) : null,
 		"heldRef" = held ? REF(held) : null,
 		"pocketOwnerRef" = REF(headtails),
-		"canStow" = can_access && !stored && held && !too_large && !(held.item_flags & ITEM_FLAG_NO_MOVE),
+		"canStow" = can_access && !stored && candidate && !too_large && !(candidate.item_flags & ITEM_FLAG_NO_MOVE),
 		"canTake" = can_access && !held && stored?.canremove && !(stored.item_flags & ITEM_FLAG_NO_MOVE),
 		"tooLarge" = too_large
 	)
@@ -186,20 +252,20 @@
 	var/list/row = list(
 		"key" = key,
 		"label" = capitalize(gear["name"]),
-		"group" = gear["layer"] || "Carried equipment",
 		"item" = worn?.name,
-		"sprite" = icon2base64html(worn, sourceonly = TRUE),
+		"sprite" = hud_sprite(worn, H),
 		"description" = strip_html_properly(worn?.desc),
 		"itemRef" = worn ? REF(worn) : null,
+		"commands" = worn?.inventory_commands(H),
 		"blocker" = blocker?.name,
-		"blockerRef" = blocker ? REF(blocker) : null,
+		"storage" = length(worn?.equipment_storage_targets()) > 0,
 		"available" = H.has_organ_for_slot(slot),
 		"removable" = worn?.canremove && !(worn.item_flags & ITEM_FLAG_NO_MOVE) && !istype(worn, /obj/item/clothing/ears/offear),
 		"equipLabel" = H.equipment_equip_label(slot, worn, held)
 	)
 	if(istype(worn, /obj/item/clothing))
 		var/obj/item/clothing/clothes = worn
-		row["attach"] = istype(held, /obj/item/clothing/accessory) && length(clothes.valid_accessory_slots)
+		row["attach"] = istype(held, /obj/item/clothing/accessory) && clothes.can_attach_accessory(held)
 		var/list/attachments = list()
 		for(var/obj/item/clothing/accessory/A in clothes.accessories)
 			attachments += list(list("name" = A.name, "ref" = REF(A)))
@@ -236,9 +302,13 @@
 	var/mob/living/carbon/human/H = mymob
 	if(!istype(H) || usr != H || ui.user != H || !H.canClick() || H.use_check_and_message(H, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR))
 		return
-	if(action == "hand")
-		if(istext(params["hand"]) && (params["hand"] in H.held_item_slots))
-			H.select_held_item_slot(params["hand"])
+	if(action == "itemCommand" && params["slot"] == "headtails")
+		var/obj/item/storage/internal/skrell/headtails = H.get_headtail_storage()
+		if(!headtails)
+			return
+		var/obj/item/stored = locate(/obj/item) in headtails
+		if(stored && REF(stored) == params["itemRef"])
+			stored.run_inventory_command(H, params["command"])
 		return TRUE
 	if(action == "pocket" && params["slot"] == "headtails")
 		H.access_headtail_pocket(params)
@@ -248,7 +318,7 @@
 		return
 	var/slot = H.species.hud.gear[key]["slot"]
 	var/is_pocket = slot == slot_l_store_str || slot == slot_r_store_str
-	if(is_pocket != (action == "pocket"))
+	if(action != "openStorage" && action != "itemCommand" && is_pocket != (action == "pocket"))
 		return
 	if(is_pocket)
 		var/obj/item/pocket_owner = H.w_uniform || H.pants
@@ -258,18 +328,34 @@
 	var/obj/item/held = H.get_active_hand()
 	if(params["itemRef"] != (worn ? REF(worn) : null) || params["heldRef"] != (held ? REF(held) : null))
 		return TRUE // The slot or hand changed since the player saw it.
+	if(action == "itemCommand")
+		worn?.run_inventory_command(H, params["command"])
+		return TRUE
 	var/obj/item/organ/external/active_hand = H.get_active_hand_organ()
 	if(!active_hand?.is_usable())
 		return
 	if((worn || held) && !H.slot_is_accessible(slot, worn || held, H))
 		return TRUE
+	if(action == "openStorage")
+		if(!worn || worn.loc != H)
+			return
+		worn.open_equipment_storage(H)
+		return TRUE
 	switch(action)
 		if("pocket")
 			if(!worn)
-				if(held && H.has_organ_for_slot(slot))
-					H.equip_to_slot_if_possible(held, slot)
+				var/obj/item/candidate = storage_candidate(held)
+				if(!candidate || !H.has_organ_for_slot(slot))
+					return TRUE
+				if(candidate != held && (!candidate.mob_can_equip(H, slot) || !H.prepare_storage_item(held)))
+					return TRUE
+				if(H.has_pocket_storage() && REF(H.w_uniform || H.pants) == params["pocketOwnerRef"] && !H.get_equipped_item(slot))
+					H.equip_to_slot_if_possible(candidate, slot)
 				return TRUE
-			if(held || !worn.canremove || (worn.item_flags & ITEM_FLAG_NO_MOVE))
+			if(held)
+				H.ClickOn(worn, "left=1")
+				return TRUE
+			if(!worn.canremove || (worn.item_flags & ITEM_FLAG_NO_MOVE))
 				return TRUE
 			var/hand_slot = H.get_active_held_item_slot()
 			if(!worn.mob_can_equip(H, hand_slot) || !H.prepare_for_slotmove(worn))

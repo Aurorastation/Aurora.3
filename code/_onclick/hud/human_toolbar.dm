@@ -27,14 +27,16 @@
 
 /client/var/datum/toolbar_layout_owner
 /client/var/toolbar_width = 0
+/client/var/toolbar_right = FALSE
 
-/client/proc/layout_human_toolbar(datum/owner)
+/client/proc/set_toolbar_side(datum/owner, right)
+	if(toolbar_layout_owner == owner && toolbar_right != right)
+		toolbar_right = right
+		layout_human_toolbar(owner, TRUE)
+
+/client/proc/layout_human_toolbar(datum/owner, force = FALSE)
 	set waitfor = FALSE
 	toolbar_layout_owner = owner
-	if(owner && toolbar_width)
-		// The dock is already sized and anchored. Changing bodies only changes its contents.
-		winset(src, "mapwindow.hud_toolbar", "is-visible=true")
-		return
 	if(!owner)
 		var/datum/tgui_window/dock = tgui_windows["mapwindow.hud_toolbar"]
 		// F12 keeps its window locked. A closing UI releases it before ui_close(),
@@ -45,30 +47,45 @@
 			sleep(TGUI_PING_TIMEOUT)
 			if(!src || toolbar_layout_owner)
 				return
-	var/list/pane = splittext(winget(src, "mapwindow", "size"), "x")
-	if(toolbar_layout_owner != owner || length(pane) != 2)
+	// A lobby or body transfer can reset the native map width while the dock
+	// stays open. Check the actual controls together before reusing the layout.
+	var/list/layout = params2list(winget(src, "mapwindow;mapwindow.map;mapwindow.status_bar;mapwindow.hud_toolbar", "size;pos"))
+	if(!src || toolbar_layout_owner != owner || !layout["mapwindow.size"])
+		return
+	var/list/pane = splittext(layout["mapwindow.size"], "x")
+	if(length(pane) != 2)
 		return
 	var/width = text2num(pane[1])
 	var/height = text2num(pane[2])
 	if(width < 1 || height < 1)
 		return
-	var/status_pos = winget(src, "mapwindow.status_bar", "pos")
-	if(toolbar_layout_owner != owner)
-		return
 	var/previous_toolbar_width = toolbar_width
-	toolbar_width = owner ? min(HUMAN_TOOLBAR_WIDTH, round(width / 4)) : 0
-	winset(src, "mapwindow.map", "pos=[toolbar_width],0;size=[width - toolbar_width]x[height];anchor1=0,0;anchor2=100,100")
-	var/list/point = splittext(status_pos, ",")
-	if(length(point) == 2)
-		winset(src, "mapwindow.status_bar", "pos=[toolbar_width],[point[2]]")
+	// The lobby can mount before Fit Viewport widens the map pane. Reserve
+	// the normal dock width even when the initial splitter is far to the left.
+	toolbar_width = owner ? min(HUMAN_TOOLBAR_WIDTH, max(1, width - world.icon_size)) : 0
+	var/map_left = toolbar_right ? 0 : toolbar_width
+	var/map_size = "[width - toolbar_width]x[height]"
+	var/toolbar_left = toolbar_right ? width - toolbar_width : 0
+	var/list/point = splittext(layout["mapwindow.status_bar.pos"], ",")
+	if(force || layout["mapwindow.map.size"] != map_size || layout["mapwindow.map.pos"] != "[map_left],0")
+		winset(src, "mapwindow.map", "pos=[map_left],0;size=[map_size];anchor1=0,0;anchor2=100,100")
+	if(length(point) == 2 && point[1] != "[map_left]")
+		winset(src, "mapwindow.status_bar", "pos=[map_left],[point[2]]")
 	if(owner)
-		winset(src, "mapwindow.hud_toolbar", "pos=0,0;size=[toolbar_width]x[height];anchor1=0,0;anchor2=0,100;is-visible=true")
+		if(!force && previous_toolbar_width == toolbar_width && layout["mapwindow.hud_toolbar.size"] == "[toolbar_width]x[height]" && layout["mapwindow.hud_toolbar.pos"] == "[toolbar_left],0")
+			winset(src, "mapwindow.hud_toolbar", "is-visible=true")
+			return
+		var/anchor = toolbar_right ? 100 : 0
+		winset(src, "mapwindow.hud_toolbar", "pos=[toolbar_left],0;size=[toolbar_width]x[height];anchor1=[anchor],0;anchor2=[anchor],100;is-visible=true")
 	else
 		winset(src, "mapwindow.hud_toolbar", "is-visible=false")
 
 	// Login can fit the map before the sidebar's browser finishes mounting.
 	if(previous_toolbar_width != toolbar_width)
 		fit_viewport()
+		// An exceptionally narrow starting pane may only fit a partial dock.
+		if(src && owner && toolbar_layout_owner == owner && toolbar_width < HUMAN_TOOLBAR_WIDTH)
+			layout_human_toolbar(owner, TRUE)
 
 #undef HUMAN_TOOLBAR_WIDTH
 
@@ -82,14 +99,13 @@
 	var/active = FALSE
 	var/last_snapshot
 	var/last_status_snapshot
-	var/last_pull_appearance
-	var/pull_sprite
 	var/last_health_appearance
 	var/health_sprite
 	var/health_dirty = FALSE
 	var/listening_for_updates = FALSE
 	var/last_battery_charge
 	var/last_blood_loss
+	var/last_open_below
 
 /datum/human_toolbar/New(datum/hud/owner)
 	..()
@@ -103,12 +119,17 @@
 
 /datum/human_toolbar/Destroy()
 	if(hud.mymob)
-		UnregisterSignal(hud.mymob, list(COMSIG_INTENT_CHANGE, COMSIG_MOB_STAMINA_CHANGED, COMSIG_MOB_ACTIVE_HAND_CHANGED, COMSIG_HUMAN_HEALTH_UPDATED, COMSIG_HUMAN_UP_HINT_CHANGED, COMSIG_HUMAN_SUSTENANCE_HUD_CHANGED, COMSIG_HUMAN_HUD_STATUS_CHANGED))
+		UnregisterSignal(hud.mymob, list(COMSIG_INTENT_CHANGE, COMSIG_MOVABLE_MOVED, COMSIG_ATOM_DIR_CHANGE, COMSIG_MOB_STAMINA_CHANGED, COMSIG_MOB_ACTIVE_HAND_CHANGED, COMSIG_HUMAN_HEALTH_UPDATED, COMSIG_HUMAN_UP_HINT_CHANGED, COMSIG_HUMAN_SUSTENANCE_HUD_CHANGED, COMSIG_HUMAN_HUD_STATUS_CHANGED))
 	SStgui.close_uis(src)
 	set_active(FALSE)
 	hud = null
 	controls.Cut()
 	return ..()
+
+/datum/human_toolbar/proc/update_look_down_hint(mob/living/carbon/human/H)
+	SIGNAL_HANDLER
+	if(active && H.can_look_down() != last_open_below)
+		queue_update()
 
 /datum/human_toolbar/proc/queue_health_update()
 	SIGNAL_HANDLER
@@ -158,6 +179,7 @@
 		if(mounted && !listening_for_updates)
 			RegisterSignals(user, list(COMSIG_MOB_STAMINA_CHANGED, COMSIG_MOB_ACTIVE_HAND_CHANGED, COMSIG_HUMAN_UP_HINT_CHANGED, COMSIG_HUMAN_SUSTENANCE_HUD_CHANGED, COMSIG_HUMAN_HUD_STATUS_CHANGED), PROC_REF(queue_update))
 			RegisterSignal(user, COMSIG_HUMAN_HEALTH_UPDATED, PROC_REF(queue_health_update))
+			RegisterSignals(user, list(COMSIG_MOVABLE_MOVED, COMSIG_ATOM_DIR_CHANGE), PROC_REF(update_look_down_hint))
 			listening_for_updates = TRUE
 		// A HUD is always open. Only transmit changes in the visible controls.
 		var/list/data = ui_data(user)
@@ -166,6 +188,7 @@
 			last_snapshot = snapshot
 			last_status_snapshot = json_encode(data["statuses"])
 			last_blood_loss = data["bloodLoss"]
+			last_open_below = data["openBelow"]
 			ui.send_update(data)
 			status_overlay?.refresh(user)
 		return
@@ -180,6 +203,7 @@
 	last_snapshot = null
 	last_status_snapshot = null
 	last_blood_loss = null
+	last_open_below = null
 	set_active(FALSE)
 
 /datum/human_toolbar/proc/set_active(enabled)
@@ -204,9 +228,6 @@
 		H.update_action_buttons()
 	H.update_held_item_screen_locs()
 	hud.update_equipment_shortcuts()
-
-/datum/human_toolbar/ui_assets(mob/user)
-	return hud.ui_assets(user)
 
 /atom/movable/screen/zone_sel/proc/sidebar_zone_map()
 	// Keep the native hit test for targeting, including eyes, mouth and feet.
@@ -300,22 +321,24 @@
 				row += limb_injuries(H)
 			buttons[key] = row
 	var/obj/item/organ/internal/eyes/eyes = H.get_eyes()
+	var/datum/component/morale/morale = H.GetComponent(MORALE_COMPONENT)
 	var/list/pockets = hud.hud_shown ? H.pocket_slot_data() : list()
 	var/list/headtails = hud.hud_shown ? H.headtail_pocket_data() : null
 	if(headtails)
 		pockets += list(headtails)
 	return list(
 		"shown" = hud.hud_shown,
-		"cockpit" = user.piloted_mech()?.cockpit_data(),
+		"cockpit" = user.piloted_mech()?.cockpit_data(user),
 		"buttons" = buttons,
 		"eyesClosed" = eyes?.eyes_closed,
+		"openBelow" = H.can_look_down(),
 		"pullingPunches" = !!H.pulling_punches,
 		"preparedManeuver" = prepared_maneuver_data(H),
-		"pullTarget" = hud.hud_shown ? pull_target_data(H) : null,
 		"storage" = hud.hud_shown ? H.sidebar_storage_data() : list(),
 		"pockets" = pockets,
 		"gunActions" = hud.hud_shown ? gun_action_data(H) : list(),
 		"zone" = H.zone_sel?.selecting,
+		"morale" = morale ? round(morale.get_morale_ratio() * 100, 1) : null,
 		"stamina" = H.max_stamina > 0 ? clamp(H.stamina / H.max_stamina, 0, 1) : 1,
 		"batteryCharge" = H.species.hud.has_cell ? battery_charge(H) : null,
 		"bloodLoss" = hud.hud_shown ? blood_loss_state(H) : null,
@@ -342,9 +365,8 @@
 			"ref" = REF(item_action),
 			"name" = action_name,
 			"item" = item_action.target.name,
-			"sprite" = item_action.item_action_sprite(),
-			"available" = item_action.IsAvailable(),
-			"augment" = is_augment
+			"sprite" = item_action.item_action_sprite(H),
+			"available" = item_action.IsAvailable()
 		))
 	return entries
 
@@ -493,37 +515,6 @@
 		icon_name = "boot"
 	return list("name" = capitalize(maneuver.name), "icon" = icon_name)
 
-/datum/human_toolbar/proc/pull_target_data(mob/H)
-	var/obj/item/grab/grip = locate() in H.get_held_items()
-	var/atom/movable/target = grip?.grabbed
-	if(QDELETED(target))
-		last_pull_appearance = null
-		pull_sprite = null
-		return null
-	var/sprite
-	if(ismob(target))
-		// Clothing and other worn gear are drawn as overlays on the mob.
-		var/current_appearance = target.appearance
-		if(last_pull_appearance != current_appearance)
-			var/icon/portrait = getFlatIcon(image(current_appearance), no_anim = TRUE)
-			pull_sprite = icon2base64html(portrait, TRUE)
-			last_pull_appearance = current_appearance
-		sprite = pull_sprite
-	else if(target.icon)
-		sprite = icon2base64html(target, TRUE)
-	return list(
-		"ref" = REF(target),
-		"name" = target.name,
-		"sprite" = sprite
-	)
-
-/datum/human_toolbar/proc/update_pull_target(mob/H)
-	if(!active || !hud.hud_shown || ui_status(H) == UI_CLOSE)
-		return
-	var/datum/tgui/ui = SStgui.get_open_ui(H, src)
-	if(ui?.initialized && !ui.closing)
-		ui.send_update(list("pullTarget" = pull_target_data(H)))
-
 /datum/human_toolbar/proc/update_blood_loss(mob/living/carbon/human/H)
 	if(!active || !hud.hud_shown || ui_status(H) == UI_CLOSE)
 		return
@@ -568,30 +559,53 @@
 		targets[hatch] = "Chassis"
 	for(var/key in species.hud.gear)
 		var/list/gear = species.hud.gear[key]
+		if(gear["slot"] in list(slot_l_ear_str, slot_r_ear_str))
+			continue
 		var/label = capitalize(gear["name"])
 		var/obj/item/worn = get_equipped_item(gear["slot"])
 		if(QDELETED(worn) || worn.loc != src)
 			continue
-		if(istype(worn, /obj/item/storage) || istype(worn, /obj/item/clothing/accessory/holster))
-			targets[worn] = label
-			continue
-		for(var/obj/item/storage/internal/pocket in worn.contents)
-			if(!QDELETED(pocket) && pocket.master_item == worn)
-				targets[pocket] = label
-		for(var/obj/item/clothing/accessory/accessory in worn.contents)
-			if(QDELETED(accessory) || accessory.has_suit != worn)
-				continue
-			if(istype(accessory, /obj/item/clothing/accessory/holster))
-				targets[accessory] = label
-			else if(istype(accessory, /obj/item/clothing/accessory/storage))
-				var/obj/item/clothing/accessory/storage/webbing = accessory
-				if(!QDELETED(webbing.hold) && webbing.hold.loc == webbing)
-					targets[webbing.hold] = label
+		for(var/obj/item/target as anything in worn.equipment_storage_targets())
+			targets[target] = label
 	return targets
+
+/// Quick Storage and Equipment share the same attached and internal storage.
+/obj/item/proc/equipment_storage_targets()
+	if(istype(src, /obj/item/storage) || istype(src, /obj/item/clothing/accessory/holster))
+		return list(src)
+	var/list/targets = list()
+	for(var/obj/item/storage/internal/pocket in contents)
+		if(!QDELETED(pocket) && pocket.master_item == src)
+			targets += pocket
+	for(var/obj/item/clothing/accessory/accessory in contents)
+		if(QDELETED(accessory) || accessory.has_suit != src)
+			continue
+		if(istype(accessory, /obj/item/clothing/accessory/holster))
+			targets += accessory
+		else if(istype(accessory, /obj/item/clothing/accessory/storage))
+			var/obj/item/clothing/accessory/storage/webbing = accessory
+			if(!QDELETED(webbing.hold) && webbing.hold.loc == webbing)
+				targets += webbing.hold
+	return targets
+
+/// Open the garment's pockets and attached storage as separate windows.
+/// Each container still checks its own access and reuses its existing UI.
+/obj/item/proc/open_equipment_storage(mob/living/carbon/human/user)
+	for(var/obj/item/target as anything in equipment_storage_targets())
+		if(QDELETED(target) || loc != user)
+			continue
+		if(istype(target, /obj/item/storage))
+			var/obj/item/storage/container = target
+			if(container.storage_ui_accessible(user) && user.shared_ui_interaction(container) == UI_INTERACTIVE)
+				container.open(user)
+		else if(istype(target, /obj/item/clothing/accessory/holster))
+			var/obj/item/clothing/accessory/holster/holster = target
+			holster.ui_interact(user)
 
 /mob/living/carbon/human/proc/sidebar_storage_data()
 	var/list/targets = sidebar_storage_targets()
 	var/list/entries = list()
+	var/obj/item/held = get_active_hand()
 	for(var/obj/item/target as anything in targets)
 		var/obj/item/display = target
 		if(istype(target, /obj/item/storage/internal))
@@ -601,7 +615,9 @@
 			"ref" = REF(target),
 			"name" = display.name,
 			"slot" = targets[target],
-			"sprite" = icon2base64html(display, sourceonly = TRUE)
+			"heldRef" = held ? REF(held) : null,
+			"commands" = display.loc == src ? display.inventory_commands(src) : null,
+			"sprite" = hud_sprite(display, src)
 		))
 	return entries
 
@@ -624,7 +640,6 @@
 			list(1.35, 0, 0, 0, 0.17, 0, 0, 0, 0.20),
 			list(1.60, 0, 0, 0, 0.12, 0, 0, 0, 0.15)
 		)
-		var/mutable_appearance/limb_appearance = new
 		var/indicator = doll.icon_state == "health_numb" ? "numb" : null
 		for(var/image/overlay as anything in doll.overlays)
 			if(overlay.icon == 'icons/hud/mob/screen1_health.dmi' && (overlay.icon_state == "softcrit" || overlay.icon_state == "hardcrit"))
@@ -633,27 +648,36 @@
 		// A blank doll is built from the organs, so the native control's base
 		// image and unrelated screen overlays cannot leak into the cutouts.
 		var/has_status_sprite = (doll.icon_state in list("health7", "health_numb")) && doll.icon && (doll.icon_state in icon_states(doll.icon))
-		if(has_status_sprite)
-			limb_appearance.icon = doll.icon
-			limb_appearance.icon_state = doll.icon_state
+		var/icon/body = has_status_sprite ? icon(doll.icon, doll.icon_state, SOUTH, 1) : icon('icons/blanks/32x32.dmi', "nothing")
 		var/mob/living/carbon/human/H = hud?.mymob
-		var/list/health_overlays = !has_status_sprite && istype(H) ? H.get_health_doll_overlays() : list()
-
-		var/list/limb_overlays = list()
-		for(var/layer as anything in health_overlays)
-			var/image/overlay = isicon(layer) ? image(layer) : layer
-			if(overlay.icon == 'icons/hud/mob/screen1_health.dmi' && (overlay.icon_state in list("fullhealth", "softcrit", "hardcrit")))
-				continue
-			var/tier = GLOB.flesh_hud_colours.Find(overlay.color)
-			if(tier)
-				var/mutable_appearance/limb = new(overlay)
-				limb.color = limb_colors[tier]
-				limb_overlays += limb
-			else
-				limb_overlays += overlay
-		limb_appearance.overlays = limb_overlays
-		var/icon/flat = getFlatIcon(limb_appearance)
-		health_sprite = list("sprite" = icon2base64html(flat || icon(), TRUE), "indicator" = indicator)
+		if(!has_status_sprite && istype(H))
+			for(var/layer as anything in H.get_health_doll_overlays())
+				// Damage masks are already icons. Organ images wrap a single
+				// greyscale limb, while bandages supply a direct icon state.
+				if(isicon(layer))
+					body.Blend(layer, ICON_OVERLAY)
+					continue
+				var/image/overlay = layer
+				if(overlay.icon == 'icons/hud/mob/screen1_health.dmi')
+					continue
+				var/icon/part
+				if(overlay.icon)
+					part = icon(overlay.icon, overlay.icon_state, SOUTH, 1)
+				else if(length(overlay.overlays))
+					var/image/base = overlay.overlays[1]
+					part = icon(base.icon, base.icon_state, SOUTH, 1)
+					if(islist(base.color))
+						part.MapColors(arglist(base.color))
+				if(!part)
+					continue
+				var/tier = GLOB.flesh_hud_colours.Find(overlay.color)
+				var/tint = tier ? limb_colors[tier] : overlay.color
+				if(islist(tint))
+					part.MapColors(arglist(tint))
+				else if(tint)
+					part.Blend(tint, ICON_MULTIPLY)
+				body.Blend(part, ICON_OVERLAY, 1 + overlay.pixel_x, 1 + overlay.pixel_y)
+		health_sprite = list("sprite" = icon2base64html(body, sourceonly = TRUE), "indicator" = indicator)
 		last_health_appearance = current_appearance
 	return health_sprite
 
@@ -667,6 +691,12 @@
 		if(!grip)
 			continue
 		var/obj/item/item = grip.holding
+		// Show the original item without the native grab mask or hand overlay.
+		// The grab still owns every interaction, including drag and drop.
+		var/obj/item/grab/grab = item
+		var/obj/item/target
+		if(istype(grab) && isitem(grab.grabbed) && !QDELETED(grab.grabbed))
+			target = grab.grabbed
 		var/left = get_held_item_slot_side(bp) == BP_L_HAND
 		var/active = bp == get_active_held_item_slot()
 		rows += list(list(
@@ -679,7 +709,9 @@
 			"slot" = TRUE,
 			"item" = item?.name,
 			"itemRef" = item ? REF(item) : null,
-			"sprite" = icon2base64html(item, TRUE)
+			"commands" = item?.inventory_commands(src),
+			"grabbedItem" = target?.name,
+			"sprite" = hud_sprite(target || item, src)
 		))
 	return rows
 
@@ -741,8 +773,13 @@
 	if(!isnum(left) || !isnum(top) || !isnum(width) || !isnum(height))
 		return
 	left = clamp(round(left), 0, rail_width - 1)
+	var/offset = 0
+	if(user.client.toolbar_right)
+		var/list/pos = splittext(winget(user, "mapwindow.hud_toolbar", "pos"), ",")
+		offset = text2num(pos[1])
 	bounds = list(
-		"left" = left,
+		"left" = left + offset,
+		"right" = !!offset,
 		"top" = clamp(round(top), 0, 128),
 		"width" = clamp(round(width), 1, rail_width - left),
 		"height" = clamp(round(height), 1, 200)
@@ -807,19 +844,34 @@
 /datum/human_toolbar/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..() || usr != hud?.mymob || usr.hud_used != hud)
 		return
+	if(action == "menuOpacity")
+		var/menu = params["menu"]
+		var/opacity = params["opacity"]
+		if(!(menu in list("EquipmentMenu", "ItemStorage")) || !isnum(opacity))
+			return
+		var/window_alpha = round(clamp(opacity, 20, 100) * 255 / 100, 1)
+		for(var/datum/tgui/inventory as anything in usr.tgui_open_uis)
+			if(inventory.interface == menu && !inventory.closing && inventory.window?.is_ready())
+				winset(usr.client, inventory.window.id, "alpha=[window_alpha]")
+		return
+	if(action == "dockSide")
+		usr.client.set_toolbar_side(src, !!params["right"])
+		return TRUE
 	if(action == "mounted")
 		mounted = TRUE
 		set_active(hud.hud_shown)
+		usr.client.preload_inventory_windows(usr)
 		return TRUE
 	if(!active || !hud.hud_shown)
 		return
 	if(action == "cockpit")
 		return usr.piloted_mech()?.cockpit_action(usr, params)
-	if(action == "releasePull")
-		for(var/obj/item/grab/grip in usr.get_held_items())
-			if(grip.grabbed && REF(grip.grabbed) == params["ref"])
-				usr.drop_from_inventory(grip)
-				break
+	if(action == "drop")
+		usr.client.drop_item()
+		return TRUE
+	if(action == "lookDown")
+		var/mob/living/carbon/human/H = usr
+		H.lookdown()
 		return TRUE
 	if(action == "checkBloodLoss")
 		var/mob/living/carbon/human/H = usr
@@ -886,6 +938,15 @@
 	if(action == "togglePullPunches")
 		var/mob/living/carbon/human/H = usr
 		return H.toggle_pulling_punches()
+	if(action == "morale")
+		var/mob/living/carbon/human/H = usr
+		var/datum/component/morale/morale = H.GetComponent(MORALE_COMPONENT)
+		morale?.describe_morale(H)
+		return TRUE
+	if(action == "resist")
+		var/mob/living/carbon/human/H = usr
+		H.resist()
+		return TRUE
 	if(action == "prepareManeuver")
 		var/mob/living/carbon/human/H = usr
 		H.prepare_maneuver()
@@ -894,6 +955,24 @@
 		var/mob/living/carbon/human/H = usr
 		var/obj/item/organ/internal/eyes/eyes = H.get_eyes()
 		return eyes?.toggle_eyes_for(H)
+	if(action == "itemCommand")
+		var/mob/living/carbon/human/H = usr
+		if(params["slot"])
+			return hud.ui_act(action, params, ui, state)
+		if(istext(params["key"]) && LAZYACCESS(H.held_item_slots, params["key"]))
+			var/obj/item/held = H.get_equipped_item(params["key"])
+			if(held && REF(held) == params["itemRef"])
+				held.run_inventory_command(H, params["command"])
+		else if(istext(params["ref"]))
+			var/list/targets = H.sidebar_storage_targets()
+			var/obj/item/display = locate(params["ref"]) in targets
+			if(!istype(display) || !(display in targets))
+				return
+			if(istype(display, /obj/item/storage/internal))
+				var/obj/item/storage/internal/pocket = display
+				display = pocket.master_item
+			display?.run_inventory_command(H, params["command"])
+		return TRUE
 	if(action == "pocket")
 		return hud.ui_act(action, params, ui, state)
 	if(action == "gunAction")
@@ -907,19 +986,41 @@
 		return TRUE
 	if(action == "openStorage")
 		var/mob/living/carbon/human/H = usr
+		var/obj/item/held = H.get_active_hand()
+		if(params["heldRef"] != (held ? REF(held) : null))
+			return TRUE
 		var/list/targets = H.sidebar_storage_targets()
 		var/obj/item/target = locate(params["ref"]) in targets
 		if(istype(target, /obj/item/organ/internal/machine/internal_storage))
 			for(var/datum/action/access as anything in H.actions)
 				if(access.target == target && access.owner == H && access.is_item_action() && !access.CheckRemoval(H) && access.IsAvailable())
-					access.press()
+					if(held && !params["openOnly"])
+						var/obj/item/organ/internal/machine/internal_storage/hatch = target
+						hatch.access_storage(H, held)
+					else
+						access.press()
 					break
 		else if(istype(target, /obj/item/storage))
 			var/obj/item/storage/container = target
-			if(container.storage_ui_accessible(H) && H.shared_ui_interaction(container) == UI_INTERACTIVE)
-				container.open(H)
+			if(held && !params["openOnly"])
+				if(container.storage_ui_accessible(H) && H.shared_ui_interaction(container) == UI_INTERACTIVE)
+					container.store_from_hand(H, held)
+			else
+				var/obj/item/owner = container
+				if(istype(container, /obj/item/storage/internal))
+					var/obj/item/storage/internal/pocket = container
+					owner = pocket.master_item
+					if(istype(owner, /obj/item/clothing/accessory/storage))
+						var/obj/item/clothing/accessory/storage/webbing = owner
+						owner = webbing.has_suit || webbing
+				owner?.open_equipment_storage(H)
 		else if(istype(target, /obj/item/clothing/accessory/holster))
-			target.ui_interact(H)
+			var/obj/item/clothing/accessory/holster/holster = target
+			if(held && !params["openOnly"])
+				if(!holster.holstered && H.canClick() && !(held.item_flags & ITEM_FLAG_NO_MOVE) && H.canUnEquip(held) && !holster.use_check_and_message(H, USE_ALLOW_NON_ADJACENT))
+					holster.holster(held, H)
+			else
+				holster.ui_interact(H)
 		return TRUE
 	if(!(action in list("press", "drag")))
 		return

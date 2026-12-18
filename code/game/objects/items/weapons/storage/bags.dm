@@ -150,17 +150,21 @@
 	allow_quick_empty = TRUE // this function is superceded
 	use_deferred = FALSE
 
-/obj/item/storage/bag/sheetsnatcher/can_be_inserted(obj/item/W as obj, stop_messages = 0)
+/obj/item/storage/bag/sheetsnatcher/can_be_inserted(obj/item/W as obj, stop_messages = 0, check_grid = TRUE)
 	if(!istype(W,/obj/item/stack/material))
 		return 0
+	var/obj/item/stack/material/incoming = W
 	var/current = 0
+	var/can_merge = FALSE
 	for(var/obj/item/stack/material/S in contents)
 		current += S.amount
-	if(capacity == current)//If it's full, you're done
+		if(S.material == incoming.material)
+			can_merge = TRUE
+	if(current >= capacity || (!can_merge && current + incoming.amount > capacity))
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("The snatcher is full."))
 		return 0
-	return 1
+	return !check_grid || !!storage_ui_placement(W, storage_ui_requests?[REF(W)], min(capacity - current, storage_ui_item_usage(W)))
 
 /obj/item/storage/bag/sheetsnatcher/item_exceeds_size_limit(obj/item/item)
 	// Sheet snatchers limit the total number of sheets, independent of stack size.
@@ -185,25 +189,24 @@
 	var/obj/item/stack/material/S = W
 	if(!istype(S)) return 0
 
-	var/amount
-	var/inserted = 0
+	var/obj/item/stack/material/matching
 	var/current = 0
-	for(var/obj/item/stack/material/S2 in contents)
-		current += S2.amount
-	if(capacity < current + S.amount)//If the stack will fill it up
-		amount = capacity - current
-	else
-		amount = S.amount
-
 	for(var/obj/item/stack/material/sheet in contents)
-		if(S.material == sheet.material) // we are violating the amount limitation because these are not sane objects
-			sheet.amount += amount	// they should only be removed through procs in this file, which split them up.
-			S.amount -= amount
-			sheet.update_icon()
-			inserted = TRUE
-			break
+		current += sheet.amount
+		if(sheet.material == S.material)
+			matching = sheet
 
-	if(!inserted || !S.amount)
+	// Partial transfers require an existing stack to receive the sheets.
+	var/amount = min(capacity - current, S.amount)
+	if((amount < S.amount && !matching) || !reserve_storage_cells(S, amount))
+		return FALSE
+
+	if(matching)
+		matching.amount += amount
+		S.amount -= amount
+		matching.update_icon()
+
+	if(!matching || !S.amount)
 		usr.remove_from_mob(S)
 		usr.update_icon()	//update our overlays
 		if(usr.client && !is_open_for(usr))
@@ -220,7 +223,7 @@
 
 
 /obj/item/storage/bag/sheetsnatcher/storage_ui_capacity(used)
-	return "[used] / [capacity] sheets"
+	return list("used" = used, "limit" = capacity)
 
 /obj/item/storage/bag/sheetsnatcher/storage_ui_item_usage(obj/item/item)
 	var/obj/item/stack/material/sheet = item

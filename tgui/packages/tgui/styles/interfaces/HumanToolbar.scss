@@ -38,8 +38,6 @@
   --sidebar-key-hover: #35444b;
   @include sidebar-bevel.palette;
   --sidebar-hand: #141a1d;
-  --sidebar-hand-tab: #222b30;
-  --sidebar-hand-tab-active: #2e3d43;
   --sidebar-doll: #121c1a;
   --sidebar-doll-rule: #304840;
   --sidebar-meter-track: #283236;
@@ -83,8 +81,6 @@
   --sidebar-key-shadow: #bbc6cb;
   --sidebar-key-hover: #d4e0e7;
   --sidebar-hand: #f1f4f6;
-  --sidebar-hand-tab: #e3e9ec;
-  --sidebar-hand-tab-active: #d0e2e7;
   --sidebar-doll: #e9f1ed;
   --sidebar-doll-rule: #a9beb4;
   --sidebar-meter-track: #d8dfe3;
@@ -117,7 +113,7 @@
     gap: 9px;
     min-height: 0;
   }
-  img { image-rendering: pixelated; }
+  :is(img, .HudSprite) { image-rendering: pixelated; }
   section { flex: none; }
   button {
     min-width: 0;
@@ -241,6 +237,37 @@
       }
     }
   }
+  button#{&}__morale {
+    grid-area: 5 / 1 / 6 / -1;
+    display: grid;
+    align-items: center;
+    height: min(16cqi, 22px);
+    padding: 0 5px;
+    color: var(--sidebar-meter);
+
+    &[data-tone='positive'] { color: var(--sidebar-intent-help); }
+    &[data-tone='negative'] { color: var(--sidebar-danger); }
+  }
+  &__moraleTrack {
+    position: relative;
+    height: 5px;
+    background: var(--sidebar-meter-track);
+
+    // Morale ranges from -100% to +100%, with zero at the center tick.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -2px auto -2px 50%;
+      width: 1px;
+      background: var(--sidebar-meter);
+    }
+    > span {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      background: currentColor;
+    }
+    [data-tone='negative'] & > span { inset-inline: auto 50%; }
+  }
   &__healthBadge {
     font-size: 12px;
     font-variant-numeric: tabular-nums;
@@ -270,7 +297,7 @@
 
     &:hover { background: var(--color-base); }
     .HumanToolbar__picture { width: var(--doll-size); }
-    img { object-fit: contain; }
+    :is(img, .HudSprite) { object-fit: contain; }
   }
   &__splitDoll {
     --doll-gap: min(2cqi, 3px);
@@ -404,6 +431,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(44px, 31%, 64px);
     gap: 7px;
+  }
+  &__healthRow[data-right='true'] {
+    grid-template-columns: clamp(44px, 31%, 64px) minmax(0, 1fr);
+    .HumanToolbar__statusSummary { order: -1; }
   }
   &__statusSummary {
     display: grid;
@@ -582,25 +613,32 @@
 
     > .HumanToolbar__intents { margin-top: 6px; }
   }
+  // Keep gun actions outside their grip, within the space on either side.
   &__gunActions {
     position: absolute;
-    inset-inline-end: 4px;
-    inset-block: 19px 5px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 18px;
-    gap: 1px;
-    pointer-events: none;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    display: grid;
+    // Each gutter occupies half the sidebar content minus one hand.
+    width: calc(50cqi - var(--grip-size));
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+
+    &:has(> :nth-child(4)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-hand='left'] + & {
+      inset-inline: auto 100%;
+      direction: rtl;
+    }
 
     button {
       display: grid;
       grid-template-rows: minmax(0, 1fr);
       place-items: center;
-      flex: 0 1 21px;
       min-height: 0;
       padding: 0;
-      pointer-events: auto;
 
       &:disabled {
         background: transparent;
@@ -608,7 +646,7 @@
         opacity: 0.55;
       }
     }
-    img {
+    :is(img, .HudSprite) {
       width: 17px;
       height: 100%;
       max-height: 17px;
@@ -618,14 +656,17 @@
   }
   &__stamina {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
     align-items: center;
-    gap: 4px;
-    > span:first-child { font-weight: 700; }
+    gap: 4px 2px;
+    > span:first-child {
+      grid-area: 1 / 1;
+      font-size: 12px;
+      font-weight: 700;
+    }
     > .Button {
       @include sidebar-bevel.button;
       --button-height: 24px;
-      grid-column: 3;
       grid-row: 1;
       min-width: 24px;
       margin: 0;
@@ -637,9 +678,6 @@
         justify-content: center;
         min-height: var(--button-height);
       }
-    }
-    > .HumanToolbar__maneuverButton {
-      grid-column: 2;
     }
     .ProgressBar {
       --progress-bar-background: var(--tab-background-selected);
@@ -655,154 +693,84 @@
       mask-image: repeating-linear-gradient(to right, #000 0 4px, transparent 4px 5px);
     }
   }
-  &__battery {
-    margin-top: 6px;
-    span { font-variant-numeric: tabular-nums; }
-    .ProgressBar[data-low='true'] { --progress-bar-fill: var(--color-red); }
-  }
+  &__stamina .ProgressBar[data-low='true'] { --progress-bar-fill: var(--color-red); }
   &__tile { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px; }
   &__picture { position: relative; display: block; width: 42px; max-width: 100%; aspect-ratio: 1; flex: none; }
-  &__picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__picture :is(img, .HudSprite) { position: absolute; inset: 0; width: 100%; height: 100%; }
   &__caption { min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
   &__permissions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   &__permissions:not(:empty) { margin-top: 4px; }
+  &__hands, &__smallGrips {
+    display: grid;
+    justify-self: center;
+    --grip-size: 64px;
+    --placeholder-size: 40px;
+  }
   &__hands {
     position: relative;
     isolation: isolate;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border: 1px solid var(--sidebar-rule);
+    grid-template-columns: repeat(2, var(--grip-size));
     background: var(--sidebar-hand);
-
-    &[data-count='4'] .HumanToolbar__handSlot > button { height: 80px; }
-    &[data-count='4'] .HumanToolbar__handSlot:nth-last-child(2) { border-inline-start: none; }
   }
   &__smallGrips {
-    display: flex;
-    justify-self: center;
-
-    .HumanToolbar__handSlot {
-      box-sizing: border-box;
-      width: 68px;
-      aspect-ratio: 1;
-      border: 1px solid var(--sidebar-rule);
-      background: var(--sidebar-hand);
-
-      & + .HumanToolbar__handSlot { margin-inline-start: -1px; }
-      > button { height: 100%; }
-      &[data-tail='true'] .HumanToolbar__handTab {
-        justify-content: center;
-        font-size: 8px;
-      }
-      .HumanToolbar__picture { width: 28px; }
-      .HumanToolbar__held[data-empty='true'] .HumanToolbar__picture { width: 38px; }
-      .HumanToolbar__itemName { font-size: 11px; }
-    }
+    --grip-size: 50px;
+    --placeholder-size: 32px;
+    grid-auto-flow: column;
+    background: var(--sidebar-hand);
   }
   &__handSlot {
     position: relative;
-    min-width: 0;
+    box-sizing: border-box;
+    width: var(--grip-size);
+    aspect-ratio: 1;
+    border: 1px solid var(--sidebar-rule);
 
-    & + & { border-inline-start: 1px solid var(--sidebar-rule); }
+    > button {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 0;
 
-    &[data-gun-controls='true'] > button .HumanToolbar__held {
-      padding-inline-end: 24px;
-    }
-  }
-  &__handSlot > button {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    align-items: stretch;
-    justify-items: stretch;
-    width: 100%;
-    height: 98px;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    text-align: center;
+      &[aria-pressed='true'] {
+        background: color-mix(in srgb, var(--sidebar-indicator) 14%, transparent);
+        box-shadow: inset 0 -2px var(--sidebar-indicator);
 
-    &:is(:hover, :active) { background: transparent; }
-    &:hover .HumanToolbar__held {
-      background: color-mix(in srgb, var(--sidebar-control) 60%, transparent);
+        .HumanToolbar__handTab { color: var(--sidebar-indicator); }
+      }
+      &[data-grabbing='true'] {
+        background: rgba(255, 135, 35, 0.18);
+        .HumanToolbar__handTab { color: var(--sidebar-amber); }
+      }
+      &:hover .HumanToolbar__handTab { color: var(--tab-color-selected); }
     }
-    &[aria-pressed='true'] {
-      background: transparent;
-      color: inherit;
-      box-shadow: none;
-    }
-    &[aria-pressed='true'] .HumanToolbar__handTab {
-      background: var(--sidebar-hand-tab-active);
-      box-shadow: inset 0 -1px var(--sidebar-indicator);
+    .HumanToolbar__picture {
+      width: 100%;
+      display: grid;
+      place-items: center;
 
-      color: var(--sidebar-indicator);
+      :is(img, .HudSprite) { object-fit: contain; }
     }
-    &[aria-pressed='true'] .HumanToolbar__held::after {
-      content: '';
-      position: absolute;
-      inset: 0 2px 2px;
-      border: 2px solid var(--sidebar-indicator);
-      mask:
-        linear-gradient(#000 0 0) top left / 7px 7px no-repeat,
-        linear-gradient(#000 0 0) top right / 7px 7px no-repeat,
-        linear-gradient(#000 0 0) bottom left / 7px 7px no-repeat,
-        linear-gradient(#000 0 0) bottom right / 7px 7px no-repeat;
-      pointer-events: none;
-    }
-    &[data-hand='right'] .HumanToolbar__handTab { justify-content: flex-end; }
-    .HumanToolbar__picture { width: 64px; }
-    .HumanToolbar__picture img { object-fit: contain; }
-    .HumanToolbar__picture .HumanToolbar__handPlaceholder {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      width: min(45px, 100%);
-      height: auto;
+    .HumanToolbar__handPlaceholder {
+      width: var(--placeholder-size);
       color: var(--sidebar-muted);
-      transform: translate(-50%, -50%);
       pointer-events: none;
     }
-    &[data-hand='left'] .HumanToolbar__handPlaceholder {
-      transform: translate(-50%, -50%) scaleX(-1);
-    }
+    [data-hand='left'] .HumanToolbar__handPlaceholder { transform: scaleX(-1); }
   }
+  // The corner remains a separate hit target for selecting an occupied hand.
   &__handTab {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 1px 5px 2px;
-    gap: 4px;
-    font-size: 10px;
-    line-height: 10px;
-    background: var(--sidebar-hand-tab);
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
     color: var(--sidebar-muted);
 
-    svg {
-      width: 10px;
-      height: 10px;
-    }
-  }
-  &__held {
-    position: relative;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) 17px;
-    justify-items: center;
-    align-items: center;
-    min-width: 0;
-    min-height: 0;
-    padding-inline: 4px;
-
-    &[data-empty='true'] { grid-template-rows: minmax(0, 1fr); }
-  }
-  &__itemName {
-    position: relative;
-    inset-block-start: -2px;
-    width: 100%;
-    padding-inline: 3px;
-    font-size: 12px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    [data-hand='right'] & { inset-inline: auto 0; }
+    svg { width: 10px; height: 10px; }
   }
   &__middle {
     container-type: size;
@@ -810,62 +778,6 @@
     flex: 1 1 0;
     flex-direction: column;
     min-height: 0;
-  }
-  button#{&}__pullRelease {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-    width: 100%;
-    height: 36px;
-    margin-block-end: 6px;
-    padding-inline: 6px;
-    border: 1px solid var(--sidebar-rule);
-    border-inline-start: 2px solid var(--sidebar-amber);
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--sidebar-amber) 9%, var(--sidebar-control));
-    box-shadow: inset 0 1px color-mix(in srgb, var(--sidebar-amber) 16%, transparent);
-    text-align: start;
-
-    &:hover, &:active {
-      background: color-mix(in srgb, var(--sidebar-amber) 17%, var(--sidebar-control));
-    }
-  }
-  &__pullSprite {
-    display: grid;
-    place-items: center;
-    flex: 0 0 24px;
-    height: 24px;
-    color: var(--sidebar-amber);
-
-    img { width: 100%; height: 100%; object-fit: contain; }
-  }
-  &__pullTarget {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-    line-height: 1.1;
-
-    small { color: var(--sidebar-amber); font-size: 10px; }
-
-    strong {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: 12px;
-
-      &::first-letter { text-transform: uppercase; }
-    }
-  }
-  &__pullAction {
-    display: flex;
-    align-items: center;
-    align-self: stretch;
-    gap: 5px;
-    padding-inline-start: 7px;
-    border-inline-start: 1px solid var(--sidebar-rule);
-    font-size: 12px;
   }
   &__idle {
     position: relative;
@@ -1054,7 +966,7 @@
 
       &:disabled, &[data-silenced='true'] { opacity: 0.58; }
     }
-    img { width: 15px; height: 15px; object-fit: contain; flex: none; }
+    :is(img, .HudSprite) { width: 15px; height: 15px; object-fit: contain; flex: none; }
     span { overflow-wrap: anywhere; }
     progress { position: absolute; inset: auto 0 0; height: 2px; }
   }
@@ -1066,7 +978,7 @@
       min-height: 49px;
       padding: 2px;
     }
-    img { width: 45px; height: 45px; }
+    :is(img, .HudSprite) { width: 45px; height: 45px; }
   }
   button#{&}__powerAction {
     min-height: 28px;
@@ -1115,7 +1027,7 @@
     padding: 2px;
     text-align: left;
 
-    &:disabled {
+    &[aria-disabled='true'] {
       cursor: default;
       background: transparent;
     }
@@ -1143,7 +1055,7 @@
     flex: none;
     width: 22px;
     height: 22px;
-    img { width: 100%; height: 100%; object-fit: contain; }
+    :is(img, .HudSprite) { width: 100%; height: 100%; object-fit: contain; }
   }
   &__storageText {
     min-width: 0;
@@ -1183,8 +1095,6 @@
 
   .MobSidebar__meters {
     flex: none;
-    .HumanToolbar__battery:first-child { margin-top: 0; }
-    .HumanToolbar__battery > span:nth-child(2) { grid-column: 3; }
   }
   &[data-organized='true'] {
     gap: 7px;
@@ -1222,7 +1132,7 @@
       button { display: grid; grid-template-columns: 32px minmax(0, 1fr); min-height: 36px; padding: 2px 8px; gap: 7px; text-align: left; }
       button > span:last-child { grid-column: 2; display: flex; align-items: baseline; gap: 8px; font-size: 11px; color: var(--sidebar-muted); }
       small { margin: 0; color: var(--chat-text-color); font-size: 13px; }
-      img { width: 32px; height: 32px; flex: none; object-fit: contain; image-rendering: pixelated; }
+      :is(img, .HudSprite) { width: 32px; height: 32px; flex: none; object-fit: contain; image-rendering: pixelated; }
     }
   }
   .MobSidebar__keys i.MobSidebar__emptyModule {
@@ -1279,7 +1189,7 @@
         i { color: var(--sidebar-indicator); }
       }
     }
-    img { width: 32px; height: 32px; flex: none; object-fit: contain; }
+    :is(img, .HudSprite) { width: 32px; height: 32px; flex: none; object-fit: contain; }
     i { flex: none; width: 17px; text-align: center; color: var(--sidebar-meter); }
     small { display: block; margin-top: 2px; color: var(--sidebar-muted); }
   }
@@ -1297,7 +1207,7 @@
       &:hover, &:focus-visible { background: var(--sidebar-key-hover); }
       &[data-active='true'] { background: var(--sidebar-selection); }
     }
-    img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
+    :is(img, .HudSprite) { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
     span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     small, i { color: var(--sidebar-muted); }
     i { font-size: 9px; }
@@ -1322,4 +1232,79 @@
     &:focus-within { border-color: var(--sidebar-indicator); }
     input { width: 100%; min-width: 0; background: transparent; color: inherit; font: inherit; outline: 0; border: 0; }
   }
+}
+
+.Layout__content.MobSidebar .LobbyLore {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  button {
+    flex: 1 0 97px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 10px;
+    background: #0f1a26;
+    border: 1px solid #30404b;
+    border-radius: 3px;
+    color: #f1f7fd;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+
+    img, &::before {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    img {
+      z-index: -2;
+      object-fit: cover;
+      image-rendering: auto;
+    }
+    &::before {
+      content: '';
+      z-index: -1;
+      background: linear-gradient(transparent 10%, #091320a6 54%, #091320 100%);
+    }
+    &:hover, &:focus-visible {
+      border-color: #73daca;
+      i { color: #fff; }
+    }
+    strong {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 14px;
+      line-height: 19px;
+      text-shadow: 0 1px 3px #050a12;
+    }
+    i { color: #7cdacb; font-size: 10px; }
+    span {
+      margin-top: 3px;
+      color: #c7dbe9;
+      font-size: 12px;
+      line-height: 15px;
+    }
+  }
+
+  [data-page='SCCV_Horizon'] {
+    flex-grow: 1.5;
+    flex-basis: 124px;
+    img { object-position: 50% 84%; }
+    strong { font-size: 17px; }
+  }
+  [data-page='Republic_of_Biesel'] img { object-position: 50% 100%; }
+  [data-page='Adhomai'] img { object-position: 50% 100%; }
+  [data-page='Vaurca'] img { object-position: 50% 32%; }
 }

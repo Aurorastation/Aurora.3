@@ -4,11 +4,7 @@
 	var/client/viewer
 	var/list/hidden_controls = list()
 	var/list/item_positions = list()
-	var/list/appearances = list()
-	var/list/sprites = list()
 	var/list/intent_choices
-	var/list/follow_appearances = list()
-	var/list/follow_sprites = list()
 	var/last_snapshot
 
 	var/static/list/ai_commands = list(
@@ -75,6 +71,8 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new /datum/tgui/equipment/toolbar(user, src, "MobSidebar", "HUD")
+		if(isnewplayer(user))
+			ui.set_autoupdate(FALSE)
 		ui.open()
 
 /datum/mob_sidebar/ui_close(mob/user)
@@ -88,18 +86,12 @@
 			control.screen_loc = item_positions[control]
 	hidden_controls -= control
 	item_positions -= control
-	appearances -= control
-	sprites -= control
 
 /datum/mob_sidebar/proc/undock()
 	if(viewer?.toolbar_layout_owner == src)
 		viewer.layout_human_toolbar(null)
 	viewer = null
 	last_snapshot = null
-	appearances.Cut()
-	sprites.Cut()
-	follow_appearances.Cut()
-	follow_sprites.Cut()
 
 /datum/mob_sidebar/proc/control_groups(mob/user)
 	var/list/groups = list()
@@ -136,7 +128,37 @@
 			groups[button] = "Abilities"
 	return groups
 
+/// Keep the clickable destinations and the lobby reading list in sync.
+/datum/mob_sidebar/proc/lobby_articles()
+	return list(
+		"SCCV_Horizon" = list("title" = "SCCV Horizon", "summary" = "Your ship, its crew and their mission.", "art" = "icons/misc/titlescreens/space/undocking.png"),
+		"New_Player_Lore_Guide" = list("title" = "The Orion Spur", "summary" = "Start here for a quick guide to the setting.", "art" = "icons/misc/titlescreens/space/starmap.png"),
+		"Republic_of_Biesel" = list("title" = "Republic of Biesel", "summary" = "A young republic built on corporate power.", "art" = "icons/misc/titlescreens/mendell/mendell_city.dmi"),
+		"Adhomai" = list("title" = "Adhomai", "summary" = "Three nations share the frozen home of the Tajara.", "art" = "icons/misc/titlescreens/lore/cold_dawn.dmi"),
+		"Synthetics" = list("title" = "Synthetics", "summary" = "What freedom means for a thinking machine.", "art" = "icons/misc/titlescreens/lore/silicon_nightmares.dmi"),
+		"Vaurca" = list("title" = "Vaurca", "summary" = "Meet the hives and the castes that sustain them.", "art" = "icons/misc/titlescreens/vaurca/zora.png"),
+	)
+
 /datum/mob_sidebar/ui_static_data(mob/user)
+	if(isnewplayer(user))
+		var/list/articles = lobby_articles()
+		var/list/cards = list()
+		var/list/assets = list()
+		for(var/page in articles)
+			var/list/article = articles[page]
+			var/asset_name = "lore-[page].png"
+			if(!SSassets.cache[asset_name])
+				SSassets.transport.register_asset(asset_name, file(article["art"]))
+			assets += asset_name
+			cards += list(list(
+				"page" = page,
+				"title" = article["title"],
+				"summary" = article["summary"],
+				"image" = SSassets.transport.get_asset_url(asset_name)
+			))
+		if(SSassets.transport.send_assets(user.client, assets))
+			user.client.browse_queue_flush()
+		return list("articles" = cards)
 	if(user.zone_sel)
 		return list("zoneMap" = user.zone_sel.sidebar_zone_map(), "targetParts" = sidebar_doll_parts('icons/mob/human_races/masks/dam_mask_human.dmi'))
 
@@ -172,17 +194,17 @@
 			var/id = "Slot [index]"
 			var/list/row = list("ref" = id, "name" = id, "group" = "Module slots", "value" = tool?.name || "Empty", "active" = !!tool && R.module_active == tool)
 			if(tool)
-				if(appearances[id] != tool.appearance)
-					appearances[id] = tool.appearance
-					sprites[id] = icon2base64html(getFlatIcon(image(tool.appearance), no_anim = TRUE), TRUE)
-				row["sprite"] = sprites[id]
+				row["sprite"] = hud_sprite(tool, user)
 			rows += list(row)
-	else if(istype(user, /mob/living/simple_animal/hostile/morph))
+	else if(istype(user, /mob/living/simple_animal/hostile/morph) || istype(user, /mob/living/carbon/alien))
 		rows += list(list("name" = "mov_intent", "ref" = "pace", "group" = "Controls", "value" = user.m_intent == M_RUN ? "Running" : "Walking"))
 		rows += list(list("name" = "resist", "ref" = "resist", "group" = "Controls"))
 	return rows
 
 /datum/mob_sidebar/ui_data(mob/user)
+	if(isnewplayer(user))
+		// Lobby actions stay on the native title screen.
+		return list("role" = "Lobby", "controls" = list(), "commands" = list(), "meters" = list())
 	var/list/groups = control_groups(user)
 	var/list/rows = sidebar_buttons(user)
 	var/mob/living/silicon/robot/robot = user
@@ -204,7 +226,6 @@
 				control.screen_loc = null
 		if(groups[control] == "Hidden")
 			continue
-		var/atom/movable/sprite_source = control
 		var/list/row = list("ref" = REF(control), "name" = control.name, "group" = groups[control], "value" = control.maptext ? strip_html_properly(control.maptext) : null)
 		if(control == hud.action_intent && intent_choices)
 			row["intents"] = intent_choices
@@ -215,12 +236,8 @@
 			row["value"] = user.m_intent == M_RUN ? "Running" : "Walking"
 		if(isanimal(user) && control == user.healths)
 			continue
-		if(sprite_source)
-			var/current_appearance = sprite_source.appearance
-			if(appearances[control] != current_appearance)
-				appearances[control] = current_appearance
-				sprites[control] = icon2base64html(getFlatIcon(image(current_appearance), no_anim = TRUE), TRUE)
-			row["sprite"] = sprites[control]
+		if(control.icon || length(control.overlays) || length(control.underlays))
+			row["sprite"] = hud_sprite(control, user)
 		rows += list(row)
 	var/list/commands = list()
 	for(var/procpath/command as anything in (user.verbs | user.client.verbs))
@@ -229,9 +246,9 @@
 		if(command.hidden || !command.name || !command.category || (isanimal(user) && command == /mob/living/simple_animal/verb/change_name))
 			continue
 		var/is_admin_command = isobserver(user) && user.client.holder && (command.category == "Admin" || findtext(command.category, "Admin.") == 1)
-		var/is_mob_command = findtext("[command]", "/mob/living/simple_animal/") == 1 || findtext("[command]", "/mob/living/silicon/") == 1
+		var/is_mob_command = findtext("[command]", "/mob/living/carbon/alien/") == 1 || findtext("[command]", "/mob/living/simple_animal/") == 1 || findtext("[command]", "/mob/living/silicon/") == 1
 		if(is_admin_command || is_mob_command || (command.category in list("Ghost", "Abilities", "Robot Commands", "AI Commands", "pAI Commands", "IC.Maneuver")))
-			var/category = isanimal(user) && is_mob_command && command.category != "IC.Maneuver" ? "Abilities" : command.category
+			var/category = (isanimal(user) || istype(user, /mob/living/carbon/alien)) && is_mob_command && command.category != "IC.Maneuver" ? "Abilities" : command.category
 			var/list/entry = list("name" = command.name, "group" = category)
 			if(isobserver(user) && category == "Ghost")
 				var/mob/abstract/ghost/observer/observer = user
@@ -269,7 +286,7 @@
 	if(istype(robot))
 		meters += list(list("label" = "Cell charge", "percent" = robot.cell ? round(robot.cell.percent()) : null))
 	var/list/data = list("activeIntent" = user.a_intent, "role" = role, "morph" = istype(user, /mob/living/simple_animal/hostile/morph), "meters" = meters, "controls" = rows, "commands" = commands)
-	data["cockpit"] = user.piloted_mech()?.cockpit_data()
+	data["cockpit"] = user.piloted_mech()?.cockpit_data(user)
 
 	if(isobserver(user))
 		data["spectating"] = spectating_data(user)
@@ -328,19 +345,12 @@
 /datum/mob_sidebar/proc/follow_rows(list/targets, mob/abstract/ghost/observer/ghost)
 	var/list/rows = list()
 	for(var/mob/target as anything in targets)
-		var/current_appearance = target.appearance
-		if(follow_appearances[target] != current_appearance)
-			follow_appearances[target] = current_appearance
-			follow_sprites[target] = icon2base64html(getFlatIcon(image(current_appearance), no_anim = TRUE), TRUE)
-		rows += list(list("ref" = REF(target), "name" = target.name, "sprite" = follow_sprites[target], "following" = target == ghost.orbit_target))
+		rows += list(list("ref" = REF(target), "name" = target.name, "sprite" = hud_sprite(target, ghost), "following" = target == ghost.orbit_target))
 	return rows
 
 /datum/mob_sidebar/proc/spectating_data(mob/abstract/ghost/observer/ghost)
 	var/list/nearby = nearby_targets(ghost)
 	var/list/recent = recent_targets(ghost)
-	for(var/mob/old as anything in (follow_sprites - (nearby | recent)))
-		follow_appearances -= old
-		follow_sprites -= old
 	return list("nearby" = follow_rows(nearby, ghost), "recent" = follow_rows(recent, ghost))
 
 /datum/mob_sidebar/proc/show_pai_command(mob/living/silicon/pai/user, command)
@@ -356,10 +366,17 @@
 /datum/mob_sidebar/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..() || ui_status(usr) != UI_INTERACTIVE)
 		return
+	if(action == "dockSide")
+		usr.client.set_toolbar_side(src, !!params["right"])
+		return TRUE
 	if(action == "mounted")
 		viewer = usr.client
 		viewer.layout_human_toolbar(src)
 		return TRUE
+	if(isnewplayer(usr))
+		if(action == "readLore" && istext(params["page"]) && (params["page"] in lobby_articles()))
+			usr.client.wiki(params["page"])
+		return FALSE
 	if(action == "cockpit")
 		return usr.piloted_mech()?.cockpit_action(usr, params)
 	if(action == "open_ticket")
@@ -406,7 +423,7 @@
 				if(id == "Slot [index]")
 					R.toggle_module(index)
 					return TRUE
-		else if(istype(usr, /mob/living/simple_animal/hostile/morph))
+		else if(istype(usr, /mob/living/simple_animal/hostile/morph) || istype(usr, /mob/living/carbon/alien))
 			var/mob/living/M = usr
 			if(id == "pace")
 				M.change_movement_intent(params["alt"])

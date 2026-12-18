@@ -1,21 +1,23 @@
+import { HudSprite, type HudSpriteData } from './HumanToolbar/HudSprite';
 import { type MouseEvent, useEffect, useState } from 'react';
 import { Icon, ProgressBar } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { focusMap } from '../focus';
 import { Cockpit, type CockpitData } from './HumanToolbar/Cockpit';
 import { Pane } from '../layouts';
-import { SidebarBackground, useSidebarBackgrounds } from './HumanToolbar/SidebarBackgrounds';
+import { SidebarBackground, useSidebarBackgrounds, useSidebarPreferences } from './HumanToolbar/SidebarBackgrounds';
 import { IntentKeys, type Intent } from './HumanToolbar/IntentKeys';
 import { creatureKey } from './MobSidebar/creature';
 import { TargetingDoll, type HealthPart } from './HumanToolbar/TargetingDoll';
 import { siliconPresentation, siliconSections, siliconSecondarySections } from './MobSidebar/silicon';
 import { observerPresentation } from './MobSidebarObserver';
 
-type Entry = { name: string; group: string; ref?: string; sprite?: string; value?: string; active?: boolean; zone?: string; intents?: Intent[] };
+type Entry = { name: string; group: string; ref?: string; sprite?: HudSpriteData; value?: string; active?: boolean; zone?: string; intents?: Intent[] };
 type Meter = { label: string; percent: number | null };
-type FollowTarget = { ref: string; name: string; sprite: string; following: boolean };
+type FollowTarget = { ref: string; name: string; sprite: HudSpriteData; following: boolean };
 type Ticket = { id: number; owner: string; excerpt?: string };
 type Data = {
+  articles?: { page: string; title: string; summary: string; image: string }[];
   cockpit?: CockpitData | null;
  tickets?: Ticket[]; spectating?: { nearby: FollowTarget[]; recent: FollowTarget[] }; activeIntent?: string; role: string; morph?: boolean; meters: Meter[]; controls: Entry[]; commands: Entry[]; targetParts?: HealthPart[]; zoneMap?: (string | null)[][] };
 type Presented = { entry: Entry; label: string; icon?: string };
@@ -40,6 +42,7 @@ const sectionOrder = ['Alerts', 'Navigation', 'Staff desk', 'Observation', 'Ghos
 export function MobSidebar() {
   const { act, data } = useBackend<Data>();
   const backgrounds = useSidebarBackgrounds();
+  useSidebarPreferences(act);
   const [selectedPage, setSelectedPage] = useState('');
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -51,6 +54,37 @@ export function MobSidebar() {
       }
     });
   }, []);
+  const idle = (
+    <div className="MobSidebar__idle" aria-hidden="true">
+      <SidebarBackground area="idle" light={backgrounds.light} settings={backgrounds.settings.idle} />
+    </div>
+  );
+  if (data.role === 'Lobby') {
+    return (
+      <Pane>
+        <Pane.Content fitted className="HumanToolbar MobSidebar">
+          <nav className="LobbyLore" aria-label="Aurora wiki">
+            <h2 className="HumanToolbar__heading">Aurora Wiki</h2>
+            {data.articles?.map(({ page, title, summary, image }) => (
+              <button
+                key={page}
+                type="button"
+                data-page={page}
+                title={`Read ${title} on the Aurora wiki`}
+                onClick={() => {
+                  act('readLore', { page });
+                  focusMap();
+                }}>
+                <img src={image} alt="" draggable={false} />
+                <strong>{title} <Icon name="arrow-up-right-from-square" /></strong>
+                <span>{summary}</span>
+              </button>
+            ))}
+          </nav>
+        </Pane.Content>
+      </Pane>
+    );
+  }
   const filter = query.trim().toLowerCase();
   const intentControl = data.controls.find((entry) => entry.intents?.length);
   const showIntents = intentControl?.intents && ('intent ' + intentControl.intents.join(' ')).includes(filter);
@@ -93,7 +127,7 @@ export function MobSidebar() {
         {group === 'Module slots' && !entry.sprite && (
           <Icon name="plug" className="MobSidebar__emptyModule" aria-hidden="true" />
         )}
-        {icon ? <Icon name={icon} /> : entry.sprite && <img src={entry.sprite} alt="" />}
+        {icon ? <Icon name={icon} /> : entry.sprite && <HudSprite sprite={entry.sprite} />}
         <span>{label}{entry.value && <small>{entry.value}</small>}</span>
       </button>
     );
@@ -188,16 +222,14 @@ export function MobSidebar() {
               {data.spectating![list].map(({ ref, name, sprite, following }) => (
                 <button key={ref} title={following ? `Stop following ${name}` : `Follow ${name}`}
                   data-active={!!following} onClick={() => { act(following ? 'stop_following' : 'follow', { ref }); focusMap(); }}>
-                  <img src={sprite} alt="" /><span>{name}</span>
+                  <HudSprite sprite={sprite} /><span>{name}</span>
                   {following ? <small>Stop following</small> : <Icon name="chevron-right" />}
                 </button>
               ))}
               {!data.spectating![list].length && <small>{list === 'nearby' ? 'No one in sight' : 'No recent targets'}</small>}
             </section>
           ))}
-          <div className="MobSidebar__idle" aria-hidden="true">
-            <SidebarBackground area="idle" light={backgrounds.light} settings={backgrounds.settings.idle} />
-          </div>
+          {idle}
         </div>
         <label className="MobSidebar__search">
           <Icon name="magnifying-glass" />
