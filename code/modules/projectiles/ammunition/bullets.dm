@@ -594,8 +594,8 @@
 /obj/item/ammo_casing/smart_pistol/radioactive
 	projectile_type	= /obj/projectile/bullet/smart_pistol/radioactive
 
-/obj/item/ammo_casing/smart_pistol/ltl
-	projectile_type	= /obj/projectile/bullet/smart_pistol/ltl
+/obj/item/ammo_casing/smart_pistol/low_velocity
+	projectile_type	= /obj/projectile/bullet/smart_pistol/low_velocity
 
 /obj/item/ammo_casing/smart_carbine
 	name = "micromissile sleeve"
@@ -605,10 +605,5 @@
 	caliber = "18mm missile"
 	projectile_type	= /obj/projectile/bullet/smart_carbine
 
-/obj/item/ammo_casing/smart_scout_rifle
-	name = "large micromissile sleeve"
-	desc = "A 30mm micromissile sleeve."
-	icon = 'icons/obj/terminator.dmi' // placeholder
-	icon_state = "flechette_casing" // placeholder
-	caliber = "30mm missile"
-	projectile_type	= /obj/projectile/bullet/smart_scout_rifle
+/obj/item/ammo_casing/smart_carbine/low_velocity
+	projectile_type = /obj/projectile/bullet/smart_carbine/low_velocity
