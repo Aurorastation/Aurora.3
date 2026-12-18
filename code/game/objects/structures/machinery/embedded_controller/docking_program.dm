@@ -95,6 +95,7 @@
 				broadcast_docking_status()
 				if (!override_enabled)
 					prepare_for_docking()
+				queue_docking_check()
 
 			else if (control_mode == MODE_CLIENT && dock_state == STATE_DOCKING && receive_tag == tag_target)
 				dock_state = STATE_DOCKED
@@ -102,8 +103,10 @@
 				if (!override_enabled)
 					finish_docking()	//client done docking!
 				response_sent = 0
+				SEND_SIGNAL(src, COMSIG_DOCKING_COMPLETE)
 			else if (control_mode == MODE_SERVER && dock_state == STATE_DOCKING && receive_tag == tag_target)	//client just sent us the confirmation back, we're done with the docking process
 				received_confirm = 1
+				queue_docking_check()
 
 		if ("request_dock")
 			if (control_mode == MODE_NONE && dock_state == STATE_UNDOCKED)
@@ -122,8 +125,10 @@
 				if (!override_enabled)
 					finish_undocking()
 				reset()		//client is done undocking!
+				SEND_SIGNAL(src, COMSIG_DOCKING_COMPLETE)
 			else if (control_mode == MODE_SERVER && dock_state == STATE_UNDOCKING && receive_tag == tag_target)
 				received_confirm = 1
+				queue_docking_check()
 
 		if ("request_undock")
 			if (control_mode == MODE_SERVER && dock_state == STATE_DOCKED && receive_tag == tag_target)
@@ -137,7 +142,13 @@
 			if (receive_tag == tag_target)
 				reset()
 
-/datum/computer/file/embedded_program/docking/process()
+/// Radio delivery is synchronous. Coalesce replies from paired doors and run
+/// after the sender has finished updating its state, without ticking machinery.
+/datum/computer/file/embedded_program/docking/proc/queue_docking_check()
+	if(dock_state == STATE_DOCKING || dock_state == STATE_UNDOCKING)
+		addtimer(CALLBACK(src, PROC_REF(advance_docking)), 1 TICKS, TIMER_UNIQUE)
+
+/datum/computer/file/embedded_program/docking/proc/advance_docking()
 	switch(dock_state)
 		if (STATE_DOCKING)	//waiting for our docking port to be ready for docking
 			if (ready_for_docking())
@@ -170,6 +181,10 @@
 						finish_undocking()
 					reset()		//server is done undocking!
 
+/datum/computer/file/embedded_program/docking/process()
+	advance_docking()
+
+	// Only machinery ticks count towards retransmission.
 	if (response_sent || resend_counter > 0)
 		resend_counter++
 
@@ -206,6 +221,7 @@
 		prepare_for_undocking()
 
 	send_docking_command(tag_target, "request_undock")
+	queue_docking_check()
 
 //tell the docking port to start getting ready for docking - e.g. pressurize
 /datum/computer/file/embedded_program/docking/proc/prepare_for_docking()
@@ -273,6 +289,67 @@
 	signal.data["tag"] = id_tag
 	signal.data["dock_status"] = get_docking_status()
 	post_signal(signal)
+
+/// Several leaves can share a tag. The last door's radio report alone cannot
+/// tell us whether the entire opening is sealed.
+/datum/computer/file/embedded_program/docking/proc/docking_doors_secured(inner_tag, outer_tag, require_both = FALSE)
+	var/obj/structure/machinery/embedded_controller/radio/controller = master
+	if(!controller)
+		return FALSE
+	var/interior = FALSE
+	var/exterior = FALSE
+	for(var/obj/structure/machinery/door/airlock/door in SSradio.get_devices(controller.frequency, RADIO_AIRLOCK))
+		if(door.id_tag == inner_tag)
+			interior = TRUE
+		else if(outer_tag && door.id_tag == outer_tag)
+			exterior = TRUE
+		else
+			continue
+		if(!door.density || !door.locked || door.operating || door.cur_command == "secure_open" || door.cur_command == "open")
+			return FALSE
+	// Some docks have only one set of doors. Check every mapped leaf on
+	// departure, but only allow a sealed two-sided chamber to skip cycling.
+	return !require_both || (interior && exterior)
+
+/// A confirmed dock and a passable hatch are separate events.
+/datum/computer/file/embedded_program/docking/proc/get_port_status()
+	if(!master || !master.on || (master.stat & (NOPOWER | BROKEN)))
+		return "controller offline"
+	if(override_enabled)
+		return "manual override"
+
+/// Check each leaf before reporting that the doors are open.
+/datum/computer/file/embedded_program/docking/proc/get_hatch_status(inner_tag, outer_tag)
+	var/obj/structure/machinery/embedded_controller/radio/controller = master
+	var/inner_found = FALSE
+	var/outer_found = FALSE
+	for(var/obj/structure/machinery/door/airlock/door in SSradio.get_devices(controller.frequency, RADIO_AIRLOCK))
+		if(door.id_tag == inner_tag)
+			inner_found = TRUE
+		else if(outer_tag && door.id_tag == outer_tag)
+			outer_found = TRUE
+		else
+			continue
+		if(docked() && !door.density)
+			continue
+		if(!docked() && door.density && door.locked && !door.operating)
+			continue
+		if(!door.arePowerSystemsOn())
+			return "door unpowered"
+		if(door.welded)
+			return "door welded"
+		if(docked())
+			return door.operating ? "doors opening" : "doors closed"
+		if(door.operating)
+			return "doors closing"
+		if(!door.density && door.safe)
+			for(var/turf/tile in door.locs)
+				for(var/atom/movable/obstacle in tile)
+					if(obstacle.blocks_airlock())
+						return "door obstructed"
+		return door.density ? "waiting for bolts" : "door still open"
+	if(docked() && inner_found && (!outer_tag || outer_found))
+		return "doors open"
 
 /datum/computer/file/embedded_program/docking/proc/get_docking_status()
 	switch (dock_state)

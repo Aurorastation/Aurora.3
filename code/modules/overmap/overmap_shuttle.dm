@@ -1,6 +1,9 @@
 /datum/shuttle/autodock/overmap
 	warmup_time = 10
 
+	/// Pending ignition for this launch, cancelled if the pilot aborts.
+	var/warmup_timer
+
 	var/range = 0	//how many overmap tiles can shuttle go, for picking destinations and returning.
 	var/fuel_consumption = 0 //Amount of moles of gas consumed per trip; If zero, then shuttle is magic and does not need fuel
 	var/list/obj/structure/fuel_port/fuel_ports //the fuel ports of the shuttle (but usually just one)
@@ -28,8 +31,8 @@
 			for(var/mob/living/M in A)
 				M.show_message(SPAN_WARNING("You hear the shuttle engines sputter... perhaps it doesn't have enough fuel?"), 2,
 								SPAN_WARNING("The shuttle shakes but fails to take off."), 1)
-				return 0 //failure!
-	return 1 //sucess, continue with launch
+		return FALSE
+	return TRUE
 
 /datum/shuttle/autodock/overmap/proc/can_go()
 	if(!next_location)
@@ -39,17 +42,97 @@
 	return get_dist(get_map_sector(current_location), get_map_sector(next_location)) <= range
 
 /datum/shuttle/autodock/overmap/can_launch()
-	return ..() && can_go()
+	return process_state == IDLE_STATE && ..() && can_go()
 
 /datum/shuttle/autodock/overmap/can_force()
-	return ..() && can_go()
+	return process_state == WAIT_LAUNCH && !check_undocked() && can_go()
+
+/datum/shuttle/autodock/overmap/launch(user)
+	if(!can_launch() || !fuel_check(TRUE))
+		return
+	..()
+	// Start the normal takeoff cue while the port secures its doors.
+	start_warmup(next_location, landmark_transition && get_travel_time())
+	warmup_timer = addtimer(CALLBACK(src, PROC_REF(finish_warmup)), warmup_time SECONDS, TIMER_STOPPABLE)
+
+/datum/shuttle/autodock/overmap/proc/finish_warmup()
+	warmup_timer = null
+	process()
+
+/datum/shuttle/autodock/overmap/cancel_launch(user)
+	if(warmup_timer)
+		deltimer(warmup_timer)
+		warmup_timer = null
+	..()
+
+/datum/shuttle/autodock/overmap/process_launch()
+	set waitfor = FALSE
+	if(warmup_timer)
+		return
+
+	// The destination may have moved or become obstructed during ignition.
+	if(!can_go() || current_location.cannot_depart(src) || !next_location.is_valid(src))
+		cancel_launch(null)
+		return
+	var/travel_time = get_travel_time()
+	if(travel_time && landmark_transition && !landmark_transition.is_valid(src))
+		cancel_launch(null)
+		return
+
+	set_process_state(WAIT_ARRIVE)
+	complete_jump(next_location, travel_time ? landmark_transition : null, travel_time)
+	if(process_state != WAIT_ARRIVE)
+		return
+
+	// A failed landing may have returned us to the origin. Dock where we are.
+	next_location = current_location
+	process_arrived()
+	if(!active_docking_controller)
+		process()
+
+/datum/shuttle/autodock/overmap/dock()
+	if(active_docking_controller)
+		RegisterSignal(active_docking_controller, COMSIG_DOCKING_COMPLETE, PROC_REF(on_docking_complete))
+	..()
+
+/datum/shuttle/autodock/overmap/force_undock()
+	if(active_docking_controller)
+		UnregisterSignal(active_docking_controller, COMSIG_DOCKING_COMPLETE)
+	..()
+
+/datum/shuttle/autodock/overmap/proc/on_docking_complete(datum/source)
+	SIGNAL_HANDLER
+	if(source == active_docking_controller && (process_state == WAIT_FINISH || process_state == WAIT_LAUNCH))
+		addtimer(CALLBACK(src, PROC_REF(process)), 1 TICKS, TIMER_UNIQUE)
+
+/// Summarize the two ends of the current connection for the pilot.
+/datum/shuttle/autodock/overmap/proc/get_docking_progress()
+	if(!active_docking_controller || moving_status == SHUTTLE_INTRANSIT)
+		return
+	if(active_docking_controller.undocked())
+		if(process_state == WAIT_FINISH || process_state == IDLE_STATE)
+			return "No docking confirmation"
+		return
+	var/datum/computer/file/embedded_program/docking/onboard = SSshuttle.docking_registry[current_dock_target]
+	if(!onboard)
+		return "No response from shuttle controller"
+	var/ship_status = onboard.get_port_status()
+	var/port_status = active_docking_controller.get_port_status()
+	if(ship_status && port_status && ship_status != port_status)
+		return "Shuttle [ship_status], port [port_status]"
+	if(ship_status || port_status)
+		if(ship_status == port_status)
+			return capitalize(ship_status)
+		return ship_status ? "Shuttle [ship_status]" : "Port [port_status]"
+	if(!check_docked())
+		return "Waiting for confirmation"
 
 /datum/shuttle/autodock/overmap/get_travel_time()
 	var/distance_mod = get_dist(get_map_sector(current_location),get_map_sector(next_location))
 	return move_time * (1 + distance_mod)
 
 /datum/shuttle/autodock/overmap/proc/set_destination(var/obj/effect/shuttle_landmark/A)
-	if(A != current_location)
+	if(process_state == IDLE_STATE && A != current_location)
 		next_location = A
 
 /datum/shuttle/autodock/overmap/proc/get_possible_destinations()

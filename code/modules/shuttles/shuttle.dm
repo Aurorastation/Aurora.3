@@ -97,69 +97,56 @@
 
 	. = ..()
 
-/datum/shuttle/proc/short_jump(var/obj/effect/shuttle_landmark/destination)
-	if(moving_status != SHUTTLE_IDLE) return
+/datum/shuttle/proc/short_jump(obj/effect/shuttle_landmark/destination)
+	if(moving_status != SHUTTLE_IDLE || !fuel_check(TRUE))
+		return
+	start_warmup(destination, FALSE)
+	spawn(warmup_time SECONDS)
+		complete_jump(destination)
 
-	var/obj/effect/shuttle_landmark/start_location = current_location
+/datum/shuttle/proc/long_jump(obj/effect/shuttle_landmark/destination, obj/effect/shuttle_landmark/interim, travel_time)
+	if(moving_status != SHUTTLE_IDLE || !fuel_check(TRUE))
+		return
+	start_warmup(destination, TRUE)
+	spawn(warmup_time SECONDS)
+		complete_jump(destination, interim, travel_time)
 
+/datum/shuttle/proc/start_warmup(obj/effect/shuttle_landmark/destination, long_trip)
 	moving_status = SHUTTLE_WARMUP
-	callHook("shuttle_moved", list(start_location,destination))
+	callHook("shuttle_moved", list(current_location, destination))
 	if(sound_takeoff)
-		if(!fuel_check(TRUE)) // Check for fuel, but don't use any.
-			return
-		playsound(current_location, sound_takeoff, 25, 20)
-	spawn(warmup_time*10)
-		if(moving_status == SHUTTLE_IDLE)
-			return	//someone cancelled the launch
+		playsound(current_location, sound_takeoff, long_trip ? 50 : 25, 20)
 
-		if(!fuel_check()) //fuel error (probably out of fuel) occured, so cancel the launch
-			var/datum/shuttle/autodock/S = src
-			if(istype(S))
-				S.cancel_launch(null)
-			return
-
-		moving_status = SHUTTLE_INTRANSIT //shouldn't matter but just to be safe
-		attempt_move(destination)
-		moving_status = SHUTTLE_IDLE
-
-/datum/shuttle/proc/long_jump(var/obj/effect/shuttle_landmark/destination, var/obj/effect/shuttle_landmark/interim, var/travel_time)
-	if(moving_status != SHUTTLE_IDLE)
+/// Only commit fuel once ignition and any required undocking have both finished.
+/datum/shuttle/proc/complete_jump(obj/effect/shuttle_landmark/destination, obj/effect/shuttle_landmark/interim, travel_time)
+	if(moving_status != SHUTTLE_WARMUP)
+		return
+	if(!fuel_check())
+		var/datum/shuttle/autodock/shuttle = src
+		if(istype(shuttle))
+			shuttle.cancel_launch(null)
 		return
 
-	var/obj/effect/shuttle_landmark/start_location = current_location
-
-	moving_status = SHUTTLE_WARMUP
-	callHook("shuttle_moved", list(start_location, destination))
-	if(sound_takeoff)
-		if(!fuel_check(TRUE)) // Check for fuel, but don't use any.
-			return
-		playsound(current_location, sound_takeoff, 50, 20)
-	spawn(warmup_time*10)
-		if(moving_status == SHUTTLE_IDLE)
-			return	//someone cancelled the launch
-
-		if(!fuel_check()) //fuel error (probably out of fuel) occured, so cancel the launch
-			var/datum/shuttle/autodock/S = src
-			if(istype(S))
-				S.cancel_launch(null)
-			return
-
-		arrive_time = world.time + travel_time*10
-		moving_status = SHUTTLE_INTRANSIT
+	moving_status = SHUTTLE_INTRANSIT
+	if(!interim)
+		attempt_move(destination)
+	else
+		var/obj/effect/shuttle_landmark/start_location = current_location
+		arrive_time = world.time + travel_time SECONDS
 		if(attempt_move(interim))
 			on_move_interim()
-			var/fwooshed = 0
+			var/played_landing_sound = FALSE
 			destination.deploy_landing_indicators(src)
-			while (world.time < arrive_time)
-				if(!fwooshed && (arrive_time - world.time) < 100)
-					fwooshed = 1
+			while(world.time < arrive_time)
+				if(!played_landing_sound && (arrive_time - world.time) < 10 SECONDS)
+					played_landing_sound = TRUE
 					playsound(destination, sound_landing, 50, 20)
-				sleep(5)
+				sleep(min(0.5 SECONDS, arrive_time - world.time))
 			if(!attempt_move(destination))
 				destination.clear_landing_indicators()
-				attempt_move(start_location) //try to go back to where we started. If that fails, I guess we're stuck in the interim location
+				attempt_move(start_location)
 
-		moving_status = SHUTTLE_IDLE
+	moving_status = SHUTTLE_IDLE
 
 /datum/shuttle/proc/fuel_check()
 	return 1 //fuel check should always pass in non-overmap shuttles (they have magic engines)

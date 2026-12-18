@@ -1,5 +1,3 @@
-#define AIRLOCK_CONTROL_RANGE 22
-
 // This code allows for airlocks to be controlled externally by setting an id_tag and comm frequency (disables ID access)
 /obj/structure/machinery/door/airlock
 	var/id_tag
@@ -27,17 +25,17 @@
 
 /obj/structure/machinery/door/airlock/proc/execute_current_command()
 	set waitfor = FALSE
+	if(!cur_command)
+		return
 	if(operating)
-		if (emagged == 1)
-			// Come back and try again later.
-			queue_command()
-		return //emagged or busy doing something else
-
-	if (!cur_command)
+		queue_command()
 		return
 
-	do_command(cur_command)
-	if (command_completed(cur_command))
+	var/command = cur_command
+	do_command(command)
+	if(command != cur_command)
+		return
+	if(command_completed(command))
 		cur_command = null
 	else
 		queue_command()
@@ -71,21 +69,29 @@
 			lock()
 
 		if("secure_open")
-			unlock()
-
-			sleep(2)
-			open()
-
-			lock()
+			if(density)
+				unlock()
+				sleep(0.2 SECONDS)
+				if(cur_command != command)
+					return
+				open()
+			if(!operating && !density)
+				lock()
 
 		if("secure_close")
-			unlock()
-			close()
-
-			sleep(2)
-			lock()
+			if(!density)
+				unlock()
+				close()
+			if(!operating && density)
+				lock()
 
 	send_status()
+
+/obj/structure/machinery/door/airlock/finish_operation()
+	..()
+	// Bolt in the requested position, or reverse if a new order arrived in motion.
+	if(cur_command == "secure_open" || cur_command == "secure_close")
+		execute_current_command()
 
 /obj/structure/machinery/door/airlock/proc/command_completed(var/command)
 	switch(command)
@@ -303,5 +309,3 @@
 	//if there's no power, receive the signal but just don't do anything. This allows airlocks to continue to work normally once power is restored
 	if(arePowerSystemsOn())
 		INVOKE_ASYNC(src, PROC_REF(execute_current_command))
-
-#undef AIRLOCK_CONTROL_RANGE

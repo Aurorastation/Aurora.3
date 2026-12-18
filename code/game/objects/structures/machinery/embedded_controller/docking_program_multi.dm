@@ -42,10 +42,9 @@
 
 		if (recipient == id_tag)
 			switch (command)
-				if ("ready_for_docking")
+				if ("ready_for_docking", "ready_for_undocking")
 					children_ready[receive_tag] = 1
-				if ("ready_for_undocking")
-					children_ready[receive_tag] = 1
+					queue_docking_check()
 				if ("status_override_enabled")
 					children_override[receive_tag] = 1
 				if ("status_override_disabled")

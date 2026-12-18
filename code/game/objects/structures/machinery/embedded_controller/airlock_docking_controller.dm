@@ -77,8 +77,23 @@
 	..()
 
 /datum/computer/file/embedded_program/docking/airlock/receive_signal(datum/signal/signal, receive_method, receive_param)
-	airlock_program.receive_signal(signal, receive_method, receive_param)	//pass along to subprograms
+	airlock_program.receive_signal(signal, receive_method, receive_param)
+	if(signal.data["door_status"] == "closed" && signal.data["lock_status"] == "locked")
+		var/tag = signal.data["tag"]
+		if(tag == airlock_program.tag_interior_door || tag == airlock_program.tag_exterior_door)
+			queue_docking_check()
 	..(signal, receive_method, receive_param)
+
+/datum/computer/file/embedded_program/docking/airlock/get_port_status()
+	. = ..()
+	if(.)
+		return
+	if(!airlock_program.done_cycling())
+		var/phase = airlock_program.memory["cycle_status"]
+		if(phase == "Idle")
+			phase = "Equalizing"
+		return "[lowertext(phase)] ([airlock_program.memory["chamber_sensor_pressure"]] kPa)"
+	return get_hatch_status(airlock_program.tag_interior_door, airlock_program.tag_exterior_door)
 
 /// Tell the docking port to start getting ready for docking - e.g. pressurize
 /datum/computer/file/embedded_program/docking/airlock/prepare_for_docking()
@@ -97,14 +112,17 @@
 /datum/computer/file/embedded_program/docking/airlock/prepare_for_undocking()
 	testing("[src.name] is closing doors")
 	airlock_program.stop_cycling()
-	airlock_program.close_doors()
+	// A pilot can relaunch while the previous open command is still in flight.
+	// Send the new order to every leaf, even if the last report said closed.
+	airlock_program.signalDoor(airlock_program.tag_interior_door, "secure_close")
+	airlock_program.signalDoor(airlock_program.tag_exterior_door, "secure_close")
 	airlock_program.disable_mech_regulators()
 
 /// Are we ready for undocking?
 /datum/computer/file/embedded_program/docking/airlock/ready_for_undocking()
-	var/ext_closed = airlock_program.check_exterior_door_secured()
-	var/int_closed = airlock_program.check_interior_door_secured()
-	return (ext_closed || int_closed)
+	if(override_enabled)
+		return airlock_program.check_exterior_door_secured() || airlock_program.check_interior_door_secured()
+	return airlock_program.check_doors_secured() && docking_doors_secured(airlock_program.tag_interior_door, airlock_program.tag_exterior_door)
 
 //An airlock controller to be used by the airlock-based docking port controller.
 //Same as a regular airlock controller but allows disabling of the regular airlock functions when docking

@@ -105,7 +105,7 @@
 // Intrepid
 /datum/shuttle/autodock/overmap/intrepid
 	name = "Intrepid"
-	move_time = 20
+	move_time = 12
 	shuttle_area = list(
 		/area/horizon/shuttle/intrepid/main_compartment,
 		/area/horizon/shuttle/intrepid/port_nacelle,
@@ -135,9 +135,9 @@
 // Canary
 /datum/shuttle/autodock/overmap/canary
 	name = "Canary"
-	move_time = 20
+	move_time = 12
 	shuttle_area = list(/area/horizon/shuttle/canary)
-	dock_target = "canary_shuttle"
+	dock_target = "canary"
 	current_location = "nav_hangar_canary"
 	landmark_transition = "nav_transit_canary"
 	range = 2
@@ -158,7 +158,7 @@
 // Quark
 /datum/shuttle/autodock/overmap/quark
 	name = "Quark"
-	move_time = 20
+	move_time = 12
 	shuttle_area = list(/area/horizon/shuttle/quark/cockpit, /area/horizon/shuttle/quark/cargo_hold)
 	dock_target = "airlock_shuttle_quark"
 	current_location = "nav_hangar_quark"
@@ -182,7 +182,7 @@
 // Mining Shuttle
 /datum/shuttle/autodock/overmap/mining
 	name = "Spark"
-	move_time = 20
+	move_time = 12
 	shuttle_area = /area/horizon/shuttle/mining
 	dock_target = "airlock_shuttle_spark"
 	current_location = "nav_hangar_mining"
