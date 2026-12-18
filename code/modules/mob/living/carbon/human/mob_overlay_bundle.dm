@@ -176,31 +176,30 @@
 				return found
 	return null
 
-/// Assigns an ordered layer range to bundle siblings as the final human overlay list is flattened. This is my life now
-/proc/overlay_bundle_order_plane_siblings(var/image/parent, var/list/layer_state)
-	if(!parent || !LAZYLEN(parent.plane_overlay_siblings) || !layer_state)
-		return
+/// Order nested accessory glow and Plane Cube siblings together, leaving cached images intact.
+/proc/order_worn_overlay(image/parent, list/layer_state)
+	if(!layer_state || (!length(parent.overlays) && !LAZYLEN(parent.plane_overlay_siblings)))
+		return parent
 
-	var/has_emissive_siblings = FALSE
-	for(var/sibling in parent.plane_overlay_siblings)
-		var/category = parent.plane_overlay_sibling_categories?["REF[sibling]"]
-		if(category == "blocker" || category == "emissive")
-			has_emissive_siblings = TRUE
-			break
+	var/base_layer = MOB_SHADOW_UPPER_LAYER + layer_state["order"] * 0.00002
+	var/ordered = parent
+	if(length(parent.overlays) && PLANE_TO_TRUE(parent.plane) != EMISSIVE_PLANE)
+		ordered = layer_worn_emissives(parent, base_layer)
 
-	if(!has_emissive_siblings)
-		return
-
-	var/order = layer_state["order"] || 0
-	layer_state["order"] = order + 1
-	var/base_layer = MOB_SHADOW_UPPER_LAYER + (order * 0.00002)
-
+	var/used_layer = ordered != parent
 	for(var/sibling in parent.plane_overlay_siblings)
 		if(!istype(sibling, /mutable_appearance))
 			continue
 		var/mutable_appearance/sibling_appearance = sibling
+		if(sibling_appearance.layer == EMISSIVE_LAYER_UNBLOCKABLE)
+			continue
 		switch(parent.plane_overlay_sibling_categories?["REF[sibling]"])
 			if("blocker")
 				sibling_appearance.layer = base_layer
+				used_layer = TRUE
 			if("emissive")
 				sibling_appearance.layer = base_layer + 0.00001
+				used_layer = TRUE
+	if(used_layer)
+		layer_state["order"]++
+	return ordered

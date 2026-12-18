@@ -12,3 +12,12 @@
 
 /// Called when a popup map window is cleared : (window_id)
 #define COMSIG_POPUP_CLEARED "popup_cleared"
+
+/// Requests cursor state evaluation after login/mob transfer or throw-mode changes: ()
+#define COMSIG_CLIENT_CURSOR_UPDATE "client_cursor_update"
+
+/// Fired by the Shift key macros: (held)
+#define COMSIG_CLIENT_CURSOR_SHIFT "client_cursor_shift"
+
+/// Fired when the client starts a drag or drops its target: (dragging)
+#define COMSIG_CLIENT_CURSOR_DRAG "client_cursor_drag"

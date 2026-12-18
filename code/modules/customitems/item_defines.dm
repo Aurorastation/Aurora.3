@@ -1762,5 +1762,6 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	This one is made with complex, long interlocking plates, which make it unable to be worn by non-humans and only truly comfortable to offworlders. \
 	It is painted with a unique snow-white pattern and has corporate-workplace-safety-approved neon hazard stripes for visibility."
 	target_rig_type = /obj/item/rig/ce
+	apply_description = TRUE
 	appearance_icon = 'icons/obj/custom_items/squidqueenrig_emissive.dmi'
 	appearance_state = "squidqueen_ce_rig"

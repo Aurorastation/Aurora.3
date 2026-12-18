@@ -36,24 +36,25 @@ GLOBAL_LIST_INIT(mob_icon_icon_states, list())
 			H.species.equip_overlays[image_key] = final_image
 		var/image/I = new() // We return a copy of the cached image, in case downstream procs mutate it.
 		I.appearance = H.species.equip_overlays[image_key]
-		I.generate_mob_emissive_blocker = TRUE
+		I.alpha = alpha
+		I.generate_mob_emissive_blocker = blocks_emissive != EMISSIVE_BLOCK_NONE
 		var/datum/mob_overlay_bundle/bundle = new()
 		bundle.SetSource(src)
 		bundle.SetBase(I)
 		if(blocks_emissive != EMISSIVE_BLOCK_NONE)
-			bundle.AddBlocker(emissive_blocker(I.icon, I.icon_state, H))
+			bundle.AddBlocker(emissive_blocker(I.icon, I.icon_state, H, alpha = alpha))
 		var/emissive_overlays = get_mob_emissive_overlays(H, mob_icon, mob_state, slot)
 		if(emissive_overlays)
 			bundle.AddEmissive(emissive_overlays)
 		return finalize_mob_overlay_bundle_as_image(bundle, H)
 	var/image/I = overlay_image(mob_icon, mob_state, color, RESET_COLOR|RESET_ALPHA)
-	I.alpha = alpha
 	if(alpha_mask)
 		var/icon/mob_overlay_icon = new(mob_icon, mob_state)
 		var/icon/mask = new(mob_icon, alpha_mask)
 		mob_overlay_icon.AddAlphaMask(mask)
 		I = overlay_image(mob_overlay_icon, color = color, flags = RESET_COLOR|RESET_ALPHA)
-	I.generate_mob_emissive_blocker = TRUE
+	I.alpha = alpha
+	I.generate_mob_emissive_blocker = blocks_emissive != EMISSIVE_BLOCK_NONE
 	var/image/additional_parts = build_additional_parts(H, mob_icon, slot)
 	if(additional_parts)
 		I.AddOverlays(additional_parts)
@@ -63,7 +64,7 @@ GLOBAL_LIST_INIT(mob_icon_icon_states, list())
 	bundle.SetSource(src)
 	bundle.SetBase(I)
 	if(blocks_emissive != EMISSIVE_BLOCK_NONE)
-		bundle.AddBlocker(emissive_blocker(mob_icon, mob_state, H))
+		bundle.AddBlocker(emissive_blocker(I.icon, I.icon_state, H, alpha = alpha))
 	var/emissive_overlays = get_mob_emissive_overlays(H, mob_icon, mob_state, slot)
 	if(emissive_overlays)
 		bundle.AddEmissive(emissive_overlays)

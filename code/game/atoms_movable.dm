@@ -97,6 +97,8 @@
 
 	/// Holds a reference to the emissive blocker overlay
 	var/emissive_overlay
+	/// Generic blocker kept separate from machinery's emissive light overlays.
+	var/mutable_appearance/generic_emissive_blocker
 
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
@@ -192,12 +194,10 @@
 	return .
 
 /atom/movable/Destroy(force)
-	if(orbiting)
-		orbiting.end_orbit(src)
-
+	orbiting?.end_orbit(src)
 	if(emissive_overlay != em_block)
 		QDEL_NULL(emissive_overlay)
-
+	generic_emissive_blocker = null
 	particles = null
 
 	if(move_packet)
@@ -398,6 +398,8 @@
 	post_buckle(buckling_atom)
 	buckled_original_layer = buckling_atom.layer
 	buckling_atom.layer = layer + 0.1
+	if(isliving(buckling_atom) && buckling_atom.buckled_to == src)
+		SEND_SIGNAL(buckling_atom, COMSIG_LIVING_SET_BUCKLED, src)
 	return TRUE
 
 /atom/movable/proc/unbuckle()
@@ -414,6 +416,8 @@
 			var/mob/living/M = MA
 			M.update_canmove()
 		post_buckle(.)
+		if(isliving(MA) && !MA.buckled_to)
+			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
 
 /atom/movable/proc/post_buckle(atom/movable/MA)
 	return
@@ -637,9 +641,11 @@
 	src.throw_at(pick(turfs), maxrange, speed)
 
 /atom/movable/proc/update_emissive_block()
-	if(emissive_overlay)
+	if(generic_emissive_blocker)
+		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+	if(emissive_overlay && emissive_overlay != generic_emissive_blocker)
 		CutOverlays(emissive_overlay)
-
+	generic_emissive_blocker = null
 	emissive_overlay = null
 
 	switch(blocks_emissive)
@@ -654,7 +660,10 @@
 				em_block = new(null, src)
 			emissive_overlay = em_block
 		if(EMISSIVE_BLOCK_GENERIC)
-			emissive_overlay = fast_emissive_blocker(src)
+			generic_emissive_blocker = fast_emissive_blocker(src)
+			emissive_overlay = generic_emissive_blocker
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+			return emissive_overlay
 
 	if(emissive_overlay)
 		AddOverlays(emissive_overlay)
@@ -842,6 +851,12 @@
 	if(!same_z_layer && !QDELETED(src))
 		SET_PLANE(src, PLANE_TO_TRUE(src.plane), new_turf)
 		update_icon()
+
+		// Some update_icon overrides only rebuild normal overlays (e.g. intercoms).
+		if(generic_emissive_blocker && generic_emissive_blocker.plane != MUTATE_PLANE(EMISSIVE_PLANE, new_turf))
+			CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+			SET_PLANE(generic_emissive_blocker, EMISSIVE_PLANE, new_turf)
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
 
 		if(update_on_z)
 			for(var/image/update as anything in update_on_z)

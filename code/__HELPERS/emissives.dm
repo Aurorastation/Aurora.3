@@ -146,3 +146,25 @@
 	var/atom/movable/vis_cast = make_blocker
 	vis_cast.vis_contents += hand_back
 	return hand_back
+
+/// Order worn emissives and blockers by clothing layer without changing cached appearances.
+/proc/layer_worn_emissives(image/appearance, layer)
+	// The caller filters raw icons. Nested overlays are immutable BYOND appearances.
+	var/list/ordered_overlays
+	var/overlay_index = 0
+	for(var/overlay in appearance.overlays)
+		overlay_index++
+		var/ordered = layer_worn_emissives(overlay, layer + overlay_index * 0.000001)
+		if(ordered != overlay)
+			if(!ordered_overlays)
+				ordered_overlays = appearance.overlays.Copy()
+			ordered_overlays[overlay_index] = ordered
+	var/order_emissive = PLANE_TO_TRUE(appearance.plane) == EMISSIVE_PLANE && appearance.layer != EMISSIVE_LAYER_UNBLOCKABLE
+	if(!ordered_overlays && !order_emissive)
+		return appearance
+	var/mutable_appearance/ordered_appearance = new(appearance)
+	if(ordered_overlays)
+		ordered_appearance.overlays = ordered_overlays
+	if(order_emissive)
+		ordered_appearance.layer = layer
+	return ordered_appearance

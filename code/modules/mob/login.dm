@@ -57,6 +57,7 @@
 	SHOULD_NOT_SLEEP(TRUE)
 	SHOULD_CALL_PARENT(TRUE)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGIN)
+	SScursor.apply_theme(client)
 
 	GLOB.player_list |= src
 	update_Login_details()

@@ -110,6 +110,7 @@
 	color = "#b2abbf"
 	rock_colors = list("#b2abbf")
 	generated_name = FALSE
+	tractorable = FALSE
 
 /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/ice/chandras/update_icon()
 	return
@@ -129,6 +130,7 @@
 	icon_state = "asteroid"
 	generated_name = FALSE
 	place_near_main = null
+	tractorable = FALSE
 
 /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/dumas/update_icon()
 	return

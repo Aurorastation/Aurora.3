@@ -55,7 +55,7 @@
 	var/list/old_resources = resources ? resources.Copy() : null
 
 	var/list/post_change_callbacks = list()
-	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, null, null, post_change_callbacks)
+	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, null, NONE, post_change_callbacks)
 
 	// Canonical lighting
 	var/datum/static_lighting_object/old_lighting_object = static_lighting_object

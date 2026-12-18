@@ -90,6 +90,8 @@
 		if(primary != held && !istype(primary, /obj/item/grab) && !primary.can_swap_hands(src))
 			return FALSE
 	held_item_slot_selected = slot
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 	for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
 		hand.update_icon()
 	hud_used?.update_gun_actions()

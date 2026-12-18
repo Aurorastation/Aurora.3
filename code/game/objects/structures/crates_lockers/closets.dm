@@ -260,6 +260,7 @@
 	if(climbable)
 		structure_shaken()
 	opened = TRUE
+	update_surface_height()
 	dump_contents()
 	update_content_mass()
 	animate_door(FALSE)
@@ -288,6 +289,7 @@
 	if(store_structure)
 		stored_units += store_structure(stored_units)
 	opened = FALSE
+	update_surface_height()
 	update_contained_overlay_lights()
 	animate_door(TRUE)
 	if(double_doors)

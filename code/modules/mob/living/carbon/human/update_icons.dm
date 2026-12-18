@@ -104,15 +104,16 @@ There are several things that need to be remembered:
 		for(var/entry in overlay)
 			append_overlay_with_plane_siblings(target, entry, plane_sibling_order, H)
 		return
-	target += overlay
-	if(istype(overlay, /image))
-		var/image/I = overlay
-		if(I.generate_mob_emissive_blocker && H)
-			I.ReplacePlaneOverlayBlocker(H)
-		overlay_bundle_order_plane_siblings(I, plane_sibling_order)
-		if(LAZYLEN(I.plane_overlay_siblings))
-			for(var/sibling in I.plane_overlay_siblings)
-				append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H)
+	if(!istype(overlay, /image))
+		target += overlay
+		return
+	var/image/I = overlay
+	if(I.generate_mob_emissive_blocker && H)
+		I.ReplacePlaneOverlayBlocker(H)
+	target += order_worn_overlay(I, plane_sibling_order)
+	if(LAZYLEN(I.plane_overlay_siblings))
+		for(var/sibling in I.plane_overlay_siblings)
+			append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H)
 
 // Updates overlays from overlays_raw.
 /mob/living/carbon/human/update_icon()
@@ -1214,6 +1215,7 @@ There are several things that need to be remembered:
 	hud_used?.update_gun_actions()
 	if (QDELETED(src))
 		return
+	..()
 
 	held_item_overlays = list()
 	// Clear each side once; empty or additional slots must not erase other hands.
