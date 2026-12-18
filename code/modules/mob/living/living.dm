@@ -1021,6 +1021,19 @@ default behaviour is:
 	last_weather = null
 	return ..()
 
+/**
+ * Returns a list of readable stats for the stat panel tab.
+ */
+/mob/living/proc/get_attributes_tab_items()
+	. = list()
+	var/datum/component/attributes/attributes_comp = GetComponent(/datum/component/attributes)
+	if(attributes_comp)
+		. += list(list("<font color=[COLOR_RED]>STR:</font>", "[attributes_comp.get_statistic_text(attributes_comp.strength)]"))
+		. += list(list("<font color=[COLOR_GREEN]>DEX:</font>", "[attributes_comp.get_statistic_text(attributes_comp.dexterity)]"))
+		. += list(list("<font color=[COLOR_ORANGE]>CON:</font>", "[attributes_comp.get_statistic_text(attributes_comp.constitution)]"))
+		. += list(list("<font color=[COLOR_BLUE_GRAY]>INT:</font>", "[attributes_comp.get_statistic_text(attributes_comp.intelligence)]"))
+		. += list(list("<font color=[COLOR_PURPLE_GRAY]>SPD:</font>", "[attributes_comp.get_statistic_text(attributes_comp.speed)]"))
+
 /mob/living/proc/nervous_system_failure()
 	return FALSE
 
