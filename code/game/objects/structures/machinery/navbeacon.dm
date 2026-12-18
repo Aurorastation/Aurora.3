@@ -188,6 +188,7 @@
 	interact(user, 1)
 
 /obj/structure/machinery/navbeacon/attack_hand(var/mob/user)
+	. = ..()
 	if(!user.IsAdvancedToolUser())
 		return 0
 

@@ -447,6 +447,7 @@
 		visible_message(SPAN_DANGER("[src] sparks[target ? " and falls off of \the [target]!" : "!"] It is now completely unusable!"), visible_message_flags = LOCAL_MESSAGE)
 		detach(0)
 		status = STATUS_BROKEN
+		update_health()
 		update_icon()
 		return
 

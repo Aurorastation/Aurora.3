@@ -127,6 +127,19 @@ SUBSYSTEM_DEF(virtualreality)
 
 // Handles saving of the original mob and assigning the new mob
 /datum/controller/subsystem/virtualreality/proc/mind_transfer(var/mob/living/M, var/mob/living/target)
+	// Selection prompts yield. Never overwrite another controller's links when they return.
+	if(QDELETED(M) || QDELETED(target) || M == target)
+		return FALSE
+	if(!M.client || M.stat == DEAD || M.vr_mob || M.old_mob)
+		return FALSE
+	if(target.stat == DEAD || target.client || target.ckey || target.old_mob)
+		to_chat(M, SPAN_WARNING("That remote unit is no longer available."))
+		return FALSE
+	if(isAI(M))
+		var/mob/living/silicon/ai/AI = M
+		if(!AI.can_remote_control())
+			return FALSE
+
 	var/new_ckey = M.ckey
 	target.old_mob = M
 	M.vr_mob = target
@@ -156,6 +169,7 @@ SUBSYSTEM_DEF(virtualreality)
 	target.client.init_verbs()
 	to_chat(target, SPAN_NOTICE("Connection established, system suite active and calibrated."))
 	to_chat(target, SPAN_WARNING("To exit this mode, use the \"Return to Body\" verb in the IC tab."))
+	return TRUE
 
 /mob/living/proc/swap_languages(var/mob/target)
 	target.languages = languages
@@ -222,7 +236,8 @@ SUBSYSTEM_DEF(virtualreality)
 	if(istype(remote_pilot, /mob/living/simple_animal/spiderbot/remote_mech))
 		var/mob/living/simple_animal/spiderbot/remote_mech/mech_pilot = remote_pilot
 		mech_pilot.sync_operator_skills(user)
-	mind_transfer(user, remote_pilot)
+	if(!mind_transfer(user, remote_pilot))
+		return
 	if(remote_pilot.client)
 		remote_pilot.client.screen |= chosen_mech.hud_elements
 
@@ -262,6 +277,8 @@ SUBSYSTEM_DEF(virtualreality)
 	var/list/bound = list()
 
 	for(var/mob/living/silicon/R in bounded[network])
+		if(QDELETED(R) || R.old_mob)
+			continue
 		var/turf/T = get_turf(R)
 		if(!T)
 			continue
@@ -301,5 +318,7 @@ SUBSYSTEM_DEF(virtualreality)
 		H.preEquipOutfit(/obj/outfit/admin/virtual_reality, FALSE)
 		H.equipOutfit(/obj/outfit/admin/virtual_reality, FALSE)
 
-		mind_transfer(user, H)
+		if(!mind_transfer(user, H))
+			qdel(H)
+			return
 		to_chat(H, SPAN_NOTICE("You are now in control of a virtual reality body. Dying will return you to your original body."))

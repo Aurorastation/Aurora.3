@@ -75,6 +75,23 @@
 /mob/living/atom_say_test_listener/on_hear_message(message)
 	messages += message
 
+/datum/unit_test/automated_radio
+	name = "SPEECH: Automated announcers start connected to Common"
+	groups = list("generic", "speech")
+
+/datum/unit_test/automated_radio/start_test()
+	var/obj/item/radio/all_channels/announcer = new
+	var/list/common_radios = SSradio.get_devices(PUB_FREQ, RADIO_CHAT)
+	var/connected = announcer.is_on() && announcer.get_listening() && announcer.radio_connection?.frequency == PUB_FREQ && (announcer in common_radios)
+	// Check the actual startup singleton as well as a newly created announcer.
+	var/global_connected = GLOB.global_announcer.is_on() && GLOB.global_announcer.radio_connection?.frequency == PUB_FREQ && (GLOB.global_announcer in common_radios)
+	qdel(announcer)
+	if(!connected || !global_connected)
+		TEST_FAIL("Automated announcers must retain the Common connection used by arrival broadcasts without being manually switched on.")
+		return FALSE
+	TEST_PASS("New and global automated announcers start ready to transmit on Common.")
+	return TRUE
+
 /datum/unit_test/atom_say
 	name = "SPEECH: Atom delivery, modifiers, language comprehension, and range"
 	groups = list("mob", "speech")
@@ -160,7 +177,8 @@
 		TEST_FAIL("Receiving radios must emit the TG-compatible activity signal with the transmission data")
 	intercom.set_on(FALSE)
 	intercom.ImmediateOverlayUpdate()
-	if(length(intercom.overlays))
+	// An off device still needs its invisible blocker to cover emissives behind it.
+	if(length(intercom.atom_overlay_cache) || !intercom.generic_emissive_blocker || length(intercom.atom_protected_overlay_cache) != 1 || length(intercom.overlays) != 1)
 		TEST_FAIL("An unpowered intercom must show neither screen content nor scanlines")
 	intercom.set_on(TRUE)
 	intercom.on_receive_message(signal.data, intercom.presented_message, list())
@@ -284,15 +302,15 @@
 	fixtures += shortwave
 	shortwave.power_supply.set_power(TRUE)
 	shortwave.ImmediateOverlayUpdate()
-	if(!length(shortwave.overlays) || shortwave.icon_state != initial(shortwave.icon_state))
+	if(!length(shortwave.atom_overlay_cache) || shortwave.icon_state != initial(shortwave.icon_state))
 		TEST_FAIL("A powered shortwave must layer its on appearance over the unchanged off body")
 	shortwave.power_supply.set_power(FALSE)
 	shortwave.ImmediateOverlayUpdate()
-	if(length(shortwave.overlays))
+	if(length(shortwave.atom_overlay_cache) || !shortwave.generic_emissive_blocker || length(shortwave.atom_protected_overlay_cache) != 1 || length(shortwave.overlays) != 1)
 		TEST_FAIL("Turning off a shortwave must remove its powered and emissive overlays")
 	shortwave.power_supply.set_power(TRUE)
 	shortwave.ImmediateOverlayUpdate()
-	if(!length(shortwave.overlays))
+	if(!length(shortwave.atom_overlay_cache))
 		TEST_FAIL("Restoring shortwave power must restore its powered and emissive overlays")
 	if(shortwave.get_radio_overlay("missing-shortwave-art") || intercom.shortwave_overlays)
 		TEST_FAIL("Missing artwork must be optional and intercoms must keep their own appearance handling")

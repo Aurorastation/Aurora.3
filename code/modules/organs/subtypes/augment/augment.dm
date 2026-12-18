@@ -34,6 +34,8 @@
 	var/action_button_icon = "augment"
 	var/activable = FALSE
 	var/bypass_implant = FALSE
+	/// Incapacitation restrictions for activation, independent of the action button checks.
+	var/activation_incapacitation_flags = INCAPACITATION_DEFAULT
 	/// If true, will make parent limb not count as broken, as long as it's not bruised (40%) and not broken (0%)
 	var/supports_limb = FALSE
 
@@ -62,7 +64,11 @@
 			to_chat(owner, SPAN_WARNING("\The [src] is still recharging!"))
 			return FALSE
 
-		if(use_check_and_message(owner))
+		if(use_check_and_message(owner, USE_ALLOW_INCAPACITATED))
+			return FALSE
+
+		if(owner.incapacitated(activation_incapacitation_flags))
+			to_chat(owner, SPAN_NOTICE("You cannot do that in your current state."))
 			return FALSE
 
 		if(is_bruised())
