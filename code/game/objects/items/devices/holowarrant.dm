@@ -184,7 +184,7 @@
 	if(issilicon(user))
 		return
 	var/obj/item/card/id/id_card = user.GetIdCard()
-	if(istype(id_card) && id_card.registered_name && (/datum/access/security::id in id_card.access))
+	if(istype(id_card) && id_card.registered_name && (/datum/access/horizon/security::id in id_card.access))
 		return id_card
 
 /obj/item/holowarrant/proc/set_fine_target(mob/living/carbon/human/target, obj/item/card/id/target_id)
@@ -344,7 +344,7 @@
 		if("add_witness")
 			var/obj/item/card/id/witness_id = user.get_active_hand()
 			if(witness_id == src)
-				witness_id = user.get_inactive_hand()
+				witness_id = user.get_held_type(/obj/item/card/id, offhand_only = TRUE)
 			if(!istype(witness_id))
 				to_chat(user, SPAN_WARNING("Hold the witness's registered ID in your other hand."))
 				return TRUE
@@ -386,7 +386,7 @@
 		if("add_evidence")
 			var/obj/item/evidence_item = user.get_active_hand()
 			if(evidence_item == src)
-				evidence_item = user.get_inactive_hand()
+				evidence_item = user.get_held_type(/obj/item, offhand_only = TRUE)
 			if(!istype(evidence_item) || evidence_item == src)
 				to_chat(user, SPAN_WARNING("Hold the evidence item in your other hand."))
 				return TRUE

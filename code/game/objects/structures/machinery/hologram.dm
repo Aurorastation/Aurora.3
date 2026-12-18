@@ -105,6 +105,7 @@ Possible to do for anyone motivated enough:
 		set_light(0)
 
 /obj/structure/machinery/hologram/holopad/attack_hand(var/mob/user)
+	. = ..()
 	if(user.Adjacent(src))
 		user.visible_message("<b>[user]</b> presses their foot down on \the [src]'s easy-select multi-function button.", SPAN_NOTICE("You press your foot down on \the [src]'s easy-select multi-function button."))
 	if(incoming_connection)
@@ -144,7 +145,7 @@ Possible to do for anyone motivated enough:
 
 /obj/structure/machinery/hologram/holopad/proc/has_command_auth(var/mob/user)
 	var/obj/item/card/id/I = user.GetIdCard()
-	if(I && (/datum/access/heads::id in I.access) || I && (/datum/access/lawyer::id in I.access))
+	if(I && (/datum/access/horizon/heads::id in I.access) || I && (/datum/access/horizon/lawyer::id in I.access))
 		return TRUE
 	return FALSE
 

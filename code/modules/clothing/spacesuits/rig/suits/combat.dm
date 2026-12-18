@@ -203,7 +203,7 @@
 	allowed_module_types = MODULE_GENERAL | MODULE_LIGHT_COMBAT | MODULE_HEAVY_COMBAT | MODULE_SPECIAL | MODULE_MEDICAL | MODULE_UTILITY
 
 /obj/item/rig/retro/equipped
-	req_one_access = list(/datum/access/tcaf::id)
+	req_one_access = list(/datum/access/centcomm/tcaf::id)
 	initial_modules = list(
 		/obj/item/rig_module/actuators,
 		/obj/item/rig_module/device/drill,
@@ -244,7 +244,7 @@
 	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC, BODYTYPE_SKRELL, BODYTYPE_TAJARA)
 
 /obj/item/rig/gunslinger/equipped
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 
 	initial_modules = list(
 		/obj/item/rig_module/vision/thermal,
@@ -253,7 +253,7 @@
 		)
 
 /obj/item/rig/gunslinger/equipped/ert
-	req_access = list(/datum/access/distress::id)
+	req_access = list(/datum/access/centcomm/distress::id)
 
 /obj/item/rig/gunslinger/ninja
 
@@ -297,7 +297,7 @@
 	species_restricted = list(BODYTYPE_HUMAN)
 
 /obj/item/rig/strike/equipped
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 
 	initial_modules = list(
 		/obj/item/rig_module/fabricator/energy_net,
@@ -310,7 +310,7 @@
 		)
 
 /obj/item/rig/strike/distress
-	req_access = list(/datum/access/distress::id)
+	req_access = list(/datum/access/centcomm/distress::id)
 
 	initial_modules = list(
 		/obj/item/rig_module/fabricator/energy_net,
@@ -369,7 +369,7 @@
 	max_heat_protection_temperature = FIRE_HELMET_MAX_HEAT_PROTECTION_TEMPERATURE + 10000
 
 /obj/item/rig/elyran/equipped
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 
 	initial_modules = list(
 		/obj/item/rig_module/ai_container,
@@ -377,7 +377,7 @@
 		)
 
 /obj/item/rig/elyran/ninja
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 
 	initial_modules = list(
 		/obj/item/rig_module/ai_container,
@@ -644,6 +644,7 @@
 		+ "Nowadays, they see extensive use in high-risk cargo vessels, with specialists directly attached to Zavodskoi VIPs, and joint operations with the Stellar Corporate Conglomerate."
 	icon = 'icons/obj/item/clothing/rig/zavodheavy.dmi'
 	icon_state = "zavod_heavy"
+	worn_emissives_require_power = TRUE
 	icon_supported_species_tags = null
 	suit_type = "reaper hardsuit"
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/gun,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/melee/energy/sword,/obj/item/handcuffs)
@@ -680,7 +681,7 @@
 	if(slot != slot_wear_suit_str)
 		return I
 
-	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back)
+	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back_str)
 	if(!istype(rigcontroller, /obj/item/rig) || rigcontroller.offline)
 		// Turn off the suit lights
 		if (lights_active)
@@ -693,23 +694,8 @@
 		set_light_on(TRUE)
 		lights_active = TRUE
 
-	var/image/emissive_overlay = emissive_appearance(mob_icon, "zavod_heavy_sealed_su-emissive")
-	I.AddOverlays(emissive_overlay)
 	return I
 
 /obj/item/clothing/head/helmet/space/rig/combat/zavod_heavy
 	light_overlay = "helmet_light"
 	light_color = "#ff0800"
-
-/obj/item/clothing/head/helmet/space/rig/combat/zavod_heavy/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
-	if(slot != slot_head_str)
-		return I
-
-	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back)
-	if(!istype(rigcontroller, /obj/item/rig) || rigcontroller.offline)
-		return I
-
-	var/image/emissive_overlay = emissive_appearance(mob_icon, "zavod_heavy_sealed_he-emissive")
-	I.AddOverlays(emissive_overlay)
-	return I

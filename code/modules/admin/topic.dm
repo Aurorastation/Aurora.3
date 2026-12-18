@@ -634,8 +634,8 @@
 
 		if(istype(M, /mob/living/carbon/human))
 			var/mob/living/carbon/human/observer = M
-			observer.equip_to_slot_or_del(new /obj/item/clothing/under/suit_jacket(observer), slot_w_uniform)
-			observer.equip_to_slot_or_del(new /obj/item/clothing/shoes/sneakers/black(observer), slot_shoes)
+			observer.equip_to_slot_or_del(new /obj/item/clothing/under/suit_jacket(observer), slot_w_uniform_str)
+			observer.equip_to_slot_or_del(new /obj/item/clothing/shoes/sneakers/black(observer), slot_shoes_str)
 		M.Paralyse(5)
 		sleep(5)
 		M.forceMove(pick(GLOB.tdomeobserve))
@@ -846,17 +846,8 @@
 			to_chat(usr, "This can only be used on instances of type /mob/living/carbon/human")
 			return
 
-		H.equip_to_slot_or_del( new /obj/item/reagent_containers/food/snacks/cookie(H), slot_l_hand )
-		if(!(istype(H.l_hand,/obj/item/reagent_containers/food/snacks/cookie)))
-			H.equip_to_slot_or_del( new /obj/item/reagent_containers/food/snacks/cookie(H), slot_r_hand )
-			if(!(istype(H.r_hand,/obj/item/reagent_containers/food/snacks/cookie)))
-				log_admin("[key_name(H)] has their hands full, so they did not receive their cookie, spawned by [key_name(src.owner)].")
-				message_admins("[key_name(H)] has their hands full, so they did not receive their cookie, spawned by [key_name(src.owner)].")
-				return
-			else
-				H.update_inv_r_hand()//To ensure the icon appears in the HUD
-		else
-			H.update_inv_l_hand()
+		H.put_in_hands_or_del(new /obj/item/reagent_containers/food/snacks/cookie(H))
+
 		log_admin("[key_name(H)] got their cookie, spawned by [key_name(src.owner)]")
 		message_admins("[key_name(H)] got their cookie, spawned by [key_name(src.owner)]")
 		feedback_inc("admin_cookies_spawned",1)
@@ -1485,20 +1476,14 @@
 
 			show_player_panel(M)
 
-	else if(href_list["setskill"])
+	else if(href_list["skills_menu"])
 		if(check_rights(R_SPAWN))
-			var/mob/M = locate(href_list["setskill"])
-			var/singleton/skill/skill = GET_SINGLETON(text2path(href_list["skill"]))
-			var/skill_level = text2num(href_list["skill_level"])
-			if(!istype(M) || !istype(skill) || !(skill_level in skill.skill_level_descriptions))
+			var/mob/living/carbon/human/H = locate(href_list["skills_menu"])
+			if(!ishuman(H))
+				to_chat(usr, SPAN_WARNING("Skills menu can only be opened for humanoids."))
 				return
-
-			var/datum/component/skill/skill_component = M.GetComponent(skill.component_type)
-			if(skill_component)
-				qdel(skill_component)
-			skill.on_spawn(M, skill_level)
-
-			show_player_panel(M)
+			var/datum/tgui_module/skills_menu/menu = new(H, null, admin_edit = TRUE, choose_education = TRUE)
+			menu.ui_interact(usr)
 
 	// player info stuff
 

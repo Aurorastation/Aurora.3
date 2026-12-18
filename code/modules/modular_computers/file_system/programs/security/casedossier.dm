@@ -12,8 +12,8 @@
 	requires_ntnet = TRUE
 	available_on_ntnet = TRUE
 	// Security officers and wardens are allowed to download the program, but not edit it
-	required_access_download = /datum/access/security::id
-	required_access_run = /datum/access/security::id
+	required_access_download = /datum/access/horizon/security::id
+	required_access_run = /datum/access/horizon/security::id
 	usage_flags = PROGRAM_ALL_REGULAR | PROGRAM_STATIONBOUND
 	tgui_id = "Casedossier"
 
@@ -38,7 +38,7 @@
 	if(!I)
 		return FALSE
 
-	return (/datum/access/forensics_lockers::id in I.access)
+	return (/datum/access/horizon/forensics_lockers::id in I.access)
 
 /datum/computer_file/program/case_dossier/ui_data(mob/user)
 	var/list/data = list()
@@ -146,21 +146,21 @@
 
 		if("scan_evidence")
 			if(open_case)
-				open_case.scan_held_evidence(usr, usr.get_type_in_hands(/obj/item))
+				open_case.scan_held_evidence(usr, usr.get_held_type(/obj/item))
 			else
 				to_chat(usr, SPAN_NOTICE("No open case selected."))
 			return TRUE
 
 		if("scan_photo")
 			if(open_case)
-				open_case.scan_held_photo(usr, usr.get_type_in_hands(/obj/item))
+				open_case.scan_held_photo(usr, usr.get_held_type(/obj/item))
 			else
 				to_chat(usr, SPAN_NOTICE("No open case selected."))
 			return TRUE
 
 		if("scan_report")
 			if(open_case)
-				open_case.scan_held_report(usr, usr.get_type_in_hands(/obj/item))
+				open_case.scan_held_report(usr, usr.get_held_type(/obj/item))
 			else
 				to_chat(usr, SPAN_NOTICE("No open case selected."))
 			return TRUE

@@ -29,8 +29,8 @@
 	action_button_name = "Wield two-handed weapon"
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_twohanded.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_twohanded.dmi'
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_twohanded.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_twohanded.dmi'
 		)
 	drop_sound = 'sound/items/drop/sword.ogg'
 	pickup_sound = SFX_PICKUP_SWORD
@@ -44,7 +44,11 @@
 	if(src.wield_sound)
 		playsound(src.loc, wield_sound, 25, 1)
 
+/obj/item/material/twohanded/on_support_lost()
+	unwield()
+
 /obj/item/material/twohanded/proc/unwield()
+	release_support_hand()
 	wielded = 0
 	force = force_unwielded
 	name = "[base_name]"
@@ -67,31 +71,15 @@
 	. = ..()
 	update_icon()
 
-/obj/item/material/twohanded/mob_can_equip(var/mob/user, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
-	if(!is_overlay_check)
-		if(wielded)
-			unwield()
-			var/obj/item/material/twohanded/offhand/O = user.get_inactive_hand()
-			if(istype(O))
-				O.unwield()
-	return ..()
-
 /obj/item/material/twohanded/can_swap_hands(mob/user)
 	if(wielded)
 		unwield()
-		var/obj/item/material/twohanded/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
 	return ..()
 
 /obj/item/material/twohanded/dropped(mob/user)
 	. = ..()
 	//handles unwielding a twohanded weapon when dropped as well as clearing up the offhand
-	if(user)
-		var/obj/item/material/twohanded/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
-	return	unwield()
+	return unwield()
 
 //Allow a small chance of parrying melee attacks when wielded - maybe generalize this to other weapons someday
 /obj/item/material/twohanded/handle_shield(mob/user, var/on_back, var/damage, atom/damage_source = null, mob/attacker = null, var/def_zone = null, var/attack_text = "the attack")
@@ -121,7 +109,7 @@
 	else
 		return
 
-	if(!istype(user.get_active_hand(), src))
+	if(user.get_active_hand() != src)
 		to_chat(user, SPAN_WARNING("You need to be holding the [name] in your active hand."))
 		return
 
@@ -129,30 +117,16 @@
 		unwield()
 		to_chat(user, SPAN_NOTICE("You are now carrying the [name] with one hand."))
 
-		var/obj/item/material/twohanded/offhand/O = user.get_inactive_hand()
-		if(O && istype(O))
-			user.u_equip(O)
-			O.unwield()
-
 	else //Trying to wield it
-		var/obj/item/offhand_item = user.get_inactive_hand()
-		if(offhand_item)
-			user.unEquip(offhand_item, FALSE, user.loc)
-		if(user.get_inactive_hand())
-			to_chat(user, SPAN_WARNING("You need your other hand to be empty."))
+		if(!reserve_support_hand(user))
+			to_chat(user, SPAN_WARNING("You need a free hand to wield this."))
 			return
 		wield()
 		to_chat(user, SPAN_NOTICE("You grip the [base_name] with both hands."))
 
-		var/obj/item/material/twohanded/offhand/O = new /obj/item/material/twohanded/offhand(user) ////Let's reserve his other hand~
-		O.name = "[base_name] - offhand"
-		O.desc = "Your second grip on the [base_name]."
-		user.put_in_inactive_hand(O)
-
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 	return
 
@@ -167,33 +141,9 @@
 
 	attack_self(usr)
 
-///////////OFFHAND///////////////
+// Retain the old path for compatibility; ownership now lives in the shared reservation.
 /obj/item/material/twohanded/offhand
-	w_class = WEIGHT_CLASS_HUGE
-	icon_state = "offhand"
-	name = "offhand"
-	default_material = MATERIAL_STEEL
-	drop_sound = null
-	pickup_sound = null
-	equip_sound = null
-	use_material_sound = FALSE
-
-/obj/item/material/twohanded/offhand/unwield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/material/twohanded/offhand/wield()
-	if (ismob(loc))
-		var/mob/living/our_mob = loc
-		our_mob.remove_from_mob(src)
-
-	qdel(src)
-
-/obj/item/material/twohanded/offhand/update_icon()
-	return
+	parent_type = /obj/item/offhand
 
 /*
  * Fireaxe
@@ -350,6 +300,7 @@
 	anchored = 1
 
 /obj/structure/headspear/attack_hand(mob/living/user)
+	. = ..()
 	user.visible_message(SPAN_WARNING("[user] kicks over \the [src]!"), SPAN_DANGER("You kick down \the [src]!"))
 	new /obj/item/material/twohanded/spear(user.loc, material)
 	for(var/obj/item/organ/external/head/H in src)
@@ -486,9 +437,6 @@
 		playsound(loc, 'sound/weapons/saw/chainsawloop2.ogg', 25, 0, 30)
 		if(prob(75))
 			spark(src, 3, GLOB.alldirs)
-			if(prob(25) && isliving(loc))
-				if(loc.flash_act())
-					to_chat(loc, SPAN_DANGER("Some stray sparks fly into your eyes!"))
 	else
 		playsound(loc, 'sound/weapons/saw/chainsawloop1.ogg', 25, 0, 30)
 

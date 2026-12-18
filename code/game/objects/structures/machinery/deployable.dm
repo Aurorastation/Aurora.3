@@ -54,22 +54,22 @@ Deployable Kits
 
 /obj/structure/blocker/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_HAMMER && user.a_intent != I_HURT)
-		var/obj/item/I = usr.get_inactive_hand()
-		if(I && istype(I, /obj/item/stack))
-			var/obj/item/stack/D = I
-			if(D.get_material() != material)
-				to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
-				return ..()
-			if(health < maxhealth)
-				if(D.get_amount() < 1)
+		for(var/obj/item/I in user.get_inactive_held_items())
+			if(I && istype(I, /obj/item/stack))
+				var/obj/item/stack/D = I
+				if(D.get_material() != material)
 					to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
-					return TRUE
-				user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
-				if(I.use_tool(src, user, 20, volume = 50) && health < maxhealth)
-					if(D.use(1))
-						set_health(maxhealth)
-						visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
-			return TRUE
+					return ..()
+				if(health < maxhealth)
+					if(D.get_amount() < 1)
+						to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
+						return TRUE
+					user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
+					if(I.use_tool(src, user, 20, volume = 50) && health < maxhealth)
+						if(D.use(1))
+							set_health(maxhealth)
+							visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+				return TRUE
 	else
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		shake_animation()
@@ -128,7 +128,7 @@ Deployable Kits
 	name = "deployable"
 	desc = "deployable"
 	icon = 'icons/obj/objects.dmi'
-	req_access = list(/datum/access/security::id)//I'm changing this until these are properly tested./N
+	req_access = list(/datum/access/horizon/security::id)//I'm changing this until these are properly tested./N
 
 /obj/structure/machinery/deployable/barrier
 	name = "deployable barrier"
@@ -139,7 +139,7 @@ Deployable Kits
 	icon_state = "barrier"
 	maxhealth = OBJECT_HEALTH_LOW
 	var/locked = 0.0
-//	req_access = list(/datum/access/maint_tunnels::id)
+//	req_access = list(/datum/access/horizon/maint_tunnels::id)
 
 /obj/structure/machinery/deployable/barrier/New()
 	..()
@@ -169,13 +169,13 @@ Deployable Kits
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			src.health = src.maxhealth
 			src.emagged = 0
-			src.req_access = list(/datum/access/security::id)
+			src.req_access = list(/datum/access/horizon/security::id)
 			visible_message(SPAN_WARNING("[user] repairs \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			return
 		else if (src.emagged > 0)
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			src.emagged = 0
-			src.req_access = list(/datum/access/security::id)
+			src.req_access = list(/datum/access/horizon/security::id)
 			visible_message(SPAN_WARNING("[user] repairs \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			return
 		return
@@ -254,7 +254,7 @@ Deployable Kits
 	desc = "A deployable barrier, bearing the marks of the Tau Ceti Armed Forces. Swipe your ID card to lock/unlock it."
 	icon_state = "barrier_legion"
 	req_access = null
-	req_one_access = list(/datum/access/tcaf::id)
+	req_one_access = list(/datum/access/centcomm/tcaf::id)
 
 /obj/item/deployable_kit
 	name = "Emergency Floodlight Kit"

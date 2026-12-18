@@ -15,13 +15,15 @@
 	vessel_mass = 70000
 	burn_delay = 2 SECONDS
 	base = TRUE
+	var/obj/effect/overmap/visitable/sector/tethered_sector
+	var/datum/beam/tether_beam
 
 	scanimage = "horizon.png"
 	designer = "Stellar Corporate Conglomerate, Vickers Shipwright Dock - Valkyrie"
 	volume = "97 meters length, 161 meters beam/width, 48 meters vertical height"
 	drive = "First-Gen Warp Capable, Hybrid Phoron Bluespace Drive"
 	propulsion = "Superheated Composite Gas Thrust"
-	weapons = "Two extruding naval ballistic weapon mounts, unidentifiable spinal artillery mount"
+	weapons = "Starboard gunnery wing, empty port artillery hardpoint"
 	sizeclass = "Venator Class Cruiser"
 	shiptype = "Prototype exploration and survey vessel"
 
@@ -60,6 +62,32 @@
 	skybox_image.pixel_y = rand(128,256)
 	return skybox_image
 
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/connect_sector_tether(obj/effect/overmap/visitable/sector/connected_sector, obj/structure/machinery/asteroid_tether_beacon/beacon)
+	if(!connected_sector)
+		return FALSE
+
+	if(tethered_sector)
+		return FALSE
+
+	if(!beacon)
+		beacon = connected_sector.tether_beacon
+	return connected_sector.connect_tether(src, beacon)
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/announce_sector_tether_loss(obj/effect/overmap/visitable/sector/sector, reason)
+	GLOB.global_announcer.autosay("Gravitational tether to [sector.name] disengaged: [reason]. Last sector overmap position: ([sector.x], [sector.y]).", "Gravitational Tether Oversight", "Operations")
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/disconnect_sector_tether()
+	if(!tethered_sector)
+		return FALSE
+
+	return tethered_sector.disconnect_tether()
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/Destroy()
+	if(tethered_sector)
+		tethered_sector.disconnect_tether("Horizon no longer available")
+
+	. = ..()
+
 //
 // ------------------------------------------- intrepid
 //
@@ -93,7 +121,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/intrepid
 	name = "\improper Intrepid control console"
 	shuttle_tag = "Intrepid"
-	req_access = list(/datum/access/intrepid::id)
+	req_access = list(/datum/access/horizon/intrepid::id)
 	icon_state = "computer"
 	icon_screen = "helm"
 	icon_keyboard = null
@@ -132,7 +160,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/mining_shuttle
 	name = "\improper Spark control console"
 	shuttle_tag = "Spark"
-	req_access = list(/datum/access/mining::id)
+	req_access = list(/datum/access/horizon/mining::id)
 	density = 0
 	icon = 'icons/obj/cockpit_console.dmi'
 	icon_state = "right"
@@ -174,7 +202,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/canary
 	name = "\improper Canary control console"
 	shuttle_tag = "Canary"
-	req_access = list(/datum/access/intrepid::id)
+	req_access = list(/datum/access/horizon/intrepid::id)
 	density = 0
 	icon = 'icons/obj/cockpit_console.dmi'
 	icon_state = "right"
@@ -185,7 +213,7 @@
 /obj/structure/machinery/computer/shuttle_control/explore/canary/left
 	name = "\improper Canary control console"
 	shuttle_tag = "Canary"
-	req_access = list(/datum/access/intrepid::id)
+	req_access = list(/datum/access/horizon/intrepid::id)
 	density = 0
 	icon = 'icons/obj/cockpit_console.dmi'
 	icon_state = "left"
@@ -230,4 +258,4 @@
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/quark
 	name = "\improper Quark control console"
 	shuttle_tag = "Quark"
-	req_access = list(/datum/access/xenoarch::id, /datum/access/research::id)
+	req_access = list(/datum/access/horizon/xenoarch::id, /datum/access/horizon/research::id)

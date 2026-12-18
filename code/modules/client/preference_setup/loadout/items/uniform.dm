@@ -2,8 +2,7 @@
 /datum/gear/uniform
 	display_name = "kilt"
 	path = /obj/item/clothing/under/kilt
-	slot = slot_w_uniform
-	sort_category = "Uniforms and Casual Dress"
+	slot = slot_w_uniform_str
 
 /datum/gear/uniform/New()
 	..()
