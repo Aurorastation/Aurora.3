@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Added a printable hardsuit parking module, preinstalled on industrial RIGs. Park a suit upright and drag yourself onto it to climb back in."
