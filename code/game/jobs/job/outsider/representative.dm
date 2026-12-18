@@ -33,6 +33,12 @@
 	outfit = /obj/outfit/job/journalist
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 /obj/outfit/job/journalist
 	name = "Corporate Reporter"
 	jobtype = /datum/job/journalist
@@ -102,6 +108,12 @@
 		)
 	outfit = /obj/outfit/job/representative
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 	aide_job = "Corporate Aide"
 
@@ -243,6 +255,13 @@
 	job_access = list(/datum/access/horizon/consular::id)
 	outfit = /obj/outfit/job/representative/consular
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 	blacklisted_citizenship = list(CITIZENSHIP_ERIDANI, CITIZENSHIP_ELYRA_NCP, CITIZENSHIP_NONE, CITIZENSHIP_FREE_COUNCIL)
 
 	aide_job = "Diplomatic Aide"
@@ -353,6 +372,12 @@
 	blacklisted_citizenship = ALL_CITIZENSHIPS //removed based on consular citizensihp
 	check_citizenship_in_preferences = FALSE
 
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+
 	alt_titles = list("Civil Service Aide")
 	alt_citizenships = list(
 		"Diplomatic Aide" = list("Sol Alliance", "Coalition of Colonies", "Republic of Elyra", "Elyran Non-Citizen Person", "Eridani Federation", "Empire of Dominia", "Karszekani Moghes", "Nralakk Federation", "The Consortium of Hieroaetheria", "The Union of Gla'orr", "The Eternal Republic of The Ekane", "People's Republic of Adhomai", "Democratic People's Republic of Adhomai", "New Kingdom of Adhomai", "Free Tajaran Council", "Zo'ra Hive", "K'lax Hive", "C'thur Hive", "Undercover Lii'kenka", "None", "Golden Deep", "Ecclesiastical Authority of Axiom"),
@@ -406,6 +431,12 @@
 	blacklisted_citizenship = ALL_CITIZENSHIPS //removed based on consular citizensihp
 	check_citizenship_in_preferences = FALSE
 
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 	alt_titles = list("Civil Service Bodyguard")
 	alt_citizenships = list(
 		"Diplomatic Bodyguard" = list("Sol Alliance", "Coalition of Colonies", "Republic of Elyra", "Elyran Non-Citizen Person", "Eridani Federation", "Empire of Dominia", "Karszekani Moghes", "Nralakk Federation", "The Consortium of Hieroaetheria", "The Union of Gla'orr", "The Eternal Republic of The Ekane", "People's Republic of Adhomai", "Democratic People's Republic of Adhomai", "New Kingdom of Adhomai", "Free Tajaran Council", "Zo'ra Hive", "K'lax Hive", "C'thur Hive", "Undercover Lii'kenka", "None", "Golden Deep", "Ecclesiastical Authority of Axiom"),
@@ -456,6 +487,12 @@
 
 	job_access = list(/datum/access/horizon/lawyer::id)
 	outfit = /obj/outfit/job/corporate_aide
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/corporate_aide
 	name = "NanoTrasen Corporate Aide"

@@ -30,10 +30,7 @@
 	//Check if we're on fire
 	handle_fire(seconds_per_tick, environment)
 
-	update_pulling()
-
-	for(var/obj/item/grab/G in src)
-		INVOKE_ASYNC(G, TYPE_PROC_REF(/datum, process))
+	process_grabs()
 
 	handle_actions()
 
@@ -60,11 +57,6 @@
 
 /mob/living/proc/handle_random_events()
 	return
-
-/mob/living/proc/update_pulling()
-	if(pulling)
-		if(incapacitated())
-			stop_pulling()
 
 //This updates the health and status of the mob (conscious, unconscious, dead)
 /mob/living/proc/handle_regular_status_updates(seconds_per_tick)
@@ -172,7 +164,7 @@
 
 	var/list/vision = get_accumulated_vision_handlers()
 	set_sight(sight | vision[1])
-	set_see_invisible(max(vision[2], see_invisible))
+	set_see_invisible(max(vision[2], get_base_see_invisible()))
 	sync_lighting_plane_alpha()
 
 /mob/living/proc/update_living_sight()
@@ -183,7 +175,7 @@
 		set_sight_flags &= ~BLIND
 
 	set_sight(set_sight_flags)
-	set_see_invisible(see_invisible)
+	set_see_invisible(get_base_see_invisible())
 
 /mob/living/proc/update_dead_sight()
 	set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)

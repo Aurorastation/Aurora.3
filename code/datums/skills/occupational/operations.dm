@@ -1,6 +1,6 @@
 /singleton/skill/robotics
 	name = "Robotics"
-	description = "Governs the user's ability to perform surgical procedures on synthetics, as well as the complexity of what procedures can be performed. " \
+	description = "\[PHYSICAL & MENTAL SKILL\] Governs the user's ability to perform surgical procedures on synthetics, as well as the complexity of what procedures can be performed. " \
 		+ "A low rank in this skill causes surgery procedures to have a significantly higher chance to fail, while high ranks improve surgical chances. " \
 		+ "The more advanced a surgery is, the greater the penalties will be from attempting it unskilled. " \
 		+ "Having high ranks in this skill can also help offset the penalties from using non-ideal tools in surgery. " \
@@ -9,6 +9,7 @@
 	uneducated_skill_cap = SKILL_LEVEL_FAMILIAR
 	category =  /singleton/skill_category/occupational
 	subcategory = SKILL_SUBCATEGORY_OPERATIONS
+	skill_flags = SKILL_FLAG_PHYSICAL | SKILL_FLAG_MENTAL // Robotics experience is know-how and physical efficiency for surgeries
 	component_type = ROBOTICS_SKILL_COMPONENT
 	required = TRUE
 	skill_level_descriptions = alist(
@@ -53,7 +54,7 @@
 
 /singleton/skill/pilot_spacecraft
 	name = "Pilot: Spacecraft"
-	description = "Governs the user's ability to pilot spacecraft of any size, and is required to do so in the first place."
+	description = "\[MENTAL SKILL\] Governs the user's ability to pilot spacecraft of any size, and is required to do so in the first place."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_TRAINED
 	category =  /singleton/skill_category/occupational
@@ -102,7 +103,7 @@
 
 /singleton/skill/pilot_mechs
 	name = "Pilot: Exosuits"
-	description = "Governs the user's ability to maneuver mechs, operate their weapons, and protect the cockpit with evasive torso twists. " \
+	description = "\[MENTAL SKILL\] Governs the user's ability to maneuver mechs, operate their weapons, and protect the cockpit with evasive torso twists. " \
 		+ "Higher ranks improve maneuvering, melee damage, melee attack speed, and the chance to divert incoming pilot hits onto the mech. " \
 		+ "Torso twists require a conscious pilot and a responsive mech, and cannot protect against environmental effects."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
@@ -134,17 +135,18 @@
 	name = "Conditioning"
 	/// Alternate displayed name when configuring an IPC character.
 	var/ipc_name = "High-Torque Servos"
-	description = "Governs a character's ability to pick up, drag, and throw heavy objects, particularly crates, people, ammunition, and machinery components. " \
+	description = "\[PHYSICAL SKILL\] Governs a character's ability to pick up, drag, and throw heavy objects, particularly crates, people, ammunition, and machinery components. " \
 		+ "By default, most characters can comfortably lift or drag 1.25x their body weight without penalty. " \
 		+ "This includes determining how heavy a character you can fireman carry, and with how much slowdown. "
 	/// Alternate general description displayed when configuring an IPC character.
-	var/ipc_description = "Represents high-torque actuator and hydraulic calibration in a synthetic's chassis, governing its ability to pick up, drag, and throw heavy objects such as crates, people, ammunition, and machinery components. " \
+	var/ipc_description = "\[PHYSICAL SKILL\] Represents high-torque actuator and hydraulic calibration in a synthetic's chassis, governing its ability to pick up, drag, and throw heavy objects such as crates, people, ammunition, and machinery components. " \
 		+ "By default, most characters can comfortably lift or drag 1.25x their chassis weight without penalty. " \
 		+ "This includes determining how heavy a character you can fireman carry, and with how much slowdown."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_PROFESSIONAL
 	category =  /singleton/skill_category/occupational
 	subcategory = SKILL_SUBCATEGORY_OPERATIONS
+	skill_flags = SKILL_FLAG_PHYSICAL
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have no modifiers from your Conditioning.",
 		SKILL_LEVEL_FAMILIAR = "Your maximum Lift Capacity is increased by 25%, you climb 15% faster, and you have a 20% chance to catch yourself during sudden shuttle acceleration when something is within reach.",

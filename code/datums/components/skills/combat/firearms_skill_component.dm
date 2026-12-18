@@ -33,6 +33,8 @@
 	/// +10m for Unskilled, +5 per rank
 	var/warmup_end
 	var/warmup_tier
+	/// Set TRUE when reaching warmup tier 2 to prevent spam w/ high firing rate guns like thermal drills. Resets on warmup end.
+	var/refresh_notified = FALSE
 	/// Slightly less than a Familiar Leadership buff
 	var/morale_value = 3
 	/// Snap-Shot tracking (Professional: 5s running on Harm intent, 45s cooldown).
@@ -218,17 +220,17 @@
 
 			if(skill_level < SKILL_LEVEL_TRAINED || skill_level >= SKILL_LEVEL_PROFESSIONAL)
 				to_chat(shooter, SPAN_NOTICE("You feel you'll be more accurate now after warming up."))
-			if(morale_comp)
+			if(morale_comp && !refresh_notified)
 				to_chat(shooter, "[SPAN_GOOD("You have refreshed your morale modifier from further firing:")]" \
 				+ "\n\t - worth [morale_value + skill_level] points" \
 				+ "\n\t - remaining duration: [minutes] minutes"
 				)
 
-			if(skill_level >= SKILL_LEVEL_PROFESSIONAL)
-				to_chat(shooter, "\t - a [accuracy_boost_chance]% chance of firing a shot with boosted accuracy, equal to being a tile closer, for the while.")
-			else
-				if(skill_level < SKILL_LEVEL_TRAINED)
-					to_chat(shooter, "\t - a [accuracy_boost_chance]% chance of firing a shot without skill penalties for the while.")
+			if(skill_level >= SKILL_LEVEL_PROFESSIONAL && !refresh_notified)
+				to_chat(shooter, "\t - a <B>[accuracy_boost_chance]%</B> chance of firing a shot with boosted accuracy, equal to being a tile closer, for the while.")
+			else if(skill_level < SKILL_LEVEL_TRAINED && !refresh_notified)
+				to_chat(shooter, "\t - a <B>[accuracy_boost_chance]%</B> chance of firing a shot without skill penalties for the while.")
+			refresh_notified = TRUE
 
 			shooter.balloon_alert(shooter, "WARMED UP!")
 		else
@@ -238,10 +240,10 @@
 			+ "\n\t - remaining duration: [minutes] minutes"
 			)
 			if(skill_level >= SKILL_LEVEL_PROFESSIONAL)
-				to_chat(shooter, "\t - [accuracy_boost_chance]% chance of firing a shot with boosted accuracy, equal to being a tile closer, for the while.")
+				to_chat(shooter, "\t - <B>[accuracy_boost_chance]%</B> chance of firing a shot with boosted accuracy, equal to being a tile closer, for the while.")
 			else
 				if(skill_level < SKILL_LEVEL_TRAINED)
-					to_chat(shooter, "\t - [accuracy_boost_chance]% chance of firing a shot without skill penalties for the while.")
+					to_chat(shooter, "\t - <B>[accuracy_boost_chance]%</B> chance of firing a shot without skill penalties for the while.")
 				to_chat(shooter, SPAN_NOTICE("You feel you've gotten the hang of this for a while."))
 			shooter.balloon_alert(shooter, "Warmed up!")
 		count_to_warmup = 0
@@ -301,6 +303,7 @@
 		warmup_tier = 0
 		warmup_end = null
 		accuracy_boost_chance = 55
+		refresh_notified = FALSE
 		to_chat(shooter, SPAN_WARNING("You feel your aim has wavered without practice."))
 
 	if((warmup_tier == 1 && prob(55)) || (warmup_tier == 2 && prob(65))) // Last to go as its effect is least common, & unpredictable

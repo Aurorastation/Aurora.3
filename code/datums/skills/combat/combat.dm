@@ -14,7 +14,7 @@
 																																				*/
 /singleton/skill/melee_combat
 	name = "Melee Combat"
-	description = "Melee Combat represents your training in close-quarters fighting, both unarmed and with melee weapons. " \
+	description = "\[PHYSICAL SKILL\] Melee Combat represents your training in close-quarters fighting, both unarmed and with melee weapons. " \
 		+ "Higher ranks improve your unarmed accuracy, defense, and disarm resistance, unlock weapon parries and disarming strikes, and increase melee weapon damage."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	skill_level_descriptions = alist(
@@ -44,15 +44,17 @@
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_MELEE
 	required = TRUE
+	skill_flags = SKILL_FLAG_PHYSICAL
 	component_type = MELEE_COMBAT_SKILL_COMPONENT
 
 /singleton/skill/firearms
 	name = "Firearms"
-	description = "Firearms represents your training in using all forms of ranged weapons. Having a high rank in in this skill provides bonuses to accuracy when shooting."
+	description = "\[PHYSICAL SKILL\] Firearms represents your training in using all forms of ranged weapons. Having a high rank in in this skill provides bonuses to accuracy when shooting."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_RANGED
 	required = TRUE
+	skill_flags = SKILL_FLAG_PHYSICAL // Steadiness and accuracy are mostly about your physical form handling a gun
 	component_type = FIREARMS_SKILL_COMPONENT
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have little-to-no knowledge of how firearms work at all, getting unsteadied and inaccurate quickly.<br>" \
@@ -79,7 +81,7 @@
 
 /singleton/skill/leadership
 	name = "Leadership"
-	description = "Leadership represents a characters skill with inspiring others. Having ranks in this skill grants access to the \"Deliver Speech\" action. Which can be used to give a morale modifier either in an area, or to a single person. " \
+	description = "\[MENTAL SKILL\] Leadership represents a characters skill with inspiring others. Having ranks in this skill grants access to the \"Deliver Speech\" action. Which can be used to give a morale modifier either in an area, or to a single person. " \
 		+ "Additional ranks increase the morale modifier provided."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/combat
@@ -106,15 +108,16 @@
 	name = "Tenacity"
 	/// Alternate displayed name when configuring an IPC character.
 	var/ipc_name = "Fault-Tolerant Architecture"
-	description = "Tenacity represents a character's \"Will to Live\". It affects a character's ability to cling to life when in critical condition, effectively allowing them to live for a little bit longer before medics can reach them. " \
+	description = "\[PHYSICAL SKILL\] Tenacity represents a character's \"Will to Live\". It affects a character's ability to cling to life when in critical condition, effectively allowing them to live for a little bit longer before medics can reach them. " \
 		+ "It does not affect a character's overall toughness and difficulty to take down in a fight, only how much time they have to be saved when they do go down.<br>" \
 		+ "This skill does nothing for organic characters that do not have a heart."
 	/// Alternate general description displayed when configuring an IPC character.
-	var/ipc_description = "Fault-Tolerant Architecture represents a synthetic's fault-tolerance and redundancy protocols. It affects a chassis's ability to resist cascading internal failures when critically damaged, effectively allowing it to remain recoverable for a little bit longer before machinists can reach it. " \
+	var/ipc_description = "\[PHYSICAL SKILL\] Fault-Tolerant Architecture represents a synthetic's fault-tolerance and redundancy protocols. It affects a chassis's ability to resist cascading internal failures when critically damaged, effectively allowing it to remain recoverable for a little bit longer before machinists can reach it. " \
 		+ "It does not affect a character's external armor or difficulty to take down in a fight, only how resilient their internal components are to cascading failure."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	category = /singleton/skill_category/combat
 	subcategory = SKILL_SUBCATEGORY_SUPPORT
+	skill_flags = SKILL_FLAG_PHYSICAL // Described as "will to live", but really is physical endurance
 	component_type = TENACITY_SKILL_COMPONENT
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have no modifiers from Tenacity.",

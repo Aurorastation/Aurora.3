@@ -1,8 +1,8 @@
 GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	new /datum/stack_recipe("grille", /obj/structure/grille, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE),
 	new /datum/stack_recipe("floor-mounted catwalk", /obj/structure/lattice/catwalk/indoor, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("grate, dark", /obj/structure/lattice/catwalk/indoor/grate, 1, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("grate, light", /obj/structure/lattice/catwalk/indoor/grate/light, 1, time = 10, one_per_turf = TRUE, on_floor = TRUE),
+	new /datum/stack_recipe("smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
+	new /datum/stack_recipe("light smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth/light, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
 	new /datum/stack_recipe("table frame", /obj/structure/table, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE),
 	new /datum/stack_recipe("crate shelf", /obj/structure/crate_shelf, req_amount = 10, time = 10, one_per_turf = TRUE, on_floor = TRUE),
 	new /datum/stack_recipe("mine track", /obj/structure/track, 3, time = 10, one_per_turf = TRUE, on_floor = TRUE),
@@ -87,7 +87,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 
 			var/obj/item/stack/rods/R = src
 			src = null
-			var/replace = (user.get_inactive_hand()==R)
+			var/replace = user.is_holding_offhand(R)
 			R.use(2)
 			if (!R && replace)
 				user.put_in_hands(new_item)
@@ -107,7 +107,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 /obj/item/stack/barbed_wire
 	name = "barbed wire"
 	desc = "A spiky length of wire."
-	icon = 'icons/obj/barricades.dmi'
+	icon = 'icons/obj/structure/barricade/misc.dmi'
 	icon_state = "barbed_wire"
 	singular_name = "length"
 	max_amount = 50
@@ -178,52 +178,3 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		SPAN_NOTICE("You finish setting up a section of chainlink fencing.")
 	)
 	use(1)
-
-/obj/item/stack/liquidbags
-	name = "liquid bags"
-	desc = "Bags filled with non-Newtonian liquid for the creation of barricades. These bags feel weird when you touch them: liquid to the gentle touch and the hardest thing you've felt if you smack them."
-	singular_name = "liquid bag"
-	max_amount = 50
-	icon = 'icons/obj/barricades.dmi'
-	icon_state = "liquidbags"
-	w_class = WEIGHT_CLASS_SMALL
-	matter = list(MATERIAL_STEEL = 650, MATERIAL_PHORON = 100, MATERIAL_PLASTEEL = 150)
-
-/obj/item/stack/liquidbags/half_full
-	amount = 25
-
-/obj/item/stack/liquidbags/full
-	amount = 50
-
-/obj/item/stack/liquidbags/attack_self(mob/living/user)
-	..()
-	add_fingerprint(user)
-
-	if(!isturf(user.loc))
-		return
-
-	if(istype(user.loc, /turf/space))
-		to_chat(user, SPAN_WARNING("The liquidbag barricade must be constructed on a proper surface!"))
-		return
-
-	user.visible_message(SPAN_NOTICE("[user] starts assembling a liquidbag barricade."),
-	SPAN_NOTICE("You start assembling a liquidbag barricade."))
-
-	if(!do_after(user, 3 SECONDS, do_flags = DO_REPAIR_CONSTRUCT))
-		return
-
-	for(var/obj/O in user.loc) //Objects, we don't care about mobs. Turfs are checked elsewhere
-		if(O.density)
-			if(!(O.atom_flags & ATOM_FLAG_CHECKS_BORDER) || O.dir == user.dir)
-				return
-
-	var/build_stack = amount
-	if(amount >= 5)
-		build_stack = 5
-
-	var/obj/structure/barricade/liquid/SB = new(user.loc, user, user.dir, build_stack)
-	user.visible_message(SPAN_NOTICE("[user] assembles a liquidbag barricade."),
-	SPAN_NOTICE("You assemble a liquidbag barricade."))
-	SB.set_dir(user.dir)
-	SB.add_fingerprint(user)
-	use(build_stack)

@@ -37,6 +37,8 @@
 	var/emergency_reserve_cooldown = 30 MINUTES
 	var/emergency_reserve_until = 0
 	var/next_emergency_reserve = 0
+	/// When TRUE, inverts all Tenacity modifiers into penalties.
+	var/inverted = FALSE
 
 /datum/component/skill/tenacity/Initialize()
 	. = ..()
@@ -140,14 +142,16 @@
 
 /datum/component/skill/tenacity/proc/stabilize_circulation(owner, obj/item/organ/internal/heart/heart, blood_volume, recent_pump, pulse_mod, min_efficiency)
 	SIGNAL_HANDLER
-	var/offset_skill = skill_level - 1
+	// Bonus per this skill starts at rank 2 rather than 1, they simply won't have this component at rank 1.
+	var/offset_skill = (skill_level - 1) * (inverted ? -1 : 1)
 	*min_efficiency = *min_efficiency * (1 + (bonus_min_efficiency_per_rank * offset_skill))
 	*blood_volume = *blood_volume + (bonus_effective_bv_per_rank * offset_skill)
 	*pulse_mod = *pulse_mod * (1 + (bonus_pulse_mod_per_rank * offset_skill))
 
 /datum/component/skill/tenacity/proc/reduce_bloodloss(owner, blood_volume, cut_bloodloss_modifier, arterial_bloodloss_modifier)
 	SIGNAL_HANDLER
-	var/offset_skill = skill_level - 1
+	// Bonus per this skill starts at rank 2 rather than 1, they simply won't have this component at rank 1.
+	var/offset_skill = (skill_level - 1) * (inverted ? -1 : 1)
 	*cut_bloodloss_modifier = *cut_bloodloss_modifier * (1 - (offset_skill * bonus_bleed_resist_per_rank))
 	*arterial_bloodloss_modifier = *arterial_bloodloss_modifier * (1 - (offset_skill * bonus_arterial_resist_per_rank))
 
