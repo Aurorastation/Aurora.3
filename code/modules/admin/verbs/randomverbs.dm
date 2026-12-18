@@ -1202,10 +1202,10 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_MOD, TRUE) || isstoryteller(usr))
 		return
 
-	var/message = sanitize(input("Input a message", "Set Message", null))
-	var/frequency = sanitize(input("Enter an existing channel name as appears in chat (default: Hailing).", "Set Frequency", "Hailing"))
-	var/speaker = sanitize(input("Input a speaker", "Set Speaker", "Unknown"))
-	var/language_name = sanitize(input("Enter an existing language as named (default: Ceti Basic)", "Set Language", "Ceti Basic"))
+	var/message = sanitize(tgui_input_text(usr, "Input a message", "Set Message", null))
+	var/frequency = sanitize(tgui_input_text(usr, "Enter an existing channel name as appears in chat (default: Hailing).", "Set Frequency", "Hailing", MAX_NAME_LEN))
+	var/speaker = sanitize(tgui_input_text(usr, "Input a speaker", "Set Speaker", "Unknown", MAX_NAME_LEN))
+	var/language_name = sanitize(tgui_input_text(usr, "Enter an existing language as named (default: Ceti Basic)", "Set Language", "Ceti Basic", MAX_NAME_LEN))
 
 	var/language = GLOB.all_languages[language_name]
 
