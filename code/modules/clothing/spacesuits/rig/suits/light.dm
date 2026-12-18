@@ -344,7 +344,7 @@
 	icon = 'icons/obj/item/clothing/rig/advanced_ess-nt.dmi'
 
 /obj/item/rig/light/offworlder/advanced/orion
-	icon = 'icons/obj/item/clothing/rig/advanced_ess-orion.dmi
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-orion.dmi'
 
 /obj/item/rig/light/offworlder/advanced/pmcg
 	icon = 'icons/obj/item/clothing/rig/advanced_ess-pmcg.dmi'
