@@ -3,6 +3,10 @@
 GLOBAL_LIST_EMPTY(total_active_bonfires)
 
 /obj/structure/bonfire
+	CRAFTING_RECIPE(bonfire_wood, list(MATERIAL_WOOD), time = 10 SECONDS, one_per_turf = TRUE, on_floor = TRUE)
+	CRAFTING_RECIPE(bonfire_log, list(MATERIAL_WOOD_LOG = 3), time = 50, one_per_turf = TRUE, on_floor = TRUE)
+	CRAFTING_RECIPE(bonfire_branch, list(MATERIAL_WOOD_BRANCH = 10), time = 50, one_per_turf = TRUE, on_floor = TRUE)
+	crafting_category = CRAFTING_CATEGORY_LIGHTING
 	name = "bonfire"
 	desc = "A large pile of wood, ready to be burned."
 	icon = 'icons/obj/bonfire.dmi'

@@ -122,6 +122,7 @@
 	AddComponent(/datum/component/large_transparency, 0, 0, 0, 0)
 
 /obj/structure/lattice/catwalk
+	crafting_category = CRAFTING_CATEGORY_FLOORING
 	name = "catwalk"
 	desc = "A catwalk for easier EVA maneuvering."
 	icon = 'icons/turf/flooring/walkways/catwalk.dmi'
@@ -135,6 +136,7 @@
 
 // Special catwalk that can be placed on regular flooring.
 /obj/structure/lattice/catwalk/indoor
+	CRAFTING_RECIPE(floor_mounted_catwalk, list(/obj/item/stack/rods = 4), title = "floor-mounted catwalk", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	desc = "A floor-mounted catwalk designed to protect pipes & station wiring from passing feet."
 	can_be_unanchored = TRUE
 	layer = CATWALK_LAYER
@@ -414,11 +416,13 @@
 	explosion_resistance = cover_open ? 0 : initial(explosion_resistance)
 
 /obj/structure/lattice/catwalk/indoor/grate/smooth
+	CRAFTING_RECIPE(smooth_iron_grate, list(/obj/item/stack/rods = 4), title = "smooth iron grate", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "smooth grate"
 	icon_state = "grate_smooth_map"
 	base_icon_state = "grate_smooth"
 
 /obj/structure/lattice/catwalk/indoor/grate/smooth/light
+	CRAFTING_RECIPE(light_smooth_iron_grate, list(/obj/item/stack/rods = 4), title = "light smooth iron grate", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light smooth grate"
 	color = COLOR_GRAY70
 

@@ -16,6 +16,8 @@
  * Wrench
  */
 /obj/item/wrench
+	CRAFTING_RECIPE(wrench, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "wrench"
 	desc = "An adjustable tool used for gripping and turning nuts or bolts."
 	icon = 'icons/obj/tools.dmi'
@@ -43,6 +45,8 @@
  * Screwdriver
  */
 /obj/item/screwdriver
+	CRAFTING_RECIPE(screwdriver, list(/obj/item/stack/rods = 1), time = 12, tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "screwdriver"
 	desc = "A tool with a flattened or cross-shaped tip that fits into the head of a screw to turn it."
 	icon = 'icons/obj/tools.dmi'
@@ -150,6 +154,10 @@
 	var/list/color_options = list(COLOR_BLUE, COLOR_RED, COLOR_PURPLE, COLOR_BROWN, COLOR_GREEN, COLOR_CYAN, COLOR_YELLOW)
 
 	tool_behaviour = TOOL_WIRECUTTER
+
+/singleton/crafting_tool/wirecutters
+	requirement = TOOL_WIRECUTTER
+	label = "wirecutters"
 
 /obj/item/wirecutters/Initialize()
 	. = ..()
@@ -259,6 +267,17 @@
 	var/produces_flash = TRUE
 
 	tool_behaviour = TOOL_WELDER
+
+/singleton/crafting_tool/welder
+	requirement = /obj/item/weldingtool
+	label = "lit welding tool"
+	frame_sound = 'sound/items/welder_pry.ogg'
+
+/singleton/crafting_tool/welder/matches(obj/item/weldingtool/welder, datum/crafting_recipe/recipe)
+	return istype(welder) && welder.isOn()
+
+/singleton/crafting_tool/welder/use_tool(obj/item/weldingtool/welder, mob/living/user)
+	return welder.use(0, user)
 
 /obj/item/weldingtool/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -392,17 +411,8 @@
 		if(status)
 			to_chat(user, SPAN_NOTICE("You secure the welder."))
 		else
-			to_chat(user, SPAN_NOTICE("The welder can now be attached and modified."))
+			to_chat(user, SPAN_NOTICE("You can now use the welder in the crafting menu."))
 		add_fingerprint(user)
-		return TRUE
-
-	if(!status && (istype(attacking_item, /obj/item/stack/rods)))
-		var/obj/item/stack/rods/R = attacking_item
-		R.use(1)
-		add_fingerprint(user)
-		user.drop_from_inventory(src)
-		var/obj/item/flamethrower/F = new /obj/item/flamethrower(get_turf(src), src)
-		user.put_in_hands(F)
 		return TRUE
 
 	return ..()
@@ -901,6 +911,8 @@
 	return TRUE
 
 /obj/item/steelwool
+	CRAFTING_RECIPE(steel_wool, list(MATERIAL_STEEL = 5), tool = CRAFTING_TOOL_SHARP, time = 10 SECONDS, assembly = TRUE)
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "steel wool"
 	desc = "Harvested from the finest NanoTrasen steel sheep."
 	icon = 'icons/obj/tools.dmi'

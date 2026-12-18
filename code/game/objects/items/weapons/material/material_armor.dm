@@ -36,6 +36,27 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	)
 	pocket_slots = 1
 
+/datum/crafting_recipe/armor
+	requirements = list(/obj/item/material/armor_plating = 2)
+	result = /obj/item/clothing/suit/armor/material/makeshift
+
+/datum/crafting_recipe/armor/describe_requirements()
+	return "2 × matching armor plates, at least one wired"
+
+/datum/crafting_recipe/armor/select_ingredients(list/items, quantity)
+	if(quantity != 1)
+		return
+	for(var/obj/item/material/armor_plating/wired in items)
+		if(!wired.wired)
+			continue
+		for(var/obj/item/material/armor_plating/other in items)
+			if(wired != other && wired.material == other.material)
+				return list((wired) = 1, (other) = 1)
+
+/datum/crafting_recipe/armor/make_item(mob/living/user, list/parts)
+	var/obj/item/material/armor_plating/plate = parts[1]
+	return new result(user.loc, plate.material.type)
+
 /obj/item/clothing/suit/armor/material/makeshift/plasteel
 	default_material = MATERIAL_PLASTEEL
 
@@ -43,6 +64,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	default_material = MATERIAL_GLASS
 
 /obj/item/material/armor_plating
+	CRAFTING_RECIPE(armor_plating, list(CRAFTING_SHAPED = 3), time = 20, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	crafting_category = CRAFTING_CATEGORY_ARMOR_SHIELDS
 	name = "armor plating"
 	desc = "A sheet designed to protect something."
 	icon = 'icons/obj/item/clothing/material_armor.dmi'
@@ -52,38 +75,25 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	thrown_force_divisor = 0.2
 	var/wired = FALSE
 
-/obj/item/material/armor_plating/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/stack/cable_coil))
-		var/obj/item/stack/cable_coil/S = attacking_item
-		if(wired)
-			to_chat(user, SPAN_WARNING("This already has enough wires on it."))
-			return
-		if(S.use(20))
-			to_chat(user, SPAN_NOTICE("You attach several wires to \the [src].."))
-			wired = TRUE
-			icon_state = "[initial(icon_state)]_wired"
-			return
-		else
-			to_chat(user, SPAN_NOTICE("You need more wire for that."))
-			return
-	if(istype(attacking_item, /obj/item/material/armor_plating))
-		var/obj/item/material/armor_plating/second_plate = attacking_item
-		if(!wired && !second_plate.wired)
-			to_chat(user, SPAN_WARNING("You need something to hold the two pieces of plating together."))
-			return
-		if(second_plate.material != src.material)
-			to_chat(user, SPAN_WARNING("Both plates need to be the same type of material."))
-			return
-		//TODO: Possible better animations
-		var/obj/item/clothing/suit/armor/material/makeshift/new_armor = new(src.loc, src.material)
-		user.drop_from_inventory(src,new_armor)
-		user.drop_from_inventory(second_plate,new_armor)
-		user.put_in_hands(new_armor)
-		qdel(second_plate)
-		qdel(src)
-	else
-		..()
+/datum/crafting_recipe/wire_plate
+	result = /obj/item/material/armor_plating
+	title = "Wire armor plating"
+	requirements = list(/obj/item/material/armor_plating = 1, /obj/item/stack/cable_coil = 20)
 
+/datum/crafting_recipe/wire_plate/preview_state(obj/product)
+	return "[initial(product.icon_state)]_wired"
+
+/datum/crafting_recipe/wire_plate/matches(obj/item/item, key)
+	if(key == /obj/item/material/armor_plating)
+		var/obj/item/material/armor_plating/plate = item
+		return istype(plate) && !plate.wired
+	return ..()
+
+/datum/crafting_recipe/wire_plate/make_item(mob/living/user, list/parts)
+	var/obj/item/material/armor_plating/plate = parts[1]
+	parts[plate] = 0
+	plate.wired = TRUE
+	plate.icon_state = preview_state(plate)
 
 // Used to craft the makeshift helmet
 /obj/item/clothing/head/helmet/bucket
@@ -112,21 +122,6 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	item_state = "woodbucket"
 	contained_sprite = 1
 
-/obj/item/clothing/head/helmet/bucket/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/stack/material))
-		var/obj/item/stack/material/S = attacking_item
-		if(S.use(2))
-			to_chat(user, SPAN_NOTICE("You apply some [S.material.use_name] to \the [src]. "))
-			var/obj/item/clothing/head/helmet/material/makeshift/helmet = new(null, S.material.type)
-			user.put_in_hands(helmet)
-			user.drop_from_inventory(src)
-			qdel(src)
-			return
-		else
-			to_chat(user, SPAN_WARNING("You don't have enough material to build a helmet!"))
-	else
-		..()
-
 /obj/item/clothing/head/helmet/material
 	name = "helmet"
 	maxhealth = null
@@ -142,6 +137,24 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	item_state = "material_helmet"
 	contained_sprite = 1
 
+/datum/crafting_recipe/helmet
+	title = "Plated bucket helmet"
+	requirements = list(/obj/item/clothing/head/helmet/bucket = 1, /obj/item/stack/material = 2)
+	result = /obj/item/clothing/head/helmet/material/makeshift
+
+/datum/crafting_recipe/helmet/describe_requirements()
+	return "1 × bucket helmet, 2 × sheets from one stack"
+
+/datum/crafting_recipe/helmet/matches(obj/item/item, key)
+	if(key == /obj/item/stack/material)
+		var/obj/item/stack/material/sheet = item
+		return istype(sheet) && sheet.material.craftable && sheet.get_amount() >= 2
+	return ..()
+
+/datum/crafting_recipe/helmet/make_item(mob/living/user, list/parts)
+	var/obj/item/stack/material/sheet = parts[2]
+	return new result(user.loc, sheet.material.type)
+
 /obj/item/clothing/head/helmet/material/makeshift/plasteel
 	default_material = MATERIAL_PLASTEEL
 
@@ -153,14 +166,18 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	icon_state = "material_kelly"
 	item_state = "material_kelly"
 
-/obj/item/clothing/suit/armor/material/makeshift/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/clothing/suit/storage/toggle/trench))
-		var/obj/item/clothing/suit/storage/toggle/trench/kelly = attacking_item
-		user.drop_from_inventory(src)
-		user.drop_from_inventory(kelly)
-		var/obj/item/clothing/suit/armor/material/makeshift/trenchcoat/new_armor = new(null, src.material.type)
-		user.put_in_hands(new_armor)
-		qdel(src)
-		qdel(kelly)
-	else
-		..()
+/datum/crafting_recipe/trenchcoat
+	requirements = list(/obj/item/clothing/suit/armor/material/makeshift = 1, /obj/item/clothing/suit/storage/toggle/trench = 1)
+	result = /obj/item/clothing/suit/armor/material/makeshift/trenchcoat
+
+/datum/crafting_recipe/trenchcoat/matches(obj/item/item, key)
+	if(!..() || istype(item, result))
+		return FALSE
+	for(var/obj/item/content in item)
+		if(!istype(content, /obj/item/storage/internal) || length(content.contents))
+			return FALSE
+	return TRUE
+
+/datum/crafting_recipe/trenchcoat/make_item(mob/living/user, list/parts)
+	var/obj/item/clothing/suit/armor/material/makeshift/armor = parts[1]
+	return new result(user.loc, armor.material.type)

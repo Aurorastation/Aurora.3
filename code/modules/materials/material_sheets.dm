@@ -1,5 +1,6 @@
 /// Stacked resources. They use a material datum for a lot of inherited values.
 /obj/item/stack/material
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
 	force = 11
 	throwforce = 5
 	w_class = WEIGHT_CLASS_NORMAL
@@ -16,12 +17,15 @@
 	var/painted_colour
 	var/use_material_sound = TRUE
 
+/obj/item/stack/material/crafting_key()
+	return material.type
+
 /obj/item/stack/material/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	if(!length(recipes))
+	if(!length(material?.get_recipes()))
 		return
-	. += "Use in your hand to bring up the crafting menu."
-	. += "If you have enough sheets, click on something on the list to build it."
+	. += "Select <b>Crafting</b> in the IC tab to open the crafting menu."
+	. += "Crafting uses held items, pocket contents and reachable materials on the ground."
 
 /obj/item/stack/material/Initialize(mapload, amount)
 	. = ..()
@@ -33,7 +37,6 @@
 	if(!material)
 		return INITIALIZE_HINT_QDEL
 
-	recipes = material.get_recipes()
 	stacktype = material.stack_type
 	if(islist(material.stack_origin_tech))
 		origin_tech = material.stack_origin_tech.Copy()
@@ -92,19 +95,6 @@
 	if(M)
 		M.update_icon()
 	return transfer
-
-/obj/item/stack/material/attack_self(var/mob/user)
-	if(!material.build_windows(user, src))
-		..()
-
-/obj/item/stack/material/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
-		material.build_wired_product(user, attacking_item, src)
-		return
-	else if(istype(attacking_item, /obj/item/stack/rods))
-		material.build_rod_product(user, attacking_item, src)
-		return
-	return ..()
 
 /obj/item/stack/material/iron
 	name = "iron"
@@ -378,25 +368,11 @@
 	update_icon()
 
 /obj/item/stack/material/steel
+	CRAFTING_RECIPE(sheet, list(/obj/item/stack/rods = 2), tool = /obj/item/weldingtool, title = "Steel sheet", assembly = TRUE)
 	name = "steel"
 	icon_state = "sheet-metal"
 	default_type = MATERIAL_STEEL
 	icon_has_variants = TRUE
-
-/obj/item/stack/material/steel/attackby(obj/item/attacking_item, mob/user)
-	. = ..()
-	if(is_sharp(attacking_item))
-		if(amount < 5)
-			to_chat(user, SPAN_WARNING("You need at least five sheets of steel to do this!"))
-			return
-		user.visible_message("<b>[user]</b> starts carving some steel wool out of \the [src].", SPAN_NOTICE("You start carving some steel wool out of \the [src]."))
-		if(do_after(user, 10 SECONDS))
-			if(amount < 5)
-				return
-			to_chat(user, SPAN_NOTICE("You carve some steel wool out of \the [src]."))
-			var/obj/item/steelwool/SW = new /obj/item/steelwool(get_turf(src))
-			user.put_in_hands(SW)
-			use(5)
 
 /obj/item/stack/material/steel/ten/Initialize()
 	. = ..()
@@ -593,18 +569,6 @@
 	. = ..()
 	amount = max_amount
 	update_icon()
-
-/obj/item/stack/material/cloth/attackby(obj/item/attacking_item, mob/user)
-	if(is_sharp(attacking_item))
-		user.visible_message(SPAN_NOTICE("\The [user] begins cutting up [src] with [attacking_item]."),
-							SPAN_NOTICE("You begin cutting up [src] with [attacking_item]."))
-		if(attacking_item.use_tool(src, user, 20, volume = 50)) // takes less time than bedsheets, a second per rag produced on average
-			to_chat(user, SPAN_NOTICE("You cut [src] into pieces!"))
-			for(var/i in 1 to rand(1,3)) // average of 2 per
-				new /obj/item/reagent_containers/glass/rag(get_turf(src))
-			use(1)
-		return
-	..()
 
 /obj/item/stack/material/cardboard
 	name = "cardboard"

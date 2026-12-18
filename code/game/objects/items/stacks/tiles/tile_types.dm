@@ -9,6 +9,7 @@
 #define TILE_MATERIAL_AMOUNT 468
 
 /obj/item/stack/tile
+	crafting_category = CRAFTING_CATEGORY_FLOORING
 	name = "tile"
 	singular_name = "tile"
 	desc = "A non-descript floor tile."
@@ -59,6 +60,7 @@
  * Wood
  */
 /obj/item/stack/tile/wood
+	CRAFTING_RECIPE(wood_floor_tile, list(MATERIAL_WOOD = 1), res_amount = 4, max_res_amount = 20, tool = CRAFTING_TOOL_BLADE)
 	name = "wood floor tile"
 	singular_name = "wood floor tile"
 	desc = "An easy to fit wooden floor tile."
@@ -238,6 +240,7 @@
  */
 
 /obj/item/stack/tile/floor
+	CRAFTING_RECIPE(regular_floor_tile, list(MATERIAL_STEEL = 1), title = "regular floor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "steel tiles"
 	singular_name = "steel tile"
 	desc = "A set of steel floor tiles."
@@ -255,6 +258,7 @@
 	update_icon()
 
 /obj/item/stack/tile/floor/bitile
+	CRAFTING_RECIPE(steel_bitile, list(MATERIAL_STEEL = 1), title = "steel bitile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "steel bitiles"
 	singular_name = "steel bitile"
 	var/turf_dir = SOUTH
@@ -279,12 +283,14 @@
 	return new_stack
 
 /obj/item/stack/tile/floor/bitile/middle
+	CRAFTING_RECIPE(steel_middle_bitile, list(MATERIAL_STEEL = 1), title = "steel middle bitile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "steel middle bitiles"
 	singular_name = "steel middle bitile"
 	placement_dirs = list(SOUTH, EAST)
 	placement_flooring = /singleton/flooring/tiling/bitile/middle
 
 /obj/item/stack/tile/floor/grid
+	CRAFTING_RECIPE(gridded_steel_tile, list(MATERIAL_STEEL = 1), title = "gridded steel tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "gridded steel tiles"
 	singular_name = "gridded steel tile"
 	icon_state = "tile_grid"
@@ -292,12 +298,14 @@
 	color = COLOR_GRAY40
 
 /obj/item/stack/tile/floor/grid/light
+	CRAFTING_RECIPE(light_gridded_tile, list(MATERIAL_ALUMINIUM = 1), title = "light gridded tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light gridded tiles"
 	singular_name = "light gridded tile"
 	color = COLOR_GRAY70
 	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor/ridge
+	CRAFTING_RECIPE(ridged_steel_tile, list(MATERIAL_STEEL = 1), title = "ridged steel tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "ridged steel tiles"
 	singular_name = "ridged steel tile"
 	icon_state = "tile_ridged"
@@ -305,12 +313,14 @@
 	color = COLOR_GUNMETAL
 
 /obj/item/stack/tile/floor/ridge/light
+	CRAFTING_RECIPE(light_ridged_tile, list(MATERIAL_ALUMINIUM = 1), title = "light ridged tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light ridged tiles"
 	singular_name = "light ridged tile"
 	color = COLOR_GRAY70
 	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor/techmaint
+	CRAFTING_RECIPE(techmaint_tile, list(MATERIAL_STEEL = 1), title = "techmaint tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "techmaint tiles"
 	singular_name = "techmaint tile"
 	icon_state = "techtile_maint"
@@ -318,12 +328,14 @@
 	color = COLOR_GRAY30
 
 /obj/item/stack/tile/floor/techmaint/light
+	CRAFTING_RECIPE(light_techmaint_tile, list(MATERIAL_ALUMINIUM = 1), title = "light techmaint tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light techmaint tiles"
 	singular_name = "light techmaint tile"
 	color = COLOR_GRAY70
 	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor/techfloor
+	CRAFTING_RECIPE(techfloor_tile, list(MATERIAL_STEEL = 1), title = "techfloor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "techfloor tiles"
 	singular_name = "techfloor tile"
 	icon_state = "techtile_grey"
@@ -331,6 +343,7 @@
 	color = COLOR_GRAY40
 
 /obj/item/stack/tile/floor/techfloor/light
+	CRAFTING_RECIPE(light_techfloor_tile, list(MATERIAL_ALUMINIUM = 1), title = "light techfloor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light techfloor tiles"
 	singular_name = "light techfloor tile"
 	color = COLOR_GRAY70
@@ -342,12 +355,14 @@
 	icon_state = "techtile_grid"
 
 /obj/item/stack/tile/floor/techfloor/grid/light
+	CRAFTING_RECIPE(light_gridded_techfloor_tile, list(MATERIAL_ALUMINIUM = 1), title = "light gridded techfloor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light gridded techfloor tiles"
 	singular_name = "light gridded techfloor tile"
 	color = COLOR_GRAY70
 	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/mono
+	CRAFTING_RECIPE(full_regular_floor_tile, list(MATERIAL_STEEL = 1), title = "full regular floor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "full steel tiles"
 	desc = "A set of full steel floor tiles."
 	singular_name = "full steel tile"
@@ -364,6 +379,7 @@
 	desc = "A set of steel floor tiles. Seems to be only good for recycling."
 
 /obj/item/stack/tile/floor_white
+	CRAFTING_RECIPE(white_floor_tile, list(MATERIAL_PLASTIC = 1), res_amount = 4, max_res_amount = 20, tool = CRAFTING_TOOL_SHARP)
 	name = "white floor tile"
 	singular_name = "white floor tile"
 	icon_state = "tile_white"
@@ -376,6 +392,7 @@
 	icon_state = "tile_white"
 
 /obj/item/stack/tile/floor_dark
+	CRAFTING_RECIPE(dark_floor_tile, list(MATERIAL_STEEL = 1), title = "dark floor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "dark steel tiles"
 	desc = "A set of dark steel floor tiles."
 	singular_name = "dark steel tile"
@@ -383,12 +400,14 @@
 	matter = list(MATERIAL_STEEL = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor_dark/full
+	CRAFTING_RECIPE(full_dark_floor_tile, list(MATERIAL_STEEL = 1), title = "full dark floor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "full dark steel tiles"
 	desc = "A set of full dark steel floor tiles."
 	singular_name = "full dark steel tile"
 	icon_state = "fr_tile_full"
 
 /obj/item/stack/tile/floor_light
+	CRAFTING_RECIPE(light_floor_tile, list(MATERIAL_ALUMINIUM = 1), title = "light floor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "light aluminium tiles"
 	desc = "A set of light aluminium floor tiles."
 	singular_name = "light aluminium tile"
@@ -396,23 +415,27 @@
 	matter = list(MATERIAL_ALUMINIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/floor_light/full
+	CRAFTING_RECIPE(full_light_floor_tile, list(MATERIAL_ALUMINIUM = 1), title = "full light floor tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "full light aluminium tiles"
 	desc = "A set of full light aluminium floor tiles."
 	singular_name = "full light aluminium tile"
 	icon_state = "tile_full"
 
 /obj/item/stack/tile/floor_light/cargo
+	CRAFTING_RECIPE(aluminium_cargo_tile, list(MATERIAL_ALUMINIUM = 1), title = "aluminium cargo tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "aluminium cargo tiles"
 	desc = "A set of aluminium cargo floor tiles."
 	singular_name = "aluminium cargo tile"
 
 /obj/item/stack/tile/floor_light/cargo/full
+	CRAFTING_RECIPE(full_aluminium_cargo_tile, list(MATERIAL_ALUMINIUM = 1), title = "full aluminium cargo tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "full aluminium cargo tiles"
 	desc = "A set of full aluminium cargo floor tiles."
 	singular_name = "full aluminium cargo tile"
 	icon_state = "tile_full"
 
 /obj/item/stack/tile/cargo_brass
+	CRAFTING_RECIPE(brass_cargo_tile, list(MATERIAL_BRONZE = 1), title = "brass cargo tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "brass cargo tiles"
 	desc = "A set of bronze cargo floor tiles with a brass finish."
 	singular_name = "brass cargo tile"
@@ -420,47 +443,55 @@
 	matter = list(MATERIAL_BRONZE = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/cargo_brass/full
+	CRAFTING_RECIPE(full_brass_cargo_tile, list(MATERIAL_BRONZE = 1), title = "full brass cargo tile", res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "full brass cargo tiles"
 	singular_name = "full brass cargo tile"
 	icon_state = "tile_full"
 
 /obj/item/stack/tile/floor_freezer
+	CRAFTING_RECIPE(freezer_floor_tile, list(MATERIAL_PLASTIC = 1), res_amount = 4, max_res_amount = 20, tool = CRAFTING_TOOL_SHARP)
 	name = "freezer floor tile"
 	singular_name = "freezer floor tile"
 	icon_state = "tile_freezer"
 	matter = list(MATERIAL_PLASTIC = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/silver
+	CRAFTING_RECIPE(silver_floor_tile, list(MATERIAL_SILVER = 1), res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER)
 	name = "silver floor tile"
 	singular_name = "silver floor tile"
 	icon_state = "tile_silver"
 	matter = list(MATERIAL_SILVER = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/gold
+	CRAFTING_RECIPE(golden_floor_tile, list(MATERIAL_GOLD = 1), res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER)
 	name = "golden floor tile"
 	singular_name = "golden floor tile"
 	icon_state = "tile_gold"
 	matter = list(MATERIAL_GOLD = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/uranium
+	CRAFTING_RECIPE(uranium_floor_tile, list(MATERIAL_URANIUM = 1), res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER)
 	name = "uranium floor tile"
 	singular_name = "uranium floor tile"
 	icon_state = "tile_uranium"
 	matter = list(MATERIAL_URANIUM = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/phoron
+	CRAFTING_RECIPE(phoron_floor_tile, list(MATERIAL_PHORON = 1), res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER)
 	name = "phoron floor tile"
 	singular_name = "phoron floor tile"
 	icon_state = "tile_phoron"
 	matter = list(MATERIAL_PHORON = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/diamond
+	CRAFTING_RECIPE(diamond_floor_tile, list(MATERIAL_DIAMOND = 1), res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER)
 	name = "diamond floor tile"
 	singular_name = "diamond floor tile"
 	icon_state = "tile_diamond"
 	matter = list(MATERIAL_DIAMOND = TILE_MATERIAL_AMOUNT)
 
 /obj/item/stack/tile/marble
+	CRAFTING_RECIPE(marble_floor_tile, list(MATERIAL_MARBLE = 1), res_amount = 4, max_res_amount = 20, tool = TOOL_HAMMER)
 	name = "marble floor tile"
 	singular_name = "marble floor tile"
 	icon_state = "tile_lightmarble"

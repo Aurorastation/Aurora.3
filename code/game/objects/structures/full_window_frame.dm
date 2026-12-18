@@ -1,4 +1,5 @@
 /obj/structure/window_frame
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
 	name = "steel window frame"
 	desc = "A steel window frame."
 	icon = 'icons/obj/smooth/window/full_window_frame_color.dmi'
@@ -194,6 +195,7 @@
 		W.hitby(arglist(args))
 
 /obj/structure/window_frame/unanchored // Used during in-game construction.
+	CRAFTING_RECIPE(steel_window_frame, list(MATERIAL_STEEL), time = 25, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	should_check_mapload = FALSE // No glass.
 	anchored = FALSE
 

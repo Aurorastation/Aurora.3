@@ -3,6 +3,7 @@
 #define ABOVE_TABLE 1
 #define UNDER_TABLE -1
 /obj/structure/closet/crate
+	CRAFTING_RECIPE(steel_crate, list(MATERIAL_STEEL), title = "steel crate", time = 50, one_per_turf = TRUE, tool = TOOL_WRENCH)
 	name = "crate"
 	desc = "A rectangular steel crate."
 	mass = 50
@@ -355,12 +356,14 @@
 	)
 
 /obj/structure/closet/crate/plastic
+	CRAFTING_RECIPE(plastic_crate, list(MATERIAL_PLASTIC), one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	mass = 25
 	name = "plastic crate"
 	desc = "A rectangular plastic crate."
 	icon_state = "plastic_crate"
 
 /obj/structure/closet/crate/coffin
+	CRAFTING_RECIPE(coffin, list(MATERIAL_WOOD), time = 15, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_HAMMER)
 	name = "coffin"
 	desc = "It's a burial receptacle for the dearly departed."
 	icon_state = "coffin"

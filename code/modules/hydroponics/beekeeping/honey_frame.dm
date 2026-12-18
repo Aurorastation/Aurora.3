@@ -1,4 +1,6 @@
 /obj/item/honey_frame
+	CRAFTING_RECIPE(beehive_frame, list(MATERIAL_WOOD = 1), tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_FARMING
 	name = "beehive frame"
 	desc = "A frame for the beehive that can store honeycombs."
 	icon = 'icons/obj/beekeeping.dmi'

@@ -1,4 +1,6 @@
 /obj/item/material/snowball
+	CRAFTING_RECIPE(snowball, list(MATERIAL_SNOW = 1), title = "snowball", time = 1 SECOND)
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "loosely packed snowball"
 	desc = "A handful of soft snow shaped into a ball."
 	icon = 'icons/obj/item/snowball.dmi'

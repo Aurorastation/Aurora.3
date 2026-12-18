@@ -45,6 +45,7 @@
 
 /// Parent gun type. Guns are weapons that can be aimed at mobs and act over a distance.
 ABSTRACT_TYPE(/obj/item/gun)
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "gun"
 	desc = "It's a gun. It's pretty terrible, though."
 	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/pistol.dmi'

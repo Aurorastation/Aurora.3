@@ -1,4 +1,6 @@
 /obj/item/beehive_assembly
+	CRAFTING_RECIPE(beehive_assembly, list(MATERIAL_WOOD = 4), tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_FARMING
 	name = "beehive assembly"
 	desc = "Contains everything you need to build a beehive."
 	icon = 'icons/obj/beekeeping.dmi'

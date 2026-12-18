@@ -30,6 +30,7 @@
 	return 1
 
 /obj/item/shield
+	crafting_category = CRAFTING_CATEGORY_ARMOR_SHIELDS
 	name = "shield"
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
@@ -111,6 +112,11 @@
 	origin_tech = list(TECH_MATERIAL = 1)
 	matter = list(MATERIAL_STEEL = 1000, MATERIAL_WOOD = 1000)
 	attack_verb = list("shoved", "bashed")
+
+/datum/crafting_recipe/material_part/buckler
+	title = "Buckler"
+	requirements = list(/obj/item/material/shieldbits = 1, /obj/item/material/woodenshield = 1)
+	result = /obj/item/shield/buckler
 
 /obj/item/shield/buckler/handle_shield(mob/user)
 	. = ..()

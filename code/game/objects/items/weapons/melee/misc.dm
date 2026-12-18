@@ -1,4 +1,5 @@
 /obj/item/melee
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
 		BP_L_HAND = 'icons/mob/items/weapons/lefthand_melee.dmi',
@@ -142,6 +143,7 @@
 	trigger_chance = 50
 
 /obj/item/melee/whip
+	CRAFTING_RECIPE(leather_whip, list(MATERIAL_LEATHER = 15), title = "leather whip", time = 20, tool = CRAFTING_TOOL_BLADE)
 	name = "whip"
 	desc = "A whip made of fine leather, perfect for a space archaeologist."
 	icon = 'icons/obj/weapons.dmi'

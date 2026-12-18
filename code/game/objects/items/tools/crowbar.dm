@@ -1,4 +1,6 @@
 /obj/item/crowbar
+	CRAFTING_RECIPE(crowbar, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "crowbar"
 	desc = "This handy tool is useful for lots of things, such as prying floor tiles or opening unpowered doors."
 	icon = 'icons/obj/tools.dmi'

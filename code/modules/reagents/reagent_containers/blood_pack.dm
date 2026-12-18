@@ -14,6 +14,7 @@
 	new /obj/item/reagent_containers/blood/empty(src)
 
 /obj/item/reagent_containers/blood
+	crafting_category = CRAFTING_CATEGORY_MEDICAL
 	name = "\improper IV bag"
 	desc = "Contains fluids used for transfusions."
 	icon = 'icons/obj/bloodpack.dmi'
@@ -277,6 +278,7 @@
 	blood_type = "SBS"
 
 /obj/item/reagent_containers/blood/empty
+	CRAFTING_RECIPE(iv_bag, list(MATERIAL_PLASTIC = 4), title = "IV bag", tool = CRAFTING_TOOL_SHARP)
 	name = "empty IV bag"
 	desc = "Seems pretty useless... Maybe if there were a way to fill it?"
 	icon_state = "bloodpack"

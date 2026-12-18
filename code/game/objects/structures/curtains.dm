@@ -1,4 +1,6 @@
 /obj/structure/curtain
+	CRAFTING_RECIPE(white_curtain, list(MATERIAL_CLOTH), title = "white curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
+	crafting_category = CRAFTING_CATEGORY_FURNITURE
 	name = "curtain"
 	icon = 'icons/obj/curtain.dmi'
 	icon_state = "closed"
@@ -72,6 +74,7 @@
 		layer = ABOVE_WINDOW_LAYER
 
 /obj/structure/curtain/black
+	CRAFTING_RECIPE(black_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "black curtain"
 	color = "#222222"
 
@@ -98,23 +101,28 @@
 	curtain_material = MATERIAL_PLASTIC
 
 /obj/structure/curtain/open/bed
+	CRAFTING_RECIPE(bed_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "bed curtain"
 	color = "#854636"
 
 /obj/structure/curtain/open/privacy
+	CRAFTING_RECIPE(privacy_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "privacy curtain"
 	color = "#B8F5E3"
 	anchored = FALSE
 
 /obj/structure/curtain/open/shower
+	CRAFTING_RECIPE(shower_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "shower curtain"
 	color = "#ACD1E9"
 	alpha = 200
 
 /obj/structure/curtain/open/shower/engineering
+	CRAFTING_RECIPE(orange_shower_curtain, list(MATERIAL_CLOTH), title = "orange shower curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	color = "#FFA500"
 
 /obj/structure/curtain/open/shower/security
+	CRAFTING_RECIPE(red_shower_curtain, list(MATERIAL_CLOTH), title = "red shower curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	color = "#AA0000"
 
 /obj/structure/curtain/open/bar

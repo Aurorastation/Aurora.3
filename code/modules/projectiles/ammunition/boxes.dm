@@ -452,6 +452,7 @@ If nothing is chosen, reload sounds revert to the default, which is metal_slide_
 	max_ammo = 7
 
 /obj/item/ammo_magazine/a556/makeshift/empty
+	CRAFTING_RECIPE(makeshift_magazine_5_56mm, list(MATERIAL_STEEL = 5), time = 20, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	initial_ammo = 0
 
 /obj/item/ammo_magazine/a556/dlmg

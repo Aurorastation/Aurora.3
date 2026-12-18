@@ -1,4 +1,5 @@
 /obj/item/floor_frame
+	crafting_category = CRAFTING_CATEGORY_MACHINES_DEVICES
 	name = "frame"
 	desc = "Used for building machines."
 	icon = 'icons/obj/monitors.dmi'
@@ -54,6 +55,8 @@
 	qdel(src)
 
 /obj/item/floor_frame/light
+	CRAFTING_RECIPE(floor_light_fixture_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	crafting_category = CRAFTING_CATEGORY_LIGHTING
 	name = "floor light fixture frame"
 	desc = "Used for building lights."
 	icon = 'icons/obj/machinery/light.dmi'
@@ -62,6 +65,7 @@
 	reverse = 1
 
 /obj/item/floor_frame/light/small
+	CRAFTING_RECIPE(small_floor_light_fixture_frame, list(MATERIAL_STEEL = 1), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "small floor light fixture frame"
 	icon_state = "floor-construct-stage1"
 	refund_amt = 1

@@ -83,11 +83,41 @@
 // shotgun construction
 
 /obj/item/stock
+	CRAFTING_RECIPE(rifle_stock, list(MATERIAL_WOOD = 10), time = 25, tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "rifle stock"
 	desc = "A classic rifle stock that doubles as a grip, roughly carved out of wood."
 	icon = 'icons/obj/improvised.dmi'
 	icon_state = "riflestock"
-	var/buildstate = 0
+	parent_type = /obj/item/crafting_frame
+	stage_icon_prefix = "ipistol"
+
+/datum/crafting_recipe/frame/stock_1
+	title = "Improvised handgun 1/4 - Carve grip"
+	stage = 0
+	requirements = list(/obj/item/stock = 1)
+	tool = /obj/item/material/hatchet
+
+/datum/crafting_recipe/frame/stock_2
+	title = "Improvised handgun 2/4 - Fit receiver"
+	stage = 1
+	requirements = list(/obj/item/stock = 1, /obj/item/receivergun = 1)
+
+/datum/crafting_recipe/frame/stock_3
+	title = "Improvised handgun 3/4 - Fit pipe"
+	stage = 2
+	requirements = list(/obj/item/stock = 1, /obj/item/pipe = 1)
+
+/datum/crafting_recipe/frame/stock_4
+	title = "Improvised handgun 4/4 - Shorten barrel"
+	stage = 3
+	requirements = list(/obj/item/stock = 1)
+	tool = /obj/item/weldingtool
+	result = /obj/item/gun/projectile/improvised_handgun
+
+/datum/crafting_recipe/frame/stock_4/make_item(mob/living/user, list/parts)
+	var/obj/item/gun/projectile/improvised_handgun/handgun = ..()
+	handgun.jam_chance = rand(1, 100)
+	return handgun
 
 /obj/item/stock/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -100,14 +130,34 @@
 			. += "It has a pipe installed."
 
 /obj/item/receivergun
+	CRAFTING_RECIPE(firearm_receiver, list(MATERIAL_STEEL = 15), title = "firearm receiver", time = 25, tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "receiver"
 	desc = "A receiver and trigger assembly for a firearm."
 	icon = 'icons/obj/improvised.dmi'
 	icon_state = "receiver"
-	var/buildstate = 0
+	parent_type = /obj/item/crafting_frame
+	stage_icon_prefix = "ishotgun"
 
-/obj/item/receivergun/update_icon()
-	icon_state = "ishotgun[buildstate]"
+/datum/crafting_recipe/frame/receivergun_1
+	title = "Pipegun 1/4 - Fit pipe"
+	stage = 0
+	requirements = list(/obj/item/receivergun = 1, /obj/item/pipe = 1)
+
+/datum/crafting_recipe/frame/receivergun_2
+	title = "Pipegun 2/4 - Fit stock"
+	stage = 1
+	requirements = list(/obj/item/receivergun = 1, /obj/item/stock = 1)
+
+/datum/crafting_recipe/frame/receivergun_3
+	title = "Pipegun 3/4 - Tape assembly"
+	stage = 2
+	requirements = list(/obj/item/receivergun = 1, /obj/item/tape_roll = 1)
+
+/datum/crafting_recipe/frame/receivergun_4
+	title = "Pipegun 4/4 - Attach sling"
+	stage = 3
+	requirements = list(/obj/item/receivergun = 1, /obj/item/stack/cable_coil = 10)
+	result = /obj/item/gun/projectile/shotgun/pump/rifle/magazine_fed/pipegun
 
 /obj/item/receivergun/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -118,41 +168,6 @@
 			. += "It has a stock installed."
 		if(3)
 			. += "Its pieces are held together by tape roll."
-
-/obj/item/receivergun/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/pipe))
-		if(buildstate == 0)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You place the pipe and the receiver together."))
-			buildstate++
-			update_icon()
-			return
-	else if(istype(attacking_item, /obj/item/stock))
-		if(buildstate == 1)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You add the stock to the assembly."))
-			buildstate++
-			update_icon()
-			return
-	else if(istype(attacking_item, /obj/item/tape_roll))
-		if(buildstate == 2)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You strap the pieces together with tape."))
-			buildstate++
-			update_icon()
-			return
-	else if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
-		var/obj/item/stack/cable_coil/C = attacking_item
-		if(buildstate == 3)
-			if(C.use(10))
-				to_chat(user, SPAN_NOTICE("You tie the lengths of cable to the pipegun, making a sling."))
-				new /obj/item/gun/projectile/shotgun/pump/rifle/magazine_fed/pipegun(get_turf(src))
-				qdel(src)
-			else
-				to_chat(user, SPAN_NOTICE("You need at least ten lengths of cable if you want to make a sling!"))
-			return
-
-		..()
 
 //ghetto handgun, sprites by datberry
 
@@ -191,42 +206,6 @@
 
 /obj/item/gun/projectile/improvised_handgun/loaded
 	magazine_type = /obj/item/ammo_magazine/c45m
-
-/obj/item/stock/update_icon()
-	icon_state = "ipistol[buildstate]"
-
-/obj/item/stock/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/material/hatchet))
-		if(buildstate == 0)
-			to_chat(user, SPAN_NOTICE("You carve the rifle stock."))
-			buildstate++
-			update_icon()
-			return
-	else if(istype(attacking_item, /obj/item/receivergun))
-		if(buildstate == 1)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You add the receiver to the assembly."))
-			buildstate++
-			update_icon()
-			return
-	else if(istype(attacking_item, /obj/item/pipe))
-		if(buildstate == 2)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You strap the pipe to the assembly."))
-			buildstate++
-			update_icon()
-			return
-	else if(attacking_item.tool_behaviour == TOOL_WELDER)
-		if(buildstate == 3)
-			var/obj/item/weldingtool/T = attacking_item
-			if(T.use(0,user))
-				if(!src || !T.isOn()) return
-				playsound(src.loc, 'sound/items/welder_pry.ogg', 100, 1)
-				to_chat(user, SPAN_NOTICE("You shorten the barrel with the welding tool."))
-				var/obj/item/gun/projectile/improvised_handgun/G = new(get_turf(src))
-				G.jam_chance = rand(1,100)
-				qdel(src)
-		..()
 
 /obj/item/gun/projectile/automatic/improvised
 	name = "improvised machine pistol"

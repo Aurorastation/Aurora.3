@@ -1,4 +1,6 @@
 /obj/structure/table
+	CRAFTING_RECIPE(table_frame, list(/obj/item/stack/rods = 2), time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
+	crafting_category = CRAFTING_CATEGORY_FURNITURE
 	name = "table frame"
 	icon = 'icons/obj/structure/tables/table.dmi'
 	icon_state = "frame"

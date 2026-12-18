@@ -1,5 +1,7 @@
 // Target stakes for the firing range.
 /obj/structure/target_stake
+	CRAFTING_RECIPE(target_stake, list(MATERIAL_STEEL), time = 15, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
 	name = "target stake"
 	desc = "A thin platform with negatively-magnetized wheels."
 	icon = 'icons/obj/target_stake.dmi'
