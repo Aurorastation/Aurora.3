@@ -84,7 +84,7 @@
 	log.name = "data packet ([md5(identifier)])"
 	log_entries.Add(log)
 
-	if(autoruncode && length(rawcode))
+	if(autoruncode && length(rawcode) && ntsl_frequency(signal.frequency))
 		run_ntsl(signal)
 
 	finish_receive_information(signal)

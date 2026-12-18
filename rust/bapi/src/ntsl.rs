@@ -1,5 +1,6 @@
 //! Bounded execution for Aurora's player-authored telecomms scripts.
 use byondapi::prelude::ByondValue;
+use rhai::packages::{ArithmeticPackage, BasicIteratorPackage, LogicPackage, Package};
 use rhai::{Dynamic, Engine, ImmutableString, Map, Scope, AST, INT};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -46,10 +47,17 @@ thread_local! {
 }
 
 fn engine() -> Engine {
-    let mut engine = Engine::new();
+    // Start empty: the standard and core packages both include blocking and
+    // expression-evaluating helpers. Keep the allowed packages and functions explicit.
+    let mut engine = Engine::new_raw();
+    ArithmeticPackage::new().register_into_engine(&mut engine);
+    LogicPackage::new().register_into_engine(&mut engine);
+    BasicIteratorPackage::new().register_into_engine(&mut engine);
     engine
         .set_optimization_level(rhai::OptimizationLevel::None)
         .set_max_operations(4_000)
+        .set_max_variables(128)
+        .set_max_functions(32)
         .set_max_call_levels(12)
         .set_max_expr_depths(32, 24)
         .set_max_string_size(MAX_TEXT)
@@ -58,8 +66,21 @@ fn engine() -> Engine {
         .disable_symbol("import")
         .disable_symbol("export")
         .disable_symbol("eval")
-        .on_print(|_| {})
-        .on_debug(|_, _, _| {});
+        .disable_symbol("sleep")
+        .disable_symbol("parse_json");
+
+    engine.register_fn("to_string", |value: INT| value.to_string());
+    engine.register_fn("to_string", |value: f64| value.to_string());
+    engine.register_fn("to_string", |value: bool| value.to_string());
+    engine.register_fn("len", |text: &str| text.chars().count() as INT);
+    engine.register_fn("to_lower", |text: &str| text.to_lowercase());
+    engine.register_fn("to_upper", |text: &str| text.to_uppercase());
+    engine.register_fn("trim", |text: &str| text.trim().to_owned());
+    engine.register_fn("contains", |text: &str, part: &str| text.contains(part));
+    engine.register_fn("starts_with", |text: &str, part: &str| {
+        text.starts_with(part)
+    });
+    engine.register_fn("ends_with", |text: &str, part: &str| text.ends_with(part));
 
     engine.register_fn("memory_get", memory_get);
     engine.register_fn("memory_set", memory_set);
@@ -146,7 +167,9 @@ fn queue_broadcast(
     let freq = if freq.is_unit() {
         0.0
     } else {
-        number(&freq).ok_or("Expected a numeric frequency")?
+        number(&freq)
+            .filter(|value| *value > 0.0)
+            .ok_or("Expected a positive frequency")?
     };
     EFFECTS.with_borrow_mut(|effects| {
         if effects.broadcasts.len() >= 4 {
@@ -389,6 +412,42 @@ mod tests {
             assert_eq!(result["signal"]["pass"], 0);
             assert_eq!(result["memory"], r#"{"last":"[Relay] radio check"}"#);
             assert_eq!(result["broadcasts"][0]["content"], "normalized");
+        });
+    }
+
+    #[test]
+    fn only_exposes_approved_helpers() {
+        ENGINE.with(|engine| {
+            for source in [
+                "sleep(0);",
+                "sleep(0.0);",
+                r#"parse_json("{}");"#,
+                r#"eval("1");"#,
+                r#"import "other" as other;"#,
+                "timestamp();",
+                "get_fn_metadata_list();",
+            ] {
+                assert!(run(engine, source, request()).is_err(), "{source}");
+            }
+        });
+    }
+
+    #[test]
+    fn reference_counter_and_text_filters_work_without_the_standard_library() {
+        ENGINE.with(|engine| {
+            let source = r##"
+                let count = memory_get("messages");
+                if count == () { count = 0; }
+                count += 1;
+                memory_set("messages", count);
+                let message = signal.content.trim().to_upper();
+                if message.starts_with("RADIO") && message.contains(" ") && message.ends_with("CHECK") {
+                    signal.content = "#" + count.to_string() + " " + message.to_lower();
+                }
+            "##;
+            let result = run(engine, source, request()).unwrap();
+            assert_eq!(result["signal"]["content"], "#1 radio check");
+            assert_eq!(result["memory"], r#"{"messages":1}"#);
         });
     }
 

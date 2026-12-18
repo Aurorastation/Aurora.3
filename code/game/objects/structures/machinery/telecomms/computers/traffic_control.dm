@@ -52,6 +52,9 @@
 	for(var/obj/structure/machinery/telecomms/server/server as anything in servers)
 		if(!server_available(server))
 			continue
+		var/list/frequencies = server.ntsl_test_frequencies()
+		if(!length(frequencies))
+			continue
 		server_data += list(list(
 			"ref" = REF(server),
 			"id" = server.id,
@@ -60,7 +63,7 @@
 			"revision" = server.ntsl_revision,
 			"enabled" = server.autoruncode,
 			"error" = server.ntsl_error,
-			"frequencies" = length(server.freq_listening) ? server.freq_listening : list(PUB_FREQ),
+			"frequencies" = frequencies,
 		))
 	return list(
 		"authorized" = TRUE,
@@ -99,7 +102,7 @@
 		if(server_available(candidate) && REF(candidate) == params["server"])
 			server = candidate
 			break
-	if(!server)
+	if(!server || !length(server.ntsl_test_frequencies()))
 		return FALSE
 	switch(action)
 		if("save", "test")
@@ -108,6 +111,10 @@
 				return FALSE
 			if(length(source) > NTSL_MAX_SOURCE)
 				return editor_feedback(user, server, "error", "The script exceeds [NTSL_MAX_SOURCE] bytes.")
+			if(action == "test" || length(source))
+				if(TIMER_COOLDOWN_RUNNING(user, "ntsl_compile"))
+					return editor_feedback(user, server, "error", "Wait half a second between previews and saves.")
+				TIMER_COOLDOWN_START(user, "ntsl_compile", 0.5 SECONDS)
 			if(action == "test")
 				return test_ntsl(user, server, source, params)
 			if(server.ntsl_revision != params["revision"])
@@ -115,16 +122,27 @@
 			var/error = server.set_ntsl_code(source)
 			if(error)
 				return editor_feedback(user, server, "error", error)
+			audit_ntsl(user, server, length(source) ? "saved the script" : "removed the script")
 			return editor_feedback(user, server, "success", length(source) ? "Script compiled and saved." : "Script removed.")
 		if("set_enabled")
 			if(!length(server.rawcode) || server.ntsl_revision != params["revision"])
 				return editor_feedback(user, server, "error", "Reload the saved script before changing signal execution.")
-			server.autoruncode = params["enabled"] == TRUE
+			if(!(params["enabled"] in list(TRUE, FALSE)))
+				return FALSE
+			if(server.autoruncode == params["enabled"])
+				return FALSE
+			server.autoruncode = params["enabled"]
+			audit_ntsl(user, server, server.autoruncode ? "enabled execution" : "paused execution")
 			return editor_feedback(user, server, "success", server.autoruncode ? "Signal execution enabled." : "Signal execution paused.")
 		if("clear_memory")
-			server.ntsl_memory = "{}"
+			if(server.ntsl_memory != "{}")
+				server.ntsl_memory = "{}"
+				audit_ntsl(user, server, "cleared script memory")
 			return editor_feedback(user, server, "success", "Script memory cleared.")
 	return FALSE
+
+/obj/structure/machinery/computer/telecomms/traffic/proc/audit_ntsl(mob/user, obj/structure/machinery/telecomms/server/server, action)
+	log_admin_private("NTSL: [key_name(user)] [action] on [server.type] ([server.x],[server.y],[server.z]), revision [server.ntsl_revision], enabled [server.autoruncode], console emagged [emagged].")
 
 /obj/structure/machinery/computer/telecomms/traffic/proc/editor_feedback(mob/user, obj/structure/machinery/telecomms/server/server, kind, message, list/preview)
 	LAZYSET(feedback_by_user, REF(user), list("server" = REF(server), "kind" = kind, "message" = message, "preview" = preview))
@@ -134,8 +152,8 @@
 	var/message = params["message"]
 	if(!istext(message) || !length(message) || length(message) >= MAX_MESSAGE_LEN)
 		return editor_feedback(user, server, "error", "Enter a test message within the radio message limit.")
-	var/frequency = server.ntsl_frequency(params["frequency"], PUB_FREQ)
-	if(length(server.freq_listening) && !(frequency in server.freq_listening))
+	var/frequency = server.ntsl_frequency(params["frequency"])
+	if(!frequency || (length(server.freq_listening) && !(frequency in server.freq_listening)))
 		return editor_feedback(user, server, "error", "The server does not handle that test frequency.")
 
 	var/datum/signal/subspace/vocal/signal = new(server, frequency, WEAKREF(user), GLOB.all_languages[LANGUAGE_TCB], html_encode(message), "says")
@@ -146,7 +164,7 @@
 	var/list/broadcasts = result["broadcasts"]
 	var/list/preview = list(
 		"passed" = output["pass"] && length(output["content"]),
-		"frequency" = server.ntsl_frequency(output["freq"], frequency),
+		"frequency" = output["freq"],
 		"source" = output["source"],
 		"content" = output["content"],
 		"broadcasts" = length(broadcasts),

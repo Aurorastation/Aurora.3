@@ -35,8 +35,12 @@ const signalFields = [
     'Number',
     'The receive frequency as an integer. Common arrives as 1459. Assign another frequency to change where this message goes.',
   ],
-  ['source', 'Text', 'The displayed name of the sender.'],
-  ['job', 'Text', 'The sender’s job in the signal metadata.'],
+  [
+    'source',
+    'Text',
+    'The displayed sender name. Use one line of up to 63 characters.',
+  ],
+  ['job', 'Text', 'The job title. Use one line of up to 63 characters.'],
   [
     'language',
     'Text',
@@ -138,8 +142,9 @@ export function NtslScriptReference() {
           {tab === 'Channels' && (
             <>
               <Box mb={1}>
-                These constants work in comparisons and assignments. The preview
-                frequency menu shows which channels the selected server handles.
+                Choose a channel below or an odd public frequency from 1441 to
+                1489. Scripts skip all other channels. An invalid destination
+                cancels all changes and extra messages for that run.
               </Box>
               {reference ? (
                 <LabeledList>
@@ -278,6 +283,17 @@ function RuntimeFunctions() {
           key. Keys are text, up to 64 bytes each, with up to 64 keys and 8 KiB
           of total memory.
         </LabeledList.Item>
+        <LabeledList.Item label="Match text">
+          Use <code>text.contains("word")</code>,{' '}
+          <code>text.starts_with("word")</code> or{' '}
+          <code>text.ends_with("word")</code>. Matches are case-sensitive.
+        </LabeledList.Item>
+        <LabeledList.Item label="Format text">
+          <code>text.to_lower()</code>, <code>text.to_upper()</code> and{' '}
+          <code>text.trim()</code> return a new string. Use{' '}
+          <code>text.len()</code> to count characters and{' '}
+          <code>value.to_string()</code> for numbers and booleans.
+        </LabeledList.Item>
         <LabeledList.Item label={<code>PI</code>}>
           The mathematical constant π.
         </LabeledList.Item>
@@ -289,9 +305,10 @@ function RuntimeFunctions() {
         Use Rhai syntax: <code>let</code> creates a variable, <code>if</code>{' '}
         makes a decision,
         <code> fn</code> defines a function, and <code>#{'{…}'}</code> creates a
-        map. Scripts are limited to 8 KiB of source and 4,000 operations per
-        transmission. A failed run leaves the original message and server memory
-        intact.
+        map. Scripts can use arithmetic, logic, iteration and the helpers above.
+        Each script can have up to 8 KiB of source, 32 functions and 128
+        variables. Each transmission allows 4,000 operations. A failed run
+        leaves the original message and server memory intact.
       </Box>
     </>
   );

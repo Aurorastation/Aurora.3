@@ -6,6 +6,7 @@ GLOBAL_LIST_INIT(ntsl_channels, list(
 	"engineering" = ENG_FREQ,
 	"security" = SEC_FREQ,
 	"supply" = SUP_FREQ,
+	"service" = SRV_FREQ,
 ))
 
 GLOBAL_LIST_INIT(ntsl_languages, list(
@@ -43,16 +44,46 @@ GLOBAL_LIST_INIT(ntsl_languages, list(
 	return null
 
 /obj/structure/machinery/telecomms/server/proc/evaluate_ntsl(datum/signal/subspace/vocal/signal, source = rawcode)
+	if(!ntsl_frequency(signal.frequency))
+		return list("ok" = FALSE, "error" = "This frequency is unavailable to scripts.")
+	var/list/input_signal = ntsl_signal_data(signal)
 	var/request = json_encode(list(
-		"signal" = ntsl_signal_data(signal),
+		"signal" = input_signal,
 		"channels" = GLOB.ntsl_channels,
 		"languages" = GLOB.ntsl_languages,
 		"memory" = ntsl_memory,
 	))
+	var/list/result
 	try
-		return json_decode(bapi_ntsl_run(source, request))
+		result = json_decode(bapi_ntsl_run(source, request))
 	catch
 		return null
+	if(!result?["ok"])
+		return result
+
+	// Validate the complete batch before committing any memory or radio changes.
+	var/error = validate_ntsl_output(result["signal"], input_signal)
+	if(error)
+		return list("ok" = FALSE, "error" = error)
+	for(var/list/broadcast as anything in result["broadcasts"])
+		error = validate_ntsl_output(broadcast)
+		if(error)
+			return list("ok" = FALSE, "error" = error)
+	return result
+
+/obj/structure/machinery/telecomms/server/proc/validate_ntsl_output(list/output, list/original)
+	// Zero represents an omitted broadcast frequency in the BAPI response.
+	if(!original && output["freq"] == 0)
+		output["freq"] = PUB_FREQ
+	output["freq"] = ntsl_frequency(output["freq"])
+	if(!output["freq"])
+		return "Choose a public frequency or a channel listed in the script reference."
+	for(var/field in list("source", "job"))
+		if(original && output[field] == original[field])
+			continue
+		if(!istext(output[field]) || length_char(output[field]) > MAX_NAME_LEN || findtext(output[field], "\n") || findtext(output[field], ascii2text(13)))
+			return "The [field] must be a single line of up to [MAX_NAME_LEN] characters."
+	return null
 
 /obj/structure/machinery/telecomms/server/proc/ntsl_signal_data(datum/signal/subspace/vocal/signal)
 	return list(
@@ -88,7 +119,7 @@ GLOBAL_LIST_INIT(ntsl_languages, list(
 			signal.data["language"] = new_language
 			// Rebuild the radio message so its segments use the new language.
 			signal.say_message = null
-	signal.frequency = ntsl_frequency(output["freq"], signal.frequency)
+	signal.frequency = output["freq"]
 	signal.data["reject"] = !output["pass"] || !length(signal.data["message"])
 	if(signal.data["reject"])
 		// The original signal can still be held by a radio waiting to fall back to local broadcast.
@@ -105,20 +136,34 @@ GLOBAL_LIST_INIT(ntsl_languages, list(
 	if(!language || !(language.flags & TCOMSSIM))
 		language = GLOB.all_languages[LANGUAGE_TCB]
 	var/message = html_encode(broadcast["content"] || "*beep*")
-	var/frequency = ntsl_frequency(broadcast["freq"], PUB_FREQ)
+	var/frequency = broadcast["freq"]
 	var/datum/signal/subspace/vocal/transmission = new(src, frequency, WEAKREF(src), language, message, "states")
-	transmission.data["name"] = html_encode(broadcast["source"] || uppertext(id))
+	transmission.data["name"] = html_encode(broadcast["source"] || copytext_char(uppertext(id), 1, MAX_NAME_LEN + 1))
 	transmission.data["realname"] = transmission.data["name"]
 	transmission.data["job"] = html_encode(broadcast["job"])
 	transmission.data["compression"] = 0
 	finish_receive_information(transmission)
 
-/obj/structure/machinery/telecomms/server/proc/ntsl_frequency(frequency, fallback)
+/// Accept both 1459 and 145.9 MHz. Only public frequencies and the named station channels are scriptable.
+/obj/structure/machinery/telecomms/server/proc/ntsl_frequency(frequency)
 	if(!isnum(frequency))
-		return fallback
+		return null
 	if(frequency >= RADIO_LOW_FREQ / 10 && frequency <= RADIO_HIGH_FREQ / 10)
-		frequency *= 10
-	frequency = round(frequency + 0.5)
-	if(frequency < RADIO_LOW_FREQ || frequency > RADIO_HIGH_FREQ || !(frequency % 2))
-		return fallback
-	return frequency
+		frequency = round(frequency * 10 + 0.5)
+	if(frequency != round(frequency) || !(frequency % 2))
+		return null
+	if(frequency >= PUBLIC_LOW_FREQ && frequency <= PUBLIC_HIGH_FREQ)
+		return frequency
+	for(var/channel in GLOB.ntsl_channels)
+		if(frequency == GLOB.ntsl_channels[channel])
+			return frequency
+	return null
+
+/obj/structure/machinery/telecomms/server/proc/ntsl_test_frequencies()
+	if(!length(freq_listening))
+		return list(PUB_FREQ)
+	var/list/frequencies = list()
+	for(var/frequency in freq_listening)
+		if(ntsl_frequency(frequency))
+			frequencies += frequency
+	return frequencies
