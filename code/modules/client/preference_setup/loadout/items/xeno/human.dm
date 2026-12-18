@@ -88,6 +88,20 @@
 	path = /obj/item/rig/light/offworlder/advanced
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
 
+/datum/gear/head/offworlder_rig_advanced/New()
+	..()
+	var/list/rig = list()
+	rig["advanced ESS, standard"] = /obj/item/rig/light/offworlder/advanced
+	rig["advanced ESS, heph"] = /obj/item/rig/light/offworlder/advanced/heph
+	rig["advanced ESS, idris"] = /obj/item/rig/light/offworlder/advanced/idris
+	rig["advanced ESS, nt"] = /obj/item/rig/light/offworlder/advanced/nt
+	rig["advanced ESS, orion"] = /obj/item/rig/light/offworlder/advanced/orion
+	rig["advanced ESS, pmcg"] = /obj/item/rig/light/offworlder/advanced/pmcg
+	rig["advanced ESS, scc"] = /obj/item/rig/light/offworlder/advanced/scc
+	rig["advanced ESS, zavod"] = /obj/item/rig/light/offworlder/advanced/zavod
+	rig["advanced ESS, zeng"] = /obj/item/rig/light/offworlder/advanced/zeng
+	gear_tweaks += new /datum/gear_tweak/path(rig)
+
 /datum/gear/offworlder_rig_advanced/colorable
 	display_name = "colorable advanced exo-stellar skeleton"
 	path = /obj/item/rig/light/offworlder/advanced/colorable

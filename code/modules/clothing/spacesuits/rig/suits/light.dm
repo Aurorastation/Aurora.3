@@ -335,6 +335,28 @@
 /obj/item/rig/light/offworlder/advanced/colorable
 	icon_state = "offworlder_rig_colorable"
 
+/obj/item/rig/light/offworlder/advanced/heph
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-heph.dmi'
+
+/obj/item/rig/light/offworlder/advanced/idris
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-idris.dmi'
+/obj/item/rig/light/offworlder/advanced/nt
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-nt.dmi'
+
+/obj/item/rig/light/offworlder/advanced/orion
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-orion.dmi
+
+/obj/item/rig/light/offworlder/advanced/pmcg
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-pmcg.dmi'
+
+/obj/item/rig/light/offworlder/advanced/scc
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-scc.dmi'
+
+/obj/item/rig/light/offworlder/advanced/zavod
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zavod.dmi'
+
+/obj/item/rig/light/offworlder/advanced/zeng
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zeng.dmi
 
 /obj/item/rig/light/offworlder/scarab
 	name = "scarab exo-stellar skeleton module"
