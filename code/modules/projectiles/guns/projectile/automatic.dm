@@ -1166,6 +1166,6 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	firemodes = list(
 		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_HEAVY),
-		list(mode_name="3-round bursts", can_autofire=0, burst=3, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
+		list(mode_name="2-round bursts", can_autofire=0, burst=2, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
 		list(mode_name="short bursts",   can_autofire=0, burst=4, burst_accuracy=list(1,0,,-1,-1), dispersion=list(5, 10, 15, 20))
 		)
