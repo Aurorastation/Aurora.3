@@ -234,6 +234,8 @@
  */
 /datum/stack_recipe
 	var/title = "ERROR"
+	/// Material-independent label for the dropdown row. Crafting messages keep the full title.
+	var/menu_title
 	var/result_type
 	var/req_amount = 1 //amount of material needed for this recipe
 	var/res_amount = 1 //amount of stuff that is produced in one batch (e.g. 4 for floor tiles)

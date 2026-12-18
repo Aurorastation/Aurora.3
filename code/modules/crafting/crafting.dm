@@ -71,29 +71,9 @@
 	var/list/groups = list()
 	for(var/id in catalog)
 		var/datum/crafting_recipe/recipe = catalog[id]
-		var/key = id
-		var/title = recipe.title
-		var/material_name
-		var/ingredient = recipe.requirements[1]
-		if(recipe.stack && ispath(ingredient, /singleton/material))
-			var/singleton/material/material = SSmaterials.get_material_by_id(ingredient)
-			material_name = material.display_name
-			key = recipe.result
-			if(istype(recipe.stack, /datum/stack_recipe/window) && ispath(recipe.result, /obj/structure/window))
-				var/datum/stack_recipe/window/window = recipe.stack
-				key = window.full_tile ? "full_window" : "directional_window"
-			if(recipe.stack.use_material && findtext(title, "[material_name] ") == 1)
-				title = copytext(title, length(material_name) + 2)
-		else if(recipe.result == /obj/item/material/twohanded/spear)
-			var/obj/item/tip = ingredient
-			key = recipe.result
-			title = "Spear"
-			material_name = initial(tip.name)
-		else if(ispath(ingredient, /singleton/material/glass) && recipe.requirements[/obj/item/stack/rods])
-			var/singleton/material/glass/glass = SSmaterials.get_material_by_id(ingredient)
-			key = "reinforced_glass"
-			title = "Reinforced Glass"
-			material_name = glass.display_name
+		var/group_key = recipe.get_group_key()
+		var/key = group_key || id
+		var/material_name = group_key ? recipe.get_variant_name() : null
 
 		// A material choice must never change the required tool.
 		var/list/by_tool = groups[key]
@@ -105,7 +85,7 @@
 		if(!group)
 			group = list(
 				"id" = id,
-				"title" = capitalize_first_letters(title),
+				"title" = capitalize_first_letters(recipe.get_menu_title()),
 				"category" = recipe.get_category(),
 				"variants" = list()
 			)

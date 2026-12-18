@@ -8,7 +8,7 @@
 /// can omit the amount to use build_amt. Set assembly for a single-stack recipe
 /// that needs ordinary item creation, such as steel wool crafted into the hands.
 /proc/register_crafting_definition(
-	obj/product, list/requirements, title, tool, time = 0, assembly = FALSE,
+	obj/product, list/requirements, title, tool, time = 0, assembly = FALSE, obj/group_as,
 	res_amount = 1, max_res_amount = 1, one_per_turf = FALSE, on_floor = FALSE,
 	supplied_material, alist/required_skills_soft, alist/required_skills_hard
 )
@@ -22,12 +22,15 @@
 		LAZYADD(definitions[input], stack)
 	else
 		var/datum/crafting_recipe/recipe = new(title, product, requirements, tool, time)
+		recipe.group_as = group_as
 		LAZYADD(definitions[/datum/crafting_recipe], recipe)
 
 /// A recipe definition is shared by all users. Never store selected items on it.
 /datum/crafting_recipe
 	var/title
 	var/result
+	/// Opt an assembly into a shared menu row. The first ingredient labels each choice.
+	var/obj/group_as
 	/// Item paths (subtypes accepted) or exact material paths mapped to units consumed.
 	var/list/requirements
 	/// Optional reusable tool behaviour, item path or capability.
@@ -46,6 +49,28 @@
 	if(!src.title && src.result)
 		var/obj/product = src.result
 		src.title = initial(product.name)
+
+/// A null key leaves the recipe on its own row, even if another recipe has the same result.
+/datum/crafting_recipe/proc/get_group_key()
+	if(stack && ispath(requirements[1], /singleton/material))
+		return stack.get_group_key()
+	return group_as
+
+/datum/stack_recipe/proc/get_group_key()
+	return result_type
+
+/datum/crafting_recipe/proc/get_menu_title()
+	if(group_as)
+		return initial(group_as.name)
+	return stack?.menu_title || title
+
+/datum/crafting_recipe/proc/get_variant_name()
+	var/input = requirements[1]
+	if(ispath(input, /singleton/material))
+		var/singleton/material/material = SSmaterials.get_material_by_id(input)
+		return material.display_name
+	var/obj/item/part = input
+	return initial(part.name)
 
 /datum/crafting_recipe/proc/get_category()
 	var/obj/product = result

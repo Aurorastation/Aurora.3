@@ -33,8 +33,10 @@
 					tool = CRAFTING_TOOL_SHARP
 			if(CRAFTING_TOOL_ASSEMBLY)
 				tool = istype(src, /singleton/material/wood) ? TOOL_HAMMER : TOOL_WRENCH
-		recipes += new /datum/stack_recipe(
+		var/datum/stack_recipe/recipe = new(
 			"[display_name] [template.title]", template.result_type, template.req_amount,
 			template.res_amount, template.max_res_amount, template.time, template.one_per_turf,
 			template.on_floor, type, template.required_skills_soft, template.required_skills_hard, tool
 		)
+		recipe.menu_title = template.title
+		recipes += recipe

@@ -38,6 +38,12 @@
 /datum/stack_recipe/window
 	var/full_tile = FALSE
 
+/// All pane materials share a row for each shape. Windoor assemblies keep their own row.
+/datum/stack_recipe/window/get_group_key()
+	if(!ispath(result_type, /obj/structure/window))
+		return ..()
+	return full_tile ? "full_window" : "directional_window"
+
 /datum/stack_recipe/window/blocked(mob/living/user)
 	. = ..()
 	if(.)

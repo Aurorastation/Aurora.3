@@ -214,13 +214,15 @@
 	use_material_sound = FALSE
 	worth_multiplier = 7 //blade + stuff
 
-/datum/crafting_recipe/material_part/shard
+ABSTRACT_TYPE(/datum/crafting_recipe/material_part/spear)
+	result = /obj/item/material/twohanded/spear
+	group_as = /obj/item/material/twohanded/spear
+
+/datum/crafting_recipe/material_part/spear/shard
 	title = "Spear (shard)"
 	requirements = list(/obj/item/material/shard = 1, /obj/item/material/wirerod = 1)
-	result = /obj/item/material/twohanded/spear
 
-/datum/crafting_recipe/material_part/spearhead
-	result = /obj/item/material/twohanded/spear
+/datum/crafting_recipe/material_part/spear/spearhead
 	title = "Spear (spearhead)"
 	requirements = list(/obj/item/material/spearhead = 1, /obj/item/material/wirerod = 1)
 

@@ -104,6 +104,7 @@
 	var/berm_id
 	var/wood_ring_id
 	var/list/ring_tools = list()
+	var/list/variant_rows = list("Spear", "Reinforced Glass", "Directional Window", "Full Window", "Windoor")
 	for(var/list/group in catalog_data["recipes"])
 		var/list/variants = group["variants"]
 		var/list/materials = list()
@@ -111,6 +112,8 @@
 		if(group["title"] == "Ring")
 			TEST_ASSERT(!(first_recipe.tool in ring_tools), "Ring materials using the same tool should share one row.")
 			ring_tools += first_recipe.tool
+		if(group["title"] in variant_rows)
+			variant_rows -= group["title"]
 		for(var/list/entry in variants)
 			var/id = entry["id"]
 			TEST_ASSERT(!listed[id] && menu.catalog[id], "Each recipe ID must appear exactly once.")
@@ -164,6 +167,16 @@
 				TEST_ASSERT(entry["tool"], "Missing tool label for [definition.title].")
 			if(length(definition.stack?.required_skills_hard))
 				TEST_ASSERT(entry["skills"], "Missing skill requirements for [definition.title].")
+		switch(group["title"])
+			if("Spear")
+				TEST_ASSERT(("Shard" in materials) && ("Spearhead" in materials), "Spear tips should share one dropdown.")
+			if("Reinforced Glass")
+				TEST_ASSERT(("Glass" in materials) && ("Borosilicate Glass" in materials), "Reinforced glass should group both sheet types.")
+			if("Directional Window", "Full Window")
+				TEST_ASSERT(("Glass" in materials) && ("Reinforced Glass" in materials), "Each window shape should group its pane materials.")
+			if("Windoor")
+				TEST_ASSERT_EQUAL(first_recipe.result, /obj/structure/windoor_assembly, "Windoors need a separate row from panes.")
+	TEST_ASSERT(!length(variant_rows), "Missing crafting rows: [english_list(variant_rows)].")
 	TEST_ASSERT_EQUAL(sheet_recipes, 1, "Expected a single steel sheet recipe.")
 	TEST_ASSERT_EQUAL(splint_recipes, 1, "Expected a single makeshift splint recipe.")
 	TEST_ASSERT_EQUAL(length(listed), length(menu.catalog), "Grouping must preserve every recipe.")
