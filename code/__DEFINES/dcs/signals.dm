@@ -10,6 +10,9 @@
 // when we expand maxx and maxy (do we ever do this)
 #define COMSIG_GLOB_EXPANDED_WORLD_BOUNDS "!expanded_world_bounds"
 
+/// Sent to the departing mind, or its mob if it has no mind, by the jobs subsystem's round despawn path.
+#define COMSIG_ROUND_DEPARTURE "round_departure"
+
 //////////////////////////////////////////////////////////////////
 
 
@@ -24,7 +27,10 @@
 // /turf signals
 /// Sent from what entered the turf
 #define COMSIG_TURF_ENTERED "turf_entered"
-/// From base of turf/ChangeTurf(): (path)
+// Aurora supplies null for new_baseturfs and NONE for flags because ChangeTurf takes neither argument.
+/// from base of turf/ChangeTurf(): (path, list/new_baseturfs, flags, list/post_change_callbacks).
+/// `post_change_callbacks` is a list that signal handlers can mutate to append `/datum/callback` objects.
+/// They will be called with the new turf after the turf has changed.
 #define COMSIG_TURF_CHANGE "turf_change"
 
 // /atom/movable signals

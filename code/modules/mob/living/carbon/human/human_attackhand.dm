@@ -334,7 +334,7 @@
 		var/datum/gas_mixture/breath = H.get_breath_from_environment()
 		var/fail = L.handle_breath(breath, 1)
 
-		if(medicine_skill == SKILL_LEVEL_UNFAMILIAR)
+		if(medicine_skill <= SKILL_LEVEL_UNFAMILIAR)
 			fail = prob(80)
 			if(fail)
 				to_chat(H, SPAN_DANGER("No... that wasn't how you do it!"))

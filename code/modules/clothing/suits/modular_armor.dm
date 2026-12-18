@@ -12,6 +12,7 @@
 	pockets = null
 	movement_sounds = SFX_LIGHT_ARMOUR_FOOTSTEPS
 	movement_sound_volume = 10
+	siemens_coefficient = 0.9
 
 /obj/item/clothing/suit/armor/carrier/dominia
 	name = "imperial army flak vest"
@@ -175,6 +176,7 @@
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
 	w_class = WEIGHT_CLASS_NORMAL
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,

@@ -15,6 +15,8 @@
 	vessel_mass = 70000
 	burn_delay = 2 SECONDS
 	base = TRUE
+	var/obj/effect/overmap/visitable/sector/tethered_sector
+	var/datum/beam/tether_beam
 
 	scanimage = "horizon.png"
 	designer = "Stellar Corporate Conglomerate, Vickers Shipwright Dock - Valkyrie"
@@ -59,6 +61,32 @@
 	skybox_image.pixel_x = rand(0,64)
 	skybox_image.pixel_y = rand(128,256)
 	return skybox_image
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/connect_sector_tether(obj/effect/overmap/visitable/sector/connected_sector, obj/structure/machinery/asteroid_tether_beacon/beacon)
+	if(!connected_sector)
+		return FALSE
+
+	if(tethered_sector)
+		return FALSE
+
+	if(!beacon)
+		beacon = connected_sector.tether_beacon
+	return connected_sector.connect_tether(src, beacon)
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/announce_sector_tether_loss(obj/effect/overmap/visitable/sector/sector, reason)
+	GLOB.global_announcer.autosay("Gravitational tether to [sector.name] disengaged: [reason]. Last sector overmap position: ([sector.x], [sector.y]).", "Gravitational Tether Oversight", "Operations")
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/disconnect_sector_tether()
+	if(!tethered_sector)
+		return FALSE
+
+	return tethered_sector.disconnect_tether()
+
+/obj/effect/overmap/visitable/ship/sccv_horizon/Destroy()
+	if(tethered_sector)
+		tethered_sector.disconnect_tether("Horizon no longer available")
+
+	. = ..()
 
 //
 // ------------------------------------------- intrepid

@@ -44,6 +44,8 @@
 	if(handle_grab_interaction(user))
 		return TRUE
 
+	SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_HAND, user)
+
 /atom/proc/attack_ranged(mob/user, params)
 	return
 

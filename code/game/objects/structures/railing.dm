@@ -38,7 +38,7 @@
 
 /obj/structure/railing/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	if (anchored)
+	if (anchored && can_wrench)
 		. += "It could be [density ? "opened" : "closed"] to passage with a wrench."
 
 /obj/structure/railing/assembly_hints(mob/user, distance, is_adjacent)
@@ -165,25 +165,30 @@
 			if (UpdateNeighbors)
 				R.update_icon(0)
 
+/// Allows low-profile variants to retain their appearance independently of collision density.
+/obj/structure/railing/proc/get_icon_density()
+	return density
+
 /obj/structure/railing/update_icon(var/update_neighbors = TRUE)
 	NeighborsCheck(update_neighbors)
-	CutOverlays()
+	ClearOverlays()
+	var/icon_density = get_icon_density()
 	if(dir != NORTH)
 		layer = ABOVE_ABOVE_HUMAN_LAYER
 	else
 		layer = initial(layer)
 	if(!neighbor_status || !anchored)
-		icon_state = "railing0-[density]"
+		icon_state = "railing0-[icon_density]"
 	else
-		icon_state = "railing1-[density]"
+		icon_state = "railing1-[icon_density]"
 		if(neighbor_status & 32)
-			AddOverlays(image(icon, "corneroverlay[density]"))
+			AddOverlays(image(icon, "corneroverlay[icon_density]"))
 
 		if((neighbor_status & 16) || !(neighbor_status & 32) || (neighbor_status & 64))
-			AddOverlays(image(icon, "frontoverlay_l[density]"))
+			AddOverlays(image(icon, "frontoverlay_l[icon_density]"))
 
 		if(!(neighbor_status & 2) || (neighbor_status & 1) || (neighbor_status & 4))
-			AddOverlays(image(icon, "frontoverlay_r[density]"))
+			AddOverlays(image(icon, "frontoverlay_r[icon_density]"))
 			if(neighbor_status & 4)
 				var/pix_offset_x = 0
 				var/pix_offset_y = 0
@@ -196,13 +201,13 @@
 						pix_offset_y = -32
 					if(WEST)
 						pix_offset_y = 32
-				AddOverlays(image(icon, "mcorneroverlay[density]", pixel_x = pix_offset_x, pixel_y = pix_offset_y))
+				AddOverlays(image(icon, "mcorneroverlay[icon_density]", pixel_x = pix_offset_x, pixel_y = pix_offset_y))
 
 		if(!(neighbor_status & 16) && !(neighbor_status & 64) && !(neighbor_status & 32)) // Left endcap, we have no connections in left
-			AddOverlays(image(icon, "frontend_l[density]"))
+			AddOverlays(image(icon, "frontend_l[icon_density]"))
 
 		if(!(neighbor_status & 1) && !(neighbor_status & 4) && !(neighbor_status & 2)) // Right endcap, we have no connections in right
-			AddOverlays(image(icon, "frontend_r[density]"))
+			AddOverlays(image(icon, "frontend_r[icon_density]"))
 
 /obj/structure/railing/verb/flip() // This will help push railing to remote places, such as open space turfs
 	set name = "Flip Railing"
@@ -328,7 +333,7 @@
 	if(!.)
 		return
 
-	var/turf/destination_turf = get_destination_turf(user)
+	var/turf/destination_turf = get_climb_destination(user)
 
 	if(destination_turf.density)
 		to_chat(user, SPAN_DANGER("You can't climb into \the [destination_turf]."))
@@ -345,30 +350,14 @@
 
 	return TRUE
 
-/obj/structure/railing/do_climb(mob/living/user)
-	user.visible_message(SPAN_WARNING("\The [user] starts climbing over \the [src]!"))
-	LAZYADD(climbers, user)
-
-	if(!do_after(user, user.get_conditioning_action_delay(2 SECONDS)))
-		LAZYREMOVE(climbers, user)
-		return
-
-	if(!can_climb(user, post_climb_check = TRUE))
-		LAZYREMOVE(climbers, user)
-		return
-
-	var/turf/destination_turf = get_destination_turf(user)
-	user.forceMove(destination_turf)
-	user.visible_message(SPAN_WARNING("\The [user] climbs over \the [src]!"))
-	LAZYREMOVE(climbers, user)
-
+/obj/structure/railing/on_climbed(mob/living/user)
 	if(!anchored || material.is_brittle())
-		add_damage(maxhealth) // Fatboy
+		add_damage(maxhealth)
 
-/obj/structure/railing/proc/get_destination_turf(var/mob/user)
-	. = get_turf(src) // by default, we pop into the turf the railing's on
-	if(get_turf(user) == . || !(get_dir(src, user) & dir)) // if the user's inside our turf or behind us, go in front of us
-		. = get_step(src, dir)
+/obj/structure/railing/get_climb_destination(mob/living/user)
+	. = get_turf(src)
+	if(get_turf(user) == . || !(get_dir(src, user) & dir))
+		return get_step(src, dir)
 
 //fence
 

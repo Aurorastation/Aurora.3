@@ -13,8 +13,8 @@
 		strength = max(2, strength * user.get_jump_distance())
 		if(reflexively)
 			strength *= reflexive_modifier
-		animate(user, pixel_z = 16, time = 3, easing = SINE_EASING | EASE_IN)
-		animate(pixel_z = 0, time = 3, easing = SINE_EASING | EASE_OUT)
+		animate(user, pixel_z = 16, time = 3, easing = SINE_EASING | EASE_IN, flags = ANIMATION_RELATIVE)
+		animate(pixel_z = -16, time = 3, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_RELATIVE)
 		var/end_leap_callback = CALLBACK(src, PROC_REF(end_leap), user, target, old_pass_flags)
 		user.throw_at(get_turf(target), strength, 1, user, spin = FALSE, diagonals_first = TRUE, callback = end_leap_callback)
 

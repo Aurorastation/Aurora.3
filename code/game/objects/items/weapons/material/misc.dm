@@ -1,3 +1,71 @@
+/obj/item/material/snowball
+	name = "loosely packed snowball"
+	desc = "A handful of soft snow shaped into a ball."
+	icon = 'icons/obj/item/snowball.dmi'
+	icon_state = "snowball"
+	default_material = MATERIAL_SNOW
+	use_material_name = FALSE
+	use_material_sound = FALSE
+	force_divisor = 0.01
+	thrown_force_divisor = 0.10
+	w_class = WEIGHT_CLASS_SMALL
+	drops_debris = FALSE
+	attack_verb = list("splatted", "squashed")
+	drop_sound = 'sound/items/drop/gloves.ogg'
+	pickup_sound = 'sound/items/pickup/clothing.ogg'
+	hitsound = SFX_FOOTSTEP_SNOW
+
+/obj/item/material/snowball/Initialize(mapload, material_key)
+	. = ..()
+	health = 1
+	if(material)
+		matter = material.get_matter()
+
+/obj/item/material/snowball/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use in your hand to compact it."
+	. += "Use in your hand with harm intent to crumble it back into loose snow."
+
+/obj/item/material/snowball/attack_self(mob/user)
+	if(..())
+		return TRUE
+	if(user.a_intent == I_HURT)
+		var/obj/item/stack/snow/pile = new(get_turf(user))
+		transfer_fingerprints_to(pile)
+		qdel(src)
+		user.put_in_hands(pile)
+		return TRUE
+	if(istype(src, /obj/item/material/snowball/reinforced))
+		balloon_alert(user, "already compacted")
+		return TRUE
+	balloon_alert_to_viewers("compacting snow...")
+	if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src && user.can_use_held_item(src))
+		var/obj/item/material/snowball/reinforced/ball = new(get_turf(user))
+		transfer_fingerprints_to(ball)
+		qdel(src)
+		user.put_in_hands(ball)
+	return TRUE
+
+/obj/item/material/snowball/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+	. = ..()
+	if(!QDELETED(src) && !ismob(loc))
+		shatter(TRUE, get_turf(hit_atom))
+
+/obj/item/material/snowball/shatter(consumed, turf/impact_turf)
+	if(!impact_turf)
+		impact_turf = get_turf(src)
+	if(impact_turf)
+		new /obj/effect/temp_visual/snowball_impact(impact_turf)
+		playsound(impact_turf, SFX_FOOTSTEP_SNOW, 30, TRUE)
+	qdel(src)
+
+/obj/item/material/snowball/reinforced
+	name = "compacted snowball"
+	desc = "A firmly packed snowball."
+	icon_state = "snowball_re"
+	force_divisor = 0.20
+	thrown_force_divisor = 0.25
+
 /obj/item/material/harpoon
 	name = "harpoon"
 	sharp = 1

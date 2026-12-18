@@ -36,6 +36,9 @@ GLOBAL_LIST_INIT(mob_icon_icon_states, list())
 			H.species.equip_overlays[image_key] = final_image
 		var/image/I = new() // We return a copy of the cached image, in case downstream procs mutate it.
 		I.appearance = H.species.equip_overlays[image_key]
+		I.alpha = alpha
+		if(blocks_emissive != EMISSIVE_BLOCK_NONE)
+			I.AddOverlays(emissive_blocker(I.icon, I.icon_state, alpha = alpha))
 		return I
 	var/image/I = overlay_image(mob_icon, mob_state, color, RESET_COLOR|RESET_ALPHA)
 	I.alpha = alpha
@@ -50,7 +53,7 @@ GLOBAL_LIST_INIT(mob_icon_icon_states, list())
 	if(has_accents)
 		I.AddOverlays(overlay_image(icon, "[UNDERSCORE_OR_NULL(src.icon_species_tag)][item_state][contained_sprite ? slot_str_to_contained_flag(slot) : ""]_acc", accent_color, accent_flags))
 	if(blocks_emissive != EMISSIVE_BLOCK_NONE)
-		I.AddOverlays(emissive_blocker(mob_icon, mob_state))
+		I.AddOverlays(emissive_blocker(I.icon, I.icon_state, alpha = alpha))
 	var/offset_x = worn_x_dimension
 	var/offset_y = worn_y_dimension
 	center_image(I, offset_x, offset_y)

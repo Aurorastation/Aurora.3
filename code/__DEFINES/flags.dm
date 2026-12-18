@@ -53,8 +53,12 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ATOM_FLAG_ALWAYS_ALLOW_PICKUP FLAG(7)
 /// A reagent container that can dispense when being attacked by another container.
 #define ATOM_FLAG_DISPENSER FLAG(8)
+/// While dense, this atom covers lower-layer atoms on its turf.
+#define ATOM_FLAG_OBSCURES_BELOW FLAG(9)
 
 #define ATOM_AWAITING_OVERLAY_UPDATE FLAG(10)
+/// Allows reaching this atom through directional window panes on its own turf.
+#define ATOM_FLAG_ADJACENT_EXCEPTION FLAG(11)
 
 // Movable flags.
 
@@ -115,6 +119,12 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ITEM_FLAG_NO_MOVE FLAG(12)
 /// Can be used for surgery, giving the "You're not sure what you can do with this." message if no surgery is available.
 #define ITEM_FLAG_SURGERY FLAG(13)
+
+// Deployable-item lifecycle flags.
+#define DEPLOY_ON_INITIALIZE FLAG(14)
+#define IS_DEPLOYED FLAG(15)
+#define DEPLOYED_NO_PICKUP FLAG(16)
+#define DEPLOYED_WRENCH_DISASSEMBLE FLAG(17)
 
 ///All the cardinal direction bitflags.
 #define ALL_CARDINALS (NORTH|SOUTH|EAST|WEST)
