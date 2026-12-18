@@ -98,6 +98,7 @@
 	display_name = "scarab exo-stellar skeleton"
 	path = /obj/item/rig/light/offworlder/scarab
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer)
 
 /datum/gear/accessory/offworlder_card
 	display_name = "scarab passblade"
