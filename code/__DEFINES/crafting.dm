@@ -23,12 +23,9 @@
 #define CRAFTING_TOOL_SHAPING "material shaping"
 #define CRAFTING_TOOL_ASSEMBLY "material assembly"
 
-/// CRAFTING_RECIPE(torch, "Torch", list(/obj/item/torch = 1, /obj/item/reagent_containers/glass/rag = 1))
-/// Register once for the declaring product, independent of instances and subtypes.
-/// The id names the static var and must be unique within the inheritance chain.
-/// Use a /datum/crafting_recipe beside the product for custom matching or assembly.
-#define CRAFTING_RECIPE(id, title, args...) var/static/craft_##id = register_crafting_definition(/datum/crafting_recipe, new /datum/crafting_recipe(title, __TYPE__, args))
-
-/// STACK_RECIPE(wrench, /obj/item/stack/rods, "wrench", 1, time = 6, required_tool = TOOL_HAMMER)
-/// The remaining arguments follow /datum/stack_recipe/New, starting with req_amount.
-#define STACK_RECIPE(id, ingredient, title, args...) var/static/craft_##id = register_crafting_definition(ingredient, new /datum/stack_recipe(title, __TYPE__, args))
+/// Declare on the product type. The id names a static var unique in its inheritance chain.
+/// The menu uses the product's initial name unless title is supplied.
+/// CRAFTING_RECIPE(wrench, list(/obj/item/stack/rods = 1), tool = TOOL_HAMMER, time = 6)
+/// CRAFTING_RECIPE(torch, list(/obj/item/torch = 1, /obj/item/reagent_containers/glass/rag = 1))
+/// See /proc/register_crafting_definition for batch sizes, placement, and skills.
+#define CRAFTING_RECIPE(id, args...) var/static/craft_##id = register_crafting_definition(__TYPE__, args)

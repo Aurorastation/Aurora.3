@@ -1,8 +1,8 @@
 //AMMUNITION
 
 /obj/item/arrow
+	CRAFTING_RECIPE(bolt, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
 	crafting_category = CRAFTING_CATEGORY_WEAPONS
-	STACK_RECIPE(bolt, /obj/item/stack/rods, "bolt", 1, time = 6, required_tool = TOOL_HAMMER)
 	name = "bolt"
 	desc = "It's got a tip for you - get the point?"
 	icon = 'icons/obj/weapons.dmi'
@@ -198,7 +198,7 @@
 
 // Crossbow construction.
 /obj/item/crossbowframe
-	STACK_RECIPE(crossbow_frame, MATERIAL_WOOD, "crossbow frame", 5, time = 25, required_tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(crossbow_frame, list(MATERIAL_WOOD = 5), time = 25, tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "crossbow frame"
 	desc = "A half-finished crossbow."
 	icon_state = "crossbowframe0"

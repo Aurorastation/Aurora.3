@@ -1,5 +1,5 @@
 /obj/structure/grille
-	STACK_RECIPE(grille, /obj/item/stack/rods, "grille", 2, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool)
+	CRAFTING_RECIPE(grille, list(/obj/item/stack/rods = 2), time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool)
 	name = "grille"
 	desc = "A flimsy lattice of metal rods."
 	icon = 'icons/obj/structures.dmi'

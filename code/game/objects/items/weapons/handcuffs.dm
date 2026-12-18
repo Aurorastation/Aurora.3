@@ -162,7 +162,6 @@
 
 /datum/crafting_recipe/restraints
 	result = /obj/item/handcuffs/cable
-	title = "Cable restraints"
 	requirements = list(/obj/item/stack/cable_coil = 15)
 	time = 15 SECONDS
 

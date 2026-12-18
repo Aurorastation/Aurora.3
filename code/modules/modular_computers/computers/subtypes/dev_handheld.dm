@@ -1,5 +1,5 @@
 /obj/item/modular_computer/handheld
-	STACK_RECIPE(modular_tablet_frame, MATERIAL_STEEL, "modular tablet frame", 5, time = 25, required_tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(modular_tablet_frame, list(MATERIAL_STEEL = 5), title = "modular tablet frame", time = 25, tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "tablet computer"
 	lexical_name = "tablet"
 	desc = "A portable device for your needs on the go."

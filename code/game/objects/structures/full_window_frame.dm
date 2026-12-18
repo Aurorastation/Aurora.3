@@ -195,7 +195,7 @@
 		W.hitby(arglist(args))
 
 /obj/structure/window_frame/unanchored // Used during in-game construction.
-	STACK_RECIPE(steel_window_frame, MATERIAL_STEEL, "steel window frame", time = 25, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(steel_window_frame, list(MATERIAL_STEEL), time = 25, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	should_check_mapload = FALSE // No glass.
 	anchored = FALSE
 

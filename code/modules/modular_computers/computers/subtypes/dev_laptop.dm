@@ -1,5 +1,5 @@
 /obj/item/modular_computer/laptop
-	STACK_RECIPE(modular_laptop_frame, MATERIAL_STEEL, "modular laptop frame", 10, time = 25, required_tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(modular_laptop_frame, list(MATERIAL_STEEL = 10), title = "modular laptop frame", time = 25, tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	anchored = TRUE
 	name = "laptop computer"
 	lexical_name = "laptop"

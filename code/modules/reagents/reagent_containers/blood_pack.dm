@@ -278,7 +278,7 @@
 	blood_type = "SBS"
 
 /obj/item/reagent_containers/blood/empty
-	STACK_RECIPE(iv_bag, MATERIAL_PLASTIC, "IV bag", 4, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(iv_bag, list(MATERIAL_PLASTIC = 4), title = "IV bag", tool = CRAFTING_TOOL_SHARP)
 	name = "empty IV bag"
 	desc = "Seems pretty useless... Maybe if there were a way to fill it?"
 	icon_state = "bloodpack"

@@ -1,5 +1,5 @@
 /obj/structure/barricade/plasteel
-	STACK_RECIPE(folding_plasteel_barricade, MATERIAL_PLASTEEL, "folding plasteel barricade", time = 12 SECONDS, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(folding_plasteel_barricade, list(MATERIAL_PLASTEEL), time = 12 SECONDS, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	parent_type = /obj/structure/barricade/panel
 	name = "folding plasteel barricade"
 	desc = "A sturdy barricade made out of plasteel panels. It can be lowered to allow passage."

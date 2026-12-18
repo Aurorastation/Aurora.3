@@ -3,8 +3,8 @@
 
 // Targets, the things that actually get shot!
 /obj/item/target
+	CRAFTING_RECIPE(shooting_target, list(MATERIAL_STEEL = 5), time = 10, on_floor = TRUE, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
-	STACK_RECIPE(shooting_target, MATERIAL_STEEL, "shooting target", 5, time = 10, on_floor = TRUE, required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "shooting target"
 	desc = "A shooting target."
 	icon = 'icons/obj/target_stake.dmi'

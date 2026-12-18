@@ -143,7 +143,7 @@
 //Constructable pneumatic cannon.
 
 /obj/item/cannonframe
-	STACK_RECIPE(cannon_frame, MATERIAL_STEEL, "cannon frame", 10, time = 15, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(cannon_frame, list(MATERIAL_STEEL = 10), title = "cannon frame", time = 15, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "pneumatic cannon frame"
 	desc = "A half-finished pneumatic cannon."
 	icon_state = "pneumatic0"

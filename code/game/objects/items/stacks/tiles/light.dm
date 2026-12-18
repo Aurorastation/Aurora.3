@@ -1,5 +1,5 @@
 /obj/item/stack/tile/light
-	CRAFTING_RECIPE(light_tile, "Light tile", list(MATERIAL_GLASS_WIRED = 1, MATERIAL_STEEL = 1))
+	CRAFTING_RECIPE(light_tile, list(MATERIAL_GLASS_WIRED = 1, MATERIAL_STEEL = 1))
 	name = "light tile"
 	singular_name = "light floor tile"
 	desc = "A floor tile, made out of glass. It produces light."

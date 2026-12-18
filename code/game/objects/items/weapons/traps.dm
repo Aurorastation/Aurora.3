@@ -466,7 +466,7 @@
  * Used to catch small animals like rats, lizards, and chicks
  */
 /obj/item/trap/animal
-	STACK_RECIPE(small_animal_trap, /obj/item/stack/rods, "small animal trap", 6, time = 10, required_tool = TOOL_WIRECUTTER)
+	CRAFTING_RECIPE(small_animal_trap, list(/obj/item/stack/rods = 6), title = "small animal trap", time = 10, tool = TOOL_WIRECUTTER)
 	name = "small trap"
 	desc = "A small mechanical trap that's used to catch small animals like rats, lizards, and chicks."
 	icon_state = "small"
@@ -928,7 +928,7 @@
  * Used to catch medium animals like cats, monkeys, nymphs, and wayward maintenance drones
  */
 /obj/item/trap/animal/medium
-	STACK_RECIPE(medium_animal_trap, /obj/item/stack/rods, "medium animal trap", 12, time = 20, required_tool = TOOL_WIRECUTTER)
+	CRAFTING_RECIPE(medium_animal_trap, list(/obj/item/stack/rods = 12), title = "medium animal trap", time = 20, tool = TOOL_WIRECUTTER)
 	name = "medium trap"
 	desc = "A medium mechanical trap that is used to catch moderately-sized animals like cats, monkeys, nymphs, and wayward maintenance drones."
 	icon_state = "medium"
@@ -1033,8 +1033,8 @@
 	return FALSE
 
 /obj/item/large_trap_foundation
+	CRAFTING_RECIPE(large_trap_foundation, list(MATERIAL_STEEL = 4), time = 40, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_SECURITY_TRAPS
-	STACK_RECIPE(large_trap_foundation, MATERIAL_STEEL, "large trap foundation", 4, time = 40, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "large trap foundation"
 	desc = "A metal foundation for large trap, it is missing metals rods to hold the prey."
 	icon = 'icons/obj/item/traps/traps.dmi'

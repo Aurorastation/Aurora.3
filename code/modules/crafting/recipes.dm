@@ -4,9 +4,25 @@
 	var/static/list/by_input = list()
 	return key ? by_input[key] : by_input
 
-/proc/register_crafting_definition(key, datum/definition)
+/// A single stack, material, or material family uses stack construction. Structures
+/// can omit the amount to use build_amt. Set assembly for a single-stack recipe
+/// that needs ordinary item creation, such as steel wool crafted into the hands.
+/proc/register_crafting_definition(
+	obj/product, list/requirements, title, tool, time = 0, assembly = FALSE,
+	res_amount = 1, max_res_amount = 1, one_per_turf = FALSE, on_floor = FALSE,
+	supplied_material, alist/required_skills_soft, alist/required_skills_hard
+)
 	var/list/definitions = crafting_definitions()
-	LAZYADD(definitions[key], definition)
+	var/input = requirements[1]
+	if(!assembly && length(requirements) == 1 && (ispath(input, /obj/item/stack) || ispath(input, /singleton/material) || istext(input)))
+		var/datum/stack_recipe/stack = new(
+			title, product, requirements[input] || 1, res_amount, max_res_amount,
+			time, one_per_turf, on_floor, supplied_material, required_skills_soft, required_skills_hard, tool
+		)
+		LAZYADD(definitions[input], stack)
+	else
+		var/datum/crafting_recipe/recipe = new(title, product, requirements, tool, time)
+		LAZYADD(definitions[/datum/crafting_recipe], recipe)
 
 /// A recipe definition is shared by all users. Never store selected items on it.
 /datum/crafting_recipe
@@ -21,12 +37,15 @@
 
 /datum/crafting_recipe/New(title, result, list/requirements, tool, time = 0)
 	..()
-	if(title)
+	if(result)
 		src.title = title
 		src.result = result
 		src.requirements = requirements
 		src.tool = tool
 		src.time = time
+	if(!src.title && src.result)
+		var/obj/product = src.result
+		src.title = initial(product.name)
 
 /datum/crafting_recipe/proc/get_category()
 	var/obj/product = result

@@ -1,6 +1,6 @@
 /obj/structure/curtain
+	CRAFTING_RECIPE(white_curtain, list(MATERIAL_CLOTH), title = "white curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	crafting_category = CRAFTING_CATEGORY_FURNITURE
-	STACK_RECIPE(white_curtain, MATERIAL_CLOTH, "white curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
 	name = "curtain"
 	icon = 'icons/obj/curtain.dmi'
 	icon_state = "closed"
@@ -74,7 +74,7 @@
 		layer = ABOVE_WINDOW_LAYER
 
 /obj/structure/curtain/black
-	STACK_RECIPE(black_curtain, MATERIAL_CLOTH, "black curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(black_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "black curtain"
 	color = "#222222"
 
@@ -101,28 +101,28 @@
 	curtain_material = MATERIAL_PLASTIC
 
 /obj/structure/curtain/open/bed
-	STACK_RECIPE(bed_curtain, MATERIAL_CLOTH, "bed curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(bed_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "bed curtain"
 	color = "#854636"
 
 /obj/structure/curtain/open/privacy
-	STACK_RECIPE(privacy_curtain, MATERIAL_CLOTH, "privacy curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(privacy_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "privacy curtain"
 	color = "#B8F5E3"
 	anchored = FALSE
 
 /obj/structure/curtain/open/shower
-	STACK_RECIPE(shower_curtain, MATERIAL_CLOTH, "shower curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(shower_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "shower curtain"
 	color = "#ACD1E9"
 	alpha = 200
 
 /obj/structure/curtain/open/shower/engineering
-	STACK_RECIPE(orange_shower_curtain, MATERIAL_CLOTH, "orange shower curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(orange_shower_curtain, list(MATERIAL_CLOTH), title = "orange shower curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	color = "#FFA500"
 
 /obj/structure/curtain/open/shower/security
-	STACK_RECIPE(red_shower_curtain, MATERIAL_CLOTH, "red shower curtain", time = 10, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(red_shower_curtain, list(MATERIAL_CLOTH), title = "red shower curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	color = "#AA0000"
 
 /obj/structure/curtain/open/bar

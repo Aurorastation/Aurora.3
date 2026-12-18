@@ -70,7 +70,7 @@
 
 
 /obj/item/clothing/suit/cardborg
-	STACK_RECIPE(cardborg_suit, MATERIAL_CARDBOARD, "cardborg suit", 3, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(cardborg_suit, list(MATERIAL_CARDBOARD = 3), tool = CRAFTING_TOOL_SHARP)
 	name = "cardborg suit"
 	desc = "An ordinary cardboard box with holes cut in the sides."
 	default_material = MATERIAL_CARDBOARD

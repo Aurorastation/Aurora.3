@@ -69,7 +69,7 @@
 	components_description = D
 
 /obj/structure/machinery/constructable_frame/machine_frame
-	STACK_RECIPE(machine_blueprint, MATERIAL_STEEL, "machine blueprint", 2, time = 10 SECONDS, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(machine_blueprint, list(MATERIAL_STEEL = 2), time = 10 SECONDS, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 
 /obj/structure/machinery/constructable_frame/machine_frame/attack_hand(mob/user)
 	if(state == BLUEPRINT_STATE)

@@ -365,7 +365,7 @@
 	update_icon()
 
 /obj/item/stack/material/steel
-	CRAFTING_RECIPE(sheet, "Steel sheet", list(/obj/item/stack/rods = 2), tool = /obj/item/weldingtool)
+	CRAFTING_RECIPE(sheet, list(/obj/item/stack/rods = 2), tool = /obj/item/weldingtool, title = "Steel sheet", assembly = TRUE)
 	name = "steel"
 	icon_state = "sheet-metal"
 	default_type = MATERIAL_STEEL

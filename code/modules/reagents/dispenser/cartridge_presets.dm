@@ -1,10 +1,10 @@
 /obj/item/reagent_containers/chem_disp_cartridge
 /obj/item/reagent_containers/chem_disp_cartridge/small
-	STACK_RECIPE(reagent_dispenser_cartridge_small, MATERIAL_PLASTIC, "reagent dispenser cartridge (small)", 1, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(reagent_dispenser_cartridge_small, list(MATERIAL_PLASTIC = 1), title = "reagent dispenser cartridge (small)", tool = CRAFTING_TOOL_SHARP)
 	volume = CARTRIDGE_VOLUME_SMALL
 
 /obj/item/reagent_containers/chem_disp_cartridge/medium
-	STACK_RECIPE(reagent_dispenser_cartridge_med, MATERIAL_PLASTIC, "reagent dispenser cartridge (med)", 3, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(reagent_dispenser_cartridge_med, list(MATERIAL_PLASTIC = 3), title = "reagent dispenser cartridge (med)", tool = CRAFTING_TOOL_SHARP)
 	volume = CARTRIDGE_VOLUME_MEDIUM
 
 // Multiple

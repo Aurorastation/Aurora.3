@@ -1,6 +1,6 @@
 /obj/item/stack/rods
+	CRAFTING_RECIPE(metal_rod, list(MATERIAL_STEEL = 1), res_amount = 2, max_res_amount = 60, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
-	STACK_RECIPE(metal_rod, MATERIAL_STEEL, "metal rod", 1, 2, 60, required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "metal rod"
 	desc = "Some rods. Can be used for building, or something."
 	singular_name = "metal rod"
@@ -48,8 +48,8 @@
 	stacktype = /obj/item/stack/rods
 
 /obj/item/stack/barbed_wire
+	CRAFTING_RECIPE(barbed_wire, list(MATERIAL_STEEL = 1), res_amount = 2, max_res_amount = 20, tool = TOOL_WIRECUTTER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
-	STACK_RECIPE(barbed_wire, MATERIAL_STEEL, "barbed wire", 1, 2, 20, required_tool = TOOL_WIRECUTTER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "barbed wire"
 	desc = "A spiky length of wire."
 	icon = 'icons/obj/structure/barricade/misc.dmi'
@@ -71,8 +71,8 @@
 	amount = 50
 
 /obj/item/stack/chainlink_fence
+	CRAFTING_RECIPE(rolled_chainlink_fencing, list(MATERIAL_STEEL = 2), max_res_amount = 10, time = 2 SECONDS, tool = TOOL_WIRECUTTER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
-	STACK_RECIPE(rolled_chainlink_fencing, MATERIAL_STEEL, "rolled chainlink fencing", 2, 1, 10, time = 2 SECONDS, required_tool = TOOL_WIRECUTTER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "rolled chainlink fencing"
 	desc = "A rolled section of chainlink fencing, complete with lightweight support posts."
 	icon = 'icons/obj/item/stacks/chainlink.dmi'

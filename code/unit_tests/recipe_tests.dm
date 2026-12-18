@@ -122,10 +122,13 @@
 			if(group["title"] == "Ring" && entry["material"] == "Wood")
 				wood_ring_id = id
 			var/datum/crafting_recipe/definition = menu.catalog[id]
+			TEST_ASSERT(definition.title && group["title"], "Each crafting recipe needs a title.")
 			TEST_ASSERT_EQUAL(definition.tool, first_recipe.tool, "Changing the material for [definition.title] must not change the tool.")
 			TEST_ASSERT(group["category"] && group["category"] != "Other", "Missing product category for [definition.title].")
 			if(ispath(definition.result, /obj/item/stack/material/steel))
 				sheet_recipes++
+				TEST_ASSERT(!definition.stack, "Turning rods into a sheet must preserve single-item assembly.")
+				TEST_ASSERT_EQUAL(group["title"], "Steel Sheet", "An explicit recipe title should override the product name.")
 				TEST_ASSERT_EQUAL(definition.result, /obj/item/stack/material/steel, "Partial and full stacks must not register their own steel recipes.")
 				TEST_ASSERT_EQUAL(definition.requirements[/obj/item/stack/rods], 2, "Steel sheets must cost two rods.")
 				TEST_ASSERT_EQUAL(definition.tool, /obj/item/weldingtool, "Steel sheets require a welder.")
@@ -135,6 +138,7 @@
 				TEST_ASSERT_EQUAL(definition.tool, /obj/item/tape_roll, "Makeshift splints require tape.")
 			if(definition.result == /obj/item/material/snowball)
 				snowball_id = id
+				TEST_ASSERT_EQUAL(group["title"], "Snowball", "Stack construction must respect explicit recipe titles.")
 			if(definition.result == /obj/structure/barricade/snow)
 				berm_id = id
 			if(ispath(definition.result, /obj/structure/door_assembly))
@@ -142,7 +146,13 @@
 			if(istype(definition.stack, /datum/stack_recipe/window) && ispath(definition.result, /obj/structure/window))
 				var/datum/stack_recipe/window/window = definition.stack
 				TEST_ASSERT_EQUAL(group["title"], window.full_tile ? "Full Window" : "Directional Window", "Window shapes must stay in separate rows.")
+			if(definition.result == /obj/item/flashlight/flare/torch || definition.result == /obj/item/wrench)
+				var/obj/product_type = definition.result
+				TEST_ASSERT_EQUAL(definition.title, initial(product_type.name), "Recipes without a title should use the product name.")
+			if(definition.result == /obj/item/flashlight/flare/torch)
+				TEST_ASSERT(!definition.stack && length(definition.requirements) == 2, "A torch should require both parts.")
 			if(definition.result == /obj/item/wrench)
+				TEST_ASSERT(definition.stack && definition.tool == TOOL_HAMMER, "A wrench should use stack construction and require a hammer.")
 				TEST_ASSERT_EQUAL(group["category"], "Tools", "A wrench belongs with tools regardless of its ingredients.")
 			if(istype(definition, /datum/crafting_recipe/frame) || definition.result == /obj/item/material/twohanded/spear)
 				TEST_ASSERT_EQUAL(group["category"], "Weapons", "Weapon builds and improvised weapons should share a category.")

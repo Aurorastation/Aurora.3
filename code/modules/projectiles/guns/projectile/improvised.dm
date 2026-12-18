@@ -83,7 +83,7 @@
 // shotgun construction
 
 /obj/item/stock
-	STACK_RECIPE(rifle_stock, MATERIAL_WOOD, "rifle stock", 10, time = 25, required_tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(rifle_stock, list(MATERIAL_WOOD = 10), time = 25, tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "rifle stock"
 	desc = "A classic rifle stock that doubles as a grip, roughly carved out of wood."
 	icon = 'icons/obj/improvised.dmi'
@@ -130,7 +130,7 @@
 			. += "It has a pipe installed."
 
 /obj/item/receivergun
-	STACK_RECIPE(firearm_receiver, MATERIAL_STEEL, "firearm receiver", 15, time = 25, required_tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(firearm_receiver, list(MATERIAL_STEEL = 15), title = "firearm receiver", time = 25, tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "receiver"
 	desc = "A receiver and trigger assembly for a firearm."
 	icon = 'icons/obj/improvised.dmi'

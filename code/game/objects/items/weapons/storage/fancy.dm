@@ -115,7 +115,7 @@
 			i++
 
 /obj/item/storage/box/fancy/donut/empty
-	STACK_RECIPE(donut_box, MATERIAL_CARDBOARD, "donut box", 1)
+	CRAFTING_RECIPE(donut_box, list(MATERIAL_CARDBOARD = 1))
 	starts_with = null
 
 /*
@@ -123,7 +123,7 @@
  */
 
 /obj/item/storage/box/fancy/egg_box
-	STACK_RECIPE(egg_carton, MATERIAL_CARDBOARD, "egg carton", 1)
+	CRAFTING_RECIPE(egg_carton, list(MATERIAL_CARDBOARD = 1))
 	name = "egg carton"
 	desc = "A carton of eggs."
 	icon = 'icons/obj/storage/fancy/eggcarton.dmi'
@@ -195,7 +195,7 @@
 	foldable = /obj/item/stack/material/cardboard
 
 /obj/item/storage/box/fancy/candle_box/empty
-	STACK_RECIPE(candle_pack, MATERIAL_CARDBOARD, "candle pack", 1)
+	CRAFTING_RECIPE(candle_pack, list(MATERIAL_CARDBOARD = 1))
 	starts_with = null
 
 /*
@@ -225,7 +225,7 @@
 	foldable = /obj/item/stack/material/cardboard
 
 /obj/item/storage/box/fancy/crayons/empty
-	STACK_RECIPE(crayon_box, MATERIAL_CARDBOARD, "crayon box", 1)
+	CRAFTING_RECIPE(crayon_box, list(MATERIAL_CARDBOARD = 1), title = "crayon box")
 	starts_with = null
 
 /obj/item/storage/box/fancy/crayons/update_icon()
@@ -566,8 +566,8 @@
 		new /obj/item/reagent_containers/food/snacks/truffle/random(src)
 
 /obj/item/pizzabox
+	CRAFTING_RECIPE(pizza_box, list(MATERIAL_CARDBOARD = 1))
 	crafting_category = CRAFTING_CATEGORY_STORAGE
-	STACK_RECIPE(pizza_box, MATERIAL_CARDBOARD, "pizza box", 1)
 	name = "pizza box"
 	desc = "A box suited for pizzas."
 	icon = 'icons/obj/storage/fancy/pizzabox.dmi'

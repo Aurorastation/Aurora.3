@@ -143,7 +143,7 @@
 	trigger_chance = 50
 
 /obj/item/melee/whip
-	STACK_RECIPE(leather_whip, MATERIAL_LEATHER, "leather whip", 15, 1, time = 20, required_tool = CRAFTING_TOOL_BLADE)
+	CRAFTING_RECIPE(leather_whip, list(MATERIAL_LEATHER = 15), title = "leather whip", time = 20, tool = CRAFTING_TOOL_BLADE)
 	name = "whip"
 	desc = "A whip made of fine leather, perfect for a space archaeologist."
 	icon = 'icons/obj/weapons.dmi'

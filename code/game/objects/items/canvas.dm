@@ -29,25 +29,25 @@
 	return FALSE
 
 /obj/item/canvas
+	CRAFTING_RECIPE(canvas_11x11, list(MATERIAL_CLOTH = 3), title = "canvas 11x11", tool = CRAFTING_TOOL_SHARP)
 	crafting_category = CRAFTING_CATEGORY_HOUSEWARES
-	STACK_RECIPE(canvas_11x11, MATERIAL_CLOTH, "canvas 11x11", 3, required_tool = CRAFTING_TOOL_SHARP)
 	name = "11px by 11px canvas"
 	desc = "Draw out your soul on this canvas! Only crayons can draw on it."
 	icon = 'icons/obj/canvas.dmi'
 	icon_state = "11x11"
 
 /obj/item/canvas/nineteen_nineteen
-	STACK_RECIPE(canvas_19x19, MATERIAL_CLOTH, "canvas 19x19", 5, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(canvas_19x19, list(MATERIAL_CLOTH = 5), title = "canvas 19x19", tool = CRAFTING_TOOL_SHARP)
 	name = "19px by 19px canvas"
 	icon_state = "19x19"
 
 /obj/item/canvas/twentythree_nineteen
-	STACK_RECIPE(canvas_23x19, MATERIAL_CLOTH, "canvas 23x19", 6, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(canvas_23x19, list(MATERIAL_CLOTH = 6), title = "canvas 23x19", tool = CRAFTING_TOOL_SHARP)
 	name = "23px by 19px canvas"
 	icon_state = "23x19"
 
 /obj/item/canvas/twentythree_twentythree
-	STACK_RECIPE(canvas_23x23, MATERIAL_CLOTH, "canvas 23x23", 8, required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(canvas_23x23, list(MATERIAL_CLOTH = 8), title = "canvas 23x23", tool = CRAFTING_TOOL_SHARP)
 	name = "23px by 23px canvas"
 	icon_state = "23x23"
 

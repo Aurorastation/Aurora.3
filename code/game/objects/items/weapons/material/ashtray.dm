@@ -1,6 +1,6 @@
 /obj/item/material/ashtray
+	CRAFTING_RECIPE(ashtray, list(CRAFTING_HARD = 2), one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_HOUSEWARES
-	STACK_RECIPE(ashtray, CRAFTING_HARD, "ashtray", 2, one_per_turf = TRUE, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "ashtray"
 	icon = 'icons/obj/ashtray.dmi'
 	icon_state = "ashtray"

@@ -1,5 +1,5 @@
 /obj/structure/bed/stool/chair/sofa
-	STACK_RECIPE(sofa_middle, MATERIAL_STEEL, "sofa (middle)", one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(sofa_middle, list(MATERIAL_STEEL), title = "sofa (middle)", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "sofa"
 	desc = "An old design, but it still does the job of being a sofa."
 	icon = 'icons/obj/structure/sofa.dmi'
@@ -44,7 +44,7 @@
 	..(newloc, MATERIAL_STEEL, MATERIAL_CLOTH, COLOR_VIOLET)
 
 /obj/structure/bed/stool/chair/sofa/left
-	STACK_RECIPE(sofa_left, MATERIAL_STEEL, "sofa (left)", one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(sofa_left, list(MATERIAL_STEEL), title = "sofa (left)", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "sofa_end_left"
 	base_icon = "sofa_end_left"
 
@@ -85,7 +85,7 @@
 	..(newloc, MATERIAL_STEEL, MATERIAL_CLOTH, COLOR_VIOLET)
 
 /obj/structure/bed/stool/chair/sofa/right
-	STACK_RECIPE(sofa_right, MATERIAL_STEEL, "sofa (right)", one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(sofa_right, list(MATERIAL_STEEL), title = "sofa (right)", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "sofa_end_right"
 	base_icon = "sofa_end_right"
 
@@ -131,7 +131,7 @@
 	icon_state = "sofa_cursed"
 
 /obj/structure/bed/stool/chair/sofa/corner/concave
-	STACK_RECIPE(sofa_corner_concave, MATERIAL_STEEL, "sofa (corner, concave)", one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(sofa_corner_concave, list(MATERIAL_STEEL), title = "sofa (corner, concave)", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "sofa_corner_in"
 	base_icon = "sofa_corner_in"
 
@@ -172,7 +172,7 @@
 	..(newloc, MATERIAL_STEEL, MATERIAL_CLOTH, COLOR_VIOLET)
 
 /obj/structure/bed/stool/chair/sofa/corner/convex
-	STACK_RECIPE(sofa_corner_convex, MATERIAL_STEEL, "sofa (corner, convex)", one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(sofa_corner_convex, list(MATERIAL_STEEL), title = "sofa (corner, convex)", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "sofa_corner_in"
 	base_icon = "sofa_corner_in"
 

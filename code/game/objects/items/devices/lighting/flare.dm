@@ -92,7 +92,7 @@
 		. |= DAMAGE_FLAG_FIRE
 
 /obj/item/flashlight/flare/torch
-	CRAFTING_RECIPE(torch, "Torch", list(/obj/item/torch = 1, /obj/item/reagent_containers/glass/rag = 1))
+	CRAFTING_RECIPE(torch, list(/obj/item/torch = 1, /obj/item/reagent_containers/glass/rag = 1))
 	name = "torch"
 	desc = "A rustic source of light."
 	w_class = WEIGHT_CLASS_BULKY
@@ -160,9 +160,9 @@
 			qdel(src)
 
 /obj/item/torch
+	CRAFTING_RECIPE(torch_handle_wood, list(MATERIAL_WOOD = 3), time = 5, tool = CRAFTING_TOOL_BLADE)
+	CRAFTING_RECIPE(torch_handle_branch, list(MATERIAL_WOOD_BRANCH = 1), time = 15)
 	crafting_category = CRAFTING_CATEGORY_LIGHTING
-	STACK_RECIPE(torch_handle_wood, MATERIAL_WOOD, "torch handle", 3, time = 5, required_tool = CRAFTING_TOOL_BLADE)
-	STACK_RECIPE(torch_handle_branch, MATERIAL_WOOD_BRANCH, "torch handle", 1, time = 15)
 	name = "torch handle"
 	desc = "A torch handle without its head."
 	w_class = WEIGHT_CLASS_NORMAL

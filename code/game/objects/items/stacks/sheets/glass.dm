@@ -32,7 +32,7 @@
  * Reinforced glass sheets
  */
 /obj/item/stack/material/glass/reinforced
-	CRAFTING_RECIPE(reinforced, "Reinforced glass", list(MATERIAL_GLASS = 1, /obj/item/stack/rods = 1))
+	CRAFTING_RECIPE(reinforced, list(MATERIAL_GLASS = 1, /obj/item/stack/rods = 1))
 	name = "reinforced glass"
 	singular_name = "reinforced glass sheet"
 	icon_state = "sheet-rglass"
@@ -42,8 +42,8 @@
  * Wired glass sheets
  */
 /obj/item/stack/material/glass/wired
+	CRAFTING_RECIPE(wired, list(MATERIAL_GLASS = 1, /obj/item/stack/cable_coil = 5), title = "Wired glass")
 	crafting_category = CRAFTING_CATEGORY_FLOORING
-	CRAFTING_RECIPE(wired, "Wired glass", list(MATERIAL_GLASS = 1, /obj/item/stack/cable_coil = 5))
 	name = "wired glass tile"
 	singular_name = "wired glass floor tile"
 	desc = "A glass tile, which is wired, somehow."
@@ -77,7 +77,7 @@
  * Reinforced phoron glass sheets
  */
 /obj/item/stack/material/glass/phoronrglass
-	CRAFTING_RECIPE(phoronrglass, "Reinforced borosilicate glass", list(MATERIAL_GLASS_PHORON = 1, /obj/item/stack/rods = 1))
+	CRAFTING_RECIPE(phoronrglass, list(MATERIAL_GLASS_PHORON = 1, /obj/item/stack/rods = 1), title = "Reinforced borosilicate glass")
 	name = "reinforced phoron glass"
 	singular_name = "reinforced phoron glass sheet"
 	icon_state = "sheet-phoronrglass"

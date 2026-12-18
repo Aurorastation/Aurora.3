@@ -110,7 +110,6 @@ GLOBAL_LIST_INIT_TYPED(active_radio_jammers, /obj/item/radiojammer, list())
 
 /datum/crafting_recipe/jammer
 	result = /obj/item/radiojammer/improvised
-	title = "Improvised radio jammer"
 	requirements = list(/obj/item/assembly_holder = 1, /obj/item/cell = 1)
 
 /datum/crafting_recipe/jammer/describe_requirements()

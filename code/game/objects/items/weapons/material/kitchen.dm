@@ -105,7 +105,7 @@
 	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/fork/plastic
-	STACK_RECIPE(fork, CRAFTING_VERY_HARD, "fork", 1, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(fork, list(CRAFTING_VERY_HARD = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	icon_state = "plastic_fork"
 	item_state = "fork"
 	default_material = MATERIAL_PLASTIC
@@ -178,7 +178,7 @@
 	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/spoon/plastic
-	STACK_RECIPE(spoon, CRAFTING_VERY_HARD, "spoon", 1, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(spoon, list(CRAFTING_VERY_HARD = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	icon_state = "plastic_spoon"
 	item_state = "spoon"
 	default_material = MATERIAL_PLASTIC
@@ -226,7 +226,7 @@
 	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/knife/plastic
-	STACK_RECIPE(knife, CRAFTING_VERY_HARD, "knife", 1, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(knife, list(CRAFTING_VERY_HARD = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	icon_state = "plastic_knife"
 	item_state = "knife"
 	default_material = MATERIAL_PLASTIC

@@ -1,5 +1,5 @@
 /obj/structure/barricade/wooden
-	STACK_RECIPE(wooden_barricade, MATERIAL_WOOD, "wooden barricade", time = 5 SECONDS, on_floor = TRUE, required_tool = TOOL_HAMMER)
+	CRAFTING_RECIPE(wooden_barricade, list(MATERIAL_WOOD), time = 5 SECONDS, on_floor = TRUE, tool = TOOL_HAMMER)
 	name = "wooden barricade"
 	desc = "A wall made out of wooden planks nailed together. Not very sturdy, but can provide some concealment."
 	icon = 'icons/obj/structure/barricade/wooden.dmi'

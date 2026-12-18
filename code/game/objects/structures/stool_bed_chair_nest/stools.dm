@@ -1,5 +1,5 @@
 /obj/structure/bed/stool
-	STACK_RECIPE(stool, CRAFTING_STRUCTURAL, "stool", one_per_turf = TRUE, on_floor = TRUE, required_tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(stool, list(CRAFTING_STRUCTURAL), one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "stool"
 	desc = "Apply butt."
 	icon = 'icons/obj/structure/chairs.dmi'
@@ -328,8 +328,8 @@
 	..(newloc, new_material, new_padding_material, new_painted_colour)
 
 /obj/structure/flora/log_bench
+	CRAFTING_RECIPE(log_bench, list(MATERIAL_WOOD_LOG = 2), time = 20, one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_WOODCUT)
 	crafting_category = CRAFTING_CATEGORY_FURNITURE
-	STACK_RECIPE(log_bench, MATERIAL_WOOD_LOG, "log bench", 2, time = 20, one_per_turf = TRUE, on_floor = TRUE, required_tool = CRAFTING_TOOL_WOODCUT)
 	name = "log bench"
 	desc = "Apply butt."
 	icon = 'icons/obj/wood.dmi'

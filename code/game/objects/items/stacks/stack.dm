@@ -258,8 +258,8 @@
 	 */
 	var/alist/required_skills_hard
 
-/datum/stack_recipe/New(title, result_type, req_amount = 1, res_amount = 1, max_res_amount = 1, time = 0, one_per_turf = 0, on_floor = 0, supplied_material = null, alist/required_skills_soft, alist/required_skills_hard, required_tool)
-	src.title = title
+/datum/stack_recipe/New(title, obj/result_type, req_amount = 1, res_amount = 1, max_res_amount = 1, time = 0, one_per_turf = 0, on_floor = 0, supplied_material = null, alist/required_skills_soft, alist/required_skills_hard, required_tool)
+	src.title = title || initial(result_type.name)
 	src.result_type = result_type
 	if(ispath(result_type, /obj/structure))
 		var/obj/structure/S = result_type

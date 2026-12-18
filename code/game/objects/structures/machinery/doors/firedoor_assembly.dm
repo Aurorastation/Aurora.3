@@ -1,6 +1,6 @@
 /obj/structure/firedoor_assembly
+	CRAFTING_RECIPE(emergency_shutter, list(MATERIAL_STEEL), title = "emergency shutter", time = 50, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
-	STACK_RECIPE(emergency_shutter, MATERIAL_STEEL, "emergency shutter", time = 50, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "emergency shutter assembly"
 	desc = "An emergency shutter assembly."
 	icon = 'icons/obj/doors/basic/single/emergency/firedoor.dmi'

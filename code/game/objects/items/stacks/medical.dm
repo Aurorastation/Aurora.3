@@ -424,7 +424,7 @@ Contains:
 		return
 
 /obj/item/stack/medical/splint/makeshift
-	CRAFTING_RECIPE(splint, "Makeshift splint", list(/obj/item/stack/rods = 1), tool = /obj/item/tape_roll)
+	CRAFTING_RECIPE(splint, list(/obj/item/stack/rods = 1), tool = /obj/item/tape_roll, title = "Makeshift splint", assembly = TRUE)
 	name = "makeshift splints"
 	singular_name = "makeshift splint"
 	desc = "For holding your limbs in place with duct tape and scrap metal."

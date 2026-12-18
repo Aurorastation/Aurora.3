@@ -340,7 +340,7 @@
 	return TRUE
 
 /obj/item/shovel/spade
-	STACK_RECIPE(spade, /obj/item/stack/rods, "spade", 2, time = 12, required_tool = TOOL_HAMMER)
+	CRAFTING_RECIPE(spade, list(/obj/item/stack/rods = 2), time = 12, tool = TOOL_HAMMER)
 	name = "spade"
 	desc = "A small tool for digging and moving dirt."
 	item_icons = list(
@@ -469,7 +469,7 @@
 // RRF refactored into RFD-M, found in RFD.dm
 
 /obj/structure/track
-	STACK_RECIPE(mine_track, /obj/item/stack/rods, "mine track", 3, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH)
+	CRAFTING_RECIPE(mine_track, list(/obj/item/stack/rods = 3), time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	name = "mine track"
 	desc = "Just like your grandpappy used to lay 'em in 1862."
 	icon = 'icons/obj/smoothtrack.dmi'

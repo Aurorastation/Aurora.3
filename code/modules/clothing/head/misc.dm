@@ -133,7 +133,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 	body_parts_covered = HEAD|FACE|EYES
 
 /obj/item/clothing/head/cardborg
-	STACK_RECIPE(cardborg_helmet, MATERIAL_CARDBOARD, "cardborg helmet", required_tool = CRAFTING_TOOL_SHARP)
+	CRAFTING_RECIPE(cardborg_helmet, list(MATERIAL_CARDBOARD = 1), tool = CRAFTING_TOOL_SHARP)
 	name = "cardborg helmet"
 	desc = "A helmet made out of a box."
 	default_material = MATERIAL_CARDBOARD

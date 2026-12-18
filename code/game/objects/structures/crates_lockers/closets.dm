@@ -1,6 +1,6 @@
 /obj/structure/closet
+	CRAFTING_RECIPE(steel_closet, list(MATERIAL_STEEL), title = "steel closet", time = 15, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_STORAGE
-	STACK_RECIPE(steel_closet, MATERIAL_STEEL, "steel closet", time = 15, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "closet"
 	desc = "It's a basic storage unit."
 	mass = 60

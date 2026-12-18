@@ -295,8 +295,8 @@
 	new /obj/item/tank/hydrogen/shuttle(src)
 
 /obj/item/fuel_port
+	CRAFTING_RECIPE(fuel_port, list(MATERIAL_STEEL = 2), time = 2 SECONDS, tool = TOOL_WRENCH, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_MACHINES_DEVICES
-	STACK_RECIPE(fuel_port, MATERIAL_STEEL, "fuel port", 2, time = 2 SECONDS, required_tool = TOOL_WRENCH, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "fuel port"
 	desc = "The fuel input port of the shuttle. Must be attached to a wall."
 	icon = 'icons/turf/shuttle.dmi'

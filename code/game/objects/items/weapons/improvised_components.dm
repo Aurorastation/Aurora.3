@@ -9,7 +9,6 @@
 	thrown_force_divisor = 0.1
 
 /datum/crafting_recipe/material_part/blade
-	title = "Unfinished concealed knife"
 	requirements = list(/obj/item/material/butterflyblade = 1, /obj/item/material/butterflyhandle = 1)
 	result = /obj/item/material/butterflyconstruction
 
@@ -18,8 +17,8 @@
 	. += "Use a screwdriver in the crafting menu to tighten the screws."
 
 /obj/item/material/butterflyblade
+	CRAFTING_RECIPE(blade, list(CRAFTING_VERY_HARD = 6), title = "blade", time = 20, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_WEAPON_PARTS
-	STACK_RECIPE(blade, CRAFTING_VERY_HARD, "blade", 6, time = 20, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "knife blade"
 	desc = "A knife blade. Unusable as a weapon without a grip."
 	icon = 'icons/obj/weapons_build.dmi'
@@ -29,8 +28,8 @@
 	thrown_force_divisor = 0.1
 
 /obj/item/material/butterflyhandle
+	CRAFTING_RECIPE(knife_grip, list(MATERIAL_PLASTEEL = 4), title = "knife grip", time = 20, on_floor = TRUE, supplied_material = MATERIAL_PLASTEEL, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_WEAPON_PARTS
-	STACK_RECIPE(knife_grip, MATERIAL_PLASTEEL, "knife grip", 4, time = 20, on_floor = TRUE, supplied_material = MATERIAL_PLASTEEL, required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "concealed knife grip"
 	desc = "A plasteel grip with screw fittings for a blade."
 	icon = 'icons/obj/weapons_build.dmi'
@@ -57,7 +56,6 @@
 
 /datum/crafting_recipe/wired_rod
 	result = /obj/item/material/wirerod
-	title = "Wired rod"
 	requirements = list(/obj/item/handcuffs/cable = 1, /obj/item/stack/rods = 1)
 
 /datum/crafting_recipe/wired_rod/matches(obj/item/item, key)
@@ -82,8 +80,8 @@
 	AddOverlays(I)
 
 /obj/item/material/shaft
+	CRAFTING_RECIPE(shaft, list(MATERIAL_WOOD = 10), time = 25, tool = CRAFTING_TOOL_BLADE)
 	crafting_category = CRAFTING_CATEGORY_WEAPON_PARTS
-	STACK_RECIPE(shaft, MATERIAL_WOOD, "shaft", 10, time = 25, required_tool = CRAFTING_TOOL_BLADE)
 	name = "shaft"
 	desc = "A large stick, you could probably attach something to it."
 	icon = 'icons/obj/weapons_build.dmi'
@@ -98,8 +96,8 @@
 	default_material = MATERIAL_WOOD
 
 /obj/item/material/spearhead
+	CRAFTING_RECIPE(spearhead, list(CRAFTING_VERY_HARD = 6), time = 20, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_WEAPON_PARTS
-	STACK_RECIPE(spearhead, CRAFTING_VERY_HARD, "spearhead", 6, time = 20, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "spearhead"
 	desc = "A pointy spearhead, not really useful without a shaft."
 	icon = 'icons/obj/weapons_build.dmi'
@@ -113,8 +111,8 @@
 	default_material = MATERIAL_STEEL
 
 /obj/item/material/woodenshield
+	CRAFTING_RECIPE(buckler_donut, list(MATERIAL_WOOD = 20), title = "buckler donut", time = 25, tool = CRAFTING_TOOL_BLADE)
 	crafting_category = CRAFTING_CATEGORY_ARMOR_SHIELDS
-	STACK_RECIPE(buckler_donut, MATERIAL_WOOD, "buckler donut", 20, time = 25, required_tool = CRAFTING_TOOL_BLADE)
 	name = "shield donut"
 	desc = "A wooden disc. Unusable as a shield without metal. Don't eat this."
 	icon = 'icons/obj/square_shield.dmi'
@@ -124,8 +122,8 @@
 	default_material = MATERIAL_WOOD
 
 /obj/item/material/shieldbits
+	CRAFTING_RECIPE(shield_fittings, list(MATERIAL_STEEL = 10), time = 25, tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_UNFAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_ARMOR_SHIELDS
-	STACK_RECIPE(shield_fittings, MATERIAL_STEEL, "shield fittings", 10, time = 25, required_tool = TOOL_HAMMER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_UNFAMILIAR))
 	name = "shield fittings"
 	desc = "A metal ring and boss, fitting for a buckler."
 	icon = 'icons/obj/square_shield.dmi'
@@ -135,8 +133,8 @@
 	default_material = MATERIAL_STEEL
 
 /obj/item/woodcirclet
+	CRAFTING_RECIPE(wood_circlet, list(MATERIAL_WOOD = 1), tool = CRAFTING_TOOL_BLADE)
 	crafting_category = CRAFTING_CATEGORY_CLOTHING_JEWELRY
-	STACK_RECIPE(wood_circlet, MATERIAL_WOOD, "wood circlet", 1, required_tool = CRAFTING_TOOL_BLADE)
 	name = "wood circlet"
 	desc = "A small wood circlet for making a flower crown."
 	icon = 'icons/obj/weapons_build.dmi'

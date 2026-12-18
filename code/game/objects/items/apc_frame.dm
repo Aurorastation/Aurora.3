@@ -1,7 +1,7 @@
 // APC HULL
 
 /obj/item/frame/apc
-	STACK_RECIPE(apc_frame, MATERIAL_STEEL, "apc frame", 2, required_tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(apc_frame, list(MATERIAL_STEEL = 2), title = "apc frame", tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "\improper APC frame"
 	desc = "Used for repairing or building APCs"
 	icon = 'icons/obj/apc_repair.dmi'

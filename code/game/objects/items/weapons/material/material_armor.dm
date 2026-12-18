@@ -37,7 +37,6 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	pocket_slots = 1
 
 /datum/crafting_recipe/armor
-	title = "Sheet armor"
 	requirements = list(/obj/item/material/armor_plating = 2)
 	result = /obj/item/clothing/suit/armor/material/makeshift
 
@@ -65,8 +64,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	default_material = MATERIAL_GLASS
 
 /obj/item/material/armor_plating
+	CRAFTING_RECIPE(armor_plating, list(CRAFTING_SHAPED = 3), time = 20, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	crafting_category = CRAFTING_CATEGORY_ARMOR_SHIELDS
-	STACK_RECIPE(armor_plating, CRAFTING_SHAPED, "armor plating", 3, time = 20, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "armor plating"
 	desc = "A sheet designed to protect something."
 	icon = 'icons/obj/item/clothing/material_armor.dmi'
@@ -168,7 +167,6 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	item_state = "material_kelly"
 
 /datum/crafting_recipe/trenchcoat
-	title = "Armored trenchcoat"
 	requirements = list(/obj/item/clothing/suit/armor/material/makeshift = 1, /obj/item/clothing/suit/storage/toggle/trench = 1)
 	result = /obj/item/clothing/suit/armor/material/makeshift/trenchcoat
 

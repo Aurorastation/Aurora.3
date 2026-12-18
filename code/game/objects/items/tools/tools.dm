@@ -16,8 +16,8 @@
  * Wrench
  */
 /obj/item/wrench
+	CRAFTING_RECIPE(wrench, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
 	crafting_category = CRAFTING_CATEGORY_TOOLS
-	STACK_RECIPE(wrench, /obj/item/stack/rods, "wrench", 1, time = 6, required_tool = TOOL_HAMMER)
 	name = "wrench"
 	desc = "An adjustable tool used for gripping and turning nuts or bolts."
 	icon = 'icons/obj/tools.dmi'
@@ -45,8 +45,8 @@
  * Screwdriver
  */
 /obj/item/screwdriver
+	CRAFTING_RECIPE(screwdriver, list(/obj/item/stack/rods = 1), time = 12, tool = TOOL_HAMMER)
 	crafting_category = CRAFTING_CATEGORY_TOOLS
-	STACK_RECIPE(screwdriver, /obj/item/stack/rods, "screwdriver", 1, time = 12, required_tool = TOOL_HAMMER)
 	name = "screwdriver"
 	desc = "A tool with a flattened or cross-shaped tip that fits into the head of a screw to turn it."
 	icon = 'icons/obj/tools.dmi'
@@ -896,8 +896,8 @@
 	return TRUE
 
 /obj/item/steelwool
+	CRAFTING_RECIPE(steel_wool, list(MATERIAL_STEEL = 5), tool = CRAFTING_TOOL_SHARP, time = 10 SECONDS, assembly = TRUE)
 	crafting_category = CRAFTING_CATEGORY_TOOLS
-	CRAFTING_RECIPE(steel_wool, "Steel wool", list(MATERIAL_STEEL = 5), tool = CRAFTING_TOOL_SHARP, time = 10 SECONDS)
 	name = "steel wool"
 	desc = "Harvested from the finest NanoTrasen steel sheep."
 	icon = 'icons/obj/tools.dmi'

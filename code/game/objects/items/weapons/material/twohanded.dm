@@ -529,7 +529,6 @@
 	worth_multiplier = 20
 
 /datum/crafting_recipe/material_part/pike
-	title = "Pike"
 	requirements = list(/obj/item/material/spearhead = 1, /obj/item/material/shaft = 1)
 	result = /obj/item/material/twohanded/pike
 

@@ -45,8 +45,8 @@
 	return
 
 /obj/item/cane
+	CRAFTING_RECIPE(cane, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
 	crafting_category = CRAFTING_CATEGORY_TOOLS
-	STACK_RECIPE(cane, /obj/item/stack/rods, "cane", 1, time = 6, required_tool = TOOL_HAMMER)
 	name = "cane"
 	desc = "A cane used by a true gentlemen. Or a clown."
 	icon = 'icons/obj/weapons.dmi'

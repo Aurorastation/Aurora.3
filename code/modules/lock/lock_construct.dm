@@ -1,6 +1,6 @@
 /obj/item/material/lock_construct
+	CRAFTING_RECIPE(lock, list(CRAFTING_STRUCTURAL = 1), time = 20, on_floor = TRUE, tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
-	STACK_RECIPE(lock, CRAFTING_STRUCTURAL, "lock", 1, time = 20, on_floor = TRUE, required_tool = TOOL_SCREWDRIVER, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "lock"
 	desc = "A crude but useful lock and bolt."
 	icon = 'icons/obj/containers/crate.dmi'

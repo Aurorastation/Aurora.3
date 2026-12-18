@@ -54,22 +54,22 @@
 	qdel(src)
 
 /obj/item/frame/fire_alarm
-	STACK_RECIPE(fire_alarm_frame, MATERIAL_STEEL, "fire alarm frame", 2, required_tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(fire_alarm_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "fire alarm frame"
 	desc = "Used for building fire alarms."
 	icon_state = "firealarm"
 	build_machine_type = /obj/structure/machinery/firealarm
 
 /obj/item/frame/air_alarm
-	STACK_RECIPE(air_alarm_frame, MATERIAL_STEEL, "air alarm frame", 2, required_tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(air_alarm_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "air alarm frame"
 	desc = "Used for building air alarms."
 	icon_state = "alarm_bitem"
 	build_machine_type = /obj/structure/machinery/alarm
 
 /obj/item/frame/light
+	CRAFTING_RECIPE(light_fixture_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	crafting_category = CRAFTING_CATEGORY_LIGHTING
-	STACK_RECIPE(light_fixture_frame, MATERIAL_STEEL, "light fixture frame", 2, required_tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "light fixture frame"
 	desc = "Used for building lights."
 	icon = 'icons/obj/machinery/light.dmi'
@@ -77,14 +77,14 @@
 	build_machine_type = /obj/structure/machinery/light_construct
 
 /obj/item/frame/light/small
-	STACK_RECIPE(small_light_fixture_frame, MATERIAL_STEEL, "small light fixture frame", 1, required_tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	CRAFTING_RECIPE(small_light_fixture_frame, list(MATERIAL_STEEL = 1), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "small light fixture frame"
 	icon_state = "bulb-construct-item"
 	refund_amt = 1
 	build_machine_type = /obj/structure/machinery/light_construct/small
 
 /obj/item/frame/light/spot
-	STACK_RECIPE(spotlight_fixture_frame, MATERIAL_STEEL, "spotlight fixture frame", 3, required_tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(spotlight_fixture_frame, list(MATERIAL_STEEL = 3), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "spotlight fixture frame"
 	icon_state = "slight-construct-item"
 	refund_amt = 3

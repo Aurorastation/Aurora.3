@@ -1,6 +1,6 @@
 //Material Rings
 /obj/item/clothing/ring/material
-	STACK_RECIPE(ring, CRAFTING_SHAPED, "ring", 1, on_floor = TRUE, required_tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	CRAFTING_RECIPE(ring, list(CRAFTING_SHAPED = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon = 'icons/obj/item/clothing/gloves/rings.dmi'
 	icon_state = "material"
 	contained_sprite = TRUE

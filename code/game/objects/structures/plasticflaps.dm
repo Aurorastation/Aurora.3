@@ -1,6 +1,6 @@
 /obj/structure/plasticflaps //HOW DO YOU CALL THOSE THINGS ANYWAY
+	CRAFTING_RECIPE(plastic_flaps, list(MATERIAL_PLASTIC = 1), title = "plastic flaps", tool = CRAFTING_TOOL_SHARP)
 	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
-	STACK_RECIPE(plastic_flaps, MATERIAL_PLASTIC, "plastic flaps", 1, 1, required_tool = CRAFTING_TOOL_SHARP)
 	name = "\improper plastic flaps"
 	desc = "Completely impassable - or are they?"
 	icon = 'icons/obj/structure/plasticflaps.dmi'

@@ -339,7 +339,7 @@
 	to_chat(user, SPAN_NOTICE("You drink heavily from \the [src]."))
 
 /obj/item/reagent_containers/glass/bucket/wood
-	STACK_RECIPE(wooden_bucket, MATERIAL_WOOD, "wooden bucket", 2, time = 4, required_tool = TOOL_HAMMER)
+	CRAFTING_RECIPE(wooden_bucket, list(MATERIAL_WOOD = 2), time = 4, tool = TOOL_HAMMER)
 	name = "wooden bucket"
 	desc = "An old wooden bucket."
 	icon = 'icons/obj/janitor.dmi'

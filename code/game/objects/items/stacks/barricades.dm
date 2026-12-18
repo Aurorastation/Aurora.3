@@ -122,8 +122,8 @@ ABSTRACT_TYPE(/obj/item/stack/fortification_bag)
 	amount = 50
 
 /obj/item/stack/sandbags_empty
+	CRAFTING_RECIPE(empty_sandbags_5, list(MATERIAL_CLOTH = 1), title = "empty sandbags (5)", res_amount = 5, max_res_amount = 50, time = 2 SECONDS)
 	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
-	STACK_RECIPE(empty_sandbags_5, MATERIAL_CLOTH, "empty sandbags (5)", 1, 5, 50, time = 2 SECONDS)
 	name = "empty sandbags"
 	desc = "Empty cloth bags for filling with loose sand, earth or snow."
 	singular_name = "empty sandbag"
