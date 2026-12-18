@@ -480,7 +480,6 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 			wiring.dash_action?.Deactivate()
 			to_chat(user, SPAN_NOTICE("Your neural wiring has used its last dash for this overclock."))
 
-	var/static/list/trail_colors = list("#FF3B9D", "#FF7448", "#F965FF", "#AD6AFF", "#6CBFFF", "#51FFE3")
 	var/list/turf/path = get_line(origin, destination)
 	var/echoes_per_step = 3
 	for(var/i in 1 to length(path) - 1)
@@ -489,11 +488,10 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		var/pixel_step_x = (next_tile.x - from.x) * ICON_SIZE_X / echoes_per_step
 		var/pixel_step_y = (next_tile.y - from.y) * ICON_SIZE_Y / echoes_per_step
 		for(var/echo in 0 to echoes_per_step - 1)
-			var/color_index = (((i - 1) * echoes_per_step + echo) % length(trail_colors)) + 1
-			new /obj/effect/temp_visual/phoronboost_afterimage(from, user.dir, user, trail_colors[color_index], round(echo * pixel_step_x), round(echo * pixel_step_y))
-	new /obj/effect/temp_visual/phoronboost_afterimage(origin, user.dir, user, "#F5FFE6", 0, 0, destination)
+			new /obj/effect/temp_visual/phoronboost_afterimage(from, user.dir, user, "#79C8FF", round(echo * pixel_step_x), round(echo * pixel_step_y))
+	new /obj/effect/temp_visual/phoronboost_afterimage(origin, user.dir, user, "#D2F0FF", 0, 0, destination)
 
-	user.visible_message(SPAN_NOTICE("\The [user] moves in a blur, leaving a trail of brilliant color!"), SPAN_NOTICE("Your overclocked reflexes carry you across the gap in a flash."))
+	user.visible_message(SPAN_NOTICE("\The [user] moves in a blur, leaving a trail of ghostly blue afterimages!"), SPAN_NOTICE("Your overclocked reflexes carry you across the gap in a flash."))
 	user.post_maneuver()
 	return TRUE
 
@@ -523,7 +521,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		var/turf/origin = loc
 		var/target_pixel_x = pixel_x + (destination.x - origin.x) * ICON_SIZE_X
 		var/target_pixel_y = pixel_y + (destination.y - origin.y) * ICON_SIZE_Y
-		animate(src, pixel_x = target_pixel_x, pixel_y = target_pixel_y, color = glow_color("#51FFE3"), alpha = 180, time = 0.3 SECONDS, easing = QUAD_EASING | EASE_OUT)
+		animate(src, pixel_x = target_pixel_x, pixel_y = target_pixel_y, color = glow_color("#69B8EE"), alpha = 180, time = 0.3 SECONDS, easing = QUAD_EASING | EASE_OUT)
 		animate(alpha = 0, time = 0.4 SECONDS)
 	else
 		animate(src, alpha = 0, time = duration, easing = QUAD_EASING | EASE_IN)
