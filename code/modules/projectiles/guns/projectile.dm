@@ -110,9 +110,9 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 /obj/item/gun/projectile/proc/check_reload_hands(datum/source, mob/user, obj/item/proposed_item)
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
-	var/list/held_items = list(user.get_active_hand(), user.get_inactive_held_items())
+	var/list/held_items = user.get_held_items()
 	if(proposed_item)
-		held_items += proposed_item
+		LAZYADD(held_items, proposed_item)
 	for(var/obj/item/held_item in held_items)
 		var/obj/item/ammo_magazine/magazine = held_item
 		if(!istype(magazine) || caliber != magazine.caliber || !(load_method & magazine.mag_type) || (allowed_magazines && !is_type_in_list(magazine, allowed_magazines)))

@@ -30,6 +30,7 @@
 		//testing("[name]: DNA2 SE blocks prior to SetValue: [english_list(buf.dna.SE)]")
 		SetValue(src.value)
 		//testing("[name]: DNA2 SE blocks after SetValue: [english_list(buf.dna.SE)]")
+	. = ..()
 
 /obj/item/dnainjector/proc/GetRealBlock(var/selblock)
 	if(selblock==0)
