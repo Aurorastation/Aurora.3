@@ -45,14 +45,15 @@
 		AddOverlays(new_overlays)
 
 /obj/structure/machinery/meter/proc/get_rebuild_overlays()
-	if(!target)
-		return list("buttons_x")
-	if(stat & (BROKEN|NOPOWER))
-		set_light(FALSE)
-		light_range = null
-		return list()
+	if(!target || (stat & (BROKEN|NOPOWER)))
+		// Force a redraw when the same pressure reading returns after a power loss.
+		atmos_overlay = null
+		if(light_range)
+			set_light(FALSE)
+		return target ? list("pressure_off") : list("pressure_off", "buttons_x")
 	var/datum/gas_mixture/environment = target.return_air()
 	if(!environment)
+		atmos_overlay = null
 		return list("pressure0", "buttons_x")
 
 	var/button_overlay_name

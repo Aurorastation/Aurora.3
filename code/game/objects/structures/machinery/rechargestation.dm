@@ -1,7 +1,7 @@
 /obj/structure/machinery/recharge_station
 	name = "synthetic recharging station"
 	desc = "A heavy duty rapid charging system, designed to quickly recharge synthetic power reserves."
-	icon = 'icons/obj/robot_charger.dmi'
+	icon = 'icons/obj/machinery/robot_charger.dmi'
 	icon_state = "borgcharger0"
 	density = 1
 	anchored = 1

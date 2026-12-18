@@ -45,7 +45,7 @@
 	var/icon_off = "robotics-off"
 	var/icon_screen = "robotics-screen"
 	var/icon_deny = "robotics-deny"
-	var/light_mask = "robotics-lightmask"
+	var/light_mask = "robotics-light-mask"
 
 /obj/structure/machinery/lapvend/update_icon()
 	ClearOverlays()
