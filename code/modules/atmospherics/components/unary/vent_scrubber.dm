@@ -200,7 +200,7 @@
 	if((!use_power || (stat & (NOPOWER|BROKEN)) || !loc) || welded)
 		return 0
 
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 
 	var/power_draw = -1
 	if(scrubbing)

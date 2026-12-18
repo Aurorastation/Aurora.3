@@ -32,7 +32,7 @@
 // Normal
 #define SS_PRIORITY_TICKER     100	// Gameticker.
 //#define FIRE_PRIORITY_DEFAULT   50	// This is defined somewhere else.
-#define SS_PRIORITY_AIR         40	// ZAS processing.
+#define SS_PRIORITY_AIR         40	// MILLA processing.
 #define SS_PRIORITY_STATPANELS  25  // Statpanels.
 #define SS_PRIORITY_LIGHTING    25	// Queued lighting engine updates.
 #define SS_PRIORITY_MACHINERY   25	// Machinery + powernet ticks.
@@ -47,7 +47,7 @@
 #define SS_PRIORITY_CHEMISTRY   10	// Multi-tick chemical reactions.
 #define SS_PRIORITY_SHUTTLE     10	// Shuttle movement.
 #define SS_PRIORITY_WEATHER     10  // Weather processing.
-#define SS_PRIORITY_AIRFLOW     10	// Handles object movement due to ZAS airflow.
+#define SS_PRIORITY_AIRFLOW     10	// Handles object movement due to atmospheric airflow.
 #define SS_PRIORITY_ZCOPY       10	// Z-mimic icon generation/updates.
 #define SS_PRIORITY_ARRIVALS    10	// Centcomm arrivals shuttle auto-launch. Usually asleep.
 

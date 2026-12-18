@@ -15,7 +15,7 @@
  *   After 10 life ticks for that mob we check it's oxyloss but while that is going on we've already ran other tests.
  *
  *   If your test requires a significant amount of time...cheat on the timers.  Either speed up the process/life runs or do as we did in the timers for the shuttle
- *   transfers in zas_tests.dm   we move a shuttle but instead of waiting 3 minutes we set the travel time to a very low number.
+ *   transfers in milla_map_tests.dm   we move a shuttle but instead of waiting 3 minutes we set the travel time to a very low number.
  *
  *   At the same time, Unit tests are intended to reflect standard usage so avoid changing to much about how stuff is processed.
  *
@@ -157,7 +157,7 @@ ABSTRACT_TYPE(/datum/unit_test)
 
 /proc/load_unit_test_changes()
 /*
-	//This takes about 60 seconds to run on Travis and is only used for the ZAS vacume check on The Asteroid.
+	//This takes about 60 seconds to run on Travis and is only used for the atmospheric vacuum check on The Asteroid.
 	if(GLOB.config.generate_asteroid != 1)
 		log_unit_test("Overiding Configuration option for Asteroid Generation to ENABLED")
 		config.generate_asteroid = 1	// The default map requires it, the example config doesn't have this enabled.

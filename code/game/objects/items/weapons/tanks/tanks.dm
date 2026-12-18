@@ -296,8 +296,8 @@
 		qdel(src)
 
 	else if(pressure > TANK_RUPTURE_PRESSURE)
-		#ifdef ZASDBG
-		log_subsystem_zas("[x],[y] tank is rupturing: [pressure] kPa, integrity [integrity]")
+		#ifdef MILLA_DEBUG
+		log_subsystem_milla("[x],[y] tank is rupturing: [pressure] kPa, integrity [integrity]")
 		#endif
 
 		if(integrity <= 0)
@@ -310,8 +310,8 @@
 			integrity--
 
 	else if(pressure > TANK_LEAK_PRESSURE)
-		#ifdef ZASDBG
-		log_subsystem_zas("[x],[y] tank is leaking: [pressure] kPa, integrity [integrity]")
+		#ifdef MILLA_DEBUG
+		log_subsystem_milla("[x],[y] tank is leaking: [pressure] kPa, integrity [integrity]")
 		#endif
 
 		if(integrity <= 0)

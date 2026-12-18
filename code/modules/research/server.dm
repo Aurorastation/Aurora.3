@@ -67,7 +67,7 @@
 		return
 
 	if(!loc) return
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 	switch(environment.temperature)
 		if(0 to T0C)
 			health = min(100, health + 1)

@@ -1,11 +1,11 @@
 /*
-Contains helper procs for airflow, handled in /connection_group.
+Movement thresholds and impact effects for atmospheric airflow.
 */
 
 /mob/proc/airflow_stun()
 	if(stat == 2)
 		return 0
-	if(last_airflow_stun > world.time - GLOB.vsc.airflow_stun_cooldown)	return 0
+	if(last_airflow_stun > world.time - MILLA_AIRFLOW_STUN_COOLDOWN)	return 0
 
 	if(!(status_flags & CANSTUN) && !(status_flags & CANWEAKEN))
 		to_chat(src, SPAN_NOTICE("You stay upright as the air rushes past you."))
@@ -33,12 +33,12 @@ Contains helper procs for airflow, handled in /connection_group.
 
 	if(anchored && !ismob(src)) return 0
 
-	if(!istype(src,/obj/item) && n < GLOB.vsc.airflow_dense_pressure) return 0
+	if(!istype(src,/obj/item) && n < MILLA_AIRFLOW_DENSE_PRESSURE) return 0
 
 	return 1
 
 /mob/check_airflow_movable(n)
-	if(n < GLOB.vsc.airflow_heavy_pressure)
+	if(n < MILLA_AIRFLOW_HEAVY_PRESSURE)
 		return 0
 	return 1
 
@@ -53,11 +53,11 @@ Contains helper procs for airflow, handled in /connection_group.
 	. = ..()
 	switch(w_class)
 		if(2)
-			if(n < GLOB.vsc.airflow_lightest_pressure) return 0
+			if(n < MILLA_AIRFLOW_LIGHTEST_PRESSURE) return 0
 		if(3)
-			if(n < GLOB.vsc.airflow_light_pressure) return 0
+			if(n < MILLA_AIRFLOW_LIGHT_PRESSURE) return 0
 		if(4,5)
-			if(n < GLOB.vsc.airflow_medium_pressure) return 0
+			if(n < MILLA_AIRFLOW_MEDIUM_PRESSURE) return 0
 
 /atom/movable/proc/AirflowCanMove(n)
 	return 1
@@ -117,36 +117,15 @@ Contains helper procs for airflow, handled in /connection_group.
 	if (prob(33))
 		loc:add_blood(src)
 		bloody_body(src)
-	var/b_loss = airflow_speed * GLOB.vsc.airflow_damage
+	var/b_loss = airflow_speed * MILLA_AIRFLOW_IMPACT_DAMAGE
 
 	apply_damage(b_loss/3, DAMAGE_BRUTE, BP_HEAD, used_weapon = "Airflow")
 	apply_damage(b_loss/3, DAMAGE_BRUTE, BP_CHEST, used_weapon = "Airflow")
 	apply_damage(b_loss/3, DAMAGE_BRUTE, BP_GROIN, used_weapon = "Airflow")
 
 	if(airflow_speed > 10)
-		Paralyse(round(airflow_speed * GLOB.vsc.airflow_stun))
+		Paralyse(round(airflow_speed * MILLA_AIRFLOW_IMPACT_STUN))
 		Stun(paralysis + 3)
 	else
-		Stun(round(airflow_speed * GLOB.vsc.airflow_stun/2))
+		Stun(round(airflow_speed * MILLA_AIRFLOW_IMPACT_STUN/2))
 	. = ..()
-
-/zone/proc/movables(list/origins)
-	. = list()
-	if (!origins?.len)
-		return
-
-	var/static/list/movables_tcache = typecacheof(list(/obj/effect, /mob/abstract))
-
-	var/atom/movable/AM
-	for (var/testing_turf in contents)
-		CHECK_TICK
-		for (var/am in testing_turf)
-			AM = am
-			CHECK_TICK
-			if (AM.simulated && !AM.anchored && !movables_tcache[AM.type])
-				for (var/source_turf in origins)
-					if (get_dist(testing_turf, source_turf) <= EDGE_KNOCKDOWN_MAX_DISTANCE)
-						.[AM] = TRUE
-						break
-
-					CHECK_TICK

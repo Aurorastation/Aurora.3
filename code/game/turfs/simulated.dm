@@ -130,15 +130,20 @@
 	else if( istype(M, /mob/living/silicon/robot ))
 		new /obj/effect/decal/cleanable/blood/oil(src)
 
-/turf/simulated/Destroy()
-	if (zone && !zone.invalid)
-		// Try to remove it gracefully first.
-		if (can_safely_remove_from_zone())
-			c_copy_air()
-			zone.remove(src)
-		else	// Can't remove it safely, just rebuild the entire thing.
-			zone.rebuild()
+/turf/simulated/feedback_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	var/source = milla_conducted_heat_direction
+	if(source != UP && source != DOWN)
+		return
+	if(world.time >= milla_conducted_heat_until || !milla_has_conductive_face(source))
+		return
+	if(!QDELETED(hotspot) || !QDELETED(turf_fire))
+		return
+	var/deck = source == UP ? "above" : "below"
+	. += SPAN_WARNING("Heat is coming through this surface from the deck [deck].")
 
+/turf/simulated/Destroy()
+	QDEL_NULL(milla_heat_particles)
 	// Letting this timer continue to exist can cause runtimes, so we delete it.
 	if (unwet_timer)
 		// deltimer will no-op if the timer is already deleted, so we don't need to check the timer still exists.

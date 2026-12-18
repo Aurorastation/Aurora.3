@@ -30,7 +30,7 @@ Portals also have some limitations to be aware of when mapping. Some of these ar
 		and currently don't update, meaning that opacity changes are not reflected, e.g. a wall is deconstructed, or an airlock is opened.
 	- There is currently a small but somewhat noticable pause in mob movement when moving across a portal,
 		as a result of the mob's glide animation being inturrupted by a teleport.
-	- Gas is not transferred through portals, and ZAS is oblivious to them.
+	- Portals do not provide an airflow connection.
 A lot of those limitations can potentially be solved with some more work. Otherwise, portals work best in static environments like Points of Interest,
 when portals are shortly lived, or when portals are made to be obvious with special effects.
 */

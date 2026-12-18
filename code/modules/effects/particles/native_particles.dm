@@ -91,6 +91,26 @@
 	count = 600
 	spawning = 35
 
+/particles/heat/conducted
+	name = "conducted heat"
+	width = 40
+	height = 36
+	count = 8
+	spawning = 0.7
+	lifespan = 0.8 SECONDS
+	fadein = 0.15 SECONDS
+	fade = 0.45 SECONDS
+	position = generator("box", list(-9, -6), list(9, 0), NORMAL_RAND)
+	velocity = list(0, 0.7)
+	gravity = list(0, 0.1)
+	gradient = list(0, "#ffd8ad", 0.75, "#9b5023")
+	color_change = 0.09
+
+/obj/particle_emitter/conducted_heat
+	particle_type = "conducted heat"
+	layer = FIRE_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
 /obj/effect/map_effect/particle_emitter
 	var/particles/particle_type = /particles/bar_smoke
 	invisibility = 0
