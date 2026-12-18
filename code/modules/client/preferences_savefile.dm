@@ -21,6 +21,8 @@
 		S["version"] >> savefile_version
 
 	player_setup.load_preferences(S)
+	if(client?.prefs == src)
+		client.set_hotkey_mode(!!(toggles_secondary & HOTKEY_DEFAULT))
 
 	if (!GLOB.config.sql_saves)
 		loaded_preferences = S

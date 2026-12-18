@@ -344,3 +344,6 @@
 	var/thinking_enabled = FALSE
 	/// Whether this mob is registered with the fast AI processor.
 	var/is_fast_processing = FALSE
+
+	/// Receives gameplay keyboard input. Changed through set_focus().
+	var/datum/focus
