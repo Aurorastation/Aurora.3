@@ -4469,31 +4469,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/operations/mining_main/refinery)
-"aCs" = (
-/obj/structure/platform/ledge,
-/obj/structure/platform/ledge{
-	dir = 8
-	},
-/obj/structure/platform/ledge{
-	dir = 4
-	},
-/obj/structure/platform_deco/ledge{
-	dir = 5
-	},
-/obj/structure/platform_deco/ledge{
-	dir = 9
-	},
-/obj/structure/railing/mapped{
-	dir = 1
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/open,
-/area/horizon/hallway/primary/deck_3/central)
 "aCt" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
@@ -18254,6 +18229,22 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/repoffice/representative_two)
+"crE" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/platform/ledge{
+	dir = 8
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 9
+	},
+/obj/structure/platform/ledge,
+/obj/structure/platform_deco/ledge{
+	dir = 9
+	},
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/central)
 "crH" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/portable_atmospherics/canister/deuttrit,
@@ -23513,21 +23504,6 @@
 /obj/structure/machinery/vending/mredispenser,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hallway/primary/deck_2/central)
-"cXH" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/platform/ledge{
-	dir = 8
-	},
-/obj/structure/platform/ledge{
-	dir = 4
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/open,
-/area/horizon/hallway/primary/deck_3/central)
 "cXI" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -49711,13 +49687,10 @@
 /area/horizon/service/bar)
 "gra" = (
 /obj/structure/platform/ledge{
-	dir = 1
-	},
-/obj/structure/platform/ledge{
-	dir = 8
-	},
-/obj/structure/platform/ledge{
 	dir = 4
+	},
+/obj/structure/platform/ledge{
+	dir = 1
 	},
 /obj/structure/platform_deco/ledge{
 	dir = 10
@@ -49726,9 +49699,6 @@
 	dir = 8
 	},
 /obj/structure/railing/mapped,
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/central)
 "grc" = (
@@ -52738,21 +52708,6 @@
 	},
 /turf/simulated/wall/shuttle/scc_space_ship/cardinal,
 /area/horizon/medical/washroom)
-"gKT" = (
-/obj/structure/platform/ledge{
-	dir = 8
-	},
-/obj/structure/platform/ledge{
-	dir = 4
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/open,
-/area/horizon/hallway/primary/deck_3/central)
 "gKW" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/carpet/rubber,
@@ -54111,7 +54066,7 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
 	},
-/obj/random/pottedplant,
+/obj/structure/bed/stool/chair/padded/red,
 /turf/simulated/floor/wood/mahogany,
 /area/horizon/hallway/primary/deck_3/central)
 "gTR" = (
@@ -56162,6 +56117,7 @@
 	dir = 10
 	},
 /obj/structure/machinery/light/floor,
+/obj/structure/railing/mapped,
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/central)
 "hhX" = (
@@ -73102,26 +73058,12 @@
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/atmos_crosser)
 "jqJ" = (
-/obj/structure/railing/mapped{
-	dir = 1
-	},
-/obj/structure/platform/ledge{
-	dir = 8
-	},
+/obj/structure/platform/ledge,
 /obj/structure/platform/ledge{
 	dir = 4
 	},
-/obj/structure/platform_deco/ledge{
-	dir = 5
-	},
-/obj/structure/platform_deco/ledge{
-	dir = 9
-	},
 /obj/structure/railing/mapped{
 	dir = 8
-	},
-/obj/structure/railing/mapped{
-	dir = 4
 	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/central)
@@ -95692,6 +95634,15 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/command/bridge/meeting_room)
+"mjC" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/platform/ledge{
+	dir = 8
+	},
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/central)
 "mjJ" = (
 /obj/effect/floor_decal/corner/black{
 	dir = 10
@@ -129290,6 +129241,22 @@
 	},
 /turf/unsimulated/floor,
 /area/antag/mercenary)
+"qAI" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/platform/ledge{
+	dir = 8
+	},
+/obj/structure/platform/ledge{
+	dir = 1
+	},
+/obj/structure/platform_deco/ledge{
+	dir = 6
+	},
+/obj/structure/railing/mapped,
+/turf/simulated/open,
+/area/horizon/hallway/primary/deck_3/central)
 "qBa" = (
 /obj/effect/floor_decal/corner/mauve/full{
 	dir = 1
@@ -129446,31 +129413,6 @@
 /obj/effect/floor_decal/corner/purple/full,
 /turf/simulated/floor/tiled,
 /area/horizon/service/custodial)
-"qCc" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/obj/structure/platform/ledge{
-	dir = 8
-	},
-/obj/structure/platform/ledge{
-	dir = 4
-	},
-/obj/structure/platform/ledge{
-	dir = 1
-	},
-/obj/structure/platform_deco/ledge{
-	dir = 10
-	},
-/obj/structure/platform_deco/ledge{
-	dir = 6
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/open,
-/area/horizon/hallway/primary/deck_3/central)
 "qCi" = (
 /obj/structure/foamedmetal,
 /obj/structure/shuttle_part/scc_space_ship{
@@ -131942,6 +131884,13 @@
 	},
 /turf/unsimulated/wall/darkshuttlewall,
 /area/centcom/legion)
+"qQi" = (
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 10
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/hallway/primary/deck_3/central)
 "qQj" = (
 /obj/structure/cable/green{
 	icon_state = "2-4"
@@ -138611,16 +138560,6 @@
 	icon_state = "7,0"
 	},
 /area/shuttle/specops)
-"rId" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/machinery/computer/ship/navigation{
-	dir = 1
-	},
-/turf/simulated/floor/wood/mahogany,
-/area/horizon/hallway/primary/deck_3/central)
 "rIi" = (
 /turf/unsimulated/wall/darkshuttlewall,
 /area/centcom/specops)
@@ -152714,6 +152653,7 @@
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 10
 	},
+/obj/structure/railing/mapped,
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/central)
 "tvv" = (
@@ -355542,16 +355482,16 @@ nLb
 nQs
 swq
 tvu
-aCs
-cXH
-cXH
-qCc
+jqJ
+ccG
+ccG
+gra
 ifi
 wGH
 hhV
 jqJ
-gKT
-gKT
+ccG
+ccG
 gra
 dJv
 wGH
@@ -355798,19 +355738,19 @@ pdc
 iUo
 bGg
 jVF
-pdc
-xCI
-xCI
-xCI
-xCI
-uGD
+qQi
+crE
+mjC
+mjC
+qAI
+sBz
 wGH
-pdc
-xCI
-xCI
-xCI
-xCI
-uGD
+qQi
+crE
+mjC
+mjC
+qAI
+sBz
 wGH
 wGH
 wGH
@@ -356055,19 +355995,19 @@ wGH
 iUo
 vYF
 jVF
-wGH
+pdc
 xCI
 xCI
 xCI
 xCI
-wGH
+uGD
 nNI
-wGH
+pdc
 xCI
 xCI
 xCI
 xCI
-wGH
+uGD
 wGH
 wGH
 wGH
@@ -357348,7 +357288,7 @@ xCb
 dFd
 tHN
 gJV
-rId
+gTQ
 hFA
 aQD
 htg
