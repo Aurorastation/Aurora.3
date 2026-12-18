@@ -27,6 +27,9 @@
 	SHOULD_NOT_OVERRIDE(TRUE)
 
 	var/mob/user = usr
+	if(!istype(src, /atom/movable/screen))
+		if(!user.can_fine_manipulate() || (isitem(src) && !user.can_use_held_item(src)))
+			return
 
 	if(SEND_SIGNAL(src, COMSIG_MOUSEDROP_ONTO, over, user) & COMPONENT_CANCEL_MOUSEDROP_ONTO)
 		return
@@ -47,6 +50,10 @@
 		// 	//Bypass adjacency cause we already checked for it above
 		// 	if(!user.can_perform_action(src, interaction_flags_mouse_drop | over.interaction_flags_mouse_drop | BYPASS_ADJACENCY))
 		// 		return // is the mob not able to drag the object with both sides conditions applied
+
+	if(!istype(src, /atom/movable/screen) && !istype(over, /atom/movable/screen))
+		// Dragging something onto ourselves acts on the source (for example, lifting a crate).
+		user.face_atom(over == user ? src : over, TRUE)
 
 	mouse_drop_dragged(over, user, src_location, over_location, params)
 

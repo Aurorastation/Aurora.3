@@ -80,6 +80,15 @@
 /obj/item/stack/attack_self(mob/user)
 	list_recipes(user, recipes)
 
+/// Find the flooring this stack would install over exposed plating.
+/obj/item/stack/proc/get_build_flooring()
+	var/list/flooring_types = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
+	for(var/flooring_type in flooring_types)
+		var/singleton/flooring/candidate = flooring_types[flooring_type]
+		if(candidate.accepts_build_material(src))
+			return candidate
+	return null
+
 /obj/item/stack/proc/list_recipes(mob/user, recipes_sublist, var/datum/stack_recipe/sublist)
 	if(!recipes)
 		return
@@ -189,6 +198,12 @@
 	if (recipe.on_floor && !isfloor(user.loc))
 		to_chat(user, SPAN_WARNING("\The [recipe.title] must be constructed on the floor!"))
 		return
+	var/is_barricade = ispath(recipe.result_type, /obj/structure/barricade)
+	var/turf/barricade_turf = is_barricade ? get_turf(user) : null
+	var/barricade_dir = user.dir
+	if(is_barricade && (user.loc != barricade_turf || !can_place_barricade(barricade_turf, barricade_dir)))
+		to_chat(user, SPAN_WARNING("You cannot construct a barricade on this edge."))
+		return
 	var/skill_diff = 0
 	for (var/skill_type, required_level in recipe.required_skills_soft)
 		skill_diff += required_level - astype(user.GetComponent(skill_type), SKILL_COMPONENT)?.skill_level
@@ -204,8 +219,12 @@
 		if (!do_after(user, doafter_time, do_flags = DO_REPAIR_CONSTRUCT))
 			return
 
+	if(is_barricade && (user.loc != barricade_turf || !can_place_barricade(barricade_turf, barricade_dir)))
+		to_chat(user, SPAN_WARNING("You cannot construct a barricade on this edge."))
+		return
+
 	if (use(required))
-		recipe.Produce(produced, user.loc, user.dir, user, skill_diff)
+		recipe.Produce(produced, user.loc, is_barricade ? barricade_dir : user.dir, user, skill_diff)
 
 /obj/item/stack/Topic(href, href_list)
 	..()
@@ -362,7 +381,7 @@
 			break
 
 /obj/item/stack/attack_hand(mob/user as mob)
-	if (user.get_inactive_hand() == src)
+	if (user.is_holding_offhand(src))
 		var/obj/item/stack/F = src.split(1)
 		if (F)
 			if (!user.can_use_hand())
@@ -380,7 +399,7 @@
 /obj/item/stack/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item/stack))
 		var/obj/item/stack/S = attacking_item
-		if (user.get_inactive_hand()==src)
+		if (src in user.get_inactive_held_items())
 			src.transfer_to(S, 1)
 		else
 			src.transfer_to(S)

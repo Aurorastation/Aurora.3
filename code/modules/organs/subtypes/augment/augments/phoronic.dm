@@ -118,7 +118,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	return istype(target) && can_pull(target) && (area_pull || target.w_class <= WEIGHT_CLASS_NORMAL) && (target in view(pull_range, user))
 
 /obj/item/organ/internal/augment/phoronic/magattract/proc/channel_pull(mob/living/carbon/human/user, atom/target)
-	if(channeling || !can_activate(user) || !isturf(user.loc))
+	if(channeling || !can_activate_augment(user) || !isturf(user.loc))
 		return
 	var/pull_nearby = area_pull && target == user
 	var/obj/item/selected_item
@@ -136,7 +136,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	user.visible_message(reach_emote, SPAN_DANGER(self_emote), visible_message_flags = EMOTE_MESSAGE | LOCAL_MESSAGE, emote_message = SPAN_DANGER("\The [user] [reach_emote]"))
 	var/completed = do_after(user, 3 SECONDS, target)
 	channeling = FALSE
-	if(!completed || !can_activate(user) || !isturf(user.loc))
+	if(!completed || !can_activate_augment(user) || !isturf(user.loc))
 		return
 	if(selected_item && !valid_item(user, selected_item))
 		to_chat(user, SPAN_WARNING("The selected item is no longer within reach of your MagAttract."))
@@ -152,7 +152,12 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		if(!item_end)
 			to_chat(user, SPAN_NOTICE("Your MagAttract pulses, but its target slips out of reach."))
 			return TRUE
-		var/caught = (selected_item.loc == destination || selected_item.Adjacent(user)) && user.put_in_any_hand_if_possible(selected_item)
+		var/caught = FALSE
+		if(selected_item.loc == destination || selected_item.Adjacent(user))
+			for(var/slot in user.get_empty_hand_slots())
+				if(user.equip_to_slot_if_possible(selected_item, slot, disable_warning = TRUE))
+					caught = TRUE
+					break
 		if(caught || item_end != item_origin)
 			new /obj/effect/temp_visual/magattract_trace(item_origin, caught ? destination : item_end)
 		if(caught)
@@ -354,7 +359,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 /datum/action/item_action/organ/phoronic/targeted/magattract/Activate()
 	var/obj/item/organ/internal/augment/phoronic/magattract/magnet = target
-	if(magnet.channeling || !magnet.can_activate(owner))
+	if(magnet.channeling || !magnet.can_activate_augment(owner))
 		return FALSE
 	. = ..()
 	if(magnet.area_pull)
@@ -548,6 +553,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	action_button_icon = "ftlcast_ability"
 	organ_tag = "phoronic_ftlcast"
 	parent_organ = BP_R_HAND
+	activation_incapacitation_flags = INCAPACITATION_DISABLED
 	var/transmitted = FALSE
 
 /obj/item/organ/internal/augment/phoronic/ftlcast/get_action_unavailable_label()
@@ -571,7 +577,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		to_chat(user, SPAN_WARNING("Your FTLCast has already sent its emergency transmission."))
 		return FALSE
 	// A conscious wearer can use the implant while physically restrained.
-	return user && !user.incapacitated(INCAPACITATION_DISABLED) && can_activate(user, USE_ALLOW_INCAPACITATED)
+	return can_activate_augment(user)
 
 /obj/item/organ/internal/augment/phoronic/fangs
 	name = "Organophoronic Fangs Bioaugment"
@@ -593,12 +599,12 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		to_chat(user, SPAN_WARNING("Your fangs need a fresh organophoronic applicator."))
 		return FALSE
 	var/obj/item/grab/grab = user.get_active_hand()
-	var/mob/living/carbon/victim = istype(grab) ? grab.affecting : null
-	if(!istype(victim) || victim == user || grab.assailant != user || grab.state < GRAB_AGGRESSIVE || !user.Adjacent(victim) || !victim.bloodstr)
+	var/mob/living/carbon/victim = istype(grab) ? grab.grabbed : null
+	if(!istype(victim) || victim == user || grab.grabber != user || !grab.has_grab_flags(GRAB_FORCE_HARM) || !user.Adjacent(victim) || !victim.bloodstr || !grab.validate_grab())
 		to_chat(user, SPAN_WARNING("Hold someone in an aggressive grab with your active hand to bite them."))
 		return FALSE
 
-	var/hit_zone = user.zone_sel.selecting
+	var/hit_zone = user.get_target_zone()
 	var/obj/item/organ/external/body_part
 	if(ishuman(victim))
 		var/mob/living/carbon/human/human_victim = victim

@@ -23,39 +23,31 @@
 /obj/structure/bed/stool/chair/office/wheelchair/relaymove(mob/living/user, direction)
 	. = ..()
 
-	// Redundant check?
-	if(user.stat || user.stunned || user.weakened || user.paralysis || user.lying || user.restrained())
-		if(user==pulling)
-			pulling = null
-			user.pulledby = null
-			to_chat(user, SPAN_WARNING("You've lost your grip!"))
+	if(propelled || user.incapacitated() || user.restrained())
 		return
-	if(buckled && pulling && user == buckled)
-		if(pulling.stat || pulling.stunned || pulling.weakened || pulling.paralysis || pulling.lying || pulling.restrained())
-			pulling.pulledby = null
-			pulling = null
-	if(user.pulling && (user == pulling))
-		pulling = null
-		user.pulledby = null
-		return
-	if(propelled)
-		return
-	if(pulling && (get_dist(src, pulling) > 1))
-		pulling = null
-		user.pulledby = null
-		if(user==pulling)
+	if(user == buckled)
+		if(!user.has_usable_empty_hand())
+			to_chat(user, SPAN_WARNING("You need a free, usable hand to propel \the [src]."))
 			return
-	if(pulling && (get_dir(src.loc, pulling.loc) == direction))
-		to_chat(user, SPAN_WARNING("You cannot go there."))
+	else if(!has_push_grip(user))
 		return
-	if(pulling && buckled && (buckled == user))
+	if(LAZYLEN(grabbed_by) && buckled && (buckled == user))
 		to_chat(user, SPAN_WARNING("You cannot drive while being pushed."))
 		return
 
-	// Let's roll
+	if(user != buckled && !can_step_with_grabbers(user, direction))
+		// A blocked chair may open a door without moving either its pusher or occupant.
+		step(src, direction)
+		set_dir(direction)
+		return
+
+	// previously this section had a "let's roll" comment
+	// fuck you, nothing rolls about this shitcode
 	driving = TRUE
-	var/turf/T = null
-	//--1---Move occupant---1--//
+	user.set_glide_size(glide_size)
+	astype(buckled, /mob/living)?.set_glide_size(glide_size) //FUCK YOU WHEELCHAIRS
+
+	// move occupant
 	if(buckled)
 		var/footfall_trait_source = REF(src)
 		ADD_TRAIT(buckled, TRAIT_NO_FOOTFALL, footfall_trait_source)
@@ -63,54 +55,37 @@
 		step(buckled, direction)
 		buckled.buckled_to = src
 		REMOVE_TRAIT(buckled, TRAIT_NO_FOOTFALL, footfall_trait_source)
-	//--2----Move driver----2--//
-	if(pulling)
-		T = pulling.loc
-		if(get_dist(src, pulling) >= 1)
-			step(pulling, get_dir(pulling.loc, src.loc))
-	//--3--Move wheelchair--3--//
+
+
+	// move driver
+	if(LAZYLEN(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by)
+			var/turf/next_driver_step = get_step(G.grabber, get_dir(G.grabber, loc))
+			if(get_dist(src, G.grabber) <= 1)
+				if(next_driver_step != get_step(src, direction)) //don't overlap turfs
+					step(G.grabber, get_dir(G.grabber, loc))
+			else
+				qdel(G)
+
+	// move wheelchair
 	step(src, direction)
 	if(buckled) // Make sure it stays beneath the occupant
 		Move(buckled.loc)
+
 	set_dir(direction)
-	if(pulling) // Driver
-		if(pulling.loc == src.loc) // We moved onto the wheelchair? Revert!
-			pulling.forceMove(T)
-		else
-			spawn(0)
-			if(get_dist(src, pulling) > 1) // We are too far away? Losing control.
-				pulling = null
-				user.pulledby = null
-			pulling.set_dir(get_dir(pulling, src)) // When everything is right, face the wheelchair
+
 	if(bloodiness)
 		create_track()
+
 	driving = FALSE
 
 /obj/structure/bed/stool/chair/office/wheelchair/attack_hand(mob/living/user as mob)
-	if(pulling)
+	. = ..()
+	if(LAZYLEN(grabbed_by))
 		MouseDrop()
 	else
 		user_unbuckle(user)
 	return
-
-/obj/structure/bed/stool/chair/office/wheelchair/CtrlClick(var/mob/user)
-	if(in_range(src, user))
-		if(!ishuman(user))	return
-		if(user == buckled)
-			to_chat(user, SPAN_WARNING("You realize you are unable to push the wheelchair you sit in."))
-			return
-		if(!pulling)
-			pulling = user
-			user.pulledby = src
-			if(user.pulling)
-				user.stop_pulling()
-			user.set_dir(get_dir(user, src))
-			to_chat(user, "You grip \the [name]'s handles.")
-		else
-			to_chat(user, "You let go of \the [name]'s handles.")
-			pulling.pulledby = null
-			pulling = null
-		return
 
 /obj/structure/bed/stool/chair/office/wheelchair/proc/create_track()
 	var/obj/effect/decal/cleanable/blood/tracks/B = new(loc)
@@ -125,12 +100,6 @@
 			newdir = 4
 		B.set_dir(newdir)
 	bloodiness--
-
-/obj/structure/bed/stool/chair/office/wheelchair/buckle(mob/M as mob, mob/user as mob)
-	if(M == pulling)
-		pulling = null
-		usr.pulledby = null
-	..()
 
 /obj/structure/bed/stool/chair/office/wheelchair/generate_strings()
 	return

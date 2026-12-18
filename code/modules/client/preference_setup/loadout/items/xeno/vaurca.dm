@@ -22,7 +22,7 @@
 	display_name = "expression mask selection"
 	path = /obj/item/clothing/head/expression
 	cost = 1
-	slot = slot_head
+	slot = slot_head_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
@@ -44,7 +44,7 @@
 	display_name = "tunnel cloak (recolourable)"
 	path = /obj/item/storage/backpack/cloak
 	cost = 1
-	slot = slot_back
+	slot = slot_back_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
@@ -52,7 +52,7 @@
 	display_name = "tunnel cloak selection"
 	path = /obj/item/storage/backpack/cloak
 	cost = 1
-	slot = slot_back
+	slot = slot_back_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
 	flags = GEAR_HAS_DESC_SELECTION
 
@@ -82,7 +82,7 @@
 	description = "A selection of vaurca colored Hive cloaks."
 	path = /obj/item/clothing/suit/vaurca
 	cost = 1
-	slot = slot_wear_suit
+	slot = slot_wear_suit_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
 
 /datum/gear/vaurca_robe/New()
@@ -125,7 +125,7 @@
 /datum/gear/suit/vaurca
 	display_name = "shaper robes"
 	path = /obj/item/clothing/suit/vaurca/shaper
-	slot = slot_wear_suit
+	slot = slot_wear_suit_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
 	cost = 1
 	flags = GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
@@ -141,7 +141,7 @@
 	description = "A selection of vaurca colored shrouds."
 	path = /obj/item/clothing/head/shroud
 	cost = 1
-	slot = slot_head
+	slot = slot_head_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
 
 /datum/gear/suit/vaurca_shroud/New()
@@ -159,7 +159,7 @@
 	description = "A selection of vaurca colored shrouds."
 	path = /obj/item/clothing/head/shroud/colorable
 	cost = 1
-	slot = slot_head
+	slot = slot_head_str
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT)
 	flags = GEAR_HAS_COLOR_SELECTION
 
@@ -177,7 +177,7 @@
 	cost = 1
 	whitelisted = list(SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BREEDER, SPECIES_VAURCA_BULWARK)
 	flags = GEAR_NO_SELECTION
-	origin_restriction = list(/singleton/origin_item/origin/queenless_zora, /singleton/origin_item/origin/queenless_klax, /singleton/origin_item/origin/klatxatl, /singleton/origin_item/origin/mikuetz, /singleton/origin_item/origin/cthur, /singleton/origin_item/origin/mouv, /singleton/origin_item/origin/vytel, /singleton/origin_item/origin/xetl, /singleton/origin_item/origin/cthur_b, /singleton/origin_item/origin/mouv_b, /singleton/origin_item/origin/vytel_b)
+	origin_restriction = list(/singleton/origin_item/origin/queenless_zora, /singleton/origin_item/origin/queenless_klax, /singleton/origin_item/origin/klatxatl, /singleton/origin_item/origin/liikenka, /singleton/origin_item/origin/mikuetz, /singleton/origin_item/origin/cthur, /singleton/origin_item/origin/mouv, /singleton/origin_item/origin/vytel, /singleton/origin_item/origin/xetl, /singleton/origin_item/origin/cthur_b, /singleton/origin_item/origin/mouv_b, /singleton/origin_item/origin/vytel_b)
 
 /datum/gear/augment/auxiliary_processor/New()
 	..()
@@ -284,7 +284,7 @@ ABSTRACT_TYPE(/datum/gear/ears/vaurca)
 	display_name = "zora flag shroud"
 	path = /obj/item/clothing/head/vaurca_breeder/flag
 	cost = 1
-	slot = slot_head
+	slot = slot_head_str
 	whitelisted = list(SPECIES_VAURCA_BREEDER)
 	culture_restriction = list(/singleton/origin_item/culture/zora_breeder)
 	flags = GEAR_HAS_DESC_SELECTION
@@ -293,7 +293,7 @@ ABSTRACT_TYPE(/datum/gear/ears/vaurca)
 	display_name = "klax flag shroud"
 	path = /obj/item/clothing/head/vaurca_breeder/klax/flag
 	cost = 1
-	slot = slot_head
+	slot = slot_head_str
 	whitelisted = list(SPECIES_VAURCA_BREEDER)
 	culture_restriction = list(/singleton/origin_item/culture/klax_breeder)
 	flags = GEAR_HAS_DESC_SELECTION
@@ -302,7 +302,7 @@ ABSTRACT_TYPE(/datum/gear/ears/vaurca)
 	display_name = "cthur flag shroud"
 	path = /obj/item/clothing/head/vaurca_breeder/cthur/flag
 	cost = 1
-	slot = slot_head
+	slot = slot_head_str
 	whitelisted = list(SPECIES_VAURCA_BREEDER)
 	culture_restriction = list(/singleton/origin_item/culture/cthur_breeder)
 	flags = GEAR_HAS_DESC_SELECTION
@@ -345,7 +345,7 @@ ABSTRACT_TYPE(/datum/gear/ears/vaurca)
 	display_name = "colorable gyne clothes"
 	path = /obj/item/clothing/suit/vaurca/breeder/colorable
 	cost = 1
-	slot = slot_wear_suit
+	slot = slot_wear_suit_str
 	whitelisted = list(SPECIES_VAURCA_BREEDER)
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
@@ -353,7 +353,7 @@ ABSTRACT_TYPE(/datum/gear/ears/vaurca)
 	display_name = "colorable gyne shoes"
 	path = /obj/item/clothing/shoes/vaurca/breeder/colorable
 	cost = 1
-	slot = slot_shoes
+	slot = slot_shoes_str
 	whitelisted = list(SPECIES_VAURCA_BREEDER)
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 

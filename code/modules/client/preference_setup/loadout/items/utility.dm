@@ -25,7 +25,7 @@
 /datum/gear/utility/purse
 	display_name = "purse"
 	description = "A small, fashionable bag typically worn over the shoulder."
-	slot = slot_back
+	slot = slot_back_str
 	path = /obj/item/storage/backpack/satchel/pocketbook/purse
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
@@ -122,6 +122,10 @@
 	display_name = "camera"
 	path = /obj/item/camera
 
+/datum/gear/utility/digital_camera
+	display_name = "digital camera"
+	path = /obj/item/camera/digital
+
 /datum/gear/utility/himeo_kit
 	display_name = "himean voidsuit kit"
 	path = /obj/item/voidsuit_modkit/himeo
@@ -174,12 +178,13 @@
 	cards["glass business card, silver flair"] = /obj/item/paper/business_card/glass/s
 	cards["glass business card, white flair"] = /obj/item/paper/business_card/glass/w
 	card_path_tweak = new(cards)
+	var/datum/gear_tweak/color/business_card/card_color_tweak = new()
 	card_tweaks = list(
 		card_path_tweak,
-		new /datum/gear_tweak/color/business_card(),
+		card_color_tweak,
 		new /datum/gear_tweak/custom_name/business_card(),
 		new /datum/gear_tweak/custom_desc/business_card(),
-		new /datum/gear_tweak/paper_data/business_card()
+		new /datum/gear_tweak/paper_data/business_card(card_color_tweak)
 	)
 	gear_tweaks += card_tweaks
 
@@ -244,6 +249,21 @@
 /datum/gear_tweak/custom_desc/business_card/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
 	if(istype(I, /obj/item/paper/business_card))
 		return ..()
+
+/datum/gear_tweak/paper_data/business_card
+	var/datum/gear_tweak/color/business_card/card_color_tweak
+
+/datum/gear_tweak/paper_data/business_card/New(var/datum/gear_tweak/color/business_card/card_color_tweak)
+	..()
+	src.card_color_tweak = card_color_tweak
+
+/datum/gear_tweak/paper_data/business_card/get_preview_background_color(var/gear_path, var/list/all_metadata)
+	if(all_metadata && card_color_tweak)
+		var/background_color = all_metadata["[card_color_tweak]"]
+		if(background_color)
+			return background_color
+		return card_color_tweak.get_default()
+	return ..()
 
 /datum/gear_tweak/paper_data/business_card/get_contents(var/metadata)
 	return "Card [..()]"

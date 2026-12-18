@@ -48,7 +48,8 @@
 /obj/item/mech_component/sensors/pra_egg/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_WEAPONS, MECH_SOFTWARE_UTILITY)
+	software.install_software(new /obj/item/circuitboard/exosystem/weapons(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
 
 /obj/item/mech_component/chassis/pra_egg
 	name = "\improper P'kus-3 chassis"

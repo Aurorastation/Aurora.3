@@ -51,7 +51,7 @@
 	if(can_be_used_by(user, target))
 		if(!reflexively)
 			show_initial_message(user, target)
-		user.face_atom(target)
+		user.face_atom(target, !reflexively)
 		. = (!delay || reflexively || (do_after(user, delay, target) && can_be_used_by(user, target)))
 		if(cooldown)
 			user.last_special = world.time + cooldown

@@ -129,6 +129,7 @@
 "agD" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/iac_rescue_ship/port_fore{
@@ -147,6 +148,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -311,7 +313,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/engineering)
 "auL" = (
@@ -418,7 +420,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -453,7 +455,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/blue{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/pharmacy)
 "aHw" = (
@@ -556,7 +558,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/coord)
 "aLC" = (
@@ -642,7 +644,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/emergency_closet{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/evaprep)
 "bci" = (
@@ -706,6 +708,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -836,7 +839,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -1255,7 +1258,7 @@
 	name = "Engineering"
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/engineering)
 "cqy" = (
@@ -1314,6 +1317,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -1571,10 +1575,10 @@
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/starboard_fore{
@@ -1727,7 +1731,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -2033,7 +2037,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/dorms)
 "ecX" = (
@@ -2098,7 +2102,7 @@
 "eji" = (
 /obj/structure/machinery/computer/ship/helm/terminal,
 /obj/effect/floor_decal/industrial/outline/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/iac_shuttle)
 "ejl" = (
@@ -3008,7 +3012,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/iac_shuttle)
 "gcF" = (
@@ -3049,7 +3053,7 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/machinist)
 "gik" = (
@@ -3395,7 +3399,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/yellow,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/bridge)
 "gTy" = (
@@ -3450,7 +3454,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/bed/handrail{
 	dir = 8
@@ -3484,7 +3488,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -3567,7 +3571,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/engineering)
 "hns" = (
@@ -3723,10 +3727,12 @@
 /obj/structure/bed/handrail,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 24
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 24
 	},
@@ -3906,7 +3912,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/iac_rescue_ship/starboard{
@@ -3926,7 +3931,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -3955,6 +3960,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -4050,7 +4056,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 10;
 	pixel_y = -26;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/iac_rescue_ship/shuttle{
 	req_one_access = list(211)
@@ -4333,7 +4339,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/hydro)
 "iOh" = (
@@ -4449,7 +4455,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -4537,7 +4543,6 @@
 	dir = 10
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -4596,7 +4601,6 @@
 	name = "Port docking controller";
 	pixel_x = -6;
 	pixel_y = -21;
-	dir = 1
 	},
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/hangar)
@@ -4754,7 +4758,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/engineering)
 "jTd" = (
@@ -4839,7 +4843,7 @@
 	name = "Bathroom"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/service,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/bathroom)
 "kak" = (
@@ -5144,7 +5148,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/blue{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/surgery)
 "kVk" = (
@@ -5395,7 +5399,6 @@
 "lIy" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -5586,7 +5589,7 @@
 	pixel_x = 6;
 	pixel_y = -20
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/pharmacy)
 "mkv" = (
@@ -5775,7 +5778,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/iac_shuttle)
 "mMD" = (
@@ -6018,6 +6021,7 @@
 "nBC" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -10
 	},
@@ -6142,7 +6146,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -6162,7 +6166,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/service,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/hydro)
 "nTV" = (
@@ -6478,7 +6482,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/iac_rescue_ship/port{
@@ -6623,7 +6626,6 @@
 "peP" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -6679,7 +6681,7 @@
 	dir = 4
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/atmospherics)
 "phz" = (
@@ -6760,6 +6762,7 @@
 "puD" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -10
 	},
@@ -6877,13 +6880,14 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 8
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 21;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/shuttle/iac_rescue_ship/shuttle{
@@ -7355,7 +7359,7 @@
 /obj/effect/floor_decal/industrial/warning/full,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 40
 	},
@@ -7395,7 +7399,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/kitchen)
 "qPm" = (
@@ -7501,7 +7505,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/custodial{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/custodial)
 "rbr" = (
@@ -7639,7 +7643,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/effect/floor_decal/industrial/hatch_door/engineering,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/hangar)
 "rtZ" = (
@@ -7830,7 +7834,6 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -7844,6 +7847,7 @@
 "rRY" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -7891,7 +7895,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -8067,14 +8071,14 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/port_aft{
 	req_one_access = null
@@ -8462,7 +8466,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/medical)
 "tyj" = (
@@ -8591,7 +8595,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -8733,7 +8737,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/medical)
 "uoC" = (
@@ -8804,10 +8808,10 @@
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/starboard_aft{
@@ -9022,14 +9026,14 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/port_fore{
 	req_one_access = null
@@ -9349,7 +9353,7 @@
 	name = "EVA Preparation"
 	},
 /obj/effect/floor_decal/industrial/hatch_door/emergency_closet,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/evaprep)
 "vFx" = (
@@ -9443,7 +9447,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/afthallway)
 "vSL" = (
@@ -9656,7 +9660,7 @@
 "wEW" = (
 /obj/structure/machinery/vending/tool,
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/full,
 /area/ship/iac_rescue_ship/engineering)
 "wIv" = (
@@ -9718,7 +9722,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/iac_rescue_ship/bridge)
 "wUA" = (
@@ -9766,7 +9770,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/blue{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/mainstorage)
 "wZf" = (
@@ -9884,7 +9888,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/engineering{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled{
 	name = "cooled floor";
 	temperature = 278
@@ -10041,7 +10045,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -10074,7 +10078,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -10169,7 +10173,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/floor_decal/industrial/hatch_door/blue,
-/obj/effect/map_effect/marker/access/req_all/iac_rescue_shit,
+/obj/effect/map_effect/marker/access/req_all/away/iac_rescue_shit,
 /turf/simulated/floor/tiled/white,
 /area/ship/iac_rescue_ship/medical)
 "yjO" = (

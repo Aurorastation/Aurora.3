@@ -37,6 +37,8 @@
 	var/action_button_icon = "augment"
 	var/activable = FALSE
 	var/bypass_implant = FALSE
+	/// Incapacitation restrictions for activation, independent of the action button checks.
+	var/activation_incapacitation_flags = INCAPACITATION_DEFAULT
 	/// If true, will make parent limb not count as broken, as long as it's not bruised (40%) and not broken (0%)
 	var/supports_limb = FALSE
 
@@ -57,18 +59,21 @@
 				action.button.update_icon()
 
 /obj/item/organ/internal/augment/attack_self(mob/user)
-	if(!..() || !can_activate(user))
+	if(!..() || !can_activate_augment(user))
 		return FALSE
 	start_recharge()
 	return TRUE
 
-/obj/item/organ/internal/augment/proc/can_activate(mob/user, use_flags = 0)
+/obj/item/organ/internal/augment/proc/can_activate_augment(mob/user)
 	if(!owner || loc != owner || owner != user)
 		return FALSE
 	if((independent_cooldown ? independent_recharge_until : owner.last_special) > world.time)
 		to_chat(owner, SPAN_WARNING("\The [src] is still recharging!"))
 		return FALSE
-	if(use_check_and_message(owner, use_flags))
+	if(use_check_and_message(owner, USE_ALLOW_INCAPACITATED))
+		return FALSE
+	if(owner.incapacitated(activation_incapacitation_flags))
+		to_chat(owner, SPAN_NOTICE("You cannot do that in your current state."))
 		return FALSE
 	if(is_bruised() && do_bruised_act())
 		return FALSE
