@@ -1,4 +1,4 @@
 author: geeves
 delete-after: True
 changes:
-  - rscadd: "Ported pixel shifting from Azure Peak. Hold backtick and use your movement keys to shift within your tile. Larger shifts let others pass you, just like leaning against a wall."
+  - rscadd: "Ported pixel shifting from Azure Peak. Hold backtick and use your movement keys to shift within your tile. Larger shifts let others pass you, just like leaning against a wall. Attacking recenters your character."

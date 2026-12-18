@@ -104,6 +104,7 @@
 	grabbed = target
 	if(!ismovable(grabbed))
 		return INITIALIZE_HINT_QDEL
+	grabber.reset_pixel_shift()
 	target_zone = grabber.get_target_zone()
 	special_target_functional = current_grab.check_special_target(src)
 

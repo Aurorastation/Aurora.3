@@ -264,6 +264,9 @@
 	if(check_sting(src, A))
 		return FALSE
 
+	if(a_intent != I_HELP)
+		reset_pixel_shift()
+
 	return 1
 
 /**
@@ -412,6 +415,7 @@
 	return
 
 /mob/living/LaserEyes(atom/A, params)
+	reset_pixel_shift()
 	setClickCooldown(4)
 	var/turf/T = get_turf(src)
 	src.visible_message(SPAN_DANGER("\The [src]'s eyes flare with ruby light!"))

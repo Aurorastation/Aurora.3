@@ -28,9 +28,9 @@
 	pixel_shift_y = clamp(pixel_shift_y + !!(direction & NORTH) - !!(direction & SOUTH), -PIXEL_SHIFT_MAXIMUM, PIXEL_SHIFT_MAXIMUM)
 	if(!pixel_shift_x && !pixel_shift_y)
 		if(was_shifted)
-			UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN))
+			UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
 	else if(!was_shifted)
-		RegisterSignals(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN), PROC_REF(reset_pixel_shift))
+		RegisterSignals(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED), PROC_REF(reset_pixel_shift))
 
 	if(abs(pixel_shift_x) > PIXEL_SHIFT_PASSABLE_THRESHOLD || abs(pixel_shift_y) > PIXEL_SHIFT_PASSABLE_THRESHOLD)
 		ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
@@ -45,7 +45,7 @@
 		return
 	pixel_shift_x = 0
 	pixel_shift_y = 0
-	UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN))
+	UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
 	REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
 	reset_offsets(0)
 
