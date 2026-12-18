@@ -21,10 +21,28 @@
 	var/mob/living/carbon/brain/brainmob = null
 	var/prepared = FALSE
 	var/can_prepare = TRUE
-	/// Maximum fraction of the brain's health that one traumatic internal hit can deal.
-	var/traumatic_damage_per_hit_cap = 0.1
-	/// Maximum fraction of the brain's health that traumatic internal hits can damage in total.
-	var/traumatic_damage_cap = 0.5
+	/**
+	 * Maximum fraction of the brain's health that one traumatic internal hit can deal.
+	 * This prevents a single hit from instantly killing someone.
+	 * In practice, nothing in the game can deal this much damage (80 for 0.2 at 50% reduction), unless you are getting hit in the head by a longbow shell.
+	 * Anything that does do this much damage gibs your head anyway.
+	 */
+	var/traumatic_damage_per_hit_cap = 0.2
+
+	/**
+	 * Maximum fraction of the brain's health that traumatic internal hits can damage in total.
+	 * Heart attacks can occur when the brain's health is under 25%. Eg. For a human at 151 damage, there is a 1% chance per tick for a heart attack.
+	 * The chance increases linearly from 1% at 151 to 50% at 200 damage, when you die.
+	 * At 0.755 traumatic_damage_cap the brain cannot be damaged more than 151 points by external sources. It can still take damage from blood loss.
+	 * At 80 damage, you have a 1% chance per tick to drop what you are holding in your active hand. This chance does not scale.
+	 * At 100 damage, you are confused and stutter for 30 seconds.
+	 * At 120 damage, you have a 5% chance per tick to be paralyzed for 1 second. This chance does not scale.
+	 * The brain autoheals at when at greater than 40 health if blood oxygenation is above 70% (blood volume of 30% drops it under this value.)
+	 * Bleeding out to 30% from only head wounds takes ~160 seconds. Your brain heals 1 point per second.
+	 * Therefore this cap means the brain will heal fully before it takes damage from bloodloss, assuming your lungs and heart work.
+	 * This is dangerous, but not immediately fatal if you are repeatedly shot in the head.
+	 */
+	var/traumatic_damage_cap = 0.755
 
 	var/const/damage_threshold_count = 10
 	var/damage_threshold_value
@@ -271,12 +289,14 @@
 	if(is_bruised() && prob(1) && owner.eye_blurry <= 0)
 		to_chat(owner, SPAN_WARNING("It becomes hard to see for some reason."))
 		owner.eye_blurry = 10
-	if(damage >= 0.5*max_damage && prob(1) && owner.get_active_hand())
+	if(damage >= 0.4*max_damage && prob(1) && owner.get_active_hand())
 		to_chat(owner, SPAN_DANGER("Your hand won't respond properly, and you drop what you are holding!"))
 		owner.drop_item()
-	if(damage >= 0.6*max_damage)
-		owner.stuttering = max(owner.slurring, 2)
-	if(is_broken())
+	if(damage >= 0.5*max_damage)
+		owner.stuttering = max(owner.slurring, 30 SECONDS)
+		owner.confused = max(owner.confused, 30 SECONDS) //If half your brain is missing, it should take you a while before you can run in a straight line.
+		to_chat(owner, SPAN_DANGER("You feel disoriented, your legs won't respond properly and words won't come out right."))
+	if(damage >= 0.6*max_damage) //The brain only 'breaks' after 160 damage, at which point this is superceded by handle_severe_brain_damage
 		if(!owner.lying && prob(5))
 			to_chat(owner, SPAN_DANGER("You black out!"))
 			owner.Paralyse(10)
