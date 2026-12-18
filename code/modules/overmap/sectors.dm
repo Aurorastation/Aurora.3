@@ -277,6 +277,10 @@ GLOBAL_DATUM(map_overmap, /area/overmap)
 	var/magnet_survey_result = null
 	/// Probe survey types that have already recorded planetary survey data for this sector.
 	var/list/surveyed_probe_types = list()
+	/// Whether this sector can be towed by a gravitational tether.
+	var/tractorable = FALSE
+	var/obj/effect/overmap/visitable/ship/sccv_horizon/tethered_to
+	var/obj/structure/machinery/asteroid_tether_beacon/tether_beacon
 
 /obj/effect/overmap/visitable/sector/Initialize()
 	. = ..()

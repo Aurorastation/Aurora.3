@@ -136,6 +136,9 @@ emp_act
 	for(var/obj/item/clothing/C in clothing_items)
 		if(istype(C) && (C.body_parts_covered & def_zone.body_part)) // Is that body part being targeted covered?
 			siemens_coefficient *= C.siemens_coefficient
+		for(var/obj/item/clothing/accessory/accessory in C.accessories)
+			if(accessory.body_parts_covered & def_zone.body_part)
+				siemens_coefficient *= accessory.siemens_coefficient
 
 	return siemens_coefficient
 
