@@ -325,6 +325,23 @@
 		/obj/item/rig_module/mounted/xray
 		)
 
+/obj/item/rig/light/offworlder/advanced
+	name = "advanced exo-stellar skeleton module"
+	icon = 'icons/obj/item/clothing/rig/offworlder_advanced.dmi'
+	glove_type = /obj/item/clothing/gloves/lightrig
+	boot_type = /obj/item/clothing/shoes/lightrig
+
+/obj/item/rig/light/offworlder/advanced/colorable
+	icon_state = "offworlder_rig_colorable"
+
+
+/obj/item/rig/light/offworlder/scarab
+	name = "scarab exo-stellar skeleton module"
+	icon = 'icons/obj/item/clothing/rig/offworlder_scarab.dmi'
+	icon_state = "scarab_rig"
+	glove_type = /obj/item/clothing/gloves/lightrig
+	boot_type = /obj/item/clothing/shoes/lightrig
+
 /obj/item/rig/light/falcata
 	name = "falcata exoskeleton control module"
 	desc = "An armored security exoskeleton, known as the Falcata. It serves as a lightweight platform for bearing security hardsuit modules."

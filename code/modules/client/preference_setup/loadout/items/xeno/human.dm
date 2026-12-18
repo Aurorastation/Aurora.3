@@ -83,6 +83,22 @@
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
+/datum/gear/offworlder_rig_advanced
+	display_name = "advanced exo-stellar skeleton"
+	path = /obj/item/rig/light/offworlder/advanced
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+
+/datum/gear/offworlder_rig_advanced/colorable
+	display_name = "colorable advanced exo-stellar skeleton"
+	path = /obj/item/rig/light/offworlder/advanced/colorable
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+
+/datum/gear/offworlder_rig_scarab
+	display_name = "scarab exo-stellar skeleton"
+	path = /obj/item/rig/light/offworlder/scarab
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+
 /datum/gear/accessory/offworlder_card
 	display_name = "scarab passblade"
 	path = /obj/item/clothing/accessory/badge/passcard/scarab
