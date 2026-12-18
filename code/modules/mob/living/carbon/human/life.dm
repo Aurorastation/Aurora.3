@@ -420,14 +420,15 @@
 		//Body temperature is too hot.
 		fire_alert = max(fire_alert, 1)
 		if(status_flags & GODMODE)	return 1	//godmode
-		var/burn_dam = 0
-		if(bodytemperature < species.heat_level_2)
-			burn_dam = HEAT_DAMAGE_LEVEL_1
-		else if(bodytemperature < species.heat_level_3)
-			burn_dam = HEAT_DAMAGE_LEVEL_2
-		else
-			burn_dam = HEAT_DAMAGE_LEVEL_3
-		take_overall_damage(burn = burn_dam, used_weapon = "extreme heat")
+		if(species.takes_ambient_heat_damage)
+			var/burn_dam = 0
+			if(bodytemperature < species.heat_level_2)
+				burn_dam = HEAT_DAMAGE_LEVEL_1
+			else if(bodytemperature < species.heat_level_3)
+				burn_dam = HEAT_DAMAGE_LEVEL_2
+			else
+				burn_dam = HEAT_DAMAGE_LEVEL_3
+			take_overall_damage(burn = burn_dam, used_weapon = "extreme heat")
 		fire_alert = max(fire_alert, 2)
 
 	else if(bodytemperature <= (species.cold_level_1 - cold_bonus))

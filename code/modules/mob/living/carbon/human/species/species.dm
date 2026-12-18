@@ -242,6 +242,8 @@
 	var/heat_level_2 = 400
 	/// Heat damage level 3 above this point
 	var/heat_level_3 = 1000
+	/// Whether exceeding the environmental heat thresholds deals burn damage.
+	var/takes_ambient_heat_damage = TRUE
 	/// Species will gain this much temperature (in degrees kelvin per second)
 	var/passive_temp_gain = 0
 	/// Dangerously high pressure
