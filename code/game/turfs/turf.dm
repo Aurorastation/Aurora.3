@@ -581,7 +581,10 @@
 			continue
 		var/obj/structure/lattice/catwalk/indoor/grate/grate = cover
 		if(istype(grate))
-			return grate.cover_open ? UNDERFLOOR_INTERACTABLE : UNDERFLOOR_HIDDEN
+			if(grate.cover_open)
+				return UNDERFLOOR_INTERACTABLE
+			// Mesh blocks tools, but leaves pipes and wires on exposed plating visible.
+			return min(get_base_underfloor_accessibility(), UNDERFLOOR_VISIBLE)
 		return UNDERFLOOR_VISIBLE
 
 /turf/proc/recalculate_underfloor_accessibility()

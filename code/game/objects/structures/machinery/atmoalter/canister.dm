@@ -4,7 +4,6 @@
 	icon = 'icons/obj/atmos.dmi'
 	icon_state = "yellow"
 	density = TRUE
-	light_system = MOVABLE_LIGHT
 	maxhealth = OBJECT_HEALTH_LOW
 	should_use_health = FALSE
 	obj_flags = OBJ_FLAG_SIGNALER | OBJ_FLAG_CONDUCTABLE
@@ -303,7 +302,6 @@ update_flag
 
 	if (src.destroyed)
 		ClearOverlays()
-		set_light_on(FALSE)
 		src.icon_state = "[src.canister_color]-1"
 		return
 
@@ -322,26 +320,18 @@ update_flag
 		AddOverlays("can-open")
 	if(update_flag & 2)
 		AddOverlays("can-connector")
+	// Only the pressure indicator glows, even in a dark room.
+	var/indicator_state
 	if(update_flag & 4)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o0", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_RED_LIGHT)
-		set_light_on(TRUE)
-	if(update_flag & 8)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o1", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_RED_LIGHT)
-		set_light_on(TRUE)
+		indicator_state = "can-o0"
+	else if(update_flag & 8)
+		indicator_state = "can-o1"
 	else if(update_flag & 16)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o2", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_YELLOW)
-		set_light_on(TRUE)
+		indicator_state = "can-o2"
 	else if(update_flag & 32)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o3", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_BRIGHT_GREEN)
-		set_light_on(TRUE)
+		indicator_state = "can-o3"
+	if(indicator_state)
+		AddOverlays(mutable_appearance(icon, indicator_state, offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE))
 
 /obj/structure/machinery/portable_atmospherics/canister/fire_act(exposed_temperature, exposed_volume)
 	. = ..()

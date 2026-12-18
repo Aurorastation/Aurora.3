@@ -447,12 +447,11 @@
 
 /atom/movable/screen/plane_master/roof
 	name = "Roof"
-	documentation = "Plane master for roof visuals... right now just tents. Tents fade this whole plane per viewer when a mob is inside, so unrelated above-lighting effects should stay on their own planes."
+	documentation = "Plane master for roof visuals... right now just tents. Tents fade this whole plane per viewer when a mob is inside, so unrelated scenery should stay on their own planes."
 	plane = ROOF_PLANE
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	render_relay_planes = list(RENDER_PLANE_GAME)
 
 /atom/movable/screen/plane_master/tree_canopy
 	name = "Tree canopy"
@@ -461,7 +460,6 @@
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	render_relay_planes = list(RENDER_PLANE_GAME)
 
 /atom/movable/screen/plane_master/weather_glow
 	name = "Weather Glow"

@@ -37,6 +37,7 @@
 	spawn(0)
 		var/datum/lighting_smoke_suite/suite = new
 		suite.run_checks()
+		suite.check_fixture_lighting()
 		world.log << "LIGHTING_SMOKE_RESULT checks=[suite.checks] failures=[suite.failures]"
 		text2file("checks=[suite.checks] failures=[suite.failures]", "lighting-smoke.test.result")
 		del(world)
@@ -64,6 +65,34 @@
 	SIGNAL_HANDLER
 	neighbor_notified = direction == DOWN && neighbor == GET_TURF_BELOW(source)
 
+/datum/lighting_smoke_suite/proc/check_fixture_lighting()
+	var/turf/site = locate(12, 12, 1)
+	var/obj/structure/machinery/computer/shuttle_control/multi/lift/wall/robotics/panel = new(site)
+	check(panel.light_on && panel.light_range < 2 && panel.light_power < 1, "lift controls cast less light than a computer")
+	panel.stat |= NOPOWER
+	panel.update_icon()
+	check(!panel.light_on, "unpowered lift controls go dark")
+	qdel(panel)
+
+	var/obj/structure/machinery/portable_atmospherics/canister/air/tank = new(site)
+	tank.update_icon()
+	tank.ImmediateOverlayUpdate()
+	var/indicator_visible = FALSE
+	for(var/mutable_appearance/overlay as anything in tank.overlays)
+		if(overlay.icon_state == "can-o3" && overlay.plane == GET_NEW_PLANE(ABOVE_LIGHTING_PLANE, 1))
+			indicator_visible = TRUE
+	check(indicator_visible && !tank.light_on, "full canister shows its pressure indicator without illuminating the tank")
+	qdel(tank)
+
+	site = site.ChangeTurf(/turf/simulated/floor/plating)
+	var/obj/structure/cable/green/wire = new(site)
+	var/obj/structure/lattice/catwalk/indoor/grate/smooth/grate = new(site)
+	check(!wire.invisibility && wire.plane == grate.plane && wire.layer < grate.layer, "wiring is visible through a smooth grate on plating")
+	check(!site.can_lay_cable(), "a closed grate still blocks cable work")
+	qdel(grate)
+	check(site.can_lay_cable(), "removing the grate restores access to the plating")
+	qdel(wire)
+
 /datum/lighting_smoke_suite/proc/run_checks()
 	GLOB.config.starlight = FALSE
 	SSatlas.current_map = new /datum/map/runtime
@@ -87,6 +116,12 @@
 	var/atom/movable/screen/plane_master/upper_floor = group.get_plane(upper.plane)
 	check(lower_floor && upper_floor && lower_floor != upper_floor, "connected decks have separate floor plane masters")
 	check(lower_floor?.real_plane == upper_floor?.real_plane && lower_floor?.offset == 1 && upper_floor?.offset == 0, "floor masters use the mapped deck offsets")
+	for(var/offset in 0 to 1)
+		var/atom/movable/screen/plane_master/roof = group.get_plane(GET_NEW_PLANE(ROOF_PLANE, offset))
+		var/atom/movable/screen/plane_master/canopy = group.get_plane(GET_NEW_PLANE(TREE_CANOPY_PLANE, offset))
+		var/world_plate = GET_NEW_PLANE(RENDER_PLANE_UNLIT_GAME, offset)
+		check((world_plate in roof.render_relay_planes) && (world_plate in canopy.render_relay_planes), "roofs and trees receive deck lighting at offset [offset]")
+		check(canopy.plane > roof.plane, "trees remain above tents at offset [offset]")
 	qdel(group)
 	var/turf/glass = locate(4, 4, 2)
 	var/turf/visible_below = GET_TURF_BELOW(glass)

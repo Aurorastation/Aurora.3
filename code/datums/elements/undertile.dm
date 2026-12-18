@@ -53,8 +53,16 @@
 
 	if(underfloor_accessibility < UNDERFLOOR_VISIBLE)
 		source.set_invisibility(invisibility_level)
+		if(use_alpha)
+			source.alpha = ALPHA_UNDERTILE
+		if(invisibility_trait)
+			ADD_TRAIT(source, invisibility_trait, REF(src))
 	else
 		source.set_invisibility(initial(source.invisibility))
+		if(use_alpha)
+			source.alpha = initial(source.alpha)
+		if(invisibility_trait)
+			REMOVE_TRAIT(source, invisibility_trait, REF(src))
 
 	if(underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 		if(PLANE_TO_TRUE(source.plane) != FLOOR_PLANE)
@@ -66,26 +74,13 @@
 
 		if(tile_overlay && turf)
 			turf.AddOverlays(tile_overlay)
-
-		if(underfloor_accessibility < UNDERFLOOR_VISIBLE)
-			if(use_alpha)
-				source.alpha = ALPHA_UNDERTILE
-
-			if(invisibility_trait)
-				ADD_TRAIT(source, invisibility_trait, REF(src))
 	else
 		SET_PLANE_IMPLICIT(source, source.undertile_restored_plane())
 		source.layer = source.undertile_restored_layer()
 		REMOVE_TRAIT(source, TRAIT_UNDERFLOOR, REF(src))
 
-		if(invisibility_trait)
-			REMOVE_TRAIT(source, invisibility_trait, REF(src))
-
 		if(tile_overlay && turf)
 			turf.overlays -= tile_overlay
-
-		if(use_alpha)
-			source.alpha = initial(source.alpha)
 
 	SEND_SIGNAL(source, COMSIG_UNDERTILE_UPDATED)
 

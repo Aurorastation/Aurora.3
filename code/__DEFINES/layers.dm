@@ -57,6 +57,12 @@
 #define GHOST_PLANE 5
 #define POINT_PLANE 6
 
+/// Tent roof visuals. Kept separate so per-viewer roof fading does not affect other scenery.
+#define ROOF_PLANE 7
+
+/// Natural tree canopies draw above temporary roofs without sharing their fading.
+#define TREE_CANOPY_PLANE 8
+
 //---------- LIGHTING -------------
 
 /// Normal one-per-turf dynamic lighting objects.
@@ -105,12 +111,6 @@
 #define ABOVE_LIGHTING_PLANE 25
 
 #define WEATHER_GLOW_PLANE 26
-
-/// Tent roof visuals. Kept separate so per-viewer roof fading does not affect above-lighting effects.
-#define ROOF_PLANE 27
-
-/// Natural tree canopies draw above temporary roofs without sharing their fading.
-#define TREE_CANOPY_PLANE 28
 
 /// Pipecrawling images.
 #define PIPECRAWL_IMAGES_PLANE 30
