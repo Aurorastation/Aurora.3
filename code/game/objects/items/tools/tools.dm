@@ -392,17 +392,8 @@
 		if(status)
 			to_chat(user, SPAN_NOTICE("You secure the welder."))
 		else
-			to_chat(user, SPAN_NOTICE("The welder can now be attached and modified."))
+			to_chat(user, SPAN_NOTICE("You can now use the welder in the crafting menu."))
 		add_fingerprint(user)
-		return TRUE
-
-	if(!status && (istype(attacking_item, /obj/item/stack/rods)))
-		var/obj/item/stack/rods/R = attacking_item
-		R.use(1)
-		add_fingerprint(user)
-		user.drop_from_inventory(src)
-		var/obj/item/flamethrower/F = new /obj/item/flamethrower(get_turf(src), src)
-		user.put_in_hands(F)
 		return TRUE
 
 	return ..()

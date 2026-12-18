@@ -111,18 +111,14 @@ GLOBAL_LIST_INIT_TYPED(active_radio_jammers, /obj/item/radiojammer, list())
 	. = list()
 	. += "Use in-hand to activate or deactivate."
 
-/obj/item/radiojammer/improvised/New(var/obj/item/assembly_holder/incoming_holder, var/obj/item/cell/incoming_cell, var/mob/user)
-	..()
+/obj/item/radiojammer/improvised/Initialize(mapload, obj/item/assembly_holder/incoming_holder, obj/item/cell/incoming_cell)
+	. = ..()
+	if(!incoming_holder || !incoming_cell)
+		return INITIALIZE_HINT_QDEL
 	cell = incoming_cell
 	assembly_holder = incoming_holder
-
-	// Spawn() required to properly move the assembly. Why? No clue!
-	// This does not make any sense, but sure.
-	spawn(0)
-		incoming_holder.forceMove(src, 1)
-		incoming_cell.forceMove(src, 1)
-
-	user.put_in_active_hand(src)
+	assembly_holder.forceMove(src)
+	cell.forceMove(src)
 
 /obj/item/radiojammer/improvised/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
@@ -146,6 +142,8 @@ GLOBAL_LIST_INIT_TYPED(active_radio_jammers, /obj/item/radiojammer, list())
 		user.put_in_hands(assembly_holder)
 		assembly_holder.detached()
 		user.put_in_hands(cell)
+		assembly_holder = null
+		cell = null
 		qdel(src)
 		return TRUE
 

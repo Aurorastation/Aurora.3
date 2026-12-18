@@ -1,19 +1,19 @@
 GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
-	new /datum/stack_recipe("grille", /obj/structure/grille, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("floor-mounted catwalk", /obj/structure/lattice/catwalk/indoor, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
-	new /datum/stack_recipe("light smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth/light, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
-	new /datum/stack_recipe("table frame", /obj/structure/table, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("crate shelf", /obj/structure/crate_shelf, req_amount = 10, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("mine track", /obj/structure/track, 3, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("cane", /obj/item/cane, 1, time = 6),
-	new /datum/stack_recipe("crowbar", /obj/item/crowbar, 1, time = 6),
-	new /datum/stack_recipe("screwdriver", /obj/item/screwdriver, 1, time = 12),
-	new /datum/stack_recipe("wrench", /obj/item/wrench, 1, time = 6),
-	new /datum/stack_recipe("spade", /obj/item/shovel/spade, 2, time = 12),
-	new /datum/stack_recipe("bolt", /obj/item/arrow, 1, time = 6),
-	new /datum/stack_recipe("small animal trap", /obj/item/trap/animal, 6, time = 10),
-	new /datum/stack_recipe("medium animal trap", /obj/item/trap/animal/medium, 12, time = 20)
+	new /datum/stack_recipe("grille", /obj/structure/grille, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool),
+	new /datum/stack_recipe("floor-mounted catwalk", /obj/structure/lattice/catwalk/indoor, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
+	new /datum/stack_recipe("smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
+	new /datum/stack_recipe("light smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth/light, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
+	new /datum/stack_recipe("table frame", /obj/structure/table, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
+	new /datum/stack_recipe("crate shelf", /obj/structure/crate_shelf, req_amount = 10, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
+	new /datum/stack_recipe("mine track", /obj/structure/track, 3, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_tool = TOOL_WRENCH),
+	new /datum/stack_recipe("cane", /obj/item/cane, 1, time = 6, required_tool = TOOL_HAMMER),
+	new /datum/stack_recipe("crowbar", /obj/item/crowbar, 1, time = 6, required_tool = TOOL_HAMMER),
+	new /datum/stack_recipe("screwdriver", /obj/item/screwdriver, 1, time = 12, required_tool = TOOL_HAMMER),
+	new /datum/stack_recipe("wrench", /obj/item/wrench, 1, time = 6, required_tool = TOOL_HAMMER),
+	new /datum/stack_recipe("spade", /obj/item/shovel/spade, 2, time = 12, required_tool = TOOL_HAMMER),
+	new /datum/stack_recipe("bolt", /obj/item/arrow, 1, time = 6, required_tool = TOOL_HAMMER),
+	new /datum/stack_recipe("small animal trap", /obj/item/trap/animal, 6, time = 10, required_tool = TOOL_WIRECUTTER),
+	new /datum/stack_recipe("medium animal trap", /obj/item/trap/animal/medium, 12, time = 20, required_tool = TOOL_WIRECUTTER)
 ))
 
 /obj/item/stack/rods
@@ -39,14 +39,12 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 
 /obj/item/stack/rods/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Left-click this item in-hand to view its crafting menu."
+	. += "Select <b>Crafting</b> in the IC tab to build with metal rods."
 	. += "Left-clicking with this item on a floor without any tiles will reinforce the floor."
-	. += "Combining this item with glass sheets will create reinforced glass."
 
 /obj/item/stack/rods/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Combining this item with glass sheets will create reinforced glass."
-	. += "Using a welder on two metal rods will recombine them back into a steel sheet."
+	. += "Use the crafting menu to reinforce glass or make a wired rod, splint or steel sheet."
 
 /obj/item/stack/rods/Destroy()
 	return ..()
@@ -64,45 +62,6 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	uses_charge = 1
 	charge_costs = list(500)
 	stacktype = /obj/item/stack/rods
-
-/obj/item/stack/rods/New(var/loc, var/amount=null)
-	..()
-	recipes = GLOB.rod_recipes
-
-/obj/item/stack/rods/attackby(obj/item/attacking_item, mob/user)
-	..()
-	if (attacking_item.tool_behaviour == TOOL_WELDER)
-		var/obj/item/weldingtool/WT = attacking_item
-
-		if(get_amount() < 2)
-			to_chat(user, SPAN_WARNING("You need at least two rods to do this."))
-			return
-
-		if(WT.use(0,user))
-			var/obj/item/stack/material/steel/new_item = new(usr.loc)
-			new_item.add_to_stacks(usr)
-			for (var/mob/M in viewers(src))
-				M.show_message(SPAN_NOTICE("[src] is shaped into metal by [user.name] with the weldingtool."), 3,
-								SPAN_NOTICE("You hear welding."), 2)
-
-			var/obj/item/stack/rods/R = src
-			src = null
-			var/replace = user.is_holding_offhand(R)
-			R.use(2)
-			if (!R && replace)
-				user.put_in_hands(new_item)
-		return
-
-	if (istype(attacking_item, /obj/item/tape_roll))
-		var/obj/item/stack/medical/splint/makeshift/new_splint = new(user.loc)
-		new_splint.add_fingerprint(user)
-
-		user.visible_message(SPAN_NOTICE("\The [user] constructs \a [new_splint] out of a [singular_name]."), \
-				SPAN_NOTICE("You use make \a [new_splint] out of a [singular_name]."))
-		use(1)
-		return
-
-	..()
 
 /obj/item/stack/barbed_wire
 	name = "barbed wire"

@@ -148,7 +148,8 @@
 	icon_state = "pneumatic0"
 	item_state = "pneumatic"
 	icon = 'icons/obj/weapons.dmi'
-	var/buildstate = 0
+	parent_type = /obj/item/crafting_frame
+	stage_icon_prefix = "pneumatic"
 
 /obj/item/cannonframe/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -165,67 +166,6 @@
 			. += "It must have a <b>tank transfer valve</b> installed."
 		if(5)
 			. += "It must have the transfer valve <b>welded</b> into place."
-
-/obj/item/cannonframe/update_icon()
-	icon_state = "pneumatic[buildstate]"
-
-/obj/item/cannonframe/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/pipe))
-		if(buildstate == 0)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You secure the piping inside the frame."))
-			buildstate++
-			update_icon()
-			return
-	else if(istype(attacking_item, /obj/item/stack/material))
-		var/obj/item/stack/material/material_stack = attacking_item
-		var/singleton/material/stack_material = material_stack.get_material()
-		if(stack_material?.type != MATERIAL_STEEL)
-			return ..()
-		if(buildstate == 2)
-			var/obj/item/stack/material/M = material_stack
-			if(M.use(5))
-				to_chat(user, SPAN_NOTICE("You assemble a chassis around the cannon frame."))
-				buildstate++
-				update_icon()
-			else
-				to_chat(user, SPAN_NOTICE("You need at least five metal sheets to complete this task."))
-			return
-	else if(istype(attacking_item,/obj/item/transfer_valve))
-		if(buildstate == 4)
-			qdel(attacking_item)
-			to_chat(user, SPAN_NOTICE("You install the transfer valve and connect it to the piping."))
-			buildstate++
-			update_icon()
-			return
-	else if(attacking_item.tool_behaviour == TOOL_WELDER)
-		if(buildstate == 1)
-			var/obj/item/weldingtool/T = attacking_item
-			if(T.use(0,user))
-				if(!src || !T.isOn()) return
-				playsound(src.loc, 'sound/items/welder_pry.ogg', 100, 1)
-				to_chat(user, SPAN_NOTICE("You weld the pipe into place."))
-				buildstate++
-				update_icon()
-		if(buildstate == 3)
-			var/obj/item/weldingtool/T = attacking_item
-			if(T.use(0,user))
-				if(!src || !T.isOn()) return
-				playsound(src.loc, 'sound/items/welder_pry.ogg', 100, 1)
-				to_chat(user, SPAN_NOTICE("You weld the metal chassis together."))
-				buildstate++
-				update_icon()
-		if(buildstate == 5)
-			var/obj/item/weldingtool/T = attacking_item
-			if(T.use(0,user))
-				if(!src || !T.isOn()) return
-				playsound(src.loc, 'sound/items/welder_pry.ogg', 100, 1)
-				to_chat(user, SPAN_NOTICE("You weld the valve into place."))
-				new /obj/item/gun/launcher/pneumatic(get_turf(src))
-				qdel(src)
-		return
-	else
-		..()
 
 /obj/item/gun/launcher/pneumatic/small
 	name = "small pneumatic cannon"

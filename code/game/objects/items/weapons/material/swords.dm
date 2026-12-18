@@ -161,22 +161,22 @@
 	desc = "A crudely made, rough looking sword. Still appears to be quite deadly."
 	icon_state = "improvsword"
 	item_state = "improvsword"
-	var/obj/item/material/hilt //what is the handle made of?
+	var/singleton/material/hilt = null
 	force_divisor = 0.3
 	slot_flags = SLOT_BELT
 
 /obj/item/material/sword/improvised_sword/apply_hit_effect()
 	. = ..()
 	if(!unbreakable)
-		if(hilt.material.is_brittle())
+		if(hilt?.is_brittle())
 			health = 0
-		else if(!prob(hilt.material.hardness))
+		else if(hilt && !prob(hilt.hardness))
 			health--
 		check_health()
 
 /obj/item/material/sword/improvised_sword/proc/assignDescription()
 	if(hilt)
-		desc = "A crudely made, rough looking sword. Still appears to be quite deadly. It has a blade of [src.material], and a hilt of [hilt.material]."
+		desc = "A crudely made, rough looking sword. Still appears to be quite deadly. It has a blade of [src.material], and a hilt of [hilt]."
 	else
 		desc = "A crudely made, rough looking sword. Still appears to be quite deadly. It has a blade of [src.material]."
 
@@ -190,20 +190,6 @@
 	force_divisor = 0.05
 	thrown_force_divisor = 0.2
 
-/obj/item/material/sword_hilt/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/material/sword_blade))
-		var/obj/item/material/sword_blade/blade = attacking_item
-		var/obj/item/material/sword/improvised_sword/new_sword = new(src.loc, blade.material.type)
-		new_sword.hilt = src
-		user.drop_from_inventory(src,new_sword)
-		user.drop_from_inventory(blade,new_sword)
-		user.put_in_hands(new_sword)
-		qdel(blade)
-		qdel(src)
-		new_sword.assignDescription()
-	else
-		..()
-
 /obj/item/material/sword_blade
 	name = "blade"
 	desc = "A blade without a hilt, don't cut yourself!"
@@ -212,18 +198,3 @@
 	unbreakable = TRUE
 	force_divisor = 0.20
 	thrown_force_divisor = 0.3
-
-/obj/item/material/sword_blade/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/material/sword_hilt))
-		var/obj/item/material/sword_hilt/hilt = attacking_item
-		var/obj/item/material/sword/improvised_sword/new_sword = new(src.loc, src.material.type)
-		new_sword.hilt = hilt.material
-		new_sword.assignDescription()
-		user.drop_from_inventory(src,new_sword)
-		user.drop_from_inventory(hilt,new_sword)
-		user.put_in_hands(new_sword)
-		qdel(hilt)
-		qdel(src)
-		new_sword.assignDescription()
-	else
-		..()

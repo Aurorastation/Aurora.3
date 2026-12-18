@@ -45,7 +45,7 @@
 
 /obj/item/stack/material/cyborg/glass/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Use in your hand to build a window."
+	. += "Select <b>Crafting</b> in the IC tab to build a window."
 
 /obj/item/stack/material/cyborg/glass/reinforced
 	icon_state = "sheet-rglass"

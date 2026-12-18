@@ -80,12 +80,7 @@
 
 /obj/item/stack/material/animalhide/wetleather/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "This can be dried into high-quality fine leather by exposing it to a fire of a sufficient temperature, or manually with a welding tool. You don't need eye protection for the welding tool."
-
-//Wet leather can't be used to make things. Too soggy.
-/obj/item/stack/material/animalhide/wetleather/list_recipes(mob/user, recipes_sublist, var/datum/stack_recipe/sublist)
-	to_chat(user, SPAN_WARNING("\The [src] isn't suitable for crafting!"))
-	return
+	. += "Dry this before crafting. It can be dried into high-quality fine leather by exposing it to a fire of a sufficient temperature, or manually with a welding tool. You don't need eye protection for the welding tool."
 
 //Animal Hide to leather steps
 //Step one - dehairing.

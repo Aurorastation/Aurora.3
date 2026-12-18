@@ -152,34 +152,6 @@
 	/// Material light. Used for fuel rods.
 	var/luminescence
 
-/singleton/material/proc/build_rod_product(var/mob/user, var/obj/item/stack/used_stack, var/obj/item/stack/target_stack)
-	if(!rod_product)
-		to_chat(user, SPAN_WARNING("You cannot make anything out of \the [target_stack]"))
-		return
-	if(used_stack.get_amount() < 1 || target_stack.get_amount() < 1)
-		to_chat(user, SPAN_WARNING("You need one rod and one sheet of [display_name] to make anything useful."))
-		return
-	used_stack.use(1)
-	target_stack.use(1)
-	to_chat(user, SPAN_NOTICE("You attach a rod to the [display_name]."))
-	var/obj/item/stack/S = new rod_product(get_turf(user))
-	S.add_fingerprint(user)
-	S.add_to_stacks(user)
-
-/singleton/material/proc/build_wired_product(var/mob/user, var/obj/item/stack/used_stack, var/obj/item/stack/target_stack)
-	if(!wire_product)
-		to_chat(user, SPAN_WARNING("You cannot make anything out of \the [target_stack]"))
-		return
-	if(used_stack.get_amount() < 5 || target_stack.get_amount() < 1)
-		to_chat(user, SPAN_WARNING("You need five wires and one sheet of [display_name] to make anything useful."))
-		return
-
-	used_stack.use(5)
-	target_stack.use(1)
-	to_chat(user, SPAN_NOTICE("You attach wires to the [display_name]."))
-	var/obj/item/product = new wire_product(get_turf(user))
-	user.put_in_hands(product)
-
 // Make sure we have a display name and shard icon even if they aren't explicitly set.
 /singleton/material/New()
 	..()
@@ -202,10 +174,6 @@
 	stack_trace("Someone tried to delete a /material.")
 	. = ..()
 	return QDEL_HINT_LETMELIVE //Materials cannot be deleted, as you cannot poof the concept out of existence
-
-// This is a placeholder for proper integration of windows/windoors into the system.
-/singleton/material/proc/build_windows(var/mob/living/user, var/obj/item/stack/used_stack)
-	return 0
 
 // Weapons handle applying a divisor for this value locally.
 /singleton/material/proc/get_blunt_damage()
@@ -545,78 +513,6 @@
 	golem = SPECIES_GOLEM_GLASS
 	drop_sound = 'sound/items/drop/glass.ogg'
 	pickup_sound = 'sound/items/pickup/glass.ogg'
-
-/singleton/material/glass/build_windows(var/mob/living/user, var/obj/item/stack/used_stack)
-
-	if(!user || !used_stack || !created_window || !window_options.len)
-		return 0
-
-	if(!user.IsAdvancedToolUser())
-		to_chat(user, SPAN_WARNING("This task is too complex for your clumsy hands."))
-		return 1
-
-	var/turf/T = user.loc
-	if(!istype(T))
-		to_chat(user, SPAN_WARNING("You must be standing on open flooring to build a window."))
-		return 1
-
-	var/title = "Sheet-[used_stack.name] ([used_stack.get_amount()] sheet\s left)"
-	var/choice = tgui_input_list(user, "What would you like to construct?", title, window_options)
-
-	if(!choice || !used_stack || !user || used_stack.loc != user || user.stat || user.loc != T)
-		return 1
-
-	// Get data for building windows here.
-	var/list/possible_directions = GLOB.cardinals.Copy()
-	var/window_count = 0
-	for (var/obj/structure/window/check_window in user.loc)
-		window_count++
-		possible_directions  -= check_window.dir
-
-	// Get the closest available dir to the user's current facing.
-	var/build_dir = SOUTHWEST //Default to southwest for fulltile windows.
-	var/failed_to_build
-
-	if(window_count >= 4)
-		failed_to_build = 1
-	else
-		if(choice in list("One Direction","Windoor"))
-			if(possible_directions.len)
-				for(var/direction in list(user.dir, turn(user.dir,90), turn(user.dir,180), turn(user.dir,270) ))
-					if(direction in possible_directions)
-						build_dir = direction
-						break
-			else
-				failed_to_build = 1
-			if(!failed_to_build && choice == "Windoor")
-				if(!is_reinforced())
-					to_chat(user, SPAN_WARNING("This material is not reinforced enough to use for a door."))
-					return
-				for(var/obj/obstacle in T)
-					if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && obstacle.dir == user.dir)
-						failed_to_build = 1
-	if(failed_to_build)
-		to_chat(user, SPAN_WARNING("There is no room in this location."))
-		return 1
-
-	var/build_path = /obj/structure/windoor_assembly
-	var/sheets_needed = window_options[choice]
-	if(choice == "Windoor")
-		build_dir = user.dir
-	else
-		build_path = created_window
-
-	if(used_stack.get_amount() < sheets_needed)
-		to_chat(user, SPAN_WARNING("You need at least [sheets_needed] sheets to build this."))
-		return 1
-
-	// Build the structure and update sheet count etc.
-	used_stack.use(sheets_needed)
-	new build_path(T, build_dir, 1)
-	return 1
-
-/singleton/material/glass/proc/is_reinforced()
-	return (hardness > 35) //todo
 
 /singleton/material/glass/wired
 	name = "wired glass"
