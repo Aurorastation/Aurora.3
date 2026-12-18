@@ -4,6 +4,7 @@
 	set category = "IC"
 
 	pose = sanitize(input(usr, "This is [src]. [get_pronoun("He")]...", "Pose", html_decode(pose))  as message)
+	update_pose_hud_status()
 
 /mob/living/carbon/human/verb/set_flavor()
 	set name = "Set Flavour Text"

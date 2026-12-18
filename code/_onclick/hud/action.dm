@@ -136,6 +136,27 @@
 /datum/action/proc/UpdateName()
 	return name
 
+/datum/action/proc/is_item_action()
+	return isitem(target)
+
+/datum/action/proc/item_action_sprite(mob/viewer)
+	if(action_type == AB_ITEM)
+		return hud_sprite(target, viewer)
+	if(!button_icon || !button_icon_state)
+		return
+	var/static/list/sprite_cache = list()
+	var/key = "[button_icon]:[button_icon_state]"
+	if(!sprite_cache[key])
+		var/icon/sprite = icon(button_icon, button_icon_state, SOUTH, 1)
+		sprite_cache[key] = icon2base64html(sprite, sourceonly = TRUE)
+	return sprite_cache[key]
+
+/datum/action/proc/press()
+	if(usr.next_move >= world.time)
+		return
+	Trigger()
+	return TRUE
+
 /atom/movable/screen/movable/action_button
 	var/datum/action/owner
 	screen_loc = "WEST,NORTH"
@@ -149,10 +170,7 @@
 	if(modifiers["shift"])
 		moved = 0
 		return 1
-	if(usr.next_move >= world.time) // Is this needed ?
-		return
-	owner.Trigger()
-	return 1
+	return owner.press()
 
 /atom/movable/screen/movable/action_button/update_icon()
 	if(!owner)

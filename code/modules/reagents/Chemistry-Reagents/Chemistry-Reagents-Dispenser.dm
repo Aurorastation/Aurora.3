@@ -210,7 +210,7 @@ ABSTRACT_TYPE(/singleton/reagent/alcohol)
 		if(!has_valid_aug && (alien == IS_VAURCA || (istype(P) && P.stage >= 3)))//Vaurca are damaged instead of getting nutrients, but they can still get drunk
 			M.adjustToxLoss(3 * removed * (strength / 100))
 
-		M.intoxication += (strength / 100) * removed * 6
+		M.set_intoxication(M.intoxication + (strength / 100) * removed * 6)
 		if (druggy != 0)
 			M.druggy = max(M.druggy, druggy)
 		if (halluci)
@@ -284,7 +284,7 @@ ABSTRACT_TYPE(/singleton/reagent/alcohol)
 
 /singleton/reagent/alcohol/butanol/affect_ingest(var/mob/living/carbon/human/M, var/alien, var/removed, var/datum/reagents/holder)
 	if (alien == IS_UNATHI)
-		M.intoxication += (strength / 100) * removed * 6
+		M.set_intoxication(M.intoxication + (strength / 100) * removed * 6)
 		if (druggy != 0)
 			M.druggy = max(M.druggy, druggy)
 		if (halluci)

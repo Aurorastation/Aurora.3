@@ -1,8 +1,3 @@
-/atom/movable/screen/internals
-	name = "internal"
-	screen_loc = ui_internal
-	icon_state = "internal0"
-
 /**
  * Given how important Internals are, some clarifying comments on their behavior are worthwhile.
  *
@@ -26,18 +21,14 @@
  * For this reason, checking the contents of jetpacks and gas tanks with analyzers is probably a wise SOP, or else not equipping a jetpack
  * until after you're EVA and internals have been enabled.
  */
-/atom/movable/screen/internals/Click()
-	if(!iscarbon(usr))
-		return
-	var/mob/living/carbon/C = usr
+/mob/living/carbon/human/proc/toggle_own_internals()
+	var/mob/living/carbon/human/C = src
 	if(!C.stat && !C.stunned && !C.paralysis && !C.restrained())
 		if(C.internal)
 			C.internal = null
 			to_chat(C, SPAN_NOTICE("No longer running on internals."))
-			if(C.internals)
-				C.internals.icon_state = "internal0"
 		else
-			if(!has_internals_mask(C))
+			if(!has_internals_mask())
 				to_chat(C, SPAN_NOTICE("You are not wearing a suitable mask or helmet."))
 				return 1
 			else
@@ -176,23 +167,18 @@
 
 				if(best)
 					to_chat(C, SPAN_NOTICE("You are now running on internals from [tankcheck[best]] [from] your [nicename[best]]."))
-					playsound(usr, 'sound/effects/internals.ogg', 100, 1)
+					playsound(src, 'sound/effects/internals.ogg', 100, 1)
 					C.internal = tankcheck[best]
 
-
-				if(C.internal)
-					if(C.internals)
-						C.internals.icon_state = "internal1"
-				else
+				if(!C.internal)
 					to_chat(C, SPAN_NOTICE("You don't have a[breathes==GAS_OXYGEN ? "n oxygen" : addtext(" ",breathes)] tank."))
 
-/atom/movable/screen/internals/proc/lose_internals(var/mob/living/carbon/human/user)
-	icon_state = "internal0"
-	user.internal = null
+/mob/living/carbon/human/proc/lose_internals()
+	internal = null
 
-/atom/movable/screen/internals/proc/has_internals_mask(var/mob/living/carbon/human/user)
-	if(user.wear_mask && (user.wear_mask.item_flags & ITEM_FLAG_AIRTIGHT))
+/mob/living/carbon/human/proc/has_internals_mask()
+	if(wear_mask && (wear_mask.item_flags & ITEM_FLAG_AIRTIGHT))
 		return TRUE
-	if(user.head && (user.head.item_flags & ITEM_FLAG_AIRTIGHT))
+	if(head && (head.item_flags & ITEM_FLAG_AIRTIGHT))
 		return TRUE
 	return FALSE

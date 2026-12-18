@@ -1,0 +1,53 @@
+// Flatus, Generic Dark Pixel UI (CC0): https://flatus.itch.io/generic-dark-pixel-ui
+// Crops of gdp_styles.png using the source theme's button, scrollbar and checkbox regions.
+// Inline the PNGs so DreamSeeker receives them with the TGUI stylesheet.
+$normal: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABGSURBVChTY2CAAl5ewf+EMEwtXIO7sz9enBCVhtAIYijLqP3X1zLBi1E0EqsJpnFUE9U0EaMRrgk5gglhuAbkpEQIw9QCAJRy5sfsZeJNAAAAAElFTkSuQmCC');
+$hover: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABGSURBVChTY2CAAl5ewf+EMEwtXENCVBpevGPTfoRGEMPd2f+/vpYJXoyikVhNMI2jmqimiRiNcE3IEUwIwzUgJyVCGKYWAPyh9iwxgwi3AAAAAElFTkSuQmCC');
+$pressed: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABBSURBVChTY2CAAl5ewf+EMEwtXAMDA0M5IQzXSKwGFI0wTfLy8g24MFmakDWOasKmiZBGFE2kRDBcA3JSIoRhagFDzn2oIGPPbwAAAABJRU5ErkJggg==');
+$disabled: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAwSURBVChTY2CAAmUZtf+EMEwtXIO7sz9BDNdIrAYUjaOahoYmUiIYrgE5KRHCMLUAiLcPaGK2rjEAAAAASUVORK5CYII=');
+$thumb: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAySURBVBhXY2BgYGDg5RX8D8MgPlhAX8vkv7uz//+EqDSIBIhQllGDS5ApCJNAsQzZdgBMJyrQf3nVQgAAAABJRU5ErkJggg==');
+$thumb-hover: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAySURBVBhXY2BgYGDg5RX8D8MgPlggISoNjHds2g+RABHuzv7/9bVMwBJkCoIwXBCb7QD4UDBfMBV1ZgAAAABJRU5ErkJggg==');
+$thumb-pressed: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAA0SURBVBhXY2BgYGDg5RX8D8MgPlhgx6b9/y+eu/L/86dPEAkQMXP6IrgEmYIwCRTLkG0HABi9QhxAR7pOAAAAAElFTkSuQmCC');
+$checked: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABMSURBVBhXY+DlFfyPDX/+9Ok/A4ihLKOGgkESrY29mJIgiR2b9oN1M4A4M6cvgkuAMIgNlgRphwnCjINLgghkBTDj4ZIw14EUIbsYAONzZoC2LEKgAAAAAElFTkSuQmCC');
+$unchecked: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAkSURBVBhXY+DlFfyPCzOACGUZNQxMvKS+lgkYky6JjuGSuDAA04o/VYd74N4AAAAASUVORK5CYII=');
+
+@mixin bevel {
+  border: 1px solid transparent;
+  border-image: $normal 3 fill / 6px;
+  border-radius: 0;
+  image-rendering: pixelated;
+
+  &:hover { border-image-source: $hover; }
+  &:active, &.Button--selected { border-image-source: $pressed; }
+  &:disabled { border-image-source: $disabled; }
+}
+
+@mixin scrollbar {
+  // Chromium uses the native skin if either standard scrollbar property is non-auto.
+  scrollbar-color: auto;
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-track { background: var(--color-section); }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+
+    &:hover { background-image: $thumb-hover; }
+    &:active { background-image: $thumb-pressed; }
+  }
+}
+
+@mixin checkbox {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  background: $unchecked center / contain no-repeat;
+  image-rendering: pixelated;
+  cursor: inherit;
+
+  &:checked { background-image: $checked; }
+  &:focus-visible { outline: 2px solid var(--tab-color-selected); }
+}

@@ -238,8 +238,8 @@
 /singleton/quirk/asthma/on_spawn(mob/living/carbon/human/character, selection)
 	character.disabilities |= ASTHMA
 	if(character.max_stamina)
-		character.max_stamina *= 0.8
-		character.stamina = character.max_stamina
+		var/new_max = character.max_stamina * 0.8
+		character.set_stamina(new_max, new_max)
 
 /singleton/quirk/hemophilia
 	slot_cost = 0
@@ -467,8 +467,8 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 /singleton/quirk/high_lung_capacity/on_spawn(mob/living/carbon/human/character, selection)
 	..()
 	if(character.max_stamina)
-		character.max_stamina *= 1.2
-		character.stamina = character.max_stamina
+		var/new_max = character.max_stamina * 1.2
+		character.set_stamina(new_max, new_max)
 
 /singleton/quirk/high_lung_capacity/on_post_spawn(mob/living/carbon/human/character, selection)
 	var/obj/item/organ/internal/lungs = character?.internal_organs_by_name[BP_LUNGS]

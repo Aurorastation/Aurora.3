@@ -94,12 +94,6 @@
 	/// The next world tick that the mech has to wait for before it can strafe.
 	var/next_mecha_strafe = 0
 
-	var/list/hud_elements = list()
-	var/list/hardpoint_hud_elements = list()
-	var/atom/movable/screen/mecha/health/hud_health
-	var/atom/movable/screen/mecha/toggle/hatch_open/hud_open
-	var/atom/movable/screen/mecha/power/hud_power
-	var/atom/movable/screen/mecha/toggle/power_control/hud_power_control
 	//POWER
 	var/power = MECH_POWER_OFF
 
@@ -125,9 +119,6 @@
 	var/atom/pilot_destination = istype(carrier) ? carrier : get_turf(src)
 	for(var/thing in pilots)
 		var/mob/pilot = thing
-		if(pilot.client)
-			pilot.client.screen -= hud_elements
-			pilot.client.images -= hud_elements
 		if (!QDELETED(pilot)) // Forcemove doesn't accept QDELETED inputs.
 			remove_verb(pilot, /mob/proc/toggle_exosuit_camera)
 			remove_verb(pilot, /mob/proc/change_exosuit_camera_network)
@@ -137,12 +128,10 @@
 				carrier.update_passenger_view(pilot, boarding = TRUE)
 	pilots = null
 
-	QDEL_LIST(hud_elements)
 
 	if(remote_network)
 		SSvirtualreality.remove_mech(src, remote_network)
 
-	hardpoint_hud_elements = null
 
 	QDEL_NULL(access_card)
 	QDEL_NULL(arms)
@@ -150,10 +139,6 @@
 	QDEL_NULL(head)
 	QDEL_NULL(body)
 
-	QDEL_NULL(hud_health)
-	QDEL_NULL(hud_open)
-	QDEL_NULL(hud_power)
-	QDEL_NULL(hud_power_control)
 
 	QDEL_NULL(camera)
 	QDEL_NULL(radio)
@@ -290,8 +275,7 @@
 	return access_card
 
 /// Checks if mech can be powered on/off, sends message to pilot if failed
-/// `var/remote` can be set to TRUE to have proc adjust where messages and hud elements are presented
-/// If `remote` is TRUE, messages and other hud elements are called on the exosuit itself to prevent wierdness, and errors are handled in `handle_hear_say()`
+/// Remote voice commands direct feedback to the exosuit instead of the speaker.
 /mob/living/heavy_vehicle/proc/toggle_power(var/mob/user, var/remote = FALSE)
 	var/cancelled = FALSE
 	var/delay = 0
@@ -309,7 +293,7 @@
 	else if(power == MECH_POWER_ON) //Turning it off is instant
 		power = MECH_POWER_OFF
 		update_emp_protection()
-	else if(get_cell(TRUE).check_charge(1000)) //Check if we have enough charge to power on
+	else if(get_cell(TRUE)?.check_charge(1000)) //Check if we have enough charge to power on
 		//Start power up sequence
 		power = MECH_POWER_TRANSITION
 		playsound(src, 'sound/mecha/powerup.ogg', 50, 0)
@@ -322,8 +306,7 @@
 			to_chat(reciever, SPAN_WARNING("You abort the powerup sequence."))
 			power = MECH_POWER_OFF
 			update_emp_protection()
-		if(hud_power_control)
-			SSicon_update.add_to_queue(hud_power_control)
+		refresh_hud()
 	else
 		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
 

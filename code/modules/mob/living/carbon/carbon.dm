@@ -71,8 +71,11 @@
 	if(istype(R))
 		R.clear_reagents()
 	breathing.clear_reagents()
-	intoxication = 0
+	set_intoxication(0)
 	..()
+
+/mob/living/carbon/proc/set_intoxication(amount)
+	intoxication = amount
 
 /mob/living/carbon/Move(NewLoc, direct)
 	. = ..()

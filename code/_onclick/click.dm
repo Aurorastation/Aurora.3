@@ -169,14 +169,9 @@
 	//Atoms on your person
 	// A is your location but is not a turf; or is on you (backpack); or is on something on you (box in backpack); sdepth is needed here because contents depth does not equate inventory storage depth.
 	var/sdepth = A.storage_depth(src)
-	// An open, adjacent storage HUD allows interaction with its direct contents.
-	var/open_storage_access = FALSE
-	if(s_active && (A == s_active || A.loc == s_active))
-		if(!s_active.Adjacent(src))
-			s_active.close(src)
-			return
-		open_storage_access = TRUE
-	if(open_storage_access || (!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
+	var/obj/item/storage/container = istype(A, /obj/item/storage) && SStgui.get_open_ui(src, A) ? A : A.loc
+	var/in_open_storage = istype(container) && container.is_open_for(src) && container.storage_ui_accessible(src)
+	if((!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1) || in_open_storage)
 		if(W)
 			var/resolved = W.resolve_attackby(A, src, params)
 			if(!resolved && A && W)

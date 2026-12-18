@@ -93,7 +93,7 @@
 	process_status()
 	if(status < UI_UPDATE)
 		return FALSE
-	window = SStgui.request_pooled_window(user, preferred_window_index)
+	window = get_window()
 	if(!window)
 		return FALSE
 	opened_at = world.time
@@ -111,14 +111,27 @@
 			inline_html = initial_html)
 	else
 		window.send_message("ping")
+	// Browser initialization can yield while a body transfer closes this UI
+	// and assigns the same dock to the new mob.
+	if(closing || window?.locked_by != src || !user?.client)
+		return FALSE
 	window.preloaded_hidden = FALSE
 	send_assets()
-	window.send_message("update", get_payload(
+	if(closing || window?.locked_by != src || !user?.client)
+		return FALSE
+	var/list/payload = get_payload(
 		with_data = TRUE,
-		with_static_data = TRUE))
+		with_static_data = TRUE)
+	if(closing || window?.locked_by != src || !payload)
+		return FALSE
+	window.send_message("update", payload)
 	SStgui.on_open(src)
 
 	return TRUE
+
+/// Select the client control that will host this interface.
+/datum/tgui/proc/get_window()
+	return SStgui.request_pooled_window(user, preferred_window_index, interface == "EquipmentMenu" || interface == "ItemStorage")
 
 /datum/tgui/proc/send_assets()
 	var/flush_queue = window.send_asset(get_asset_datum(

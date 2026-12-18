@@ -5,7 +5,7 @@
 	var/SR = species.ethanol_resistance
 	if (SR == -1)
 		//This species can't get drunk, how did we even get here?
-		intoxication = 0
+		set_intoxication(0)
 		return
 
 	if(HAS_TRAIT(src, TRAIT_ORIGIN_ALCOHOL_RESISTANCE))
@@ -13,7 +13,7 @@
 
 	//Godmode messes some things up, so no more BSTs getting drunk unless they toggle it off
 	if (status_flags & GODMODE)
-		intoxication = 0 //Zero out intoxication but don't return, let the rest of this function run to remove any residual effects
+		set_intoxication(0) // Let the rest of this function remove residual effects.
 		slurring = 0
 		confused = 0
 		eye_blurry = 0
@@ -122,3 +122,16 @@
 		return TRUE
 
 	return FALSE
+
+/mob/living/carbon/human/set_intoxication(amount)
+	if(intoxication == amount)
+		return
+	..()
+	update_drunk_hud_status()
+
+/mob/living/carbon/human/on_reagent_change()
+	. = ..()
+	hud_used?.toolbar?.update_blood_loss(src)
+	// Blood volume can change BAC without changing the amount of alcohol.
+	if(intoxication)
+		update_drunk_hud_status()

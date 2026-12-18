@@ -126,7 +126,7 @@
 				owner.pain_immune = TRUE
 			if(!owner.lobotomized)
 				owner.lobotomized = TRUE //no guns for you, beat people to death as high queen lii'dra intended
-			owner.max_stamina = 500 //you are a discount zombie, you run good
+			owner.set_stamina(owner.stamina, 500) //you are a discount zombie, you run good
 			add_verb(owner, /mob/living/carbon/human/proc/kois_cough)
 			add_verb(owner, /mob/living/carbon/human/proc/kois_infect)
 			full_zombie = TRUE

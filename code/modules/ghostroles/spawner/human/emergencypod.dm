@@ -95,8 +95,6 @@
 	. = ..()
 	//Turn on the oxygen tank
 	H.internal = H.s_store
-	if(istype(H.internal,/obj/item/tank) && H.internals)
-		H.internals.icon_state = "internal1"
 	//Spawn a drill
 	new /obj/item/pickaxe/drill(H.loc)
 	new /obj/item/gps(H.loc)

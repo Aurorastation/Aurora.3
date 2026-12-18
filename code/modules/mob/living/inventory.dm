@@ -39,6 +39,7 @@
 	has_had_gripper = TRUE
 	LAZYSET(held_item_slots, slot, new /datum/inventory_slot(slot, new_ui_loc, new_overlay_slot, new_label))
 	hud_used?.rebuild_hands(list(slot), FALSE)
+	queue_hand_ui_update()
 	if(!LAZYACCESS(held_item_slots, get_active_held_item_slot()))
 		select_held_item_slot(slot)
 
@@ -90,6 +91,8 @@
 		if(primary != held && !istype(primary, /obj/item/grab) && !primary.can_swap_hands(src))
 			return FALSE
 	held_item_slot_selected = slot
+	SEND_SIGNAL(src, COMSIG_MOB_ACTIVE_HAND_CHANGED)
+	queue_hand_ui_update()
 	if(client)
 		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 	for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
@@ -377,7 +380,8 @@
 			return
 		var/personal_depth = target.storage_depth(src)
 		var/personal_item = personal_depth != -1 && personal_depth <= 1
-		var/open_storage_item = s_active && target.loc == s_active && s_active.Adjacent(src)
+		var/obj/item/storage/container = target.loc
+		var/open_storage_item = istype(container) && container.is_open_for(src) && container.storage_ui_accessible(src)
 		var/turf_depth = target.storage_depth_turf()
 		if(!personal_item && !open_storage_item && (!isturf(loc) || turf_depth == -1 || turf_depth > 1))
 			return
@@ -417,8 +421,6 @@
 		return 0
 
 	var/clearance_y = 0
-	if(s_active)
-		clearance_y = s_active.get_hud_top(current_view) + 2
 	for(var/atom/movable/screen/gun_action/button in hud_used?.gun_actions)
 		if(!button.master || button.master != get_active_hand() || !button.screen_loc)
 			continue
@@ -429,6 +431,8 @@
 
 /// Keep the saved hand layout unchanged so closing storage or hiding gun controls restores it.
 /mob/living/proc/get_held_item_screen_loc(slot, hud_offset)
+	if(hud_used?.uses_human_sidebar())
+		return null
 	var/datum/inventory_slot/hand_slot = LAZYACCESS(held_item_slots, slot)
 	if(!hand_slot)
 		return
@@ -457,3 +461,20 @@
 		var/datum/inventory_slot/hand_slot = held_item_slots[slot]
 		if(hand_slot?.holding)
 			hand_slot.holding.screen_loc = get_held_item_screen_loc(slot, hud_offset)
+
+/mob/living/proc/press_hand_slot(slot, list/modifiers)
+	if(!canClick() || !LAZYACCESS(held_item_slots, slot))
+		return TRUE
+	var/obj/item/item = get_equipped_item(slot)
+	if(item && LAZYACCESS(modifiers, ALT_CLICK))
+		if(LAZYACCESS(modifiers, SHIFT_CLICK))
+			item.AltShiftClick(src)
+		else
+			item.AltClick(src)
+		return TRUE
+	if(item && LAZYACCESS(modifiers, SHIFT_CLICK))
+		item.ShiftClick(src)
+		return TRUE
+	if(!use_check_and_message(src, USE_ALLOW_NON_ADJACENT|USE_ALLOW_NON_ADV_TOOL_USR))
+		select_held_item_slot(slot)
+	return TRUE

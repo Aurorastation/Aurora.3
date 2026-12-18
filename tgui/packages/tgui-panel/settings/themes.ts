@@ -18,19 +18,19 @@ let setClientThemeTimer: NodeJS.Timeout;
  * There's no way round it. We're essentially changing the skin by hand.
  * It's painful but it works, and is the way Lummox suggested.
  */
-export function setClientTheme(name): void | Promise<void> {
+export function setClientTheme(name: string): void | Promise<void> {
+  if (name !== 'light' && name !== 'dark') return;
+
   // Transmit once for fast updates and again in a little while in case we won
   // the race against statbrowser init.
   clearInterval(setClientThemeTimer);
-  Byond.command(`.output statbrowser:set_theme ${name}`);
+  Byond.command(`.output hud_stats:set_theme ${name}`);
   setClientThemeTimer = setTimeout(() => {
-    Byond.command(`.output statbrowser:set_theme ${name}`);
+    Byond.command(`.output hud_stats:set_theme ${name}`);
   }, 1500);
 
-  const themeColor = COLORS[name.toUpperCase()];
-  if (!themeColor) return;
-
-  return Byond.winset({
+  const themeColor = name === 'light' ? COLORS.LIGHT : COLORS.DARK;
+  const setting = Byond.winset({
     // Main windows
     'infobuttons.background-color': themeColor.BG_BASE,
     'infobuttons.text-color': themeColor.TEXT,
@@ -39,8 +39,8 @@ export function setClientTheme(name): void | Promise<void> {
     'info_and_buttons.background-color': themeColor.BG_BASE,
     'info.background-color': themeColor.BG_BASE,
     'info.text-color': themeColor.TEXT,
-    'browseroutput.background-color': themeColor.BG_BASE,
-    'browseroutput.text-color': themeColor.TEXT,
+    'hud_chat.background-color': themeColor.BG_BASE,
+    'hud_chat.text-color': themeColor.TEXT,
     'outputwindow.background-color': themeColor.BG_BASE,
     'outputwindow.text-color': themeColor.TEXT,
     'mainwindow.background-color': themeColor.BG_BASE,
@@ -77,4 +77,9 @@ export function setClientTheme(name): void | Promise<void> {
     'input.background-color': themeColor.BG_SECOND,
     'input.text-color': themeColor.TEXT,
   });
+  const message = encodeURIComponent(
+    JSON.stringify({ type: 'sidebar/theme', payload: name }),
+  );
+  Byond.command(`.output mapwindow.hud_toolbar:update ${message}`);
+  return setting;
 }

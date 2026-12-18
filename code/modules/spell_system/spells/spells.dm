@@ -21,6 +21,8 @@
 				return TRUE
 
 	var/atom/movable/screen/movable/spell_master/new_spell_master = new master_type //we're here because either we didn't find our type, or we have no spell masters to attach to
+	if(hud_used?.uses_human_sidebar())
+		new_spell_master.set_invisibility(INVISIBILITY_ABSTRACT)
 	if(client)
 		src.client.screen += new_spell_master
 	new_spell_master.spell_holder = src

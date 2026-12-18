@@ -41,6 +41,7 @@
 	else
 		prepared_maneuver = null
 		to_chat(src, SPAN_NOTICE("You are no longer preparing to perform a maneuver."))
+	hud_used?.toolbar?.queue_update()
 
 /mob/living/proc/perform_maneuver(var/maneuver, var/atom/target)
 	var/singleton/maneuver/performing_maneuver = ispath(maneuver) ? GET_SINGLETON(maneuver) : maneuver

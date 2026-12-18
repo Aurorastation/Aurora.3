@@ -21,7 +21,10 @@
 	set category = "IC"
 	set src in usr
 
-	if(usr != owner || !can_toggle_eyes())
+	toggle_eyes_for(usr)
+
+/obj/item/organ/internal/eyes/proc/toggle_eyes_for(mob/user)
+	if(user != owner || !can_toggle_eyes())
 		return
 
 	eyes_closed = !eyes_closed
@@ -32,6 +35,8 @@
 
 	owner.update_body()
 	owner.handle_vision()
+	SEND_SIGNAL(owner, COMSIG_HUMAN_HUD_STATUS_CHANGED)
+	return TRUE
 
 /obj/item/organ/internal/eyes/proc/can_toggle_eyes()
 	if(!owner || owner.incapacitated(INCAPACITATION_STUNNED | INCAPACITATION_KNOCKOUT))

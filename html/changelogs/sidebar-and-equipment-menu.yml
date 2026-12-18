@@ -1,0 +1,13 @@
+author: The Dev Team
+delete-after: True
+changes:
+  - rscadd: "Reworked the HUD into a sidebar that sits alongside the game view, freeing up screen space."
+  - rscadd: "Added an Equipment menu for managing worn clothing, accessories and carried equipment."
+  - rscadd: "Combined the health and targeting dolls. Click a body part to target it. Bleeding and fractured limbs are highlighted."
+  - rscadd: "Added Quick Storage, providing easy access to worn containers, pockets, Skrell headtails and G1 chassis storage."
+  - rscadd: "Reworked storage inventories into grids that show how much space each item takes up. You can open multiple storage windows at once."
+  - rscadd: "Moved item actions, augments, abilities, spells and their associated resource meters into collapsible sidebar sections."
+  - rscadd: "Added dedicated sidebar layouts for ghosts, simple animals, silicons and other non-human mobs."
+  - qol: "Ghosts can now quickly follow nearby and recently followed mobs from their sidebar."
+  - qol: "Added customizable animated sidebar backgrounds and support for the chat panel's light and dark themes."
+  - admin: "Admin ghosts can quickly access tickets they have taken or replied to from their sidebar."

@@ -155,6 +155,9 @@
 		return
 	..()
 
+/obj/item/storage/backpack/storage_ui_unlocked()
+	return worn_check(no_message = TRUE)
+
 /obj/item/storage/backpack/proc/worn_check(no_message = FALSE)
 	if(ismob(loc))
 		var/mob/M = loc

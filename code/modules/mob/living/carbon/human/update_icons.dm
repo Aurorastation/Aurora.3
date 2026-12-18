@@ -583,6 +583,7 @@ There are several things that need to be remembered:
 	if (QDELETED(src))
 		return
 
+	hud_used?.toolbar?.queue_update()
 	if(check_draw_underclothing())
 		var/mob_icon
 		var/mob_state = ""
@@ -1035,6 +1036,7 @@ There are several things that need to be remembered:
 	if (QDELETED(src))
 		return
 
+	hud_used?.toolbar?.queue_update()
 	if(update_icons)
 		update_icon()
 
@@ -1124,7 +1126,7 @@ There are several things that need to be remembered:
 		client.screen |= contents
 		if(hud_used)
 			update_hud_hands()
-			hud_used.hidden_inventory_update() 	//Updates the screenloc of the items on the 'other' inventory bar
+			hud_used.update_equipment_shortcuts()
 
 //update whether handcuffs appears on our hud.
 /mob/living/carbon/proc/update_hud_hands()
@@ -1172,8 +1174,7 @@ There are several things that need to be remembered:
 
 		if(m_intent != M_WALK)
 			m_intent = M_WALK
-			if(hud_used && hud_used.move_intent)
-				hud_used.move_intent.icon_state = "walking"
+			hud_used?.toolbar?.queue_update()
 
 	else
 		overlays_raw[LEGCUFF_LAYER] = null
@@ -1285,6 +1286,7 @@ There are several things that need to be remembered:
 	if (QDELETED(src))
 		return
 
+	hud_used?.toolbar?.queue_update()
 	overlays_raw[UNDER_UNIFORM_LAYER_PA] = null
 	overlays_raw[ABOVE_UNIFORM_LAYER_PA] = null
 	overlays_raw[ABOVE_SUIT_LAYER_PA] = null

@@ -128,7 +128,7 @@
 	M.confused = 0
 	M.sleeping = 0
 	M.jitteriness = 0
-	M.intoxication = 0
+	M.set_intoxication(0)
 
 /singleton/reagent/gold
 	name = "Gold"

@@ -1,3 +1,4 @@
+import { showWindow } from '../../focus';
 import { perf } from 'common/perf';
 import { setupDrag } from '../../drag';
 import { logger } from '../../logging';
@@ -45,9 +46,10 @@ function resume(payload: UpdatePayload): void {
       return;
     }
 
-    Byond.winset(Byond.windowId, {
-      'is-visible': true,
-    });
+    // These windows reveal themselves only after native placement.
+    const name = payload.config?.interface?.name;
+    if (name === 'ItemStorage' || name === 'EquipmentMenu') return;
+    showWindow(name);
     Byond.sendMessage('visible');
     perf.mark('resume/finish');
 

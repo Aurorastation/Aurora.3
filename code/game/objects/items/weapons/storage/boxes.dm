@@ -122,7 +122,7 @@
 	if(ispath(src.foldable) || ispath(src.trash))
 		var/found = 0
 		for(var/mob/M in range(1))
-			if(M.s_active == src)
+			if(is_open_for(M))
 				src.close(M) // Close any open UI windows first
 			if(M == user)
 				found = 1

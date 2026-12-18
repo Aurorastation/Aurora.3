@@ -250,6 +250,8 @@
 	if(limb_name && istype(owner, /mob/living/carbon) && owner.organs_by_name)
 		owner.organs_by_name[limb_name] = null
 		owner.organs_by_name -= limb_name
+	if(status & ORGAN_BLEEDING)
+		owner?.update_bleeding_hud_status()
 
 	parent = null
 
@@ -555,6 +557,8 @@
 
 	action_button_name = initial(action_button_name)
 	owner.update_action_buttons()
+	if(status & ORGAN_BLEEDING)
+		owner.update_bleeding_hud_status()
 
 /****************************************************
 					DAMAGE PROCS
@@ -781,6 +785,7 @@
 This function completely restores a damaged organ to perfect condition.
 */
 /obj/item/organ/external/rejuvenate()
+	var/was_bleeding = status & ORGAN_BLEEDING
 	damage_state = "00"
 	status &= ~ORGAN_DAMAGE_STATES
 	perma_injury = 0
@@ -807,6 +812,8 @@ This function completely restores a damaged organ to perfect condition.
 		tendon.rejuvenate()
 
 	owner.updatehealth()
+	if(was_bleeding)
+		notify_bleeding_changed()
 	START_PROCESSING(SSprocessing, src)
 
 /obj/item/organ/external/proc/createwound(type = INJURY_TYPE_CUT, damage)
@@ -1172,6 +1179,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 	var/new_brute_dam = 0
 	var/new_burn_dam = 0
 	var/cut_dam = 0
+	var/was_bleeding = status & ORGAN_BLEEDING
 	status &= ~ORGAN_BLEEDING
 	var/clamped = 0
 
@@ -1219,6 +1227,12 @@ Note that amputating the affected organ does in fact remove the infection from t
 		tendon.update_damage(cut_dam - min_broken_damage)
 
 	update_damage_ratios()
+	if(was_bleeding != (status & ORGAN_BLEEDING))
+		notify_bleeding_changed()
+
+/obj/item/organ/external/proc/notify_bleeding_changed()
+	owner?.update_bleeding_hud_status()
+	owner?.hud_used?.toolbar?.queue_health_update()
 
 /obj/item/organ/external/proc/update_damage_ratios()
 	var/limb_loss_threshold = max_damage * 2
@@ -1401,10 +1415,13 @@ Note that amputating the affected organ does in fact remove the infection from t
 
 /obj/item/organ/external/proc/bandage()
 	var/rval = 0
+	var/was_bleeding = status & ORGAN_BLEEDING
 	status &= ~ORGAN_BLEEDING
 	for(var/datum/wound/W as anything in wounds)
 		rval |= !W.bandaged
 		W.bandage()
+	if(was_bleeding)
+		notify_bleeding_changed()
 	return rval
 
 /obj/item/organ/external/proc/salve()
@@ -1424,10 +1441,13 @@ Note that amputating the affected organ does in fact remove the infection from t
 
 /obj/item/organ/external/proc/clamp_organ()
 	var/rval = 0
+	var/was_bleeding = status & ORGAN_BLEEDING
 	src.status &= ~ORGAN_BLEEDING
 	for(var/datum/wound/W as anything in wounds)
 		rval |= !W.clamped
 		W.clamped = 1
+	if(was_bleeding)
+		notify_bleeding_changed()
 	return rval
 
 /// Fractures the bone, so long as it isn't robotic or already broken. When the silent flag is set, no message or sound will be played, and there will be no pain effects
@@ -1674,6 +1694,8 @@ Note that amputating the affected organ does in fact remove the infection from t
 	victim.organs -= src
 	victim.organs_by_name[limb_name] = null // Remove from owner's vars.
 	victim.organs_by_name -= organ_tag
+	if(status & ORGAN_BLEEDING)
+		victim.update_bleeding_hud_status()
 
 	SEND_SIGNAL(victim, COMSIG_ORGAN_DISMEMBERED, src)
 

@@ -202,7 +202,7 @@
 
 		if((isunathi(src)) || (mutations & HULK) && !(src.isSynthetic()) && !(isvaurca(src)))
 			say(pick("RAAAAAAAARGH!", "HNNNNNNNNNGGGGGGH!", "GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", "AAAAAAARRRGH!" ))
-			stamina -= 100 //takes a bunch of stamina
+			set_stamina(stamina - 100) //takes a bunch of stamina
 
 		qdel(handcuffed)
 		handcuffed = null

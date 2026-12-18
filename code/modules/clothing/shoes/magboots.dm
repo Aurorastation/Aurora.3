@@ -108,10 +108,10 @@
 	..()
 	INVOKE_ASYNC(src, PROC_REF(update_wearer))
 
-/obj/item/clothing/shoes/magboots/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
-	. = ..()
-	if (.)
-		INVOKE_ASYNC(src, PROC_REF(update_wearer))
+/obj/item/clothing/shoes/magboots/on_slotmove(mob/user, slot)
+	..()
+	if(!slot) // prepare_for_slotmove has now vacated the worn slot.
+		update_wearer()
 
 /obj/item/clothing/shoes/magboots/hegemony
 	name = "hegemony magboots"

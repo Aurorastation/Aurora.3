@@ -21,6 +21,11 @@ const listeners = {
   ping,
   suspend,
   update,
+  'sidebar/theme': (theme: string) => {
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.dataset.sidebarTheme = theme;
+    }
+  },
   // Chunking
   oversizePayloadResponse,
   acknowledgePayloadChunk,

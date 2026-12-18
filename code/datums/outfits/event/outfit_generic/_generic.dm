@@ -76,7 +76,6 @@
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/filter(H), slot_wear_mask_str)
 		var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 		H.internal = preserve
-		H.internals.icon_state = "internal1"
 		H.equip_or_collect(new /obj/item/reagent_containers/inhaler/phoron_special, slot_in_backpack_str)
 		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar_clean, slot_in_backpack_str)
 	if(isoffworlder(H))

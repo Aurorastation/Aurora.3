@@ -1,5 +1,3 @@
-GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
-
 /mob/living/silicon/robot/instantiate_hud(datum/hud/HUD)
 	HUD.robot_hud()
 
@@ -8,107 +6,10 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 	src.adding = list()
 	src.other = list()
 
-	var/atom/movable/screen/using
-
 	if(!isrobot(mymob))
 		return
 
 	var/mob/living/silicon/robot/r = mymob
-
-//Radio
-	using = new /atom/movable/screen()
-	using.name = "radio"
-	using.set_dir(SOUTHWEST)
-	using.icon = 'icons/hud/mob/robot.dmi'
-	using.icon_state = "radio"
-	using.screen_loc = ui_movi
-	src.adding += using
-
-//Module select
-
-	using = new /atom/movable/screen/module/one()
-	src.adding += using
-	r.inv1 = using
-
-	using = new /atom/movable/screen/module/two()
-	src.adding += using
-	r.inv2 = using
-
-	using = new /atom/movable/screen/module/three()
-	src.adding += using
-	r.inv3 = using
-
-//End of module select
-
-//Intent
-	using = new /atom/movable/screen()
-	using.name = "act_intent"
-	using.set_dir(SOUTHWEST)
-	using.icon = 'icons/hud/mob/robot.dmi'
-	using.icon_state = mymob.a_intent
-	using.screen_loc = ui_acti
-	src.adding += using
-	action_intent = using
-
-// Up Hint
-	mymob.up_hint = new /atom/movable/screen()
-	mymob.up_hint.icon = 'icons/hud/mob/robot.dmi'
-	mymob.up_hint.icon_state = "uphint0"
-	mymob.up_hint.name = "up hint"
-	mymob.up_hint.screen_loc = ui_up_hint
-
-//Cell
-	r.cells = new /atom/movable/screen()
-	r.cells.icon = 'icons/hud/mob/robot.dmi'
-	r.cells.icon_state = "charge-empty"
-	r.cells.name = "cell"
-	r.cells.screen_loc = ui_toxin
-
-//Health
-	mymob.healths = new /atom/movable/screen()
-	mymob.healths.icon = 'icons/hud/mob/robot.dmi'
-	mymob.healths.icon_state = "health0"
-	mymob.healths.name = "health"
-	mymob.healths.screen_loc = ui_borg_health
-
-//Installed Module
-	mymob.hands = new /atom/movable/screen()
-	mymob.hands.icon = 'icons/hud/mob/robot.dmi'
-	mymob.hands.icon_state = "nomod"
-	mymob.hands.name = "module"
-	mymob.hands.screen_loc = ui_borg_module
-
-	if(r.module)
-		mymob.hands.icon_state = lowertext(r.mod_type)
-
-	if (istype(mymob, /mob/living/silicon/robot/shell))
-		mymob.hands.icon = 'icons/hud/mob/ai.dmi'
-		mymob.hands.icon_state = "remote_mech"
-		mymob.hands.name = "Return-to-core"
-
-//Module Panel
-	using = new /atom/movable/screen()
-	using.name = "panel"
-	using.icon = 'icons/hud/mob/robot.dmi'
-	using.icon_state = "panel"
-	using.screen_loc = ui_borg_panel
-	src.adding += using
-
-//Store
-	mymob.throw_icon = new /atom/movable/screen()
-	mymob.throw_icon.icon = 'icons/hud/mob/robot.dmi'
-	mymob.throw_icon.icon_state = "store"
-	mymob.throw_icon.name = "store"
-	mymob.throw_icon.screen_loc = ui_borg_store
-
-//Inventory
-	GLOB.robot_inventory = new /atom/movable/screen()
-	GLOB.robot_inventory.name = "inventory"
-	GLOB.robot_inventory.icon = 'icons/hud/mob/robot.dmi'
-	GLOB.robot_inventory.icon_state = "inventory"
-	GLOB.robot_inventory.screen_loc = ui_borg_inventory
-
-//Temp
 
 	mymob.zone_sel = new /atom/movable/screen/zone_sel()
 	mymob.zone_sel.icon = 'icons/hud/mob/robot.dmi'
@@ -119,7 +20,6 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 	if(r.computer)
 		r.computer.screen_loc = ui_oxygen
 
-
 	//Handle the gun settings buttons
 	mymob.gun_setting_icon = new /atom/movable/screen/gun/mode(null)
 	mymob.item_use_icon = new /atom/movable/screen/gun/item(null)
@@ -129,19 +29,10 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 	mymob.client.screen = null
 
 	mymob.client.screen += list(
-		mymob.throw_icon,
 		mymob.zone_sel,
-		mymob.hands,
-		mymob.healths,
-		r.cells,
-		mymob.up_hint,
-		GLOB.robot_inventory,
 		mymob.gun_setting_icon,
 		r.computer
 		)
-	mymob.client.screen += src.adding + src.other
-
-	return
 
 
 /datum/hud/proc/toggle_show_robot_modules()
@@ -165,7 +56,6 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 
 	if(r.shown_robot_modules)
 		//Modules display is shown
-		//r.client.screen += robot_inventory	//"store" icon
 
 		if(!r.module)
 			to_chat(usr, SPAN_DANGER("No module selected"))
@@ -174,13 +64,6 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 		if(!r.module.modules)
 			to_chat(usr, SPAN_DANGER("Selected module has no modules to select"))
 			return
-
-		if(!r.robot_modules_background)
-			return
-
-		var/display_rows = -round(-(r.module.modules.len) / 8)
-		r.robot_modules_background.screen_loc = "CENTER-4:16,SOUTH+1:7 to CENTER+3:16,SOUTH+[display_rows]:7"
-		r.client.screen += r.robot_modules_background
 
 		var/x = -4	//Start at CENTER-4,SOUTH+1
 		var/y = 1
@@ -218,10 +101,57 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 
 	else
 		//Modules display is hidden
-		//r.client.screen -= robot_inventory	//"store" icon
 		for(var/atom/A in r.module?.modules)
 			if( (A != r.module_state_1) && (A != r.module_state_2) && (A != r.module_state_3) )
 				//Module is not currently active
 				r.client.screen -= A
 		r.shown_robot_modules = 0
-		r.client.screen -= r.robot_modules_background
+
+/mob/living/silicon/robot/proc/run_robot_command(command, list/modifiers)
+	switch(command)
+		if("up hint")
+			check_above(modifiers)
+		if("module")
+			if(istype(src, /mob/living/silicon/robot/shell))
+				return
+			if(modifiers["shift"])
+				if(module)
+					to_chat(src, SPAN_NOTICE("You currently have the [module.name] active."))
+				else
+					to_chat(src, SPAN_WARNING("You don't have a module active currently."))
+				return
+			pick_module()
+		if("Return-to-core")
+			if(istype(src, /mob/living/silicon/robot/shell))
+				body_return()
+		if("health")
+			if(modifiers["shift"])
+				self_diagnosis_verb()
+		if("inventory")
+			if(src.module)
+				src.hud_used.toggle_show_robot_modules()
+				return 1
+			else
+				to_chat(src, "You haven't selected a module yet.")
+
+		if("radio")
+			if(modifiers["shift"])
+				if(!src.radio.radio_desc)
+					src.radio.setupRadioDescription()
+				to_chat(src, SPAN_NOTICE("You analyze your integrated radio:"))
+				to_chat(src, src.radio.radio_desc)
+				return
+
+			src.radio_menu()
+
+		if("panel")
+			src.installed_modules()
+
+		if("store")
+			if(!src.module)
+				to_chat(src, SPAN_WARNING("You haven't selected a module yet."))
+				return
+			if(modifiers["alt"])
+				src.uneq_all()
+				return
+			src.uneq_active()

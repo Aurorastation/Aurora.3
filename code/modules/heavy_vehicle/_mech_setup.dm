@@ -1,9 +1,3 @@
-var/global/image/default_hardpoint_background
-var/global/image/hardpoint_error_icon
-var/global/image/hardpoint_bar_empty
-GLOBAL_LIST_EMPTY(hardpoint_bar_cache)
-GLOBAL_LIST_EMPTY(mecha_damage_overlay_cache)
-
 #define HARDPOINT_BACK "back"
 #define HARDPOINT_LEFT_HAND "left hand"
 #define HARDPOINT_RIGHT_HAND "right hand"

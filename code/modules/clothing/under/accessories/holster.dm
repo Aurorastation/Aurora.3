@@ -114,6 +114,67 @@
 /obj/item/clothing/accessory/holster/attackby(obj/item/attacking_item, mob/user)
 	holster(attacking_item, user)
 
+/obj/item/clothing/accessory/holster/ui_status(mob/user, datum/ui_state/state)
+	var/mob/living/carbon/human/H = user
+	if(!istype(H) || !(src in H.sidebar_storage_targets()))
+		return UI_CLOSE
+	return H.shared_ui_interaction(src)
+
+/obj/item/clothing/accessory/holster/ui_interact(mob/user, datum/tgui/ui)
+	if(ui_status(user) != UI_INTERACTIVE)
+		return
+	if(SStgui.try_update_ui(user, src, ui))
+		return
+	ui = new(user, src, "ItemStorage", capitalize(name))
+	if(!ui.open())
+		qdel(ui)
+
+/obj/item/clothing/accessory/holster/ui_static_data(mob/user)
+	return storage_window_data(user, src)
+
+/obj/item/clothing/accessory/holster/ui_data(mob/user)
+	var/list/items = list()
+	if(holstered && holstered.loc == src)
+		items += list(list(
+			"ref" = REF(holstered),
+			"name" = holstered.name,
+			"sprite" = hud_sprite(holstered, user),
+			"count" = 1,
+			"usage" = 1
+		))
+	var/obj/item/held = user.get_active_hand()
+	return list(
+		"items" = items,
+		"capacity" = list("used" = length(items), "limit" = 1),
+		"usageUnit" = "slot",
+		"held" = !holstered ? held?.name : null,
+		"heldRef" = held ? REF(held) : null,
+		"containerCommands" = inventory_commands(user),
+		"itemAction" = "Draw"
+	)
+
+/obj/item/clothing/accessory/holster/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || usr != ui.user || ui_status(usr, state) != UI_INTERACTIVE)
+		return
+	var/obj/item/held = usr.get_active_hand()
+	if(params["heldRef"] != (held ? REF(held) : null))
+		return TRUE
+	switch(action)
+		if("containerCommand")
+			run_inventory_command(usr, params["command"])
+		if("store")
+			if(!holstered && held && !(held.item_flags & ITEM_FLAG_NO_MOVE) && usr.canUnEquip(held) && !use_check_and_message(usr, USE_ALLOW_NON_ADJACENT))
+				holster(held, usr)
+		if("item")
+			if(holstered?.loc == src && params["item"] == REF(holstered))
+				if(params["shift"])
+					usr.ClickOn(holstered, "shift=1;left=1")
+				else if(!(params["middle"] || params["right"] || params["ctrl"] || params["alt"]))
+					unholster(usr)
+		else
+			return
+	return TRUE
+
 /obj/item/clothing/accessory/holster/emp_act(severity)
 	. = ..()
 

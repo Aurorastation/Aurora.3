@@ -147,6 +147,16 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 
 	return null
 
+/datum/ticket/proc/has_staff_participant(staff_ckey)
+	if(owner == staff_ckey)
+		return FALSE
+	if(staff_ckey in assigned_admins)
+		return TRUE
+	for(var/datum/ticket_msg/message in msgs)
+		if(message.msg_from == staff_ckey)
+			return TRUE
+	return FALSE
+
 /datum/ticket/proc/is_active()
 	if(status != TICKET_ASSIGNED)
 		return 0
@@ -320,7 +330,11 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 	set name = "View Tickets"
 	set category = "Admin"
 
+	open_ticket_panel()
+
+/client/proc/open_ticket_panel(datum/ticket/selected)
 	var/datum/ticket_panel/ticket_panel = new()
+	ticket_panel.open_ticket = selected
 	GLOB.ticket_panels[src] = ticket_panel
 	ticket_panel.ticket_panel_window = new(src.mob, "ticketpanel", "Ticket Manager", 1024, 768, ticket_panel)
 

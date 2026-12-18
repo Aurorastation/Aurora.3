@@ -105,7 +105,7 @@
 	energy = min(max(energy + regen_rate, 0), max_energy)
 	if(wearer && ishuman(wearer))
 		var/mob/living/carbon/human/H = wearer
-		H.wiz_energy_update_hud()
+		H.hud_used?.toolbar?.queue_update()
 
 // We pay for on-going effects here.
 /obj/item/technomancer_core/proc/pay_dues()
@@ -237,20 +237,6 @@
 			return TRUE
 	return FALSE
 
-/mob/living/carbon/human/proc/wiz_energy_update_hud()
-	if(client && hud_used)
-		//I reckon there's a better way of doing this.
-		var/obj/item/technomancer_core/core = get_technomancer_core()
-		if(core)
-			energy_display.set_invisibility(0)
-			instability_display.set_invisibility(0)
-			var/ratio = core.energy / core.max_energy
-			ratio = max(round(ratio, 0.05) * 100, 5)
-			energy_display.icon_state = "wiz_energy[ratio]"
-		else
-			energy_display.set_invisibility(101)
-			instability_display.set_invisibility(101)
-
 //Resonance Aperture
 
 //Variants which the wizard can buy.
@@ -275,7 +261,7 @@
 	energy = min(energy + regen_rate + instability_bonus, max_energy)
 	if(loc && ishuman(loc))
 		var/mob/living/carbon/human/H = loc
-		H.wiz_energy_update_hud()
+		H.hud_used?.toolbar?.queue_update()
 
 //Lower capacity but safer core.
 /obj/item/technomancer_core/rapid

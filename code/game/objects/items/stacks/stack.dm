@@ -304,11 +304,15 @@
 	They also remove an equal amount from the source stack.
 */
 
+/// Shared by stack transfers and storage hover previews.
+/obj/item/stack/proc/can_transfer_to(obj/item/stack/target)
+	return stacktype == target.stacktype
+
 //attempts to transfer amount to S, and returns the amount actually transferred
 /obj/item/stack/proc/transfer_to(obj/item/stack/S, var/tamount=null, var/type_verified)
 	if (!get_amount())
 		return 0
-	if ((stacktype != S.stacktype) && !type_verified)
+	if (!type_verified && !can_transfer_to(S))
 		return 0
 	if (isnull(tamount))
 		tamount = src.get_amount()
@@ -399,6 +403,13 @@
 /obj/item/stack/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item/stack))
 		var/obj/item/stack/S = attacking_item
+		var/obj/item/storage/container = astype(loc)
+		if(container && container.is_open_for(user) && user.get_active_hand() == S)
+			var/transfer = container.storage_stack_amount(S, src)
+			if(transfer && S.transfer_to(src, transfer))
+				container.update_storage_ui()
+				user.update_hand_uis()
+			return TRUE
 		if (src in user.get_inactive_held_items())
 			src.transfer_to(S, 1)
 		else
