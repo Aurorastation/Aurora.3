@@ -554,7 +554,6 @@
 				return TRUE
 			var/mob/living/H = usr
 			var/pilot_level = H.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
-			var/piloting_difference =  pilot_level - connected.pilot_class
 			var/burn_dir = connected.dir
 			var/lateral = text2num(params["lateral"])
 			if(params["reverse"])
