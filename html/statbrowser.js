@@ -22,6 +22,7 @@ var current_tab = null;
 //mc_tab_parts expects a list to be returned, to which we'll send a list within a list
 //with just "loading" to not appear broken.
 var mc_tab_parts = [['Loading...']];
+var attributes_tab_parts = [['Loading...']];
 var href_token = null;
 var verb_tabs = [];
 var verbs = [['', '']]; // list with a list inside
@@ -69,7 +70,8 @@ function createStatusTab(name) {
   button.textContent = name;
   button.className = 'button';
   //ORDERING ALPHABETICALLY
-  button.style.order = { Status: 1, MC: 2 }[name] || name.charCodeAt(0);
+  button.style.order =
+    { Status: 1, Attributes: 2, MC: 3 }[name] || name.charCodeAt(0);
   //END ORDERING
   menu.appendChild(button);
   SendTabToByond(name);
@@ -860,6 +862,39 @@ Byond.subscribeTo('update_mc', (payload) => {
     draw_mc();
   }
 });
+
+Byond.subscribeTo('add_attributes', () => {
+  if (!document.getElementById('Attributes')) {
+    addPermanentTab('Attributes');
+  }
+});
+
+Byond.subscribeTo('update_attributes', (payload) => {
+  attributes_tab_parts = payload;
+  if (current_tab == 'Attributes') {
+    draw_attributes();
+  }
+});
+
+function draw_attributes() {
+  statcontentdiv.innerHTML = '';
+  statcontentdiv.style.setProperty('font-size', '16px');
+  var table = document.createElement('table');
+  for (var i = 0; i < attributes_tab_parts.length; i++) {
+    var part = attributes_tab_parts[i];
+    var tr = document.createElement('tr');
+    var td0 = document.createElement('td');
+    var td1 = document.createElement('td');
+    td0.className = 'monospace';
+    td0.innerHTML = part[0];
+    td1.className = 'monospace'
+    td1.innerHTML = part[1];
+    tr.appendChild(td0);
+    tr.appendChild(td1);
+    table.appendChild(tr);
+  }
+  document.getElementById('statcontent').appendChild(table);
+}
 
 Byond.subscribeTo('create_debug', () => {
   if (!document.getElementById('Debug Stat Panel')) {

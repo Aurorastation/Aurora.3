@@ -232,3 +232,6 @@
 #define COMSIG_FORENSICS_USE_AUTOPSY "forensics_use_autopsy"
 /// Signal raised on a mob using a mass spectrometer: (obj/item/mass_spectrometer/scanner, &show_details)
 #define COMSIG_FORENSICS_USE_SPECTROMETER "forensics_use_spectrometer"
+
+/// Returns an attribute from the component.
+#define COMSIG_ATTRIBUTE_GET_MULTIPLIER "attribute_get_mult"

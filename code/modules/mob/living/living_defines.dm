@@ -139,3 +139,5 @@
 	var/tmp/last_push_notif
 
 	var/seer = 0 //for cult//Carbon, probably Human
+	/// Attributes that will be set to the attributes component once the mob is initialized. Should be in a keyed list format, such as list(ATTRIBUTE_STRENGTH = 1, ...)
+	var/list/attributes
