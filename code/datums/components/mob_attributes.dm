@@ -40,7 +40,8 @@
  * Returns a multiplier based on the given statistic for general usage.
  * Each step is generally 0.2 in the positive or negative direction.
  */
-/datum/component/attributes/proc/get_statistic_multiplier(attribute, base_multiplier = 1, base_step = 0.2)
+/datum/component/attributes/proc/get_statistic_multiplier(mob/living/target, attribute, base_multiplier = 1, base_step = 0.2)
+	SIGNAL_HANDLER
 	switch(attribute)
 		if(ATTRIBUTE_STRENGTH)
 			return base_multiplier + (strength * base_step)

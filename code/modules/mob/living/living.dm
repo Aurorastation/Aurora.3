@@ -966,6 +966,12 @@ default behaviour is:
 	to_chat(src, SPAN_NOTICE("Remember to stay in character for a mob of this type!"))
 	return 1
 
+// This is complete shitcode, but unless you want to go reworking the human/carbon/living init order to make Initialize calls happen in order,
+// this is the cross we have to bear.
+/mob/living/New()
+	AddComponent(/datum/component/attributes, attributes)
+	return ..()
+
 /mob/living/Initialize()
 	. = ..()
 	add_to_target_grid()
@@ -983,7 +989,6 @@ default behaviour is:
 	), PROC_REF(on_surface_elevation_state_changed))
 
 	AddElement(/datum/element/connect_loc, loc_connections)
-	AddComponent(/datum/component/attributes, attributes)
 	load_footstep_component()
 	if(footstep_sound)
 		SEND_SIGNAL(src, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, footstep_sound)
