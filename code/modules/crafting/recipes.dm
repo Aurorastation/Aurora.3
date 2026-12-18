@@ -27,7 +27,7 @@
 		),
 		"Weapons" = list(
 			/obj/item/gun, /obj/item/flamethrower, /obj/item/melee, /obj/item/material/sword,
-			/obj/item/material/knife, /obj/item/material/twohanded, /obj/item/arrow,
+			/obj/item/material/knife, /obj/item/material/twohanded, /obj/item/arrow, /obj/item/material/snowball,
 			/obj/item/ammo_magazine, /obj/item/grenade
 		),
 		"Weapon Parts" = list(
@@ -71,7 +71,10 @@
 			/obj/item/material/kitchen, /obj/item/material/urn, /obj/item/material/ashtray,
 			/obj/item/canvas, /obj/structure/easel
 		),
-		"Construction" = list(/obj/structure, /obj/item/stack/rods, /obj/item/stack/material, /obj/item/stack/barbed_wire, /obj/item/stack/chainlink_fence)
+		"Construction" = list(
+			/obj/structure, /obj/item/stack/rods, /obj/item/stack/material, /obj/item/stack/barbed_wire,
+			/obj/item/stack/chainlink_fence, /obj/item/stack/sandbags_empty
+		)
 	)
 	for(var/category in categories)
 		if(is_path_in_list(result, categories[category]))
@@ -194,16 +197,22 @@
 		return 0
 	return min(round(units / req_amount), round(max_res_amount / res_amount))
 
-/datum/crafting_recipe/proc/blocked(mob/living/user)
+/datum/crafting_recipe/proc/blocked(mob/living/user, direction)
 	if(!stack)
 		return
-	return stack.blocked(user)
+	return stack.blocked(user, direction)
 
-/datum/stack_recipe/proc/blocked(mob/living/user)
+/datum/stack_recipe/proc/blocked(mob/living/user, direction)
 	for(var/skill_type, required_level in required_skills_hard)
 		var/level = astype(user.GetComponent(skill_type), SKILL_COMPONENT)?.skill_level
 		if(!isnull(level) && level < required_level)
 			return "Missing skill"
+	if(ispath(result_type, /obj/structure/barricade))
+		var/turf/site = get_turf(user)
+		if(user.loc != site || !can_place_barricade(site, direction || user.dir))
+			return "Blocked edge"
+		if(ispath(result_type, /obj/structure/barricade/snow) && !site.is_fortification_snow())
+			return "Needs snow"
 	if(one_per_turf && (locate(result_type) in user.loc))
 		return "Already built here"
 	if(on_floor && !isfloor(user.loc))
@@ -212,7 +221,7 @@
 /datum/crafting_recipe/proc/wait_for_craft(mob/living/user, list/parts, delay)
 	return do_after(user, delay, do_flags = DO_REPAIR_CONSTRUCT)
 
-/datum/crafting_recipe/proc/finish(mob/living/user, list/parts, quantity, skill_diff)
+/datum/crafting_recipe/proc/finish(mob/living/user, list/parts, quantity, skill_diff, direction)
 	if(tool == /obj/item/weldingtool)
 		var/obj/item/weldingtool/welder = parts[length(parts)]
 		if(!welder.use(0, user))
@@ -235,7 +244,7 @@
 				user.drop_from_inventory(item)
 			qdel(item)
 	if(stack)
-		stack.Produce(quantity * stack.res_amount, user.loc, user.dir, user, skill_diff)
+		stack.Produce(quantity * stack.res_amount, user.loc, direction, user, skill_diff)
 	else if(product)
 		product.add_fingerprint(user)
 		if(istype(product, /obj/item/stack))

@@ -267,6 +267,9 @@
 	if(!parts || recipe.blocked(user))
 		to_chat(user, SPAN_WARNING("You can no longer make [recipe.title] here."))
 		return FALSE
+	// Recheck the original edge if the builder turns during construction.
+	var/turf/barricade_turf = ispath(recipe.result, /obj/structure/barricade) ? get_turf(user) : null
+	var/build_dir = user.dir
 	var/skill_diff = 0
 	var/delay = recipe.time
 	if(recipe.stack)
@@ -279,7 +282,9 @@
 		if(!recipe.wait_for_craft(user, parts, delay))
 			return FALSE
 		// Never substitute a different person's items after an interruption.
-		if(QDELETED(user) || ui_status(user) != UI_INTERACTIVE || recipe.blocked(user))
+		if(QDELETED(user) || ui_status(user) != UI_INTERACTIVE)
+			return FALSE
+		if((barricade_turf && user.loc != barricade_turf) || recipe.blocked(user, build_dir))
 			return FALSE
 		var/list/current = get_environment(user)
 		var/list/current_tools = get_tools(user, current)
@@ -294,7 +299,7 @@
 			if(verified[part] != parts[part])
 				return FALSE
 
-	if(!recipe.finish(user, parts, quantity, skill_diff))
+	if(!recipe.finish(user, parts, quantity, skill_diff, barricade_turf ? build_dir : user.dir))
 		return FALSE
 	to_chat(user, SPAN_NOTICE("You finish making [recipe.title]."))
 	return TRUE

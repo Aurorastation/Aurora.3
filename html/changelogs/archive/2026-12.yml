@@ -601,3 +601,53 @@
   nauticall:
   - rscadd: Added a loadout checkbox to remove the thermal insulation of cold-protective
       items.
+2026-12-17:
+  FabianK3:
+  - bugfix: Fixed evidence bag item transfer from hands.
+  - bugfix: Saved character quirks now load correctly when joining during server initialization.
+  - bugfix: Fix moving grabbed crates into shelves.
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  diggiez:
+  - bugfix: Medicine skill description now actually describes the skill's interactions
+  - bugfix: 'Corrects skill descriptions about what affects emitter use: Mechanical
+      Engineering DOES NOT, however Electrical Engineering and Reactors System do.
+      Emitter usage is also a soft restriction.'
+  - bugfix: Corrects Mechanical Engineering skill description, it does NOT affect
+      interacting with engineering machinery.
+  - qol: The mental/physical skill domain of each skill are clearly denoted in their
+      skill desc.
+  - rscadd: Many skills affecting physical actions intuitively count as physical skills.
+      (Armed and Unarmed Combat, Firearms, Surgery, Robotics, Medicine, Atmospherics
+      Systems, Mechanical Engineering, Gardening, Cooking, and Bartending)
+  - bugfix: Power cells drained for an emergency power bypass on a ship console can
+      trigger explosions when rigged.
+  - bugfix: Familiar Firearms' description mentions removing gun fumbling at warmup
+      tier 2.
+  - qol: The full firearms refreshed warmup chat notification only appears once for
+      the warmup, to avoid spam for high firing-rate guns.
+2026-12-18:
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.

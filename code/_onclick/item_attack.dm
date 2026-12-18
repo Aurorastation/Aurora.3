@@ -71,16 +71,20 @@ This calls [atom/proc/tool_act], among others.
 
 	if((user?.a_intent == I_HURT) && !(attacking_item.item_flags & ITEM_FLAG_NO_BLUDGEON))
 		if(attacking_item.force && should_use_health && maxhealth)
+			var/damage = attacking_item.force
+			if(istype(src, /obj/structure))
+				SEND_SIGNAL(user, COMSIG_ATTACK_STRUCTURE, src, &damage)
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			user.do_attack_animation(src)
 			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
-			add_damage(attacking_item.force, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
+			add_damage(damage, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 			if(hitsound)
 				playsound(src, hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)
 			else
 				playsound(src, attacking_item.hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)
 			return FALSE
 
+	var/list/modifiers = islist(params) ? params : params2list(params)
 	var/item_interact_result = src.base_item_interaction(user, attacking_item, modifiers)
 	if(item_interact_result & ITEM_INTERACT_SUCCESS)
 		return TRUE

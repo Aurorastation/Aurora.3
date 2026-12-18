@@ -18,6 +18,8 @@
 
 /obj/item/stack/material/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
+	if(!length(material?.get_recipes()))
+		return
 	. += "Select <b>Crafting</b> in the IC tab to open the crafting menu."
 	. += "Crafting uses held items, pocket contents and reachable materials on the ground."
 
@@ -137,6 +139,20 @@
 	update_icon()
 
 /obj/item/stack/material/lead/full/Initialize()
+	. = ..()
+	amount = max_amount
+	update_icon()
+
+/obj/item/stack/material/sand
+	name = "handful of sand"
+	icon = 'icons/obj/item/ore.dmi'
+	icon_state = "ore_glass"
+	default_type = MATERIAL_SAND
+	force = 0
+	throwforce = 0
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/stack/material/sand/full/Initialize()
 	. = ..()
 	amount = max_amount
 	update_icon()

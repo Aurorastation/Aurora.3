@@ -98,6 +98,8 @@
 	var/list/data = menu.ui_data(user)
 	var/list/catalog_data = menu.ui_static_data(user)
 	var/list/listed = list()
+	var/snowball_id
+	var/berm_id
 	var/wood_ring_id
 	var/list/ring_tools = list()
 	for(var/list/group in catalog_data["recipes"])
@@ -120,6 +122,10 @@
 			var/datum/crafting_recipe/definition = menu.catalog[id]
 			TEST_ASSERT_EQUAL(definition.tool, first_recipe.tool, "Changing the material for [definition.title] must not change the tool.")
 			TEST_ASSERT(group["category"] && group["category"] != "Other", "Missing product category for [definition.title].")
+			if(definition.result == /obj/item/material/snowball)
+				snowball_id = id
+			if(definition.result == /obj/structure/barricade/snow)
+				berm_id = id
 			if(ispath(definition.result, /obj/structure/door_assembly))
 				TEST_ASSERT_EQUAL(definition.tool, /obj/item/weldingtool, "Every airlock frame needs a welding tool.")
 			if(istype(definition.stack, /datum/stack_recipe/window) && ispath(definition.result, /obj/structure/window))
@@ -139,6 +145,18 @@
 				TEST_ASSERT(entry["skills"], "Missing skill requirements for [definition.title].")
 	TEST_ASSERT_EQUAL(length(listed), length(menu.catalog), "Grouping must preserve every recipe.")
 	TEST_ASSERT(wood_ring_id && (TOOL_HAMMER in ring_tools) && (CRAFTING_TOOL_BLADE in ring_tools) && (CRAFTING_TOOL_SHARP in ring_tools), "Rings should have separate recipes for hammer, cutting blade and sharp tool.")
+	TEST_ASSERT(snowball_id && berm_id, "Snowballs and snow berms should be listed in Crafting.")
+	var/obj/item/stack/snow/snow = new(tile, 5)
+	var/datum/crafting_recipe/berm = menu.catalog[berm_id]
+	TEST_ASSERT_EQUAL(berm.blocked(user, NORTHEAST), "Blocked edge", "Barricades require a cardinal edge.")
+	if(!tile.is_fortification_snow())
+		world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = berm_id, "quantity" = 1)))
+		TEST_ASSERT_EQUAL(snow.get_amount(), 5, "A berm on bare flooring must not spend snow.")
+	world.push_usr(user, CALLBACK(ui, TYPE_PROC_REF(/datum/tgui, on_act_message), "craft", list("id" = snowball_id, "quantity" = 1)))
+	var/obj/item/material/snowball/ball = locate() in tile
+	TEST_ASSERT(ball && snow.get_amount() == 4, "Crafting a snowball should consume one pile of snow.")
+	qdel(ball)
+	qdel(snow)
 	var/rod_id
 	var/barbed_id
 	var/cannon_id

@@ -281,7 +281,11 @@
 		return null
 
 	var/atom/O
-	if(use_material)
+	if(ispath(result_type, /obj/structure/barricade))
+		O = new result_type(loc, user, dir)
+		if(istype(O, /obj/structure/barricade/snow))
+			playsound(O, SFX_SHOVEL, 40)
+	else if(use_material)
 		O = new result_type(loc, use_material)
 	else
 		O = new result_type(loc)
