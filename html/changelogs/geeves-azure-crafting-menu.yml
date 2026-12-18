@@ -1,4 +1,4 @@
 author: geeves
 delete-after: True
 changes:
-  - rscadd: "Added a crafting menu, allowing all crafts to happen from one TGUI window instead of slapcrafting or sheetcrafting."
+  - rscadd: "Added a crafting menu, allowing all crafts to happen from one TGUI window instead of slapcrafting or sheetcrafting. Select 'Crafting' in the IC tab to open it."
