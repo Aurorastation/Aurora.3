@@ -242,7 +242,7 @@
 		var/mob/living/carbon/human/human = user
 		var/obj/item/organ/external/active_hand = human.get_active_held_item_slot() ? human.get_active_hand_organ() : null
 		if(active_hand && BP_IS_ROBOTIC(active_hand) && !(active_hand.status & ORGAN_LIFELIKE))
-			playsound(user.loc, 'sound/effects/prosthetic_fingersnap/prosthetic_fingersnap.ogg', 50, 0, vary = FALSE)
+			playsound(user.loc, 'sound/effects/prosthetic_fingersnap.ogg', 50, 0, vary = FALSE)
 			return
 	return ..()
 
