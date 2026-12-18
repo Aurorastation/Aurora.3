@@ -110,6 +110,9 @@
 
 	face_atom(A) // change direction to face what you clicked on
 
+	if(!LAZYACCESS(modifiers, "catcher") && A.IsObscured())
+		return
+
 	/* START Aurora snowflake */
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
 		if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
@@ -254,6 +257,9 @@
 	return
 
 /mob/living/UnarmedAttack(var/atom/A, var/proximity_flag)
+	if(A?.IsObscured())
+		return FALSE
+
 	if(!(GAME_STATE & RUNLEVELS_PLAYING))
 		to_chat(src, "You cannot attack people before the game has started.")
 		return FALSE
