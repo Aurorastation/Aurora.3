@@ -549,8 +549,6 @@
 
 /// Keep valid heights when changing species. Missing or out-of-range heights use the species average.
 /datum/species/proc/sanitize_height(height)
-	if(species_height == HEIGHT_NOT_USED)
-		return HEIGHT_NOT_USED
 	if(istext(height))
 		height = text2num(height)
 	return sanitize_integer(height, height_min, height_max, species_height)

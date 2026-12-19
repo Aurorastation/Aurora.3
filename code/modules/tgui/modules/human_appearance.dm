@@ -258,7 +258,7 @@
 	data["valid_species"] = valid_species
 	data["valid_speech_bubbles"] = owner.species.possible_speech_bubble_types
 	data["owner_speech_bubble"] = owner.speech_bubble_type
-	data["change_height"] = can_change(APPEARANCE_HEIGHT) && owner.species.species_height != HEIGHT_NOT_USED
+	data["change_height"] = can_change(APPEARANCE_HEIGHT)
 	data["height_max"] = owner.species.height_max
 	data["height_min"] = owner.species.height_min
 	data["owner_height"] = owner.height

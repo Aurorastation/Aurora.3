@@ -1538,8 +1538,11 @@
 		TEST_ASSERT_EQUAL(subject.height_offset, 0, "[caste] inherited a height offset.")
 		TEST_ASSERT_NULL(subject.height_filters, "[caste] retained equipment height filters.")
 		TEST_ASSERT_NULL(subject.species.get_next_height(subject.species.height_min, 1), "[caste] allowed a height step.")
-		if(caste == SPECIES_VAURCA_WARFORM)
-			TEST_ASSERT(!subject.change_height(HEIGHT_CLASS_HUGE), "A Warform accepted a height change.")
+		TEST_ASSERT(subject.change_height(HEIGHT_CLASS_HUGE), "[caste] rejected a valid height in centimetres.")
+		TEST_ASSERT_EQUAL(subject.height, HEIGHT_CLASS_HUGE, "[caste] did not keep the chosen height.")
+		TEST_ASSERT_EQUAL(subject.species.sanitize_height("[subject.height]"), HEIGHT_CLASS_HUGE, "[caste] discarded a valid saved height.")
+		TEST_ASSERT_EQUAL(subject.height_offset, 0, "Changing [caste] height resized the sprite.")
+		TEST_ASSERT_NULL(subject.height_filters, "Changing [caste] height applied equipment height filters.")
 		qdel(subject)
 
 	var/datum/preferences/prefs = new(null)
@@ -1563,6 +1566,23 @@
 	body.OnTopic(null, list("preview_species" = SPECIES_HUMAN), null)
 	body.OnTopic(null, list("confirm_species" = TRUE), null)
 	TEST_ASSERT_EQUAL(prefs.height, prefs.getAvgHeight(), "Switching back from an oversized Offworlder should use the human average.")
+
+	prefs.species = SPECIES_VAURCA_WARFORM
+	prefs.height = HEIGHT_CLASS_HUGE
+	var/list/section = basic.ui_data(null)["sections"][1]
+	var/list/height_field
+	for(var/list/field in section["fields"])
+		if(field["action"] == "height")
+			height_field = field
+			break
+	TEST_ASSERT(height_field, "A species without an average height should still allow manual entry.")
+	TEST_ASSERT_EQUAL(height_field["value"], "[prefs.height] cm", "Character setup did not show the chosen height.")
+	TEST_ASSERT_NULL(height_field["height_steps"], "A Warform should not have pixel height controls.")
+
+	// Release the name lookups that retain the temporary setup's categories and items.
+	for(var/datum/category_group/setup_category in prefs.player_setup.categories)
+		setup_category.items_by_name.Cut()
+	prefs.player_setup.categories_by_name.Cut()
 	QDEL_NULL(prefs.player_setup)
 	qdel(prefs)
 	TEST_PASS("Height matches clothing and resets without changing shared appearances.")

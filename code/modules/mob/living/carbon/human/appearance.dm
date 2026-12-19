@@ -23,7 +23,7 @@
 
 /// Apply a height from the appearance changer, including the body's protected limb overlays.
 /mob/living/carbon/human/proc/change_height(new_height)
-	if(!isnum(new_height) || species.species_height == HEIGHT_NOT_USED)
+	if(!isnum(new_height))
 		return FALSE
 
 	new_height = clamp(round(new_height), species.height_min, species.height_max)

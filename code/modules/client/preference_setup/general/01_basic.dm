@@ -221,15 +221,14 @@
 		fields += list(list("label" = "Pronouns", "value" = capitalize_first_letters(pref.pronouns), "action" = "pronouns"))
 	fields += list(list("label" = "Age", "value" = pref.age, "action" = null)) //age is calcuated from birthdate, instead of being set directly.
 	fields += list(list("label" = "Birthdate", "value" = display_birthdate(pref.birthdate), "action" = "birthdate"))
-	if(S.species_height != HEIGHT_NOT_USED)
-		var/list/height_field = list("label" = "Height", "value" = "[pref.height] cm", "action" = "height")
-		if(S.supports_sprite_height())
-			height_field["height_steps"] = list(
-				"offset" = S.get_height_offset(pref.height),
-				"shorter" = S.get_next_height(pref.height, -1),
-				"taller" = S.get_next_height(pref.height, 1)
-			)
-		fields += list(height_field)
+	var/list/height_field = list("label" = "Height", "value" = "[pref.height] cm", "action" = "height")
+	if(S.supports_sprite_height())
+		height_field["height_steps"] = list(
+			"offset" = S.get_height_offset(pref.height),
+			"shorter" = S.get_next_height(pref.height, -1),
+			"taller" = S.get_next_height(pref.height, 1)
+		)
+	fields += list(height_field)
 	fields += list(list("label" = "Spawn Point", "value" = pref.spawnpoint, "action" = "spawnpoint"))
 	fields += list(list("label" = "Floating Chat Color", "value" = pref.floating_chat_color, "color" = pref.floating_chat_color, "action" = "select_floating_chat_color"))
 	fields += list(list("label" = "Speech Bubble Type", "value" = capitalize_first_letters(pref.speech_bubble_type), "action" = "speech_bubble_type"))
@@ -404,8 +403,6 @@
 
 	else if(href_list["height"])
 		var/datum/species/char_spec = GLOB.all_species[pref.species]
-		if(char_spec.species_height == HEIGHT_NOT_USED)
-			return TOPIC_NOACTION
 		var/new_height = input(user, "Choose your character's height in centimetres ([char_spec.name], [char_spec.height_min] to [char_spec.height_max] cm).", "Character Preference", pref.height) as num|null
 		if(isnum(new_height) && char_spec == GLOB.all_species[pref.species] && CanUseTopic(user))
 			pref.height = clamp(round(new_height), pref.getMinHeight(), pref.getMaxHeight())
