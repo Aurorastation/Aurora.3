@@ -105,7 +105,7 @@
 			if(!selected_entrypoint)
 				return
 			if(!istype(linked.loc, /turf/unsimulated/map))
-				say("The safeties are engaged! You need to be undocked in order to fire.")
+				to_chat(usr, SPAN_WARNING("The safeties are engaged! You need to be undocked in order to fire."))
 				return
 			if(selected_entrypoint == SHIP_HAZARD_TARGET || !selected_entrypoint)
 				LM = null
@@ -117,11 +117,12 @@
 				playsound(src, 'sound/machines/compbeep1.ogg', 60)
 			switch(result)
 				if(SHIP_GUN_ERROR_NO_AMMO)
-					say("The weapon isn't loaded!")
+					to_chat(usr, SPAN_WARNING("The console shows an error screen: the weapon isn't loaded!"))
 				if(SHIP_GUN_FIRING_SUCCESSFUL)
 					log_and_message_admins("[usr] has fired [cannon] with target [linked.targeting] and entry point [LM]!", location = get_turf(usr))
 					. = TRUE
 					if(issilicon(usr))
+						to_chat(usr, SPAN_WARNING("The targeting systems register, showing a successful firing sequence."))
 						say("Firing sequence successful. Silicon unit registered firing: [usr]")
 					else
 						say("Firing sequence successful!")
